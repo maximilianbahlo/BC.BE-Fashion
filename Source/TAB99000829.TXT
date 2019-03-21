@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -101,13 +101,11 @@
 
                                                                 "Indirect Cost %" := ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",0.00001);
 
-                                                                "Overhead Rate" :=
-                                                                  ROUND(Item."Overhead Rate" * "Qty. per Unit of Measure",
-                                                                    GLSetup."Unit-Amount Rounding Precision");
+                                                                "Overhead Rate" := Item."Overhead Rate";
 
                                                                 "Direct Unit Cost" :=
                                                                   ROUND(
-                                                                    ("Unit Cost" - "Overhead Rate") / (1 + "Indirect Cost %" / 100),
+                                                                    ("Unit Cost" - "Overhead Rate" * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
                                                                     GLSetup."Unit-Amount Rounding Precision");
 
                                                                 VALIDATE("Calculation Formula");
@@ -142,7 +140,7 @@
                                                                   PlanningRtngLine.SETRANGE("Routing Link Code","Routing Link Code");
                                                                   IF PlanningRtngLine.FINDFIRST THEN BEGIN
                                                                     "Due Date" := PlanningRtngLine."Starting Date";
-                                                                    "Due Time" := ReqLine."Starting Time";
+                                                                    "Due Time" := PlanningRtngLine."Starting Time";
                                                                   END;
                                                                 END;
                                                                 IF FORMAT("Lead-Time Offset") <> '' THEN BEGIN
@@ -190,7 +188,7 @@
                                                                 "Overhead Amount" :=
                                                                   ROUND(
                                                                     "Expected Quantity" *
-                                                                    (("Direct Unit Cost" * "Indirect Cost %" / 100) + "Overhead Rate"));
+                                                                    (("Direct Unit Cost" * "Indirect Cost %" / 100) + "Overhead Rate" * "Qty. per Unit of Measure"));
                                                                 "Direct Cost Amount" := ROUND("Expected Quantity" * "Direct Unit Cost");
                                                               END;
 
@@ -333,11 +331,9 @@
                                                                     ROUND(Item."Unit Cost" * "Qty. per Unit of Measure");
                                                                   "Indirect Cost %" :=
                                                                     ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",0.00001);
-                                                                  "Overhead Rate" :=
-                                                                    ROUND(Item."Overhead Rate" * "Qty. per Unit of Measure",
-                                                                      GLSetup."Unit-Amount Rounding Precision");
+                                                                  "Overhead Rate" := Item."Overhead Rate";
                                                                   "Direct Unit Cost" :=
-                                                                    ROUND(("Unit Cost" - "Overhead Rate") / (1 + "Indirect Cost %" / 100),
+                                                                    ROUND(("Unit Cost" - "Overhead Rate" * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
                                                                       GLSetup."Unit-Amount Rounding Precision");
                                                                 END;
 
@@ -370,7 +366,7 @@
                                                    DecimalPlaces=2:5 }
     { 56  ;   ;Indirect Cost %     ;Decimal       ;OnValidate=BEGIN
                                                                 "Direct Unit Cost" :=
-                                                                  ROUND("Unit Cost" / (1 + "Indirect Cost %" / 100) - "Overhead Rate");
+                                                                  ROUND("Unit Cost" / (1 + "Indirect Cost %" / 100) - "Overhead Rate" * "Qty. per Unit of Measure");
                                                               END;
 
                                                    CaptionML=[DEU=Indirekte Kosten %;
@@ -677,7 +673,8 @@
         ReservePlanningComponent.CallItemTracking(Rec);
     END;
 
-    LOCAL PROCEDURE CreateDim@12(Type1@1000 : Integer;No1@1001 : Code[20]);
+    [External]
+    PROCEDURE CreateDim@12(Type1@1000 : Integer;No1@1001 : Code[20]);
     VAR
       TableID@1003 : ARRAY [10] OF Integer;
       No@1004 : ARRAY [10] OF Code[20];
@@ -697,7 +694,8 @@
         DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@9(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@9(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
@@ -717,6 +715,12 @@
 
     LOCAL PROCEDURE GetReqLine@6();
     BEGIN
+      IF (ReqLine."Worksheet Template Name" = "Worksheet Template Name") AND
+         (ReqLine."Journal Batch Name" = "Worksheet Batch Name") AND
+         (ReqLine."Line No." = "Worksheet Line No.")
+      THEN
+        EXIT;
+
       ReqLine.GET("Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.");
     END;
 
@@ -799,6 +803,11 @@
       END;
     END;
 
+    PROCEDURE SetRequisitionLine@10(RequisitionLine@1000 : Record 246);
+    BEGIN
+      ReqLine := RequisitionLine;
+    END;
+
     [External]
     PROCEDURE ShowDimensions@7();
     BEGIN
@@ -866,7 +875,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

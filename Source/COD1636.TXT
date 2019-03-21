@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -242,8 +242,7 @@
           TempOfficeAddinContext.Name := Rec.Name;
           TempOfficeAddinContext.Email := Rec."E-Mail";
           TempOfficeAddinContext."Contact No." := Rec."No.";
-          IF NOT TempOfficeAddinContext.IsAppointment THEN
-            OfficeMgt.AddRecipient(Rec.Name,Rec."E-Mail");
+          OfficeMgt.AddRecipient(Rec.Name,Rec."E-Mail");
           OfficeMgt.InitializeContext(TempOfficeAddinContext);
         END;
       END;

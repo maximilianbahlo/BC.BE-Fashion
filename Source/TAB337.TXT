@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,FN8.02;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
                                                               ENU=Expected Receipt Date] }
     { 23  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
                                                               ENU=Shipment Date] }
-    { 24  ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 24  ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
     { 25  ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
                                                    OnLookup=VAR
@@ -152,15 +152,15 @@
     { 53  ;   ;Quantity Invoiced (Base);Decimal   ;CaptionML=[DEU=Bereits berech. Menge (Basis);
                                                               ENU=Quantity Invoiced (Base)];
                                                    DecimalPlaces=0:5 }
-    { 80  ;   ;New Serial No.      ;Code20        ;CaptionML=[DEU=Neue Seriennr.;
+    { 80  ;   ;New Serial No.      ;Code50        ;CaptionML=[DEU=Neue Seriennr.;
                                                               ENU=New Serial No.];
                                                    Editable=No }
-    { 81  ;   ;New Lot No.         ;Code20        ;CaptionML=[DEU=Neue Chargennr.;
+    { 81  ;   ;New Lot No.         ;Code50        ;CaptionML=[DEU=Neue Chargennr.;
                                                               ENU=New Lot No.];
                                                    Editable=No }
     { 900 ;   ;Disallow Cancellation;Boolean      ;CaptionML=[DEU=Keine Stornierung zulassen;
                                                               ENU=Disallow Cancellation] }
-    { 5400;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 5400;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
     { 5401;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
@@ -179,24 +179,6 @@
                                                                     ENU=None,Lot No.,Lot and Serial No.,Serial No.];
                                                    OptionString=None,Lot No.,Lot and Serial No.,Serial No.;
                                                    Editable=No }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Total";
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079315;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
-                                                              ENU=Gross Sales Price (LCY)];
-                                                   Description=FN }
-    { 5079340;;Printed             ;Integer       ;CaptionML=[DEU=Gedruckt;
-                                                              ENU=Printed];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -218,10 +200,6 @@
     { No ;Lot No.                                  }
     { No ;Serial No.                               }
     {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No. }
-    {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date }
-    {    ;Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date }
-    {    ;Lot No.,Serial No.                       }
-    {    ;Reservation Status,Item No.,Variant Code,Location Code }
   }
   FIELDGROUPS
   {
@@ -432,6 +410,8 @@
       "Lot No." := '';
       "Warranty Date" := 0D;
       "Expiration Date" := 0D;
+
+      OnAfterClearTracking(Rec);
     END;
 
     [External]
@@ -446,6 +426,8 @@
     BEGIN
       "Serial No." := ItemLedgerEntry."Serial No.";
       "Lot No." := ItemLedgerEntry."Lot No.";
+
+      OnAfterCopyTrackingFromItemLedgEntry(Rec,ItemLedgerEntry);
     END;
 
     [External]
@@ -453,6 +435,8 @@
     BEGIN
       "Serial No." := ReservationEntry."Serial No.";
       "Lot No." := ReservationEntry."Lot No.";
+
+      OnAfterCopyTrackingFromReservEntry(Rec,ReservationEntry);
     END;
 
     [External]
@@ -462,6 +446,8 @@
       "Lot No." := TrackingSpecification."Lot No.";
       "Warranty Date" := TrackingSpecification."Warranty Date";
       "Expiration Date" := TrackingSpecification."Expiration Date";
+
+      OnAfterCopyTrackingFromTrackingSpec(Rec,TrackingSpecification);
     END;
 
     [External]
@@ -470,10 +456,12 @@
       "Serial No." := WarehouseActivityLine."Serial No.";
       "Lot No." := WarehouseActivityLine."Lot No.";
       "Expiration Date" := WarehouseActivityLine."Expiration Date";
+
+      OnAfterCopyTrackingFromWhseActivLine(Rec,WarehouseActivityLine);
     END;
 
     [External]
-    PROCEDURE SetTrackingFilter@12(SerialNo@1007 : Code[20];LotNo@1006 : Code[20]);
+    PROCEDURE SetTrackingFilter@12(SerialNo@1007 : Code[50];LotNo@1006 : Code[50]);
     BEGIN
       SETRANGE("Serial No.",SerialNo);
       SETRANGE("Lot No.",LotNo);
@@ -491,6 +479,8 @@
     BEGIN
       SETRANGE("Serial No.",ItemJournalLine."Serial No.");
       SETRANGE("Lot No.",ItemJournalLine."Lot No.");
+
+      OnAfterSetTrackingFilterFromItemJnlLine(Rec,ItemJournalLine);
     END;
 
     [External]
@@ -498,6 +488,8 @@
     BEGIN
       SETRANGE("Serial No.",ReservEntry."Serial No.");
       SETRANGE("Lot No.",ReservEntry."Lot No.");
+
+      OnAfterSetTrackingFilterFromReservEntry(Rec,ReservEntry);
     END;
 
     [External]
@@ -505,6 +497,8 @@
     BEGIN
       SETRANGE("Serial No.",TrackingSpecification."Serial No.");
       SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+
+      OnAfterSetTrackingFilterFromTrackingSpec(Rec,TrackingSpecification);
     END;
 
     [External]
@@ -512,6 +506,8 @@
     BEGIN
       SETRANGE("Serial No.",WhseItemTrackingLine."Serial No.");
       SETRANGE("Lot No.",WhseItemTrackingLine."Lot No.");
+
+      OnAfterSetTrackingFilterFromWhseSpec(Rec,WhseItemTrackingLine);
     END;
 
     [External]
@@ -555,6 +551,8 @@
       "Lot No." := '';
       "Serial No." := '';
       UpdateItemTracking;
+
+      OnAfterClearItemTrackingFields(Rec);
     END;
 
     LOCAL PROCEDURE CalcReservationQuantity@62() : Decimal;
@@ -633,19 +631,61 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromItemLedgEntry@36(VAR ReservationEntry@1000 : Record 337;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromReservEntry@37(VAR ReservationEntry@1000 : Record 337;FromReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromTrackingSpec@38(VAR ReservationEntry@1000 : Record 337;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromWhseActivLine@39(VAR ReservationEntry@1000 : Record 337;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearItemTrackingFields@35(VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearTracking@30(VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromItemJnlLine@28(VAR ReservationEntry@1000 : Record 337;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromReservEntry@32(VAR ReservationEntry@1000 : Record 337;FromReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromTrackingSpec@33(VAR ReservationEntry@1000 : Record 337;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTrackingFilterFromWhseSpec@34(VAR ReservationEntry@1000 : Record 337;WhseItemTrackingLine@1001 : Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTextCaption@48(SourceType@1000 : Integer;VAR NewTextCaption@1001 : Text[255]);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date  => CU 5079304
-                     Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date  => CU 5079303
-                     Lot No.,Serial No.
-                     Reservation Status,Item No.,Variant Code,Location Code
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

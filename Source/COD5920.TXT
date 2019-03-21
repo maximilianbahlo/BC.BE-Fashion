@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -86,30 +86,15 @@
                 END;
               END;
 
-              NewServItemComponent.INIT;
-              NewServItemComponent.Active := TRUE;
-              NewServItemComponent."Parent Service Item No." := "Service Item No.";
-              NewServItemComponent."Line No." := ServItemComponent."Line No.";
-              NewServItemComponent.Type := NewServItemComponent.Type::Item;
-              NewServItemComponent."No." := "No.";
-              NewServItemComponent."Date Installed" := ServHeader."Posting Date";
-
-              TempTrackingSpecification.SETRANGE("Source Type",DATABASE::"Service Line");
-              TempTrackingSpecification.SETRANGE("Source Subtype","Document Type");
-              TempTrackingSpecification.SETRANGE("Source ID","Document No.");
-              TempTrackingSpecification.SETRANGE("Source Ref. No.","Line No.");
+              InitNewServItemComponent(NewServItemComponent,ServLine,ServItemComponent."Line No.",ServHeader."Posting Date");
+              TempTrackingSpecification.SetSourceFilter(DATABASE::"Service Line","Document Type","Document No.","Line No.",FALSE);
               TrackingLinesExist := TempTrackingSpecification.FIND('-');
               IF TrackingLinesExist THEN BEGIN
                 NewServItemComponent."Serial No." := TempTrackingSpecification."Serial No.";
                 IF TempTrackingSpecification.NEXT = 0 THEN
                   TrackingLinesExist := FALSE;
               END;
-
-              NewServItemComponent."Variant Code" := "Variant Code";
-              NewServItemComponent.Description := Description;
-              NewServItemComponent."Description 2" := "Description 2";
-              NewServItemComponent."Last Date Modified" := TODAY;
-              NewServItemComponent."Service Order No." := "Document No.";
+              OnBeforeInsertNewServItemComponent(NewServItemComponent,ServLine);
               NewServItemComponent.INSERT;
               CLEAR(ServLogMgt);
               ServLogMgt.ServItemComponentAdded(NewServItemComponent);
@@ -121,22 +106,14 @@
                 ComponentLine := 0;
 
               FOR x := 2 TO "Qty. to Ship" DO BEGIN
-                NewServItemComponent.INIT;
-                NewServItemComponent."Parent Service Item No." := "Service Item No.";
                 ComponentLine := ComponentLine + 10000;
-                NewServItemComponent."Line No." := ComponentLine;
-                NewServItemComponent.Active := TRUE;
-                NewServItemComponent."No." := "No.";
-                NewServItemComponent.Type := NewServItemComponent.Type::Item;
-                NewServItemComponent."Date Installed" := ServHeader."Posting Date";
+                InitNewServItemComponent(NewServItemComponent,ServLine,ComponentLine,ServHeader."Posting Date");
                 IF TrackingLinesExist THEN BEGIN
                   NewServItemComponent."Serial No." := TempTrackingSpecification."Serial No.";
                   IF TempTrackingSpecification.NEXT = 0 THEN
                     TrackingLinesExist := FALSE;
                 END;
-                NewServItemComponent.Description := Description;
-                NewServItemComponent."Description 2" := "Description 2";
-                NewServItemComponent."Last Date Modified" := TODAY;
+                OnBeforeInsertNewServItemComponent(NewServItemComponent,ServLine);
                 NewServItemComponent.INSERT;
                 CLEAR(ServLogMgt);
                 ServLogMgt.ServItemComponentAdded(NewServItemComponent);
@@ -154,30 +131,19 @@
               ELSE
                 ComponentLine := 0;
 
-              TempTrackingSpecification.SETRANGE("Source Type",DATABASE::"Service Line");
-              TempTrackingSpecification.SETRANGE("Source Subtype","Document Type");
-              TempTrackingSpecification.SETRANGE("Source ID","Document No.");
-              TempTrackingSpecification.SETRANGE("Source Ref. No.","Line No.");
+              TempTrackingSpecification.SetSourceFilter(DATABASE::"Service Line","Document Type","Document No.","Line No.",FALSE);
               TrackingLinesExist := TempTrackingSpecification.FIND('-');
 
               FOR x := 1 TO "Qty. to Ship" DO BEGIN
-                NewServItemComponent.INIT;
-                NewServItemComponent."Parent Service Item No." := "Service Item No.";
                 ComponentLine := ComponentLine + 10000;
-                NewServItemComponent."Line No." := ComponentLine;
-                NewServItemComponent.Active := TRUE;
-                NewServItemComponent."No." := "No.";
-                NewServItemComponent.Type := NewServItemComponent.Type::Item;
-                NewServItemComponent."Date Installed" := ServHeader."Posting Date";
+                InitNewServItemComponent(NewServItemComponent,ServLine,ComponentLine,ServHeader."Posting Date");
+                NewServItemComponent."Service Order No." := "Document No.";
                 IF TrackingLinesExist THEN BEGIN
                   NewServItemComponent."Serial No." := TempTrackingSpecification."Serial No.";
                   IF TempTrackingSpecification.NEXT = 0 THEN
                     TrackingLinesExist := FALSE;
                 END;
-                NewServItemComponent.Description := Description;
-                NewServItemComponent."Description 2" := "Description 2";
-                NewServItemComponent."Last Date Modified" := TODAY;
-                NewServItemComponent."Service Order No." := "Document No.";
+                OnBeforeInsertNewServItemComponent(NewServItemComponent,ServLine);
                 NewServItemComponent.INSERT;
                 CLEAR(ServLogMgt);
                 ServLogMgt.ServItemComponentAdded(NewServItemComponent);
@@ -191,6 +157,24 @@
                 ServShptDocNo,ServShptLineNo,TempTrackingSpecification);
             END;
         END;
+    END;
+
+    LOCAL PROCEDURE InitNewServItemComponent@11(VAR NewServItemComponent@1000 : Record 5941;ServiceLine@1001 : Record 5902;NextLineNo@1002 : Integer;PostingDate@1003 : Date);
+    BEGIN
+      WITH NewServItemComponent DO BEGIN
+        INIT;
+        "Parent Service Item No." := ServiceLine."Service Item No.";
+        "Line No." := NextLineNo;
+        Active := TRUE;
+        "No." := ServiceLine."No.";
+        Type := Type::Item;
+        "Date Installed" := PostingDate;
+        Description := ServiceLine.Description;
+        "Description 2" := ServiceLine."Description 2";
+        "Variant Code" := ServiceLine."Variant Code";
+        "Service Order No." := ServiceLine."Document No.";
+        "Last Date Modified" := TODAY;
+      END;
     END;
 
     [External]
@@ -597,6 +581,11 @@
           IF SalesLine.GET(SalesLine."Document Type"::Order,PurchaseLine."Sales Order No.",PurchaseLine."Sales Order Line No.") THEN
             CopyReservationEntryLine(SalesLine);
         UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewServItemComponent@7(VAR ServiceItemComponent@1000 : Record 5941;ServiceLine@1001 : Record 5902);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     ShowFilter=No;
     OnFindRecord=VAR
                    CallStack@1001 : Record 2000000101;
-                   BreakpointCollection@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
+                   BreakpointCollection@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
                  BEGIN
                    IF CallStack.ISEMPTY THEN BEGIN
                      GetBreakpointCollection(ObjType,ObjectId,BreakpointCollection);
@@ -41,7 +41,7 @@
                        NAVApp@1011 : Record 2000000160;
                        AllObj@1010 : Record 2000000038;
                        CodeStream@1007 : InStream;
-                       BreakpointCollection@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
+                       BreakpointCollection@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
                        Code@1005 : BigText;
                        NewObjectType@1004 : Option;
                        NewObjectId@1003 : Integer;
@@ -151,15 +151,15 @@
   {
     VAR
       DebuggerManagement@1007 : Codeunit 9500;
-      CurrBreakpointCollection@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
-      Variables@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.VariableCollection";
+      CurrBreakpointCollection@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection";
+      Variables@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.VariableCollection";
       ObjType@1001 : Option;
       ObjectId@1008 : Integer;
       CallstackId@1000 : Integer;
       Text001@1002 : TextConst '@@@=Shown when hovering over text in the code viewer that has no context as a variable.;DEU=Der Name ''%1'' ist im aktuellen Kontext nicht vorhanden.;ENU=The name ''%1'' does not exist in the current context.';
       LineNo@1003 : Integer;
 
-    LOCAL PROCEDURE GetBreakpointCollection@1(ObjType@1000 : Integer;ObjectId@1001 : Integer;VAR BreakpointCollection@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection");
+    LOCAL PROCEDURE GetBreakpointCollection@1(ObjType@1000 : Integer;ObjectId@1001 : Integer;VAR BreakpointCollection@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection");
     VAR
       DebuggerBreakpoint@1003 : Record 2000000100;
     BEGIN
@@ -176,7 +176,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ToggleBreakpoint@2();
     BEGIN
       UpdateBreakpoint(CurrPage.CodeViewer.CaretLine);
@@ -212,7 +211,6 @@
       END
     END;
 
-    [Internal]
     PROCEDURE SetBreakpointCondition@4();
     VAR
       DebuggerBreakpoint@1000 : Record 2000000100;
@@ -249,7 +247,7 @@
       END
     END;
 
-    LOCAL PROCEDURE GetVariables@6(VariableName@1000 : Text;LeftContext@1001 : Text;VAR Variables@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.VariableCollection") Found : Boolean;
+    LOCAL PROCEDURE GetVariables@6(VariableName@1000 : Text;LeftContext@1001 : Text;VAR Variables@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.VariableCollection") Found : Boolean;
     VAR
       VariablesRec@1002 : Record 2000000102;
       VariableValue@1005 : Text[1024];
@@ -298,7 +296,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE PaintBreakpoints@14(VAR BreakpointCollection@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection");
+    LOCAL PROCEDURE PaintBreakpoints@14(VAR BreakpointCollection@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.CodeViewerTypes, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.CodeViewerTypes.BreakpointCollection");
     BEGIN
       IF ISNULL(BreakpointCollection) THEN BEGIN
         IF NOT ISNULL(CurrBreakpointCollection) THEN

@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kontakte aus Bankkonten erst.;
-               ENU=Create Conts. from Bank Accs.];
+    CaptionML=[DEU=Kontakte aus Bankkonten erstellen;
+               ENU=Create Contacts from Bank Accounts];
+    ApplicationArea=#RelationshipMgmt;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   RMSetup.GET;
                   RMSetup.TESTFIELD("Bus. Rel. Code for Bank Accs.");
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

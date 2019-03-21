@@ -2,21 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Reg. Lieferbenachrichtigung;
-               ENU=Issued Delivery Reminder];
+    CaptionML=[DEU=Lieferanmahnung;
+               ENU=Delivery Reminder];
+    ApplicationArea=#Basic,#Suite;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
     { 3759;    ;DataItem;                    ;
                DataItemTable=Table5005272;
                DataItemTableView=SORTING(No.);
-               ReqFilterHeadingML=[DEU=Lieferbenachrichtigung;
+               ReqFilterHeadingML=[DEU=Lieferanmahnung;
                                    ENU=Delivery Reminder];
                OnPreDataItem=BEGIN
                                CompanyInfo.GET;
@@ -295,7 +297,7 @@
       FormatAdrProfessional@1140004 : Codeunit 5005397;
       VendAddr@1140005 : ARRAY [8] OF Text[50];
       CompanyAddr@1140006 : ARRAY [8] OF Text[50];
-      ReferenceText@1140007 : Text[30];
+      ReferenceText@1140007 : Text[35];
       StartLineNo@1140010 : Integer;
       EndLineNo@1140011 : Integer;
       Continue@1140012 : Boolean;
@@ -309,7 +311,7 @@
       CompanyInfo__VAT_Registration_No__CaptionLbl@4406 : TextConst 'DEU=USt-IdNr.;ENU=VAT Reg. No.';
       CompanyInfo__Fax_No__CaptionLbl@9851 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
       CompanyInfo__Phone_No__CaptionLbl@2240 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
-      Delivery_ReminderCaptionLbl@6009 : TextConst 'DEU=Lieferbenachrichtigung;ENU=Delivery Reminder';
+      Delivery_ReminderCaptionLbl@6009 : TextConst 'DEU=Lieferanmahnung;ENU=Delivery Reminder';
       CurrReport_PAGENOCaptionLbl@1143005 : TextConst 'DEU=Seite;ENU=Page';
       Issued_Deliv__Reminder_Line__Expected_Receipt_Date_CaptionLbl@5720 : TextConst 'DEU=Lieferdatum Bestellung;ENU=Purch. Expected Receipt Date';
       Outstanding_Purch__QuantityCaptionLbl@6221 : TextConst 'DEU=Restmenge Einkauf;ENU=Outstanding Purch. Quantity';

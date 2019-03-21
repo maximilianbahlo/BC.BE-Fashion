@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Infobox 'Benutzereinrichtung';
-               ENU=User Setup FactBox];
+    CaptionML=[DEU=Benutzereinrichtung;
+               ENU=User Setup];
     SourceTable=Table91;
     PageType=CardPart;
     OnOpenPage=BEGIN

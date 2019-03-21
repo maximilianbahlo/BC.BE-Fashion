@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,13 +24,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Prüfmaßnahme an.;
                            ENU=Specifies the quality measure code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Prüfmaßnahme an.;
                            ENU=Specifies a description for the quality measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

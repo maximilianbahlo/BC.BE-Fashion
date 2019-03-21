@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,8 @@
                                                               ENU=Table Name];
                                                    Editable=No }
     { 5   ;   ;Field No.           ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
-                                                                                  Type=FILTER(Option|Text|Code|Integer|Decimal|Date|Boolean));
+                                                                                  Type=FILTER(Option|Text|Code|Integer|Decimal|Date|Boolean),
+                                                                                  ObsoleteState=FILTER(<>Removed));
                                                    OnValidate=VAR
                                                                 DataExportManagement@1140000 : Codeunit 11000;
                                                               BEGIN
@@ -293,8 +294,9 @@
     LOCAL PROCEDURE UpdateFieldProperties@1140009();
     VAR
       Field@1140000 : Record 2000000041;
+      TypeHelper@1140001 : Codeunit 10;
     BEGIN
-      IF Field.GET("Table No.","Field No.") THEN BEGIN
+      IF TypeHelper.GetField("Table No.","Field No.",Field) THEN BEGIN
         "Field Class" := Field.Class;
         CASE Field.Type OF
           Field.Type::Date:

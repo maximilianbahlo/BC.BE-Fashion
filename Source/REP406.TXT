@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -19,6 +19,15 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Purch. Inv. Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(14,"Purch. Inv. Header"."No.",0,0,DATABASE::Vendor,"Purch. Inv. Header"."Buy-from Vendor No.",
+                           "Purch. Inv. Header"."Purchaser Code",'',"Purch. Inv. Header"."Posting Description",'');
+                       UNTIL "Purch. Inv. Header".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -37,11 +46,6 @@
                                   PricesInclVATtxt := FORMAT("Prices Including VAT");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        14,"No.",0,0,DATABASE::Vendor,"Buy-from Vendor No.","Purchaser Code",'',"Posting Description",'');
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
@@ -75,7 +79,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Purch. Inv.-Printed","Purch. Inv. Header");
                               END;
                                }
@@ -925,6 +929,13 @@
       LogInteraction := NewLogInteraction;
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@3(VAR PurchInvHeader@1000 : Record 122);
     BEGIN
       FormatAddr.GetCompanyAddr(PurchInvHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -1487,16 +1498,16 @@
                       <CellContents>
                         <Rectangle Name="list1_Contents">
                           <ReportItems>
-                            <Tablix Name="table8">
+                            <Tablix Name="TblHiddenField">
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.34397cm</Width>
+                                    <Width>0.3cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.41275cm</Height>
+                                    <Height>0.07938cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -1508,8 +1519,6 @@
                                                   <TextRun>
                                                     <Value />
                                                     <Style>
-                                                      <FontFamily>Segoe UI</FontFamily>
-                                                      <FontSize>8pt</FontSize>
                                                       <Color>Red</Color>
                                                     </Style>
                                                   </TextRun>
@@ -1599,10 +1608,9 @@ Cstr(Fields!BuyfromVendNo_PurchInvHeaderCaption.Value)
                                   </TablixMember>
                                 </TablixMembers>
                               </TablixRowHierarchy>
-                              <Top>0.00417in</Top>
-                              <Left>0.26398in</Left>
-                              <Height>0.41275cm</Height>
-                              <Width>0.34397cm</Width>
+                              <Left>0.01002in</Left>
+                              <Height>0.07938cm</Height>
+                              <Width>0.3cm</Width>
                               <Style />
                             </Tablix>
                             <Tablix Name="PurchInvTable">
@@ -4040,7 +4048,7 @@ Cstr(Fields!BuyfromVendNo_PurchInvHeaderCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>[Last(TotalAmount)]</Value>
+                                                    <Value>=LAST(Fields!TotalAmt_PurchInvLine.Value)</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -6547,59 +6555,7 @@ Cstr(Fields!BuyfromVendNo_PurchInvHeaderCaption.Value)
                               <DataElementOutput>NoOutput</DataElementOutput>
                               <Style />
                             </Tablix>
-                            <Textbox Name="PurchInvHeaderNo">
-                              <KeepTogether>true</KeepTogether>
-                              <Paragraphs>
-                                <Paragraph>
-                                  <TextRuns>
-                                    <TextRun>
-                                      <Value>=  Fields!No1_PurchInvHeader.Value</Value>
-                                      <Style>
-                                        <FontFamily>Segoe UI</FontFamily>
-                                        <FontSize>8pt</FontSize>
-                                      </Style>
-                                    </TextRun>
-                                  </TextRuns>
-                                  <Style />
-                                </Paragraph>
-                              </Paragraphs>
-                              <Height>10pt</Height>
-                              <Width>0.49411cm</Width>
-                              <ZIndex>5</ZIndex>
-                              <Visibility>
-                                <Hidden>true</Hidden>
-                              </Visibility>
-                              <Style>
-                                <VerticalAlign>Top</VerticalAlign>
-                              </Style>
-                            </Textbox>
-                            <Textbox Name="OutputNo">
-                              <KeepTogether>true</KeepTogether>
-                              <Paragraphs>
-                                <Paragraph>
-                                  <TextRuns>
-                                    <TextRun>
-                                      <Value>= Fields!OutputNo.Value</Value>
-                                      <Style>
-                                        <FontFamily>Segoe UI</FontFamily>
-                                        <FontSize>8pt</FontSize>
-                                      </Style>
-                                    </TextRun>
-                                  </TextRuns>
-                                  <Style />
-                                </Paragraph>
-                              </Paragraphs>
-                              <Top>0.00417in</Top>
-                              <Left>2.32776cm</Left>
-                              <Height>10pt</Height>
-                              <Width>0.49469cm</Width>
-                              <ZIndex>6</ZIndex>
-                              <Visibility>
-                                <Hidden>true</Hidden>
-                              </Visibility>
-                              <Style />
-                            </Textbox>
-                            <Tablix Name="table1">
+                            <Tablix Name="TblHeaderDimensions">
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
@@ -6815,7 +6771,6 @@ Cstr(Fields!BuyfromVendNo_PurchInvHeaderCaption.Value)
                               <Style />
                             </Tablix>
                             <Textbox Name="NewPage">
-                              <CanGrow>true</CanGrow>
                               <KeepTogether>true</KeepTogether>
                               <Paragraphs>
                                 <Paragraph>
@@ -6830,18 +6785,18 @@ Cstr(Fields!BuyfromVendNo_PurchInvHeaderCaption.Value)
                                   <Style />
                                 </Paragraph>
                               </Paragraphs>
-                              <Top>0.02778in</Top>
-                              <Left>1.81954in</Left>
-                              <Height>0.11111in</Height>
-                              <Width>1in</Width>
-                              <ZIndex>8</ZIndex>
+                              <Left>0.24509in</Left>
+                              <Height>0.03125in</Height>
+                              <Width>0.10653in</Width>
+                              <ZIndex>6</ZIndex>
                               <Visibility>
                                 <Hidden>true</Hidden>
                               </Visibility>
                               <Style>
-                                <Border>
-                                  <Style>None</Style>
-                                </Border>
+                                <PaddingLeft>2pt</PaddingLeft>
+                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingTop>2pt</PaddingTop>
+                                <PaddingBottom>2pt</PaddingBottom>
                               </Style>
                             </Textbox>
                           </ReportItems>

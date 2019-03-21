@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
                                                                 ModifyCapNeedEntries;
 
                                                                 GetLine;
-                                                                IF ProdOrderLine."Routing Type" = ProdOrderLine."Routing Type"::Serial THEN
+                                                                IF (ProdOrderLine."Routing Type" = ProdOrderLine."Routing Type"::Serial) OR (xRec."No." <> '') THEN
                                                                   CalcStartingEndingDates(Direction::Forward);
                                                               END;
 
@@ -297,6 +297,7 @@
                                                                     ProdOrderRoutTool."No." := StdTaskTool."No.";
                                                                     ProdOrderRoutTool.Description := StdTaskTool.Description;
                                                                     ProdOrderRoutTool.INSERT;
+                                                                    OnAfterTransferFromStdTaskTool(ProdOrderRoutTool,StdTaskTool);
                                                                   UNTIL StdTaskTool.NEXT = 0;
 
                                                                 StdTaskPersonnel.SETRANGE("Standard Task Code","Standard Task Code");
@@ -311,6 +312,7 @@
                                                                     ProdOrderRtngPersonnel."No." := StdTaskPersonnel."No.";
                                                                     ProdOrderRtngPersonnel.Description := StdTaskPersonnel.Description;
                                                                     ProdOrderRtngPersonnel.INSERT;
+                                                                    OnAfterTransferFromStdTaskPersonnel(ProdOrderRtngPersonnel,StdTaskPersonnel);
                                                                   UNTIL StdTaskPersonnel.NEXT = 0;
 
                                                                 StdTaskQltyMeasure.SETRANGE("Standard Task Code","Standard Task Code");
@@ -328,6 +330,7 @@
                                                                     ProdOrderRtngQltyMeas."Max. Value" := StdTaskQltyMeasure."Max. Value";
                                                                     ProdOrderRtngQltyMeas."Mean Tolerance" := StdTaskQltyMeasure."Mean Tolerance";
                                                                     ProdOrderRtngQltyMeas.INSERT;
+                                                                    OnAfterTransferFromStdTaskQltyMeasure(ProdOrderRtngQltyMeas,StdTaskQltyMeasure);
                                                                   UNTIL StdTaskQltyMeasure.NEXT = 0;
 
                                                                 StdTaskComment.SETRANGE("Standard Task Code","Standard Task Code");
@@ -341,6 +344,7 @@
                                                                     ProdOrderRtngComment."Line No." := StdTaskComment."Line No.";
                                                                     ProdOrderRtngComment.Comment := StdTaskComment.Text;
                                                                     ProdOrderRtngComment.INSERT;
+                                                                    OnAfterTransferFromStdTaskComment(ProdOrderRtngComment,StdTaskComment);
                                                                   UNTIL StdTaskComment.NEXT = 0;
                                                               END;
 
@@ -737,7 +741,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalcStartingEndingDates@17(Direction1@1000 : 'Forward,Backward');
+    [External]
+    PROCEDURE CalcStartingEndingDates@17(Direction1@1000 : 'Forward,Backward');
     VAR
       ReservationCheckDateConfl@1001 : Codeunit 99000815;
     BEGIN
@@ -1120,6 +1125,26 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterMachineCtrTransferFields@23(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromStdTaskTool@24(VAR ProdOrderRoutingTool@1000 : Record 5411;StandardTaskTool@1001 : Record 99000781);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromStdTaskPersonnel@25(VAR ProdOrderRoutingPersonnel@1000 : Record 5412;StandardTaskPersonnel@1001 : Record 99000782);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromStdTaskQltyMeasure@26(VAR ProdOrderRtngQltyMeas@1000 : Record 5413;StandardTaskQualityMeasure@1001 : Record 99000784);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromStdTaskComment@27(VAR ProdOrderRtngCommentLine@1000 : Record 5415;StandardTaskDescription@1001 : Record 99000783);
     BEGIN
     END;
 

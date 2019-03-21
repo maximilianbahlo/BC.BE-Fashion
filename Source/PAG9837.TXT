@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,12 @@
     PageType=Worksheet;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen;
                                 ENU=New,Process,Report,Browse];
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             CanManageUsersOnTenant := PermissionManager.CanManageUsersOnTenant(USERSECURITYID);
+           END;
+
     OnOpenPage=VAR
                  UserGroup@1000 : Record 9000;
                BEGIN
@@ -27,7 +33,6 @@
 
     OnAfterGetRecord=BEGIN
                        FindUserGroups;
-                       PermissionEditable := ISNULLGUID("App ID");
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -49,15 +54,41 @@
                       ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
                                  ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9803;
-                      RunPageLink=Role ID=FIELD(Role ID);
                       Promoted=Yes;
-                      Enabled=PermissionEditable;
                       PromotedIsBig=Yes;
                       Image=Permission;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PermissionPagesMgt@1000 : Codeunit 9001;
+                               BEGIN
+                                 PermissionPagesMgt.ShowPermissions(Scope,"App ID","Role ID",FALSE);
+                               END;
+                                }
       { 9       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 28      ;1   ;Action    ;
+                      Name=CopyPermissionSet;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Berechtigungssatz kopieren;
+                                 ENU=Copy Permission Set];
+                      ToolTipML=[DEU=Eine Kopie des ausgewählten Berechtigungssatzes mit einem von Ihnen angegebenen Namen erstellen.;
+                                 ENU=Create a copy of the selected permission set with a name that you specify.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=CanManageUsersOnTenant;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 AggregatePermissionSet@1035 : Record 2000000167;
+                               BEGIN
+                                 AggregatePermissionSet.SETRANGE(Scope,Scope);
+                                 AggregatePermissionSet.SETRANGE("App ID","App ID");
+                                 AggregatePermissionSet.SETRANGE("Role ID","Role ID");
+
+                                 REPORT.RUNMODAL(REPORT::"Copy Permission Set",TRUE,TRUE,AggregatePermissionSet);
+                               END;
+                                }
       { 7       ;1   ;Action    ;
                       Name=AllColumnsLeft;
                       CaptionML=[DEU=Alle Spalten links;
@@ -132,8 +163,10 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt ein Profil an. Das Profil bestimmt das Layout der Homepage.;
-                           ENU=Specifies a profile. The profile determines the layout of the home page.];
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ToolTipML=[DEU=Gibt den Berechtigungssatz an.;
+                           ENU=Specifies the permission set.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Role ID";
                 Editable=FALSE }
@@ -150,7 +183,7 @@
                            ENU=Extension ID];
                 ToolTipML=[DEU=Gibt den eindeutigen Bezeichner für die Erweiterung an. Wenn kein Wert angegeben ist, wird ein eindeutiger Bezeichner generiert.;
                            ENU=Specifies the unique identifier for the extension. A unique identifier will be generated if a value is not provided.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="App ID";
                 Visible=False }
 
@@ -336,11 +369,11 @@
   {
     VAR
       PermissionPagesMgt@1006 : Codeunit 9001;
+      AllGroupsHavePermission@1004 : Boolean;
+      CanManageUsersOnTenant@1002 : Boolean;
+      NoOfRecords@1003 : Integer;
       UserGroupCodeArr@1000 : ARRAY [10] OF Code[20];
       UserGroupHasPermissionSet@1001 : ARRAY [10] OF Boolean;
-      AllGroupsHavePermission@1004 : Boolean;
-      NoOfRecords@1003 : Integer;
-      PermissionEditable@1002 : Boolean;
       AllUserGrpGetsPermissionQst@1005 : TextConst 'DEU=Möchten Sie diesen Berechtigungssatz wirklich allen Benutzergruppen hinzufügen?;ENU=Are you sure you want to add this permission set to all user groups?';
 
     LOCAL PROCEDURE FindUserGroups@5();

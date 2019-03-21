@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
             IF NOT IsEnabled THEN
               ERROR(MailingNotSupportedErr);
@@ -20,6 +21,7 @@
   {
     VAR
       TempEmailItem@1001 : TEMPORARY Record 9500;
+      GraphMail@1022 : Codeunit 405;
       SMTPMail@1010 : Codeunit 400;
       FileManagement@1009 : Codeunit 419;
       InvalidEmailAddressErr@1008 : TextConst 'DEU=Die E-Mail-Adresse "%1" ist nicht gültig.;ENU=The email address "%1" is not valid.';
@@ -38,6 +40,7 @@
       CannotSendMailThenDownloadQst@1012 : TextConst 'DEU=Möchten Sie den Anhang herunterladen?;ENU=Do you want to download the attachment?';
       CannotSendMailThenDownloadErr@1019 : TextConst 'DEU=Sie können die E-Mail nicht senden.\Überprüfen Sie die E-Mail-Einstellungen.;ENU=You cannot send the email.\Verify that the email settings are correct.';
       OutlookNotAvailableContinueEditQst@1006 : TextConst 'DEU=Microsoft Outlook ist nicht verfügbar.\\Möchten Sie mit dem Bearbeiten der E-Mail fortfahren?;ENU=Microsoft Outlook is not available.\\Do you want to continue to edit the email?';
+      GraphSupported@1021 : Boolean;
       HideSMTPError@1002 : Boolean;
       EmailAttachmentTxt@1018 : TextConst '@@@={Locked};DEU=Email.html;ENU=Email.html';
 
@@ -57,27 +60,8 @@
     END;
 
     LOCAL PROCEDURE SendViaSMTP@5() : Boolean;
-    VAR
-      "+++OPplus+++"@5157802 : Integer;
-      EmailItem@5157806 : Record 9500;
-      OPPLicInfo@5157803 : Codeunit 5158000;
-      DocumentMailing@5157804 : Codeunit 260;
-      BodyText@5157805 : Text;
     BEGIN
       WITH TempEmailItem DO BEGIN
-        // gbedv OPP ------------------------------------------------- BEGIN
-        // CHG_001794 -
-        IF ("Report Usage" IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),OPPLicInfo.WhatIsMandateReport]) AND ("Report Usage" <> 0) THEN BEGIN
-        // CHG_001794 +
-          BodyText := GetBodyText;
-          CASE "Report Usage" OF
-            OPPLicInfo.WhatIsAdviceReport: DocumentMailing.CalculateAdviceBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1): DocumentMailing.CalculateBalAckBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPLicInfo.WhatIsMandateReport: DocumentMailing.CalculateMandateBodyText(BodyText,TempEmailItem,EmailItem);
-          END;
-          SetBodyText(BodyText);
-        END;
-        // gbedv OPP ------------------------------------------------- END
         SMTPMail.CreateMessage("From Name","From Address","Send to",Subject,GetBodyText,NOT "Plaintext Formatted");
         SMTPMail.AddAttachment("Attachment File Path","Attachment Name");
         IF "Attachment File Path 2" <> '' THEN
@@ -88,15 +72,35 @@
           SMTPMail.AddAttachment("Attachment File Path 4","Attachment Name 4");
         IF "Attachment File Path 5" <> '' THEN
           SMTPMail.AddAttachment("Attachment File Path 5","Attachment Name 5");
+        IF "Attachment File Path 6" <> '' THEN
+          SMTPMail.AddAttachment("Attachment File Path 6","Attachment Name 6");
+        IF "Attachment File Path 7" <> '' THEN
+          SMTPMail.AddAttachment("Attachment File Path 7","Attachment Name 7");
         IF "Send CC" <> '' THEN
           SMTPMail.AddCC("Send CC");
         IF "Send BCC" <> '' THEN
           SMTPMail.AddBCC("Send BCC");
       END;
+      OnBeforeSentViaSMTP(TempEmailItem);
       MailSent := SMTPMail.TrySend;
       IF NOT MailSent AND NOT HideSMTPError THEN
         ERROR(SMTPMail.GetLastSendMailErrorText);
       EXIT(MailSent);
+    END;
+
+    LOCAL PROCEDURE SendViaGraph@28() : Boolean;
+    BEGIN
+      MailSent := GraphMail.SendMail(TempEmailItem);
+
+      IF NOT MailSent AND NOT HideSMTPError THEN
+        ERROR(GraphMail.GetGraphError);
+
+      EXIT(MailSent);
+    END;
+
+    PROCEDURE GetLastGraphError@41() : Text;
+    BEGIN
+      EXIT(GraphMail.GetGraphError);
     END;
 
     [External]
@@ -124,7 +128,6 @@
       FileManagement@1006 : Codeunit 419;
       ClientAttachmentFilePath@1005 : Text;
       ClientAttachmentFullName@1009 : Text;
-      BodyText@1000 : Text;
     BEGIN
       IF Mail.TryInitializeOutlook THEN
         WITH TempEmailItem DO BEGIN
@@ -132,8 +135,8 @@
             ClientAttachmentFilePath := DownloadPdfOnClient("Attachment File Path");
             ClientAttachmentFullName := FileManagement.MoveAndRenameClientFile(ClientAttachmentFilePath,"Attachment Name",'');
           END;
-          BodyText := ImageBase64ToUrl(GetBodyText);
-          IF Mail.NewMessageAsync("Send to","Send CC","Send BCC",Subject,BodyText,ClientAttachmentFullName,NOT HideMailDialog) THEN BEGIN
+          OnBeforeSendMailOnWinClient(TempEmailItem);
+          IF Mail.NewMessageAsync("Send to","Send CC","Send BCC",Subject,GetBodyText,ClientAttachmentFullName,NOT HideMailDialog) THEN BEGIN
             FileManagement.DeleteClientFile(ClientAttachmentFullName);
             MailSent := TRUE;
             EXIT(TRUE)
@@ -156,7 +159,13 @@
     PROCEDURE CheckValidEmailAddresses@8(Recipients@1000 : Text);
     VAR
       TmpRecipients@1001 : Text;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckValidEmailAddress(Recipients,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Recipients = '' THEN
         ERROR(InvalidEmailAddressErr,Recipients);
 
@@ -213,16 +222,21 @@
       EXIT(SMTPMail.IsEnabled);
     END;
 
+    PROCEDURE IsGraphEnabled@29() : Boolean;
+    BEGIN
+      EXIT(GraphMail.IsEnabled AND GraphMail.HasConfiguration);
+    END;
+
     [External]
     PROCEDURE IsEnabled@11() : Boolean;
     BEGIN
       OutlookSupported := FALSE;
-      SMTPSupported := FALSE;
-      IF IsSMTPEnabled THEN
-        SMTPSupported := TRUE;
+
+      SMTPSupported := IsSMTPEnabled;
+      GraphSupported := IsGraphEnabled;
 
       IF NOT FileManagement.CanRunDotNetOnClient THEN
-        EXIT(SMTPSupported);
+        EXIT(SMTPSupported OR GraphSupported);
 
       // Assume Outlook is supported - a false check takes long time.
       OutlookSupported := TRUE;
@@ -241,6 +255,7 @@
       EXIT(MailSent);
     END;
 
+    [External]
     PROCEDURE Send@4(ParmEmailItem@1000 : Record 9500) : Boolean;
     BEGIN
       TempEmailItem := ParmEmailItem;
@@ -270,6 +285,10 @@
               EXIT(DoSend);
           END
       END;
+
+      IF GraphSupported THEN
+        EXIT(SendViaGraph);
+
       IF SMTPSupported THEN
         EXIT(SendViaSMTP);
 
@@ -285,6 +304,11 @@
         EXIT;
 
       MailForEmails.CollectCurrentUserEmailAddresses(TempPossibleEmailNameValueBuffer);
+
+      IF GraphSupported THEN
+        IF AssignFromAddressIfExist(TempPossibleEmailNameValueBuffer,'GraphSetup') THEN
+          EXIT;
+
       IF SMTPSupported THEN BEGIN
         IF AssignFromAddressIfExist(TempPossibleEmailNameValueBuffer,'SMTPSetup') THEN
           EXIT;
@@ -297,6 +321,7 @@
         IF AssignFromAddressIfExist(TempPossibleEmailNameValueBuffer,'AD') THEN
           EXIT;
       END;
+
       IF TempPossibleEmailNameValueBuffer.ISEMPTY THEN BEGIN
         IF FileManagement.IsWebClient THEN
           ERROR(FromAddressWasNotFoundErr);
@@ -328,6 +353,7 @@
     VAR
       MailManagement@1001 : Codeunit 9520;
       OfficeMgt@1003 : Codeunit 1630;
+      IdentityManagement@1004 : Codeunit 9801;
     BEGIN
       MailManagement.InitializeFrom(HideMailDialog,ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Background);
       IF MailManagement.IsEnabled THEN
@@ -336,6 +362,13 @@
           DeleteTempAttachments(TempEmailItem);
           EXIT;
         END;
+
+      IF IdentityManagement.IsInvAppId THEN BEGIN
+        IF MailManagement.IsGraphEnabled THEN
+          ERROR(MailManagement.GetLastGraphError);
+
+        ERROR(CannotSendMailThenDownloadErr);
+      END;
 
       IF NOT GUIALLOWED OR (OfficeMgt.IsAvailable AND NOT OfficeMgt.IsPopOut) THEN
         ERROR(CannotSendMailThenDownloadErr);
@@ -346,7 +379,6 @@
       DownloadPdfAttachment(TempEmailItem);
     END;
 
-    [Internal]
     PROCEDURE DownloadPdfAttachment@16(TempEmailItem@1000 : TEMPORARY Record 9500);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -366,15 +398,19 @@
       MemoryStream@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
       SearchText@1003 : Text;
       Base64@1002 : Text;
+      MimeType@1001 : Text;
       MediaId@1000 : GUID;
     BEGIN
-      SearchText := '(.*<img src=\")data:image\/[a-z]+;base64,([a-zA-Z0-9\/+=]+)(\".*)';
+      SearchText := '(.*<img src=\")data:image\/([a-z]+);base64,([a-zA-Z0-9\/+=]+)(\".*)';
       Regex := Regex.Regex(SearchText);
       WHILE Regex.IsMatch(BodyText) DO BEGIN
-        Base64 := Regex.Replace(BodyText,'$2',1);
+        Base64 := Regex.Replace(BodyText,'$3',1);
+        MimeType := Regex.Replace(BodyText,'$2',1);
         MemoryStream := MemoryStream.MemoryStream(Convert.FromBase64String(Base64));
-        MediaId := IMPORTSTREAMWITHURLACCESS(MemoryStream,CREATEGUID,20160);
-        BodyText := Regex.Replace(BodyText,'$1' + GETDOCUMENTURL(MediaId) + '$3',1);
+        // 20160 =  14days * 24/hours/day * 60min/hour
+        MediaId := IMPORTSTREAMWITHURLACCESS(MemoryStream,FORMAT(CREATEGUID) + MimeType,20160);
+
+        BodyText := Regex.Replace(BodyText,'$1' + GETDOCUMENTURL(MediaId) + '$4',1);
       END;
       EXIT(BodyText);
     END;
@@ -385,6 +421,10 @@
       IF TryDeleteTempAttachment(EmailItem."Attachment File Path 3") THEN;
       IF TryDeleteTempAttachment(EmailItem."Attachment File Path 4") THEN;
       IF TryDeleteTempAttachment(EmailItem."Attachment File Path 5") THEN;
+      IF TryDeleteTempAttachment(EmailItem."Attachment File Path 6") THEN;
+      IF TryDeleteTempAttachment(EmailItem."Attachment File Path 7") THEN;
+
+      OnAfterDeleteTempAttachments(EmailItem);
     END;
 
     [TryFunction]
@@ -396,6 +436,12 @@
         EXIT;
       FileManagement.DeleteServerFile(FilePath);
       FilePath := '';
+    END;
+
+    [TryFunction]
+    PROCEDURE TryGetSenderEmailAddress@19(VAR FromAddress@1000 : Text[250]);
+    BEGIN
+      FromAddress := GetSenderEmailAddress;
     END;
 
     PROCEDURE GetSenderEmailAddress@24() : Text[250];
@@ -414,26 +460,80 @@
       EXIT(NOT CancelSending);
     END;
 
+    LOCAL PROCEDURE FilterEventSubscription@34(VAR EventSubscription@1000 : Record 2000000140;FunctionNameFilter@1001 : Text);
+    BEGIN
+      EventSubscription.SETRANGE("Subscriber Codeunit ID",CODEUNIT::"Mail Management");
+      EventSubscription.SETRANGE("Publisher Object Type",EventSubscription."Publisher Object Type"::Table);
+      EventSubscription.SETRANGE("Publisher Object ID",DATABASE::"Report Selections");
+      EventSubscription.SETFILTER("Published Function",'%1',FunctionNameFilter);
+      EventSubscription.SETFILTER("Active Manual Instances",'>%1',0);
+    END;
+
+    [External]
+    PROCEDURE IsHandlingGetEmailBody@39() : Boolean;
+    BEGIN
+      IF IsHandlingGetEmailBodyCustomer THEN
+        EXIT(TRUE);
+
+      EXIT(IsHandlingGetEmailBodyVendor);
+    END;
+
+    PROCEDURE IsHandlingGetEmailBodyCustomer@37() : Boolean;
+    VAR
+      EventSubscription@1000 : Record 2000000140;
+      Result@1001 : Boolean;
+    BEGIN
+      FilterEventSubscription(EventSubscription,'OnAfterGetEmailBodyCustomer');
+      Result := NOT EventSubscription.ISEMPTY;
+      EXIT(Result);
+    END;
+
+    PROCEDURE IsHandlingGetEmailBodyVendor@32() : Boolean;
+    VAR
+      EventSubscription@1000 : Record 2000000140;
+      Result@1001 : Boolean;
+    BEGIN
+      FilterEventSubscription(EventSubscription,'OnAfterGetEmailBodyVendor');
+      Result := NOT EventSubscription.ISEMPTY;
+      EXIT(Result);
+    END;
+
+    [EventSubscriber(Table,77,OnAfterGetEmailBodyCustomer)]
+    LOCAL PROCEDURE HandleOnAfterGetEmailBodyCustomer@35(CustomerEmailAddress@1000 : Text[250];ServerEmailBodyFilePath@1001 : Text[250]);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,77,OnAfterGetEmailBodyVendor)]
+    LOCAL PROCEDURE HandleOnAfterGetEmailBodyVendor@36(VendorEmailAddress@1000 : Text[250];ServerEmailBodyFilePath@1001 : Text[250]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckValidEmailAddress@38(Recipients@1000 : Text;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeDoSending@26(VAR CancelSending@1000 : Boolean);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSentViaSMTP@30(VAR TempEmailItem@1000 : TEMPORARY Record 9500);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendMailOnWinClient@33(VAR TempEmailItem@1000 : TEMPORARY Record 9500);
+    BEGIN
+    END;
 
-      Change-ID   Date        Developer   Description
-      ==============================================================================================================================
-      CHG_001794  02.01.2017  gbedv.ast   check if what is report <> 0
-    }
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteTempAttachments@31(VAR EmailItem@1000 : Record 9500);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

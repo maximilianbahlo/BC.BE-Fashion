@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Datenschutz-Dienstprogramm;
+    CaptionML=[DEU=Datenschutz-Hilfsprogramm;
                ENU=Data Privacy Utility];
     SourceTable=Table1180;
     PageType=NavigatePage;
@@ -16,6 +16,7 @@
     OnInit=BEGIN
              LoadTopBanners;
              CurrentPage := 1;
+             PrivacyURL := PrivacyUrlTxt;
            END;
 
     OnOpenPage=BEGIN
@@ -219,7 +220,7 @@
 
     { 6   ;2   ;Group     ;
                 Name=Para1.1;
-                CaptionML=[DEU=Willkommen beim Datenschutz-Dienstprogramm;
+                CaptionML=[DEU=Willkommen beim Datenschutz-Hilfsprogramm;
                            ENU=Welcome to Data Privacy Utility];
                 GroupType=Group;
                 InstructionalTextML= }
@@ -231,6 +232,22 @@
                 GroupType=Group;
                 InstructionalTextML=[DEU=Sie können Daten für eine Person in eine Excel-Datei oder ein RapidStart-Konfigurationspaket exportieren.;
                                      ENU=You can export data for a person to Excel or to a RapidStart configuration package.] }
+
+    { 44  ;4   ;Group     ;
+                Name=Para1.1.1.1;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=CurrentPage = 1;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Aktuelle Informationen über Datenschutzanforderungen finden Sie unter dem folgenden Link.;
+                                     ENU=Up to date information on privacy requests can be found at the link below.] }
+
+    { 32  ;5   ;Field     ;
+                ExtendedDatatype=URL;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PrivacyURL;
+                Visible=CurrentPage = 1;
+                Editable=false }
 
     { 29  ;2   ;Group     ;
                 Name=Para1.2;
@@ -715,6 +732,8 @@
       DataSubjectBlockedMsg@1015 : TextConst 'DEU=Dieses Datensubjekt ist bereits aus Datenschutzgründen als gesperrt markiert. Sie können die zugehörigen Daten exportieren.;ENU=This data subject is already marked as blocked due to privacy. You can export the related data.';
       NoPartnerPeopleErr@1002 : TextConst 'DEU=Es wurden keine Datensätze vom Partnertyp "Person" gefunden.;ENU=No records of Partner Type of ''Person'' were found.';
       NoPersonErr@1013 : TextConst 'DEU=Es wurden keine Datensätze vom Typ "Person" gefunden.;ENU=No records of type ''Person'' were found.';
+      PrivacyURL@1014 : Text;
+      PrivacyUrlTxt@1016 : TextConst '@@@={Locked};DEU=https://docs.microsoft.com/en-us/dynamics365/business-central/admin-responding-to-requests-about-personal-data;ENU=https://docs.microsoft.com/en-us/dynamics365/business-central/admin-responding-to-requests-about-personal-data';
 
     LOCAL PROCEDURE LoadTopBanners@1();
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
       IncomingDocument@1001 : Record 130;
       DocumentRecordRef@1002 : RecordRef;
       DocumentId@1003 : GUID;
+      GLEntryNo@1004 : Integer;
     BEGIN
       TempAttachmentEntityBuffer.RESET;
       TempAttachmentEntityBuffer.DELETEALL;
@@ -44,8 +45,21 @@
       FindParentDocument(DocumentIdFilter,DocumentRecordRef);
       IF NOT FindIncomingDocument(DocumentRecordRef,IncomingDocument) THEN
         EXIT;
-      DocumentId := GetDocumentId(DocumentRecordRef);
-      LoadLinkedAttachmentsToBuffer(TempAttachmentEntityBuffer,IncomingDocument,DocumentId,AttachmentIdFilter);
+
+      IF IsGLEntry(DocumentRecordRef) THEN
+        GLEntryNo := GetGLEntryNo(DocumentRecordRef)
+      ELSE
+        DocumentId := GetDocumentId(DocumentRecordRef);
+
+      LoadLinkedAttachmentsToBuffer(TempAttachmentEntityBuffer,IncomingDocument,AttachmentIdFilter);
+      IF TempAttachmentEntityBuffer.FINDSET THEN
+        REPEAT
+          IF GLEntryNo <> 0 THEN
+            TempAttachmentEntityBuffer."G/L Entry No." := GLEntryNo
+          ELSE
+            TempAttachmentEntityBuffer."Document Id" := DocumentId;
+          TempAttachmentEntityBuffer.MODIFY(TRUE);
+        UNTIL TempAttachmentEntityBuffer.NEXT = 0;
     END;
 
     PROCEDURE PropagateInsertAttachment@34(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
@@ -94,6 +108,7 @@
         TransferIntegrationRecordID(AttachmentId,AttachmentRecordRef);
       END;
 
+      CLEAR(TempAttachmentEntityBuffer."Document Id");
       TempAttachmentEntityBuffer.Id := UnlinkedAttachment.Id;
       EXIT(TRUE);
     END;
@@ -110,15 +125,19 @@
       Name@1010 : Text[250];
       Extension@1011 : Text[30];
       DocumentIdFilter@1007 : Text;
+      GLEntryNoFilter@1015 : Text;
       DocumentId@1008 : GUID;
       AttachmentId@1013 : GUID;
     BEGIN
       DocumentIdFilter := GetDocumentIdFilter(TempAttachmentEntityBuffer);
-
-      IF NOT IsLinkedAttachment(DocumentIdFilter) THEN
+      GLEntryNoFilter := GetGLEntryNoFilter(TempAttachmentEntityBuffer);
+      IF NOT (IsLinkedAttachment(DocumentIdFilter) OR IsLinkedAttachment(GLEntryNoFilter)) THEN
         EXIT(FALSE);
 
-      FindParentDocumentSafe(DocumentIdFilter,DocumentRecordRef,ErrorMsg);
+      IF GLEntryNoFilter <> '' THEN
+        FindParentDocumentSafe(GLEntryNoFilter,DocumentRecordRef,ErrorMsg)
+      ELSE
+        FindParentDocumentSafe(DocumentIdFilter,DocumentRecordRef,ErrorMsg);
       IF ErrorMsg <> '' THEN
         EXIT(FALSE);
 
@@ -150,6 +169,10 @@
       IncomingDocumentAttachment.Id := TempAttachmentEntityBuffer.Id;
       IncomingDocumentAttachment.Name := Name;
       IncomingDocumentAttachment."File Extension" := Extension;
+      IF IncomingDocument.Posted THEN BEGIN
+        IncomingDocumentAttachment."Document No." := IncomingDocument."Document No.";
+        IncomingDocumentAttachment."Posting Date" := IncomingDocument."Posting Date";
+      END;
       IncomingDocumentAttachment.INSERT(TRUE);
 
       IF FindUnlinkedAttachment(TempAttachmentEntityBuffer.Id,UnlinkedAttachment) THEN BEGIN
@@ -172,6 +195,7 @@
       DocumentRecordRef@1001 : RecordRef;
       DocumentRecord@1011 : Variant;
       DocumentIdFilter@1005 : Text;
+      GLEntryNoFilter@1012 : Text;
       IsUnlinked@1007 : Boolean;
       IsLinked@1009 : Boolean;
       ShouldBeLinked@1008 : Boolean;
@@ -192,7 +216,7 @@
       IncomingDocumentAttachment.SETRANGE(Id,TempAttachmentEntityBuffer.Id);
       IsLinked := IncomingDocumentAttachment.FINDFIRST;
       IF IsLinked THEN BEGIN
-        ShouldBeUnlinked := ISNULLGUID(TempAttachmentEntityBuffer."Document Id");
+        ShouldBeUnlinked := ISNULLGUID(TempAttachmentEntityBuffer."Document Id") AND (TempAttachmentEntityBuffer."G/L Entry No." = 0);
         IF ShouldBeUnlinked THEN BEGIN
           IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.");
           IncomingDocument.GetNAVRecord(DocumentRecord);
@@ -203,7 +227,11 @@
           EXIT;
         END;
         DocumentIdFilter := GetDocumentIdFilter(TempAttachmentEntityBuffer);
-        FindParentDocument(DocumentIdFilter,DocumentRecordRef);
+        GLEntryNoFilter := GetGLEntryNoFilter(TempAttachmentEntityBuffer);
+        IF GLEntryNoFilter <> '' THEN
+          FindParentDocument(GLEntryNoFilter,DocumentRecordRef)
+        ELSE
+          FindParentDocument(DocumentIdFilter,DocumentRecordRef);
         IF NOT FindIncomingDocument(DocumentRecordRef,IncomingDocument) THEN
           ERROR(AttachmentLinkedToAnotherDocumentErr);
         VerifyCRUDIsPossible(DocumentRecordRef);
@@ -222,6 +250,7 @@
       UnlinkedAttachment@1009 : Record 138;
       DocumentRecordRef@1003 : RecordRef;
       DocumentIdFilter@1010 : Text;
+      GLEntryNoFilter@1004 : Text;
     BEGIN
       IF FindUnlinkedAttachment(TempAttachmentEntityBuffer.Id,UnlinkedAttachment) THEN BEGIN
         UnlinkedAttachment.DELETE(TRUE);
@@ -233,7 +262,11 @@
         ERROR(CannotDeleteAnAttachmentThatDoesntExistErr);
 
       DocumentIdFilter := GetDocumentIdFilter(TempAttachmentEntityBuffer);
-      FindParentDocument(DocumentIdFilter,DocumentRecordRef);
+      GLEntryNoFilter := GetGLEntryNoFilter(TempAttachmentEntityBuffer);
+      IF GLEntryNoFilter <> '' THEN
+        FindParentDocument(GLEntryNoFilter,DocumentRecordRef)
+      ELSE
+        FindParentDocument(DocumentIdFilter,DocumentRecordRef);
       IF NOT FindIncomingDocument(DocumentRecordRef,IncomingDocument) THEN
         ERROR(AttachmentLinkedToAnotherDocumentErr);
 
@@ -372,7 +405,7 @@
       TempFieldBuffer@1003 : TEMPORARY Record 8450;
       TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;
     BEGIN
-      TransferFromIncomingDocumentAttachment(TempAttachmentEntityBuffer,IncomingDocumentAttachment,EmptyGuid);
+      TransferFromIncomingDocumentAttachment2(TempAttachmentEntityBuffer,IncomingDocumentAttachment,EmptyGuid);
       RegisterFieldSet(TempAttachmentEntityBuffer.FIELDNO("Created Date-Time"),TempFieldBuffer);
       RegisterFieldSet(TempAttachmentEntityBuffer.FIELDNO("File Name"),TempFieldBuffer);
       RegisterFieldSet(TempAttachmentEntityBuffer.FIELDNO(Content),TempFieldBuffer);
@@ -415,6 +448,17 @@
       EXIT(DocumentIdFilter);
     END;
 
+    LOCAL PROCEDURE GetGLEntryNoFilter@23(VAR AttachmentEntityBuffer@1001 : Record 5509) : Text;
+    VAR
+      GLEntryNoFilter@1000 : Text;
+    BEGIN
+      IF AttachmentEntityBuffer."G/L Entry No." = 0 THEN
+        GLEntryNoFilter := AttachmentEntityBuffer.GETFILTER("G/L Entry No.")
+      ELSE
+        GLEntryNoFilter := FORMAT(AttachmentEntityBuffer."G/L Entry No.");
+      EXIT(GLEntryNoFilter);
+    END;
+
     LOCAL PROCEDURE IsLinkedAttachment@21(DocumentIdFilter@1000 : Text) : Boolean;
     BEGIN
       EXIT((DocumentIdFilter <> '') AND (DocumentIdFilter <> FORMAT(EmptyGuid)));
@@ -422,30 +466,79 @@
 
     LOCAL PROCEDURE IsPostedDocument@18(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
     BEGIN
-      EXIT(DocumentRecordRef.NUMBER = DATABASE::"Sales Invoice Header");
+      EXIT(
+        (DocumentRecordRef.NUMBER = DATABASE::"Sales Invoice Header") OR (DocumentRecordRef.NUMBER = DATABASE::"Purch. Inv. Header"));
+    END;
+
+    LOCAL PROCEDURE IsGeneralJournalLine@15(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
+    BEGIN
+      EXIT(DocumentRecordRef.NUMBER = DATABASE::"Gen. Journal Line");
+    END;
+
+    LOCAL PROCEDURE IsGLEntry@16(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
+    BEGIN
+      EXIT(DocumentRecordRef.NUMBER = DATABASE::"G/L Entry");
     END;
 
     LOCAL PROCEDURE IsSalesInvoice@8(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
     VAR
-      DocumentType@1000 : 'Quote,Invoice';
+      DocumentType@1000 : 'Quote,Invoice,Journal Line,G/L Entry';
     BEGIN
-      GetDocumentType(DocumentRecordRef,DocumentType);
-      EXIT(DocumentType = DocumentType::Invoice);
+      IF DocumentRecordRef.NUMBER = DATABASE::"Sales Invoice Header" THEN
+        EXIT(TRUE);
+      IF DocumentRecordRef.NUMBER = DATABASE::"Sales Header" THEN BEGIN
+        GetDocumentType(DocumentRecordRef,DocumentType);
+        EXIT(DocumentType = DocumentType::Invoice);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE IsPurchaseInvoice@27(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
+    VAR
+      DocumentType@1000 : 'Quote,Invoice,Journal Line,G/L Entry';
+    BEGIN
+      IF DocumentRecordRef.NUMBER = DATABASE::"Purch. Inv. Header" THEN
+        EXIT(TRUE);
+      IF DocumentRecordRef.NUMBER = DATABASE::"Purchase Header" THEN BEGIN
+        GetDocumentType(DocumentRecordRef,DocumentType);
+        EXIT(DocumentType = DocumentType::Invoice);
+      END;
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE IsSalesQuote@9(VAR DocumentRecordRef@1001 : RecordRef) : Boolean;
     VAR
-      DocumentType@1000 : 'Quote,Invoice';
+      DocumentType@1000 : 'Quote,Invoice,Journal Line,G/L Entry';
     BEGIN
       GetDocumentType(DocumentRecordRef,DocumentType);
       EXIT(DocumentType = DocumentType::Quote);
     END;
 
-    LOCAL PROCEDURE GetDocumentType@7(VAR DocumentRecordRef@1001 : RecordRef;VAR DocumentType@1005 : 'Quote,Invoice');
+    LOCAL PROCEDURE GetDocumentType@7(VAR DocumentRecordRef@1001 : RecordRef;VAR DocumentType@1005 : 'Quote,Invoice,Journal Line,G/L Entry');
     VAR
       SalesHeader@1003 : Record 36;
     BEGIN
+      IF DocumentRecordRef.NUMBER = DATABASE::"Gen. Journal Line" THEN BEGIN
+        DocumentType := DocumentType::"Journal Line";
+        EXIT;
+      END;
+
+      IF DocumentRecordRef.NUMBER = DATABASE::"G/L Entry" THEN BEGIN
+        DocumentType := DocumentType::"G/L Entry";
+        EXIT;
+      END;
+
       IF DocumentRecordRef.NUMBER = DATABASE::"Sales Invoice Header" THEN BEGIN
+        DocumentType := DocumentType::Invoice;
+        EXIT;
+      END;
+
+      IF DocumentRecordRef.NUMBER = DATABASE::"Purch. Inv. Header" THEN BEGIN
+        DocumentType := DocumentType::Invoice;
+        EXIT;
+      END;
+
+      IF DocumentRecordRef.NUMBER = DATABASE::"Purchase Header" THEN BEGIN
         DocumentType := DocumentType::Invoice;
         EXIT;
       END;
@@ -477,6 +570,18 @@
       EXIT(Id);
     END;
 
+    LOCAL PROCEDURE GetGLEntryNo@17(VAR DocumentRecordRef@1001 : RecordRef) : Integer;
+    VAR
+      DummyGLEntry@1003 : Record 17;
+      DataTypeManagement@1000 : Codeunit 701;
+      EntryNoFieldRef@1002 : FieldRef;
+      EntryNo@1004 : Integer;
+    BEGIN
+      IF DataTypeManagement.FindFieldByName(DocumentRecordRef,EntryNoFieldRef,DummyGLEntry.FIELDNAME("Entry No.")) THEN
+        EVALUATE(EntryNo,FORMAT(EntryNoFieldRef.VALUE));
+      EXIT(EntryNo);
+    END;
+
     PROCEDURE GetDocumentIdFromAttachmentId@6(AttachmentId@1000 : GUID) : GUID;
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -502,11 +607,26 @@
     VAR
       SalesInvoiceEntityAggregate@1000 : Record 5475;
       SearchSalesInvoiceEntityAggregate@1002 : Record 5475;
+      PurchInvEntityAggregate@1009 : Record 5477;
+      SearchPurchInvEntityAggregate@1008 : Record 5477;
       SalesQuoteEntityBuffer@1006 : Record 5505;
       SearchSalesQuoteEntityBuffer@1005 : Record 5505;
+      GenJournalLine@1007 : Record 81;
       DocumentId@1004 : GUID;
     BEGIN
       DocumentId := GetDocumentId(DocumentRecordRef);
+
+      IF IsGeneralJournalLine(DocumentRecordRef) THEN BEGIN
+        GenJournalLine.SETRANGE(Id,DocumentId);
+        IF NOT GenJournalLine.FINDFIRST THEN BEGIN
+          ErrorMsg := DocumentDoesNotExistErr;
+          EXIT;
+        END;
+        EXIT;
+      END;
+
+      IF IsGLEntry(DocumentRecordRef) THEN
+        EXIT;
 
       IF IsSalesInvoice(DocumentRecordRef) THEN BEGIN
         SalesInvoiceEntityAggregate.SETRANGE(Id,DocumentId);
@@ -516,6 +636,18 @@
         END;
         SearchSalesInvoiceEntityAggregate.COPY(SalesInvoiceEntityAggregate);
         IF SearchSalesInvoiceEntityAggregate.NEXT <> 0 THEN
+          ErrorMsg := MultipleDocumentsFoundForIdErr;
+        EXIT;
+      END;
+
+      IF IsPurchaseInvoice(DocumentRecordRef) THEN BEGIN
+        PurchInvEntityAggregate.SETRANGE(Id,DocumentId);
+        IF NOT PurchInvEntityAggregate.FINDFIRST THEN BEGIN
+          ErrorMsg := DocumentDoesNotExistErr;
+          EXIT;
+        END;
+        SearchPurchInvEntityAggregate.COPY(PurchInvEntityAggregate);
+        IF SearchPurchInvEntityAggregate.NEXT <> 0 THEN
           ErrorMsg := MultipleDocumentsFoundForIdErr;
         EXIT;
       END;
@@ -558,9 +690,29 @@
     VAR
       SalesHeader@1003 : Record 36;
       SalesInvoiceHeader@1004 : Record 112;
+      PurchaseHeader@1010 : Record 38;
+      PurchInvHeader@1011 : Record 122;
+      GenJournalLine@1002 : Record 81;
+      GLEntry@1006 : Record 17;
+      TypeHelper@1007 : Codeunit 10;
+      Value@1009 : Variant;
+      DummyGLEntryNo@1008 : Integer;
     BEGIN
       IF DocumentIdFilter = '' THEN BEGIN
         ErrorMsg := DocumentIDNotSpecifiedForAttachmentsErr;
+        EXIT;
+      END;
+      Value := DummyGLEntryNo;
+      IF TypeHelper.Evaluate(Value,DocumentIdFilter,'','en-US') THEN BEGIN
+        GLEntry.SETFILTER("Entry No.",DocumentIdFilter);
+        IF GLEntry.FINDFIRST THEN BEGIN
+          DocumentRecordRef.GETTABLE(GLEntry);
+          EXIT;
+        END;
+      END;
+      GenJournalLine.SETFILTER(Id,DocumentIdFilter);
+      IF GenJournalLine.FINDFIRST THEN BEGIN
+        DocumentRecordRef.GETTABLE(GenJournalLine);
         EXIT;
       END;
       SalesHeader.SETFILTER(Id,DocumentIdFilter);
@@ -571,6 +723,16 @@
       SalesInvoiceHeader.SETFILTER(Id,DocumentIdFilter);
       IF SalesInvoiceHeader.FINDFIRST THEN BEGIN
         DocumentRecordRef.GETTABLE(SalesInvoiceHeader);
+        EXIT;
+      END;
+      PurchaseHeader.SETFILTER(Id,DocumentIdFilter);
+      IF PurchaseHeader.FINDFIRST THEN BEGIN
+        DocumentRecordRef.GETTABLE(PurchaseHeader);
+        EXIT;
+      END;
+      PurchInvHeader.SETFILTER(Id,DocumentIdFilter);
+      IF PurchInvHeader.FINDFIRST THEN BEGIN
+        DocumentRecordRef.GETTABLE(PurchInvHeader);
         EXIT;
       END;
       ErrorMsg := DocumentDoesNotExistErr;
@@ -586,7 +748,7 @@
 
     LOCAL PROCEDURE FindIncomingDocument@85(VAR DocumentRecordRef@1000 : RecordRef;VAR IncomingDocument@1001 : Record 130) : Boolean;
     BEGIN
-      IF IsPostedDocument(DocumentRecordRef) THEN
+      IF IsPostedDocument(DocumentRecordRef) OR IsGLEntry(DocumentRecordRef) THEN
         EXIT(IncomingDocument.FindByDocumentNoAndPostingDate(DocumentRecordRef,IncomingDocument));
       EXIT(IncomingDocument.FindFromIncomingDocumentEntryNo(DocumentRecordRef,IncomingDocument));
     END;
@@ -595,6 +757,10 @@
     VAR
       SalesInvoiceHeader@1002 : Record 112;
       SalesHeader@1003 : Record 36;
+      GenJournalLine@1004 : Record 81;
+      GLEntry@1005 : Record 17;
+      PurchaseHeader@1006 : Record 38;
+      PurchInvHeader@1007 : Record 122;
     BEGIN
       IF FindIncomingDocument(DocumentRecordRef,IncomingDocument) THEN
         EXIT;
@@ -602,26 +768,78 @@
       IncomingDocument.INIT;
       IncomingDocument."Related Record ID" := DocumentRecordRef.RECORDID;
 
-      IF IsPostedDocument(DocumentRecordRef) THEN BEGIN
+      IF IsSalesInvoice(DocumentRecordRef) AND IsPostedDocument(DocumentRecordRef) THEN BEGIN
         DocumentRecordRef.SETTABLE(SalesInvoiceHeader);
         IncomingDocument.Description := COPYSTR(SalesInvoiceHeader."Sell-to Customer Name",1,MAXSTRLEN(IncomingDocument.Description));
         IncomingDocument."Document Type" := IncomingDocument."Document Type"::"Sales Invoice";
         IncomingDocument."Document No." := SalesInvoiceHeader."No.";
         IncomingDocument."Posting Date" := SalesInvoiceHeader."Posting Date";
+        IncomingDocument."Posted Date-Time" := CURRENTDATETIME;
+        IncomingDocument.Status := IncomingDocument.Status::Posted;
+        IncomingDocument.Posted := TRUE;
         IncomingDocument.INSERT(TRUE);
         EXIT;
       END;
 
-      DocumentRecordRef.SETTABLE(SalesHeader);
-      IncomingDocument.Description := COPYSTR(SalesHeader."Sell-to Customer Name",1,MAXSTRLEN(IncomingDocument.Description));
-      IncomingDocument."Document Type" := IncomingDocument."Document Type"::"Sales Invoice";
-      IncomingDocument."Document No." := SalesHeader."No.";
-      IncomingDocument.INSERT(TRUE);
-      SalesHeader."Incoming Document Entry No." := IncomingDocument."Entry No.";
-      SalesHeader.MODIFY;
+      IF IsGeneralJournalLine(DocumentRecordRef) THEN BEGIN
+        DocumentRecordRef.SETTABLE(GenJournalLine);
+        IncomingDocument.Description := COPYSTR(GenJournalLine.Description,1,MAXSTRLEN(IncomingDocument.Description));
+        IncomingDocument."Document Type" := IncomingDocument."Document Type"::Journal;
+        IncomingDocument.INSERT(TRUE);
+        GenJournalLine."Incoming Document Entry No." := IncomingDocument."Entry No.";
+        GenJournalLine.MODIFY;
+        DocumentRecordRef.GETTABLE(GenJournalLine);
+        EXIT;
+      END;
+
+      IF IsGLEntry(DocumentRecordRef) THEN BEGIN
+        DocumentRecordRef.SETTABLE(GLEntry);
+        IncomingDocument.Description := COPYSTR(GLEntry.Description,1,MAXSTRLEN(IncomingDocument.Description));
+        IncomingDocument."Document No." := GLEntry."Document No.";
+        IncomingDocument."Posting Date" := GLEntry."Posting Date";
+        IncomingDocument.Status := IncomingDocument.Status::Posted;
+        IncomingDocument.Posted := TRUE;
+        IncomingDocument.INSERT(TRUE);
+        EXIT;
+      END;
+
+      IF DocumentRecordRef.NUMBER = DATABASE::"Sales Header" THEN BEGIN
+        DocumentRecordRef.SETTABLE(SalesHeader);
+        IncomingDocument.Description := COPYSTR(SalesHeader."Sell-to Customer Name",1,MAXSTRLEN(IncomingDocument.Description));
+        IncomingDocument."Document Type" := IncomingDocument."Document Type"::"Sales Invoice";
+        IncomingDocument."Document No." := SalesHeader."No.";
+        IncomingDocument.INSERT(TRUE);
+        SalesHeader."Incoming Document Entry No." := IncomingDocument."Entry No.";
+        SalesHeader.MODIFY;
+        EXIT;
+      END;
+
+      IF IsPurchaseInvoice(DocumentRecordRef) AND IsPostedDocument(DocumentRecordRef) THEN BEGIN
+        DocumentRecordRef.SETTABLE(PurchInvHeader);
+        IncomingDocument.Description := COPYSTR(PurchInvHeader."Buy-from Vendor Name",1,MAXSTRLEN(IncomingDocument.Description));
+        IncomingDocument."Document Type" := IncomingDocument."Document Type"::"Purchase Invoice";
+        IncomingDocument."Posting Date" := PurchInvHeader."Posting Date";
+        IncomingDocument."Document No." := PurchInvHeader."No.";
+        IncomingDocument."Posted Date-Time" := CURRENTDATETIME;
+        IncomingDocument.Status := IncomingDocument.Status::Posted;
+        IncomingDocument.Posted := TRUE;
+        IncomingDocument.INSERT(TRUE);
+        EXIT;
+      END;
+
+      IF DocumentRecordRef.NUMBER = DATABASE::"Purchase Header" THEN BEGIN
+        DocumentRecordRef.SETTABLE(PurchaseHeader);
+        IncomingDocument.Description := COPYSTR(PurchaseHeader."Buy-from Vendor Name",1,MAXSTRLEN(IncomingDocument.Description));
+        IncomingDocument."Document Type" := IncomingDocument."Document Type"::"Purchase Invoice";
+        IncomingDocument."Document No." := PurchaseHeader."No.";
+        IncomingDocument.INSERT(TRUE);
+        PurchaseHeader."Incoming Document Entry No." := IncomingDocument."Entry No.";
+        PurchaseHeader.MODIFY;
+        EXIT;
+      END;
     END;
 
-    LOCAL PROCEDURE LoadLinkedAttachmentsToBuffer@87(VAR TempAttachmentEntityBuffer@1001 : TEMPORARY Record 5509;VAR IncomingDocument@1005 : Record 130;DocumentId@1002 : GUID;AttachmentIdFilter@1003 : Text);
+    LOCAL PROCEDURE LoadLinkedAttachmentsToBuffer@87(VAR TempAttachmentEntityBuffer@1001 : TEMPORARY Record 5509;VAR IncomingDocument@1005 : Record 130;AttachmentIdFilter@1003 : Text);
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
       TempBlob@1006 : Record 99008535;
@@ -638,7 +856,7 @@
       REPEAT
         IF LoadContent THEN
           IncomingDocumentAttachment.CALCFIELDS(Content); // Needed for transferring
-        TransferFromIncomingDocumentAttachment(TempAttachmentEntityBuffer,IncomingDocumentAttachment,DocumentId);
+        TransferFromIncomingDocumentAttachment(TempAttachmentEntityBuffer,IncomingDocumentAttachment);
         IF NOT LoadContent THEN
           IncomingDocumentAttachment.CALCFIELDS(Content); // Needed for getting content length
         TempBlob.Blob := IncomingDocumentAttachment.Content;
@@ -712,7 +930,16 @@
       AttachmentRecordRef.SETTABLE(UnlinkedAttachment);
     END;
 
-    PROCEDURE TransferFromIncomingDocumentAttachment@90(VAR TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;VAR IncomingDocumentAttachment@1001 : Record 133;DocumentId@1000 : GUID);
+    PROCEDURE TransferFromIncomingDocumentAttachment@90(VAR TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;VAR IncomingDocumentAttachment@1001 : Record 133);
+    BEGIN
+      CLEAR(TempAttachmentEntityBuffer);
+      TempAttachmentEntityBuffer.TRANSFERFIELDS(IncomingDocumentAttachment,TRUE);
+      TempAttachmentEntityBuffer."File Name" := NameAndExtensionToFileName(
+          IncomingDocumentAttachment.Name,IncomingDocumentAttachment."File Extension");
+      TempAttachmentEntityBuffer.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE TransferFromIncomingDocumentAttachment2@25(VAR TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;VAR IncomingDocumentAttachment@1001 : Record 133;DocumentId@1000 : GUID);
     BEGIN
       CLEAR(TempAttachmentEntityBuffer);
       TempAttachmentEntityBuffer.TRANSFERFIELDS(IncomingDocumentAttachment,TRUE);

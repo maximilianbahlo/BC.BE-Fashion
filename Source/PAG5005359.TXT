@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Geb. Inventurauftragsübersicht;
-               ENU=Posted Phys. Invt. Order List];
+    CaptionML=[DEU=Gebuchter Inventurauftrag;
+               ENU=Posted Physical Inventory Order];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5005354;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Phys. Invt. Order;
     ActionList=ACTIONS
     {
@@ -22,6 +24,7 @@
                       Name=Navigate;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -34,6 +37,7 @@
       { 1903115606;1 ;Action    ;
                       CaptionML=[DEU=Inventurauftragsdifferenz;
                                  ENU=Phys. Inventory Order Diff.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5005350;
                       Promoted=No;
                       Image=Report;
@@ -51,31 +55,37 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the No. of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Description of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt das Bestelldatum der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Order Date of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Order Date" }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Posting Date of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posting Date" }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt die für die Tabelle "Inventurauftragskopf" verantwortliche Person an.;
                            ENU=Specifies the Person Responsible of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Person Responsible" }
 
     { 1140011;2;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl beendeter Erfassungen an.;
                            ENU=Specifies the No. Finished Recordings.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Finished Recordings" }
 
   }

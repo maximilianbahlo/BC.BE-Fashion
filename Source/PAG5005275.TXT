@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Reg. Lieferbenachrichtigungenübers.;
-               ENU=Issued Delivery Reminders List];
+    CaptionML=[DEU=Reg. Lieferanmahnung;
+               ENU=Issued Delivery Reminder];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table5005272;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Issued Delivery Reminder;
     ActionList=ACTIONS
     {
@@ -30,18 +32,23 @@
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process }
-      { 1900000006;0 ;ActionContainer;
-                      ActionContainerType=Reports }
-      { 1903565206;1 ;Action    ;
-                      CaptionML=[DEU=Reg. Lieferbenachrichtigung;
-                                 ENU=Issued Delivery Reminder];
-                      ToolTipML=[DEU=Lieferbenachrichtigung anzeigen oder drucken.;
-                                 ENU=View or print the delivery reminder.];
+      { 1140002 ;1   ;Action    ;
+                      Name=PrintReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dr&ucken;
+                                 ENU=&Print];
+                      ToolTipML=[DEU=Bereiten Sie das Drucken des Belegs vor. Das Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. The report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Report 5005273;
-                      Promoted=No;
-                      Image=Report;
-                      PromotedCategory=Report }
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PrintDocumentComfort@1140000 : Codeunit 5005396;
+                               BEGIN
+                                 PrintDocumentComfort.IssuedDeliveryRemindPrint(Rec,TRUE);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -53,31 +60,33 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=City;
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig die Lieferbenachrichtigung gedruckt wurde.;
+                ToolTipML=[DEU=Gibt an, wie häufig die Lieferanmahnung gedruckt wurde.;
                            ENU=Specifies how many times the delivery reminder has been printed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Printed" }

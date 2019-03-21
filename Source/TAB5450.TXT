@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -291,205 +291,171 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE GetCategoriesString@3() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(Categories)));
     END;
 
-    [Internal]
     PROCEDURE SetCategoriesString@4(CategoriesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Categories),CategoriesString);
     END;
 
-    [Internal]
     PROCEDURE GetEmailAddressesString@6() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(EmailAddresses)));
     END;
 
-    [Internal]
     PROCEDURE SetEmailAddressesString@5(EmailAddressesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(EmailAddresses),EmailAddressesString);
     END;
 
-    [Internal]
     PROCEDURE GetWebsitesString@8() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(Websites)));
     END;
 
-    [Internal]
     PROCEDURE SetWebsitesString@7(WebsitesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Websites),WebsitesString);
     END;
 
-    [Internal]
     PROCEDURE GetImAddressesString@10() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(ImAddresses)));
     END;
 
-    [Internal]
     PROCEDURE SetImAddressesString@9(ImAddressesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(ImAddresses),ImAddressesString);
     END;
 
-    [Internal]
     PROCEDURE GetPhonesString@12() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(Phones)));
     END;
 
-    [Internal]
     PROCEDURE SetPhonesString@11(PhonesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Phones),PhonesString);
     END;
 
-    [Internal]
     PROCEDURE GetPostalAddressesString@14() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(PostalAddresses)));
     END;
 
-    [Internal]
     PROCEDURE SetPostalAddressesString@13(PostalAddressesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(PostalAddresses),PostalAddressesString);
     END;
 
-    [Internal]
     PROCEDURE GetPersonalNotesString@26() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(PersonalNotes)));
     END;
 
-    [Internal]
     PROCEDURE SetPersonalNotesString@1(PersonalNotesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(PersonalNotes),PersonalNotesString);
     END;
 
-    [Internal]
     PROCEDURE GetChildrenString@16() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(Children)));
     END;
 
-    [Internal]
     PROCEDURE SetChildrenString@15(ChildrenString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Children),ChildrenString);
     END;
 
-    [Internal]
     PROCEDURE GetFlagString@18() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(Flag)));
     END;
 
-    [Internal]
     PROCEDURE SetFlagString@17(FlagString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Flag),FlagString);
     END;
 
-    [Internal]
     PROCEDURE GetBusinessTypeString@20() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(BusinessType)));
     END;
 
-    [Internal]
     PROCEDURE SetBusinessTypeString@19(BusinessTypeString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(BusinessType),BusinessTypeString);
     END;
 
-    [Internal]
     PROCEDURE GetIsCustomerString@21() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsCustomer)));
     END;
 
-    [Internal]
     PROCEDURE SetIsCustomerString@2(IsCustomerString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(IsCustomer),IsCustomerString);
     END;
 
-    [Internal]
     PROCEDURE GetIsVendorString@23() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsVendor)));
     END;
 
-    [Internal]
     PROCEDURE SetIsVendorString@22(IsVendorString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(IsVendor),IsVendorString);
     END;
 
-    [Internal]
     PROCEDURE GetIsBankString@25() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsBank)));
     END;
 
-    [Internal]
     PROCEDURE SetIsBankString@24(IsBankString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(IsBank),IsBankString);
     END;
 
-    [Internal]
     PROCEDURE GetIsContactString@31() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsContact)));
     END;
 
-    [Internal]
     PROCEDURE SetIsContactString@34(IsContactString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(IsContact),IsContactString);
     END;
 
-    [Internal]
     PROCEDURE GetIsLeadString@32() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsLead)));
     END;
 
-    [Internal]
     PROCEDURE GetIsPartnerString@33() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsPartner)));
     END;
 
-    [Internal]
     PROCEDURE GetIsNavCreatedString@45() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(IsNavCreated)));
     END;
 
-    [Internal]
     PROCEDURE SetIsNavCreatedString@46(IsNavCreatedString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(IsNavCreated),IsNavCreatedString);
     END;
 
-    [Internal]
     PROCEDURE GetNavIntegrationIdString@38() : Text;
     BEGIN
       EXIT(GetBlobString(FIELDNO(NavIntegrationId)));
     END;
 
-    [Internal]
     PROCEDURE SetNavIntegrationIdString@37(NavIntegrationIdString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(NavIntegrationId),NavIntegrationIdString);

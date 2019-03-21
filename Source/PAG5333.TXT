@@ -2,23 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 5331=R;
     Editable=No;
-    CaptionML=[DEU=Datensätze, die während der Synchronisierung übersprungen wurden;
-               ENU=Records Skipped During Synchronization];
-    SourceTable=Table5331;
-    SourceTableView=SORTING(Skipped,Table ID)
-                    WHERE(Skipped=CONST(Yes));
+    CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+               ENU=Coupled Data Synchronization Errors];
+    ApplicationArea=#Suite;
+    SourceTable=Table5374;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung;
-                                ENU=New,Process,Report,Synchronization];
+    UsageCategory=Administration;
+    SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung,fehlerhafte Kopplungen;
+                                ENU=New,Process,Report,Synchronization,Broken Couplings];
+    OnOpenPage=BEGIN
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+                 IF NOT SetOutside AND CRMIntegrationEnabled THEN
+                   CollectSkippedCRMIntegrationRecords;
+               END;
+
     OnAfterGetCurrRecord=BEGIN
                            AreRecordsExist := TRUE;
+                           IsOneOfRecordsDeleted := IsOneRecordDeleted;
+                           DoBothOfRecordsExist := DoBothRecordsExist;
                          END;
 
     ActionList=ACTIONS
@@ -28,24 +38,46 @@
       { 6       ;1   ;Action    ;
                       Name=Restore;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Wiederherstellen;
-                                 ENU=Restore];
+                      CaptionML=[DEU=Wiederholen;
+                                 ENU=Retry];
                       ToolTipML=[DEU=Wiederherstellung der ausgewählten Datensätze für weitere Dynamics 365 for Sales-Synchronisierung.;
                                  ENU=Restore selected records for further Dynamics 365 for Sales synchronization.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      Enabled=AreRecordsExist;
+                      Enabled=AreRecordsExist AND DoBothOfRecordsExist;
                       PromotedIsBig=Yes;
-                      Image=Restore;
+                      Image=ResetStatus;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  CRMIntegrationRecord@1000 : Record 5331;
                                  CRMIntegrationManagement@1001 : Codeunit 5330;
                                BEGIN
-                                 CurrPage.SETSELECTIONFILTER(CRMIntegrationRecord);
+                                 SetCurrentSelectionFilter(CRMIntegrationRecord);
                                  CRMIntegrationManagement.UpdateSkippedNow(CRMIntegrationRecord);
-                                 AreRecordsExist := FALSE;
+                                 Refresh(CRMIntegrationRecord);
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=AreRecordsExist AND DoBothOfRecordsExist;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 CRMIntegrationRecord@1000 : Record 5331;
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                               BEGIN
+                                 SetCurrentSelectionFilter(CRMIntegrationRecord);
+                                 CRMIntegrationManagement.UpdateMultipleNow(CRMIntegrationRecord);
+                                 Refresh(CRMIntegrationRecord);
                                END;
                                 }
       { 5       ;1   ;Action    ;
@@ -56,8 +88,7 @@
                                  ENU=View integration synchronization jobs for the skipped record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      Enabled=AreRecordsExist;
-                      PromotedIsBig=Yes;
+                      Enabled=AreRecordsExist AND "Record Exists";
                       Image=Log;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -69,28 +100,6 @@
                                  CRMIntegrationManagement.ShowLog(IntegrationRecord."Record ID");
                                END;
                                 }
-      { 9       ;1   ;Action    ;
-                      Name=CRMSynchronizeNow;
-                      CaptionML=[DEU=Synchronisieren;
-                                 ENU=Synchronize];
-                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
-                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
-                      ApplicationArea=#Suite;
-                      Promoted=Yes;
-                      Enabled=AreRecordsExist;
-                      PromotedIsBig=Yes;
-                      Image=Refresh;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes;
-                      OnAction=VAR
-                                 CRMIntegrationRecord@1000 : Record 5331;
-                                 CRMIntegrationManagement@1001 : Codeunit 5330;
-                               BEGIN
-                                 CurrPage.SETSELECTIONFILTER(CRMIntegrationRecord);
-                                 CRMIntegrationManagement.UpdateMultipleNow(CRMIntegrationRecord);
-                                 AreRecordsExist := FALSE;
-                               END;
-                                }
       { 11      ;1   ;Action    ;
                       Name=ManageCRMCoupling;
                       CaptionML=[DEU=Kopplung einrichten;
@@ -99,24 +108,28 @@
                                  ENU=Create or modify the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      Enabled=AreRecordsExist;
+                      Enabled=AreRecordsExist AND "Record Exists";
                       Image=LinkAccount;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
                       OnAction=VAR
+                                 CRMIntegrationRecord@1001 : Record 5331;
                                  IntegrationRecord@1002 : Record 5151;
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
                                BEGIN
                                  IntegrationRecord.GET("Integration ID");
-                                 CRMIntegrationManagement.DefineCoupling(IntegrationRecord."Record ID");
-                                 AreRecordsExist := FALSE;
+                                 IF CRMIntegrationRecord.FindByRecordID(IntegrationRecord."Record ID") THEN
+                                   IF CRMIntegrationManagement.DefineCoupling(IntegrationRecord."Record ID") THEN BEGIN
+                                     CRMIntegrationRecord.SETRECFILTER;
+                                     Refresh(CRMIntegrationRecord);
+                                   END;
                                END;
                                 }
       { 10      ;1   ;Action    ;
                       Name=DeleteCRMCoupling;
                       AccessByPermission=TableData 5331=D;
-                      CaptionML=[DEU=Kopplung löschen;
-                                 ENU=Delete Coupling];
+                      CaptionML=[DEU=Kopplung entfernen;
+                                 ENU=Remove Coupling];
                       ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Entität.;
                                  ENU=Delete the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
@@ -125,13 +138,51 @@
                       Image=UnLinkAccount;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
-                      OnAction=VAR
-                                 IntegrationRecord@1002 : Record 5151;
-                                 CRMCouplingManagement@1000 : Codeunit 5331;
-                               BEGIN
-                                 IntegrationRecord.GET("Integration ID");
-                                 CRMCouplingManagement.RemoveCoupling(IntegrationRecord."Record ID");
+                      OnAction=BEGIN
+                                 DeleteCoupling;
                                  AreRecordsExist := FALSE;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=RestoreDeletedRec;
+                      CaptionML=[DEU=Datensätze wiederherstellen;
+                                 ENU=Restore Records];
+                      ToolTipML=[DEU=Die gelöschte gekoppelten Entität in Dynamics 365 for Sales wiederherstellen. Um dies zu erreichen, wird ein Synchronisierungsauftrag ausgeführt.;
+                                 ENU=Restore the deleted coupled entity in Dynamics 365 for Sales. A synchronization job is run to achieve this.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=AreRecordsExist AND IsOneOfRecordsDeleted;
+                      PromotedIsBig=Yes;
+                      Image=CreateMovement;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 TempCRMSynchConflictBuffer@1000 : TEMPORARY Record 5374;
+                               BEGIN
+                                 TempCRMSynchConflictBuffer.COPY(Rec,TRUE);
+                                 CurrPage.SETSELECTIONFILTER(TempCRMSynchConflictBuffer);
+                                 TempCRMSynchConflictBuffer.RestoreDeletedRecords;
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      Name=DeleteCoupledRec;
+                      CaptionML=[DEU=Datensätze löschen;
+                                 ENU=Delete Records];
+                      ToolTipML=[DEU=Löscht die gekoppelte Entität in Dynamics 365 for Sales.;
+                                 ENU=Delete the coupled entity in Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=AreRecordsExist AND IsOneOfRecordsDeleted;
+                      PromotedIsBig=Yes;
+                      Image=CancelLine;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 TempCRMSynchConflictBuffer@1000 : TEMPORARY Record 5374;
+                               BEGIN
+                                 TempCRMSynchConflictBuffer.COPY(Rec,TRUE);
+                                 CurrPage.SETSELECTIONFILTER(TempCRMSynchConflictBuffer);
+                                 TempCRMSynchConflictBuffer.DeleteCoupledRecords;
                                END;
                                 }
     }
@@ -145,47 +196,94 @@
                 Name=Group;
                 GroupType=Repeater }
 
-    { 3   ;2   ;Field     ;
-                Name=TableName;
-                CaptionML=[DEU=Tabellenname;
-                           ENU=Table Name];
-                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der ein Datensatz nicht synchronisiert werden konnte.;
-                           ENU=Specifies the name of the table where a record failed to synchronize.];
+    { 12  ;2   ;Field     ;
                 ApplicationArea=#Suite;
-                SourceExpr=GetTableCaption }
+                SourceExpr="Table ID" }
+
+    { 13  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Table Name" }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr=Description;
+                OnDrillDown=BEGIN
+                              CRMSynchHelper.ShowPage("Record ID");
+                            END;
+                             }
+
+    { 17  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Record Exists" }
 
     { 8   ;2   ;Field     ;
-                Name=Description;
-                CaptionML=[DEU=Beschreibung;
-                           ENU=Description];
-                ToolTipML=[DEU=Gibt den Primärschlüssel des Datensatzes an, der nicht synchronisiert werden konnte.;
-                           ENU=Specifies the primary key of the record that failed to synchronize.];
+                CaptionML=[DEU=Gekoppelt mit;
+                           ENU=Coupled To];
                 ApplicationArea=#Suite;
-                SourceExpr=GetRecDescription }
+                SourceExpr="Int. Description";
+                OnDrillDown=BEGIN
+                              CRMSynchHelper.ShowPage("Int. Record ID");
+                            END;
+                             }
 
-    { 7   ;2   ;Field     ;
-                Name=LatestError;
-                CaptionML=[DEU=Fehler;
-                           ENU=Error];
-                ToolTipML=[DEU=Gibt die Synchronisierungsfehlermeldung an.;
-                           ENU=Specifies the synchronization error message.];
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelter Datensatz vorhanden;
+                           ENU=Coupled Record Exists];
                 ApplicationArea=#Suite;
-                SourceExpr=GetLatestError }
+                SourceExpr="Int. Record Exists" }
+
+    { 15  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Error Message" }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Failed On" }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Deleted On" }
 
   }
   CODE
   {
     VAR
+      CRMIntegrationManagement@1001 : Codeunit 5330;
+      CRMSynchHelper@1005 : Codeunit 5342;
+      CRMIntegrationEnabled@1004 : Boolean;
       AreRecordsExist@1000 : Boolean;
+      IsOneOfRecordsDeleted@1002 : Boolean;
+      DoBothOfRecordsExist@1006 : Boolean;
+      SetOutside@1003 : Boolean;
 
-    LOCAL PROCEDURE GetTableCaption@3() : Text;
+    LOCAL PROCEDURE CollectSkippedCRMIntegrationRecords@1();
     VAR
-      AllObjWithCaption@1000 : Record 2000000058;
+      CRMIntegrationRecord@1000 : Record 5331;
     BEGIN
-      IF "Table ID" = 0 THEN
-        EXIT('');
-      IF AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,"Table ID") THEN
-        EXIT(AllObjWithCaption."Object Caption");
+      CRMIntegrationRecord.SETRANGE(Skipped,TRUE);
+      SetRecords(CRMIntegrationRecord);
+    END;
+
+    LOCAL PROCEDURE SetCurrentSelectionFilter@2(VAR CRMIntegrationRecord@1000 : Record 5331);
+    VAR
+      TempCRMSynchConflictBuffer@1001 : TEMPORARY Record 5374;
+    BEGIN
+      TempCRMSynchConflictBuffer.COPY(Rec,TRUE);
+      CurrPage.SETSELECTIONFILTER(TempCRMSynchConflictBuffer);
+      TempCRMSynchConflictBuffer.SetSelectionFilter(CRMIntegrationRecord);
+    END;
+
+    [External]
+    PROCEDURE SetRecords@3(VAR CRMIntegrationRecord@1000 : Record 5331);
+    BEGIN
+      Fill(CRMIntegrationRecord);
+      SetOutside := TRUE;
+    END;
+
+    LOCAL PROCEDURE Refresh@4(VAR CRMIntegrationRecord@1000 : Record 5331);
+    BEGIN
+      UpdateSourceTable(CRMIntegrationRecord);
+      AreRecordsExist := FALSE;
     END;
 
     BEGIN

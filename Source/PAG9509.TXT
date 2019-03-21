@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,10 +36,10 @@
                 SourceExpr=BreakOnRecordChanges }
 
     { 4   ;2   ;Field     ;
-                CaptionML=[DEU=Codeunit 1 überspringen;
-                           ENU=Skip Codeunit 1];
+                CaptionML=[DEU=Systemauslöser überspringen;
+                           ENU=Skip System Triggers];
                 ApplicationArea=#All;
-                SourceExpr=SkipCodeunit1 }
+                SourceExpr=SkipSystemTriggers }
 
   }
   CODE
@@ -47,7 +47,7 @@
     VAR
       BreakOnError@1000 : Boolean;
       BreakOnRecordChanges@1001 : Boolean;
-      SkipCodeunit1@1002 : Boolean;
+      SkipSystemTriggers@1002 : Boolean;
 
     [External]
     PROCEDURE SetBreakOnError@51(Value@1000 : Boolean);
@@ -74,15 +74,15 @@
     END;
 
     [External]
-    PROCEDURE SetSkipCodeunit1@3(Value@1000 : Boolean);
+    PROCEDURE SetSkipSystemTriggers@3(Value@1000 : Boolean);
     BEGIN
-      SkipCodeunit1 := Value;
+      SkipSystemTriggers := Value;
     END;
 
     [External]
-    PROCEDURE GetSkipCodeunit1@4() : Boolean;
+    PROCEDURE GetSkipSystemTriggers@4() : Boolean;
     BEGIN
-      EXIT(SkipCodeunit1);
+      EXIT(SkipSystemTriggers);
     END;
 
     BEGIN

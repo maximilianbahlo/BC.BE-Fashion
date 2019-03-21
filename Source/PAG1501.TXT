@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,13 +15,13 @@
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Anzeigen,Flow;
                                 ENU=New,Process,Report,Flow];
     OnOpenPage=VAR
-                 ApplicationAreaSetup@1000 : Record 9178;
+                 ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
                BEGIN
                  IsNotTemplate := NOT Template;
                  InstancesExist := FALSE;
                  ArchiveExists := FALSE;
 
-                 IF OpenView OR ApplicationAreaSetup.IsBasicOnlyEnabled THEN
+                 IF OpenView OR ApplicationAreaMgmtFacade.IsBasicOnlyEnabled THEN
                    CurrPage.EDITABLE := FALSE;
 
                  // Load webhook subscription link when page opens
@@ -89,8 +89,8 @@
                       Name=ExportWorkflow;
                       CaptionML=[DEU=In Datei exportieren;
                                  ENU=Export to File];
-                      ToolTipML=[DEU=Exportiert den Workflow in eine Datei, die in eine andere Dynamics NAV-Datenbank importiert werden kann.;
-                                 ENU=Export the workflow to a file that can be imported in another Dynamics NAV database.];
+                      ToolTipML=[DEU=Exportiert den Workflow in eine Datei, die in eine andere Dynamics 365-Datenbank importiert werden kann.;
+                                 ENU=Export the workflow to a file that can be imported in another Dynamics 365 database.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Visible=IsNotTemplate;

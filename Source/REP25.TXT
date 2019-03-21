@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kontenschema;
                ENU=Account Schedule];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   TransferValues;
                   UpdateFilters;
@@ -17,6 +18,7 @@
                 END;
 
     PreviewMode=PrintLayout;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -190,8 +192,6 @@
                DataItemLink=Schedule Name=FIELD(Name) }
 
     { 18  ;3   ;Column  ;NextPageGroupNo     ;
-               OptionCaptionML=[DEU=Keine,Nulldivision,Periodenfehler,Beide;
-                                ENU=None,Division by Zero,Period Error,Both];
                SourceExpr=NextPageGroupNo }
 
     { 30  ;3   ;Column  ;Acc__Schedule_Line_Description;
@@ -381,7 +381,9 @@
                   OnLookup=BEGIN
                              IF NOT AccSchedManagement.LookupColumnName(ColumnLayoutName,Text) THEN
                                EXIT(FALSE);
+                             ColumnLayoutName := COPYSTR(Text,1,MAXSTRLEN(ColumnLayoutName));
                              SetBudgetFilterEnable;
+                             ColumnLayoutNameHidden := '';
                              RequestOptionsPage.UPDATE;
                              EXIT(TRUE);
                            END;
@@ -463,7 +465,7 @@
                              ENU=Business Unit Filter];
                   ToolTipML=[DEU=Gibt den Konzernmandantenfilter für das Kontenschema an.;
                              ENU=Specifies the business unit filter for the account schedule.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=BusinessUnitFilter;
                   TableRelation="Business Unit";
                   Importance=Additional;
@@ -485,7 +487,7 @@
                              ENU=Dimension 1 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 1" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 1 for the analysis view selected in the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim1Filter;
                   CaptionClass=FormGetCaptionClass(1);
                   Importance=Additional;
@@ -501,7 +503,7 @@
                              ENU=Dimension 2 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 2" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 2 for the analysis view selected in the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim2Filter;
                   CaptionClass=FormGetCaptionClass(2);
                   Importance=Additional;
@@ -517,7 +519,7 @@
                              ENU=Dimension 3 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 3" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 3 for the analysis view selected in the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim3Filter;
                   CaptionClass=FormGetCaptionClass(3);
                   Importance=Additional;
@@ -533,7 +535,7 @@
                              ENU=Dimension 4 Filter];
                   ToolTipML=[DEU=Gibt einen Filter für Dimensionswerte in einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie für die im Feld "Analyseansichtscode" ausgewählte Analyseansicht als "Dimension 4" definiert haben.;
                              ENU=Specifies a filter for dimension values within a dimension. The filter uses the dimension you have defined as dimension 4 for the analysis view selected in the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=Dim4Filter;
                   CaptionClass=FormGetCaptionClass(4);
                   Importance=Additional;
@@ -548,7 +550,7 @@
                              ENU=Cost Center Filter];
                   ToolTipML=[DEU="Gibt einen Kostenstellenfilter für Dimensionswerte innerhalb einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie als ""Dimension 1"" für die Analyseansicht bestimmt haben, die Sie im Feld ""Analyseansichtscode"" gewählt haben. Wenn Sie keine Dimension 1 für eine Analyseansicht bestimmt haben, ist dieses Feld nicht aktiviert. ";
                              ENU="Specifies a cost center filter for dimension values within a dimension. The filter uses the dimension you have defined as Dimension 1 for the Analysis View selected in the Analysis View Code field. If you have not defined a Dimension 1 for an analysis view, this field will be disabled. "];
-                  ApplicationArea=#CostAccounting;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=CostCenterFilter;
                   Importance=Additional;
                   OnLookup=VAR
@@ -578,7 +580,7 @@
                              ENU=Cash Flow Filter];
                   ToolTipML=[DEU=Gibt einen Cashflowfilter für die Planung an.;
                              ENU=Specifies a cash flow filter for the schedule.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CashFlowFilter;
                   Importance=Additional;
                   OnLookup=VAR
@@ -615,7 +617,7 @@
                   MultiLine=Yes }
 
       { 10  ;3   ;Field     ;
-                  CaptionML=[DEU=Rubrikennr. Anzeigen;
+                  CaptionML=[DEU=Rubrikennr. anzeigen;
                              ENU=Show Row No.];
                   ToolTipML=[DEU=Gibt an, ob im Bericht Rubrikennummern angezeigt werden.;
                              ENU=Specifies if the report shows row numbers.];
@@ -763,6 +765,7 @@
     VAR
       ColumnLayout@1000 : Record 334;
       AccScheduleLine@1001 : Record 85;
+      AccountingPeriodMgt@1002 : Codeunit 360;
     BEGIN
       AccScheduleName.SETRANGE(Name,AccSchedName);
       "Acc. Schedule Line".SETFILTER("Date Filter",DateFilter);
@@ -779,7 +782,7 @@
 
       IF "Acc. Schedule Line".GETFILTER("Date Filter") <> '' THEN
         EndDate := "Acc. Schedule Line".GETRANGEMAX("Date Filter");
-      FiscalStartDate := AccSchedManagement.FindFiscalYear(EndDate);
+      FiscalStartDate := AccountingPeriodMgt.FindFiscalYear(EndDate);
 
       AccScheduleLine.COPYFILTERS("Acc. Schedule Line");
       AccScheduleLine.SETRANGE("Date Filter");
@@ -973,7 +976,7 @@
       StartDateEnabled := TRUE;
       IF ColumnLayoutName = '' THEN
         EXIT;
-      ColumnLayout.SETRANGE("Column Layout Name",AccScheduleName."Default Column Layout");
+      ColumnLayout.SETRANGE("Column Layout Name",ColumnLayoutName);
       ColumnLayout.SETRANGE("Ledger Entry Type",ColumnLayout."Ledger Entry Type"::"Budget Entries");
       BudgetFilterEnable := NOT ColumnLayout.ISEMPTY;
       IF NOT BudgetFilterEnable THEN
@@ -996,9 +999,9 @@
 
     LOCAL PROCEDURE ValidateDateFilter@17(NewDateFilter@1000 : Text[30]);
     VAR
-      ApplicationManagement@1001 : Codeunit 1;
+      TextManagement@1001 : Codeunit 41;
     BEGIN
-      IF ApplicationManagement.MakeDateFilter(NewDateFilter) = 0 THEN;
+      TextManagement.MakeDateFilter(NewDateFilter);
       "Acc. Schedule Line".SETFILTER("Date Filter",NewDateFilter);
       DateFilter := COPYSTR("Acc. Schedule Line".GETFILTER("Date Filter"),1,MAXSTRLEN(DateFilter));
     END;
@@ -1038,7 +1041,6 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
-      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>aa735c03-5860-44b4-bb96-53a55f9ca503</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -1154,6 +1156,9 @@
         <Field Name="LineShadowed">
           <DataField>LineShadowed</DataField>
         </Field>
+        <Field Name="LineSkipped">
+          <DataField>LineSkipped</DataField>
+        </Field>
         <Field Name="ColumnNo">
           <DataField>ColumnNo</DataField>
         </Field>
@@ -1165,9 +1170,6 @@
         </Field>
         <Field Name="ColumnValuesAsText">
           <DataField>ColumnValuesAsText</DataField>
-        </Field>
-        <Field Name="LineSkipped">
-          <DataField>LineSkipped</DataField>
         </Field>
         <Field Name="LineNo_ColumnLayout">
           <DataField>LineNo_ColumnLayout</DataField>
@@ -1211,15 +1213,15 @@
                       <Width>6.81441cm</Width>
                     </TablixColumn>
                     <TablixColumn>
-                      <Width>0.15cm</Width>
+                      <Width>0.17639cm</Width>
                     </TablixColumn>
                     <TablixColumn>
-                      <Width>2.61967cm</Width>
+                      <Width>3.63361cm</Width>
                     </TablixColumn>
                   </TablixColumns>
                   <TablixRows>
                     <TablixRow>
-                      <Height>0.42301cm</Height>
+                      <Height>0.49389cm</Height>
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
@@ -1230,10 +1232,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!RowNoCaption.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!RowNoCaption.Value</Value>
                                       <Style>
-                                        <FontSize>7pt</FontSize>
-                                        <FontWeight>Bold</FontWeight>
+                                        <FontFamily>Segoe UI Semibold</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1246,7 +1248,7 @@
                                 <Border>
                                   <Style>None</Style>
                                 </Border>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1262,10 +1264,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Parameters!AccSchedLineSpec_DescriptionCaptionLbl.Value</Value>
+                                      <Value EvaluationMode="Auto">=Parameters!AccSchedLineSpec_DescriptionCaptionLbl.Value</Value>
                                       <Style>
-                                        <FontSize>7pt</FontSize>
-                                        <FontWeight>Bold</FontWeight>
+                                        <FontFamily>Segoe UI Semibold</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1275,8 +1277,8 @@
                               <rd:DefaultName>textbox46</rd:DefaultName>
                               <ZIndex>89</ZIndex>
                               <Style>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1292,10 +1294,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
-                                        <FontWeight>Bold</FontWeight>
+                                        <FontFamily>Segoe UI Semibold</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1306,8 +1308,8 @@
                               </Paragraphs>
                               <rd:DefaultName>Textbox1</rd:DefaultName>
                               <Style>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1323,10 +1325,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!Header.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!Header.Value</Value>
                                       <Style>
-                                        <FontSize>7pt</FontSize>
-                                        <FontWeight>Bold</FontWeight>
+                                        <FontFamily>Segoe UI Semibold</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1337,8 +1339,8 @@
                               </Paragraphs>
                               <ZIndex>296</ZIndex>
                               <Style>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1348,7 +1350,7 @@
                       </TablixCells>
                     </TablixRow>
                     <TablixRow>
-                      <Height>0.42301cm</Height>
+                      <Height>0.49389cm</Height>
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
@@ -1359,9 +1361,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1376,8 +1379,8 @@
                               </Visibility>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1393,10 +1396,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1411,8 +1415,8 @@
                               </Visibility>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1428,9 +1432,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1442,8 +1447,8 @@
                               <rd:DefaultName>Textbox2</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1458,9 +1463,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!RoundingHeader.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!RoundingHeader.Value</Value>
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1476,8 +1482,8 @@
                               </Visibility>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1487,7 +1493,7 @@
                       </TablixCells>
                     </TablixRow>
                     <TablixRow>
-                      <Height>0.08819cm</Height>
+                      <Height>0.24694cm</Height>
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
@@ -1498,9 +1504,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1513,13 +1520,14 @@
                               <Style>
                                 <Border>
                                   <Style>None</Style>
+                                  <Width>0.5pt</Width>
                                 </Border>
                                 <BottomBorder>
                                   <Style>Solid</Style>
                                 </BottomBorder>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1535,10 +1543,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1551,13 +1560,14 @@
                               <Style>
                                 <Border>
                                   <Style>None</Style>
+                                  <Width>0.5pt</Width>
                                 </Border>
                                 <BottomBorder>
                                   <Style>Solid</Style>
                                 </BottomBorder>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1573,9 +1583,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1588,13 +1599,14 @@
                               <Style>
                                 <Border>
                                   <Style>None</Style>
+                                  <Width>0.5pt</Width>
                                 </Border>
                                 <BottomBorder>
                                   <Style>Solid</Style>
                                 </BottomBorder>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1610,9 +1622,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1625,13 +1638,14 @@
                               <Style>
                                 <Border>
                                   <Style>None</Style>
+                                  <Width>0.5pt</Width>
                                 </Border>
                                 <BottomBorder>
                                   <Style>Solid</Style>
                                 </BottomBorder>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1641,7 +1655,7 @@
                       </TablixCells>
                     </TablixRow>
                     <TablixRow>
-                      <Height>0.08819cm</Height>
+                      <Height>0.24694cm</Height>
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
@@ -1652,9 +1666,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1666,8 +1681,8 @@
                               <rd:DefaultName>Textbox20</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1683,10 +1698,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1698,8 +1714,8 @@
                               <rd:DefaultName>Textbox21</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1715,9 +1731,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1729,8 +1746,8 @@
                               <rd:DefaultName>Textbox4</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1746,9 +1763,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1760,8 +1778,8 @@
                               <rd:DefaultName>Textbox22</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1782,9 +1800,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -1796,8 +1815,8 @@
                               <rd:DefaultName>Textbox177</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1813,10 +1832,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1828,8 +1848,8 @@
                               <rd:DefaultName>Textbox178</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1845,10 +1865,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1862,8 +1883,8 @@
                               <rd:DefaultName>Textbox5</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1879,10 +1900,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                         <TextDecoration>=IIF(Fields!Underline_control.Value=TRUE,"Underline","None")</TextDecoration>
                                       </Style>
@@ -1896,8 +1918,8 @@
                               <rd:DefaultName>Textbox179</rd:DefaultName>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1907,7 +1929,7 @@
                       </TablixCells>
                     </TablixRow>
                     <TablixRow>
-                      <Height>0.42301cm</Height>
+                      <Height>0.49389cm</Height>
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
@@ -1917,10 +1939,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!Acc__Schedule_Line__Row_No.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!Acc__Schedule_Line__Row_No.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -1936,10 +1959,10 @@
                                   <Style>None</Style>
                                   <Width>2pt</Width>
                                 </Border>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1954,10 +1977,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!Acc__Schedule_Line_Description.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!Acc__Schedule_Line_Description.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -1970,10 +1994,10 @@
                                 <Border>
                                   <Style>None</Style>
                                 </Border>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -1989,10 +2013,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -2007,15 +2032,13 @@
                                 <Border>
                                   <Style>None</Style>
                                 </Border>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
                             </Textbox>
-                            <rd:Selected>true</rd:Selected>
                           </CellContents>
                         </TablixCell>
                         <TablixCell>
@@ -2027,10 +2050,11 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!ColumnValuesAsText.Value</Value>
+                                      <Value EvaluationMode="Auto">=Fields!ColumnValuesAsText.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>=IIF(Fields!Bold_control.Value=TRUE,"Bold","Normal")</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -2043,16 +2067,18 @@
                               <ZIndex>207</ZIndex>
                               <Style>
                                 <Border>
-                                  <Style>None</Style>
+                                  <Color>White</Color>
+                                  <Style>Solid</Style>
                                 </Border>
                                 <BottomBorder>
-                                  <Style>=IIF(Fields!Underline_control.Value=TRUE,"Solid",IIF(Fields!DoubleUnderline_control.Value=TRUE,"Double","None"))</Style>
-                                  <Width>=IIF(Fields!DoubleUnderline_control.Value=TRUE,"3pt","1pt")</Width>
+                                  <Color>=IIF(Fields!Underline_control.Value OR Fields!DoubleUnderline_control.Value,"Black","White")</Color>
+                                  <Style>=IIF(Fields!DoubleUnderline_control.Value,"Double","Solid")</Style>
+                                  <Width>=IIF(Fields!DoubleUnderline_control.Value,"3pt","1pt")</Width>
                                 </BottomBorder>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
                                 <VerticalAlign>Middle</VerticalAlign>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -2073,9 +2099,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -2086,9 +2113,9 @@
                                 <Border>
                                   <Style>None</Style>
                                 </Border>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>2pt</PaddingRight>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -2104,9 +2131,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -2117,9 +2145,9 @@
                                 <Border>
                                   <Style>None</Style>
                                 </Border>
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
-                                <PaddingLeft>2pt</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -2135,9 +2163,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -2147,9 +2176,8 @@
                               <rd:DefaultName>Textbox8</rd:DefaultName>
                               <Style>
                                 <Border />
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -2165,9 +2193,10 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value />
+                                      <Value EvaluationMode="Auto" />
                                       <Style>
-                                        <FontSize>7pt</FontSize>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>8pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -2176,9 +2205,9 @@
                               </Paragraphs>
                               <Style>
                                 <Border />
-                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EFEFEF" , "#FFFFFF")</BackgroundColor>
-                                <PaddingLeft>0.125cm</PaddingLeft>
-                                <PaddingRight>0.125cm</PaddingRight>
+                                <BackgroundColor>=IIF(Fields!LineShadowed.Value = true,"#EBEBEB" , "#FFFFFF")</BackgroundColor>
+                                <PaddingLeft>3pt</PaddingLeft>
+                                <PaddingRight>3pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
@@ -2329,28 +2358,25 @@
                 <RepeatRowHeaders>true</RepeatRowHeaders>
                 <KeepTogether>true</KeepTogether>
                 <DataSetName>DataSet_Result</DataSetName>
-                <Top>0.17062cm</Top>
-                <Left>0.03757cm</Left>
-                <Height>1.71282cm</Height>
-                <Width>10.89149cm</Width>
+                <Height>2.24297cm</Height>
+                <Width>11.93182cm</Width>
                 <DataElementOutput>NoOutput</DataElementOutput>
                 <Style />
               </Tablix>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>0.03528cm</Top>
-            <Height>0.80139in</Height>
-            <Width>18.71005cm</Width>
+            <Height>0.88306in</Height>
+            <Width>770pt</Width>
             <Style />
           </Rectangle>
         </ReportItems>
-        <Height>2.2472cm</Height>
+        <Height>2.24297cm</Height>
         <Style />
       </Body>
-      <Width>18.81896cm</Width>
+      <Width>27.16389cm</Width>
       <Page>
         <PageHeader>
-          <Height>4.04732cm</Height>
+          <Height>4.51456cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -2361,8 +2387,47 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Fields!FiscalStartDateCaption.Value</Value>
+                      <Value EvaluationMode="Auto">=Fields!FiscalStartDateCaption.Value</Value>
                       <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value EvaluationMode="Auto">: </Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value EvaluationMode="Auto">=Fields!FiscalStartDate.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>7pt</FontSize>
+                        <Format>d</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>2.54cm</Top>
+              <Height>0.423cm</Height>
+              <Width>12.5cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="HeaderText1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto">=Fields!HeaderText.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
                         <FontSize>7pt</FontSize>
                       </Style>
                     </TextRun>
@@ -2370,16 +2435,45 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.02571cm</Top>
-              <Left>0.0683cm</Left>
+              <Top>3.386cm</Top>
               <Height>0.423cm</Height>
-              <Width>2.25cm</Width>
+              <Width>12.5cm</Width>
+              <ZIndex>1</ZIndex>
               <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
                 <VerticalAlign>Middle</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="AccSchedLineFilter1">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto">=Fields!AccSchedLineFilter.Value</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>2.963cm</Top>
+              <Height>0.423cm</Height>
+              <Width>12.5cm</Width>
+              <ZIndex>2</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(First(Fields!AccSchedLineFilter.Value, "DataSet_Result")="",TRUE,FALSE)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
               </Style>
             </Textbox>
             <Textbox Name="COMPANYNAME1">
@@ -2388,9 +2482,10 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Fields!COMPANYNAME.Value</Value>
+                      <Value EvaluationMode="Auto">=Fields!COMPANYNAME.Value</Value>
                       <Style>
-                        <FontSize>7pt</FontSize>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2399,11 +2494,10 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.79871cm</Top>
-              <Left>0.03757cm</Left>
-              <Height>0.423cm</Height>
-              <Width>10.4cm</Width>
-              <ZIndex>1</ZIndex>
+              <Top>1.44639cm</Top>
+              <Height>0.38806cm</Height>
+              <Width>12.5cm</Width>
+              <ZIndex>3</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -2414,9 +2508,10 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Fields!PeriodText.Value</Value>
+                      <Value EvaluationMode="Auto">=Fields!PeriodText.Value</Value>
                       <Style>
-                        <FontSize>7pt</FontSize>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2425,109 +2520,12 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.22171cm</Top>
-              <Left>0.03757cm</Left>
-              <Height>0.423cm</Height>
-              <Width>10.4cm</Width>
-              <ZIndex>2</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-              </Style>
-            </Textbox>
-            <Textbox Name="FiscalStartDate1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Fields!FiscalStartDate.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                        <Format>d</Format>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Left</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <Top>2.02571cm</Top>
-              <Left>2.43757cm</Left>
-              <Height>0.423cm</Height>
-              <Width>2.1cm</Width>
-              <ZIndex>3</ZIndex>
-              <Style>
-                <VerticalAlign>Middle</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="HeaderText1">
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Fields!HeaderText.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.20106cm</Top>
-              <Left>0.0683cm</Left>
-              <Height>0.423cm</Height>
-              <Width>7.93651cm</Width>
+              <Top>1.05833cm</Top>
+              <Height>11pt</Height>
+              <Width>12.5cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
                 <VerticalAlign>Middle</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="AccSchedLineFilter1">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Fields!AccSchedLineFilter.Value</Value>
-                      <Style>
-                        <FontSize>7pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>2.62948cm</Top>
-              <Left>0.0683cm</Left>
-              <Height>0.423cm</Height>
-              <Width>18.64175cm</Width>
-              <ZIndex>5</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(First(Fields!AccSchedLineFilter.Value, "DataSet_Result")="",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
             <Textbox Name="Account_ScheduleCaption1">
@@ -2536,9 +2534,10 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Fields!AccScheduleName_Description.Value</Value>
+                      <Value EvaluationMode="Auto">=Fields!AccScheduleName_Description.Value</Value>
                       <Style>
-                        <FontSize>16pt</FontSize>
+                        <FontFamily>Segoe UI Semibold</FontFamily>
+                        <FontSize>14pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2547,11 +2546,9 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.0125in</Top>
-              <Left>0.03757cm</Left>
               <Height>20pt</Height>
-              <Width>10.4cm</Width>
-              <ZIndex>6</ZIndex>
+              <Width>354.33071pt</Width>
+              <ZIndex>5</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -2563,9 +2560,10 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=User!UserID</Value>
+                      <Value EvaluationMode="Auto">=User!UserID</Value>
                       <Style>
-                        <FontSize>7pt</FontSize>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2574,11 +2572,11 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.80896cm</Top>
-              <Left>12.34324cm</Left>
-              <Height>0.423cm</Height>
-              <Width>6.36681cm</Width>
-              <ZIndex>7</ZIndex>
+              <Top>0.84667cm</Top>
+              <Left>20.43436cm</Left>
+              <Height>0.38806cm</Height>
+              <Width>6.67778cm</Width>
+              <ZIndex>6</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -2589,9 +2587,10 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Globals!ExecutionTime</Value>
+                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
                       <Style>
-                        <FontSize>7pt</FontSize>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
                         <Format>d</Format>
                       </Style>
                     </TextRun>
@@ -2601,24 +2600,26 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.03175cm</Top>
-              <Left>14.90971cm</Left>
-              <Height>0.423cm</Height>
-              <Width>3.80034cm</Width>
-              <ZIndex>8</ZIndex>
+              <Top>0.07056cm</Top>
+              <Left>20.43436cm</Left>
+              <Height>11pt</Height>
+              <Width>6.67778cm</Width>
+              <ZIndex>7</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="CurrReport_PAGENOCaption1">
+            <Textbox Name="CurrReport_PAGENOCaption">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=First(Fields!CurrReport_PAGENOCaption.Value,"DataSet_Result") &amp; " " &amp; Globals!PageNumber</Value>
+                      <Label>PageNumber</Label>
+                      <Value EvaluationMode="Auto">=Fields!CurrReport_PAGENOCaption.Value &amp; " " &amp; Globals!PageNumber &amp; " / " &amp; Globals!TotalPages</Value>
                       <Style>
-                        <FontSize>7pt</FontSize>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2627,13 +2628,130 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.43006cm</Top>
-              <Left>14.9097cm</Left>
-              <Height>0.423cm</Height>
-              <Width>3.80035cm</Width>
+              <Top>0.45861cm</Top>
+              <Left>20.43436cm</Left>
+              <Height>0.38806cm</Height>
+              <Width>6.67778cm</Width>
+              <ZIndex>8</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Header08">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto" />
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>2pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Left>20.43436cm</Left>
+              <Height>2pt</Height>
+              <Width>6.67778cm</Width>
               <ZIndex>9</ZIndex>
               <Style>
-                <VerticalAlign>Middle</VerticalAlign>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>3pt</PaddingLeft>
+                <PaddingRight>3pt</PaddingRight>
+              </Style>
+            </Textbox>
+            <Textbox Name="Header02">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto" />
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.70556cm</Top>
+              <Height>10pt</Height>
+              <Width>12.5cm</Width>
+              <ZIndex>10</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox85">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto" />
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox82</rd:DefaultName>
+              <Top>1.83445cm</Top>
+              <Height>20pt</Height>
+              <Width>12.5cm</Width>
+              <ZIndex>11</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox86">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value EvaluationMode="Auto" />
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox82</rd:DefaultName>
+              <Top>3.809cm</Top>
+              <Height>20pt</Height>
+              <Width>12.5cm</Width>
+              <ZIndex>12</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
               </Style>
             </Textbox>
           </ReportItems>
@@ -2643,10 +2761,10 @@
         <PageWidth>29.7cm</PageWidth>
         <InteractiveHeight>21cm</InteractiveHeight>
         <InteractiveWidth>28cm</InteractiveWidth>
-        <LeftMargin>1cm</LeftMargin>
-        <RightMargin>2cm</RightMargin>
-        <TopMargin>1.058cm</TopMargin>
-        <BottomMargin>0cm</BottomMargin>
+        <LeftMargin>1.5cm</LeftMargin>
+        <RightMargin>1cm</RightMargin>
+        <TopMargin>1cm</TopMargin>
+        <BottomMargin>1cm</BottomMargin>
         <Style />
       </Page>
     </ReportSection>

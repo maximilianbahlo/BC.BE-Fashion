@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -189,7 +189,6 @@
       ExchangeAccountNotConfiguredErr@1001 : TextConst 'DEU=Sie müssen ein Exchange-Konto für die E-Mail-Protokollierung einrichten.;ENU=You must set up an Exchange account for email logging.';
       DuplicateSearchQst@1002 : TextConst 'DEU=Möchten Sie Dublettensuchtext erstellen?;ENU=Do you want to generate duplicate search strings?';
 
-    [Internal]
     PROCEDURE SetQueueFolder@2(ExchangeFolder@1000 : Record 5320);
     VAR
       InStream@1001 : InStream;
@@ -208,7 +207,6 @@
       MODIFY;
     END;
 
-    [Internal]
     PROCEDURE SetStorageFolder@3(ExchangeFolder@1000 : Record 5320);
     VAR
       InStream@1001 : InStream;
@@ -262,7 +260,6 @@
       END;
     END;
 
-    [External]
     PROCEDURE CreateExchangeAccountCredentials@5(VAR WebCredentials@1000 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials");
     VAR
       ServicePassword@1001 : Record 1261;

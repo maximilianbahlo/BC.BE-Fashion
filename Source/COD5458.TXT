@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -1173,7 +1173,8 @@
     BEGIN
       RlshpMgtCommentLine.SETRANGE("Table Name",RlshpMgtCommentLine."Table Name"::Contact);
       RlshpMgtCommentLine.SETRANGE("No.",Contact."No.");
-      RlshpMgtCommentLine.DELETEALL;
+      IF NOT RlshpMgtCommentLine.ISEMPTY THEN
+        RlshpMgtCommentLine.DELETEALL;
       IF PersonalNotes <> '' THEN BEGIN
         RlshpMgtCommentLine."Table Name" := RlshpMgtCommentLine."Table Name"::Contact;
         RlshpMgtCommentLine."No." := Contact."No.";

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sandkastenumgebung (Vorschau).;
                ENU=Sandbox Environment (Preview)];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     PageType=NavigatePage;
+    UsageCategory=Lists;
     ShowFilter=No;
     OnInit=BEGIN
              LoadTopBanners;
@@ -38,15 +40,8 @@
                                  ENU=Create a sandbox environment.];
                       ApplicationArea=#Basic,#Suite;
                       InFooterBar=Yes;
-                      OnAction=VAR
-                                 EnvironmentMgt@1000 : Codeunit 9005;
-                               BEGIN
-                                 IF EnvironmentMgt.IsPROD THEN
-                                   HYPERLINK(CreatePRODUrlTxt);
-                                 IF EnvironmentMgt.IsTIE THEN
-                                   HYPERLINK(CreateTIEUrlTxt);
-                                 IF EnvironmentMgt.IsPPE THEN
-                                   HYPERLINK(CreatePPEUrlTxt);
+                      OnAction=BEGIN
+                                 HYPERLINK(GetFunctionUrl(CreateSandboxUrlTxt));
                                END;
                                 }
       { 4       ;1   ;Action    ;
@@ -57,15 +52,8 @@
                                  ENU=Reset the sandbox environment.];
                       ApplicationArea=#Basic,#Suite;
                       InFooterBar=Yes;
-                      OnAction=VAR
-                                 EnvironmentMgt@1000 : Codeunit 9005;
-                               BEGIN
-                                 IF EnvironmentMgt.IsPROD THEN
-                                   HYPERLINK(ResetPRODUrlTxt);
-                                 IF EnvironmentMgt.IsTIE THEN
-                                   HYPERLINK(ResetTIEUrlTxt);
-                                 IF EnvironmentMgt.IsPPE THEN
-                                   HYPERLINK(ResetPPEUrlTxt);
+                      OnAction=BEGIN
+                                 HYPERLINK(GetFunctionUrl(ResetSandboxUrlTxt));
                                END;
                                 }
       { 11      ;1   ;Action    ;
@@ -76,15 +64,8 @@
                                  ENU=Open the sandbox environment.];
                       ApplicationArea=#Basic,#Suite;
                       InFooterBar=Yes;
-                      OnAction=VAR
-                                 EnvironmentMgt@1000 : Codeunit 9005;
-                               BEGIN
-                                 IF EnvironmentMgt.IsPROD THEN
-                                   HYPERLINK(CreatePRODUrlTxt);
-                                 IF EnvironmentMgt.IsTIE THEN
-                                   HYPERLINK(CreateTIEUrlTxt);
-                                 IF EnvironmentMgt.IsPPE THEN
-                                   HYPERLINK(CreatePPEUrlTxt);
+                      OnAction=BEGIN
+                                 HYPERLINK(GetFunctionUrl(CreateSandboxUrlTxt));
                                END;
                                 }
     }
@@ -146,12 +127,6 @@
   CODE
   {
     VAR
-      CreatePRODUrlTxt@1000 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics.com/?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics.com/?env=sandbox&redirectedFromSignup=false"';
-      CreateTIEUrlTxt@1001 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics-servicestie.com/?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics-servicestie.com/?env=sandbox&redirectedFromSignup=false"';
-      CreatePPEUrlTxt@1002 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics-tie.com/?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics-tie.com/?env=sandbox&redirectedFromSignup=false"';
-      ResetPRODUrlTxt@1005 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics.com/reset?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics.com/reset?env=sandbox&redirectedFromSignup=false"';
-      ResetTIEUrlTxt@1004 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics-servicestie.com/reset?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics-servicestie.com/reset?env=sandbox&redirectedFromSignup=false"';
-      ResetPPEUrlTxt@1003 : TextConst '@@@={Locked};DEU="https://portal.financials.dynamics-tie.com/reset?env=sandbox&redirectedFromSignup=false";ENU="https://portal.financials.dynamics-tie.com/reset?env=sandbox&redirectedFromSignup=false"';
       MediaRepositoryStandard@1009 : Record 9400;
       MediaRepositoryDone@1008 : Record 9400;
       MediaResourcesStandard@1007 : Record 2000000182;
@@ -159,6 +134,11 @@
       ClientTypeManagement@1012 : Codeunit 4;
       TopBannerVisible@1010 : Boolean;
       EnvironmentErr@1011 : TextConst 'DEU=Dieses Feature ist nur in der Onlineproduktionsversion des Produkts verfügbar.;ENU=This feature is only available in the online production version of the product.';
+      CreateSandboxUrlTxt@1013 : TextConst '@@@={Locked};DEU="/sandbox?redirectedFromSignup=false";ENU="/sandbox?redirectedFromSignup=false"';
+      ResetSandboxUrlTxt@1014 : TextConst '@@@={Locked};DEU="/sandbox/reset?redirectedFromSignup=false";ENU="/sandbox/reset?redirectedFromSignup=false"';
+      FixedClientEndpointBaseProdUrlTxt@1015 : TextConst '@@@={Locked};DEU=https://businesscentral.dynamics.com/;ENU=https://businesscentral.dynamics.com/';
+      FixedClientEndpointBaseTieUrlTxt@1016 : TextConst '@@@={Locked};DEU=https://businesscentral.dynamics-tie.com/;ENU=https://businesscentral.dynamics-tie.com/';
+      FixedClientEndpointBaseServiceTieUrlTxt@1017 : TextConst '@@@={Locked};DEU=https://businesscentral.dynamics-servicestie.com/;ENU=https://businesscentral.dynamics-servicestie.com/';
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
@@ -169,6 +149,23 @@
            MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
         THEN
           TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
+    END;
+
+    LOCAL PROCEDURE GetFunctionUrl@9(SandboxFunctionUrl@1000 : Text) : Text;
+    VAR
+      EnvironmentMgt@1001 : Codeunit 9005;
+      TenantManagement@1002 : Codeunit 417;
+    BEGIN
+      IF EnvironmentMgt.IsPROD THEN
+        EXIT(FixedClientEndpointBaseProdUrlTxt + TenantManagement.GetAadTenantId + SandboxFunctionUrl);
+      IF EnvironmentMgt.IsTIE THEN
+        EXIT(FixedClientEndpointBaseServiceTieUrlTxt + TenantManagement.GetAadTenantId + SandboxFunctionUrl);
+      IF EnvironmentMgt.IsPPE THEN
+        EXIT(FixedClientEndpointBaseTieUrlTxt + TenantManagement.GetAadTenantId + SandboxFunctionUrl);
+      IF EnvironmentMgt.IsPartnerPROD OR EnvironmentMgt.IsPartnerTIE OR EnvironmentMgt.IsPartnerPPE THEN
+        EXIT(LOWERCASE(GETURL(CLIENTTYPE::Web)) + SandboxFunctionUrl);
+
+      EXIT('');
     END;
 
     BEGIN

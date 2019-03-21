@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sachkonto - Summen Saldenliste;
                ENU=G/L Total-Balance];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLAccFilter := "G/L Account".GETFILTERS;
                   PeriodText := "G/L Account".GETFILTER("Date Filter");
@@ -31,6 +32,7 @@
                   HeaderText := STRSUBSTNO(Text1140021,GLSetup."LCY Code");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

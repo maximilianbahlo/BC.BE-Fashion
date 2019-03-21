@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                                  ENU=Check Value Posting];
                       ToolTipML=[DEU=Finden Sie heraus, ob Wertbuchungsregeln, die für einzelne Vorgabedimensionen festgelegt sind, mit Wertbuchungsregeln im Widerspruch stehen, die Sie für Kontoart-Vierdimensional festgelegt haben. Wenn Sie beispielsweise ein Debitorenkonto mit der Dimensionswertbuchung "Kein Code" angelegt haben und dann festlegen, dass alle Debitorenkonten einen bestimmten Vorgabedimensionswertcode haben sollen, zeigt dieser Bericht an, dass ein Konflikt besteht.;
                                  ENU=Find out if value posting rules that are specified for individual default dimensions conflict with value posting rules that you have specified for account type default dimensions. For example, if you have set up a customer account with value posting No Code and then specify that all customer accounts should have a particular default dimension value code, this report will show that a conflict exists.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Report 30;
                       Image=Report }
     }
@@ -43,7 +43,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt eine Tabellen-ID für die Kontoart fest, wenn Sie Vorgabedimensionen für eine ganze Kontoart festlegen.;
                            ENU=Specifies a table ID for the account type if you are specifying default dimensions for an entire account type.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Table ID";
                 OnValidate=BEGIN
                              TableIDOnAfterValidate;
@@ -54,19 +54,19 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Tabellennamen der Kontenart an, für die eine Vorgabedimension festgelegt werden soll.;
                            ENU=Specifies the table name for the account type you wish to define a default dimension for.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Table Caption" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der als Vorgabedimension vorgeschlagen wird.;
                            ENU=Specifies the dimension value code to suggest as the default dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Vorgabedimensionen und deren Werte verwendet werden sollen.;
                            ENU=Specifies how default dimensions and their values must be used.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Value Posting" }
 
     { 1900000007;0;Container;

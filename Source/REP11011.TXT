@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anlagenspiegel mit Umbuchung;
-               ENU=Fixed Asset - Book Value 03];
+               ENU=FA Book Value 03];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   NumberOfTypes := 6;
                   DeprBook.GET(DeprBookCode);
@@ -33,6 +34,7 @@
                   Period2 := Period2::"Net Change";
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -4114,21 +4116,31 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
                   <Visibility>
                     <Hidden>=IIF(Fields!GroupFieldIndex.Value=0 and not Fields!PrintDetails.Value,false,true)</Hidden>
                   </Visibility>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>

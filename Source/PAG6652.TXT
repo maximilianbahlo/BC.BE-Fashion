@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Gebuchte Rücklieferungen;
-               ENU=Posted Return Shipments];
+    CaptionML=[DEU=Gebuchte Einkaufsrücklieferungen;
+               ENU=Posted Purchase Return Shipments];
+    ApplicationArea=#PurchReturnOrder;
     SourceTable=Table6650;
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Return Shipment;
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;

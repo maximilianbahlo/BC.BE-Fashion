@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -312,7 +312,7 @@
                                                                     IF ("Team Code" <> '') AND
                                                                        ("Completed By" = '')
                                                                     THEN
-                                                                      ERROR(STRSUBSTNO(Text029,FIELDCAPTION("Completed By")));
+                                                                      ERROR(Text029,FIELDCAPTION("Completed By"));
                                                                     IF CurrFieldNo <> 0 THEN
                                                                       IF CONFIRM(Text004,TRUE) THEN
                                                                         CreateInteraction
@@ -709,6 +709,8 @@
       DELETEALL;
       INIT;
       SetFilterFromTask(Task);
+
+      OnCreateTaskFromTaskOnBeforeStartWizard(Rec,Task);
       StartWizard;
     END;
 
@@ -728,6 +730,7 @@
         SETRANGE("Campaign No.","Campaign No.");
       END;
 
+      OnCreateTaskFromSalesHeaderoOnBeforeStartWizard(Rec,SalesHeader);
       StartWizard;
     END;
 
@@ -739,6 +742,7 @@
       "Salesperson Code" := InteractionLogEntry."Salesperson Code";
       "Campaign No." := InteractionLogEntry."Campaign No.";
 
+      OnCreateTaskFromInteractLogEntryOnBeforeStartWizard(Rec,InteractionLogEntry);
       StartWizard;
     END;
 
@@ -775,8 +779,7 @@
     BEGIN
       TESTFIELD("Recurring Date Interval");
       IF "Calc. Due Date From" = "Calc. Due Date From"::" " THEN
-        ERROR(
-          STRSUBSTNO(Text000,FIELDCAPTION("Calc. Due Date From")));
+        ERROR(Text000,FIELDCAPTION("Calc. Due Date From"));
 
       Task2 := Rec;
       WITH Task2 DO BEGIN
@@ -1079,15 +1082,16 @@
             Attendee."Attendee Type"::Contact,
             Cont."No.",Cont."E-Mail" <> '');
       END ELSE BEGIN
-        IF Task."Team Code" = '' THEN BEGIN
-          IF Salesperson.GET(Task."Salesperson Code") THEN
-            Attendee.CreateAttendee(
-              Attendee,
-              Task."No.",10000,Attendee."Attendance Type"::"To-do Organizer",
-              Attendee."Attendee Type"::Salesperson,
-              Salesperson.Code,TRUE);
-        END ELSE
-          Task.CreateAttendeesFromTeam(Attendee,Task."Team Meeting Organizer");
+        IF Task.Type = Type::Meeting THEN
+          IF Task."Team Code" = '' THEN BEGIN
+            IF Salesperson.GET(Task."Salesperson Code") THEN
+              Attendee.CreateAttendee(
+                Attendee,
+                Task."No.",10000,Attendee."Attendance Type"::"To-do Organizer",
+                Attendee."Attendee Type"::Salesperson,
+                Salesperson.Code,TRUE);
+          END ELSE
+            Task.CreateAttendeesFromTeam(Attendee,Task."Team Meeting Organizer");
 
         IF Attendee.FIND('+') THEN
           AttendeeLineNo := Attendee."Line No." + 10000
@@ -1279,6 +1283,8 @@
         "Salesperson Code" := SegHeader."Salesperson Code";
         SETRANGE("Segment No.","Segment No.");
       END;
+
+      OnAfterSetFilterFromTask(Rec,Task);
     END;
 
     [External]
@@ -1450,7 +1456,6 @@
       Task.MODIFY;
     END;
 
-    [Internal]
     PROCEDURE SendMAPIInvitations@21(Task@1000 : Record 5080;FromWizard@1019 : Boolean);
     VAR
       Attendee@1001 : Record 5199;
@@ -1519,7 +1524,6 @@
         ProcessAttendeeAppointment(Task,Attendee);
     END;
 
-    [Internal]
     PROCEDURE CreateAttachment@23(PageNotEditable@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -1538,7 +1542,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@24(PageNotEditable@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -1551,7 +1554,6 @@
       MODIFY(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@26();
     VAR
       TaskInteractionLanguage@1000 : Record 5196;
@@ -1570,7 +1572,6 @@
       MODIFY(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ExportAttachment@27();
     VAR
       TaskInteractionLanguage@1000 : Record 5196;
@@ -1583,7 +1584,6 @@
           TaskInteractionLanguage.ExportAttachment;
     END;
 
-    [Internal]
     PROCEDURE RemoveAttachment@28(Prompt@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -2064,7 +2064,6 @@
         ErrorMessage(FIELDCAPTION(Location));
     END;
 
-    [Internal]
     PROCEDURE FinishWizard@41(SendExchangeAppointment@1002 : Boolean);
     VAR
       SegLine@1000 : Record 5077;
@@ -2134,7 +2133,6 @@
       ERROR(Text043,FieldName);
     END;
 
-    [Internal]
     PROCEDURE AssignDefaultAttendeeInfo@46();
     VAR
       InteractionTemplate@1002 : Record 5064;
@@ -2330,7 +2328,6 @@
           Rec,TempTaskInteractionLanguage,TempAttachment,InteractionTemplate.Code,TRUE);
     END;
 
-    [Internal]
     PROCEDURE ValidateInteractionTemplCode@66();
     BEGIN
       UpdateInteractionTemplate(
@@ -2338,7 +2335,6 @@
       LoadTempAttachment;
     END;
 
-    [Internal]
     PROCEDURE AssistEditAttachment@58();
     BEGIN
       IF TempAttachment.GET("Attachment No.") THEN BEGIN
@@ -2372,7 +2368,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE LoadTempAttachment@45();
     VAR
       Attachment@1000 : Record 5062;
@@ -2549,7 +2544,7 @@
         TimeZoneInfo := TimeZoneInfo.FindSystemTimeZoneById(TimeZoneID);
     END;
 
-    LOCAL PROCEDURE InitializeExchangeAppointment@81(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
+    LOCAL PROCEDURE InitializeExchangeAppointment@81(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
     VAR
       TimeZoneInfo@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo";
     BEGIN
@@ -2568,13 +2563,12 @@
           SalesPersonList += ', ' + AddSalesPersonName ;
     END;
 
-    LOCAL PROCEDURE SaveAppointment@52(VAR Appointment@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
+    LOCAL PROCEDURE SaveAppointment@52(VAR Appointment@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
     BEGIN
       Appointment.SendAppointment;
     END;
 
-    [External]
-    PROCEDURE UpdateAppointment@61(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";TimeZoneInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo");
+    PROCEDURE UpdateAppointment@61(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";TimeZoneInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo");
     VAR
       DateTime@1001 : DateTime;
     BEGIN
@@ -2592,7 +2586,6 @@
       Appointment.EndTimeZone := TimeZoneInfo;
     END;
 
-    [Internal]
     PROCEDURE SetupExchangeService@62(VAR ExchangeWebServicesServer@1000 : Codeunit 5321);
     VAR
       User@1001 : Record 2000000120;
@@ -2620,8 +2613,7 @@
       Attendee.MODIFY;
     END;
 
-    [External]
-    PROCEDURE AddAppointmentAttendee@70(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR Attendee@1001 : Record 5199;Email@1002 : Text);
+    PROCEDURE AddAppointmentAttendee@70(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR Attendee@1001 : Record 5199;Email@1002 : Text);
     BEGIN
       IF Attendee."Attendance Type" = Attendee."Attendance Type"::Required THEN
         Appointment.AddRequiredAttendee(Email)
@@ -2637,7 +2629,7 @@
       Salesperson2@1005 : Record 13;
       ExchangeWebServicesServer@1001 : Codeunit 5321;
       Mail@1009 : Codeunit 397;
-      Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";
+      Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";
       SalesPersonList@1007 : Text;
       Body@1008 : Text;
     BEGIN
@@ -2714,6 +2706,26 @@
         ExchangeServiceSetup."Exchange Resource Uri");
 
       ExchangeWebServicesServer.SetImpersonatedIdentity(AuthenticationEmail);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilterFromTask@5(VAR ToTask@1000 : Record 5080;VAR FromTask@1001 : Record 5080);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTaskFromTaskOnBeforeStartWizard@57(VAR Task@1000 : Record 5080;FromTask@1001 : Record 5080);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTaskFromSalesHeaderoOnBeforeStartWizard@55(VAR Task@1000 : Record 5080;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTaskFromInteractLogEntryOnBeforeStartWizard@69(VAR Task@1000 : Record 5080;InteractionLogEntry@1001 : Record 5065);
+    BEGIN
     END;
 
     BEGIN

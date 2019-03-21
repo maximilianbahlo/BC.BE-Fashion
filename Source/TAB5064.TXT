@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
                InteractTmplLanguage.DELETEALL(TRUE);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Aktivitätenvorlage;
                ENU=Interaction Template];
     LookupPageID=Page5075;
@@ -148,7 +149,7 @@
                                                                   IF (InteractionTmplLanguage."Custom Layout Code" <> '') AND ("Wizard Action" <> "Wizard Action"::Merge) OR
                                                                      (InteractionTmplLanguage."Custom Layout Code" = '') AND ("Wizard Action" = "Wizard Action"::Merge)
                                                                   THEN
-                                                                    ERROR(STRSUBSTNO(Text003,FIELDCAPTION("Wizard Action"),"Wizard Action",TABLECAPTION,Code));
+                                                                    ERROR(Text003,FIELDCAPTION("Wizard Action"),"Wizard Action",TABLECAPTION,Code);
                                                               END;
 
                                                    CaptionML=[DEU=Aktion des Assistenten;
@@ -171,7 +172,7 @@
   CODE
   {
     VAR
-      Text003@1003 : TextConst 'DEU="Die %1 = %2 kann für %3 %4 nicht angegeben werden.\";ENU="%1 = %2 can not be specified for %3 %4.\"';
+      Text003@1003 : TextConst '@@@="%1 = Wizard Action caption, %2= Wizard Action, %3 = Interaction Template, %4 = Code ";DEU="%1 = %2 kann für %3 %4 nicht angegeben werden.";ENU="%1 = %2 can not be specified for %3 %4."';
       Text004@1004 : TextConst 'DEU=Möchten Sie die %1 %2 erstellen?;ENU=Do you want to create %1 %2?';
 
     BEGIN

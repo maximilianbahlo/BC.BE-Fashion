@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -21,6 +21,21 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Sales Header".FINDSET THEN
+                       REPEAT
+                         IF "Sales Header"."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(18,"Sales Header"."No.",0,0,DATABASE::Contact,
+                             "Sales Header"."Bill-to Contact No.","Sales Header"."Salesperson Code",
+                             "Sales Header"."Campaign No.","Sales Header"."Posting Description","Sales Header"."Opportunity No.")
+                         ELSE
+                           SegManagement.LogDocument(18,"Sales Header"."No.",0,0,DATABASE::Customer,
+                             "Sales Header"."Bill-to Customer No.","Sales Header"."Salesperson Code",
+                             "Sales Header"."Campaign No.","Sales Header"."Posting Description","Sales Header"."Opportunity No.");
+                       UNTIL "Sales Header".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -39,18 +54,6 @@
                                   FormatDocumentFields("Sales Header");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN BEGIN
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          18,"No.",0,0,DATABASE::Contact,"Bill-to Contact No.","Salesperson Code",
-                                          "Campaign No.","Posting Description","Opportunity No.")
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          18,"No.",0,0,DATABASE::Customer,"Bill-to Customer No.","Salesperson Code",
-                                          "Campaign No.","Posting Description","Opportunity No.");
-                                    END;
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -113,7 +116,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Sales-Printed","Sales Header");
                               END;
                                }
@@ -868,6 +871,13 @@
       InitLogInteraction;
       ShowInternalInfo := ShowInternalInfoFrom;
       LogInteraction := LogInteractionFrom;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE FormatAddressFields@4(VAR SalesHeader@1000 : Record 36);

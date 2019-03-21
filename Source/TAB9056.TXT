@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                                                    CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Order),
                                                                                               Assigned User ID=FIELD(User ID Filter)));
                                                    AccessByPermission=TableData 120=R;
-                                                   CaptionML=[DEU=Bestellungen;
+                                                   CaptionML=[DEU=Einkaufsbestellungen;
                                                               ENU=Purchase Orders] }
     { 8   ;   ;Prod. Orders Routings-in Queue;Integer;
                                                    FieldClass=FlowField;

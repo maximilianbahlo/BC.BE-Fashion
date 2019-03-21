@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitoren & Verkauf Einr.;
                ENU=Sales & Receivables Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table311;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Debitorengruppen,Zahlungen;
                                 ENU=New,Process,Report,Customer Groups,Payments];
     OnOpenPage=BEGIN
@@ -102,7 +104,7 @@
                                  ENU=Finance Charge Terms];
                       ToolTipML=[DEU=Richten Sie die Zinskonditionen ein, die Sie auf den Debitorenkarten auswählen, um festzulegen, wie Zinsen im Fall einer verspäteten Zahlung durch den Debitor berechnet werden.;
                                  ENU=Set up the finance charge terms that you select from on customer cards to define how to calculate interest in case the customer's payment is late.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 6;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -113,7 +115,7 @@
                                  ENU=Reminder Terms];
                       ToolTipML=[DEU=Richten Sie Mahnmethoden ein, die Sie auf Debitorenkarten auswählen, um festzulegen, wann und wie der Debitor an verspätete Zahlungen erinnert wird.;
                                  ENU=Set up reminder terms that you select from on customer cards to define when and how to remind the customer of late payments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 431;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -124,7 +126,7 @@
                                  ENU=Rounding Methods];
                       ToolTipML=[DEU=Definieren Sie, wie Beträge gerundet werden, wenn Sie mithilfe von Funktionen Artikelpreise oder Standardkosten regulieren oder vorschlagen.;
                                  ENU=Define how amounts are rounded when you use functions to adjust or suggest item prices or standard costs.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 65;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -154,16 +156,10 @@
                 SourceExpr="Credit Warnings" }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob eine Warnmeldung angezeigt wird, wenn Sie eine Menge auf einem Verkaufsbeleg eingeben, der zu einem Lagerbestand von unter Null führen würde.;
+                ToolTipML=[DEU=Legt fest, ob eine Warnmeldung angezeigt wird, wenn Sie auf einem Verkaufsbeleg eine Menge eingeben, die zu einer Lagerebene von unter Null führen würde.;
                            ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory level below zero.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Stockout Warning" }
-
-    { 1150000;2;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Sie keine Lieferungen buchen können, die dafür sorgen, dass der Lagerbestand des Artikels negativ wird. HINWEIS: Diese Einstellung gilt für alle Artikel und setzt den Wert im Feld "Negativen Lagerbestand verhindern" auf einzelnen Artikelkarten außer Kraft.;
-                           ENU=Specifies that you cannot post shipments that cause the item's inventory level to become negative. NOTE: This setting applies to all items and will overrule the value in the Prevent Negative Inventory field on individual item cards.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Block ship. when neg. invent." }
+                SourceExpr="Stockout Warning" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass eine gebuchte Lieferung und eine gebuchte Rechnung automatisch erstellt werden, wenn Sie eine Rechnung buchen.;
@@ -241,21 +237,21 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenaufträgen in Verkaufsaufträge kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from blanket orders to sales orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Copy Comments Blanket to Order";
                 Importance=Additional }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Verkaufsaufträgen in Verkaufsrechnungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from sales orders to sales invoices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Invoice";
                 Importance=Additional }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Verkaufsaufträgen in Lieferungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from sales orders to shipments.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Shpt.";
                 Importance=Additional }
 
@@ -282,13 +278,13 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Verkaufsbelegen berechnet wird.;
                            ENU=Specifies whether the invoice discount amount is automatically calculated with sales documents.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Discount" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird.;
                            ENU=Specifies that the invoice discount is calculated according to VAT Identifier.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Disc. per VAT ID";
                 Visible=FALSE }
 
@@ -312,11 +308,34 @@
                 SourceExpr="Check Prepmt. when Posting";
                 Importance=Additional }
 
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft der Einzelvorgang ausgeführt werden muss, durch den automatisch der Status von Aufträgen aktualisiert wird, deren Vorauszahlung aussteht.;
+                           ENU=Specifies how often the job must run that automatically updates the status of orders that are pending prepayment.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Prepmt. Auto Update Frequency" }
+
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob und wann gebuchte Verkaufsbelege gelöscht werden können. Falls Sie ein Datum eingeben, können gebuchte Verkaufsbelege mit einem Buchungsdatum an oder nach diesem Datum nicht gelöscht werden.;
                            ENU=Specifies if and when posted sales documents can be deleted. If you enter a date, posted sales documents with a posting date on or after this date cannot be deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Document Deletion Before";
+                Importance=Additional }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Adressänderungen auf den Verkaufsbelegen in die Debitorenkarte kopiert werden. Standardmäßig werden die Änderungen in die Debitorenkarte kopiert.;
+                           ENU=Specifies if changes to addresses made on sales documents are copied to the customer card. By default, changes are copied to the customer card.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ignore Updated Addresses" }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Skip Manual Reservation" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Ablaufdatum des Angebots basierend auf dem Belegdatum berechnet werden soll.;
+                           ENU=Specifies a formula that determines how to calculate the quote expiration date based on the document date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Quote Validity Calculation";
                 Importance=Additional }
 
     { 1900309501;1;Group  ;
@@ -355,7 +374,7 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rahmenaufträgen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to blanket sales orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Blanket Order Nos." }
 
     { 26  ;2   ;Field     ;
@@ -409,25 +428,25 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Mahnungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to reminders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reminder Nos." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Mahnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to reminders when they are issued.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Issued Reminder Nos." }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Zinsrechnungen verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Fin. Chrg. Memo Nos." }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Zinsrechnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos when they are issued.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Issued Fin. Chrg. M. Nos." }
 
     { 69  ;2   ;Field     ;
@@ -445,7 +464,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie für Lastschrift-Mandate an.;
                            ENU=Specifies the number series for direct-debit mandates.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate Nos." }
 
     { 2   ;1   ;Group     ;
@@ -453,52 +472,25 @@
                            ENU=Background Posting];
                 GroupType=Group }
 
-    { 23  ;2   ;Group     ;
-                CaptionML=[DEU=Buchen;
-                           ENU=Post];
-                GroupType=Group }
-
-    { 19  ;3   ;Field     ;
+    { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen im Hintergrund verwendet, um Verkaufs- und Einkaufsbelege zu buchen, einschließlich Aufträgen, Rechnungen, Reklamationen und Gutschriften.;
                            ENU=Specifies if your business process uses job queues in the background to post sales and purchase documents, including orders, invoices, return orders, and credit memos.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post with Job Queue" }
 
-    { 17  ;3   ;Field     ;
-                ToolTipML=[DEU=Legt die Priorität der Aufgabenwarteschlange fest, wenn Sie sie im Kontext der Hintergrundbuchung ausführen. Sie können verschiedene Prioritäten für die Buchung festlegen und die Einstellungen buchen und drucken. Die Standardeinstellung ist 1000.;
-                           ENU=Specifies the priority of the job queue when you run it in the context of background posting. You can set different priorities for the post and post and print settings. The default setting is 1000.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Job Queue Priority for Post" }
-
-    { 13  ;2   ;Group     ;
-                CaptionML=[DEU=Buchen & drucken;
-                           ENU=Post & Print];
-                GroupType=Group }
-
-    { 15  ;3   ;Field     ;
+    { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Ihr Geschäftsprozess Aufgabenwarteschlangen verwendet, um Verkaufsbelege zu buchen und zu drucken.;
                            ENU=Specifies if your business process uses job queues to post and print sales documents.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post & Print with Job Queue" }
 
-    { 11  ;3   ;Field     ;
-                ToolTipML=[DEU=Legt die Priorität der Aufgabenwarteschlange fest, wenn Sie sie im Kontext der Hintergrundbuchung ausführen. Sie können verschiedene Prioritäten für die Buchung festlegen und die Einstellungen buchen und drucken. Die Standardeinstellung ist 1000.;
-                           ENU=Specifies the priority of the job queue when you run it in the context of background posting. You can set different priorities for the post and post and print settings. The default setting is 1000.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Job Q. Prio. for Post & Print" }
-
-    { 7   ;2   ;Group     ;
-                CaptionML=[DEU=Allgemein;
-                           ENU=General];
-                GroupType=Group }
-
-    { 5   ;3   ;Field     ;
+    { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Kategorie der Aufgabenwarteschlange an, die Sie der Hintergrundbuchung zuordnen möchten.;
                            ENU=Specifies the code for the category of the job queue that you want to associate with background posting.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Job Queue Category Code" }
 
-    { 4   ;3   ;Field     ;
+    { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob eine Benachrichtigung gesendet werden soll, wenn Buchen und Drucken abgeschlossen sind.;
                            ENU=Specifies if a notification is sent when posting and printing is successfully completed.];
                 ApplicationArea=#Basic,#Suite;
@@ -508,23 +500,31 @@
                 CaptionML=[DEU=Archivierung;
                            ENU=Archiving] }
 
-    { 1140002;2;Field     ;
+    { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Verkaufsangebote archiviert werden sollen, wenn sie gelöscht werden.;
                            ENU=Specifies if you want to archive sales quotes, when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Archiving Sales Quote" }
+                SourceExpr="Archive Quotes" }
 
-    { 1140004;2;Field     ;
+    { 68  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Batch Archiving Quotes" }
+
+    { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Rahmenaufträge gelöscht werden.;
                            ENU=Specifies that you want to archive the documents, when you delete blanket sales orders.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Archiving Blanket Sales Order" }
+                SourceExpr="Archive Blanket Orders" }
 
-    { 1140000;2;Field     ;
+    { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Verkaufsaufträge oder Reklamationen gelöscht werden.;
                            ENU=Specifies that you want to archive the documents, when you delete sales orders or return orders.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Arch. Orders and Ret. Orders" }
+                SourceExpr="Archive Orders" }
+
+    { 60  ;2   ;Field     ;
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Archive Return Orders" }
 
     { 49  ;1   ;Group     ;
                 CaptionML=[DEU=Dynamics 365 for Sales;

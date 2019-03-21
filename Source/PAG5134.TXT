@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kontaktdubletten;
-               ENU=Contact Duplicates];
+    CaptionML=[DEU=Kontaktduplikate;
+               ENU=Duplicate Contacts];
+    ApplicationArea=#RelationshipMgmt;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5085;
     DataCaptionFields=Contact No.;
     PageType=List;
+    UsageCategory=Tasks;
     ActionList=ACTIONS
     {
       { 3       ;    ;ActionContainer;

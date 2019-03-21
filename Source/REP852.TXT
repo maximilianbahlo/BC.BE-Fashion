@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Cashflowdimensionen - Details;
                ENU=Cash Flow Dimensions - Detail];
+    ApplicationArea=#Dimensions;
     OnPreReport=VAR
                   SelectedDim@1000 : Record 369;
                 BEGIN
@@ -73,6 +74,7 @@
                     UNTIL TempSelectedDim.NEXT = 0;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -507,7 +509,7 @@
                              ENU=Include Dimensions];
                   ToolTipML=[DEU=Gibt die Dimensionen an, die Sie in den Bericht einbeziehen möchten. Sie können nur Dimensionen auswählen, die in die Cashflow-Analyseansicht einbezogen sind, die Sie im Feld "Analyseansichtscode" auswählen.;
                              ENU=Specifies the dimensions that you want to include in the report. You can only select dimensions that are included in the cash flow analysis view that you select in the Analysis View Code field.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -545,9 +547,9 @@
                   ApplicationArea=#Suite;
                   SourceExpr=DateFilter;
                   OnValidate=VAR
-                               ApplicationManagement@1001 : Codeunit 1;
+                               TextManagement@1000 : Codeunit 41;
                              BEGIN
-                               IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                               TextManagement.MakeDateFilter(DateFilter);
                                TempCFAccount.SETFILTER("Date Filter",DateFilter);
                                DateFilter := TempCFAccount.GETFILTER("Date Filter");
                              END;
@@ -559,7 +561,7 @@
                              ENU=Print Empty Lines];
                   ToolTipML=[DEU=Gibt an, ob der Bericht Dimensionen und Dimensionswerte enthalten soll, die einen Saldo von Null aufweisen. Wählen Sie die Schaltfläche "Drucken" aus, um den Bericht zu drucken, oder wählen Sie die Schaltfläche "Vorschau" aus, um sie auf dem Bildschirm anzuzeigen.;
                              ENU=Specifies if you want the report to include dimensions and dimension values that have a balance of zero. Choose the Print button to print the report or choose the Preview button to view it on the screen.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=PrintEmptyLines;
                   MultiLine=Yes }
 

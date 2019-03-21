@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -176,6 +176,8 @@
                                   SalesPriceWksh."Allow Line Disc." := "Allow Line Disc.";
                                   SalesPriceWksh.CalcCurrentPrice(PriceAlreadyExists);
 
+                                  OnBeforeModifyOrInsertSalesPriceWksh(SalesPriceWksh);
+
                                   IF PriceAlreadyExists OR CreateNewPrices THEN BEGIN
                                     SalesPriceWksh2 := SalesPriceWksh;
                                     IF SalesPriceWksh2.FIND('=') THEN
@@ -342,7 +344,7 @@
                              ENU=Currency Code];
                   ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
                              ENU=Specifies the code for the currency that amounts are shown in.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToCurrency.Code;
                   TableRelation=Currency;
                   OnValidate=BEGIN
@@ -470,6 +472,11 @@
       PriceLowerLimit := NewPriceLowerLimit;
       UnitPriceFactor := NewUnitPriceFactor;
       RoundingMethod.Code := NewRoundingMethodCode;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyOrInsertSalesPriceWksh@2(VAR SalesPriceWorksheet@1000 : Record 7023);
+    BEGIN
     END;
 
     BEGIN

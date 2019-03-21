@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -83,7 +83,7 @@
                DataItemTableView=SORTING(Number);
                MaxIteration=1;
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CertificateOfSupply.SetPrintedTrue;
                               END;
                                }
@@ -113,7 +113,7 @@
                SourceExpr=Standard_commercial_description___in_the_case_of_vehicles__including_vehicle_identification_number_Lbl }
 
     { 22  ;2   ;Column  ;Date_the_object_of_the_supply_was_received_in_the_Member_State_of_entry_if_the_supplying_trader_transported_or_dispatched_theCaption;
-               SourceExpr=Date_the_object_of_the_supply_was_received_in_the_Member_State_of_entry_if_the_supplying_trader_transported_or_dispatched_theLbl }
+               SourceExpr=Date_the_object_of_the_supply_was_received_in_the_Member_State_of_entry_Lbl }
 
     { 23  ;2   ;Column  ;Date_the_transportation_ended_if_the_customer_transported_the_object_of_the_supply_himself_or_herself_Caption;
                SourceExpr=Date_the_transportation_ended_if_the_customer_transported_the_object_of_the_supply_himself_or_herself_Lbl }
@@ -269,7 +269,7 @@
                              ENU=Print Line Details];
                   ToolTipML=[DEU=Gibt an, ob sich Informationen aus den Zeilen auf dem Warenausgangsbeleg auf der Gelangensbestätigung befinden sollen.;
                              ENU=Specifies if you want to information from the lines on the shipment document on the certificate of supply.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintLineDetails }
 
       { 3   ;1   ;Field     ;
@@ -278,7 +278,7 @@
                              ENU=Create Certificates of Supply if Not Already Created];
                   ToolTipML=[DEU=Gibt an, ob Sie eine Gelangensbestätigung erstellen möchten, wenn Sie Waren an einen Debitor in einem anderen EU-Land/einer Region verkaufen möchten.;
                              ENU=Specifies if you want to create a certificate of supply, when you sell goods to a customer in another EU country/region.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CreateCertificatesofSupply }
 
     }
@@ -291,7 +291,7 @@
     VAR
       Quantity_of_the_object_of_the_supply_Lbl@1008 : TextConst 'DEU=(Menge des Gegenstands der Lieferung);ENU=(Quantity of the object of the supply)';
       Standard_commercial_description___in_the_case_of_vehicles__including_vehicle_identification_number_Lbl@1009 : TextConst 'DEU=(handelsübliche Bezeichnung, bei Fahrzeugen zusätzlich die Fahrzeug-Identifikationsnummer);ENU=(Standard commercial description - in the case of vehicles, including vehicle identification number)';
-      Date_the_object_of_the_supply_was_received_in_the_Member_State_of_entry_if_the_supplying_trader_transported_or_dispatched_theLbl@1100 : TextConst 'DEU=(Datum des Erhalts des Liefergegenstands im Mitgliedstaat, in den der Liefergegenstand gelangt ist, wenn der liefernde Unternehmer den Liefergegenstand befördert oder versendet hat oder wenn der Abnehmer den Liefergegenstand versendet hat);ENU=(Date the object of the supply was received in the Member State of entry if the supplying trader transported or dispatched the object of the supply or if the customer dispatched the object of the supply)';
+      Date_the_object_of_the_supply_was_received_in_the_Member_State_of_entry_Lbl@1100 : TextConst 'DEU=(Datum des Erhalts des Liefergegenstands im Mitgliedstaat, in den der Liefergegenstand gelangt ist, wenn der liefernde Unternehmer den Liefergegenstand befördert oder versendet hat oder wenn der Abnehmer den Liefergegenstand versendet hat);ENU=(Date the object of the supply was received in the Member State of entry if the supplying trader transported or dispatched the object of the supply or if the customer dispatched the object of the supply)';
       Date_the_transportation_ended_if_the_customer_transported_the_object_of_the_supply_himself_or_herself_Lbl@1155 : TextConst 'DEU=(Datum des Endes der Beförderung, wenn der Abnehmer den Liefergegenstand selbst befördert hat);ENU=(Date the transportation ended if the customer transported the object of the supply himself or herself)';
       in_atLbl@1101 : TextConst 'DEU=in/nach 1);ENU=in/at 1)';
       Member_State_and_place_of_entry_as_part_of_the_transport_or_dispatch_of_the_object_Lbl@1102 : TextConst 'DEU=(Mitgliedstaat und Ort, wohin der Liefergegenstand im Rahmen einer Beförderung oder Versendung gelangt ist);ENU=(Member State and place of entry as part of the transport or dispatch of the object)';
@@ -388,6 +388,13 @@
       TempServiceShipmentHeader."Ship-to Address 2" := ReturnShipmentHeader."Ship-to Address 2";
       TempServiceShipmentHeader."Ship-to City" := ReturnShipmentHeader."Ship-to City";
       TempServiceShipmentHeader."Ship-to Country/Region Code" := ReturnShipmentHeader."Ship-to Country/Region Code";
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@9() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE GetLines@11(CertificateOfSupply@1001 : Record 780);

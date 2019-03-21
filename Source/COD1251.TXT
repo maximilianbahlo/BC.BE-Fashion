@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,10 @@
       Result@1006 : Text;
       TotalMatchedChars@1003 : Integer;
       MinLength@1005 : Integer;
+      ResultLength@1007 : Integer;
     BEGIN
+      IF (FirstString = '') OR (SecondString = '') THEN
+        EXIT(0);
       FirstString := UPPERCASE(FirstString);
       SecondString := UPPERCASE(SecondString);
 
@@ -61,11 +64,13 @@
 
       TotalMatchedChars := 0;
       Result := GetLongestCommonSubstring(FirstString,SecondString);
-      WHILE STRLEN(Result) >= Threshold DO BEGIN
+      ResultLength := STRLEN(Result);
+      WHILE (ResultLength <> 0) AND (ResultLength >= Threshold) DO BEGIN
         TotalMatchedChars += STRLEN(Result);
         FirstString := DELSTR(FirstString,STRPOS(FirstString,Result),STRLEN(Result));
         SecondString := DELSTR(SecondString,STRPOS(SecondString,Result),STRLEN(Result));
         Result := GetLongestCommonSubstring(FirstString,SecondString);
+        ResultLength := STRLEN(Result);
       END;
 
       EXIT(NormalizingFactor * TotalMatchedChars DIV MinLength);

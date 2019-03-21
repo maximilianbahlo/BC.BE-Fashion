@@ -2,35 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=QuickBooks;
-               ENU=QuickBooks];
+    CaptionML=[DEU=" ";
+               ENU=" "];
     PageType=CardPart;
+    OnOpenPage=BEGIN
+                 SetVisibility;
+               END;
+
   }
   CONTROLS
   {
     { 1   ;    ;Container ;
                 ContainerType=ContentArea }
 
-    { 2   ;1   ;Field     ;
-                Name=SyncWithQb;
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=SyncWithQbLbl;
-                Editable=FALSE;
-                ShowCaption=No }
-
     { 4   ;1   ;Field     ;
                 Name=SyncWithQbo;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=SyncWithQboLbl;
+                Visible=QBOVisible;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              HYPERLINK('https://go.microsoft.com/fwlink/?linkid=857275');
+                              OnQuickBooksOnlineSyncClicked;
                             END;
 
                 ShowCaption=No }
@@ -39,6 +37,7 @@
                 Name=SyncWithQbd;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=SyncWithQbdLbl;
+                Visible=QBDVisible;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
                               OnQuickBooksDesktopSyncClicked;
@@ -50,9 +49,11 @@
   CODE
   {
     VAR
-      SyncWithQbLbl@1000 : TextConst 'DEU=Sie können Invoicing mit QuickBooks verbinden, sodass Sie in beiden Anwendungen Zugriff auf Daten und Kontakte haben.;ENU=You can connect Invoicing with QuickBooks, so you have access to data and contacts in both places.';
-      SyncWithQboLbl@1002 : TextConst 'DEU=Beginnen Sie bei QuickBooks Online durch Importieren Ihrer Kontakte.;ENU=For QuickBooks Online, start by importing your contacts.';
+      SyncWithQboLbl@1002 : TextConst 'DEU=For QuickBooks Online, log in and allow Invoicing to access your QuickBooks.;ENU=For QuickBooks Online, log in and allow Invoicing to access your QuickBooks.';
       SyncWithQbdLbl@1001 : TextConst 'DEU=Starten Sie bei QuickBooks Desktop die Anleitung.;ENU=For QuickBooks Desktop, launch the setup guide.';
+      O365SalesManagement@1004 : Codeunit 2107;
+      QBDVisible@1057 : Boolean;
+      QBOVisible@1058 : Boolean;
 
     [Integration]
     PROCEDURE OnQuickBooksOnlineSyncClicked@1();
@@ -62,6 +63,11 @@
     [Integration]
     PROCEDURE OnQuickBooksDesktopSyncClicked@2();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE SetVisibility@159();
+    BEGIN
+      O365SalesManagement.GetQboQbdVisibility(QBOVisible,QBDVisible);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -62,7 +62,8 @@
                            DEU=id;
                            ENU=id];
                 ApplicationArea=#All;
-                SourceExpr=Id }
+                SourceExpr=Id;
+                Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 Name=displayName;
@@ -155,7 +156,8 @@
                            DEU=Picture;
                            ENU=Picture];
                 ApplicationArea=#All;
-                SourceExpr=Picture }
+                SourceExpr=Picture;
+                Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 Name=businessProfileId;

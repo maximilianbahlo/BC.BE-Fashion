@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -156,6 +156,7 @@
 
                OnAfterGetRecord=VAR
                                   DimMgt@1002 : Codeunit 408;
+                                  UserSetupManagement@1004 : Codeunit 5700;
                                   TableID@1001 : ARRAY [10] OF Integer;
                                   No@1000 : ARRAY [10] OF Code[20];
                                   WrongEntryTypeComb@1003 : Boolean;
@@ -186,21 +187,7 @@
                                               Text012,GetAccountName,GenPostSetup.TABLECAPTION,"Gen. Bus. Posting Group","Gen. Prod. Posting Group"));
                                       END;
 
-                                      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                        IF USERID <> '' THEN
-                                          IF UserSetup.GET(USERID) THEN BEGIN
-                                            AllowPostingFrom := UserSetup."Allow Posting From";
-                                            AllowPostingTo := UserSetup."Allow Posting To";
-                                          END;
-                                        IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                          AllowPostingFrom := GLSetup."Allow Posting From";
-                                          AllowPostingTo := GLSetup."Allow Posting To";
-                                        END;
-                                        IF AllowPostingTo = 0D THEN
-                                          AllowPostingTo := DMY2DATE(31,12,9999);
-                                      END;
-                                      IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-                                        AddError(STRSUBSTNO(Text008,FORMAT("Posting Date")));
+                                      UserSetupManagement.CheckAllowedPostingDate("Posting Date");
 
                                       IF "Account No." <> '' THEN
                                         CheckGLAcc(TempInvtPostToGLTestBuf);
@@ -373,7 +360,7 @@
                              ENU=Show Dimensions];
                   ToolTipML=[DEU=Gibt an, dass für jeden Posten oder jede Buchungsgruppe die Dimensionen einbezogen werden.;
                              ENU=Specifies that the dimensions for each entry or posting group are included.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
       { 10  ;2   ;Field     ;
@@ -398,11 +385,9 @@
       Text002@1025 : TextConst 'DEU="Die Kombination aus %1 = %2, %3 = %4 und %5 = %6 ist nicht zulässig.";ENU="The following combination %1 = %2, %3 = %4, and %5 = %6 is not allowed."';
       Text003@1010 : TextConst 'DEU=Gebuchte %1;ENU=Posted %1';
       Text005@1009 : TextConst 'DEU=pro Buchungsgruppe,pro Posten;ENU=per Posting Group,per Entry';
-      Text008@1005 : TextConst 'DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.';
       Text009@1031 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
       Text010@1032 : TextConst 'DEU=%1 muss %2 sein für %3 %4.;ENU=%1 must be %2 for %3 %4.';
       GLSetup@1013 : Record 98;
-      UserSetup@1012 : Record 91;
       GLAcc@1011 : Record 15;
       TempInvtPostToGLTestBuf@1139 : TEMPORARY Record 5822;
       TempCapValueEntry@1131 : TEMPORARY Record 5802;
@@ -411,8 +396,6 @@
       InvtPostSetup@1008 : Record 5813;
       GenPostSetup@1002 : Record 252;
       InvtPost@1136 : Codeunit 5802;
-      AllowPostingFrom@1016 : Date;
-      AllowPostingTo@1015 : Date;
       PostMethod@1137 : 'per Posting Group,per Entry';
       DocNo@1001 : Code[20];
       ValueEntryFilter@1085 : Text;

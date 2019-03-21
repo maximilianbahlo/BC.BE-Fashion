@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -161,6 +161,7 @@
             ServLine."Dimension Set ID" := StdServLine."Dimension Set ID";
             IF StdServLine.InsertLine THEN BEGIN
               ServLine."Line No." := GetNextLineNo(ServLine);
+              OnBeforeInsertServLine(ServLine);
               ServLine.INSERT(TRUE);
               InsertExtendedText(ServLine);
             END;
@@ -183,6 +184,11 @@
     BEGIN
       IF TransferExtendedText.ServCheckIfAnyExtText(ServLine,FALSE) THEN
         TransferExtendedText.InsertServExtText(ServLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertServLine@3(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

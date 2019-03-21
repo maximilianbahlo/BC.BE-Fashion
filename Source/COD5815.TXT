@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,FN9.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -15,16 +15,17 @@
                 TableData 6507=ri;
     OnRun=VAR
             UpdateItemAnalysisView@1000 : Codeunit 7150;
+            IsHandled@1001 : Boolean;
           BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
             SETRANGE(Type,Type::Item);
             SETFILTER(Quantity,'<>0');
-            // Fashion...
             IF NOT FIND('-') THEN
-              EXIT;
-            // statt:
-            // IF NOT FIND('-') THEN
-              // ERROR(Text006);
-            // ...Fashion
+              ERROR(Text006);
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -83,10 +84,6 @@
       DocLineNo@1004 : Integer;
       DeleteServItems@1000 : Boolean;
       PostedWhseShptLineFound@1005 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
-      TEMPSalesShipmentHeader_LTT@5079203 : TEMPORARY Record 110;
-      SalesShipmentHeader_LT@5079202 : Record 110;
-      SalesPost_LC@5079201 : Codeunit 80;
     BEGIN
       WITH SalesShptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -130,17 +127,10 @@
               "Order Line No.");
 
           CLEAR(ItemJnlPostLine);
-          // Fashion...
-          CASE TRUE OF
-            Type = Type::Item : ItemShptEntryNo := PostItemJnlLine(SalesShptLine,DocLineNo);
-            Type IN [Type::"G/L Account",Type::Resource] : ItemShptEntryNo := 0;
-            ELSE
-              FIELDERROR(Type,Text001_L);
-          END;
-          // statt: ItemShptEntryNo := PostItemJnlLine(SalesShptLine,DocLineNo);
-          // ...Fashion
+          ItemShptEntryNo := PostItemJnlLine(SalesShptLine,DocLineNo);
 
           InsertNewShipmentLine(SalesShptLine,ItemShptEntryNo,DocLineNo);
+          OnAfterInsertNewShipmentLine(SalesShptLine,PostedWhseShptLine,PostedWhseShptLineFound,DocLineNo);
 
           IF PostedWhseShptLineFound THEN
             WhseUndoQty.UndoPostedWhseShptLine(PostedWhseShptLine);
@@ -168,15 +158,6 @@
           OnAfterSalesShptLineModify(SalesShptLine);
 
           UndoFinalizePostATO(SalesShptLine);
-
-          //BEDAV SF 26.07.16...
-          IF NOT TEMPSalesShipmentHeader_LTT.GET("Document No.") THEN BEGIN
-            SalesShipmentHeader_LT.GET("Document No.");
-            TEMPSalesShipmentHeader_LTT.INIT;
-            TEMPSalesShipmentHeader_LTT := SalesShipmentHeader_LT;
-            TEMPSalesShipmentHeader_LTT.INSERT;
-          END;
-          //...BEDAV SF 26.07.16
         UNTIL NEXT = 0;
 
         InvtSetup.GET;
@@ -187,33 +168,29 @@
           InvtAdjmt.SetJobUpdateProperties(TRUE);
           InvtAdjmt.MakeMultiLevelAdjmt;
         END;
-
-        //BEDAV SF 26.07.16...
-        SalesPost_LC.ModifySalesShpmtHeaders_FN(TEMPSalesShipmentHeader_LTT);
-        //...BEDAV SF 26.07.16
       END;
+
+      OnAfterCode(SalesShptLine);
     END;
 
     LOCAL PROCEDURE CheckSalesShptLine@3(SalesShptLine@1001 : Record 111);
     VAR
       TempItemLedgEntry@1015 : TEMPORARY Record 32;
     BEGIN
+      OnBeforeCheckSalesShptLine(SalesShptLine);
+
       WITH SalesShptLine DO BEGIN
-        // TESTFIELD(Type,Type::Item);   <= Fashion
+        TESTFIELD(Type,Type::Item);
         IF "Qty. Shipped Not Invoiced" <> Quantity THEN
           ERROR(Text005);
         TESTFIELD("Drop Shipment",FALSE);
 
-        TESTFIELD("Quantity in Invoice",0);   // Fashion
         UndoPostingMgt.TestSalesShptLine(SalesShptLine);
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Sales Shipment Line",
+          "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
 
-        IF Type = Type::Item THEN BEGIN   // Fashion
-          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Sales Shipment Line",
-            "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
-          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-
-          UndoInitPostATO(SalesShptLine);
-        END;   // Fashion
+        UndoInitPostATO(SalesShptLine);
       END;
     END;
 
@@ -226,7 +203,6 @@
       SourceCodeSetup@1002 : Record 242;
       TempApplyToEntryList@1005 : TEMPORARY Record 32;
       ItemLedgEntryNotInvoiced@1011 : Record 32;
-      Item_LT@5079200 : Record 27;
       LineSpacing@1008 : Integer;
       RemQtyBase@1010 : Decimal;
     BEGIN
@@ -262,38 +238,7 @@
         ItemJnlLine."Bin Code" := "Bin Code";
         ItemJnlLine."Document Date" := SalesShptHeader."Document Date";
 
-        // Fashion...
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        ItemJnlLine."Product Group Code" := "Product Group Code";
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Source Document No." := "Document No.";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-
-        Item_LT.GET("No.");
-        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
-        // ...Fashion
+        OnAfterCopyItemJnlLineFromSalesShpt(ItemJnlLine,SalesShptHeader,SalesShptLine);
 
         WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
           DATABASE::"Sales Line",
@@ -343,13 +288,9 @@
         NewSalesShptLine."Qty. Invoiced (Base)" := NewSalesShptLine."Quantity (Base)";
         NewSalesShptLine.Correction := TRUE;
         NewSalesShptLine."Dimension Set ID" := "Dimension Set ID";
-
-        // Fashion BEDAV SF 22.02.16...
-        NewSalesShptLine."Amount (LCY)" := -"Amount (LCY)";
-        NewSalesShptLine.Amount :=-Amount;
-        // ...Fashion BEDAV SF 22.02.16
-
+        OnBeforeNewSalesShptLineInsert(NewSalesShptLine,OldSalesShptLine);
         NewSalesShptLine.INSERT;
+        OnAfterNewSalesShptLineInsert(NewSalesShptLine,OldSalesShptLine);
 
         InsertItemEntryRelation(TempGlobalItemEntryRelation,NewSalesShptLine);
       END;
@@ -505,21 +446,51 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCode@16(VAR SalesShipmentLine@1000 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromSalesShpt@17(VAR ItemJournalLine@1000 : Record 83;SalesShipmentHeader@1001 : Record 110;SalesShipmentLine@1002 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterNewSalesShptLineInsert@21(VAR NewSalesShipmentLine@1000 : Record 111;OldSalesShipmentLine@1001 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSalesShptLineModify@13(VAR SalesShptLine@1000 : Record 111);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateSalesLine@18(VAR SalesLine@1001 : Record 37;SalesShptLine@1000 : Record 111);
+    LOCAL PROCEDURE OnAfterUpdateSalesLine@18(VAR SalesLine@1001 : Record 37;VAR SalesShptLine@1000 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSalesShptLine@14(VAR SalesShipmentLine@1000 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNewShipmentLine@15(VAR SalesShipmentLine@1000 : Record 111;PostedWhseShipmentLine@1001 : Record 7323;VAR PostedWhseShptLineFound@1002 : Boolean;DocLineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@19(VAR SalesShipmentLine@1001 : Record 111;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewSalesShptLineInsert@20(VAR NewSalesShipmentLine@1000 : Record 111;OldSalesShipmentLine@1001 : Record 111);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 22.02.16 Betrag negativ
-      BEDAV SF 26.07.16 #729 und 702 Kennzeich fakt. zurücksetzen bei storno
-    }
     END.
   }
 }

@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 5410=rm;
     DataCaptionFields=No.,Name;
     OnInsert=BEGIN
                MfgSetup.GET;
@@ -411,7 +412,8 @@
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 83  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 84  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }

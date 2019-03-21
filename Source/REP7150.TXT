@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikeldimensionen - Detail;
                ENU=Dimensions - Detail];
+    ApplicationArea=#Dimensions;
     OnPreReport=VAR
                   AnalysisSelectedDim@1000 : Record 7159;
                 BEGIN
@@ -74,6 +75,7 @@
                     UNTIL TempAnalysisSelectedDim.NEXT = 0;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -468,7 +470,7 @@
                              ENU=Specifies if the analysis area is set up in the Sales, Purchasing, or Inventory application area.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf,Lager;
                                    ENU=Sales,Purchase,Inventory];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=AnalysisArea;
                   OnValidate=BEGIN
                                ItemAnalysisViewCode := '';
@@ -482,7 +484,7 @@
                              ENU=Analysis View Code];
                   ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
                              ENU=Specifies the code for the analysis view that the filter belongs to.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ItemAnalysisViewCode;
                   OnValidate=VAR
                                ItemAnalysisView@1001 : Record 7152;
@@ -527,12 +529,12 @@
                              ENU=Date Filter];
                   ToolTipML=[DEU=Gibt einen Filter an, mit dem die Posten nach Datum gefiltert werden. Sie können ein bestimmtes Datum oder ein Zeitintervall eingeben.;
                              ENU=Specifies a filter, that will filter entries by date. You can enter a particular date or a time interval.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=DateFilter;
                   OnValidate=VAR
-                               ApplicationManagement@1001 : Codeunit 1;
+                               TextManagement@1000 : Codeunit 41;
                              BEGIN
-                               IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                               TextManagement.MakeDateFilter(DateFilter);
                                TempItem.SETFILTER("Date Filter",DateFilter);
                                DateFilter := TempItem.GETFILTER("Date Filter");
                              END;
@@ -543,7 +545,7 @@
                              ENU=Print Empty Lines];
                   ToolTipML=[DEU=Gibt an, ob Dimensionen oder Dimensionswerte mit einem Nullsaldo in den Bericht einbezogen werden sollen.;
                              ENU=Specifies if you want the report to include dimensions and dimension values that have a balance equal to zero.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=PrintEmptyLines;
                   MultiLine=Yes }
 

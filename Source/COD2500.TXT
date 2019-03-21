@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,7 @@
   CODE
   {
     VAR
-      InstalledExtensionTable@1000 : Record 2000000153;
-      Installer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Apps.NavAppALInstaller";
+      DotNet_NavAppALInstaller@1001 : Codeunit 3016;
       InstallerHasBeenCreated@1002 : Boolean;
       InstalledTxt@1004 : TextConst 'DEU=Installiert;ENU=Installed';
       NotInstalledTxt@1003 : TextConst 'DEU=Nicht install.;ENU=Not Installed';
@@ -31,20 +30,34 @@
 
     [External]
     PROCEDURE IsInstalled@1(PackageID@1000 : GUID) : Boolean;
+    VAR
+      NAVAppInstalledApp@1001 : Record 2000000153;
     BEGIN
       // Check if the user is entitled to make extension changes.
-      IF (NOT InstalledExtensionTable.READPERMISSION) OR (NOT InstalledExtensionTable.WRITEPERMISSION) THEN
+      IF (NOT NAVAppInstalledApp.READPERMISSION) OR (NOT NAVAppInstalledApp.WRITEPERMISSION) THEN
         ERROR(PermissionErr);
 
-      InstalledExtensionTable.SETFILTER("Package ID",'%1',PackageID);
-      EXIT(InstalledExtensionTable.FINDFIRST);
+      NAVAppInstalledApp.SETFILTER("Package ID",'%1',PackageID);
+      EXIT(NAVAppInstalledApp.FINDFIRST);
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE IsInstalledByAppId@12(AppID@1000 : GUID) : Boolean;
+    VAR
+      NAVAppInstalledApp@1001 : Record 2000000153;
+    BEGIN
+      // Check if the user is entitled to make extension changes.
+      IF (NOT NAVAppInstalledApp.READPERMISSION) OR (NOT NAVAppInstalledApp.WRITEPERMISSION) THEN
+        ERROR(PermissionErr);
+
+      NAVAppInstalledApp.SETFILTER("App ID",'%1',AppID);
+      EXIT(NAVAppInstalledApp.FINDFIRST);
+    END;
+
     PROCEDURE InstallNavExtension@2(PackageID@1000 : GUID;Lcid@1001 : Integer);
     BEGIN
       AssertIsInitialized;
-      Installer.ALInstallNavApp(PackageID,Lcid);
+      DotNet_NavAppALInstaller.ALInstallNavApp(PackageID,Lcid);
     END;
 
     [External]
@@ -56,33 +69,30 @@
       EXIT(NotInstalledTxt);
     END;
 
-    [Internal]
     PROCEDURE GetDependenciesForExtensionToInstall@3(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
-      EXIT(Installer.ALGetAppDependenciesToInstallString(PackageID));
+      EXIT(DotNet_NavAppALInstaller.ALGetAppDependenciesToInstallString(PackageID));
     END;
 
-    [Internal]
     PROCEDURE GetDependentForExtensionToUninstall@4(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
-      EXIT(Installer.ALGetDependentAppsToUninstallString(PackageID));
+      EXIT(DotNet_NavAppALInstaller.ALGetDependentAppsToUninstallString(PackageID));
     END;
 
     LOCAL PROCEDURE AssertIsInitialized@6();
     BEGIN
       IF NOT InstallerHasBeenCreated THEN BEGIN
-        Installer := Installer.NavAppALInstaller;
+        DotNet_NavAppALInstaller.NavAppALInstaller;
         InstallerHasBeenCreated := TRUE;
       END;
     END;
 
-    [Internal]
     PROCEDURE UninstallNavExtension@7(PackageID@1000 : GUID);
     BEGIN
       AssertIsInitialized;
-      Installer.ALUninstallNavApp(PackageID);
+      DotNet_NavAppALInstaller.ALUninstallNavApp(PackageID);
     END;
 
     [External]
@@ -115,15 +125,17 @@
 
     [External]
     PROCEDURE IsInstalledNoPermissionCheck@10(ExtensionName@1000 : Text[250]) : Boolean;
+    VAR
+      NAVAppInstalledApp@1001 : Record 2000000153;
     BEGIN
-      InstalledExtensionTable.SETFILTER(Name,'%1',ExtensionName);
-      EXIT(InstalledExtensionTable.FINDFIRST);
+      NAVAppInstalledApp.SETFILTER(Name,'%1',ExtensionName);
+      EXIT(NAVAppInstalledApp.FINDFIRST);
     END;
 
     PROCEDURE UnpublishNavTenantExtension@11(PackageID@1000 : GUID);
     BEGIN
       AssertIsInitialized;
-      Installer.ALUnpublishNavTenantApp(PackageID);
+      DotNet_NavAppALInstaller.ALUnpublishNavTenantApp(PackageID);
     END;
 
     BEGIN

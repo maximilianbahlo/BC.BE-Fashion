@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Versicherungsübersicht;
-               ENU=Insurance List];
+    CaptionML=[DEU=Versicherungspolicen;
+               ENU=Insurance Policies];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5628;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Insurance Card;
     ActionList=ACTIONS
     {
@@ -39,7 +41,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Insurance),
                                   No.=FIELD(No.);
@@ -54,7 +56,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5628),
                                   No.=FIELD(No.);
@@ -65,7 +67,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  Insurance@1001 : Record 5628;
@@ -212,14 +214,14 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Standortcode der Anlage(n) an, die mit dieser Versicherung verknüpft werden soll/sollen.;
                            ENU=Specifies the code of the location of the fixed asset(s) linked to the insurance policy.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="FA Location Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Suchbeschreibung für die Versicherungspolice an.;
                            ENU=Specifies a search description for the insurance policy.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Search Description" }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,9 +22,18 @@
                  InsertMenuItems;
                END;
 
-    OnAfterGetCurrRecord=BEGIN
-                           IF "Page ID" = PAGE::"O365 Email Account Settings" THEN
+    OnAfterGetCurrRecord=VAR
+                           GraphMail@1000 : Codeunit 405;
+                           O365SetupEmail@1001 : Codeunit 2135;
+                         BEGIN
+                           IF Title = EmailAccountTitleTxt THEN BEGIN
+                             IF (O365SetupEmail.SMTPEmailIsSetUp AND (NOT GraphMail.IsEnabled)) OR (NOT GraphMail.HasConfiguration) THEN
+                               "Page ID" := PAGE::"O365 Email Account Settings"
+                             ELSE
+                               "Page ID" := PAGE::"Graph Mail Setup";
+
                              Description := GetEmailAccountDescription;
+                           END;
                          END;
 
     ActionList=ACTIONS
@@ -73,20 +82,40 @@
       EmailAccountDescriptionTxt@1001 : TextConst 'DEU=Richten Sie Ihr E-Mail-Konto ein.;ENU=Set up your email account.';
       CCAndBCCTitleTxt@1002 : TextConst 'DEU=CC und BCC;ENU=CC and BCC';
       CCAndBCCDescriptionTxt@1003 : TextConst 'DEU=Fügen Sie allen neuen Rechnungen CC- und BCC-Empfänger hinzu.;ENU=Add CC and BCC recipients on all new invoices.';
+      InvoiceEmailMessageTxt@1004 : TextConst 'DEU=Standardrechnungsnachricht;ENU=Default message for invoices';
+      InvoiceEmailMessageDescriptionTxt@1005 : TextConst 'DEU=Ändern Sie die E-Mail-Standardnachricht für Rechnungen;ENU=Change your default email message for invoices';
+      QuoteEmailMessageTxt@1006 : TextConst 'DEU=Std.nachricht für Schätzungen;ENU=Default message for estimates';
+      QuoteEmailMessageDescriptionTxt@1007 : TextConst 'DEU=Ändern Sie die E-Mail-Standardnachricht für Schätzungen;ENU=Change your default email message for estimates';
 
     LOCAL PROCEDURE InsertMenuItems@1();
+    VAR
+      O365SetupEmail@1001 : Codeunit 2135;
+      GraphMail@1000 : Codeunit 405;
     BEGIN
-      InsertPageMenuItem(PAGE::"O365 Email Account Settings",EmailAccountTitleTxt,GetEmailAccountDescription);
+      IF (O365SetupEmail.SMTPEmailIsSetUp AND (NOT GraphMail.IsEnabled)) OR (NOT GraphMail.HasConfiguration) THEN
+        InsertPageMenuItem(PAGE::"O365 Email Account Settings",EmailAccountTitleTxt,GetEmailAccountDescription)
+      ELSE
+        InsertPageMenuItem(PAGE::"Graph Mail Setup",EmailAccountTitleTxt,GetEmailAccountDescription);
+
       InsertPageMenuItem(PAGE::"O365 Email CC and BCC Settings",CCAndBCCTitleTxt,CCAndBCCDescriptionTxt);
+      InsertPageMenuItem(PAGE::"O365 Default Invoice Email Msg",InvoiceEmailMessageTxt,InvoiceEmailMessageDescriptionTxt);
+      InsertPageMenuItem(PAGE::"O365 Default Quote Email Msg",QuoteEmailMessageTxt,QuoteEmailMessageDescriptionTxt);
     END;
 
     LOCAL PROCEDURE GetEmailAccountDescription@2() : Text[80];
     VAR
+      GraphMailSetup@1002 : Record 407;
       SMTPMailSetup@1001 : Record 409;
-      MailManagement@1000 : Codeunit 9520;
+      O365SetupEmail@1000 : Codeunit 2135;
+      GraphMail@1003 : Codeunit 405;
     BEGIN
-      IF MailManagement.IsSMTPEnabled THEN
-        IF SMTPMailSetup.GET THEN
+      IF GraphMail.IsEnabled AND GraphMail.HasConfiguration THEN
+        IF GraphMailSetup.GET THEN
+          IF GraphMailSetup."Sender Email" <> '' THEN
+            EXIT(COPYSTR(GraphMailSetup."Sender Email",1,MAXSTRLEN(Description)));
+
+      IF O365SetupEmail.SMTPEmailIsSetUp THEN
+        IF SMTPMailSetup.GetSetup THEN
           IF SMTPMailSetup."User ID" <> '' THEN
             EXIT(COPYSTR(SMTPMailSetup."User ID",1,MAXSTRLEN(Description)));
 

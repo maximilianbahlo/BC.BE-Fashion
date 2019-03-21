@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,12 +90,14 @@
     END;
 
     [External]
-    PROCEDURE SetPaymentMethod@6(VAR PaymentMethod@1000 : Record 289;Code@1001 : Code[10]);
+    PROCEDURE SetPaymentMethod@6(VAR PaymentMethod@1000 : Record 289;Code@1001 : Code[10];LanguageCode@1002 : Code[10]);
     BEGIN
       IF Code = '' THEN
         PaymentMethod.INIT
-      ELSE
+      ELSE BEGIN
         PaymentMethod.GET(Code);
+        PaymentMethod.TranslateDescription(LanguageCode);
+      END;
     END;
 
     [External]
@@ -227,7 +229,7 @@
         FormattedQuantity := FORMAT(Quantity);
         FormattedUnitPrice := FORMAT(UnitPrice,0,AutoFormatManagement.AutoFormatTranslate(2,CurrencyCode));
         FormattedVATPercentage := FORMAT(VATPercentage);
-        FormattedLineAmount := FORMAT(LineAmount);
+        FormattedLineAmount := FORMAT(LineAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
       END;
     END;
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditor - Kontoblatt;
                ENU=Vendor - Detail Trial Balance];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -26,6 +27,7 @@
                     END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -360,6 +362,7 @@
                   SourceExpr=PrintAmountsInLCY }
 
       { 2   ;2   ;Field     ;
+                  Name=NewPageperVendor;
                   CaptionML=[DEU=Neue Seite pro Kreditor;
                              ENU=New Page per Vendor];
                   ToolTipML=[DEU=Gibt an, ob die Informationen der einzelnen Kreditoren jeweils auf einer neuen Seite gedruckt werden, wenn Sie für den Bericht zwei oder mehr Kreditoren ausgewählt haben.;
@@ -368,6 +371,7 @@
                   SourceExpr=PrintOnlyOnePerPage }
 
       { 3   ;2   ;Field     ;
+                  Name=ExcludeCustHaveaBalanceOnly;
                   CaptionML=[DEU=Kreditoren ohne Posten in der Periode ausschließen;
                              ENU=Exclude Vendors That Have A Balance Only];
                   ToolTipML=[DEU=Legt fest, wenn der Bericht keine Posten für Kreditoren berücksichtigen soll, die einen Saldo haben, jedoch keine Bewegung in der ausgewählten Periode aufweisen.;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -415,8 +415,7 @@
       END;
     END;
 
-    [Internal]
-    PROCEDURE GetMLCredentials@13(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal) : Boolean;
+    PROCEDURE GetMLCredentials@13(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal;VAR UsingStandardCredentials@1005 : Boolean) : Boolean;
     VAR
       ServicePassword@1000 : Record 1261;
       PermissionManager@1004 : Codeunit 9002;
@@ -428,17 +427,21 @@
         IF (APIKey = '') OR ("API URL" = '') THEN
           EXIT(FALSE);
         APIURL := "API URL";
+        UsingStandardCredentials := FALSE;
         EXIT(TRUE);
       END;
 
+      UsingStandardCredentials := TRUE;
       // if credentials not user-defined retrieve it from Azure Key Vault
       IF PermissionManager.SoftwareAsAService THEN
         EXIT(RetrieveSaaSMLCredentials(APIURL,APIKey,LimitValue));
     END;
 
     LOCAL PROCEDURE RetrieveSaaSMLCredentials@55(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal) : Boolean;
+    VAR
+      LimitType@1000 : Option;
     BEGIN
-      IF NOT AzureKeyVaultManagement.GetMachineLearningCredentials(APIURL,APIKey,LimitValue) THEN
+      IF NOT AzureKeyVaultManagement.GetMLForecastCredentials(APIURL,APIKey,LimitType,LimitValue) THEN
         EXIT(FALSE);
       APIURL := APIURL + '/execute?api-version=2.0&details=true';
       EXIT(TRUE);

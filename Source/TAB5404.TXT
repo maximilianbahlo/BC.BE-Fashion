@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -99,7 +99,10 @@
       Text000@1000 : TextConst 'DEU=muss größer als 0 sein;ENU=must be greater than 0';
       Item@1001 : Record 27;
       Text001@1004 : TextConst 'DEU=Sie können die %1 %2 für den Artikel %3 nicht umbenennen, da es sich hierbei um die %4 des Artikels handelt und für den Artikel ein oder mehrere offene Posten vorhanden sind.;ENU=You cannot rename %1 %2 for item %3 because it is the item''s %4 and there are one or more open ledger entries for the item.';
-      CannotModifyBaseUnitOfMeasureErr@1005 : TextConst '@@@=%1 Table name (Item Unit of measure), %2 Value of Measure (KG, PCS...), %3 Item ID, %4 Base unit of Measure;DEU=Sie können %1 %2 für Artikel %3 nicht ändern, weil es sich dabei um %4 des Artikels handelt.;ENU=You cannot modify %1 %2 for item %3 because it is the item''s %4.';
+      CannotModifyBaseUnitOfMeasureErr@1005 : TextConst '@@@=%1 Value of Measure (KG, PCS...), %2 Item ID;DEU=Die Maßeinheit %1 von Artikel %2 kann nicht geändert werden, weil es sich um die Grundmaßeinheit des Artikels handelt.;ENU=You cannot modify item unit of measure %1 for item %2 because it is the item''s base unit of measure.';
+      CannotModifySalesUnitOfMeasureErr@1008 : TextConst '@@@=%1 Value of Measure (KG, PCS...), %2 Item ID;DEU=Die Maßeinheit %1 von Artikel %2 kann nicht geändert werden, weil es sich um die Verkaufsmaßeinheit des Artikels handelt.;ENU=You cannot modify item unit of measure %1 for item %2 because it is the item''s sales unit of measure.';
+      CannotModifyPurchUnitOfMeasureErr@1007 : TextConst '@@@=%1 Value of Measure (KG, PCS...), %2 Item ID;DEU=Die Maßeinheit %1 von Artikel %2 kann nicht geändert werden, weil es sich um die Einkaufsmaßeinheit des Artikels handelt.;ENU=You cannot modify item unit of measure %1 for item %2 because it is the item''s purchase unit of measure.';
+      CannotModifyPutAwayUnitOfMeasureErr@1006 : TextConst '@@@=%1 Value of Measure (KG, PCS...), %2 Item ID;DEU=Die Maßeinheit %1 von Artikel %2 kann nicht geändert werden, weil es sich um die Einlagerungsmaßeinheit des Artikels handelt.;ENU=You cannot modify item unit of measure %1 for item %2 because it is the item''s put-away unit of measure.';
       CannotModifyUnitOfMeasureErr@1002 : TextConst '@@@=%1 Table name (Item Unit of measure), %2 Value of Measure (KG, PCS...), %3 Item ID, %4 Entry Table Name, %5 Field Caption;DEU=Sie können %1 %2 für Artikel %3 nicht ändern, weil %5 (ungleich null) mit %2 in %4 vorhanden ist.;ENU=You cannot modify %1 %2 for item %3 because non-zero %5 with %2 exists in %4.';
       CannotModifyUOMWithWhseEntriesErr@1003 : TextConst '@@@="%1 = Item Unit of Measure %2 = Code %3 = Item No.";DEU=Ändern von %1 %2 für %3 nicht möglich, da mindestens ein Lagerdifferenzposten dafür vorliegt.;ENU=You cannot modify %1 %2 for item %3 because there are one or more warehouse adjustment entries for the item.';
 
@@ -154,11 +157,13 @@
     BEGIN
       IF Item.GET("Item No.") THEN BEGIN
         IF Item."Base Unit of Measure" = xRec.Code THEN
-          ERROR(CannotModifyBaseUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",Item.FIELDCAPTION("Base Unit of Measure"));
+          ERROR(CannotModifyBaseUnitOfMeasureErr,xRec.Code,"Item No.");
         IF Item."Sales Unit of Measure" = xRec.Code THEN
-          ERROR(CannotModifyBaseUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",Item.FIELDCAPTION("Sales Unit of Measure"));
+          ERROR(CannotModifySalesUnitOfMeasureErr,xRec.Code,"Item No.");
         IF Item."Purch. Unit of Measure" = xRec.Code THEN
-          ERROR(CannotModifyBaseUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",Item.FIELDCAPTION("Purch. Unit of Measure"));
+          ERROR(CannotModifyPurchUnitOfMeasureErr,xRec.Code,"Item No.");
+        IF Item."Put-away Unit of Measure Code" = xRec.Code THEN
+          ERROR(CannotModifyPutAwayUnitOfMeasureErr,xRec.Code,"Item No.");
       END;
     END;
 

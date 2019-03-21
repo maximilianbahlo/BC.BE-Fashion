@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -55,15 +55,22 @@
       { 6       ;0   ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 7       ;1   ;Action    ;
+                      Name=PageDimensionValues;
                       CaptionML=[DEU=Dimensionswerte;
                                  ENU=Dimension Values];
                       ToolTipML=[DEU=Zeigen Sie die Dimensionswerte für die aktuelle Dimension an, oder bearbeiten Sie sie.;
                                  ENU=View or edit the dimension values for the current dimension.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 537;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CostAccSetup@1001 : Record 1108;
+                                 CostAccMgt@1002 : Codeunit 1100;
+                               BEGIN
+                                 CostAccMgt.OpenDimValueListFiltered(CostAccSetup.FIELDNO("Cost Center Dimension"));
+                               END;
+                                }
     }
   }
   CONTROLS

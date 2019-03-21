@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,7 @@
     VAR
       Text000@1000 : TextConst 'DEU="Sie dürfen keine Nummern manuell eingeben. ";ENU="You may not enter numbers manually. "';
       Text001@1001 : TextConst 'DEU=Wenn Sie Nummern manuell zuweisen möchten, aktivieren Sie %1 in %2 %3.;ENU=If you want to enter numbers manually, please activate %1 in %2 %3.';
-      Text002@1002 : TextConst 'DEU="Es ist nicht möglich, Nummern automatisch zuzuweisen. ";ENU="It is not possible to assign numbers automatically. "';
-      Text003@1003 : TextConst 'DEU=Wenn die Anwendung automatisch Nummern zuweisen soll, aktivieren Sie %1 in %2 %3.;ENU=If you want the program to assign numbers automatically, please activate %1 in %2 %3.';
+      Text003@1003 : TextConst '@@@="%1=Default Nos. setting,%2=No. Series table caption,%3=No. Series Code";DEU=Es ist nicht möglich, Nummern automatisch zuzuweisen. Wenn das Programm Nummern automatisch zuweisen soll, aktivieren Sie %1 in %2 %3.;ENU=It is not possible to assign numbers automatically. If you want the program to assign numbers automatically, please activate %1 in %2 %3.';
       Text004@1004 : TextConst 'DEU=Sie können keine neuen Nummern aus der Nummernserie %1 auf %2 zuweisen.;ENU=You cannot assign new numbers from the number series %1 on %2.';
       Text005@1005 : TextConst 'DEU=Sie können keine neuen Nummern aus der Nummernserie %1 zuweisen.;ENU=You cannot assign new numbers from the number series %1.';
       Text006@1006 : TextConst 'DEU=Sie können keine neuen Nummern aus der Nummernserie %1 an einem Datum vor %2 zuweisen.;ENU=You cannot assign new numbers from the number series %1 on a date before %2.';
@@ -34,6 +33,7 @@
       TryNoSeriesCode@1015 : Code[20];
       TrySeriesDate@1016 : Date;
       TryNo@1017 : Code[20];
+      PostErr@1008 : TextConst '@@@="%1=Document No.";DEU=Sie haben mindestens einen Beleg, der vor Beleg Nr. %1 gebucht werden muss, entsprechend der Einrichtung für Nummernserien Ihres Unternehmens.;ENU=You have one or more documents that must be posted before you post document no. %1 according to your company''s No. Series setup.';
 
     [External]
     PROCEDURE TestManual@21(DefaultNoSeriesCode@1000 : Code[20]);
@@ -49,13 +49,22 @@
     END;
 
     [External]
+    PROCEDURE TestManualWithDocumentNo@26(DefaultNoSeriesCode@1000 : Code[20];DocumentNo@1001 : Code[20]);
+    BEGIN
+      IF DefaultNoSeriesCode <> '' THEN BEGIN
+        NoSeries.GET(DefaultNoSeriesCode);
+        IF NOT NoSeries."Manual Nos." THEN
+          ERROR(PostErr,DocumentNo);
+      END;
+    END;
+
+    [External]
     PROCEDURE InitSeries@3(DefaultNoSeriesCode@1000 : Code[20];OldNoSeriesCode@1001 : Code[20];NewDate@1002 : Date;VAR NewNo@1003 : Code[20];VAR NewNoSeriesCode@1004 : Code[20]);
     BEGIN
       IF NewNo = '' THEN BEGIN
         NoSeries.GET(DefaultNoSeriesCode);
         IF NOT NoSeries."Default Nos." THEN
           ERROR(
-            Text002 +
             Text003,
             NoSeries.FIELDCAPTION("Default Nos."),NoSeries.TABLECAPTION,NoSeries.Code);
         IF OldNoSeriesCode <> '' THEN BEGIN
@@ -135,8 +144,8 @@
           NoSeries.Code := NoSeriesRelationship."Series Code";
           NoSeries.MARK := TRUE;
         UNTIL NoSeriesRelationship.NEXT = 0;
-      NoSeries.GET(NoSeriesCode);
-      NoSeries.MARK := TRUE;
+      IF NoSeries.GET(NoSeriesCode) THEN
+        NoSeries.MARK := TRUE;
       NoSeries.MARKEDONLY := TRUE;
     END;
 
@@ -220,6 +229,9 @@
         NoSeriesLine.MODIFY
       ELSE
         LastNoSeriesLine := NoSeriesLine;
+
+      OnAfterGetNextNo3(NoSeriesLine);
+
       EXIT(NoSeriesLine."Last No. Used");
     END;
 
@@ -333,7 +345,7 @@
       EndPos@1004 : Integer;
       TempNo@1005 : Code[20];
     BEGIN
-      IF No <> '' THEN BEGIN
+      IF No <> '' THEN
         IF Length <> 0 THEN BEGIN
           No := DELCHR(GetNoText(No),'<','0');
           TempNo := No;
@@ -342,7 +354,6 @@
           GetIntegerPos(No,StartPos,EndPos);
           ReplaceNoText(No,NewNo,Length,StartPos,EndPos);
         END;
-      END;
     END;
 
     LOCAL PROCEDURE ReplaceNoText@7(VAR No@1000 : Code[20];NewNo@1001 : Code[20];FixedLength@1002 : Integer;StartPos@1003 : Integer;EndPos@1004 : Integer);
@@ -425,6 +436,20 @@
       NoSeriesRelationship.RESET;
       NoSeriesRelationship.SETRANGE(Code,DefaultNoSeriesCode);
       EXIT(NOT NoSeriesRelationship.ISEMPTY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetNextNo3@25(VAR NoSeriesLine@1000 : Record 309);
+    BEGIN
+    END;
+
+    PROCEDURE ClearStateAndGetNextNo@98(NoSeriesCode@1002 : Code[20]) : Code[20];
+    BEGIN
+      CLEAR(LastNoSeriesLine);
+      CLEAR(TryNoSeriesCode);
+      CLEAR(NoSeries);
+
+      EXIT(GetNextNo(NoSeriesCode,WORKDATE,FALSE));
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,6 @@
     OnRun=VAR
             CustPostingGr@1002 : Record 92;
             CustLedgEntry@1004 : Record 21;
-            CustLedgEntry2@1003 : Record 21;
             FinChrgMemoLine@1001 : Record 303;
             ReminderFinChargeEntry@1000 : Record 300;
             FinChrgCommentLine@1006 : Record 306;
@@ -63,6 +62,7 @@
                 DocNo := "Issuing No.";
 
               FinChrgMemoLine.SETRANGE("Finance Charge Memo No.","No.");
+              FinChrgMemoLine.SETRANGE("Detailed Interest Rates Entry",FALSE);
               IF FinChrgMemoLine.FIND('-') THEN
                 REPEAT
                   CASE FinChrgMemoLine.Type OF
@@ -144,17 +144,7 @@
                   FinChrgMemoLine.SETRANGE(Type,FinChrgMemoLine.Type::"Customer Ledger Entry");
                   IF FinChrgMemoLine.FIND('-') THEN
                     REPEAT
-                      CustLedgEntry.GET(FinChrgMemoLine."Entry No.");
-                      CustLedgEntry.SETFILTER("Date Filter",'..%1',"Document Date");
-                      CustLedgEntry.CALCFIELDS("Remaining Amount");
-                      IF CustLedgEntry."Remaining Amount" = 0 THEN BEGIN
-                        CustLedgEntry."Calculate Interest" := FALSE;
-                        CustLedgEntry.MODIFY;
-                      END;
-                      CustLedgEntry2.SETCURRENTKEY("Closed by Entry No.");
-                      CustLedgEntry2.SETRANGE("Closed by Entry No.",CustLedgEntry."Entry No.");
-                      CustLedgEntry2.SETRANGE("Closing Interest Calculated",FALSE);
-                      CustLedgEntry2.MODIFYALL("Closing Interest Calculated",TRUE);
+                      UpdateCustLedgEntriesCalculateInterest(FinChrgMemoLine."Entry No.","Document Date");
                     UNTIL FinChrgMemoLine.NEXT = 0;
                   FinChrgMemoLine.SETRANGE(Type);
                 END;
@@ -174,9 +164,12 @@
                 FinChrgCommentLine.Type::"Finance Charge Memo",FinChrgCommentLine.Type::"Issued Finance Charge Memo","No.",
                 IssuedFinChrgMemoHeader."No.");
 
+              FinChrgMemoLine.SETRANGE("Detailed Interest Rates Entry");
               IF FinChrgMemoLine.FINDSET THEN
                 REPEAT
-                  IF FinChrgMemoLine.Type = FinChrgMemoLine.Type::"Customer Ledger Entry" THEN BEGIN
+                  IF (FinChrgMemoLine.Type = FinChrgMemoLine.Type::"Customer Ledger Entry") AND
+                     NOT FinChrgMemoLine."Detailed Interest Rates Entry"
+                  THEN BEGIN
                     InsertFinChargeEntry(IssuedFinChrgMemoHeader,FinChrgMemoLine);
                     NextEntryNo := NextEntryNo + 1;
                   END;
@@ -265,6 +258,7 @@
         GenJnlLine."System-Created Entry" := SystemCreatedEntry;
         GenJnlLine."Posting No. Series" := "Issuing No. Series";
         GenJnlLine."Salespers./Purch. Code" := '';
+        OnAfterInitGenJnlLine(GenJnlLine,FinChrgMemoHeader);
       END;
     END;
 
@@ -375,6 +369,29 @@
         "User ID" := USERID;
         INSERT;
       END;
+    END;
+
+    LOCAL PROCEDURE UpdateCustLedgEntriesCalculateInterest@9(EntryNo@1000 : Integer;DocumentDate@1003 : Date);
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+      CustLedgerEntry2@1002 : Record 21;
+    BEGIN
+      CustLedgerEntry.GET(EntryNo);
+      CustLedgerEntry.SETFILTER("Date Filter",'..%1',DocumentDate);
+      CustLedgerEntry.CALCFIELDS("Remaining Amount");
+      IF CustLedgerEntry."Remaining Amount" = 0 THEN BEGIN
+        CustLedgerEntry."Calculate Interest" := FALSE;
+        CustLedgerEntry.MODIFY;
+      END;
+      CustLedgerEntry2.SETCURRENTKEY("Closed by Entry No.");
+      CustLedgerEntry2.SETRANGE("Closed by Entry No.",EntryNo);
+      CustLedgerEntry2.SETRANGE("Closing Interest Calculated",FALSE);
+      CustLedgerEntry2.MODIFYALL("Closing Interest Calculated",TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitGenJnlLine@13(VAR GenJnlLine@1000 : Record 81;FinChargeMemoHeader@1001 : Record 302);
+    BEGIN
     END;
 
     [Integration]

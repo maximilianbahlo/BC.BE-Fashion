@@ -2,25 +2,30 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Invoicing konfigurieren;
                ENU=Configure Invoicing];
     PageType=Card;
-    OnInit=BEGIN
-             OnSetPayPalSetupVisible(PayPalVisible);
-             OnSetQuickBooksVisible(QuickBooksVisible);
+    RefreshOnActivate=Yes;
+    OnInit=VAR
+             TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
+           BEGIN
+             TempPaymentServiceSetup.OnRegisterPaymentServiceProviders(TempPaymentServiceSetup);
+             PaymentServicesVisible := NOT TempPaymentServiceSetup.ISEMPTY;
+
+             QuickBooksVisible := O365SalesManagement.GetQuickBooksVisible;
+
+             SetMailProviderVisibility;
            END;
 
-    OnOpenPage=VAR
-                 CalendarEventMangement@1000 : Codeunit 2160;
-               BEGIN
-                 CalendarEventMangement.CreateCalendarEventForCodeunit(TODAY,SyncBusinessInfoTxt,CODEUNIT::"Graph Sync. - Business Profile");
-               END;
+    OnAfterGetCurrRecord=BEGIN
+                           SetMailProviderVisibility;
+                         END;
 
   }
   CONTROLS
@@ -28,51 +33,97 @@
     { 1   ;    ;Container ;
                 ContainerType=ContentArea }
 
-    { 2   ;1   ;Part      ;
+    { 14  ;1   ;Group     ;
+                Visible=GraphMailVisible;
+                GroupType=Group }
+
+    { 16  ;2   ;Part      ;
+                Name=GraphMailPage;
+                CaptionML=[DEU=E-Mail-Konto;
+                           ENU=Email account];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2398;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 15  ;1   ;Group     ;
+                Visible=SmtpMailVisible;
+                GroupType=Group }
+
+    { 2   ;2   ;Part      ;
+                Name=SmtpMailPage;
+                CaptionML=[DEU=E-Mail-Konto;
+                           ENU=Email account];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2335;
-                PartType=Page }
+                Visible=SmtpMailVisible;
+                PartType=Page;
+                UpdatePropagation=Both }
 
     { 4   ;1   ;Part      ;
+                CaptionML=[DEU=E-Mail-Einstellungen;
+                           ENU=Email settings];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2328;
                 PartType=Page }
 
+    { 17  ;1   ;Part      ;
+                CaptionML=[DEU=Rechnungs- und Vorkalkulationsnummern;
+                           ENU=Invoice and estimate numbers];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2339;
+                PartType=Page }
+
     { 3   ;1   ;Part      ;
+                CaptionML=[DEU=Zahlungen;
+                           ENU=Payments];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2338;
                 PartType=Page }
 
-    { 6   ;1   ;Part      ;
+    { 18  ;1   ;Part      ;
+                CaptionML=[DEU=Zahlungsanweisungen;
+                           ENU=Payment instructions];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                PagePartID=Page2345;
-                Visible=PayPalVisible;
+                PagePartID=Page2344;
                 PartType=Page }
 
+    { 6   ;1   ;Part      ;
+                CaptionML=[DEU=Zahlungsverkehre;
+                           ENU=Payment services];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2348;
+                Visible=PaymentServicesVisible;
+                PartType=Page;
+                UpdatePropagation=Both }
+
     { 5   ;1   ;Part      ;
+                CaptionML=[DEU=MwSt.-Sätze;
+                           ENU=VAT rates];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2346;
                 PartType=Page }
 
     { 8   ;1   ;Part      ;
+                CaptionML=[DEU=USt-IdNr.;
+                           ENU=VAT registration no.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2330;
                 PartType=Page }
 
     { 7   ;1   ;Part      ;
+                CaptionML=[DEU=Dienstleistungen;
+                           ENU=Services];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2347;
                 PartType=Page }
 
     { 12  ;1   ;Part      ;
+                CaptionML=[DEU=Intuit QuickBooks;
+                           ENU=Intuit QuickBooks];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2375;
                 Visible=QuickBooksVisible;
-                PartType=Page }
-
-    { 13  ;1   ;Part      ;
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                PagePartID=Page2376;
                 PartType=Page }
 
     { 11  ;1   ;Group     ;
@@ -101,19 +152,20 @@
   CODE
   {
     VAR
-      PayPalVisible@1000 : Boolean;
+      O365SalesManagement@1055 : Codeunit 2107;
+      PaymentServicesVisible@1060 : Boolean;
       ExportInvoicesLbl@1001 : TextConst 'DEU=Überblick zur gesendeten Rechnung;ENU=Send invoice overview';
       QuickBooksVisible@1002 : Boolean;
-      SyncBusinessInfoTxt@1003 : TextConst 'DEU=Abweichende Unternehmensinfos synchronisieren;ENU=Delta sync Business Information';
+      GraphMailVisible@1004 : Boolean;
+      SmtpMailVisible@1005 : Boolean;
 
-    [Integration]
-    LOCAL PROCEDURE OnSetPayPalSetupVisible@1(VAR SetPayPalSettingVisible@1000 : Boolean);
+    LOCAL PROCEDURE SetMailProviderVisibility@2();
+    VAR
+      O365SetupEmail@1002 : Codeunit 2135;
+      GraphMail@1001 : Codeunit 405;
     BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnSetQuickBooksVisible@4(VAR SetQuickBooksVisible@1000 : Boolean);
-    BEGIN
+      SmtpMailVisible := (O365SetupEmail.SMTPEmailIsSetUp AND (NOT GraphMail.IsEnabled)) OR (NOT GraphMail.HasConfiguration);
+      GraphMailVisible := NOT SmtpMailVisible;
     END;
 
     BEGIN

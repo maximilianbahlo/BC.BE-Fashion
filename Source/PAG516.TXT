@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN9.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ReservationLedger;
@@ -109,7 +109,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer an.;
                            ENU=Specifies the line number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
@@ -128,7 +128,7 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -137,15 +137,6 @@
                            ENU=Specifies a description of the entry of the product to be sold. To add a non-transactional text line, fill in the Description field only.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
@@ -157,7 +148,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob für Artikel in dieser Zeile Reservierungen vorgenommen werden können.;
                            ENU=Specifies whether a reservation can be made for items on this line.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Reservation;
                 SourceExpr=Reserve }
 
     { 52  ;2   ;Field     ;
@@ -176,7 +167,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Wert im Feld "Reservierte Menge" fest, in Basiseinheiten ausgedrückt.;
                            ENU=Specifies the value in the Reserved Quantity field, expressed in the base unit of measure.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. (Base)" }
 
     { 28  ;2   ;Field     ;
@@ -195,7 +186,7 @@
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an. Wenn Sie dieses Feld und das Feld "Projektaufgabennr." ausfüllen, wird ein Artikelposten zusammen mit der Verkaufszeile gebucht.;
                            ENU=Specifies the number of the related job. If you fill in this field and the Job Task No. field, then a job ledger entry will be posted together with the sales line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 

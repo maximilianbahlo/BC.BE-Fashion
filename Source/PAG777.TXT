@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,28 +74,28 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the name. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Line Template Name";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Analyseberichtszeile an, auf der das spezifische Diagramm basiert.;
                            ENU=Specifies the number of the analysis report line that the specific chart is based on.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Line Line No.";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the name. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Column Template Name";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Analyseberichtsspalte an, auf der das erweiterte Diagramm basiert.;
                            ENU=Specifies the number of the analysis report column that the advanced chart is based on.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Column Line No.";
                 Visible=FALSE }
 

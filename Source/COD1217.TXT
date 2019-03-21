@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -1236,22 +1236,6 @@
         DocumentType);
     END;
 
-    LOCAL PROCEDURE GetDocumentType@36(EntryNo@1000 : Integer;CurrRecNo@1002 : Integer) : Integer;
-    VAR
-      IntermediateDataImport@1004 : Record 1214;
-      PurchaseHeader@1003 : Record 38;
-      DocumentTypeTxt@1005 : Text[250];
-      DocumentType@1001 : Option;
-    BEGIN
-      DocumentType := -1;
-      WITH IntermediateDataImport DO BEGIN
-        DocumentTypeTxt := GetEntryValue(EntryNo,DATABASE::"Purchase Header",PurchaseHeader.FIELDNO("Document Type"),0,CurrRecNo);
-        IF EVALUATE(DocumentType,DocumentTypeTxt) THEN;
-      END;
-      EXIT(DocumentType)
-    END;
-
-    [Internal]
     PROCEDURE GetDocumentTypeOptionString@37(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1263,7 +1247,6 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONSTRING)));
     END;
 
-    [Internal]
     PROCEDURE GetDocumentTypeOptionCaption@27(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1275,7 +1258,6 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONCAPTION)));
     END;
 
-    [Internal]
     PROCEDURE ConstructDocumenttypeUnknownErr@13() : Text;
     VAR
       PurchaseHeader@1002 : Record 38;
@@ -1299,11 +1281,16 @@
       PurchasesPayablesSetup@1002 : Record 312;
       TextToAccountMapping@1005 : Record 1251;
       PurchaseHeader@1007 : Record 38;
+      IntermediateDataImport@1012 : Record 1214;
+      DocumentTypeTxt@1013 : Text;
       DocumentType@1004 : Option;
       DefaultGLAccount@1008 : Code[20];
       CountOfResult@1010 : Integer;
     BEGIN
-      DocumentType := GetDocumentType(EntryNo,HeaderRecordNo);
+      DocumentTypeTxt := IntermediateDataImport.GetEntryValue(
+          EntryNo,DATABASE::"Purchase Header",PurchaseHeader.FIELDNO("Document Type"),0,HeaderRecordNo);
+      IF NOT EVALUATE(DocumentType,DocumentTypeTxt) THEN
+        EXIT('');
 
       CountOfResult := TextToAccountMapping.SearchEnteriesInText(TextToAccountMapping,LineDescription,VendorNo);
       IF CountOfResult = 1 THEN

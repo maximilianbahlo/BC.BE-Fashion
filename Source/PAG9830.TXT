@@ -2,17 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Benutzergruppen;
                ENU=User Groups];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table9000;
     DataCaptionFields=Code,Name;
     PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 IF PermissionManager.IsIntelligentCloud THEN
+                   SETRANGE(Code,PermissionManager.GetIntelligentCloudTok);
+               END;
+
     OnAfterGetRecord=BEGIN
                        IF Code = '' THEN
                          YourProfileID := ''
@@ -87,7 +94,7 @@
                                  ENU=Copy User Group];
                       ToolTipML=[DEU=Dient zum Erstellen einer Kopie der aktuellen Benutzergruppe mit einem von Ihnen angegebenen Namen.;
                                  ENU=Create a copy of the current user group with a name that you specify.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Copy;
                       OnAction=VAR
                                  UserGroup@1035 : Record 9000;
@@ -102,7 +109,7 @@
                                  ENU=Export User Groups];
                       ToolTipML=[DEU=Vorhandene Benutzergruppen in eine XML-Datei exportieren;
                                  ENU=Export the existing user groups to an XML file.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ExportFile;
                       OnAction=BEGIN
                                  ExportUserGroups('');
@@ -114,7 +121,7 @@
                                  ENU=Import User Groups];
                       ToolTipML=[DEU=Benutzergruppen aus einer XML-Datei importieren;
                                  ENU=Import user groups from an XML file.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Import;
                       OnAction=BEGIN
                                  ImportUserGroups('');
@@ -183,7 +190,7 @@
                 SystemPartID=Notes }
 
     { 7   ;1   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PartType=System;
                 SystemPartID=MyNotes }
 
@@ -195,6 +202,7 @@
   CODE
   {
     VAR
+      PermissionManager@1002 : Codeunit 9002;
       YourProfileID@1000 : Code[30];
 
     BEGIN

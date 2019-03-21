@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
             PurchLine.COPY(Rec);
 
             IF PurchHeader.GET("Document Type","Document No.") THEN BEGIN
-              ApplyDefaultInvoiceDiscount(0,PurchHeader);
+              ApplyDefaultInvoiceDiscount(PurchHeader."Invoice Discount Value",PurchHeader);
               // on new order might be no line
               IF GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
             END;
@@ -27,31 +27,23 @@
   {
     VAR
       InvDiscBaseAmountIsZeroErr@1000 : TextConst 'DEU=Es gibt keinen Betrag, auf den Sie einen Rechnungsrabatt anwenden können.;ENU=There is no amount that you can apply an invoice discount to.';
-      InvDiscSetToZeroMsg@1001 : TextConst '@@@=%1 - Invoice discount amount, %2 Previous value of Invoice discount amount;DEU=Der aktuelle %1 beträgt %2.\\Der Wert wird auf Null gesetzt, weil sich die Summe geändert hat. Überprüfen Sie die neue Summe, und geben Sie dann den %1 ein.;ENU=The current %1 is %2.\\The value will be set to zero because the total has changed. Review the new total and then re-enter the %1.';
       AmountInvDiscErr@1002 : TextConst 'DEU=%1 (manuell) ist nicht zulässig.;ENU=Manual %1 is not allowed.';
 
     [External]
     PROCEDURE ApplyDefaultInvoiceDiscount@5(InvoiceDiscountAmount@1000 : Decimal;VAR PurchHeader@1001 : Record 38);
     VAR
-      AutoFormatManagement@1004 : Codeunit 45;
-      PreviousInvoiceDiscountAmount@1003 : Decimal;
-      ShowSetToZeroMessage@1002 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
       IF NOT ShouldRedistributeInvoiceDiscountAmount(PurchHeader) THEN
         EXIT;
 
-      IF PurchHeader."Invoice Discount Calculation" = PurchHeader."Invoice Discount Calculation"::Amount THEN BEGIN
-        PreviousInvoiceDiscountAmount := PurchHeader."Invoice Discount Value";
-        ShowSetToZeroMessage := (InvoiceDiscountAmount = 0) AND (PurchHeader."Invoice Discount Value" <> 0);
-        ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,PurchHeader);
-        IF ShowSetToZeroMessage THEN
-          MESSAGE(
-            STRSUBSTNO(
-              InvDiscSetToZeroMsg,
-              PurchHeader.FIELDCAPTION("Invoice Discount Amount"),
-              FORMAT(PreviousInvoiceDiscountAmount,0,AutoFormatManagement.AutoFormatTranslate(1,PurchHeader."Currency Code"))));
-      END ELSE
-        ApplyInvDiscBasedOnPct(PurchHeader);
+      IsHandled := FALSE;
+      OnBeforeApplyDefaultInvoiceDiscount(PurchHeader,IsHandled);
+      IF NOT IsHandled THEN
+        IF PurchHeader."Invoice Discount Calculation" = PurchHeader."Invoice Discount Calculation"::Amount THEN
+          ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,PurchHeader)
+        ELSE
+          ApplyInvDiscBasedOnPct(PurchHeader);
 
       ResetRecalculateInvoiceDisc(PurchHeader);
     END;
@@ -65,7 +57,7 @@
     BEGIN
       WITH PurchHeader DO BEGIN
         IF NOT InvoiceDiscIsAllowed("Invoice Disc. Code") THEN
-          ERROR(STRSUBSTNO(AmountInvDiscErr,FIELDCAPTION("Invoice Discount Amount")));
+          ERROR(AmountInvDiscErr,FIELDCAPTION("Invoice Discount Amount"));
 
         PurchLine.SETRANGE("Document No.","No.");
         PurchLine.SETRANGE("Document Type","Document Type");
@@ -85,9 +77,9 @@
         "Invoice Discount Calculation" := "Invoice Discount Calculation"::Amount;
         "Invoice Discount Value" := InvoiceDiscountAmount;
 
-        MODIFY;
-
         ResetRecalculateInvoiceDisc(PurchHeader);
+
+        MODIFY;
       END;
     END;
 
@@ -133,19 +125,17 @@
           "Invoice Discount Calculation"::None,
           "Invoice Discount Calculation"::Amount:
             BEGIN
+              InvoiceDiscountValue := "Invoice Discount Amount";
+
               CalcAmountWithDiscountAllowed(PurchHeader,AmountIncludingVATDiscountAllowed,AmountDiscountAllowed);
+
               IF AmountDiscountAllowed + InvoiceDiscountValue = 0 THEN
                 EXIT(0);
-
-              IF "Invoice Discount Calculation" = "Invoice Discount Calculation"::None THEN
-                InvoiceDiscountValue := "Invoice Discount Amount"
-              ELSE
-                InvoiceDiscountValue := "Invoice Discount Value";
 
               IF "Prices Including VAT" THEN
                 EXIT(ROUND(InvoiceDiscountValue / (AmountIncludingVATDiscountAllowed + InvoiceDiscountValue) * 100,0.01));
 
-              EXIT(ROUND(InvoiceDiscountValue / (AmountDiscountAllowed + InvoiceDiscountValue) * 100,0.01));
+              EXIT(ROUND(InvoiceDiscountValue / AmountDiscountAllowed * 100,0.01));
             END;
         END;
       END;
@@ -157,10 +147,15 @@
     PROCEDURE ShouldRedistributeInvoiceDiscountAmount@101(PurchHeader@1001 : Record 38) : Boolean;
     VAR
       PurchPayablesSetup@1000 : Record 312;
-      DummyApplicationAreaSetup@1002 : Record 9178;
+      ApplicationAreaMgmtFacade@1002 : Codeunit 9179;
+      IsHandled@1003 : Boolean;
     BEGIN
-      PurchHeader.CALCFIELDS("Recalculate Invoice Disc.");
+      IsHandled := FALSE;
+      OnBeforeShouldRedistributeInvoiceDiscountAmount(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT(TRUE);
 
+      PurchHeader.CALCFIELDS("Recalculate Invoice Disc.");
       IF NOT PurchHeader."Recalculate Invoice Disc." THEN
         EXIT(FALSE);
 
@@ -170,7 +165,7 @@
         EXIT(FALSE);
 
       PurchPayablesSetup.GET;
-      IF (NOT DummyApplicationAreaSetup.IsFoundationEnabled AND
+      IF (NOT ApplicationAreaMgmtFacade.IsFoundationEnabled AND
           (NOT PurchPayablesSetup."Calc. Inv. Discount" AND
            (PurchHeader."Invoice Discount Calculation" = PurchHeader."Invoice Discount Calculation"::None)))
       THEN
@@ -186,6 +181,7 @@
     BEGIN
       PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
       PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+      PurchLine.SETRANGE("Recalculate Invoice Disc.",TRUE);
       PurchLine.MODIFYALL("Recalculate Invoice Disc.",FALSE);
 
       OnAfterResetRecalculateInvoiceDisc(PurchHeader);
@@ -203,11 +199,12 @@
     PROCEDURE InvoiceDiscIsAllowed@2(InvDiscCode@1001 : Code[20]) : Boolean;
     VAR
       PurchasesPayablesSetup@1000 : Record 312;
-      DummyApplicationAreaSetup@1002 : Record 9178;
     BEGIN
       PurchasesPayablesSetup.GET;
-      EXIT((DummyApplicationAreaSetup.IsFoundationEnabled OR NOT
-            (PurchasesPayablesSetup."Calc. Inv. Discount" AND VendorInvDiscRecExists(InvDiscCode))));
+      IF NOT PurchasesPayablesSetup."Calc. Inv. Discount" THEN
+        EXIT(TRUE);
+
+      EXIT(NOT VendorInvDiscRecExists(InvDiscCode));
     END;
 
     LOCAL PROCEDURE CalcAmountWithDiscountAllowed@9(PurchHeader@1003 : Record 38;VAR AmountIncludingVATDiscountAllowed@1000 : Decimal;VAR AmountDiscountAllowed@1001 : Decimal);
@@ -218,14 +215,24 @@
         SETRANGE("Document Type",PurchHeader."Document Type");
         SETRANGE("Document No.",PurchHeader."No.");
         SETRANGE("Allow Invoice Disc.",TRUE);
-        CALCSUMS(Amount,"Amount Including VAT");
+        CALCSUMS(Amount,"Amount Including VAT","Inv. Discount Amount");
         AmountIncludingVATDiscountAllowed := "Amount Including VAT";
-        AmountDiscountAllowed := Amount;
+        AmountDiscountAllowed := Amount + "Inv. Discount Amount";
       END;
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterResetRecalculateInvoiceDisc@3(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyDefaultInvoiceDiscount@10(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShouldRedistributeInvoiceDiscountAmount@11(VAR PurchaseHeader@1001 : Record 38;VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 

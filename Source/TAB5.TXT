@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,9 @@
 
                CurrForFinChrgTerms.SETRANGE("Fin. Charge Terms Code",Code);
                CurrForFinChrgTerms.DELETEALL;
+
+               FinChrgInterestRate.SETRANGE("Fin. Charge Terms Code",Code);
+               FinChrgInterestRate.DELETEALL;
              END;
 
     CaptionML=[DEU=Zinskondition;
@@ -26,7 +29,14 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Interest Rate       ;Decimal       ;CaptionML=[DEU=Zinssatz;
+    { 2   ;   ;Interest Rate       ;Decimal       ;OnValidate=BEGIN
+                                                                FinChrgInterestRate.RESET;
+                                                                FinChrgInterestRate.SETRANGE("Fin. Charge Terms Code",Code);
+                                                                IF NOT FinChrgInterestRate.ISEMPTY THEN
+                                                                  MESSAGE(InterestRateNotificationMsg);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zinssatz;
                                                               ENU=Interest Rate];
                                                    DecimalPlaces=0:5;
                                                    MinValue=0;
@@ -67,6 +77,8 @@
                                                               ENU=Line Description] }
     { 16  ;   ;Add. Line Fee in Interest;Boolean  ;CaptionML=[DEU=Zusätzliche Positionsgebühr auf Zinsen;
                                                               ENU=Add. Line Fee in Interest] }
+    { 30  ;   ;Detailed Lines Description;Text50  ;CaptionML=[DEU=Detaillierte Zeilenbeschreibung;
+                                                              ENU=Detailed Lines Description] }
   }
   KEYS
   {
@@ -81,6 +93,8 @@
     VAR
       FinChrgText@1000 : Record 301;
       CurrForFinChrgTerms@1001 : Record 328;
+      InterestRateNotificationMsg@1002 : TextConst 'DEU=Dieser Zinssatz wird nur verwendet, wenn kein entsprechender Zinssatz pro Datum eingegeben wurde.;ENU=This interest rate will only be used if no relevant interest rate per date has been entered.';
+      FinChrgInterestRate@1003 : Record 572;
 
     BEGIN
     END.

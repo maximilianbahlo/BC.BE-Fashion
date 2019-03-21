@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,6 @@
       EmptyFileMsg@1006 : TextConst 'DEU=Sie haben einen eingehenden Beleg auf Basis einer leere Datei erstellt. Versuchen Sie es erneut mit einer Datei, die tatsächlich die zu importierenden Daten enthält.;ENU=You have created an incoming document based on an empty file. Try again with a file that contains data that you want to import.';
       IsTestMode@1007 : Boolean;
 
-    [Internal]
     PROCEDURE UploadFile@2(VAR IncomingDocumentAttachment@1000 : Record 133;VAR FileName@1003 : Text);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -44,7 +43,6 @@
       IncomingDocumentAttachment.Content := TempBlob.Blob;
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@6(VAR IncomingDocumentAttachment@1003 : Record 133;FileName@1000 : Text) : Boolean;
     VAR
       IncomingDocument@1004 : Record 130;
@@ -65,7 +63,7 @@
           IF FileManagement.ServerFileExists(FileName) THEN
             FileManagement.BLOBImportFromServerFile(TempBlob,FileName)
           ELSE
-            FileManagement.BLOBImportFromServerFile(TempBlob,FileManagement.UploadFileSilent(FileName));
+            FileManagement.BLOBImportFromServerFile(TempBlob,FileManagement.UploadFileToServer(FileName));
           Content := TempBlob.Blob;
         END;
 

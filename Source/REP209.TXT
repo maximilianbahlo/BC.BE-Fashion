@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verk.-Reserv.-Verfügbarkeit;
                ENU=Sales Reservation Avail.];
+    ApplicationArea=#Reservation;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -297,7 +299,7 @@
                              ENU=Show Sales Lines];
                   ToolTipML=[DEU=Gibt an, ob der Bericht eine Zeile für jede Verkaufszeile enthalten soll. Wenn Sie das Kontrollkästchen nicht aktivieren, umfasst der Bericht eine Zeile für jeden Beleg.;
                              ENU=Specifies if you want the report to include a line for each sales line. If you do not place a check mark in the check box, the report will include one line for each document.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ShowSalesLines;
                   OnValidate=BEGIN
                                IF NOT ShowSalesLines THEN
@@ -311,7 +313,7 @@
                              ENU=Show Reservation Entries];
                   ToolTipML=[DEU=Gibt an, ob der Bericht Reservierungsposten enthalten soll. Der Reservierungsposten wird unter der Zeile ausgedruckt, für die die Artikel reserviert wurden. Sie können diese Option nur nutzen, wenn Sie auch das Kontrollkästchen "Verkaufszeilen anzeigen" aktiviert haben.;
                              ENU=Specifies if you want the report to include reservation entries. The reservation entry will be printed below the line for which the items have been reserved. You can only use this option if you have also placed a check mark in the Show Sales Lines check box.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ShowReservationEntries;
                   OnValidate=BEGIN
                                IF ShowReservationEntries AND NOT ShowSalesLines THEN
@@ -325,7 +327,7 @@
                              ENU=Modify Qty. to Ship in Order Lines];
                   ToolTipML=[DEU=Gibt an, ob das Programm die Menge, die zur Lieferung zur Verfügung steht, in das Feld "Zu liefern" in den Verkaufszeilen eingeben soll.;
                              ENU=Specifies if you want the program to enter the quantity that is available for shipment in the Qty. to Ship field on the sales lines.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Reservation;
                   SourceExpr=ModifyQtyToShip;
                   MultiLine=Yes }
 

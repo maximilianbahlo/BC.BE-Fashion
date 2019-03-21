@@ -2,56 +2,29 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Pakete konfigurieren;
-               ENU=Config. Packages];
+    CaptionML=[DEU=Konfigurationspakete;
+               ENU=Configuration Packages];
+    ApplicationArea=#Suite;
     SourceTable=Table8623;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Config. Package Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Paket;
                                 ENU=New,Process,Report,Manage,Package];
-    OnInit=BEGIN
-             SetActionVisibility;
-           END;
-
     OnOpenPage=VAR
-                 PermissionManager@1001 : Codeunit 9002;
-                 OriginalFilterGroup@1000 : Integer;
+                 ConfigurationPackageFile@1000 : Record 2000000170;
+                 ConfigPackage@1001 : Record 8623;
                BEGIN
-                 IF PermissionManager.SoftwareAsAService THEN BEGIN
-                   CheckSaaSPackage;
-                   OriginalFilterGroup := FILTERGROUP;
-                   FILTERGROUP(25);
-                   SETFILTER(Code,SaaSPackageCodeTxt);
-                   FILTERGROUP(OriginalFilterGroup);
-                 END;
+                 ImportPredefinedPackageVisible := NOT ConfigurationPackageFile.ISEMPTY;
+                 AditionalOptionsEnabled := ConfigPackage.WRITEPERMISSION;
                END;
-
-    OnNewRecord=BEGIN
-                  IF NOT ActionVisible THEN
-                    ERROR(UnsupportedNewErr);
-                END;
-
-    OnInsertRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedEditErr);
-                   END;
-
-    OnModifyRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedEditErr);
-                   END;
-
-    OnDeleteRecord=BEGIN
-                     IF NOT ActionVisible THEN
-                       ERROR(UnsupportedDeleteErr);
-                   END;
 
     ActionList=ACTIONS
     {
@@ -66,8 +39,9 @@
                                  ENU=Export Package];
                       ToolTipML=[DEU=Erstellt eine .rapidstart-Datei, die die Paketinhalte in einem komprimierten Format liefert. Konfigurationsfragebögen, Konfigurationsvorlagen und das Konfigurationsarbeitsblatt werden dem Paket automatisch hinzugefügt, es sei denn, Sie entscheiden sich speziell dafür, sie auszuschließen.;
                                  ENU=Create a .rapidstart file that which delivers the package contents in a compressed format. Configuration questionnaires, configuration templates, and the configuration worksheet are added to the package automatically unless you specifically decide to exclude them.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       PromotedIsBig=Yes;
                       Image=Export;
                       PromotedCategory=Process;
@@ -82,13 +56,45 @@
                                  ENU=Import Package];
                       ToolTipML=[DEU=Importiert eine .rapidstart-Paketdatei.;
                                  ENU=Import a .rapidstart package file.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       PromotedIsBig=Yes;
                       Image=Import;
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  ConfigXMLExchange.ImportPackageXMLFromClient;
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Vordefiniertes Paket importieren;
+                                 ENU=Import Predefined Package];
+                      ToolTipML=[DEU=Importiert eine der mit Paketen installierten Dateien, z. B. Bewertung oder Standard.;
+                                 ENU=Import one of the preloaded files with packages, such as Evaluation or Standard.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ImportPredefinedPackageVisible;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TempBlob@1005 : TEMPORARY Record 99008535;
+                                 TempBlobUncompressed@1002 : TEMPORARY Record 99008535;
+                                 ConfigurationPackageFile@1001 : Record 2000000170;
+                                 ConfigurationPackageFiles@1000 : Page 1800;
+                                 InStream@1003 : InStream;
+                               BEGIN
+                                 ConfigurationPackageFiles.LOOKUPMODE(TRUE);
+                                 IF ConfigurationPackageFiles.RUNMODAL <> ACTION::LookupOK THEN
+                                   EXIT;
+
+                                 ConfigurationPackageFiles.GETRECORD(ConfigurationPackageFile);
+                                 ConfigurationPackageFile.CALCFIELDS(Package);
+                                 TempBlob.Blob := ConfigurationPackageFile.Package;
+                                 ConfigXMLExchange.DecompressPackageToBlob(TempBlob,TempBlobUncompressed);
+                                 TempBlobUncompressed.Blob.CREATEINSTREAM(InStream);
+                                 ConfigXMLExchange.ImportPackageXMLFromStream(InStream);
                                END;
                                 }
       { 11      ;2   ;Action    ;
@@ -98,6 +104,7 @@
                                  ENU=Export the data in the package to Excel.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ExportToExcel;
                       PromotedCategory=Category5;
                       OnAction=VAR
@@ -118,6 +125,7 @@
                                  ENU=Begin the migration of legacy data.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ImportExcel;
                       PromotedCategory=Category5;
                       OnAction=VAR
@@ -135,7 +143,7 @@
                                  ENU=Get Tables];
                       ToolTipML=[DEU=Wählt Tabellen aus, die Sie dem Konfigurationspaket hinzufügen möchten.;
                                  ENU=Select tables that you want to add to the configuration package.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GetLines;
@@ -175,7 +183,7 @@
                                  ENU=Copy Package];
                       ToolTipML=[DEU=Kopiert ein vorhandenes Konfigurationspaket, um ein neues Paket auf Grundlage desselben Inhalts zu erstellen.;
                                  ENU=Copy an existing configuration package to create a new package based on the same content.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=CopyWorksheet;
                       OnAction=VAR
                                  CopyPackage@1000 : Report 8615;
@@ -243,7 +251,7 @@
                                  ENU=Export to Translation];
                       ToolTipML=[DEU=Die Daten in eine Datei, die sich zur Übersetzung eignet, exportieren.;
                                  ENU=Export the data to a file that is suited translation.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Visible=FALSE;
                       Image=Export;
                       OnAction=VAR
@@ -331,62 +339,8 @@
       ValidatingTableRelationsMsg@1004 : TextConst 'DEU=Tabellenrelationen werden überprüft;ENU=Validating table relations';
       ValidationCanceledMsg@1001 : TextConst 'DEU=Überprüfung abgebrochen.;ENU=Validation canceled.';
       BackgroundSessionId@1007 : Integer;
-      ActionVisible@1006 : Boolean;
-      UnsupportedNewErr@1008 : TextConst 'DEU=Sie können keine neuen Konfigurationspakete erstellen.;ENU=You cannot create new Config. Packages.';
-      UnsupportedEditErr@1009 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht bearbeiten.;ENU=You cannot edit Config. Packages.';
-      UnsupportedDeleteErr@1010 : TextConst 'DEU=Sie können "Pakete konfigurieren" nicht löschen.;ENU=You cannot delete Config. Packages.';
-      SaaSPackageCodeTxt@1011 : TextConst '@@@={Locked};DEU=DYNAMICS365;ENU=DYNAMICS365';
-      PackageUpdateQst@1013 : TextConst 'DEU=Das Dynamics NAV-Paket aktualisieren?;ENU=Update the Dynamics NAV Package?';
-      UpdateErrorMsg@1012 : TextConst 'DEU=Das Dynamics NAV-Paket kann nicht aktualisiert werden.;ENU=Unable to update the Dynamics NAV package.';
-      OldSaaSPackageCodeTxt@1014 : TextConst '@@@={Locked};DEU=D365;ENU=D365';
-
-    LOCAL PROCEDURE SetActionVisibility@1();
-    VAR
-      ApplicationAreaSetup@1001 : Record 9178;
-    BEGIN
-      ActionVisible := NOT ApplicationAreaSetup.IsFoundationEnabled;  // Only hide for Basic and Suite
-    END;
-
-    LOCAL PROCEDURE CheckSaaSPackage@2();
-    VAR
-      ConfigPackage@1001 : Record 8623;
-    BEGIN
-      IF NOT ConfigPackage.WRITEPERMISSION THEN
-        EXIT;
-
-      DeleteOldSaaSPackage;
-
-      IF NOT ConfigPackage.GET(SaaSPackageCodeTxt) THEN BEGIN
-        CODEUNIT.RUN(CODEUNIT::"Create D365 RapidStart Package");
-        EXIT;
-      END;
-
-      IF IsNewerSaaSPackage THEN
-        IF CONFIRM(PackageUpdateQst,FALSE) THEN
-          IF ConfigPackage.DELETE(TRUE) THEN
-            CODEUNIT.RUN(CODEUNIT::"Create D365 RapidStart Package")
-          ELSE
-            MESSAGE(UpdateErrorMsg);
-    END;
-
-    LOCAL PROCEDURE IsNewerSaaSPackage@3() : Boolean;
-    VAR
-      ConfigPackageField@1000 : Record 8616;
-    BEGIN
-      IF ConfigPackageField.GET(SaaSPackageCodeTxt,3,8) THEN
-        IF ConfigPackageField."Include Field" = FALSE THEN
-          EXIT(FALSE);
-
-      EXIT(TRUE);
-    END;
-
-    LOCAL PROCEDURE DeleteOldSaaSPackage@5();
-    VAR
-      ConfigPackage@1000 : Record 8623;
-    BEGIN
-      IF ConfigPackage.GET(OldSaaSPackageCodeTxt) THEN
-        ConfigPackage.DELETE(TRUE);
-    END;
+      ImportPredefinedPackageVisible@1006 : Boolean;
+      AditionalOptionsEnabled@1008 : Boolean;
 
     BEGIN
     END.

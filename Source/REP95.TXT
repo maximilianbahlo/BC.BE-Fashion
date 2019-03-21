@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
-                                 ERROR(STRSUBSTNO(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date")));
+                                 ERROR(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date"));
 
                                Window.OPEN(
                                  Text004 +
@@ -213,7 +213,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das erste Datum an, das in der Datumskomprimierung enthalten sein soll. Alle MwSt.-Posten werden ab diesem Datum bis zum Feld "Enddatum" von der Komprimierung erfasst.;
                              ENU=Specifies the first date to be included in the date compression. The compression affects all VAT entries from this date to the Ending Date field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
@@ -221,7 +221,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das letzte Datum an, das in der Datumskomprimierung enthalten sein soll. Alle MwSt.-Posten werden ab dem Startdatum von der Komprimierung erfasst.;
                              ENU=Specifies the last date to be included in the date compression. The compression affects all VAT entries from the Starting Date field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
       { 3   ;2   ;Field     ;
@@ -231,7 +231,7 @@
                              ENU=Specifies the length of the period whose entries will be combined. To see the options, choose the field.];
                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=Day,Week,Month,Quarter,Year,Period];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntrdDateComprReg."Period Length" }
 
       { 1907651001;2;Group  ;
@@ -243,7 +243,7 @@
                              ENU=Document No.];
                   ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""Belegnummer"" behalten möchten. ";
                              ENU="Specifies if you want to retain the contents of the Document No. field. "];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[1] }
 
       { 5   ;3   ;Field     ;
@@ -251,7 +251,7 @@
                              ENU=Bill-to/Pay-to No.];
                   ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""Rech. an/Zahlung an Nr."" behalten möchten. ";
                              ENU="Specifies whether you want to retain the contents of the Bill-to/Pay-to No. field. "];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[2] }
 
       { 6   ;3   ;Field     ;
@@ -259,7 +259,7 @@
                              ENU=EU 3-Party Trade];
                   ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""EU-Dreiecksgeschäft"" behalten möchten. ";
                              ENU="Specifies if you want to retain the contents of the EU 3-Party Trade field. "];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[3] }
 
       { 7   ;3   ;Field     ;
@@ -267,7 +267,7 @@
                              ENU=Country/Region Code];
                   ToolTipML=[DEU=Gibt an, ob Sie die Inhalte des Felds "Land/die Region für die Adresse" behalten möchten.;
                              ENU=Specifies if you want to retain the address country/region field contents.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[4] }
 
       { 8   ;3   ;Field     ;
@@ -275,7 +275,7 @@
                              ENU=Internal Ref. No.];
                   ToolTipML=[DEU=Gibt an, ob Sie die Inhalte des Felds "Interne Referenznr." behalten möchten.;
                              ENU=Specifies if you want to retain the contents of the Internal Ref. No. field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[5] }
 
     }

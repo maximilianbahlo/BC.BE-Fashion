@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Assembly;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -103,7 +103,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -114,7 +114,7 @@
                                  ENU=Comments];
                       ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 907;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   Document No.=FIELD(Document No.),
@@ -211,7 +211,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 12  ;2   ;Field     ;
@@ -287,14 +287,14 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=false }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=False }
 
@@ -327,7 +327,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montageauftragszeile reserviert wurden.;
                            ENU=Specifies how many units of the assembly component have been reserved for this assembly order line.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity" }
 
     { 46  ;2   ;Field     ;

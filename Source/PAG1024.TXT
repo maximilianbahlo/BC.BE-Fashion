@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                 SourceExpr=PL[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -75,7 +75,7 @@
                 SourceExpr=PL[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -89,7 +89,7 @@
                 SourceExpr=PL[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -103,7 +103,7 @@
                 SourceExpr=PL[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -126,7 +126,7 @@
                 SourceExpr=CL[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -140,7 +140,7 @@
                 SourceExpr=CL[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -154,7 +154,7 @@
                 SourceExpr=CL[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -168,7 +168,7 @@
                 SourceExpr=CL[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -191,7 +191,7 @@
                 SourceExpr=PL[1] - CL[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -205,7 +205,7 @@
                 SourceExpr=PL[5] - CL[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -219,7 +219,7 @@
                 SourceExpr=PL[9] - CL[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -233,7 +233,7 @@
                 SourceExpr=PL[13] - CL[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -256,7 +256,7 @@
                 SourceExpr=PL[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -270,7 +270,7 @@
                 SourceExpr=PL[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -284,7 +284,7 @@
                 SourceExpr=PL[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -298,7 +298,7 @@
                 SourceExpr=PL[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -317,7 +317,7 @@
                 SourceExpr=CL[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -331,7 +331,7 @@
                 SourceExpr=CL[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -345,7 +345,7 @@
                 SourceExpr=CL[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -359,7 +359,7 @@
                 SourceExpr=CL[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -378,7 +378,7 @@
                 SourceExpr=PL[2] - CL[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -392,7 +392,7 @@
                 SourceExpr=PL[6] - CL[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -406,7 +406,7 @@
                 SourceExpr=PL[10] - CL[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -420,7 +420,7 @@
                 SourceExpr=PL[14] - CL[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -443,7 +443,7 @@
                 SourceExpr=PL[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -457,7 +457,7 @@
                 SourceExpr=PL[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -471,7 +471,7 @@
                 SourceExpr=PL[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -485,7 +485,7 @@
                 SourceExpr=PL[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -504,7 +504,7 @@
                 SourceExpr=CL[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -518,7 +518,7 @@
                 SourceExpr=CL[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -532,7 +532,7 @@
                 SourceExpr=CL[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -546,7 +546,7 @@
                 SourceExpr=CL[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -565,7 +565,7 @@
                 SourceExpr=PL[3] - CL[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -579,7 +579,7 @@
                 SourceExpr=CL[7] - CL[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -593,7 +593,7 @@
                 SourceExpr=PL[11] - CL[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -607,7 +607,7 @@
                 SourceExpr=PL[15] - CL[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -630,7 +630,7 @@
                 SourceExpr=PL[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -644,7 +644,7 @@
                 SourceExpr=PL[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -658,7 +658,7 @@
                 SourceExpr=PL[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -672,7 +672,7 @@
                 SourceExpr=PL[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 
@@ -691,7 +691,7 @@
                 SourceExpr=CL[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -705,7 +705,7 @@
                 SourceExpr=CL[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -719,7 +719,7 @@
                 SourceExpr=CL[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(1,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -733,7 +733,7 @@
                 SourceExpr=CL[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(1,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 
@@ -752,7 +752,7 @@
                 SourceExpr=PL[4] - CL[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -766,7 +766,7 @@
                 SourceExpr=PL[8] - CL[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -780,7 +780,7 @@
                 SourceExpr=PL[12] - CL[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(3,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -794,7 +794,7 @@
                 SourceExpr=PL[16] - CL[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 
@@ -828,7 +828,7 @@
                 SourceExpr=P[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -842,7 +842,7 @@
                 SourceExpr=P[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -856,7 +856,7 @@
                 SourceExpr=P[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -870,7 +870,7 @@
                 SourceExpr=P[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -889,7 +889,7 @@
                 SourceExpr=C[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -903,7 +903,7 @@
                 SourceExpr=C[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -917,7 +917,7 @@
                 SourceExpr=C[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -931,7 +931,7 @@
                 SourceExpr=C[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -950,7 +950,7 @@
                 SourceExpr=P[1] - C[1];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,1,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(1,TRUE);
                             END;
                              }
 
@@ -964,7 +964,7 @@
                 SourceExpr=P[5] - C[5];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(1,TRUE);
                             END;
                              }
 
@@ -978,7 +978,7 @@
                 SourceExpr=P[9] - C[9];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,1,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(1,FALSE);
                             END;
                              }
 
@@ -992,7 +992,7 @@
                 SourceExpr=P[13] - C[13];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(1,FALSE);
                             END;
                              }
 
@@ -1015,7 +1015,7 @@
                 SourceExpr=P[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -1029,7 +1029,7 @@
                 SourceExpr=P[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -1043,7 +1043,7 @@
                 SourceExpr=P[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -1057,7 +1057,7 @@
                 SourceExpr=P[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -1076,7 +1076,7 @@
                 SourceExpr=C[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -1090,7 +1090,7 @@
                 SourceExpr=C[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -1104,7 +1104,7 @@
                 SourceExpr=C[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -1118,7 +1118,7 @@
                 SourceExpr=C[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -1137,7 +1137,7 @@
                 SourceExpr=P[2] - C[2];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,2,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(2,TRUE);
                             END;
                              }
 
@@ -1151,7 +1151,7 @@
                 SourceExpr=P[6] - C[6];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(2,TRUE);
                             END;
                              }
 
@@ -1165,7 +1165,7 @@
                 SourceExpr=P[10] - C[10];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,2,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(2,FALSE);
                             END;
                              }
 
@@ -1179,7 +1179,7 @@
                 SourceExpr=P[14] - C[14];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(2,FALSE);
                             END;
                              }
 
@@ -1202,7 +1202,7 @@
                 SourceExpr=P[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -1216,7 +1216,7 @@
                 SourceExpr=P[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -1230,7 +1230,7 @@
                 SourceExpr=P[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -1244,7 +1244,7 @@
                 SourceExpr=P[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -1263,7 +1263,7 @@
                 SourceExpr=C[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -1277,7 +1277,7 @@
                 SourceExpr=C[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -1291,7 +1291,7 @@
                 SourceExpr=C[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -1305,7 +1305,7 @@
                 SourceExpr=C[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -1324,7 +1324,7 @@
                 SourceExpr=P[3] - C[3];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,3,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(3,TRUE);
                             END;
                              }
 
@@ -1338,7 +1338,7 @@
                 SourceExpr=C[7] - C[7];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(3,TRUE);
                             END;
                              }
 
@@ -1352,7 +1352,7 @@
                 SourceExpr=P[11] - C[11];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,3,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(3,FALSE);
                             END;
                              }
 
@@ -1366,7 +1366,7 @@
                 SourceExpr=P[15] - C[15];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(3,FALSE);
                             END;
                              }
 
@@ -1389,7 +1389,7 @@
                 SourceExpr=P[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -1403,7 +1403,7 @@
                 SourceExpr=P[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -1417,7 +1417,7 @@
                 SourceExpr=P[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -1431,7 +1431,7 @@
                 SourceExpr=P[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(4,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 
@@ -1450,7 +1450,7 @@
                 SourceExpr=C[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -1464,7 +1464,7 @@
                 SourceExpr=C[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -1478,7 +1478,7 @@
                 SourceExpr=C[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(2,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -1492,7 +1492,7 @@
                 SourceExpr=C[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(2,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 
@@ -1511,7 +1511,7 @@
                 SourceExpr=P[4] - C[4];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,0,TRUE);
+                              JobCalcStatistics.ShowPlanningLine(0,TRUE);
                             END;
                              }
 
@@ -1525,7 +1525,7 @@
                 SourceExpr=P[8] - C[8];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                              JobCalcStatistics.ShowLedgEntry(0,TRUE);
                             END;
                              }
 
@@ -1539,7 +1539,7 @@
                 SourceExpr=P[12] - C[12];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowPlanningLine(4,0,FALSE);
+                              JobCalcStatistics.ShowPlanningLine(0,FALSE);
                             END;
                              }
 
@@ -1553,7 +1553,7 @@
                 SourceExpr=P[16] - C[16];
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                              JobCalcStatistics.ShowLedgEntry(0,FALSE);
                             END;
                              }
 

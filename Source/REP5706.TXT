@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerhaltungsdaten erstellen;
                ENU=Create Stockkeeping Unit];
+    ApplicationArea=#Warehouse;
     ProcessingOnly=Yes;
+    UsageCategory=Administration;
   }
   DATASET
   {
@@ -168,7 +170,14 @@
       VariantFilter@1011 : Code[1024];
 
     LOCAL PROCEDURE CreateSKU@26(VAR Item2@1000 : Record 27;LocationCode@1001 : Code[10];VariantCode@1002 : Code[10]);
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateSKU(Item2,LocationCode,VariantCode,ItemInInventoryOnly,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Item2.CALCFIELDS(Inventory);
       IF (ItemInInventoryOnly AND (Item2.Inventory > 0)) OR
          (NOT ItemInInventoryOnly)
@@ -186,6 +195,7 @@
           StockkeepingUnit.VALIDATE("Phys Invt Counting Period Code",Item2."Phys Invt Counting Period Code");
           StockkeepingUnit."Put-away Unit of Measure Code" := Item2."Put-away Unit of Measure Code";
           StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
+          OnBeforeStockkeepingUnitInsert(StockkeepingUnit,Item2);
           StockkeepingUnit.INSERT(TRUE);
         END;
     END;
@@ -195,6 +205,16 @@
       SKUCreationMethod := CreatePerOption;
       ItemInInventoryOnly := NewItemInInventoryOnly;
       ReplacePreviousSKUs := NewReplacePreviousSKUs;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateSKU@3(VAR Item@1000 : Record 27;LocationCode@1002 : Code[10];VariantCode@1001 : Code[10];ItemInInventoryOnly@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeStockkeepingUnitInsert@2(VAR StockkeepingUnit@1000 : Record 5700;Item@1001 : Record 27);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -417,6 +417,7 @@
       IF CaptionStr = '' THEN
         CaptionStr := UntitledTxt;
 
+      OnAfterCaption(Rec,CaptionStr);
       EXIT(CaptionStr);
     END;
 
@@ -437,6 +438,11 @@
     BEGIN
       VALIDATE("Contact No.",Contact."No.");
       "Wizard Contact Name" := Contact.Name;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCaption@2(VAR SegmentLine@1000 : Record 5077;VAR CaptionStr@1001 : Text[260]);
+    BEGIN
     END;
 
     BEGIN

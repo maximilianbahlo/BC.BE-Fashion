@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
                            ENU=Specifies when the incoming document line was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Created Date-Time";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -87,7 +87,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile erstellt hat.;
                            ENU=Specifies the name of the user who created the incoming document line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Created By User Name";
                 Visible=FALSE }
 

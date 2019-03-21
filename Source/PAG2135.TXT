@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -14,17 +14,19 @@
     DeleteAllowed=No;
     SourceTable=Table409;
     RefreshOnActivate=Yes;
-    OnInit=BEGIN
-             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
+    OnInit=VAR
+             GraphMail@1000 : Codeunit 405;
+           BEGIN
+             IsPhoneApp := ClientTypeManagement.IsPhoneClientType;
+             GraphMailAvailable := GraphMail.HasConfiguration;
            END;
 
     OnOpenPage=VAR
                  User@1001 : Record 2000000120;
                BEGIN
-                 IF NOT GET THEN BEGIN
+                 IF NOT GetSetup OR NOT SMTPMail.IsEnabled THEN BEGIN
                    INIT;
                    SMTPMail.ApplyOffice365Smtp(Rec);
-                   INSERT(TRUE);
                    IF User.GET(USERSECURITYID) THEN
                      "User ID" := User."Authentication Email";
                    EmailPassword := '';
@@ -86,8 +88,7 @@
                 SourceExpr="User ID";
                 Editable=FALSE;
                 OnValidate=BEGIN
-                             IF "User ID" <> '' THEN
-                               MailManagement.CheckValidEmailAddress("User ID");
+                             MailManagement.ValidateEmailAddressField("User ID");
                            END;
                             }
 
@@ -156,12 +157,25 @@
 
                 ShowCaption=No }
 
+    { 10  ;1   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=SendViaGraphLbl;
+                Visible=GraphMailAvailable;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"Graph Mail Setup");
+                              CurrPage.CLOSE;
+                            END;
+
+                ShowCaption=No }
+
   }
   CODE
   {
     VAR
       TestEmailLbl@1006 : TextConst 'DEU=Test-E-Mail;ENU=Test Email';
       AdvancedEmailSetupLbl@1000 : TextConst 'DEU=E-Mail-Einrichtung ändern;ENU=Change Email Setup';
+      SendViaGraphLbl@1010 : TextConst 'DEU=E-Mail von meinem Konto aus senden;ENU=Send email from my account';
       SettingsDidNotWorkMsg@1001 : TextConst 'DEU=Es hat nicht funktioniert. Überprüfen Sie E-Mail-Adresse und Kennwort.;ENU=That did not work. Verify your email address and password.';
       SettingsDidWorkMsg@1002 : TextConst '@@@="%1=email address";DEU=Es funktioniert! Eine Test-E-Mail wurde an %1 gesendet.;ENU=It works! A test email has been sent to %1.';
       SMTPMail@1007 : Codeunit 400;
@@ -170,6 +184,7 @@
       EmailPassword@1003 : Text[250];
       EmailProvider@1005 : 'Office 365,Outlook,Gmail,Yahoo,Other Email Provider';
       IsPhoneApp@1008 : Boolean;
+      GraphMailAvailable@1011 : Boolean;
 
     LOCAL PROCEDURE GetEmailProvider@11(VAR SMTPMailSetup@1000 : Record 409);
     BEGIN

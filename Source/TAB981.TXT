@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Puffer für Zahlungsregistrierung;
                ENU=Payment Registration Buffer];
   }
@@ -45,6 +46,7 @@
                                                                   "Amount Received" := 0;
                                                                   "Date Received" := 0D;
                                                                   "Remaining Amount" := "Original Remaining Amount";
+                                                                  "External Document No." := '';
                                                                   EXIT;
                                                                 END;
 
@@ -114,6 +116,9 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
+    { 19  ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
   }
   KEYS
   {
@@ -225,6 +230,7 @@
             SuggestAmountReceivedBasedOnDate;
             "Remaining Amount" := TempSavePmtRegnBuf."Remaining Amount";
             "Amount Received" := TempSavePmtRegnBuf."Amount Received";
+            "External Document No." := TempSavePmtRegnBuf."External Document No.";
             MODIFY;
           END;
         UNTIL TempSavePmtRegnBuf.NEXT = 0;

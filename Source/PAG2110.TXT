@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,16 +74,10 @@
                      END;
 
     OnAfterGetCurrRecord=BEGIN
-                           O365SalesInvoiceMgmt.UpdateCustomerFields(Rec,CustomerName,CustomerEmail);
-                           IsCompanyContact := O365SalesInvoiceMgmt.IsCustomerCompanyContact("Sell-to Customer No.");
-                           WorkDescription := GetWorkDescription;
+                           O365SalesInvoiceMgmt.UpdateCustomerFields(Rec,CustomerName,CustomerEmail,IsCompanyContact);
                            CurrPageEditable := CurrPage.EDITABLE;
-                           O365SalesInvoiceMgmt.OnAfterGetSalesHeaderRecord(Rec,CurrencyFormat,TaxAreaDescription);
+                           O365SalesInvoiceMgmt.OnAfterGetSalesHeaderRecord(Rec,CurrencyFormat,TaxAreaDescription,NoOfAttachmentsValueTxt,WorkDescription);
                            UpdateFieldsOnAfterGetCurrRec;
-                           IF "Sell-to Customer No." <> xRec."Sell-to Customer No." THEN
-                             O365SalesInvoiceMgmt.CustomerChanged;
-                           O365SalesInvoiceMgmt.NotifyOrWarnAboutCoupons(Rec);
-                           O365SalesInvoiceMgmt.GetCouponCodesAndCouponsExists(Rec,CouponCodes,CouponsExistsForCustomer);
                          END;
 
     ActionList=ACTIONS
@@ -202,9 +196,11 @@
                 Importance=Promoted;
                 Editable=CurrPageEditable;
                 LookupPageID=O365 Customer Lookup;
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             DummyCountryCode@1000 : Code[10];
+                           BEGIN
                              O365SalesInvoiceMgmt.ValidateCustomerName(Rec,CustomerName,CustomerEmail);
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
                              CurrPage.UPDATE(TRUE);
                            END;
 
@@ -271,7 +267,6 @@
                                PastNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
                                NotificationLifecycleMgt.SendNotification(PastNotification,RECORDID);
                              END;
-                             O365SalesInvoiceMgmt.InvoiceDateChanged(Rec);
                            END;
                             }
 
@@ -333,13 +328,14 @@
                 Editable=CurrPageEditable AND (CustomerName <> '');
                 OnAssistEdit=VAR
                                TempStandardAddress@1000 : TEMPORARY Record 730;
+                               DummyCountryCode@1001 : Code[10];
                              BEGIN
                                CurrPage.SAVERECORD;
                                COMMIT;
                                TempStandardAddress.CopyFromSalesHeaderSellTo(Rec);
                                IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN BEGIN
                                  FIND;
-                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
                                  CurrPage.UPDATE(TRUE);
                                END;
                              END;
@@ -389,7 +385,7 @@
                 Name=Invoice Discount Percent;
                 CaptionML=[DEU=Rabatt in %;
                            ENU=Discount %];
-                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Total inkl. MwSt." abgezogen wird. Sie können den Betrag eingeben oder manuell ändern.;
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Invoice Discount Value";
@@ -488,26 +484,6 @@
 
                 ShowCaption=No }
 
-    { 31  ;2   ;Group     ;
-                Visible=CouponsExistsForCustomer;
-                GroupType=Group }
-
-    { 30  ;3   ;Field     ;
-                Name=CouponCodes;
-                CaptionML=[DEU=Coupons;
-                           ENU=Coupons];
-                ToolTipML=[DEU=Gibt die Coupon-Codes an, die für diese Rechnung verwendet werden.;
-                           ENU=Specifies the coupon codes used on this invoice.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=CouponCodes;
-                OnAssistEdit=VAR
-                               DisplayCoupons@1000 : Codeunit 2115;
-                             BEGIN
-                               DisplayCoupons.ShowCouponsForDocument("Document Type","No.");
-                             END;
-
-                QuickEntry=FALSE }
-
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Hinweis für Debitor;
                            ENU=Note for customer];
@@ -540,12 +516,10 @@
       IsCompanyContact@1090 : Boolean;
       InvDiscAmountVisible@1024 : Boolean;
       InvoiceDiscountAmount@1050 : Decimal;
-      CouponsExistsForCustomer@1001 : Boolean;
       SubTotalAmount@1017 : Decimal;
       DiscountTxt@1005 : Text;
-      DeleteQst@1009 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
+      DeleteQst@1009 : TextConst 'DEU=Möchten Sie die Rechnung wirklich verwerfen?;ENU=Are you sure that you want to discard the invoice?';
       TaxAreaDescription@1018 : Text[50];
-      CouponCodes@1021 : Text;
       CannotFindRecordErr@1007 : TextConst 'DEU=Diese Rechnung wurde nicht gefunden.;ENU=Cannot find that invoice.';
       InvoiceWasDeletedErr@1008 : TextConst 'DEU=Die Rechnung wurde gelöscht.;ENU=The invoice was deleted.';
       DocumentDatePastMsg@1010 : TextConst 'DEU=Rechnungsdatum liegt in der Vergangenheit.;ENU=Invoice date is in the past.';
@@ -556,9 +530,10 @@
     END;
 
     LOCAL PROCEDURE UpdateFieldsOnAfterGetCurrRec@1();
+    VAR
+      DummyCountryCode@1000 : Code[10];
     BEGIN
-      O365SalesInvoiceMgmt.UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(Rec),NoOfAttachmentsValueTxt);
-      O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+      O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
       O365SalesInvoiceMgmt.CalcInvoiceDiscountAmount(Rec,SubTotalAmount,DiscountTxt,InvoiceDiscountAmount,InvDiscAmountVisible);
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -206,10 +206,13 @@
                                TotalVATAmount := 0;
                                TotalAmountInclVAT := 0;
                                SETRANGE(Type,Type::Item);
+
+                               OnAfterLineOnPreDataItem(Header,Line);
                              END;
 
                OnAfterGetRecord=BEGIN
                                   Item.GET("No.");
+                                  OnBeforeLineOnAfterGetRecord(Header,Line);
 
                                   IF Quantity = 0 THEN BEGIN
                                     LinePrice := "Unit Price";
@@ -297,8 +300,8 @@
       DummyVATAmountLine@1011 : Record 290;
       DummyShipmentMethod@1016 : Record 10;
       DummyCurrency@1013 : Record 4;
-      CompanyAddress@1006 : ARRAY [8] OF Text[50];
-      CustomerAddress@1005 : ARRAY [8] OF Text[50];
+      CompanyAddress@1006 : ARRAY [8] OF Text[90];
+      CustomerAddress@1005 : ARRAY [8] OF Text[90];
       SalesPersonLblText@1008 : Text[50];
       CountryOfManufactuctureLbl@1017 : TextConst 'DEU=Land;ENU=Country';
       TotalWeightLbl@1019 : TextConst 'DEU=Gesamtgewicht;ENU=Total Weight';
@@ -352,6 +355,16 @@
 
         FormatDocument.SetTotalLabels("Currency Code",TotalAmountLbl,TotalAmountInclVATLbl,TotalAmounExclVATLbl);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLineOnPreDataItem@1(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLineOnAfterGetRecord@4(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
     END;
 
     BEGIN

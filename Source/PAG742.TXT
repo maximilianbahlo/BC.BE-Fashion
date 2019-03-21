@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDE11.00.00.19846;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                 Name=Group;
                 GroupType=Repeater }
 
-    { 1140002;2;Field     ;
+    { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
                            ENU=Specifies a number that identifies the line.];
                 ApplicationArea=#Basic,#Suite;
@@ -53,6 +53,8 @@
                 SourceExpr="EU Service" }
 
     { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, aus dem der MwSt.-Betrag im Feld "Betrag" berechnet wurde.;
+                           ENU=Specifies the amount that the VAT amount in the amount is calculated from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Base }
 

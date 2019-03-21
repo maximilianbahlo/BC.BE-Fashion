@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE DrillDown@7(VAR BusinessChartBuffer@1000 : Record 485;Period@1002 : Record 2000000007;OpportunityStatus@1003 : Option);
     VAR
       Opportunity@1005 : Record 5092;
@@ -63,7 +62,6 @@
       Opportunity.Status := Opportunity.Status::Won;
     END;
 
-    [Internal]
     PROCEDURE SetDefaultPeriod@2(VAR Period@1000 : Record 2000000007);
     BEGIN
       Period."Period Type" := Period."Period Type"::Month;
@@ -71,7 +69,6 @@
       Period."Period End" := CALCDATE('<CM>',WORKDATE);
     END;
 
-    [Internal]
     PROCEDURE SetNextPeriod@4(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -89,7 +86,6 @@
       SetPeriodRange(Period);
     END;
 
-    [Internal]
     PROCEDURE SetPrevPeriod@6(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -107,7 +103,6 @@
       SetPeriodRange(Period);
     END;
 
-    [Internal]
     PROCEDURE SetPeriodRange@1(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -139,7 +134,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateData@3(VAR BusinessChartBuffer@1000 : Record 485;Period@1006 : Record 2000000007;OpportunityStatus@1004 : Option);
     VAR
       SalespersonPurchaser@1001 : Record 13;

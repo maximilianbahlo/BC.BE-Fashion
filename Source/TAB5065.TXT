@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                  Attachment.RemoveAttachment(FALSE);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Aktivitätenprotokollposten;
                ENU=Interaction Log Entry];
     LookupPageID=Page5076;
@@ -310,11 +311,11 @@
       TempTask.CreateTaskFromInteractLogEntry(Rec)
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
       SegLine@1001 : Record 5077;
+      WebRequestHelper@1004 : Codeunit 1299;
       IStream@1003 : InStream;
       EmailMessageUrl@1002 : Text;
     BEGIN
@@ -339,13 +340,15 @@
         IF Attachment."Email Message Url".HASVALUE THEN BEGIN
           Attachment."Email Message Url".CREATEINSTREAM(IStream);
           IStream.READ(EmailMessageUrl);
-          HYPERLINK(EmailMessageUrl);
-        END ELSE
-          Attachment.DisplayInOutlook;
+          IF WebRequestHelper.IsHttpUrl(EmailMessageUrl) THEN BEGIN
+            HYPERLINK(EmailMessageUrl);
+            EXIT;
+          END;
+        END;
+        Attachment.DisplayInOutlook;
       END;
     END;
 
-    [Internal]
     PROCEDURE ToggleCanceledCheckmark@7();
     VAR
       ErrorTxt@1004 : Text[80];
@@ -366,7 +369,6 @@
       END
     END;
 
-    [Internal]
     PROCEDURE SetCanceledCheckmark@2(CanceledCheckmark@1003 : Boolean;RemoveUniqueAttachment@1004 : Boolean);
     VAR
       CampaignEntry@1000 : Record 5072;
@@ -473,18 +475,16 @@
             PAGE.RUN(PAGE::"Sales Quote",SalesHeader);
           END;
         "Document Type"::"Sales Blnkt. Ord":
-          BEGIN
-            IF "Version No." <> 0 THEN BEGIN
-              SalesHeaderArchive.GET(SalesHeaderArchive."Document Type"::"Blanket Order","Document No.",
-                "Doc. No. Occurrence","Version No.");
-              SalesHeaderArchive.SETRANGE("Document Type",SalesHeaderArchive."Document Type"::"Blanket Order");
-              SalesHeaderArchive.SETRANGE("No.","Document No.");
-              SalesHeaderArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
-              PAGE.RUN(PAGE::"Blanket Sales Order Archive",SalesHeaderArchive);
-            END ELSE BEGIN
-              SalesHeader.GET(SalesHeader."Document Type"::"Blanket Order","Document No.");
-              PAGE.RUN(PAGE::"Blanket Sales Order",SalesHeader);
-            END;
+          IF "Version No." <> 0 THEN BEGIN
+            SalesHeaderArchive.GET(SalesHeaderArchive."Document Type"::"Blanket Order","Document No.",
+              "Doc. No. Occurrence","Version No.");
+            SalesHeaderArchive.SETRANGE("Document Type",SalesHeaderArchive."Document Type"::"Blanket Order");
+            SalesHeaderArchive.SETRANGE("No.","Document No.");
+            SalesHeaderArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+            PAGE.RUN(PAGE::"Blanket Sales Order Archive",SalesHeaderArchive);
+          END ELSE BEGIN
+            SalesHeader.GET(SalesHeader."Document Type"::"Blanket Order","Document No.");
+            PAGE.RUN(PAGE::"Blanket Sales Order",SalesHeader);
           END;
         "Document Type"::"Sales Ord. Cnfrmn.":
           IF "Version No." <> 0 THEN BEGIN
@@ -540,19 +540,17 @@
             PAGE.RUN(PAGE::"Purchase Quote",PurchHeader);
           END;
         "Document Type"::"Purch. Blnkt. Ord.":
-          BEGIN
-            IF "Version No." <> 0 THEN BEGIN
-              PurchHeaderArchive.GET(
-                PurchHeaderArchive."Document Type"::"Blanket Order","Document No.",
-                "Doc. No. Occurrence","Version No.");
-              PurchHeaderArchive.SETRANGE("Document Type",PurchHeaderArchive."Document Type"::"Blanket Order");
-              PurchHeaderArchive.SETRANGE("No.","Document No.");
-              PurchHeaderArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
-              PAGE.RUN(PAGE::"Blanket Purchase Order Archive",PurchHeaderArchive);
-            END ELSE BEGIN
-              PurchHeader.GET(PurchHeader."Document Type"::"Blanket Order","Document No.");
-              PAGE.RUN(PAGE::"Blanket Purchase Order",PurchHeader);
-            END;
+          IF "Version No." <> 0 THEN BEGIN
+            PurchHeaderArchive.GET(
+              PurchHeaderArchive."Document Type"::"Blanket Order","Document No.",
+              "Doc. No. Occurrence","Version No.");
+            PurchHeaderArchive.SETRANGE("Document Type",PurchHeaderArchive."Document Type"::"Blanket Order");
+            PurchHeaderArchive.SETRANGE("No.","Document No.");
+            PurchHeaderArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+            PAGE.RUN(PAGE::"Blanket Purchase Order Archive",PurchHeaderArchive);
+          END ELSE BEGIN
+            PurchHeader.GET(PurchHeader."Document Type"::"Blanket Order","Document No.");
+            PAGE.RUN(PAGE::"Blanket Purchase Order",PurchHeader);
           END;
         "Document Type"::"Purch. Ord.":
           IF "Version No." <> 0 THEN BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                                                 IF "Parent Code" = '' THEN
                                                                   EXIT;
                                                                 IF "Parent Code" = Code THEN
-                                                                  ERROR(STRSUBSTNO(DontPointToTheSameLineErr,FIELDCAPTION("Parent Code"),FIELDCAPTION(Code)));
+                                                                  ERROR(DontPointToTheSameLineErr,FIELDCAPTION("Parent Code"),FIELDCAPTION(Code));
                                                               END;
 
                                                    CaptionML=[DEU=Übergeordneter Code;

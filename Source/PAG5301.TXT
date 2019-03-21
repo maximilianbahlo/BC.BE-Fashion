@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                                  ENU=Fields];
                       ToolTipML=[DEU=Die zu synchronisierenden Felder anzeigen.;
                                  ENU=View the fields to be synchronized.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=OutlookSyncFields;
                       OnAction=BEGIN
                                  ShowElementFields;
@@ -39,7 +39,7 @@
                                  ENU=Dependencies];
                       ToolTipML=[DEU=Datensätze anzeigen, die vor abhängigen Datensätzen synchronisiert werden müssen, z. B. ein Debitorendatensatz, der vor einem Kontaktdatensatz synchronisiert werden muss.;
                                  ENU=View records that must be synchronized before dependent records, such as a customer record that must be synchronized before a contact record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       OnAction=BEGIN
                                  ShowDependencies;
                                END;
@@ -55,21 +55,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Dynamics NAV-Tabelle an, die dem Outlook-Element entspricht, von dem eine Sammlung im Feld "Outlook-Sammlung angegeben" ist.;
-                           ENU=Specifies the number of the Dynamics NAV table which corresponds to the Outlook item a collection of which is specified in the Outlook Collection field.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt die Nummer der Dynamics 365-Tabelle an, die dem Outlook-Element entspricht, von dem eine Sammlung im Feld "Outlook-Sammlung angegeben" ist.;
+                           ENU=Specifies the number of the Dynamics 365 table which corresponds to the Outlook item a collection of which is specified in the Outlook Collection field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Dynamics NAV-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie eine Tabellennummer im Feld "Tabellennr." angeben.;
-                           ENU=Specifies the name of the Dynamics NAV table to synchronize. The program fills in this field when you specify a table number in the Table No. field.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Namen der Dynamics 365-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie eine Tabellennummer im Feld "Tabellennr." angeben.;
+                           ENU=Specifies the name of the Dynamics 365 table to synchronize. The program fills in this field when you specify a table number in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Caption" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Filterausdruck an, der festlegt, welche Dynamics NAV-Posten für die Synchronisierung ausgewählt werden. Er wird zum Definieren von Beziehungen zwischen Tabellen verwendet, die in den Feldern "Tabellennr." angegeben sind.;
-                           ENU=Specifies a filter expression that defines which Dynamics NAV entries will be selected for synchronization. It is used to define relations between tables specified in the Table No. fields.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt einen Filterausdruck an, der festlegt, welche Dynamics 365-Posten für die Synchronisierung ausgewählt werden. Er wird zum Definieren von Beziehungen zwischen Tabellen verwendet, die in den Feldern "Tabellennr." angegeben sind.;
+                           ENU=Specifies a filter expression that defines which Dynamics 365 entries will be selected for synchronization. It is used to define relations between tables specified in the Table No. fields.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Relation";
                 OnAssistEdit=BEGIN
                                CALCFIELDS("Master Table No.");
@@ -82,15 +82,15 @@
                               }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Outlook-Sammlung an, die dem Satz von Dynamics NAV-Datensätzen entspricht, die im Feld "Tabellennr." für die Synchronisierung ausgewählt wurden.;
-                           ENU=Specifies the name of the Outlook collection that corresponds to the set of Dynamics NAV records selected for synchronization in the Table No. field.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Namen der Outlook-Sammlung an, die dem Satz von Dynamics 365-Datensätzen entspricht, die im Feld "Tabellennr." für die Synchronisierung ausgewählt wurden.;
+                           ENU=Specifies the name of the Outlook collection that corresponds to the set of Dynamics 365 records selected for synchronization in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outlook Collection" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der abhängigen Einheiten an, die synchronisiert werden müssen. Wenn diese Einheiten synchronisiert werden, wird der Synchronisierungsprozess als für die aktuelle Einheit erfolgreich abgeschlossen betrachtet. Sie weisen diese abhängigen Einheiten in der Tabelle "Outlook-Synch.-Abhängigkeit" zu.;
                            ENU=Specifies the number of dependent entities which must be synchronized. If these entities are synchronized, the synchronization process is considered to be completed successfully for the current entity. You assign these dependent entities on the Outlook Synch. Dependency table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Dependencies" }
 
   }

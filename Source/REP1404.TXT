@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Bankkonto - Detailkontoblatt;
-               ENU=Bank Acc. - Detail Trial Bal.];
+    CaptionML=[DEU=Bankkonten - Detailkontoblatt;
+               ENU=Bank Accounts - Detail Trial Balance];
+    ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    PageGroupNo := 1;
                  END;
@@ -19,6 +20,7 @@
                   DateFilter_BankAccount := "Bank Account".GETFILTER("Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -169,8 +171,6 @@
                SourceExpr="Entry No." }
 
     { 8   ;2   ;Column  ;OpenFormat          ;
-               OptionCaptionML=[DEU=Offen;
-                                ENU=Open];
                SourceExpr=FORMAT(Open) }
 
     { 19  ;2   ;Column  ;Amount_BankAccLedg  ;
@@ -3113,7 +3113,7 @@
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!StartBalanceFormat.Value</Format>
+                                    <Format>=Fields!BankAccBalanceFormat.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4212,7 +4212,7 @@
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
-                        <Format>MM/dd/yyyy</Format>
+                        <Format>d</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>

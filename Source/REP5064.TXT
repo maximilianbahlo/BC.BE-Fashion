@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                   FormatAddr.ContactAddr(Addr,Contact);
 
                                   IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
+                                    IF NOT IsReportInPreviewMode THEN
                                       SegManagement.LogDocument(
                                         17,'',0,0,DATABASE::Contact,"No.",'',"Segment Header"."Campaign No.",'','');
                                 END;
@@ -453,6 +453,13 @@
         MarksTxt[7] := MarkTxt
       ELSE
         MarksTxt[7] := ''
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     PROCEDURE InitializeText@1(Text1From@1004 : Text[100];Text2From@1003 : Text[100];Text3From@1002 : Text[100];Text4From@1001 : Text[100];Text5From@1000 : Text[100]);

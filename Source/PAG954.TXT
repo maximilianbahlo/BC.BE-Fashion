@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Arbeitszeitnachweis für Manager nach Projekt;
                ENU=Manager Time Sheet by Job];
+    ApplicationArea=#Jobs;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table951;
     SourceTableView=WHERE(Type=CONST(Job));
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Anzeigen;
                                 ENU=New,Process,Report,Navigate,Show];
@@ -72,7 +74,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=FIELD(Line No.);
@@ -114,6 +116,7 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 37      ;2   ;Action    ;
+                      Name=Approve;
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Genehmigen;
                                  ENU=&Approve];
@@ -129,6 +132,7 @@
                                END;
                                 }
       { 46      ;2   ;Action    ;
+                      Name=Reject;
                       CaptionML=[DEU=Abl&ehnen;
                                  ENU=&Reject];
                       ToolTipML=[DEU=Lehnt die Genehmigung der Zeilen im Arbeitszeitnachweis ab. Wählen Sie "Alle", um alle Zeilen zu abzulehnen. Wählen Sie "Ausgewählt", um nur ausgewählte Zeilen abzulehnen.;
@@ -143,6 +147,7 @@
                                END;
                                 }
       { 14      ;2   ;Action    ;
+                      Name=Reopen;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
                       ToolTipML=[DEU=Öffnet den Arbeitszeitnachweis, um ihn zu ändern.;
@@ -341,7 +346,6 @@
       WorkTypeCodeAllowEdit@1006 : Boolean;
       ChargeableAllowEdit@1005 : Boolean;
 
-    [Internal]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;
@@ -407,6 +411,7 @@
     LOCAL PROCEDURE Process@1(Action@1000 : 'Approve Selected,Approve All,Reopen Selected,Reopen All,Reject Selected,Reject All');
     VAR
       TimeSheetLine@1001 : Record 951;
+      TempTimeSheetLine@1003 : TEMPORARY Record 951;
       ActionType@1002 : 'Approve,Reopen,Reject';
     BEGIN
       CurrPage.SAVERECORD;
@@ -419,6 +424,8 @@
         ELSE
           CurrPage.SETSELECTIONFILTER(TimeSheetLine);
       END;
+      OnProcessOnAfterTimeSheetLinesFiltered(TimeSheetLine,Action);
+      TimeSheetMgt.CopyFilteredTimeSheetLinesToBuffer(TimeSheetLine,TempTimeSheetLine);
       IF TimeSheetLine.FINDSET THEN
         REPEAT
           CASE Action OF
@@ -433,6 +440,7 @@
               TimeSheetApprovalMgt.Reject(TimeSheetLine);
           END;
         UNTIL TimeSheetLine.NEXT = 0;
+      OnAfterProcess(TempTimeSheetLine,Action);
       CurrPage.UPDATE(FALSE);
     END;
 
@@ -498,11 +506,28 @@
         ActionType::Reopen:
           TimeSheetLine.SETRANGE(Status,TimeSheetLine.Status::Approved);
       END;
+
+      OnAfterFilterAllLines(TimeSheetLine,ActionType);
     END;
 
     LOCAL PROCEDURE ShowDialog@4(ActionType@1000 : 'Approve,Reopen,Reject') : Integer;
     BEGIN
       EXIT(STRMENU(GetDialogText(ActionType),1,TimeSheetApprovalMgt.GetManagerTimeSheetDialogInstruction(ActionType)));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterAllLines@13(VAR TimeSheetLine@1001 : Record 951;ActionType@1002 : 'Approve,Reopen,Reject');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessOnAfterTimeSheetLinesFiltered@5(VAR TimeSheetLine@1001 : Record 951;Action@1000 : 'Approve Selected,Approve All,Reopen Selected,Reopen All,Reject Selected,Reject All');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProcess@6(VAR TimeSheetLine@1001 : Record 951;Action@1000 : 'Approve Selected,Approve All,Reopen Selected,Reopen All,Reject Selected,Reject All');
+    BEGIN
     END;
 
     BEGIN

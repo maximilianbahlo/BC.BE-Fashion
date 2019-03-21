@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
 
     [External]
     PROCEDURE GetDatabaseTableTriggerSetup@1(TableID@1000 : Integer;VAR Insert@1001 : Boolean;VAR Modify@1002 : Boolean;VAR Delete@1003 : Boolean;VAR Rename@1004 : Boolean);
+    VAR
+      Enabled@1006 : Boolean;
     BEGIN
       IF COMPANYNAME = '' THEN
         EXIT;
@@ -34,7 +36,11 @@
       IF NOT GetIntegrationActivated THEN
         EXIT;
 
-      IF IsIntegrationRecord(TableID) OR IsIntegrationRecordChild(TableID) THEN BEGIN
+      OnEnabledDatabaseTriggersSetup(TableID,Enabled);
+      IF NOT Enabled THEN
+        Enabled := IsIntegrationRecord(TableID) OR IsIntegrationRecordChild(TableID);
+
+      IF Enabled THEN BEGIN
         Insert := TRUE;
         Modify := TRUE;
         Delete := TRUE;
@@ -95,8 +101,10 @@
           IntegrationRecordArchive.TRANSFERFIELDS(IntegrationRecord);
           IF IntegrationRecordArchive.INSERT THEN;
 
-          IF NOT SkipDeletion THEN
+          IF NOT SkipDeletion THEN BEGIN
+            OnDeleteIntegrationRecord(RecRef);
             IntegrationRecord."Deleted On" := TimeStamp;
+          END;
 
           CLEAR(IntegrationRecord."Record ID");
           IntegrationRecord."Modified On" := TimeStamp;
@@ -323,10 +331,9 @@
     [External]
     PROCEDURE IsIntegrationActivated@21() : Boolean;
     BEGIN
-      EXIT(IntegrationIsActivated);
+      EXIT(GetIntegrationActivated);
     END;
 
-    [Internal]
     PROCEDURE EnableIntegrationServices@25();
     BEGIN
       IF IsIntegrationServicesEnabled THEN
@@ -434,16 +441,25 @@
     END;
 
     [Integration]
-    [External]
-    PROCEDURE OnIsIntegrationRecordChild@30(TableID@1000 : Integer;VAR isIntegrationRecordChild@1001 : Boolean);
+    LOCAL PROCEDURE OnIsIntegrationRecordChild@30(TableID@1000 : Integer;VAR isIntegrationRecordChild@1001 : Boolean);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE ResetIntegrationActivated@54();
+    BEGIN
+      IntegrationIsActivated := FALSE;
     END;
 
     LOCAL PROCEDURE GetIntegrationActivated@20() : Boolean;
     VAR
       GraphSyncRunner@1000 : Codeunit 5452;
       IsSyncEnabled@1001 : Boolean;
+      IsSyncDisabled@1002 : Boolean;
     BEGIN
+      OnGetIntegrationDisabled(IsSyncDisabled);
+      IF IsSyncDisabled THEN
+        EXIT(FALSE);
       IF NOT IntegrationIsActivated THEN BEGIN
         OnGetIntegrationActivated(IsSyncEnabled);
         IF IsSyncEnabled THEN
@@ -456,8 +472,17 @@
     END;
 
     [Integration]
-    [External]
-    PROCEDURE OnGetIntegrationActivated@11(VAR IsSyncEnabled@1000 : Boolean);
+    LOCAL PROCEDURE OnGetIntegrationActivated@11(VAR IsSyncEnabled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetIntegrationDisabled@33(VAR IsSyncDisabled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEnabledDatabaseTriggersSetup@36(TableID@1001 : Integer;VAR Enabled@1002 : Boolean);
     BEGIN
     END;
 
@@ -561,6 +586,7 @@
           IF FINDFIRST THEN BEGIN
             "Modified On" := IntegrationLastModified;
             OnUpdateReferencedIdField(RecRef,"Integration ID",Handled);
+            OnUpdateRelatedRecordIdFields(RecRef);
             MODIFY;
           END ELSE BEGIN
             RESET;
@@ -574,7 +600,9 @@
             INSERT;
             IF NOT Handled THEN
               OnUpdateReferencedIdField(RecRef,"Integration ID",Handled);
+            OnUpdateRelatedRecordIdFields(RecRef);
           END;
+
           IntegrationID := "Integration ID";
           ReactivateJobForTable(RecRef.NUMBER);
         END;
@@ -583,7 +611,10 @@
     LOCAL PROCEDURE ReactivateJobForTable@7(TableNo@1000 : Integer);
     VAR
       JobQueueEntry@1001 : Record 472;
+      DataUpgradeMgt@1002 : Codeunit 9900;
     BEGIN
+      IF DataUpgradeMgt.IsUpgradeInProgress THEN
+        EXIT;
       JobQueueEntry.FilterInactiveOnHoldEntries;
       IF JobQueueEntry.ISEMPTY THEN
         EXIT;
@@ -632,14 +663,22 @@
     END;
 
     [Integration]
-    [External]
+    LOCAL PROCEDURE OnDeleteIntegrationRecord@53(VAR RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnUpdateReferencedIdField@13(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetPredefinedIdValue@19(VAR Id@1000 : GUID;VAR RecRef@1002 : RecordRef;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateRelatedRecordIdFields@34(VAR RecRef@1000 : RecordRef);
     BEGIN
     END;
 

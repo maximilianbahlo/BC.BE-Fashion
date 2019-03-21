@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -237,24 +237,24 @@
     { 1900724708;1;Group   }
 
     { 3   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 1905989608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page9152;
                 PartType=Page }
 
     { 5   ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PartType=System;
                 SystemPartID=MyNotes }
 

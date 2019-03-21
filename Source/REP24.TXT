@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -86,6 +86,10 @@
                                CurrReport.CREATETOTALS(NonTaxableSalesAmount,TaxableSalesAmount,ExemptSalesAmount,SalesTaxAmount);
                              END;
 
+               OnAfterGetRecord=BEGIN
+                                  ClearTaxAmounts;
+                                END;
+
                ReqFilterFields=Code,Report-to Jurisdiction,Tax Group Filter,Date Filter }
 
     { 1001;2   ;Column  ;Title               ;
@@ -164,6 +168,7 @@
                              END;
 
                OnAfterGetRecord=BEGIN
+                                  ClearTaxAmounts;
                                   IF ((Type = Type::Purchase) AND IncludeUseTax AND "Use Tax") OR (Type = Type::Sale) THEN BEGIN
                                     IF Type = Type::Sale THEN BEGIN
                                       Amount := -Amount;
@@ -325,6 +330,14 @@
       TaxJurisdictionDescriptionCaptionLbl@1838 : TextConst 'DEU=Beschreibung;ENU=Description';
       VATEntryTaxGroupUsedCaptionLbl@1854 : TextConst 'DEU=Steuergruppencode;ENU=Tax Group Code';
       VATEntryPostingDateCaptionLbl@4935 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
+
+    LOCAL PROCEDURE ClearTaxAmounts@1();
+    BEGIN
+      NonTaxableSalesAmount := 0;
+      TaxableSalesAmount := 0;
+      ExemptSalesAmount := 0;
+      SalesTaxAmount := 0;
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
                                  ENU=List];
                       ToolTipML=[DEU=Zeigt alle vorhandenen Logistikbelege dieses Typs.;
                                  ENU=View all warehouse documents of this type that exist.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupActivityHeader(CurrentLocationCode,Rec);
@@ -61,7 +61,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Whse. Activity Header),
                                   Type=FIELD(Type),
@@ -102,7 +102,7 @@
                                  ENU=Delete Qty. to Handle];
                       ToolTipML=[DEU="Der Wert im Feld ""Bewegungsmge."" wird vom System gelöscht. ";
                                  ENU="Have the system clear the value in the Qty. To Handle field. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=DeleteQtyToHandle;
                       OnAction=BEGIN
                                  DeleteQtyToHandle;
@@ -134,7 +134,7 @@
                                  ENU=&Print];
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -171,7 +171,7 @@
                            ENU=Location Code];
                 ToolTipML=[DEU="Gibt den Lagerort an, an dem die Lageraktivität erfolgt. ";
                            ENU="Specifies the location where the warehouse activity takes place. "];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr=CurrentLocationCode;
                 Editable=FALSE }
 

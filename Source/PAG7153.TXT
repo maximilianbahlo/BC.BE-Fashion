@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,25 +30,25 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, aus welcher Art Transaktion der Posten erstellt wurde.;
                            ENU=Specifies which type of transaction that the entry is created from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Ledger Entry Type" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Wertpostenart für einen Analyseansichtsposten an.;
                            ENU=Specifies the value entry type for an analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry Type" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an, unter der ein Artikelposten in einem Analyseansichtsposten gebucht wurde.;
                            ENU=Specifies the item number to which the item ledger entry in an analysis view entry was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem ein Artikelposten in einem Analyseansichtsposten gebucht wurde.;
                            ENU=Specifies the code of the location to which the item ledger entry in an analysis view entry was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
@@ -72,13 +72,13 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Artikelposten in einem Analyseansichtsposten gebucht wurde.;
                            ENU=Specifies the date when the item ledger entry in an analysis view entry was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der gebuchten Ist-Verkaufsbeträge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the actual sales amounts posted for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Amount (Actual)";
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -88,7 +88,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der erwarteten Ist-Verkaufsbeträge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the expected sales amounts posted for the item ledger entries, included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Amount (Expected)";
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -98,7 +98,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der gebuchten Ist-Einstandsbeträge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the actual cost amounts posted for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Actual)";
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -108,7 +108,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der erwarteten Einstandsbeträge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the expected cost amounts posted for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Expected)";
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -118,7 +118,7 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der lagerwertunabhängigen Einstandsbeträge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the non-inventoriable cost amounts posted for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Non-Invtbl.)";
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -128,7 +128,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Mengen für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the quantity for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity;
                 OnDrillDown=BEGIN
                               DrillDown;
@@ -138,7 +138,7 @@
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der fakturierten Menge für die Artikelposten im Analyseansichtsposten an.;
                            ENU=Specifies the sum of the quantity invoiced for the item ledger entries included in the analysis view entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invoiced Quantity";
                 OnDrillDown=BEGIN
                               DrillDown;

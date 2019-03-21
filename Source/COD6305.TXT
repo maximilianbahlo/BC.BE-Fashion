@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -18,7 +18,15 @@
       ConfPersonalizationMgt@1000 : Codeunit 9170;
 
     PROCEDURE SetUserConfig@2(VAR PowerBIUserConfiguration@1001 : Record 6304;PageID@1002 : Text) : Boolean;
+    VAR
+      PowerBIVisible@1003 : Boolean;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetUserConfig(PowerBIUserConfiguration,PageID,PowerBIVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(PowerBIVisible);
+
       // load existing UserConfig entry to get PowerBI FactBox visibility
       // entry by itself is created on the FactBox page
       PowerBIUserConfiguration.RESET;
@@ -54,6 +62,11 @@
         PowerBIUserConfiguration.FINDFIRST;
         LastOpenedReportID := PowerBIUserConfiguration."Selected Report ID";
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetUserConfig@1(VAR PowerBIUserConfiguration@1001 : Record 6304;PageID@1000 : Text;VAR PowerBIVisible@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

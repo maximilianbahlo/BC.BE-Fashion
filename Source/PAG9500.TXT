@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,14 +41,14 @@
                  IF UserPersonalization.GET(USERSECURITYID) THEN BEGIN
                    BreakOnError := UserPersonalization."Debugger Break On Error";
                    BreakOnRecordChanges := UserPersonalization."Debugger Break On Rec Changes";
-                   SkipCodeunit1 := UserPersonalization."Debugger Skip System Triggers";
+                   SkipSystemTriggers := UserPersonalization."Debugger Skip System Triggers";
                  END;
 
                  IF BreakOnError THEN
                    DEBUGGER.BREAKONERROR(TRUE);
                  IF BreakOnRecordChanges THEN
                    DEBUGGER.BREAKONRECORDCHANGES(TRUE);
-                 IF SkipCodeunit1 THEN
+                 IF SkipSystemTriggers THEN
                    DEBUGGER.SKIPSYSTEMTRIGGERS(TRUE);
 
                  DebuggerManagement.ResetActionState;
@@ -331,15 +331,15 @@
                                BEGIN
                                  DebuggerBreakRulesPage.SetBreakOnError(BreakOnError);
                                  DebuggerBreakRulesPage.SetBreakOnRecordChanges(BreakOnRecordChanges);
-                                 DebuggerBreakRulesPage.SetSkipCodeunit1(SkipCodeunit1);
+                                 DebuggerBreakRulesPage.SetSkipSystemTriggers(SkipSystemTriggers);
 
                                  IF DebuggerBreakRulesPage.RUNMODAL = ACTION::OK THEN BEGIN
                                    BreakOnError := DebuggerBreakRulesPage.GetBreakOnError;
                                    DEBUGGER.BREAKONERROR(BreakOnError);
                                    BreakOnRecordChanges := DebuggerBreakRulesPage.GetBreakOnRecordChanges;
                                    DEBUGGER.BREAKONRECORDCHANGES(BreakOnRecordChanges);
-                                   SkipCodeunit1 := DebuggerBreakRulesPage.GetSkipCodeunit1;
-                                   DEBUGGER.SKIPSYSTEMTRIGGERS(SkipCodeunit1);
+                                   SkipSystemTriggers := DebuggerBreakRulesPage.GetSkipSystemTriggers;
+                                   DEBUGGER.SKIPSYSTEMTRIGGERS(SkipSystemTriggers);
 
                                    SaveConfiguration;
                                  END;
@@ -460,7 +460,7 @@
       BreakOnError@1000 : Boolean INDATASET;
       Text002Msg@1007 : TextConst '@@@=Message shown when Break On Error occurs. Include the original error message.;DEU=Unterbrechen bei Fehlermeldung:\ \%1;ENU=Break On Error Message:\ \%1';
       BreakOnRecordChanges@1003 : Boolean INDATASET;
-      SkipCodeunit1@1010 : Boolean;
+      SkipSystemTriggers@1010 : Boolean;
       DataCaption@1001 : Text[100];
       ShowLastErrorEnabled@1006 : Boolean INDATASET;
       Text003Cap@1011 : TextConst '@@@=DataCaption when debugger is broken in application code. Example: Codeunit 1:  Application Management;DEU=%1 %2 : %3;ENU=%1 %2 : %3';
@@ -476,7 +476,7 @@
       IF UserPersonalization.GET(USERSECURITYID) THEN BEGIN
         UserPersonalization."Debugger Break On Error" := BreakOnError;
         UserPersonalization."Debugger Break On Rec Changes" := BreakOnRecordChanges;
-        UserPersonalization."Debugger Skip System Triggers" := SkipCodeunit1;
+        UserPersonalization."Debugger Skip System Triggers" := SkipSystemTriggers;
         UserPersonalization.MODIFY;
       END;
     END;

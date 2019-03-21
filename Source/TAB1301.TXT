@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Artikelvorlage;
                ENU=Item Template];
   }
@@ -64,15 +65,15 @@
                                                    CaptionML=[DEU=Basiseinheitencode;
                                                               ENU=Base Unit of Measure] }
     { 10  ;   ;Type                ;Option        ;OnValidate=BEGIN
-                                                                IF Type = Type::Service THEN
+                                                                IF (Type = Type::Service) OR (Type = Type::"Non-Inventory") THEN
                                                                   VALIDATE("Inventory Posting Group",'');
                                                               END;
 
                                                    CaptionML=[DEU=Art;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=Lagerbestand,Service;
-                                                                    ENU=Inventory,Service];
-                                                   OptionString=Inventory,Service }
+                                                   OptionCaptionML=[DEU=Bestand,Service,kein Bestand;
+                                                                    ENU=Inventory,Service,Non-Inventory];
+                                                   OptionString=Inventory,Service,Non-Inventory }
     { 11  ;   ;Inventory Posting Group;Code20     ;TableRelation="Inventory Posting Group";
                                                    CaptionML=[DEU=Lagerbuchungsgruppe;
                                                               ENU=Inventory Posting Group] }
@@ -159,6 +160,7 @@
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Warehouse Class Code")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Item Category Code")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Service Item Group")));
+      OnAfterCreateFieldRefArray(FieldRefArray,RecRef);
     END;
 
     LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [17] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
@@ -265,20 +267,23 @@
       ConfigTemplates@1003 : Page 1340;
       ItemRecRef@1002 : RecordRef;
     BEGIN
-      IF GUIALLOWED THEN BEGIN
-        ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Item);
-        ConfigTemplateHeader.SETRANGE(Enabled,TRUE);
-        ConfigTemplates.SETTABLEVIEW(ConfigTemplateHeader);
-        ConfigTemplates.LOOKUPMODE(TRUE);
-        IF ConfigTemplates.RUNMODAL = ACTION::LookupOK THEN BEGIN
-          ConfigTemplates.GETRECORD(ConfigTemplateHeader);
-          ItemRecRef.GETTABLE(Item);
-          ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader,ItemRecRef);
-          DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
-          ItemRecRef.SETTABLE(Item);
-          Item.FIND;
-        END;
+      IF NOT GUIALLOWED THEN
+        EXIT;
+
+      ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Item);
+      ConfigTemplateHeader.SETRANGE(Enabled,TRUE);
+      ConfigTemplates.SETTABLEVIEW(ConfigTemplateHeader);
+      ConfigTemplates.LOOKUPMODE(TRUE);
+      IF ConfigTemplates.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ConfigTemplates.GETRECORD(ConfigTemplateHeader);
+        ItemRecRef.GETTABLE(Item);
+        ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader,ItemRecRef);
+        DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
+        ItemRecRef.SETTABLE(Item);
+        Item.FIND;
       END;
+
+      OnAfterUpdateItemFromTemplate(Rec,Item);
     END;
 
     [External]
@@ -305,6 +310,8 @@
       END;
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
       Item.FIND;
+
+      OnAfterInsertItemFromTemplate(Rec,Item);
     END;
 
     [External]
@@ -340,6 +347,21 @@
       IF ConfigTemplateHeader."Instance No. Series" = '' THEN
         EXIT;
       NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series",'',0D,Item."No.",Item."No. Series");
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCreateFieldRefArray@10(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;RecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemFromTemplate@14(VAR ItemTemplate@1001 : Record 1301;VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateItemFromTemplate@11(VAR ItemTemplate@1000 : Record 1301;VAR Item@1001 : Record 27);
+    BEGIN
     END;
 
     BEGIN

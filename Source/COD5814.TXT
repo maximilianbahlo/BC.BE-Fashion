@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -12,15 +12,17 @@
     Permissions=TableData 39=imd,
                 TableData 6507=ri,
                 TableData 6651=imd;
-    OnRun=BEGIN
-            SETRANGE(Type,Type::Item);
-            // Fashion...
-            IF NOT FIND('-') THEN
+    OnRun=VAR
+            IsHandled@1000 : Boolean;
+          BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
               EXIT;
-            // statt:
-            // IF NOT FIND('-') THEN
-              // ERROR(Text005);
-            // ...Fashion
+
+            SETRANGE(Type,Type::Item);
+            IF NOT FIND('-') THEN
+              ERROR(Text005);
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -68,7 +70,6 @@
       ItemShptEntryNo@1000 : Integer;
       DocLineNo@1002 : Integer;
       PostedWhseShptLineFound@1004 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
     BEGIN
       WITH ReturnShptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -102,17 +103,11 @@
               "Return Order No.",
               "Return Order Line No.");
 
-          // Fashion...
-          CASE TRUE OF
-            Type = Type::Item : ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
-            Type = Type::"G/L Account" : ItemShptEntryNo := 0;
-            ELSE
-              FIELDERROR(Type,Text001_L);
-          END;
-          // statt: ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
-          // ...Fashion
+          ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
 
           InsertNewReturnShptLine(ReturnShptLine,ItemShptEntryNo,DocLineNo);
+          OnAfterInsertNewReturnShptLine(ReturnShptLine,PostedWhseShptLine,PostedWhseShptLineFound,DocLineNo);
+
           IF PostedWhseShptLineFound THEN
             WhseUndoQty.UndoPostedWhseShptLine(PostedWhseShptLine);
 
@@ -142,8 +137,9 @@
         END;
 
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
-
       END;
+
+      OnAfterCode(ReturnShptLine);
     END;
 
     LOCAL PROCEDURE CheckReturnShptLine@2(ReturnShptLine@1000 : Record 6651);
@@ -153,19 +149,15 @@
       OnBeforeCheckReturnShptLine(ReturnShptLine);
 
       WITH ReturnShptLine DO BEGIN
-        // TESTFIELD(Type,Type::Item);   <= Fashion
+        TESTFIELD(Type,Type::Item);
         IF "Return Qty. Shipped Not Invd." <> Quantity THEN
           ERROR(Text004);
         TESTFIELD("Prod. Order No.",'');
 
         UndoPostingMgt.TestReturnShptLine(ReturnShptLine);
-
-        IF Type = Type::Item THEN BEGIN   // Fashion
-          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
-            "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
-          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-        END;   // Fashion
-
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
+          "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
       END;
     END;
 
@@ -225,45 +217,7 @@
         ItemJnlLine."Quantity (Base)" := "Quantity (Base)";
         ItemJnlLine."Document Date" := ReturnShptHeader."Document Date";
 
-        // Fashion...
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        ItemJnlLine."Product Group Code" := "Product Group Code";
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Campaign No." := "Campaign No.";
-        ItemJnlLine."Label Type" := "Label Type";
-        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
-        ItemJnlLine."Vendor No." := "Buy-from Vendor No.";
-        ItemJnlLine."Source Document No." := "Document No.";
-        ItemJnlLine."Source Purchaser Code" := "Purchaser Code";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-        // BEDAV TK 29.10.2015 Ticket 537
-        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Group";
-        ItemJnlLine."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
-        // Ende
-        // ...Fashion
+        OnAfterCopyItemJnlLineFromReturnShpt(ItemJnlLine,ReturnShptHeader,ReturnShptLine);
 
         WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
           DATABASE::"Purchase Line",
@@ -307,7 +261,9 @@
         NewReturnShptLine."Return Qty. Shipped Not Invd." := 0;
         NewReturnShptLine.Correction := TRUE;
         NewReturnShptLine."Dimension Set ID" := "Dimension Set ID";
+        OnBeforeNewReturnShptLineInsert(NewReturnShptLine,OldReturnShptLine);
         NewReturnShptLine.INSERT;
+        OnAfterNewReturnShptLineInsert(NewReturnShptLine,OldReturnShptLine);
 
         InsertItemEntryRelation(TempGlobalItemEntryRelation,NewReturnShptLine);
       END;
@@ -320,7 +276,7 @@
       WITH ReturnShptLine DO BEGIN
         PurchLine.GET(PurchLine."Document Type"::"Return Order","Return Order No.","Return Order Line No.");
         UndoPostingMgt.UpdatePurchLine(PurchLine,Quantity,"Quantity (Base)",TempGlobalItemLedgEntry);
-        OnAfterUpdatePurchLine(PurchLine);
+        OnAfterUpdatePurchLine(PurchLine,ReturnShptLine);
       END;
     END;
 
@@ -337,7 +293,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdatePurchLine@9(VAR PurchaseLine@1000 : Record 39);
+    LOCAL PROCEDURE OnAfterCode@12(VAR ReturnShipmentLine@1000 : Record 6651);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromReturnShpt@11(VAR ItemJournalLine@1000 : Record 83;ReturnShipmentHeader@1001 : Record 6650;ReturnShipmentLine@1002 : Record 6651);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNewReturnShptLine@14(VAR ReturnShipmentLine@1000 : Record 6651;PostedWhseShptLine@1001 : Record 7323;VAR PostedWhseShptLineFound@1002 : Boolean;DocLineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterNewReturnShptLineInsert@16(VAR NewReturnShipmentLine@1000 : Record 6651;OldReturnShipmentLine@1001 : Record 6651);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdatePurchLine@9(VAR PurchaseLine@1000 : Record 39;VAR ReturnShptLine@1001 : Record 6651);
     BEGIN
     END;
 
@@ -351,13 +327,17 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewReturnShptLineInsert@15(VAR NewReturnShipmentLine@1000 : Record 6651;OldReturnShipmentLine@1001 : Record 6651);
     BEGIN
-    {
-      Fashion
+    END;
 
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV TK 29.10.2015 Ticket 537 Buchungsgruppen übertragen
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@13(VAR ReturnShipmentLine@1000 : Record 6651;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,13 +19,11 @@
       FileAlreadyExistErr@1001 : TextConst 'DEU=Der Dateiname %1 ist bereits vorhanden.;ENU=The file name %1 already exists.';
       NotValidFileNameErr@1000 : TextConst 'DEU=%1 ist kein gültiger Dateiname.;ENU=%1 is not a valid file name.';
 
-    [Internal]
     PROCEDURE ServersideCompress@25(SourceFilePath@1002 : Text;DestinationFilePath@1003 : Text);
     BEGIN
       ProcessGZip(SourceFilePath,DestinationFilePath,TRUE);
     END;
 
-    [Internal]
     PROCEDURE ServersideDecompress@45(SourceFilePath@1001 : Text;DestinationFilePath@1000 : Text) : Boolean;
     VAR
       FileMgt@1002 : Codeunit 419;

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Anlage - Anschaffungsübers.;
-               ENU=Fixed Asset - Acquisition List];
+    CaptionML=[DEU=Anlagenanschaffungsliste;
+               ENU=Fixed Asset Acquisition List];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   FAGenReport.AppendFAPostingFilter("Fixed Asset",StartingDate,EndingDate);
                   FAFilter := "Fixed Asset".GETFILTERS;
@@ -18,6 +19,7 @@
                   FAGenReport.ValidateDates(StartingDate,EndingDate);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

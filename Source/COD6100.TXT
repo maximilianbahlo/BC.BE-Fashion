@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -151,6 +151,23 @@
     [Integration]
     [External]
     PROCEDURE OnSelectRowFromDashboard@5(VAR DataMigrationStatus@1000 : Record 1799);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnMigrationCompleted@13(DataMigrationStatus@1000 : Record 1799);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnInitDataMigrationError@10(MigrationType@1000 : Text[250];VAR BulkFixErrorsButtonEnabled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnBatchEditFromErrorView@8(MigrationType@1000 : Text[250];DestinationTableId@1001 : Integer);
     BEGIN
     END;
 

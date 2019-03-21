@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                 ConfPersonalizationMgt@1001 : Codeunit 9170;
                BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -28,6 +29,7 @@
                  SETFILTER("User ID Filter",USERID);
 
                  RoleCenterNotificationMgt.ShowNotifications;
+                 ConfPersonalizationMgt.OnRoleCenterOpen;
 
                  IF PageNotifier.IsAvailable THEN BEGIN
                    PageNotifier := PageNotifier.Create;
@@ -80,6 +82,7 @@
                 CaptionML=[DEU=Freizugeben;
                            ENU=For Release];
                 GroupType=CueGroup;
+                Layout=Wide;
                 ActionList=ACTIONS
                 {
                   { 3       ;0   ;Action    ;
@@ -194,7 +197,7 @@
                                              ENU=New Sales Return Order];
                                   ToolTipML=[DEU=Verarbeitet eine Rücksendung oder Erstattung, die eine Lagerbestandsbearbeitung erfordert, durch das Erstellen einer neuen Verkaufsreklamation.;
                                              ENU=Process a return or refund that requires inventory handling by creating a new sales return order.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#SalesReturnOrder;
                                   RunObject=Page 6630;
                                   RunPageMode=Create }
                   { 27      ;0   ;Action    ;
@@ -211,7 +214,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationsbelege an, die im Rollencenter im Verkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of sales return orders documents that are displayed in the Sales Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sales Return Orders - Open";
                 DrillDownPageID=Sales Return Order List }
 
@@ -262,7 +265,7 @@
   {
     VAR
       CueSetup@1000 : Codeunit 9701;
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       ShowDocumentsPendingDodExchService@1001 : Boolean;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();

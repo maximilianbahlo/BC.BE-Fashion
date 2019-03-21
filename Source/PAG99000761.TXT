@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Arbeitsplatzübersicht;
-               ENU=Machine Center List];
+    CaptionML=[DEU=Arbeitsplätze;
+               ENU=Machine Centers];
+    ApplicationArea=#Manufacturing;
     SourceTable=Table99000758;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Machine Center Card;
     ActionList=ACTIONS
     {

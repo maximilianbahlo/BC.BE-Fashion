@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -72,8 +72,8 @@
 
     { 5   ;3   ;Field     ;
                 Name=BeforeSetupCloseMessage;
-                CaptionML=[DEU=Falls Sie die Einrichtung Ihres Unternehmens abgeschlossen haben, wählen Sie das Profil aus, das Sie standardmäßig verwenden möchten, und klicken Sie auf die Schaltfläche 'OK', um die Seite zu schließen. Starten Sie dann den Microsoft Dynamics NAV-Client, um die Änderungen zu übernehmen.;
-                           ENU=If you have finished setting up the company, select the profile that you want to use as your default, and then choose the OK button to close the page. Then restart the Microsoft Dynamics NAV client to apply the changes.];
+                CaptionML=[DEU=Falls Sie die Einrichtung Ihres Unternehmens abgeschlossen haben, wählen Sie das Profil aus, das Sie standardmäßig verwenden möchten, und klicken Sie auf die Schaltfläche 'OK', um die Seite zu schließen. Starten Sie dann den Microsoft Business Central-Client, um die Änderungen zu übernehmen.;
+                           ENU=If you have finished setting up the company, select the profile that you want to use as your default, and then choose the OK button to close the page. Then restart the Business Central client to apply the changes.];
                 ToolTipML=[DEU=Gibt an, wie Sie die Einrichtung Ihres Unternehmens abschließen.;
                            ENU=Specifies how to finish setting up your company.];
                 ApplicationArea=#Basic,#Suite }

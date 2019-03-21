@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN10.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
                 TableData 9151=rimd,
                 TableData 9152=rimd,
                 TableData 9153=rimd;
+    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -33,29 +34,43 @@
       LogInTime@1004 : Time;
       GLSetupRead@1012 : Boolean;
 
-    [Internal]
     PROCEDURE CompanyOpen@1();
+    VAR
+      LogonManagement@1000 : Codeunit 9802;
     BEGIN
+      LogonManagement.SetLogonInProgress(TRUE);
+
+      // This needs to be the very first thing to run before company open
+      CODEUNIT.RUN(CODEUNIT::"Azure AD User Management");
+      CODEUNIT.RUN(CODEUNIT::"SaaS Log In Management");
+
+      OnBeforeCompanyOpen;
+
       IF GUIALLOWED THEN
         LogInStart;
+
+      OnAfterCompanyOpen;
+
+      LogonManagement.SetLogonInProgress(FALSE);
     END;
 
-    [External]
     PROCEDURE CompanyClose@2();
     BEGIN
+      OnBeforeCompanyClose;
       IF GUIALLOWED OR (CURRENTCLIENTTYPE = CLIENTTYPE::Web) THEN
         LogInEnd;
+      OnAfterCompanyClose;
     END;
 
     LOCAL PROCEDURE LogInStart@3();
     VAR
       Language@1005 : Record 2000000045;
       LicenseAgreement@1008 : Record 140;
-      ApplicationAreaSetup@1007 : Record 9178;
-      ApplicationManagement@1009 : Codeunit 1;
+      UserLogin@1010 : Record 9008;
+      ApplicationAreaMgmtFacade@1007 : Codeunit 9179;
       IdentityManagement@1002 : Codeunit 9801;
       CompanyInformationMgt@1000 : Codeunit 1306;
-      FashionInitialize_LC@5079200 : Codeunit 5079200;
+      LanguageManagement@1001 : Codeunit 43;
     BEGIN
       IF NOT CompanyInformationMgt.IsDemoCompany THEN
         IF LicenseAgreement.GET THEN
@@ -72,7 +87,7 @@
       IF NOT Language.FIND THEN BEGIN
         Language."Language ID" := WINDOWSLANGUAGE;
         IF NOT Language.FIND THEN
-          Language."Language ID" := ApplicationManagement.ApplicationLanguage;
+          Language."Language ID" := LanguageManagement.ApplicationLanguage;
       END;
       GLOBALLANGUAGE := Language."Language ID";
 
@@ -93,33 +108,22 @@
         User.SETRANGE("User Security ID");
       END;
 
+      OnBeforeLogInStart;
+
       InitializeCompany;
       UpdateUserPersonalization;
       CreateProfiles;
 
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      {
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
-
-      // Fashion...
-      FashionInitialize_LC.RUN;
-      COMMIT;
-      CLEAR(FashionInitialize_LC);
-      // ...Fashion
-
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      }
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
-
       LogInDate := TODAY;
       LogInTime := TIME;
       LogInWorkDate := 0D;
+      UserLogin.UpdateLastLoginInfo;
 
       WORKDATE := GetDefaultWorkDate;
 
       SetupMyRecords;
 
-      ApplicationAreaSetup.SetupApplicationArea;
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
 
       OnAfterLogInStart;
     END;
@@ -170,6 +174,8 @@
           END;
         END;
       END;
+
+      OnAfterLogInEnd;
     END;
 
     [External]
@@ -340,34 +346,32 @@
     END;
 
     [External]
-    PROCEDURE UserLogonExistsWithinPeriod@13(PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period';NoOfPeriods@1001 : Integer) : Boolean;
+    PROCEDURE AnyUserLoginExistsWithinPeriod@14(PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';NoOfPeriods@1001 : Integer) : Boolean;
     VAR
-      SessionEvent@1002 : Record 2000000111;
-      PeriodFormManagement@1003 : Codeunit 359;
-      FromEventDateTime@1004 : DateTime;
+      UserLogin@1000 : Record 9008;
+      PeriodFormManagement@1004 : Codeunit 359;
+      FromEventDateTime@1003 : DateTime;
     BEGIN
       FromEventDateTime := CREATEDATETIME(PeriodFormManagement.MoveDateByPeriod(TODAY,PeriodType,-NoOfPeriods),TIME);
-      SessionEvent.SETRANGE("Event Datetime",FromEventDateTime,CURRENTDATETIME);
-      SessionEvent.SETRANGE("Event Type",SessionEvent."Event Type"::Logon);
-      // Filter out sessions of type Web Service, Client Service, NAS, Background and Management Client
-      SessionEvent.SETFILTER("Client Type",'<%1|>%2',
-        SessionEvent."Client Type"::"Web Service",SessionEvent."Client Type"::"Management Client");
-      SessionEvent.SETRANGE("Database Name",GetDatabase);
-      EXIT(NOT SessionEvent.ISEMPTY);
+      UserLogin.SETFILTER("Last Login Date",'>=%1',FromEventDateTime);
+      EXIT(NOT UserLogin.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE GetDatabase@14() : Text[250];
-    VAR
-      ActiveSession@1000 : Record 2000000110;
-    BEGIN
-      ActiveSession.GET(SERVICEINSTANCEID,SESSIONID);
-      EXIT(ActiveSession."Database Name");
-    END;
-
-    [Integration]
     [External]
-    LOCAL PROCEDURE OnAfterLogInStart@16();
+    PROCEDURE UserLoggedInAtOrAfterDateTime@24(FromEventDateTime@1000 : DateTime) : Boolean;
+    VAR
+      UserLogin@1002 : Record 9008;
     BEGIN
+      EXIT(UserLogin.UserLoggedInAtOrAfter(FromEventDateTime));
+    END;
+
+    [EventSubscriber(Codeunit,2000000004,GetSystemIndicator)]
+    LOCAL PROCEDURE GetSystemIndicator@27(VAR Text@1000 : Text[250];VAR Style@1001 : 'Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9');
+    VAR
+      CompanyInformation@1002 : Record 79;
+    BEGIN
+      IF CompanyInformation.GET THEN;
+      CompanyInformation.GetSystemIndicator(Text,Style);
     END;
 
     LOCAL PROCEDURE UpdateUserPersonalization@15();
@@ -410,10 +414,53 @@
         END;
     END;
 
+    [EventSubscriber(Codeunit,2000000003,OnCompanyOpen)]
+    LOCAL PROCEDURE OnCompanyOpen@26();
     BEGIN
-    {
-      BE.Terna FN FL 20.03.17 - FN Ticket 509 - Codeunit FashionInitialize soll nicht mit jeder User Anmeldung durchlaufen werden und ggf. unbewusst DS anlegen (#Unbewusst und #Performance)
-    }
+      CompanyOpen;
+    END;
+
+    [EventSubscriber(Codeunit,2000000003,OnCompanyClose)]
+    LOCAL PROCEDURE OnCompanyClose@25();
+    BEGIN
+      CompanyClose;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLogInStart@16();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLogInEnd@18();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE OnBeforeLogInStart@20();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCompanyOpen@23();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCompanyOpen@22();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCompanyClose@21();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCompanyClose@19();
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

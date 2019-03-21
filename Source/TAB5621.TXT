@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,9 +41,6 @@
                                                                   EXIT;
                                                                 FADeprBook.GET("FA No.","Depreciation Book Code");
                                                                 "FA Posting Group" := FADeprBook."FA Posting Group";
-                                                                // gbedv FA ------------------------------------------------- BEGIN
-                                                                OPPTriggerMgt.ValidateFAFromFAJLine(Rec);
-                                                                // gbedv FA ------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=AfA Buchcode;
@@ -53,9 +50,6 @@
                                                                   TESTFIELD("Insurance No.",'');
                                                                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                                                                   TESTFIELD("Maintenance Code",'');
-                                                                // gbedv FA ------------------------------------------------- BEGIN
-                                                                OPPTriggerMgt.ValidateFAFromFAJLine(Rec);
-                                                                // gbedv FA ------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=Anlagenbuchungsart;
@@ -86,9 +80,6 @@
                                                                 END;
 
                                                                 CreateDim(DATABASE::"Fixed Asset","FA No.");
-                                                                // gbedv FA ------------------------------------------------- BEGIN
-                                                                OPPTriggerMgt.ValidateFAFromFAJLine(Rec);
-                                                                // gbedv FA ------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=Anlagennr.;
@@ -151,9 +142,6 @@
                                                    DecimalPlaces=0:5 }
     { 19  ;   ;Correction          ;Boolean       ;OnValidate=BEGIN
                                                                 VALIDATE(Amount);
-                                                                // gbedv FA ------------------------------------------------- BEGIN
-                                                                OPPTriggerMgt.ValidateFAFromFAJLine(Rec);
-                                                                // gbedv FA ------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=Storno;
@@ -262,9 +250,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483220;;Scrapping           ;Boolean       ;CaptionML=[DEU=Verschrottung;
-                                                              ENU=Scrapping];
-                                                   Description=FA }
   }
   KEYS
   {
@@ -287,8 +272,6 @@
       FADeprBook@1005 : Record 5612;
       NoSeriesMgt@1006 : Codeunit 396;
       DimMgt@1007 : Codeunit 408;
-      "+++ OPplus +++"@5483221 : Integer;
-      OPPTriggerMgt@5483220 : Codeunit 5158001;
 
     [External]
     PROCEDURE ConvertToLedgEntry@1(VAR FAJnlLine@1000 : Record 5621) : Option;
@@ -313,6 +296,8 @@
             "FA Posting Type" := "FA Posting Type"::"Proceeds on Disposal";
           FAJnlLine."FA Posting Type"::"Salvage Value":
             "FA Posting Type" := "FA Posting Type"::"Salvage Value";
+          ELSE
+            OnConvertToLedgEntryCase(FALedgEntry,FAJnlLine);
         END;
         EXIT("FA Posting Type");
       END;
@@ -406,22 +391,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR FAJournalLine@1000 : Record 5621;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR FAJournalLine@1000 : Record 5621;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnConvertToLedgEntryCase@3(VAR FALedgerEntry@1000 : Record 5601;FAJournalLine@1001 : Record 5621);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Assets
-                      - New Field Scrapping added
-                      - Set "Depr. until FA Posting Date" and "Depr. Acquisition Cost"
-      -----------------------------------------------------
-    }
     END.
   }
 }

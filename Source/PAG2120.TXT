@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,11 +12,14 @@
                ENU=Attachments];
     InsertAllowed=No;
     DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table36;
     DataCaptionFields=Sell-to Customer Name;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnOpenPage=BEGIN
-                 IsPhone := NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Web]);
+                 IsPhone := ClientTypeManagement.IsPhoneClientType;
                  IF IsPhone THEN
                    CameraAvailable := CurrPage.PhoneIncomingDocAttachFactBox.PAGE.GetCameraAvailable
                  ELSE
@@ -38,6 +41,8 @@
                       Visible=IsPhone;
                       PromotedIsBig=Yes;
                       Image=Attach;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CurrPage.PhoneIncomingDocAttachFactBox.PAGE.ImportNewFile;
                                END;
@@ -53,6 +58,8 @@
                       Visible=NOT IsPhone;
                       PromotedIsBig=Yes;
                       Image=Attach;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CurrPage.WebIncomingDocAttachFactBox.PAGE.ImportNewFile;
                                END;
@@ -68,7 +75,8 @@
                       Visible=CameraAvailable;
                       PromotedIsBig=Yes;
                       Image=Camera;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF IsPhone THEN
                                    CurrPage.PhoneIncomingDocAttachFactBox.PAGE.TakeNewPicture

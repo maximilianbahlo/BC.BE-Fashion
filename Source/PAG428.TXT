@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,SAL;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zusteller;
                ENU=Shipping Agents];
+    ApplicationArea=#Suite;
     SourceTable=Table291;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -65,12 +67,6 @@
                 SourceExpr="Account No.";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Resource No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Interface Type" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -89,11 +85,6 @@
   {
 
     BEGIN
-    {
-      Fashion SAL
-
-      BEDAV BSF 31.03.16 - neues Control "Interface Type"
-    }
     END.
   }
 }

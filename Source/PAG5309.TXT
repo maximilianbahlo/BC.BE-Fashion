@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                            ENU=Table No.];
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle an.;
                            ENU=Specifies the number of the table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TableNo;
                 Visible=FALSE }
 
@@ -42,7 +42,7 @@
                            ENU=Table Name];
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
                            ENU=Specifies the name of the table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TableName;
                 Visible=FALSE }
 
@@ -51,7 +51,7 @@
                            ENU=No.];
                 ToolTipML=[DEU=Gibt die Nummer des Felds an.;
                            ENU=Specifies the number of the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 20  ;2   ;Field     ;
@@ -59,7 +59,7 @@
                            ENU=Field Caption];
                 ToolTipML=[DEU=Gibt die Bezeichnung des Felds an (der Name, der in der Benutzeroberfläche angezeigt wird).;
                            ENU=Specifies the caption of the field, that is, the name that will be shown in the user interface.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Caption" }
 
     { 8   ;2   ;Field     ;
@@ -67,7 +67,7 @@
                            ENU=Field Name];
                 ToolTipML=[DEU=Gibt den Namen des Felds an, das synchronisiert werden soll.;
                            ENU=Specifies the name of the field that will be synchronized.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FieldName;
                 Visible=FALSE }
 
@@ -76,7 +76,7 @@
                            ENU=Class];
                 ToolTipML=[DEU=Gibt die Klasse des Felds an, das synchronisiert werden soll.;
                            ENU=Specifies the class of the field that will be synchronized.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Class }
 
     { 18  ;2   ;Field     ;
@@ -84,7 +84,7 @@
                            ENU=Type Name];
                 ToolTipML=[DEU=Gibt den Typ des Felds an, das synchronisiert werden soll.;
                            ENU=Specifies the type name of the field that will be synchronized.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Type Name" }
 
     { 22  ;2   ;Field     ;
@@ -92,7 +92,7 @@
                            ENU=Relation Table No.];
                 ToolTipML=[DEU=Gibt die Anzahl aller zugehörigen Tabellen an.;
                            ENU=Specifies the number of any related table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=RelationTableNo;
                 Visible=FALSE }
 
@@ -101,7 +101,7 @@
                            ENU=Relation Field No.];
                 ToolTipML=[DEU=Gibt die Anzahl aller zugehörigen Felder an.;
                            ENU=Specifies the number of any related field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=RelationFieldNo;
                 Visible=FALSE }
 
@@ -110,7 +110,7 @@
                            ENU=SQL Data Type];
                 ToolTipML=[DEU=Gibt den SQL-Datentyp an.;
                            ENU=Specifies the SQL data type.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=SQLDataType;
                 Visible=FALSE }
 

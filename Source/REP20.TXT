@@ -2,16 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 254=imd;
     CaptionML=[DEU=MwSt. abrechnen und buchen;
-               ENU=Calc. and Post VAT Settlement];
+               ENU=Calculate and Post VAT Settlement];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
+                  OnBeforePreReport;
+
                   IF PostingDate = 0D THEN
                     ERROR(Text000);
                   IF DocNo = '' THEN
@@ -31,8 +34,11 @@
                     VATEntry.SETRANGE("Posting Date",EntrdStartDate,EndDateReq);
                   VATDateFilter := VATEntry.GETFILTER("Posting Date");
                   CLEAR(GenJnlPostLine);
+
+                  OnAfterPreReport;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -58,6 +64,8 @@
                                  GLSetup.TESTFIELD("LCY Code");
                                  HeaderText := STRSUBSTNO(AllAmountsAreInTxt,GLSetup."LCY Code");
                                END;
+
+                               OnAfterPostReport;
                              END;
 
                OnPostDataItem=BEGIN
@@ -774,6 +782,21 @@
       GenJnlLine2.Amount := VATEntry.Amount;
       GenJnlLine2."Source Currency Code" := GLSetup."Additional Reporting Currency";
       GenJnlLine2."Source Currency Amount" := VATEntry."Additional-Currency Amount";
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPreReport@8();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostReport@9();
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@10();
+    BEGIN
     END;
 
     BEGIN

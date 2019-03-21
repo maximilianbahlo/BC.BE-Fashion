@@ -2,26 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,FN10.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsbeleg kopieren;
                ENU=Copy Sales Document];
     ProcessingOnly=Yes;
-    OnPreReport=VAR
-                  Text001_L@5079200 : TextConst;
-                BEGIN
+    OnPreReport=BEGIN
                   SalesSetup.GET;
                   CopyDocMgt.SetProperties(
                     IncludeHeader,RecalculateLines,FALSE,FALSE,FALSE,SalesSetup."Exact Cost Reversing Mandatory",FALSE);
-
-                  CopyDocMgt.SetCopyOnlyHeader_FN(CopyOnlyHeader_G);  // Fashion
-
                   CopyDocMgt.SetArchDocVal(DocNoOccurrence,DocVersionNo);
-                  CopyDocMgt.CopySalesDoc(DocType,DocNo,SalesHeader)
+                  CopyDocMgt.CopySalesDoc(DocType,DocNo,SalesHeader);
                 END;
 
   }
@@ -61,17 +56,17 @@
                          IF FromSalesCrMemoHeader.GET(DocNo) THEN
                            FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
                        DocType::"Arch. Order":
-                         IF FromArchSalesHeader.GET(FromArchSalesHeader."Document Type"::Order,DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromSalesHeader.TRANSFERFIELDS(FromArchSalesHeader);
+                         IF FromSalesHeaderArchive.GET(FromSalesHeaderArchive."Document Type"::Order,DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromSalesHeader.TRANSFERFIELDS(FromSalesHeaderArchive);
                        DocType::"Arch. Quote":
-                         IF FromArchSalesHeader.GET(FromArchSalesHeader."Document Type"::Quote,DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromSalesHeader.TRANSFERFIELDS(FromArchSalesHeader);
+                         IF FromSalesHeaderArchive.GET(FromSalesHeaderArchive."Document Type"::Quote,DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromSalesHeader.TRANSFERFIELDS(FromSalesHeaderArchive);
                        DocType::"Arch. Blanket Order":
-                         IF FromArchSalesHeader.GET(FromArchSalesHeader."Document Type"::"Blanket Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromSalesHeader.TRANSFERFIELDS(FromArchSalesHeader);
+                         IF FromSalesHeaderArchive.GET(FromSalesHeaderArchive."Document Type"::"Blanket Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromSalesHeader.TRANSFERFIELDS(FromSalesHeaderArchive);
                        DocType::"Arch. Return Order":
-                         IF FromArchSalesHeader.GET(FromArchSalesHeader."Document Type"::"Return Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
-                           FromSalesHeader.TRANSFERFIELDS(FromArchSalesHeader);
+                         IF FromSalesHeaderArchive.GET(FromSalesHeaderArchive."Document Type"::"Return Order",DocNo,DocNoOccurrence,DocVersionNo) THEN
+                           FromSalesHeader.TRANSFERFIELDS(FromSalesHeaderArchive);
                      END;
                      IF FromSalesHeader."No." = '' THEN
                        DocNo := '';
@@ -122,7 +117,7 @@
                            END;
                             }
 
-      { 1140000;2;Field     ;
+      { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.-Häufigkeit;
                              ENU=Doc. No. Occurrence];
                   ToolTipML=[DEU=Gibt an, wie häufig das Feld "Nr." in der Nummernserie verwendet wurde.;
@@ -132,7 +127,7 @@
                   SourceExpr=DocNoOccurrence;
                   Editable=FALSE }
 
-      { 1140002;2;Field     ;
+      { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Versionsnr.;
                              ENU=Version No.];
                   ToolTipML=[DEU=Gibt die Versionsnummer des zu kopierenden Belegs an.;
@@ -186,25 +181,6 @@
                   OnValidate=BEGIN
                                IF (DocType = DocType::"Posted Shipment") OR (DocType = DocType::"Posted Return Receipt") THEN
                                  RecalculateLines := TRUE;
-
-                               // Fashion beterna BL 16.05.2017 (#916) ...
-                               IF NOT RecalculateLines AND NOT IncludeHeader THEN BEGIN
-                                 IncludeHeader := TRUE;
-                               END;
-                               // ...Fashion beterna BL 16.05.2017
-                             END;
-                              }
-
-      { 5079200;2;Field     ;
-                  Name=OnlyDocHeader;
-                  CaptionML=[DEU=Nur Belegkopf;
-                             ENU=Only Document Header];
-                  SourceExpr=CopyOnlyHeader_G;
-                  OnValidate=BEGIN
-                               // Fashion...
-                               IF CopyOnlyHeader_G THEN
-                                 IncludeHeader := TRUE;
-                               // ...Fashion
                              END;
                               }
 
@@ -222,6 +198,7 @@
       FromSalesInvHeader@1014 : Record 112;
       FromReturnRcptHeader@1016 : Record 6660;
       FromSalesCrMemoHeader@1018 : Record 114;
+      FromSalesHeaderArchive@1033 : Record 5107;
       SalesSetup@1003 : Record 311;
       CopyDocMgt@1008 : Codeunit 6620;
       DocType@1026 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order';
@@ -232,10 +209,8 @@
       Text001@1001 : TextConst 'DEU=Warenausgang stornieren;ENU=Undo Shipment';
       Text002@1002 : TextConst 'DEU=Rücksendung stornieren;ENU=Undo Return Receipt';
       Text003@1004 : TextConst 'DEU=Angebot,Rahmenauftrag,Auftrag,Rechnung,Reklamation,Gutschrift,Geb. Lieferung,Geb. Rechnung,Geb. Rücksendung,Geb. Gutschrift;ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
-      FromArchSalesHeader@1140000 : Record 5107;
-      DocNoOccurrence@1140001 : Integer;
-      DocVersionNo@1140002 : Integer;
-      CopyOnlyHeader_G@1119402000 : Boolean;
+      DocNoOccurrence@1031 : Integer;
+      DocVersionNo@1032 : Integer;
 
     PROCEDURE SetSalesHeader@2(VAR NewSalesHeader@1000 : Record 36);
     BEGIN
@@ -294,18 +269,21 @@
                 FromSalesCrMemoHeader.GET(DocNo);
                 FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
               END;
-            DocType::"Arch. Quote",DocType::"Arch. Order",DocType::"Arch. Blanket Order",DocType::"Arch. Return Order":
+            DocType::"Arch. Quote",
+            DocType::"Arch. Order",
+            DocType::"Arch. Blanket Order",
+            DocType::"Arch. Return Order":
               BEGIN
-                IF NOT FromArchSalesHeader.GET(
-                         CopyDocMgt.ArchSalesHeaderDocType(DocType),DocNo,DocNoOccurrence,DocVersionNo)
+                IF NOT FromSalesHeaderArchive.GET(
+                     CopyDocMgt.ArchSalesHeaderDocType(DocType),DocNo,DocNoOccurrence,DocVersionNo)
                 THEN BEGIN
-                  FromArchSalesHeader.SETRANGE("No.",DocNo);
-                  IF FromArchSalesHeader.FINDLAST THEN BEGIN
-                    DocNoOccurrence := FromArchSalesHeader."Doc. No. Occurrence";
-                    DocVersionNo := FromArchSalesHeader."Version No.";
+                  FromSalesHeaderArchive.SETRANGE("No.",DocNo);
+                  IF FromSalesHeaderArchive.FINDLAST THEN BEGIN
+                    DocNoOccurrence := FromSalesHeaderArchive."Doc. No. Occurrence";
+                    DocVersionNo := FromSalesHeaderArchive."Version No.";
                   END;
                 END;
-                FromSalesHeader.TRANSFERFIELDS(FromArchSalesHeader);
+                FromSalesHeader.TRANSFERFIELDS(FromSalesHeaderArchive);
               END;
           END;
         END;
@@ -320,17 +298,128 @@
 
       OnBeforeValidateIncludeHeader(IncludeHeader);
       ValidateIncludeHeader;
-
-      // Fashion...
-      IF CopyOnlyHeader_G THEN
-        IncludeHeader := TRUE;
-      // ...Fashion
     END;
 
     LOCAL PROCEDURE LookupDocNo@3();
     BEGIN
-      PageLookupDocNo;
-      EXIT;
+      CASE DocType OF
+        DocType::Quote,
+        DocType::"Blanket Order",
+        DocType::Order,
+        DocType::Invoice,
+        DocType::"Return Order",
+        DocType::"Credit Memo":
+          LookupSalesDoc;
+        DocType::"Posted Shipment":
+          LookupPostedShipment;
+        DocType::"Posted Invoice":
+          LookupPostedInvoice;
+        DocType::"Posted Return Receipt":
+          LookupPostedReturn;
+        DocType::"Posted Credit Memo":
+          LookupPostedCrMemo;
+        DocType::"Arch. Quote",
+        DocType::"Arch. Order",
+        DocType::"Arch. Blanket Order",
+        DocType::"Arch. Return Order":
+          LookupSalesArchive;
+      END;
+      ValidateDocNo;
+    END;
+
+    LOCAL PROCEDURE LookupSalesDoc@6();
+    BEGIN
+      FromSalesHeader.FILTERGROUP := 0;
+      FromSalesHeader.SETRANGE("Document Type",CopyDocMgt.SalesHeaderDocType(DocType));
+      IF SalesHeader."Document Type" = CopyDocMgt.SalesHeaderDocType(DocType) THEN
+        FromSalesHeader.SETFILTER("No.",'<>%1',SalesHeader."No.");
+      FromSalesHeader.FILTERGROUP := 2;
+      FromSalesHeader."Document Type" := CopyDocMgt.SalesHeaderDocType(DocType);
+      FromSalesHeader."No." := DocNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromSalesHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
+          FromSalesHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromSalesHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromSalesHeader) = ACTION::LookupOK THEN
+        DocNo := FromSalesHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupSalesArchive@13();
+    BEGIN
+      FromSalesHeaderArchive.RESET;
+      FromSalesHeaderArchive.FILTERGROUP := 0;
+      FromSalesHeaderArchive.SETRANGE("Document Type",CopyDocMgt.ArchSalesHeaderDocType(DocType));
+      FromSalesHeaderArchive.FILTERGROUP := 2;
+      FromSalesHeaderArchive."Document Type" := CopyDocMgt.ArchSalesHeaderDocType(DocType);
+      FromSalesHeaderArchive."No." := DocNo;
+      FromSalesHeaderArchive."Doc. No. Occurrence" := DocNoOccurrence;
+      FromSalesHeaderArchive."Version No." := DocVersionNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromSalesHeaderArchive.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
+          FromSalesHeaderArchive."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromSalesHeaderArchive.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromSalesHeaderArchive) = ACTION::LookupOK THEN BEGIN
+        DocNo := FromSalesHeaderArchive."No.";
+        DocNoOccurrence := FromSalesHeaderArchive."Doc. No. Occurrence";
+        DocVersionNo := FromSalesHeaderArchive."Version No.";
+        RequestOptionsPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE LookupPostedShipment@8();
+    BEGIN
+      FromSalesShptHeader."No." := DocNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromSalesShptHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
+          FromSalesShptHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromSalesShptHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromSalesShptHeader) = ACTION::LookupOK THEN
+        DocNo := FromSalesShptHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedInvoice@9();
+    BEGIN
+      FromSalesInvHeader."No." := DocNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromSalesInvHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
+          FromSalesInvHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromSalesInvHeader.FIND('=><') THEN;
+        END;
+      FromSalesInvHeader.FILTERGROUP(2);
+      FromSalesInvHeader.SETRANGE("Prepayment Invoice",FALSE);
+      FromSalesInvHeader.FILTERGROUP(0);
+      IF PAGE.RUNMODAL(0,FromSalesInvHeader) = ACTION::LookupOK THEN
+        DocNo := FromSalesInvHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedCrMemo@12();
+    BEGIN
+      FromSalesCrMemoHeader."No." := DocNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromSalesCrMemoHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
+          FromSalesCrMemoHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromSalesCrMemoHeader.FIND('=><') THEN;
+        END;
+      FromSalesCrMemoHeader.FILTERGROUP(2);
+      FromSalesCrMemoHeader.SETRANGE("Prepayment Credit Memo",FALSE);
+      FromSalesCrMemoHeader.FILTERGROUP(0);
+      IF PAGE.RUNMODAL(0,FromSalesCrMemoHeader) = ACTION::LookupOK THEN
+        DocNo := FromSalesCrMemoHeader."No.";
+    END;
+
+    LOCAL PROCEDURE LookupPostedReturn@11();
+    BEGIN
+      FromReturnRcptHeader."No." := DocNo;
+      IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
+        IF FromReturnRcptHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
+          FromReturnRcptHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+          IF FromReturnRcptHeader.FIND('=><') THEN;
+        END;
+      IF PAGE.RUNMODAL(0,FromReturnRcptHeader) = ACTION::LookupOK THEN
+        DocNo := FromReturnRcptHeader."No.";
     END;
 
     LOCAL PROCEDURE ValidateIncludeHeader@4();
@@ -347,117 +436,12 @@
       RecalculateLines := NewRecalcLines;
     END;
 
-    LOCAL PROCEDURE PageLookupDocNo@19053290();
-    BEGIN
-      CASE DocType OF
-        DocType::Quote,
-        DocType::"Blanket Order",
-        DocType::Order,
-        DocType::Invoice,
-        DocType::"Return Order",
-        DocType::"Credit Memo":
-          BEGIN
-            FromSalesHeader.FILTERGROUP := 0;
-            FromSalesHeader.SETRANGE("Document Type",CopyDocMgt.SalesHeaderDocType(DocType));
-            IF SalesHeader."Document Type" = CopyDocMgt.SalesHeaderDocType(DocType) THEN
-              FromSalesHeader.SETFILTER("No.",'<>%1',SalesHeader."No.");
-            FromSalesHeader.FILTERGROUP := 2;
-            FromSalesHeader."Document Type" := CopyDocMgt.SalesHeaderDocType(DocType);
-            FromSalesHeader."No." := DocNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromSalesHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
-                FromSalesHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromSalesHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromSalesHeader) = ACTION::LookupOK THEN
-              DocNo := FromSalesHeader."No.";
-          END;
-        DocType::"Posted Shipment":
-          BEGIN
-            FromSalesShptHeader."No." := DocNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromSalesShptHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
-                FromSalesShptHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromSalesShptHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromSalesShptHeader) = ACTION::LookupOK THEN
-              DocNo := FromSalesShptHeader."No.";
-          END;
-        DocType::"Posted Invoice":
-          BEGIN
-            FromSalesInvHeader."No." := DocNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromSalesInvHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
-                FromSalesInvHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromSalesInvHeader.FIND('=><') THEN;
-              END;
-            FromSalesInvHeader.FILTERGROUP(2);
-            FromSalesInvHeader.SETRANGE("Prepayment Invoice",FALSE);
-            FromSalesInvHeader.FILTERGROUP(0);
-            IF PAGE.RUNMODAL(0,FromSalesInvHeader) = ACTION::LookupOK THEN
-              DocNo := FromSalesInvHeader."No.";
-          END;
-        DocType::"Posted Return Receipt":
-          BEGIN
-            FromReturnRcptHeader."No." := DocNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromReturnRcptHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
-                FromReturnRcptHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromReturnRcptHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromReturnRcptHeader) = ACTION::LookupOK THEN
-              DocNo := FromReturnRcptHeader."No.";
-          END;
-        DocType::"Posted Credit Memo":
-          BEGIN
-            FromSalesCrMemoHeader."No." := DocNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromSalesCrMemoHeader.SETCURRENTKEY("Sell-to Customer No.") THEN BEGIN
-                FromSalesCrMemoHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromSalesCrMemoHeader.FIND('=><') THEN;
-              END;
-            FromSalesCrMemoHeader.FILTERGROUP(2);
-            FromSalesCrMemoHeader.SETRANGE("Prepayment Credit Memo",FALSE);
-            FromSalesCrMemoHeader.FILTERGROUP(0);
-            IF PAGE.RUNMODAL(0,FromSalesCrMemoHeader) = ACTION::LookupOK THEN
-              DocNo := FromSalesCrMemoHeader."No.";
-          END;
-        DocType::"Arch. Quote",DocType::"Arch. Order",DocType::"Arch. Blanket Order",DocType::"Arch. Return Order":
-          BEGIN
-            FromArchSalesHeader.RESET;
-            FromArchSalesHeader.FILTERGROUP := 0;
-            FromArchSalesHeader.SETRANGE("Document Type", CopyDocMgt.ArchSalesHeaderDocType(DocType));
-            FromArchSalesHeader.FILTERGROUP := 2;
-            FromArchSalesHeader."Document Type" := CopyDocMgt.ArchSalesHeaderDocType(DocType);
-            FromArchSalesHeader."No." := DocNo;
-            FromArchSalesHeader."Doc. No. Occurrence" := DocNoOccurrence;
-            FromArchSalesHeader."Version No." := DocVersionNo;
-            IF (DocNo = '') AND (SalesHeader."Sell-to Customer No." <> '') THEN
-              IF FromArchSalesHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.") THEN BEGIN
-                FromArchSalesHeader."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
-                IF FromArchSalesHeader.FIND('=><') THEN;
-              END;
-            IF PAGE.RUNMODAL(0,FromArchSalesHeader) = ACTION::LookupOK THEN
-              BEGIN
-                DocNo := FromArchSalesHeader."No.";
-                DocNoOccurrence := FromArchSalesHeader."Doc. No. Occurrence";
-                DocVersionNo := FromArchSalesHeader."Version No.";
-                RequestOptionsPage.UPDATE(FALSE);
-              END;
-          END;
-      END;
-      ValidateDocNo;
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnBeforeValidateIncludeHeader@1016(VAR DoIncludeHeader@1000 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      beterna BL 16.05.2017 : IncludeHeader und RecalculateLines dürfen nicht beide "Nein" sein (#916) -> Anp. in Request Page
-    }
     END.
   }
   RDLDATA

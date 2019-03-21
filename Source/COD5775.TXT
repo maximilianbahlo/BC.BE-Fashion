@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,12 +75,6 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
-
-        // Fashion...
-        DATABASE::"Advice Line":
-          EXIT(SourceDocument::"Outb. Transfer");
-        // ...Fashion
-
       END;
       ERROR(Text000);
     END;
@@ -189,6 +183,14 @@
           QtyBaseOutstanding := 0;
         END;
       END;
+
+      OnAfterGetSrcDocLineQtyOutstanding(
+        SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,QtyOutstanding,QtyBaseOutstanding);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSrcDocLineQtyOutstanding@4(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1001 : Decimal;VAR QtyBaseOutstanding@1000 : Decimal);
+    BEGIN
     END;
 
     BEGIN

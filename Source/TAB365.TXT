@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -140,7 +140,13 @@
       TempGLEntry@1000 : TEMPORARY Record 17;
       TempCFForecastEntry@1002 : TEMPORARY Record 847;
       AnalysisViewEntryToGLEntries@1001 : Codeunit 413;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeDrilldown(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF "Account Source" = "Account Source"::"G/L Account" THEN BEGIN
         TempGLEntry.RESET;
         TempGLEntry.DELETEALL;
@@ -170,6 +176,11 @@
       SETFILTER("Dimension 2 Value Code",DimFilter2);
       SETFILTER("Dimension 3 Value Code",DimFilter3);
       SETFILTER("Dimension 4 Value Code",DimFilter4);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDrilldown@4(AnalysisViewEntry@1000 : Record 365;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

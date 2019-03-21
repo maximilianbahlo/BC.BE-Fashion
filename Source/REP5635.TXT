@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Wartung - Nächster Service;
-               ENU=Maintenance - Next Service];
+    CaptionML=[DEU=Anlage - nächste Wartung;
+               ENU=Fixed Asset Maintenance Next Service];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   IF (EndingDate > 0D) AND (StartingDate > EndingDate) THEN
                     ERROR(Text000);
@@ -18,6 +19,7 @@
                   FAFilter := "Fixed Asset".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

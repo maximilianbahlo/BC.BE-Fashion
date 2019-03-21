@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -190,6 +190,8 @@
 
     LOCAL PROCEDURE CheckNameUniqueness@5(ItemAttribute@1000 : Record 7500;NameToCheck@1001 : Text[250]);
     BEGIN
+      OnBeforeCheckNameUniqueness(ItemAttribute,Rec);
+
       ItemAttribute.SETRANGE(Name,NameToCheck);
       ItemAttribute.SETFILTER(ID,'<>%1',ItemAttribute.ID);
       IF NOT ItemAttribute.ISEMPTY THEN
@@ -229,6 +231,11 @@
 
       ItemAttrValueTranslation.SETRANGE("Attribute ID",ID);
       ItemAttrValueTranslation.DELETEALL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckNameUniqueness@10(VAR NewItemAttribute@1000 : Record 7500;ItemAttribute@1001 : Record 7500);
+    BEGIN
     END;
 
     BEGIN

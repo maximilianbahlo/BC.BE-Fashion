@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,20 +28,20 @@
                 GroupType=Group }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Business Central zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Business Central zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Business Central zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transformation Type";
                 OnValidate=BEGIN
@@ -64,9 +64,9 @@
                 GroupType=Group }
 
     { 6   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Find Value";
                 ShowMandatory=FindValueVisibleExpr }
 
@@ -75,9 +75,9 @@
                 GroupType=Group }
 
     { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Replace Value" }
 
     { 21  ;2   ;Group     ;
@@ -85,15 +85,15 @@
                 GroupType=Group }
 
     { 8   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Start Position" }
 
     { 12  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den ersten Textteil an, der aus einer externen Datei zur Umwandlung in einen unterstützten Wert importiert wurde, indem dieser dem angegebenen Feld in Dynamics NAV zugeordnet wird.;
-                           ENU=Specifies the first part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den ersten Textteil an, der aus einer externen Datei zur Umwandlung in einen unterstützten Wert importiert wurde, indem dieser dem angegebenen Feld in Dynamics 365 zugeordnet wird.;
+                           ENU=Specifies the first part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Starting Text" }
 
     { 22  ;2   ;Group     ;
@@ -103,13 +103,13 @@
     { 9   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
                            ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Length }
 
     { 13  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den letzten Textteil an, der aus einer externen Datei zur Umwandlung in einen unterstützten Wert importiert wurde, indem dieser dem angegebenen Feld in Dynamics NAV zugeordnet wird.;
-                           ENU=Specifies the last part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den letzten Textteil an, der aus einer externen Datei zur Umwandlung importiert wurde und durch Zuordnung zu dem angegebenen Feld in Dynamics 365 in einen unterstützten Wert umgewandelt werden soll.;
+                           ENU=Specifies the last part of text that was imported from an external file to be transformed to a supported value by mapping to the specified field in Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Text" }
 
     { 23  ;2   ;Group     ;
@@ -117,9 +117,9 @@
                 GroupType=Group }
 
     { 10  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Format" }
 
     { 24  ;2   ;Group     ;
@@ -127,9 +127,9 @@
                 GroupType=Group }
 
     { 11  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt in der Tabelle "Transformationsregel" die Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies in the Transformation Rule table the rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics 365.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Formatting Culture" }
 
     { 14  ;1   ;Group     ;
@@ -141,8 +141,8 @@
                 Name=TestText;
                 CaptionML=[DEU=Testtext;
                            ENU=Test Text];
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TestText;
                 MultiLine=Yes }
@@ -153,8 +153,8 @@
     { 16  ;3   ;Field     ;
                 CaptionML=[DEU=Ergebnis;
                            ENU=Result];
-                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics NAV zugeordnet werden kann.;
-                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Regeln dafür an, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Dynamics 365 zugeordnet werden kann.;
+                           ENU=Specifies rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ResultText;
                 Editable=FALSE }
@@ -195,9 +195,11 @@
       LengthVisibleExpr :=
         "Transformation Type" IN ["Transformation Type"::Substring];
       DateFormatVisibleExpr :=
-        "Transformation Type" IN ["Transformation Type"::"Date and Time Formatting","Transformation Type"::"Decimal Formatting"];
+        "Transformation Type" IN ["Transformation Type"::"Date and Time Formatting","Transformation Type"::"Date Formatting",
+                                  "Transformation Type"::"Decimal Formatting"];
       DataFormattingCultureVisibleExpr :=
-        "Transformation Type" IN ["Transformation Type"::"Date and Time Formatting","Transformation Type"::"Decimal Formatting"];
+        "Transformation Type" IN ["Transformation Type"::"Date and Time Formatting","Transformation Type"::"Date Formatting",
+                                  "Transformation Type"::"Decimal Formatting"];
     END;
 
     BEGIN

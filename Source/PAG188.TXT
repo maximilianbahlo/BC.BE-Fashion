@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
                       Promoted=Yes;
                       Enabled=HasIncomingDocument;
                       Image=ViewOrder;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  IncomingDocument@1000 : Record 130;
                                BEGIN
@@ -87,6 +88,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=SelectLineToApply;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  UpdateIncomingDocuments;
                                END;
@@ -102,6 +104,7 @@
                       Promoted=Yes;
                       Enabled=NOT HasIncomingDocument;
                       Image=Attach;
+                      PromotedCategory=New;
                       OnAction=VAR
                                  IncomingDocumentAttachment@1000 : Record 133;
                                BEGIN
@@ -239,7 +242,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
                            ENU=Specifies the total of the ledger entries that represent credits.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Credit Amount";
                 Visible=FALSE }
 

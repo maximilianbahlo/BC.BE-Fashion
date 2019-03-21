@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -113,8 +113,8 @@
 
     { 27  ;3   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Sie können die MwSt.-Sätze einrichten, die für Debitoren, Kreditoren und Artikel in verschiedenen Märkten gelten, und dann die Konten zum Buchen der MwSt. angeben. Wenn Sie gelegentlich von den Standardsätzen abweichende MwSt.-Sätze verwenden, haben Sie die Möglichkeit, Klauseln mit Erklärungen für die Steuerbehörde einzugeben.;
-                                     ENU=You will set up the VAT rates that apply to customers, vendors, and items in different markets, and then specify the accounts to post VAT to. If you sometimes use VAT rates that deviate from standard rates, there├ës also an option to enter clauses that explain why to tax authorities.] }
+                InstructionalTextML=[DEU=Sie können die MwSt.-Sätze einrichten, die für Debitoren, Kreditoren und Artikel in verschiedenen Märkten gelten, und dann die Konten zum Buchen der MwSt. angeben. Wenn Sie gelegentlich von den Standardsätzen abweichende MwSt.-Sätze verwenden, ist es auch möglich, Klauseln mit Erklärungen für die Steuerbehörde einzugeben.;
+                                     ENU=You will set up the VAT rates that apply to customers, vendors, and items in different markets, and then specify the accounts to post VAT to. If you sometimes use VAT rates that deviate from standard rates, there's also an option to enter clauses that explain why to tax authorities.] }
 
     { 21  ;2   ;Group     ;
                 CaptionML=[DEU=Los geht's!;
@@ -239,7 +239,7 @@
 
     { 33  ;2   ;Group     ;
                 CaptionML=[DEU=Manuelle Einrichtung erforderlich;
-                           ENU=Manual set up required];
+                           ENU=Manual setup required];
                 Visible=ManualVATStepVisible;
                 GroupType=Group }
 
@@ -247,7 +247,7 @@
                 Visible=ManualVATStepVisible;
                 GroupType=Group;
                 InstructionalTextML=[DEU=Anscheinend haben Sie bereits mindestens eine Transaktion mit MwSt. gebucht. Zur Vermeidung von Fehlern müssen Sie die MwSt.-Berechnung manuell einrichten.;
-                                     ENU=Looks like you├ëve already posted one or more transactions that include VAT. To avoid mistakes, you├ëll have to manually set up VAT calculations.] }
+                                     ENU=Looks like you've already posted one or more transactions that include VAT. To avoid mistakes, you'll have to manually set up VAT calculations.] }
 
     { 24  ;3   ;Group     ;
                 Visible=ManualVATStepVisible;
@@ -351,7 +351,10 @@
       ClearVATSetup;
 
       VATAssistedSetupBusGrp.SETRANGE(Selected,TRUE);
+      VATAssistedSetupBusGrp.SETRANGE(Default,FALSE);
+
       VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      VATSetupPostingGroups.SETRANGE(Default,FALSE);
 
       IF NOT VATAssistedSetupBusGrp.FINDSET THEN
         ERROR(NoBusPostingGroupErr);
@@ -367,6 +370,9 @@
       CreatVATSetupWithoutBusPostingGrp;
 
       UpdateTemplates;
+
+      ClearGenBusPostingGrpInvalidDefaults;
+      ClearGenProdPostingGrpInvalidDefaults;
 
       AssistedSetup.SetStatus(PAGE::"VAT Setup Wizard",AssistedSetup.Status::Completed);
       CurrPage.CLOSE;
@@ -567,8 +573,14 @@
     LOCAL PROCEDURE WizardIsAllowed@45() : Boolean;
     VAR
       VATEntry@1000 : Record 254;
+      Customer@1001 : Record 18;
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
     BEGIN
-      EXIT(VATEntry.ISEMPTY);
+      Customer.SETFILTER("VAT Bus. Posting Group",'<>%1','');
+      Vendor.SETFILTER("VAT Bus. Posting Group",'<>%1','');
+      Item.SETFILTER("VAT Prod. Posting Group",'<>%1','');
+      EXIT(VATEntry.ISEMPTY AND Customer.ISEMPTY AND Vendor.ISEMPTY AND Item.ISEMPTY);
     END;
 
     LOCAL PROCEDURE StepValidation@13() : Boolean;
@@ -664,10 +676,12 @@
       VATAssistedSetupBusGrp@1000 : Record 1879;
       VATSetupPostingGroups@1001 : Record 1877;
     BEGIN
-      IF VATAssistedSetupBusGrp.GET('') THEN
+      IF VATAssistedSetupBusGrp.GET('',FALSE) THEN
         EXIT;
 
       VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      VATSetupPostingGroups.SETRANGE(Default,FALSE);
+
       IF VATSetupPostingGroups.FINDSET THEN
         REPEAT
           CreateVATPostingSetupLines(VATSetupPostingGroups,'');
@@ -717,6 +731,40 @@
         IF (NOT Vendor.FINDFIRST) AND (NOT Customer.FINDFIRST) THEN
           VATBusinessPostingGroup.DELETE;
       UNTIL VATBusinessPostingGroup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ClearGenBusPostingGrpInvalidDefaults@28();
+    VAR
+      GenBusinessPostingGroup@1001 : Record 250;
+      VATBusinessPostingGroup@1000 : Record 323;
+    BEGIN
+      IF GenBusinessPostingGroup.ISEMPTY THEN
+        EXIT;
+
+      GenBusinessPostingGroup.FINDSET(TRUE);
+      REPEAT
+        IF NOT VATBusinessPostingGroup.GET(GenBusinessPostingGroup."Def. VAT Bus. Posting Group") THEN BEGIN
+          GenBusinessPostingGroup.VALIDATE("Def. VAT Bus. Posting Group",'');
+          GenBusinessPostingGroup.MODIFY;
+        END;
+      UNTIL GenBusinessPostingGroup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ClearGenProdPostingGrpInvalidDefaults@29();
+    VAR
+      GenProductPostingGroup@1000 : Record 251;
+      VATProductPostingGroup@1001 : Record 324;
+    BEGIN
+      IF GenProductPostingGroup.ISEMPTY THEN
+        EXIT;
+
+      GenProductPostingGroup.FINDSET(TRUE);
+      REPEAT
+        IF NOT VATProductPostingGroup.GET(GenProductPostingGroup."Def. VAT Prod. Posting Group") THEN BEGIN
+          GenProductPostingGroup.VALIDATE("Def. VAT Prod. Posting Group",'');
+          GenProductPostingGroup.MODIFY;
+        END;
+      UNTIL GenProductPostingGroup.NEXT = 0;
     END;
 
     BEGIN

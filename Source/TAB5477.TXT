@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
              END;
 
     OnRename=BEGIN
+               IF NOT Posted THEN
+                 ERROR(CannotChangeNumberOnNonPostedErr);
+
                IF Posted AND (NOT IsRenameAllowed) THEN
                  ERROR(CannotModifyPostedInvioceErr);
 
@@ -114,7 +117,8 @@
                                                    CaptionML=[DEU=Eink. von PLZ-Code;
                                                               ENU=Buy-from Post Code] }
     { 89  ;   ;Buy-from County     ;Text30        ;CaptionML=[DEU=Eink. von Bundesregion;
-                                                              ENU=Buy-from County] }
+                                                              ENU=Buy-from County];
+                                                   CaptionClass='5,1,' + "Buy-from Country/Region Code" }
     { 90  ;   ;Buy-from Country/Region Code;Code10;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Eink. von Länder-/Regionscode;
                                                               ENU=Buy-from Country/Region Code] }
@@ -176,6 +180,7 @@
   CODE
   {
     VAR
+      CannotChangeNumberOnNonPostedErr@1002 : TextConst 'DEU=Die Rechnungsnummer kann nicht geändert werden.;ENU=The number of the invoice can not be changed.';
       CannotModifyPostedInvioceErr@1000 : TextConst '@@@={Locked};DEU=The invoice has been posted and can no longer be modified.;ENU=The invoice has been posted and can no longer be modified.';
       IsRenameAllowed@1001 : Boolean;
 
@@ -239,6 +244,11 @@
 
       IF ("Order No." <> '') AND ISNULLGUID("Order Id") THEN
         UpdateOrderId;
+    END;
+
+    PROCEDURE GetIsRenameAllowed@7() : Boolean;
+    BEGIN
+      EXIT(IsRenameAllowed);
     END;
 
     PROCEDURE SetIsRenameAllowed@6(RenameAllowed@1000 : Boolean);

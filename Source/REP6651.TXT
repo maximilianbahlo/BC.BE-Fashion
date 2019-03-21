@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                OnAfterGetRecord=VAR
                                   ApprovalsMgmt@1000 : Codeunit 1535;
                                   PostSalesDelete@1001 : Codeunit 363;
+                                  ArchiveManagement@1002 : Codeunit 5063;
                                 BEGIN
                                   Window.UPDATE(1,"No.");
 
@@ -48,6 +49,7 @@
                                         SalesOrderLine.LOCKTABLE;
                                         IF NOT SalesOrderLine.FIND('-') THEN BEGIN
                                           SalesOrderLine.SETRANGE("Return Qty. Rcd. Not Invd.");
+                                          ArchiveManagement.AutoArchiveSalesDocument("Sales Header");
                                           IF SalesOrderLine.FIND('-') THEN
                                             REPEAT
                                               SalesOrderLine.CALCFIELDS("Qty. Assigned");
@@ -86,6 +88,7 @@
 
                                             ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
+                                            OnBeforeDeleteSalesOrderHeader("Sales Header");
                                             DELETE;
                                           END;
                                           COMMIT;
@@ -127,6 +130,11 @@
       ReserveSalesLine@1013 : Codeunit 99000832;
       Window@1004 : Dialog;
       AllLinesDeleted@1006 : Boolean;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteSalesOrderHeader@2(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteSalesOrderLine@1000(VAR SalesOrderLine@1000 : Record 37);

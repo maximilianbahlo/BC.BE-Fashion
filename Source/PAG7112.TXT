@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
                                  ENU=&Lines];
                       ToolTipML=[DEU=Gibt die Zeilen in der Analyseansicht an, die Daten anzeigt.;
                                  ENU=Specifies the lines in the analysis view that shows data.];
-                      ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
+                      ApplicationArea=#SalesAnalysis,#PurchaseAnalysis,#InventoryAnalysis;
                       Promoted=Yes;
                       Image=AllLines;
                       PromotedCategory=Process;

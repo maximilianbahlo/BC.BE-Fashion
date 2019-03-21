@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,34 @@
       SearchSubString@1004 : Text;
       IsSameEndpoint@1002 : Boolean;
     BEGIN
+      IF WebhookSubscription.FINDSET THEN
+        REPEAT
+          SubscriptionEndpointUri := SubscriptionEndpointUri.Uri(WebhookSubscription.Endpoint);
+          IsSameEndpoint := FALSE;
+          IF StartIndex <= 0 THEN
+            IsSameEndpoint := (EndpointUri.ToString = SubscriptionEndpointUri.ToString)
+          ELSE
+            IF (SubscriptionEndpointUri.Scheme = EndpointUri.Scheme) AND
+               (SubscriptionEndpointUri.Host = EndpointUri.Host)
+            THEN BEGIN
+              SearchSubString := COPYSTR(EndpointUri.PathAndQuery,StartIndex + PathLength);
+              IF STRPOS(SubscriptionEndpointUri.PathAndQuery,SearchSubString) > 0 THEN
+                IsSameEndpoint := TRUE;
+            END;
+
+          IF IsSameEndpoint AND (COMPANYNAME = WebhookSubscription."Company Name") THEN
+            EXIT(TRUE);
+        UNTIL WebhookSubscription.NEXT = 0;
+    END;
+
+    PROCEDURE FindWebhookSubscriptionMatchingEndPointUri@7(VAR WebhookSubscription@1000 : Record 2000000199;EndpointUriTxt@1001 : Text;StartIndex@1003 : Integer;PathLength@1006 : Integer) : Boolean;
+    VAR
+      EndpointUri@1007 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
+      SubscriptionEndpointUri@1005 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
+      SearchSubString@1004 : Text;
+      IsSameEndpoint@1002 : Boolean;
+    BEGIN
+      EndpointUri := EndpointUri.Uri(EndpointUriTxt);
       IF WebhookSubscription.FINDSET THEN
         REPEAT
           SubscriptionEndpointUri := SubscriptionEndpointUri.Uri(WebhookSubscription.Endpoint);

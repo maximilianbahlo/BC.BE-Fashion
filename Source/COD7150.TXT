@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -84,14 +84,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       ItemAnalysisView2@1002 : Record 7152;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion..
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable Item Analysis View" THEN
-        EXIT;
-      // .. Fashion
-
       ItemAnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         ItemAnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -109,6 +102,8 @@
         REPEAT
           UpdateOne(ItemAnalysisView2,Which,ItemAnalysisView2."Last Entry No." < LastValueEntryNo - 1000);
         UNTIL ItemAnalysisView2.NEXT = 0;
+
+      OnAfterUpdateAll(Which,DirectlyFromPosting);
     END;
 
     [External]
@@ -480,13 +475,13 @@
 
     LOCAL PROCEDURE UpdateWindowHeader@13(TableID@1000 : Integer;EntryNo@1001 : Integer);
     VAR
-      Object@1002 : Record 2000000001;
+      AllObj@1002 : Record 2000000038;
     BEGIN
       WinLastEntryNo := EntryNo;
       WinTotalCounter := 0;
-      Object.GET(Object.Type::Table,'',TableID);
+      AllObj.GET(AllObj."Object Type"::Table,TableID);
       Window.UPDATE(1,ItemAnalysisView.Code);
-      Window.UPDATE(2,Object.Name);
+      Window.UPDATE(2,AllObj."Object Name");
       Window.UPDATE(3,0);
       Window.UPDATE(4,0);
       Window.UPDATE(5,0);
@@ -566,6 +561,11 @@
         TempDimEntryBuffer."Dimension Entry No." := 0;
       TempDimEntryBuffer.INSERT;
       EXIT(InFilters);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateAll@6(Which@1001 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

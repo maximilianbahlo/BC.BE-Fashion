@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
 
     { 2   ;1   ;Field     ;
                 Name=WebPageViewer;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.WebPageViewer;PublicKeyToken=31bf3856ad364e35] }
 
   }
@@ -38,7 +38,6 @@
       URL := NavigateToURL;
     END;
 
-    [Internal]
     PROCEDURE Navigate@3(NavigateToUrl@1000 : Text);
     BEGIN
       URL := NavigateToUrl;

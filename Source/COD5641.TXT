@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.06.01;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
 
             IF "Depreciation Book Code" <> DeprBookCode THEN
               FIELDERROR("Depreciation Book Code",Text000);
+
+            OnAfterOnRun(Rec);
           END;
 
   }
@@ -33,6 +35,11 @@
     VAR
       Text000@1000 : TextConst 'DEU=muss in allen Buch.-Blattzeilen identisch sein;ENU=must be the same in all journal lines';
       DeprBookCode@1001 : Code[10];
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterOnRun@1(VAR FAReclassJournalLine@1000 : Record 5624);
+    BEGIN
+    END;
 
     BEGIN
     END.

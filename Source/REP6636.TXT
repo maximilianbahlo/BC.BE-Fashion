@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,16 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Return Shipment Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(21,"Return Shipment Header"."No.",0,0,DATABASE::Vendor,
+                           "Return Shipment Header"."Buy-from Vendor No.","Return Shipment Header"."Purchaser Code",'',
+                           "Return Shipment Header"."Posting Description",'');
+                       UNTIL "Return Shipment Header".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -37,11 +47,6 @@
                                   FormatDocumentFields("Return Shipment Header");
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        21,"No.",0,0,DATABASE::Vendor,"Buy-from Vendor No.","Purchaser Code",'',"Posting Description",'');
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
@@ -68,7 +73,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Return Shipment - Printed","Return Shipment Header");
                               END;
                                }
@@ -141,29 +146,29 @@
     { 44  ;3   ;Column  ;BuyfromVendNo_ReturnShpHdrCaption;
                SourceExpr="Return Shipment Header".FIELDCAPTION("Buy-from Vendor No.") }
 
-    { 51  ;3   ;Column  ;ShipToAddr1         ;
-               SourceExpr=ShipToAddr[1] }
+    { 51  ;3   ;Column  ;ShptBuyFromAddr1    ;
+               SourceExpr=ShptBuyFromAddr[1] }
 
-    { 52  ;3   ;Column  ;ShipToAddr2         ;
-               SourceExpr=ShipToAddr[2] }
+    { 52  ;3   ;Column  ;ShptBuyFromAddr2    ;
+               SourceExpr=ShptBuyFromAddr[2] }
 
-    { 53  ;3   ;Column  ;ShipToAddr3         ;
-               SourceExpr=ShipToAddr[3] }
+    { 53  ;3   ;Column  ;ShptBuyFromAddr3    ;
+               SourceExpr=ShptBuyFromAddr[3] }
 
-    { 54  ;3   ;Column  ;ShipToAddr4         ;
-               SourceExpr=ShipToAddr[4] }
+    { 54  ;3   ;Column  ;ShptBuyFromAddr4    ;
+               SourceExpr=ShptBuyFromAddr[4] }
 
-    { 55  ;3   ;Column  ;ShipToAddr5         ;
-               SourceExpr=ShipToAddr[5] }
+    { 55  ;3   ;Column  ;ShptBuyFromAddr5    ;
+               SourceExpr=ShptBuyFromAddr[5] }
 
-    { 56  ;3   ;Column  ;ShipToAddr6         ;
-               SourceExpr=ShipToAddr[6] }
+    { 56  ;3   ;Column  ;ShptBuyFromAddr6    ;
+               SourceExpr=ShptBuyFromAddr[6] }
 
-    { 57  ;3   ;Column  ;ShipToAddr7         ;
-               SourceExpr=ShipToAddr[7] }
+    { 57  ;3   ;Column  ;ShptBuyFromAddr7    ;
+               SourceExpr=ShptBuyFromAddr[7] }
 
-    { 58  ;3   ;Column  ;ShipToAddr8         ;
-               SourceExpr=ShipToAddr[8] }
+    { 58  ;3   ;Column  ;ShptBuyFromAddr8    ;
+               SourceExpr=ShptBuyFromAddr[8] }
 
     { 59  ;3   ;Column  ;PageCaption         ;
                SourceExpr=STRSUBSTNO(Text003,'') }
@@ -368,29 +373,29 @@
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=CONST(1)) }
 
-    { 3   ;4   ;Column  ;VendAddr1           ;
-               SourceExpr=VendAddr[1] }
+    { 3   ;4   ;Column  ;ShptShipToAddr1     ;
+               SourceExpr=ShptShipToAddr[1] }
 
-    { 4   ;4   ;Column  ;VendAddr2           ;
-               SourceExpr=VendAddr[2] }
+    { 4   ;4   ;Column  ;ShptShipToAddr2     ;
+               SourceExpr=ShptShipToAddr[2] }
 
-    { 6   ;4   ;Column  ;VendAddr3           ;
-               SourceExpr=VendAddr[3] }
+    { 6   ;4   ;Column  ;ShptShipToAddr3     ;
+               SourceExpr=ShptShipToAddr[3] }
 
-    { 8   ;4   ;Column  ;VendAddr4           ;
-               SourceExpr=VendAddr[4] }
+    { 8   ;4   ;Column  ;ShptShipToAddr4     ;
+               SourceExpr=ShptShipToAddr[4] }
 
-    { 10  ;4   ;Column  ;VendAddr5           ;
-               SourceExpr=VendAddr[5] }
+    { 10  ;4   ;Column  ;ShptShipToAddr5     ;
+               SourceExpr=ShptShipToAddr[5] }
 
-    { 12  ;4   ;Column  ;VendAddr6           ;
-               SourceExpr=VendAddr[6] }
+    { 12  ;4   ;Column  ;ShptShipToAddr6     ;
+               SourceExpr=ShptShipToAddr[6] }
 
-    { 15  ;4   ;Column  ;VendAddr7           ;
-               SourceExpr=VendAddr[7] }
+    { 15  ;4   ;Column  ;ShptShipToAddr7     ;
+               SourceExpr=ShptShipToAddr[7] }
 
-    { 48  ;4   ;Column  ;VendAddr8           ;
-               SourceExpr=VendAddr[8] }
+    { 48  ;4   ;Column  ;ShptShipToAddr8     ;
+               SourceExpr=ShptShipToAddr[8] }
 
     { 47  ;4   ;Column  ;PayToVendorNo       ;
                SourceExpr=PayToVendorNo }
@@ -401,8 +406,8 @@
     { 75  ;4   ;Column  ;PayToVendorNo_Total2;
                SourceExpr=PayToCaption }
 
-    { 71  ;4   ;Column  ;PaytoAddressCaption ;
-               SourceExpr=PaytoAddressCaptionLbl }
+    { 71  ;4   ;Column  ;ShptShipToAddrCaption;
+               SourceExpr=ShptShipToAddrCaptionLbl }
 
   }
   REQUESTPAGE
@@ -481,8 +486,8 @@
       FormatAddr@1010 : Codeunit 365;
       FormatDocument@1027 : Codeunit 368;
       SegManagement@1026 : Codeunit 5051;
-      VendAddr@1011 : ARRAY [8] OF Text[50];
-      ShipToAddr@1012 : ARRAY [8] OF Text[50];
+      ShptShipToAddr@1011 : ARRAY [8] OF Text[50];
+      ShptBuyFromAddr@1012 : ARRAY [8] OF Text[50];
       CompanyAddr@1013 : ARRAY [8] OF Text[50];
       PurchaserText@1014 : Text[30];
       ReferenceText@1015 : Text[80];
@@ -513,7 +518,7 @@
       DocumentDataCaptionLbl@9219 : TextConst 'DEU=Belegdatum;ENU=Document Date';
       HeaderDimensionsCaptionLbl@7125 : TextConst 'DEU=Kopfdimensionen;ENU=Header Dimensions';
       LineDimensionsCaptionLbl@3801 : TextConst 'DEU=Zeilendimensionen;ENU=Line Dimensions';
-      PaytoAddressCaptionLbl@9251 : TextConst 'DEU=Zahlung an Adresse;ENU=Pay-to Address';
+      ShptShipToAddrCaptionLbl@9251 : TextConst 'DEU=Lieferadresse;ENU=Ship-to Address';
 
     PROCEDURE InitializeRequest@1(NewNoOfCopies@1000 : Decimal;NewShowInternalInfo@1001 : Boolean;NewShowCorrectionLines@1002 : Boolean;NewLogInteraction@1003 : Boolean);
     BEGIN
@@ -528,11 +533,18 @@
       LogInteraction := SegManagement.FindInteractTmplCode(21) <> '';
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@2(VAR ReturnShipmentHeader@1000 : Record 6650);
     BEGIN
       FormatAddr.GetCompanyAddr(ReturnShipmentHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
-      FormatAddr.PurchShptBuyFrom(ShipToAddr,ReturnShipmentHeader);
-      FormatAddr.PurchShptPayTo(VendAddr,ReturnShipmentHeader);
+      FormatAddr.PurchShptBuyFrom(ShptBuyFromAddr,ReturnShipmentHeader);
+      FormatAddr.PurchShptShipTo(ShptShipToAddr,ReturnShipmentHeader);
     END;
 
     LOCAL PROCEDURE FormatDocumentFields@3(ReturnShipmentHeader@1000 : Record 6650);
@@ -635,29 +647,29 @@
         <Field Name="BuyfromVendNo_ReturnShpHdrCaption">
           <DataField>BuyfromVendNo_ReturnShpHdrCaption</DataField>
         </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
+        <Field Name="ShptBuyFromAddr1">
+          <DataField>ShptBuyFromAddr1</DataField>
         </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
+        <Field Name="ShptBuyFromAddr2">
+          <DataField>ShptBuyFromAddr2</DataField>
         </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
+        <Field Name="ShptBuyFromAddr3">
+          <DataField>ShptBuyFromAddr3</DataField>
         </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
+        <Field Name="ShptBuyFromAddr4">
+          <DataField>ShptBuyFromAddr4</DataField>
         </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
+        <Field Name="ShptBuyFromAddr5">
+          <DataField>ShptBuyFromAddr5</DataField>
         </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
+        <Field Name="ShptBuyFromAddr6">
+          <DataField>ShptBuyFromAddr6</DataField>
         </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
+        <Field Name="ShptBuyFromAddr7">
+          <DataField>ShptBuyFromAddr7</DataField>
         </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
+        <Field Name="ShptBuyFromAddr8">
+          <DataField>ShptBuyFromAddr8</DataField>
         </Field>
         <Field Name="PageCaption">
           <DataField>PageCaption</DataField>
@@ -746,29 +758,29 @@
         <Field Name="LineDimensionsCaption">
           <DataField>LineDimensionsCaption</DataField>
         </Field>
-        <Field Name="VendAddr1">
-          <DataField>VendAddr1</DataField>
+        <Field Name="ShptShipToAddr1">
+          <DataField>ShptShipToAddr1</DataField>
         </Field>
-        <Field Name="VendAddr2">
-          <DataField>VendAddr2</DataField>
+        <Field Name="ShptShipToAddr2">
+          <DataField>ShptShipToAddr2</DataField>
         </Field>
-        <Field Name="VendAddr3">
-          <DataField>VendAddr3</DataField>
+        <Field Name="ShptShipToAddr3">
+          <DataField>ShptShipToAddr3</DataField>
         </Field>
-        <Field Name="VendAddr4">
-          <DataField>VendAddr4</DataField>
+        <Field Name="ShptShipToAddr4">
+          <DataField>ShptShipToAddr4</DataField>
         </Field>
-        <Field Name="VendAddr5">
-          <DataField>VendAddr5</DataField>
+        <Field Name="ShptShipToAddr5">
+          <DataField>ShptShipToAddr5</DataField>
         </Field>
-        <Field Name="VendAddr6">
-          <DataField>VendAddr6</DataField>
+        <Field Name="ShptShipToAddr6">
+          <DataField>ShptShipToAddr6</DataField>
         </Field>
-        <Field Name="VendAddr7">
-          <DataField>VendAddr7</DataField>
+        <Field Name="ShptShipToAddr7">
+          <DataField>ShptShipToAddr7</DataField>
         </Field>
-        <Field Name="VendAddr8">
-          <DataField>VendAddr8</DataField>
+        <Field Name="ShptShipToAddr8">
+          <DataField>ShptShipToAddr8</DataField>
         </Field>
         <Field Name="PayToVendorNo">
           <DataField>PayToVendorNo</DataField>
@@ -779,8 +791,8 @@
         <Field Name="PayToVendorNo_Total2">
           <DataField>PayToVendorNo_Total2</DataField>
         </Field>
-        <Field Name="PaytoAddressCaption">
-          <DataField>PaytoAddressCaption</DataField>
+        <Field Name="ShptShipToAddrCaption">
+          <DataField>ShptShipToAddrCaption</DataField>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -1367,7 +1379,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!PaytoAddressCaption.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddrCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1401,7 +1413,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr1.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr1.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1460,7 +1472,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr2.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1518,7 +1530,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr3.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr3.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1576,7 +1588,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr4.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr4.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1634,7 +1646,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr5.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr5.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1692,7 +1704,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr6.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr6.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1750,7 +1762,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr7.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr7.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1808,7 +1820,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!VendAddr8.Value</Value>
+                                                    <Value>=Fields!ShptShipToAddr8.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1883,42 +1895,42 @@
                                       <TablixMember />
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr1.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr1.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr2.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr2.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr3.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr3.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr4.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr4.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr5.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr5.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr6.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr6.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr7.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr7.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Fields!VendAddr8.Value="",True,False)</Hidden>
+                                          <Hidden>=IIF(Fields!ShptShipToAddr8.Value="",True,False)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                     </TablixMembers>
@@ -1931,7 +1943,7 @@
                               <DataSetName>DataSet_Result</DataSetName>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=Fields!PaytoAddressCaption.Value</FilterExpression>
+                                  <FilterExpression>=Fields!ShptShipToAddrCaption.Value</FilterExpression>
                                   <Operator>GreaterThan</Operator>
                                   <FilterValues>
                                     <FilterValue />
@@ -1960,7 +1972,7 @@
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="ShipToAddr">
+                                          <Textbox Name="ShptBuyFromAddr">
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -1977,14 +1989,14 @@
                                             </Paragraphs>
                                             <ZIndex>3</ZIndex>
                                             <Visibility>
-                                              <Hidden>=Code.SetData(Cstr(Fields!ShipToAddr1.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr2.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr3.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr4.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr5.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr6.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr7.Value) + Chr(177) + 
-Cstr(Fields!ShipToAddr8.Value) + Chr(177) + 
+                                              <Hidden>=Code.SetData(Cstr(Fields!ShptBuyFromAddr1.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr2.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr3.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr4.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr5.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr6.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr7.Value) + Chr(177) + 
+Cstr(Fields!ShptBuyFromAddr8.Value) + Chr(177) + 
 Chr(177) + 
 Chr(177) + 
 Chr(177) + 
@@ -3356,7 +3368,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr81">
+            <Textbox Name="ShptBuyFromAddr81">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3381,7 +3393,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr71">
+            <Textbox Name="ShptBuyFromAddr71">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3406,7 +3418,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr61">
+            <Textbox Name="ShptBuyFromAddr61">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3431,7 +3443,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr51">
+            <Textbox Name="ShptBuyFromAddr51">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3456,7 +3468,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr41">
+            <Textbox Name="ShptBuyFromAddr41">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3481,7 +3493,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr31">
+            <Textbox Name="ShptBuyFromAddr31">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3506,7 +3518,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr21">
+            <Textbox Name="ShptBuyFromAddr21">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -3531,7 +3543,7 @@ Cstr(Fields!CompanyEmailCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="ShipToAddr11">
+            <Textbox Name="ShptBuyFromAddr11">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>

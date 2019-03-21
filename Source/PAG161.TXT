@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,50 +22,24 @@
                  AllowVATDifference :=
                    PurchSetup."Allow VAT Difference" AND
                    NOT ("Document Type" IN ["Document Type"::Quote,"Document Type"::"Blanket Order"]);
+                 OnOpenPageOnBeforeSetEditable(AllowInvDisc,AllowVATDifference);
                  CurrPage.EDITABLE := AllowVATDifference OR AllowInvDisc;
                  SetVATSpecification;
                END;
 
-    OnAfterGetRecord=VAR
-                       PurchLine@1000 : Record 39;
-                       TempPurchLine@1001 : TEMPORARY Record 39;
-                     BEGIN
+    OnAfterGetRecord=BEGIN
                        CurrPage.CAPTION(STRSUBSTNO(Text000,"Document Type"));
                        IF PrevNo = "No." THEN BEGIN
                          GetVATSpecification;
                          EXIT;
                        END;
+
                        PrevNo := "No.";
                        FILTERGROUP(2);
                        SETRANGE("No.",PrevNo);
                        FILTERGROUP(0);
-                       CLEAR(PurchLine);
-                       CLEAR(TotalPurchLine);
-                       CLEAR(TotalPurchLineLCY);
-                       CLEAR(PurchPost);
 
-                       PurchPost.GetPurchLines(Rec,TempPurchLine,0);
-                       CLEAR(PurchPost);
-                       PurchPost.SumPurchLinesTemp(
-                         Rec,TempPurchLine,0,TotalPurchLine,TotalPurchLineLCY,VATAmount,VATAmountText);
-
-                       IF "Prices Including VAT" THEN BEGIN
-                         TotalAmount2 := TotalPurchLine.Amount;
-                         TotalAmount1 := TotalAmount2 + VATAmount;
-                         TotalPurchLine."Line Amount" := TotalAmount1 + TotalPurchLine."Inv. Discount Amount";
-                       END ELSE BEGIN
-                         TotalAmount1 := TotalPurchLine.Amount;
-                         TotalAmount2 := TotalPurchLine."Amount Including VAT";
-                       END;
-
-                       IF Vend.GET("Pay-to Vendor No.") THEN
-                         Vend.CALCFIELDS("Balance (LCY)")
-                       ELSE
-                         CLEAR(Vend);
-
-                       PurchLine.CalcVATAmountLines(0,Rec,TempPurchLine,TempVATAmountLine);
-                       TempVATAmountLine.MODIFYALL(Modified,FALSE);
-                       SetVATSpecification;
+                       CalculateTotals;
                      END;
 
     OnQueryClosePage=BEGIN
@@ -178,7 +152,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Einkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the purchase document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Units per Parcel";
                 Editable=FALSE }
@@ -198,7 +172,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Einkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the purchase document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Gross Weight";
                 Editable=FALSE }
@@ -208,7 +182,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Einkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the purchase document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalPurchLine."Unit Volume";
                 Editable=FALSE }
@@ -379,6 +353,52 @@
     BEGIN
       IF NOT AllowInvDisc THEN
         ERROR(Text005,"Invoice Disc. Code");
+    END;
+
+    LOCAL PROCEDURE CalculateTotals@6();
+    VAR
+      PurchLine@1001 : Record 39;
+      TempPurchLine@1000 : TEMPORARY Record 39;
+    BEGIN
+      CLEAR(PurchLine);
+      CLEAR(TotalPurchLine);
+      CLEAR(TotalPurchLineLCY);
+      CLEAR(PurchPost);
+
+      PurchPost.GetPurchLines(Rec,TempPurchLine,0);
+      CLEAR(PurchPost);
+      PurchPost.SumPurchLinesTemp(
+        Rec,TempPurchLine,0,TotalPurchLine,TotalPurchLineLCY,VATAmount,VATAmountText);
+
+      IF "Prices Including VAT" THEN BEGIN
+        TotalAmount2 := TotalPurchLine.Amount;
+        TotalAmount1 := TotalAmount2 + VATAmount;
+        TotalPurchLine."Line Amount" := TotalAmount1 + TotalPurchLine."Inv. Discount Amount";
+      END ELSE BEGIN
+        TotalAmount1 := TotalPurchLine.Amount;
+        TotalAmount2 := TotalPurchLine."Amount Including VAT";
+      END;
+
+      IF Vend.GET("Pay-to Vendor No.") THEN
+        Vend.CALCFIELDS("Balance (LCY)")
+      ELSE
+        CLEAR(Vend);
+
+      PurchLine.CalcVATAmountLines(0,Rec,TempPurchLine,TempVATAmountLine);
+      TempVATAmountLine.MODIFYALL(Modified,FALSE);
+      SetVATSpecification;
+
+      OnAfterCalculateTotals(Rec,TotalPurchLine,TotalPurchLineLCY,TempVATAmountLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateTotals@13(VAR PurchHeader@1000 : Record 38;VAR TotalPurchLine@1002 : Record 39;VAR TotalPurchLineLCY@1001 : Record 39;VAR TempVATAmountLine@1003 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenPageOnBeforeSetEditable@7(VAR AllowInvDisc@1000 : Boolean;VAR AllowVATDifference@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

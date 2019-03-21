@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -79,6 +79,10 @@
   FIELDS
   {
     { 1   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension;
+                                                   OnValidate=BEGIN
+                                                                UpdateMapToICDimensionCode;
+                                                              END;
+
                                                    CaptionML=[DEU=Dimensionscode;
                                                               ENU=Dimension Code];
                                                    NotBlank=Yes }
@@ -128,7 +132,12 @@
                                                               ENU=Indentation] }
     { 9   ;   ;Global Dimension No.;Integer       ;CaptionML=[DEU=Globale Dimensionsnr.;
                                                               ENU=Global Dimension No.] }
-    { 10  ;   ;Map-to IC Dimension Code;Code20    ;CaptionML=[DEU=Zuordnen zu IC-Dimensionscode;
+    { 10  ;   ;Map-to IC Dimension Code;Code20    ;OnValidate=BEGIN
+                                                                IF "Map-to IC Dimension Code" <> xRec."Map-to IC Dimension Code" THEN
+                                                                  VALIDATE("Map-to IC Dimension Value Code",'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Zuordnen zu IC-Dimensionscode;
                                                               ENU=Map-to IC Dimension Code] }
     { 11  ;   ;Map-to IC Dimension Value Code;Code20;
                                                    TableRelation="IC Dimension Value".Code WHERE (Dimension Code=FIELD(Map-to IC Dimension Code));
@@ -536,6 +545,14 @@
     LOCAL PROCEDURE SetLastModifiedDateTime@39();
     BEGIN
       "Last Modified Date Time" := CURRENTDATETIME;
+    END;
+
+    LOCAL PROCEDURE UpdateMapToICDimensionCode@4();
+    VAR
+      Dimension@1000 : Record 348;
+    BEGIN
+      Dimension.GET("Dimension Code");
+      VALIDATE("Map-to IC Dimension Code",Dimension."Map-to IC Dimension Code");
     END;
 
     BEGIN

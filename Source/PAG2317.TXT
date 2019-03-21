@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,42 +14,18 @@
     DataCaptionExpr=Description;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
-                                ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval,Details];
     OnInit=VAR
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
              IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
            END;
 
-    OnOpenPage=BEGIN
-                 IF Description = '' THEN
-                   ItemCardStatus := ItemCardStatus::Delete
-                 ELSE
-                   ItemCardStatus := ItemCardStatus::Keep;
-               END;
-
-    OnNewRecord=BEGIN
-                  OnNewRec;
+    OnNewRecord=VAR
+                  DocumentNoVisibility@1001 : Codeunit 1400;
+                BEGIN
+                  IF GUIALLOWED AND DocumentNoVisibility.ItemNoSeriesIsDefault THEN
+                    NewMode := TRUE;
                 END;
-
-    OnInsertRecord=BEGIN
-                     IF Description = '' THEN
-                       ItemCardStatus := ItemCardStatus::Delete
-                     ELSE
-                       ItemCardStatus := ItemCardStatus::Keep;
-
-                     EXIT(TRUE);
-                   END;
-
-    OnModifyRecord=BEGIN
-                     IF Description = '' THEN
-                       ItemCardStatus := ItemCardStatus::Prompt
-                     ELSE
-                       ItemCardStatus := ItemCardStatus::Keep;
-
-                     EXIT(TRUE);
-                   END;
 
     OnQueryClosePage=BEGIN
                        EXIT(CanExitAfterProcessingItem);
@@ -67,28 +43,6 @@
                            IsPageEditable := CurrPage.EDITABLE;
                          END;
 
-    ActionList=ACTIONS
-    {
-      { 5       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 7       ;1   ;Action    ;
-                      Name=Delete;
-                      CaptionML=[DEU=Löschen;
-                                 ENU=Delete];
-                      ToolTipML=[DEU=Löscht den Datensatz.;
-                                 ENU=Delete the record.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-Delete;
-                      OnAction=BEGIN
-                                 IF NOT CONFIRM(DeleteQst,FALSE) THEN
-                                   EXIT;
-                                 DELETE(TRUE);
-                                 CurrPage.CLOSE;
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -120,25 +74,28 @@
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Preis pro;
-                           ENU=Price is per];
+                           ENU=Price per];
                 ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
                            ENU=Specifies the price for one unit.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=UnitOfMeasureDescription;
                 Editable=FALSE;
-                OnValidate=BEGIN
-                             CurrPage.UPDATE(TRUE);
-                           END;
-
                 OnAssistEdit=VAR
                                TempUnitOfMeasure@1000 : TEMPORARY Record 204;
+                               O365UnitsOfMeasureList@1001 : Page 2194;
                              BEGIN
-                               TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
+                               TempUnitOfMeasure.CreateListInCurrentLanguage(TempUnitOfMeasure);
                                IF TempUnitOfMeasure.GET("Base Unit of Measure") THEN;
-                               IF PAGE.RUNMODAL(PAGE::"O365 Units of Measure",TempUnitOfMeasure) = ACTION::LookupOK THEN BEGIN
+
+                               O365UnitsOfMeasureList.SETRECORD(TempUnitOfMeasure);
+                               O365UnitsOfMeasureList.LOOKUPMODE(TRUE);
+                               IF O365UnitsOfMeasureList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                 O365UnitsOfMeasureList.GETRECORD(TempUnitOfMeasure);
                                  VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
                                  UnitOfMeasureDescription := TempUnitOfMeasure.Description;
                                END;
+
+                               CurrPage.UPDATE(TRUE);
                              END;
 
                 QuickEntry=FALSE }
@@ -175,27 +132,36 @@
 
                 QuickEntry=FALSE }
 
+    { 9   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 2   ;1   ;Part      ;
+                Name=ItemPicture;
+                CaptionML=[DEU=Bild;
+                           ENU=Picture];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageLink=No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                            Location Filter=FIELD(Location Filter),
+                            Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                            Variant Filter=FIELD(Variant Filter);
+                PagePartID=Page346;
+                PartType=Page }
+
   }
   CODE
   {
     VAR
-      ItemCardStatus@1000 : 'Keep,Delete,Prompt';
       ProcessNewItemOptionQst@1002 : TextConst 'DEU=Weiter bearbeiten,Verwerfen;ENU=Keep editing,Discard';
       ProcessNewItemInstructionTxt@1001 : TextConst 'DEU=Beschreibung ist nicht vorhanden. Preis beibehalten?;ENU=Description is missing. Keep the price?';
       VATProductPostingGroupDescription@1027 : Text[50];
       NewMode@1006 : Boolean;
       IsUsingVAT@6115 : Boolean;
       IsPageEditable@1003 : Boolean;
+      Created@1000 : Boolean;
       UnitOfMeasureDescription@1004 : Text[10];
-      DeleteQst@1007 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
-
-    LOCAL PROCEDURE OnNewRec@16();
-    VAR
-      DocumentNoVisibility@1000 : Codeunit 1400;
-    BEGIN
-      IF GUIALLOWED AND DocumentNoVisibility.ItemNoSeriesIsDefault THEN
-        NewMode := TRUE;
-    END;
 
     LOCAL PROCEDURE CanExitAfterProcessingItem@2() : Boolean;
     VAR
@@ -204,13 +170,12 @@
       IF "No." = '' THEN
         EXIT(TRUE);
 
-      IF ItemCardStatus = ItemCardStatus::Delete THEN BEGIN
-        // workaround for bug: delete for new empty record returns false
+      IF NewMode AND (Description = '') THEN BEGIN
         IF DELETE(TRUE) THEN;
         EXIT(TRUE);
       END;
 
-      IF GUIALLOWED AND (ItemCardStatus = ItemCardStatus::Prompt) THEN
+      IF GUIALLOWED AND (Description = '') THEN
         CASE STRMENU(ProcessNewItemOptionQst,Response::KeepEditing,ProcessNewItemInstructionTxt) OF
           Response::Discard:
             EXIT(DELETE(TRUE));
@@ -227,15 +192,13 @@
       Item@1000 : Record 27;
       O365SalesManagement@1002 : Codeunit 2107;
     BEGIN
-      IF NewMode THEN BEGIN
+      IF NewMode AND (NOT Created) THEN
         IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
-          COPY(Item);
           O365SalesManagement.SetItemDefaultValues(Item);
-          CurrPage.UPDATE;
+          COPY(Item);
+          Created := TRUE;
+          CurrPage.UPDATE(TRUE);
         END;
-        ItemCardStatus := ItemCardStatus::Delete;
-        NewMode := FALSE;
-      END;
     END;
 
     BEGIN

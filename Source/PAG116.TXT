@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Fibujournale;
                ENU=G/L Registers];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table45;
     SourceTableView=SORTING(No.)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=History;
     OnOpenPage=BEGIN
                  IF FINDSET THEN;
                END;
@@ -100,12 +102,30 @@
                       Promoted=Yes;
                       Image=VATLedger;
                       PromotedCategory=Process }
+      { 3       ;2   ;Action    ;
+                      Name=Employee Ledger;
+                      CaptionML=[DEU=Mitarbeiterposten;
+                                 ENU=Employee Ledger];
+                      ToolTipML=[DEU=Die Mitarbeiterposten anzeigen, die zum Journalposten geführt haben.;
+                                 ENU=View the employee ledger entries that resulted in the register entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EmployeeAgreement;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EmployeeLedgerEntry@1000 : Record 5222;
+                               BEGIN
+                                 EmployeeLedgerEntry.SETRANGE("Entry No.","From Entry No.","To Entry No.");
+                                 PAGE.RUN(PAGE::"Employee Ledger Entries",EmployeeLedgerEntry);
+                               END;
+                                }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Artikelpostenrelation;
                                  ENU=Item Ledger Relation];
                       ToolTipML=[DEU=Zeigt die Verknüpfung zwischen den Sachposten und den Wertposten an.;
                                  ENU=View the link between the general ledger entries and the value entries.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 5823;
                       RunPageView=SORTING(G/L Register No.);
                       RunPageLink=G/L Register No.=FIELD(No.);
@@ -134,6 +154,15 @@
                                  ReversalEntry.ReverseRegister("No.");
                                END;
                                 }
+      { 5       ;2   ;Action    ;
+                      Name=Delete Empty Registers;
+                      CaptionML=[DEU=Leere Journale löschen;
+                                 ENU=Delete Empty Registers];
+                      ToolTipML=[DEU=Leere Sachkontenjournale suchen und löschen.;
+                                 ENU=Find and delete empty G/L registers.];
+                      ApplicationArea=#All;
+                      RunObject=Report 99;
+                      Image=Delete }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1900670506;1 ;Action    ;
@@ -219,7 +248,7 @@
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Journal im Fenster "Posten stornieren" storniert (rückgängig gemacht) wurde.;
                            ENU=Specifies if the register has been reversed (undone) from the Reverse Entries window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Reversed;
                 Visible=FALSE }
 

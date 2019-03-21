@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Unterstützte Setupsymbole;
                ENU=Assisted Setup Icons];
   }
@@ -31,7 +32,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE SetIconFromInstream@1(MediaResourceRef@1000 : Code[50];MediaInstream@1001 : InStream);
     VAR
       MediaResourcesMgt@1002 : Codeunit 9755;
@@ -43,7 +43,6 @@
       MODIFY(TRUE);
     END;
 
-    [Internal]
     PROCEDURE SetIconFromFile@4(MediaResourceRef@1000 : Code[50];FileName@1001 : Text);
     VAR
       MediaResourcesMgt@1002 : Codeunit 9755;

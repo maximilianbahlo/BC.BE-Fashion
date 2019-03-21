@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,9 +20,10 @@
     [EventSubscriber(Table,36,OnBeforeInsertEvent)]
     PROCEDURE DefaultSalesDocuments@3(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
     BEGIN
-      IF (Rec."Transaction Type" <> '') OR
-         Rec.ISTEMPORARY
-      THEN
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      IF (Rec."Transaction Type" <> '') OR Rec.ISTEMPORARY THEN
         EXIT;
 
       IF NOT IntrastatSetup.READPERMISSION THEN
@@ -45,9 +46,10 @@
     [EventSubscriber(Table,38,OnBeforeInsertEvent)]
     PROCEDURE DefaultPurchaseDcouments@6(VAR Rec@1000 : Record 38;RunTrigger@1001 : Boolean);
     BEGIN
-      IF (Rec."Transaction Type" <> '') OR
-         Rec.ISTEMPORARY
-      THEN
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      IF (Rec."Transaction Type" <> '') OR Rec.ISTEMPORARY THEN
         EXIT;
 
       IF NOT IntrastatSetup.READPERMISSION THEN

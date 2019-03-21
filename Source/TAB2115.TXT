@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -125,9 +125,9 @@
       PercentDiscountTxt@1013 : TextConst '@@@="%1 = a number indicating the discount value, ex. 8";DEU=%1 % Rabatt;ENU=%1% off';
       AmountDiscountTxt@1014 : TextConst '@@@="%1 = currency symbol, ex. $. %2 = a number indicating the discount value, ex. 8";DEU=%1%2 Rabatt;ENU=%1%2 off';
       GraphIntContact@1015 : Codeunit 5461;
-      CouldNotRedeemCouponMsg@1016 : TextConst '@@@="%1 = a coupon id specified by the user, ex. BIKE25";DEU=Der Coupon %1 wurde nicht eingelöst.;ENU=The coupon %1 was not redeemed.';
       CouponAlreadyUsedOnInvoiceErr@1007 : TextConst '@@@="%1 = document no.";DEU=Dieser Coupon wurde bereits der Rechnung %1 zugewiesen. Entfernen Sie ihn dort, und verwenden Sie ihn dann hier.;ENU=This coupon has already been applied to invoice %1. Remove it there, and then use it here.';
       CouponAlreadyUsedOnEstimateErr@1017 : TextConst '@@@="%1 = document no.";DEU=Dieser Coupon wurde bereits der Schätzung %1 zugewiesen. Entfernen Sie ihn dort, und verwenden Sie ihn dann hier.;ENU=This coupon has already been applied to estimate %1. Remove it there, and then use it here.';
+      NoCouponsTxt@1012 : TextConst 'DEU=Sie haben einen oder mehrere Coupons sein, die Sie anwenden können.;ENU=You have one or more coupons that you can apply.';
 
     PROCEDURE GetAppliedClaimsForSalesDocument@6(SalesHeader@1000 : Record 36) CouponCodes : Text;
     BEGIN
@@ -135,7 +135,7 @@
       SETRANGE("Document No. Filter",SalesHeader."No.");
       SETRANGE("Is applied",TRUE);
       IF NOT FINDSET THEN
-        EXIT;
+        EXIT(NoCouponsTxt);
 
       UpdateAmountText;
       IF Code <> '' THEN
@@ -315,34 +315,18 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE RedeemCouponsForSalesDocument@7(PostedSalesHeader@1000 : Record 36);
-    VAR
-      O365PostedCouponClaim@1001 : Record 2117;
-      O365CouponClaimDocLink@1003 : Record 2116;
     BEGIN
-      O365CouponClaimDocLink.SETRANGE("Document Type",PostedSalesHeader."Document Type");
-      O365CouponClaimDocLink.SETRANGE("Document No.",PostedSalesHeader."No.");
-      IF O365CouponClaimDocLink.FINDSET THEN
-        REPEAT
-          SETRANGE("Claim ID",O365CouponClaimDocLink."Claim ID");
-          IF GET(O365CouponClaimDocLink."Claim ID",O365CouponClaimDocLink."Graph Contact ID") THEN BEGIN
-            RedeemCoupon(PostedSalesHeader."Sell-to Customer No.");
-
-            O365PostedCouponClaim.TRANSFERFIELDS(Rec,TRUE);
-            O365PostedCouponClaim.VALIDATE("Sales Invoice No.",PostedSalesHeader."Last Posting No.");
-            O365PostedCouponClaim.INSERT;
-          END;
-        UNTIL O365CouponClaimDocLink.NEXT = 0;
+      IF PostedSalesHeader."No." <> '' THEN
+        EXIT;
     END;
 
+    [External]
     PROCEDURE RedeemCoupon@8(CustomerNo@1001 : Code[20]);
-    VAR
-      CouponsManagement@1000 : Codeunit 2116;
     BEGIN
-      // Since the invoice has been posted, we cannot throw any errors to revert anything at this point
-      // Hence we simply inform the user if the coupon could not be redeemed
-      IF NOT CouponsManagement.RedeemClaim(CustomerNo,"Claim ID") THEN
-        MESSAGE(CouldNotRedeemCouponMsg,Code);
+      IF CustomerNo <> '' THEN
+        EXIT;
     END;
 
     LOCAL PROCEDURE GetStatusText@4() : Text[50];

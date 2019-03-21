@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     { 1   ;   ;NAVConnectionId     ;GUID          ;ExternalName=nav_connectionid;
                                                    ExternalType=Uniqueidentifier;
                                                    ExternalAccess=Insert;
-                                                   CaptionML=[DEU=Dynamics NAV Connection;
-                                                              ENU=Dynamics NAV Connection];
+                                                   CaptionML=[DEU=Business Central Connection;
+                                                              ENU=Business Central Connection];
                                                    Description=Unique identifier for entity instances }
     { 2   ;   ;CreatedOn           ;DateTime      ;ExternalName=createdon;
                                                    ExternalType=DateTime;
@@ -160,13 +160,13 @@
                                                               ENU=Name] }
     { 22  ;   ;Dynamics NAV URL    ;Text250       ;ExternalName=nav_dynamicsnavurl;
                                                    ExternalType=String;
-                                                   CaptionML=[DEU=Dynamics NAV URL;
-                                                              ENU=Dynamics NAV URL];
+                                                   CaptionML=[DEU=Business Central URL;
+                                                              ENU=Business Central URL];
                                                    Description=The CRM API URL to a Dynamics NAV instance. }
     { 23  ;   ;Dynamics NAV OData URL;Text250     ;ExternalName=nav_dynamicsnavodataurl;
                                                    ExternalType=String;
-                                                   CaptionML=[DEU=Dynamics NAV OData URL;
-                                                              ENU=Dynamics NAV OData URL];
+                                                   CaptionML=[DEU=Business Central OData URL;
+                                                              ENU=Business Central OData URL];
                                                    Description=The CRM API URL to a Dynamics NAV instance OData web services. }
     { 24  ;   ;Dynamics NAV OData Username;Text250;ExternalName=nav_dynamicsnavodatausername;
                                                    ExternalType=String;

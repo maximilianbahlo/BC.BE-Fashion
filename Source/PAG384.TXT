@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,21 +44,21 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Valutadatum der Transaktion in dieser Zeile an.;
                            ENU=Specifies the value date of the transaction on this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Value Date";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer dieser Zeile an.;
                            ENU=Specifies the document number of this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Schecknummer für die Transaktion in dieser Zeile an.;
                            ENU=Specifies the check number for the transaction on this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Check No.";
                 Visible=FALSE }
 
@@ -84,7 +84,11 @@
                 ToolTipML=[DEU=Gibt den Betrag des Bank- oder Scheckpostens an, mit dem die Transaktion in dieser Zeile ausgeglichen wurde.;
                            ENU=Specifies the amount on the bank account or check ledger entry that the transaction on this line has been applied to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Applied Amount" }
+                SourceExpr="Applied Amount";
+                OnDrillDown=BEGIN
+                              DisplayApplication;
+                            END;
+                             }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen dem Betrag im Feld "Auszugsbetrag" und im Feld "Ausgleichsbetrag" in dieser Zeile an.;
@@ -95,9 +99,13 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Transaktion in dieser Zeile mit einem oder mehreren Posten ausgeglichen wurde.;
                            ENU=Specifies whether the transaction on this line has been applied to one or more ledger entries.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applied Entries";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnDrillDown=BEGIN
+                              DisplayApplication;
+                            END;
+                             }
 
     { 16  ;1   ;Group      }
 

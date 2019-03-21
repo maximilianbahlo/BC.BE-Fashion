@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
   {
     VAR
       TempTablePermissionBuffer@1001 : TEMPORARY Record 9800;
-      EventReceiver@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.NavPermissionEventReceiver" WITHEVENTS;
+      EventReceiver@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.NavPermissionEventReceiver" WITHEVENTS;
 
     [External]
     PROCEDURE Start@9();
@@ -102,13 +102,11 @@
     [External]
     PROCEDURE GetMaxPermission@1(CurrentPermission@1000 : Option;NewPermission@1001 : Option) : Integer;
     VAR
-      Permission@1002 : Record 2000000005;
+      PermissionManager@1002 : Codeunit 9002;
     BEGIN
-      IF (CurrentPermission = Permission."Read Permission"::Indirect) AND (NewPermission = Permission."Read Permission"::Indirect) THEN
-        EXIT(Permission."Read Permission"::Indirect);
-      IF CurrentPermission = Permission."Read Permission"::" " THEN
-        EXIT(NewPermission);
-      EXIT(CurrentPermission);
+      IF PermissionManager.IsFirstPermissionHigherThanSecond(CurrentPermission,NewPermission) THEN
+        EXIT(CurrentPermission);
+      EXIT(NewPermission);
     END;
 
     LOCAL PROCEDURE SelectDirectOrIndirect@3(DirectPermission@1000 : Integer;IndirectPermission@1001 : Integer) : Integer;
@@ -118,11 +116,16 @@
       EXIT(IndirectPermission);
     END;
 
-    EVENT EventReceiver@1000::OnPermissionCheckEvent@9(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.PermissionCheckEventArgs");
+    EVENT EventReceiver@1000::OnPermissionCheckEvent@9(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.PermissionCheckEventArgs");
     BEGIN
       CASE e.EventId OF
         801:
-          LogUsage(e.ObjectType,e.ObjectId,e.Permissions,e.IndirectPermissionsFromCaller);
+          CASE e.ValidationCategory OF
+            EventReceiver.NormalValidationCategoryId,
+            EventReceiver.ReadPermissionValidationCategoryId,
+            EventReceiver.WritePermissionValidationCategoryId:
+              LogUsage(e.ObjectType,e.ObjectId,e.Permissions,e.IndirectPermissionsFromCaller);
+          END;
       END;
     END;
 

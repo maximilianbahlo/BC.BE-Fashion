@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN10.00,INV;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Diese Zeile;
                                  ENU=This Line];
+                      ApplicationArea=#Warehouse;
                       Image=Line;
                       OnAction=BEGIN
                                  CalculateQtyExpected;
@@ -50,6 +51,7 @@
       { 1905168304;2 ;Action    ;
                       CaptionML=[DEU=Erfassungszeilen;
                                  ENU=Recording Lines];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowPhysInvtRecordingLines;
                                END;
@@ -58,6 +60,7 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
+                      ApplicationArea=#Warehouse;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -70,6 +73,7 @@
       { 1900832804;3 ;Action    ;
                       CaptionML=[DEU=Erwartete &Verfolgungszeilen;
                                  ENU=E&xpected Tracking Lines];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowExpectPhysInvtTrackLines;
                                END;
@@ -77,6 +81,7 @@
       { 1905621004;3 ;Action    ;
                       CaptionML=[DEU=&Alle abweichenden Verfolgungszeilen;
                                  ENU=&All Diff. Tracking Lines];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowItemTrackingLines(0);
                                END;
@@ -84,6 +89,7 @@
       { 1903416104;3 ;Action    ;
                       CaptionML=[DEU=&Positive abweichende Verfolgungszeilen;
                                  ENU=&Pos. Diff. Tracking Lines];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowItemTrackingLines(1);
                                END;
@@ -91,6 +97,7 @@
       { 1907751604;3 ;Action    ;
                       CaptionML=[DEU=&Negative abweichende Verfolgungszeilen;
                                  ENU=&Neg. Tracking Lines];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowItemTrackingLines(2);
                                END;
@@ -102,6 +109,7 @@
       { 1904829104;3 ;Action    ;
                       CaptionML=[DEU=Poste&n;
                                  ENU=Ledger E&ntries];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowItemLedgerEntries;
                                END;
@@ -109,6 +117,7 @@
       { 1900435004;3 ;Action    ;
                       CaptionML=[DEU=Inventur&posten;
                                  ENU=&Phys. Inventory Ledger Entries];
+                      ApplicationArea=#Warehouse;
                       Image=PhysicalInventoryLedger;
                       OnAction=BEGIN
                                  ShowPhysInvtLedgerEntries;
@@ -117,6 +126,7 @@
       { 1900887704;2 ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt (&Artikel);
                                  ENU=Bin Content (&Item)];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowBinContentItem;
                                END;
@@ -124,6 +134,7 @@
       { 1900493604;2 ;Action    ;
                       CaptionML=[DEU=&Lagerplatzinhalt (Lagerplatz);
                                  ENU=Bin Content (&Bin)];
+                      ApplicationArea=#Warehouse;
                       OnAction=BEGIN
                                  ShowBinContentBin;
                                END;
@@ -131,6 +142,7 @@
       { 1905313304;1 ;Action    ;
                       CaptionML=[DEU=Neue Inventurerfassung;
                                  ENU=New Phys. Inventory Recording];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005354;
                       RunPageLink=Order No.=FIELD(Document No.);
                       Image=PhysicalInventory;
@@ -138,10 +150,9 @@
       { 1902275904;1 ;Action    ;
                       CaptionML=[DEU=Inventurerfassung;
                                  ENU=Physical Inventory Recording];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5005353;
-                      Promoted=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
+                      Image=Report }
     }
   }
   CONTROLS
@@ -155,166 +166,170 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der bei der Inventur gezählt werden soll.;
                            ENU=Specifies the number of the item, which should be counted when taking the physical inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
-
-    { 5079209;2;Field     ;
-                SourceExpr="No. 2" }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Ident Numbers Type" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the description of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung des Artikels an.;
                            ENU=Specifies an additional description of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die aufgelisteten Artikel gezählt werden sollen.;
                            ENU=Specifies the code of the location, where the item listed should be counted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 1140011;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel gezählt werden sollen.;
                            ENU=Specifies the code of the bin, where the item should be counted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
                            ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 1140015;2;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit an, mit der die Inventur des Artikels durchgeführt werden soll.;
                            ENU=Specifies the unit of measure in which the item should be counted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Base Unit of Measure Code" }
 
     { 1140017;2;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer oder den Lagerplatz an, in dem sich der Artikel normalerweise befindet.;
                            ENU=Specifies the Shelf/Bin No., where the item can be found normally.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shelf/Bin No.";
                 Visible=FALSE }
 
     { 1140019;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Menge des Artikels an, basierend auf den Artikelposten.;
                            ENU=Specifies the expected quantity of the item, based on the Item Ledger Entries.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Expected (Base)" }
 
     { 1140021;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Inhalt des Felds "Erwartete Menge (Basis)" in der Inventurauftragszeile berechnet wird.;
                            ENU=Specifies if the content of the Qty. Expected (Base) field from the inventory order line is calculated.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Exp. Calculated" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
 
     { 1140023;2;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Menge eines Artikels im Lagerbestand basierend auf den erwarteten Inventurverfolgungszeilen an.;
                            ENU=Specifies the expected quantity of the item on inventory, based on the Expected Physical Inventory Tracking lines.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Exp. Track. Lines (Base)" }
 
     { 1140025;2;Field     ;
                 ToolTipML=[DEU=Legt fest, dass bei der Berechnung des Feldes "Erwartete Menge" für die Inventurauftragszeile (und das Feld Menge (Basis)) die Artikelverfolgung verwendet wird.;
                            ENU=Specifies that the calculation of the expected quantity of the Inventory Order Line (and of the Quantity (Base)) will consider the Item Tracking.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Use Tracking Lines" }
 
     { 1140027;2;Field     ;
                 ToolTipML=[DEU=Gibt die Summe von Menge (Basis) für alle Inventurerfassungszeilen gemäß der Inventurauftragszeile an. Der Status muss geschlossen sein.;
                            ENU=Specifies the sum of Quantity (Base) for all Phys. Inventory Recording lines, according to the Inventory Order Line. The status has to be closed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Recorded (Base)" }
 
     { 1140029;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Einträge in der Tabelle "Inventurerfassungszeile" für die "Inventurauftragszeile" vorhanden sind.;
                            ENU=Specifies if there are entries in the table Phys. Invt. Recording Line for the physical inventory order line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="In Recording Lines" }
 
     { 1140031;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Inventurerfassungszeile für die Inventurauftragszeile an. Der Status muss geschlossen sein.;
                            ENU=Specifies the number of the Phys. Invt. Recording Line, for the Inventory Order Line. The status has to be closed.];
+                ApplicationArea=#Warehouse;
                 BlankZero=Yes;
                 SourceExpr="No. Finished Rec.-Lines" }
 
     { 1140033;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Inventurauftragszeile automatisch von einer Inventur erstellt wurde.;
                            ENU=Specifies whether the Inventory Order Line was automatically created by finishing a Phys. Inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Recorded without Order";
                 Visible=FALSE }
 
     { 1140035;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Differenz in Menge (Basis) positiv oder negativ ist. Der Status muss geschlossen sein.;
                            ENU=Specifies if the difference in Quantity (Base) is positive or negative. The status has to be closed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Entry Type";
                 Visible=FALSE }
 
     { 1140037;2;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen den Feldern "Erfasste Menge (Basis)" und "Erwartete Menge (Basis)" an. Der Status muss geschlossen sein.;
                            ENU=Specifies the difference between the fields Qty. Recorded (Base) and Qty. Expected (Base). The status has to be closed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Quantity (Base)";
                 Visible=FALSE }
 
     { 1140039;2;Field     ;
                 ToolTipML=[DEU=Gibt die positive Differenz zwischen "Erfasste Menge (Basis)" und "Erwartete Menge (Basis)" an.;
                            ENU=Specifies the positive difference between Qty. Recorded (Base) and Qty. Expected (Base).];
+                ApplicationArea=#Warehouse;
                 BlankZero=Yes;
                 SourceExpr="Pos. Qty. (Base)" }
 
     { 1140041;2;Field     ;
                 ToolTipML=[DEU=Gibt die negative Differenz zwischen "Erfasste Menge (Basis)" und "Erwartete Menge (Basis)" an.;
                            ENU=Specifies the negative difference between Qty. Recorded (Base) and Qty. Expected (Base).];
+                ApplicationArea=#Warehouse;
                 BlankZero=Yes;
                 SourceExpr="Neg. Qty. (Base)" }
 
     { 1140043;2;Field     ;
                 ToolTipML=[DEU=Gibt den VK-Preis des Artikels an.;
                            ENU=Specifies the unit price of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit Amount";
                 Visible=FALSE }
 
     { 1140045;2;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandspreis des Artikels an, der bei der Buchung der Inventur verwendet wird.;
                            ENU=Specifies the unit costs of the item, which will be used when posting the physical inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit Cost";
                 Visible=FALSE }
 
     { 1140047;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 1140049;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 1140051;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -327,6 +342,7 @@
                             }
 
     { 1140053;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -339,6 +355,7 @@
                             }
 
     { 1140055;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -351,6 +368,7 @@
                             }
 
     { 1140057;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -363,6 +381,7 @@
                             }
 
     { 1140059;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -375,6 +394,7 @@
                             }
 
     { 1140061;2;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),

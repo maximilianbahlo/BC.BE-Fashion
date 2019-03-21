@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -45,49 +45,49 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an.;
                            ENU=Specifies the responsibility center code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an.;
                            ENU=Specifies the name.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mit der Zuständigkeitseinheit verbundene Adresse an.;
                            ENU=Specifies the address associated with the responsibility center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Address }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Address 2" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Post Code" }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort an, an dem sich die Zuständigkeitseinheit befindet.;
                            ENU=Specifies the city where the responsibility center is located.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=City }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Country/Region Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt den Namen der Person an, die Sie normalerweise kontaktieren. ";
                            ENU="Specifies the name of the person you regularly contact. "];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Contact }
 
     { 18  ;2   ;Field     ;
@@ -105,7 +105,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Standort der Zuständigkeitseinheit an.;
                            ENU=Specifies the location of the responsibility center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 1902768601;1;Group  ;
@@ -115,26 +115,26 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer der Zuständigkeitseinheit an.;
                            ENU=Specifies the responsibility center's phone number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Phone No." }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Faxnummer der Zuständigkeitseinheit an.;
                            ENU=Specifies the fax number of the responsibility center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Fax No." }
 
     { 28  ;2   ;Field     ;
                 ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse der Zuständigkeitseinheit an.;
                            ENU=Specifies the email address of the responsibility center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="E-Mail" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt der Website der Zuständigkeitseinheit an.;
                            ENU=Specifies the responsibility center's web site.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Home Page" }
 
     { 1900000007;0;Container;

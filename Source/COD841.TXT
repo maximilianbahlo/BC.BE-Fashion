@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,11 +25,15 @@
       CashFlowAbbreviationTxt@1006 : TextConst '@@@=Abbreviation of Cash Flow;DEU=CF;ENU=CF';
       UpdatingMsg@1008 : TextConst 'DEU=Cashflowplanung wird aktualisiert...;ENU=Updating Cash Flow Forecast...';
 
-    [Internal]
     PROCEDURE ShowSourceDocument@31(CFVariant@1001 : Variant);
     VAR
       CFRecordRef@1004 : RecordRef;
+      Handled@1000 : Boolean;
     BEGIN
+      OnBeforeShowSourceDocument(CFVariant,Handled);
+      IF Handled THEN
+        EXIT;
+
       CFRecordRef.GETTABLE(CFVariant);
       CASE CFRecordRef.NUMBER OF
         DATABASE::"Cash Flow Worksheet Line":
@@ -39,11 +43,15 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ShowSource@32(CFVariant@1000 : Variant);
     VAR
       CFRecordRef@1001 : RecordRef;
+      Handled@1002 : Boolean;
     BEGIN
+      OnBeforeShowSource(CFVariant,Handled);
+      IF Handled THEN
+        EXIT;
+
       CFRecordRef.GETTABLE(CFVariant);
       CASE CFRecordRef.NUMBER OF
         DATABASE::"Cash Flow Worksheet Line":
@@ -405,7 +413,6 @@
       JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 
-    [Internal]
     PROCEDURE GetCashAccountFilter@19() CashAccountFilter : Text;
     VAR
       GLAccountCategory@1000 : Record 570;
@@ -597,7 +604,12 @@
       Sources@1001 : ARRAY [16] OF Boolean;
       Index@1002 : Integer;
       SourceType@1007 : ',Receivables,Payables,Liquid Funds,Cash Flow Manual Expense,Cash Flow Manual Revenue,Sales Order,Purchase Order,Budgeted Fixed Asset,Sale of Fixed Asset,Service Orders,G/L Budget,,,Job,Tax,Cortana Intelligence';
+      Handled@1008 : Boolean;
     BEGIN
+      OnBeforeUpdateCashFlowForecast(CortanaIntelligenceEnabled,Handled);
+      IF Handled THEN
+        EXIT;
+
       Window.OPEN(UpdatingMsg);
 
       IF NOT CashFlowSetup.GET THEN
@@ -682,6 +694,7 @@
       EndDate@1004 : Date;
     BEGIN
       VATEntry.SETFILTER(Type,STRSUBSTNO('%1|%2',VATEntry.Type::Purchase,VATEntry.Type::Sale));
+      VATEntry.SETFILTER("VAT Calculation Type",STRSUBSTNO('<>%1',VATEntry."VAT Calculation Type"::"Reverse Charge VAT"));
       VATEntry.SETRANGE(Closed,FALSE);
       VATEntry.SETFILTER(Amount,'<>%1',0);
       VATEntry.SETFILTER("Document Date",'<>%1',DummyDate);
@@ -693,7 +706,6 @@
       VATEntry.SETASCENDING("Document Date",TRUE);
     END;
 
-    [Internal]
     PROCEDURE GetTaxAmountFromSalesOrder@29(SalesHeader@1000 : Record 36) : Decimal;
     VAR
       NewSalesLine@1009 : Record 37;
@@ -711,7 +723,6 @@
       EXIT(-1 * VATAmount);
     END;
 
-    [Internal]
     PROCEDURE GetTaxAmountFromPurchaseOrder@30(PurchaseHeader@1000 : Record 38) : Decimal;
     VAR
       NewPurchLine@1006 : Record 39;
@@ -738,6 +749,21 @@
     BEGIN
       PurchaseHeader.CALCFIELDS("Amount Including VAT");
       EXIT(PurchaseHeader."Amount Including VAT");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowSource@44(CFVariant@1000 : Variant;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowSourceDocument@26(CFVariant@1000 : Variant;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateCashFlowForecast@45(CortanaIntelligenceEnabled@1000 : Boolean;VAR Handled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

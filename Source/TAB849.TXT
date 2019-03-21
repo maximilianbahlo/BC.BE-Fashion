@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -85,7 +85,8 @@
       DimMgt@1002 : Codeunit 408;
       RevTxt@1000 : TextConst '@@@=Abbreviation of Revenue, used as prefix for code (e.g. REV000001);DEU=Umsatz;ENU=REV';
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@1000(FieldNo@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@1000(FieldNo@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNo,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"Cash Flow Manual Expense",Code,FieldNo,ShortcutDimCode);

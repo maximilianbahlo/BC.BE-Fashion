@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                  SETFILTER("Due Date Filter",'<>%1&%2..%3',0D,WORKDATE,WORKDATE + 7);
                  SETFILTER("Overdue Date Filter",'<>%1&..%2',0D,WORKDATE - 1);
                  ShowBookings := BookingSync.IsSetup;
+                 ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -58,6 +59,40 @@
     { 1   ;    ;Container ;
                 Name=Container;
                 ContainerType=ContentArea }
+
+    { 25  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 23      ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 24      ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
 
     { 12  ;1   ;Group     ;
                 CaptionML=[DEU=Kontakte;
@@ -170,6 +205,7 @@
                 {
                   { 16      ;    ;Action    ;
                                   Name=NewContact;
+                                  AccessByPermission=TableData 5050=IMD;
                                   CaptionML=[DEU=Neuer Kontakt;
                                              ENU=New Contact];
                                   ToolTipML=[DEU=Erstellt einen neuen Kontakt.;
@@ -180,6 +216,7 @@
                                   RunPageMode=Create }
                   { 17      ;    ;Action    ;
                                   Name=NewOpportunity;
+                                  AccessByPermission=TableData 5092=IMD;
                                   CaptionML=[DEU=Neue Verkaufschance;
                                              ENU=New Opportunity];
                                   ToolTipML=[DEU=Erstellt ein neues Verkaufsangebot.;
@@ -190,6 +227,7 @@
                                   RunPageMode=Create }
                   { 19      ;    ;Action    ;
                                   Name=NewSegment;
+                                  AccessByPermission=TableData 5076=IMD;
                                   CaptionML=[DEU=Neues Segment;
                                              ENU=New Segment];
                                   ToolTipML=[DEU=Erstellt ein neues Segment, für das Sie Interaktionen und Kampagnen verwalten.;
@@ -200,6 +238,7 @@
                                   RunPageMode=Create }
                   { 18      ;    ;Action    ;
                                   Name=NewCampaign;
+                                  AccessByPermission=TableData 5071=IMD;
                                   CaptionML=[DEU=Neue Kampagne;
                                              ENU=New Campaign];
                                   ToolTipML=[DEU=Erstellen Sie eine neue Kampagne.;
@@ -216,8 +255,10 @@
   {
     VAR
       ClientTypeManagement@1077 : Codeunit 4;
+      PermissionManager@1003 : Codeunit 9002;
       IsWebMobile@1000 : Boolean;
       ShowBookings@1001 : Boolean;
+      ShowIntelligentCloud@1002 : Boolean;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
     VAR

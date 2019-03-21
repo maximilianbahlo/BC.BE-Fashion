@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ValueEntry.ShowDimensions;
@@ -116,7 +116,7 @@
                            ENU=External Document No.];
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
                            ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."External Document No.";
                 Visible=FALSE }
 
@@ -125,7 +125,7 @@
                            ENU=Document Type];
                 ToolTipML=[DEU=Gibt die Art des Belegs an.;
                            ENU=Specifies the type of document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FORMAT(ValueEntry."Document Type");
                 Visible=FALSE }
 
@@ -142,7 +142,7 @@
                            ENU=Document Line No.];
                 ToolTipML=[DEU=Gibt die Belegzeilennummer an.;
                            ENU=Specifies the document line number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Document Line No.";
                 Visible=FALSE }
 
@@ -159,7 +159,7 @@
                            ENU=Location Code];
                 ToolTipML=[DEU=Gibt den Lagerort des Artikels an.;
                            ENU=Specifies the location of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=ValueEntry."Location Code" }
 
     { 18  ;2   ;Field     ;
@@ -250,7 +250,7 @@
                            ENU=User ID];
                 ToolTipML=[DEU=Gibt den Benutzer an, der den Artikelposten erstellt hat.;
                            ENU=Specifies the user who created the item ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."User ID";
                 Visible=FALSE }
 
@@ -259,7 +259,7 @@
                            ENU=Source Code];
                 ToolTipML=[DEU=Gibt die Herkunft an.;
                            ENU=Specifies the source.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=ValueEntry."Source Code";
                 Visible=FALSE }
 
@@ -286,7 +286,7 @@
                            ENU=Cost Amount (Actual) (ACY)];
                 ToolTipML=[DEU=Gibt den Ist-Kostenbetrag des Artikels an.;
                            ENU=Specifies the actual cost amount of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Cost Amount (Actual) (ACY)";
                 AutoFormatType=1;
                 Visible=FALSE }
@@ -305,7 +305,7 @@
                            ENU=Cost per Unit (ACY)];
                 ToolTipML=[DEU=Legt die Kosten pro Einheit für den Artikelposten fest.;
                            ENU=Specifies the cost per unit for the ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Cost per Unit (ACY)";
                 AutoFormatType=2;
                 Visible=FALSE }
@@ -335,7 +335,7 @@
                            ENU=Expected Cost];
                 ToolTipML=[DEU=Gibt den Kostenvoranschlag für einen gekauften Artikel an, den Sie vor dem Eingang der Rechnung für den Artikel festhalten.;
                            ENU=Specifies the estimation of a purchased item's cost that you record before you receive the invoice for the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Expected Cost";
                 Visible=FALSE }
 
@@ -370,7 +370,7 @@
                            ENU=Cost Amount (Expected)];
                 ToolTipML=[DEU=Gibt den Soll-Kostenbetrag des Artikels an. Soll-Kosten werden aus noch nicht fakturierten Belegen berechnet.;
                            ENU=Specifies the expected cost amount of the item. Expected costs are calculated from yet non-invoiced documents.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Cost Amount (Expected)";
                 AutoFormatType=1;
                 Visible=FALSE }
@@ -380,7 +380,7 @@
                            ENU=Cost Amount (Expected) (ACY)];
                 ToolTipML=[DEU=Gibt den Soll-Kostenbetrag des Artikels an. Soll-Kosten werden aus noch nicht fakturierten Belegen berechnet.;
                            ENU=Specifies the expected cost amount of the item. Expected costs are calculated from yet non-invoiced documents.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Cost Amount (Expected) (ACY)";
                 AutoFormatType=1;
                 Visible=FALSE }
@@ -390,7 +390,7 @@
                            ENU=Expected Cost Posted to G/L];
                 ToolTipML=[DEU=Gibt an, dass die Soll-Kosten zum Zeitpunkt des Wareneingangs auf Interimskonten gebucht werden.;
                            ENU=Specifies that the expected cost is posted to interim accounts at the time of receipt.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Expected Cost Posted to G/L";
                 AutoFormatType=1;
                 Visible=FALSE }
@@ -400,7 +400,7 @@
                            ENU=Exp. Cost Posted to G/L (ACY)];
                 ToolTipML=[DEU=Gibt die Ausgabenkosten an, die gebucht wurden.;
                            ENU=Specifies the expense cost that was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry."Exp. Cost Posted to G/L (ACY)";
                 AutoFormatType=1;
                 Visible=FALSE }
@@ -410,7 +410,7 @@
                            ENU=Variant Code];
                 ToolTipML=[DEU=Gibt ggf. die Artikelvariante an.;
                            ENU=Specifies the item variant, if any.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=ValueEntry."Variant Code";
                 Visible=FALSE }
 
@@ -419,7 +419,7 @@
                            ENU=Adjustment];
                 ToolTipML=[DEU=Gibt die Kostenregulierung an.;
                            ENU=Specifies the cost adjustment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ValueEntry.Adjustment;
                 Visible=FALSE }
 
@@ -437,7 +437,7 @@
                            ENU=Type];
                 ToolTipML=[DEU=Gibt den Beziehungstyp an.;
                            ENU=Specifies the type of relation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FORMAT(ValueEntry.Type);
                 Visible=FALSE }
 
@@ -456,7 +456,7 @@
     { 99  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Fibujournals an, in dem der Sachposten in diesem Datensatz gebucht wurde.;
                            ENU=Specifies the number of the general ledger register, where the general ledger entry in this record was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="G/L Register No.";
                 Visible=FALSE }
 

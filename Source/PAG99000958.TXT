@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lieferterminzusagen Einr.;
                ENU=Order Promising Setup];
+    ApplicationArea=#OrderPromising;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table99000875;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -35,25 +37,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zeitraum an, der gewartet werden soll, bevor eine neue Einkaufsbestellung, ein neuer Fertigungsauftrag oder Umlagerungsauftrag ausgestellt wird.;
                            ENU=Specifies the period of time to wait before issuing a new purchase order, production order, or transfer order.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Offset (Time)" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der die Nummernserie bestimmt, die Sie für Lieferterminzusagen ausgewählt haben.;
                            ENU=Specifies the code that identifies the number series that you select for order promising.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Order Promising Nos." }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Bestellvorschlagsvorlage an, die Sie für Lieferterminzusagen ausgewählt haben.;
                            ENU=Specifies the name of the requisition worksheet template that you select for order promising.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Order Promising Template" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Bestellvorschlags an, die Sie für Lieferterminzusagen ausgewählt haben.;
                            ENU=Specifies the name of the requisition worksheet that you select for order promising.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Order Promising Worksheet" }
 
     { 1900000007;0;Container;

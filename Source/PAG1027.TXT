@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Projekt-WIP;
                ENU=Job WIP];
+    ApplicationArea=#Jobs;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -18,6 +19,7 @@
     SourceTableView=WHERE(Status=FILTER(Open|Completed),
                           WIP Completion Posted=CONST(No));
     PageType=List;
+    UsageCategory=Tasks;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Definieren,Analysieren;
                                 ENU=New,Process,Report,Define,Analyze];
     ActionList=ACTIONS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -19,6 +19,16 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Purch. Cr. Memo Hdr.".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(
+                           16,"Purch. Cr. Memo Hdr."."No.",0,0,DATABASE::Vendor,"Purch. Cr. Memo Hdr."."Buy-from Vendor No.",
+                           "Purch. Cr. Memo Hdr."."Purchaser Code",'',"Purch. Cr. Memo Hdr."."Posting Description",'');
+                       UNTIL "Purch. Cr. Memo Hdr.".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -38,11 +48,6 @@
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                   TableID := DATABASE::"Purch. Cr. Memo Hdr.";
                                   DocumentNo := "Purch. Cr. Memo Hdr."."No.";
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        16,"No.",0,0,DATABASE::Vendor,"Buy-from Vendor No.","Purchaser Code",'',"Posting Description",'');
 
                                   PricesIncludingVAT := FORMAT("Prices Including VAT");
                                 END;
@@ -106,7 +111,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"PurchCrMemo-Printed","Purch. Cr. Memo Hdr.");
                               END;
                                }
@@ -890,6 +895,13 @@
       NoOfCopies := NewNoOfCopies;
       ShowInternalInfo := NewShowInternalInfo;
       LogInteraction := NewLogInteraction;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE FormatAddressFields@3(VAR PurchCrMemoHdr@1000 : Record 124);

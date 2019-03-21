@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Auswahl des Berichtslayouts;
                ENU=Report Layout Selection];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table9651;
     PageType=List;
+    UsageCategory=Administration;
     SourceTableTemporary=Yes;
     OnOpenPage=BEGIN
                  SelectedCompany := COMPANYNAME;
@@ -151,7 +153,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das benutzerdefinierte Berichtslayout fest.;
                            ENU=Specifies the custom report layout.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Custom Report Layout Code";
                 TableRelation="Custom Report Layout" WHERE (Report ID=FIELD(Report ID));
                 Visible=FALSE;

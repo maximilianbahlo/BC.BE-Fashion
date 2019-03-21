@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,13 @@
       FieldRef.VALIDATE(FieldValue);
       RecRef.SETTABLE(RecordVariant);
       EXIT(TRUE);
+    END;
+
+    PROCEDURE InsertFieldToBuffer@3(VAR TempField@1000 : TEMPORARY Record 2000000041;TableNumber@1001 : Integer;FieldNumber@1002 : Integer);
+    BEGIN
+      TempField.TableNo := TableNumber;
+      TempField."No." := FieldNumber;
+      TempField.INSERT;
     END;
 
     BEGIN

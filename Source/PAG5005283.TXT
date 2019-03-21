@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigungstext;
+    CaptionML=[DEU=Lieferanmahnungstext;
                ENU=Delivery Reminder Text];
     SaveValues=Yes;
     MultipleNewLines=Yes;
@@ -29,18 +29,21 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt den Mahnmethodencode an, dem dieser Text zugeordnet ist.;
                            ENU=Specifies the reminder terms code this text applies to.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Terms Code";
                 Visible=FALSE }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Mahnstufe an, der dieser Text zugeordnet ist.;
                            ENU=Specifies the reminder level this text applies to.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Level";
                 Visible=FALSE }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt die Positionierung der Lieferbenachrichtigung als Vor- oder Nachtext an.;
+                ToolTipML=[DEU=Gibt die Positionierung der Lieferanmahnung als Vor- oder Nachtext an.;
                            ENU=Specifies whether the text will appear at the beginning or the end of the delivery reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Position;
                 Visible=FALSE }
 

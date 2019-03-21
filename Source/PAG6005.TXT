@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                                  ENU=&Resource Availability];
                       ToolTipML=[DEU=Den Arbeitsplatzgruppenkalender der ausgewählten Ressource anzeigen.;
                                  ENU=View the work calendar of the selected resource.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Calendar;
                       OnAction=BEGIN
                                  CLEAR(ResAvailability);
@@ -60,7 +60,7 @@
                                  ENU=Res. &Group Availability];
                       ToolTipML=[DEU=Zuweisungen pro Ressourcengruppe anzeigen, z. B. die Gesamtkapazität, die zugeteilte Menge für Projekte in Aufträgen, die verfügbare Menge nach Angeboten, die zugewiesene Menge für Projekte in Angeboten sowie die Restkapazität nach allen Projekten in Aufträgen oder in Angeboten.;
                                  ENU=View allocations per resource group, such as the entire capacity, the quantity allocated to jobs on order, the quantity available after quotes, the quantity assigned to jobs on quote, and the remaining capacity after all jobs on quote or order.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Calendar;
                       OnAction=BEGIN
                                  CLEAR(ResGrAvailability);
@@ -77,7 +77,7 @@
                                  ENU=Canceled Allocation &Entries];
                       ToolTipML=[DEU=Die Liste der Serviceauftragszuordnungseinträge, die storniert wurden, anzeigen.;
                                  ENU=View the list of service order allocation entries that have been canceled.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=CancelledEntries;
                       OnAction=BEGIN
                                  CLEAR(CanceledAllocEntries);
@@ -102,7 +102,7 @@
                                  ENU=&Cancel Allocation];
                       ToolTipML=[DEU=Entfernt die aktuelle Zuordnung der Ressource.;
                                  ENU=Remove the current allocation of the resource.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Cancel;
                       OnAction=VAR
                                  ServOrderAllocMgt@1001 : Codeunit 5930;

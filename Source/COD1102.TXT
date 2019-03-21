@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,6 @@
       NextCostEntryNo@1027 : Integer;
       NextCostBudgetEntryNo@1028 : Integer;
 
-    [Internal]
     PROCEDURE RunWithCheck@7(VAR CostJnlLine2@1000 : Record 1101);
     BEGIN
       CostJnlLine.COPY(CostJnlLine2);

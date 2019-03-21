@@ -2,21 +2,31 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Kontakte - Microsoft Dynamics 365 for Sales;
                ENU=Contacts - Microsoft Dynamics 365 for Sales];
+    ApplicationArea=#Suite;
     SourceTable=Table5342;
     SourceTableView=SORTING(FullName);
     PageType=List;
+    UsageCategory=Lists;
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
            END;
+
+    OnOpenPage=VAR
+                 LookupCRMTables@1000 : Codeunit 5332;
+               BEGIN
+                 FILTERGROUP(4);
+                 SETVIEW(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Contact"));
+                 FILTERGROUP(0);
+               END;
 
     OnAfterGetRecord=VAR
                        CRMIntegrationRecord@1000 : Record 5331;
@@ -42,10 +52,10 @@
                       ActionContainerType=ActionItems }
       { 21      ;1   ;Action    ;
                       Name=CreateFromCRM;
-                      CaptionML=[DEU=Kontakt in Dynamics NAV erstellen;
-                                 ENU=Create Contact in Dynamics NAV];
-                      ToolTipML=[DEU=Einen Kontakt in Dynamics NAV erstellen, der mit dem Dynamics 365 for Sales-Kontakt verknüpft ist.;
-                                 ENU=Create a contact in Dynamics NAV that is linked to the Dynamics 365 for Sales contact.];
+                      CaptionML=[DEU=Kontakt in Business Central erstellen;
+                                 ENU=Create Contact in Business Central];
+                      ToolTipML=[DEU=Einen Kontakt in Dynamics 365 erstellen, der mit dem Dynamics 365 for Sales-Kontakt verknüpft ist.;
+                                 ENU=Create a contact in Dynamics 365 that is linked to the Dynamics 365 for Sales contact.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=NewCustomer;
@@ -170,8 +180,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Business Central gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 

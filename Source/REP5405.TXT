@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -148,6 +148,7 @@
       ToBatchName@1015 : Code[10];
       NextConsumpJnlLineNo@1016 : Integer;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewPostingDate@1001 : Date;NewCalcBasedOn@1000 : Option);
     BEGIN
       PostingDate := NewPostingDate;
@@ -157,8 +158,9 @@
     LOCAL PROCEDURE CreateConsumpJnlLine@4(LocationCode@1000 : Code[10];BinCode@1001 : Code[20];QtyToPost@1002 : Decimal);
     VAR
       Location@1004 : Record 14;
-      ItemTrackingMgt@1003 : Codeunit 6500;
     BEGIN
+      OnBeforeCreateConsumpJnlLine(LocationCode,BinCode,QtyToPost);
+
       Window.UPDATE(3,QtyToPost);
 
       IF Location.GET(LocationCode) AND Location."Require Pick" AND Location."Require Shipment" THEN
@@ -203,20 +205,77 @@
         OnAfterInsertItemJnlLine(ItemJnlLine);
 
         IF Item."Item Tracking Code" <> '' THEN
-          ItemTrackingMgt.CopyItemTracking("Prod. Order Component".RowID1,ItemJnlLine.RowID1,FALSE);
+          AssignItemTracking("Prod. Order Component",ItemJnlLine);
       END;
 
       NextConsumpJnlLineNo := NextConsumpJnlLineNo + 10000;
+
+      OnAfterCreateConsumpJnlLine(LocationCode,BinCode,QtyToPost,ItemJnlLine);
     END;
 
+    [External]
     PROCEDURE SetTemplateAndBatchName@1(TemplateName@1000 : Code[10];BatchName@1001 : Code[10]);
     BEGIN
       ToTemplateName := TemplateName;
       ToBatchName := BatchName;
     END;
 
+    LOCAL PROCEDURE AssignItemTracking@18(ProdOrderComponent@1007 : Record 5407;ItemJournalLine@1000 : Record 83);
+    VAR
+      ItemLedgerEntry@1005 : Record 32;
+      SourceTrackingSpecification@1004 : Record 336;
+      TempTrackingSpecification@1003 : TEMPORARY Record 336;
+      TempReservEntry@1002 : TEMPORARY Record 337;
+      ItemTrackingMgt@1006 : Codeunit 6500;
+      ItemTrackingLines@1001 : Page 6510;
+    BEGIN
+      IF ItemJournalLine.Quantity > 0 THEN
+        ItemTrackingMgt.CopyItemTracking(ProdOrderComponent.RowID1,ItemJournalLine.RowID1,FALSE)
+      ELSE BEGIN
+        ItemLedgerEntry.SETRANGE("Entry Type",ItemLedgerEntry."Entry Type"::Consumption);
+        ItemLedgerEntry.SETRANGE("Order Type",ItemLedgerEntry."Order Type"::Production);
+        ItemLedgerEntry.SETRANGE("Order No.",ItemJournalLine."Order No.");
+        ItemLedgerEntry.SETRANGE("Order Line No.",ItemJournalLine."Order Line No.");
+        ItemLedgerEntry.SETRANGE("Prod. Order Comp. Line No.",ItemJournalLine."Prod. Order Comp. Line No.");
+        ItemLedgerEntry.SETRANGE("Item No.",ItemJournalLine."Item No.");
+        IF ItemLedgerEntry.ISEMPTY THEN
+          EXIT;
+
+        ItemLedgerEntry.FINDSET;
+        REPEAT
+          TempReservEntry.SetTrackingFilter(ItemLedgerEntry."Serial No.",ItemLedgerEntry."Lot No.");
+          IF TempReservEntry.FINDFIRST THEN BEGIN
+            TempReservEntry."Quantity (Base)" += ItemLedgerEntry.Quantity;
+            TempReservEntry.MODIFY;
+          END ELSE BEGIN
+            TempReservEntry."Entry No." := ItemLedgerEntry."Entry No.";
+            TempReservEntry.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
+            TempReservEntry."Quantity (Base)" := ItemLedgerEntry.Quantity;
+            TempReservEntry.INSERT;
+          END;
+        UNTIL ItemLedgerEntry.NEXT = 0;
+
+        TempReservEntry.RESET;
+        ItemTrackingMgt.SumUpItemTracking(TempReservEntry,TempTrackingSpecification,FALSE,TRUE);
+
+        SourceTrackingSpecification.InitFromItemJnlLine(ItemJournalLine);
+        ItemTrackingLines.RegisterItemTrackingLines(
+          SourceTrackingSpecification,ItemJournalLine."Posting Date",TempTrackingSpecification);
+      END;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateConsumpJnlLine@3(LocationCode@1002 : Code[10];BinCode@1001 : Code[20];QtyToPost@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateConsumpJnlLine@5(LocationCode@1002 : Code[10];BinCode@1001 : Code[20];QtyToPost@1000 : Decimal;VAR ItemJournalLine@1003 : Record 83);
     BEGIN
     END;
 

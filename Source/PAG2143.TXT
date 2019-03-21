@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     ModifyAllowed=No;
     SourceTable=Table324;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -30,7 +32,7 @@
                       RunPageLink=VAT Prod. Posting Group=FIELD(Code);
                       Promoted=Yes;
                       Image=Setup;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
     }
   }
   CONTROLS

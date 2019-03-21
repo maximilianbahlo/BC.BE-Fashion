@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -189,7 +189,7 @@
                       RunObject=Page 9305;
                       Image=Order }
       { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
@@ -460,37 +460,31 @@
     { 1900724808;1;Group   }
 
     { 1907234908;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page9044;
                 PartType=Page }
 
     { 1905989608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page9152;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 21  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 27  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 1903012608;2;Part   ;
-                ApplicationArea=#Advanced;
-                PagePartID=Page9175;
-                Visible=FALSE;
-                PartType=Page }
-
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PartType=System;
                 SystemPartID=MyNotes }
 

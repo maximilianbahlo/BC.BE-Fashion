@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,6 @@
       CALTestMgt@1000 : Codeunit 130401;
       CurrentTestSuite@1001 : Code[10];
 
-    [Internal]
     PROCEDURE Initialize@1(VAR CUIds@1001 : TEMPORARY Record 2000000026;TestSuiteName@1000 : Code[10]);
     BEGIN
       CurrentTestSuite := TestSuiteName;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,9 +50,11 @@
            END;
 
     OnOpenPage=BEGIN
+                 SETFILTER(Show,'<>%1',Show::No);
                  AnalysisColumn.SETRANGE("Analysis Area",AnalysisColumn."Analysis Area"::Inventory);
                  AnalysisColumn.SETRANGE("Analysis Column Template",AnalysisColumn."Analysis Column Template");
                  AnalysisColumn.SETRANGE("Line No.",FirstLineNo,LastLineNo);
+                 AnalysisColumn.SETFILTER(Show,'<>%1',AnalysisColumn.Show::Never);
 
                  SetVisible;
                END;
@@ -76,6 +78,7 @@
                            SetStyle(i);
                            i := i + 1;
                          UNTIL AnalysisColumn.NEXT = 0;
+                       Emphasize := Bold;
                      END;
 
   }
@@ -90,18 +93,22 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Zeilenreferenznummer für die Analysezeile an.;
                            ENU=Specifies a row reference number for the analysis line.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Row Ref. No." }
+                ApplicationArea=#InventoryAnalysis;
+                SourceExpr="Row Ref. No.";
+                Style=Strong;
+                StyleExpr=Emphasize }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Analysezeile an.;
                            ENU=Specifies a description for the analysis line.];
-                ApplicationArea=#Advanced;
-                SourceExpr=Description }
+                ApplicationArea=#InventoryAnalysis;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=Emphasize }
 
     { 9   ;2   ;Field     ;
                 Name=Field1;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[1];
                 AutoFormatType=10;
@@ -116,7 +123,7 @@
 
     { 11  ;2   ;Field     ;
                 Name=Field2;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[2];
                 AutoFormatType=10;
@@ -131,7 +138,7 @@
 
     { 13  ;2   ;Field     ;
                 Name=Field3;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[3];
                 AutoFormatType=10;
@@ -146,7 +153,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=Field4;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[4];
                 AutoFormatType=10;
@@ -161,7 +168,7 @@
 
     { 17  ;2   ;Field     ;
                 Name=Field5;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[5];
                 AutoFormatType=10;
@@ -176,7 +183,7 @@
 
     { 19  ;2   ;Field     ;
                 Name=Field6;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[6];
                 AutoFormatType=10;
@@ -191,7 +198,7 @@
 
     { 21  ;2   ;Field     ;
                 Name=Field7;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[7];
                 AutoFormatType=10;
@@ -206,7 +213,7 @@
 
     { 31  ;2   ;Field     ;
                 Name=Field8;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[8];
                 AutoFormatType=10;
@@ -221,7 +228,7 @@
 
     { 39  ;2   ;Field     ;
                 Name=Field9;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[9];
                 AutoFormatType=10;
@@ -236,7 +243,7 @@
 
     { 41  ;2   ;Field     ;
                 Name=Field10;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[10];
                 AutoFormatType=10;
@@ -251,7 +258,7 @@
 
     { 45  ;2   ;Field     ;
                 Name=Field11;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[11];
                 AutoFormatType=10;
@@ -266,7 +273,7 @@
 
     { 27  ;2   ;Field     ;
                 Name=Field12;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[12];
                 AutoFormatType=10;
@@ -281,7 +288,7 @@
 
     { 29  ;2   ;Field     ;
                 Name=Field13;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[13];
                 AutoFormatType=10;
@@ -296,7 +303,7 @@
 
     { 33  ;2   ;Field     ;
                 Name=Field14;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[14];
                 AutoFormatType=10;
@@ -311,7 +318,7 @@
 
     { 35  ;2   ;Field     ;
                 Name=Field15;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[15];
                 AutoFormatType=10;
@@ -326,7 +333,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=Field16;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[16];
                 AutoFormatType=10;
@@ -341,7 +348,7 @@
 
     { 43  ;2   ;Field     ;
                 Name=Field17;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[17];
                 AutoFormatType=10;
@@ -356,7 +363,7 @@
 
     { 47  ;2   ;Field     ;
                 Name=Field18;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[18];
                 AutoFormatType=10;
@@ -371,7 +378,7 @@
 
     { 49  ;2   ;Field     ;
                 Name=Field19;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[19];
                 AutoFormatType=10;
@@ -386,7 +393,7 @@
 
     { 51  ;2   ;Field     ;
                 Name=Field20;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[20];
                 AutoFormatType=10;
@@ -401,7 +408,7 @@
 
     { 53  ;2   ;Field     ;
                 Name=Field21;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[21];
                 AutoFormatType=10;
@@ -416,7 +423,7 @@
 
     { 55  ;2   ;Field     ;
                 Name=Field22;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[22];
                 AutoFormatType=10;
@@ -431,7 +438,7 @@
 
     { 57  ;2   ;Field     ;
                 Name=Field23;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[23];
                 AutoFormatType=10;
@@ -446,7 +453,7 @@
 
     { 59  ;2   ;Field     ;
                 Name=Field24;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[24];
                 AutoFormatType=10;
@@ -461,7 +468,7 @@
 
     { 61  ;2   ;Field     ;
                 Name=Field25;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[25];
                 AutoFormatType=10;
@@ -476,7 +483,7 @@
 
     { 63  ;2   ;Field     ;
                 Name=Field26;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[26];
                 AutoFormatType=10;
@@ -491,7 +498,7 @@
 
     { 65  ;2   ;Field     ;
                 Name=Field27;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[27];
                 AutoFormatType=10;
@@ -506,7 +513,7 @@
 
     { 67  ;2   ;Field     ;
                 Name=Field28;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[28];
                 AutoFormatType=10;
@@ -521,7 +528,7 @@
 
     { 69  ;2   ;Field     ;
                 Name=Field29;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[29];
                 AutoFormatType=10;
@@ -536,7 +543,7 @@
 
     { 71  ;2   ;Field     ;
                 Name=Field30;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[30];
                 AutoFormatType=10;
@@ -551,7 +558,7 @@
 
     { 73  ;2   ;Field     ;
                 Name=Field31;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[31];
                 AutoFormatType=10;
@@ -566,7 +573,7 @@
 
     { 75  ;2   ;Field     ;
                 Name=Field32;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 BlankZero=Yes;
                 SourceExpr=MatrixData[32];
                 AutoFormatType=10;
@@ -626,6 +633,7 @@
       Field30Visible@19010597 : Boolean INDATASET;
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
+      Emphasize@1006 : Boolean;
       Field1Style@1018 : Text INDATASET;
       Field2Style@1021 : Text INDATASET;
       Field3Style@1022 : Text INDATASET;

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einkaufsstatistik;
                ENU=Purchase Statistics];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -20,6 +21,7 @@
                   PeriodStartDate[1] := DMY2DATE(1,1,0);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

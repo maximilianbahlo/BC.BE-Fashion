@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       CustomerIsSet@1001 : Boolean;
       GenJournalLineIsSet@1005 : Boolean;
       InternalGenJournalLineNotSetErr@1006 : TextConst 'DEU=Interne Fibu Buch.-Blattzeile ist nicht festgelegt. Erstellen Sie sie zuerst.;ENU=Internal Gen. Journal Line is not set. Create it first.';
+      InternalCustomerPostingSetupNotSetErr@1007 : TextConst 'DEU=Die interne Debitorenbuchungsmatrix-Einrichtung ist nicht festgelegt. Erstellen Sie sie zuerst.;ENU=Internal Customer Posting Setup is not set. Create it first.';
 
     [Integration(TRUE)]
     LOCAL PROCEDURE OnMigrateCustomer@1(RecordIdToMigrate@1000 : RecordID);
@@ -130,6 +131,56 @@
     END;
 
     [External]
+    PROCEDURE SetGeneralJournalLineDocumentType@42(DocumentTypeToSet@1000 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund');
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Document Type",DocumentTypeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineSourceCode@57(SourceCodeToSet@1000 : Code[10]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Source Code",SourceCodeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineExternalDocumentNo@66(ExternalDocumentNoToSet@1000 : Code[35]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("External Document No.",ExternalDocumentNoToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineSalesPersonCode@68(SalespersonCodeToSet@1000 : Code[20]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Salespers./Purch. Code",SalespersonCodeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLinePaymentTerms@69(PaymentTermsCodeToSet@1000 : Code[10]);
+    BEGIN
+      IF NOT GenJournalLineIsSet THEN
+        ERROR(InternalGenJournalLineNotSetErr);
+
+      GlobalGenJournalLine.VALIDATE("Payment Terms Code" ,PaymentTermsCodeToSet);
+      GlobalGenJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
     PROCEDURE SetGlobalCustomer@40(CustomerNo@1000 : Code[20]) : Boolean;
     BEGIN
       CustomerIsSet := GlobalCustomer.GET(CustomerNo);
@@ -218,6 +269,15 @@
         ERROR(InternalCustomerNotSetErr);
 
       GlobalCustomer.VALIDATE("Customer Price Group",CustomerPriceGroupToSet);
+    END;
+
+    [External]
+    PROCEDURE SetGenBusPostingGroup@39(GenBusPostingGroupToSet@1000 : Code[10]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Gen. Bus. Posting Group",GenBusPostingGroupToSet);
     END;
 
     [External]
@@ -347,6 +407,60 @@
     END;
 
     [External]
+    PROCEDURE SetTaxLiable@31(TaxLiable@1000 : Boolean);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Tax Liable",TaxLiable);
+    END;
+
+    [External]
+    PROCEDURE SetTaxAreaCode@37(TaxAreaCodeToSet@1000 : Code[20]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Tax Area Code",TaxAreaCodeToSet);
+    END;
+
+    [External]
+    PROCEDURE SetEmail@44(EmailToSet@1000 : Text[80]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("E-Mail",EmailToSet);
+    END;
+
+    [External]
+    PROCEDURE SetName2@58(Name2@1000 : Text[50]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Name 2",Name2);
+    END;
+
+    [External]
+    PROCEDURE SetTerritoryCode@64(TerritoryCode@1000 : Code[10]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Territory Code",TerritoryCode);
+    END;
+
+    [External]
+    PROCEDURE SetPrintStatement@56(PrintStatement@1000 : Boolean);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      GlobalCustomer.VALIDATE("Print Statements",PrintStatement);
+    END;
+
+    [External]
     PROCEDURE CreateDefaultDimensionAndRequirementsIfNeeded@26(DimensionCode@1003 : Text[20];DimensionDescription@1004 : Text[50];DimensionValueCode@1005 : Code[20];DimensionValueName@1006 : Text[30]);
     VAR
       Dimension@1000 : Record 348;
@@ -408,6 +522,18 @@
     END;
 
     [External]
+    PROCEDURE CreateTerritoryCodeIfNeeded@67(TerritoryCodeToSet@1000 : Code[10];TerritoryNameToSet@1003 : Text[50]) : Code[10];
+    BEGIN
+      EXIT(DataMigrationFacadeHelper.CreateTerritoryIfNeeded(TerritoryCodeToSet,TerritoryNameToSet));
+    END;
+
+    [External]
+    PROCEDURE CreateTaxAreaIfNeeded@65(TaxAreaCodeToSet@1000 : Code[20];TaxDescriptionToSet@1003 : Text[50]) : Code[20];
+    BEGIN
+      EXIT(DataMigrationFacadeHelper.CreateTaxAreaIfNeeded(TaxAreaCodeToSet,TaxDescriptionToSet));
+    END;
+
+    [External]
     PROCEDURE DoesPostCodeExist@32(CodeToSearch@1002 : Code[20];CityToSearch@1001 : Text[30]) : Boolean;
     BEGIN
       EXIT(DataMigrationFacadeHelper.DoesPostCodeExist(CodeToSearch,CityToSearch));
@@ -462,6 +588,197 @@
     [Integration(TRUE)]
     LOCAL PROCEDURE OnMigrateCustomerTransactions@99(RecordIdToMigrate@1001 : RecordID;ChartOfAccountsMigrated@1000 : Boolean);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupAccounts@36(CustomerPostingGroupCode@1002 : Code[20];ReceivablesAccount@1001 : Code[20];ServiceChargeAcc@1003 : Code[20];PaymentDiscDebitAcc@1004 : Code[20];InvoiceRoundingAccount@1005 : Code[20];AdditionalFeeAccount@1006 : Code[20];InterestAccount@1007 : Code[20];DebitCurrApplnRndgAcc@1008 : Code[20];CreditCurrApplnRndgAcc@1009 : Code[20];DebitRoundingAccount@1010 : Code[20];CreditRoundingAccount@1011 : Code[20];PaymentDiscCreditAcc@1012 : Code[20];PaymentToleranceDebitAcc@1013 : Code[20];PaymentToleranceCreditAcc@1014 : Code[20];AddFeePerLineAccount@1015 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        EXIT;
+
+      CustomerPostingGroup.VALIDATE("Receivables Account",ReceivablesAccount);
+      CustomerPostingGroup.VALIDATE("Service Charge Acc.",ServiceChargeAcc);
+      CustomerPostingGroup.VALIDATE("Payment Disc. Debit Acc.",PaymentDiscDebitAcc);
+      CustomerPostingGroup.VALIDATE("Invoice Rounding Account",InvoiceRoundingAccount);
+      CustomerPostingGroup.VALIDATE("Additional Fee Account",AdditionalFeeAccount);
+      CustomerPostingGroup.VALIDATE("Interest Account",InterestAccount);
+      CustomerPostingGroup.VALIDATE("Debit Curr. Appln. Rndg. Acc.",DebitCurrApplnRndgAcc);
+      CustomerPostingGroup.VALIDATE("Credit Curr. Appln. Rndg. Acc.",CreditCurrApplnRndgAcc);
+      CustomerPostingGroup.VALIDATE("Debit Rounding Account",DebitRoundingAccount);
+      CustomerPostingGroup.VALIDATE("Credit Rounding Account",CreditRoundingAccount);
+      CustomerPostingGroup.VALIDATE("Payment Disc. Credit Acc.",PaymentDiscCreditAcc);
+      CustomerPostingGroup.VALIDATE("Payment Tolerance Debit Acc.",PaymentToleranceDebitAcc);
+      CustomerPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",PaymentToleranceCreditAcc);
+      CustomerPostingGroup.VALIDATE("Add. Fee per Line Account",AddFeePerLineAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupServiceChargeAcc@50(CustomerPostingGroupCode@1002 : Code[20];ServiceChargeAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1003 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Service Charge Acc.",ServiceChargeAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupPaymentDiscDebitAcc@55(CustomerPostingGroupCode@1002 : Code[20];PaymentDiscDebitAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Payment Disc. Debit Acc.",PaymentDiscDebitAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupInvoiceRoundingAccount@54(CustomerPostingGroupCode@1002 : Code[20];InvoiceRoundingAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Invoice Rounding Account",InvoiceRoundingAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupAdditionalFeeAccount@61(CustomerPostingGroupCode@1002 : Code[20];AdditionalFeeAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Additional Fee Account",AdditionalFeeAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupInterestAccount@59(CustomerPostingGroupCode@1002 : Code[20];InterestAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Interest Account",InterestAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupDebitCurrApplnRndgAcc@53(CustomerPostingGroupCode@1002 : Code[20];DebitCurrApplnRndgAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Debit Curr. Appln. Rndg. Acc.",DebitCurrApplnRndgAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupCreditCurrApplnRndgAcc@51(CustomerPostingGroupCode@1002 : Code[20];CreditCurrApplnRndgAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Credit Curr. Appln. Rndg. Acc.",CreditCurrApplnRndgAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupDebitRoundingAccount@49(CustomerPostingGroupCode@1002 : Code[20];DebitRoundingAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Debit Rounding Account",DebitRoundingAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupCreditRoundingAccount@48(CustomerPostingGroupCode@1002 : Code[20];CreditRoundingAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Credit Rounding Account",CreditRoundingAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupPaymentDiscCreditAcc@47(CustomerPostingGroupCode@1002 : Code[20];PaymentDiscCreditAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Payment Disc. Credit Acc.",PaymentDiscCreditAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupPaymentToleranceDebitAcc@46(CustomerPostingGroupCode@1002 : Code[20];PaymentToleranceDebitAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Payment Tolerance Debit Acc.",PaymentToleranceDebitAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupPaymentToleranceCreditAcc@45(CustomerPostingGroupCode@1002 : Code[20];PaymentToleranceCreditAcc@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",PaymentToleranceCreditAcc);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerPostingGroupAddFeePerLineAccount@62(CustomerPostingGroupCode@1002 : Code[20];AddFeePerLineAccount@1001 : Code[20]);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      IF NOT CustomerPostingGroup.GET(CustomerPostingGroupCode) THEN
+        ERROR(InternalCustomerPostingSetupNotSetErr);
+
+      CustomerPostingGroup.VALIDATE("Add. Fee per Line Account",AddFeePerLineAccount);
+      CustomerPostingGroup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerAlternativeContact@63(NameToSet@1003 : Text[50];AddressToSet@1004 : Text[50];Address2ToSet@1005 : Text[50];PostCodeToSet@1006 : Code[20];CityToSet@1007 : Text[30];CountryToSet@1012 : Code[10];EmailToset@1008 : Text[80];PhoneNoToSet@1009 : Text[30];FaxToSet@1010 : Text[30];MobileNoToSet@1011 : Text[30]);
+    BEGIN
+      IF NOT CustomerIsSet THEN
+        ERROR(InternalCustomerNotSetErr);
+
+      DataMigrationFacadeHelper.SetAlternativeContact(NameToSet,AddressToSet,Address2ToSet,PostCodeToSet,CityToSet,CountryToSet,
+        EmailToset,PhoneNoToSet,FaxToSet,MobileNoToSet,DATABASE::Customer,GlobalCustomer."No.");
     END;
 
     BEGIN

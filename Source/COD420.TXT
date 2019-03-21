@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
       Text002@1014 : TextConst 'DEU=Geschäftsjahr;ENU=Fiscal Year';
       Text003@1015 : TextConst 'DEU=Bei %1 handelt es sich nicht um ein Periodenstartdatum.;ENU=%1 is not a period start date.';
 
-    [Internal]
     PROCEDURE AddAttribute@2(DOMNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";Name@1002 : Text[250];Value@1003 : Text[250]);
     VAR
       TempAttribute@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -37,7 +36,6 @@
       CLEAR(TempAttribute);
     END;
 
-    [Internal]
     PROCEDURE AddAttributeWithNamespace@8(DOMNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";Name@1002 : Text[250];Value@1003 : Text[250];Prefix@1000 : Text[250];Namespace@1005 : Text[250]);
     VAR
       TempAttribute@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";

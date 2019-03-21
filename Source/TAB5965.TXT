@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -1082,18 +1082,21 @@
                                                    CalcFormula=Lookup(Customer.County WHERE (No.=FIELD(Bill-to Customer No.)));
                                                    CaptionML=[DEU=Rech. an Bundesregion;
                                                               ENU=Bill-to County];
-                                                   Editable=No }
+                                                   Editable=No;
+                                                   CaptionClass='5,1,' + "Bill-to Country/Region Code" }
     { 90  ;   ;County              ;Text30        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.County WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Bundesregion;
                                                               ENU=County];
-                                                   Editable=No }
+                                                   Editable=No;
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 91  ;   ;Ship-to County      ;Text30        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".County WHERE (Customer No.=FIELD(Customer No.),
                                                                                                       Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Bundesregion;
                                                               ENU=Ship-to County];
-                                                   Editable=No }
+                                                   Editable=No;
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 92  ;   ;Country/Region Code ;Code10        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer."Country/Region Code" WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Länder-/Regionscode;
@@ -1793,7 +1796,8 @@
             ServContractMgt.CalcContractAmount(Rec,InvFrom,InvTo),Currency."Amount Rounding Precision");
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@19(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@19(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
@@ -2160,7 +2164,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceContractHeader@1000 : Record 5965;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceContractHeader@1000 : Record 5965;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

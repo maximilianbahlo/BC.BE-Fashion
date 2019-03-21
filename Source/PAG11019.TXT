@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
                ENU=Electronic VAT Decl. Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table11013;
     PageType=Card;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN

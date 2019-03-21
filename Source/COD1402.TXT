@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,7 +47,6 @@
       UnappliedErr@1001 : TextConst 'DEU=Sie können diese gebuchte Einkaufsgutschrift nicht stornieren, da sie vollständig oder teilweise ausgeglichen wurde.\\Zum Stornieren einer ausgeglichenen Einkaufsgutschrift müssen Sie den Ausgleich aller ausgeglichenen Posten manuell aufheben.;ENU=You cannot cancel this posted purchase credit memo because it is fully or partially applied.\\To reverse an applied purchase credit memo, you must manually unapply all applied entries.';
       NotAppliedCorrectlyErr@1002 : TextConst 'DEU=Sie können diese gebuchte Einkaufsgutschrift nicht stornieren, da sie nicht vollständig auf eine Rechnung angewendet wird.;ENU=You cannot cancel this posted purchase credit memo because it is not fully applied to an invoice.';
 
-    [Internal]
     PROCEDURE CancelPostedCrMemo@13(VAR PurchCrMemoHdr@1000 : Record 124) : Boolean;
     VAR
       PurchHeader@1001 : Record 38;

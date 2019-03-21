@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Anlage - Vorschau;
-               ENU=Fixed Asset - Projected Value];
+    CaptionML=[DEU=Anlagenvorschau;
+               ENU=Fixed Asset Projected Value];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   DeprBook.GET(DeprBookCode);
                   Year365Days := DeprBook."Fiscal Year 365 Days";
@@ -46,6 +47,7 @@
                   GainLossFieldname := ProjectedGainLossTxt;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -863,7 +865,7 @@
       AccountingPeriod@1003 : Record 50;
       UntilDate2@1004 : Date;
     BEGIN
-      IF NOT UseAccountingPeriod THEN
+      IF NOT UseAccountingPeriod OR AccountingPeriod.ISEMPTY THEN
         EXIT(FADateCalculation.CalculateDate(PeriodEndingDate,PeriodLength,Year365Days));
       AccountingPeriod.SETFILTER(
         "Starting Date",'>=%1',DepreciationCalculation.ToMorrow(PeriodEndingDate,Year365Days) + 1);

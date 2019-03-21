@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
     [EventSubscriber(Codeunit,2020,OnAfterImageAnalysis)]
     LOCAL PROCEDURE TraceImageAnalysisEnd@1(VAR Sender@1000 : Codeunit 2020;ImageAnalysisResult@1001 : Codeunit 2021);
     VAR
-      ImageAnalysisSetup@1005 : Record 2020;
+      CortanaIntelligenceUsage@1010 : Record 2003;
       LastError@1006 : Text;
       IsUsageLimitError@1007 : Boolean;
       LimitType@1004 : 'Year,Month,Day,Hour';
@@ -38,23 +38,25 @@
       Message@1008 : Text;
       AnalysisDuration@1002 : Integer;
       AnalysisType@1009 : 'Tags,Faces,Color';
+      NoOfCalls@1011 : Integer;
     BEGIN
       IF Sender.GetLastError(LastError,IsUsageLimitError) THEN
-        SENDTRACETAG('000015X',CortanaCategoryTxt,VERBOSITY::Error,LastError)
+        SENDTRACETAG('000015X',CortanaCategoryTxt,VERBOSITY::Error,LastError,DATACLASSIFICATION::SystemMetadata)
       ELSE BEGIN
         Sender.GetLimitParams(LimitType,LimitValue);
-        ImageAnalysisSetup.GetCurrentStatus(ImageAnalysisSetup,LimitType);
+
         AnalysisDuration := CURRENTDATETIME - AnalysisStartTime;
         ImageAnalysisResult.GetLatestAnalysisType(AnalysisType);
+        NoOfCalls := CortanaIntelligenceUsage.GetTotalProcessingTime(CortanaIntelligenceUsage.Service::"Computer Vision");
         IF AnalysisType = AnalysisType::Tags THEN
           Message := STRSUBSTNO(TraceImageAnalysisSuccessTagsTxt,
-              ImageAnalysisSetup."Number of calls",LimitValue,LimitType,AnalysisDuration,
+              NoOfCalls,LimitValue,LimitType,AnalysisDuration,
               ImageAnalysisResult.TagConfidence(1))
         ELSE
           Message := STRSUBSTNO(TraceImageAnalysisSuccessTxt,
-              ImageAnalysisSetup."Number of calls",LimitValue,LimitType,AnalysisDuration);
+              NoOfCalls,LimitValue,LimitType,AnalysisDuration);
 
-        SENDTRACETAG('000015Y',CortanaCategoryTxt,VERBOSITY::Normal,Message);
+        SENDTRACETAG('000015Y',CortanaCategoryTxt,VERBOSITY::Normal,Message,DATACLASSIFICATION::SystemMetadata);
       END;
     END;
 

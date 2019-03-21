@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -207,7 +207,7 @@
                              ENU=Business Unit Code];
                   ToolTipML=[DEU=Gibt den Code für den Konzernmandanten in einer Unternehmensgruppenstruktur an.;
                              ENU=Specifies the code for the business unit, in a company group structure.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[1] }
 
       { 6   ;2   ;Field     ;
@@ -215,7 +215,7 @@
                              ENU=Retain Dimensions];
                   ToolTipML=[DEU=Legt fest, welche Dimensionsdaten bei der Komprimierung der Posten erhalten bleiben sollen. Je mehr Dimensionsinformationen Sie beibehalten, desto detaillierter werden die komprimierten Posten sein.;
                              ENU=Specifies which dimension information you want to retain when the entries are compressed. The more dimension information that you choose to retain, the more detailed the compressed entries are.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=RetainDimText;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN

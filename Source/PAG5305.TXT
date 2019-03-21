@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Outlook-Synch.-Benutzereinrichtung;
                ENU=Outlook Synch. User Setup];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5305;
     PageType=List;
+    UsageCategory=Administration;
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  OutlookSynchSetupDefaults@1000 : Codeunit 5312;
@@ -33,7 +35,7 @@
                                  ENU=S&ynch. Elements];
                       ToolTipML=[DEU=Outlook-Synchronisierung starten.;
                                  ENU=Start the Outlook synchronization.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5310;
                       RunPageLink=User ID=FIELD(User ID),
                                   Synch. Entity Code=FIELD(Synch. Entity Code),
@@ -49,7 +51,7 @@
                                  ENU=Register in Change Log &Setup];
                       ToolTipML=[DEU=Das Änderungsprotokoll aktivieren, um das Verfolgen von Änderungen zu ermöglichen, die an Synchronisierungseinheiten vorgenommen werden.;
                                  ENU=Activate the change log to enable tracking of the changes that you made to the synchronization entities.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ImportLog;
                       OnAction=BEGIN
                                  OSynchEntity.GET("Synch. Entity Code");
@@ -68,34 +70,34 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID eines Benutzers an, der die Windows-Serverauthentifizierung verwendet, um sich bei Dynamics NAV anzumelden, damit er auf die aktuelle Datenbank zugreifen kann. In Dynamics NAV besteht die Benutzer-ID nur aus einem Benutzernamen.;
-                           ENU=Specifies the ID of a user who uses the Windows Server Authentication to log on to Dynamics NAV to access the current database. In Dynamics NAV the user ID consists of only a user name.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt die ID eines Benutzers an, der die Windows-Serverauthentifizierung verwendet, um sich bei Dynamics 365 anzumelden, damit er auf die aktuelle Datenbank zugreifen kann. In Dynamics 365 besteht die Benutzer-ID nur aus einem Benutzernamen.;
+                           ENU=Specifies the ID of a user who uses the Windows Server Authentication to log on to Dynamics 365 to access the current database. In Dynamics 365 the user ID consists of only a user name.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Synchronisierungseinheit an. Dieser Code wurde aus dem Feld "Code" der Tabelle "Outlook-Synch.-Einheit" übernommen.;
                            ENU=Specifies the code of the synchronization entity. The program copied this code from the Code field of the Outlook Synch. Entity table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Synch. Entity Code" }
 
     { 6   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Synchronisierungseinheit an. Diese Beschreibung wird aus dem Feld "Beschreibung" der Tabelle "Outlook-Synch.-Einheit" übernommen. Dieses Feld wird ausgefüllt, wenn Sie einen Code in das Feld "Synch.-Einheitscode" eingeben.;
                            ENU=Specifies a brief description of the synchronization entity. The program copies this description from the Description field of the Outlook Synch. Entity table. This field is filled in when you enter a code in the Synch. Entity Code field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Sammlungen an, die für die Synchronisierung ausgewählt wurden. Der Benutzer definiert diese Sammlungen auf der Seite "Outlook-Synch.-Einrichtungsdetails".;
                            ENU=Specifies the number of the collections which were selected for the synchronization. The user defines these collections on the Outlook Synch. Setup Details page.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Elements" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kriterien zum Definieren eines Satzes bestimmter Posten an, die im Synchronisierungsprozess verwendet werden sollen. Dieser Filter wird auf die von Ihnen im Feld "Tabellennr." angegebene Tabelle angewendet. Für diesen Filter können Sie nur die Optionen CONST und FILTER verwenden.;
                            ENU=Specifies the criteria for defining a set of specific entries to use in the synchronization process. This filter is applied to the table you specified in the Table No. field. For this filter you can use only the CONST and FILTER options.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Condition;
                 OnAssistEdit=BEGIN
                                OSynchEntity.GET("Synch. Entity Code");
@@ -106,7 +108,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Richtung der Synchronisierung für den aktuellen Posten an. Die folgenden Optionen sind verfügbar:;
                            ENU=Specifies the direction of the synchronization for the current entry. The following options are available:];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Synch. Direction" }
 
     { 1900000007;0;Container;

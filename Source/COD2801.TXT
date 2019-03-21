@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -88,20 +88,20 @@
 
     PROCEDURE WriteSalesLinesJSON@20(VAR TempSalesInvoiceLineAggregate@1000 : TEMPORARY Record 5476) : Text;
     VAR
-      JSONManagement@1003 : Codeunit 5459;
-      JsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-      JsonArray@1005 : DotNet "'Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JArray";
+      SalesLineJSON@1001 : Text;
+      SalesLinesArrayJSON@1002 : Text;
     BEGIN
-      JSONManagement.InitializeEmptyCollection;
-      JSONManagement.GetJsonArray(JsonArray);
-
       IF TempSalesInvoiceLineAggregate.FINDSET THEN
         REPEAT
-          SalesLineToJSON(TempSalesInvoiceLineAggregate,JsonObject);
-          JSONManagement.AddJObjectToJArray(JsonArray,JsonObject);
+          SalesLineJSON := SalesLineToJSON(TempSalesInvoiceLineAggregate);
+
+          IF SalesLinesArrayJSON <> '' THEN
+            SalesLinesArrayJSON := STRSUBSTNO('%1,%2',SalesLinesArrayJSON,SalesLineJSON)
+          ELSE
+            SalesLinesArrayJSON := STRSUBSTNO('%1',SalesLineJSON);
         UNTIL TempSalesInvoiceLineAggregate.NEXT = 0;
 
-      EXIT(JSONManagement.WriteCollectionToString);
+      EXIT(STRSUBSTNO('[%1]',SalesLinesArrayJSON));
     END;
 
     PROCEDURE ParseSalesLineJSON@3(DocumentType@1009 : Option;JsonObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR TempSalesInvoiceLineAggregate@1001 : TEMPORARY Record 5476);
@@ -164,10 +164,11 @@
       TempSalesInvoiceLineAggregate.UpdateLineDiscounts;
     END;
 
-    PROCEDURE SalesLineToJSON@4(VAR TempSalesInvoiceLineAggregate@1003 : TEMPORARY Record 5476;VAR JsonObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject");
+    PROCEDURE SalesLineToJSON@4(VAR TempSalesInvoiceLineAggregate@1003 : TEMPORARY Record 5476) : Text;
     VAR
       JSONManagement@1002 : Codeunit 5459;
       SalesLineRecordRef@1001 : RecordRef;
+      JsonObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       JSONManagement.InitializeEmptyObject;
       JSONManagement.GetJSONObject(JsonObject);
@@ -193,6 +194,7 @@
       WriteFieldToJSON(
         JsonObject,'invoiceDiscountAmount',TempSalesInvoiceLineAggregate.FIELDNO("Inv. Discount Amount"),SalesLineRecordRef);
       WriteFieldToJSON(JsonObject,'totalTaxAmount',TempSalesInvoiceLineAggregate.FIELDNO("Tax Amount"),SalesLineRecordRef);
+      EXIT(JsonObject.ToString);
     END;
 
     PROCEDURE GetSalesCouponEDM@6() : Text;
@@ -222,7 +224,6 @@
       O365CouponClaimDocLink@1003 : Record 2116;
       JSONManagement@1002 : Codeunit 5459;
       NativeCoupons@1007 : Codeunit 2815;
-      CouponsManagement@1010 : Codeunit 2116;
       LineJsonObject@1008 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       I@1005 : Integer;
       NumberOfLines@1006 : Integer;
@@ -235,8 +236,6 @@
 
       IF NumberOfLines = 0 THEN
         EXIT;
-
-      CouponsManagement.GetCouponsForGraphContactId(ContactGraphId);
 
       FOR I := 1 TO NumberOfLines DO BEGIN
         JSONManagement.GetJObjectFromCollectionByIndex(LineJsonObject,I - 1);
@@ -358,6 +357,8 @@
         JSONManagement.GetJObjectFromCollectionByIndex(LineJsonObject,JsonLineIndex - 1);
         ParseAttachmentJSON(LineJsonObject,TempAttachmentEntityBuffer);
         TempAttachmentEntityBuffer."Document Id" := DocumentId;
+        IF ISNULLGUID(TempAttachmentEntityBuffer.Id) THEN
+          TempAttachmentEntityBuffer.Id := CREATEGUID;
         TempAttachmentEntityBuffer.INSERT(TRUE);
       END;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,11 @@
     SourceTable=Table5901;
     DataCaptionExpr=Caption;
     PageType=Document;
+    OnOpenPage=BEGIN
+                 IsSellToCountyVisible := FormatAddress.UseCounty(ServHeader."Country/Region Code");
+                 IsShipToCountyVisible := FormatAddress.UseCounty(ServHeader."Ship-to Country/Region Code");
+               END;
+
     OnAfterGetRecord=BEGIN
                        ServHeader.GET("Document Type","Document No.");
                        UpdateShiptoCode;
@@ -351,7 +356,10 @@
                 SourceExpr="Customer No.";
                 Editable=FALSE }
 
-    { 52  ;2   ;Field     ;
+    { 3   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 52  ;3   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an.;
@@ -360,7 +368,7 @@
                 SourceExpr=ServHeader.Name;
                 Editable=FALSE }
 
-    { 54  ;2   ;Field     ;
+    { 54  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse;
                            ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse an.;
@@ -369,7 +377,7 @@
                 SourceExpr=ServHeader.Address;
                 Editable=FALSE }
 
-    { 56  ;2   ;Field     ;
+    { 56  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
                            ENU=Address 2];
                 ToolTipML=[DEU=Gibt die Adresse an.;
@@ -378,16 +386,7 @@
                 SourceExpr=ServHeader."Address 2";
                 Editable=FALSE }
 
-    { 58  ;2   ;Field     ;
-                CaptionML=[DEU=PLZ-Code;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl des Debitors an.;
-                           ENU=Specifies the post code of the customer.];
-                ApplicationArea=#Service;
-                SourceExpr=ServHeader."Post Code";
-                Editable=FALSE }
-
-    { 60  ;2   ;Field     ;
+    { 60  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
@@ -396,7 +395,33 @@
                 SourceExpr=ServHeader.City;
                 Editable=FALSE }
 
-    { 61  ;2   ;Field     ;
+    { 13  ;3   ;Group     ;
+                Visible=IsSellToCountyVisible;
+                GroupType=Group }
+
+    { 7   ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Service;
+                SourceExpr=ServHeader.County }
+
+    { 11  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ApplicationArea=#Service;
+                SourceExpr=ServHeader."Post Code" }
+
+    { 9   ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Service;
+                SourceExpr=ServHeader."Country/Region Code";
+                OnValidate=BEGIN
+                             IsSellToCountyVisible := FormatAddress.UseCounty(ServHeader."Country/Region Code");
+                           END;
+                            }
+
+    { 61  ;3   ;Field     ;
                 CaptionML=[DEU=Kontaktname;
                            ENU=Contact Name];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei diesem Debitor an.;
@@ -434,34 +459,37 @@
                 SourceExpr="Ship-to Code";
                 Editable=FALSE }
 
-    { 89  ;2   ;Field     ;
-                CaptionML=[DEU=Lief. an Name;
-                           ENU=Ship-to Name];
+    { 15  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 89  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU="Gibt den Namen des Debitors an der Lieferadresse an. ";
                            ENU="Specifies the name of the customer at the shipping address. "];
                 ApplicationArea=#Service;
                 SourceExpr=ShiptoName;
                 Editable=FALSE }
 
-    { 84  ;2   ;Field     ;
-                CaptionML=[DEU=Lief. an Adresse;
-                           ENU=Ship-to Address];
+    { 84  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Lieferadresse des Debitors an.;
                            ENU=Specifies the customer's shipping address.];
                 ApplicationArea=#Service;
                 SourceExpr=ShiptoAddress;
                 Editable=FALSE }
 
-    { 85  ;2   ;Field     ;
-                CaptionML=[DEU=Lief. an Adresse 2;
-                           ENU=Ship-to Address 2];
+    { 85  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Lieferadresse des Debitors an.;
                            ENU=Specifies an additional part of the customer's shipping address.];
                 ApplicationArea=#Service;
                 SourceExpr=ShiptoAddress2;
                 Editable=FALSE }
 
-    { 86  ;2   ;Field     ;
+    { 86  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
                            ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl des Debitors an.;
@@ -470,7 +498,7 @@
                 SourceExpr=ShiptoPostCode;
                 Editable=FALSE }
 
-    { 97  ;2   ;Field     ;
+    { 97  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
@@ -479,9 +507,29 @@
                 SourceExpr=ShiptoCity;
                 Editable=FALSE }
 
-    { 87  ;2   ;Field     ;
-                CaptionML=[DEU=Lief. an Kontakt;
-                           ENU=Ship-to Contact];
+    { 21  ;3   ;Group     ;
+                Visible=IsShipToCountyVisible;
+                GroupType=Group }
+
+    { 17  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#Service;
+                SourceExpr=ShiptoCounty }
+
+    { 19  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#Service;
+                SourceExpr=ShiptoCountryRegion;
+                OnValidate=BEGIN
+                             IsShipToCountyVisible := FormatAddress.UseCounty(ShiptoCountryRegion);
+                           END;
+                            }
+
+    { 87  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt die Kontaktperson an der Adresse des Debitors an.;
                            ENU=Specifies the contact person at the customer's address.];
                 ApplicationArea=#Service;
@@ -593,11 +641,16 @@
       ServItemLine@1002 : Record 5901;
       ServItem@1003 : Record 5940;
       TblshtgHeader@1006 : Record 5943;
+      FormatAddress@1013 : Codeunit 365;
       ShiptoName@1007 : Text[50];
       ShiptoAddress@1009 : Text[50];
       ShiptoAddress2@1010 : Text[50];
       ShiptoPostCode@1011 : Code[20];
       ShiptoCity@1012 : Text[30];
+      ShiptoCounty@1004 : Text[30];
+      ShiptoCountryRegion@1008 : Code[10];
+      IsSellToCountyVisible@1014 : Boolean;
+      IsShipToCountyVisible@1015 : Boolean;
 
     LOCAL PROCEDURE Caption@1() : Text[80];
     BEGIN
@@ -636,6 +689,8 @@
         ShiptoAddress2 := ServHeader."Address 2";
         ShiptoPostCode := ServHeader."Post Code";
         ShiptoCity := ServHeader.City;
+        ShiptoCounty := ServHeader.County;
+        ShiptoCountryRegion := ServHeader."Country/Region Code";
       END ELSE BEGIN
         ShiptoAddr.GET("Customer No.","Ship-to Code");
         ShiptoName := ShiptoAddr.Name;
@@ -643,6 +698,8 @@
         ShiptoAddress2 := ShiptoAddr."Address 2";
         ShiptoPostCode := ShiptoAddr."Post Code";
         ShiptoCity := ShiptoAddr.City;
+        ShiptoCounty := ShiptoAddr.County;
+        ShiptoCountryRegion := ShiptoAddr."Country/Region Code";
       END;
     END;
 

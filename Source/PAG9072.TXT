@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
                  SETFILTER("Date Filter2",'<=%1',CREATEDATETIME(TODAY,0T));
                  SETFILTER("Date Filter3",'>%1',CREATEDATETIME(TODAY,0T));
                  SETFILTER("User ID Filter",USERID);
+
+                 ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
                END;
 
   }
@@ -39,6 +41,40 @@
   {
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 7       ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 9       ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
 
     { 1   ;1   ;Group     ;
                 CaptionML=[DEU=Verwaltung;
@@ -51,21 +87,21 @@
                                              ENU=Edit Job Queue Entry Card];
                                   ToolTipML=[DEU=Dient zum Ändern der Einstellungen für den Aufgabenwarteschlangenposten.;
                                              ENU=Change the settings for the job queue entry.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 673 }
                   { 13      ;0   ;Action    ;
                                   CaptionML=[DEU=Benutzereinrichtung bearbeiten;
                                              ENU=Edit User Setup];
                                   ToolTipML=[DEU=Benutzer und ihre Berechtigungen verwalten.;
                                              ENU=Manage users and their permissions.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 119 }
                   { 14      ;0   ;Action    ;
                                   CaptionML=[DEU=Migrationsübersicht bearbeiten;
                                              ENU=Edit Migration Overview];
                                   ToolTipML=[DEU=Verschaffen Sie sich einen Überblick über alle Schritte bei der Migration.;
                                              ENU=Get an overview of data migration tasks.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 8614 }
                 }
                  }
@@ -73,21 +109,21 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Aufgabenwarteschlangenposten an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of job queue entries that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Queue Entries Until Today";
                 DrillDownPageID=Job Queue Entries }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Periodennummer der Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden.;
                            ENU=Specifies the period number of the documents that are displayed in the Administration Cue on the Role Center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Posting Period";
                 DrillDownPageID=User Setup }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Periodennummer der Nummernserie für die Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the period number of the number series for the documents that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Series Period";
                 DrillDownPageID=No. Series Lines }
 
@@ -132,7 +168,9 @@
   CODE
   {
     VAR
+      PermissionManager@1002 : Codeunit 9002;
       UnclassifiedFields@1000 : Integer;
+      ShowIntelligentCloud@1001 : Boolean;
 
     BEGIN
     END.

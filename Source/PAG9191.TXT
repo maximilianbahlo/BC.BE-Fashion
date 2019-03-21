@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Benutzeranpassung löschen;
                ENU=Delete User Personalization];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table2000000075;
     PageType=List;
+    UsageCategory=Lists;
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  UserMetadata@1001 : Record 2000000075;

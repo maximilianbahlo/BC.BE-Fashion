@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,19 +18,26 @@
     [EventSubscriber(Table,5061,OnAfterInsertEvent)]
     LOCAL PROCEDURE SetContactDateTimeModifiedOnAfterCommentLineInsert@1(VAR Rec@1000 : Record 5061;RunTrigger@1001 : Boolean);
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
       TouchContact(Rec."No.");
     END;
 
     [EventSubscriber(Table,5061,OnAfterModifyEvent)]
     LOCAL PROCEDURE SetContactDateTimeModifiedOnAfterCommentLineModify@8(VAR Rec@1000 : Record 5061;VAR xRec@1001 : Record 5061;RunTrigger@1002 : Boolean);
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
       TouchContact(Rec."No.");
     END;
 
     [EventSubscriber(Table,5061,OnAfterDeleteEvent)]
     LOCAL PROCEDURE SetContactDateTimeModifiedOnAfterCommentLineDelete@9(VAR Rec@1000 : Record 5061;RunTrigger@1001 : Boolean);
     BEGIN
-      TouchContact(Rec."No.");
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF RunTrigger THEN
+        TouchContact(Rec."No.");
     END;
 
     [EventSubscriber(Table,5061,OnAfterRenameEvent)]

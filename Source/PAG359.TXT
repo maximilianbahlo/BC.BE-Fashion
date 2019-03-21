@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Belegsendeprofile;
                ENU=Document Sending Profiles];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table60;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Document Sending Profile;
   }
   CONTROLS
@@ -46,21 +48,21 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob und wie der Beleg gedruckt wird, wenn Sie die Schaltfläche "Buchen und senden" wählen. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen in der Druckereinrichtung entsprechend gedruckt.;
                            ENU=Specifies if and how the document is printed when you choose the Post and Send button. If you choose the Yes (Prompt for Settings) option, the document is printed according to settings that you must make on the printer setup dialog.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Printer;
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob und wie der Beleg als PDF-Datei an eine E-Mail an den beteiligten Debitor angehängt wird, wenn Sie die Schaltfläche "Buchen und senden" wählen. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen im Fenster "E-Mail senden" entsprechend gedruckt an die E-Mail angehängt.;
                            ENU=Specifies if and how the document is attached as a PDF file to an email to the involved customer when you choose the Post and Send button. If you choose the Yes (Prompt for Settings) option, the document is attached to an email according to settings that you must make in the Send Email window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Beleg als elektronischer Beleg gesendet wird, den der Debitor in sein System importieren kann, wenn Sie die Schaltfläche "Buchen und senden" wählen. Zur Verwendung dieser Option müssen Sie auch das Feld "Elektronisches Format" ausfüllen. Alternativ kann die Datei auf der Festplatte gespeichert werden.;
                            ENU=Specifies if the document is sent as an electronic document that the customer can import into their system when you choose the Post and Send button. To use this option, you must also fill the Electronic Format field. Alternatively, the file can be saved to disk.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Electronic Document";
                 Visible=FALSE }
 
@@ -69,7 +71,7 @@
                            ENU=Format];
                 ToolTipML=[DEU=Legt fest, welches Format für das Senden elektronischer Belege verwendet wird. Füllen Sie dieses Feld aus, wenn Sie im Feld "Elektronischer Beleg" die Option "Lautlos" ausgewählt haben.;
                            ENU=Specifies which format to use for electronic document sending. You must fill this field if you selected the Silent option in the Electronic Document field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Electronic Format";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
       OfficeHostNotInitializedErr@1000 : TextConst 'DEU=Der Office-Host wurde nicht initialisiert.;ENU=The Office host has not been initialized.';
 
     [External]
-    PROCEDURE InitializeHost@1(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
+    PROCEDURE InitializeHost@1(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
     BEGIN
       OnInitializeHost(NewOfficeHost,NewHostType);
     END;
@@ -117,85 +117,71 @@
     END;
 
     [Integration]
-    [External]
-    LOCAL PROCEDURE OnInitializeHost@8(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
+    LOCAL PROCEDURE OnInitializeHost@8(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnInitializeContext@15(TempNewOfficeAddinContext@1001 : TEMPORARY Record 1600);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnInitializeExchangeObject@18();
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetHostType@9(VAR HostType@1000 : Text);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnCloseCurrentPage@4();
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnInvokeExtension@10(FunctionName@1002 : Text;Parameter1@1001 : Variant;Parameter2@1000 : Variant;Parameter3@1003 : Variant;Parameter4@1004 : Variant);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnIsHostInitialized@16(VAR Result@1000 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnIsAvailable@12(VAR Result@1000 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetTempOfficeAddinContext@14(VAR TempOfficeAddinContext@1000 : TEMPORARY Record 1600);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnSendToOCR@20(IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnEmailHasAttachments@22(VAR Result@1000 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetEmailAndAttachments@26(VAR TempExchangeObject@1000 : TEMPORARY Record 1602;Action@1001 : 'InitiateSendToOCR,InitiateSendToIncomingDocuments,InitiateSendToWorkFlow';VendorNumber@1002 : Code[20]);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetEmailBody@23(ItemID@1000 : Text[250];VAR EmailBody@1001 : Text);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetFinancialsDocument@28(ItemID@1000 : Text[250];VAR DocumentJSON@1001 : Text);
     BEGIN
     END;

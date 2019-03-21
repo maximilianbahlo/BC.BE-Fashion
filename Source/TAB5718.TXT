@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
 
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 4   ;   ;Vendor Item No.     ;Code35        ;OnValidate=BEGIN
+    { 4   ;   ;Vendor Item No.     ;Code20        ;OnValidate=BEGIN
                                                                 IF ("Vendor Item No." <> xRec."Vendor Item No.") AND
                                                                    ("Item No." <> '')
                                                                 THEN
@@ -116,8 +116,7 @@
                                                               END;
 
                                                    CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=Fashion Code20 -> Code35 }
+                                                              ENU=Vendor Item No.] }
     { 5   ;   ;Description         ;Text50        ;OnValidate=BEGIN
                                                                 IF (Description <> xRec.Description) AND
                                                                    ("Item No." <> '')
@@ -194,19 +193,12 @@
                                                                    ("Item No." <> '')
                                                                 THEN
                                                                   ERROR(Text001);
-
-                                                                "Product Group Code" := '';
                                                               END;
 
                                                    CaptionML=[DEU=Artikelvorlagencode;
                                                               ENU=Item Template Code] }
-    { 13  ;   ;Product Group Code  ;Code10        ;OnValidate=BEGIN
-                                                                IF ("Product Group Code" <> xRec."Product Group Code") AND
-                                                                   ("Item No." <> '')
-                                                                THEN
-                                                                  ERROR(Text001);
-                                                              END;
-
+    { 13  ;   ;Product Group Code  ;Code10        ;ObsoleteState=Removed;
+                                                   ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
     { 14  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;

@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikel Zu-/Abschläge;
                ENU=Item Charges];
+    ApplicationArea=#ItemCharges;
     SourceTable=Table5800;
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel Zu-/Abschlag;
                                 ENU=New,Process,Report,Item Charge];
     ActionList=ACTIONS
@@ -43,7 +45,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#ItemCharges;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5800),
                                   No.=FIELD(No.);
@@ -94,7 +96,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Text an, nach dem gesucht wird, wenn die Nummer des Artikel Zu-/Abschlags nicht bekannt ist.;
                            ENU=Specifies text to search for when you do not know the number of the item charge.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ItemCharges;
                 SourceExpr="Search Description" }
 
     { 1900000007;0;Container;

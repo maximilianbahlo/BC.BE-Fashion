@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
   {
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnGetDataExchFileContentEvent@8(DataExchIdentifier@1001 : Record 1220;VAR TempBlobResponse@1002 : TEMPORARY Record 99008535;VAR Handled@1000 : Boolean);
     BEGIN
       // Event that will return the data stream from the identified subscriber

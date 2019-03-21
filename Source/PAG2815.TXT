@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,14 +17,6 @@
     SourceTable=Table2115;
     DelayedInsert=Yes;
     PageType=List;
-    OnOpenPage=VAR
-                 NativeCoupons@1001 : Codeunit 2815;
-                 CustomerIdFilter@1000 : Text;
-               BEGIN
-                 CustomerIdFilter := GETFILTER("Customer Id");
-                 NativeCoupons.RenewCoupons(CustomerIdFilter);
-               END;
-
     OnAfterGetRecord=BEGIN
                        SetCalculatedFields;
                      END;

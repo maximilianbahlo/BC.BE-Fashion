@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,8 @@
     { 6   ;   ;Support URL         ;Text250       ;ExtendedDatatype=URL;
                                                    CaptionML=[DEU=Support-URL;
                                                               ENU=Support URL] }
+    { 7   ;   ;Namespace API Version;Text10       ;CaptionML=[DEU=Namespace-API-Version;
+                                                              ENU=Namespace API Version] }
   }
   KEYS
   {
@@ -81,7 +83,6 @@
       END;
     END;
 
-    [External]
     PROCEDURE GetUserName@20() : Text[50];
     BEGIN
       IF DemoSaaSCompany AND ("User Name" = '') THEN
@@ -90,7 +91,6 @@
       EXIT("User Name");
     END;
 
-    [External]
     PROCEDURE GetPassword@2() : Text;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -126,7 +126,7 @@
     VAR
       ServicePassword@1000 : Record 1261;
     BEGIN
-      IF PermissionManager.SoftwareAsAService AND ("User Name" = '') THEN
+      IF DemoSaaSCompany AND ("User Name" = '') THEN
         EXIT(TRUE);
 
       EXIT(ServicePassword.GET("Password Key"));

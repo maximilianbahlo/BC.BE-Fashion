@@ -1,0 +1,54 @@
+﻿OBJECT Table 6308 Power BI Ongoing Deployments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=NAVW113.01;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=[DEU=Laufende Power BI-Bereitstellungen;
+               ENU=Power BI Ongoing Deployments];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Security ID    ;GUID          ;DataClassification=EndUserPseudonymousIdentifiers;
+                                                   CaptionML=[DEU=Benutzersicherheits-ID;
+                                                              ENU=User Security ID];
+                                                   Description=ID of the user, who each get one record in the table. }
+    { 2   ;   ;Is Deploying Reports;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Berichte werden bereitgestellt;
+                                                              ENU=Is Deploying Reports];
+                                                   Description=Whether or not reports are currently being uploaded. }
+    { 3   ;   ;Is Retrying Uploads ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erneute Uploadversuche;
+                                                              ENU=Is Retrying Uploads];
+                                                   Description=Whether or not partial uploads are currently being finished. }
+    { 4   ;   ;Is Deleting Reports ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Berichte werden gelöscht;
+                                                              ENU=Is Deleting Reports];
+                                                   Description=Whether or not reports are currently being deleted. }
+  }
+  KEYS
+  {
+    {    ;User Security ID                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      // Table for globally tracking when user is waiting on background sessions to deploy
+      // default Power BI reports. Makes it easier to tell when these tasks are done, especially
+      // across multiple pages.
+    }
+    END.
+  }
+}
+

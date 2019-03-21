@@ -1,10 +1,10 @@
-﻿OBJECT Page 2313 BCO365 Posted Sales Invoice
+﻿OBJECT Page 2313 BC O365 Posted Sales Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,8 +12,11 @@
     CaptionML=[DEU=Gesendete Rechnung;
                ENU=Sent Invoice];
     SourceTable=Table112;
+    DataCaptionExpr='';
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     OnInit=VAR
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
@@ -37,8 +40,10 @@
                            WorkDescription := GetWorkDescription;
                            UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(Rec));
                            InvoiceCancelled := O365SalesCancelInvoice.IsInvoiceCanceled(Rec);
-                           IF Customer.GET("Sell-to Customer No.") THEN
+                           IF Customer.GET("Sell-to Customer No.") THEN BEGIN
                              CustomerEmail := Customer."E-Mail";
+                             IsCustomerBlocked := Customer.IsBlocked;
+                           END;
                            UpdateCurrencyFormat;
                            IF TaxArea.GET("Tax Area Code") THEN
                              TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
@@ -46,8 +51,11 @@
                            CalcInvoiceDiscount;
                            DiscountVisible := InvoiceDiscountAmount <> 0;
                            CouponCodes := O365PostedCouponClaim.GetAppliedClaimsForSalesInvoice(Rec);
-
-                           O365DocumentSendMgt.ShowInvoiceFailedNotificationOnOpenPage(Rec);
+                           O365DocumentSendMgt.ShowSalesInvoiceHeaderFailedNotification(Rec);
+                           IF IsCustomerBlocked THEN
+                             O365SalesInvoiceMgmt.SendCustomerHasBeenBlockedNotification("Sell-to Customer Name");
+                           CurrPage.PaymentHistory.PAGE.ShowHistoryFactbox("No.");
+                           // CurrPage.PaymentHistory.PAGE.ACTIVATE(TRUE);
                          END;
 
     ActionList=ACTIONS
@@ -64,9 +72,11 @@
                                  ENU=Pay the invoice as specified in the default Payment Registration Setup.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Visible=NOT IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0);
-                      Image=Invoicing-MDL-RegisterPayment;
-                      PromotedCategory=Process;
+                      Visible=NOT IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0) AND NOT IsCustomerBlocked;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF O365SalesInvoicePayment.MarkAsPaid("No.") THEN
                                    CurrPage.CLOSE;
@@ -74,15 +84,17 @@
                                 }
       { 13      ;1   ;Action    ;
                       Name=ShowPayments;
-                      CaptionML=[DEU=Zahlungen;
-                                 ENU=Payments];
+                      CaptionML=[DEU=Zahlungen anzeigen;
+                                 ENU=View Payments];
                       ToolTipML=[DEU=Zeigen Sie eine Liste der Zahlungen für diese Rechnung an.;
                                  ENU=Show a list of payments made for this invoice.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Visible=NOT InvoiceCancelled AND (Amount <> 0);
-                      Image=Invoicing-MDL-Payments;
-                      PromotedCategory=Process;
+                      PromotedIsBig=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  O365SalesInvoicePayment.ShowHistory("No.");
                                END;
@@ -95,25 +107,53 @@
                                  ENU=Cancel payment registrations for this invoice.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Visible=IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0);
-                      Image=Invoicing-MDL-RegisterPayment;
-                      PromotedCategory=Process;
+                      Visible=IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0) AND NOT IsCustomerBlocked;
+                      PromotedIsBig=Yes;
+                      Image=ReverseRegister;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF O365SalesInvoicePayment.CancelSalesInvoicePayment("No.") THEN
                                    CurrPage.CLOSE;
+                               END;
+                                }
+      { 43      ;1   ;Action    ;
+                      Name=ViewPdf;
+                      CaptionML=[DEU=PDF anzeigen;
+                                 ENU=View PDF];
+                      ToolTipML=[DEU=Die endgültige Rechnung als PDF-Datei anzeigen.;
+                                 ENU=View the final invoice as a PDF file.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ReportSelections@1001 : Record 77;
+                                 DocumentPath@1002 : Text[250];
+                               BEGIN
+                                 SETRECFILTER;
+                                 LOCKTABLE;
+                                 FIND;
+                                 ReportSelections.GetPdfReport(DocumentPath,ReportSelections.Usage::"S.Invoice",Rec,"Sell-to Customer No.");
+                                 DOWNLOAD(DocumentPath,'','','',DocumentPath);
+                                 FIND;
                                END;
                                 }
       { 23      ;1   ;Action    ;
                       Name=Send;
                       CaptionML=[DEU=Erneut senden;
                                  ENU=Resend];
-                      ToolTipML=[DEU=Sendet die Rechnung als PDF per E-Mail.;
-                                 ENU=Sends the invoice as pdf by email.];
+                      ToolTipML=[DEU=Die Rechnung erneut senden.;
+                                 ENU=Resend the invoice.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Visible=NOT InvoiceCancelled;
-                      Image=Invoicing-MDL-Send;
-                      PromotedCategory=Process;
+                      Visible=NOT InvoiceCancelled AND NOT IsCustomerBlocked;
+                      PromotedIsBig=Yes;
+                      Image=Email;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  O365SendResendInvoice@1000 : Codeunit 2104;
                                BEGIN
@@ -128,9 +168,11 @@
                                  ENU=Cancels the invoice.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Visible=NOT InvoiceCancelled;
-                      Image=Invoicing-MDL-CancelDoc;
-                      PromotedCategory=Process;
+                      Visible=NOT InvoiceCancelled AND NOT IsCustomerBlocked;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  SalesInvoiceHeader@1001 : Record 112;
                                  O365SalesCancelInvoice@1000 : Codeunit 2103;
@@ -143,29 +185,7 @@
 
                                  SalesInvoiceHeader.CALCFIELDS(Cancelled);
                                  IF SalesInvoiceHeader.Cancelled THEN
-                                   O365DocumentSendMgt.RecallEmailFailedNotificationForInvoice;
-                               END;
-                                }
-      { 24      ;1   ;Action    ;
-                      Name=ViewPdf;
-                      CaptionML=[DEU=PDF anzeigen;
-                                 ENU=View PDF];
-                      ToolTipML=[DEU=Zeigt die endgültige Rechnung als PDF an.;
-                                 ENU=View the final invoice as pdf.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Image=Invoicing-MDL-PreviewDoc;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ReportSelections@1001 : Record 77;
-                                 DocumentPath@1002 : Text[250];
-                               BEGIN
-                                 SETRECFILTER;
-                                 LOCKTABLE;
-                                 FIND;
-                                 ReportSelections.GetPdfReport(DocumentPath,ReportSelections.Usage::"S.Invoice",Rec,"Sell-to Customer No.");
-                                 DOWNLOAD(DocumentPath,'','','',DocumentPath);
-                                 FIND;
+                                   O365DocumentSendMgt.RecallEmailFailedNotification;
                                END;
                                 }
     }
@@ -249,14 +269,6 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Sell-to Address 2" }
 
-    { 12  ;3   ;Field     ;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Sell-to Post Code" }
-
     { 2   ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
@@ -264,6 +276,14 @@
                            ENU=Specifies the address city.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Sell-to City" }
+
+    { 12  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sell-to Post Code" }
 
     { 33  ;3   ;Field     ;
                 CaptionML=[DEU=Bundesregion;
@@ -294,6 +314,20 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="No." }
 
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Zahlungsbedingungen;
+                           ENU=Payment Terms];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Payment Terms Code" }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Zahlungsanweisungen;
+                           ENU=Payment Instructions];
+                ToolTipML=[DEU=Gibt an, welche Zahlungsmethode Ihre Debitoren verwenden sollen.;
+                           ENU=Specifies how you want your customers to pay you.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Payment Instructions Name" }
+
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Fälligkeitsdatum;
                            ENU=Due Date];
@@ -318,7 +352,6 @@
                            ENU=Specifies if the sales invoice contains sales tax.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Tax Liable";
-                Importance=Additional;
                 Visible=NOT IsUsingVAT }
 
     { 19  ;2   ;Field     ;
@@ -328,7 +361,6 @@
                            ENU=Specifies the tax area code that is used to calculate and post sales tax.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=TaxAreaDescription;
-                Importance=Additional;
                 Visible=NOT IsUsingVAT }
 
     { 37  ;2   ;Field     ;
@@ -415,7 +447,7 @@
                 Name=InvoiceDiscountAmount;
                 CaptionML=[DEU=Rechnungsrabatt;
                            ENU=Invoice Discount];
-                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld 'Total inkl. MwSt.' abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=-InvoiceDiscountAmount;
@@ -454,11 +486,16 @@
                 StyleExpr=TRUE }
 
     { 39  ;1   ;Group     ;
-                CaptionML=[DEU=Hinweis für Debitor;
-                           ENU=Note for customer];
+                CaptionML=[DEU=Hinweis und Anhänge;
+                           ENU=Note and attachments];
                 GroupType=Group }
 
-    { 28  ;2   ;Field     ;
+    { 42  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 28  ;3   ;Field     ;
+                CaptionML=[DEU=Hinweis für Debitor;
+                           ENU=Note for customer];
                 ToolTipML=[DEU=Legt die angebotenen Produkte oder den Dienst fest.;
                            ENU=Specifies the products or service being offered];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -466,7 +503,7 @@
                 Editable=FALSE;
                 MultiLine=Yes }
 
-    { 56  ;1   ;Field     ;
+    { 56  ;3   ;Field     ;
                 Name=NoOfAttachments;
                 DrillDown=Yes;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -478,10 +515,29 @@
 
                 ShowCaption=No }
 
+    { 40  ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 41  ;1   ;Part      ;
+                Name=PaymentHistory;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2119;
+                PartType=Page }
+
+    { 995 ;1   ;Part      ;
+                Name=CustomerStatisticsFactBox;
+                CaptionML=[DEU=Debitorenstatistik;
+                           ENU=Customer statistics];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageLink=No.=FIELD(Sell-to Customer No.);
+                PagePartID=Page2306;
+                PartType=Page }
+
   }
   CODE
   {
     VAR
+      O365SalesInvoiceMgmt@1021 : Codeunit 2310;
       O365SalesInvoicePayment@1002 : Codeunit 2105;
       O365SalesCancelInvoice@1007 : Codeunit 2103;
       NoOfAttachmentsTxt@1003 : TextConst '@@@="%1=an integer number, starting at 0";DEU=Anhänge (%1);ENU=Attachments (%1)';
@@ -502,6 +558,7 @@
       Status@1000 : Text;
       OutStandingStatusStyle@1010 : Text[30];
       ViewContactDetailsLbl@1019 : TextConst 'DEU=Kontaktdetails öffnen;ENU=Open contact details';
+      IsCustomerBlocked@1020 : Boolean;
 
     LOCAL PROCEDURE CalcInvoiceDiscount@3();
     VAR
@@ -545,21 +602,15 @@
       O365SalesDocument.SETRANGE("No.","No.");
       O365SalesDocument.SETRANGE(Posted,TRUE);
       IF O365SalesDocument.OnFind('+') THEN BEGIN
-        IF O365SalesDocument."Document Status" = O365SalesDocument."Document Status"::"Canceled Invoice" THEN
-          Status := O365SalesDocument."Total Invoiced Amount"
-        ELSE
-          Status := O365SalesDocument."Outstanding Status";
+        Status := O365SalesDocument."Outstanding Status";
 
-        IF O365SalesDocument.IsOverduePostedInvoice THEN
+        IF O365SalesDocument.IsOverduePostedInvoice OR O365SalesDocument.Canceled THEN
           OutStandingStatusStyle := 'Unfavorable'
         ELSE
-          IF O365SalesDocument.Posted AND NOT O365SalesDocument.Canceled AND (O365SalesDocument."Outstanding Amount" <= 0) THEN
-            OutStandingStatusStyle := 'Favorable'
-          ELSE
-            IF O365SalesDocument."Last Email Sent Status" = O365SalesDocument."Last Email Sent Status"::Error THEN BEGIN
-              Status := O365SalesDocument."Total Invoiced Amount";
-              OutStandingStatusStyle := 'Unfavorable';
-            END;
+          IF O365SalesDocument.Posted AND NOT O365SalesDocument.Canceled AND
+             (O365SalesDocument."Outstanding Amount" <= 0)
+          THEN
+            OutStandingStatusStyle := 'Favorable';
       END;
     END;
 

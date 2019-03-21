@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anl.-Buchungsgruppe - Bewegung;
                ENU=FA Posting Group - Net Change];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   FAPostGroupBuffer[1].DELETEALL;
                   FAPostGroupBuffer2.DELETEALL;
@@ -19,6 +20,7 @@
                   FirstTotalHeader := TRUE;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

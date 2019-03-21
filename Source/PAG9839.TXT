@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Infobox 'Druckerauswahlen';
-               ENU=Printer Selections FactBox];
+    CaptionML=[DEU=Druckerauswahlen;
+               ENU=Printer Selections];
     SourceTable=Table78;
     PageType=ListPart;
   }
@@ -25,14 +25,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, für den Sie Berechtigungen festlegen möchten.;
                            ENU=Specifies the ID of the user for whom you want to define permissions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
                            ENU=Specifies the object ID of the report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
@@ -40,13 +40,13 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
                            ENU=Specifies the display name of the report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Caption" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Drucker an, den der Benutzer verwenden kann bzw. auf dem der Bericht gedruckt wird.;
                            ENU=Specifies the printer that the user will be allowed to use or on which the report will be printed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Printer Name";
                 LookupPageID=Printers }
 

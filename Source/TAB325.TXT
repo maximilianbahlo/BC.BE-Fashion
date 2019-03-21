@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,OPP11.00,11;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -152,17 +152,11 @@
     { 40  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
                                                    CalcFormula=Count("G/L Entry" WHERE (VAT Bus. Posting Group=FIELD(VAT Bus. Posting Group),
                                                                                         VAT Prod. Posting Group=FIELD(VAT Prod. Posting Group)));
+                                                   ObsoleteState=Removed;
+                                                   ObsoleteReason=Replaced by code;
                                                    CaptionML=[DEU=In Posten verwendet;
                                                               ENU=Used in Ledger Entries];
                                                    Editable=No }
-    { 5157882;;Income Date VAT Post. Grp.;Code20  ;TableRelation="VAT Product Posting Group";
-                                                   CaptionML=[DEU=MwSt. Prod. Grp. Folgemonat;
-                                                              ENU=Income Date VAT Post. Grp.];
-                                                   Description=TAX }
-    { 5157883;;Shift Posting Type Sales/Purch;Boolean;
-                                                   CaptionML=[DEU=Buchungsart Einkauf/Verkauf drehen;
-                                                              ENU=Shift Posting Type Sales/Purch];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -194,9 +188,12 @@
     END;
 
     LOCAL PROCEDURE CheckSetupUsage@24();
+    VAR
+      GLEntry@1000 : Record 17;
     BEGIN
-      CALCFIELDS("Used in Ledger Entries");
-      IF "Used in Ledger Entries" > 0 THEN
+      GLEntry.SETRANGE("VAT Bus. Posting Group","VAT Bus. Posting Group");
+      GLEntry.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+      IF NOT GLEntry.ISEMPTY THEN
         ERROR(YouCannotDeleteErr,"VAT Bus. Posting Group","VAT Prod. Posting Group");
     END;
 
@@ -373,16 +370,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

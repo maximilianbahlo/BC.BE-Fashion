@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN7.01;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -20,6 +20,17 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Purchase Header".FINDSET THEN
+                       REPEAT
+                         "Purchase Header".CALCFIELDS("No. of Archived Versions");
+                         SegManagement.LogDocument(13,"Purchase Header"."No.","Purchase Header"."Doc. No. Occurrence",
+                           "Purchase Header"."No. of Archived Versions",DATABASE::Vendor,"Purchase Header"."Buy-from Vendor No.",
+                           "Purchase Header"."Purchaser Code",'',"Purchase Header"."Posting Description",'');
+                       UNTIL "Purchase Header".NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
   }
@@ -40,19 +51,9 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
 
-                                  IF NOT CurrReport.PREVIEW THEN BEGIN
+                                  IF NOT IsReportInPreviewMode THEN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
-                                       ,FALSE  // Fashion
-                                       );
-
-                                    IF LogInteraction THEN BEGIN
-                                      CALCFIELDS("No. of Archived Versions");
-                                      SegManagement.LogDocument(
-                                        13,"No.","Doc. No. Occurrence","No. of Archived Versions",DATABASE::Vendor,"Buy-from Vendor No.",
-                                        "Purchaser Code",'',"Posting Description",'');
-                                    END;
-                                  END;
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
@@ -115,7 +116,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Purch.Header-Printed","Purchase Header");
                               END;
                                }
@@ -531,7 +532,7 @@
     { 45  ;4   ;Column  ;AmountCaption       ;
                SourceExpr=AmountCaptionLbl }
 
-    { 97  ;4   ;Column  ;Purchase_Line___Allow_Invoice_Disc__Caption;
+    { 1140001;4;Column  ;Purchase_Line___Allow_Invoice_Disc__Caption;
                SourceExpr="Purchase Line".FIELDCAPTION("Allow Invoice Disc.") }
 
     { 101 ;4   ;Column  ;Purchase_Line___VAT_Identifier_Caption;
@@ -982,6 +983,7 @@
                                  PrepmtVATAmountLine."VAT Amount",
                                  PrepmtLineAmount);
                                PrepmtLoopLineNo := 0;
+                               TotalPrepmtLineAmount := 0;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -998,6 +1000,7 @@
                                     PrepmtLineAmount := PrepmtInvBuf.Amount;
 
                                   PrepmtLoopLineNo += 1;
+                                  TotalPrepmtLineAmount += PrepmtLineAmount;
                                 END;
                                  }
 
@@ -1005,6 +1008,9 @@
                SourceExpr=PrepmtLineAmount;
                AutoFormatType=1;
                AutoFormatExpr="Purchase Header"."Currency Code" }
+
+    { 97  ;4   ;Column  ;TotalPrepmtLineAmount;
+               SourceExpr=TotalPrepmtLineAmount }
 
     { 172 ;4   ;Column  ;PrepmtInvBuf__G_L_Account_No__;
                SourceExpr=PrepmtInvBuf."G/L Account No." }
@@ -1132,9 +1138,6 @@
                                       EXIT;
                                     END;
                                   UNTIL PrepmtDimSetEntry.NEXT = 0;
-
-                                  IF Number > 1 THEN
-                                    PrepmtLineAmount := 0;
                                 END;
                                  }
 
@@ -1285,7 +1288,7 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
-               ArchiveDocument := PurchSetup."Arch. Orders and Ret. Orders";
+               ArchiveDocument := PurchSetup."Archive Orders";
              END;
 
       OnOpenPage=BEGIN
@@ -1310,7 +1313,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
                              ENU=Specifies how many copies of the document to print.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
@@ -1319,7 +1322,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ShowInternalInfo }
 
       { 7   ;2   ;Field     ;
@@ -1328,7 +1331,7 @@
                              ENU=Archive Document];
                   ToolTipML=[DEU=Gibt an, ob der Auftrag archiviert werden soll.;
                              ENU=Specifies whether to archive the order.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
                                IF NOT ArchiveDocument THEN
@@ -1342,7 +1345,7 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob das Programm diese Aktivität protokollieren soll.;
                              ENU=Specifies if you want the program to log this interaction.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable;
                   OnValidate=BEGIN
@@ -1487,6 +1490,7 @@
       PrepmtVATAmountLine__VAT_Base__Control216CaptionLbl@3189 : TextConst 'DEU=Gesamt;ENU=Total';
       PrepmtPaymentTerms_DescriptionCaptionLbl@8942 : TextConst 'DEU=Vorausz. - Zahlungsbedingungen;ENU=Prepmt. Payment Terms';
       PrepmtLoopLineNo@1075 : Integer;
+      TotalPrepmtLineAmount@1000 : Decimal;
 
     PROCEDURE InitializeRequest@4(NewNoOfCopies@1002 : Integer;NewShowInternalInfo@1000 : Boolean;NewArchiveDocument@1001 : Boolean;NewLogInteraction@1003 : Boolean);
     BEGIN
@@ -1494,6 +1498,13 @@
       ShowInternalInfo := NewShowInternalInfo;
       ArchiveDocument := NewArchiveDocument;
       LogInteraction := NewLogInteraction;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE InitLogInteraction@6();
@@ -2265,6 +2276,12 @@
         </Field>
         <Field Name="PrepmtLineAmountFormat">
           <DataField>PrepmtLineAmountFormat</DataField>
+        </Field>
+        <Field Name="TotalPrepmtLineAmount">
+          <DataField>TotalPrepmtLineAmount</DataField>
+        </Field>
+        <Field Name="TotalPrepmtLineAmountFormat">
+          <DataField>TotalPrepmtLineAmountFormat</DataField>
         </Field>
         <Field Name="PrepmtInvBuf__G_L_Account_No__">
           <DataField>PrepmtInvBuf__G_L_Account_No__</DataField>
@@ -11552,7 +11569,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=SUM(Fields!PrepmtLineAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalPrepmtLineAmount.Value)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -11857,7 +11874,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=SUM(Fields!PrepmtLineAmount.Value)+Fields!PrepmtVATAmount.Value</Value>
+                                                    <Value>=Last(Fields!TotalPrepmtLineAmount.Value)+Fields!PrepmtVATAmount.Value</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -12011,7 +12028,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=SUM(Fields!PrepmtLineAmount.Value)+Fields!PrepmtVATAmount.Value</Value>
+                                                    <Value>=Last(Fields!TotalPrepmtLineAmount.Value)+Fields!PrepmtVATAmount.Value</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -12313,7 +12330,7 @@ Fields!Purchase_Header___Your_Reference_.Value, 3)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=SUM(Fields!PrepmtLineAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalPrepmtLineAmount.Value)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>

@@ -2,21 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1220=r,
                 TableData 1221=r,
                 TableData 1223=r;
-    CaptionML=[DEU=Export Bankdaten-Konvertierungsservice - Kreditübertragung;
+    CaptionML=[DEU=Export Bankdaten-Konvertierungsservice - Überweisung;
                ENU=Exp. Bank Data Conv. Serv.-CT];
     Direction=Export;
     Encoding=UTF-8;
     Format/Evaluate=XML Format/Evaluate;
-    TextEncoding=WINDOWS;
     DefaultNamespace=http://nav02.soap.xml.link.amc.dk/;
     UseDefaultNamespace=Yes;
     OnPreXMLport=BEGIN
@@ -833,7 +832,7 @@
       DataExchField@1005 : Record 1221;
       DataExch@1000 : Record 1220;
       DataExchFieldDetails@1061 : Query 1232;
-      DynamicsNAVTxt@1002 : TextConst '@@@={Locked};DEU=Microsoft Dynamics NAV;ENU=Microsoft Dynamics NAV';
+      DynamicsNAVTxt@1002 : TextConst '@@@={Locked};DEU=Microsoft Dynamics 365 Business Central;ENU=Microsoft Dynamics 365 Business Central';
       DataExchEntryNo@1004 : Integer;
       CurrentLineNo@1003 : Integer;
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
     Permissions=TableData 15=rm,
                 TableData 17=rm,
+                TableData 348=r,
                 TableData 1104=rimd,
                 TableData 1112=r,
                 TableData 1113=r;
@@ -923,6 +924,22 @@
               UNTIL (GLAcc.NEXT = 0) OR CostTypeExists;
           UNTIL (CostType.NEXT = 0) OR CostTypeExists;
       END;
+    END;
+
+    [External]
+    PROCEDURE OpenDimValueListFiltered@34(FieldNo@1002 : Integer);
+    VAR
+      DimValue@1003 : Record 349;
+      FieldRef@1001 : FieldRef;
+      RecRef@1000 : RecordRef;
+      DimCode@1004 : Code[20];
+    BEGIN
+      CostAccSetup.GET;
+      RecRef.GETTABLE(CostAccSetup);
+      FieldRef := RecRef.FIELD(FieldNo);
+      EVALUATE(DimCode,FORMAT(FieldRef.VALUE));
+      DimValue.SETRANGE("Dimension Code",DimCode);
+      PAGE.RUN(0,DimValue);
     END;
 
     BEGIN

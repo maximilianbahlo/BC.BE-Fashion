@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,17 +51,29 @@
 
     [External]
     PROCEDURE EnqueueSalesDoc@1(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      EnqueueSalesDocWithUI(SalesHeader,TRUE);
+    END;
+
+    [External]
+    PROCEDURE EnqueueSalesDocWithUI@9(VAR SalesHeader@1000 : Record 36;WithUI@1002 : Boolean);
     VAR
       TempInvoice@1006 : Boolean;
       TempRcpt@1005 : Boolean;
       TempShip@1004 : Boolean;
+      Handled@1001 : Boolean;
     BEGIN
+      OnBeforeEnqueueSalesDoc(SalesHeader,Handled);
+      IF Handled THEN
+        EXIT;
+
       WITH SalesHeader DO BEGIN
         IF NOT ("Job Queue Status" IN ["Job Queue Status"::" ","Job Queue Status"::Error]) THEN
           ERROR(WrongJobQueueStatus,"Document Type","No.");
         TempInvoice := Invoice;
         TempRcpt := Receive;
         TempShip := Ship;
+        OnBeforeReleaseSalesDoc(SalesHeader);
         IF Status = Status::Open THEN
           CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
         Invoice := TempInvoice;
@@ -71,7 +83,9 @@
         "Job Queue Entry ID" := EnqueueJobEntry(SalesHeader);
         MODIFY;
 
-        MESSAGE(Confirmation,"Document Type","No.");
+        IF GUIALLOWED THEN
+          IF WithUI THEN
+            MESSAGE(Confirmation,"Document Type","No.");
       END;
     END;
 
@@ -140,6 +154,16 @@
         IF NOT JobQueueEntry.ISEMPTY THEN
           JobQueueEntry.DELETEALL(TRUE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEnqueueSalesDoc@7(VAR SalesHeader@1000 : Record 36;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseSalesDoc@10(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     BEGIN

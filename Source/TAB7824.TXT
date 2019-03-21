@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=replacing burntIn Extension tables with V2 Extension;
     CaptionML=[DEU=MS-QBO-Einrichtung;
                ENU=MS-QBO Setup];
   }
@@ -21,37 +23,11 @@
                                                               ENU=Token Key] }
     { 4   ;   ;Token Secret        ;Text250       ;CaptionML=[DEU=Tokengeheimschlüssel;
                                                               ENU=Token Secret] }
-    { 5   ;   ;Enabled             ;Boolean       ;OnValidate=VAR
-                                                                WebhooksAdapterMgt@1000 : Codeunit 2201;
-                                                                WebhooksAdapterUri@1002 : Text[250];
-                                                              BEGIN
-                                                                IF NOT Enabled THEN BEGIN
-                                                                  WebhooksAdapterUri := COPYSTR(WebhooksAdapterMgt.GetWebhooksAdapterUri(FALSE),1,250);
-                                                                  IF WebhooksAdapterUri = '' THEN BEGIN
-                                                                    WebhooksAdapterUriNotFound;
-                                                                    EXIT;
-                                                                  END ;
-
-                                                                  WebhooksAdapterMgt.DeleteWebhookSubscription(WebhooksAdapterUri);
-                                                                END;
-                                                              END;
-
-                                                   CaptionML=[DEU=Aktiviert;
+    { 5   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
     { 6   ;   ;Default Tax Code    ;Text250       ;CaptionML=[DEU=Standardmäßiger Steuercode;
                                                               ENU=Default Tax Code] }
-    { 7   ;   ;Default Country     ;Code10        ;OnValidate=BEGIN
-                                                                CASE "Default Country" OF
-                                                                  'CA':
-                                                                    VALIDATE("Default Country As Option","Default Country As Option"::Canada);
-                                                                  'GB':
-                                                                    VALIDATE("Default Country As Option","Default Country As Option"::UK);
-                                                                  'US':
-                                                                    VALIDATE("Default Country As Option","Default Country As Option"::USA);
-                                                                END;
-                                                              END;
-
-                                                   CaptionML=[DEU=Standardland;
+    { 7   ;   ;Default Country     ;Code10        ;CaptionML=[DEU=Standardland;
                                                               ENU=Default Country] }
     { 8   ;   ;Default Country As Option;Option   ;CaptionML=[DEU=Standardland als Option;
                                                               ENU=Default Country As Option];
@@ -86,90 +62,6 @@
   }
   CODE
   {
-    VAR
-      QuickBooksCommunicationErr@1000 : TextConst 'DEU=Es ist ein Fehler bei der Kommunikation mit QuickBooks Online aufgetreten. Bitte versuchen Sie es später erneut.;ENU=Oops, an error occured when communicating with QuickBooks Online. Please try again later.';
-
-    PROCEDURE InitializeSetup@2(TokenKey@1001 : Text[250];TokenSecret@1002 : Text[250];RealmId@1003 : Text[250];TargetApplication@1008 : 'InvoicingApp,BusinessCenter,NativeInvoicingApp');
-    VAR
-      ExtTxtIDIntegrationRecord@1004 : Record 5377;
-      MSQBOCustomer@1005 : Record 7820;
-      MSQBOItem@1006 : Record 7821;
-      MSQBOInvoice@1007 : Record 7822;
-      FirstInsertion@1000 : Boolean;
-    BEGIN
-      IF NOT GET THEN BEGIN
-        INIT;
-        INSERT;
-        FirstInsertion := TRUE;
-      END;
-      IF ("Realm Id" <> RealmId) AND NOT FirstInsertion THEN BEGIN
-        ExtTxtIDIntegrationRecord.DELETEALL;
-        MSQBOCustomer.DELETEALL;
-        MSQBOItem.DELETEALL;
-        MSQBOInvoice.DELETEALL;
-      END;
-      "Realm Id" := RealmId;
-      InitializeTokens(TokenKey,TokenSecret,FALSE);
-      "Target Application" := TargetApplication;
-      "Last Configuration Error" := '';
-      Enabled := FALSE;
-      MODIFY;
-    END;
-
-    PROCEDURE SetLastConfigurationError@6(ErrorMessage@1000 : Text[250]);
-    BEGIN
-      IF NOT GET THEN
-        InitializeSetup('','','',0);
-
-      "Last Configuration Error" := ErrorMessage;
-      MODIFY;
-      COMMIT;
-    END;
-
-    PROCEDURE InitializeTokens@4(TokenKey@1001 : Text[250];TokenSecret@1000 : Text[250];CallModify@1002 : Boolean);
-    VAR
-      DateTimeNow@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
-    BEGIN
-      "Token Key" := TokenKey;
-      "Token Secret" := TokenSecret;
-      DateTimeNow := DateTimeNow.Now;
-      "Access Tokens Last Fetched On" := DateTimeNow.AddDays(1);
-      IF CallModify THEN
-        MODIFY;
-    END;
-
-    PROCEDURE SynchronizationIsSetUp@3() : Boolean;
-    BEGIN
-      IF NOT GET THEN
-        EXIT(FALSE);
-
-      EXIT(("Realm Id" <> '') AND ("Token Key" <> '') AND ("Token Secret" <> '') AND Enabled);
-    END;
-
-    PROCEDURE SetDefaultCountry@1(MSQBOTableMgt@1000 : Codeunit 7820);
-    VAR
-      JSONManagement@1004 : Codeunit 5459;
-      CompanyInfoJToken@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
-      CompanyInfoJObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-      Value@1001 : Variant;
-    BEGIN
-      MSQBOTableMgt.GetEntity("Realm Id",'CompanyInfo',CompanyInfoJToken);
-
-      IF ISNULL(CompanyInfoJToken) THEN
-        ERROR(QuickBooksCommunicationErr);
-
-      CompanyInfoJObject := CompanyInfoJToken.Root;
-      IF JSONManagement.GetPropertyValueFromJObjectByPath(CompanyInfoJObject,'CompanyInfo.Country',Value)
-      THEN BEGIN
-        VALIDATE("Default Country",Value);
-        MODIFY(TRUE);
-      END;
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE WebhooksAdapterUriNotFound@5();
-    BEGIN
-    END;
 
     BEGIN
     END.

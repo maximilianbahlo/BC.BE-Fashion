@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Nummernserie an, die verwendet wird, um Zinsrechnungen Nummern zuzuweisen. Um die bereits in der Tabelle "Nummernserie" eingerichteten Nummernserien anzuzeigen, klicken Sie auf das Feld.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos. To see the number series that have been set up in the No. Series table, click the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Fin. Chrg. Memo Nos.";
                 Visible=FinChMemoNosVisible }
 

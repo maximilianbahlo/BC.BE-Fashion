@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,11 @@
                // Adding a new web service with the same Object Type and Service Name as an existing record
                // (system or tenant record) will result in a duplicate service error the same as today
                // =>  This scenario is covered by the PK on all tables involved.
+
+               // We also want all of published services to have unique names whatever their Object Type is.
+               // Otherwise, there is no difference in requesting, for example, page and query with the same Service Names
+               // via OData, and metadata can not be generated.
+               AssertUniquePublishedServiceName;
 
                // Adding a new record for an Object (Type and ID) that has an unpublished system record
                // will give the following record/row error (Message:  The web service can't be added
@@ -50,6 +55,7 @@
                TenantWebService@1001 : Record 2000000168;
              BEGIN
                AssertValidRec;
+               AssertUniquePublishedServiceName;
 
                IF "All Tenants" <> xRec."All Tenants" THEN
                  IF NOT "All Tenants" AND xRec."All Tenants" THEN BEGIN
@@ -126,6 +132,8 @@
                WebService@1000 : Record 2000000076;
                TenantWebService@1001 : Record 2000000168;
              BEGIN
+               AssertUniquePublishedServiceName;
+
                IF "All Tenants" = xRec."All Tenants" THEN
                  IF "All Tenants" THEN BEGIN
                    // Changing the Object Type, Object ID, Service Name, and Publish fields of a system record will
@@ -219,6 +227,7 @@
       NotApplicableTxt@1002 : TextConst 'DEU=Nicht anwendbar;ENU=Not applicable';
       WebServiceNotAllowedErr@1001 : TextConst 'DEU=Der Webdienst kann nicht hinzugefügt werden, weil er im Widerspruch zu einem nicht veröffentlichten Systemwebdienst für das Objekt steht.;ENU=The web service cannot be added because it conflicts with an unpublished system web service for the object.';
       WebServiceModNotAllowedErr@1000 : TextConst 'DEU=Der Webdienst kann nicht geändert werden, weil er im Widerspruch zu einem nicht veröffentlichten Systemwebdienst für das Objekt steht.;ENU=The web service cannot be modified because it conflicts with an unpublished system web service for the object.';
+      WebServiceAlreadyPublishedErr@1003 : TextConst '@@@="%1 = Web Service name";DEU=Der Webdienstname %1 ist bereits vorhanden. Geben Sie einen anderen Dienstnamen ein.;ENU=The web service name %1 already exists.  Enter a different service name.';
 
     LOCAL PROCEDURE AssertModAllowed@5();
     VAR
@@ -247,7 +256,28 @@
       AllObj.GET("Object Type","Object ID");
     END;
 
-    [Internal]
+    LOCAL PROCEDURE AssertUniquePublishedServiceName@7();
+    VAR
+      WebService@1000 : Record 2000000076;
+      TenantWebService@1001 : Record 2000000168;
+    BEGIN
+      IF ((("Service Name" <> xRec."Service Name") OR (Published <> xRec.Published)) AND
+          (Published = TRUE) AND ("Object Type" <> "Object Type"::Codeunit))
+      THEN BEGIN
+        // check that this service name does not exist in the list of all-tenant services
+        // or in per tenant web services table
+        WebService.SETRANGE(Published,TRUE);
+        WebService.SETRANGE("Service Name","Service Name");
+        TenantWebService.SETRANGE(Published,TRUE);
+        TenantWebService.SETRANGE("Service Name","Service Name");
+        // Codeunits use SOAP protocol and do not cause any troubles if they have the same name
+        WebService.SETRANGE("Object Type","Object Type"::Page,"Object Type"::Query);
+        TenantWebService.SETRANGE("Object Type","Object Type"::Page,"Object Type"::Query);
+        IF (NOT WebService.ISEMPTY) OR (NOT TenantWebService.ISEMPTY) THEN
+          ERROR(WebServiceAlreadyPublishedErr,"Service Name");
+      END;
+    END;
+
     PROCEDURE GetODataUrl@2() : Text;
     VAR
       WebService@1000 : Record 2000000076;
@@ -374,7 +404,6 @@
         UNTIL TenantWebService.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE GetODataV4Url@6() : Text;
     VAR
       WebService@1005 : Record 2000000076;

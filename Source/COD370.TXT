@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -383,6 +383,9 @@
           GLSetup.GET;
           ERROR(ExcessiveAmtErr,PaymentLineAmount,GLSetup.GetCurrencyCode(BankAcc."Currency Code"));
         END;
+
+        OnPostPaymentApplicationsOnBeforeValidateApplyRequirements(BankAccReconLine,GenJnlLine,AppliedAmount);
+
         GenJnlLine.ValidateApplyRequirements(GenJnlLine);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
         IF NOT PostPaymentsOnly THEN BEGIN
@@ -423,6 +426,7 @@
         UNTIL BankAccReconLine.NEXT = 0;
 
       BankAccStmt.TRANSFERFIELDS(BankAccRecon);
+      OnBeforeBankAccStmtInsert(BankAccStmt,BankAccRecon);
       BankAccStmt.INSERT;
     END;
 
@@ -453,10 +457,10 @@
         UNTIL BankAccReconLine.NEXT = 0;
 
       PostedPmtReconHdr.TRANSFERFIELDS(BankAccRecon);
+      OnBeforePostedPmtReconInsert(PostedPmtReconHdr,BankAccRecon);
       PostedPmtReconHdr.INSERT;
     END;
 
-    [Internal]
     PROCEDURE ApplyCustLedgEntry@12(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1004 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1003 : Decimal);
     VAR
       CustLedgEntry@1002 : Record 21;
@@ -483,7 +487,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ApplyVendLedgEntry@14(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1003 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1004 : Decimal);
     VAR
       VendLedgEntry@1002 : Record 25;
@@ -546,6 +549,21 @@
         THEN
           EXIT(TRUE);
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBankAccStmtInsert@10(VAR BankAccStatement@1000 : Record 275;BankAccReconciliation@1001 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedPmtReconInsert@13(VAR PostedPaymentReconHdr@1000 : Record 1295;BankAccReconciliation@1001 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostPaymentApplicationsOnBeforeValidateApplyRequirements@11(VAR BankAccReconciliationLine@1000 : Record 274;VAR GenJournalLine@1001 : Record 81;AppliedAmount@1002 : Decimal);
+    BEGIN
     END;
 
     BEGIN

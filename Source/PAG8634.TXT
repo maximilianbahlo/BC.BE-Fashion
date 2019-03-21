@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Infobox 'Konfigurierte Pakettabelle';
-               ENU=Config. Package Table FactBox];
+    CaptionML=[DEU=Pakettabelle;
+               ENU=Package Table];
     SourceTable=Table8613;
     PageType=CardPart;
     OnOpenPage=BEGIN
@@ -121,7 +121,7 @@
     { 12  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Dimensionen in Spalten angezeigt werden sollen. Bei Auswahl von "Nein" werden die Dimensionen in keinem Format angezeigt.;
                            ENU=Specifies whether dimensions should be displayed in columns. If you select No, then the dimensions are not displayed in any format.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimensions as Columns" }
 
   }

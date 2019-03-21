@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
       HeaderExists@1010 : Boolean;
       OverDue@1012 : Boolean;
 
-    [Internal]
     PROCEDURE Code@7() : Boolean;
     BEGIN
       WITH FinChrgMemoHeader DO
@@ -189,12 +188,13 @@
         IF CustLedgEntry.FIND('-') THEN
           REPEAT
             CLEAR(FinChrgMemoLine);
+            NextLineNo := GetLastLineNo(FinChrgMemoHeader."No.") + 10000;
             FinChrgMemoLine.INIT;
             FinChrgMemoLine."Finance Charge Memo No." := FinChrgMemoHeader."No.";
-            NextLineNo := NextLineNo + 10000;
             FinChrgMemoLine."Line No." := NextLineNo;
             FinChrgMemoLine.SetFinChrgMemoHeader(FinChrgMemoHeader);
             FinChrgMemoLine.Type := FinChrgMemoLine.Type::"Customer Ledger Entry";
+            FinChrgMemoLine.SetCheckingMode(Checking);
             FinChrgMemoLine.VALIDATE("Entry No.",CustLedgEntry."Entry No.");
             IF CurrencyCode <> '' THEN BEGIN
               CustAmountLCY :=
@@ -216,7 +216,22 @@
                 TempCurrency.Code := CurrencyCode;
                 IF TempCurrency.INSERT THEN;
               END;
+            OnAfterFinChrgMemoLineCreated(FinChrgMemoLine,Checking);
           UNTIL CustLedgEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetLastLineNo@9(MemoNo@1000 : Code[20]) : Integer;
+    VAR
+      FinanceChargeMemoLine@1001 : Record 303;
+    BEGIN
+      FinanceChargeMemoLine.SETRANGE("Finance Charge Memo No.",MemoNo);
+      IF FinanceChargeMemoLine.FINDLAST THEN;
+      EXIT(FinanceChargeMemoLine."Line No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinChrgMemoLineCreated@10(VAR FinanceChargeMemoLine@1000 : Record 303;Checking@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

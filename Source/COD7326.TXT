@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       SourceSet@1000 : Boolean;
       ExpiredItemsForPickMsg@1001 : TextConst 'DEU=\\Einige Artikel wurden aufgrund ihres Ablaufdatums nicht in die Kommissionierung eingeschlossen.;ENU=\\Some items were not included in the pick due to their expiration date.';
 
+    [External]
     PROCEDURE CreateEntrySummaryFEFO@5(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];UseExpDates@1231 : Boolean);
     BEGIN
       InitEntrySummaryFEFO;
@@ -113,7 +114,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[20];SerialNo@1001 : Code[20];ExpirationDate@1003 : Date);
+    LOCAL PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[50];SerialNo@1001 : Code[50];ExpirationDate@1003 : Date);
     BEGIN
       WITH TempGlobalEntrySummary DO BEGIN
         IF (NOT StrictExpirationPosting) OR (ExpirationDate >= WORKDATE) THEN BEGIN
@@ -129,7 +130,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[20];SerialNo@1001 : Code[20]) : Boolean;
+    LOCAL PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[50];SerialNo@1001 : Code[50]) : Boolean;
     BEGIN
       WITH TempGlobalEntrySummary DO BEGIN
         SetTrackingFilter(SerialNo,LotNo);
@@ -137,6 +138,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindFirstEntrySummaryFEFO@61(VAR EntrySummary@1000 : Record 338) : Boolean;
     BEGIN
       WITH TempGlobalEntrySummary DO BEGIN
@@ -232,7 +234,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE IsItemTrackingBlocked@23(ItemNo@1002 : Code[20];VariantCode@1003 : Code[10];LotNo@1004 : Code[20];SerialNo@1005 : Code[20]) : Boolean;
+    LOCAL PROCEDURE IsItemTrackingBlocked@23(ItemNo@1002 : Code[20];VariantCode@1003 : Code[10];LotNo@1004 : Code[50];SerialNo@1005 : Code[50]) : Boolean;
     VAR
       LotNoInformation@1000 : Record 6505;
       SerialNoInformation@1001 : Record 6504;

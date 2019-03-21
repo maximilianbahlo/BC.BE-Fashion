@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -39,6 +39,17 @@
                   IF NOT CurrReport.USEREQUESTPAGE THEN
                     InitLogInteraction;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Issued Fin. Charge Memo Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(
+                           19,"Issued Fin. Charge Memo Header"."No.",0,0,DATABASE::Customer,
+                           "Issued Fin. Charge Memo Header"."Customer No.",'','',"Issued Fin. Charge Memo Header"."Posting Description",'');
+
+                       UNTIL "Issued Fin. Charge Memo Header".NEXT = 0;
+                 END;
 
   }
   DATASET
@@ -79,12 +90,8 @@
                                     TotalInclVATText := STRSUBSTNO(Text001,"Currency Code");
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT IsReportInPreviewMode THEN
                                     IncrNoPrinted;
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                          19,"No.",0,0,DATABASE::Customer,"Customer No.",'','',"Posting Description",'');
 
                                   CALCFIELDS("Additional Fee");
                                   CustPostingGroup.GET("Customer Posting Group");
@@ -100,7 +107,7 @@
     { 126 ;1   ;Column  ;No_IssuedFinChargeMemoHdr;
                SourceExpr="No." }
 
-    { 64  ;1   ;Column  ;VATAmtCaption       ;
+    { 65  ;1   ;Column  ;VATAmtCaption       ;
                SourceExpr=VATAmtCaptionLbl }
 
     { 66  ;1   ;Column  ;VATBaseCaption      ;
@@ -168,10 +175,10 @@
     { 19  ;2   ;Column  ;CompanyInfoVATRegNo ;
                SourceExpr=CompanyInfo."VAT Registration No." }
 
-    { 1140004;2;Column  ;CompanyInfoHomePage ;
+    { 38  ;2   ;Column  ;CompanyInfoHomePage ;
                SourceExpr=CompanyInfo."Home Page" }
 
-    { 1140005;2;Column  ;CompanyInfoEMail    ;
+    { 40  ;2   ;Column  ;CompanyInfoEMail    ;
                SourceExpr=CompanyInfo."E-Mail" }
 
     { 46  ;2   ;Column  ;CustAddr8           ;
@@ -324,30 +331,37 @@
 
                                VATAmountLine.DELETEALL;
                                SETFILTER("Line No.",'<%1',EndLineNo);
-                               CurrReport.CREATETOTALS(Amount,"VAT Amount");
-                               NewVALVATBase := 0;
-                               NewVALVATAmount := 0;
+                               IF NOT ShowMIRLines THEN
+                                 SETRANGE("Detailed Interest Rates Entry",FALSE);
+
+                               TotalAmount := 0;
+                               TotalVatAmount := 0;
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  VATAmountLine.INIT;
-                                  VATAmountLine."VAT Identifier" := "VAT Identifier";
-                                  VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                                  VATAmountLine."Tax Group Code" := "Tax Group Code";
-                                  VATAmountLine."VAT %" := "VAT %";
-                                  VATAmountLine."VAT Base" := Amount;
-                                  VATAmountLine."VAT Amount" := "VAT Amount";
-                                  VATAmountLine."Amount Including VAT" := Amount + "VAT Amount";
-                                  VATAmountLine."VAT Clause Code" := "VAT Clause Code";
-                                  VATAmountLine.InsertLine;
+                                  IF NOT "Detailed Interest Rates Entry" THEN BEGIN
+                                    VATAmountLine.INIT;
+                                    VATAmountLine."VAT Identifier" := "VAT Identifier";
+                                    VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
+                                    VATAmountLine."Tax Group Code" := "Tax Group Code";
+                                    VATAmountLine."VAT %" := "VAT %";
+                                    VATAmountLine."VAT Base" := Amount;
+                                    VATAmountLine."VAT Amount" := "VAT Amount";
+                                    VATAmountLine."Amount Including VAT" := Amount + "VAT Amount";
+                                    VATAmountLine."VAT Clause Code" := "VAT Clause Code";
+                                    VATAmountLine.InsertLine;
 
-                                  TypeInt := "Issued Fin. Charge Memo Line".Type;
+                                    TotalAmount += Amount;
+                                    TotalVatAmount += "VAT Amount";
+                                  END;
+
+                                  TypeInt := Type;
                                 END;
 
                DataItemLinkReference=Issued Fin. Charge Memo Header;
                DataItemLink=Finance Charge Memo No.=FIELD(No.) }
 
-    { 114 ;3   ;Column  ;LineNo              ;
+    { 114 ;3   ;Column  ;LineNo_IssuFinChrgMemoLine;
                SourceExpr="Line No." }
 
     { 115 ;3   ;Column  ;StartLineNo         ;
@@ -382,29 +396,31 @@
     { 92  ;3   ;Column  ;No_IssuedFinChrgMemoLine;
                SourceExpr="No." }
 
-    { 44  ;3   ;Column  ;TotalAmountExclVAT  ;
-               SourceExpr=Amount + 0;
-               AutoFormatType=1;
-               AutoFormatExpr="Issued Fin. Charge Memo Header"."Currency Code" }
-
     { 56  ;3   ;Column  ;TotalText           ;
                SourceExpr=TotalText }
-
-    { 59  ;3   ;Column  ;TotalAmountInclVAT  ;
-               SourceExpr=Amount + "VAT Amount";
-               AutoFormatType=1;
-               AutoFormatExpr="Issued Fin. Charge Memo Line".GetCurrencyCode }
 
     { 60  ;3   ;Column  ;TotalInclVATText    ;
                SourceExpr=TotalInclVATText }
 
-    { 63  ;3   ;Column  ;VATAmt_IssuedFinChrgMemoLine;
+    { 63  ;3   ;Column  ;VatAmt_IssuFinChrgMemoLine;
                SourceExpr="VAT Amount";
                AutoFormatType=1;
                AutoFormatExpr="Issued Fin. Charge Memo Header"."Currency Code" }
 
     { 29  ;3   ;Column  ;MemoDocDateCaption  ;
                SourceExpr=MemoDocDateCaptionLbl }
+
+    { 72  ;3   ;Column  ;TotalVatAmount      ;
+               SourceExpr=TotalVatAmount }
+
+    { 71  ;3   ;Column  ;TotalAmount         ;
+               SourceExpr=TotalAmount }
+
+    { 64  ;3   ;Column  ;MultiIntRateEntry_IssuFinChrgMemoLine;
+               SourceExpr="Detailed Interest Rates Entry" }
+
+    { 70  ;3   ;Column  ;ShowMIRLines        ;
+               SourceExpr=ShowMIRLines }
 
     { 1140007;3;Column  ;Amt_IssuedFinChrgMemoLineCaption;
                SourceExpr=FIELDCAPTION(Amount) }
@@ -513,7 +529,7 @@
                SourceExpr=VATClausesCap }
 
     { 257 ;3   ;Column  ;VATClauseVATIdentifierCaption;
-               SourceExpr=VATIdentifierCap }
+               SourceExpr=VATIdentifierLbl }
 
     { 258 ;3   ;Column  ;VATClauseVATAmtCaption;
                SourceExpr=VATAmtCaptionLbl }
@@ -523,8 +539,9 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                IF (NOT GLSetup."Print VAT specification in LCY") OR
-                                  ("Issued Fin. Charge Memo Header"."Currency Code"  = '') OR
-                                  (VATAmountLine.GetTotalVATAmount = 0) THEN
+                                  ("Issued Fin. Charge Memo Header"."Currency Code" = '') OR
+                                  (VATAmountLine.GetTotalVATAmount = 0)
+                               THEN
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
@@ -545,7 +562,7 @@
                                  VALExchRate := STRSUBSTNO(Text009,ROUND(1 / CurrFactor * 100,0.000001),CurrExchRate."Exchange Rate Amount");
                                END ELSE BEGIN
                                  CurrFactor := CurrExchRate.ExchangeRate("Issued Fin. Charge Memo Header"."Posting Date",
-                                   "Issued Fin. Charge Memo Header"."Currency Code");
+                                     "Issued Fin. Charge Memo Header"."Currency Code");
                                  VALExchRate := STRSUBSTNO(Text009,CurrExchRate."Relational Exch. Rate Amount",CurrExchRate."Exchange Rate Amount");
                                END;
                              END;
@@ -595,10 +612,10 @@
     }
     CONTROLS
     {
-      { 1140001;0;Container ;
+      { 1900000001;0;Container;
                   ContainerType=ContentArea }
 
-      { 1140000;1;Group     ;
+      { 1900000002;1;Group  ;
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
@@ -608,7 +625,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
       { 3   ;2   ;Field     ;
@@ -617,9 +634,18 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob die Zinsrechnungen, die Sie als Aktivitäten drucken, vom Programm erfasst und der Tabelle "Aktivitätenprotokollposten" hinzufügt werden sollen.;
                              ENU=Specifies if you want the program to record the finance charge memos you print as interactions, and add them to the Interaction Log Entry table.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
+
+      { 2   ;2   ;Field     ;
+                  Name=ShowMIR;
+                  CaptionML=[DEU=MIR-Details anzeigen;
+                             ENU=Show MIR Detail];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Details zu mehreren Zinssätzen enthalten soll.;
+                             ENU=Specifies if you want the printed report to show multiple iterest reates detail.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ShowMIRLines }
 
     }
   }
@@ -690,13 +716,23 @@
       VATAmtInclCaptionLbl@2748 : TextConst 'DEU=Betrag inkl. MwSt.;ENU=Amount Including VAT';
       VATAmtSpecCaptionLbl@3447 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATClausesCap@1071 : TextConst 'DEU=MwSt.-Klausel;ENU=VAT Clause';
-      VATIdentifierCap@1040 : TextConst 'DEU=MwSt.-Kennzeichen;ENU=VAT Identifier';
+      VATIdentifierLbl@1040 : TextConst 'DEU=MwSt.-Kennzeichen;ENU=VAT Identifier';
       VATAmtCaptionLbl@8387 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       VATBaseCaptionLbl@5098 : TextConst 'DEU=MwSt.-Bemessungsgrundlage;ENU=VAT Base';
       VATPercentCaptionLbl@6226 : TextConst 'DEU=MwSt. %;ENU=VAT %';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
+      TotalAmount@1044 : Decimal;
+      TotalVatAmount@1043 : Decimal;
+      ShowMIRLines@1042 : Boolean;
       EMailCaptionLbl@1000985794 : TextConst 'DEU=E-Mail;ENU=Email';
       DocDateCaptionLbl@1000434179 : TextConst 'DEU=Belegdatum;ENU=Document Date';
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     PROCEDURE InitLogInteraction@1();
     BEGIN
@@ -896,8 +932,8 @@
         <Field Name="HdrDimsCaption">
           <DataField>HdrDimsCaption</DataField>
         </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
+        <Field Name="LineNo_IssuFinChrgMemoLine">
+          <DataField>LineNo_IssuFinChrgMemoLine</DataField>
         </Field>
         <Field Name="StartLineNo">
           <DataField>StartLineNo</DataField>
@@ -932,32 +968,38 @@
         <Field Name="No_IssuedFinChrgMemoLine">
           <DataField>No_IssuedFinChrgMemoLine</DataField>
         </Field>
-        <Field Name="TotalAmountExclVAT">
-          <DataField>TotalAmountExclVAT</DataField>
-        </Field>
-        <Field Name="TotalAmountExclVATFormat">
-          <DataField>TotalAmountExclVATFormat</DataField>
-        </Field>
         <Field Name="TotalText">
           <DataField>TotalText</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVAT">
-          <DataField>TotalAmountInclVAT</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVATFormat">
-          <DataField>TotalAmountInclVATFormat</DataField>
         </Field>
         <Field Name="TotalInclVATText">
           <DataField>TotalInclVATText</DataField>
         </Field>
-        <Field Name="VATAmt_IssuedFinChrgMemoLine">
-          <DataField>VATAmt_IssuedFinChrgMemoLine</DataField>
+        <Field Name="VatAmt_IssuFinChrgMemoLine">
+          <DataField>VatAmt_IssuFinChrgMemoLine</DataField>
         </Field>
-        <Field Name="VATAmt_IssuedFinChrgMemoLineFormat">
-          <DataField>VATAmt_IssuedFinChrgMemoLineFormat</DataField>
+        <Field Name="VatAmt_IssuFinChrgMemoLineFormat">
+          <DataField>VatAmt_IssuFinChrgMemoLineFormat</DataField>
         </Field>
         <Field Name="MemoDocDateCaption">
           <DataField>MemoDocDateCaption</DataField>
+        </Field>
+        <Field Name="TotalVatAmount">
+          <DataField>TotalVatAmount</DataField>
+        </Field>
+        <Field Name="TotalVatAmountFormat">
+          <DataField>TotalVatAmountFormat</DataField>
+        </Field>
+        <Field Name="TotalAmount">
+          <DataField>TotalAmount</DataField>
+        </Field>
+        <Field Name="TotalAmountFormat">
+          <DataField>TotalAmountFormat</DataField>
+        </Field>
+        <Field Name="MultiIntRateEntry_IssuFinChrgMemoLine">
+          <DataField>MultiIntRateEntry_IssuFinChrgMemoLine</DataField>
+        </Field>
+        <Field Name="ShowMIRLines">
+          <DataField>ShowMIRLines</DataField>
         </Field>
         <Field Name="Amt_IssuedFinChrgMemoLineCaption">
           <DataField>Amt_IssuedFinChrgMemoLineCaption</DataField>
@@ -1827,6 +1869,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                       <Format>d</Format>
                                                     </Style>
                                                   </TextRun>
@@ -1857,6 +1900,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1887,6 +1931,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1918,6 +1963,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                       <Format>d</Format>
                                                     </Style>
                                                   </TextRun>
@@ -1949,6 +1995,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -1980,6 +2027,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
                                                       <Format>=Fields!Amt_IssuedFinChrgMemoLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
@@ -1991,6 +2039,189 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                             </Paragraphs>
                                             <rd:DefaultName>textbox41</rd:DefaultName>
                                             <ZIndex>42</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.35278cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox1">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocDate_IssuedFinChrgMemoLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox1</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox23">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocType_IssuedFinChrgMemoLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox23</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox27">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocNo_IssuedFinChrgMemoLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox27</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox61">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DueDate_IssuedFinChrgMemoLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox61</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox69">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!Description_IssuedFinChrgMemoLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox69</rd:DefaultName>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox85">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.BlankZero(Fields!Amt_IssuedFinChrgMemoLine.Value)</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox85</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Top</VerticalAlign>
                                               <PaddingLeft>5pt</PaddingLeft>
@@ -3090,12 +3321,12 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.BlankZero(Sum(Fields!TotalAmountExclVAT.Value))</Value>
+                                                    <Value>=Code.BlankZero(Last(Fields!TotalAmount.Value))</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!TotalAmountExclVATFormat.Value</Format>
+                                                      <Format>=Fields!VatAmt_IssuFinChrgMemoLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3277,11 +3508,11 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Sum(Fields!VATAmt_IssuedFinChrgMemoLine.Value)</Value>
+                                                    <Value>=Last(Fields!TotalVatAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!VATAmt_IssuedFinChrgMemoLineFormat.Value</Format>
+                                                      <Format>=Fields!VatAmt_IssuFinChrgMemoLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3613,12 +3844,12 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Sum(Fields!TotalAmountInclVAT.Value)</Value>
+                                                    <Value>=Last(Fields!TotalAmount.Value) + Last(Fields!TotalVatAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!TotalAmountInclVATFormat.Value</Format>
+                                                      <Format>=Fields!TotalAmountFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3675,23 +3906,28 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                         <TablixMembers>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!LineNo.Value &gt;= Fields!StartLineNo.Value) AND (Fields!TypeInt.Value = 0) AND (Fields!Description_IssuedFinChrgMemoLine.Value &lt;&gt; ""),False,True)</Hidden>
+                                              <Hidden>=IIF((Fields!LineNo_IssuFinChrgMemoLine.Value &gt;= Fields!StartLineNo.Value) AND (Fields!TypeInt.Value = 0) AND (Fields!Description_IssuedFinChrgMemoLine.Value &lt;&gt; ""),False,True)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!LineNo.Value &gt;= Fields!StartLineNo.Value) and (Fields!TypeInt.Value = 2),False,True)</Hidden>
+                                              <Hidden>=IIF((Fields!LineNo_IssuFinChrgMemoLine.Value &gt; Fields!StartLineNo.Value) and (Fields!TypeInt.Value = 2) and (Not Fields!MultiIntRateEntry_IssuFinChrgMemoLine.Value),False,True)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!LineNo.Value &gt;= Fields!StartLineNo.Value) and Fields!ShowInternalInfo.Value and
+                                              <Hidden>=IIF((Fields!LineNo_IssuFinChrgMemoLine.Value &gt; Fields!StartLineNo.Value) and (Fields!TypeInt.Value = 2) and (Fields!MultiIntRateEntry_IssuFinChrgMemoLine.Value) and (Fields!ShowMIRLines.Value),False,True)</Hidden>
+                                            </Visibility>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <Visibility>
+                                              <Hidden>=IIF((Fields!LineNo_IssuFinChrgMemoLine.Value &gt;= Fields!StartLineNo.Value) and Fields!ShowInternalInfo.Value and
       not(Fields!TypeInt.Value = 2),False,True)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!LineNo.Value &gt;= Fields!StartLineNo.Value) and not Fields!ShowInternalInfo.Value and
+                                              <Hidden>=IIF((Fields!LineNo_IssuFinChrgMemoLine.Value &gt;= Fields!StartLineNo.Value) and not Fields!ShowInternalInfo.Value and
       not(Fields!TypeInt.Value = 2),False,True)</Hidden>
                                             </Visibility>
                                           </TablixMember>
@@ -3716,26 +3952,26 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Sum(Fields!VATAmt_IssuedFinChrgMemoLine.Value) = 0,True,False)</Hidden>
+                                          <Hidden>=IIF(Last(Fields!TotalVatAmount.Value) = 0,True,False)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                         <KeepTogether>true</KeepTogether>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Sum(Fields!VATAmt_IssuedFinChrgMemoLine.Value) = 0,True,False)</Hidden>
+                                          <Hidden>=IIF(Sum(Fields!VatAmt_IssuFinChrgMemoLine.Value) = 0,True,False)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Sum(Fields!VATAmt_IssuedFinChrgMemoLine.Value) = 0,True,False)</Hidden>
+                                          <Hidden>=IIF(Sum(Fields!VatAmt_IssuFinChrgMemoLine.Value) = 0,True,False)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=IIF(Sum(Fields!VATAmt_IssuedFinChrgMemoLine.Value) = 0,True,False)</Hidden>
+                                          <Hidden>=IIF(Last(Fields!TotalVatAmount.Value) = 0,True,False)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                         <KeepTogether>true</KeepTogether>
@@ -3755,7 +3991,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                               </Filters>
                               <Top>0.55558cm</Top>
                               <Left>0.0888cm</Left>
-                              <Height>4.23329cm</Height>
+                              <Height>4.58608cm</Height>
                               <Width>17.74126cm</Width>
                               <ZIndex>3</ZIndex>
                               <Visibility>
@@ -3784,7 +4020,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value />
+                                                    <Value>=Last(Fields!TotalAmount.Value) + Last(Fields!TotalVatAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5404,7 +5640,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                               </Filters>
                               <Top>5.9344cm</Top>
                               <Left>0.0888cm</Left>
-                              <Height>3.17497cm</Height>
+                              <Height>3.17498cm</Height>
                               <Width>17.74127cm</Width>
                               <ZIndex>5</ZIndex>
                               <Visibility>
@@ -7173,7 +7409,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                               <Top>9.17993cm</Top>
                               <Left>0.0888cm</Left>
                               <Height>2.11666cm</Height>
-                              <Width>17.74126cm</Width>
+                              <Width>17.74127cm</Width>
                               <ZIndex>7</ZIndex>
                               <Visibility>
                                 <Hidden>=(Fields!VATClausesCaption.Value = "")</Hidden>
@@ -7255,7 +7491,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                                   </FilterValues>
                                 </Filter>
                                 <Filter>
-                                  <FilterExpression>=Fields!LineNo.Value</FilterExpression>
+                                  <FilterExpression>=Fields!LineNo_IssuFinChrgMemoLine.Value</FilterExpression>
                                   <Operator>LessThan</Operator>
                                   <FilterValues>
                                     <FilterValue>=Fields!StartLineNo.Value</FilterValue>
@@ -7265,7 +7501,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
                               <Top>0.07056cm</Top>
                               <Left>0.08883cm</Left>
                               <Height>0.37919cm</Height>
-                              <Width>17.74126cm</Width>
+                              <Width>17.74127cm</Width>
                               <ZIndex>8</ZIndex>
                               <Style>
                                 <Border>
@@ -7308,7 +7544,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
               <BreakLocation>End</BreakLocation>
             </PageBreak>
             <Height>16.37657cm</Height>
-            <Width>17.74126cm</Width>
+            <Width>17.83008cm</Width>
             <Style>
               <VerticalAlign>Top</VerticalAlign>
             </Style>
@@ -7317,7 +7553,7 @@ Cstr(Fields!CompanyInfoEMail.Value)
         <Height>16.37657cm</Height>
         <Style />
       </Body>
-      <Width>17.74129cm</Width>
+      <Width>17.83008cm</Width>
       <Page>
         <PageHeader>
           <Height>8.99584cm</Height>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
     PageType=List;
     OnOpenPage=BEGIN
                  SetFilterForGETStatement;
+                 SELECTLATESTVERSION;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -149,7 +150,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE MakeCustomer@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE MakeCustomer@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       Customer@1001 : Record 18;
       GraphIntContact@1002 : Codeunit 5461;
@@ -164,7 +165,7 @@
       SetActionResponse(ActionContext,Customer);
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR Customer@1000 : Record 18);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR Customer@1000 : Record 18);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN

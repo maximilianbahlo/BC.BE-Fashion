@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=MwSt.-Ausnahmefälle;
                ENU=VAT Exceptions];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLSetup.GET;
                   VATEntryFilter := "VAT Entry".GETFILTERS;
@@ -18,6 +19,7 @@
                   MinVATDiffText := STRSUBSTNO(Text001,"VAT Entry".FIELDCAPTION("VAT Difference"));
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -162,7 +164,7 @@
                              ENU=Show Amounts in Add. Reporting Currency];
                   ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                              ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 
@@ -172,7 +174,7 @@
                              ENU=Include Reversed Entries];
                   ToolTipML=[DEU=Gibt an, ob der Bericht stornierte Posten enthalten soll.;
                              ENU=Specifies if you want to include reversed entries in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintReversedEntries }
 
       { 3   ;2   ;Field     ;
@@ -181,7 +183,7 @@
                              ENU=Min. VAT Difference];
                   ToolTipML=[DEU=Gibt die kleinste MwSt.-Differenz an, die in den Bericht einbezogen werden soll.;
                              ENU=Specifies the minimum VAT difference that you want to include in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=MinVATDifference;
                   AutoFormatType=1;
                   AutoFormatExpr=GetCurrency;

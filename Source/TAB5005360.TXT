@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,10 @@
   }
   FIELDS
   {
-    { 1   ;   ;Serial No.          ;Code20        ;DataClassification=SystemMetadata;
+    { 1   ;   ;Serial No.          ;Code50        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 2   ;   ;Lot No              ;Code20        ;DataClassification=SystemMetadata;
+    { 2   ;   ;Lot No              ;Code50        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No] }
     { 10  ;   ;Qty. Recorded (Base);Decimal       ;DataClassification=SystemMetadata;

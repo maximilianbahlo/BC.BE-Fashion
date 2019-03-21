@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
     VAR
       CorrectPostedInvoiceQst@1000 : TextConst 'DEU=Die gebuchte Einkaufsrechnung wird storniert, und eine neue Version der Einkaufsrechnung wird erstellt, damit Sie die Korrektur vornehmen können.\ \Möchten Sie fortfahren?;ENU=The posted purchase invoice will be canceled, and a new version of the purchase invoice will be created so that you can make the correction.\ \Do you want to continue?';
 
-    [Internal]
     PROCEDURE CorrectInvoice@1(VAR PurchInvHeader@1002 : Record 122) : Boolean;
     VAR
       PurchaseHeader@1001 : Record 38;

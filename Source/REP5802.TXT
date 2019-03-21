@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lagerbewertung - Aktiviert;
-               ENU=Inventory Valuation - WIP];
+    CaptionML=[DEU=Fertigungsauftrag - RIF;
+               ENU=Production Order - WIP];
+    ApplicationArea=#Manufacturing;
     OnPreReport=BEGIN
                   ProdOrderFilter := "Production Order".GETFILTERS;
                   IF (StartDate = 0D) AND (EndDate = 0D) THEN
@@ -21,6 +22,7 @@
                     StartDateText := FORMAT(StartDate - 1);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -315,7 +317,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt den Anfang der Periode an, ab dem die Werte im Lagerbestandsbewertungsbericht enthalten sein sollen.;
                              ENU=Specifies the beginning of the period covered by the inventory valuation report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
       { 2   ;2   ;Field     ;
@@ -324,7 +326,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das Datum an, bis zu dem für den Bericht oder die Stapelverarbeitung Informationen verarbeitet werden.;
                              ENU=Specifies the date to which the report or batch job processes information.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndDate }
 
     }

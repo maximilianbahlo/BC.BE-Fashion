@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,7 +73,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -93,7 +93,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die interne Umlagerung ausgeführt wird.;
                            ENU=Specifies the code of the location where the internal movement is being performed.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 4   ;2   ;Field     ;

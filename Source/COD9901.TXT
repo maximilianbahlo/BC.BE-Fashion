@@ -1,0 +1,30 @@
+﻿OBJECT Codeunit 9901 Data Upgrade In Progress
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,9900,OnIsUpgradeInProgress)]
+    [Normal]
+    LOCAL PROCEDURE OnIsUpgradeInProgressHandler@100(VAR UpgradeIsInProgress@1000 : Boolean);
+    BEGIN
+      UpgradeIsInProgress := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

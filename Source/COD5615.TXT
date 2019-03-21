@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -150,6 +150,7 @@
           ELSE
             GLBudgetEntry."Dimension Set ID" := GetFADefaultDimSetID(FALedgEntry);
           UpdateDimCodesFromDimSetID(GLBudgetEntry,BudgetName);
+          OnBeforeGLBudgetEntryInsert(GLBudgetEntry,FALedgEntry,FAGLPostBuf,BudgetName);
           GLBudgetEntry.INSERT;
         UNTIL FAInsertGLAcc.GetNextGLAcc(FAGLPostBuf) = 0;
     END;
@@ -194,6 +195,11 @@
     BEGIN
       IF DimensionSetEntry.GET(DimSetID,BudgetDimensionCode) THEN
         BudgetDimensionValue := DimensionSetEntry."Dimension Value Code";
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGLBudgetEntryInsert@8(VAR GLBudgetEntry@1000 : Record 96;VAR FALedgerEntry@1001 : Record 5601;VAR FAGLPostingBuffer@1002 : Record 5637;VAR GLBudgetName@1003 : Record 95);
+    BEGIN
     END;
 
     BEGIN

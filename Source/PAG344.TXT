@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,OPP11.00,INS;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Navigate;
                ENU=Navigate];
+    ApplicationArea=#Basic,#Suite,#FixedAssets,#Service,#CostAccounting;
     SaveValues=No;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -17,6 +18,7 @@
     SourceTable=Table265;
     DataCaptionExpr=GetCaptionText;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen nach;
                                 ENU=New,Process,Report,Find By];
@@ -529,7 +531,7 @@
       TempRecordBuffer@1060 : TEMPORARY Record 6529;
       CostEntry@1098 : Record 1104 SECURITYFILTERING(Filtered);
       IncomingDocument@1101 : Record 130 SECURITYFILTERING(Filtered);
-      ApplicationManagement@1066 : Codeunit 1;
+      TextManagement@1066 : Codeunit 41;
       ItemTrackingNavigateMgt@1159 : Codeunit 6529;
       Window@1067 : Dialog;
       DocNoFilter@1068 : Text;
@@ -544,8 +546,8 @@
       SourceName@1077 : Text[50];
       ContactType@1078 : ' ,Vendor,Customer';
       DocExists@1079 : Boolean;
-      NewSerialNo@1136 : Code[20];
-      NewLotNo@1122 : Code[20];
+      NewSerialNo@1136 : Code[50];
+      NewLotNo@1122 : Code[50];
       SerialNoFilter@1157 : Text;
       LotNoFilter@1158 : Text;
       IssuedDeliveryReminderHeader@1140000 : Record 5005272 SECURITYFILTERING(Filtered);
@@ -564,9 +566,6 @@
       ItemReferenceVisible@1105 : Boolean INDATASET;
       FilterSelectionChangedTxtVisible@1107 : Boolean INDATASET;
       PageCaptionTxt@1108 : TextConst 'DEU=Ausgewählt: %1;ENU=Selected - %1';
-      "+++OPplus+++"@5157806 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      INSEntryExist@5157980 : Boolean;
 
     [External]
     PROCEDURE SetDoc@1(PostingDate@1000 : Date;DocNo@1001 : Code[20]);
@@ -616,32 +615,28 @@
               SalesShptHeader.SETCURRENTKEY("Sell-to Customer No.","External Document No.");
               SalesShptHeader.SETFILTER("Sell-to Customer No.",ContactNo);
               SalesShptHeader.SETFILTER("External Document No.",ExtDocNo);
-              InsertIntoDocEntry(
-                DATABASE::"Sales Shipment Header",0,Text005,SalesShptHeader.COUNT);
+              InsertIntoDocEntry(Rec,DATABASE::"Sales Shipment Header",0,Text005,SalesShptHeader.COUNT);
             END;
             IF SalesInvHeader.READPERMISSION THEN BEGIN
               SalesInvHeader.RESET;
               SalesInvHeader.SETCURRENTKEY("Sell-to Customer No.","External Document No.");
               SalesInvHeader.SETFILTER("Sell-to Customer No.",ContactNo);
               SalesInvHeader.SETFILTER("External Document No.",ExtDocNo);
-              InsertIntoDocEntry(
-                DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
+              InsertIntoDocEntry(Rec,DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
             END;
             IF ReturnRcptHeader.READPERMISSION THEN BEGIN
               ReturnRcptHeader.RESET;
               ReturnRcptHeader.SETCURRENTKEY("Sell-to Customer No.","External Document No.");
               ReturnRcptHeader.SETFILTER("Sell-to Customer No.",ContactNo);
               ReturnRcptHeader.SETFILTER("External Document No.",ExtDocNo);
-              InsertIntoDocEntry(
-                DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
+              InsertIntoDocEntry(Rec,DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
             END;
             IF SalesCrMemoHeader.READPERMISSION THEN BEGIN
               SalesCrMemoHeader.RESET;
               SalesCrMemoHeader.SETCURRENTKEY("Sell-to Customer No.","External Document No.");
               SalesCrMemoHeader.SETFILTER("Sell-to Customer No.",ContactNo);
               SalesCrMemoHeader.SETFILTER("External Document No.",ExtDocNo);
-              InsertIntoDocEntry(
-                DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
+              InsertIntoDocEntry(Rec,DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
             END;
             FindUnpostedServDocs(SOServHeader."Document Type"::Order,sText021,SOServHeader);
             FindUnpostedServDocs(SIServHeader."Document Type"::Invoice,sText022,SIServHeader);
@@ -651,24 +646,21 @@
                 ServShptHeader.RESET;
                 ServShptHeader.SETCURRENTKEY("Customer No.");
                 ServShptHeader.SETFILTER("Customer No.",ContactNo);
-                InsertIntoDocEntry(
-                  DATABASE::"Service Shipment Header",0,sText005,ServShptHeader.COUNT);
+                InsertIntoDocEntry(Rec,DATABASE::"Service Shipment Header",0,sText005,ServShptHeader.COUNT);
               END;
             IF ServInvHeader.READPERMISSION THEN
               IF ExtDocNo = '' THEN BEGIN
                 ServInvHeader.RESET;
                 ServInvHeader.SETCURRENTKEY("Customer No.");
                 ServInvHeader.SETFILTER("Customer No.",ContactNo);
-                InsertIntoDocEntry(
-                  DATABASE::"Service Invoice Header",0,sText003,ServInvHeader.COUNT);
+                InsertIntoDocEntry(Rec,DATABASE::"Service Invoice Header",0,sText003,ServInvHeader.COUNT);
               END;
             IF ServCrMemoHeader.READPERMISSION THEN
               IF ExtDocNo = '' THEN BEGIN
                 ServCrMemoHeader.RESET;
                 ServCrMemoHeader.SETCURRENTKEY("Customer No.");
                 ServCrMemoHeader.SETFILTER("Customer No.",ContactNo);
-                InsertIntoDocEntry(
-                  DATABASE::"Service Cr.Memo Header",0,sText004,ServCrMemoHeader.COUNT);
+                InsertIntoDocEntry(Rec,DATABASE::"Service Cr.Memo Header",0,sText004,ServCrMemoHeader.COUNT);
               END;
 
             DocExists := FINDFIRST;
@@ -699,86 +691,74 @@
         SalesInvHeader.RESET;
         SalesInvHeader.SETFILTER("No.",DocNoFilter);
         SalesInvHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
       END;
       IF ReturnRcptHeader.READPERMISSION THEN BEGIN
         ReturnRcptHeader.RESET;
         ReturnRcptHeader.SETFILTER("No.",DocNoFilter);
         ReturnRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
       END;
       IF SalesCrMemoHeader.READPERMISSION THEN BEGIN
         SalesCrMemoHeader.RESET;
         SalesCrMemoHeader.SETFILTER("No.",DocNoFilter);
         SalesCrMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
       END;
       IF ServShptHeader.READPERMISSION THEN BEGIN
         ServShptHeader.RESET;
         ServShptHeader.SETFILTER("No.",DocNoFilter);
         ServShptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Service Shipment Header",0,sText005,ServShptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Service Shipment Header",0,sText005,ServShptHeader.COUNT);
       END;
       IF ServInvHeader.READPERMISSION THEN BEGIN
         ServInvHeader.RESET;
         ServInvHeader.SETFILTER("No.",DocNoFilter);
         ServInvHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Service Invoice Header",0,sText003,ServInvHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Service Invoice Header",0,sText003,ServInvHeader.COUNT);
       END;
       IF ServCrMemoHeader.READPERMISSION THEN BEGIN
         ServCrMemoHeader.RESET;
         ServCrMemoHeader.SETFILTER("No.",DocNoFilter);
         ServCrMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Service Cr.Memo Header",0,sText004,ServCrMemoHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Service Cr.Memo Header",0,sText004,ServCrMemoHeader.COUNT);
       END;
       IF IssuedReminderHeader.READPERMISSION THEN BEGIN
         IssuedReminderHeader.RESET;
         IssuedReminderHeader.SETFILTER("No.",DocNoFilter);
         IssuedReminderHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Issued Reminder Header",0,Text006,IssuedReminderHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Issued Reminder Header",0,Text006,IssuedReminderHeader.COUNT);
       END;
       IF IssuedFinChrgMemoHeader.READPERMISSION THEN BEGIN
         IssuedFinChrgMemoHeader.RESET;
         IssuedFinChrgMemoHeader.SETFILTER("No.",DocNoFilter);
         IssuedFinChrgMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Issued Fin. Charge Memo Header",0,Text007,
+        InsertIntoDocEntry(Rec,DATABASE::"Issued Fin. Charge Memo Header",0,Text007,
           IssuedFinChrgMemoHeader.COUNT);
       END;
       IF PurchRcptHeader.READPERMISSION THEN BEGIN
         PurchRcptHeader.RESET;
         PurchRcptHeader.SETFILTER("No.",DocNoFilter);
         PurchRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Rcpt. Header",0,Text010,PurchRcptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Purch. Rcpt. Header",0,Text010,PurchRcptHeader.COUNT);
       END;
       IF PurchInvHeader.READPERMISSION THEN BEGIN
         PurchInvHeader.RESET;
         PurchInvHeader.SETFILTER("No.",DocNoFilter);
         PurchInvHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Inv. Header",0,Text008,PurchInvHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Purch. Inv. Header",0,Text008,PurchInvHeader.COUNT);
       END;
       IF ReturnShptHeader.READPERMISSION THEN BEGIN
         ReturnShptHeader.RESET;
         ReturnShptHeader.SETFILTER("No.",DocNoFilter);
         ReturnShptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Return Shipment Header",0,Text018,ReturnShptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Return Shipment Header",0,Text018,ReturnShptHeader.COUNT);
       END;
       IF PurchCrMemoHeader.READPERMISSION THEN BEGIN
         PurchCrMemoHeader.RESET;
         PurchCrMemoHeader.SETFILTER("No.",DocNoFilter);
         PurchCrMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Cr. Memo Hdr.",0,Text009,PurchCrMemoHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Purch. Cr. Memo Hdr.",0,Text009,PurchCrMemoHeader.COUNT);
       END;
       IF ProductionOrderHeader.READPERMISSION THEN BEGIN
         ProductionOrderHeader.RESET;
@@ -787,41 +767,37 @@
           ProductionOrderHeader.Status::Released,
           ProductionOrderHeader.Status::Finished);
         ProductionOrderHeader.SETFILTER("No.",DocNoFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Production Order",0,Text99000000,ProductionOrderHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Production Order",0,Text99000000,ProductionOrderHeader.COUNT);
       END;
       IF PostedAssemblyHeader.READPERMISSION THEN BEGIN
         PostedAssemblyHeader.RESET;
         PostedAssemblyHeader.SETFILTER("No.",DocNoFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Posted Assembly Header",0,Text025,PostedAssemblyHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Posted Assembly Header",0,Text025,PostedAssemblyHeader.COUNT);
       END;
       IF TransShptHeader.READPERMISSION THEN BEGIN
         TransShptHeader.RESET;
         TransShptHeader.SETFILTER("No.",DocNoFilter);
         TransShptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Transfer Shipment Header",0,Text019,TransShptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Transfer Shipment Header",0,Text019,TransShptHeader.COUNT);
       END;
       IF TransRcptHeader.READPERMISSION THEN BEGIN
         TransRcptHeader.RESET;
         TransRcptHeader.SETFILTER("No.",DocNoFilter);
         TransRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Transfer Receipt Header",0,Text020,TransRcptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Transfer Receipt Header",0,Text020,TransRcptHeader.COUNT);
       END;
       IF IssuedDeliveryReminderHeader.READPERMISSION THEN BEGIN
         IssuedDeliveryReminderHeader.RESET;
         IssuedDeliveryReminderHeader.SETFILTER("No.",DocNoFilter);
         IssuedDeliveryReminderHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
+        InsertIntoDocEntry(Rec,
           DATABASE::"Issued Deliv. Reminder Header",0,IssuedDeliveryReminderHeader.TABLECAPTION,IssuedDeliveryReminderHeader.COUNT);
       END;
       IF PostedPhysInvtOrderHeader.READPERMISSION THEN BEGIN
         PostedPhysInvtOrderHeader.RESET;
         PostedPhysInvtOrderHeader.SETFILTER("No.",DocNoFilter);
         PostedPhysInvtOrderHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
+        InsertIntoDocEntry(Rec,
           DATABASE::"Post. Phys. Invt. Order Header",0,PostedPhysInvtOrderHeader.TABLECAPTION,PostedPhysInvtOrderHeader.COUNT);
       END;
       IF PostedWhseShptLine.READPERMISSION THEN BEGIN
@@ -829,8 +805,7 @@
         PostedWhseShptLine.SETCURRENTKEY("Posted Source No.","Posting Date");
         PostedWhseShptLine.SETFILTER("Posted Source No.",DocNoFilter);
         PostedWhseShptLine.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Posted Whse. Shipment Line",0,
+        InsertIntoDocEntry(Rec,DATABASE::"Posted Whse. Shipment Line",0,
           PostedWhseShptLine.TABLECAPTION,PostedWhseShptLine.COUNT);
       END;
       IF PostedWhseRcptLine.READPERMISSION THEN BEGIN
@@ -838,8 +813,7 @@
         PostedWhseRcptLine.SETCURRENTKEY("Posted Source No.","Posting Date");
         PostedWhseRcptLine.SETFILTER("Posted Source No.",DocNoFilter);
         PostedWhseRcptLine.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Posted Whse. Receipt Line",0,
+        InsertIntoDocEntry(Rec,DATABASE::"Posted Whse. Receipt Line",0,
           PostedWhseRcptLine.TABLECAPTION,PostedWhseRcptLine.COUNT);
       END;
       IF GLEntry.READPERMISSION THEN BEGIN
@@ -847,98 +821,77 @@
         GLEntry.SETCURRENTKEY("Document No.","Posting Date");
         GLEntry.SETFILTER("Document No.",DocNoFilter);
         GLEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"G/L Entry",0,GLEntry.TABLECAPTION,GLEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"G/L Entry",0,GLEntry.TABLECAPTION,GLEntry.COUNT);
       END;
       IF VATEntry.READPERMISSION THEN BEGIN
         VATEntry.RESET;
         VATEntry.SETCURRENTKEY("Document No.","Posting Date");
         VATEntry.SETFILTER("Document No.",DocNoFilter);
         VATEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"VAT Entry",0,VATEntry.TABLECAPTION,VATEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"VAT Entry",0,VATEntry.TABLECAPTION,VATEntry.COUNT);
       END;
       IF CustLedgEntry.READPERMISSION THEN BEGIN
         CustLedgEntry.RESET;
         CustLedgEntry.SETCURRENTKEY("Document No.");
         CustLedgEntry.SETFILTER("Document No.",DocNoFilter);
         CustLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        // gbedv INS -------------------------------------------------- BEGIN
-        CustLedgEntry.SETRANGE("Installment Entry",TRUE);
-        INSEntryExist := NOT CustLedgEntry.ISEMPTY;
-        CustLedgEntry.SETRANGE("Installment Entry");
-        // gbedv INS -------------------------------------------------- END
-        InsertIntoDocEntry(
-          DATABASE::"Cust. Ledger Entry",0,CustLedgEntry.TABLECAPTION,CustLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Cust. Ledger Entry",0,CustLedgEntry.TABLECAPTION,CustLedgEntry.COUNT);
       END;
       IF DtldCustLedgEntry.READPERMISSION THEN BEGIN
         DtldCustLedgEntry.RESET;
         DtldCustLedgEntry.SETCURRENTKEY("Document No.");
         DtldCustLedgEntry.SETFILTER("Document No.",DocNoFilter);
         DtldCustLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Detailed Cust. Ledg. Entry",0,DtldCustLedgEntry.TABLECAPTION,DtldCustLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Detailed Cust. Ledg. Entry",0,DtldCustLedgEntry.TABLECAPTION,DtldCustLedgEntry.COUNT);
       END;
       IF ReminderEntry.READPERMISSION THEN BEGIN
         ReminderEntry.RESET;
         ReminderEntry.SETCURRENTKEY(Type,"No.");
         ReminderEntry.SETFILTER("No.",DocNoFilter);
         ReminderEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Reminder/Fin. Charge Entry",0,ReminderEntry.TABLECAPTION,ReminderEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Reminder/Fin. Charge Entry",0,ReminderEntry.TABLECAPTION,ReminderEntry.COUNT);
       END;
       IF VendLedgEntry.READPERMISSION THEN BEGIN
         VendLedgEntry.RESET;
         VendLedgEntry.SETCURRENTKEY("Document No.");
         VendLedgEntry.SETFILTER("Document No.",DocNoFilter);
         VendLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        // gbedv INS -------------------------------------------------- BEGIN
-        VendLedgEntry.SETRANGE("Installment Entry",TRUE);
-        INSEntryExist := NOT VendLedgEntry.ISEMPTY;
-        VendLedgEntry.SETRANGE("Installment Entry");
-        // gbedv INS -------------------------------------------------- END
-        InsertIntoDocEntry(
-          DATABASE::"Vendor Ledger Entry",0,VendLedgEntry.TABLECAPTION,VendLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Vendor Ledger Entry",0,VendLedgEntry.TABLECAPTION,VendLedgEntry.COUNT);
       END;
       IF DtldVendLedgEntry.READPERMISSION THEN BEGIN
         DtldVendLedgEntry.RESET;
         DtldVendLedgEntry.SETCURRENTKEY("Document No.");
         DtldVendLedgEntry.SETFILTER("Document No.",DocNoFilter);
         DtldVendLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Detailed Vendor Ledg. Entry",0,DtldVendLedgEntry.TABLECAPTION,DtldVendLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Detailed Vendor Ledg. Entry",0,DtldVendLedgEntry.TABLECAPTION,DtldVendLedgEntry.COUNT);
       END;
       IF ItemLedgEntry.READPERMISSION THEN BEGIN
         ItemLedgEntry.RESET;
         ItemLedgEntry.SETCURRENTKEY("Document No.");
         ItemLedgEntry.SETFILTER("Document No.",DocNoFilter);
         ItemLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Item Ledger Entry",0,ItemLedgEntry.TABLECAPTION,ItemLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Item Ledger Entry",0,ItemLedgEntry.TABLECAPTION,ItemLedgEntry.COUNT);
       END;
       IF ValueEntry.READPERMISSION THEN BEGIN
         ValueEntry.RESET;
         ValueEntry.SETCURRENTKEY("Document No.");
         ValueEntry.SETFILTER("Document No.",DocNoFilter);
         ValueEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Value Entry",0,ValueEntry.TABLECAPTION,ValueEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Value Entry",0,ValueEntry.TABLECAPTION,ValueEntry.COUNT);
       END;
       IF PhysInvtLedgEntry.READPERMISSION THEN BEGIN
         PhysInvtLedgEntry.RESET;
         PhysInvtLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         PhysInvtLedgEntry.SETFILTER("Document No.",DocNoFilter);
         PhysInvtLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Phys. Inventory Ledger Entry",0,PhysInvtLedgEntry.TABLECAPTION,PhysInvtLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Phys. Inventory Ledger Entry",0,PhysInvtLedgEntry.TABLECAPTION,PhysInvtLedgEntry.COUNT);
       END;
       IF ResLedgEntry.READPERMISSION THEN BEGIN
         ResLedgEntry.RESET;
         ResLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         ResLedgEntry.SETFILTER("Document No.",DocNoFilter);
         ResLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Res. Ledger Entry",0,ResLedgEntry.TABLECAPTION,ResLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Res. Ledger Entry",0,ResLedgEntry.TABLECAPTION,ResLedgEntry.COUNT);
       END;
       FindJobRecords;
       IF BankAccLedgEntry.READPERMISSION THEN BEGIN
@@ -946,32 +899,28 @@
         BankAccLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         BankAccLedgEntry.SETFILTER("Document No.",DocNoFilter);
         BankAccLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Bank Account Ledger Entry",0,BankAccLedgEntry.TABLECAPTION,BankAccLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Bank Account Ledger Entry",0,BankAccLedgEntry.TABLECAPTION,BankAccLedgEntry.COUNT);
       END;
       IF CheckLedgEntry.READPERMISSION THEN BEGIN
         CheckLedgEntry.RESET;
         CheckLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         CheckLedgEntry.SETFILTER("Document No.",DocNoFilter);
         CheckLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Check Ledger Entry",0,CheckLedgEntry.TABLECAPTION,CheckLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Check Ledger Entry",0,CheckLedgEntry.TABLECAPTION,CheckLedgEntry.COUNT);
       END;
       IF FALedgEntry.READPERMISSION THEN BEGIN
         FALedgEntry.RESET;
         FALedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         FALedgEntry.SETFILTER("Document No.",DocNoFilter);
         FALedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"FA Ledger Entry",0,FALedgEntry.TABLECAPTION,FALedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"FA Ledger Entry",0,FALedgEntry.TABLECAPTION,FALedgEntry.COUNT);
       END;
       IF MaintenanceLedgEntry.READPERMISSION THEN BEGIN
         MaintenanceLedgEntry.RESET;
         MaintenanceLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         MaintenanceLedgEntry.SETFILTER("Document No.",DocNoFilter);
         MaintenanceLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Maintenance Ledger Entry",0,MaintenanceLedgEntry.TABLECAPTION,MaintenanceLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Maintenance Ledger Entry",0,MaintenanceLedgEntry.TABLECAPTION,MaintenanceLedgEntry.COUNT);
       END;
       IF InsuranceCovLedgEntry.READPERMISSION THEN BEGIN
         InsuranceCovLedgEntry.RESET;
@@ -979,23 +928,21 @@
         InsuranceCovLedgEntry.SETFILTER("Document No.",DocNoFilter);
         InsuranceCovLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
         InsertIntoDocEntry(
-          DATABASE::"Ins. Coverage Ledger Entry",0,InsuranceCovLedgEntry.TABLECAPTION,InsuranceCovLedgEntry.COUNT);
+          Rec,DATABASE::"Ins. Coverage Ledger Entry",0,InsuranceCovLedgEntry.TABLECAPTION,InsuranceCovLedgEntry.COUNT);
       END;
       IF CapacityLedgEntry.READPERMISSION THEN BEGIN
         CapacityLedgEntry.RESET;
         CapacityLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         CapacityLedgEntry.SETFILTER("Document No.",DocNoFilter);
         CapacityLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Capacity Ledger Entry",0,CapacityLedgEntry.TABLECAPTION,CapacityLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Capacity Ledger Entry",0,CapacityLedgEntry.TABLECAPTION,CapacityLedgEntry.COUNT);
       END;
       IF WhseEntry.READPERMISSION THEN BEGIN
         WhseEntry.RESET;
         WhseEntry.SETCURRENTKEY("Reference No.","Registering Date");
         WhseEntry.SETFILTER("Reference No.",DocNoFilter);
         WhseEntry.SETFILTER("Registering Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Warehouse Entry",0,WhseEntry.TABLECAPTION,WhseEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Warehouse Entry",0,WhseEntry.TABLECAPTION,WhseEntry.COUNT);
       END;
       IF DelivReminLedgerEntries.READPERMISSION THEN BEGIN
         DelivReminLedgerEntries.RESET;
@@ -1003,8 +950,7 @@
         DelivReminLedgerEntries.SETFILTER("Reminder No.",DocNoFilter);
         DelivReminLedgerEntries.SETFILTER("Posting Date",PostingDateFilter);
         InsertIntoDocEntry(
-          DATABASE::"Delivery Reminder Ledger Entry",0,
-          DelivReminLedgerEntries.TABLECAPTION,DelivReminLedgerEntries.COUNT);
+          Rec,DATABASE::"Delivery Reminder Ledger Entry",0,DelivReminLedgerEntries.TABLECAPTION,DelivReminLedgerEntries.COUNT);
       END;
 
       IF ServLedgerEntry.READPERMISSION THEN BEGIN
@@ -1012,16 +958,14 @@
         ServLedgerEntry.SETCURRENTKEY("Document No.","Posting Date");
         ServLedgerEntry.SETFILTER("Document No.",DocNoFilter);
         ServLedgerEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Service Ledger Entry",0,ServLedgerEntry.TABLECAPTION,ServLedgerEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Service Ledger Entry",0,ServLedgerEntry.TABLECAPTION,ServLedgerEntry.COUNT);
       END;
       IF WarrantyLedgerEntry.READPERMISSION THEN BEGIN
         WarrantyLedgerEntry.RESET;
         WarrantyLedgerEntry.SETCURRENTKEY("Document No.","Posting Date");
         WarrantyLedgerEntry.SETFILTER("Document No.",DocNoFilter);
         WarrantyLedgerEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Warranty Ledger Entry",0,WarrantyLedgerEntry.TABLECAPTION,WarrantyLedgerEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Warranty Ledger Entry",0,WarrantyLedgerEntry.TABLECAPTION,WarrantyLedgerEntry.COUNT);
       END;
 
       IF CostEntry.READPERMISSION THEN BEGIN
@@ -1029,8 +973,7 @@
         CostEntry.SETCURRENTKEY("Document No.","Posting Date");
         CostEntry.SETFILTER("Document No.",DocNoFilter);
         CostEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Cost Entry",0,CostEntry.TABLECAPTION,CostEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Cost Entry",0,CostEntry.TABLECAPTION,CostEntry.COUNT);
       END;
       OnAfterNavigateFindRecords(Rec,DocNoFilter,PostingDateFilter);
       DocExists := FINDFIRST;
@@ -1197,15 +1140,6 @@
               3,'');
           END;
         END ELSE BEGIN
-          // gbedv INS -------------------------------------------------- BEGIN
-          IF OPPLicenseInfo.IsINS THEN BEGIN
-            IF (DocNoFilter <> '') AND NOT INSEntryExist THEN
-              IF PostingDateFilter = '' THEN
-                MESSAGE(Text011)
-              ELSE
-                MESSAGE(Text012);
-          END ELSE
-          // gbedv INS -------------------------------------------------- END
           IF DocNoFilter <> '' THEN
             IF PostingDateFilter = '' THEN
               MESSAGE(Text011)
@@ -1230,23 +1164,20 @@
         JobLedgEntry.SETCURRENTKEY("Document No.","Posting Date");
         JobLedgEntry.SETFILTER("Document No.",DocNoFilter);
         JobLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Job Ledger Entry",0,JobLedgEntry.TABLECAPTION,JobLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Job Ledger Entry",0,JobLedgEntry.TABLECAPTION,JobLedgEntry.COUNT);
       END;
       IF JobWIPEntry.READPERMISSION THEN BEGIN
         JobWIPEntry.RESET;
         JobWIPEntry.SETFILTER("Document No.",DocNoFilter);
         JobWIPEntry.SETFILTER("WIP Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Job WIP Entry",0,JobWIPEntry.TABLECAPTION,JobWIPEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Job WIP Entry",0,JobWIPEntry.TABLECAPTION,JobWIPEntry.COUNT);
       END;
       IF JobWIPGLEntry.READPERMISSION THEN BEGIN
         JobWIPGLEntry.RESET;
         JobWIPGLEntry.SETCURRENTKEY("Document No.","Posting Date");
         JobWIPGLEntry.SETFILTER("Document No.",DocNoFilter);
         JobWIPGLEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Job WIP G/L Entry",0,JobWIPGLEntry.TABLECAPTION,JobWIPGLEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Job WIP G/L Entry",0,JobWIPGLEntry.TABLECAPTION,JobWIPGLEntry.COUNT);
       END;
     END;
 
@@ -1256,8 +1187,7 @@
         IncomingDocument.RESET;
         IncomingDocument.SETFILTER("Document No.",DocNoFilter);
         IncomingDocument.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Incoming Document",0,IncomingDocument.TABLECAPTION,IncomingDocument.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Incoming Document",0,IncomingDocument.TABLECAPTION,IncomingDocument.COUNT);
       END;
     END;
 
@@ -1267,8 +1197,7 @@
         SalesShptHeader.RESET;
         SalesShptHeader.SETFILTER("No.",DocNoFilter);
         SalesShptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Shipment Header",0,Text005,SalesShptHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Shipment Header",0,Text005,SalesShptHeader.COUNT);
       END;
     END;
 
@@ -1279,16 +1208,14 @@
         EmplLedgEntry.SETCURRENTKEY("Document No.");
         EmplLedgEntry.SETFILTER("Document No.",DocNoFilter);
         EmplLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Employee Ledger Entry",0,EmplLedgEntry.TABLECAPTION,EmplLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Employee Ledger Entry",0,EmplLedgEntry.TABLECAPTION,EmplLedgEntry.COUNT);
       END;
       IF DtldEmplLedgEntry.READPERMISSION THEN BEGIN
         DtldEmplLedgEntry.RESET;
         DtldEmplLedgEntry.SETCURRENTKEY("Document No.");
         DtldEmplLedgEntry.SETFILTER("Document No.",DocNoFilter);
         DtldEmplLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          DATABASE::"Detailed Employee Ledger Entry",0,DtldEmplLedgEntry.TABLECAPTION,DtldEmplLedgEntry.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Detailed Employee Ledger Entry",0,DtldEmplLedgEntry.TABLECAPTION,DtldEmplLedgEntry.COUNT);
       END;
     END;
 
@@ -1301,17 +1228,21 @@
       IF DocExists THEN;
     END;
 
-    LOCAL PROCEDURE InsertIntoDocEntry@3(DocTableID@1000 : Integer;DocType@1003 : Option;DocTableName@1001 : Text[1024];DocNoOfRecords@1002 : Integer);
+    [External]
+    PROCEDURE InsertIntoDocEntry@3(VAR TempDocumentEntry@1004 : TEMPORARY Record 265;DocTableID@1000 : Integer;DocType@1003 : Option;DocTableName@1001 : Text[1024];DocNoOfRecords@1002 : Integer);
     BEGIN
       IF DocNoOfRecords = 0 THEN
         EXIT;
-      INIT;
-      "Entry No." := "Entry No." + 1;
-      "Table ID" := DocTableID;
-      "Document Type" := DocType;
-      "Table Name" := COPYSTR(DocTableName,1,MAXSTRLEN("Table Name"));
-      "No. of Records" := DocNoOfRecords;
-      INSERT;
+
+      WITH TempDocumentEntry DO BEGIN
+        INIT;
+        "Entry No." := "Entry No." + 1;
+        "Table ID" := DocTableID;
+        "Document Type" := DocType;
+        "Table Name" := COPYSTR(DocTableName,1,MAXSTRLEN("Table Name"));
+        "No. of Records" := DocNoOfRecords;
+        INSERT;
+      END;
     END;
 
     LOCAL PROCEDURE NoOfRecords@4(TableID@1000 : Integer) : Integer;
@@ -1361,7 +1292,14 @@
     END;
 
     LOCAL PROCEDURE ShowRecords@6();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeNavigateShowRecords("Table ID",DocNoFilter,PostingDateFilter,ItemTrackingSearch,Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF ItemTrackingSearch THEN
         ItemTrackingNavigateMgt.Show("Table ID")
       ELSE
@@ -1518,7 +1456,7 @@
             PAGE.RUN(0,PostedPhysInvtOrderHeader);
         END;
 
-      OnAfterNavigateShowRecords("Table ID",DocNoFilter,PostingDateFilter,ItemTrackingSearch);
+      OnAfterNavigateShowRecords("Table ID",DocNoFilter,PostingDateFilter,ItemTrackingSearch,Rec);
     END;
 
     LOCAL PROCEDURE ShowSalesHeaderRecords@28();
@@ -1584,7 +1522,7 @@
 
     LOCAL PROCEDURE SetPostingDate@9(PostingDate@1000 : Text);
     BEGIN
-      IF ApplicationManagement.MakeDateFilter(PostingDate) = 0 THEN;
+      TextManagement.MakeDateFilter(PostingDate);
       SETFILTER("Posting Date",PostingDate);
       PostingDateFilter := GETFILTER("Posting Date");
     END;
@@ -1662,7 +1600,7 @@
         SalesHeader.SETFILTER("Sell-to Customer No.",ContactNo);
         SalesHeader.SETFILTER("External Document No.",ExtDocNo);
         SalesHeader.SETRANGE("Document Type",DocType);
-        InsertIntoDocEntry(DATABASE::"Sales Header",DocType,DocTableName,SalesHeader.COUNT);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Header",DocType,DocTableName,SalesHeader.COUNT);
       END;
     END;
 
@@ -1675,7 +1613,7 @@
           ServHeader.SETCURRENTKEY("Customer No.");
           ServHeader.SETFILTER("Customer No.",ContactNo);
           ServHeader.SETRANGE("Document Type",DocType);
-          InsertIntoDocEntry(DATABASE::"Service Header",DocType,DocTableName,ServHeader.COUNT);
+          InsertIntoDocEntry(Rec,DATABASE::"Service Header",DocType,DocTableName,ServHeader.COUNT);
         END;
     END;
 
@@ -1705,8 +1643,7 @@
               DocNoOfRecords += 1;
             UNTIL TempRecordBuffer.NEXT = 0;
 
-          InsertIntoDocEntry(
-            TempRecordBuffer."Table No.",0,TempRecordBuffer."Table Name",DocNoOfRecords);
+          InsertIntoDocEntry(Rec,TempRecordBuffer."Table No.",0,TempRecordBuffer."Table Name",DocNoOfRecords);
 
           TempRecordBuffer.SETRANGE("Table No.");
         UNTIL TempRecordBuffer.NEXT = 0;
@@ -1720,7 +1657,7 @@
     END;
 
     [External]
-    PROCEDURE SetTracking@20(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    PROCEDURE SetTracking@20(SerialNo@1000 : Code[50];LotNo@1001 : Code[50]);
     BEGIN
       NewSerialNo := SerialNo;
       NewLotNo := LotNo;
@@ -1781,7 +1718,6 @@
       ClearSourceInfo;
     END;
 
-    [Internal]
     PROCEDURE FindRecordsOnOpen@21();
     BEGIN
       IF (NewDocNo = '') AND (NewPostingDate = 0D) AND (NewSerialNo = '') AND (NewLotNo = '') THEN BEGIN
@@ -1860,7 +1796,7 @@
       EXIT('');
     END;
 
-    [Integration]
+    [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterNavigateFindRecords@31(VAR DocumentEntry@1000 : Record 265;DocNoFilter@1001 : Text;PostingDateFilter@1002 : Text);
     BEGIN
     END;
@@ -1871,20 +1807,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterNavigateShowRecords@32(TableID@1001 : Integer;DocNoFilter@1002 : Text;PostingDateFilter@1003 : Text;ItemTrackingSearch@1000 : Boolean);
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@32(TableID@1001 : Integer;DocNoFilter@1002 : Text;PostingDateFilter@1003 : Text;ItemTrackingSearch@1000 : Boolean;VAR TempDocumentEntry@1004 : TEMPORARY Record 265);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNavigateShowRecords@30(TableID@1003 : Integer;DocNoFilter@1002 : Text;PostingDateFilter@1001 : Text;ItemTrackingSearch@1000 : Boolean;VAR TempDocumentEntry@1004 : TEMPORARY Record 265;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -109,6 +109,7 @@
           Window.UPDATE(2,LineCount);
           CheckRecurringLine(JobJnlLine);
           JobJnlCheckLine.RunCheck(JobJnlLine);
+          OnAfterCheckJnlLine(JobJnlLine);
           IF NEXT = 0 THEN
             FIND('-');
         UNTIL "Line No." = StartLineNo;
@@ -164,7 +165,9 @@
                 "Document No." := NoSeriesMgt2[PostingNoSeriesNo].GetNextNo("Posting No. Series","Posting Date",FALSE);
                 LastPostedDocNo := "Document No.";
               END;
+          OnBeforeJobJnlPostLine(JobJnlLine);
           JobJnlPostLine.RunWithCheck(JobJnlLine);
+          OnAfterJobJnlPostLine(JobJnlLine);
         UNTIL NEXT = 0;
 
         InvtSetup.GET;
@@ -182,65 +185,8 @@
         INIT;
         "Line No." := JobRegNo;
 
-        // Update/delete lines
-        IF JobRegNo <> 0 THEN BEGIN
-          IF JobJnlTemplate.Recurring THEN BEGIN
-            // Recurring journal
-            LineCount := 0;
-            JobJnlLine2.COPYFILTERS(JobJnlLine);
-            JobJnlLine2.FIND('-');
-            REPEAT
-              LineCount := LineCount + 1;
-              Window.UPDATE(5,LineCount);
-              Window.UPDATE(6,ROUND(LineCount / NoOfRecords * 10000,1));
-              IF JobJnlLine2."Posting Date" <> 0D THEN
-                JobJnlLine2.VALIDATE("Posting Date",CALCDATE(JobJnlLine2."Recurring Frequency",JobJnlLine2."Posting Date"));
-              IF (JobJnlLine2."Recurring Method" = JobJnlLine2."Recurring Method"::Variable) AND
-                 (JobJnlLine2."No." <> '')
-              THEN
-                JobJnlLine2.DeleteAmounts;
-              JobJnlLine2.MODIFY;
-            UNTIL JobJnlLine2.NEXT = 0;
-          END ELSE BEGIN
-            // Not a recurring journal
-            JobJnlLine2.COPYFILTERS(JobJnlLine);
-            JobJnlLine2.SETFILTER("No.",'<>%1','');
-            IF JobJnlLine2.FIND THEN; // Remember the last line
-            JobJnlLine3.COPY(JobJnlLine);
-            IF JobJnlLine3.FIND('-') THEN
-              REPEAT
-                JobJnlLine3.DELETE;
-              UNTIL JobJnlLine3.NEXT = 0;
-            JobJnlLine3.RESET;
-            JobJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
-            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF NOT JobJnlLine3.FIND('+') THEN
-              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-                JobJnlBatch.DELETE;
-                JobJnlBatch.Name := INCSTR("Journal Batch Name");
-                IF JobJnlBatch.INSERT THEN;
-                "Journal Batch Name" := JobJnlBatch.Name;
-              END;
-
-            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FIND('+') THEN BEGIN
-              JobJnlLine3.INIT;
-              JobJnlLine3."Journal Template Name" := "Journal Template Name";
-              JobJnlLine3."Journal Batch Name" := "Journal Batch Name";
-              JobJnlLine3."Line No." := 10000;
-              JobJnlLine3.INSERT;
-              JobJnlLine3.SetUpNewLine(JobJnlLine2);
-              JobJnlLine3.MODIFY;
-            END;
-          END;
-        END;
-        IF JobJnlBatch."No. Series" <> '' THEN
-          NoSeriesMgt.SaveNoSeries;
-        IF NoSeries.FIND('-') THEN
-          REPEAT
-            EVALUATE(PostingNoSeriesNo,NoSeries.Description);
-            NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
-          UNTIL NoSeries.NEXT = 0;
+        UpdateAndDeleteLines;
+        OnAfterPostJnlLines(JobJnlBatch,JobJnlLine,JobRegNo);
 
         COMMIT;
       END;
@@ -292,6 +238,96 @@
               '>');
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE UpdateAndDeleteLines@7();
+    BEGIN
+      OnBeforeUpdateAndDeleteLines(JobJnlLine);
+
+      WITH JobJnlLine DO BEGIN
+        IF JobRegNo <> 0 THEN
+          IF JobJnlTemplate.Recurring THEN BEGIN
+            // Recurring journal
+            LineCount := 0;
+            JobJnlLine2.COPYFILTERS(JobJnlLine);
+            JobJnlLine2.FIND('-');
+            REPEAT
+              LineCount := LineCount + 1;
+              Window.UPDATE(5,LineCount);
+              Window.UPDATE(6,ROUND(LineCount / NoOfRecords * 10000,1));
+              IF JobJnlLine2."Posting Date" <> 0D THEN
+                JobJnlLine2.VALIDATE("Posting Date",CALCDATE(JobJnlLine2."Recurring Frequency",JobJnlLine2."Posting Date"));
+              IF (JobJnlLine2."Recurring Method" = JobJnlLine2."Recurring Method"::Variable) AND
+                 (JobJnlLine2."No." <> '')
+              THEN
+                JobJnlLine2.DeleteAmounts;
+              JobJnlLine2.MODIFY;
+            UNTIL JobJnlLine2.NEXT = 0;
+          END ELSE BEGIN
+            // Not a recurring journal
+            JobJnlLine2.COPYFILTERS(JobJnlLine);
+            JobJnlLine2.SETFILTER("No.",'<>%1','');
+            IF JobJnlLine2.FIND THEN; // Remember the last line
+            JobJnlLine3.COPY(JobJnlLine);
+            IF JobJnlLine3.FIND('-') THEN
+              REPEAT
+                JobJnlLine3.DELETE;
+              UNTIL JobJnlLine3.NEXT = 0;
+            JobJnlLine3.RESET;
+            JobJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
+            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
+            IF NOT JobJnlLine3.FIND('+') THEN
+              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                JobJnlBatch.DELETE;
+                JobJnlBatch.Name := INCSTR("Journal Batch Name");
+                IF JobJnlBatch.INSERT THEN;
+                "Journal Batch Name" := JobJnlBatch.Name;
+              END;
+            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
+            IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FIND('+') THEN BEGIN
+              JobJnlLine3.INIT;
+              JobJnlLine3."Journal Template Name" := "Journal Template Name";
+              JobJnlLine3."Journal Batch Name" := "Journal Batch Name";
+              JobJnlLine3."Line No." := 10000;
+              JobJnlLine3.INSERT;
+              JobJnlLine3.SetUpNewLine(JobJnlLine2);
+              JobJnlLine3.MODIFY;
+            END;
+          END;
+
+        IF JobJnlBatch."No. Series" <> '' THEN
+          NoSeriesMgt.SaveNoSeries;
+        IF NoSeries.FIND('-') THEN
+          REPEAT
+            EVALUATE(PostingNoSeriesNo,NoSeries.Description);
+            NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
+          UNTIL NoSeries.NEXT = 0;
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckJnlLine@6(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlPostLine@4(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostJnlLines@8(VAR JobJournalBatch@1000 : Record 237;VAR JobJournalLine@1001 : Record 210;JobRegNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobJnlPostLine@5(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAndDeleteLines@10(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
     END;
 
     BEGIN

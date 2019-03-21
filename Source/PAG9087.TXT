@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table37;
     PageType=CardPart;
     OnAfterGetRecord=BEGIN
-                       CALCFIELDS("Reserved Quantity");
+                       CALCFIELDS("Reserved Quantity","Attached Doc Count");
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -46,9 +46,31 @@
                            ENU=Required Quantity];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Verkaufszeile erforderlich sind.;
                            ENU=Specifies how many units of the item are required on the sales line.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr="Outstanding Quantity" - "Reserved Quantity" }
+
+    { 17  ;1   ;Group     ;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                GroupType=Group }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Belege;
+                           ENU=Documents];
+                ToolTipML=[DEU=Gibt die Anzahl von Anhängen an.;
+                           ENU=Specifies the number of attachments.];
+                ApplicationArea=#All;
+                SourceExpr="Attached Doc Count";
+                OnDrillDown=VAR
+                              DocumentAttachmentDetails@1000 : Page 1173;
+                              RecRef@1001 : RecordRef;
+                            BEGIN
+                              RecRef.GETTABLE(Rec);
+                              DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                              DocumentAttachmentDetails.RUNMODAL;
+                            END;
+                             }
 
     { 12  ;1   ;Group     ;
                 Name=Availability;
@@ -107,7 +129,7 @@
                            ENU=Reserved Receipt];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Verkaufszeile auf eingehenden Belegen reserviert sind.;
                            ENU=Specifies how many units of the item on the sales line are reserved on incoming receipts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcReservedRequirements(Rec) }
 
@@ -117,7 +139,7 @@
                            ENU=Gross Requirements];
                 ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Absatzplanung.;
                            ENU=Specifies, for the item on the sales line, dependent demand plus independent demand. Dependent demand comes production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and production forecasts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcGrossRequirements(Rec) }
 
@@ -127,7 +149,7 @@
                            ENU=Reserved Requirements];
                 ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile an, wie viele Einheiten in Bedarfsdatensätzen reserviert sind.;
                            ENU=Specifies, for the item on the sales line, how many are reserved on demand records.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcReservedDemand(Rec) }
 

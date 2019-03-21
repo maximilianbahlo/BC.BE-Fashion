@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                  ENU=Fields];
                       ToolTipML=[DEU=Die zu synchronisierenden Felder anzeigen.;
                                  ENU=View the fields to be synchronized.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=OutlookSyncFields;
                       OnAction=BEGIN
                                  ShowEntityFields;
@@ -43,7 +43,7 @@
                                  ENU=Reset to Defaults];
                       ToolTipML=[DEU=Standardinformationen einfügen.;
                                  ENU=Insert the default information.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Restore;
                       OnAction=VAR
                                  OutlookSynchSetupDefaults@1000 : Codeunit 5312;
@@ -57,7 +57,7 @@
                                  ENU=Register in Change Log &Setup];
                       ToolTipML=[DEU=Das Änderungsprotokoll aktivieren, um das Verfolgen von Änderungen zu ermöglichen, die an Synchronisierungseinheiten vorgenommen werden.;
                                  ENU=Activate the change log to enable tracking of the changes that you made to the synchronization entities.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ImportLog;
                       OnAction=VAR
                                  OSynchEntity@1000 : Record 5300;
@@ -81,19 +81,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Bezeichner für jeden Posten in der Tabelle "Outlook-Synch.-Einheit" an.;
                            ENU=Specifies a unique identifier for each entry in the Outlook Synch. Entity table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der von Ihnen erstellten Synchronisierungseinheit an.;
                            ENU=Specifies a short description of the synchronization entity that you create.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Dynamics NAV-Tabelle an, die mit einem Outlook-Element synchronisiert werden soll.;
-                           ENU=Specifies the number of the Dynamics NAV table that is to be synchronized with an Outlook item.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt die Nummer der Dynamics 365-Tabelle an, die mit einem Outlook-Element synchronisiert werden soll.;
+                           ENU=Specifies the number of the Dynamics 365 table that is to be synchronized with an Outlook item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table No.";
                 OnValidate=BEGIN
                              TableNoOnAfterValidate;
@@ -101,15 +101,15 @@
                             }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Dynamics NAV-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie im Feld "Tabellennr." eine Tabellennummer angeben.;
-                           ENU=Specifies the name of the Dynamics NAV table to synchronize. The program fills in this field every time you specify a table number in the Table No. field.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Namen der Dynamics 365-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie im Feld "Tabellennr." eine Tabellennummer angeben.;
+                           ENU=Specifies the name of the Dynamics 365 table to synchronize. The program fills in this field every time you specify a table number in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Caption" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kriterien zum Definieren eines Satzes bestimmter Posten an, die im Synchronisierungsprozess verwendet werden sollen. Dieser Filter wird auf die Tabelle angewendet, die Sie im Feld "Tabellennr." angegeben haben. Für diesen Filtertyp können Sie nur Dynamics NAV-Filter vom Typ CONST und FILTER definieren.;
-                           ENU=Specifies the criteria for defining a set of specific entries to use in the synchronization process. This filter is applied to the table you specified in the Table No. field. For this filter type, you will only be able to define Dynamics NAV filters of the types CONST and FILTER.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt die Kriterien zum Definieren eines Satzes bestimmter Posten an, die im Synchronisierungsprozess verwendet werden sollen. Dieser Filter wird auf die Tabelle angewendet, die Sie im Feld "Tabellennr." angegeben haben. Für diesen Filtertyp können Sie nur Dynamics 365-Filter vom Typ CONST und FILTER definieren.;
+                           ENU=Specifies the criteria for defining a set of specific entries to use in the synchronization process. This filter is applied to the table you specified in the Table No. field. For this filter type, you will only be able to define Dynamics 365 filters of the types CONST and FILTER.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Condition;
                 OnAssistEdit=BEGIN
                                Condition := COPYSTR(OSynchSetupMgt.ShowOSynchFiltersForm("Record GUID","Table No.",0),1,MAXSTRLEN(Condition));
@@ -117,9 +117,9 @@
                               }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Outlook-Elements an, das der Dynamics NAV-Tabelle entspricht, die Sie im Feld "Tabellennr." angegeben haben.;
-                           ENU=Specifies the name of the Outlook item that corresponds to the Dynamics NAV table which you specified in the Table No. field.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Namen des Outlook-Elements an, das der Dynamics 365-Tabelle entspricht, die Sie im Feld "Tabellennr." angegeben haben.;
+                           ENU=Specifies the name of the Outlook item that corresponds to the Dynamics 365 table which you specified in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outlook Item";
                 OnValidate=BEGIN
                              OutlookItemOnAfterValidate;
@@ -128,7 +128,7 @@
 
     { 17  ;1   ;Part      ;
                 Name=SynchEntityElements;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SubPageLink=Synch. Entity Code=FIELD(Code);
                 PagePartID=Page5301 }
 

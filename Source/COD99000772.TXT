@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -69,7 +69,13 @@
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
       ProdOrderRtngLine2@1002 : Record 5409;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetNextOperations(ProdOrderLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SetRoutingFilter(
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
@@ -93,7 +99,13 @@
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
       ProdOrderRtngLine2@1002 : Record 5409;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcPreviousOperations(ProdOrderLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SetRoutingFilter(
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
@@ -556,6 +568,16 @@
       ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderNo);
       ProdOrderLine.SETRANGE("Routing Reference No.",RoutingRefNo);
       ProdOrderLine.SETRANGE("Routing No.",RoutingNo);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPreviousOperations@16(ProdOrderLine@1001 : Record 5406;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetNextOperations@14(ProdOrderLine@1000 : Record 5406;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

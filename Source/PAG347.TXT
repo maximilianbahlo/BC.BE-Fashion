@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Berichtsauswahl - Einkauf;
                ENU=Report Selection - Purchase];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -32,8 +34,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. E.Angebot,Arch. E.Auftrag,Arch. E.Reklamation;
-                                 ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order];
+                OptionCaptionML=[DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. E.Angebot,Arch. E.Auftrag,Arch. E.Reklamation,Arch. Rahmenauftrag;
+                                 ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order,P. Arch. Blanket Order];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
@@ -113,7 +115,7 @@
   CODE
   {
     VAR
-      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order';
+      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order,P. Arch. Blanket Order';
 
     LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
     BEGIN
@@ -147,15 +149,14 @@
           SETRANGE(Usage,Usage::"P.Arch. Order");
         ReportUsage2::"P. Arch. Return Order":
           SETRANGE(Usage,Usage::"P. Arch. Return Order");
+        ReportUsage2::"P. Arch. Blanket Order":
+          SETRANGE(Usage,Usage::"P. Arch. Blanket Order");
       END;
       FILTERGROUP(0);
       CurrPage.UPDATE;
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

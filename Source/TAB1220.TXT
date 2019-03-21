@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
   KEYS
   {
     {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Data Exch. Def Code                      }
   }
   FIELDGROUPS
   {
@@ -101,7 +102,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportToDataExch@2(DataExchDef@1000 : Record 1222) : Boolean;
     VAR
       Source@1001 : InStream;

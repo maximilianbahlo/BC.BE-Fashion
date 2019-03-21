@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -1204,18 +1204,10 @@
     { 150 ;2   ;Field     ;
                 Name=createdFromNonstockItem;
                 CaptionML=[@@@={Locked};
-                           DEU=Created From Nonstock Item;
-                           ENU=Created From Nonstock Item];
+                           DEU=Created From Catalog Item;
+                           ENU=Created From Catalog Item];
                 ApplicationArea=#All;
                 SourceExpr="Created From Nonstock Item" }
-
-    { 151 ;2   ;Field     ;
-                Name=productGroupCode;
-                CaptionML=[@@@={Locked};
-                           DEU=Product Group Code;
-                           ENU=Product Group Code];
-                ApplicationArea=#All;
-                SourceExpr="Product Group Code" }
 
     { 152 ;2   ;Field     ;
                 Name=substitutesExist;

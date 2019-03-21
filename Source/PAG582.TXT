@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=XBRL-Taxonomies;
                ENU=XBRL Taxonomies];
+    ApplicationArea=#XBRL;
     SourceTable=Table394;
     PageType=List;
+    UsageCategory=ReportsAndAnalysis;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -21,6 +23,7 @@
                                  ENU=Ta&xonomy];
                       Image=Line }
       { 11      ;2   ;Action    ;
+                      Name=Lines;
                       CaptionML=[DEU=Zeilen;
                                  ENU=Lines];
                       ToolTipML=[DEU=Zeigt die XBRL-Zeilen an. Das Fenster "XBRL-Taxonomiezeilen" enthält alle Definitionen innerhalb einer gegebenen Taxonomie und Sie können jeder Zeile Daten zuweisen.;
@@ -31,7 +34,8 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AllLines;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
       { 12      ;2   ;Separator  }
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Schemata;
@@ -44,7 +48,8 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Documents;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS

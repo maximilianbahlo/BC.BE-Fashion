@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtwert Ihrer abgeschlossenen Einkäufe vom Kreditor im laufenden Geschäftsjahr an.;
                            ENU=Specifies the total value of your completed purchases from the vendor in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Balance (LCY)";
                 OnDrillDown=VAR
                               VendLedgEntry@1001 : Record 25;
@@ -77,7 +77,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der ausstehenden Bestellungen (in MW) von diesem Kreditor an.;
                            ENU=Specifies the sum of outstanding orders (in LCY) to this vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Orders (LCY)" }
 
     { 6   ;2   ;Field     ;
@@ -85,13 +85,13 @@
                            ENU=Amt. Rcd. Not Invd. (LCY)];
                 ToolTipML=[DEU=Gibt den gesamten Rechnungsbetrag (in MW) für die Artikel an, die geliefert, aber noch nicht fakturiert wurden.;
                            ENU=Specifies the total invoice amount (in LCY) for the items you have received but not yet been invoiced for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amt. Rcd. Not Invoiced (LCY)" }
 
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die Summe der ausstehenden Einkaufsrechnungen des Kreditors in MW an.;
                            ENU=Specifies the sum of the vendor's outstanding purchase invoices in LCY.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Invoices (LCY)" }
 
     { 10  ;2   ;Field     ;
@@ -99,13 +99,13 @@
                            ENU=Total (LCY)];
                 ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den Sie dem Kreditor für abgeschlossene Einkäufe plus Einkäufe schulden, die noch ausgeführt werden.;
                            ENU=Specifies the payment amount that you owe the vendor for completed purchases plus purchases that are still ongoing.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetTotalAmountLCY;
                 AutoFormatType=1 }
 
     { 14  ;2   ;Field     ;
                 Name=Balance Due (LCY);
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverDueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(CurrentDate)));
                 OnDrillDown=VAR
@@ -140,7 +140,7 @@
                            ENU=This Period] }
 
     { 18  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendDateName[1];
                 ShowCaption=No }
 
@@ -149,7 +149,7 @@
                            ENU=Purchase (LCY)];
                 ToolTipML=[DEU=Gibt Ihre gesamten Einkäufe an.;
                            ENU=Specifies your total purchases.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPurchLCY[1];
                 AutoFormatType=1 }
 
@@ -158,7 +158,7 @@
                            ENU=Inv. Discount (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=specifies the sum of invoice discounts that the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendInvDiscAmountLCY[1];
                 AutoFormatType=1 }
 
@@ -167,7 +167,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Kreditor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -176,7 +176,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die Sie vom Kreditor eine Zahlungserinnerung erhalten haben.;
                            ENU=Specifies the sum of amounts the vendor has reminded you of.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendReminderChargeAmtLCY[1];
                 AutoFormatType=1 }
 
@@ -185,7 +185,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die der Kreditor anhand von Zinsrechnungen fakturiert hat.;
                            ENU=Specifies the sum of amounts that the vendor has charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendFinChargeAmtLCY[1];
                 AutoFormatType=1 }
 
@@ -194,7 +194,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die Sie vom Kreditor als Rückerstattung erhalten haben.;
                            ENU=Specifies the sum of amounts that the vendor has refunded you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendCrMemoAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -203,7 +203,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der im laufenden Geschäftsjahr an den Kreditor geleisteten Zahlungen an.;
                            ENU=Specifies the sum of payments made to the vendor in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentsLCY[1];
                 AutoFormatType=1 }
 
@@ -212,7 +212,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Kreditor erhaltenen Rückerstattungen an.;
                            ENU=Specifies the sum of refunds received from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendRefundsLCY[1];
                 AutoFormatType=1 }
 
@@ -221,7 +221,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Kreditor an.;
                            ENU=Specifies the sum of other amounts for the vendor];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendOtherAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -230,7 +230,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=Specifies the sum of payment discounts the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscLCY[1];
                 AutoFormatType=1 }
 
@@ -239,7 +239,7 @@
                            ENU=Pmt. Disc. Tol. (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment discount tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscTolLCY[1];
                 AutoFormatType=1 }
 
@@ -248,7 +248,7 @@
                            ENU=Pmt. Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentTolLCY[1];
                 AutoFormatType=1 }
 
@@ -257,7 +257,7 @@
                            ENU=This Year] }
 
     { 80  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 ShowCaption=No }
 
@@ -266,7 +266,7 @@
                            ENU=Purchase (LCY)];
                 ToolTipML=[DEU=Gibt Ihre gesamten Einkäufe an.;
                            ENU=Specifies your total purchases.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPurchLCY[2];
                 AutoFormatType=1 }
 
@@ -275,7 +275,7 @@
                            ENU=Inv. Discount (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=specifies the sum of invoice discounts that the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendInvDiscAmountLCY[2];
                 AutoFormatType=1 }
 
@@ -284,7 +284,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Kreditor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -293,7 +293,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die Sie vom Kreditor eine Zahlungserinnerung erhalten haben.;
                            ENU=Specifies the sum of amounts the vendor has reminded you of.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendReminderChargeAmtLCY[2];
                 AutoFormatType=1 }
 
@@ -302,7 +302,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die der Kreditor anhand von Zinsrechnungen fakturiert hat.;
                            ENU=Specifies the sum of amounts that the vendor has charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendFinChargeAmtLCY[2];
                 AutoFormatType=1 }
 
@@ -311,7 +311,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die Sie vom Kreditor als Rückerstattung erhalten haben.;
                            ENU=Specifies the sum of amounts that the vendor has refunded you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendCrMemoAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -320,7 +320,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der im laufenden Geschäftsjahr an den Kreditor geleisteten Zahlungen an.;
                            ENU=Specifies the sum of payments made to the vendor in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentsLCY[2];
                 AutoFormatType=1 }
 
@@ -329,7 +329,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Kreditor erhaltenen Rückerstattungen an.;
                            ENU=Specifies the sum of refunds received from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendRefundsLCY[2];
                 AutoFormatType=1 }
 
@@ -338,7 +338,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Kreditor an.;
                            ENU=Specifies the sum of other amounts for the vendor];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendOtherAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -347,7 +347,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=Specifies the sum of payment discounts the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscLCY[2];
                 AutoFormatType=1 }
 
@@ -356,7 +356,7 @@
                            ENU=Pmt. Disc. Tol. (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment discount tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscTolLCY[2];
                 AutoFormatType=1 }
 
@@ -365,7 +365,7 @@
                            ENU=Pmt. Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentTolLCY[2];
                 AutoFormatType=1 }
 
@@ -374,7 +374,7 @@
                            ENU=Last Year] }
 
     { 81  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 ShowCaption=No }
 
@@ -383,7 +383,7 @@
                            ENU=Purchase (LCY)];
                 ToolTipML=[DEU=Gibt Ihre gesamten Einkäufe an.;
                            ENU=Specifies your total purchases.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPurchLCY[3];
                 AutoFormatType=1 }
 
@@ -392,7 +392,7 @@
                            ENU=Inv. Discount (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=specifies the sum of invoice discounts that the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendInvDiscAmountLCY[3];
                 AutoFormatType=1 }
 
@@ -401,7 +401,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Kreditor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -410,7 +410,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die Sie vom Kreditor eine Zahlungserinnerung erhalten haben.;
                            ENU=Specifies the sum of amounts the vendor has reminded you of.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendReminderChargeAmtLCY[3];
                 AutoFormatType=1 }
 
@@ -419,7 +419,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die der Kreditor anhand von Zinsrechnungen fakturiert hat.;
                            ENU=Specifies the sum of amounts that the vendor has charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendFinChargeAmtLCY[3];
                 AutoFormatType=1 }
 
@@ -428,7 +428,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die Sie vom Kreditor als Rückerstattung erhalten haben.;
                            ENU=Specifies the sum of amounts that the vendor has refunded you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendCrMemoAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -437,7 +437,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der im laufenden Geschäftsjahr an den Kreditor geleisteten Zahlungen an.;
                            ENU=Specifies the sum of payments made to the vendor in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentsLCY[3];
                 AutoFormatType=1 }
 
@@ -446,7 +446,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Kreditor erhaltenen Rückerstattungen an.;
                            ENU=Specifies the sum of refunds received from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendRefundsLCY[3];
                 AutoFormatType=1 }
 
@@ -455,7 +455,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Kreditor an.;
                            ENU=Specifies the sum of other amounts for the vendor];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendOtherAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -464,7 +464,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=Specifies the sum of payment discounts the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscLCY[3];
                 AutoFormatType=1 }
 
@@ -473,7 +473,7 @@
                            ENU=Pmt. Disc. Tol. (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment discount tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscTolLCY[3];
                 AutoFormatType=1 }
 
@@ -482,7 +482,7 @@
                            ENU=Pmt. Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentTolLCY[3];
                 AutoFormatType=1 }
 
@@ -491,7 +491,7 @@
                            ENU=To Date] }
 
     { 82  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 ShowCaption=No }
 
@@ -500,7 +500,7 @@
                            ENU=Purchase (LCY)];
                 ToolTipML=[DEU=Gibt Ihre gesamten Einkäufe an.;
                            ENU=Specifies your total purchases.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPurchLCY[4];
                 AutoFormatType=1 }
 
@@ -509,7 +509,7 @@
                            ENU=Inv. Discount (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=specifies the sum of invoice discounts that the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendInvDiscAmountLCY[4];
                 AutoFormatType=1 }
 
@@ -518,7 +518,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Kreditor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -527,7 +527,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die Sie vom Kreditor eine Zahlungserinnerung erhalten haben.;
                            ENU=Specifies the sum of amounts the vendor has reminded you of.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendReminderChargeAmtLCY[4];
                 AutoFormatType=1 }
 
@@ -536,7 +536,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die der Kreditor anhand von Zinsrechnungen fakturiert hat.;
                            ENU=Specifies the sum of amounts that the vendor has charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=VendFinChargeAmtLCY[4];
                 AutoFormatType=1 }
 
@@ -545,7 +545,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die Sie vom Kreditor als Rückerstattung erhalten haben.;
                            ENU=Specifies the sum of amounts that the vendor has refunded you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendCrMemoAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -554,7 +554,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der im laufenden Geschäftsjahr an den Kreditor geleisteten Zahlungen an.;
                            ENU=Specifies the sum of payments made to the vendor in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentsLCY[4];
                 AutoFormatType=1 }
 
@@ -563,7 +563,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Kreditor erhaltenen Rückerstattungen an.;
                            ENU=Specifies the sum of refunds received from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendRefundsLCY[4];
                 AutoFormatType=1 }
 
@@ -572,7 +572,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Kreditor an.;
                            ENU=Specifies the sum of other amounts for the vendor];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendOtherAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -581,7 +581,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungsrabatte an, die Ihnen der Kreditor gewährt hat.;
                            ENU=Specifies the sum of payment discounts the vendor has granted to you.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscLCY[4];
                 AutoFormatType=1 }
 
@@ -590,7 +590,7 @@
                            ENU=Pmt. Disc. Tol. (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment discount tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentDiscTolLCY[4];
                 AutoFormatType=1 }
 
@@ -599,7 +599,7 @@
                            ENU=Pmt. Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Kreditor an.;
                            ENU=Specifies the sum of payment tolerance from the vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VendPaymentTolLCY[4];
                 AutoFormatType=1 }
 

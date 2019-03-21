@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,15 +20,6 @@
       ActivityRolesTxt@1005 : TextConst '@@@={Locked};DEU=BusinessSignals-Internal.Read,BusinessSignals-Internal.ReadWrite;ENU=BusinessSignals-Internal.Read,BusinessSignals-Internal.ReadWrite';
       S2SConnectionStrTemplateTxt@1004 : TextConst '@@@={Locked};DEU="{ENTITYLISTENDPOINT}=https://%1;{EXORESOURCEURI}=https://outlook.office365.com;{EXORESOURCEROLE}=%2";ENU="{ENTITYLISTENDPOINT}=https://%1;{EXORESOURCEURI}=https://outlook.office365.com;{EXORESOURCEROLE}=%2"';
       UserConnectionStrTemplateTxt@1035 : TextConst '@@@={Locked};DEU="{ENTITYLISTENDPOINT}=https://%1";ENU="{ENTITYLISTENDPOINT}=https://%1"';
-      KpiObjectTxt@1001 : TextConst '@@@={Locked};DEU={"summary":{"@odata.type":"#Microsoft.Griffin.SmallBusiness.SbGraph.Core.InvoiceOverviewKpiV1","monthlySalesTotalAmount":%1,"yearlySalesTotalAmount":%2,"outstandingSalesTotalAmount":%3,"overdueSalesTotalAmount":%4,"currencyCode":"%5"}};ENU={"summary":{"@odata.type":"#Microsoft.Griffin.SmallBusiness.SbGraph.Core.InvoiceOverviewKpiV1","monthlySalesTotalAmount":%1,"yearlySalesTotalAmount":%2,"outstandingSalesTotalAmount":%3,"overdueSalesTotalAmount":%4,"currencyCode":"%5"}}';
-      InvoiceCreatedObjectTxt@1020 : TextConst '@@@={Locked};DEU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"};ENU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"}';
-      InvoicePaidObjectTxt@1021 : TextConst '@@@={Locked};DEU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"};ENU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"}';
-      InvoiceDraftObjectTxt@1022 : TextConst '@@@={Locked};DEU={"totalDrafts":%1};ENU={"totalDrafts":%1}';
-      InvoiceOverdueObjectTxt@1023 : TextConst '@@@={Locked};DEU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"};ENU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"}';
-      EstimateExpiryObjectTxt@1032 : TextConst '@@@={Locked};DEU={"totalExpiringEstimates":%1};ENU={"totalExpiringEstimates":%1}';
-      EstimateCreatedObjectTxt@1034 : TextConst '@@@={Locked};DEU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"};ENU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"}';
-      EstimateAcceptedObjectTxt@1033 : TextConst '@@@={Locked};DEU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"};ENU={"customerFirstName":"%1","customerLastName":"%2","customerEmailAddress":"%3","companyName":"%4","amount":%5,"currencyCode":"%6","description":"%7","externalInvoiceId":"%8","sentDateTime":"%9","dueDateTime":"%10","employeeName":"%11","state":"%12"}';
-      InactivityObjectTxt@1024 : TextConst '@@@={Locked};DEU={"duration":%1};ENU={"duration":%1}';
       ActivityKindTxt@1026 : TextConst '@@@={Locked};DEU=Activity;ENU=Activity';
       KpiKindTxt@1027 : TextConst '@@@={Locked};DEU=Kpi;ENU=Kpi';
       InvoiceDescTxt@1025 : TextConst '@@@="%1 = The Invoice number";DEU=Rechnung %1;ENU=Invoice %1';
@@ -62,9 +53,13 @@
     VAR
       ActivityLog@1000 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1004 : Record 2163;
       OutStr@1002 : OutStream;
       ConnectionId@1003 : Text;
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoicing Inactivity") THEN
+        EXIT;
+
       ConnectionId := FORMAT(CREATEGUID);
       IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId) THEN
         REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,
@@ -72,10 +67,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoiceInactivityTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
+      InitializeO365SalesGraph(O365SalesGraph,InvoiceInactivityTypeTxt);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetInactivityDetails(OutStr);
 
@@ -90,10 +82,14 @@
       SalesInvoiceHeader@1004 : Record 112;
       ActivityLog@1003 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1002 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Overdue") THEN
+        EXIT;
+
       IF NOT SalesInvoiceHeader.GET(InvoiceNo) THEN
         EXIT;
 
@@ -112,13 +108,8 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoiceOverdueTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := FORMAT(SalesInvoiceHeader.Id);
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,InvoiceOverdueTypeTxt,FORMAT(SalesInvoiceHeader.Id),ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
-      O365SalesGraph.ContactId := ContactGraphId;
       IF NOT GetOverdueDetails(InvoiceNo,OutStr) THEN
         EXIT;
 
@@ -132,9 +123,13 @@
     VAR
       ActivityLog@1000 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1004 : Record 2163;
       OutStr@1002 : OutStream;
       ConnectionId@1003 : Text;
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Draft Reminder") THEN
+        EXIT;
+
       ConnectionId := FORMAT(CREATEGUID);
       IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId) THEN
         REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,
@@ -142,10 +137,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoiceDraftTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
+      InitializeO365SalesGraph(O365SalesGraph,InvoiceDraftTypeTxt);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       IF NOT GetDraftDetails(OutStr) THEN
         EXIT;
@@ -160,11 +152,15 @@
     VAR
       ActivityLog@1003 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1002 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesInvoiceHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Sent") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidInvoice(InvoiceNo,ContactGraphId,ConnectionId,SalesInvoiceHeaderId) THEN
         EXIT;
 
@@ -174,12 +170,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoiceCreatedTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesInvoiceHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,InvoiceCreatedTypeTxt,SalesInvoiceHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetInvoiceDetails(InvoiceNo,OutStr,'Created');
 
@@ -193,11 +184,15 @@
     VAR
       ActivityLog@1001 : Record 710;
       O365SalesGraph@1002 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1003 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesInvoiceHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Paid") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidInvoice(InvoiceNo,ContactGraphId,ConnectionId,SalesInvoiceHeaderId) THEN
         EXIT;
 
@@ -207,12 +202,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoicePaidTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesInvoiceHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,InvoicePaidTypeTxt,SalesInvoiceHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       IF NOT GetPaidInvoiceDetails(InvoiceNo,OutStr) THEN
         EXIT;
@@ -227,11 +217,15 @@
     VAR
       ActivityLog@1003 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1002 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesInvoiceHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Invoice Email Failed") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidInvoice(InvoiceNo,ContactGraphId,ConnectionId,SalesInvoiceHeaderId) THEN
         EXIT;
 
@@ -241,12 +235,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := InvoiceEmailFailedTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesInvoiceHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,InvoiceEmailFailedTypeTxt,SalesInvoiceHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetInvoiceDetails(InvoiceNo,OutStr,'EmailFailed');
 
@@ -260,11 +249,15 @@
     VAR
       ActivityLog@1003 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1002 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Sent") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidEstimate(EstimateNo,ContactGraphId,ConnectionId,SalesHeaderId) THEN
         EXIT;
 
@@ -274,12 +267,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := EstimateSentTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,EstimateSentTypeTxt,SalesHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetEstimateDetails(EstimateNo,OutStr,'Sent');
 
@@ -293,11 +281,15 @@
     VAR
       ActivityLog@1001 : Record 710;
       O365SalesGraph@1002 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1003 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Accepted") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidEstimate(EstimateNo,ContactGraphId,ConnectionId,SalesHeaderId) THEN
         EXIT;
 
@@ -307,12 +299,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := EstimateAcceptedTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,EstimateAcceptedTypeTxt,SalesHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       IF NOT GetAcceptedEstimateDetails(EstimateNo,OutStr) THEN
         EXIT;
@@ -327,9 +314,13 @@
     VAR
       ActivityLog@1000 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1004 : Record 2163;
       OutStr@1002 : OutStream;
       ConnectionId@1003 : Text;
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Expiring") THEN
+        EXIT;
+
       ConnectionId := FORMAT(CREATEGUID);
       IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId) THEN
         REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,
@@ -337,10 +328,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := EstimateExpiryTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
+      InitializeO365SalesGraph(O365SalesGraph,EstimateExpiryTypeTxt);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       IF NOT GetExpiringEstimateDetails(OutStr) THEN
         EXIT;
@@ -355,11 +343,15 @@
     VAR
       ActivityLog@1003 : Record 710;
       O365SalesGraph@1001 : Record 2190;
+      O365SalesEvent@1007 : Record 2163;
       OutStr@1002 : OutStream;
       ContactGraphId@1005 : Text[250];
       ConnectionId@1006 : Text;
       SalesHeaderId@1004 : Text[60];
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"Estimate Email Failed") THEN
+        EXIT;
+
       IF NOT GetIdsIfValidEstimate(EstimateNo,ContactGraphId,ConnectionId,SalesHeaderId) THEN
         EXIT;
 
@@ -369,12 +361,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := EstimateEmailFailedTypeTxt;
-      O365SalesGraph.Kind := ActivityKindTxt;
-      O365SalesGraph.SetEmployeeIdToCurrentUser;
-      O365SalesGraph.InvoiceId := SalesHeaderId;
-      O365SalesGraph.ContactId := ContactGraphId;
+      InitializeO365SalesGraphForDocuments(O365SalesGraph,EstimateEmailFailedTypeTxt,SalesHeaderId,ContactGraphId);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetEstimateDetails(EstimateNo,OutStr,'EmailFailed');
 
@@ -388,9 +375,13 @@
     VAR
       O365SalesGraph@1000 : Record 2190;
       ActivityLog@1002 : Record 710;
+      O365SalesEvent@1004 : Record 2163;
       OutStr@1001 : OutStream;
       ConnectionId@1003 : Text;
     BEGIN
+      IF NOT O365SalesEvent.IsEventTypeEnabled(O365SalesEvent.Type::"KPI Update") THEN
+        EXIT;
+
       ConnectionId := FORMAT(CREATEGUID);
       IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId) THEN
         REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,
@@ -398,9 +389,7 @@
 
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId,TRUE);
 
-      O365SalesGraph.Initialize;
-      O365SalesGraph.Type := UpdateKpiTypeTxt;
-      O365SalesGraph.Kind := KpiKindTxt;
+      InitializeO365SalesGraphForKPIs(O365SalesGraph,UpdateKpiTypeTxt);
       O365SalesGraph.Details.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8);
       GetKpiDetails(OutStr);
 
@@ -414,33 +403,40 @@
     VAR
       GLSetup@1002 : Record 98;
       JSONManagement@1001 : Codeunit 5459;
+      ResultJsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      SummaryJsonObject@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       IF GLSetup.GET THEN;
 
-      JSONManagement.InitializeObject(
-        STRSUBSTNO(
-          KpiObjectTxt,
-          FORMAT(InvoicedThisMonth,0,9),
-          FORMAT(InvoicedYearToDate,0,9),
-          FORMAT(OutstandingAmount,0,9),
-          FORMAT(OverdueAmount,0,9),
-          GLSetup."Local Currency Symbol"));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+      SummaryJsonObject := SummaryJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(
+        SummaryJsonObject,'@odata.type','#Microsoft.Griffin.SmallBusiness.SbGraph.Core.InvoiceOverviewKpiV1');
+      JSONManagement.AddJPropertyToJObject(SummaryJsonObject,'monthlySalesTotalAmount',InvoicedThisMonth);
+      JSONManagement.AddJPropertyToJObject(SummaryJsonObject,'yearlySalesTotalAmount',InvoicedYearToDate);
+      JSONManagement.AddJPropertyToJObject(SummaryJsonObject,'outstandingSalesTotalAmount',OutstandingAmount);
+      JSONManagement.AddJPropertyToJObject(SummaryJsonObject,'overdueSalesTotalAmount',OverdueAmount);
+      JSONManagement.AddJPropertyToJObject(SummaryJsonObject,'currencyCode',GLSetup."Local Currency Symbol");
+
+      JSONManagement.AddJObjectToJObject(ResultJsonObject,'summary',SummaryJsonObject);
+
+      Details.WRITE(ResultJsonObject.ToString);
     END;
 
     LOCAL PROCEDURE GetInactivityDetails@21(VAR Details@1000 : OutStream);
     VAR
       O365C2GraphEventSettings@1002 : Record 2162;
       JSONManagement@1001 : Codeunit 5459;
+      ResultJsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       IF NOT O365C2GraphEventSettings.GET THEN
         O365C2GraphEventSettings.INSERT(TRUE);
 
-      JSONManagement.InitializeObject(
-        STRSUBSTNO(
-          InactivityObjectTxt,
-          FORMAT(O365C2GraphEventSettings."Inv. Inactivity Duration (Day)",0,9)));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'duration',O365C2GraphEventSettings."Inv. Inactivity Duration (Day)");
+      Details.WRITE(ResultJsonObject.ToString);
     END;
 
     LOCAL PROCEDURE GetOverdueDetails@22(DocNo@1000 : Code[20];VAR Details@1001 : OutStream) : Boolean;
@@ -451,6 +447,7 @@
       Currency@1005 : Record 4;
       User@1007 : Record 2000000120;
       JSONManagement@1002 : Codeunit 5459;
+      ResultJsonObject@1010 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       ContactFirstName@1008 : Text;
     BEGIN
       SalesInvoiceHeader.GET(DocNo);
@@ -469,21 +466,25 @@
       ELSE
         ContactFirstName := Contact."First Name";
 
-      JSONManagement.InitializeObject(STRSUBSTNO(
-          InvoiceOverdueObjectTxt,
-          ContactFirstName,
-          Contact.Surname,
-          Customer."E-Mail",
-          Customer.Name,
-          FORMAT(SalesInvoiceHeader."Amount Including VAT",0,9),
-          Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"),
-          STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."),
-          SalesInvoiceHeader."No.",
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9),
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9),
-          User."Full Name",
-          'Overdue'));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerFirstName',ContactFirstName);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerLastName',Contact.Surname);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerEmailAddress',Customer."E-Mail");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'companyName',Customer.Name);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'amount',SalesInvoiceHeader."Amount Including VAT");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'currencyCode',Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'description',STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'externalInvoiceId',SalesInvoiceHeader."No.");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'sentDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'dueDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'employeeName',User."Full Name");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'state','Overdue');
+
+      Details.WRITE(ResultJsonObject.ToString);
 
       EXIT(TRUE);
     END;
@@ -492,13 +493,17 @@
     VAR
       SalesHeader@1002 : Record 36;
       JSONManagement@1001 : Codeunit 5459;
+      ResultJsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
       IF SalesHeader.ISEMPTY THEN
         EXIT(FALSE);
 
-      JSONManagement.InitializeObject(STRSUBSTNO(InvoiceDraftObjectTxt,FORMAT(SalesHeader.COUNT,0,9)));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'totalDrafts',SalesHeader.COUNT);
+
+      Details.WRITE(ResultJsonObject.ToString);
 
       EXIT(TRUE);
     END;
@@ -511,6 +516,7 @@
       User@1007 : Record 2000000120;
       Currency@1005 : Record 4;
       JSONManagement@1002 : Codeunit 5459;
+      ResultJsonObject@1011 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       ContactFirstName@1008 : Text;
     BEGIN
       SalesInvoiceHeader.GET(DocNo);
@@ -526,21 +532,25 @@
       ELSE
         ContactFirstName := Contact."First Name";
 
-      JSONManagement.InitializeObject(STRSUBSTNO(
-          InvoiceCreatedObjectTxt,
-          ContactFirstName,
-          Contact.Surname,
-          Customer."E-Mail",
-          Customer.Name,
-          FORMAT(SalesInvoiceHeader."Amount Including VAT",0,9),
-          Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"),
-          STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."),
-          SalesInvoiceHeader."No.",
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9),
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9),
-          User."Full Name",
-          InvoiceState));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerFirstName',ContactFirstName);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerLastName',Contact.Surname);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerEmailAddress',Customer."E-Mail");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'companyName',Customer.Name);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'amount',SalesInvoiceHeader."Amount Including VAT");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'currencyCode',Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'description',STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'externalInvoiceId',SalesInvoiceHeader."No.");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'sentDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'dueDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'employeeName',User."Full Name");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'state',InvoiceState);
+
+      Details.WRITE(ResultJsonObject.ToString);
     END;
 
     LOCAL PROCEDURE GetPaidInvoiceDetails@25(DocNo@1000 : Code[20];Details@1001 : OutStream) : Boolean;
@@ -551,6 +561,7 @@
       User@1006 : Record 2000000120;
       Currency@1005 : Record 4;
       JSONManagement@1002 : Codeunit 5459;
+      ResultJsonObject@1010 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       ContactFirstName@1008 : Text;
     BEGIN
       SalesInvoiceHeader.GET(DocNo);
@@ -569,21 +580,25 @@
       ELSE
         ContactFirstName := Contact."First Name";
 
-      JSONManagement.InitializeObject(STRSUBSTNO(
-          InvoicePaidObjectTxt,
-          ContactFirstName,
-          Contact.Surname,
-          Customer."E-Mail",
-          Customer.Name,
-          FORMAT(SalesInvoiceHeader."Amount Including VAT",0,9),
-          Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"),
-          STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."),
-          SalesInvoiceHeader."No.",
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9),
-          FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9),
-          User."Full Name",
-          'Paid'));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerFirstName',ContactFirstName);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerLastName',Contact.Surname);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerEmailAddress',Customer."E-Mail");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'companyName',Customer.Name);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'amount',SalesInvoiceHeader."Amount Including VAT");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'currencyCode',Currency.ResolveGLCurrencySymbol(SalesInvoiceHeader."Currency Code"));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'description',STRSUBSTNO(InvoiceDescTxt,SalesInvoiceHeader."No."));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'externalInvoiceId',SalesInvoiceHeader."No.");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'sentDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Posting Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'dueDateTime',FORMAT(CREATEDATETIME(SalesInvoiceHeader."Due Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'employeeName',User."Full Name");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'state','Paid');
+
+      Details.WRITE(ResultJsonObject.ToString);
 
       EXIT(TRUE);
     END;
@@ -596,6 +611,7 @@
       User@1007 : Record 2000000120;
       Currency@1005 : Record 4;
       JSONManagement@1002 : Codeunit 5459;
+      ResultJsonObject@1011 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       ContactFirstName@1008 : Text;
     BEGIN
       SalesHeader.GET(SalesHeader."Document Type"::Quote,DocNo);
@@ -611,21 +627,24 @@
       ELSE
         ContactFirstName := Contact."First Name";
 
-      JSONManagement.InitializeObject(STRSUBSTNO(
-          EstimateCreatedObjectTxt,
-          ContactFirstName,
-          Contact.Surname,
-          Customer."E-Mail",
-          Customer.Name,
-          FORMAT(SalesHeader."Amount Including VAT",0,9),
-          Currency.ResolveGLCurrencySymbol(SalesHeader."Currency Code"),
-          STRSUBSTNO(EstimateDescTxt,SalesHeader."No."),
-          SalesHeader."No.",
-          FORMAT(SalesHeader."Quote Sent to Customer",0,9),
-          FORMAT(CREATEDATETIME(SalesHeader."Quote Valid Until Date",0T),0,9),
-          User."Full Name",
-          EstimateState));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerFirstName',ContactFirstName);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerLastName',Contact.Surname);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerEmailAddress',Customer."E-Mail");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'companyName',Customer.Name);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'amount',SalesHeader."Amount Including VAT");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'currencyCode',Currency.ResolveGLCurrencySymbol(SalesHeader."Currency Code"));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'description',STRSUBSTNO(EstimateDescTxt,SalesHeader."No."));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'externalInvoiceId',SalesHeader."No.");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'sentDateTime',FORMAT(SalesHeader."Quote Sent to Customer",0,9));
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'dueDateTime',FORMAT(CREATEDATETIME(SalesHeader."Quote Valid Until Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'employeeName',User."Full Name");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'state',EstimateState);
+
+      Details.WRITE(ResultJsonObject.ToString);
     END;
 
     LOCAL PROCEDURE GetAcceptedEstimateDetails@18(DocNo@1000 : Code[20];Details@1001 : OutStream) : Boolean;
@@ -636,6 +655,7 @@
       User@1006 : Record 2000000120;
       Currency@1005 : Record 4;
       JSONManagement@1002 : Codeunit 5459;
+      ResultJsonObject@1010 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       ContactFirstName@1008 : Text;
     BEGIN
       SalesHeader.GET(SalesHeader."Document Type"::Quote,DocNo);
@@ -651,21 +671,24 @@
       ELSE
         ContactFirstName := Contact."First Name";
 
-      JSONManagement.InitializeObject(STRSUBSTNO(
-          EstimateAcceptedObjectTxt,
-          ContactFirstName,
-          Contact.Surname,
-          Customer."E-Mail",
-          Customer.Name,
-          FORMAT(SalesHeader."Amount Including VAT",0,9),
-          Currency.ResolveGLCurrencySymbol(SalesHeader."Currency Code"),
-          STRSUBSTNO(EstimateDescTxt,SalesHeader."No."),
-          SalesHeader."No.",
-          FORMAT(SalesHeader."Quote Sent to Customer",0,9),
-          FORMAT(CREATEDATETIME(SalesHeader."Quote Valid Until Date",0T),0,9),
-          User."Full Name",
-          'Accepted'));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerFirstName',ContactFirstName);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerLastName',Contact.Surname);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'customerEmailAddress',Customer."E-Mail");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'companyName',Customer.Name);
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'amount',SalesHeader."Amount Including VAT");
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'currencyCode',Currency.ResolveGLCurrencySymbol(SalesHeader."Currency Code"));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'description',STRSUBSTNO(EstimateDescTxt,SalesHeader."No."));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'externalInvoiceId',SalesHeader."No.");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'sentDateTime',FORMAT(SalesHeader."Quote Sent to Customer",0,9));
+      JSONManagement.AddJPropertyToJObject(
+        ResultJsonObject,'dueDateTime',FORMAT(CREATEDATETIME(SalesHeader."Quote Valid Until Date",0T),0,9));
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'employeeName',User."Full Name");
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'state','Accepted');
+
+      Details.WRITE(ResultJsonObject.ToString);
 
       EXIT(TRUE);
     END;
@@ -674,6 +697,7 @@
     VAR
       SalesHeader@1002 : Record 36;
       JSONManagement@1001 : Codeunit 5459;
+      ResultJsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
       SalesHeader.SETRANGE("Quote Valid Until Date",TODAY,CALCDATE('<1W>',TODAY));
@@ -681,8 +705,11 @@
       IF SalesHeader.ISEMPTY THEN
         EXIT(FALSE);
 
-      JSONManagement.InitializeObject(STRSUBSTNO(EstimateExpiryObjectTxt,FORMAT(SalesHeader.COUNT,0,9)));
-      Details.WRITE(JSONManagement.WriteObjectToString);
+      ResultJsonObject := ResultJsonObject.JObject;
+
+      JSONManagement.AddJPropertyToJObject(ResultJsonObject,'totalExpiringEstimates',SalesHeader.COUNT);
+
+      Details.WRITE(ResultJsonObject.ToString);
 
       EXIT(TRUE);
     END;
@@ -819,6 +846,28 @@
       SalesHeaderId := FORMAT(SalesHeader.Id);
 
       EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE InitializeO365SalesGraphForDocuments@31(VAR O365SalesGraph@1000 : Record 2190;Type@1001 : Text[60];InvoiceId@1003 : Text[60];ContactId@1004 : Text[250]);
+    BEGIN
+      InitializeO365SalesGraph(O365SalesGraph,Type);
+      O365SalesGraph.InvoiceId := InvoiceId;
+      O365SalesGraph.ContactId := ContactId;
+    END;
+
+    LOCAL PROCEDURE InitializeO365SalesGraphForKPIs@34(VAR O365SalesGraph@1000 : Record 2190;Type@1001 : Text[60]);
+    BEGIN
+      O365SalesGraph.Initialize;
+      O365SalesGraph.Type := Type;
+      O365SalesGraph.Kind := KpiKindTxt;
+    END;
+
+    LOCAL PROCEDURE InitializeO365SalesGraph@40(VAR O365SalesGraph@1000 : Record 2190;Type@1001 : Text[60]);
+    BEGIN
+      O365SalesGraph.Initialize;
+      O365SalesGraph.Type := Type;
+      O365SalesGraph.Kind := ActivityKindTxt;
+      O365SalesGraph.SetEmployeeIdToCurrentUser;
     END;
 
     BEGIN

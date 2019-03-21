@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                            ENU=Language];
                 ToolTipML=[DEU=Gibt die ID der Sprache an, in der Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the ID of the language that Microsoft Windows is set up to run for the selected user.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language ID" }
 
     { 5   ;1   ;Field     ;

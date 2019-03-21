@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Servicestandardzeiten;
                ENU=Default Service Hours];
+    ApplicationArea=#Service;
     SourceTable=Table5910;
     DelayedInsert=Yes;
     SourceTableView=WHERE(Service Contract No.=CONST());
     PageType=List;
+    UsageCategory=Administration;
     OnInit=BEGIN
              CurrPage.LOOKUPMODE := FALSE;
            END;

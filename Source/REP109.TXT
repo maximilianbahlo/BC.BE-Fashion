@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitor - Altersvert.-Saldo;
                ENU=Customer - Summary Aging Simp.];
+    ApplicationArea=#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -20,6 +21,7 @@
                     PeriodStartDate[i] := CALCDATE('<-30D>',PeriodStartDate[i + 1]);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

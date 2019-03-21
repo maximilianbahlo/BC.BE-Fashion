@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition in der Stückliste an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
                            ENU=Specifies the third reference number for the component position on a bill of material, such as the alternate position number of a component on a print card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Position 3";
                 Visible=FALSE }
 

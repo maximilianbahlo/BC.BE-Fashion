@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                DeleteConfigFieldMapping;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Paketfeld konfigurieren;
                ENU=Config. Package Field];
   }
@@ -89,9 +90,14 @@
                                                    CaptionML=[DEU=Zuordnung vorhanden;
                                                               ENU=Mapping Exists];
                                                    Editable=No }
-    { 5157802;;OPP_Preview         ;Boolean       ;CaptionML=[DEU=OPP_Vorschau;
-                                                              ENU=OPP_Preview];
-                                                   Description=EA }
+    { 16  ;   ;AutoIncrement       ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Primary Key",FALSE);
+                                                                TestFieldIsInteger;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=AutoIncrement;
+                                                              ENU=AutoIncrement] }
   }
   KEYS
   {
@@ -109,6 +115,7 @@
       Text000@1000 : TextConst 'DEU=%1 ist Teil des Primärschlüssels und muss enthalten sein.;ENU=%1 is part of the primary key and must be included.';
       Text001@1001 : TextConst 'DEU=Der %1-Wert ''%2'' ist nicht vorhanden.;ENU=%1 value ''%2'' does not exist.';
       Text002@1003 : TextConst 'DEU=Überprüfungsfehler werden aktualisiert...;ENU=Updating validation errors';
+      MustBeIntegersErr@1002 : TextConst 'DEU=Muss Integer oder BigInteger sein;ENU=must be Integer or BigInteger';
 
     LOCAL PROCEDURE UpdateFieldErrors@1000();
     VAR
@@ -175,25 +182,16 @@
       EXIT(DELCHR(Result,'>','|'));
     END;
 
+    LOCAL PROCEDURE TestFieldIsInteger@4();
+    VAR
+      Field@1000 : Record 2000000041;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF Field.GET("Table ID","Field ID") THEN
+        IF NOT (Field.Type IN [Field.Type::BigInteger,Field.Type::Integer]) THEN
+          Field.FIELDERROR(Type,MustBeIntegersErr);
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - New Field
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - Field deleted
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

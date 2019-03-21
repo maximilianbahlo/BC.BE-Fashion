@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                                  ENU=Get subfolders];
                       ToolTipML=[DEU=Zugriff auf den Unterordner. Wiederholen Sie den Vorgang, bis Sie auf den gewünschten Pfad zugreifen können.;
                                  ENU=Access the subfolder. Repeat as many times as you need to access the path that you want.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Find;
@@ -81,7 +81,7 @@
                            ENU=Folder Name];
                 ToolTipML=[DEU=Gibt den Namen des öffentlichen Ordners an, der für die Verwendung mit E-Mail-Protokollierung angegeben ist.;
                            ENU=Specifies the name of the public folder that is specified for use with email logging.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
@@ -89,7 +89,7 @@
                            ENU=Folder Path];
                 ToolTipML=[DEU=Gibt den vollständigen Pfad zu dem öffentlichen Ordner an, der für die Verwendung mit E-Mail-Protokollierung angegeben ist.;
                            ENU=Specifies the complete path to the public folder that is specified for use with email logging.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FullPath }
 
   }

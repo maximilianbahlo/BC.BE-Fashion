@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                                  ENU=&Vendor - List];
                       ToolTipML=[DEU=Die Liste der Kreditoren anzeigen.;
                                  ENU=View the list of your vendors.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 301;
                       Image=Report }
       { 46      ;1   ;Action    ;
@@ -29,7 +29,7 @@
                                  ENU=Vendor - &Balance to date];
                       ToolTipML=[DEU=Zeigen Sie ausführliche Posten per für ausgewählte Kreditoren an, drucken oder speichern Sie sie.;
                                  ENU=View, print, or save a detail balance to date for selected vendors.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 321;
                       Image=Report }
       { 47      ;1   ;Action    ;
@@ -37,7 +37,7 @@
                                  ENU=Vendor - &Summary Aging];
                       ToolTipML=[DEU=Zeigt eine Übersicht über die Verbindlichkeiten gegenüber den einzelnen Kreditoren an, aufgeteilt in drei Zeiträume.;
                                  ENU=View a summary of the payables owed to each vendor, divided into three time periods.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 305;
                       Image=Report }
       { 51      ;1   ;Action    ;
@@ -45,7 +45,7 @@
                                  ENU=Aged &Accounts Payable];
                       ToolTipML=[DEU=Zeigt eine in vier Zeiträume aufgeteilte Übersicht an, wann Ihre Verbindlichkeiten bei Kreditoren fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
                                  ENU=View an overview of when your payables to vendors are due or overdue (divided into four periods). You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 322;
                       Image=Report }
       { 48      ;1   ;Action    ;
@@ -53,7 +53,7 @@
                                  ENU=Vendor - &Purchase List];
                       ToolTipML=[DEU=Zeigt eine Liste der Einkäufe in einer Periode an, um beispielsweise Einkaufsaktivitäten an Zoll- und Steuerbehörden zu melden.;
                                  ENU=View a list of your purchases in a period, for example, to report purchase activity to customs and tax authorities.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 309;
                       Image=Report }
       { 49      ;1   ;Action    ;
@@ -61,7 +61,7 @@
                                  ENU=Pa&yments on Hold];
                       ToolTipML=[DEU=Zeigt eine Liste aller Kreditorenposten an, in denen das Feld "Abwarten" aktiviert ist.;
                                  ENU=View a list of all vendor ledger entries on which the On Hold field is marked.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 319;
                       Image=Report }
       { 1140000 ;1   ;Action    ;
@@ -69,6 +69,7 @@
                                  ENU=Vendor Payments List];
                       ToolTipML=[DEU=Eine Liste der Zahlungen innerhalb eines benutzerdefinierten Zeitraums anzeigen. Drei vordefinierte Layouts stehen zur Verfügung, mit denen Betrag und Restbetrag sowie Wechselkurs und Buchungsinformationen angezeigt werden können.;
                                  ENU=View a list of the payments in a user-defined period. There are three predefined layouts available to display the amount, remaining amount, currency exchange rate, and posting information.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 11507;
                       Image=Report }
       { 50      ;1   ;Action    ;
@@ -76,7 +77,7 @@
                                  ENU=P&urchase Statistics];
                       ToolTipML=[DEU=Zeigt eine Liste der Beträge für Einkäufe, Rechnungsrabatt und Skonto in Euro für jeden Kreditor an.;
                                  ENU=View a list of amounts for purchases, invoice discount and payment discount in $ for each vendor.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Report 312;
                       Image=Report }
       { 63      ;1   ;Separator  }
@@ -85,7 +86,7 @@
                                  ENU=Vendor &Document Nos.];
                       ToolTipML=[DEU=Zeigt eine Liste der Kreditorenposten, sortiert nach Belegart und -nummer. Der Bericht enthält die Belegart, die Belegnummer, das Buchungsdatum und den Herkunftscode des Postens, den Namen und die Nummer des Kreditors usw. Eine Warnung wird angezeigt, wenn es eine Lücke in der Nummernserie gibt oder wenn die Belege nicht in der Reihenfolge der Belegnummern gebucht wurden.;
                                  ENU=View a list of vendor ledger entries, sorted by document type and number. The report includes the document type, document number, posting date and source code of the entry, the name and number of the vendor, and so on. A warning appears when there is a gap in the number series or the documents were not posted in document-number order.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 328;
                       Image=Report }
       { 65      ;1   ;Action    ;
@@ -93,7 +94,7 @@
                                  ENU=Purchase &Invoice Nos.];
                       ToolTipML=[DEU=De Nummernserien für Einkaufsrechnungen anzeigen oder einrichten.;
                                  ENU=View or set up the number series for purchase invoices.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 324;
                       Image=Report }
       { 66      ;1   ;Action    ;
@@ -101,7 +102,7 @@
                                  ENU=Purchase &Credit Memo Nos.];
                       ToolTipML=[DEU=De Nummernserien für Einkaufsgutschriften anzeigen oder einrichten.;
                                  ENU=View or set up the number series for purchase credit memos.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 325;
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
@@ -114,7 +115,7 @@
                                  ENU=Vendors];
                       ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
                                  ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       Image=Vendor }
       { 5       ;1   ;Action    ;
@@ -123,44 +124,44 @@
                                  ENU=Balance];
                       ToolTipML=[DEU=Zeigt eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
                                  ENU=View a summary of the bank account balance in different periods.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
                       Image=Balance }
       { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 9307 }
       { 94      ;1   ;Action    ;
                       CaptionML=[DEU=Einkaufsrechnungen;
                                  ENU=Purchase Invoices];
                       ToolTipML=[DEU=Einkaufsrechnungen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Rechnungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Einkaufsrechnungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase invoices to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase invoices dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase invoices can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9308 }
       { 96      ;1   ;Action    ;
                       CaptionML=[DEU=Einkaufsreklamationen;
                                  ENU=Purchase Return Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsreklamationsbelege widerzuspiegeln, die Kreditoren für fehlerhafte oder beschädigte Artikel an Sie senden, die Sie bezahlt und dann an den Kreditor zurückgesendet haben. Einkaufsreklamationen ermöglichen das Zurücksenden von Artikeln von mehreren Einkaufsbelegen mit einem Einkaufsreklamationsbeleg und das Unterstützen von Logistikbelegen für den Artikeldurchlauf. Einkaufsreklamationen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden. Hinweis: Falls Sie einen fehlerhaften Einkauf noch nicht bezahlt haben, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
                                  ENU=Create purchase return orders to mirror sales return documents that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. Purchase return orders enable you to ship back items from multiple purchase documents with one purchase return and support warehouse documents for the item handling. Purchase return orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9311 }
       { 17      ;1   ;Action    ;
                       CaptionML=[DEU=Einkaufsgutschriften;
                                  ENU=Purchase Credit Memos];
                       ToolTipML=[DEU=Gutschriften erstellen, um Verkaufsgutschriften widerzuspiegeln, die Kreditoren für fehlerhafte oder beschädigte Artikel an Sie senden, die Sie bezahlt und dann an den Kreditor zurückgesendet haben. Falls Sie mehr Kontrolle über den Einkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Einkaufsreklamationen mit integrierten Einkaufsgutschriften. Einkaufsgutschriften können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden. Hinweis: Falls Sie einen fehlerhaften Einkauf noch nicht bezahlt haben, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
                                  ENU=Create purchase credit memos to mirror sales credit memos that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. If you need more control of the purchase return process, such as warehouse documents for the physical handling, use purchase return orders, in which purchase credit memos are integrated. Purchase credit memos can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9309 }
       { 95      ;1   ;Action    ;
                       CaptionML=[DEU=Bankkonten;
                                  ENU=Bank Accounts];
                       ToolTipML=[DEU=Detaillierte Informationen über Ihr Bankkonto anzeigen oder einrichten, wie etwa die zu verwendende Währung, das Format der Bankdateien, die Sie als elektronische Zahlungen importieren und exportieren sowie die Nummerierung von Schecks.;
                                  ENU=View or set up detailed information about your bank account, such as which currency to use, the format of bank files that you import and export as electronic payments, and the numbering of checks.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 371;
                       Image=BankAccount }
       { 11      ;1   ;Action    ;
@@ -168,7 +169,7 @@
                                  ENU=Items];
                       ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
                                  ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 31;
                       Image=Item }
       { 22      ;1   ;Action    ;
@@ -177,7 +178,7 @@
                                  ENU=Purchase Journals];
                       ToolTipML=[DEU=Mit einem Einkauf verknüpfte Transaktionen direkt auf ein Kreditor-, Bank- oder Sachkonto buchen, statt dedizierte Belege zu verwenden. Sie können alle Arten von finanzielle Einkaufstransaktionen, einschließlich Zahlungen, Rückerstattungen und Zinsrechnungen, buchen. Beachten Sie, dass Sie mit einem Einkauf Buch.-Blatt keine Artikelmengen buchen können.;
                                  ENU=Post any purchase-related transaction directly to a vendor, bank, or general ledger account instead of using dedicated documents. You can post all types of financial purchase transactions, including payments, refunds, and finance charge amounts. Note that you cannot post item quantities with a purchase journal.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Purchases),
                                         Recurring=CONST(No)) }
@@ -187,7 +188,7 @@
                                  ENU=Payment Journals];
                       ToolTipML=[DEU=Zahlungen an Kreditoren erfassen. Ein Zahlungsausgangs Buch.-Blatt ist ein Typ eines Fibu Buch.-Blatts, das zum Buchen ausgehender Zahlungstransaktionen in Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- und Anlagenkonto verwendet wird. Die Funktion "Zahlungsvorschlag" füllt das Buch.-Blatt automatisch mit Zahlungen, die fällig sind. Wenn Zahlungen gebucht werden, können Sie die Zahlungen in eine Bankdatei zum Hochladen an Ihre Bank exportieren, falls Ihr System für Onlinebanking eingerichtet ist. Sie können auch Computerschecks über das Zahlungsausgangs Buch.-Blatt ausstellen.;
                                  ENU=Register payments to vendors. A payment journal is a type of general journal that is used to post outgoing payment transactions to G/L, bank, customer, vendor, employee, and fixed assets accounts. The Suggest Vendor Payments functions automatically fills the journal with payments that are due. When payments are posted, you can export the payments to a bank file for upload to your bank if your system is set up for electronic banking. You can also issue computer checks from the payment journal.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Payments),
                                         Recurring=CONST(No));
@@ -198,7 +199,7 @@
                                  ENU=General Journals];
                       ToolTipML=[DEU=Finanztransaktionen direkt in Sachkonten und anderen Konten buchen, wie etwa Bank-, Debitoren-, Kreditoren- und Mitarbeiterkonten. Bei der Buchung mit einem Fibu Buch.-Blatt werden immer Posten für Sachkonten erstellt. Dies ist auch der Fall, wenn Sie beispielsweise eine Buch.-Blattzeile in einem Debitorenkonto buchen, weil ein Posten über eine Buchungsgruppe auf ein Fibu-Debitorenkonto gebucht wird.;
                                  ENU=Post financial transactions directly to general ledger accounts and other accounts, such as bank, customer, vendor, and employee accounts. Posting with a general journal always creates entries on general ledger accounts. This is true even when, for example, you post a journal line to a customer account, because an entry is posted to a general ledger receivables account through a posting group.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(General),
                                         Recurring=CONST(No));
@@ -216,35 +217,35 @@
                                  ENU=Posted Purchase Receipts];
                       ToolTipML=[DEU=Öffnet die Liste der gebuchten Einkaufslieferungen.;
                                  ENU=Open the list of posted purchase receipts.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 145 }
       { 103     ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Einkaufsrechnungen;
                                  ENU=Posted Purchase Invoices];
                       ToolTipML=[DEU=Öffnet die Liste der gebuchten Einkaufsrechnungen.;
                                  ENU=Open the list of posted purchase invoices.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 146 }
       { 105     ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Einkaufsgutschriften;
                                  ENU=Posted Purchase Credit Memos];
                       ToolTipML=[DEU=Öffnet die Liste gebuchter Einkaufsgutschriften.;
                                  ENU=Open the list of posted purchase credit memos.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 147 }
       { 9       ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Rücklieferungen;
                                  ENU=Posted Return Shipments];
                       ToolTipML=[DEU=Öffnet die Liste der gebuchten Rücklieferungen.;
                                  ENU=Open the list of posted return shipments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 6652 }
       { 108     ;2   ;Action    ;
                       CaptionML=[DEU=Fibujournale;
                                  ENU=G/L Registers];
                       ToolTipML=[DEU=Zeigt Sachposten an.;
                                  ENU=View posted G/L entries.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 116;
                       Image=GLRegisters }
       { 1       ;0   ;ActionContainer;
@@ -254,17 +255,18 @@
                                  ENU=&Vendor];
                       ToolTipML=[DEU="Einen neuen Kreditor einrichten, von dem Waren oder Dienstleistungen gekauft werden. ";
                                  ENU="Set up a new vendor from whom you buy goods or services. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 26;
                       Promoted=No;
                       Image=Vendor;
                       PromotedCategory=Process;
                       RunPageMode=Create }
       { 25      ;1   ;Action    ;
-                      CaptionML=[DEU=&Bestellung;
+                      CaptionML=[DEU=Einkaufs&bestellung;
                                  ENU=&Purchase Order];
                       ToolTipML=[DEU=Neue Bestellung erstellen.;
                                  ENU=Create new purchase order.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 50;
                       Promoted=No;
                       Image=Document;
@@ -275,7 +277,7 @@
                                  ENU=Purchase &Invoice];
                       ToolTipML=[DEU=Eine neue Einkaufsrechnung erstellen.;
                                  ENU=Create a new purchase invoice.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 51;
                       Promoted=No;
                       Image=NewPurchaseInvoice;
@@ -286,7 +288,7 @@
                                  ENU=Purchase Credit &Memo];
                       ToolTipML=[DEU=Erstellt eine neue Einkaufsgutschrift, um eine gebuchte Einkaufsrechnung zurückzusetzen.;
                                  ENU=Create a new purchase credit memo to revert a posted purchase invoice.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 52;
                       Promoted=No;
                       Image=CreditMemo;
@@ -303,7 +305,7 @@
                                  ENU=Payment &Journal];
                       ToolTipML=[DEU=Das Zahlung Buch.-Blatt, in dem Sie Zahlungen an Kreditoren erfassen können, anzeigen oder bearbeiten.;
                                  ENU=View or edit the payment journal where you can register payments to vendors.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 256;
                       Image=PaymentJournal }
       { 26      ;1   ;Action    ;
@@ -311,9 +313,22 @@
                                  ENU=P&urchase Journal];
                       ToolTipML=[DEU="Bucht jegliche Kauftransaktion für den Kreditor. ";
                                  ENU="Post any purchase transaction for the vendor. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 254;
                       Image=Journals }
+      { 14      ;1   ;Action    ;
+                      Name=VendorPayments;
+                      CaptionML=[DEU=Kreditorenzahlungen erstellen;
+                                 ENU=Create Vendor Payments];
+                      ToolTipML=[DEU=Öffnet Kreditorenposten für alle Kreditoren mit Rechnungen, die noch nicht bezahlt wurden.;
+                                 ENU=Opens vendor ledger entries for all vendors with invoices that have not been paid yet.];
+                      ApplicationArea=#Advanced;
+                      RunObject=Page 29;
+                      RunPageView=WHERE(Document Type=FILTER(Invoice),
+                                        Remaining Amount=FILTER(<0),
+                                        Applies-to ID=FILTER(''));
+                      Image=SuggestVendorPayments;
+                      PromotedCategory=Process }
       { 31      ;1   ;Separator ;
                       CaptionML=[DEU=Verwaltung;
                                  ENU=Administration];
@@ -323,7 +338,7 @@
                                  ENU=Purchases && Payables &Setup];
                       ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Richtlinien für die Fakturierung von Einkäufen und Reklamationen, ob etwa Kreditorenrechnungsnummern angezeigt und wie Einkaufsrabatte gebucht werden sollen. Richten Sie Ihre Nummernserie zum Erstellen von Kreditoren und verschiedenen Einkaufsbelegen ein.;
                                  ENU=Define your general policies for purchase invoicing and returns, such as whether to require vendor invoice numbers and how to post purchase discounts. Set up your number series for creating vendors and different purchase documents.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 460;
                       Image=Setup }
       { 40      ;1   ;Separator ;
@@ -335,7 +350,7 @@
                                  ENU=Navi&gate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 344;
                       Image=Navigate }
     }
@@ -348,41 +363,35 @@
     { 1900724808;1;Group   }
 
     { 1900601808;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9032;
                 PartType=Page }
 
     { 1905989608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9152;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 1902476008;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9151;
                 PartType=Page }
 
     { 10  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page681;
                 PartType=Page }
 
     { 12  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
-    { 1903012608;2;Part   ;
-                ApplicationArea=#Advanced;
-                PagePartID=Page9175;
-                Visible=FALSE;
-                PartType=Page }
-
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PartType=System;
                 SystemPartID=MyNotes }
 

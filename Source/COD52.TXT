@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,8 @@
     [EventSubscriber(Table,90,OnAfterDeleteEvent)]
     LOCAL PROCEDURE UpdateParentItemReplenishmentSystemOnAfterDeleteBOMComponent@3(VAR Rec@1000 : Record 90;RunTrigger@1001 : Boolean);
     BEGIN
-      TryUpdateParentItemReplenishmentSystem(Rec);
+      IF RunTrigger THEN
+        TryUpdateParentItemReplenishmentSystem(Rec);
     END;
 
     [EventSubscriber(Table,90,OnAfterRenameEvent)]
@@ -40,6 +41,8 @@
     VAR
       Item@1001 : Record 27;
     BEGIN
+      IF BOMComponent.ISTEMPORARY THEN
+        EXIT;
       IF Item.GET(BOMComponent."Parent Item No.") THEN
         IF Item.UpdateReplenishmentSystem THEN
           Item.MODIFY(TRUE);

@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Neubewertungs Buch.-Blatt;
-               ENU=Revaluation Journal];
+    CaptionML=[DEU=Artikel Neubewertungs Buch.-Blätter;
+               ENU=Item Revaluation Journals];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table83;
     DelayedInsert=Yes;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
                                 ENU=New,Process,Report,Page];
@@ -66,7 +68,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -108,7 +110,7 @@
                                  ENU=Value Entries];
                       ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
                                  ENU=View the value entries of the item on the document or journal line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.);
@@ -149,7 +151,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Attribute des Artikels an oder bearbeitet sie. Anstatt für jede Farbe einen separaten Artikel anzulegen, können Sie einen Artikel und die verschiedenen Farben als Varianten zu dem Artikel einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -162,7 +164,7 @@
                                  ENU=Location];
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Warehouse;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -174,7 +176,7 @@
                                  ENU=BOM Level];
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=BOMLevel;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -237,9 +239,7 @@
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
                       Image=TestReport;
-                      PromotedCategory=Report;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ReportPrint.PrintItemJnlLine(Rec);
@@ -374,7 +374,7 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -385,29 +385,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Colour Description" }
-
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
@@ -428,7 +416,7 @@
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
@@ -442,7 +430,7 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -487,7 +475,7 @@
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 

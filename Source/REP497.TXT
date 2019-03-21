@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -59,7 +59,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, das vom Programm beim Buchen als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide der nachfolgenden Felder aktivieren.;
                              ENU=Specifies the date that the program will use as the document and/or posting date when you post if you place a check mark in one or both of the following boxes.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
@@ -68,7 +68,7 @@
                              ENU=Replace Posting Date];
                   ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Einkaufsrechnungen durch das im Feld oben eingegebene Datum ersetzt werden soll.;
                              ENU=Specifies if you want to replace the purchase invoices' posting date with the date entered in the field above.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -82,7 +82,7 @@
                              ENU=Replace Document Date];
                   ToolTipML=[DEU=Gibt an, ob das neue Belegdatum angewendet wird.;
                              ENU=Specifies if the new document date will be applied.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
@@ -90,7 +90,7 @@
                              ENU=Calc. Inv. Discount];
                   ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Rechnungen berechnet wird.;
                              ENU=Specifies if you want the invoice discount amount to be automatically calculated on the invoices before posting.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CalcInvDisc;
                   OnValidate=VAR
                                PurchasesPayablesSetup@1000 : Record 312;

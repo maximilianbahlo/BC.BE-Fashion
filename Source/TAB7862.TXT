@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -59,26 +59,6 @@
   }
   CODE
   {
-
-    PROCEDURE SetDetails@1(DetailsText@1000 : Text);
-    VAR
-      OutStream@1001 : OutStream;
-    BEGIN
-      CLEAR(Details);
-      Details.CREATEOUTSTREAM(OutStream);
-      OutStream.WRITETEXT(DetailsText);
-    END;
-
-    PROCEDURE GetDetails@2() : Text;
-    VAR
-      InStream@1000 : InStream;
-      DetailsText@1001 : Text;
-    BEGIN
-      CALCFIELDS(Details);
-      Details.CREATEINSTREAM(InStream);
-      InStream.READTEXT(DetailsText);
-      EXIT(DetailsText);
-    END;
 
     BEGIN
     END.

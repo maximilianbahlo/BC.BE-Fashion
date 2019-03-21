@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -118,7 +118,8 @@
                                                    Editable=No }
     { 9   ;   ;Period Field No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
                                                                                   Type=FILTER(Date),
-                                                                                  Class=CONST(Normal));
+                                                                                  Class=CONST(Normal),
+                                                                                  ObsoleteState=FILTER(<>Removed));
                                                    OnValidate=BEGIN
                                                                 CheckPeriodFieldInTableFilter;
                                                               END;
@@ -130,6 +131,7 @@
                                                               Field.SETRANGE(TableNo,"Table No.");
                                                               Field.SETRANGE(Type,Field.Type::Date);
                                                               Field.SETRANGE(Class,Field.Class::Normal);
+                                                              Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
                                                               IF PAGE.RUNMODAL(PAGE::"Data Export Field List",Field) = ACTION::LookupOK THEN
                                                                 VALIDATE("Period Field No.",Field."No.");
                                                             END;
@@ -209,7 +211,8 @@
                                                               ENU=Key No.] }
     { 32  ;   ;Date Filter Field No.;Integer      ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
                                                                                   Type=CONST(Date),
-                                                                                  Class=CONST(FlowFilter));
+                                                                                  Class=CONST(FlowFilter),
+                                                                                  ObsoleteState=FILTER(<>Removed));
                                                    CaptionML=[DEU=Feldnr. Datumsfilter;
                                                               ENU=Date Filter Field No.] }
     { 33  ;   ;Date Filter Handling;Option        ;CaptionML=[DEU=Behandlung von Datumsfiltern;
@@ -339,6 +342,7 @@
       Field.SETRANGE(TableNo,"Table No.");
       Field.SETRANGE(Type,Field.Type::Date);
       Field.SETRANGE(Class,Field.Class::FlowFilter);
+      Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
       IF Field.COUNT = 1 THEN BEGIN
         Field.FINDFIRST;
         "Date Filter Field No." := Field."No.";

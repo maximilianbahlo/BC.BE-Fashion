@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,8 @@
 
     { 2   ;2   ;Group     ;
                 Name=Page1Group;
-                CaptionML=[DEU=Dies ist die Sandbox-Umgebung (Vorschau) für Dynamics 365 for Finance and Operations;
-                           ENU=This is your sandbox environment (preview) for Dynamics 365 for Finance and Operations];
+                CaptionML=[DEU=Dies ist Ihre Sandkastenumgebung (Vorschau) für Dynamics 365 Business Central;
+                           ENU=This is your sandbox environment (preview) for Dynamics 365 Business Central];
                 GroupType=Group }
 
     { 1   ;3   ;Field     ;

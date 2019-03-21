@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,15 +20,18 @@
   CODE
   {
 
-    LOCAL PROCEDURE LogError@1(JobQueueEntry@1000 : Record 472);
+    LOCAL PROCEDURE LogError@1(VAR JobQueueEntry@1000 : Record 472);
     VAR
       JobQueueLogEntry@1002 : Record 474;
     BEGIN
+      OnBeforeLogError(JobQueueLogEntry,JobQueueEntry);
+
       WITH JobQueueLogEntry DO BEGIN
         SETRANGE(ID,JobQueueEntry.ID);
         SETRANGE(Status,Status::"In Process");
         IF FINDFIRST THEN BEGIN
           SetErrorMessage(JobQueueEntry.GetErrorMessage);
+          SetErrorCallStack(GETLASTERRORCALLSTACK);
           Status := Status::Error;
           MODIFY;
         END ELSE BEGIN
@@ -36,6 +39,17 @@
           JobQueueEntry.FinalizeLogEntry(JobQueueLogEntry);
         END;
       END;
+      OnAfterLogError(JobQueueEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLogError@3(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLogError@2(VAR JobQueueLogEntry@1001 : Record 474;VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
     END;
 
     BEGIN

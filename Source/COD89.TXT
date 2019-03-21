@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,21 +31,32 @@
       NotSupportedDocumentTypeSavingErr@1002 : TextConst 'DEU=%1 wurde nicht gebucht, da das Speichern des Dokuments vom Typ %1 nicht unterstützt wird.;ENU=The %1 is not posted because saving document of type %1 is not supported.';
 
     LOCAL PROCEDURE Code@2();
+    VAR
+      HideDialog@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      WITH SalesHeader DO BEGIN
-        CASE "Document Type" OF
-          "Document Type"::Invoice,
-          "Document Type"::"Credit Memo":
-            IF NOT ConfirmPostAndDistribute(SalesHeader) THEN
-              EXIT;
-          ELSE
-            ErrorPostAndDistribute(SalesHeader);
-        END;
+      HideDialog := FALSE;
+      IsHandled := FALSE;
+      OnBeforePostAndEMail(SalesHeader,HideDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
-        CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader);
-        COMMIT;
-        SendDocumentReport(SalesHeader);
-      END;
+      IF NOT HideDialog THEN
+        WITH SalesHeader DO
+          CASE "Document Type" OF
+            "Document Type"::Invoice,
+            "Document Type"::"Credit Memo":
+              IF NOT ConfirmPostAndDistribute(SalesHeader) THEN
+                EXIT;
+            ELSE
+              ErrorPostAndDistribute(SalesHeader);
+          END;
+
+      OnAfterConfirmPost(SalesHeader);
+
+      CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader);
+      COMMIT;
+      SendDocumentReport(SalesHeader);
     END;
 
     LOCAL PROCEDURE SendDocumentReport@3(VAR SalesHeader@1000 : Record 36);
@@ -112,6 +123,16 @@
         NotSupportedDocumentType := NotSupportedDocumentTypeSendingErr;
 
       ERROR(NotSupportedDocumentType,SalesHeader."Document Type");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmPost@6(SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostAndEMail@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

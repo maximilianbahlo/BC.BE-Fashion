@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                                  ENU=&Condition];
                       ToolTipML=[DEU=Legen Sie eine Bedingung für den Artikelersatz fest, die nur Informationszwecken dient und sich nicht auf den Artikelersatz auswirkt.;
                                  ENU=Specify a condition for the item substitution, which is for information only and does not affect the item substitution.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5717;
                       RunPageLink=Type=FIELD(Type),
                                   No.=FIELD(No.),
@@ -48,7 +48,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 8   ;2   ;Field     ;
@@ -66,7 +66,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Variante an, die als Ersatzartikel verwendet werden kann.;
                            ENU=Specifies the code of the variant that can be used as a substitute.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Substitute Variant Code";
                 Visible=FALSE }
 
@@ -85,7 +85,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Bedingung für diesen Ersatz vorhanden ist.;
                            ENU=Specifies that a condition exists for this substitution.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Condition }
 
     { 1900000007;0;Container;

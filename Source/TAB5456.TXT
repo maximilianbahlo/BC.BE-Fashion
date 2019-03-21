@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -84,6 +84,10 @@
                                                    CaptionML=[DEU=SocialLinks;
                                                               ENU=SocialLinks];
                                                    SubType=Json }
+    { 19  ;   ;CountryCode         ;Code10        ;ExternalName=countryCode;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[DEU=CountryCode;
+                                                              ENU=CountryCode] }
     { 22  ;   ;CreatedDate         ;DateTime      ;ExternalName=createdDate;
                                                    ExternalType=Edm.DateTimeOffset;
                                                    CaptionML=[DEU=CreatedDate;
@@ -147,7 +151,6 @@
       EXIT(GetBlobString(FIELDNO(SocialLinks)));
     END;
 
-    [Internal]
     PROCEDURE SetSocialLinksString@8(SocialLinksString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(SocialLinks),SocialLinksString);
@@ -158,7 +161,6 @@
       EXIT(GetBlobString(FIELDNO(Website)));
     END;
 
-    [Internal]
     PROCEDURE SetWebsitesString@7(WebsitesString@1000 : Text);
     BEGIN
       SetBlobString(FIELDNO(Website),WebsitesString);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,22 +16,19 @@
   {
     VAR
       Text001@1000 : TextConst '@@@="%1 = Contact Table Caption (eg. No registered email addresses found for this Contact.)";DEU=Keine registrierten E-Mail-Adressen für diesen %1 vorhanden.;ENU=No registered email addresses exist for this %1.';
-      OutlookMessageHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT;
+      OutlookMessageHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT;
 
-    [Internal]
     PROCEDURE OpenNewMessage@1(ToName@1000 : Text);
     BEGIN
       Initialize;
       NewMessage(ToName,'','','','','',TRUE);
     END;
 
-    [Internal]
     PROCEDURE NewMessageAsync@1000(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1000 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean) : Boolean;
     BEGIN
       EXIT(CreateAndSendMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,FALSE));
     END;
 
-    [Internal]
     PROCEDURE NewMessage@2(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1000 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean) : Boolean;
     BEGIN
       EXIT(CreateAndSendMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,TRUE));
@@ -47,10 +44,12 @@
       EXIT(Send);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreateMessage@26(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1007 : Text;Subject@1003 : Text;Body@1004 : Text;ShowNewMailDialogOnSend@1006 : Boolean;RunModal@1000 : Boolean);
     BEGIN
       Initialize;
+
+      OnBeforeCreateMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body);
 
       OutlookMessageHelper.Recipients := ToAddresses;
       OutlookMessageHelper.CarbonCopyRecipients := CcAddresses;
@@ -63,7 +62,6 @@
       AddBodyline(Body);
     END;
 
-    [Internal]
     PROCEDURE AddBodyline@5(TextLine@1000 : Text) : Boolean;
     BEGIN
       Initialize;
@@ -73,7 +71,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE AttachFile@21(Filename@1000 : Text);
     BEGIN
       Initialize;
@@ -82,14 +80,12 @@
         OutlookMessageHelper.AttachmentFileNames.Add(Filename);
     END;
 
-    [Internal]
     PROCEDURE Send@4() : Boolean;
     BEGIN
       Initialize;
       EXIT(OutlookMessageHelper.Send);
     END;
 
-    [Internal]
     PROCEDURE GetErrorDesc@7() : Text;
     BEGIN
       Initialize;
@@ -191,7 +187,6 @@
         OutlookMessageFactory.CreateOutlookMessage(OutlookMessageHelper);
     END;
 
-    [Internal]
     PROCEDURE TryInitializeOutlook@1002() : Boolean;
     BEGIN
       Initialize;
@@ -203,6 +198,7 @@
     VAR
       PermissionManager@1001 : Codeunit 9002;
     BEGIN
+      AddAddressToCollection('GraphSetup',GetEmailFromGraphSetupTable,TempNameValueBuffer);
       AddAddressToCollection('UserSetup',GetEmailFromUserSetupTable,TempNameValueBuffer);
       AddAddressToCollection('ContactEmail',GetContactEmailFromUserTable,TempNameValueBuffer);
       AddAddressToCollection('AuthEmail',GetAuthenticationEmailFromUserTable,TempNameValueBuffer);
@@ -244,14 +240,15 @@
     LOCAL PROCEDURE GetBasicAuthAddressFromSMTPSetup@17() : Text;
     VAR
       SMTPMailSetup@1000 : Record 409;
+      MailManagement@1001 : Codeunit 9520;
     BEGIN
       WITH SMTPMailSetup DO BEGIN
         IF NOT FINDFIRST THEN
           EXIT;
         IF Authentication = Authentication::Basic THEN
           IF "User ID" <> '' THEN
-            IF STRPOS("User ID",'@') > 0 THEN
-              EXIT("User ID");
+            IF MailManagement.CheckValidEmailAddress(GetSender) THEN
+              EXIT(GetSender);
       END;
     END;
 
@@ -303,10 +300,19 @@
         EXIT(UserSetup."E-Mail");
     END;
 
+    LOCAL PROCEDURE GetEmailFromGraphSetupTable@18() : Text;
+    VAR
+      GraphMailSetup@1000 : Record 407;
+    BEGIN
+      IF GraphMailSetup.GET THEN
+        IF GraphMailSetup.IsEnabled THEN
+          EXIT(GraphMailSetup."Sender Email");
+    END;
+
     [TryFunction]
     LOCAL PROCEDURE TryGetEmailAddressFromActiveDirectory@19(VAR ActiveDirectoryEmailAddress@1000 : Text);
     VAR
-      MailHelpers@1001 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.MailHelpers" RUNONCLIENT;
+      MailHelpers@1001 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.MailHelpers" RUNONCLIENT;
     BEGIN
       IF CANLOADTYPE(MailHelpers) THEN
         ActiveDirectoryEmailAddress := MailHelpers.TryGetEmailAddressFromActiveDirectory;
@@ -331,6 +337,11 @@
 
     [Integration]
     PROCEDURE OnGetEmailAddressFromActiveDirectory@22(VAR Email@1001 : Text;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateMessage@23(VAR ToAddresses@1004 : Text;VAR CcAddresses@1003 : Text;VAR BccAddresses@1002 : Text;VAR Subject@1001 : Text;VAR Body@1000 : Text);
     BEGIN
     END;
 

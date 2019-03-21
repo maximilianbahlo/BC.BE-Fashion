@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Verkaufsanalyseansichtsübersicht;
-               ENU=Analysis View List Sales];
+    CaptionML=[DEU=Verkaufsanalyseansichten;
+               ENU=Sales Analysis Views];
+    ApplicationArea=#Dimensions,#SalesAnalysis;
     SourceTable=Table7152;
     SourceTableView=WHERE(Analysis Area=CONST(Sales));
     DataCaptionFields=Analysis Area;
     PageType=List;
+    UsageCategory=ReportsAndAnalysis;
     CardPageID=Sales Analysis View Card;
     ActionList=ACTIONS
     {

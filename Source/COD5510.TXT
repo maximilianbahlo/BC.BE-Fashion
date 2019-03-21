@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
     VAR
       ProductionJnl@1002 : Page 5510;
       LeaveForm@1004 : Boolean;
+      IsHandled@1000 : Boolean;
     BEGIN
       MfgSetup.GET;
 
@@ -47,14 +48,18 @@
       DeleteJnlLines(ToTemplateName,ToBatchName,ProdOrder."No.",ActualLineNo);
 
       CreateJnlLines(ProdOrder,ActualLineNo);
-      REPEAT
-        LeaveForm := TRUE;
-        CLEAR(ProductionJnl);
-        ProductionJnl.Setup(ToTemplateName,ToBatchName,ProdOrder,ActualLineNo,PostingDate);
-        ProductionJnl.RUNMODAL;
-        IF DataHasChanged(ToTemplateName,ToBatchName,ProdOrder."No.",ActualLineNo) THEN
-          LeaveForm := CONFIRM(Text001,TRUE);
-      UNTIL LeaveForm;
+
+      IsHandled := FALSE;
+      OnBeforeRunProductionJnl(ToTemplateName,ToBatchName,ProdOrder,ActualLineNo,PostingDate,IsHandled);
+      IF NOT IsHandled THEN
+        REPEAT
+          LeaveForm := TRUE;
+          CLEAR(ProductionJnl);
+          ProductionJnl.Setup(ToTemplateName,ToBatchName,ProdOrder,ActualLineNo,PostingDate);
+          ProductionJnl.RUNMODAL;
+          IF DataHasChanged(ToTemplateName,ToBatchName,ProdOrder."No.",ActualLineNo) THEN
+            LeaveForm := CONFIRM(Text001,TRUE);
+        UNTIL LeaveForm;
 
       DeleteJnlLines(ToTemplateName,ToBatchName,ProdOrder."No.",ActualLineNo);
     END;
@@ -209,8 +214,7 @@
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
-        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -220,14 +224,17 @@
         ItemJnlLine."Reason Code" := ItemJnlBatch."Reason Code";
         ItemJnlLine."Posting No. Series" := ItemJnlBatch."Posting No. Series";
 
+        OnBeforeInsertConsumptionJnlLine(ItemJnlLine,ProdOrderComp,ProdOrderLine,Level);
         ItemJnlLine.INSERT;
-        OnAfterInsertItemJnlLine(ItemJnlLine);
+        OnAfterInsertConsumptionJnlLine(ItemJnlLine);
 
         IF Item."Item Tracking Code" <> '' THEN
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
       END;
 
       NextLineNo += 10000;
+
+      OnAfterInsertConsumptionJnlLine(ItemJnlLine);
     END;
 
     LOCAL PROCEDURE InsertOutputJnlLine@11(ProdOrderRtngLine@1001 : Record 5409;ProdOrderLine@1000 : Record 5406);
@@ -324,8 +331,9 @@
         ItemJnlLine."Reason Code" := ItemJnlBatch."Reason Code";
         ItemJnlLine."Posting No. Series" := ItemJnlBatch."Posting No. Series";
 
+        OnBeforeInsertOutputJnlLine(ItemJnlLine,ProdOrderRtngLine,ProdOrderLine);
         ItemJnlLine.INSERT;
-        OnAfterInsertItemJnlLine(ItemJnlLine);
+        OnAfterInsertOutputJnlLine(ItemJnlLine);
 
         IF ProdOrderRtngLine."Next Operation No." = '' THEN // Last or no Routing Line
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
@@ -367,6 +375,9 @@
 
       ToBatchName := '';
       User := UPPERCASE(USERID); // Uppercase in case of Windows Login
+
+      OnAfterSetTemplateAndBatchName(ItemJnlTemplate,User);
+
       IF User <> '' THEN
         IF (STRLEN(User) < MAXSTRLEN(ItemJnlLine."Journal Batch Name")) AND (ItemJnlLine."Journal Batch Name" <> '') THEN
           ToBatchName := COPYSTR(ItemJnlLine."Journal Batch Name",1,MAXSTRLEN(ItemJnlLine."Journal Batch Name") - 1) + 'A'
@@ -388,7 +399,8 @@
       COMMIT;
     END;
 
-    LOCAL PROCEDURE DeleteJnlLines@5(TemplateName@1003 : Code[10];BatchName@1002 : Code[10];ProdOrderNo@1001 : Code[20];ProdOrderLineNo@1000 : Integer);
+    [External]
+    PROCEDURE DeleteJnlLines@5(TemplateName@1003 : Code[10];BatchName@1002 : Code[10];ProdOrderNo@1001 : Code[20];ProdOrderLineNo@1000 : Integer);
     VAR
       ItemJnlLine2@1005 : Record 83;
       ReservEntry@1004 : Record 337;
@@ -406,6 +418,7 @@
             ReservEntry.DELETEALL(TRUE);
         UNTIL ItemJnlLine2.NEXT = 0;
 
+        OnBeforeDeleteAllItemJnlLine(ItemJnlLine2);
         ItemJnlLine2.DELETEALL(TRUE);
       END;
     END;
@@ -454,14 +467,41 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInsertItemJnlLine@12(VAR ItemJournalLine@1000 : Record 83);
+    LOCAL PROCEDURE OnAfterInsertConsumptionJnlLine@14(VAR ItemJournalLine@1003 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertOutputJnlLine@12(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetTemplateAndBatchName@18(VAR ItemJournalTemplate@1001 : Record 82;User@1000 : Text[65]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertConsumptionJnlLine@9(VAR ItemJournalLine@1003 : Record 83;ProdOrderComp@1002 : Record 5407;ProdOrderLine@1001 : Record 5406;Level@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertOutputJnlLine@16(VAR ItemJournalLine@1000 : Record 83;ProdOrderRtngLine@1002 : Record 5409;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteAllItemJnlLine@13(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunProductionJnl@15(ToTemplateName@1001 : Code[10];ToBatchName@1000 : Code[10];ProdOrder@1002 : Record 5405;ActualLineNo@1003 : Integer;PostingDate@1004 : Date;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

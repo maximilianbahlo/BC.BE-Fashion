@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     OnRun=VAR
             IncomingDocument@1000 : Record 130;
+            CompanyInformation@1004 : Record 79;
             JobQueueEntry@1002 : Record 472;
             AzureADMgt@1003 : Codeunit 6300;
             JobQueueEntryFound@1001 : Boolean;
@@ -18,11 +19,12 @@
             JobQueueEntryFound :=
               JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"OCR - Receive from Service");
             IF JobQueueEntryFound THEN BEGIN
+              CompanyInformation.GET;
               IncomingDocument.SETFILTER(
                 "OCR Status",'%1|%2',
                 IncomingDocument."OCR Status"::Sent,
                 IncomingDocument."OCR Status"::"Awaiting Verification");
-              IF IncomingDocument.ISEMPTY AND AzureADMgt.IsSaaS THEN
+              IF IncomingDocument.ISEMPTY AND AzureADMgt.IsSaaS AND CompanyInformation."Demo Company" THEN
                 JobQueueEntry.SetStatus(JobQueueEntry.Status::"On Hold")
               ELSE
                 IF JobQueueEntry.Status = JobQueueEntry.Status::"On Hold" THEN
@@ -37,7 +39,6 @@
       DownloadCountMsg@1000 : TextConst '@@@="%1 = a number, e.g. 0, 1, 4.";DEU=%1 Belege wurden empfangen.;ENU=%1 documents have been received.';
       AwaitingCountMsg@1001 : TextConst '@@@="%1 = a number, e.g. 0, 1, 4.";DEU=Sie haben %1 Belege, die eine manuelle Verifizierung der OCR-Werte erfordern, bevor die Belege empfangen werden können.;ENU=You have %1 documents that require you to manually verify the OCR values before the documents can be received.';
 
-    [Internal]
     PROCEDURE GetDocuments@1();
     VAR
       IncomingDocument@1003 : Record 130;

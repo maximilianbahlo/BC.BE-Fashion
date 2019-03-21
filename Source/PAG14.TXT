@@ -2,19 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkäufer/Einkäufer;
-               ENU=Salespersons/Purchasers];
+               ENU=Salespeople/Purchasers];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table13;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Salesperson/Purchaser Card;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,PDM;
-                                ENU=New,Process,Report,PDM];
     OnInit=VAR
              SegmentLine@1000 : Record 5077;
            BEGIN
@@ -45,9 +45,9 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=&Teams;
                                  ENU=Tea&ms];
-                      ToolTipML=[DEU=Zeigt sämtliche Teams an oder ermöglicht deren Bearbeitung, von denen der Vertriebsmitarbeiter/Einkäufer ein Mitglied ist.;
+                      ToolTipML=[DEU=Zeigt sämtliche Teams an oder ermöglicht deren Bearbeitung, von denen der Verkäufer/Einkäufer ein Mitglied ist.;
                                  ENU=View or edit any teams that the salesperson/purchaser is a member of.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5107;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
@@ -109,9 +109,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Ka&mpagnen;
                                  ENU=C&ampaigns];
-                      ToolTipML=[DEU=Zeigt sämtliche Kampagnen an oder ermöglicht deren Bearbeitung, denen der Vertriebsmitarbeiter/Einkäufer zugewiesen ist.;
+                      ToolTipML=[DEU=Zeigt sämtliche Kampagnen an oder ermöglicht deren Bearbeitung, denen der Verkäufer/Einkäufer zugewiesen ist.;
                                  ENU=View or edit any campaigns that the salesperson/purchaser is assigned to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5087;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
@@ -171,34 +171,6 @@
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=PDM;
-                                 ENU=PDM];
-                      Description=FN }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Kalender;
-                                 ENU=Calendar];
-                      Description=FN;
-                      RunObject=Page 5079447;
-                      Promoted=Yes;
-                      Image=Calendar;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter Aufgaben;
-                                 ENU=Employees To-Do List];
-                      Description=FN;
-                      RunObject=Page 5079439;
-                      Promoted=Yes;
-                      Image=Task;
-                      PromotedCategory=Category4 }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
-                                 ENU=Model Status Matrix];
-                      Description=FN;
-                      RunObject=Page 5138690;
-                      Promoted=Yes;
-                      Image=Status;
-                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -248,8 +220,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 10      ;3   ;Action    ;
                       Name=ManageCRMCoupling;

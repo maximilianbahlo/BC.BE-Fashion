@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -25,6 +25,23 @@
                     InitLogInteraction;
                 END;
 
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Sales Invoice Header".FINDSET THEN
+                       REPEAT
+                         IF "Sales Invoice Header"."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(
+                             SegManagement.SalesInvoiceInterDocType,"Sales Invoice Header"."No.",0,0,DATABASE::Contact,
+                             "Sales Invoice Header"."Bill-to Contact No.","Sales Invoice Header"."Salesperson Code",
+                             "Sales Invoice Header"."Campaign No.","Sales Invoice Header"."Posting Description",'')
+                         ELSE
+                           SegManagement.LogDocument(
+                             SegManagement.SalesInvoiceInterDocType,"Sales Invoice Header"."No.",0,0,DATABASE::Customer,
+                             "Sales Invoice Header"."Bill-to Customer No.","Sales Invoice Header"."Salesperson Code",
+                             "Sales Invoice Header"."Campaign No.","Sales Invoice Header"."Posting Description",'');
+                       UNTIL "Sales Invoice Header".NEXT = 0;
+                 END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -34,11 +51,10 @@
                DataItemTableView=SORTING(No.);
                ReqFilterHeadingML=[DEU=Geb. Verkaufsrechnung;
                                    ENU=Posted Sales Invoice];
-               OnAfterGetRecord=BEGIN
-                                  IF GLOBALLANGUAGE = Language.GetLanguageID("Language Code") THEN
-                                    CurrReport.LANGUAGE := Language.GetLanguageID("Language Code")
-                                  ELSE
-                                    CurrReport.LANGUAGE := Language.GetLanguageID('ENU');
+               OnAfterGetRecord=VAR
+                                  Handled@1000 : Boolean;
+                                BEGIN
+                                  CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
 
                                   FormatAddressFields("Sales Invoice Header");
                                   FormatDocumentFields("Sales Invoice Header");
@@ -50,19 +66,8 @@
 
                                   GetLineFeeNoteOnReportHist("No.");
 
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN BEGIN
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          SegManagement.SalesInvoiceInterDocType,"No.",0,0,DATABASE::Contact,"Bill-to Contact No.","Salesperson Code",
-                                          "Campaign No.","Posting Description",'')
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          SegManagement.SalesInvoiceInterDocType,"No.",0,0,DATABASE::Customer,"Bill-to Customer No.","Salesperson Code",
-                                          "Campaign No.","Posting Description",'');
-                                    END;
-
                                   OnAfterGetRecordSalesInvoiceHeader("Sales Invoice Header");
+                                  OnGetReferenceText("Sales Invoice Header",ReferenceText,Handled);
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -131,7 +136,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Sales Inv.-Printed","Sales Invoice Header");
                               END;
                                }
@@ -150,7 +155,7 @@
     { 147 ;3   ;Column  ;CompanyInfo3Picture ;
                SourceExpr=CompanyInfo3.Picture }
 
-    { 1   ;3   ;Column  ;DocumentCaption     ;
+    { 1   ;3   ;Column  ;DocumentCaptionCopyText;
                SourceExpr=STRSUBSTNO(DocumentCaption,CopyText) }
 
     { 4   ;3   ;Column  ;CustAddr1           ;
@@ -351,7 +356,7 @@
                SourceExpr=DimText }
 
     { 161 ;4   ;Column  ;Number_Integer      ;
-               SourceExpr=DimensionLoop1.Number }
+               SourceExpr=Number }
 
     { 93  ;4   ;Column  ;DimensionsCaption   ;
                SourceExpr=DimensionsCaptionLbl }
@@ -649,7 +654,6 @@
                                  }
 
     { 185 ;5   ;Column  ;TempPostedAsmLineUOMCode;
-               DecimalPlaces=0:5;
                SourceExpr=GetUOMText(TempPostedAsmLine."Unit of Measure Code") }
 
     { 183 ;5   ;Column  ;TempPostedAsmLineQuantity;
@@ -657,7 +661,6 @@
                SourceExpr=TempPostedAsmLine.Quantity }
 
     { 178 ;5   ;Column  ;TempPostedAsmLineVariantCode;
-               DecimalPlaces=0:5;
                SourceExpr=BlanksForIndent + TempPostedAsmLine."Variant Code" }
 
     { 184 ;5   ;Column  ;TempPostedAsmLineDesc;
@@ -1092,6 +1095,13 @@
       LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@18() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     LOCAL PROCEDURE InitializeShipmentBuffer@6();
     VAR
       SalesShipmentHeader@1000 : Record 110;
@@ -1204,7 +1214,7 @@
           IF ABS(SalesShipmentLine.Quantity) <= ABS(TotalQuantity - SalesInvoiceLine.Quantity) THEN
             TotalQuantity := TotalQuantity - SalesShipmentLine.Quantity
           ELSE BEGIN
-            IF ABS(SalesShipmentLine.Quantity)  > ABS(TotalQuantity) THEN
+            IF ABS(SalesShipmentLine.Quantity) > ABS(TotalQuantity) THEN
               SalesShipmentLine.Quantity := TotalQuantity;
             Quantity :=
               SalesShipmentLine.Quantity - (TotalQuantity - SalesInvoiceLine.Quantity);
@@ -1213,12 +1223,10 @@
             SalesInvoiceLine.Quantity := SalesInvoiceLine.Quantity - Quantity;
 
             IF SalesShipmentHeader.GET(SalesShipmentLine."Document No.") THEN
-              BEGIN
-                AddBufferEntry(
-                  SalesInvoiceLine,
-                  Quantity,
-                  SalesShipmentHeader."Posting Date");
-              END;
+              AddBufferEntry(
+                SalesInvoiceLine,
+                Quantity,
+                SalesShipmentHeader."Posting Date");
           END;
         UNTIL (SalesShipmentLine.NEXT = 0) OR (TotalQuantity = 0);
     END;
@@ -1231,9 +1239,9 @@
       SalesInvoiceLine.SETRANGE("Shipment No.",SalesShipmentLine."Document No.");
       SalesInvoiceLine.SETRANGE("Shipment Line No.",SalesShipmentLine."Line No.");
       IF SalesInvoiceLine.FIND('-') THEN
-         REPEAT
-            SalesShipmentLine.Quantity := SalesShipmentLine.Quantity - SalesInvoiceLine.Quantity;
-         UNTIL SalesInvoiceLine.NEXT = 0;
+        REPEAT
+          SalesShipmentLine.Quantity := SalesShipmentLine.Quantity - SalesInvoiceLine.Quantity;
+        UNTIL SalesInvoiceLine.NEXT = 0;
     END;
 
     PROCEDURE AddBufferEntry@3(SalesInvoiceLine@1001 : Record 113;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
@@ -1254,14 +1262,19 @@
         Type := SalesInvoiceLine.Type;
         "No." := SalesInvoiceLine."No.";
         Quantity := QtyOnShipment;
-       "Posting Date" := PostingDate;
+        "Posting Date" := PostingDate;
         INSERT;
         NextEntryNo := NextEntryNo + 1
       END;
     END;
 
     LOCAL PROCEDURE DocumentCaption@4() : Text[250];
+    VAR
+      DocCaption@1000 : Text;
     BEGIN
+      OnBeforeGetDocumentCaption("Sales Invoice Header",DocCaption);
+      IF DocCaption <> '' THEN
+        EXIT(DocCaption);
       IF "Sales Invoice Header"."Prepayment Invoice" THEN
         EXIT(Text010);
       EXIT(Text004);
@@ -1317,7 +1330,7 @@
           EXIT;
       END;
       REPEAT
-        IF ItemLedgerEntry.GET(ValueEntry."Item Ledger Entry No.") THEN BEGIN
+        IF ItemLedgerEntry.GET(ValueEntry."Item Ledger Entry No.") THEN
           IF ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Sales Shipment" THEN BEGIN
             SalesShipmentLine.GET(ItemLedgerEntry."Document No.",ItemLedgerEntry."Document Line No.");
             IF SalesShipmentLine.AsmToShipmentExists(PostedAsmHeader) THEN BEGIN
@@ -1328,7 +1341,6 @@
                 UNTIL PostedAsmLine.NEXT = 0;
             END;
           END;
-        END;
       UNTIL ValueEntry.NEXT = 0;
     END;
 
@@ -1383,17 +1395,13 @@
       LineFeeNoteOnReportHist.SETRANGE("Language Code",Customer."Language Code");
       IF LineFeeNoteOnReportHist.FINDSET THEN BEGIN
         REPEAT
-          TempLineFeeNoteOnReportHist.INIT;
-          TempLineFeeNoteOnReportHist.COPY(LineFeeNoteOnReportHist);
-          TempLineFeeNoteOnReportHist.INSERT;
+          InsertTempLineFeeNoteOnReportHist(LineFeeNoteOnReportHist,TempLineFeeNoteOnReportHist);
         UNTIL LineFeeNoteOnReportHist.NEXT = 0;
       END ELSE BEGIN
         LineFeeNoteOnReportHist.SETRANGE("Language Code",Language.GetUserLanguage);
         IF LineFeeNoteOnReportHist.FINDSET THEN
           REPEAT
-            TempLineFeeNoteOnReportHist.INIT;
-            TempLineFeeNoteOnReportHist.COPY(LineFeeNoteOnReportHist);
-            TempLineFeeNoteOnReportHist.INSERT;
+            InsertTempLineFeeNoteOnReportHist(LineFeeNoteOnReportHist,TempLineFeeNoteOnReportHist);
           UNTIL LineFeeNoteOnReportHist.NEXT = 0;
       END;
     END;
@@ -1428,8 +1436,27 @@
       AmtInclVATRemainderAfterRoundingLCY2 := AmtInclVATLCY - TempVATAmountLineLCY2."Amount Including VAT";
     END;
 
+    LOCAL PROCEDURE InsertTempLineFeeNoteOnReportHist@15(VAR LineFeeNoteOnReportHist@1000 : Record 1053;VAR TempLineFeeNoteOnReportHist@1001 : TEMPORARY Record 1053);
+    BEGIN
+      REPEAT
+        TempLineFeeNoteOnReportHist.INIT;
+        TempLineFeeNoteOnReportHist.COPY(LineFeeNoteOnReportHist);
+        TempLineFeeNoteOnReportHist.INSERT;
+      UNTIL TempLineFeeNoteOnReportHist.NEXT = 0;
+    END;
+
     [Integration(DEFAULT,TRUE)]
     PROCEDURE OnAfterGetRecordSalesInvoiceHeader@1213(SalesInvoiceHeader@1213 : Record 112);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDocumentCaption@20(SalesInvoiceHeader@1000 : Record 112;VAR DocCaption@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnGetReferenceText@1214(SalesInvoiceHeader@1000 : Record 112;VAR ReferenceText@1001 : Text[80];VAR Handled@1002 : Boolean);
     BEGIN
     END;
 
@@ -1503,8 +1530,8 @@
         <Field Name="CompanyInfo3Picture">
           <DataField>CompanyInfo3Picture</DataField>
         </Field>
-        <Field Name="DocumentCaption">
-          <DataField>DocumentCaption</DataField>
+        <Field Name="DocumentCaptionCopyText">
+          <DataField>DocumentCaptionCopyText</DataField>
         </Field>
         <Field Name="CustAddr1">
           <DataField>CustAddr1</DataField>
@@ -4950,7 +4977,7 @@
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5240,7 +5267,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.17638cm</Height>
+                                    <Height>0.15678cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5290,7 +5317,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.17638cm</Height>
+                                    <Height>0.15678cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5334,7 +5361,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5406,7 +5433,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5690,7 +5717,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5968,7 +5995,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6012,7 +6039,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6280,7 +6307,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.33318cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6686,7 +6713,8 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Height>2.82222cm</Height>
+                              <Top>0.17639cm</Top>
+                              <Height>2.64583cm</Height>
                               <Width>18.10328cm</Width>
                               <ZIndex>3</ZIndex>
                               <Style />
@@ -7053,7 +7081,7 @@ Cstr(Fields!PostingDate_SalesInvHdr.Value) + Chr(177) +
 Cstr(Fields!DueDate_SalesInvHeader.Value) + Chr(177) + 
 Cstr(Cstr(Fields!PricesInclVATYesNo.Value)) + Chr(177) + 
 Cstr(First(Fields!DocDate_SalesInvoiceHdr.Value)) + Chr(177) + 
-Cstr(First(Fields!DocumentCaption.Value)) + Chr(177) + 
+Cstr(First(Fields!DocumentCaptionCopyText.Value)) + Chr(177) + 
 Cstr(Fields!SalesPurchPersonName.Value) + Chr(177) + 
 Chr(177) + 
 Cstr(Fields!PaymentTermsDescription.Value) + Chr(177) + 
@@ -9105,7 +9133,6 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                           <KeepTogether>true</KeepTogether>
                           <Style />
                         </Rectangle>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -10180,7 +10207,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                 <VerticalAlign>Top</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="STRSUBSTNOText004CopyText1">
+            <Textbox Name="ReportCaption">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>

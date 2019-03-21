@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
             PurchCalcDiscByType@1006 : Codeunit 66;
             ShouldRedistributeInvoiceAmount@1000 : Boolean;
           BEGIN
+            OnBeforeRun(Rec);
+
             TESTFIELD("Document Type","Document Type"::"Blanket Order");
             ShouldRedistributeInvoiceAmount := PurchCalcDiscByType.ShouldRedistributeInvoiceDiscountAmount(Rec);
 
@@ -122,6 +124,8 @@
                 END;
               UNTIL PurchBlanketOrderLine.NEXT = 0;
 
+            OnAfterInsertAllPurchOrderLines(Rec,PurchOrderHeader);
+
             IF PurchSetup."Default Posting Date" = PurchSetup."Default Posting Date"::"No Date" THEN BEGIN
               PurchOrderHeader."Posting Date" := 0D;
               PurchOrderHeader.MODIFY;
@@ -135,7 +139,10 @@
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchOrderHeader);
+
             COMMIT;
+
+            OnAfterRun(Rec,PurchOrderHeader);
           END;
 
   }
@@ -162,8 +169,8 @@
         PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
         PurchOrderHeader."No." := '';
         PurchOrderHeader.InitRecord;
-
         PurchOrderLine.LOCKTABLE;
+        OnBeforeInsertPurchOrderHeader(PurchOrderHeader,PurchHeader);
         PurchOrderHeader.INSERT(TRUE);
 
         IF "Order Date" = 0D THEN
@@ -179,7 +186,7 @@
         PurchOrderHeader.VALIDATE("Posting Date");
 
         PurchOrderHeader."Prepayment %" := PrepmtPercent;
-        OnBeforeInsertPurchOrderHeader(PurchOrderHeader,PurchHeader);
+        OnBeforePurchOrderHeaderModify(PurchOrderHeader,PurchHeader);
         PurchOrderHeader.MODIFY;
       END;
     END;
@@ -214,6 +221,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterRun@11(VAR PurchaseHeader@1000 : Record 38;VAR PurchOrderHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@9(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPurchOrderLineInsert@8(VAR PurchaseLine@1000 : Record 39);
     BEGIN
     END;
@@ -225,6 +242,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@7(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;BlanketOrderPurchLine@1002 : Record 39;BlanketOrderPurchHeader@1003 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertAllPurchOrderLines@10(BlanketOrderPurchHeader@1000 : Record 38;OrderPurchHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchOrderHeaderModify@5(VAR PurchOrderHeader@1001 : Record 38;BlanketOrderPurchHeader@1000 : Record 38);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                              ENU=Cost Center Dimension];
                   ToolTipML=[DEU=Gibt die neue Kostenträgerdimension an.;
                              ENU=Specifies the new cost object dimension.];
-                  ApplicationArea=#CostAccounting;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=NewCCDimension;
                   TableRelation=Dimension;
                   OnValidate=BEGIN
@@ -78,7 +78,7 @@
                              ENU=Cost Object Dimension];
                   ToolTipML=[DEU=Gibt an, wo Sie Kosten zuweisen sollten.;
                              ENU=Specifies where you should assign costs.];
-                  ApplicationArea=#CostAccounting;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=NewCODimension;
                   TableRelation=Dimension;
                   OnValidate=BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,8 @@
 
       WhseShptHeader."Document Status" := WhseShptHeader.GetDocumentStatus(0);
       WhseShptHeader.MODIFY;
+
+      OnAfterGetOutboundDocs(WhseShptHeader);
     END;
 
     [External]
@@ -69,17 +71,6 @@
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
 
-      // Fashion...
-      IF (WhseShptHeader."Destination Type" = WhseShptHeader."Destination Type"::Customer) AND
-        (WhseShptHeader."Destination No." <> '')
-      THEN BEGIN
-        WhseRqst.FILTERGROUP(2);
-        WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-        WhseRqst.SETRANGE("Destination No.",WhseShptHeader."Destination No.");
-        WhseRqst.FILTERGROUP(0);
-      END;
-      // ...Fashion
-
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
       IF SourceDocSelection.RUNMODAL <> ACTION::LookupOK THEN
@@ -93,20 +84,20 @@
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
 
-      WhseShptHeader.GET(WhseShptHeader."No.");   // Fashion
-
       WhseShptHeader."Document Status" :=
         WhseShptHeader.GetDocumentStatus(0);
       WhseShptHeader.MODIFY;
+
+      OnAfterGetSingleOutboundDoc(WhseShptHeader);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreateFromSalesOrder@3(SalesHeader@1000 : Record 36);
     BEGIN
       ShowResult(CreateFromSalesOrderHideDialog(SalesHeader));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreateFromSalesOrderHideDialog@15(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       WhseRqst@1001 : Record 5765;
@@ -201,62 +192,59 @@
     PROCEDURE CheckSalesHeader@7(SalesHeader@1000 : Record 36;ShowError@1001 : Boolean) : Boolean;
     VAR
       SalesLine@1002 : Record 37;
-      SalesLine2@1003 : Record 37;
       CurrItemVariant@1010 : Record 5401;
-      Item@1005 : Record 27;
       SalesOrder@1004 : Page 42;
       QtyOutstandingBase@1006 : Decimal;
       RecordNo@1007 : Integer;
       TotalNoOfRecords@1008 : Integer;
+      LocationCode@1005 : Code[10];
     BEGIN
       WITH SalesHeader DO BEGIN
         IF NOT ("Shipping Advice" = "Shipping Advice"::Complete) THEN
           EXIT(FALSE);
 
-        SalesLine.SETCURRENTKEY("Document Type",Type,"No.");
+        SalesLine.SETCURRENTKEY("Document Type",Type,"No.","Variant Code");
         SalesLine.SETRANGE("Document Type","Document Type");
         SalesLine.SETRANGE("Document No.","No.");
         SalesLine.SETRANGE(Type,SalesLine.Type::Item);
-        IF SalesLine.FINDSET THEN BEGIN
-          SalesLine2.COPYFILTERS(SalesLine);
-          SalesLine2.SETCURRENTKEY("Document Type","Document No.","Location Code");
-          SalesLine2.SETFILTER("Location Code",'<> %1',SalesLine."Location Code");
-          IF SalesLine2.FINDSET THEN BEGIN
-            REPEAT
-              Item.GET(SalesLine2."No.");
-              IF Item.Type = Item.Type::Inventory THEN BEGIN
-                IF ShowError THEN
-                  ERROR(Text001,FIELDCAPTION("Shipping Advice"),"Shipping Advice",
-                    SalesOrder.CAPTION,"No.",SalesLine.Type);
-                EXIT(TRUE);
-              END;
-            UNTIL SalesLine2.NEXT = 0;
-          END;
+        IF SalesLine.FINDSET THEN
+          REPEAT
+            IF SalesLine.IsInventoriableItem THEN
+              SalesLine.MARK(TRUE);
+          UNTIL SalesLine.NEXT = 0;
+        SalesLine.MARKEDONLY(TRUE);
 
+        IF SalesLine.FINDSET THEN BEGIN
+          LocationCode := SalesLine."Location Code";
           SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
           TotalNoOfRecords := SalesLine.COUNT;
           REPEAT
-            Item.GET(SalesLine."No.");
-            IF Item.Type = Item.Type::Inventory THEN BEGIN
-              RecordNo += 1;
-              IF EqualItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code") THEN
-                QtyOutstandingBase += SalesLine."Outstanding Qty. (Base)"
-              ELSE BEGIN
-                IF CheckAvailability(
-                     CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
-                     SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
-                THEN
-                  EXIT(TRUE);
-                SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
-                QtyOutstandingBase := SalesLine."Outstanding Qty. (Base)";
-              END;
-              IF RecordNo = TotalNoOfRecords THEN BEGIN // last record
-                IF CheckAvailability(
-                     CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
-                     SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
-                THEN
-                  EXIT(TRUE);
-              END;
+            RecordNo += 1;
+
+            IF SalesLine."Location Code" <> LocationCode THEN BEGIN
+              IF ShowError THEN
+                ERROR(Text001,FIELDCAPTION("Shipping Advice"),"Shipping Advice",
+                  SalesOrder.CAPTION,"No.",SalesLine.Type);
+              EXIT(TRUE);
+            END;
+
+            IF EqualItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code") THEN
+              QtyOutstandingBase += SalesLine."Outstanding Qty. (Base)"
+            ELSE BEGIN
+              IF CheckAvailability(
+                   CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
+                   SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
+              THEN
+                EXIT(TRUE);
+              SetItemVariant(CurrItemVariant,SalesLine."No.",SalesLine."Variant Code");
+              QtyOutstandingBase := SalesLine."Outstanding Qty. (Base)";
+            END;
+            IF RecordNo = TotalNoOfRecords THEN BEGIN // last record
+              IF CheckAvailability(
+                   CurrItemVariant,QtyOutstandingBase,SalesLine."Location Code",
+                   SalesOrder.CAPTION,DATABASE::"Sales Line","Document Type","No.",ShowError)
+              THEN
+                EXIT(TRUE);
             END;
           UNTIL SalesLine.NEXT = 0; // sorted by item
         END;
@@ -378,43 +366,6 @@
       EXIT((CurrItemVariant."Item No." = ItemNo) AND (CurrItemVariant.Code = VariantCode));
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateFromSalesOrderForLogist_FN@5079201(SalesHeader@5079201 : Record 36;VAR WarehouseShipmentHeader_RPT@5079200 : Record 7320);
-    VAR
-      WhseRqst@5079204 : Record 5765;
-      WhseShptHeader@5079203 : Record 7320;
-      GetSourceDocuments@5079202 : Report 5753;
-      Text001_L@5079205 : TextConst 'DEU=Auftrag nicht freigegeben (%1).';
-    BEGIN
-      // Fashion WHS...
-      WITH SalesHeader DO BEGIN
-        //!!TESTFIELD(Status,Status::Released);     //FN WHS Auskommentiert
-
-        IF WhseShpmntConflict("Document Type","No.","Shipping Advice") THEN
-          ERROR(Text003,FORMAT("Shipping Advice"));
-        CheckSalesHeader(SalesHeader,TRUE);
-        WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
-        WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
-        GetRequireShipRqst(WhseRqst);
-      END;
-
-      IF WhseRqst.FINDFIRST THEN BEGIN
-        GetSourceDocuments.USEREQUESTPAGE(FALSE);
-        GetSourceDocuments.SETTABLEVIEW(WhseRqst);
-        GetSourceDocuments.RUNMODAL;
-        GetSourceDocuments.GetLastShptHeader(WhseShptHeader);
-
-        WarehouseShipmentHeader_RPT := WhseShptHeader;
-      END;
-      // ...Fashion WHS
-    END;
-
     LOCAL PROCEDURE FindWarehouseRequestForSalesOrder@17(VAR WhseRqst@1000 : Record 5765;SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
@@ -474,10 +425,17 @@
         MESSAGE(Text004,WarehouseRequest.TABLECAPTION);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetOutboundDocs@18(VAR WarehouseShipmentHeader@1000 : Record 7320);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSingleOutboundDoc@28(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

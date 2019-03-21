@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -87,8 +87,8 @@
                 DrillDown=No;
                 CaptionML=[DEU=Benutzer-ID;
                            ENU=User ID];
-                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver-Authentifizierung bei Dynamics NAV anmeldet.;
-                           ENU=Specifies the user ID of a user who is using Database Server Authentication to log on to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver-Authentifizierung bei Business Central anmeldet.;
+                           ENU=Specifies the user ID of a user who is using Database Server Authentication to log on to Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Editable=FALSE;
@@ -125,7 +125,7 @@
                 Editable=False;
                 LookupPageID=Profile List;
                 OnValidate=BEGIN
-                             SetExperienceToSuite("Profile ID");
+                             SetExperienceToEssential("Profile ID");
                            END;
 
                 OnAssistEdit=VAR
@@ -145,19 +145,19 @@
                            ENU=Language ID];
                 ToolTipML=[DEU=Gibt die ID der Sprache an, in der Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the ID of the language that Microsoft Windows is set up to run for the selected user.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Language ID";
                 OnValidate=VAR
-                             ApplicationManagement@1001 : Codeunit 1;
+                             LanguageManagement@1001 : Codeunit 43;
                            BEGIN
-                             ApplicationManagement.ValidateApplicationlLanguage("Language ID");
+                             LanguageManagement.ValidateApplicationLanguage("Language ID");
                            END;
 
                 OnLookup=VAR
-                           ApplicationManagement@1002 : Codeunit 1;
+                           LanguageManagement@1002 : Codeunit 43;
                          BEGIN
-                           ApplicationManagement.LookupApplicationlLanguage("Language ID");
+                           LanguageManagement.LookupApplicationLanguage("Language ID");
 
                            IF "Language ID" <> xRec."Language ID" THEN
                              VALIDATE("Language ID","Language ID");
@@ -222,7 +222,7 @@
       AccountantTxt@1002 : TextConst '@@@=Please translate all caps;DEU=BUCHHALTER;ENU=ACCOUNTANT';
       ProjectManagerTxt@1003 : TextConst '@@@=Please translate all caps;DEU=PROJEKT-MANAGER;ENU=PROJECT MANAGER';
       TeamMemberTxt@1001 : TextConst '@@@=Please translate all caps;DEU=TEAMMITGLIED;ENU=TEAM MEMBER';
-      ExperienceMsg@1004 : TextConst 'DEU=Sie wechseln zu einem Rollencenter, das mehr Funktionen bietet. Um die volle Funktionalität für diese Rolle anzuzeigen, wird Ihre Experience-Einstellung auf "Suite" eingestellt.;ENU=You are changing to a Role Center that has more functionality. To display the full functionality for this role, your Experience setting will be set to Suite.';
+      ExperienceMsg@1004 : TextConst 'DEU=Sie wechseln zu einem Rollencenter, das mehr Funktionen bietet. Um die volle Funktionalität für diese Rolle anzuzeigen, wird Ihre Einstellung für "Erfahrung" auf "Essential" festgelegt.;ENU=You are changing to a Role Center that has more functionality. To display the full functionality for this role, your Experience setting will be set to Essential.';
       ProfileID@1005 : Code[30];
 
     LOCAL PROCEDURE HideExternalUsers@5();
@@ -240,24 +240,22 @@
       FILTERGROUP := OriginalFilterGroup;
     END;
 
-    PROCEDURE SetExperienceToSuite@8(SelectedProfileID@1003 : Text[30]);
+    PROCEDURE SetExperienceToEssential@8(SelectedProfileID@1003 : Text[30]);
     VAR
-      ApplicationAreaSetup@1002 : Record 9178;
+      ExperienceTierSetup@1004 : Record 9176;
+      ApplicationAreaMgmtFacade@1002 : Codeunit 9179;
       CompanyInformationMgt@1001 : Codeunit 1306;
-      ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Suite,,,,,Custom,,,,,Advanced';
     BEGIN
-      IF CompanyInformationMgt.IsDemoCompany THEN BEGIN
-        ApplicationAreaSetup.GetExperienceTierCurrentCompany(ExperienceTier);
-        IF ExperienceTier = ExperienceTier::Basic THEN
-          IF (SelectedProfileID = TeamMemberTxt) OR
-             (SelectedProfileID = AccountantTxt) OR
-             (SelectedProfileID = ProjectManagerTxt)
-          THEN BEGIN
-            MESSAGE(ExperienceMsg);
-            ExperienceTier := ExperienceTier::Suite;
-            ApplicationAreaSetup.SetExperienceTierCurrentCompany(ExperienceTier);
-          END;
-      END;
+      IF CompanyInformationMgt.IsDemoCompany THEN
+        IF ExperienceTierSetup.GET(COMPANYNAME) THEN
+          IF ExperienceTierSetup.Basic THEN
+            IF (SelectedProfileID = TeamMemberTxt) OR
+               (SelectedProfileID = AccountantTxt) OR
+               (SelectedProfileID = ProjectManagerTxt)
+            THEN BEGIN
+              MESSAGE(ExperienceMsg);
+              ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+            END;
     END;
 
     BEGIN

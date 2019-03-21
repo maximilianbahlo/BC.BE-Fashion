@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,7 @@
                                   FormatAddress.ContactAddr(ContactAddress,SegmentLineContact);
 
                                   IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
+                                    IF NOT IsReportInPreviewMode THEN
                                       SegManagement.LogDocument(
                                         17,'',0,0,DATABASE::Contact,SegmentLineContact."No.",'','','','');
                                 END;
@@ -242,6 +242,13 @@
       LogInteraction@1001 : Boolean;
       LogInteractionEnable@1021 : Boolean INDATASET;
       RunFromSegment@1002 : Boolean;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     PROCEDURE SetRunFromSegment@1();
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
                                  FILTERGROUP(CurrGroup);
                                  Field.FILTERGROUP(4);
                                  Field.SETRANGE(TableNo,TableNo);
+                                 Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
                                  Field.SETFILTER(Type,'%1|%2|%3|%4|%5|%6|%7',
                                    Field.Type::Option,Field.Type::Text,Field.Type::Code,Field.Type::Integer,Field.Type::Decimal,
                                    Field.Type::Date,Field.Type::Boolean);

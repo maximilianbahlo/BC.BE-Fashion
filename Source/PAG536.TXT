@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Dimensionen;
                ENU=Dimensions];
+    ApplicationArea=#Dimensions;
     SourceTable=Table348;
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dimension;
                                 ENU=New,Process,Report,Dimension];
     ActionList=ACTIONS
@@ -27,7 +29,7 @@
                                  ENU=Dimension &Values];
                       ToolTipML=[DEU=Zeigen Sie die Dimensionswerte für die aktuelle Dimension an, oder bearbeiten Sie sie.;
                                  ENU=View or edit the dimension values for the current dimension.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 537;
                       RunPageLink=Dimension Code=FIELD(Code);
                       Promoted=Yes;
@@ -39,7 +41,7 @@
                                  ENU=Account Type De&fault Dim.];
                       ToolTipML=[DEU=Geben Sie die Standarddimensionseinstellungen für die relevanten Kontotypen an, wie etwa Debitoren, Kreditoren oder Artikel. Sie können beispielsweise angeben, dass eine Dimension erforderlich ist.;
                                  ENU=Specify default dimension settings for the relevant account types such as customers, vendors, or items. For example, you can make a dimension required.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 541;
                       RunPageLink=Dimension Code=FIELD(Code),
                                   No.=CONST();
@@ -52,7 +54,7 @@
                                  ENU=Translations];
                       ToolTipML=[DEU=Zeigt übersetzte Dimensionen an oder bearbeitet sie. Übersetzte Artikelbeschreibungen werden automatisch gemäß dem Sprachcode in Belege eingefügt.;
                                  ENU=View or edit translated dimensions. Translated item descriptions are automatically inserted on documents according to the language code.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 580;
                       RunPageLink=Code=FIELD(Code);
                       Promoted=Yes;
@@ -97,37 +99,37 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Dimension an.;
                            ENU=Specifies the code for the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionscodes an.;
                            ENU=Specifies the name of the dimension code.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Caption des Dimensionscodes an. Diese wird als Name der Dimensionscodefelder angezeigt.;
                            ENU=Specifies the caption of the dimension code. This is displayed as the name of dimension code fields.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Code Caption" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Caption des Dimensionscodes bei Verwendung als Filter an. Diese wird als Name der Dimensionsfilterfelder angezeigt.;
                            ENU=Specifies the caption of the dimension code when used as a filter. This is displayed as the name of dimension filter fields.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Filter Caption" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Dimensionscodes an.;
                            ENU=Specifies a description of the dimension code.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Description }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
                            ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Blocked }
 
     { 23  ;2   ;Field     ;
@@ -140,7 +142,7 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code fest, der für die Konsolidierung verwendet wird.;
                            ENU=Specifies the code that is used for consolidation.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Consolidation Code";
                 Visible=FALSE }
 

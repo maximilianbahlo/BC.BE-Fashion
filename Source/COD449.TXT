@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,13 @@
       RecRef@1002 : RecordRef;
       OutStr@1004 : OutStream;
       RunOnRec@1001 : Boolean;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeRunReport(ReportID,JobQueueEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ReportInbox.INIT;
       ReportInbox."User ID" := JobQueueEntry."User ID";
       ReportInbox."Job Queue Log Entry ID" := JobQueueEntry.ID;
@@ -101,22 +107,17 @@
       COMMIT;
     END;
 
-    PROCEDURE RunReportManually@5079200(ReportID_P@5079200 : Integer;VAR JobQueueEntry_PT@5079201 : Record 472);
-    BEGIN
-      // Fashion FN TB 13.07.16 ...
-      RunReport(ReportID_P,JobQueueEntry_PT);
-      // ... Fashion FN TB 13.07.16
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterRun@2(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunReport@3(ReportID@1001 : Integer;VAR JobQueueEntry@1000 : Record 472;VAR IsHandled@1002 : Boolean);
     BEGIN
-    {
-      Fashion TB 13.07.16 #703 neue Fkt. RunReportManually zum manuellen Aufruf von Reports in Job Queues
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

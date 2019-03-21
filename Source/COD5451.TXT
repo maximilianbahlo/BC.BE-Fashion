@@ -2,20 +2,28 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     TableNo=5335;
     OnRun=VAR
             GraphConnectionSetup@1000 : Codeunit 5456;
+            GraphSubscriptionManagement@1002 : Codeunit 5450;
             SynchronizeConnectionName@1001 : Text;
           BEGIN
             GraphConnectionSetup.RegisterConnections;
             SynchronizeConnectionName := GraphConnectionSetup.GetSynchronizeConnectionName("Table ID");
             SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,SynchronizeConnectionName,TRUE);
+
+            IF NOT TryAccessGraph(Rec) THEN BEGIN
+              SENDTRACETAG(
+                '00001SP',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Error,
+                STRSUBSTNO(NoGraphAccessTxt,GETLASTERRORTEXT),DATACLASSIFICATION::SystemMetadata);
+              EXIT;
+            END;
 
             IF Direction IN [Direction::ToIntegrationTable,Direction::Bidirectional] THEN
               PerformScheduledSynchToIntegrationTable(Rec);
@@ -29,6 +37,7 @@
   {
     VAR
       SkippingSyncTxt@1000 : TextConst '@@@={Locked};DEU=Ignoring sync for record of table %1.;ENU=Ignoring sync for record of table %1.';
+      NoGraphAccessTxt@1001 : TextConst '@@@={Locked}  %1 - The error message.;DEU=Skipping synchronization due to an error accessing the Graph table. \\%1;ENU=Skipping synchronization due to an error accessing the Graph table. \\%1';
 
     LOCAL PROCEDURE PerformScheduledSynchToIntegrationTable@3(VAR IntegrationTableMapping@1000 : Record 5335);
     VAR
@@ -136,7 +145,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PerformRecordSynchToIntegrationTable@1(VAR IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1001 : RecordRef) : Boolean;
     VAR
       ModifiedOnIntegrationRecord@1004 : Record 5151;
@@ -168,7 +176,6 @@
       EXIT(SkipSyncOnRecord);
     END;
 
-    [Internal]
     PROCEDURE PerformRecordSynchFromIntegrationTable@6(VAR IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1005 : RecordRef);
     VAR
       IntegrationTableSynch@1004 : Codeunit 5335;
@@ -261,7 +268,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE WasChangeKeyModifiedAfterLastRecordSynch@8(IntegrationTableMapping@1000 : Record 5335;VAR RecordRef@1001 : RecordRef) : Boolean;
     VAR
       GraphIntegrationRecord@1005 : Record 5451;
@@ -315,7 +321,8 @@
         IgnoreRecord := SourceRecordRef.NUMBER = IntegrationTableMapping."Table ID";
         IF IgnoreRecord THEN
           SENDTRACETAG(
-            '00001BE',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Verbose,STRSUBSTNO(SkippingSyncTxt,SourceRecordRef.NUMBER));
+            '00001BE',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Verbose,
+            STRSUBSTNO(SkippingSyncTxt,SourceRecordRef.NUMBER),DATACLASSIFICATION::SystemMetadata);
         EXIT;
       END;
 
@@ -336,6 +343,16 @@
         IF GraphIntegrationRecArchive.INSERT THEN
           GraphIntegrationRecord.DELETE;
       END;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryAccessGraph@2(IntegrationTableMapping@1000 : Record 5335);
+    VAR
+      GraphRecordRef@1001 : RecordRef;
+    BEGIN
+      // Attempt to call an operation on the graph. If it fails, then a sync shouldn't be attempted.
+      GraphRecordRef.OPEN(IntegrationTableMapping."Integration Table ID");
+      IF GraphRecordRef.ISEMPTY THEN;
     END;
 
     [Integration]

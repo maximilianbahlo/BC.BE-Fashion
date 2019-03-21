@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,24 +42,24 @@
     { 3   ;2   ;Field     ;
                 Name=number;
                 CaptionML=[@@@={Locked};
-                           DEU=No.;
-                           ENU=No.];
+                           DEU=Number;
+                           ENU=Number];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 12  ;2   ;Field     ;
                 Name=accountId;
                 CaptionML=[@@@={Locked};
-                           DEU=Account Id;
-                           ENU=Account Id];
+                           DEU=AccountId;
+                           ENU=AccountId];
                 ApplicationArea=#All;
                 SourceExpr="Account Id" }
 
     { 11  ;2   ;Field     ;
                 Name=accountType;
                 CaptionML=[@@@={Locked};
-                           DEU=Account Type;
-                           ENU=Account Type];
+                           DEU=AccountType;
+                           ENU=AccountType];
                 ApplicationArea=#All;
                 SourceExpr="Account Type" }
 
@@ -74,40 +74,40 @@
     { 5   ;2   ;Field     ;
                 Name=totalDebit;
                 CaptionML=[@@@={Locked};
-                           DEU=Total Debit;
-                           ENU=Total Debit];
+                           DEU=TotalDebit;
+                           ENU=TotalDebit];
                 ApplicationArea=#All;
                 SourceExpr="Total Debit" }
 
     { 6   ;2   ;Field     ;
                 Name=totalCredit;
                 CaptionML=[@@@={Locked};
-                           DEU=Total Credit;
-                           ENU=Total Credit];
+                           DEU=TotalCredit;
+                           ENU=TotalCredit];
                 ApplicationArea=#All;
                 SourceExpr="Total Credit" }
 
     { 7   ;2   ;Field     ;
                 Name=balanceAtDateDebit;
                 CaptionML=[@@@={Locked};
-                           DEU=Balance at Date Debit;
-                           ENU=Balance at Date Debit];
+                           DEU=BalanceAtDateDebit;
+                           ENU=BalanceAtDateDebit];
                 ApplicationArea=#All;
                 SourceExpr="Balance at Date Debit" }
 
     { 8   ;2   ;Field     ;
                 Name=balanceAtDateCredit;
                 CaptionML=[@@@={Locked};
-                           DEU=Balance at Date Credit;
-                           ENU=Balance at Date Credit];
+                           DEU=BalanceAtDateCredit;
+                           ENU=BalanceAtDateCredit];
                 ApplicationArea=#All;
                 SourceExpr="Balance at Date Credit" }
 
     { 9   ;2   ;Field     ;
                 Name=dateFilter;
                 CaptionML=[@@@={Locked};
-                           DEU=Date Filter;
-                           ENU=Date Filter];
+                           DEU=DateFilter;
+                           ENU=DateFilter];
                 ApplicationArea=#All;
                 SourceExpr="Date Filter" }
 

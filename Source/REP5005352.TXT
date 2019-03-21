@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Inventurauftrag - Test;
                ENU=Phys. Invt. Order - Test];
+    ApplicationArea=#Basic,#Suite;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

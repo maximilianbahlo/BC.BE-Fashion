@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Debitorenposten per;
-               ENU=Customer - Balance to Date];
+    CaptionML=[DEU=Debitorensalden bis dato;
+               ENU=Customer Balance to Date];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
                   CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -34,8 +36,9 @@
                                   SETRANGE("Date Filter",0D,MaxDate);
                                   CALCFIELDS("Net Change (LCY)","Net Change");
 
-                                  IF ((PrintAmountInLCY AND ("Net Change (LCY)" = 0)) OR
-                                      ((NOT PrintAmountInLCY) AND ("Net Change" = 0)))
+                                  IF (PrintAmountInLCY AND ("Net Change (LCY)" = 0) OR
+                                      (NOT PrintAmountInLCY) AND ("Net Change" = 0)) AND
+                                     (NOT ShowEntriesWithZeroBalance)
                                   THEN
                                     CurrReport.SKIP;
                                 END;
@@ -222,7 +225,8 @@
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
                OnPreDataItem=BEGIN
-                               CurrencyTotalBuffer.SETFILTER("Total Amount",'<>0');
+                               IF NOT ShowEntriesWithZeroBalance THEN
+                                 CurrencyTotalBuffer.SETFILTER("Total Amount",'<>0');
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -311,7 +315,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das letzte Datum an, bis zu dem im Bericht Informationen angezeigt werden. Wenn das Feld leer bleibt, zeigt der Bericht Informationen bis zum aktuellen Zeitpunkt an.;
                              ENU=Specifies the last date until which information in the report is shown. If left blank, the report shows information until the present time.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=MaxDate }
 
       { 1   ;2   ;Field     ;
@@ -319,7 +323,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
                              ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PrintAmountInLCY }
 
       { 2   ;2   ;Field     ;
@@ -327,7 +331,7 @@
                              ENU=New Page per Customer];
                   ToolTipML=[DEU=Gibt an, ob jeder Debitorensaldo auf einer getrennten Seite ausgedruckt wird, sofern zwei oder mehr Debitoren im Bericht enthalten sind.;
                              ENU=Specifies if each customer balance is printed on a separate page, in case two or more customers are included in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PrintOnePrPage }
 
       { 4   ;2   ;Field     ;
@@ -335,8 +339,17 @@
                              ENU=Include Unapplied Entries];
                   ToolTipML=[DEU=Gibt an, ob nicht ausgeglichene Posten im Bericht enthalten sind.;
                              ENU=Specifies if unapplied entries are included in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PrintUnappliedEntries }
+
+      { 5   ;2   ;Field     ;
+                  Name=ShowEntriesWithZeroBalance;
+                  CaptionML=[DEU=Posten mit Nullsaldo zeigen;
+                             ENU=Show Entries with Zero Balance];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Posten mit dem Saldo 0 berücksichtigen soll. Standardmäßig enthält der Bericht nur Posten mit positivem oder negativem Saldo.;
+                             ENU=Specifies if the report must include entries with a balance of 0. By default, the report only includes entries with a positive or negative balance.];
+                  ApplicationArea=#Suite;
+                  SourceExpr=ShowEntriesWithZeroBalance }
 
     }
   }
@@ -351,6 +364,7 @@
       CurrencyTotalBuffer2@1002 : TEMPORARY Record 332;
       PrintAmountInLCY@1005 : Boolean;
       PrintOnePrPage@1006 : Boolean;
+      ShowEntriesWithZeroBalance@1008 : Boolean;
       CustFilter@1007 : Text;
       MaxDate@1009 : Date;
       OriginalAmt@1010 : Decimal;

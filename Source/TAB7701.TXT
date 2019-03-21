@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,8 +32,8 @@
                                                                       (MiniFormHeader."Form Type" = MiniFormHeader."Form Type"::"Data List"))
                                                                   THEN
                                                                     ERROR(
-                                                                      STRSUBSTNO(Text000,
-                                                                        "Field Type",MiniFormHeader.FIELDCAPTION("Form Type"),MiniFormHeader."Form Type"));
+                                                                      Text000,
+                                                                      "Field Type",MiniFormHeader.FIELDCAPTION("Form Type"),MiniFormHeader."Form Type");
                                                                 END;
                                                               END;
 
@@ -117,7 +117,7 @@
     VAR
       MiniFormHeader@1002 : Record 7700;
       Field@1003 : Record 2000000041;
-      Text000@1004 : TextConst 'DEU="%1 ist nicht zulässig für den %2 %3 ";ENU="%1 not allowed for %2 %3 "';
+      Text000@1004 : TextConst '@@@="%1 = Field type, %2= Form Type field caption, %3 = Form type";DEU=%1 ist nicht zulässig für %2 %3.;ENU=%1 not allowed for %2 %3.';
 
     LOCAL PROCEDURE GetMiniFormHeader@3();
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
                            ENU=Specifies the starting date of the period that you want to view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Start" }
 
     { 6   ;2   ;Field     ;
@@ -54,7 +54,7 @@
                            ENU=Period Name];
                 ToolTipML=[DEU=Gibt den Namen des Zeitraums an, den Sie anzeigen möchten.;
                            ENU=Specifies the name of the period that you want to view.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -64,7 +64,7 @@
                            ENU=Balance Due (LCY)];
                 ToolTipML=[DEU=Gibt den fälligen Saldo in der Landeswährung an.;
                            ENU=Specifies the balance due, in local currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Balance Due (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -78,7 +78,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt die Verkäufe für den Debitor in der Landeswährung an.;
                            ENU=Specifies the sales related to the customer, in local currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Sales (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -92,7 +92,7 @@
                            ENU=Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Debitor in der Landeswährung an.;
                            ENU=Specifies the profit related to the customer, in local currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Profit (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN

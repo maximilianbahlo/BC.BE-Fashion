@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -709,6 +709,7 @@
                                   VATAmountLine.DELETEALL;
                                   TempSalesLine.DELETEALL;
                                   SalesPost.GetSalesLines("Sales Header",TempSalesLine,1);
+                                  OnAfterSalesPostGetSalesLines("Sales Header",TempSalesLine);
                                   TempSalesLine.CalcVATAmountLines(0,"Sales Header",TempSalesLine,VATAmountLine);
                                   TempSalesLine.UpdateVATOnLines(0,"Sales Header",TempSalesLine,VATAmountLine);
                                   VATAmount := VATAmountLine.GetTotalVATAmount;
@@ -968,7 +969,7 @@
                SourceExpr=QtyToHandleCaption }
 
     { 205 ;4   ;Column  ;Sales_Line__Type    ;
-               SourceExpr="Sales Line".Type }
+               SourceExpr=FORMAT("Sales Line".Type) }
 
     { 218 ;4   ;Column  ;Sales_Line___No__   ;
                SourceExpr="Sales Line"."No." }
@@ -1601,7 +1602,7 @@
                              ENU=Ship/Receive];
                   ToolTipML=[DEU=Gibt an, ob Belege, die als fakturiert/empfangen geprüft werden, als fakturiert oder als fakturiert/empfangen und fakturiert gebucht werden sollen. Aktivieren Sie das Kontrollkästchen neben jeder gewünschten Option.;
                              ENU=Specifies whether you want to post the documents that are being tested as shipped/received, as invoiced or as shipped/received and invoiced. Select the check box next to each option that you want to select.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShipReceiveOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT ShipReceiveOnNextPostReq THEN
@@ -1614,7 +1615,7 @@
                              ENU=Invoice];
                   ToolTipML=[DEU=Gibt an, dass Rechnungen vor dem Buchen getestet werden, um z. B. zu prüfen, ob Buchungsdaten fehlen.;
                              ENU=Specifies invoices to test before you post them, to check whether there are any posting dates missing, etc.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=InvOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT InvOnNextPostReq THEN
@@ -1636,7 +1637,7 @@
                              ENU=Show Item Charge Assgnt.];
                   ToolTipML=[DEU=Gibt an, ob der Testbericht die Artikel Zu-/Abschläge anzeigen soll, die dem Verkaufsbeleg zugewiesen wurden.;
                              ENU=Specifies if you want the test report to show the item charges that have been assigned to the sales document.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowCostAssignment }
 
     }
@@ -1685,7 +1686,6 @@
       Text039@1035 : TextConst 'DEU=%1 muss dasselbe Vorzeichen haben wie die Rücksendung.;ENU=%1 must have the same sign as the return receipt.';
       SalesSetup@1037 : Record 311;
       GLSetup@1038 : Record 98;
-      UserSetup@1039 : Record 91;
       Cust@1040 : Record 18;
       SalesHeader@1041 : Record 36;
       SalesLine@1042 : Record 37;
@@ -1723,8 +1723,6 @@
       OldDimText@1071 : Text[75];
       ErrorText@1072 : ARRAY [99] OF Text[250];
       QtyToHandleCaption@1073 : Text[30];
-      AllowPostingFrom@1074 : Date;
-      AllowPostingTo@1075 : Date;
       MaxQtyToBeInvoiced@1077 : Decimal;
       RemQtyToBeInvoiced@1078 : Decimal;
       QtyToBeInvoiced@1079 : Decimal;
@@ -2245,6 +2243,7 @@
 
     LOCAL PROCEDURE VerifyPostingDate@52(SalesHeader@1000 : Record 36);
     VAR
+      UserSetupManagement@1002 : Codeunit 5700;
       InvtPeriodEndDate@1001 : Date;
     BEGIN
       WITH SalesHeader DO
@@ -2254,31 +2253,19 @@
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
           ELSE BEGIN
-            IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-              IF USERID <> '' THEN
-                IF UserSetup.GET(USERID) THEN BEGIN
-                  AllowPostingFrom := UserSetup."Allow Posting From";
-                  AllowPostingTo := UserSetup."Allow Posting To";
-                END;
-              IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                AllowPostingFrom := GLSetup."Allow Posting From";
-                AllowPostingTo := GLSetup."Allow Posting To";
-              END;
-              IF AllowPostingTo = 0D THEN
-                AllowPostingTo := DMY2DATE(31,12,9999);
+            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+            IF IsInvtPosting THEN BEGIN
+              InvtPeriodEndDate := "Posting Date";
+              IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
+                AddError(
+                  STRSUBSTNO(Text010,FORMAT("Posting Date")))
             END;
-            IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-              AddError(
-                STRSUBSTNO(
-                  Text010,FIELDCAPTION("Posting Date")))
-            ELSE
-              IF IsInvtPosting THEN BEGIN
-                InvtPeriodEndDate := "Posting Date";
-                IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
-                  AddError(
-                    STRSUBSTNO(Text010,FORMAT("Posting Date")))
-              END;
           END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesPostGetSalesLines@6(VAR SalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : TEMPORARY Record 37);
+    BEGIN
     END;
 
     BEGIN

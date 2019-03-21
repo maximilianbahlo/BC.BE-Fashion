@@ -2,32 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Dieses Jahr fakturiert;
-               ENU=Invoiced this Year];
+    Editable=No;
+    CaptionML=[DEU=Umsatz pro Monat;
+               ENU=Sales per month];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table823;
-    PageType=Document;
+    DataCaptionExpr=DATE2DMY(WORKDATE,3);
+    PageType=CardPart;
     SourceTableTemporary=Yes;
-    CardPageID=O365 Sales Month Summary;
-    OnOpenPage=VAR
-                 O365SalesStatistics@1000 : Codeunit 2100;
-               BEGIN
-                 O365SalesStatistics.GenerateMonthlyOverview(Rec);
-               END;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             MonthlyDataVisible := FALSE;
+           END;
 
-    ActionList=ACTIONS
-    {
-      { 1       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-    }
   }
   CONTROLS
   {
@@ -38,9 +33,7 @@
                 Name=MonthyInfo;
                 CaptionML=[DEU="";
                            ENU=""];
-                GroupType=Group;
-                InstructionalTextML=[DEU=Tippen Sie auf einen Monat, um eine wöchentliche Übersicht anzuzeigen.;
-                                     ENU=Tap a month to see a weekly overview] }
+                GroupType=Group }
 
     { 5   ;1   ;Field     ;
                 Name=Chart;
@@ -49,21 +42,24 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
 
-    { 2   ;1   ;Group     ;
+    { 4   ;1   ;Group     ;
+                Visible=MonthlyDataVisible;
                 GroupType=Repeater }
 
-    { 3   ;2   ;Field     ;
-                Name=Date;
-                ToolTipML=[DEU=Gibt das Datum der Zusammenfassung an.;
-                           ENU=Specifies the summarized date.];
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Monat;
+                           ENU=Month];
+                ToolTipML=[DEU=Gibt den Monat an.;
+                           ENU=Specifies the month];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name;
-                Editable=FALSE }
+                Editable=False }
 
-    { 4   ;2   ;Field     ;
-                Name=Amount (LCY);
-                ToolTipML=[DEU=Gibt den zusammengefassten Betrag in MW an.;
-                           ENU=Specifies the summarized amount in LCY.];
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount];
+                ToolTipML=[DEU=Gibt den zusammengefassten Betrag an.;
+                           ENU=Specifies the summarized amount];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Value;
                 Editable=FALSE }
@@ -74,24 +70,30 @@
     VAR
       MonthTxt@1001 : TextConst 'DEU=Monat;ENU=Month';
       AmountTxt@1003 : TextConst '@@@="%1=Currency Symbol (e.g. $)";DEU=Betrag (%1);ENU=Amount (%1)';
+      MonthlyDataVisible@1000 : Boolean;
 
     LOCAL PROCEDURE ShowMonth@1(Month@1000 : Text);
     VAR
       TempNameValueBuffer@1002 : TEMPORARY Record 823;
       TypeHelper@1001 : Codeunit 10;
     BEGIN
-      GET(TypeHelper.GetLocalizedMonthToInt(Month));
-      TempNameValueBuffer.COPY(Rec);
+      TempNameValueBuffer.COPY(Rec,TRUE);
+      TempNameValueBuffer.GET(TypeHelper.GetLocalizedMonthToInt(Month));
 
       PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
     END;
 
-    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    PROCEDURE ShowMonthlyDataPart@2();
+    BEGIN
+      MonthlyDataVisible := TRUE;
+    END;
+
+    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       ShowMonth(point.XValueString);
     END;
 
-    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 
@@ -101,8 +103,8 @@
       O365SalesStatistics@1000 : Codeunit 2100;
     BEGIN
       GLSetup.GET;
-
-      O365SalesStatistics.GenerateChart(CurrPage.Chart,Rec,MonthTxt,STRSUBSTNO(AmountTxt,GLSetup.GetCurrencySymbol))
+      O365SalesStatistics.GenerateMonthlyOverview(Rec);
+      O365SalesStatistics.GenerateChart(CurrPage.Chart,Rec,MonthTxt,STRSUBSTNO(AmountTxt,GLSetup.GetCurrencySymbol));
     END;
 
     EVENT Chart@-5::Refresh@4();
@@ -111,8 +113,9 @@
       O365SalesStatistics@1000 : Codeunit 2100;
     BEGIN
       GLSetup.GET;
-
-      O365SalesStatistics.GenerateChart(CurrPage.Chart,Rec,MonthTxt,STRSUBSTNO(AmountTxt,GLSetup.GetCurrencySymbol))
+      DELETEALL;
+      O365SalesStatistics.GenerateMonthlyOverview(Rec);
+      O365SalesStatistics.GenerateChart(CurrPage.Chart,Rec,MonthTxt,STRSUBSTNO(AmountTxt,GLSetup.GetCurrencySymbol));
     END;
 
     BEGIN

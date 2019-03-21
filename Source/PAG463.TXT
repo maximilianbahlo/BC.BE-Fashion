@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 167=R;
     CaptionML=[DEU=Einrichtung Projekte;
                ENU=Jobs Setup];
+    ApplicationArea=#Jobs;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table315;
     PageType=Card;
+    UsageCategory=Administration;
     OnInit=VAR
              Job@1000 : Record 167;
            BEGIN
@@ -47,7 +50,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Projektposten standardmäßig mit Projektplanungszeilen verknüpft sind. Aktivieren Sie dieses Kontrollkästchen, wenn diese Einstellung auf alle neuen Projekte angewendet werden soll, die Sie erstellen.;
                            ENU=Specifies whether job ledger entries are linked to job planning lines by default. Select this check box if you want to apply this setting to all new jobs that you create.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Apply Usage Link by Default" }
 
     { 6   ;2   ;Field     ;

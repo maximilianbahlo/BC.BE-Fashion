@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Artikeljournale;
                ENU=Item Registers];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table46;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -65,44 +67,17 @@
                       PromotedIsBig=Yes;
                       Image=CapacityLedger;
                       PromotedCategory=Process }
-      { 5079200 ;    ;ActionContainer;
-                      ActionContainerType=Reports }
-      { 5079202 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Berichte;
-                                 ENU=&Reports];
-                      Image=Register }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Menge;
-                                 ENU=Item Register - Quantity];
-                      Promoted=Yes;
-                      Image=ItemRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Quantity",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Wert;
-                                 ENU=Item Register - Value];
-                      Promoted=Yes;
-                      Image=JobRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Value",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
+      { 3       ;0   ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 5       ;1   ;Action    ;
+                      Name=Delete Empty Registers;
+                      CaptionML=[DEU=Leere Journale löschen;
+                                 ENU=Delete Empty Registers];
+                      ToolTipML=[DEU=Leere Artikeljournale suchen und löschen.;
+                                 ENU=Find and delete empty item registers.];
+                      ApplicationArea=#All;
+                      RunObject=Report 799;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -209,9 +184,6 @@
   {
 
     BEGIN
-    {
-      Fashion BSF 26.01.2015 - Report "Item Register - Qty." aufrufen
-    }
     END.
   }
 }

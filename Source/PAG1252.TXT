@@ -2,16 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsausgleichsvorschriften;
                ENU=Payment Application Rules];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table1252;
+    DelayedInsert=Yes;
     PageType=List;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SETCURRENTKEY(Score);
                  ASCENDING(FALSE);
@@ -84,6 +87,14 @@
                            ENU=Specifies how many entries must match the amount including payment tolerance, before the application rule will be used to apply a payment to the open entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amount Incl. Tolerance Matched" }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Direct Debit Collection Matched;
+                           ENU=Direct Debit Collection Matched];
+                ToolTipML=[DEU=Specifies if the Transaction ID value on the payment reconciliation journal line must match with the value in the related Transaction ID field in the Direct Debit Collect. Entries window.;
+                           ENU=Specifies if the Transaction ID value on the payment reconciliation journal line must match with the value in the related Transaction ID field in the Direct Debit Collect. Entries window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Direct Debit Collect. Matched" }
 
   }
   CODE

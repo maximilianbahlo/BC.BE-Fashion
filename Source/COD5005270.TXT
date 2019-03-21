@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -77,7 +77,9 @@
               IssuedDeliveryReminderHeader."Source Code" := SourceCode;
               IssuedDeliveryReminderHeader."User ID" := USERID;
               IssuedDeliveryReminderHeader."No. Printed" := 0;
+              OnBeforeIssuedDeliveryReminderHeaderInsert(IssuedDeliveryReminderHeader,DeliveryReminderHeader);
               IssuedDeliveryReminderHeader.INSERT;
+              OnAfterIssuedDeliveryReminderHeaderInsert(IssuedDeliveryReminderHeader,DeliveryReminderHeader);
 
               IF NextEntryNo = 0 THEN BEGIN
                 DelivReminLedgerEntries.LOCKTABLE;
@@ -111,6 +113,7 @@
                     DelivReminLedgerEntries."Source Code" := SourceCode;
                     DelivReminLedgerEntries."Purch. Expected Receipt Date" := DeliveryReminderLine."Expected Receipt Date";
                     DelivReminLedgerEntries."Days overdue" := DeliveryReminderLine."Days overdue";
+                    OnBeforeDelivReminLedgerEntriesInsert(DelivReminLedgerEntries,DeliveryReminderLine);
                     DelivReminLedgerEntries.INSERT;
                     NextEntryNo := NextEntryNo + 1;
                   END;
@@ -143,7 +146,7 @@
   {
     VAR
       Text1140000@1140000 : TextConst 'DEU=Es gibt nichts zu registrieren.;ENU=There is nothing to issue.';
-      Text1140001@1140001 : TextConst 'DEU=Lieferbenachrichtigung  #1#########\\;ENU=Delivery Reminder  #1#########\\';
+      Text1140001@1140001 : TextConst 'DEU=Lieferanmahnung         #1#########\\;ENU=Delivery Reminder  #1#########\\';
       Text1140002@1140002 : TextConst 'DEU=Zeilen prüfen           #2######\;ENU=Checking lines        #2######\';
       Text1140003@1140003 : TextConst 'DEU=Zeilen buchen           #3######\;ENU=Posting Lines         #3######\';
       DeliveryReminderHeader@1140004 : Record 5005270;
@@ -191,6 +194,21 @@
     BEGIN
       IssuedDelivReminderLine.SETRANGE("Document No.",IssuedDelivReminderHeader."No.");
       IssuedDelivReminderLine.DELETEALL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIssuedDeliveryReminderHeaderInsert@1140004(VAR IssuedDelivReminderHeader@1140000 : Record 5005272;DeliveryReminderHeader@1140001 : Record 5005270);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDelivReminLedgerEntriesInsert@1140007(VAR DeliveryReminderLedgerEntry@1140000 : Record 5005274;DeliveryReminderLine@1140001 : Record 5005271);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIssuedDeliveryReminderHeaderInsert@1140005(VAR IssuedDelivReminderHeader@1140000 : Record 5005272;DeliveryReminderHeader@1140001 : Record 5005270);
+    BEGIN
     END;
 
     BEGIN

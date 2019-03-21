@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Text für die Beschreibung des Standardkatalogs an.;
                            ENU=Specifies the text for the standard task description.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Text }
 
     { 1900000007;0;Container;

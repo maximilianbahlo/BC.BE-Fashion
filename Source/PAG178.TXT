@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Standardkreditoreneinkaufscodes;
-               ENU=Standard Vendor Purchase Codes];
+    CaptionML=[DEU=Wiederkehrende Einkaufszeilen;
+               ENU=Recurring Purchase Lines];
     SourceTable=Table175;
     DataCaptionFields=Vendor No.;
     PageType=List;
@@ -48,7 +48,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die Nummer des Kreditors an, dem der Standardeinkaufscode zugeordnet ist.;
                            ENU=Specifies the number of the vendor to which the standard purchase code is assigned.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No.";
                 Visible=FALSE }
 
@@ -63,6 +63,30 @@
                            ENU=Specifies a description of the standard purchase code.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Standardeinkaufscodes in Einkaufsangeboten verwendet werden sollen.;
+                           ENU=Specifies how you want to use standard purchase codes on purchase quotes.];
+                ApplicationArea=#Suite;
+                SourceExpr="Insert Rec. Lines On Quotes" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Standardeinkaufscodes in Bestellungen verwendet werden sollen.;
+                           ENU=Specifies how you want to use standard purchase codes on purchase orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Insert Rec. Lines On Orders" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Standardeinkaufscodes in Einkaufsrechnungen verwendet werden sollen.;
+                           ENU=Specifies how you want to use standard purchase codes on purchase invoices.];
+                ApplicationArea=#Suite;
+                SourceExpr="Insert Rec. Lines On Invoices" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Standardeinkaufscodes in Einkaufsgutschriften verwendet werden sollen.;
+                           ENU=Specifies how you want to use standard purchase codes on purchase credit memos.];
+                ApplicationArea=#Suite;
+                SourceExpr="Insert Rec. Lines On Cr. Memos" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

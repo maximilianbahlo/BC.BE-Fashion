@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00,FA;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                        CurrPage.UPDATE(FALSE);
                        FADepreciationBook.COPY(FADepreciationBookOld);
                        ShowAcquireNotification;
-                       FADepreciationBook.UpdateBookValue;
+                       BookValue := GetBookValue;
                      END;
 
     OnQueryClosePage=BEGIN
@@ -42,25 +42,6 @@
                       CaptionML=[DEU=A&nlage;
                                  ENU=Fixed &Asset];
                       Image=FixedAssets }
-      { 5483220 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5483220 : Codeunit 5158001;
-                                 RecRef@5483221 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=AfA-&Bücher;
                                  ENU=Depreciation &Books];
@@ -88,7 +69,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5600),
                                   No.=FIELD(No.);
@@ -111,7 +92,7 @@
                                  ENU=FA Posting Types Overview];
                       ToolTipML=[DEU=Zeigt die Gesamtbeträge für jedes Feld wie etwa Buchwert, Anschaffungskosten und Abschreibung sowie für alle Anlagen an. Bei jeder Anlage wird für jedes verknüpfte AfA-Buch eine separate Zeile angezeigt.;
                                  ENU=View accumulated amounts for each field, such as book value, acquisition cost, and depreciation, and for each fixed asset. For every fixed asset, a separate line is shown for each depreciation book linked to the asset.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#FixedAssets;
                       RunObject=Page 5662;
                       Image=ShowMatrix }
       { 50      ;2   ;Action    ;
@@ -119,11 +100,32 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Fixed Asset),
                                   No.=FIELD(No.);
                       Image=ViewComments }
+      { 1901458458;2 ;Action    ;
+                      Name=Attachments;
+                      CaptionML=[DEU=Anhänge;
+                                 ENU=Attachments];
+                      ToolTipML=[DEU=Fügen Sie eine Datei als Anhang an. Sie können Bilder sowie Belege anhängen.;
+                                 ENU=Add a file as an attachment. You can attach images as well as documents.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 DocumentAttachmentDetails@1000 : Page 1173;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                                 DocumentAttachmentDetails.RUNMODAL;
+                               END;
+                                }
       { 3       ;1   ;ActionGroup;
                       CaptionML=[DEU=Hauptanlage;
                                  ENU=Main Asset] }
@@ -416,13 +418,13 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Suchbegriff für die Anlage an.;
                            ENU=Specifies a search description for the fixed asset.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Search Description" }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Mitarbeiter für die Anlage verantwortlich ist.;
                            ENU=Specifies which employee is responsible for the fixed asset.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr="Responsible Employee";
                 Importance=Promoted }
 
@@ -567,20 +569,51 @@
 
     { 73  ;2   ;Field     ;
                 Name=BookValue;
+                DrillDown=Yes;
                 CaptionML=[DEU=Buchwert;
                            ENU=Book Value];
                 ToolTipML=[DEU=Gibt den Buchwert der Anlage an.;
                            ENU=Specifies the book value for the fixed asset.];
                 ApplicationArea=#FixedAssets;
-                SourceExpr=FADepreciationBook."Book Value";
-                Editable=FALSE }
+                SourceExpr=BookValue;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              FADepreciationBook.DrillDownOnBookValue;
+                            END;
+                             }
 
-    { 5483221;2;Field     ;
-                Name=Quantity;
-                CaptionML=[DEU=Menge;
-                           ENU=Quantity];
-                SourceExpr=FADepreciationBook.Quantity;
-                Editable=FALSE }
+    { 36  ;2   ;Field     ;
+                Name=DepreciationTableCode;
+                CaptionML=[DEU=AfA-Tabellencode;
+                           ENU=Depreciation Table Code];
+                ToolTipML=[DEU=Legt den zu verwendenden Code der Abschreibungstabelle fest, wenn Sie im Feld "Abschreibungsmethode" die Option "Benutzerdefiniert" ausgewählt haben.;
+                           ENU=Specifies the code of the depreciation table to use if you have selected the User-Defined option in the Depreciation Method field.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=FADepreciationBook."Depreciation Table Code";
+                TableRelation="Depreciation Table Header";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             LoadDepreciationBooks;
+                             FADepreciationBook.VALIDATE("Depreciation Table Code");
+                             SaveSimpleDepriciationBook(xRec."No.");
+                           END;
+                            }
+
+    { 48  ;2   ;Field     ;
+                Name=UseHalfYearConvention;
+                CaptionML=[DEU=US-Halbjahresregel verwenden;
+                           ENU=Use Half-Year Convention];
+                ToolTipML=[DEU=Gibt an, dass die US-Halbjahresregel auf die ausgewählte Abschreibungsmethode angewendet werden soll.;
+                           ENU=Specifies that the Half-Year Convention is to be applied to the selected depreciation method.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=FADepreciationBook."Use Half-Year Convention";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             LoadDepreciationBooks;
+                             FADepreciationBook.VALIDATE("Use Half-Year Convention");
+                             SaveSimpleDepriciationBook(xRec."No.");
+                           END;
+                            }
 
     { 38  ;2   ;Group     ;
                 Visible=ShowAddMoreDeprBooksLbl;
@@ -665,6 +698,16 @@
                 PagePartID=Page5620;
                 PartType=Page }
 
+    { 1901275107;1;Part   ;
+                Name=Attached Documents;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                ApplicationArea=#All;
+                SubPageLink=Table ID=CONST(5600),
+                            No.=FIELD(No.);
+                PagePartID=Page1174;
+                PartType=Page }
+
     { 1900383207;1;Part   ;
                 Visible=FALSE;
                 PartType=System;
@@ -673,18 +716,6 @@
     { 1905767507;1;Part   ;
                 PartType=System;
                 SystemPartID=Notes }
-
-    { 5483224;1;Part      ;
-                SubPageLink=Table ID=CONST(5600),
-                            No.=FIELD(No.);
-                PagePartID=Page9083;
-                PartType=Page }
-
-    { 5483226;1;Part      ;
-                SubPageView=SORTING(FA No.,Depreciation Book Code);
-                SubPageLink=FA No.=FIELD(No.);
-                PagePartID=Page5483227;
-                PartType=Page }
 
   }
   CODE
@@ -698,6 +729,7 @@
       AddMoreDeprBooksLbl@1003 : TextConst 'DEU=Mehrere AfA-Bücher hinzufügen;ENU=Add More Depreciation Books';
       Acquirable@1004 : Boolean;
       ShowAddMoreDeprBooksLbl@1007 : Boolean;
+      BookValue@1008 : Decimal;
 
     LOCAL PROCEDURE ShowAcquireNotification@7();
     VAR
@@ -771,9 +803,6 @@
       IF FADepreciationBookOld.COUNT <= 1 THEN BEGIN
         IF FADepreciationBookOld.FINDFIRST THEN BEGIN
           FADepreciationBookOld.CALCFIELDS("Book Value");
-          // gbedv FA -------------------------------------------------- BEGIN
-          FADepreciationBookOld.CALCFIELDS(Quantity);
-          // gbedv FA -------------------------------------------------- END
           ShowAddMoreDeprBooksLbl := TRUE
         END;
         Simple := TRUE;
@@ -788,16 +817,14 @@
       NoFieldVisible := DocumentNoVisibility.FixedAssetNoIsVisible;
     END;
 
+    LOCAL PROCEDURE GetBookValue@1() : Decimal;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF FADepreciationBook."Disposal Date" > 0D THEN
+        EXIT(0);
+      EXIT(FADepreciationBook."Book Value");
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

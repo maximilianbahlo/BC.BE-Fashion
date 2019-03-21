@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -69,6 +69,7 @@
     VAR
       PreviousPurchLine@1001 : Record 39;
       InsertLinesBetween@1002 : Boolean;
+      SkipComponent@1003 : Boolean;
     BEGIN
       WITH PurchLine DO BEGIN
         ToPurchLine.RESET;
@@ -95,66 +96,81 @@
 
         FromBOMComp.FIND('-');
         REPEAT
-          ToPurchLine.INIT;
-          NextLineNo := NextLineNo + LineSpacing;
-          ToPurchLine."Line No." := NextLineNo;
-          CASE FromBOMComp.Type OF
-            FromBOMComp.Type::" ":
-              ToPurchLine.Type := ToPurchLine.Type::" ";
-            FromBOMComp.Type::Item:
-              BEGIN
-                Item.GET(FromBOMComp."No.");
-                ToPurchLine.Type := ToPurchLine.Type::Item;
-                ToPurchLine.VALIDATE("No.",FromBOMComp."No.");
-                ToPurchLine.VALIDATE("Variant Code",FromBOMComp."Variant Code");
-                ToPurchLine.VALIDATE("Unit of Measure Code",FromBOMComp."Unit of Measure Code");
-                ToPurchLine."Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item,ToPurchLine."Unit of Measure Code");
-                ToPurchLine.VALIDATE(
-                  Quantity,
-                  ROUND(
-                    "Quantity (Base)" * FromBOMComp."Quantity per" *
-                    UOMMgt.GetQtyPerUnitOfMeasure(Item,ToPurchLine."Unit of Measure Code") /
-                    ToPurchLine."Qty. per Unit of Measure",
-                    0.00001));
-              END;
-            FromBOMComp.Type::Resource:
-              ToPurchLine.Type := 3; // Resource
+          SkipComponent := FALSE;
+          OnExplodeBOMCompLinesOnBeforeCreatePurchLine(PurchLine,FromBOMComp,SkipComponent);
+          IF NOT SkipComponent THEN BEGIN
+            ToPurchLine.INIT;
+            NextLineNo := NextLineNo + LineSpacing;
+            ToPurchLine."Line No." := NextLineNo;
+            CASE FromBOMComp.Type OF
+              FromBOMComp.Type::" ":
+                ToPurchLine.Type := ToPurchLine.Type::" ";
+              FromBOMComp.Type::Item:
+                BEGIN
+                  Item.GET(FromBOMComp."No.");
+                  ToPurchLine.Type := ToPurchLine.Type::Item;
+                  ToPurchLine.VALIDATE("No.",FromBOMComp."No.");
+                  ToPurchLine.VALIDATE("Variant Code",FromBOMComp."Variant Code");
+                  ToPurchLine.VALIDATE("Unit of Measure Code",FromBOMComp."Unit of Measure Code");
+                  ToPurchLine."Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item,ToPurchLine."Unit of Measure Code");
+                  ToPurchLine.VALIDATE(
+                    Quantity,
+                    ROUND(
+                      "Quantity (Base)" * FromBOMComp."Quantity per" *
+                      UOMMgt.GetQtyPerUnitOfMeasure(Item,ToPurchLine."Unit of Measure Code") /
+                      ToPurchLine."Qty. per Unit of Measure",
+                      0.00001));
+                END;
+              FromBOMComp.Type::Resource:
+                ToPurchLine.Type := 3; // Resource
+            END;
+
+            IF (FromBOMComp.Type <> FromBOMComp.Type::" ") AND
+               (PurchHeader."Expected Receipt Date" <> "Expected Receipt Date")
+            THEN
+              ToPurchLine.VALIDATE("Expected Receipt Date","Expected Receipt Date");
+
+            IF PurchHeader."Language Code" = '' THEN
+              ToPurchLine.Description := FromBOMComp.Description
+            ELSE
+              IF NOT ItemTranslation.GET(FromBOMComp."No.",FromBOMComp."Variant Code",PurchHeader."Language Code") THEN
+                ToPurchLine.Description := FromBOMComp.Description;
+
+            OnBeforeInsertExplodedPurchLine(ToPurchLine,PurchLine,FromBOMComp);
+
+            IF ToPurchLine.Type = 3 THEN // Resource
+              MESSAGE(Text004,FromBOMComp."No.")
+            ELSE
+              ToPurchLine.INSERT;
+
+            IF Selection = 1 THEN BEGIN
+              ToPurchLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+              ToPurchLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+              ToPurchLine."Dimension Set ID" := "Dimension Set ID";
+              ToPurchLine.MODIFY;
+            END;
+
+            IF PreviousPurchLine."Document No." <> '' THEN
+              IF TransferExtendedText.PurchCheckIfAnyExtText(PreviousPurchLine,FALSE) THEN
+                TransferExtendedText.InsertPurchExtText(PreviousPurchLine);
+
+            PreviousPurchLine := ToPurchLine;
           END;
-
-          IF (FromBOMComp.Type <> FromBOMComp.Type::" ") AND
-             (PurchHeader."Expected Receipt Date" <> "Expected Receipt Date")
-          THEN
-            ToPurchLine.VALIDATE("Expected Receipt Date","Expected Receipt Date");
-
-          IF PurchHeader."Language Code" = '' THEN
-            ToPurchLine.Description := FromBOMComp.Description
-          ELSE
-            IF NOT ItemTranslation.GET(FromBOMComp."No.",FromBOMComp."Variant Code",PurchHeader."Language Code") THEN
-              ToPurchLine.Description := FromBOMComp.Description;
-          IF ToPurchLine.Type = 3 THEN // Resource
-            MESSAGE(
-              Text004,
-              FromBOMComp."No.")
-          ELSE
-            ToPurchLine.INSERT;
-
-          IF Selection = 1 THEN BEGIN
-            ToPurchLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            ToPurchLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            ToPurchLine."Dimension Set ID" := "Dimension Set ID";
-            ToPurchLine.MODIFY;
-          END;
-
-          IF PreviousPurchLine."Document No." <> '' THEN
-            IF TransferExtendedText.PurchCheckIfAnyExtText(PreviousPurchLine,FALSE) THEN
-              TransferExtendedText.InsertPurchExtText(PreviousPurchLine);
-
-          PreviousPurchLine := ToPurchLine;
         UNTIL FromBOMComp.NEXT = 0;
 
         IF TransferExtendedText.PurchCheckIfAnyExtText(ToPurchLine,FALSE) THEN
           TransferExtendedText.InsertPurchExtText(ToPurchLine);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExplodedPurchLine@2(VAR ToPurchaseLine@1000 : Record 39;PurchaseLine@1001 : Record 39;FromBOMComp@1002 : Record 90);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnExplodeBOMCompLinesOnBeforeCreatePurchLine@3(PurchaseLine@1000 : Record 39;BOMComponent@1001 : Record 90;VAR IsAvailable@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -199,6 +199,10 @@
     { 106 ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
+    { 145 ;   ;Pmt. Discount Amount;Decimal       ;CaptionML=[DEU=Skontobetrag;
+                                                              ENU=Pmt. Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    OnLookup=BEGIN
                                                               ShowDimensions;
@@ -235,12 +239,12 @@
     { 5709;   ;Item Category Code  ;Code20        ;TableRelation="Item Category".Code;
                                                    CaptionML=[DEU=Artikelkategoriencode;
                                                               ENU=Item Category Code] }
-    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalogartikel;
-                                                              ENU=Nonstock];
+    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalog;
+                                                              ENU=Catalog];
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
@@ -253,7 +257,7 @@
                                                    Editable=No }
     { 5904;   ;Service Item Line No.;Integer      ;CaptionML=[DEU=Serviceartikelzeilennr.;
                                                               ENU=Service Item Line No.] }
-    { 5905;   ;Service Item Serial No.;Code20     ;CaptionML=[DEU=Serviceartikelseriennr.;
+    { 5905;   ;Service Item Serial No.;Code50     ;CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
     { 5906;   ;Service Item Line Description;Text50;
                                                    CaptionML=[DEU=Beschreibung Serviceartikelzeile;
@@ -419,7 +423,8 @@
       EXIT(ItemTrackingMgt.ComposeRowID(DATABASE::"Service Invoice Line",0,"Document No.",'',0,"Line No."));
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@3(FieldNumber@1000 : Integer) : Text[80];
+    [External]
+    PROCEDURE GetCaptionClass@3(FieldNumber@1000 : Integer) : Text[80];
     VAR
       ServiceInvHeader@1001 : Record 5992;
     BEGIN

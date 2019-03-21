@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -157,7 +157,7 @@
         DATABASE::"Order Address":
           EXIT(LoadOrderAddress(LookupCode,Lookup));
         ELSE
-          ERROR(STRSUBSTNO(Text004,FORMAT(LoadTableNo)));
+          ERROR(Text004,FORMAT(LoadTableNo));
       END;
     END;
 

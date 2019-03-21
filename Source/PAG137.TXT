@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN9.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,9 @@
     PageType=ListPart;
     AutoSplitKey=Yes;
     OnInit=VAR
-             ApplicationAreaSetup@1008 : Record 9178;
+             ApplicationAreaMgmtFacade@1008 : Codeunit 9179;
            BEGIN
-             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
+             IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
            END;
 
     ActionList=ACTIONS
@@ -35,7 +35,7 @@
                                  ENU=Order &Tracking];
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
@@ -47,6 +47,7 @@
                       ToolTipML=[DEU=Storniert die Mengenbuchung auf der ausgewählten gebuchten Wareneingangszeile. Eine Korrekturzeile wird unter der ausgewählten Wareneingangszeile eingefügt. Wenn die Menge in einem Wareneingang empfangen wurde, wird im gebuchten Wareneingang eine Korrekturzeile hinzugefügt. Die Felder "Bereits gelief. Menge" und "Lief. nicht fakt. Menge" auf der verknüpften Bestellung werden auf Null gesetzt.;
                                  ENU=Cancel the quantity posting on the selected posted receipt line. A corrective line is inserted under the selected receipt line. If the quantity was received in a warehouse receipt, then a corrective line is inserted in the posted warehouse receipt. The Quantity Received and Qty. Rcd. Not Invoiced fields on the related purchase order are set to zero.];
                       ApplicationArea=#Suite;
+                      Image=Undo;
                       OnAction=BEGIN
                                  UndoReceiptLine;
                                END;
@@ -63,7 +64,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -75,7 +76,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowLineComments;
@@ -99,7 +100,7 @@
                                  ENU=Item Invoice &Lines];
                       ToolTipML=[DEU="Zeigt gebuchte Verkaufsrechnungszeilen für den Artikel an. ";
                                  ENU="View posted sales invoice lines for the item. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ItemInvoice;
                       OnAction=BEGIN
                                  PageShowItemPurchInvLines;
@@ -109,27 +110,12 @@
                       Name=DocumentLineTracking;
                       CaptionML=[DEU=&Belegzeilenverfolgung;
                                  ENU=Document &Line Tracking];
-                      ToolTipML=[DEU="Zugehörige offene, gebuchte oder archivierte Belege oder Belegzeilen anzeigen. ";
-                                 ENU="View related open, posted, or archived documents or document lines. "];
+                      ToolTipML=[DEU=Zugehörige offene, gebuchte oder archivierte Belege oder Belegzeilen anzeigen.;
+                                 ENU=View related open, posted, or archived documents or document lines.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Navigate;
                       OnAction=BEGIN
                                  ShowDocumentLineTracking;
-                               END;
-                                }
-      { 5079320 ;2   ;Action    ;
-                      CaptionML=[DEU=Ungeb. Artikelrechnungszeilen;
-                                 ENU=Uunposted Invoice Lines];
-                      OnAction=VAR
-                                 PurchLine_LT@5079200 : Record 39;
-                               BEGIN
-                                 // Fashion...
-                                 PurchLine_LT.RESET;
-                                 PurchLine_LT.SETCURRENTKEY("Document Type","Receipt No.","Receipt Line No.");
-                                 PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Invoice);
-                                 PurchLine_LT.SETRANGE("Receipt No.","Document No.");
-                                 PurchLine_LT.SETRANGE("Receipt Line No.","Line No.");
-                                 PAGE.RUNMODAL(0,Rec);
-                                 // ...Fashion
                                END;
                                 }
     }
@@ -164,10 +150,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
-    { 5079201;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
-
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
                            ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
@@ -178,7 +160,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -191,21 +173,9 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
                            ENU=Specifies the code explaining why the item was returned.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
@@ -236,7 +206,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
                            ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
@@ -265,20 +235,20 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Lieferung der Bestellung zugesagt hat.;
                            ENU=Specifies the date that the vendor has promised to deliver the order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#OrderPromising;
                 SourceExpr="Promised Receipt Date";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt das Datum an, an dem der Artikel im Lager eintreffen soll. Vorwärtsrechnung: Geplantes Wareneingangsdatum = Bestelldatum + Beschaffungszeit des Kreditors (pro Kreditorenkalender, gerundet auf den nächsten Arbeitstag im ersten Kreditorenkalender und dann im Lagerortkalender). Wenn kein Kreditorenkalender vorhanden: Geplantes Wareneingangsdatum = Bestelldatum + Beschaffungszeit des Kreditors (pro Lagerortkalender). Rückwärtsberechnung: Bestelldatum = geplantes Wareneingangsdatum - Beschaffungszeit des Kreditors (pro Kreditorenkalender, gerundet auf den vorherigen Arbeitstag im ersten Kreditorenkalender und dann im Lagerortkalender). Wenn kein Kreditorenkalender vorhanden: Bestelldatum = geplantes Wareneingangsdatum - Beschaffungszeit des Kreditors (pro Lagerortkalender).";
                            ENU="Specifies the date when the item is planned to arrive in inventory. Forward calculation: planned receipt date = order date + vendor lead time (per the vendor calendar and rounded to the next working day in first the vendor calendar and then the location calendar). If no vendor calendar exists, then: planned receipt date = order date + vendor lead time (per the location calendar). Backward calculation: order date = planned receipt date - vendor lead time (per the vendor calendar and rounded to the previous working day in first the vendor calendar and then the location calendar). If no vendor calendar exists, then: order date = planned receipt date - vendor lead time (per the location calendar)."];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Planned Receipt Date" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU="Enthält das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
                            ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Expected Receipt Date" }
 
     { 46  ;2   ;Field     ;
@@ -290,15 +260,22 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
                            ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Lead Time Calculation";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
                            ENU=Specifies the number of the related job.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgabe an.;
+                           ENU=Specifies the number of the related job task.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -325,35 +302,28 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Posten als Stornoposten an. Dieses Feld wird benutzt, wenn Sie einen Stornoposten für ein Konto buchen müssen.;
                            ENU=Specifies the entry as a corrective entry. You can use the field if you need to post a corrective entry to an account.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Correction;
                 Visible=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Amount }
 
   }
   CODE
   {
     VAR
-      DocumentLineTracking@1140000 : Page 5005399;
       IsFoundation@1020 : Boolean;
 
     LOCAL PROCEDURE ShowTracking@1();
@@ -388,18 +358,17 @@
       ShowItemPurchInvLines;
     END;
 
-    PROCEDURE ShowDocumentLineTracking@1140000();
+    PROCEDURE ShowDocumentLineTracking@14();
+    VAR
+      DocumentLineTracking@1000 : Page 6560;
     BEGIN
       CLEAR(DocumentLineTracking);
-      DocumentLineTracking.SetDoc(5,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.","Order No.","Order Line No.")
-      ;
+      DocumentLineTracking.SetDoc(
+        5,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.","Order No.","Order Line No.");
       DocumentLineTracking.RUNMODAL;
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

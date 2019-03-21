@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,7 +14,8 @@
   ELEMENTS
   {
     { 1   ;    ;DataItem;                    ;
-               DataItemTable=Table23 }
+               DataItemTable=Table23;
+               DataItemTableFilter=Name=FILTER(<>'') }
 
     { 2   ;1   ;Column  ;                    ;
                DataSource=Id }

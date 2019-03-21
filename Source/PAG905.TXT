@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 90=R;
     CaptionML=[DEU=Montageeinrichtung;
                ENU=Assembly Setup];
+    ApplicationArea=#Assembly;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table905;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -43,7 +46,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Dimensionscodes auf Montagekomponenten verteilt werden, wenn sie bei der Montageauftragsbuchung verbraucht werden.;
                            ENU=Specifies how dimension codes are distributed to assembly components when they are consumed in assembly order posting.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Copy Component Dimensions from" }
 
     { 11  ;2   ;Field     ;

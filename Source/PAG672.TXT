@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.04;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Aufgabenwarteschlangenposten;
                ENU=Job Queue Entries];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table472;
     SourceTableView=SORTING(Priority,Last Ready State);
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Job Queue Entry Card;
     OnAfterGetRecord=VAR
                        User@1000 : Record 2000000120;
@@ -91,24 +93,6 @@
                                  Restart;
                                END;
                                 }
-      { 5079200 ;2   ;Action    ;
-                      Name=Job Queue Entries Cockpit;
-                      CaptionML=[DEU=Aufgabenwarteschlangen Cockpit;
-                                 ENU=Job Queue Entries Cockpit];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CollapseDepositLines;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 JobQueueEntryCockpit_LP@72300 : Page 5079442;
-                               BEGIN
-                                 // Fashion BEDAV YB 21.02.2017...
-                                 CLEAR(JobQueueEntryCockpit_LP);
-                                 JobQueueEntryCockpit_LP.SetGUIDFilter(ID);
-                                 JobQueueEntryCockpit_LP.RUN;
-                                 // ...Fashion
-                               END;
-                                }
       { 17      ;    ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 15      ;1   ;ActionGroup;
@@ -167,12 +151,6 @@
                            ENU=Specifies the status of the job queue entry. When you create a job queue entry, its status is set to On Hold. You can set the status to Ready and back to On Hold. Otherwise, status information in this field is updated automatically.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
-
-    { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Aufgabenwarteschlangenposten automatisch auf "Warten" gesetzt wird, wenn keine Aufgaben zu verarbeiten sind.;
-                           ENU=Specifies if the job queue entry is automatically set to On Hold when there are no jobs to process.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="On Hold Due to Inactivity" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
@@ -349,11 +327,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV YB 21.02.2017 Neue Aktion für Aufgabenwarteschlangen Cockpit (Ticket 808)
-    }
     END.
   }
 }

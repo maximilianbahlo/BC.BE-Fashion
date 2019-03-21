@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,8 +35,8 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
       ApplySpecificItemTracking@1022 : Boolean;
       OverruleItemTracking@1023 : Boolean;
@@ -44,7 +44,7 @@
       ItemTrkgAlreadyOverruled@1025 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@1(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
+    PROCEDURE CreateReservation@1(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
       SignFactor@1006 : Integer;
@@ -201,11 +201,12 @@
 
       HasError := TestSalesLineModification(OldSalesLine,NewSalesLine,ShowError);
 
+      OnVerifyChangeOnBeforeHasError(NewSalesLine,OldSalesLine,HasError,ShowError);
+
       IF HasError THEN
         ClearReservation(OldSalesLine,NewSalesLine);
 
-      IF HasError OR (NewSalesLine."Shipment Date" <> OldSalesLine."Shipment Date")
-      THEN BEGIN
+      IF HasError OR (NewSalesLine."Shipment Date" <> OldSalesLine."Shipment Date") THEN BEGIN
         AssignForPlanning(NewSalesLine);
         IF (NewSalesLine."No." <> OldSalesLine."No.") OR
            (NewSalesLine."Variant Code" <> OldSalesLine."Variant Code") OR
@@ -736,6 +737,17 @@
 
       IF NewSalesLine.Type <> OldSalesLine.Type THEN
         HasError := TRUE;
+    END;
+
+    [External]
+    PROCEDURE SetDeleteItemTracking@36(NewDeleteItemTracking@1000 : Boolean);
+    BEGIN
+      DeleteItemTracking := NewDeleteItemTracking
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@37(NewSalesLine@1000 : Record 37;OldSalesLine@1001 : Record 37;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

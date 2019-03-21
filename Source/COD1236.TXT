@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE GenerateDataExchColDef@3(URLPath@1004 : Text;DataExchLineDef@1000 : Record 1227);
     VAR
       DataExchColumnDef@1001 : Record 1223;

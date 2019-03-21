@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       IllegalValErr@1006 : TextConst 'DEU=Sie haben einen ungültigen Wert oder eine nicht vorhandene Rubrikennr. eingegeben.;ENU=You have entered an illegal value or a nonexistent row number.';
-      GeneralErr@1003 : TextConst '@@@={Locked};DEU=%1\\ %2 %3 %4;ENU=%1\\ %2 %3 %4';
+      GeneralErr@1003 : TextConst '@@@={Locked};DEU=%1\\ %2 %3 %4.;ENU=%1\\ %2 %3 %4.';
       ErrorOccurredErr@1011 : TextConst 'DEU=Der Fehler trat auf, als das Programm versuchte, Folgendes zu berechnen:\;ENU=The error occurred when the program tried to calculate:\';
       AccSchedLineErr@1012 : TextConst '@@@="%1 = Row No., %2= Line No., %3 = Totaling";DEU="Kontenschemazeile: Rubrikennr. = %1, Zeilennr. = %2, Zusammenzählung = %3\";ENU="Acc. Sched. Line: Row No. = %1, Line No. = %2, Totaling = %3\"';
       ColumnErr@1013 : TextConst '@@@="%1 = Column No., %2= Line No., %3 = Formula";DEU="Kontenschemaspalte: Spaltennr. = %1, Zeilennr. = %2, Formel = %3";ENU="Acc. Sched. Column: Column No. = %1, Line No. = %2, Formula  = %3"';
@@ -739,13 +739,11 @@
       ColumnLayout.SETRANGE("Column Layout Name",ColumnLayout."Column Layout Name");
       ColumnLayout.SETRANGE("Line No.",CallingColumnLayoutID);
       IF ColumnLayout.FINDFIRST THEN;
-      ERROR(
-        STRSUBSTNO(
-          GeneralErr,
-          MessageLine,
-          ErrorOccurredErr,
-          STRSUBSTNO(AccSchedLineErr,AccSchedLine."Row No.",AccSchedLine."Line No.",AccSchedLine.Totaling),
-          STRSUBSTNO(ColumnErr,ColumnLayout."Column No.",ColumnLayout."Line No.",ColumnLayout.Formula)));
+      ERROR(GeneralErr,
+        MessageLine,
+        ErrorOccurredErr,
+        STRSUBSTNO(AccSchedLineErr,AccSchedLine."Row No.",AccSchedLine."Line No.",AccSchedLine.Totaling),
+        STRSUBSTNO(ColumnErr,ColumnLayout."Column No.",ColumnLayout."Line No.",ColumnLayout.Formula));
     END;
 
     LOCAL PROCEDURE ConflictAmountType@45(AccSchedLine@1000 : Record 85;ColumnLayoutAmtType@1001 : 'Net Amount,Debit Amount,Credit Amount';VAR AmountType@1002 : Option) : Boolean;

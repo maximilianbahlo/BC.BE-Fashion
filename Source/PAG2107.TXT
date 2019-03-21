@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
                    END;
 
     OnDeleteRecord=BEGIN
-                     O365SalesManagement.BlockCustomerAndDeleteContact(Rec);
+                     O365SalesManagement.BlockOrDeleteCustomerAndDeleteContact(Rec);
                    END;
 
     OnQueryClosePage=BEGIN
@@ -83,36 +83,6 @@
     {
       { 11      ;0   ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 9       ;1   ;Action    ;
-                      Name=NewSalesInvoice;
-                      CaptionML=[DEU=Neue Rechnung;
-                                 ENU=New Invoice];
-                      ToolTipML=[DEU=Erstellt eine neue Rechnung für den Debitor.;
-                                 ENU=Create a new invoice for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewSalesInvoice;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewInvoiceForCustomer(Rec);
-                               END;
-                                }
-      { 10      ;1   ;Action    ;
-                      Name=NewSalesQuote;
-                      CaptionML=[DEU=Neue Schätzung;
-                                 ENU=New Estimate];
-                      ToolTipML=[DEU=Legen Sie eine Schätzung für den Debitor an.;
-                                 ENU=Create an estimate for the customer.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewSalesQuote;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 O365SalesManagement.OpenNewQuoteForCustomer(Rec);
-                               END;
-                                }
       { 16      ;1   ;Action    ;
                       Name=Invoice Discounts;
                       CaptionML=[DEU=Rechnungsrabatte;
@@ -141,6 +111,7 @@
                       Promoted=Yes;
                       Visible=CurrPageEditable AND DeviceContactProviderIsAvailable;
                       PromotedIsBig=Yes;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  IF DeviceContactProviderIsAvailable THEN BEGIN
@@ -195,13 +166,14 @@
                 OnValidate=VAR
                              MailManagement@1000 : Codeunit 9520;
                            BEGIN
-                             IF "E-Mail" <> '' THEN
-                               MailManagement.CheckValidEmailAddress("E-Mail");
+                             MailManagement.ValidateEmailAddressField("E-Mail");
                            END;
 
                 ShowCaption=No }
 
     { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Telefonnummer;
+                           ENU=Phone Number];
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer's telephone number.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -388,7 +360,7 @@
       AddressLookupLbl@1009 : TextConst 'DEU=Debitorenadresse suchen;ENU=Lookup customer address';
       InvoicesForCustomerLbl@1015 : TextConst '@@@="%1= positive or zero integer: the number of invoices for the customer";DEU=Rechnungen (%1);ENU=Invoices (%1)';
       EstimatesForCustomerLbl@1016 : TextConst '@@@="%1= positive or zero integer: the number of estimates for the customer";DEU=Schätzungen (%1);ENU=Estimates (%1)';
-      DeviceContactProvider@1014 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContactProvider" WITHEVENTS RUNONCLIENT;
+      DeviceContactProvider@1014 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContactProvider" WITHEVENTS RUNONCLIENT;
       CustomerCardState@1017 : 'Keep,Delete,Prompt';
       DeviceContactProviderIsAvailable@1018 : Boolean;
       NewMode@1012 : Boolean;
@@ -482,7 +454,7 @@
       EstimatesLabelText := STRSUBSTNO(EstimatesForCustomerLbl,NumberOfEstimates);
     END;
 
-    EVENT DeviceContactProvider@1014::DeviceContactRetrieved@9(deviceContact@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContact");
+    EVENT DeviceContactProvider@1014::DeviceContactRetrieved@9(deviceContact@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContact");
     BEGIN
       IF deviceContact.Status <> 0 THEN
         EXIT;

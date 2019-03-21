@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,8 +33,8 @@
       OSynchTypeConversion@1017 : Codeunit 5302;
       OSynchDeletionMgt@1016 : Codeunit 5303;
       OSynchOutlookMgt@1005 : Codeunit 5304;
-      XMLTextReader@1001 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
-      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      XMLTextReader@1001 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
       EntityRecID@1006 : RecordID;
       OSynchActionType@1002 : 'Insert,Modify,Delete,Undefined';
       StartDateTime@1037 : DateTime;
@@ -54,7 +54,7 @@
       Text010@1010 : TextConst 'DEU=Ein Outlook-Eintrag kann nicht synchronisiert werden, weil das %1-Feld der %2-Sammlung in der %3-Einheit nicht verarbeitet werden kann. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=An Outlook item cannot be synchronized because the %1 field of the %2 collection in the %3 entity cannot be processed. Try again later and if the problem persists contact your system administrator.';
 
     [External]
-    PROCEDURE SetGlobalParameters@5(VAR OSynchEntityIn@1006 : Record 5300;VAR OSynchUserSetupIn@1002 : Record 5305;VAR ErrorConflictBufferIn@1009 : TEMPORARY Record 5302;VAR XMLTextReaderIn@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";VAR ErrorLogXMLWriterIn@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";RootIteratorIn@1001 : Text[38];OSynchActionTypeIn@1005 : Integer;SearchRecID@1004 : Code[250];ContainerIn@1003 : Text;OEntryIDHashIn@1007 : Text[32];StartDateTimeIn@1010 : DateTime;SkipCheckForConflictsIn@1011 : Boolean);
+    PROCEDURE SetGlobalParameters@5(VAR OSynchEntityIn@1006 : Record 5300;VAR OSynchUserSetupIn@1002 : Record 5305;VAR ErrorConflictBufferIn@1009 : TEMPORARY Record 5302;VAR XMLTextReaderIn@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";VAR ErrorLogXMLWriterIn@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";RootIteratorIn@1001 : Text[38];OSynchActionTypeIn@1005 : Integer;SearchRecID@1004 : Code[250];ContainerIn@1003 : Text;OEntryIDHashIn@1007 : Text[32];StartDateTimeIn@1010 : DateTime;SkipCheckForConflictsIn@1011 : Boolean);
     BEGIN
       OSynchEntity := OSynchEntityIn;
       OSynchUserSetup := OSynchUserSetupIn;
@@ -309,9 +309,7 @@
                     RelatedRecRef.CLOSE;
                   END ELSE BEGIN
                     FldRef := SynchRecRef.FIELD(OSynchField."Field No.");
-                    // EVALUATE(Field.Type,FORMAT(FldRef.TYPE));
 
-                    // CASE Field.Type OF
                     CASE FORMAT(FldRef.TYPE) OF
                       'Date','Time':
                         ProcessDateTimeProperty(SynchRecRef,OSynchField,OPropertyValue);
@@ -697,7 +695,6 @@
           ProcessCollectiosBuffer(CollectionElementsBuffer,CollectionsBuffer,CollectionTableID);
     END;
 
-    [Internal]
     PROCEDURE ProcessCollectiosBuffer@18(VAR CollectionElementsBuffer@1005 : Record 5302;CollectionsBuffer@1000 : RecordRef;TableID@1001 : Integer);
     VAR
       CollectionRecRef@1002 : RecordRef;
@@ -1103,8 +1100,6 @@
       FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
         FldRef := RecRef.FIELDINDEX(i);
         xFldRef := xRecRef.FIELDINDEX(i);
-        // EVALUATE(Field.Class,FORMAT(FldRef.CLASS));
-        // IF Field.Class = Field.Class::Normal THEN
         IF FORMAT(FldRef.CLASS) = 'Normal' THEN
           IF FORMAT(FldRef.VALUE) <> FORMAT(xFldRef.VALUE) THEN
             IsChanged := TRUE;
@@ -1234,7 +1229,6 @@
       XMLTextReader.RemoveIterator(ElementChildIterator);
     END;
 
-    [Internal]
     PROCEDURE CheckEntityIdentity@12(RecID@1000 : RecordID;SynchEntityCode@1001 : Code[10]) : Boolean;
     VAR
       OSynchEntity1@1003 : Record 5300;
@@ -1258,7 +1252,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE CheckUserSettingsForConflicts@13(VAR SynchRecRef@1004 : RecordRef;TableID@1003 : Integer);
     VAR
       OSynchFilter@1001 : Record 5303;
@@ -1283,7 +1276,6 @@
       TempRecRef.CLOSE;
     END;
 
-    [Internal]
     PROCEDURE CheckKeyField@14(TableID@1000 : Integer;FieldID@1001 : Integer) : Boolean;
     VAR
       CheckRecordRef@1002 : RecordRef;
@@ -1336,7 +1328,6 @@
       IsConflict := IsConflictDetected(ChangeLogEntry,SynchRecRef,RecID.TABLENO);
     END;
 
-    [Internal]
     PROCEDURE IsConflictDetected@4(VAR ChangeLogEntry@1000 : Record 405;SynchRecRef@1009 : RecordRef;TableNo@1003 : Integer) IsConflict : Boolean;
     VAR
       OutlookSynchField@1001 : Record 5304;
@@ -1465,7 +1456,6 @@
         UNTIL TempChangeLogEntry.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE FindEntityElementBySearchField@11(SynchEntityCode@1000 : Code[10];ElementNo@1004 : Integer;EntityRecRef@1013 : RecordRef;TemplateEntityElementRecRef@1001 : RecordRef;VAR RecID@1006 : RecordID);
     VAR
       OSynchEntityElement1@1014 : Record 5301;
@@ -1539,7 +1529,7 @@
 
                   TempOSynchFilter.RESET;
                   TempOSynchFilter.SETRANGE("Field No.",OSynchFilter."Master Table Field No.");
-                  IF NOT TempOSynchFilter.FIND('-') THEN
+                  IF NOT TempOSynchFilter.FINDFIRST THEN
                     OSynchSetupMgt.CreateFilterCondition(
                       TempOSynchFilter,
                       OSynchFilter."Master Table No.",
@@ -1553,7 +1543,7 @@
         UNTIL OSynchField.NEXT = 0;
 
       TempOSynchFilter.RESET;
-      IF TempOSynchFilter.FIND('-') THEN BEGIN
+      IF TempOSynchFilter.FINDFIRST THEN BEGIN
         TempCollectionElementRecRef.SETVIEW(OSynchSetupMgt.ComposeTableFilter(TempOSynchFilter,NullRecRef));
 
         IF TempCollectionElementRecRef.FIND('-') THEN
@@ -1632,7 +1622,6 @@
       ChangeLogEntry.SETRANGE("Field No.");
     END;
 
-    [Internal]
     PROCEDURE OneToOneRelation@17(VAR OSynchFilter@1000 : Record 5303) : Boolean;
     VAR
       RecRef@1001 : RecordRef;

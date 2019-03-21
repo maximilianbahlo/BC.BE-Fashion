@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -505,7 +505,6 @@
       EXIT('');
     END;
 
-    [Internal]
     PROCEDURE ImportLabels@2(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -625,7 +624,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE ImportPresentation@4(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -776,7 +774,6 @@
       Window.CLOSE;
     END;
 
-    [Internal]
     PROCEDURE ImportCalculation@5(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -926,7 +923,6 @@
       Window.CLOSE;
     END;
 
-    [Internal]
     PROCEDURE ImportReference@8(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -1160,7 +1156,6 @@
       EXIT(Prefix);
     END;
 
-    [Internal]
     PROCEDURE ReadNamespaceFromSchema@13(VAR SchemaLocation@1003 : Text) : Text[1024];
     VAR
       TempBlob@1006 : Record 99008535;

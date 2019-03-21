@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02,IC;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -14,26 +14,16 @@
                 TableData 6509=rimd,
                 TableData 6661=imd;
     OnRun=VAR
-            ReturnReceiptHeader_LT@5079201 : Record 6660;
-            SalesHeader_LT@5079200 : Record 36;
-            ICPostingMgt_LC@5079202 : Codeunit 5232605;
+            IsHandled@1000 : Boolean;
           BEGIN
-            SETRANGE(Type,Type::Item);
-            // Fashion...
-            IF NOT FIND('-') THEN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
               EXIT;
-            // statt:
-            // IF NOT FIND('-') THEN
-              // ERROR(Text005);
-            // ...Fashion
 
-            // Fashion IC...
-            ReturnReceiptHeader_LT.GET("Document No.");
-            IF IsCompleteUndo_G THEN
-              ReturnReceiptHeader_LT.TESTFIELD("IC Source Company")
-            ELSE
-              ReturnReceiptHeader_LT.TESTFIELD("IC Source Company",'');
-            // ...Fashion IC
+            SETRANGE(Type,Type::Item);
+            IF NOT FIND('-') THEN
+              ERROR(Text005);
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -42,16 +32,6 @@
             ReturnRcptLine.COPY(Rec);
             Code;
             Rec := ReturnRcptLine;
-
-            // Fashion IC...
-            IF IsCompleteUndo_G THEN BEGIN
-              SalesHeader_LT.GET(SalesHeader_LT."Document Type"::"Return Order",ReturnReceiptHeader_LT."Return Order No.");
-              SalesHeader_LT.SetIsCalledByICUpdate_FN(TRUE);
-              SalesHeader_LT.DELETE(TRUE);
-
-              ICPostingMgt_LC.CreateCanceledReturnRcptTrans(ReturnReceiptHeader_LT);
-            END;
-            // ...Fashion IC
           END;
 
   }
@@ -75,7 +55,6 @@
       NextLineNo@1015 : Integer;
       Text004@1012 : TextConst 'DEU=Dieser Wareneingang wurde bereits fakturiert. ''Rücksendung stornieren'' kann nur auf gebuchte, aber nicht auf fakturierte Wareneingänge angewendet werden.;ENU=This receipt has already been invoiced. Undo Return Receipt can be applied only to posted, but not invoiced receipts.';
       Text005@1010 : TextConst 'DEU=''Rücksendung stornieren'' kann nur auf Zeilen vom Typ ''Artikel'' angewendet werden. Wählen Sie eine Zeile vom Typ ''Artikel'' aus, und wiederholen Sie den Vorgang.;ENU=Undo Return Receipt can be performed only for lines of type Item. Please select a line of the Item type and repeat the procedure.';
-      IsCompleteUndo_G@5079200 : Boolean;
 
     [External]
     PROCEDURE SetHideDialog@7(NewHideDialog@1000 : Boolean);
@@ -91,7 +70,6 @@
       ItemShptEntryNo@1002 : Integer;
       DocLineNo@1000 : Integer;
       PostedWhseRcptLineFound@1004 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
     BEGIN
       WITH ReturnRcptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -125,17 +103,10 @@
               "Return Order No.",
               "Return Order Line No.");
 
-          // Fashion..
-          CASE TRUE OF
-            Type = Type::Item : ItemShptEntryNo := PostItemJnlLine(ReturnRcptLine,DocLineNo);
-            Type IN [Type::"G/L Account",Type::Resource] : ItemShptEntryNo := 0;
-            ELSE
-              FIELDERROR(Type,Text001_L);
-          END;
-          // statt: ItemShptEntryNo := PostItemJnlLine(ReturnRcptLine,DocLineNo);
-          // ...Fashion
+          ItemShptEntryNo := PostItemJnlLine(ReturnRcptLine,DocLineNo);
 
           InsertNewReceiptLine(ReturnRcptLine,ItemShptEntryNo,DocLineNo);
+          OnAfterInsertNewReceiptLine(ReturnRcptLine,PostedWhseRcptLine,PostedWhseRcptLineFound,DocLineNo);
 
           SalesLine.GET(SalesLine."Document Type"::"Return Order","Return Order No.",
             "Return Order Line No.");
@@ -174,24 +145,25 @@
 
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
       END;
+
+      OnAfterCode(ReturnRcptLine);
     END;
 
     LOCAL PROCEDURE CheckReturnRcptLine@3(ReturnRcptLine@1001 : Record 6661);
     VAR
       TempItemLedgEntry@1006 : TEMPORARY Record 32;
     BEGIN
+      OnBeforeCheckReturnRcptLine(ReturnRcptLine);
+
       WITH ReturnRcptLine DO BEGIN
-        // TESTFIELD(Type,Type::Item);   <= Fashion
+        TESTFIELD(Type,Type::Item);
         IF "Return Qty. Rcd. Not Invd." <> Quantity THEN
           ERROR(Text004);
 
         UndoPostingMgt.TestReturnRcptLine(ReturnRcptLine);
-
-        IF Type = Type::Item THEN BEGIN   // Fashion
-          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Receipt Line",
-            "Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
-          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-        END;   // Fashion
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Receipt Line",
+          "Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
       END;
     END;
 
@@ -241,39 +213,7 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine."Document Date" := ReturnRcptHeader."Document Date";
 
-        // Fashion...
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        ItemJnlLine."Product Group Code" := "Product Group Code";
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Source Document No." := "Document No.";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-        //BEDAV TK 29.10.2015 Ticket 537
-        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Group";
-        ItemJnlLine."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
-        //Ende
-        // ...Fashion
+        OnAfterCopyItemJnlLineFromReturnRcpt(ItemJnlLine,ReturnRcptHeader,ReturnRcptLine);
 
         WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
           DATABASE::"Sales Line",
@@ -315,7 +255,9 @@
         NewReturnRcptLine."Qty. Invoiced (Base)" := NewReturnRcptLine."Quantity (Base)";
         NewReturnRcptLine.Correction := TRUE;
         NewReturnRcptLine."Dimension Set ID" := "Dimension Set ID";
+        OnBeforeNewReturnRcptLineInsert(NewReturnRcptLine,OldReturnRcptLine);
         NewReturnRcptLine.INSERT;
+        OnAfterNewReturnRcptLineInsert(NewReturnRcptLine,OldReturnRcptLine);
 
         InsertItemEntryRelation(TempGlobalItemEntryRelation,NewReturnRcptLine);
       END;
@@ -362,10 +304,24 @@
         UNTIL ReservationEntry.NEXT = 0;
     END;
 
-    PROCEDURE SetIsCompleteUndo_FN@5079200(IsCompleteUndo_P@5079200 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@10(VAR ReturnReceiptLine@1000 : Record 6661);
     BEGIN
-      // Fashion IC
-      IsCompleteUndo_G := IsCompleteUndo_P;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromReturnRcpt@11(VAR ItemJournalLine@1000 : Record 83;ReturnReceiptHeader@1001 : Record 6660;ReturnReceiptLine@1002 : Record 6661);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNewReceiptLine@9(VAR ReturnReceiptLine@1000 : Record 6661;VAR PostedWhseReceiptLine@1001 : Record 7319;PostedWhseRcptLineFound@1002 : Boolean;DocLineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterNewReturnRcptLineInsert@16(VAR NewReturnReceiptLine@1000 : Record 6661;OldReturnReceiptLine@1001 : Record 6661);
+    BEGIN
     END;
 
     [Integration]
@@ -374,16 +330,26 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateSalesLine@17(ReturnRcptLine@1000 : Record 6661;SalesLine@1001 : Record 37);
+    LOCAL PROCEDURE OnAfterUpdateSalesLine@17(VAR ReturnRcptLine@1000 : Record 6661;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckReturnRcptLine@8(VAR ReturnReceiptLine@1000 : Record 6661);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@12(VAR ReturnReceiptLine@1000 : Record 6661;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewReturnRcptLineInsert@15(VAR NewReturnReceiptLine@1000 : Record 6661;OldReturnReceiptLine@1001 : Record 6661);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-
-      BEDAV TK 29.10.2015 Ticket 537 Buchungsgruppen übertragen
-    }
     END.
   }
 }

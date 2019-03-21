@@ -1,29 +1,31 @@
-﻿OBJECT Page 5726 Nonstock Item List
+﻿OBJECT Page 5726 Catalog Item List
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Katalogartikelübersicht;
-               ENU=Nonstock Item List];
+    CaptionML=[DEU=Katalogartikel;
+               ENU=Catalog Items];
+    ApplicationArea=#Basic,#Suite,#Service;
     MultipleNewLines=No;
     SourceTable=Table5718;
     SourceTableView=SORTING(Vendor Item No.,Manufacturer Code)
                     ORDER(Ascending);
     PageType=List;
-    CardPageID=Nonstock Item Card;
+    UsageCategory=Lists;
+    CardPageID=Catalog Item Card;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 1102601002;1 ;ActionGroup;
-                      CaptionML=[DEU=&Katalogartikel;
-                                 ENU=Nonstoc&k Item];
+                      CaptionML=[DEU=Ka&talogartikel;
+                                 ENU=Ca&talog Item];
                       Image=NonStockItem }
       { 1102601004;2 ;Action    ;
                       CaptionML=[DEU=Ersat&zartikel;
@@ -40,71 +42,18 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Nonstock Item),
                                   No.=FIELD(Entry No.);
                       Image=ViewComments }
-      { 1900000005;0 ;ActionContainer;
-                      ActionContainerType=NewDocumentItems }
-      { 1900294905;1 ;Action    ;
-                      CaptionML=[DEU=Neuer Artikel;
-                                 ENU=New Item];
-                      ToolTipML=[DEU=Erstellen Sie eine neue Artikelkarte basierend auf den Lagerhaltungsdaten.;
-                                 ENU=Create an item card based on the stockkeeping unit.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 30;
-                      Promoted=Yes;
-                      Image=NewItem;
-                      PromotedCategory=New;
-                      RunPageMode=Create }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
-      { 1900907306;1 ;Action    ;
-                      CaptionML=[DEU=Lager - Liste;
-                                 ENU=Inventory - List];
-                      ToolTipML=[DEU=Zeigt eine Reihe von Informationen zum Artikel an, wie Name, Einheit, Buchungsgruppe, Regalnummer, Kred.-Artikelnummer, Beschaffungszeit, Minimalbestand und alternative Artikelnummer. Sie können zudem sehen, ob ein Artikel gesperrt ist.;
-                                 ENU=View various information about the item, such as name, unit of measure, posting group, shelf number, vendor's item number, lead time calculation, minimum inventory, and alternate item number. You can also see if the item is blocked.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Report 701;
-                      Promoted=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 1901091106;1 ;Action    ;
-                      CaptionML=[DEU=Lager - Verfügbarkeit;
-                                 ENU=Inventory Availability];
-                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der historischen Lagertransaktionen mit ausgewählten Artikeln an, druckt oder speichert sie, um beispielsweise zu entscheiden, wann die Artikel gekauft werden sollen. Der Bericht gibt Folgendes an: Menge in Verkaufsaufträgen, Menge in Einkaufsbestellungen, Bestellrückstand bei Kreditoren, Minimalbestand und ob eine Wiederbestellung vorliegt.;
-                                 ENU=View, print, or save a summary of historical inventory transactions with selected items, for example, to decide when to purchase the items. The report specifies quantity on sales order, quantity on purchase order, back orders from vendors, minimum inventory, and whether there are reorders.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Report 705;
-                      Promoted=No;
-                      Image=Report;
-                      PromotedCategory=Report }
-      { 1906212206;1 ;Action    ;
-                      CaptionML=[DEU=Lager - Verfügbarkeitsplan;
-                                 ENU=Inventory - Availability Plan];
-                      ToolTipML=[DEU=Zeigt eine Liste mit der Menge eines jeden Artikels in Debitorenaufträgen, Bestellungen und Umlagerungsaufträgen sowie die verfügbare Menge im Lagerbestand an. Die Liste ist in Spalten unterteilt, die sechs Perioden mit dem jeweiligen Start- und Enddatum sowie die Zeiträume vor und nach diesen Perioden abdecken. Es empfiehlt sich, diese Liste bei der Lagereinkaufsplanung zu verwenden.;
-                                 ENU=View a list of the quantity of each item in customer, purchase, and transfer orders and the quantity available in inventory. The list is divided into columns that cover six periods with starting and ending dates as well as the periods before and after those periods. The list is useful when you are planning your inventory purchases.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Report 707;
-                      Promoted=Yes;
-                      Image=ItemAvailability;
-                      PromotedCategory=Report }
-      { 1900430206;1 ;Action    ;
-                      CaptionML=[DEU=Artikel/Lieferanten Katalog;
-                                 ENU=Item/Vendor Catalog];
-                      ToolTipML=[DEU=Zeigt eine Liste der Kreditoren für die ausgewählten Artikel an: Für jede Kombination von Artikel und Kreditor zeigt sie den EK-Preis, die Beschaffungszeit und die Artikelnummer des Kreditors an.;
-                                 ENU=View a list of the vendors for the selected items. For each combination of item and vendor, it shows direct unit cost, lead time calculation and the vendor's item number.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Report 720;
-                      Promoted=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
       { 1907253406;1 ;Action    ;
-                      CaptionML=[DEU=Katalogartikel Verkauf;
-                                 ENU=Nonstock Item Sales];
-                      ToolTipML=[DEU=Zeigen Sie eine Liste der Artikelverkäufe für jeden Katalogartikel während eines ausgewählten Zeitraums an. Sie kann dazu verwendet werden, um die Verkäufe von Katalogartikeln eines Unternehmens zu überprüfen.;
-                                 ENU=View a list of item sales for each nonstock item during a selected time period. It can be used to review a company's sale of nonstock items.];
+                      CaptionML=[DEU=Katalogartikelverkäufe;
+                                 ENU=Catalog Item Sales];
+                      ToolTipML=[DEU=Zeigt eine Liste der Artikelverkäufe für jeden Katalogartikel während eines ausgewählten Zeitraums an. Sie kann dazu verwendet werden, um die Verkäufe von Katalogartikeln eines Unternehmens zu überprüfen.;
+                                 ENU=View a list of item sales for each catalog item during a selected time period. It can be used to review a company's sale of catalog items.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 5700;
                       Promoted=Yes;
@@ -133,49 +82,49 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
                            ENU=Specifies the number that the vendor uses for this item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Item No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Hersteller des Katalogartikels an.;
-                           ENU=Specifies a code for the manufacturer of the nonstock item.];
+                           ENU=Specifies a code for the manufacturer of the catalog item.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Manufacturer Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an, die die Anwendung für diesen Katalogartikel erzeugt hat.;
-                           ENU=Specifies the item number that the program has generated for this nonstock item.];
+                           ENU=Specifies the item number that the program has generated for this catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No.";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie den Katalogartikel kaufen können.;
-                           ENU=Specifies the number of the vendor from whom you can purchase the nonstock item.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the number of the vendor from whom you can purchase the catalog item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Katalogartikels an.;
-                           ENU=Specifies a description of the nonstock item.];
+                           ENU=Specifies a description of the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
                            ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Listen-EK-Preis des Lieferanten des Katalogartikels an.;
-                           ENU=Specifies the published cost or vendor list price for the nonstock item.];
+                           ENU=Specifies the published cost or vendor list price for the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Published Cost" }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis an, den Sie mit dem Lieferanten für den Katalogartikel vereinbart haben.;
-                           ENU=Specifies the price you negotiated to pay for the nonstock item.];
+                           ENU=Specifies the price you negotiated to pay for the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Negotiated Cost" }
 
@@ -187,32 +136,32 @@
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Bruttogewicht des Katalogartikels an, inklusive Verpackung.;
-                           ENU=Specifies the gross weight, including the weight of any packaging, of the nonstock item.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the gross weight, including the weight of any packaging, of the catalog item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gross Weight" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Nettogewicht des Artikels an. Das Gewicht der Verpackung ist darin nicht enthalten.;
                            ENU=Specifies the net weight of the item. The weight of packaging materials is not included.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Net Weight" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Artikelvorlage an, die für diesen Katalogartikel verwendet wurde.;
-                           ENU=Specifies the code for the item template used for this nonstock item.];
+                           ENU=Specifies the code for the item template used for this catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Template Code" }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Katalogartikelkarte zuletzt geändert wurde.;
-                           ENU=Specifies the date on which the nonstock item card was last modified.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the date on which the catalog item card was last modified.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Date Modified" }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Barcode des Katalogartikels an.;
-                           ENU=Specifies the bar code of the nonstock item.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the bar code of the catalog item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bar Code" }
 
     { 1900000007;0;Container;

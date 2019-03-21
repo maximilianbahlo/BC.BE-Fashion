@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,11 @@
                                                    OptionCaptionML=[DEU=Nachricht,Termin;
                                                                     ENU=Message,Appointment];
                                                    OptionString=Message,Appointment }
+    { 18  ;   ;Mode                ;Option        ;CaptionML=[DEU=Modus;
+                                                              ENU=Mode];
+                                                   OptionCaptionML=[DEU=Lesen,Verfassen;
+                                                                    ENU=Read,Compose];
+                                                   OptionString=Read,Compose }
   }
   KEYS
   {
@@ -65,7 +70,7 @@
     PROCEDURE CommandType@1() Type : Integer;
     VAR
       DummyOfficeContactAssociations@1000 : Record 1625;
-      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
     BEGIN
       CASE Command OF
         OutlookCommand.NewPurchaseCreditMemo,OutlookCommand.NewPurchaseInvoice,OutlookCommand.NewPurchaseOrder:

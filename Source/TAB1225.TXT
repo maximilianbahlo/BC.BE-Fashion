@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -153,7 +153,6 @@
       EXIT('');
     END;
 
-    [Internal]
     PROCEDURE GetFieldCaption@12() : Text;
     VAR
       recRef@1000 : RecordRef;

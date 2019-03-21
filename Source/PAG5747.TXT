@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Umlagerungsrouten;
                ENU=Transfer Routes];
+    ApplicationArea=#Location;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -18,6 +19,7 @@
     DataCaptionExpr='';
     SourceTableView=WHERE(Use As In-Transit=CONST(No));
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  MATRIX_MatrixRecord.SETRANGE("Use As In-Transit",FALSE);
                  MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::First);

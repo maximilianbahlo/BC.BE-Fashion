@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
 
                OnAfterGetRecord=VAR
                                   ApprovalsMgmt@1000 : Codeunit 1535;
+                                  ArchiveManagement@1002 : Codeunit 5063;
                                   PostPurchDelete@1001 : Codeunit 364;
                                 BEGIN
                                   Window.UPDATE(1,"No.");
@@ -48,6 +49,7 @@
                                         PurchLine.LOCKTABLE;
                                         IF NOT PurchLine.FIND('-') THEN BEGIN
                                           PurchLine.SETRANGE("Return Qty. Shipped Not Invd.");
+                                          ArchiveManagement.AutoArchivePurchDocument("Purchase Header");
                                           IF PurchLine.FIND('-') THEN
                                             REPEAT
                                               PurchLine.CALCFIELDS("Qty. Assigned");

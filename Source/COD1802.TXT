@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,12 @@
       ListEmptyMsg@1000 : TextConst 'DEU=Möchten Sie Einträge importieren?;ENU=Want to import entries?';
       OpenDataMigrationTxt@1001 : TextConst 'DEU=Datenmigration öffnen;ENU=Open Data Migration';
       DataTypeManagement@1003 : Codeunit 701;
+      ListSuggestCreateContactsCustomersMsg@1002 : TextConst 'DEU=Kontakte können automatisch aus neu erstellten Debitoren erstellt werden.;ENU=You can create contacts automatically from newly created customers.';
+      ListSuggestCreateContactsVendorsMsg@1005 : TextConst 'DEU=Kontakte können automatisch aus neu erstellten Kreditoren erstellt werden.;ENU=You can create contacts automatically from newly created vendors.';
+      OpenCreateContactsFromCustomersTxt@1004 : TextConst 'DEU=Kontakte aus Debitoren erstellen;ENU=Create contacts from customers';
+      OpenCreateContactsFromVendorsTxt@1006 : TextConst 'DEU=Kontakte aus Kreditoren erstellen;ENU=Create contacts from vendors';
+      DataMigrationMgt@1007 : Codeunit 1798;
+      DisableNotificationTxt@1008 : TextConst 'DEU=Benachrichtigung deaktivieren;ENU=Disable notification';
 
     [EventSubscriber(Page,22,OnOpenPageEvent)]
     LOCAL PROCEDURE OnCustomerListOpen@1(VAR Rec@1000 : Record 18);
@@ -39,18 +45,16 @@
 
     LOCAL PROCEDURE ShowListEmptyNotification@3(RecordVariant@1001 : Variant);
     VAR
-      ListEmptyNotification@1000 : Notification;
       RecRef@1002 : RecordRef;
+      NullGUID@1000 : GUID;
     BEGIN
       DataTypeManagement.GetRecordRef(RecordVariant,RecRef);
 
+      RecRef.RESET;
+
       IF NOT RecRef.ISEMPTY THEN
         EXIT;
-
-      ListEmptyNotification.MESSAGE := ListEmptyMsg;
-      ListEmptyNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
-      ListEmptyNotification.ADDACTION(OpenDataMigrationTxt,CODEUNIT::"Data Migration Notifier",'OpenDataMigrationWizard');
-      ListEmptyNotification.SEND;
+      CreateNotification(NullGUID,ListEmptyMsg,NOTIFICATIONSCOPE::LocalScope,OpenDataMigrationTxt,'OpenDataMigrationWizard','');
     END;
 
     [External]
@@ -62,7 +66,175 @@
     [EventSubscriber(Table,1800,OnGetInstructions,"",Skip,Skip)]
     LOCAL PROCEDURE OnGetInstructionsSubscriber@2(VAR Sender@1000 : Record 1800;VAR Instructions@1001 : Text;VAR Handled@1002 : Boolean);
     BEGIN
-      SENDTRACETAG('00001DB','AL ' + Sender.TABLENAME,VERBOSITY::Normal,Sender.Description);
+      SENDTRACETAG('00001DB','AL ' + Sender.TABLENAME,VERBOSITY::Normal,Sender.Description,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [External]
+    PROCEDURE RunCreateContactsFromCustomersReport@14(ListEmptyNotification@1000 : Notification);
+    BEGIN
+      REPORT.RUN(REPORT::"Create Conts. from Customers");
+    END;
+
+    [External]
+    PROCEDURE RunCreateContactsFromVendorsReport@11(ListEmptyNotification@1000 : Notification);
+    BEGIN
+      REPORT.RUN(REPORT::"Create Conts. from Vendors");
+    END;
+
+    PROCEDURE RemoveCustomerContactNotification@9(ListEmptyNotification@1000 : Notification);
+    VAR
+      MyNotifications@1001 : Record 1518;
+    BEGIN
+      IF NOT MyNotifications.Disable(DataMigrationMgt.GetCustomerContactNotificationId) THEN
+        DataMigrationMgt.InsertDefaultCustomerContactNotification(FALSE);
+    END;
+
+    PROCEDURE RemoveVendorContactNotification@16(ListEmptyNotification@1000 : Notification);
+    VAR
+      MyNotifications@1001 : Record 1518;
+    BEGIN
+      IF NOT MyNotifications.Disable(DataMigrationMgt.GetVendorContactNotificationId) THEN
+        DataMigrationMgt.InsertDefaultVendorContactNotification(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateNotification@4(NotificationGUID@1005 : GUID;MessageText@1000 : Text;NotificaitonScope@1001 : NotificationScope;ActionText@1002 : Text;ActionFunction@1003 : Text;RemoveNotificationFunction@1006 : Text);
+    VAR
+      Notification@1004 : Notification;
+    BEGIN
+      Notification.ID := NotificationGUID;
+      Notification.MESSAGE := MessageText;
+      Notification.SCOPE := NotificaitonScope;
+      Notification.ADDACTION(ActionText,CODEUNIT::"Data Migration Notifier",ActionFunction);
+      IF RemoveNotificationFunction <> '' THEN
+        Notification.ADDACTION(DisableNotificationTxt,CODEUNIT::"Data Migration Notifier",RemoveNotificationFunction);
+      Notification.SEND;
+    END;
+
+    LOCAL PROCEDURE ShowCustomerContactCreationNotification@10(SourceNo@1000 : Code[20];SourceTableID@1005 : Integer);
+    VAR
+      ContactBusinessRelation@1003 : Record 5054;
+      NotificationID@1001 : GUID;
+      SkipNotification@1004 : Boolean;
+    BEGIN
+      SkipShowingCustomerContactCreationNotification(SkipNotification);
+      IF SkipNotification THEN
+        EXIT;
+
+      NotificationID := CheckCustVendNotificationIdEnabled(SourceTableID);
+      IF ISNULLGUID(NotificationID) THEN
+        EXIT;
+      CASE SourceTableID OF
+        DATABASE::Customer:
+          IF NOT ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Customer,SourceNo) THEN
+            CreateNotification(
+              NotificationID,
+              ListSuggestCreateContactsCustomersMsg,NOTIFICATIONSCOPE::LocalScope,
+              OpenCreateContactsFromCustomersTxt,'RunCreateContactsFromCustomersReport',
+              'RemoveCustomerContactNotification')
+          ELSE
+            RecallNotification(NotificationID);
+        DATABASE::Vendor:
+          IF NOT ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Vendor,SourceNo) THEN
+            CreateNotification(
+              NotificationID,
+              ListSuggestCreateContactsVendorsMsg,NOTIFICATIONSCOPE::LocalScope,
+              OpenCreateContactsFromVendorsTxt,'RunCreateContactsFromVendorsReport',
+              'RemoveVendorContactNotification')
+          ELSE
+            RecallNotification(NotificationID);
+      END;
+    END;
+
+    PROCEDURE CheckCustVendNotificationIdEnabled@20(SourceTableID@1000 : Integer) NotificationID : GUID;
+    VAR
+      MyNotifications@1001 : Record 1518;
+    BEGIN
+      CASE SourceTableID OF
+        DATABASE::Customer:
+          NotificationID := DataMigrationMgt.GetCustomerContactNotificationId;
+        DATABASE::Vendor:
+          NotificationID := DataMigrationMgt.GetVendorContactNotificationId;
+        ELSE
+          EXIT;
+      END;
+      IF NOT MyNotifications.IsEnabled(NotificationID) THEN
+        CLEAR(NotificationID);
+    END;
+
+    LOCAL PROCEDURE RecallNotification@28(NotificationID@1000 : GUID);
+    VAR
+      Notification@1001 : Notification;
+    BEGIN
+      Notification.ID := NotificationID;
+      IF Notification.RECALL THEN;
+    END;
+
+    PROCEDURE ShowContactNotificationIfCustWithoutContExist@49();
+    VAR
+      Customer@1000 : Record 18;
+      ContactBusinessRelation@1003 : Record 5054;
+    BEGIN
+      IF  NOT ISNULLGUID(CheckCustVendNotificationIdEnabled(DATABASE::Customer)) THEN
+        IF Customer.FINDSET THEN
+          REPEAT
+            IF NOT ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Customer,Customer."No.") THEN BEGIN
+              OnCustomerListGetCurrRec(Customer);
+              EXIT;
+            END;
+          UNTIL Customer.NEXT = 0;
+    END;
+
+    PROCEDURE ShowContactNotificationIfVendWithoutContExist@33();
+    VAR
+      Vendor@1002 : Record 23;
+      ContactBusinessRelation@1003 : Record 5054;
+    BEGIN
+      IF NOT ISNULLGUID(CheckCustVendNotificationIdEnabled(DATABASE::Vendor)) THEN
+        IF Vendor.FINDSET THEN
+          REPEAT
+            IF NOT ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Vendor,Vendor."No.") THEN BEGIN
+              OnVendorListGetCurrRec(Vendor);
+              EXIT;
+            END;
+          UNTIL Vendor.NEXT = 0;
+    END;
+
+    [EventSubscriber(Page,9076,OnOpenPageEvent)]
+    LOCAL PROCEDURE OnOpenSalesRelationshipMgrActPage@35(VAR Rec@1000 : Record 9063);
+    BEGIN
+      ShowContactNotificationIfCustWithoutContExist;
+      ShowContactNotificationIfVendWithoutContExist;
+    END;
+
+    [EventSubscriber(Page,22,OnAfterGetCurrRecordEvent)]
+    PROCEDURE OnCustomerListGetCurrRec@8(VAR Rec@1000 : Record 18);
+    BEGIN
+      ShowCustomerContactCreationNotification(Rec."No.",DATABASE::Customer);
+    END;
+
+    [EventSubscriber(Page,21,OnAfterGetCurrRecordEvent)]
+    PROCEDURE OnCustomerCardGetCurrRec@15(VAR Rec@1000 : Record 18);
+    BEGIN
+      IF Rec.FIND THEN
+        ShowCustomerContactCreationNotification(Rec."No.",DATABASE::Customer);
+    END;
+
+    [EventSubscriber(Page,27,OnAfterGetCurrRecordEvent)]
+    PROCEDURE OnVendorListGetCurrRec@18(VAR Rec@1000 : Record 23);
+    BEGIN
+      ShowCustomerContactCreationNotification(Rec."No.",DATABASE::Vendor);
+    END;
+
+    [EventSubscriber(Page,26,OnAfterGetCurrRecordEvent)]
+    PROCEDURE OnVendorCardGetCurrRec@19(VAR Rec@1000 : Record 23);
+    BEGIN
+      IF Rec.FIND THEN
+        ShowCustomerContactCreationNotification(Rec."No.",DATABASE::Vendor);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE SkipShowingCustomerContactCreationNotification@21(VAR SkipNotification@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerbew.-Einst.-Pr.-Ermittl.;
                ENU=Invt. Valuation - Cost Spec.];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   IF ValuationDate = 0D THEN
                     ValuationDate := WORKDATE;
@@ -29,6 +30,7 @@
                   END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -199,7 +201,7 @@
                              ENU=Valuation Date];
                   ToolTipML=[DEU=Gibt das Bewertungsdatum an, von dem an dieser Posten bei der Berechnung des durchschnittlichen Einstandspreises berücksichtigt wird.;
                              ENU=Specifies the valuation date from which the entry is included in the average cost calculation.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ValuationDate;
                   OnValidate=BEGIN
                                IF ValuationDate = 0D THEN

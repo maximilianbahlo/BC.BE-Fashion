@@ -2,21 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchte Rücksendung;
                ENU=Posted Return Receipt];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table6660;
     PageType=Document;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
+
+                 ActivateFields;
                END;
 
     OnModifyRecord=BEGIN
@@ -86,16 +87,16 @@
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
                       Image=Line }
-      { 75      ;2   ;Separator  }
-      { 1101100001;2 ;Action    ;
+      { 11      ;2   ;Action    ;
                       Name=DocumentLineTracking;
                       CaptionML=[DEU=&Belegzeilenverfolgung;
                                  ENU=Document &Line Tracking];
-                      ToolTipML=[DEU="Zugehörige offene, gebuchte oder archivierte Belege oder Belegzeilen anzeigen. ";
-                                 ENU="View related open, posted, or archived documents or document lines. "];
+                      ToolTipML=[DEU=Zeigt zugehörige offene, gebuchte oder archivierte Belege oder Belegzeilen an.;
+                                 ENU=View related open, posted, or archived documents or document lines.];
+                      ApplicationArea=#SalesReturnOrder;
                       Image=Navigate;
                       OnAction=BEGIN
-                                 CurrPage. ReturnRcptLines.PAGE.ShowDocumentLineTracking;
+                                 CurrPage.ReturnRcptLines.PAGE.ShowDocumentLineTracking;
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -162,42 +163,75 @@
                 SourceExpr="Sell-to Contact No.";
                 Editable=FALSE }
 
-    { 52  ;2   ;Field     ;
+    { 13  ;2   ;Group     ;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell-to];
+                GroupType=Group }
+
+    { 52  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an.;
                            ENU=Specifies the name of the customer.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Customer Name";
                 Editable=FALSE }
 
-    { 54  ;2   ;Field     ;
+    { 54  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Hauptadresse des Debitors an.;
                            ENU=Specifies the main address of the customer.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Address";
                 Editable=FALSE }
 
-    { 56  ;2   ;Field     ;
+    { 56  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Adresse an.;
                            ENU=Specifies an additional part of the address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Address 2";
                 Editable=FALSE }
 
-    { 8   ;2   ;Field     ;
+    { 19  ;3   ;Group     ;
+                Visible=IsSellToCountyVisible;
+                GroupType=Group }
+
+    { 15  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Sell-to County" }
+
+    { 8   ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl der Hauptadresse des Debitors an.;
                            ENU=Specifies the postal code of the customer's main address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Post Code";
                 Editable=FALSE }
 
-    { 58  ;2   ;Field     ;
+    { 58  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Hauptadresse des Debitors an.;
                            ENU=Specifies the city of the customer's main address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to City";
                 Editable=FALSE }
 
-    { 60  ;2   ;Field     ;
+    { 17  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Sell-to Country/Region Code" }
+
+    { 60  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Hauptadresse des Debitors an.;
                            ENU=Specifies the name of the contact person at the customer's main address.];
                 ApplicationArea=#SalesReturnOrder;
@@ -245,7 +279,7 @@
     { 82  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Responsibility Center";
                 Editable=FALSE }
 
@@ -282,42 +316,75 @@
                 SourceExpr="Bill-to Contact No.";
                 Editable=FALSE }
 
-    { 20  ;2   ;Field     ;
+    { 21  ;2   ;Group     ;
+                CaptionML=[DEU=Rech. an;
+                           ENU=Bill-to];
+                Visible=IsBillToCountyVisible;
+                GroupType=Group }
+
+    { 20  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
                            ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Name";
                 Editable=FALSE }
 
-    { 22  ;2   ;Field     ;
+    { 22  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den die Rechnung gesendet wird.;
                            ENU=Specifies the address of the customer to whom you sent the invoice.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Address";
                 Editable=FALSE }
 
-    { 24  ;2   ;Field     ;
+    { 24  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Address 2";
                 Editable=FALSE }
 
-    { 67  ;2   ;Field     ;
+    { 29  ;3   ;Group     ;
+                GroupType=Group }
+
+    { 23  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Bill-to County" }
+
+    { 67  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
                 ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
                            ENU=Specifies the postal code of the customer's billing address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Post Code";
                 Editable=FALSE }
 
-    { 26  ;2   ;Field     ;
+    { 26  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to City";
                 Editable=FALSE }
 
-    { 28  ;2   ;Field     ;
+    { 25  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Bill-to Country/Region Code" }
+
+    { 28  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
                            ENU=Specifies the name of the contact person at the customer's billing address.];
                 ApplicationArea=#SalesReturnOrder;
@@ -349,42 +416,75 @@
                 SourceExpr="Ship-to Code";
                 Editable=FALSE }
 
-    { 32  ;2   ;Field     ;
+    { 31  ;2   ;Group     ;
+                CaptionML=[DEU=Lief. an;
+                           ENU=Ship-to];
+                Visible=IsShipToCountyVisible;
+                GroupType=Group }
+
+    { 32  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
                            ENU=Specifies the name of the customer at the address that the items are shipped to.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Name";
                 Editable=FALSE }
 
-    { 34  ;2   ;Field     ;
+    { 34  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
                 ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
                            ENU=Specifies the address that the items are shipped to.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Address";
                 Editable=FALSE }
 
-    { 36  ;2   ;Field     ;
+    { 36  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
                 ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
                            ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Address 2";
                 Editable=FALSE }
 
-    { 69  ;2   ;Field     ;
+    { 37  ;3   ;Group     ;
+                GroupType=Group }
+
+    { 33  ;4   ;Field     ;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Ship-to County" }
+
+    { 69  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
                            ENU=Specifies the postal code of the address that the items are shipped to.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Post Code";
                 Editable=FALSE }
 
-    { 38  ;2   ;Field     ;
+    { 38  ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
                 ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
                            ENU=Specifies the city of the address that the items are shipped to.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to City";
                 Editable=FALSE }
 
-    { 40  ;2   ;Field     ;
+    { 35  ;3   ;Field     ;
+                CaptionML=[DEU=Land/Region;
+                           ENU=Country/Region];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Ship-to Country/Region Code" }
+
+    { 40  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
                            ENU=Specifies the name of the contact person at the address that the items are shipped to.];
                 ApplicationArea=#SalesReturnOrder;
@@ -455,12 +555,19 @@
   {
     VAR
       ReturnRcptHeader@1000 : Record 6660;
+      FormatAddress@1004 : Codeunit 365;
+      IsBillToCountyVisible@1003 : Boolean;
+      IsSellToCountyVisible@1002 : Boolean;
+      IsShipToCountyVisible@1001 : Boolean;
+
+    LOCAL PROCEDURE ActivateFields@6();
+    BEGIN
+      IsSellToCountyVisible := FormatAddress.UseCounty("Sell-to Country/Region Code");
+      IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+      IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+    END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

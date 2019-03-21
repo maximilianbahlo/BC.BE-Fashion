@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                ModifyUserGroupMembership;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Benutzergruppenmitglied;
                ENU=User Group Member];
   }
@@ -84,7 +85,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE AddUsers@1(SelectedCompany@1002 : Text[30]);
     VAR
       User@1001 : Record 2000000120;

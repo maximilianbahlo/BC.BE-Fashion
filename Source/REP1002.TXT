@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,11 +16,14 @@
                 TableData 5832=rm;
     CaptionML=[DEU=Lagerregulierung buchen;
                ENU=Post Inventory Cost to G/L];
+    ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    TotalValueEntriesPostedToGL := 0;
                  END;
 
     OnPreReport=BEGIN
+                  OnBeforePreReport;
+
                   ValueEntryFilter := PostValueEntryToGL.GETFILTERS;
                   InvtSetup.GET;
                 END;
@@ -33,6 +36,7 @@
                    DisplayStatistics(Post);
                  END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -756,6 +760,11 @@
           MESSAGE(StatisticsMsg,TotalValueEntriesPostedToGL)
         ELSE
           MESSAGE(NothingToPostMsg);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@7();
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -91,6 +91,7 @@
     PROCEDURE DetailsForPeriodEntry@21(VAR InvtPageData@1000 : Record 5531;Positive@1002 : Boolean);
     VAR
       PeriodInvtPageData@1001 : Record 5531;
+      IsHandled@1003 : Boolean;
     BEGIN
       PeriodInvtPageData.COPY(InvtPageData);
       TempInvtEventBuf.RESET;
@@ -102,7 +103,10 @@
           TransferToPeriodDetails(InvtPageData,TempInvtEventBuf);
           UpdateInventory(InvtPageData,TempInvtEventBuf);
           InvtPageData."Line No." := NextPageLineNo;
-          InvtPageData.INSERT;
+          IsHandled := FALSE;
+          OnDetailsForPeriodEntryOnBeforeInvtPageDataInsert(InvtPageData,IsHandled);
+          IF NOT IsHandled THEN
+            InvtPageData.INSERT;
           UpdatePeriodTotals(PeriodInvtPageData,InvtPageData);
           UpdateInventory(PeriodInvtPageData,TempInvtEventBuf);
         UNTIL TempInvtEventBuf.NEXT = 0;
@@ -518,6 +522,11 @@
         ELSE
           PeriodDescription := Date."Period Name";
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDetailsForPeriodEntryOnBeforeInvtPageDataInsert@11(VAR InventoryPageData@1000 : Record 5531;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN7.05;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lager Einrichtung;
                ENU=Inventory Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table313;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Allgemein,Buchung,Buch.-Blattvorlagen;
                                 ENU=New,Process,Report,General,Posting,Journal Templates];
     OnOpenPage=BEGIN
@@ -114,20 +116,20 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Funktion "Automatische Lagerbuchung" verwendet wird.;
                            ENU=Specifies that the Automatic Cost Posting function is used.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Automatic Cost Posting" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Möglichkeit an, Soll-Kosten auf Interimskonten in der Finanzbuchhaltung zu buchen.;
                            ENU=Specifies the ability to post expected costs to interim accounts in the general ledger.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Expected Cost Posting to G/L";
                 Importance=Additional }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Kostenänderungen beim Buchen von Lagertransaktionen reguliert werden sollen.;
                            ENU=Specifies whether to adjust for any cost changes when you post inventory transactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Automatic Cost Adjustment" }
 
     { 23  ;2   ;Field     ;
@@ -157,14 +159,14 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Anwendung Bemerkungen, die im Umlagerungsauftrag eingegeben wurden, in die Umlagerungslieferung kopieren soll.;
                            ENU=Specifies that you want the program to copy the comments entered on the transfer order to the transfer shipment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Shpt.";
                 Importance=Additional }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Anwendung Bemerkungen, die im Umlagerungsauftrag eingegeben wurden, in den Umlagerungseingang kopieren soll.;
                            ENU=Specifies that you want the program to copy the comments entered on the transfer order to the transfer receipt.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Rcpt.";
                 Importance=Additional }
 
@@ -183,13 +185,10 @@
                 Importance=Additional }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob Sie Transaktionen buchen können, die die Lagerbestände des Artikels auf einen Buchwert unter null bringt.;
+                ToolTipML=[DEU=Gibt an, ob Sie Transaktionen buchen können, die die Lagerebenen des Artikels auf einen Buchwert unter Null bringt.;
                            ENU=Specifies if you can post transactions that will bring inventory levels below zero.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prevent Negative Inventory" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Logo Position on Documents" }
 
     { 1904339001;1;Group  ;
                 CaptionML=[DEU=Lagerort;
@@ -208,7 +207,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionscode an, der für Produktgruppen in Analyseberichten verwendet werden soll.;
                            ENU=Specifies the dimension code that you want to use for product groups in analysis reports.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Item Group Dimension Code" }
 
     { 1904569201;1;Group  ;
@@ -225,7 +224,7 @@
                 CaptionML=[DEU=Katalogartikelnummern;
                            ENU=Non-stock Item Nos.];
                 ToolTipML=[DEU=Legt die Nummernserie fest, die für Katalogartikel verwendet wird.;
-                           ENU=Specifies the number series that is used for nonstock items.];
+                           ENU=Specifies the number series that is used for catalog items.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Nonstock Item Nos.";
                 Importance=Additional }
@@ -330,10 +329,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BSF 26.01.2015 - neues Feld "Logo Position on Documents"
-    }
     END.
   }
 }

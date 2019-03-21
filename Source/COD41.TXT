@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -166,7 +167,6 @@
       EXIT(0);
     END;
 
-    [Internal]
     PROCEDURE MakeTextFilter@17(VAR TextFilterText@1000 : Text) : Integer;
     VAR
       Position@1002 : Integer;
@@ -213,20 +213,20 @@
               Position := Position + STRLEN(PartOfText);
               GetMyFilterText(TextFilterText,DATABASE::"My Vendor");
             END;
-          ELSE
-            EXIT(Position);
         END;
-      EXIT(0);
+      OnAfterMakeTextFilter(TextFilterText,Position);
+      EXIT(Position);
     END;
 
     [External]
-    PROCEDURE MakeDateTimeFilter@6(VAR DateTimeFilterText@1000 : Text[250]) : Integer;
+    PROCEDURE MakeDateTimeFilter@6(VAR DateTimeFilterText@1000 : Text) : Integer;
     VAR
       FilterText@1001 : Text;
     BEGIN
       FilterText := DateTimeFilterText;
       MakeFilterExpression(FilterType::DateTime,FilterText);
       DateTimeFilterText := COPYSTR(FilterText,1,MAXSTRLEN(DateTimeFilterText));
+      OnAfterMakeDateTimeFilter(DateTimeFilterText);
       EXIT(0);
     END;
 
@@ -278,6 +278,7 @@
     PROCEDURE MakeDateFilter@8(VAR DateFilterText@1000 : Text) : Integer;
     BEGIN
       MakeFilterExpression(FilterType::Date,DateFilterText);
+      OnAfterMakeDateFilter(DateFilterText);
       EXIT(0);
     END;
 
@@ -401,13 +402,14 @@
     END;
 
     [External]
-    PROCEDURE MakeTimeFilter@22(VAR TimeFilterText@1000 : Text[250]) : Integer;
+    PROCEDURE MakeTimeFilter@22(VAR TimeFilterText@1000 : Text) : Integer;
     VAR
       FilterText@1001 : Text;
     BEGIN
       FilterText := TimeFilterText;
       MakeFilterExpression(FilterType::Time,FilterText);
       TimeFilterText := COPYSTR(FilterText,1,MAXSTRLEN(TimeFilterText));
+      OnAfterMakeTimeFilter(TimeFilterText);
       EXIT(0);
     END;
 
@@ -513,11 +515,27 @@
     LOCAL PROCEDURE FindPeriod@10(VAR Date1@1000 : Date;VAR Date2@1001 : Date;FindYear@1002 : Boolean;DateFilterText@1003 : Text;PartOfText@1009 : Text;VAR Position@1004 : Integer;Length@1005 : Integer) : Boolean;
     VAR
       AccountingPeriod@1006 : Record 50;
+      AccountingPeriodMgt@1011 : Codeunit 360;
       Sign@1007 : Text[1];
       Numeral@1008 : Integer;
     BEGIN
       Position := Position + STRLEN(PartOfText);
       ReadCharacter(' ',DateFilterText,Position,Length);
+
+      IF AccountingPeriod.ISEMPTY THEN BEGIN
+        IF FindYear THEN
+          AccountingPeriodMgt.InitStartYearAccountingPeriod(AccountingPeriod,WORKDATE)
+        ELSE
+          AccountingPeriodMgt.InitDefaultAccountingPeriod(AccountingPeriod,WORKDATE);
+        ReadNumeral(Numeral,DateFilterText,Position,Length);
+        Date1 := AccountingPeriod."Starting Date";
+        Date2 := CALCDATE('<CY>',AccountingPeriod."Starting Date");
+        ReadCharacter(' ',DateFilterText,Position,Length);
+        IF Position > Length THEN
+          Position := 0;
+        EXIT(TRUE);
+      END;
+
       IF FindYear THEN
         AccountingPeriod.SETRANGE("New Fiscal Year",TRUE)
       ELSE
@@ -675,21 +693,6 @@
         FilterString += '|' + MyNo;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
-    VAR
-      Item_LT@1140001 : Record 27;
-    BEGIN
-      // Fashion...
-      MakeDateFilter(DateFilterText_P);
-      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
-      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
-      // ...Fashion
-    END;
-
     [External]
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;
     BEGIN
@@ -703,7 +706,7 @@
     END;
 
     [External]
-    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
+    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
     BEGIN
       ErrorMessageField2 := '';
       ErrorMessageField3 := '';
@@ -735,8 +738,79 @@
       EXIT(InputXMLText);
     END;
 
+    [External]
+    PROCEDURE Replace@30(InputText@1000 : Text;ToReplace@1003 : Text;ReplacementText@1001 : Text) : Text;
+    VAR
+      DotNetString@1002 : DotNet "'mscorlib'.System.String";
+    BEGIN
+      IF ToReplace = '' THEN
+        EXIT(InputText);
+
+      DotNetString := InputText;
+      EXIT(DotNetString.Replace(ToReplace,ReplacementText));
+    END;
+
+    [TryFunction]
+    [External]
+    PROCEDURE ReplaceRegex@35(InputText@1000 : Text;ReplacePattern@1003 : Text;ReplacementText@1001 : Text;VAR Result@1004 : Text);
+    VAR
+      TypeHelper@1002 : Codeunit 10;
+    BEGIN
+      Result := TypeHelper.RegexReplace(InputText,ReplacePattern,ReplacementText);
+    END;
+
+    [EventSubscriber(Codeunit,2000000007,MakeDateTimeFilter)]
+    LOCAL PROCEDURE DoMakeDateTimeFilter@44(VAR DateTimeFilterText@1000 : Text);
+    BEGIN
+      MakeDateTimeFilter(DateTimeFilterText);
+    END;
+
+    [EventSubscriber(Codeunit,2000000007,MakeDateFilter)]
+    LOCAL PROCEDURE DoMakeDateFilter@43(VAR DateFilterText@1000 : Text);
+    BEGIN
+      MakeDateFilter(DateFilterText);
+    END;
+
+    [EventSubscriber(Codeunit,2000000007,MakeTextFilter)]
+    LOCAL PROCEDURE DoMakeTextFilter@42(VAR TextFilterText@1000 : Text);
+    BEGIN
+      MakeTextFilter(TextFilterText);
+    END;
+
+    [EventSubscriber(Codeunit,2000000007,MakeCodeFilter)]
+    LOCAL PROCEDURE DoMakeCodeFilter@41(VAR TextFilterText@1000 : Text);
+    BEGIN
+      MakeTextFilter(TextFilterText);
+    END;
+
+    [EventSubscriber(Codeunit,2000000007,MakeTimeFilter)]
+    LOCAL PROCEDURE DoMakeTimeFilter@34(VAR TimeFilterText@1000 : Text);
+    BEGIN
+      MakeTimeFilter(TimeFilterText);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeMakeTextFilter@25(VAR TextFilterText@1000 : Text;VAR Position@1001 : Integer;VAR HandledByEvent@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeDateTimeFilter@40(VAR DateTimeFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeDateFilter@39(VAR DateFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeTextFilter@36(VAR TextFilterText@1000 : Text;VAR Position@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeTimeFilter@32(VAR TimeFilterText@1000 : Text);
     BEGIN
     END;
 

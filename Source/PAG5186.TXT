@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Aktivitätenvorlage Einrichtung;
                ENU=Interaction Template Setup];
+    ApplicationArea=#RelationshipMgmt;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5122;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -106,7 +108,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Rahmenaufträgen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording sales blanket orders as interactions.];
-                ApplicationArea=#RelationshipMgmt;
+                ApplicationArea=#Suite,#RelationshipMgmt;
                 SourceExpr="Sales Blnkt. Ord" }
 
     { 18  ;2   ;Field     ;
@@ -130,7 +132,7 @@
                            ENU=Reminders];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Mahnungen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording sales reminders as interactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sales Rmdr." }
 
     { 53  ;2   ;Field     ;
@@ -138,7 +140,7 @@
                            ENU=Return Orders];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsreklamationen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording sales return orders as interactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sales Return Order" }
 
     { 55  ;2   ;Field     ;
@@ -154,7 +156,7 @@
                            ENU=Finance Charge Memos];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Zinsrechnungen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording sales finance charge memos as interactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Sales Finance Charge Memo" }
 
     { 1907458401;1;Group  ;
@@ -182,7 +184,7 @@
                            ENU=Orders];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Bestellungen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording purchase orders as interactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Purch. Orders" }
 
     { 30  ;2   ;Field     ;
@@ -190,7 +192,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Einkaufsanfragen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording purchase quotes as interactions.];
-                ApplicationArea=#RelationshipMgmt;
+                ApplicationArea=#Suite;
                 SourceExpr="Purch. Quotes" }
 
     { 32  ;2   ;Field     ;
@@ -198,7 +200,7 @@
                            ENU=Blanket Orders];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Rahmenbestellungen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording purchase blanket orders as interactions.];
-                ApplicationArea=#RelationshipMgmt;
+                ApplicationArea=#Suite,#RelationshipMgmt;
                 SourceExpr="Purch Blnkt Ord" }
 
     { 34  ;2   ;Field     ;
@@ -222,7 +224,7 @@
                            ENU=Return Order Confirmations];
                 ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Reklamationsbestätigungen als Aktivitäten verwendet wird.;
                            ENU=Specifies the code of the interaction template to use when recording purchase return order confirmations as interactions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Purch. Return Ord. Cnfrmn." }
 
     { 1902138501;1;Group  ;

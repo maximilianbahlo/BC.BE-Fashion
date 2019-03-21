@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
                   BusUnit@1000 : Record 220;
                 BEGIN
                   IF ToGLBudgetName = '' THEN
-                    ERROR(STRSUBSTNO(Text000));
+                    ERROR(Text000);
 
                   IF SheetName = '' THEN
                     SheetName := ExcelBuf.SelectSheetsName(ServerFileName);
@@ -221,8 +221,8 @@
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Option;
                              ENU=Option];
-                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel den bereits bestehenden Budgetposten im System hinzugefügt werden oder ob die Posten in Dynamics NAV durch die Budgetposten aus Excel ersetzt werden sollen.;
-                             ENU=Specifies if the budget entries are added from Excel to budget entries that are currently in the system or are replaced in Dynamics NAV with the budget entries from Excel.];
+                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel den bereits bestehenden Budgetposten im System hinzugefügt werden oder ob die Posten in Business Central durch die Budgetposten aus Excel ersetzt werden sollen.;
+                             ENU=Specifies if the budget entries are added from Excel to budget entries that are currently in the system or are replaced in Business Central with the budget entries from Excel.];
                   OptionCaptionML=[DEU=Posten ersetzen,Posten hinzufügen;
                                    ENU=Replace entries,Add entries];
                   ApplicationArea=#Suite;

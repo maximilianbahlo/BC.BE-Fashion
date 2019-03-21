@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen der Sprache an.;
                            ENU=Specifies the name of the language.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

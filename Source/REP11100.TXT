@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00,NAVDE13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Anlagen - Liste AT;
-               ENU=Fixed Assets - List AT];
+    CaptionML=[DEU=Liste - AT;
+               ENU=List AT];
     OnPreReport=BEGIN
                   NumberOfTypes := 6;
                   FABook.GET(DeprBookCode);

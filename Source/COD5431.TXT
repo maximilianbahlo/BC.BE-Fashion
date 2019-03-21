@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -124,8 +124,8 @@
     [External]
     PROCEDURE Finalize@3();
     VAR
-      PlanningComponent@1002 : Record 99000829;
-      RequisitionLine@1001 : Record 246;
+      PlanningComponent@1001 : Record 99000829;
+      RequisitionLine@1002 : Record 246;
       ReservMgt@1000 : Codeunit 99000845;
     BEGIN
       // Items already planned for removed from temporary list:
@@ -206,7 +206,13 @@
       ProdOrderLine@1000 : Record 5406;
       PlanningAssignment@1006 : Record 99000850;
       JobPlanningLine@1007 : Record 1003;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePlanThisItem(Item,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SKU.SETCURRENTKEY("Item No.");
       Item.COPYFILTER("Variant Filter",SKU."Variant Code");
       Item.COPYFILTER("Location Filter",SKU."Location Code");
@@ -293,6 +299,11 @@
     PROCEDURE ClearInvtProfileOffsetting@10();
     BEGIN
       CLEAR(InvtProfileOffsetting);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePlanThisItem@4(Item@1000 : Record 27;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

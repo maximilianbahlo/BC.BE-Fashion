@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -71,9 +71,9 @@
 
     PROCEDURE ValidateCountry@3(CountryCode@1000 : Code[2]) : Boolean;
     VAR
-      ApplicationManagement@1001 : Codeunit 1;
+      ApplicationSystemConstants@1001 : Codeunit 9015;
     BEGIN
-      IF STRPOS(ApplicationManagement.ApplicationVersion,CountryCode) = 1 THEN
+      IF STRPOS(ApplicationSystemConstants.ApplicationVersion,CountryCode) = 1 THEN
         EXIT(TRUE);
 
       EXIT(FALSE);

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Eingeschränkte Datensätze;
                ENU=Restricted Records];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table1550;
     PageType=List;
+    UsageCategory=Lists;
     OnAfterGetRecord=BEGIN
                        RecordDetails := FORMAT("Record ID",0,1);
                      END;
@@ -56,7 +58,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Datensatz in der Tabelle "Eingeschränkter Datensatz" an.;
                            ENU=Specifies the record in the Restricted Record table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ID;
                 Visible=FALSE }
 

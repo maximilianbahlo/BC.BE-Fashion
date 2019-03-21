@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,9 @@
                                LastDocNo := '';
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  UserSetupManagement@1000 : Codeunit 5700;
+                                BEGIN
                                   IF EmptyLine THEN
                                     EXIT;
 
@@ -103,25 +105,7 @@
                                         AddError(Text006);
                                     LastPostingDate := "Posting Date";
 
-                                    IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                      IF USERID <> '' THEN
-                                        IF UserSetup.GET(USERID) THEN BEGIN
-                                          AllowPostingFrom := UserSetup."Allow Posting From";
-                                          AllowPostingTo := UserSetup."Allow Posting To";
-                                        END;
-                                      IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                                        GLSetup.GET;
-                                        AllowPostingFrom := GLSetup."Allow Posting From";
-                                        AllowPostingTo := GLSetup."Allow Posting To";
-                                      END;
-                                      IF AllowPostingTo = 0D THEN
-                                        AllowPostingTo := DMY2DATE(31,12,9999);
-                                    END;
-
-                                    IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-                                      AddError(
-                                        STRSUBSTNO(
-                                          Text007,FORMAT("Posting Date")));
+                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
                                   END;
 
                                   IF "Document Date" <> 0D THEN
@@ -339,7 +323,7 @@
                              ENU=Show Dimensions];
                   ToolTipML=[DEU=Gibt an, dass für jeden Posten oder jede Buchungsgruppe die Dimensionen einbezogen werden.;
                              ENU=Specifies that the dimensions for each entry or posting group are included.];
-                  ApplicationArea=#Jobs;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
     }
@@ -357,12 +341,9 @@
       Text004@1004 : TextConst 'DEU=%1 %2 %3 existiert nicht.;ENU=%1 %2 %3 does not exist.';
       Text005@1005 : TextConst 'DEU=%1 darf kein Ultimodatum sein.;ENU=%1 must not be a closing date.';
       Text006@1006 : TextConst 'DEU=Die Zeilen sind nicht nach dem Buchungsdatum sortiert, da sie nicht in dieser Reihenfolge eingegeben wurden.;ENU=The lines are not listed according to Posting Date because they were not entered in that order.';
-      Text007@1007 : TextConst 'DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.';
       Text008@1008 : TextConst 'DEU=Es besteht eine Lücke in der Nr.-Serie.;ENU=There is a gap in the number series.';
       Text009@1009 : TextConst 'DEU=%1 kann nicht angegeben werden.;ENU=%1 cannot be specified.';
       Text010@1010 : TextConst 'DEU=<Month Text>;ENU=<Month Text>';
-      UserSetup@1011 : Record 91;
-      GLSetup@1012 : Record 98;
       AccountingPeriod@1013 : Record 50;
       Res@1014 : Record 156;
       ResJnlTemplate@1015 : Record 206;
@@ -371,8 +352,6 @@
       DimSetEntry@1018 : Record 480;
       DimMgt@1019 : Codeunit 408;
       ResJnlLineFilter@1020 : Text;
-      AllowPostingFrom@1021 : Date;
-      AllowPostingTo@1022 : Date;
       Day@1023 : Integer;
       Week@1024 : Integer;
       Month@1025 : Integer;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
     VAR
       ExportToServerFile@1000 : Boolean;
 
-    [Internal]
     PROCEDURE Export@1(VAR GenJnlLine@1005 : Record 81;XMLPortID@1004 : Integer) : Boolean;
     VAR
       CreditTransferRegister@1003 : Record 1205;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,9 @@
   CODE
   {
     VAR
-      TeamMemberErr@1000 : TextConst 'DEU=Sie sind mit der Rolle Teammitglied angemeldet, sodass Sie nur Verkaufsangebote erstellen können.;ENU=You are logged in as a Team Member role, so you can only create sales quotes.';
-      TeamMemberTxt@1001 : TextConst 'DEU=TEAM MEMBER;ENU=TEAM MEMBER';
+      TeamMemberErr@1000 : TextConst 'DEU=Sie sind mit der Rolle "Teammitglied" angemeldet und können daher diese Aufgabe nicht fertigstellen.;ENU=You are logged in as a Team Member role, so you cannot complete this task.';
+      TeamMemberLicenseTok@1001 : TextConst '@@@={Locked};DEU=d9a6391b-8970-4976-bd94-5f205007c8d8;ENU=d9a6391b-8970-4976-bd94-5f205007c8d8';
+      UserPlanErr@1002 : TextConst 'DEU=Sie können einem Benutzer jeweils nur einen Benutzerplan zuweisen lassen.;ENU=You cannot have more than one user plan assigned to each user.';
 
     [EventSubscriber(Table,36,OnBeforeInsertEvent)]
     LOCAL PROCEDURE OnBeforeSalesHeaderInsert@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
@@ -24,13 +25,50 @@
       CheckTeamMemberPermissionOnSalesHeaderTable(Rec);
     END;
 
-    LOCAL PROCEDURE CheckTeamMemberPermissionOnSalesHeaderTable@12(VAR SalesHeader@1001 : Record 36);
-    VAR
-      ConfPersonalizationMgt@1000 : Codeunit 9170;
+    [EventSubscriber(Codeunit,80,OnBeforePostSalesDoc)]
+    LOCAL PROCEDURE OnBeforeSalesDocPost@6(VAR Sender@1001 : Codeunit 80;VAR SalesHeader@1002 : Record 36;CommitIsSuppressed@1003 : Boolean;PreviewMode@1004 : Boolean);
     BEGIN
-      IF ConfPersonalizationMgt.GetCurrentProfileIDNoError = TeamMemberTxt THEN
-        IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Quote THEN
-          ERROR(TeamMemberErr);
+      // Team member is not allowed to invoice a sales document.
+      IF IsCurrentUserAssignedTeamMemberPlan AND SalesHeader.Invoice THEN
+        ERROR(TeamMemberErr);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc)]
+    LOCAL PROCEDURE OnBeforePurchaseDocPost@7(VAR Sender@1001 : Codeunit 90;VAR PurchaseHeader@1002 : Record 38;PreviewMode@1003 : Boolean;CommitIsSupressed@1004 : Boolean);
+    BEGIN
+      // Team member is not allowed to invoice a purchase document.
+      IF IsCurrentUserAssignedTeamMemberPlan AND PurchaseHeader.Invoice THEN
+        ERROR(TeamMemberErr);
+    END;
+
+    LOCAL PROCEDURE CheckTeamMemberPermissionOnSalesHeaderTable@12(VAR SalesHeader@1001 : Record 36);
+    BEGIN
+      IF IsCurrentUserAssignedTeamMemberPlan AND (SalesHeader."Document Type" <> SalesHeader."Document Type"::Quote) THEN
+        ERROR(TeamMemberErr);
+    END;
+
+    [EventSubscriber(Table,38,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforePurchaseHeaderInsert@3(VAR Rec@1000 : Record 38;RunTrigger@1001 : Boolean);
+    BEGIN
+      CheckTeamMemberPermissionOnPurchaseHeaderTable(Rec);
+    END;
+
+    LOCAL PROCEDURE CheckTeamMemberPermissionOnPurchaseHeaderTable@4(VAR PurchaseHeader@1001 : Record 38);
+    BEGIN
+      IF IsCurrentUserAssignedTeamMemberPlan AND (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Quote) THEN
+        ERROR(TeamMemberErr);
+    END;
+
+    LOCAL PROCEDURE IsCurrentUserAssignedTeamMemberPlan@5() : Boolean;
+    VAR
+      UserPlan@1001 : Record 9005;
+    BEGIN
+      UserPlan.SETRANGE("User Security ID",USERSECURITYID);
+      IF UserPlan.COUNT > 1 THEN
+        ERROR(UserPlanErr);
+
+      UserPlan.SETRANGE("Plan ID",TeamMemberLicenseTok);
+      EXIT(NOT UserPlan.ISEMPTY);
     END;
 
     BEGIN

@@ -2,13 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Abgrenzungsbuchungspuffer;
+    ObsoleteState=Pending;
+    ObsoleteReason=Replace with tab 1703 Deferral Posting Buffer;
+    ReplicateData=No;
+    CaptionML=[DEU=Abgrenzungsbuch.puffer;
                ENU=Deferral Post. Buffer];
   }
   FIELDS
@@ -19,34 +22,26 @@
                                                    OptionCaptionML=[DEU=Kursdiff. bei Vorauszahlung,Sachkonto,Artikel,Ressource,Anlage;
                                                                     ENU=Prepmt. Exch. Rate Difference,G/L Account,Item,Resource,Fixed Asset];
                                                    OptionString=Prepmt. Exch. Rate Difference,G/L Account,Item,Resource,Fixed Asset }
-    { 2   ;   ;G/L Account         ;Code20        ;TableRelation="G/L Account" WHERE (Account Type=CONST(Posting),
-                                                                                      Blocked=CONST(No));
-                                                   DataClassification=SystemMetadata;
+    { 2   ;   ;G/L Account         ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachkonto;
                                                               ENU=G/L Account];
                                                    NotBlank=Yes }
-    { 3   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
-                                                   DataClassification=SystemMetadata;
+    { 3   ;   ;Gen. Bus. Posting Group;Code20     ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 4   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
-                                                   DataClassification=SystemMetadata;
+    { 4   ;   ;Gen. Prod. Posting Group;Code20    ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 5   ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
-                                                   DataClassification=SystemMetadata;
+    { 5   ;   ;VAT Bus. Posting Group;Code20      ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 6   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
-                                                   DataClassification=SystemMetadata;
+    { 6   ;   ;VAT Prod. Posting Group;Code20     ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 7   ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
-                                                   DataClassification=SystemMetadata;
+    { 7   ;   ;Tax Area Code       ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergebietscode;
                                                               ENU=Tax Area Code] }
-    { 8   ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
-                                                   DataClassification=SystemMetadata;
+    { 8   ;   ;Tax Group Code      ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 9   ;   ;Tax Liable          ;Boolean       ;DataClassification=SystemMetadata;
@@ -55,8 +50,7 @@
     { 10  ;   ;Use Tax             ;Boolean       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 11  ;   ;Job No.             ;Code20        ;TableRelation=Job;
-                                                   DataClassification=SystemMetadata;
+    { 11  ;   ;Job No.             ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
     { 12  ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
@@ -71,13 +65,11 @@
     { 15  ;   ;System-Created Entry;Boolean       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry] }
-    { 16  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
-                                                   DataClassification=SystemMetadata;
+    { 16  ;   ;Global Dimension 1 Code;Code20     ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 1;
                                                               ENU=Global Dimension 1 Code];
                                                    CaptionClass='1,1,1' }
-    { 17  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
-                                                   DataClassification=SystemMetadata;
+    { 17  ;   ;Global Dimension 2 Code;Code20     ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
@@ -114,13 +106,11 @@
     { 27  ;   ;Partial Deferral    ;Boolean       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Partielle Abgrenzung;
                                                               ENU=Partial Deferral] }
-    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
-                                                   DataClassification=SystemMetadata;
+    { 480 ;   ;Dimension Set ID    ;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 1700;   ;Deferral Code       ;Code10        ;TableRelation="Deferral Template"."Deferral Code";
-                                                   DataClassification=SystemMetadata;
+    { 1700;   ;Deferral Code       ;Code10        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Abgrenzungscode;
                                                               ENU=Deferral Code] }
     { 1701;   ;Deferral Line No.   ;Integer       ;DataClassification=SystemMetadata;

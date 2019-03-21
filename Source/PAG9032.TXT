@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -78,9 +78,15 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Einkaufsreklamationen an, die im Rollencenter im Finanzstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of purchase return orders that are displayed in the Finance Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Purchase Return Orders";
                 DrillDownPageID=Purchase Return Order List }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungen von Ihren Kreditoren an, die noch nicht bezahlt wurden.;
+                           ENU=Specifies the number of invoices from your vendors that have not been paid yet.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Vendor Invoices" }
 
     { 7   ;1   ;Group     ;
                 CaptionML=[DEU=Beleggenehmigungen;
@@ -97,7 +103,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl genehmigter Bestellungen an.;
                            ENU=Specifies the number of approved purchase orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Approved Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 

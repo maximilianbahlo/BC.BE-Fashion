@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,22 +39,22 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den eindeutigen Bezeichner (GUID) des Datensatzes in Dynamics 365 for Sales an, der an einen der Integrations-ID zugeordneten Datensatz in Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies the unique identifier (GUID) of the record in Dynamics 365 for Sales that is coupled to a record in Dynamics NAV that is associated with the Integration ID.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den eindeutigen Bezeichner (GUID) des Datensatzes in Dynamics 365 for Sales an, der an einen der Integrations-ID zugeordneten Datensatz in Business Central gekoppelt ist.;
+                           ENU=Specifies the unique identifier (GUID) of the record in Dynamics 365 for Sales that is coupled to a record in Business Central that is associated with the Integration ID.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="CRM ID" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bezeichner (GUID) eines Datensatzes an, der von Dynamics 365 for Sales verwendet werden kann, um Artikeldatensätze in Dynamics NAV zu suchen.;
-                           ENU=Specifies the identifier (GUID) for a record that can be used by Dynamics 365 for Sales to locate item records in Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Bezeichner (GUID) eines Datensatzes an, der von Dynamics 365 for Sales verwendet werden kann, um Artikeldatensätze in Business Central zu suchen.;
+                           ENU=Specifies the identifier (GUID) for a record that can be used by Dynamics 365 for Sales to locate item records in Business Central.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Integration ID";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Tabelle an, in der der Posten gespeichert ist.;
                            ENU=Specifies the table that the entry is stored in.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
@@ -64,7 +64,7 @@
                            ENU=ItemNo];
                 ToolTipML=[DEU=Gibt die Artikelnummer an.;
                            ENU=Specifies the item number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Item."No." }
 
     { 7   ;2   ;Field     ;
@@ -73,7 +73,7 @@
                            ENU=UOM];
                 ToolTipML=[DEU=Legt die Einheit fest;
                            ENU=Specifies Unit of Measure];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Item."Base Unit of Measure" }
 
     { 8   ;2   ;Field     ;
@@ -82,7 +82,7 @@
                            ENU=Inventory];
                 ToolTipML=[DEU=Gibt die Lagerebene für einen Artikel an.;
                            ENU=Specifies the inventory level of an item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Item.Inventory }
 
   }

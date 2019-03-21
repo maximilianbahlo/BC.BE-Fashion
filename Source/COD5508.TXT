@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -24,6 +24,10 @@
       CannotModifyALineThatDoesntExistErr@1004 : TextConst 'DEU=Sie können keine nicht vorhandene Zeile ändern.;ENU=You cannot modify a line that does not exist.';
       CannotInsertPostedCrMemoErr@1005 : TextConst 'DEU=Über die API erstellte Gutschriften müssen den Status ''Entwurf'' haben.;ENU=Credit memos created through the API must be in Draft state.';
       GraphMgtGeneralTools@1007 : Codeunit 5465;
+      CreditMemoIdIsNotSpecifiedErr@1011 : TextConst '@@@={Locked};DEU=Credit Memo ID is not specified.;ENU=Credit Memo ID is not specified.';
+      IntegrationRecordDoesNotExistErr@1010 : TextConst '@@@={Locked};DEU=No Integration Record with  the specified ID exists.;ENU=No Integration Record with  the specified ID exists.';
+      EntityIsNotFoundErr@1009 : TextConst '@@@={Locked};DEU=Sales Credit Memo Entity is not found.;ENU=Sales Credit Memo Entity is not found.';
+      AggregatorCategoryLbl@1008 : TextConst '@@@={Locked};DEU=Sales Credit Memo Aggregator;ENU=Sales Credit Memo Aggregator';
 
     [EventSubscriber(Table,36,OnAfterInsertEvent)]
     LOCAL PROCEDURE OnAfterInsertSalesHeader@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
@@ -55,6 +59,7 @@
 
       IF NOT SalesCrMemoEntityBuffer.GET(Rec."No.") THEN
         EXIT;
+
       SalesCrMemoEntityBuffer.DELETE;
     END;
 
@@ -239,6 +244,52 @@
         EXIT;
 
       SetStatusOptionFromCancelledDocument(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforeSalesCrMemoHeaderInsert)]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoHeaderInsert@86(VAR SalesCrMemoHeader@1000 : Record 114;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    VAR
+      IntegrationRecord@1003 : Record 5151;
+      SalesCrMemoEntityBuffer@1005 : Record 5507;
+      IsRenameAllowed@1004 : Boolean;
+    BEGIN
+      IF SalesCrMemoHeader.ISTEMPORARY OR (NOT GraphMgtGeneralTools.IsApiEnabled) THEN
+        EXIT;
+
+      IF ISNULLGUID(SalesHeader.Id) THEN BEGIN
+        SENDTRACETAG('00006TN',AggregatorCategoryLbl,VERBOSITY::Error,CreditMemoIdIsNotSpecifiedErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      IF SalesCrMemoHeader."Pre-Assigned No." <> SalesHeader."No." THEN
+        EXIT;
+
+      IF SalesCrMemoHeader.Id <> SalesHeader.Id THEN
+        EXIT;
+
+      IF NOT SalesCrMemoEntityBuffer.GET(SalesHeader."No.",FALSE) THEN BEGIN
+        SENDTRACETAG('00006TO',AggregatorCategoryLbl,VERBOSITY::Error,EntityIsNotFoundErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      IF SalesCrMemoEntityBuffer.Id <> SalesHeader.Id THEN
+        EXIT;
+
+      IF NOT IntegrationRecord.GET(SalesHeader.Id) THEN BEGIN
+        SENDTRACETAG('00006TP',AggregatorCategoryLbl,VERBOSITY::Error,IntegrationRecordDoesNotExistErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      // Posting will insert it again
+      IntegrationRecord.DELETE;
+
+      IsRenameAllowed := SalesCrMemoEntityBuffer.GetIsRenameAllowed;
+      SalesCrMemoEntityBuffer.SetIsRenameAllowed(TRUE);
+      SalesCrMemoEntityBuffer.RENAME(SalesCrMemoHeader."No.",TRUE);
+      SalesCrMemoEntityBuffer.SetIsRenameAllowed(IsRenameAllowed);
     END;
 
     PROCEDURE PropagateOnInsert@15(VAR SalesCrMemoEntityBuffer@1000 : Record 5507;VAR TempFieldBuffer@1003 : TEMPORARY Record 8450);
@@ -624,11 +675,13 @@
 
     LOCAL PROCEDURE TransferIntegrationRecordID@10(VAR SalesHeader@1000 : Record 36);
     VAR
+      SalesCrMemoEntityBuffer@1006 : Record 5507;
       SalesCrMemoHeader@1001 : Record 114;
       NewIntegrationRecord@1002 : Record 5151;
       OldIntegrationRecord@1003 : Record 5151;
       IntegrationManagement@1004 : Codeunit 5150;
       SalesCrMemoHeaderRecordRef@1005 : RecordRef;
+      IsRenameAllowed@1007 : Boolean;
     BEGIN
       IF ISNULLGUID(SalesHeader.Id) THEN
         EXIT;
@@ -645,6 +698,16 @@
 
       IF NewIntegrationRecord.GET(SalesCrMemoHeader.Id) THEN
         NewIntegrationRecord.DELETE;
+
+      IF SalesCrMemoEntityBuffer.GET(SalesCrMemoHeader."No.",TRUE) THEN
+        SalesCrMemoEntityBuffer.DELETE(TRUE);
+
+      IF SalesCrMemoEntityBuffer.GET(SalesHeader."No.",FALSE) THEN BEGIN
+        IsRenameAllowed := SalesCrMemoEntityBuffer.GetIsRenameAllowed;
+        SalesCrMemoEntityBuffer.SetIsRenameAllowed(TRUE);
+        SalesCrMemoEntityBuffer.RENAME(SalesCrMemoHeader."No.",TRUE);
+        SalesCrMemoEntityBuffer.SetIsRenameAllowed(IsRenameAllowed);
+      END;
 
       SalesCrMemoHeader.Id := SalesHeader.Id;
       SalesCrMemoHeader.MODIFY(TRUE);

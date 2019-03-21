@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -98,7 +98,7 @@
     { 14  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen für Produktionsgemeinkostenabweichungen für Artikel in dieser Kombination gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which to post manufacturing overhead variance transactions for items in this combination.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Mfg. Overhead Variance Account";
                 Importance=Additional }
 
@@ -119,13 +119,6 @@
     { 17  ;2   ;Group     ;
                 Name=Usage;
                 GroupType=Group }
-
-    { 18  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Lagerposten mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of inventory ledger entries with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries";
-                Importance=Additional }
 
   }
   CODE

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU="Gibt das Startdatum der in der Zeile für die Ressourcengruppe definierten Periode an. ";
                            ENU="Specifies the start date of the period defined on the line for the resource group. "];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Start" }
 
     { 14  ;2   ;Field     ;
@@ -59,7 +59,7 @@
                            ENU=Period Name];
                 ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
                            ENU=Specifies the name of the period shown in the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -104,7 +104,7 @@
                            ENU=Net Availability];
                 ToolTipML=[DEU=Gibt die Kapazität abzüglich der Menge im Auftrag (Projekt) minus der Menge im Serviceauftrag minus der Projektangebotszuordnung an.;
                            ENU=Specifies capacity, minus the quantity on order (Job), minus quantity on Service Order, minus Job Quotes Allocation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=NetAvailability }
 

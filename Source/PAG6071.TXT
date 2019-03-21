@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vertrag Gew./Verl. (Vertrag);
                ENU=Contract Gain/Loss (Contract)];
+    ApplicationArea=#Service;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -17,6 +18,7 @@
     SourceTable=Table2000000007;
     DataCaptionExpr='';
     PageType=Card;
+    UsageCategory=Tasks;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  IF PeriodStart = 0D THEN
@@ -38,7 +40,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the data overview according to the selected filters and options.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -60,7 +62,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -74,7 +76,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;

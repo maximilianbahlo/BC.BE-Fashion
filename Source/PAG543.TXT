@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vorgabedimension Prioritäten;
                ENU=Default Dimension Priorities];
+    ApplicationArea=#Dimensions;
     SaveValues=Yes;
     SourceTable=Table354;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Source Code,Priority);
     PageType=Worksheet;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  OpenSourceCode(CurrentSourceCode,Rec);
                END;
@@ -39,7 +41,7 @@
                            ENU=Source Code];
                 ToolTipML=[DEU=Gibt die Herkunft an.;
                            ENU=Specifies the source.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=CurrentSourceCode;
                 TableRelation="Source Code".Code;
                 OnValidate=VAR
@@ -62,7 +64,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Tabellen-ID für die Kontoart fest, wenn Sie einer Kontenart eine Priorität zuordnen möchten.;
                            ENU=Specifies the table ID for the account type, if you want to prioritize an account type.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Table ID";
                 OnValidate=BEGIN
                              TableIDOnAfterValidate;
@@ -73,13 +75,13 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Tabellennamen der Kontenart an, der eine Priorität zugeordnet werden soll.;
                            ENU=Specifies the table name for the account type you wish to prioritize.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Table Caption" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Priorität einer Kontenart fest. Die höchste Priorität lautet 1.;
                            ENU=Specifies the priority of an account type, with the highest priority being 1.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Priority;
                 OnValidate=BEGIN
                              PriorityOnAfterValidate;

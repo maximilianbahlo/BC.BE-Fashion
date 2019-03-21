@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,10 +12,8 @@
     CaptionML=[DEU=Debitoren;
                ENU=Customers];
     SourceTable=Table18;
-    SourceTableView=SORTING(Name)
-                    WHERE(Blocked=CONST(" "));
+    SourceTableView=SORTING(Name);
     PageType=List;
-    CardPageID=BC O365 Sales Customer Card;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  SETRANGE("Date Filter",0D,WORKDATE);
@@ -23,6 +21,7 @@
 
     OnAfterGetRecord=BEGIN
                        OverdueAmount := CalcOverdueBalance;
+                       O365SalesInvoiceMgmt.GetCustomerStatus(Rec,BlockedStatus);
                      END;
 
     ActionList=ACTIONS
@@ -34,28 +33,24 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Bearbeiten;
                                  ENU=Edit];
-                      ToolTipML=[DEU=Die Debitorenkarte öffnen;
-                                 ENU=Opens the Customer Card];
+                      ToolTipML=[DEU=Öffnet die Debitorenkarte.;
+                                 ENU=Opens the customer card.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      OnAction=VAR
-                                 BCO365SalesCustomerCard@1000 : Page 2318;
-                               BEGIN
-                                 BCO365SalesCustomerCard.SetNewDocumentActionsVisible;
-                                 BCO365SalesCustomerCard.SETRECORD(Rec);
-                                 BCO365SalesCustomerCard.RUN;
-                               END;
-                                }
+                      RunObject=Page 2318;
+                      RunPageOnRec=Yes;
+                      Visible=FALSE }
       { 7       ;1   ;Action    ;
-                      Name=New;
-                      CaptionML=[DEU=Neuer Debitor;
-                                 ENU=New customer];
-                      ToolTipML=[DEU=Einen neuen Debitor erstellen;
-                                 ENU=Create a new customer];
+                      Name=_NEW_TEMP_;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Einen neuen Debitor erstellen.;
+                                 ENU=Create a new customer.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       RunObject=Page 2318;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-New;
+                      Image=NewCustomer;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
     }
   }
@@ -70,18 +65,19 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
+                Name=Name;
                 Width=12;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an. Der Name wird auf allen Verkaufsbelegen für den Debitor angezeigt. Sie können bis zu 50 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
-                           ENU=Specifies the customer's name. This name will appear on all sales documents for the customer. You can enter a maximum of 50 characters, both numbers and letters.];
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Name;
-                OnDrillDown=BEGIN
-                              PAGE.RUNMODAL(PAGE::"BC O365 Sales Customer Card",Rec);
-                            END;
-                             }
+                SourceExpr=Name }
 
     { 2   ;2   ;Field     ;
                 Width=12;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="E-Mail" }
 
@@ -113,13 +109,27 @@
                 Style=Unfavorable;
                 StyleExpr=OverdueAmount > 0 }
 
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ToolTipML=[DEU=Gibt an, ob der Debitor gesperrt ist.;
+                           ENU=Specifies whether the customer is blocked.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=BlockedStatus;
+                Editable=FALSE }
+
   }
   CODE
   {
     VAR
+      O365SalesInvoiceMgmt@1003 : Codeunit 2310;
       OverdueAmount@1000 : Decimal;
+      BlockedStatus@1002 : Text;
 
     BEGIN
+    {
+      NB! The name of the 'New' action has to be "_NEW_TEMP_" in order for the phone client to show the '+' sign in the list.
+    }
     END.
   }
 }

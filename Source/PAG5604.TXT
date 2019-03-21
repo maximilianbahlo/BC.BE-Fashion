@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Anlagenposten;
                ENU=FA Ledger Entries];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5601;
     SourceTableView=SORTING(Entry No.);
     DataCaptionFields=FA No.,Depreciation Book Code;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -30,7 +32,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -43,7 +45,7 @@
                                  ENU=Set Dimension Filter];
                       ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
                                  ENU=Limit the entries according to dimension filters that you specify.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
@@ -176,14 +178,14 @@
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
@@ -207,13 +209,10 @@
                 SourceExpr="Credit Amount";
                 Visible=FALSE }
 
-    { 5483220;2;Field     ;
-                SourceExpr=Quantity }
-
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten erzeugt wurde, um die Anlage neu einzustufen, zum Beispiel bei der Änderung der mit der Anlage verbundenen Kostenstelle.;
                            ENU=Specifies whether the entry was made to reclassify a fixed asset, for example, to change the dimension the fixed asset is linked to.];
-                ApplicationArea=#FixedAssets;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Reclassification Entry" }
 
     { 26  ;2   ;Field     ;
@@ -306,7 +305,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
                            ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Set ID";
                 Visible=FALSE }
 
@@ -335,15 +334,6 @@
       Text001@1004 : TextConst 'DEU=Sie können die Transaktion nicht stornieren, weil die Anlage verkauft wurde.;ENU=You cannot reverse the transaction because the fixed asset has been sold.';
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW113.01,NAVDE13.01;
   }
   PROPERTIES
   {
@@ -112,7 +112,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Service Cr. Memo-Printed","Service Cr.Memo Header");
                               END;
                                }
@@ -882,18 +882,11 @@
       ShowInternalInfo := NewShowInternalInfo;
     END;
 
-    LOCAL PROCEDURE GetDocumentNoLbl@1140000() : Text;
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
     BEGIN
-      IF CompanyInfo."Country/Region Code" = 'DE' THEN
-        EXIT(DEServiceHeaderNoLbl);
-      EXIT(ServiceHeaderNoLbl);
-    END;
-
-    LOCAL PROCEDURE GetDocumentCaption@1140001() : Text;
-    BEGIN
-      IF CompanyInfo."Country/Region Code" = 'DE' THEN
-        EXIT(STRSUBSTNO(DocDECap,CopyText));
-      EXIT(STRSUBSTNO(DocCreditMemoCap,CopyText));
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE FormatAddressFields@4(VAR ServiceCrMemoHeader@1000 : Record 5994);
@@ -915,6 +908,20 @@
           FormatDocument.SetText(
             "Applies-to Doc. No." <> '',FORMAT(STRSUBSTNO(Text003,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No.")));
       END;
+    END;
+
+    LOCAL PROCEDURE GetDocumentNoLbl@1140000() : Text;
+    BEGIN
+      IF CompanyInfo."Country/Region Code" = 'DE' THEN
+        EXIT(DEServiceHeaderNoLbl);
+      EXIT(ServiceHeaderNoLbl);
+    END;
+
+    LOCAL PROCEDURE GetDocumentCaption@1140001() : Text;
+    BEGIN
+      IF CompanyInfo."Country/Region Code" = 'DE' THEN
+        EXIT(STRSUBSTNO(DocDECap,CopyText));
+      EXIT(STRSUBSTNO(DocCreditMemoCap,CopyText));
     END;
 
     BEGIN

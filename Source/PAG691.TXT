@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,9 +31,9 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Programm-ID;
                            ENU=Program ID];
-                ToolTipML=[DEU=Gibt die ID des Programms an, an das Daten aus Dynamics NAV gesendet werden sollen.;
-                           ENU=Specifies the ID of the program to send data to from Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt die ID des Programms an, an das Daten aus Business Central gesendet werden sollen.;
+                           ENU=Specifies the ID of the program to send data to from Business Central.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Program ID";
                 Visible=FALSE }
 
@@ -55,17 +55,17 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
-                ToolTipML=[DEU=Gibt den Namen des Programms an, an das Daten aus Dynamics NAV gesendet werden sollen.;
-                           ENU=Specifies the name of the program to send data to from Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den Namen des Programms an, an das Daten aus Business Central gesendet werden sollen.;
+                           ENU=Specifies the name of the program to send data to from Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Parameter;
                            ENU=Parameter];
-                ToolTipML=[DEU=Gibt den Parameter an, der aus Dynamics NAV an das Programm gesendet werden soll.;
-                           ENU=Specifies the parameter to send to the program from Dynamics NAV.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt den Parameter an, der von Business Central an das Programm gesendet werden soll.;
+                           ENU=Specifies the parameter to send to the program from Business Central.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Parameter;
                 Visible=FALSE }
 

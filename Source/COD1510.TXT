@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -142,6 +142,7 @@
     PROCEDURE GetDocumentTypeAndNumber@3(VAR RecRef@1000 : RecordRef;VAR DocumentType@1001 : Text;VAR DocumentNo@1002 : Text);
     VAR
       FieldRef@1003 : FieldRef;
+      IsHandled@1004 : Boolean;
     BEGIN
       CASE RecRef.NUMBER OF
         DATABASE::"Incoming Document":
@@ -234,9 +235,13 @@
             DocumentNo := FORMAT(FieldRef.VALUE);
           END;
         ELSE BEGIN
-          DocumentType := RecRef.CAPTION;
-          FieldRef := RecRef.FIELD(3);
-          DocumentNo := FORMAT(FieldRef.VALUE);
+          IsHandled := FALSE;
+          OnGetDocumentTypeAndNumber(RecRef,DocumentType,DocumentNo,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            DocumentType := RecRef.CAPTION;
+            FieldRef := RecRef.FIELD(3);
+            DocumentNo := FORMAT(FieldRef.VALUE);
+          END;
         END;
       END;
     END;
@@ -271,6 +276,11 @@
         NotificationEntry.Type::Overdue:
           EXIT(ActionOverdueTxt);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDocumentTypeAndNumber@2(VAR RecRef@1002 : RecordRef;VAR DocumentType@1001 : Text;VAR DocumentNo@1000 : Text;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

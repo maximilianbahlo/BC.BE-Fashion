@@ -2,21 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 2000000199=rimd;
-    OnModify=BEGIN
-               UpdateWebhookOnModify;
-             END;
-
-    OnDelete=BEGIN
-               DeleteWebhookSubscription("Account ID");
-             END;
-
     CaptionML=[DEU=MS-PayPal Standard-Konto;
                ENU=MS- PayPal Standard Account];
   }
@@ -31,46 +23,14 @@
     { 3   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    NotBlank=Yes }
-    { 4   ;   ;Enabled             ;Boolean       ;OnValidate=BEGIN
-                                                                VerifyAccountID;
-                                                              END;
-
-                                                   CaptionML=[DEU=Aktiviert;
+    { 4   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
-    { 5   ;   ;Always Include on Documents;Boolean;OnValidate=VAR
-                                                                MSPayPalStandardAccount@1000 : Record 7860;
-                                                                SalesHeader@1001 : Record 36;
-                                                              BEGIN
-                                                                IF NOT "Always Include on Documents" THEN
-                                                                  EXIT;
-
-                                                                MSPayPalStandardAccount.SETRANGE("Always Include on Documents",TRUE);
-                                                                MSPayPalStandardAccount.SETFILTER("Primary Key",'<>%1',"Primary Key");
-                                                                MSPayPalStandardAccount.MODIFYALL("Always Include on Documents",FALSE,TRUE);
-
-                                                                IF NOT GUIALLOWED THEN
-                                                                  EXIT;
-
-                                                                SalesHeader.SETFILTER("Document Type",STRSUBSTNO('%1|%2|%3',
-                                                                    SalesHeader."Document Type"::Invoice,
-                                                                    SalesHeader."Document Type"::Order,
-                                                                    SalesHeader."Document Type"::Quote));
-
-                                                                IF SalesHeader.FINDFIRST AND NOT HideDialogs THEN
-                                                                  MESSAGE(UpdateOpenInvoicesManuallyMsg);
-                                                              END;
-
-                                                   CaptionML=[DEU=Immer in Belege einfügen;
+    { 5   ;   ;Always Include on Documents;Boolean;CaptionML=[DEU=Immer in Belege einfügen;
                                                               ENU=Always Include on Documents] }
     { 8   ;   ;Terms of Service    ;Text250       ;ExtendedDatatype=URL;
                                                    CaptionML=[DEU=Vertragsbedingungen;
                                                               ENU=Terms of Service] }
-    { 10  ;   ;Account ID          ;Text250       ;OnValidate=BEGIN
-                                                                VerifyAccountID;
-                                                                "Account ID" := LOWERCASE("Account ID");
-                                                              END;
-
-                                                   CaptionML=[DEU=Konto-ID;
+    { 10  ;   ;Account ID          ;Text250       ;CaptionML=[DEU=Konto-ID;
                                                               ENU=Account ID] }
     { 12  ;   ;Target URL          ;BLOB          ;CaptionML=[DEU=Ziel-URL;
                                                               ENU=Target URL];
@@ -85,10 +45,6 @@
   }
   CODE
   {
-    VAR
-      AccountIDCannotBeBlankErr@1000 : TextConst 'DEU=Sie müssen eine Konto-ID für diesen Zahlungsverkehr angeben.;ENU=You must specify an account ID for this payment service.';
-      UpdateOpenInvoicesManuallyMsg@1001 : TextConst 'DEU=In neuen Verkaufsbelegen wird ein Link für den PayPal-Zahlungsverkehr eingefügt. Wenn Sie ihn in vorhandenen Verkaufsbelegen einfügen möchten, müssen Sie ihn im Feld "Zahlungsverkehr" auf dem Verkaufsbeleg manuell auswählen.;ENU=A link for the PayPal payment service will be included for new sales documents. To add it to existing sales documents, you must manually select it in the Payment Service field on the sales document.';
-      HideDialogs@1002 : Boolean;
 
     PROCEDURE GetTargetURL@10() : Text;
     VAR
@@ -118,94 +74,8 @@
       MODIFY;
     END;
 
-    LOCAL PROCEDURE VerifyAccountID@2();
-    BEGIN
-      IF Enabled THEN
-        IF "Account ID" = '' THEN
-          IF HideDialogs THEN
-            "Account ID" := ''
-          ELSE
-            ERROR(AccountIDCannotBeBlankErr);
-    END;
-
     PROCEDURE HideAllDialogs@1();
     BEGIN
-      HideDialogs := TRUE;
-    END;
-
-    LOCAL PROCEDURE UpdateWebhookOnModify@6();
-    VAR
-      PrevMSPayPalStandardAccount@1001 : Record 7860;
-    BEGIN
-      PrevMSPayPalStandardAccount.GET("Primary Key");
-
-      IF PrevMSPayPalStandardAccount."Account ID" <> "Account ID" THEN
-        DeleteWebhookSubscription(PrevMSPayPalStandardAccount."Account ID");
-
-      IF "Account ID" <> '' THEN
-        IF Enabled THEN
-          RegisterWebhookListener("Account ID")
-        ELSE
-          DeleteWebhookSubscription("Account ID");
-    END;
-
-    LOCAL PROCEDURE RegisterWebhookListener@3(AccountID@1002 : Text[250]);
-    VAR
-      WebhookSubscription@1006 : Record 2000000199;
-      MarketingSetup@1003 : Record 5079;
-      WebhookManagement@1001 : Codeunit 5377;
-      EndpointUri@1007 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
-      WebHooksAdapterUri@1000 : Text[250];
-    BEGIN
-      IF NOT WebhookManagement.IsCurrentClientTypeAllowed THEN
-        EXIT;
-
-      AccountID := LOWERCASE(AccountID);
-      WebhookSubscription.SETRANGE("Subscription ID",AccountID);
-
-      WebHooksAdapterUri := LOWERCASE(WebhookManagement.GetNotificationUrl);
-      EndpointUri := EndpointUri.Uri(WebHooksAdapterUri);
-
-      IF WebhookManagement.FindWebhookSubscriptionMatchingEndPoint(WebhookSubscription,EndpointUri,0,0) THEN
-        EXIT; // subscription already exists
-
-      IF STRLEN(AccountID) > MAXSTRLEN(WebhookSubscription."Subscription ID") THEN
-        EXIT;
-
-      WebhookSubscription."Subscription ID" :=
-        COPYSTR(AccountID,1,MAXSTRLEN(WebhookSubscription."Subscription ID"));
-      WebhookSubscription.Endpoint := WebHooksAdapterUri;
-      WebhookSubscription."Created By" := GetBaseURL;
-      WebhookSubscription."Company Name" := COMPANYNAME;
-      WebhookSubscription."Run Notification As" := MarketingSetup.TrySetWebhookSubscriptionUserAsCurrentUser;
-      IF WebhookSubscription.INSERT THEN;
-    END;
-
-    LOCAL PROCEDURE DeleteWebhookSubscription@5(AccountID@1000 : Text[250]);
-    VAR
-      WebhookSubscription@1001 : Record 2000000199;
-      WebhookManagement@1002 : Codeunit 5377;
-      EndpointUri@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
-      WebHooksAdapterUri@1003 : Text[250];
-    BEGIN
-      WebhookSubscription.SETRANGE("Subscription ID",LOWERCASE(AccountID));
-      WebHooksAdapterUri := LOWERCASE(WebhookManagement.GetNotificationUrl);
-      EndpointUri := EndpointUri.Uri(WebHooksAdapterUri);
-      IF WebhookManagement.FindWebhookSubscriptionMatchingEndPoint(WebhookSubscription,EndpointUri,0,0) THEN
-        WebhookSubscription.DELETE(TRUE);
-    END;
-
-    LOCAL PROCEDURE GetBaseURL@7() PayPalBaseUrl : Text[50];
-    VAR
-      PayPalUrl@1001 : Text;
-      ParametersStartPosition@1002 : Integer;
-    BEGIN
-      PayPalUrl := GetTargetURL;
-      ParametersStartPosition := STRPOS(PayPalUrl,'?');
-      IF ParametersStartPosition > 0 THEN
-        PayPalBaseUrl := COPYSTR(DELSTR(PayPalUrl,ParametersStartPosition),1,MAXSTRLEN(PayPalBaseUrl))
-      ELSE
-        PayPalBaseUrl := COPYSTR(PayPalUrl,1,MAXSTRLEN(PayPalBaseUrl));
     END;
 
     BEGIN

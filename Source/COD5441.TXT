@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -113,11 +113,15 @@
         CompanyInformation.LOCKTABLE;
         CompanyInformation.GET;
         IF Rec."Sync with Microsoft Graph" AND NOT CompanyInformation.IsSyncEnabledForOtherCompany THEN BEGIN
-          SENDTRACETAG('00001B8',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,EnablingBusinessProfileSyncTxt);
+          SENDTRACETAG(
+            '00001B8',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+            EnablingBusinessProfileSyncTxt,DATACLASSIFICATION::SystemMetadata);
           CompanyInformation."Sync with O365 Bus. profile" := TRUE;
           CompanyInformation.MODIFY;
         END ELSE BEGIN
-          SENDTRACETAG('00001B9',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,DisablingBusinessProfileSyncTxt);
+          SENDTRACETAG(
+            '00001B9',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+            DisablingBusinessProfileSyncTxt,DATACLASSIFICATION::SystemMetadata);
           CompanyInformation."Sync with O365 Bus. profile" := FALSE;
           CompanyInformation.MODIFY;
           GraphIntBusinessProfile.UpdateCompanyBusinessProfileId('');
@@ -143,9 +147,13 @@
           END;
 
         IF DestinationFound THEN
-          SENDTRACETAG('00001BA',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FoundUncoupledBusinessProfileTxt)
+          SENDTRACETAG(
+            '00001BA',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+            FoundUncoupledBusinessProfileTxt,DATACLASSIFICATION::SystemMetadata)
         ELSE
-          SENDTRACETAG('00001BB',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,MissingUncoupledBusinessProfileTxt);
+          SENDTRACETAG(
+            '00001BB',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+            MissingUncoupledBusinessProfileTxt,DATACLASSIFICATION::SystemMetadata);
       END;
     END;
 
@@ -166,6 +174,7 @@
 
       // Add Graph Business Profile <=> Company Information field mapping
       MapField(CompanyInformation.FIELDNO(Name),TempGraphBusinessProfile.FIELDNO(Name),FALSE);
+      MapField(CompanyInformation.FIELDNO("Country/Region Code"),TempGraphBusinessProfile.FIELDNO(CountryCode),TRUE);
       MapField(CompanyInformation.FIELDNO("VAT Registration No."),TempGraphBusinessProfile.FIELDNO("Tax Id"),FALSE);
       MapField(CompanyInformation.FIELDNO("Industrial Classification"),TempGraphBusinessProfile.FIELDNO(Industry),FALSE);
       MapField(CompanyInformation.FIELDNO("Brand Color Value"),TempGraphBusinessProfile.FIELDNO(BrandColor),TRUE);
@@ -323,7 +332,8 @@
       GraphSyncRunner@1000 : Codeunit 5452;
     BEGIN
       IF SyncEnabled THEN BEGIN
-        SENDTRACETAG('00001BC',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,DeltaSyncTxt);
+        SENDTRACETAG(
+          '00001BC',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,DeltaSyncTxt,DATACLASSIFICATION::SystemMetadata);
         GraphSyncRunner.RunDeltaSyncForEntity(GetEntityTableID);
       END;
     END;
@@ -334,7 +344,8 @@
       GraphSyncRunner@1000 : Codeunit 5452;
     BEGIN
       IF SyncEnabled THEN BEGIN
-        SENDTRACETAG('00001BD',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FullSyncTxt);
+        SENDTRACETAG(
+          '00001BD',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FullSyncTxt,DATACLASSIFICATION::SystemMetadata);
         GraphSyncRunner.RunFullSyncForEntity(GetEntityTableID);
       END;
     END;

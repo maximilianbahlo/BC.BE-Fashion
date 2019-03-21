@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,OPP10.00,FA;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -196,7 +196,7 @@
     { 16  ;   ;Responsible Employee;Code20        ;TableRelation=Employee;
                                                    CaptionML=[DEU=Verantw. Mitarbeiter;
                                                               ENU=Responsible Employee] }
-    { 17  ;   ;Serial No.          ;Text30        ;CaptionML=[DEU=Seriennr.;
+    { 17  ;   ;Serial No.          ;Text50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
     { 18  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
                                                               ENU=Last Date Modified];
@@ -253,12 +253,6 @@
     { 11103;  ;Prem. Depr. Amount  ;Decimal       ;CaptionML=[DEU=Vorz.-Abschr.-Betrag;
                                                               ENU=Prem. Depr. Amount];
                                                    Editable=No }
-    { 5483220;;With Quantity       ;Boolean       ;CaptionML=[DEU=Bestandsführung;
-                                                              ENU=With Quantity];
-                                                   Description=FA }
-    { 5483221;;Inserted by FAT     ;Boolean       ;CaptionML=[DEU=Eingefügt durch Anlagenvorlage;
-                                                              ENU=Inserted by FA Template];
-                                                   Description=FA }
   }
   KEYS
   {
@@ -314,7 +308,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"Fixed Asset","No.",FieldNumber,ShortcutDimCode);
@@ -382,16 +377,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

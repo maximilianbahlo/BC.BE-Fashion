@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
             IF Status = Status::Released THEN
               EXIT;
             IF Status IN [Status::Created,Status::Posted] THEN
-              ERROR(STRSUBSTNO(CanReleasedIfStatusErr,Status::"Pending Approval",Status::New,Status::Failed));
+              ERROR(CanReleasedIfStatusErr,Status::"Pending Approval",Status::New,Status::Failed);
 
             OnCheckIncomingDocReleaseRestrictions;
 
@@ -98,7 +98,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PerformManualRelease@2(VAR IncomingDocument@1002 : Record 130);
     VAR
       ApprovalsMgmt@1000 : Codeunit 1535;

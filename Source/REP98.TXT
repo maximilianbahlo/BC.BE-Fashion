@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
-                                 ERROR(STRSUBSTNO(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date")));
+                                 ERROR(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date"));
 
                                IF AnalysisView.FINDFIRST THEN BEGIN
                                  AnalysisView.CheckDimensionsAreRetained(3,REPORT::"Date Compress General Ledger",FALSE);
@@ -74,9 +74,7 @@
                                NextTransactionNo := GLEntry2."Transaction No." + 1;
                                SETRANGE("Entry No.",0,LastEntryNo);
                                SETRANGE("Posting Date",EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date");
-                               // gbedv GLOE ------------------------------------------------ BEGIN
-                               SETRANGE(Open,FALSE);
-                               // gbedv GLOE ------------------------------------------------ END
+
                                InitRegisters;
                              END;
 
@@ -246,7 +244,7 @@
                              ENU=Business Unit Code];
                   ToolTipML=[DEU=Gibt den Code für den Konzernmandanten in einer Unternehmensgruppenstruktur an.;
                              ENU=Specifies the code for the business unit, in a company group structure.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=Retain[4] }
 
       { 12  ;2   ;Field     ;
@@ -254,7 +252,7 @@
                              ENU=Retain Dimensions];
                   ToolTipML=[DEU=Legt fest, welche Dimensionsdaten bei der Komprimierung der Posten erhalten bleiben sollen. Je mehr Dimensionsinformationen Sie beibehalten, desto detaillierter werden die komprimierten Posten sein.;
                              ENU=Specifies which dimension information you want to retain when the entries are compressed. The more dimension information that you choose to retain, the more detailed the compressed entries are.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=RetainDimText;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -561,15 +559,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 29.12.16   Gen. Ledger Open Entries
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

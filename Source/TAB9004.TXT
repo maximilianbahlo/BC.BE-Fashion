@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Abonnementplan;
                ENU=Subscription Plan];
   }
@@ -31,6 +32,43 @@
   }
   CODE
   {
+    VAR
+      BasicPlanGUIDTxt@1002 : TextConst '@@@={Locked};DEU={7e8e26a8-91a4-4590-961d-d12b61c16a43};ENU={7e8e26a8-91a4-4590-961d-d12b61c16a43}';
+      EssentialPlanGUIDTxt@1001 : TextConst '@@@={Locked};DEU={920656a2-7dd8-4c83-97b6-a356414dbd36};ENU={920656a2-7dd8-4c83-97b6-a356414dbd36}';
+      PremiumPlanGUIDTxt@1000 : TextConst '@@@={Locked};DEU={8e9002c0-a1d8-4465-b952-817d2948e6e2};ENU={8e9002c0-a1d8-4465-b952-817d2948e6e2}';
+      ViralSignupPlanGUIDTxt@1003 : TextConst '@@@={Locked};DEU={3F2AFEED-6FB5-4BF9-998F-F2912133AEAD};ENU={3F2AFEED-6FB5-4BF9-998F-F2912133AEAD}';
+      DelegatedAdminGUIDTxt@1004 : TextConst '@@@={Locked};DEU={00000000-0000-0000-0000-000000000007};ENU={00000000-0000-0000-0000-000000000007}';
+      InternalAdminGUIDTxt@1005 : TextConst '@@@={Locked};DEU={62e90394-69f5-4237-9190-012177145e10};ENU={62e90394-69f5-4237-9190-012177145e10}';
+
+    PROCEDURE GetBasicPlanId@1() : GUID;
+    BEGIN
+      EXIT(BasicPlanGUIDTxt);
+    END;
+
+    PROCEDURE GetEssentialPlanId@2() : GUID;
+    BEGIN
+      EXIT(EssentialPlanGUIDTxt);
+    END;
+
+    PROCEDURE GetPremiumPlanId@3() : GUID;
+    BEGIN
+      EXIT(PremiumPlanGUIDTxt);
+    END;
+
+    PROCEDURE GetViralSignupPlanId@4() : GUID;
+    BEGIN
+      EXIT(ViralSignupPlanGUIDTxt);
+    END;
+
+    PROCEDURE GetDelegatedAdminPlanId@5() : GUID;
+    BEGIN
+      EXIT(DelegatedAdminGUIDTxt);
+    END;
+
+    PROCEDURE GetInternalAdminPlanId@6() : GUID;
+    BEGIN
+      EXIT(InternalAdminGUIDTxt);
+    END;
 
     BEGIN
     END.

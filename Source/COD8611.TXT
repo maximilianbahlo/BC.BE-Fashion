@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -77,7 +77,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertPackageField@19(VAR ConfigPackageField@1007 : Record 8616;PackageCode@1006 : Code[20];TableID@1000 : Integer;FieldID@1001 : Integer;FieldName@1008 : Text[30];FieldCaption@1009 : Text[250];SetInclude@1002 : Boolean;SetValidate@1003 : Boolean;SetLocalize@1005 : Boolean;SetDimension@1004 : Boolean);
     BEGIN
       IF NOT ConfigPackageField.GET(PackageCode,TableID,FieldID) THEN BEGIN
@@ -121,7 +121,7 @@
         END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertPackageRecord@3(ConfigPackageRecord@1001 : Record 8614);
     VAR
       RecRef@1000 : RecordRef;
@@ -361,7 +361,7 @@
                ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",ConfigPackageRecord."No.",
                ConfigPackageField."Field ID")
           THEN
-            IF NOT ConfigPackageField."Primary Key" THEN BEGIN
+            IF NOT (ConfigPackageField."Primary Key" OR ConfigPackageField.AutoIncrement) THEN BEGIN
               IsTemplate := IsTemplateField(ConfigPackageTable."Data Template",ConfigPackageField."Field ID");
               IF NOT IsTemplate OR (IsTemplate AND (ConfigPackageData.Value <> '')) THEN BEGIN
                 FieldRef := RecRef.FIELD(ConfigPackageField."Field ID");
@@ -455,7 +455,7 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ValidatePackageRelations@11(VAR ConfigPackageTable@1000 : Record 8613;VAR TempConfigPackageTable@1001 : TEMPORARY Record 8613;SetupProcessingOrderForTables@1003 : Boolean);
     VAR
       TableCount@1002 : Integer;
@@ -507,7 +507,6 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE ValidateFieldRelation@35(ConfigPackageField@1007 : Record 8616;VAR ValidatedConfigPackageTable@1006 : Record 8613) NoValidateErrors : Boolean;
     VAR
       ConfigPackageData@1005 : Record 8615;
@@ -525,7 +524,6 @@
         UNTIL ConfigPackageData.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE ValidateSinglePackageDataRelation@38(VAR ConfigPackageData@1002 : Record 8615) : Boolean;
     VAR
       TempConfigPackageTable@1000 : TEMPORARY Record 8613;
@@ -670,7 +668,7 @@
       EXIT(NOT RelatedConfigPackageData.ISEMPTY);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE RecordError@8(VAR ConfigPackageRecord@1000 : Record 8614;ValidationFieldID@1003 : Integer;ErrorText@1001 : Text[250]);
     VAR
       ConfigPackageError@1002 : Record 8617;
@@ -698,7 +696,7 @@
       ConfigPackageRecord.MODIFY;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE FieldError@9(VAR ConfigPackageData@1000 : Record 8615;ErrorText@1001 : Text[250];ErrorType@1004 : ',TableRelation');
     VAR
       ConfigPackageRecord@1003 : Record 8614;
@@ -806,7 +804,6 @@
       EXIT(ValidationFieldID);
     END;
 
-    [Internal]
     PROCEDURE ApplyConfigLines@17(VAR ConfigLine@1003 : Record 8622);
     VAR
       ConfigPackage@1000 : Record 8623;
@@ -826,13 +823,19 @@
       ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ApplyPackage@12(ConfigPackage@1004 : Record 8623;VAR ConfigPackageTable@1000 : Record 8613;SetupProcessingOrderForTables@1003 : Boolean) ErrorCount : Integer;
     VAR
       DimSetEntry@1006 : Record 480;
+      ConfigPackageTableParent@1050 : Record 8613;
+      ConfigManagement@1002 : Codeunit 8616;
+      IntegrationManagement@1005 : Codeunit 5150;
       TableCount@1001 : Integer;
       DimSetIDUsed@1007 : Boolean;
     BEGIN
+      BINDSUBSCRIPTION(ConfigManagement);
+      IntegrationManagement.ResetIntegrationActivated;
+
       ConfigPackage.CALCFIELDS("No. of Records","No. of Errors");
       TableCount := ConfigPackageTable.COUNT;
       IF (ConfigPackage.Code <> MSGPPackageCodeTxt) AND (ConfigPackage.Code <> QBPackageCodeTxt) THEN
@@ -874,6 +877,26 @@
 
       // Handle children tables
       ConfigPackageTable.SETFILTER("Parent Table ID",'>0');
+      IF ConfigPackageTable.FINDSET THEN
+        REPEAT
+          ConfigPackageTableParent.GET(ConfigPackage.Code,ConfigPackageTable."Parent Table ID");
+          IF ConfigPackageTableParent."Parent Table ID" = 0 THEN
+            ConfigPackageTable.MARK(TRUE);
+        UNTIL ConfigPackageTable.NEXT = 0;
+      ConfigPackageTable.MARKEDONLY(TRUE);
+      ApplyPackageTables(ConfigPackage,ConfigPackageTable,ApplyMode::PrimaryKey);
+      ApplyPackageTables(ConfigPackage,ConfigPackageTable,ApplyMode::NonKeyFields);
+
+      // Handle grandchildren tables
+      ConfigPackageTable.CLEARMARKS;
+      ConfigPackageTable.MARKEDONLY(FALSE);
+      IF ConfigPackageTable.FINDSET THEN
+        REPEAT
+          ConfigPackageTableParent.GET(ConfigPackage.Code,ConfigPackageTable."Parent Table ID");
+          IF ConfigPackageTableParent."Parent Table ID" > 0 THEN
+            ConfigPackageTable.MARK(TRUE);
+        UNTIL ConfigPackageTable.NEXT = 0;
+      ConfigPackageTable.MARKEDONLY(TRUE);
       ApplyPackageTables(ConfigPackage,ConfigPackageTable,ApplyMode::PrimaryKey);
       ApplyPackageTables(ConfigPackage,ConfigPackageTable,ApplyMode::NonKeyFields);
 
@@ -919,7 +942,6 @@
         ConfigProgressBar.Close;
     END;
 
-    [Internal]
     PROCEDURE ApplySelectedPackageRecords@14(VAR ConfigPackageRecord@1000 : Record 8614;PackageCode@1002 : Code[20];TableNo@1006 : Integer);
     BEGIN
       TempAppliedConfigPackageRecord.DELETEALL;
@@ -1020,7 +1042,6 @@
       COMMIT;
     END;
 
-    [Internal]
     PROCEDURE ApplyConfigTables@47(ConfigPackage@1002 : Record 8623);
     VAR
       ConfigPackageTable@1000 : Record 8613;
@@ -1065,7 +1086,6 @@
       ApplyMode := NewApplyMode;
     END;
 
-    [Internal]
     PROCEDURE SetFieldFilter@4(VAR Field@1000 : Record 2000000041;TableID@1001 : Integer;FieldID@1002 : Integer);
     BEGIN
       Field.RESET;
@@ -1097,7 +1117,6 @@
       ConfigPackageField.SETRANGE("Primary Key");
     END;
 
-    [Internal]
     PROCEDURE SetupProcessingOrder@53(VAR ConfigPackageTable@1000 : Record 8613);
     VAR
       ConfigPackageTableLoop@1001 : Record 8613;
@@ -1237,7 +1256,6 @@
       EXIT(DimMgt.GetDimensionSetID(TempDimSetEntry));
     END;
 
-    [Internal]
     PROCEDURE GetDimSetIDForRecord@1(ConfigPackageRecord@1000 : Record 8614) : Integer;
     VAR
       ConfigPackageData@1001 : Record 8615;
@@ -1321,7 +1339,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateDefaultDimValues@30(ConfigPackageRecord@1001 : Record 8614;MasterNo@1007 : Code[20]);
     VAR
       ConfigPackageTableDim@1000 : Record 8613;
@@ -1570,16 +1587,16 @@
     [External]
     PROCEDURE CheckConfigLinesToAssign@7(VAR ConfigLine@1000 : Record 8622);
     VAR
-      TempObject@1001 : TEMPORARY Record 2000000001;
+      TempAllObj@1001 : TEMPORARY Record 2000000038;
     BEGIN
       ConfigLine.SETRANGE("Line Type",ConfigLine."Line Type"::Table);
       IF ConfigLine.FINDSET THEN
         REPEAT
-          IF TempObject.GET(TempObject.Type::Table,'',ConfigLine."Table ID") THEN
+          IF TempAllObj.GET(TempAllObj."Object Type"::Table,ConfigLine."Table ID") THEN
             ERROR(ReferenceSameTableErr);
-          TempObject.Type := TempObject.Type::Table;
-          TempObject.ID := ConfigLine."Table ID";
-          TempObject.INSERT;
+          TempAllObj."Object Type" := TempAllObj."Object Type"::Table;
+          TempAllObj."Object ID" := ConfigLine."Table ID";
+          TempAllObj.INSERT;
         UNTIL ConfigLine.NEXT = 0;
     END;
 
@@ -1604,7 +1621,6 @@
         UNTIL ConfigLine.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE GetRelatedTables@22(VAR ConfigPackageTable@1000 : Record 8613);
     VAR
       TempConfigPackageTable@1001 : TEMPORARY Record 8613;
@@ -1660,7 +1676,10 @@
     BEGIN
       ConfigPackageField.SETRANGE("Package Code",PackageCode);
       ConfigPackageField.SETRANGE("Table ID",TableID);
+      ConfigPackageField.FILTERGROUP(-1);
       ConfigPackageField.SETRANGE("Primary Key",TRUE);
+      ConfigPackageField.SETRANGE(AutoIncrement,TRUE);
+      ConfigPackageField.FILTERGROUP(0);
       IF ConfigPackageField.FINDSET THEN
         REPEAT
           TempConfigPackageField.TRANSFERFIELDS(ConfigPackageField);
@@ -1756,7 +1775,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE HandlePackageDataDimSetIDForRecord@51(ConfigPackageRecord@1004 : Record 8614);
     VAR
       ConfigPackageData@1003 : Record 8615;
@@ -1811,9 +1829,6 @@
     LOCAL PROCEDURE UpdateValueUsingMapping@56(VAR ConfigPackageData@1000 : Record 8615;ConfigPackageField@1002 : Record 8616;PackageCode@1003 : Code[20]);
     VAR
       ConfigFieldMapping@1001 : Record 8628;
-      RecRef@1006 : RecordRef;
-      KeyRef@1009 : KeyRef;
-      FieldRef@1007 : FieldRef;
       NewValue@1004 : Text[250];
     BEGIN
       IF ConfigFieldMapping.GET(
@@ -1832,20 +1847,51 @@
         ConfigPackageData.MODIFY;
       END;
 
-      IF ConfigPackageField."Create Missing Codes" THEN BEGIN
-        RecRef.OPEN(ConfigPackageField."Relation Table ID");
-        KeyRef := RecRef.KEYINDEX(1);
-        FieldRef := KeyRef.FIELDINDEX(1);
-        FieldRef.VALUE(ConfigPackageData.Value);
-        // even "Create Missing Codes" is marked we should not create for blank account numbers and blank/zero account categories should not be created
-        IF ConfigPackageData."Table ID" <> 15 THEN BEGIN
-          IF RecRef.INSERT THEN;
-        END ELSE
-          IF (ConfigPackageData.Value <> '') AND ((ConfigPackageData.Value <> '0') AND (ConfigPackageData."Field ID" = 80)) OR
-             ((PackageCode <> QBPackageCodeTxt) AND (PackageCode <> MSGPPackageCodeTxt))
-          THEN
-            IF RecRef.INSERT THEN;
+      IF ConfigPackageField."Create Missing Codes" THEN
+        CreateMissingCodes(ConfigPackageData,ConfigPackageField."Relation Table ID",PackageCode);
+    END;
+
+    LOCAL PROCEDURE CreateMissingCodes@106(VAR ConfigPackageData@1000 : Record 8615;RelationTableID@1001 : Integer;PackageCode@1006 : Code[20]);
+    VAR
+      RecRef@1004 : RecordRef;
+      KeyRef@1003 : KeyRef;
+      FieldRef@1002 : ARRAY [16] OF FieldRef;
+      i@1007 : Integer;
+    BEGIN
+      RecRef.OPEN(RelationTableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FOR i := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+        FieldRef[i] := KeyRef.FIELDINDEX(i);
+        FieldRef[i].VALUE(RelatedKeyFieldValue(ConfigPackageData,RelationTableID,FieldRef[i].NUMBER));
       END;
+
+      // even "Create Missing Codes" is marked we should not create for blank account numbers and blank/zero account categories should not be created
+      IF ConfigPackageData."Table ID" <> 15 THEN BEGIN
+        IF RecRef.INSERT THEN;
+      END ELSE
+        IF (ConfigPackageData.Value <> '') AND ((ConfigPackageData.Value <> '0') AND (ConfigPackageData."Field ID" = 80)) OR
+           ((PackageCode <> QBPackageCodeTxt) AND (PackageCode <> MSGPPackageCodeTxt))
+        THEN
+          IF RecRef.INSERT THEN;
+    END;
+
+    LOCAL PROCEDURE RelatedKeyFieldValue@94(VAR ConfigPackageData@1006 : Record 8615;TableID@1003 : Integer;FieldNo@1004 : Integer) : Text[250];
+    VAR
+      ConfigPackageDataOtherFields@1001 : Record 8615;
+      TableRelationsMetadata@1000 : Record 2000000141;
+    BEGIN
+      TableRelationsMetadata.SETRANGE("Table ID",TableID);
+      TableRelationsMetadata.SETRANGE("Field No.",FieldNo);
+      TableRelationsMetadata.SETRANGE("Related Table ID",ConfigPackageData."Table ID");
+      IF TableRelationsMetadata.FINDFIRST THEN BEGIN
+        ConfigPackageDataOtherFields.SETRANGE("Package Code",ConfigPackageData."Package Code");
+        ConfigPackageDataOtherFields.SETRANGE("Table ID",ConfigPackageData."Table ID");
+        ConfigPackageDataOtherFields.SETRANGE("No.",ConfigPackageData."No.");
+        ConfigPackageDataOtherFields.SETRANGE("Field ID",TableRelationsMetadata."Related Field No.");
+        ConfigPackageDataOtherFields.FINDFIRST;
+        EXIT(ConfigPackageDataOtherFields.Value);
+      END;
+      EXIT(ConfigPackageData.Value);
     END;
 
     LOCAL PROCEDURE GetMappingFromPKOfRelatedTable@63(ConfigPackageField@1002 : Record 8616;MappingOldValue@1003 : Text[250]) : Text[250];
@@ -2062,7 +2108,7 @@
       GraphMgtGeneralTools@1000 : Codeunit 5465;
     BEGIN
       COMMIT;
-      GraphMgtGeneralTools.ApiSetup;
+      GraphMgtGeneralTools.APISetupIfEnabled;
     END;
 
     PROCEDURE IsFieldMultiRelation@90(TableID@1000 : Integer;FieldID@1001 : Integer) : Boolean;

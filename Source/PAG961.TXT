@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
                                  ENU=&Time Sheet Comments];
                       ToolTipML=[DEU=Kommentare über den Arbeitszeitnachweis anzeigen.;
                                  ENU=View comments about the time sheet.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 963;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=CONST(0);
@@ -117,7 +117,7 @@
                                  ENU=&Line Comments];
                       ToolTipML=[DEU=Dient zum Anzeigen oder Erstellen von Kommentaren.;
                                  ENU=View or create comments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 963;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=FIELD(Line No.);
@@ -351,7 +351,6 @@
       CurrTimeSheetNo@1008 : Code[20];
       SetWanted@1009 : 'Previous,Next';
 
-    [Internal]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

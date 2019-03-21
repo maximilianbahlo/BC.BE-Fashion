@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Dienstleistungen;
-               ENU=Services];
+    CaptionML=[DEU=" ";
+               ENU=" "];
     PageType=CardPart;
     OnOpenPage=BEGIN
                  IF NOT VATRegNoSrvConfig.FINDFIRST THEN
@@ -22,12 +22,10 @@
     { 1   ;    ;Container ;
                 ContainerType=ContentArea }
 
-    { 2   ;1   ;Group     ;
-                GroupType=Group;
-                InstructionalTextML=[DEU=Sie können den MwSt.-Registrierungsdienst wählen, der die Gültigkeit Ihrer USt.-ID überprüft.;
-                                     ENU=You can choose to use the VAT registration service that verifies the validity of your VAT registration number.] }
+    { 4   ;1   ;Group     ;
+                GroupType=Group }
 
-    { 7   ;1   ;Field     ;
+    { 7   ;2   ;Field     ;
                 Name=ViesEnabled;
                 CaptionML=[DEU=MwSt.-Registrierungsdienst;
                            ENU=VAT registration service];
@@ -35,6 +33,7 @@
                            ENU=Specifies if the service is enabled.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=VATRegNoSrvConfig.Enabled;
+                Importance=Promoted;
                 OnValidate=BEGIN
                              IF VATRegNoSrvConfig.Enabled THEN
                                VATRegNoSrvConfig.TESTFIELD("Service Endpoint");

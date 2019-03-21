@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,11 @@
                   StdCostWkshName@1000 : Record 5840;
                 BEGIN
                   IF ToStdCostWkshName = '' THEN
-                    ERROR(STRSUBSTNO(Text003));
+                    ERROR(Text003);
                   StdCostWkshName.GET(ToStdCostWkshName);
 
                   IF FromStdCostWkshName.Name = '' THEN
-                    ERROR(STRSUBSTNO(Text004));
+                    ERROR(Text004);
                   FromStdCostWkshName.GET(FromStdCostWkshName.Name);
 
                   ToStdCostWksh.LOCKTABLE
@@ -82,7 +82,7 @@
                              ENU=Standard Cost Worksheet Name];
                   ToolTipML=[DEU=Gibt den Namen des Arbeitsblatts an.;
                              ENU=Specifies the name of the worksheet.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=FromStdCostWkshName.Name;
                   TableRelation="Standard Cost Worksheet Name" }
 

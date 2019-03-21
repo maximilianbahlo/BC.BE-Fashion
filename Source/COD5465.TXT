@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    Permissions=TableData 112=rimd;
+    Permissions=TableData 112=rimd,
+                TableData 122=rimd;
     OnRun=BEGIN
             ApiSetup;
           END;
@@ -20,6 +21,8 @@
       CannotChangeIDErr@1002 : TextConst '@@@={Locked};DEU=Value of Id is immutable.;ENU=Value of Id is immutable.';
       CannotChangeLastDateTimeModifiedErr@1001 : TextConst '@@@={Locked};DEU=Value of LastDateTimeModified is immutable.;ENU=Value of LastDateTimeModified is immutable.';
       MissingFieldValueErr@1000 : TextConst '@@@={Locked};DEU=%1 must be specified.;ENU=%1 must be specified.';
+      AggregateErrorTxt@1006 : TextConst '@@@={LOCKED};DEU=AL APIAggregate;ENU=AL APIAggregate';
+      AggregateIsMissingMainRecordTxt@1004 : TextConst '@@@={LOCKED};DEU=Aggregate does not have main record.;ENU=Aggregate does not have main record.';
 
     PROCEDURE GetMandatoryStringPropertyFromJObject@51(VAR JsonObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";PropertyName@1003 : Text;VAR PropertyValue@1004 : Text);
     VAR
@@ -170,14 +173,43 @@
       EXIT(ServerConfigSettingHandler.GetApiServicesEnabled);
     END;
 
+    PROCEDURE IsApiSubscriptionEnabled@15() : Boolean;
+    VAR
+      ServerConfigSettingHandler@1000 : Codeunit 6723;
+      Handled@1001 : Boolean;
+      APISubscriptionsEnabled@1003 : Boolean;
+    BEGIN
+      IF NOT IsApiEnabled THEN
+        EXIT(FALSE);
+
+      OnGetAPISubscriptionsEnabled(Handled,APISubscriptionsEnabled);
+      IF Handled THEN
+        EXIT(APISubscriptionsEnabled);
+
+      EXIT(ServerConfigSettingHandler.GetApiSubscriptionsEnabled);
+    END;
+
+    PROCEDURE APISetupIfEnabled@11();
+    BEGIN
+      IF IsApiEnabled THEN
+        ApiSetup;
+    END;
+
     [EventSubscriber(Codeunit,5150,OnGetIntegrationActivated)]
     LOCAL PROCEDURE OnGetIntegrationActivated@12(VAR IsSyncEnabled@1000 : Boolean);
     VAR
       ApiWebService@1001 : Record 2000000193;
       ODataEdmType@1003 : Record 2000000179;
+      ForceIsApiEnabledVerification@1002 : Boolean;
     BEGIN
-      IF IsSyncEnabled THEN
+      OnForceIsApiEnabledVerification(ForceIsApiEnabledVerification);
+
+      IF NOT ForceIsApiEnabledVerification AND IsSyncEnabled THEN
         EXIT;
+
+      IF ForceIsApiEnabledVerification THEN
+        IF NOT IsApiEnabled THEN
+          EXIT;
 
       IF NOT ApiWebService.READPERMISSION THEN
         EXIT;
@@ -255,8 +287,45 @@
       APIEntitiesSetup.MODIFY(TRUE);
     END;
 
+    PROCEDURE TransferRelatedRecordIntegrationIDs@9(VAR OriginalRecordRef@1000 : RecordRef;VAR UpdatedRecordRef@1001 : RecordRef;VAR TempRelatedRecodIdsField@1002 : Record 2000000041);
+    VAR
+      OriginalFieldRef@1003 : FieldRef;
+      UpdatedFieldRef@1004 : FieldRef;
+    BEGIN
+      // We cannot use GETTABLE to set values back e.g. RecRef.GETTABLE(Customer) since it will interupt Insert/Modify transaction.
+      // The Insert and Modify triggers will not run. We can assign the fields via FieldRef.
+      IF NOT TempRelatedRecodIdsField.FINDFIRST THEN
+        EXIT;
+
+      REPEAT
+        OriginalFieldRef := OriginalRecordRef.FIELD(TempRelatedRecodIdsField."No.");
+        UpdatedFieldRef := UpdatedRecordRef.FIELD(TempRelatedRecodIdsField."No.");
+        OriginalFieldRef.VALUE := UpdatedFieldRef.VALUE;
+      UNTIL TempRelatedRecodIdsField.NEXT = 0;
+    END;
+
+    PROCEDURE CleanAggregateWithoutParent@53(MainRecordVariant@1000 : Variant);
+    VAR
+      MainRecordRef@1001 : RecordRef;
+    BEGIN
+      MainRecordRef.GETTABLE(MainRecordVariant);
+      MainRecordRef.DELETE;
+      SENDTRACETAG(
+        '00001QW',AggregateErrorTxt,VERBOSITY::Error,AggregateIsMissingMainRecordTxt,DATACLASSIFICATION::SystemMetadata);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnGetIsAPIEnabled@6(VAR Handled@1000 : Boolean;VAR IsAPIEnabled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetAPISubscriptionsEnabled@14(VAR Handled@1000 : Boolean;VAR APISubscriptionsEnabled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnForceIsApiEnabledVerification@13(VAR ForceIsApiEnabledVerification@1000 : Boolean);
     BEGIN
     END;
 

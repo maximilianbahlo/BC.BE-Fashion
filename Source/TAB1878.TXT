@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,11 +18,13 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Default VAT Bus. Posting Grp;Code20;TableRelation="VAT Assisted Setup Bus. Grp.".Code WHERE (Selected=CONST(Yes));
+    { 3   ;   ;Default VAT Bus. Posting Grp;Code20;TableRelation="VAT Assisted Setup Bus. Grp.".Code WHERE (Selected=CONST(Yes),
+                                                                                                            Default=CONST(No));
                                                    CaptionML=[DEU=Standard MwSt.-Geschäftsbuchungsgr.;
                                                               ENU=Default VAT Bus. Posting Grp] }
     { 4   ;   ;Default VAT Prod. Posting Grp;Code20;
-                                                   TableRelation="VAT Setup Posting Groups"."VAT Prod. Posting Group" WHERE (Selected=CONST(Yes));
+                                                   TableRelation="VAT Setup Posting Groups"."VAT Prod. Posting Group" WHERE (Selected=CONST(Yes),
+                                                                                                                             Default=CONST(No));
                                                    CaptionML=[DEU=Standard MwSt.-Produktbuchungsgr.;
                                                               ENU=Default VAT Prod. Posting Grp] }
     { 5   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellen-ID;
@@ -44,6 +46,8 @@
       Customer@1003 : Record 18;
       Item@1004 : Record 27;
       ConfigTemplateLine@1001 : Record 8619;
+      VATAssistedSetupBusGrp@1002 : Record 1879;
+      VATSetupPostingGroups@1005 : Record 1877;
     BEGIN
       DELETEALL;
       IF ConfigTemplateHeader.FINDSET THEN
@@ -57,13 +61,21 @@
              (ConfigTemplateHeader."Table ID" = DATABASE::Vendor)
           THEN
             IF ConfigTemplateLine.GetLine(ConfigTemplateLine,ConfigTemplateHeader.Code,Customer.FIELDNO("VAT Bus. Posting Group")) THEN
-              "Default VAT Bus. Posting Grp" :=
-                COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Bus. Posting Grp"));
+              IF
+                 VATAssistedSetupBusGrp.GET(
+                   COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Bus. Posting Grp")),FALSE)
+              THEN
+                "Default VAT Bus. Posting Grp" :=
+                  COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Bus. Posting Grp"));
 
           IF ConfigTemplateHeader."Table ID" = DATABASE::Item THEN
             IF ConfigTemplateLine.GetLine(ConfigTemplateLine,ConfigTemplateHeader.Code,Item.FIELDNO("VAT Prod. Posting Group")) THEN
-              "Default VAT Prod. Posting Grp" :=
-                COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Prod. Posting Grp"));
+              IF
+                 VATSetupPostingGroups.GET(
+                   COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Prod. Posting Grp")),FALSE)
+              THEN
+                "Default VAT Prod. Posting Grp" :=
+                  COPYSTR(ConfigTemplateLine."Default Value",1,MAXSTRLEN("Default VAT Prod. Posting Grp"));
 
           INSERT;
         UNTIL ConfigTemplateHeader.NEXT = 0;
@@ -92,7 +104,9 @@
     BEGIN
       VATAssistedSetupTemplates.SETRANGE("Table ID",TableID);
       VATAssistedSetupBusGrp.SETRANGE(Selected,TRUE);
+      VATAssistedSetupBusGrp.SETRANGE(Default,FALSE);
       VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      VATSetupPostingGroups.SETRANGE(Default,FALSE);
 
       IF VATAssistedSetupTemplates.FINDSET THEN
         REPEAT

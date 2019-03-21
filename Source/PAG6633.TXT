@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,12 +40,23 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#SalesReturnOrder;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
                                END;
                                 }
+      { 3       ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Delete Invoiced Orders;
+                      CaptionML=[DEU=Fakturierte Aufträge löschen;
+                                 ENU=Delete Invoiced Orders];
+                      ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
+                                 ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
+                      ApplicationArea=#All;
+                      RunObject=Report 6651;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -73,25 +84,6 @@
                            ENU=Specifies a description of the entry.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Description }
-
-    { 5079204;2;Field     ;
-                SourceExpr="No. 2" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
@@ -176,9 +168,6 @@
   {
 
     BEGIN
-    {
-      BEDAV SF 17.04.15 FN Felder eingeblendet
-    }
     END.
   }
 }

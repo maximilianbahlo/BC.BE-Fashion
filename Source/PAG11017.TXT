@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,OPP10.00;
+    Version List=NAVDACH13.01;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=USt.-Voranmeldungsübersicht;
-               ENU=Sales VAT Adv. Notification List];
+    CaptionML=[DEU=Umsatzsteuer-Voranmeldungsliste;
+               ENU=Sales VAT Advance Notification List];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table11011;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Sales VAT Adv. Notif. Card;
     ActionList=ACTIONS
     {
@@ -51,11 +53,6 @@
                                  SalesVATAdvNotif@1140000 : Record 11011;
                                BEGIN
                                  SalesVATAdvNotif.SETRANGE("No.","No.");
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 IF Affiliation THEN
-                                   REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.N.Aff.",TRUE,FALSE,SalesVATAdvNotif)
-                                 ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.Notif.",TRUE,FALSE,SalesVATAdvNotif);
                                END;
                                 }
@@ -67,8 +64,16 @@
                                  ENU=Send the file to the tax authorities.];
                       ApplicationArea=#Basic,#Suite;
                       Image=TransmitElectronicDoc;
-                      OnAction=BEGIN
-                                 CODEUNIT.RUN(CODEUNIT::"Sales VAT Adv. Notif.-Transmit",Rec);
+                      OnAction=VAR
+                                 SalesVATAdvanceNotification@1140002 : Record 11011;
+                                 ElsterTransmit@1140001 : Report 11017;
+                                 PermissionManager@1140000 : Codeunit 9002;
+                               BEGIN
+                                 ElsterTransmit.USEREQUESTPAGE(PermissionManager.SoftwareAsAService);
+                                 SalesVATAdvanceNotification := Rec;
+                                 SalesVATAdvanceNotification.SETRECFILTER;
+                                 ElsterTransmit.SETTABLEVIEW(SalesVATAdvanceNotification);
+                                 ElsterTransmit.RUN;
                                END;
                                 }
       { 1140024 ;2   ;Action    ;
@@ -115,12 +120,13 @@
                                  ENU=Calc. and Post &VAT Settlement];
                       ToolTipML=[DEU=Offene MwSt.-Posten schließen und Vor- und Umsatzsteuerbeträge auf das MwSt.-Abrechnungskonto übertragen. Die Stapelverarbeitung ermittelt für jede MwSt-Buchungsgruppe die MwSt.-Posten in der Tabelle "MwSt.-Posten", die in den Filtern im Fenster "Definition" enthalten sind.;
                                  ENU=Close open VAT entries and transfers purchase and sales VAT amounts to the VAT settlement account. For every VAT posting group, the batch job finds all the VAT entries in the VAT Entry table that are included in the filters in the definition window.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 20;
                       Image=SettleOpenTransactions }
       { 1140030 ;2   ;Action    ;
                       Name=SalesVATAdvNotAccProof;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=UVA &Kontennachweis;
+                      CaptionML=[DEU=USt.-&Kontennachweis;
                                  ENU=Sales VAT &Adv. Not. Acc. Proof];
                       ToolTipML=[DEU=Den MwSt.-Betrag auf der Umsatzsteuervoranmeldung prüfen, die an die Steuerbehörde gesendet werden soll. Wenn Sie in den Zeilen Sachkonten ausgewählt haben, wird nur die Betragsspalte gefüllt. Wenn Sie MwSt.-Summen als Art angegeben haben, dann werden sowohl die Bemessungsgrundlagen als auch die Steuerbeträge angezeigt, unabhängig von der gewählten Betragsart.;
                                  ENU=Verify the VAT on the sales VAT advance notification to be sent to the tax authorities. If you selected G/L accounts in the rows, then only the amount column will be filled. If you selected VAT Totals as the type, then both the taxable bases and the tax amounts will be shown, independently of the selected amount type.];
@@ -177,12 +183,14 @@
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt die Länge der Periode für erstellte und übertragene Umsatzsteuervoranmeldungen an.;
                            ENU=Specifies the length of the period for created and transmitted sales VAT advance notifications.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Period;
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt den Pfad und den Dateinamen der Formatvorlage an, die Sie an die Steuerbehörde übermitteln und von dieser erhalten.;
                            ENU=Specifies the path and the file name of the style sheet that you submit to, and receive from, the tax authority.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="XSL-Filename";
                 Visible=FALSE }
 
@@ -204,33 +212,8 @@
     VAR
       VATStmtName@1140000 : Record 257;
       ReportPrint@1140001 : Codeunit 228;
-      "+++OPplus+++"@5157805 : Integer;
-      OPplusTAXEnabled@5157804 : Boolean INDATASET;
-
-    PROCEDURE "++++OPplus++++"@5157802();
-    BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      AFF  01.11.08   Affiliation VAT Statement
-                      - Item "XML Datei erstellen" changed
-      -----------------------------------------------------
-    }
     END.
   }
 }

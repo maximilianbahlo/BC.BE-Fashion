@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Nativ - Allgem.-Einstellungspuffer;
                ENU=Native - Gen. Settings Buffer];
   }
@@ -62,6 +63,19 @@
                                                    CaptionML=[DEU=Betragsrundungspräzision;
                                                               ENU=Amount Rounding Precision];
                                                    Editable=No }
+    { 57  ;   ;Unit-Amount Rounding Precision;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Stückpreisrundungspräzision;
+                                                              ENU=Unit-Amount Rounding Precision];
+                                                   Editable=No }
+    { 58  ;   ;VAT/Tax Rounding Precision;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mwst.-Rundungspräzision;
+                                                              ENU=VAT/Tax Rounding Precision];
+                                                   Editable=No }
+    { 59  ;   ;Quantity Rounding Precision;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mengenrundungspräzision;
+                                                              ENU=Quantity Rounding Precision];
+                                                   Editable=No }
     { 60  ;   ;EnableSync          ;Boolean       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=EnableSync;
                                                               ENU=EnableSync] }
@@ -92,8 +106,6 @@
       CompanyInformation@1001 : Record 79;
       O365SalesInitialSetup@1003 : Record 2110;
       GeneralLedgerSetup@1004 : Record 98;
-      PaymentMethod@1005 : Record 289;
-      PaymentTerms@1006 : Record 3;
       TempNativeAPITaxSetup@1007 : TEMPORARY Record 2850;
       MarketingSetup@1008 : Record 5079;
       PaypalAccountProxy@1002 : Codeunit 1060;
@@ -110,20 +122,15 @@
       GeneralLedgerSetup.GET;
       "Currency Symbol" := GeneralLedgerSetup.GetCurrencySymbol;
       "Amount Rounding Precision" := GetNumberOfDecimals(GeneralLedgerSetup."Amount Rounding Precision");
+      "Unit-Amount Rounding Precision" := GetNumberOfDecimals(GeneralLedgerSetup."Unit-Amount Rounding Precision");
+      "Quantity Rounding Precision" := 5;
+      // We hardcode these to 2/3 as they are like that in business center.
+      IF GeneralLedgerSetup.UseVat THEN
+        "VAT/Tax Rounding Precision" := 2
+      ELSE
+        "VAT/Tax Rounding Precision" := 3;
 
       PaypalAccountProxy.GetPaypalAccount("Paypal Email Address");
-
-      O365SalesInitialSetup.GET;
-      IF PaymentTerms.GET(O365SalesInitialSetup."Default Payment Terms Code") THEN BEGIN
-        "Default Payment Terms ID" := PaymentTerms.Id;
-        "Def. Pmt. Term Description" := PaymentTerms.GetDescriptionInCurrentLanguage;
-      END;
-
-      IF PaymentMethod.GET(O365SalesInitialSetup."Default Payment Method Code") THEN BEGIN
-        "Default Payment Method ID" := PaymentMethod.Id;
-        "Def. Pmt. Method Description" :=
-          COPYSTR(PaymentMethod.GetDescriptionInCurrentLanguage,1,MAXSTRLEN("Def. Pmt. Method Description"));
-      END;
 
       TempNativeAPITaxSetup.LoadSetupRecords;
       TempNativeAPITaxSetup.SETRANGE(Default,TRUE);
@@ -133,11 +140,14 @@
       END;
 
       GetLanguageInfo;
+      GetPaymentInfo;
 
       IF MarketingSetup.GET THEN BEGIN
         EnableSync := MarketingSetup."Sync with Microsoft Graph";
-        IF EnableSync THEN
+        IF EnableSync THEN BEGIN
+          O365SalesInitialSetup.GET;
           EnableSyncCoupons := O365SalesInitialSetup."Coupons Integration Enabled";
+        END;
       END;
 
       INSERT(TRUE);
@@ -197,6 +207,7 @@
         UserPersonalization.VALIDATE("Language ID","Language Locale ID");
         UserPersonalization.MODIFY(TRUE);
         GetLanguageInfo;
+        GetPaymentInfo;
       END;
     END;
 
@@ -249,6 +260,26 @@
       UNTIL AmountRoundingPrecision >= 1;
 
       EXIT(Count);
+    END;
+
+    PROCEDURE GetPaymentInfo@12();
+    VAR
+      O365SalesInitialSetup@1001 : Record 2110;
+      PaymentMethod@1005 : Record 289;
+      PaymentTerms@1006 : Record 3;
+    BEGIN
+      O365SalesInitialSetup.GET;
+
+      IF PaymentTerms.GET(O365SalesInitialSetup."Default Payment Terms Code") THEN BEGIN
+        "Default Payment Terms ID" := PaymentTerms.Id;
+        "Def. Pmt. Term Description" := PaymentTerms.GetDescriptionInCurrentLanguage;
+      END;
+
+      IF PaymentMethod.GET(O365SalesInitialSetup."Default Payment Method Code") THEN BEGIN
+        "Default Payment Method ID" := PaymentMethod.Id;
+        "Def. Pmt. Method Description" :=
+          COPYSTR(PaymentMethod.GetDescriptionInCurrentLanguage,1,MAXSTRLEN("Def. Pmt. Method Description"));
+      END;
     END;
 
     LOCAL PROCEDURE GetLanguageInfo@5();

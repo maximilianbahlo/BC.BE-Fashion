@@ -2,26 +2,29 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=O365-Verkaufsaktivitäten;
-               ENU=O365 Sales Activities];
-    Description=ENU=Activites;
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
     SourceTable=Table9069;
     PageType=CardPart;
     RefreshOnActivate=Yes;
+    OnInit=VAR
+             TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
+           BEGIN
+             ReplayGettingStartedVisible := O365SetupMgmt.GettingStartedSupportedForInvoicing;
+             TempPaymentServiceSetup.OnRegisterPaymentServiceProviders(TempPaymentServiceSetup);
+             PaymentServicesVisible := NOT TempPaymentServiceSetup.ISEMPTY;
+           END;
+
     OnOpenPage=BEGIN
                  OnOpenActivitiesPage(CurrencyFormatTxt);
-
-                 IF PageNotifier.IsAvailable THEN BEGIN
-                   PageNotifier := PageNotifier.Create;
-                   PageNotifier.NotifyPageReady;
-                 END;
-
+                 SETRANGE("User ID Filter",USERID);
+                 PreparePageNotifier;
                  O365DocumentSendMgt.ShowRoleCenterEmailNotification(FALSE);
                END;
 
@@ -30,6 +33,8 @@
                          BEGIN
                            RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
                            O365DocumentSendMgt.ShowRoleCenterEmailNotification(TRUE);
+                           CreateTestInvoiceVisible := NOT O365SetupMgmt.ShowCreateTestInvoice;
+                           NumberOfUnpaidInvoices := GetNumberOfUnpaidInvoices;
                          END;
 
   }
@@ -41,11 +46,12 @@
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Fakturiert;
                            ENU=Invoiced];
-                GroupType=CueGroup }
+                GroupType=CueGroup;
+                Layout=Wide }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Dieses Jahr;
-                           ENU=This Year];
+                CaptionML=[DEU=Umsatz in diesem Jahr;
+                           ENU=Sales this year];
                 ToolTipML=[DEU=Gibt den insgesamt fakturierten Betrag für dieses Jahr an.;
                            ENU=Specifies the total invoiced amount for this year.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -58,27 +64,29 @@
                              }
 
     { 4   ;2   ;Field     ;
-                CaptionML=[DEU=Dieser Monat;
-                           ENU=This Month];
-                ToolTipML=[DEU=Gibt den insgesamt fakturierten Betrag für den aktuellen Monat an.;
-                           ENU=Specifies the total amount invoiced for the current month.];
+                CaptionML=[DEU=Umsatz in diesem Monat;
+                           ENU=Sales this month];
+                ToolTipML=[DEU=Gibt den insgesamt fakturierten Betrag für dieses Jahr an.;
+                           ENU=Specifies the total invoiced amount for this year.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Invoiced CM";
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormatTxt;
+                Visible=FALSE;
                 OnDrillDown=BEGIN
                               ShowMonthlySalesOverview;
                             END;
                              }
 
-    { 5   ;1   ;Group     ;
+    { 8   ;1   ;Group     ;
                 CaptionML=[DEU=Zahlungen;
                            ENU=Payments];
-                GroupType=CueGroup }
+                GroupType=CueGroup;
+                Layout=Wide }
 
     { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Ausstehend;
-                           ENU=Outstanding];
+                CaptionML=[DEU=Ausstehender Betrag;
+                           ENU=Outstanding amount];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, der noch nicht bezahlt wurde.;
                            ENU=Specifies the total amount that has not yet been paid.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -91,8 +99,8 @@
                              }
 
     { 7   ;2   ;Field     ;
-                CaptionML=[DEU=Überfällig;
-                           ENU=Overdue];
+                CaptionML=[DEU=Überfälliger Betrag;
+                           ENU=Overdue amount];
                 ToolTipML=[DEU=Legt den Gesamtbetrag an, der noch nicht bezahlt wurde und dessen Fälligkeitsdatum überschritten ist.;
                            ENU=Specifies the total amount that has not been paid and is after the due date.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -107,9 +115,22 @@
                              }
 
     { 11  ;1   ;Group     ;
-                CaptionML=[DEU=Laufende;
-                           ENU=Ongoing];
+                CaptionML=[DEU=Laufender Umsatz;
+                           ENU=Ongoing sales];
                 GroupType=CueGroup }
+
+    { 9   ;2   ;Field     ;
+                Name=NoOfDrafts;
+                CaptionML=[DEU=Rechnungsentwürfe;
+                           ENU=Draft invoices];
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungsentwürfe an.;
+                           ENU=Specifies the number of draft invoices.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No. of Draft Invoices";
+                OnDrillDown=BEGIN
+                              ShowDraftInvoices;
+                            END;
+                             }
 
     { 10  ;2   ;Field     ;
                 Name=NoOfQuotes;
@@ -124,36 +145,110 @@
                             END;
                              }
 
-    { 9   ;2   ;Field     ;
-                Name=NoOfDrafts;
-                CaptionML=[DEU=Rechnungsentwürfe;
-                           ENU=Invoice Drafts];
-                ToolTipML=[DEU=Gibt die Anzahl der Rechnungsentwürfe an.;
-                           ENU=Specifies the number of draft invoices.];
+    { 19  ;2   ;Field     ;
+                Name=NoOfUnpaidInvoices;
+                CaptionML=[DEU=Unpaid invoices;
+                           ENU=Unpaid invoices];
+                ToolTipML=[DEU=Specifies the number of invoices that have been sent but not paid yet.;
+                           ENU=Specifies the number of invoices that have been sent but not paid yet.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="No. of Draft Invoices";
+                SourceExpr=NumberOfUnpaidInvoices;
                 OnDrillDown=BEGIN
-                              ShowDraftInvoices;
+                              ShowUnpaidInvoices;
                             END;
                              }
 
-    { 8   ;1   ;Group     ;
-                CaptionML=[DEU=Jetzt fakturieren;
-                           ENU=Invoice Now];
+    { 20  ;1   ;Group     ;
+                CaptionML=[DEU=Neu;
+                           ENU=New];
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
-                  { 13      ;    ;Action    ;
-                                  CaptionML=[DEU=Erstellen;
-                                             ENU=Create];
-                                  ToolTipML=[DEU="Erstellen einer neuen Rechnung oder Schätzung. ";
-                                             ENU="Create a new invoice or estimate. "];
+                  { 17      ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Rechnung;
+                                             ENU=New invoice];
+                                  ToolTipML=[DEU=Eine neue Rechnung für den Debitor erstellen.;
+                                             ENU=Create a new invoice for the customer.];
                                   ApplicationArea=#Basic,#Suite,#Invoicing;
-                                  Image=TileBrickNew;
+                                  RunObject=Page 2310;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
+                  { 12      ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Vorkalkulation;
+                                             ENU=New estimate];
+                                  ToolTipML=[DEU=Eine neue Vorkalkulation für den Debitor erstellen.;
+                                             ENU=Create a new estimate for the customer.];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  RunObject=Page 2341;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 14  ;1   ;Group     ;
+                CaptionML=[DEU=Erste Schritte;
+                           ENU=Get started];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 15      ;    ;Action    ;
+                                  Name=CreateTestInvoice;
+                                  CaptionML=[DEU=Testrechnung senden;
+                                             ENU=Send a test invoice];
+                                  ToolTipML=[DEU=Create a new test invoice.;
+                                             ENU=Create a new test invoice.];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  RunObject=Page 2310;
+                                  RunPageLink=No.=CONST('TESTINVOICE');
+                                  Visible=CreateTestInvoiceVisible;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
+                  { 13      ;    ;Action    ;
+                                  Name=ReplayGettingStarted;
+                                  CaptionML=[DEU=Erste Schritte wiedergeben;
+                                             ENU=Play Getting Started];
+                                  ToolTipML=[DEU=Zeigt die Anweisungen für die ersten Schritte an.;
+                                             ENU=Show the Getting Started guide.];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  Visible=ReplayGettingStartedVisible;
+                                  Image=TileVideo;
                                   OnAction=VAR
-                                             O365SalesDocument@1000 : Record 2103;
+                                             O365GettingStarted@1000 : Record 1309;
                                            BEGIN
-                                             O365SalesDocument.CreateNew;
+                                             IF O365GettingStarted.GET(USERID,ClientTypeManagement.GetCurrentClientType) THEN BEGIN
+                                               O365GettingStarted."Tour in Progress" := FALSE;
+                                               O365GettingStarted."Current Page" := 1;
+                                               O365GettingStarted.MODIFY;
+                                               COMMIT;
+                                             END;
+
+                                             IF O365SetupMgmt.GettingStartedSupportedForInvoicing THEN
+                                               PAGE.RUN(PAGE::"BC O365 Getting Started");
+                                           END;
+                                            }
+                  { 16      ;    ;Action    ;
+                                  Name=SetupBusinessInfo;
+                                  CaptionML=[DEU=Informationen einrichten;
+                                             ENU=Set up your information];
+                                  ToolTipML=[DEU=Wichtige Unternehmensinformationen einrichten;
+                                             ENU=Set up your key business information];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  Image=TileSettings;
+                                  OnAction=BEGIN
+                                             PAGE.RUNMODAL(PAGE::"BC O365 My Settings");
+                                           END;
+                                            }
+                  { 5       ;    ;Action    ;
+                                  Name=SetupPayments;
+                                  CaptionML=[DEU=Set up online payments;
+                                             ENU=Set up online payments];
+                                  ToolTipML=[DEU=Set up your online payments service.;
+                                             ENU=Set up your online payments service.];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  Visible=PaymentServicesVisible;
+                                  Image=TileCurrency;
+                                  OnAction=BEGIN
+                                             PAGE.RUNMODAL(PAGE::"BC O365 Payment Services Card");
                                            END;
                                             }
                 }
@@ -163,15 +258,34 @@
   CODE
   {
     VAR
+      O365SetupMgmt@1002 : Codeunit 2315;
+      ClientTypeManagement@1004 : Codeunit 4;
       O365DocumentSendMgt@1003 : Codeunit 2158;
-      PageNotifier@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1006 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       CurrencyFormatTxt@1000 : Text;
+      CreateTestInvoiceVisible@1001 : Boolean;
+      ReplayGettingStartedVisible@1007 : Boolean;
+      PaymentServicesVisible@1008 : Boolean;
+      NumberOfUnpaidInvoices@1009 : Integer;
 
-    EVENT PageNotifier@1001::PageReady@9();
-    VAR
-      NetPromoterScoreMgt@1000 : Codeunit 1432;
+    LOCAL PROCEDURE PreparePageNotifier@8();
     BEGIN
-      NetPromoterScoreMgt.ShowNpsDialog;
+      IF NOT PageNotifier.IsAvailable THEN
+        EXIT;
+      PageNotifier := PageNotifier.Create;
+      PageNotifier.NotifyPageReady;
+    END;
+
+    EVENT PageNotifier@1006::PageReady@9();
+    VAR
+      O365NetPromoterScoreMgt@1000 : Codeunit 2333;
+    BEGIN
+      IF O365SetupMgmt.WizardShouldBeOpenedForInvoicing THEN BEGIN
+        COMMIT; // COMMIT is required for opening page without write transcation error.
+        PAGE.RUNMODAL(PAGE::"BC O365 Getting Started");
+        EXIT;
+      END;
+      IF O365NetPromoterScoreMgt.ShowNpsDialog THEN;
     END;
 
     BEGIN

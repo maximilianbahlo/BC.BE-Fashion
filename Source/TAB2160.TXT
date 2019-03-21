@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,7 @@
              END;
 
     OnModify=BEGIN
-               IF NOT Archived THEN
-                 Schedule;
+               Schedule;
              END;
 
     OnDelete=VAR
@@ -28,6 +27,7 @@
                CalendarEventMangement.DescheduleCalendarEvent(Rec);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Kalenderereignis;
                ENU=Calendar Event];
   }
@@ -65,9 +65,9 @@
                                                               ENU=Record ID to Process] }
     { 7   ;   ;State               ;Option        ;CaptionML=[DEU=Status;
                                                               ENU=State];
-                                                   OptionCaptionML=[DEU=In Warteschlange,In Bearbeitung,Abgeschlossen,Fehler;
-                                                                    ENU=Queued,In Progress,Completed,Failed];
-                                                   OptionString=Queued,In Progress,Completed,Failed }
+                                                   OptionCaptionML=[DEU=In Warteschlange,In Bearbeitung,Abgeschlossen,Fehler,Abwarten;
+                                                                    ENU=Queued,In Progress,Completed,Failed,On Hold];
+                                                   OptionString=Queued,In Progress,Completed,Failed,On Hold }
     { 8   ;   ;Result              ;Text250       ;CaptionML=[DEU=Ergebnis;
                                                               ENU=Result] }
     { 9   ;   ;User                ;Code50        ;OnValidate=BEGIN
@@ -101,6 +101,9 @@
     VAR
       CalendarEventMangement@1000 : Codeunit 2160;
     BEGIN
+      IF (State <> State::Queued) OR Archived THEN
+        EXIT;
+
       // Validate entries
       TESTFIELD("Scheduled Date");
       TESTFIELD(Description);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,9 @@
     VAR
       JobQueueEntry@1001 : Record 472;
     BEGIN
-      JobQueueEntry.SETFILTER(Status,'<>%1&<>%2',JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished);
+      JobQueueEntry.SETFILTER(
+        Status,'<>%1&<>%2&<>%3',
+        JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished,JobQueueEntry.Status::"On Hold with Inactivity Timeout");
       JobQueueEntry.SETRANGE("Recurring Job",TRUE);
       IF JobQueueEntry.FINDSET(TRUE) THEN
         REPEAT
@@ -45,10 +47,10 @@
         EXIT(NOT JobQueueEntry.Scheduled);
       END;
       User.SETRANGE("User Name",JobQueueEntry."User ID");
-      EXIT(NOT User.ISEMPTY);
+      EXIT(User.ISEMPTY);
     END;
 
-    [EventSubscriber(Codeunit,1,OnAfterCompanyOpen,"",Skip,Skip)]
+    [EventSubscriber(Codeunit,40,OnAfterCompanyOpen,"",Skip,Skip)]
     LOCAL PROCEDURE RescheduleJobQueueEntriesOnCompanyOpen@1();
     VAR
       JobQueueEntry@1001 : Record 472;

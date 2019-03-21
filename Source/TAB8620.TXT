@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Auswahlregeln für Konfigurationsvorlage;
                ENU=Config. Tmpl. Selection Rules];
   }
@@ -30,9 +31,7 @@
                                                    Editable=No }
     { 10  ;   ;Order               ;Integer       ;CaptionML=[DEU=Reihenfolge;
                                                               ENU=Order] }
-    { 11  ;   ;Page ID             ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page),
-                                                                                                      Object Subtype=CONST(API));
-                                                   OnValidate=VAR
+    { 11  ;   ;Page ID             ;Integer       ;OnValidate=VAR
                                                                 PageMetadata@1000 : Record 2000000138;
                                                               BEGIN
                                                                 PageMetadata.GET("Page ID");
@@ -44,7 +43,7 @@
   }
   KEYS
   {
-    {    ;Table ID,Template Code                  ;Clustered=Yes }
+    {    ;Table ID,Template Code,Page ID          ;Clustered=Yes }
     {    ;Order                                    }
   }
   FIELDGROUPS
@@ -55,7 +54,6 @@
     VAR
       DefineFiltersTxt@1001 : TextConst 'DEU=Geben Sie Kriterien für die Zuweisung der Vorlage an.;ENU=Specify criteria for when the template will be applied.';
 
-    [Internal]
     PROCEDURE SetSelectionCriteria@4();
     VAR
       ConfigTmplSelectionRules@1004 : Record 8620;
@@ -69,14 +67,14 @@
       CurrentFilters := GetExistingFilters;
 
       IF NOT RequestPageParametersHelper.ShowRequestPageAndGetFilters(NewFilters,CurrentFilters,'',"Table ID",DefineFiltersTxt) THEN BEGIN
-        IF NOT ConfigTmplSelectionRules.GET("Table ID","Template Code") THEN
+        IF NOT ConfigTmplSelectionRules.GET("Table ID","Template Code","Page ID") THEN
           INSERT(TRUE);
         EXIT;
       END;
 
       SaveTextFilter(NewFilters);
 
-      IF NOT ConfigTmplSelectionRules.GET("Table ID","Template Code") THEN
+      IF NOT ConfigTmplSelectionRules.GET("Table ID","Template Code","Page ID") THEN
         INSERT(TRUE)
       ELSE
         MODIFY(TRUE);
@@ -94,7 +92,6 @@
       FiltersInStream.READ(Filters);
     END;
 
-    [Internal]
     PROCEDURE GetFiltersAsTextDisplay@5() : Text;
     VAR
       TempBlob@1002 : TEMPORARY Record 99008535;
@@ -120,7 +117,6 @@
       FiltersOutStream.WRITETEXT(NewFilters);
     END;
 
-    [Internal]
     PROCEDURE FindTemplateBasedOnRecordFields@1(RecordVariant@1001 : Variant;VAR ConfigTemplateHeader@1000 : Record 8618) : Boolean;
     VAR
       ConfigTmplSelectionRules@1006 : Record 8620;

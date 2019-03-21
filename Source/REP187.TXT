@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                              ENU=Reminder Level];
                   ToolTipML=[DEU=Gibt die Mahnstufe an, die mit dem zu verwendenden Vor- und/oder Nachtext verbunden ist.;
                              ENU=Specifies the reminder level to which the beginning and/or ending text you want to use is linked.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReminderLevelNo }
 
       { 5   ;2   ;Field     ;
@@ -57,7 +57,7 @@
                              ENU=Update Additional Fee];
                   ToolTipML=[DEU=Gibt an, ob die zusätzliche Gebühr aktualisiert werden soll.;
                              ENU=Specifies whether you want to update the additional fee.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=UpdateAdditionalFee }
 
     }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
     Format=Variable Text;
     FieldDelimiter=<None>;
     FieldSeparator=<TAB>;
+    UseRequestPage=No;
   }
   ELEMENTS
   {

@@ -2,21 +2,31 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Konten - Dynamics 365 for Sales;
                ENU=Accounts - Dynamics 365 for Sales];
+    ApplicationArea=#Suite;
     SourceTable=Table5341;
     SourceTableView=SORTING(Name);
     PageType=List;
+    UsageCategory=Lists;
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
            END;
+
+    OnOpenPage=VAR
+                 LookupCRMTables@1000 : Codeunit 5332;
+               BEGIN
+                 FILTERGROUP(4);
+                 SETVIEW(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Account"));
+                 FILTERGROUP(0);
+               END;
 
     OnAfterGetRecord=VAR
                        CRMIntegrationRecord@1000 : Record 5331;
@@ -42,8 +52,8 @@
                       ActionContainerType=ActionItems }
       { 21      ;1   ;Action    ;
                       Name=CreateFromCRM;
-                      CaptionML=[DEU=Debitor in Dynamics NAV erstellen;
-                                 ENU=Create Customer in Dynamics NAV];
+                      CaptionML=[DEU=Debitor in Business Central erstellen;
+                                 ENU=Create Customer in Business Central];
                       ToolTipML=[DEU=Generiert den Debitor im gekoppelten Dynamics 365 for Sales-Konto.;
                                  ENU=Generate the customer in the coupled Dynamics 365 for Sales account.];
                       ApplicationArea=#Suite;
@@ -129,8 +139,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Business Central gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 

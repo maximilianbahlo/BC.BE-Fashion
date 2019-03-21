@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,8 @@
                   IF NOT WebClientEnabled THEN BEGIN
                     IF FileName = '' THEN
                       ERROR(Text000);
-                    ServerFileName := FileManagement.UploadFileSilent(FileName);
-                  END ELSE
-                    ServerFileName := FileManagement.UploadFile(SelectFileToImportTxt,FileName);
+                    ServerFileName := FileManagement.UploadFileSilent(FilePath);
+                  END;
 
                   IF GLDocNo = '' THEN
                     ERROR(Text015);
@@ -211,14 +210,16 @@
                              ENU=Specifies the name of the file that you want to use for consolidation.];
                   ApplicationArea=#Suite;
                   SourceExpr=FileName;
-                  Visible=NOT WebClientEnabled;
                   OnAssistEdit=VAR
                                  FileManagement@1000 : Codeunit 419;
                                BEGIN
                                  IF FileFormat = FileFormat::"Version 4.00 or Later (.xml)" THEN
-                                   FileName := FileManagement.OpenFileDialog(Text034,FileName,FileManagement.GetToFilterText('','.xml'))
+                                   FilePath := FileManagement.OpenFileDialog(Text034,FileName,FileManagement.GetToFilterText('','.xml'))
                                  ELSE
-                                   FileName := FileManagement.OpenFileDialog(Text031,FileName,FileManagement.GetToFilterText('','.txt'));
+                                   FilePath := FileManagement.OpenFileDialog(Text031,FileName,FileManagement.GetToFilterText('','.txt'));
+                                 IF FileManagement.IsWebClient THEN
+                                   ServerFileName := FilePath;
+                                 FileName := GetFileName(FilePath);
                                END;
                                 }
 
@@ -255,6 +256,7 @@
       Window@1036 : Dialog;
       GLEntryFile@1037 : File;
       FileName@1038 : Text;
+      FilePath@1010 : Text;
       FileFormat@1060 : 'Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt)';
       TextLine@1039 : Text[250];
       GLDocNo@1040 : Code[20];
@@ -274,14 +276,21 @@
       Text038@1002 : TextConst 'DEU=\Möchten Sie fortfahren?;ENU=\Do you want to continue?';
       ServerFileName@1006 : Text;
       WebClientEnabled@1008 : Boolean INDATASET;
-      SelectFileToImportTxt@1009 : TextConst 'DEU=Wählen Sie die zu importierende Datei aus.;ENU=Select the file to import.';
 
     [External]
-    PROCEDURE InitializeRequest@3(NewFileFormat@1002 : Option;NewFileName@1000 : Text;NewGLDocNo@1001 : Code[20]);
+    PROCEDURE InitializeRequest@3(NewFileFormat@1002 : Option;NewFilePath@1000 : Text;NewGLDocNo@1001 : Code[20]);
     BEGIN
       FileFormat := NewFileFormat;
-      FileName := NewFileName;
+      FilePath := NewFilePath;
+      FileName := GetFileName(FilePath);
       GLDocNo := NewGLDocNo;
+    END;
+
+    LOCAL PROCEDURE GetFileName@1(FilePath@1000 : Text) : Text;
+    VAR
+      FileManagement@1001 : Codeunit 419;
+    BEGIN
+      EXIT(FileManagement.GetFileName(FilePath));
     END;
 
     BEGIN

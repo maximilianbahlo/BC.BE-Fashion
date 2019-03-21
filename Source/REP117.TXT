@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -33,6 +33,16 @@
                          CompanyInfo2.CALCFIELDS(Picture);
                        END;
                    END;
+                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Issued Reminder Header".FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(
+                           8,"Issued Reminder Header"."No.",0,0,DATABASE::Customer,"Issued Reminder Header"."Customer No.",
+                           '','',"Issued Reminder Header"."Posting Description",'');
+                       UNTIL "Issued Reminder Header".NEXT = 0;
                  END;
 
   }
@@ -75,17 +85,14 @@
                                     TotalInclVATText := STRSUBSTNO(Text001,"Currency Code");
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  IF NOT CurrReport.PREVIEW THEN BEGIN
-                                    IF LogInteraction THEN
-                                      SegManagement.LogDocument(
-                                        8,"No.",0,0,DATABASE::Customer,"Customer No.",'','',"Posting Description",'');
+                                  IF NOT IsReportInPreviewMode THEN
                                     IncrNoPrinted;
-                                  END;
+
                                   CALCFIELDS("Additional Fee");
                                   CustPostingGroup.GET("Customer Posting Group");
                                   IF GLAcc.GET(CustPostingGroup."Additional Fee Account") THEN BEGIN
                                     VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
-                                    AddFeeInclVAT := "Additional Fee" * (1 + VATPostingSetup."VAT %"/100);
+                                    AddFeeInclVAT := "Additional Fee" * (1 + VATPostingSetup."VAT %" / 100);
                                   END ELSE
                                     AddFeeInclVAT := "Additional Fee";
 
@@ -147,6 +154,9 @@
 
     { 1140007;1;Column  ;EMailCaption        ;
                SourceExpr=EMailCaptionLbl }
+
+    { 83  ;1   ;Column  ;ShowMIRLines        ;
+               SourceExpr=ShowMIRLines }
 
     { 5444;1   ;DataItem;                    ;
                DataItemTable=Table2000000026;
@@ -343,13 +353,19 @@
                                    StartLineNo := "Line No.";
                                  UNTIL (NEXT = 0) OR NOT Continue;
                                END;
+                               CLEAR(CompanyInfo.Picture);
+                               CLEAR(CompanyInfo1.Picture);
+                               CLEAR(CompanyInfo2.Picture);
+                               CLEAR(CompanyInfo3.Picture);
 
                                IF FINDLAST THEN BEGIN
                                  EndLineNo := "Line No." + 1;
                                  REPEAT
                                    Continue :=
                                      NOT ShowNotDueAmounts AND
-                                     ("No. of Reminders" = 0) AND ((Type = Type::"Customer Ledger Entry") OR (Type = Type::"Line Fee")) OR (Type = Type::" ");
+                                     ("No. of Reminders" = 0) AND
+                                     (((Type = Type::"Customer Ledger Entry") OR (Type = Type::"Line Fee")) OR (Type = Type::" ")) OR
+                                     "Detailed Interest Rates Entry" AND NOT ShowMIRLines;
                                    IF Continue THEN
                                      EndLineNo := "Line No.";
                                  UNTIL (NEXT(-1) = 0) OR NOT Continue;
@@ -361,38 +377,40 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  VATAmountLine.INIT;
-                                  VATAmountLine."VAT Identifier" := "VAT Identifier";
-                                  VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                                  VATAmountLine."Tax Group Code" := "Tax Group Code";
-                                  VATAmountLine."VAT %" := "VAT %";
-                                  VATAmountLine."VAT Base" := Amount;
-                                  VATAmountLine."VAT Amount" := "VAT Amount";
-                                  VATAmountLine."Amount Including VAT" := Amount + "VAT Amount";
-                                  VATAmountLine."VAT Clause Code" := "VAT Clause Code";
-                                  VATAmountLine.InsertLine;
+                                  IF NOT "Detailed Interest Rates Entry" THEN BEGIN
+                                    VATAmountLine.INIT;
+                                    VATAmountLine."VAT Identifier" := "VAT Identifier";
+                                    VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
+                                    VATAmountLine."Tax Group Code" := "Tax Group Code";
+                                    VATAmountLine."VAT %" := "VAT %";
+                                    VATAmountLine."VAT Base" := Amount;
+                                    VATAmountLine."VAT Amount" := "VAT Amount";
+                                    VATAmountLine."Amount Including VAT" := Amount + "VAT Amount";
+                                    VATAmountLine."VAT Clause Code" := "VAT Clause Code";
+                                    VATAmountLine.InsertLine;
 
-                                  CASE Type OF
-                                    Type::"G/L Account":
-                                      "Remaining Amount" := Amount;
-                                    Type::"Line Fee":
-                                      "Remaining Amount" := Amount;
-                                    Type::"Customer Ledger Entry":
-                                      ReminderInterestAmount := Amount;
+                                    CASE Type OF
+                                      Type::"G/L Account":
+                                        "Remaining Amount" := Amount;
+                                      Type::"Line Fee":
+                                        "Remaining Amount" := Amount;
+                                      Type::"Customer Ledger Entry":
+                                        ReminderInterestAmount := Amount;
+                                    END;
+
+                                    NNC_InterestAmountTotal += ReminderInterestAmount;
+                                    NNC_RemainingAmountTotal += "Remaining Amount";
+                                    NNC_VATAmountTotal += "VAT Amount";
+
+                                    NNC_InterestAmount := (NNC_InterestAmountTotal + NNC_VATAmountTotal + "Issued Reminder Header"."Additional Fee" -
+                                                           AddFeeInclVAT + "Issued Reminder Header"."Add. Fee per Line" - AddFeePerLineInclVAT) /
+                                      (VATInterest / 100 + 1);
+                                    NNC_Total := NNC_RemainingAmountTotal + NNC_InterestAmountTotal;
+                                    NNC_VATAmount := NNC_VATAmountTotal;
+                                    NNC_TotalInclVAT := NNC_RemainingAmountTotal + NNC_InterestAmountTotal + NNC_VATAmountTotal;
+
+                                    TotalRemAmt += "Remaining Amount";
                                   END;
-
-                                  NNC_InterestAmountTotal += ReminderInterestAmount;
-                                  NNC_RemainingAmountTotal += "Remaining Amount";
-                                  NNC_VATAmountTotal += "VAT Amount";
-
-                                  NNC_InterestAmount := (NNC_InterestAmountTotal + NNC_VATAmountTotal + "Issued Reminder Header"."Additional Fee" -
-                                                         AddFeeInclVAT + "Issued Reminder Header"."Add. Fee per Line" - AddFeePerLineInclVAT) /
-                                    (VATInterest / 100 + 1);
-                                  NNC_Total := NNC_RemainingAmountTotal + NNC_InterestAmountTotal;
-                                  NNC_VATAmount := NNC_VATAmountTotal;
-                                  NNC_TotalInclVAT := NNC_RemainingAmountTotal + NNC_InterestAmountTotal + NNC_VATAmountTotal;
-
-                                  TotalRemAmt += "Remaining Amount";
 
                                   RemainingAmt := '';
 
@@ -419,7 +437,7 @@
     { 53  ;3   ;Column  ;Desc_IssuedReminderLine;
                SourceExpr=Description }
 
-    { 115 ;3   ;Column  ;Type                ;
+    { 115 ;3   ;Column  ;Type_IssuedReminderLine;
                SourceExpr=FORMAT("Issued Reminder Line".Type,0,2) }
 
     { 36  ;3   ;Column  ;DocDate_IssuedReminderLine;
@@ -450,6 +468,9 @@
 
     { 56  ;3   ;Column  ;TotalText           ;
                SourceExpr=TotalText }
+
+    { 85  ;3   ;Column  ;MIREntry_IssuedReminderLine;
+               SourceExpr="Detailed Interest Rates Entry" }
 
     { 118 ;3   ;Column  ;NNCTotal            ;
                SourceExpr=NNC_Total }
@@ -672,7 +693,8 @@
 
     { 64  ;2   ;DataItem;LetterText          ;
                DataItemTable=Table2000000026;
-               DataItemTableView=WHERE(Number=CONST(1));
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
                OnPreDataItem=BEGIN
                                AmtDueTxt := '';
                                IF FORMAT("Issued Reminder Header"."Due Date") <> '' THEN
@@ -716,10 +738,10 @@
     }
     CONTROLS
     {
-      { 1140001;0;Container ;
+      { 4   ;0   ;Container ;
                   ContainerType=ContentArea }
 
-      { 1140000;1;Group     ;
+      { 3   ;1   ;Group     ;
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
@@ -728,7 +750,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
       { 5   ;2   ;Field     ;
@@ -737,7 +759,7 @@
                              ENU=Log Interaction];
                   ToolTipML=[DEU=Gibt an, ob die Mahnung, die Sie drucken, als Aktivität erfasst und der Tabelle "Aktivitätenprotokollposten" hinzugefügt werden soll.;
                              ENU=Specifies if you want the reminder that you print to be recorded as interaction, and to be added to the Interaction Log Entry table.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -747,8 +769,17 @@
                              ENU=Show Not Due Amounts];
                   ToolTipML=[DEU=Gibt an, ob Beträge angezeigt werden sollen, die nicht von Debitoren fällig sind.;
                              ENU=Specifies if you want to show amounts that are not due from customers.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowNotDueAmounts }
+
+      { 6   ;2   ;Field     ;
+                  Name=ShowMIR;
+                  CaptionML=[DEU=MIR-Details anzeigen;
+                             ENU=Show MIR Detail];
+                  ToolTipML=[DEU=Gibt an, ob Details zu mehreren Zinssätzen zu Buchungsblattzeilen im Bericht berücksichtigt werden sollen.;
+                             ENU=Specifies if you want multiple interest rate details for the journal lines to be included in the report.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ShowMIRLines }
 
     }
   }
@@ -847,6 +878,14 @@
       AmtDueTxt@1059 : Text;
       RemainingAmt@1060 : Text;
       TotalRemAmt@1061 : Decimal;
+      ShowMIRLines@1062 : Boolean;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     BEGIN
     END.
@@ -903,6 +942,9 @@
         <Field Name="EMailCaption">
           <DataField>EMailCaption</DataField>
         </Field>
+        <Field Name="ShowMIRLines">
+          <DataField>ShowMIRLines</DataField>
+        </Field>
         <Field Name="DueDate_IssuedReminderHdr">
           <DataField>DueDate_IssuedReminderHdr</DataField>
         </Field>
@@ -911,6 +953,9 @@
         </Field>
         <Field Name="YourReference_IssuedReminderHdr">
           <DataField>YourReference_IssuedReminderHdr</DataField>
+        </Field>
+        <Field Name="Contact_IssuedReminderHdr">
+          <DataField>Contact_IssuedReminderHdr</DataField>
         </Field>
         <Field Name="ReferenceText">
           <DataField>ReferenceText</DataField>
@@ -1056,8 +1101,8 @@
         <Field Name="Desc_IssuedReminderLine">
           <DataField>Desc_IssuedReminderLine</DataField>
         </Field>
-        <Field Name="Type">
-          <DataField>Type</DataField>
+        <Field Name="Type_IssuedReminderLine">
+          <DataField>Type_IssuedReminderLine</DataField>
         </Field>
         <Field Name="DocDate_IssuedReminderLine">
           <DataField>DocDate_IssuedReminderLine</DataField>
@@ -1091,6 +1136,9 @@
         </Field>
         <Field Name="TotalText">
           <DataField>TotalText</DataField>
+        </Field>
+        <Field Name="MIREntry_IssuedReminderLine">
+          <DataField>MIREntry_IssuedReminderLine</DataField>
         </Field>
         <Field Name="NNCTotal">
           <DataField>NNCTotal</DataField>
@@ -1142,6 +1190,9 @@
         </Field>
         <Field Name="InterestFormat">
           <DataField>InterestFormat</DataField>
+        </Field>
+        <Field Name="RemainingAmountText">
+          <DataField>RemainingAmountText</DataField>
         </Field>
         <Field Name="Description_IssuedReminderLine2">
           <DataField>Description_IssuedReminderLine2</DataField>
@@ -1235,6 +1286,27 @@
         </Field>
         <Field Name="VALVATBaseLCYCaption">
           <DataField>VALVATBaseLCYCaption</DataField>
+        </Field>
+        <Field Name="GreetingText">
+          <DataField>GreetingText</DataField>
+        </Field>
+        <Field Name="AmtDueText">
+          <DataField>AmtDueText</DataField>
+        </Field>
+        <Field Name="BodyText">
+          <DataField>BodyText</DataField>
+        </Field>
+        <Field Name="ClosingText">
+          <DataField>ClosingText</DataField>
+        </Field>
+        <Field Name="DescriptionText">
+          <DataField>DescriptionText</DataField>
+        </Field>
+        <Field Name="TotalRemAmt_IssuedReminderLine">
+          <DataField>TotalRemAmt_IssuedReminderLine</DataField>
+        </Field>
+        <Field Name="TotalRemAmt_IssuedReminderLineFormat">
+          <DataField>TotalRemAmt_IssuedReminderLineFormat</DataField>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -2126,7 +2198,7 @@
                               <DataSetName>DataSet_Result</DataSetName>
                               <Top>5.64094cm</Top>
                               <Left>0.00124in</Left>
-                              <Height>2.82219cm</Height>
+                              <Height>2.8222cm</Height>
                               <Width>6.78286in</Width>
                               <Visibility>
                                 <Hidden>=iif(Sum(Fields!VALVATAmount.Value)&lt;&gt;0,FALSE,TRUE)</Hidden>
@@ -4194,6 +4266,203 @@ Cstr(Fields!PageCaption.Value)
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
+                                          <Textbox Name="textbox175">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocDate_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>d</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox173</rd:DefaultName>
+                                            <ZIndex>132</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="textbox200">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocType_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox198</rd:DefaultName>
+                                            <ZIndex>131</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="textbox202">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DocNo_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox201</rd:DefaultName>
+                                            <ZIndex>130</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="textbox206">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!DueDate_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>d</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox205</rd:DefaultName>
+                                            <ZIndex>129</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="textbox218">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!OriginalAmt_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>N</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox217</rd:DefaultName>
+                                            <ZIndex>128</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>5pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="textbox222">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!RemAmt_IssuedReminderLine.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>N</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>textbox221</rd:DefaultName>
+                                            <ZIndex>127</ZIndex>
+                                            <Style>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.35278cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
                                           <Textbox Name="textbox115">
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -5372,17 +5641,22 @@ Cstr(Fields!PageCaption.Value)
                                         <TablixMembers>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!Type.Value="0") AND (Fields!LineNo_IssuedReminderLine.Value &gt;= Fields!StartLineNo.Value),FALSE,TRUE)</Hidden>
+                                              <Hidden>=IIF((Fields!Type_IssuedReminderLine.Value="0") AND (Fields!LineNo_IssuedReminderLine.Value &gt;= Fields!StartLineNo.Value),FALSE,TRUE)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=iif(Fields!Type.Value="2",FALSE,TRUE)</Hidden>
+                                              <Hidden>=iif(((Fields!Type_IssuedReminderLine.Value="2") AND (Fields!MIREntry_IssuedReminderLine.Value ) AND (Fields!ShowMIRLines.Value)),FALSE,TRUE)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=iif(Fields!Type.Value="1" OR Fields!Type.Value="3",FALSE,TRUE)</Hidden>
+                                              <Hidden>=iif((Fields!Type_IssuedReminderLine.Value="2") AND (not Fields!MIREntry_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
+                                            </Visibility>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <Visibility>
+                                              <Hidden>=iif(Fields!Type_IssuedReminderLine.Value="1" OR Fields!Type_IssuedReminderLine.Value="3",FALSE,TRUE)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                         </TablixMembers>
@@ -5455,7 +5729,7 @@ Cstr(Fields!PageCaption.Value)
                               </TablixRowHierarchy>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=IsNothing(Fields!Type.Value)</FilterExpression>
+                                  <FilterExpression>=IsNothing(Fields!Type_IssuedReminderLine.Value)</FilterExpression>
                                   <Operator>Equal</Operator>
                                   <FilterValues>
                                     <FilterValue DataType="Boolean">=false</FilterValue>
@@ -5464,7 +5738,7 @@ Cstr(Fields!PageCaption.Value)
                               </Filters>
                               <Top>0.6703cm</Top>
                               <Left>0.00124in</Left>
-                              <Height>3.88051cm</Height>
+                              <Height>4.58608cm</Height>
                               <Width>6.78287in</Width>
                               <ZIndex>5</ZIndex>
                               <Style>
@@ -6131,7 +6405,7 @@ Cstr(Fields!PageCaption.Value)
                               </TablixRowHierarchy>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=Fields!Type.Value</FilterExpression>
+                                  <FilterExpression>=Fields!Type_IssuedReminderLine.Value</FilterExpression>
                                   <Operator>Equal</Operator>
                                   <FilterValues>
                                     <FilterValue>="0"</FilterValue>

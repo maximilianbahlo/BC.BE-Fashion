@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
                  SETFILTER("User ID Filter",USERID);
+                 ShowCheckForOCR := OCRServiceMgt.OcrServiceIsEnable;
                END;
 
   }
@@ -90,20 +91,20 @@
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
-                  { 25      ;0   ;Action    ;
+                  { 25      ;    ;Action    ;
                                   CaptionML=[DEU=Mahnungen erstellen...;
                                              ENU=Create Reminders...];
                                   ToolTipML=[DEU=Mahnt Ihre Debitoren wegen überfälliger Zahlungen.;
                                              ENU=Remind your customers of late payments.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Suite;
                                   RunObject=Report 188;
                                   Image=CreateReminders }
-                  { 26      ;0   ;Action    ;
+                  { 26      ;    ;Action    ;
                                   CaptionML=[DEU=Zinsrechnungen erstellen...;
                                              ENU=Create Finance Charge Memos...];
                                   ToolTipML=[DEU=Registriert Zinsrechnungen an Ihre Debitoren infolge überfälliger Zahlungen.;
                                              ENU=Issue finance charge memos to your customers as a consequence of late payment.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Suite;
                                   RunObject=Report 191;
                                   Image=CreateFinanceChargememo }
                 }
@@ -168,6 +169,7 @@
                                              ENU=Process new incoming electronic documents that have been created by the OCR service and that you can convert to, for example, purchase invoices.];
                                   ApplicationArea=#Basic,#Suite;
                                   RunObject=Codeunit 881;
+                                  Visible=ShowCheckForOCR;
                                   RunPageMode=View }
                 }
                  }
@@ -211,6 +213,9 @@
   }
   CODE
   {
+    VAR
+      OCRServiceMgt@1001 : Codeunit 1294;
+      ShowCheckForOCR@1000 : Boolean;
 
     BEGIN
     END.

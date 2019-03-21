@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Datenmigrationsübersicht;
                ENU=Data Migration Overview];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table1799;
     PageType=List;
+    UsageCategory=Administration;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  ShowNotifications;
@@ -28,6 +30,8 @@
                      BEGIN
                        NextTask := NextTask::" ";
                        ErrorStyle := 'Standard';
+
+                       DataMigrationMgt.UpdateMigrationStatus(Rec);
 
                        CASE Status OF
                          Status::Completed:
@@ -177,14 +181,26 @@
                            ENU=Specifies the status of the data migration.];
                 ApplicationArea=#All;
                 SourceExpr=Status;
-                StyleExpr=StatusStyle }
+                StyleExpr=StatusStyle;
+                OnDrillDown=VAR
+                              JobQueueLogEntry@1000 : Record 474;
+                            BEGIN
+                              IF Status = Status::Failed THEN BEGIN
+                                JobQueueLogEntry.SETRANGE("Object ID to Run",CODEUNIT::"Data Migration Mgt.");
+                                JobQueueLogEntry.SETRANGE("Object Type to Run",JobQueueLogEntry."Object Type to Run"::Codeunit);
+                                PAGE.RUN(PAGE::"Job Queue Log Entries",JobQueueLogEntry);
+                              END ELSE
+                                IF Status = Status::"Completed with Errors" THEN
+                                  ShowErrors;
+                            END;
+                             }
 
     { 15  ;2   ;Field     ;
                 Name=Next Task;
                 CaptionML=[DEU=Nächste Aufgabe;
                            ENU=Next Task];
                 ToolTipML=[DEU=Gibt die nächste Aufgabe an, die zum Abschließen der Migration erforderlich ist.;
-                           ENU=Specifies then next task needed to complete the migration.];
+                           ENU=Specifies the next task that is needed to complete the migration.];
                 ApplicationArea=#All;
                 SourceExpr=NextTask;
                 OnDrillDown=BEGIN
@@ -247,8 +263,10 @@
     BEGIN
       DataMigrationError.SETRANGE("Migration Type","Migration Type");
       DataMigrationError.SETRANGE("Destination Table ID","Destination Table ID");
-      PAGE.RUNMODAL(PAGE::"Data Migration Error",DataMigrationError);
-      CurrPage.UPDATE;
+      IF DataMigrationError.FINDFIRST THEN BEGIN
+        PAGE.RUNMODAL(PAGE::"Data Migration Error",DataMigrationError);
+        CurrPage.UPDATE;
+      END;
     END;
 
     LOCAL PROCEDURE ShowNotifications@4();

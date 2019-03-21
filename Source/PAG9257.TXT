@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="No.";
                 Style=Strong;
                 StyleExpr=StyleIsStrong;
@@ -127,7 +127,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Verkaufschance an.;
                            ENU=Specifies the name of the opportunity.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=StyleIsStrong }
@@ -135,7 +135,7 @@
     { 1529;2   ;Field     ;
                 Name=Field1;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[1];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -152,7 +152,7 @@
     { 1530;2   ;Field     ;
                 Name=Field2;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[2];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -169,7 +169,7 @@
     { 1531;2   ;Field     ;
                 Name=Field3;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[3];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -186,7 +186,7 @@
     { 1532;2   ;Field     ;
                 Name=Field4;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[4];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -203,7 +203,7 @@
     { 1533;2   ;Field     ;
                 Name=Field5;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[5];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -220,7 +220,7 @@
     { 1534;2   ;Field     ;
                 Name=Field6;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[6];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -237,7 +237,7 @@
     { 1535;2   ;Field     ;
                 Name=Field7;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[7];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -254,7 +254,7 @@
     { 1536;2   ;Field     ;
                 Name=Field8;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[8];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -271,7 +271,7 @@
     { 1537;2   ;Field     ;
                 Name=Field9;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[9];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -288,7 +288,7 @@
     { 1538;2   ;Field     ;
                 Name=Field10;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[10];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -305,7 +305,7 @@
     { 1539;2   ;Field     ;
                 Name=Field11;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[11];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -322,7 +322,7 @@
     { 1540;2   ;Field     ;
                 Name=Field12;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[12];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -339,7 +339,7 @@
     { 1541;2   ;Field     ;
                 Name=Field13;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[13];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -356,7 +356,7 @@
     { 1542;2   ;Field     ;
                 Name=Field14;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[14];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -373,7 +373,7 @@
     { 1543;2   ;Field     ;
                 Name=Field15;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[15];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -390,7 +390,7 @@
     { 1544;2   ;Field     ;
                 Name=Field16;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[16];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -407,7 +407,7 @@
     { 1545;2   ;Field     ;
                 Name=Field17;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[17];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -424,7 +424,7 @@
     { 1546;2   ;Field     ;
                 Name=Field18;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[18];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -441,7 +441,7 @@
     { 1547;2   ;Field     ;
                 Name=Field19;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[19];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -458,7 +458,7 @@
     { 1548;2   ;Field     ;
                 Name=Field20;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[20];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -475,7 +475,7 @@
     { 1549;2   ;Field     ;
                 Name=Field21;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[21];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -492,7 +492,7 @@
     { 1550;2   ;Field     ;
                 Name=Field22;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[22];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -509,7 +509,7 @@
     { 1551;2   ;Field     ;
                 Name=Field23;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[23];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -526,7 +526,7 @@
     { 1552;2   ;Field     ;
                 Name=Field24;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[24];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -543,7 +543,7 @@
     { 1553;2   ;Field     ;
                 Name=Field25;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[25];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -560,7 +560,7 @@
     { 1554;2   ;Field     ;
                 Name=Field26;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[26];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -577,7 +577,7 @@
     { 1555;2   ;Field     ;
                 Name=Field27;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[27];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -594,7 +594,7 @@
     { 1556;2   ;Field     ;
                 Name=Field28;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[28];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -611,7 +611,7 @@
     { 1557;2   ;Field     ;
                 Name=Field29;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[29];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -628,7 +628,7 @@
     { 1558;2   ;Field     ;
                 Name=Field30;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[30];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -645,7 +645,7 @@
     { 1559;2   ;Field     ;
                 Name=Field31;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[31];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -662,7 +662,7 @@
     { 1560;2   ;Field     ;
                 Name=Field32;
                 DrillDown=Yes;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CellData[32];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -1030,7 +1030,6 @@
       Cont.SETRANGE("Opportunity Entry Exists",TRUE);
     END;
 
-    [Internal]
     PROCEDURE Load@1630(MatrixColumns1@1522 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1523 : ARRAY [32] OF Record 2000000007;TableOptionLocal@1000 : 'SalesPerson,Campaign,Contact';OutPutOptionLocal@1001 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';RoundingFactorLocal@1002 : 'None,1,1000,1000000';OptionStatusFilterLocal@1003 : 'In Progress,Won,Lost';CloseOpportunityFilterLocal@1004 : Text;SuccessChanceFilterLocal@1005 : Text;ProbabilityFilterLocal@1006 : Text;CompletedFilterLocal@1007 : Text;EstimatedValueFilterLocal@1008 : Text;CalcdCurrentValueFilterLocal@1009 : Text;SalesCycleFilterLocal@1010 : Text;SalesCycleStageFilterLocal@1011 : Text;NoOfColumns@1013 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Spezifische Kalenderänderungen;
+    CaptionML=[DEU=Benutzerdefinierte Kalenderänderungen;
                ENU=Customized Calendar Changes];
     SourceTable=Table7602;
     DataCaptionExpr=GetCaption;
@@ -25,21 +25,21 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Herkunftsart für diesen Posten fest, wie etwa Unternehmen.;
                            ENU=Specifies the source type, such as company, for this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Type";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage für diesen spezifischen Kalender verwendet wurde.;
+                ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage für diesen benutzerdefinierten Kalender verwendet wurde.;
                            ENU=Specifies which base calendar was used as the basis for this customized calendar.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Base Calendar Code";
                 Visible=FALSE }
 
@@ -48,25 +48,25 @@
                            ENU=Recurring System];
                 ToolTipML=[DEU=Gibt ein Datum oder einen bestimmten Tag als wiederkehrenden freien Tag oder Arbeitstag an.;
                            ENU=Specifies a date or day as a recurring nonworking or working day.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Recurring System" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, das diesem spezifischen Kalenderposten zugeordnet ist.;
+                ToolTipML=[DEU=Gibt das Datum an, das diesem benutzerdefinierten Kalenderposten zugeordnet ist.;
                            ENU=Specifies the date associated with this customized calendar entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Date }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wochentag an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the day of the week associated with this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Day }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung dieses Postens an.;
                            ENU=Specifies a description of this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Description }
 
     { 21  ;2   ;Field     ;
@@ -74,7 +74,7 @@
                            ENU=Nonworking];
                 ToolTipML=[DEU=Gibt an, dass dieser Tag kein Arbeitstag ist.;
                            ENU=Specifies that the day is not a working day.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Nonworking }
 
     { 1900000007;0;Container;

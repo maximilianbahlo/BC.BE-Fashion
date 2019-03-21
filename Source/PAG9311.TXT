@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Einkaufsreklamationen;
                ENU=Purchase Return Orders];
+    ApplicationArea=#PurchReturnOrder;
     SourceTable=Table38;
     SourceTableView=WHERE(Document Type=CONST(Return Order));
     DataCaptionFields=Buy-from Vendor No.;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Purchase Return Order;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Reklamieren,Genehmigung anfordern,Freigeben;
@@ -95,7 +97,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 66;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -152,7 +154,7 @@
                       Image=PickLines }
       { 1102601035;2 ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
-                                 ENU=Whse. Shipment Lines];
+                                 ENU=Warehouse Shipment Lines];
                       ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
                                  ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
                       ApplicationArea=#Warehouse;
@@ -277,7 +279,7 @@
       { 1102601015;2 ;Action    ;
                       AccessByPermission=TableData 7320=R;
                       CaptionML=[DEU=&Warenausgang erstellen;
-                                 ENU=Create &Whse. Shipment];
+                                 ENU=Create &Warehouse Shipment];
                       ToolTipML=[DEU=Erstellt einen Warenausgang, um einen Entnahme- und Versendungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.;
                                  ENU=Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.];
                       ApplicationArea=#Warehouse;
@@ -303,6 +305,7 @@
                       ApplicationArea=#PurchReturnOrder;
                       Promoted=Yes;
                       Image=TestReport;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ReportPrint.PrintPurchHeader(Rec);
@@ -362,6 +365,7 @@
                       ApplicationArea=#PurchReturnOrder;
                       Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  PurchPostYesNo@1001 : Codeunit 91;
@@ -394,7 +398,7 @@
                                  ENU=Post &Batch];
                       ToolTipML=[DEU=Bucht mehrere Belege gleichzeitig. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, welche Belege gebucht werden sollen.;
                                  ENU=Post several documents at once. A report request window opens where you can specify which documents to post.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=PostBatch;
                       PromotedCategory=Process;
@@ -726,6 +730,13 @@
                            ENU=Specifies the total of the amounts, including VAT, on all the lines in the document.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Amount Including VAT";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Buchungsinformationen für den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefügt werden.;
+                           ENU=Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Description";
                 Visible=FALSE }
 
     { 1900000007;0;Container;

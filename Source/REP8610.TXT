@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Sachkonto Buch.-Blattzeilen erstellen;
-               ENU=Create G/L Acc. Journal Lines];
+               ENU=Create G/L Account Journal Lines];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPostReport=BEGIN
                    MESSAGE(Text004);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -62,6 +64,7 @@
                                     GenJnlLine.VALIDATE("Journal Template Name",JournalTemplate);
                                     GenJnlLine.VALIDATE("Journal Batch Name",BatchName);
                                     GenJnlLine."Line No." := LineNo;
+                                    GenJnlLine.SetUpNewLine(LastGenJnlLine,0,TRUE);
                                     LineNo := LineNo + 10000;
 
                                     GenJnlLine.VALIDATE("Document Type",DocumentTypes);
@@ -107,7 +110,7 @@
                              ENU=Specifies the document type of the journal line.];
                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=DocumentTypes }
 
       { 4   ;2   ;Field     ;
@@ -115,7 +118,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Buchungsdatum der Buchungsblattzeile an.;
                              ENU=Specifies the posting date of the journal line.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostingDate;
                   OnValidate=BEGIN
                                CheckPostingDate;
@@ -127,7 +130,7 @@
                              ENU=Journal Template];
                   ToolTipML=[DEU=Gibt den Namen des Buch.-Blatts an, dem die Zeilen hinzugefügt werden.;
                              ENU=Specifies the name of journal to which the lines will be added.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=JournalTemplate;
                   TableRelation="Gen. Journal Batch".Name;
                   OnValidate=BEGIN
@@ -156,7 +159,7 @@
                              ENU=Batch Name];
                   ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
                              ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=BatchName;
                   TableRelation="Gen. Journal Batch".Name;
                   OnValidate=BEGIN
@@ -185,7 +188,7 @@
                              ENU=Standard General Journal];
                   ToolTipML=[DEU=Gibt das Fibu Buch.-Blatt an, für das Sie Zeilen erstellen.;
                              ENU=Specifies the general journal for which you are creating lines.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=TemplateCode;
                   TableRelation="Standard General Journal".Code;
                   OnLookup=VAR

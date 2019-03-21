@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN7.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Kontaktübersicht;
-               ENU=Contact List];
+    CaptionML=[DEU=Kontakte;
+               ENU=Contacts];
+    ApplicationArea=#Basic,#Suite,#Service;
     SourceTable=Table5050;
     SourceTableView=SORTING(Company Name,Company No.,Type,Name);
     DataCaptionFields=Company No.;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Contact Card;
     OnInit=BEGIN
              ActionVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
@@ -124,7 +126,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Contact),
                                   No.=FIELD(No.),
@@ -203,8 +205,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Enabled=(Type <> Type::Company) AND ("Company No." <> '');
                       Image=LinkAccount }
       { 21      ;3   ;Action    ;
@@ -262,8 +264,8 @@
                                 }
       { 13      ;3   ;Action    ;
                       Name=CreateFromCRM;
-                      CaptionML=[DEU=Kontakt in Dynamics NAV erstellen;
-                                 ENU=Create Contact in Dynamics NAV];
+                      CaptionML=[DEU=Kontakt in Business Central erstellen;
+                                 ENU=Create Contact in Business Central];
                       ToolTipML=[DEU=Erstellt einen Kontakt hier in Ihrem Unternehmen, der mit dem Dynamics 365 for Sales-Kontakt verknüpft ist.;
                                  ENU=Create a contact here in your company that is linked to the Dynamics 365 for Sales contact.];
                       ApplicationArea=#Suite;
@@ -682,10 +684,8 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
@@ -730,7 +730,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gebietscode für den Kontakt an.;
                            ENU=Specifies the territory code for the contact.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Territory Code" }
 
     { 18  ;2   ;Field     ;
@@ -814,7 +814,6 @@
       PersonGroupEnabled := Type = Type::Person;
     END;
 
-    [Internal]
     PROCEDURE SyncExchangeContacts@2(FullSync@1001 : Boolean);
     VAR
       ExchangeSync@1002 : Record 6700;
@@ -826,6 +825,22 @@
           ExchangeContactSync.GetRequestParameters(ExchangeSync);
           O365SyncManagement.SyncExchangeContacts(ExchangeSync,FullSync);
         END;
+    END;
+
+    [External]
+    PROCEDURE GetSelectionFilter@4() : Text;
+    VAR
+      Contact@1001 : Record 5050;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Contact);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForContact(Contact));
+    END;
+
+    [External]
+    PROCEDURE SetSelection@3(VAR Contact@1000 : Record 5050);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Contact);
     END;
 
     BEGIN

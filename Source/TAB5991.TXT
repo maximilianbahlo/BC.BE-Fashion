@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -226,11 +226,11 @@
     { 5709;   ;Item Category Code  ;Code20        ;TableRelation="Item Category".Code;
                                                    CaptionML=[DEU=Artikelkategoriencode;
                                                               ENU=Item Category Code] }
-    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalogartikel;
-                                                              ENU=Nonstock] }
+    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalog;
+                                                              ENU=Catalog] }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
@@ -245,7 +245,7 @@
                                                               ENU=Appl.-to Service Entry] }
     { 5904;   ;Service Item Line No.;Integer      ;CaptionML=[DEU=Serviceartikelzeilennr.;
                                                               ENU=Service Item Line No.] }
-    { 5905;   ;Service Item Serial No.;Code20     ;CaptionML=[DEU=Serviceartikelseriennr.;
+    { 5905;   ;Service Item Serial No.;Code50     ;CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
     { 5906;   ;Service Item Line Description;Text50;
                                                    CaptionML=[DEU=Beschreibung Serviceartikelzeile;
@@ -492,7 +492,10 @@
         ServiceLine."Shortcut Dimension 2 Code" := ServiceOrderLine."Shortcut Dimension 2 Code";
         ServiceLine."Dimension Set ID" := ServiceOrderLine."Dimension Set ID";
         ServiceLine.VALIDATE("Posting Date",ServiceInvHeader."Posting Date");
+
+        OnBeforeServiceInvLineInsert(ServiceLine,ServiceOrderLine);
         ServiceLine.INSERT;
+        OnAfterServiceInvLineInsert(ServiceLine,ServiceOrderLine);
 
         IF (ServiceLine."Contract No." <> '') AND (ServiceLine.Type <> ServiceLine.Type::" ") THEN
           CASE ServiceLine."Document Type" OF
@@ -583,7 +586,8 @@
       CurrencyRead := TRUE;
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@34(FieldNumber@1000 : Integer) : Text[80];
+    [External]
+    PROCEDURE GetCaptionClass@34(FieldNumber@1000 : Integer) : Text[80];
     VAR
       ServShipmentHeader@1001 : Record 5990;
     BEGIN
@@ -609,6 +613,16 @@
     BEGIN
       NavigateForm.SetDoc("Posting Date","Document No.");
       NavigateForm.RUN;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServiceInvLineInsert@3(VAR ToServiceLine@1000 : Record 5902;FromServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceInvLineInsert@1(VAR ToServiceLine@1000 : Record 5902;FromServiceLine@1001 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

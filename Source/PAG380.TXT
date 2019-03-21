@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -90,21 +90,21 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Valutadatum der in der Bankkontenabstimmungszeile angegebenen Transaktion fest.;
                            ENU=Specifies the value date of the transaction on the bank reconciliation line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Value Date";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine beliebige Nummer an, die in der Abstimmungszeile erscheinen soll.;
                            ENU=Specifies a number of your choice that will appear on the reconciliation line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Schecknummer für die Transaktion in der Abstimmungszeile an.;
                            ENU=Specifies the check number for the transaction on the reconciliation line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Check No.";
                 Visible=FALSE }
 
@@ -147,21 +147,21 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die angegebene Transaktion des Bankkontoauszugs mit einem oder mehreren Bank- oder Scheckposten ausgeglichen wurde.;
                            ENU=Specifies whether the transaction on the bank's statement has been applied to one or more bank account or check ledger entries.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applied Entries";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Namen des Debitors oder Kreditors fest, der die Zahlung geleistet hat, die anhand der Buch.-Blattzeile dargestellt wird.;
                            ENU=Specifies the name of the customer or vendor who made the payment that is represented by the journal line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Related-Party Name";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt zusätzliche Informationen zur Bankauszugszeile für die Zahlung fest.;
                            ENU=Specifies additional information on the bank statement line for the payment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Transaction Info";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,12 +38,13 @@
                                  ENU=Finance Charge Memo];
                       ToolTipML=[DEU=Erstellen Sie eine Zinsrechnung für den Debitor in der ausgewählten Zeile, z. B. zum Ausstellen einer Zinsrechnung aufgrund einer verspäteten Zahlung.;
                                  ENU=Create a finance charge memo for the customer on the selected line, for example, to issue a finance charge for late payment.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Source No.);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=FinChargeMemo;
+                      PromotedCategory=Process;
                       RunPageMode=Create }
       { 19      ;1   ;ActionGroup;
                       CaptionML=[DEU=Navigate;

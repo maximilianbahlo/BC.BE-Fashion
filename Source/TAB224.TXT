@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 92  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 102 ;   ;E-Mail              ;Text80        ;OnValidate=VAR
                                                                 MailManagement@1000 : Codeunit 9520;
                                                               BEGIN
@@ -119,7 +120,6 @@
       EXIT(STRSUBSTNO('%1 %2 %3 %4',Vend."No.",Vend.Name,Code,Name));
     END;
 
-    [Internal]
     PROCEDURE DisplayMap@8();
     VAR
       MapPoint@1001 : Record 800;

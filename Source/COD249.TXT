@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
       InvalidVatRegNoMsg@1010 : TextConst 'DEU=Für diese Nummer wurde keine Übereinstimmung gefunden. Stellen Sie sicher, dass Sie die richtige Nummer eingegeben haben.;ENU=We didn''t find a match for this number. Verify that you entered the correct number.';
       NotVerifiedVATRegMsg@1009 : TextConst 'DEU=Die USt-IdNr. konnte nicht überprüft werden. Versuchen Sie es später erneut.;ENU=We couldn''t verify the VAT registration number. Try again later.';
       VATSrvDisclaimerUrlTok@1007 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=841741";ENU="https://go.microsoft.com/fwlink/?linkid=841741"';
-      DescriptionLbl@1012 : TextConst 'DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;ENU=EU VAT Reg. No. Validation Service Setup';
+      DescriptionLbl@1012 : TextConst 'DEU=USt.-ID Validierungsdienst Einrichtung;ENU=EU VAT Reg. No. Validation Service Setup';
 
     [External]
     PROCEDURE LogCustomer@1(Customer@1000 : Record 18);
@@ -73,7 +73,6 @@
         Contact."VAT Registration No.",CountryCode,VATRegistrationLog."Account Type"::Contact,Contact."No.");
     END;
 
-    [Internal]
     PROCEDURE LogVerification@3(VAR VATRegistrationLog@1000 : Record 249;XMLDoc@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";Namespace@1003 : Text);
     VAR
       XMLDOMMgt@1002 : Codeunit 6224;
@@ -179,7 +178,8 @@
       WITH VATRegistrationLog DO BEGIN
         SETRANGE("Account Type","Account Type"::Customer);
         SETRANGE("Account No.",Customer."No.");
-        DELETEALL;
+        IF NOT ISEMPTY THEN
+          DELETEALL;
       END;
     END;
 
@@ -191,7 +191,8 @@
       WITH VATRegistrationLog DO BEGIN
         SETRANGE("Account Type","Account Type"::Vendor);
         SETRANGE("Account No.",Vendor."No.");
-        DELETEALL;
+        IF NOT ISEMPTY THEN
+          DELETEALL;
       END;
     END;
 
@@ -203,7 +204,8 @@
       WITH VATRegistrationLog DO BEGIN
         SETRANGE("Account Type","Account Type"::Contact);
         SETRANGE("Account No.",Contact."No.");
-        DELETEALL;
+        IF NOT ISEMPTY THEN
+          DELETEALL;
       END;
     END;
 
@@ -252,7 +254,11 @@
     LOCAL PROCEDURE IsEUCountry@12(CountryCode@1000 : Code[10]) : Boolean;
     VAR
       CountryRegion@1001 : Record 9;
+      CompanyInformation@1002 : Record 79;
     BEGIN
+      IF (CountryCode = '') AND CompanyInformation.GET THEN
+        CountryCode := CompanyInformation."Country/Region Code";
+
       IF CountryCode <> '' THEN
         IF CountryRegion.GET(CountryCode) THEN
           EXIT(CountryRegion."EU Country/Region Code" <> '');

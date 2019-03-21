@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Standardverkaufszeilen;
                ENU=Standard Sales Lines];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table170;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Standard Sales Code Card;
   }
   CONTROLS
@@ -39,7 +41,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Standardverkaufszeilen an.;
                            ENU=Specifies the currency code of the amounts on the standard sales lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 

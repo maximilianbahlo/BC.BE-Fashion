@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gründe Abwesenheit;
                ENU=Causes of Absence];
+    ApplicationArea=#BasicHR;
     SourceTable=Table5206;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -49,13 +51,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#BasicHR;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#BasicHR;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

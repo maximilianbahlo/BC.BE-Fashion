@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Logistikjournale;
                ENU=Warehouse Registers];
+    ApplicationArea=#Warehouse;
     SourceTable=Table7313;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -36,6 +38,17 @@
                                  PAGE.RUN(PAGE::"Warehouse Entries",WhseEntry);
                                END;
                                 }
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Delete Empty Registers;
+                      CaptionML=[DEU=Leere Journale löschen;
+                                 ENU=Delete Empty Registers];
+                      ToolTipML=[DEU=Leere Logistikjournale suchen und löschen.;
+                                 ENU=Find and delete empty warehouse registers.];
+                      ApplicationArea=#All;
+                      RunObject=Report 7399;
+                      Image=Delete }
     }
   }
   CONTROLS

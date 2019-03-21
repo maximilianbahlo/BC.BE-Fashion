@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigung registrieren;
+    CaptionML=[DEU=Lieferanmahnung registrieren;
                ENU=Issue Delivery Reminder];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
@@ -96,7 +96,7 @@
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
-                  ToolTipML=[DEU=Gibt an, dass das vorhandene Buchungsdatum für die Lieferbenachrichtigung durch das neue Buchungsdatum ersetzt wird.;
+                  ToolTipML=[DEU=Gibt an, dass das vorhandene Buchungsdatum für die Lieferanmahnung durch das neue Buchungsdatum ersetzt wird.;
                              ENU=Specifies that the existing posting date for the delivery reminder will be replaced with the new posting date.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReplacePostingDate }
@@ -118,8 +118,8 @@
   {
     VAR
       Text1140000@1140000 : TextConst 'DEU=Bitte das Buchungsdatum eingeben.;ENU=Please enter the posting date.';
-      Text1140001@1140001 : TextConst 'DEU=Es war nicht möglich, einige der ausgewählten Lieferbenachrichtigungen zu registrieren\\;ENU=It wa not possible to issue some of the selected Delivery Reminders.\\';
-      Text1140002@1140002 : TextConst 'DEU=Möchten Sie diese Lieferbenachrichtigungen sehen?;ENU=Would you like to see these Delivery Reminders?';
+      Text1140001@1140001 : TextConst 'DEU=Es war nicht möglich, einige der ausgewählten Lieferanmahnungen zu registrieren\\;ENU=It wa not possible to issue some of the selected Delivery Reminders.\\';
+      Text1140002@1140002 : TextConst 'DEU=Möchten Sie diese Lieferanmahnungen sehen?;ENU=Would you like to see these Delivery Reminders?';
       IssuedDeliveryReminderHeader@1140003 : Record 5005272;
       IssueDeliveryReminder@1140004 : Codeunit 5005270;
       PrintDocumentProfessional@1140005 : Codeunit 5005396;

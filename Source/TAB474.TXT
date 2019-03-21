@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN7.04,NOT;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Aufgabenwarteschlangen-Protokolleintrag;
                ENU=Job Queue Log Entry];
   }
@@ -62,25 +63,14 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
                                                               ENU=Job Queue Category Code] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
-                                                              ENU=Error Notification sent];
-                                                   Description=FN NOT }
-    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
-                                                              ENU=Success Notification sent];
-                                                   Description=FN NOT }
+    { 18  ;   ;Error Call Stack    ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fehleraufrufliste;
+                                                              ENU=Error Call Stack] }
   }
   KEYS
   {
     {    ;Entry No.                               ;Clustered=Yes }
-    {    ;ID                                       }
+    {    ;ID,Status                                }
     {    ;Start Date/Time,ID                       }
   }
   FIELDGROUPS
@@ -93,6 +83,9 @@
       Text002@1000 : TextConst 'DEU=Möchten Sie Aufgabenwarteschlangen-Protokolleinträge löschen?;ENU=Are you sure that you want to delete job queue log entries?';
       Text003@1002 : TextConst 'DEU=Als Fehler gekennzeichnet von %1.;ENU=Marked as Error by %1.';
       Text004@1003 : TextConst 'DEU=Nur Posten mit dem Status ''In Bearbeitung'' können als Fehler gekennzeichnet werden.;ENU=Only entries with status In Progress can be marked as Error.';
+      DeletingMsg@1004 : TextConst 'DEU=Posten werden gelöscht...;ENU=Deleting Entries...';
+      DeletedMsg@1005 : TextConst 'DEU="<ph id=""1"" /> Posten wurden gelöscht.";ENU=Entries have been deleted.';
+      Window@1006 : Dialog;
 
     [External]
     PROCEDURE GetErrorMessage@1() : Text;
@@ -115,11 +108,15 @@
     BEGIN
       IF NOT CONFIRM(Text002) THEN
         EXIT;
+      Window.OPEN(DeletingMsg);
       SETFILTER(Status,'<>%1',Status::"In Process");
-      SETFILTER("End Date/Time",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
+      IF DaysOld > 0 THEN
+        SETFILTER("End Date/Time",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
       DELETEALL;
+      Window.CLOSE;
       SETRANGE("End Date/Time");
       SETRANGE(Status);
+      MESSAGE(DeletedMsg);
     END;
 
     [External]
@@ -134,15 +131,23 @@
     END;
 
     [External]
+    PROCEDURE ShowErrorCallStack@7();
+    BEGIN
+      IF Status = Status::Error THEN
+        MESSAGE(GetErrorCallStack);
+    END;
+
+    [External]
     PROCEDURE MarkAsError@4();
     VAR
       JobQueueEntry@1003 : Record 472;
-      ErrorMessage@1002 : Text[1000];
+      ErrorMessage@1002 : Text;
     BEGIN
       IF Status <> Status::"In Process" THEN
         ERROR(Text004);
 
       ErrorMessage := STRSUBSTNO(Text003,USERID);
+      OnBeforeMarkAsError(Rec,JobQueueEntry,ErrorMessage);
 
       IF JobQueueEntry.GET(ID) THEN
         JobQueueEntry.SetError(ErrorMessage);
@@ -160,10 +165,40 @@
       EXIT(ROUND("End Date/Time" - "Start Date/Time",100));
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMarkAsError@6(VAR JobQueueLogEntry@1000 : Record 474;VAR JobQueueEntry@1001 : Record 472;VAR ErrorMessage@1002 : Text);
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-    }
+    END;
+
+    [External]
+    PROCEDURE SetErrorCallStack@120(NewCallStack@1000 : Text);
+    VAR
+      TempBlob@1001 : TEMPORARY Record 99008535;
+    BEGIN
+      CLEAR("Error Call Stack");
+      IF NewCallStack = '' THEN
+        EXIT;
+      TempBlob.Blob := "Error Call Stack";
+      TempBlob.WriteAsText(NewCallStack,TEXTENCODING::Windows);
+      "Error Call Stack" := TempBlob.Blob;
+    END;
+
+    [External]
+    PROCEDURE GetErrorCallStack@114() : Text;
+    VAR
+      TempBlob@1001 : Record 99008535;
+      CR@1000 : Text;
+    BEGIN
+      CALCFIELDS("Error Call Stack");
+      IF NOT "Error Call Stack".HASVALUE THEN
+        EXIT('');
+
+      CR[1] := 10;
+      TempBlob.Blob := "Error Call Stack";
+      EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
+    END;
+
+    BEGIN
     END.
   }
 }

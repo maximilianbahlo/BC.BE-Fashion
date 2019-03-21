@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -81,6 +81,7 @@
         END;
         BankAccount.VALIDATE(Name,"Bank Name");
         BankAccount.VALIDATE("Bank Branch No.","Bank Branch No.");
+        BankAccount.VALIDATE("Country/Region Code","Country/Region Code");
         BankAccount.VALIDATE("Bank Account No.","Bank Account No.");
         BankAccount.VALIDATE("SWIFT Code","SWIFT Code");
         BankAccount.VALIDATE(IBAN,IBAN);
@@ -123,9 +124,11 @@
     VAR
       Company@1003 : Record 2000000006;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
       Company.LOCKTABLE;
       IF Company.GET(COMPANYNAME) THEN
-        IF Company."Display Name" <> Rec.Name THEN BEGIN
+        IF (Company."Display Name" <> Rec.Name) AND (Rec.Name <> '') THEN BEGIN
           Company.VALIDATE("Display Name",Rec.Name);
           Company.MODIFY(TRUE);
         END;

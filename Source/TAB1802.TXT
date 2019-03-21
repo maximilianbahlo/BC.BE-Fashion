@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                                                               ENU=Company Setup Session ID] }
     { 6   ;   ;Task ID             ;GUID          ;CaptionML=[DEU=Aufgaben-ID;
                                                               ENU=Task ID] }
+    { 7   ;   ;Server Instance ID  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Serverinstanz-ID;
+                                                              ENU=Server Instance ID] }
   }
   KEYS
   {
@@ -76,7 +79,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnEnabled@2(SetupCompanyName@1000 : Text[30];AssistedSetupEnabled@1001 : Boolean);
     BEGIN
     END;

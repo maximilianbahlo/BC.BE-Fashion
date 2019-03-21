@@ -2,46 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00,MP;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zahlungsbedingungen;
                ENU=Payment Terms];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table3;
     PageType=List;
-    OnOpenPage=BEGIN
-                 // gbedv MP -------------------------------------------------- BEGIN
-                 IsMPActive := OPPlicenseInfo.IsMP;
-                 // gbedv MP -------------------------------------------------- END
-               END;
-
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5157803 ;1   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      Enabled=IsMPActive;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv MP -------------------------------------------------- END
-                               END;
-                                }
       { 19      ;1   ;Action    ;
                       CaptionML=[DEU=Übe&rsetzung;
                                  ENU=T&ranslation];
@@ -93,9 +69,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Pmt. Disc. on Cr. Memos" }
 
-    { 5157802;2;Field     ;
-                SourceExpr="Immediate Annuity Credit Disc." }
-
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Erklärung der Zahlungsbedingungen an.;
                            ENU=Specifies an explanation of the payment terms.];
@@ -118,21 +91,8 @@
   }
   CODE
   {
-    VAR
-      OPPlicenseInfo@5157802 : Codeunit 5158000;
-      IsMPActive@5157803 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   - New Field added
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-    }
     END.
   }
 }

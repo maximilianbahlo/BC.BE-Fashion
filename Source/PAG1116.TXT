@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kostenbudgetnamen;
-               ENU=Cost Budget Names];
+    CaptionML=[DEU=Kostenbudgets;
+               ENU=Cost Budgets];
+    ApplicationArea=#CostAccounting;
     SourceTable=Table1110;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 1       ;0   ;ActionContainer;
@@ -101,7 +103,7 @@
   CODE
   {
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       CostBudgetName@1002 : Record 1110;

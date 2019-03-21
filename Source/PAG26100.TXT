@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Berichtsauswahl - Intrastat;
-               ENU=Report Selection - Intrastat];
+    CaptionML=[DEU=Berichtsauswahl;
+               ENU=Report Selection];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table26100;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetUsageFilter;
                END;

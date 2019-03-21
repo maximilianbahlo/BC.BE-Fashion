@@ -1,0 +1,38 @@
+﻿OBJECT Codeunit 6317 Power BI Session Manager
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=NAVW113.01;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HasPowerBILicense@1000 : Boolean;
+
+    PROCEDURE SetHasPowerBILicense@3(Value@1000 : Boolean);
+    BEGIN
+      HasPowerBILicense := Value;
+    END;
+
+    PROCEDURE GetHasPowerBILicense@4() : Boolean;
+    BEGIN
+      EXIT(HasPowerBILicense);
+    END;
+
+    BEGIN
+    {
+      // This is singleton class to maintain information about Power BI for a user session.
+    }
+    END.
+  }
+}
+

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Eingehende Dokumente;
                ENU=Incoming Documents];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table130;
     DataCaptionFields=Description;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Incoming Document;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Freigeben,Status,Anzeigen;
@@ -65,8 +67,9 @@
                       Visible=HasCamera;
                       PromotedIsBig=Yes;
                       Image=Camera;
+                      PromotedCategory=New;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
                                  IF NOT HasCamera THEN
                                    EXIT;
@@ -85,6 +88,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ExportAttachment;
+                      PromotedCategory=New;
                       OnAction=BEGIN
                                  CreateFromAttachment;
                                END;
@@ -110,9 +114,9 @@
                       Name=DataExchangeTypes;
                       CaptionML=[DEU=Datenaustauscharten;
                                  ENU=Data Exchange Types];
-                      ToolTipML=[DEU=Zeigen Sie die verfügbaren Datenaustauscharten zum Konvertieren elektronischer Belege in Belege in Dynamics NAV an.;
-                                 ENU=View the data exchange types that are available to convert electronic documents to documents in Dynamics NAV.];
-                      ApplicationArea=#Advanced;
+                      ToolTipML=[DEU=Zeigen Sie die verfügbaren Datenaustauscharten zum Konvertieren elektronischer Belege in Belege in Dynamics 365 an.;
+                                 ENU=View the data exchange types that are available to convert electronic documents to documents in Dynamics 365.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1213;
                       Image=Entries;
                       PromotedCategory=Category5 }
@@ -419,7 +423,7 @@
                                  ENU=Journal Line];
                       ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
                                  ENU=Open the record that the incoming document is linked to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Journal;
                       Scope=Repeater;
                       OnAction=VAR
@@ -438,7 +442,7 @@
                                  ENU=Purchase Invoice];
                       ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
                                  ENU=Open the record that the incoming document is linked to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Purchase;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -451,7 +455,7 @@
                                  ENU=Purchase Credit Memo];
                       ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
                                  ENU=Open the record that the incoming document is linked to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=CreditMemo;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -464,7 +468,7 @@
                                  ENU=Sales Invoice];
                       ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
                                  ENU=Open the record that the incoming document is linked to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Sales;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -477,7 +481,7 @@
                                  ENU=Sales Credit Memo];
                       ToolTipML=[DEU=Öffnet den Datensatz, mit dem der eingehende Beleg verknüpft ist.;
                                  ENU=Open the record that the incoming document is linked to.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=CreditMemo;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -594,7 +598,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -640,7 +644,7 @@
                            ENU=Link to Document];
                 ToolTipML=[DEU=Gibt den Speicherort der Datei an, die den Eingangsbeleg darstellt.;
                            ENU=Specifies the location of the file that represents the incoming document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=URL;
                 Importance=Additional;
                 Visible=FALSE;
@@ -652,7 +656,7 @@
     { 140 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Datenaustauschtyp an, der verwendet wird, um den Eingangsbeleg zu verarbeiten, wenn es ein elektronischer Beleg ist.;
                            ENU=Specifies the data exchange type that is used to process the incoming document when it is an electronic document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Exchange Type";
                 Visible=FALSE;
                 Editable=IsDataExchTypeEditable }
@@ -689,49 +693,49 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
                            ENU=Specifies when the incoming document line was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Created Date-Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile erstellt hat.;
                            ENU=Specifies the name of the user who created the incoming document line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Created By User Name";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der eingehende Beleg genehmigt wurde.;
                            ENU=Specifies when the incoming document was approved.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Released Date-Time";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der den eingehenden Beleg genehmigt hat.;
                            ENU=Specifies the name of the user who approved the incoming document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Released By User Name";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile zuletzt geändert wurde.;
                            ENU=Specifies when the incoming document line was last modified.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Date-Time Modified";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile zuletzt geändert hat.;
                            ENU=Specifies the name of the user who last modified the incoming document line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Modified By User Name";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der zugehörige Beleg oder die Buch.-Blattzeile gebucht wurde.;
                            ENU=Specifies when the related document or journal line was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Date-Time";
                 Visible=FALSE }
 
@@ -750,7 +754,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann der Beleg oder die Buch.-Blattzeile, der/die mit dem eingehenden Beleg verknüpft ist, gebucht wurde.;
                            ENU=Specifies when the document or journal line that relates to the incoming document was posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
@@ -786,7 +790,7 @@
                 SystemPartID=Notes }
 
     { 20  ;1   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=MyNotes }
@@ -803,7 +807,7 @@
       IncomingDocumentsSetup@1001 : Record 131;
       AutomaticProcessingQst@1005 : TextConst 'DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Dokumente wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
       ClientTypeManagement@1015 : Codeunit 4;
-      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1003 : Boolean;
       URL@1006 : Text;
       StatusStyleText@1004 : Text;
@@ -896,7 +900,6 @@
     END;
 
     [Integration(TRUE,TRUE)]
-    [External]
     LOCAL PROCEDURE OnCloseIncomingDocumentsFromActions@3(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00,FN10;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
     { 2   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 3   ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 3   ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.];
                                                    NotBlank=Yes }
     { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
@@ -82,7 +82,7 @@
   KEYS
   {
     {    ;Item No.,Variant Code,Serial No.        ;Clustered=Yes }
-    {    ;Serial No.                               }
+    { No ;Serial No.                               }
   }
   FIELDGROUPS
   {
@@ -93,9 +93,6 @@
       ItemTrackingComment@1000 : Record 6506;
 
     BEGIN
-    {
-      BEDAV DAN 07.10.16 Schlüssel "Serial No." eingeschaltet
-    }
     END.
   }
 }

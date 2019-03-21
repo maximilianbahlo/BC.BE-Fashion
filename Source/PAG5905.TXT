@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -143,7 +143,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Service;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Service Header),
                                   Table Subtype=FIELD(Document Type),
@@ -186,7 +186,7 @@
                                 }
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
-                                 ENU=Whse. Shipment Lines];
+                                 ENU=Warehouse Shipment Lines];
                       ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
                                  ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
                       ApplicationArea=#Warehouse;
@@ -246,7 +246,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -285,7 +285,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -311,7 +311,7 @@
                                  ENU=Select Item Substitution];
                       ToolTipML=[DEU=Wählt einen anderen Artikel aus, der anstelle des ursprünglichen Artikels gehandelt werden soll, falls dieser nicht verfügbar ist.;
                                  ENU=Select another item that has been set up to be traded instead of the original item if it is unavailable.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -337,7 +337,7 @@
                                  ENU=Order &Promising];
                       ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und sagt dem Debitor die Daten anschließend zu.;
                                  ENU=Calculate the shipment and delivery dates based on the item's known and expected availability dates, and then promise the dates to the customer.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#OrderPromising;
                       Image=OrderPromising;
                       OnAction=BEGIN
                                  ShowOrderPromisingLine;
@@ -400,7 +400,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Service;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
@@ -419,8 +419,8 @@
                                 }
       { 27      ;2   ;Action    ;
                       AccessByPermission=TableData 5718=R;
-                      CaptionML=[DEU=&Katalogartikel;
-                                 ENU=Nonstoc&k Items];
+                      CaptionML=[DEU=Ka&talogartikel;
+                                 ENU=Ca&talog Items];
                       ToolTipML=[DEU="Zeigt die Liste der Artikel an, die Sie nicht im Lager führen. ";
                                  ENU="View the list of items that you do not carry in inventory. "];
                       ApplicationArea=#Service;
@@ -670,13 +670,13 @@
     { 138 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 131 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel ein Katalogartikel ist.;
-                           ENU=Specifies that the item is a nonstock item.];
+                           ENU=Specifies that the item is a catalog item.];
                 ApplicationArea=#Service;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
@@ -721,7 +721,7 @@
     { 134 ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob für Artikel in dieser Zeile Reservierungen vorgenommen werden können.;
                            ENU=Specifies whether a reservation can be made for items on this line.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Reservation;
                 SourceExpr=Reserve;
                 Visible=FALSE }
 
@@ -740,7 +740,7 @@
     { 143 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Artikeleinheiten in dieser Zeile reserviert wurden.;
                            ENU=Specifies how many item units on this line have been reserved.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Reservation;
                 BlankZero=Yes;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE }
@@ -838,7 +838,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbleibende Menge zur Fertigstellung eines Auftrags an.;
                            ENU=Specifies the quantity that remains to complete a job.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Qty.";
                 Visible=FALSE }
@@ -846,7 +846,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsrestbetrag als Summe der Kosten aus Projektplanungszeilen an, die dem Auftrag zugeordnet sind.;
                            ENU=Specifies the remaining total cost, as the sum of costs from job planning lines associated with the order.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Total Cost";
                 Visible=FALSE }
@@ -854,7 +854,7 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsrestbetrag für die Projektplanungszeile an, die dem Serviceauftrag zugeordnet ist.;
                            ENU=Specifies the remaining total cost for the job planning line associated with the service order.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Total Cost (LCY)";
                 Visible=FALSE }
@@ -862,7 +862,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nettobetrag der Projektplanungszeile an.;
                            ENU=Specifies the net amount of the job planning line.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Line Amount";
                 Visible=FALSE }
@@ -1041,28 +1041,28 @@
     { 174 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
                            ENU=Specifies the number of the related job.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 176 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
                            ENU=Specifies the number of the related job task.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Projektplanungszeile an, die dieser Zeile zugeordnet ist. Dadurch wird ein Link erstellt, der verwendet werden kann, um den tatsächlichen Verbrauch zu berechnen.;
                            ENU=Specifies the job planning line number associated with this line. This establishes a link that can be used to calculate actual usage.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Planning Line No.";
                 Visible=FALSE }
 
     { 178 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Buchungsblattzeile an, die in der Tabelle "Projektplanungszeile" aus dieser Zeile erstellt wird.;
                            ENU=Specifies the type of journal line that is created in the Job Planning Line table from this line.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Line Type";
                 Visible=FALSE }
 
@@ -1194,10 +1194,10 @@
       ServItemLineNo@1021 : Integer;
       SelectionFilter@1022 : 'All Service Lines,Lines per Selected Service Item,Lines Not Item Related';
       Text011@1012 : TextConst 'DEU=Dies bewirkt, dass alle preiskorrigierten Zeilen auf die Standardwerte zurückgesetzt werden. Möchten Sie fortfahren?;ENU=This will reset all price adjusted lines to default values. Do you want to continue?';
-      FaultAreaCodeVisible@19067961 : Boolean INDATASET;
-      SymptomCodeVisible@19078417 : Boolean INDATASET;
-      FaultCodeVisible@19037502 : Boolean INDATASET;
-      ResolutionCodeVisible@19021279 : Boolean INDATASET;
+      FaultAreaCodeVisible@1776 : Boolean INDATASET;
+      SymptomCodeVisible@2234 : Boolean INDATASET;
+      FaultCodeVisible@1311 : Boolean INDATASET;
+      ResolutionCodeVisible@5084 : Boolean INDATASET;
       Text012@1000 : TextConst 'DEU=Möchten Sie Servicezeilen auf der Grundlage von Arbeitszeitnachweisen erstellen?;ENU=Do you want to create service lines from time sheets?';
       AddExtendedText@1003 : Boolean;
 
@@ -1231,6 +1231,8 @@
     VAR
       TransferExtendedText@1001 : Codeunit 378;
     BEGIN
+      OnBeforeInsertExtendedText(Rec);
+
       IF TransferExtendedText.ServCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
         AddExtendedText := TRUE;
         CurrPage.SAVERECORD;
@@ -1294,7 +1296,7 @@
       SalesPriceCalcMgt.GetServLineLineDisc(ServHeader,Rec);
     END;
 
-    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    LOCAL PROCEDURE NoOnAfterValidate@409();
     BEGIN
       InsertExtendedText(FALSE);
 
@@ -1308,7 +1310,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE LocationCodeOnAfterValidate@19034787();
+    LOCAL PROCEDURE LocationCodeOnAfterValidate@8594();
     BEGIN
       IF (Reserve = Reserve::Always) AND
          ("Outstanding Qty. (Base)" <> 0) AND
@@ -1320,7 +1322,7 @@
       CurrPage.UPDATE(TRUE);
     END;
 
-    LOCAL PROCEDURE QuantityOnAfterValidate@19032465();
+    LOCAL PROCEDURE QuantityOnAfterValidate@6272();
     VAR
       UpdateIsDone@1000 : Boolean;
     BEGIN
@@ -1348,7 +1350,7 @@
         CurrPage.UPDATE(TRUE);
     END;
 
-    LOCAL PROCEDURE PostingDateOnAfterValidate@19003005();
+    LOCAL PROCEDURE PostingDateOnAfterValidate@6806();
     BEGIN
       IF (Reserve = Reserve::Always) AND
          ("Outstanding Qty. (Base)" <> 0) AND
@@ -1360,10 +1362,15 @@
       END;
     END;
 
-    LOCAL PROCEDURE SelectionFilterOnAfterValidate@19033692();
+    LOCAL PROCEDURE SelectionFilterOnAfterValidate@7499();
     BEGIN
       CurrPage.UPDATE;
       SetSelectionFilter;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertExtendedText@1(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

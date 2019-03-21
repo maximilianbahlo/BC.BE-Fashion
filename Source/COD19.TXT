@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,9 @@
       CLEAR(EventSubscription);
       EventSubscription.SETRANGE("Publisher Object ID",CODEUNIT::"Gen. Jnl.-Post Preview");
       EventSubscription.SETFILTER("Active Manual Instances",'<>%1',0);
-      EXIT(Result AND (NOT EventSubscription.ISEMPTY));
+      Result := Result AND (NOT EventSubscription.ISEMPTY);
+      OnAfterIsActive(Result);
+      EXIT(Result);
     END;
 
     LOCAL PROCEDURE RunPreview@5(Subscriber@1000 : Variant;RecVar@1002 : Variant) : Boolean;
@@ -89,7 +91,6 @@
         MESSAGE(NothingToPostMsg);
     END;
 
-    [Internal]
     PROCEDURE ShowDimensions@4(TableID@1000 : Integer;EntryNo@1001 : Integer;DimensionSetID@1002 : Integer);
     VAR
       DimMgt@1003 : Codeunit 408;
@@ -102,11 +103,11 @@
     [External]
     PROCEDURE ThrowError@7();
     BEGIN
+      OnBeforeThrowError;
       ERROR(PreviewModeErr);
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnRunPreview@3(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
     BEGIN
     END;
@@ -118,6 +119,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUnbindSubscription@2();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsActive@9(VAR Result@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeThrowError@11();
     BEGIN
     END;
 

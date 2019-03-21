@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,8 @@
                            DEU=Id;
                            ENU=Id];
                 ApplicationArea=#All;
-                SourceExpr=Id }
+                SourceExpr=Id;
+                Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 Name=code;
@@ -66,6 +67,23 @@
                            ENU=LastModifiedDateTime];
                 ApplicationArea=#All;
                 SourceExpr="Last Modified DateTime" }
+
+    { 9   ;2   ;Field     ;
+                Name=balancingAccountId;
+                CaptionML=[@@@={Locked};
+                           DEU=BalancingAccountId;
+                           ENU=BalancingAccountId];
+                ApplicationArea=#All;
+                SourceExpr=BalAccountId }
+
+    { 8   ;2   ;Field     ;
+                Name=balancingAccountNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=BalancingAccountNumber;
+                           ENU=BalancingAccountNumber];
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE }
 
     { 1   ;1   ;Part      ;
                 Name=customerPayments;

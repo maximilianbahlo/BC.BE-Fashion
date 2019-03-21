@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -97,35 +97,22 @@
                                                               ENU=Requested Delivery Date] }
     { 41  ;   ;Planned Delivery Date;Date         ;OnValidate=VAR
                                                                 SalesLine@1000 : Record 37;
-                                                                ServLine@1001 : Record 5902;
-                                                                JobPlanningLine@1002 : Record 1003;
                                                               BEGIN
                                                                 IF "Planned Delivery Date" <> 0D THEN
                                                                   CASE "Source Type" OF
                                                                     "Source Type"::Sales:
                                                                       BEGIN
                                                                         SalesLine.GET("Source Subtype","Source ID","Source Line No.");
-                                                                        SalesLine.SuspendStatusCheck(TRUE);
-                                                                        SalesLine.VALIDATE("Planned Delivery Date","Planned Delivery Date");
+                                                                        SalesLine."Planned Delivery Date" := "Planned Delivery Date";
+                                                                        SalesLine."Planned Shipment Date" := SalesLine.CalcPlannedDate;
+                                                                        SalesLine."Shipment Date" := SalesLine.CalcShipmentDate;
                                                                         "Planned Delivery Date" := SalesLine."Planned Delivery Date";
                                                                         "Earliest Shipment Date" := SalesLine."Shipment Date";
+                                                                        IF "Earliest Shipment Date" > "Planned Delivery Date" THEN
+                                                                          "Planned Delivery Date" := "Earliest Shipment Date";
                                                                       END;
-                                                                    "Source Type"::"Service Order":
-                                                                      BEGIN
-                                                                        ServLine.GET("Source Subtype","Source ID","Source Line No.");
-                                                                        ServLine.VALIDATE("Planned Delivery Date","Planned Delivery Date");
-                                                                        "Planned Delivery Date" := ServLine."Planned Delivery Date";
-                                                                        "Earliest Shipment Date" := ServLine."Needed by Date";
-                                                                      END;
-                                                                    "Source Type"::Job:
-                                                                      BEGIN
-                                                                        JobPlanningLine.SETRANGE("Job No.","Source ID");
-                                                                        JobPlanningLine.SETRANGE("Job Contract Entry No.","Source Line No.");
-                                                                        JobPlanningLine.FINDFIRST;
-                                                                        JobPlanningLine.VALIDATE("Planned Delivery Date","Planned Delivery Date");
-                                                                        "Planned Delivery Date" := JobPlanningLine."Planned Delivery Date";
-                                                                        "Earliest Shipment Date" := JobPlanningLine."Planning Date";
-                                                                      END;
+                                                                    "Source Type"::"Service Order","Source Type"::Job:
+                                                                      "Earliest Shipment Date" := "Planned Delivery Date";
                                                                   END;
                                                               END;
 
@@ -189,6 +176,8 @@
       "Unit of Measure Code" := SalesLine."Unit of Measure Code";
       "Qty. per Unit of Measure" := SalesLine."Qty. per Unit of Measure";
       "Quantity (Base)" := SalesLine."Outstanding Qty. (Base)";
+
+      OnAfterTransferFromSalesLine(Rec,SalesLine);
     END;
 
     [External]
@@ -209,6 +198,8 @@
       "Unit of Measure Code" := ServLine."Unit of Measure Code";
       "Qty. per Unit of Measure" := ServLine."Qty. per Unit of Measure";
       "Quantity (Base)" := ServLine."Outstanding Qty. (Base)";
+
+      OnAfterTransferFromServLine(Rec,ServLine);
     END;
 
     [External]
@@ -229,6 +220,8 @@
       "Unit of Measure Code" := JobPlanningLine."Unit of Measure Code";
       "Qty. per Unit of Measure" := JobPlanningLine."Qty. per Unit of Measure";
       "Quantity (Base)" := JobPlanningLine."Remaining Qty. (Base)";
+
+      OnAfterTransferFromJobPlanningLine(Rec,JobPlanningLine);
     END;
 
     LOCAL PROCEDURE CalcReqShipDate@1(SalesLine@1000 : Record 37) : Date;
@@ -285,6 +278,21 @@
             PeriodType,
             LookaheadDateformula));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromSalesLine@6(VAR OrderPromisingLine@1000 : Record 99000880;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromServLine@7(VAR OrderPromisingLine@1000 : Record 99000880;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromJobPlanningLine@8(VAR OrderPromisingLine@1000 : Record 99000880;JobPlanningLine@1001 : Record 1003);
+    BEGIN
     END;
 
     BEGIN

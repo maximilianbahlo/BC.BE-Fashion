@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,6 @@
       LastErrorText := PostItemJnlLines(ItemJnlLine);
     END;
 
-    [Internal]
     PROCEDURE PostMultipleAdjustmentsToItemLedger@97(VAR TempItemJournalLine@1004 : TEMPORARY Record 83) LastErrorText : Text;
     VAR
       Item@1002 : Record 27;

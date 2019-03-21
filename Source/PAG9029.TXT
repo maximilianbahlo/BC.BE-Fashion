@@ -2,84 +2,154 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[@@@=Use same translation as 'Profile Description' (if applicable);
-               DEU=Verkaufsaktivitäten;
-               ENU=Sales Activities];
+    CaptionML=[DEU=Microsoft Invoicing;
+               ENU=Microsoft Invoicing];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
-      { 6       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 13      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Einstellungen;
-                                 ENU=Settings] }
+      { 8       ;0   ;ActionContainer;
+                      ToolTipML=[DEU=KPI-Diagramme anzeigen, die Übersicht abrufen und Ihr Unternehmen verwalten.;
+                                 ENU=See KPI charts, get the overview, and manage your business.];
+                      ActionContainerType=HomeItems }
+      { 11      ;1   ;ActionGroup;
+                      Name=Invoices;
+                      CaptionML=[DEU=Rechnungen;
+                                 ENU=Invoices] }
+      { 5       ;2   ;Action    ;
+                      Name=InvoicesHomeItem;
+                      CaptionML=[DEU=Rechnungen;
+                                 ENU=Invoices];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2303;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 7       ;2   ;Action    ;
-                      Name=BusinessInformation;
-                      CaptionML=[DEU=Unternehmensinformationen;
-                                 ENU=Business information];
-                      ToolTipML=[DEU=Unternehmensinformationen, Logo;
-                                 ENU=Company info, logo];
+                      Name=InvoicesHomeItemDraft;
+                      CaptionML=[DEU=Entwurf;
+                                 ENU=Draft];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2130 }
-      { 8       ;2   ;Action    ;
-                      Name=InvoiceSendOptions;
-                      CaptionML=[DEU=Rechnungssendeoptionen;
-                                 ENU=Invoice send options];
-                      ToolTipML=[DEU=E-Mail-Konto, CC, BCC;
-                                 ENU=Email account, CC, BCC];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2132 }
-      { 9       ;2   ;Action    ;
-                      Name=TaxPayments;
-                      CaptionML=[DEU=Steuer und Zahlungen;
-                                 ENU=Tax & Payments];
-                      ToolTipML=[DEU=Steuer- und Zahlungsinformationen;
-                                 ENU=Tax and payment information];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2133 }
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Posted=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 12      ;2   ;Action    ;
-                      Name=ServicesSettings;
-                      CaptionML=[DEU=Dienste;
-                                 ENU=Services];
-                      ToolTipML=[DEU=Zeigt die Einstellungen für externe Dienste an oder ändert diese.;
-                                 ENU=View or change settings for external services.];
+                      Name=InvoicesHomeItemSent;
+                      CaptionML=[DEU=Gesendet;
+                                 ENU=Sent];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2147 }
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Posted=CONST(Yes),
+                                        Outstanding Amount=FILTER(>0));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 10      ;2   ;Action    ;
-                      Name=ImportExport;
-                      CaptionML=[DEU=Export und Synchronisierung;
-                                 ENU=Export and Synchronization];
-                      ToolTipML=[DEU=Rechnungen exportieren und Daten mit anderen Apps synchronisieren;
-                                 ENU=Export invoices and synchronize data with other apps];
+                      Name=InvoicesHomeItemOverdue;
+                      CaptionML=[DEU=Überfällig;
+                                 ENU=Overdue];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2134 }
-      { 14      ;2   ;Action    ;
-                      Name=Language;
-                      CaptionML=[DEU=Sprache;
-                                 ENU=Language];
-                      ToolTipML=[DEU=Die Sprache ändern.;
-                                 ENU=Change the language.];
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Canceled=CONST(No),
+                                        Outstanding Amount=FILTER(>0));
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      PromotedCategory=Process }
+      { 9       ;2   ;Action    ;
+                      Name=InvoicesHomeItemPaid;
+                      CaptionML=[DEU=Bezahlt;
+                                 ENU=Paid];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2139 }
-      { 11      ;2   ;Action    ;
-                      Name=HelpFeedback;
-                      CaptionML=[DEU=Hilfe und Feedback;
-                                 ENU=Help & Feedback];
-                      ToolTipML=[DEU=Lernen, Feedback bereitstellen, Nutzungsbedingungen, Datenschutz;
-                                 ENU=Learn, provide feedback, terms, privacy];
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Posted=CONST(Yes),
+                                        Outstanding Amount=FILTER(=0),
+                                        Canceled=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 6       ;2   ;Action    ;
+                      Name=InvoicesHomeItemCanceled;
+                      CaptionML=[DEU=Storniert;
+                                 ENU=Canceled];
+                      ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
+                                 ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2136 }
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Canceled=CONST(Yes),
+                                        Posted=CONST(Yes));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 13      ;1   ;ActionGroup;
+                      Name=Estimates;
+                      CaptionML=[DEU=Vorkalkulationen;
+                                 ENU=Estimates] }
+      { 151     ;2   ;Action    ;
+                      Name=EstimatesHomeItem;
+                      CaptionML=[DEU=Vorkalkulationen;
+                                 ENU=Estimates];
+                      ToolTipML=[DEU=Senden Sie Ihren Debitoren Angebote zu Produkten. Wenn Debitoren das Angebot annehmen, können Sie die Vorkalkulation in eine Verkaufsrechnung umwandeln.;
+                                 ENU=Send your customers offers on products. When the customer accepts the offer, you can convert the estimate to a sales invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2302;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 16      ;2   ;Action    ;
+                      Name=EstimatesHomeItemAccepted;
+                      CaptionML=[DEU=Angenommen;
+                                 ENU=Accepted];
+                      ToolTipML=[DEU=Senden Sie Ihren Debitoren Angebote zu Produkten. Wenn Debitoren das Angebot annehmen, können Sie die Vorkalkulation in eine Verkaufsrechnung umwandeln.;
+                                 ENU=Send your customers offers on products. When the customer accepts the offer, you can convert the estimate to a sales invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2302;
+                      RunPageView=WHERE(Quote Accepted=CONST(Yes));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 15      ;2   ;Action    ;
+                      Name=EstimatesHomeItemExpired;
+                      CaptionML=[DEU=Abgelaufen;
+                                 ENU=Expired];
+                      ToolTipML=[DEU=Senden Sie Ihren Debitoren Angebote zu Produkten. Wenn Debitoren das Angebot annehmen, können Sie die Vorkalkulation in eine Verkaufsrechnung umwandeln.;
+                                 ENU=Send your customers offers on products. When the customer accepts the offer, you can convert the estimate to a sales invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2303;
+                      RunPageView=WHERE(Quote Accepted=CONST(Yes));
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      PromotedCategory=Process }
+      { 150     ;1   ;Action    ;
+                      Name=CustomersHomeItem;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren anzeigen, mit denen Sie Handel treiben.;
+                                 ENU=View or edit detailed information for the customers that you trade with.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2316 }
+      { 149     ;1   ;Action    ;
+                      Name=ItemsHomeItem;
+                      CaptionML=[DEU=Preise;
+                                 ENU=Prices];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Produkte anzeigen, mit denen Sie handeln.;
+                                 ENU=View or edit detailed information for the products that you trade in.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2314 }
     }
   }
   CONTROLS
   {
-    { 1   ;    ;Container ;
+    { 1   ;0   ;Container ;
                 ContainerType=RoleCenterArea }
 
     { 2   ;1   ;Part      ;
@@ -88,25 +158,13 @@
                 PartType=Page }
 
     { 3   ;1   ;Part      ;
-                CaptionML=[DEU=Rechnungen;
-                           ENU=Invoices];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                PagePartID=Page2103;
+                PagePartID=Page2301;
                 PartType=Page }
 
     { 4   ;1   ;Part      ;
-                CaptionML=[DEU=Debitoren;
-                           ENU=Customers];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                PagePartID=Page2101;
-                PartType=Page }
-
-    { 5   ;1   ;Part      ;
-                CaptionML=[DEU=Preise;
-                           ENU=Prices];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SubPageView=WHERE(Blocked=CONST(No));
-                PagePartID=Page2104;
+                PagePartID=Page2100;
                 PartType=Page }
 
   }

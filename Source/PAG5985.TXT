@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
     { 25  ;3   ;Field     ;
                 CaptionML=[DEU=Variantencode;
                            ENU=Variant Code];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=ServItemVariantCode;
                 Editable=FALSE }
 
@@ -95,7 +95,7 @@
     { 23  ;3   ;Field     ;
                 CaptionML=[DEU=Variantencode;
                            ENU=Variant Code];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantCode;
                 OnValidate=BEGIN
                              IF VariantCode <> '' THEN BEGIN
@@ -185,8 +185,8 @@
       ServItem@1002 : Record 5940;
       ItemVariant@1004 : Record 5401;
       Replacement@1005 : 'Temporary,Permanent';
-      OldSerialNo@1007 : Code[20];
-      NewSerialNo@1008 : Code[20];
+      OldSerialNo@1007 : Code[50];
+      NewSerialNo@1008 : Code[50];
       ServItemNo@1009 : Code[20];
       ItemNo@1010 : Code[20];
       VariantCode@1011 : Code[10];

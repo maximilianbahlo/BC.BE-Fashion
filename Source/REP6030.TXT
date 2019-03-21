@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rechnungen für Verträge erst.;
-               ENU=Create Contract Invoices];
+    CaptionML=[DEU=Servicevertragsrechnungen erstellen;
+               ENU=Create Service Contract Invoices];
+    ApplicationArea=#Service;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    IF NOT SetOptionsCalled THEN
@@ -17,6 +18,7 @@
                    NoOfInvoices := 0;
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
@@ -43,35 +43,35 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob im Analyseberichtsdiagramm Werte für Verkauf, Einkauf oder Lagerbestand angezeigt werden.;
                            ENU=Specifies if the analysis report chart shows values for sales, purchase, or inventory.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Area";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Analyseberichts an, der zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis report that is used to generate the specific chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Report Name";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysezeilenvorlage an, die zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis line template that is used to generate the specific chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Line Template Name";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysespaltenvorlage an, die zum Generieren des spezifischen Diagramms verwendet wird, das z. B. im Fenster "Verkaufsleistung" angezeigt wird.;
                            ENU=Specifies the name of the analysis column template that is used to generate the chart that is shown in, for example, the Sales Performance window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Analysis Column Template Name";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Werte aus dem ausgewählten Analysebericht im spezifischen Diagramm angezeigt werden.;
                            ENU=Specifies how the values from the selected analysis report are displayed in the specific chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Base X-Axis on";
                 Visible=FALSE }
 
@@ -90,14 +90,14 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge von Perioden im Diagramm an.;
                            ENU=Specifies the length of periods in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Length";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Perioden im Diagramm angezeigt werden.;
                            ENU=Specifies how many periods are shown in the chart.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Periods";
                 Visible=FALSE }
 

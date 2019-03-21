@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
       Text004@1016 : TextConst 'DEU=Alle Artikel sind verfügbar, und es werden keine Planungszeilen erstellt.;ENU=All items are available and no planning lines are created.';
       DelReqLine@1017 : Boolean;
 
-    [Internal]
     PROCEDURE GetOrdersToPlan@1(VAR ReqLine@1000 : Record 246);
     BEGIN
       PrepareRequisitionRecord(ReqLine);
@@ -34,7 +33,6 @@
       TransformUnplannedDemandToRequisitionLines(ReqLine);
     END;
 
-    [Internal]
     PROCEDURE PlanSpecificSalesOrder@32(VAR ReqLine@1000 : Record 246;SalesOrderNo@1002 : Code[20]);
     VAR
       SalesHeader@1004 : Record 36;
@@ -309,7 +307,6 @@
       DemandType := DemandType::Assembly;
     END;
 
-    [Internal]
     PROCEDURE InsertAltSupplySubstitution@16(VAR ReqLine@1000 : Record 246);
     VAR
       TempItemSub@1007 : TEMPORARY Record 5715;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,13 +56,61 @@
                       Name=Plans;
                       CaptionML=[DEU=Pläne;
                                  ENU=Plans];
-                      ToolTipML=[DEU=Die Details Ihres Office 365-Abonnements anzeigen, einschließlich der Profile anderer Benutzer und deren zugewiesenen Lizenzen, z. B. die Team Member-Lizenz. Beachten Sie, dass Benutzer in Office 365 erstellt und dann mit der Aktion "Benutzer von Office 365 abrufen" in Dynamics NAV importiert werden.;
-                                 ENU=View the details of your Office 365 subscription, including your different user profiles and their assigned licenses, such as the Team Member license. Note that users are created in Office 365 and then imported into Dynamics NAV with the Get Users from Office 365 action.];
+                      ToolTipML=[DEU=Die Details Ihres Office 365-Abonnements anzeigen, einschließlich der Profile anderer Benutzer und deren zugewiesenen Lizenzen, z. B. die Team Member-Lizenz. Beachten Sie, dass Benutzer in Office 365 erstellt und dann mit der Aktion "Benutzer von Office 365 abrufen" in Business Central importiert werden.;
+                                 ENU=View the details of your Office 365 subscription, including your different user profiles and their assigned licenses, such as the Team Member license. Note that users are created in Office 365 and then imported into Business Central with the Get Users from Office 365 action.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9824;
                       RunPageMode=View }
       { 18      ;0   ;ActionContainer;
                       ActionContainerType=ActivityButtons }
+      { 26      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Benutzerverwaltung;
+                                 ENU=User Management] }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=Users];
+                      ToolTipML=[DEU=Benutzer anzeigen oder bearbeiten, die in der Datenbank konfiguriert werden.;
+                                 ENU=View or edit users that will be configured in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9800;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzergruppen;
+                                 ENU=User Groups];
+                      ToolTipML=[DEU=Richtet Benutzergruppen oder ändert diese, um Benutzern schnell Zugriff auf Funktionen zu gewähren, die für ihre Arbeit relevant sind.;
+                                 ENU=Set up or modify user groups as a fast way of giving users access to the functionality that is relevant to their work.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9830;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=Berechtigungssätze;
+                                 ENU=Permission Sets];
+                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
+                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9802;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Pläne;
+                                 ENU=Plans];
+                      ToolTipML=[DEU=Zeigt Abonnementpläne an.;
+                                 ENU=View subscription plans.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9824;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzerüberprüfungsprotokoll;
+                                 ENU=User Review Log];
+                      ToolTipML=[DEU=Zeigt ein Protokoll der Benutzeraktivitäten in der Datenbank an.;
+                                 ENU=View a log of users' activities in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 710;
+                      RunPageView=WHERE(Table No Filter=FILTER(9062)) }
       { 24      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
@@ -90,8 +138,8 @@
                       Name=Page Time Sheet List Submitted;
                       CaptionML=[DEU=Übermittelt;
                                  ENU=Submitted];
-                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
-                                 ENU=View submitted time sheets.];
+                      ToolTipML=[DEU=Öffnet die Liste der übermittelten Arbeitszeitnachweise.;
+                                 ENU=Open the list of submitted time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
@@ -99,8 +147,8 @@
                       Name=Page Time Sheet List Rejected;
                       CaptionML=[DEU=Abgelehnt;
                                  ENU=Rejected];
-                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
-                                 ENU=View rejected time sheets.];
+                      ToolTipML=[DEU=Öffnet die Liste der abgelehnten Arbeitszeitnachweise.;
+                                 ENU=Open the list of rejected time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
@@ -108,11 +156,58 @@
                       Name=Page Time Sheet List Approved;
                       CaptionML=[DEU=Genehmigt;
                                  ENU=Approved];
-                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
-                                 ENU=View approved time sheets.];
+                      ToolTipML=[DEU=Öffnet die Liste der genehmigten Arbeitszeitnachweise.;
+                                 ENU=Open the list of approved time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       RunPageView=WHERE(Approved Exists=CONST(Yes)) }
+      { 36      ;1   ;ActionGroup;
+                      Name=SetupAndExtensions;
+                      CaptionML=[DEU=Einrichtung und Erweiterungen;
+                                 ENU=Setup & Extensions];
+                      ToolTipML=[DEU=Übersicht über und Änderung von System- und Anwendungseinstellungen sowie Verwaltung von Erweiterungen und Diensten;
+                                 ENU=Overview and change system and application settings, and manage extensions and services];
+                      Image=Setup }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Unterstütztes Setup;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
+                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1801;
+                      Promoted=Yes;
+                      Image=QuestionaireSetup;
+                      PromotedCategory=Process }
+      { 34      ;2   ;Action    ;
+                      Name=Manual Setup;
+                      CaptionML=[DEU=Manuelle Einrichtung;
+                                 ENU=Manual Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre Unternehmensrichtlinien für Unternehmensabteilungen und für allgemeine Aktivitäten, indem Sie die Einrichtungsfenster manuell ausfüllen.;
+                                 ENU=Define your company policies for business departments and for general activities by filling setup windows manually.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Dienstverbindungen;
+                                 ENU=Service Connections];
+                      ToolTipML=[DEU=Aktiviert und konfiguriert externe Dienste, wie Wechselkursaktualisierungen, Microsoft Social Engagement und elektronische Bankintegration.;
+                                 ENU=Enable and configure external services, such as exchange rate updates, Microsoft Social Engagement, and electronic bank integration.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1279;
+                      Promoted=Yes;
+                      Image=ServiceTasks;
+                      PromotedCategory=Process }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Erweiterungen;
+                                 ENU=Extensions];
+                      ToolTipML=[DEU=Installiert Erweiterungen für eine umfangreichere Systemfunktionalität.;
+                                 ENU=Install extensions for greater functionality of the system.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 2500;
+                      Promoted=Yes;
+                      Image=NonStockItemSetup;
+                      PromotedCategory=Process }
       { 54      ;1   ;ActionGroup;
                       CaptionML=[DEU=Datenschutz;
                                  ENU=Data Privacy];
@@ -170,9 +265,8 @@
                       Name=Manage Flows;
                       CaptionML=[DEU=Workflows verwalten;
                                  ENU=Manage Flows];
-                      ToolTipML=[DEU=Mit Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
-                                 ENU=View or edit automated workflows created with Flow.;
-                                 ENG=View and manage your flows.];
+                      ToolTipML=[DEU=Mit Microsoft Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
+                                 ENU=View or edit automated workflows created with Microsoft Flow.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 6401;
                       Image=Flow }
@@ -183,34 +277,22 @@
     { 1   ;0   ;Container ;
                 ContainerType=RoleCenterArea }
 
-    { 6   ;1   ;Group     ;
-                Name=CueGroup;
-                CaptionML=[DEU=Stapelgruppe;
-                           ENU=Cue Group];
-                GroupType=Group }
-
-    { 7   ;2   ;Part      ;
+    { 7   ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9062;
                 PartType=Page }
 
-    { 15  ;2   ;Part      ;
+    { 15  ;1   ;Part      ;
                 ApplicationArea=#Suite;
                 PagePartID=Page9042;
                 PartType=Page }
 
-    { 8   ;1   ;Group     ;
-                Name=Lists;
-                CaptionML=[DEU=Listen;
-                           ENU=Lists];
-                GroupType=Group }
-
-    { 12  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+    { 12  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page773;
                 PartType=Page }
 
-    { 3   ;2   ;Part      ;
+    { 3   ;1   ;Part      ;
                 CaptionML=[DEU=Abonnementpläne;
                            ENU=Subscription Plans];
                 ApplicationArea=#Basic,#Suite;
@@ -218,13 +300,13 @@
                 Editable=FALSE;
                 PartType=Page }
 
-    { 4   ;2   ;Part      ;
+    { 4   ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9829;
                 Editable=FALSE;
                 PartType=Page }
 
-    { 14  ;2   ;Part      ;
+    { 14  ;1   ;Part      ;
                 CaptionML=[DEU=Plan-Berechtigungssatz;
                            ENU=Plan Permission Set];
                 ToolTipML=[DEU=Gibt die in Plänen enthaltenen Berechtigungssätze an.;
@@ -234,10 +316,7 @@
                 Editable=FALSE;
                 PartType=Page }
 
-    { 26  ;1   ;Group     ;
-                GroupType=Group }
-
-    { 37  ;2   ;Part      ;
+    { 37  ;1   ;Part      ;
                 AccessByPermission=TableData 477=R;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page681;

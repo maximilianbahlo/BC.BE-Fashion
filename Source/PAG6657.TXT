@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
                  SETFILTER(Quantity,'<>0');
                  SETRANGE(Correction,FALSE);
                  SETRANGE("Job No.",'');
+                 OnOpenPageOnSetFilters(Rec);
                  FILTERGROUP(0);
                END;
 
@@ -107,7 +108,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -246,6 +247,11 @@
     BEGIN
       IF NOT IsFirstLine("Document No.","Line No.") THEN
         DocumentNoHideValue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenPageOnSetFilters@3(VAR ReturnShipmentLine@1000 : Record 6651);
+    BEGIN
     END;
 
     BEGIN

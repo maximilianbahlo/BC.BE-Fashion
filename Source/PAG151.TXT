@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -74,7 +74,7 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet.;
                            ENU=Specifies the payment amount that the customer owes for completed sales.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Balance (LCY)";
                 OnDrillDown=VAR
                               DtldCustLedgEntry@1000 : Record 379;
@@ -97,19 +97,19 @@
     { 2   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage laufender Verkaufsaufträge an.;
                            ENU=Specifies your expected sales income from the customer in LCY based on ongoing sales orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Orders (LCY)" }
 
     { 4   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor auf Grundlage laufender Verkaufsaufträge an, bei denen die Artikel ausgeliefert wurden.;
                            ENU=Specifies your expected sales income from the customer based on ongoing sales orders where items have been shipped.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipped Not Invoiced (LCY)" }
 
     { 11  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Verkaufsrechnungen an.;
                            ENU=Specifies your expected sales income from the customer in LCY based on unpaid sales invoices.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Invoices (LCY)" }
 
     { 3   ;2   ;Group     ;
@@ -141,7 +141,7 @@
                            ENU=Total (LCY)];
                 ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe plus Verkäufe schuldet, die noch ausgeführt werden.;
                            ENU=Specifies the payment amount that the customer owes for completed sales plus sales that are still ongoing.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetTotalAmountLCY;
                 AutoFormatType=1;
                 Importance=Promoted;
@@ -151,12 +151,12 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Höchstbetrag an, um den der Debitor die Zahlungsbilanz überschreiten darf, bevor Warnungen ausgegeben werden.;
                            ENU=Specifies the maximum amount you allow the customer to exceed the payment balance before warnings are issued.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Credit Limit (LCY)" }
 
     { 15  ;2   ;Field     ;
                 Name=Balance Due (LCY);
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverdueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(CurrentDate)));
                 OnDrillDown=VAR
@@ -191,7 +191,7 @@
                            ENU=This Period] }
 
     { 20  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustDateName[1];
                 ShowCaption=No }
 
@@ -200,7 +200,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt Ihren gesamten Verkaufsumsatz im Geschäftsjahr an.;
                            ENU=Specifies your total sales turnover in the fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[1];
                 AutoFormatType=1 }
 
@@ -209,7 +209,7 @@
                            ENU=Original Costs (LCY)];
                 ToolTipML=[DEU=Gibt die ursprünglichen Einstandsbeträge an, die bei der ursprünglichen Buchung mit dem Verkauf verknüpft waren.;
                            ENU=Specifies the original costs that were associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[1] - CustProfit[1];
                 AutoFormatType=1 }
 
@@ -218,7 +218,7 @@
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustProfit[1];
                 AutoFormatType=1 }
 
@@ -227,7 +227,7 @@
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den ursprünglichen Prozentsatz des Gewinns an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original percentage of profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[1] }
 
@@ -236,7 +236,7 @@
                            ENU=Adjusted Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Kosten an, die aufgrund von Änderungen der Einkaufspreise der Waren reguliert wurden.;
                            ENU=Specifies the costs that have been adjusted for changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[1] - CustProfit[1] - AdjmtCostLCY[1];
                 AutoFormatType=1 }
 
@@ -245,7 +245,7 @@
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
                            ENU=Specifies the profit, taking into consideration changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AdjCustProfit[1];
                 AutoFormatType=1 }
 
@@ -254,7 +254,7 @@
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Prozentsatz des Gewinns für alle Verkäufe an, einschließlich der Änderungen an den Einkaufspreisen der Waren.;
                            ENU=Specifies the percentage of profit for all sales, including changes that occurred in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[1] }
 
@@ -263,7 +263,7 @@
                            ENU=Cost Adjmt. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Differenzen zwischen den ursprünglichen Einstandsbeträgen der Waren und den regulierten Kosten an.;
                            ENU=Specifies the sum of the differences between original costs of the goods and the adjusted costs.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=-AdjmtCostLCY[1];
                 AutoFormatType=1 }
 
@@ -272,7 +272,7 @@
                            ENU=Inv. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabattbeträge an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of invoice discount amounts granted the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustInvDiscAmountLCY[1];
                 AutoFormatType=1 }
 
@@ -281,7 +281,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -290,7 +290,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die der Debitor eine Zahlungserinnerung erhalten hat.;
                            ENU=Specifies the sum of amounts that the customer has been reminded to pay.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustReminderChargeAmtLCY[1];
                 AutoFormatType=1 }
 
@@ -299,7 +299,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor anhand von Zinsrechnungen fakturiert wurden.;
                            ENU=Specifies the sum of amounts that the customer has been charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustFinChargeAmtLCY[1];
                 AutoFormatType=1 }
 
@@ -308,7 +308,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor zurückerstattet wurden.;
                            ENU=Specifies the sum of amounts that have been refunded to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustCrMemoAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -317,7 +317,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Debitor im laufenden Geschäftsjahr erhaltenen Zahlungen an.;
                            ENU=Specifies the sum of payments received from the customer in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentsLCY[1];
                 AutoFormatType=1 }
 
@@ -326,7 +326,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der an den Debitor gezahlten Rückerstattungen an.;
                            ENU=Specifies the sum of refunds paid to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustRefundsLCY[1];
                 AutoFormatType=1 }
 
@@ -335,7 +335,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Debitor an.;
                            ENU=Specifies the sum of other amounts for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustOtherAmountsLCY[1];
                 AutoFormatType=1 }
 
@@ -344,7 +344,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skonti an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of payment discounts granted to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscLCY[1];
                 AutoFormatType=1 }
 
@@ -353,7 +353,7 @@
                            ENU=Pmt. Disc. Tol. (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment discount tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscTolLCY[1];
                 AutoFormatType=1 }
 
@@ -362,7 +362,7 @@
                            ENU=Pmt. Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentTolLCY[1];
                 AutoFormatType=1 }
 
@@ -371,7 +371,7 @@
                            ENU=This Year] }
 
     { 120 ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 Visible=FALSE;
                 ShowCaption=No }
@@ -381,7 +381,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt Ihren gesamten Verkaufsumsatz im Geschäftsjahr an.;
                            ENU=Specifies your total sales turnover in the fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[2];
                 AutoFormatType=1 }
 
@@ -390,7 +390,7 @@
                            ENU=Original Costs (LCY)];
                 ToolTipML=[DEU=Gibt die ursprünglichen Einstandsbeträge an, die bei der ursprünglichen Buchung mit dem Verkauf verknüpft waren.;
                            ENU=Specifies the original costs that were associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[2] - CustProfit[2];
                 AutoFormatType=1 }
 
@@ -399,7 +399,7 @@
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustProfit[2];
                 AutoFormatType=1 }
 
@@ -408,7 +408,7 @@
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den ursprünglichen Prozentsatz des Gewinns an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original percentage of profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[2] }
 
@@ -417,7 +417,7 @@
                            ENU=Adjusted Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Kosten an, die aufgrund von Änderungen der Einkaufspreise der Waren reguliert wurden.;
                            ENU=Specifies the costs that have been adjusted for changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[2] - CustProfit[2] - AdjmtCostLCY[2];
                 AutoFormatType=1 }
 
@@ -426,7 +426,7 @@
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
                            ENU=Specifies the profit, taking into consideration changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AdjCustProfit[2];
                 AutoFormatType=1 }
 
@@ -435,7 +435,7 @@
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Prozentsatz des Gewinns für alle Verkäufe an, einschließlich der Änderungen an den Einkaufspreisen der Waren.;
                            ENU=Specifies the percentage of profit for all sales, including changes that occurred in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[2] }
 
@@ -444,7 +444,7 @@
                            ENU=Adjustment Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Korrekturbeträge an.;
                            ENU=Specifies the sum of adjustment amounts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=-AdjmtCostLCY[2];
                 AutoFormatType=1 }
 
@@ -453,7 +453,7 @@
                            ENU=Inv. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabattbeträge an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of invoice discount amounts granted the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustInvDiscAmountLCY[2];
                 AutoFormatType=1 }
 
@@ -462,7 +462,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -471,7 +471,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die der Debitor eine Zahlungserinnerung erhalten hat.;
                            ENU=Specifies the sum of amounts that the customer has been reminded to pay.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustReminderChargeAmtLCY[2];
                 AutoFormatType=1 }
 
@@ -480,7 +480,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor anhand von Zinsrechnungen fakturiert wurden.;
                            ENU=Specifies the sum of amounts that the customer has been charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustFinChargeAmtLCY[2];
                 AutoFormatType=1 }
 
@@ -489,7 +489,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor zurückerstattet wurden.;
                            ENU=Specifies the sum of amounts that have been refunded to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustCrMemoAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -498,7 +498,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Debitor im laufenden Geschäftsjahr erhaltenen Zahlungen an.;
                            ENU=Specifies the sum of payments received from the customer in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentsLCY[2];
                 AutoFormatType=1 }
 
@@ -507,7 +507,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der an den Debitor gezahlten Rückerstattungen an.;
                            ENU=Specifies the sum of refunds paid to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustRefundsLCY[2];
                 AutoFormatType=1 }
 
@@ -516,7 +516,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Debitor an.;
                            ENU=Specifies the sum of other amounts for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustOtherAmountsLCY[2];
                 AutoFormatType=1 }
 
@@ -525,7 +525,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skonti an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of payment discounts granted to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscLCY[2];
                 AutoFormatType=1 }
 
@@ -534,7 +534,7 @@
                            ENU=Pmt. Disc. Tolerance (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment discount tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscTolLCY[2];
                 AutoFormatType=1 }
 
@@ -543,7 +543,7 @@
                            ENU=Payment Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentTolLCY[2];
                 AutoFormatType=1 }
 
@@ -552,7 +552,7 @@
                            ENU=Last Year] }
 
     { 122 ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 Visible=FALSE;
                 ShowCaption=No }
@@ -562,7 +562,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt Ihren gesamten Verkaufsumsatz im Geschäftsjahr an.;
                            ENU=Specifies your total sales turnover in the fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[3];
                 AutoFormatType=1 }
 
@@ -571,7 +571,7 @@
                            ENU=Original Costs (LCY)];
                 ToolTipML=[DEU=Gibt die ursprünglichen Einstandsbeträge an, die bei der ursprünglichen Buchung mit dem Verkauf verknüpft waren.;
                            ENU=Specifies the original costs that were associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[3] - CustProfit[3];
                 AutoFormatType=1 }
 
@@ -580,7 +580,7 @@
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustProfit[3];
                 AutoFormatType=1 }
 
@@ -589,7 +589,7 @@
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den ursprünglichen Prozentsatz des Gewinns an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original percentage of profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[3] }
 
@@ -598,7 +598,7 @@
                            ENU=Adjusted Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Kosten an, die aufgrund von Änderungen der Einkaufspreise der Waren reguliert wurden.;
                            ENU=Specifies the costs that have been adjusted for changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[3] - CustProfit[3] - AdjmtCostLCY[3];
                 AutoFormatType=1 }
 
@@ -607,7 +607,7 @@
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
                            ENU=Specifies the profit, taking into consideration changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AdjCustProfit[3];
                 AutoFormatType=1 }
 
@@ -616,7 +616,7 @@
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Prozentsatz des Gewinns für alle Verkäufe an, einschließlich der Änderungen an den Einkaufspreisen der Waren.;
                            ENU=Specifies the percentage of profit for all sales, including changes that occurred in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[3] }
 
@@ -625,7 +625,7 @@
                            ENU=Adjustment Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Korrekturbeträge an.;
                            ENU=Specifies the sum of adjustment amounts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=-AdjmtCostLCY[3];
                 AutoFormatType=1 }
 
@@ -634,7 +634,7 @@
                            ENU=Inv. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabattbeträge an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of invoice discount amounts granted the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustInvDiscAmountLCY[3];
                 AutoFormatType=1 }
 
@@ -643,7 +643,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -652,7 +652,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die der Debitor eine Zahlungserinnerung erhalten hat.;
                            ENU=Specifies the sum of amounts that the customer has been reminded to pay.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustReminderChargeAmtLCY[3];
                 AutoFormatType=1 }
 
@@ -661,7 +661,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor anhand von Zinsrechnungen fakturiert wurden.;
                            ENU=Specifies the sum of amounts that the customer has been charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustFinChargeAmtLCY[3];
                 AutoFormatType=1 }
 
@@ -670,7 +670,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor zurückerstattet wurden.;
                            ENU=Specifies the sum of amounts that have been refunded to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustCrMemoAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -679,7 +679,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Debitor im laufenden Geschäftsjahr erhaltenen Zahlungen an.;
                            ENU=Specifies the sum of payments received from the customer in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentsLCY[3];
                 AutoFormatType=1 }
 
@@ -688,7 +688,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der an den Debitor gezahlten Rückerstattungen an.;
                            ENU=Specifies the sum of refunds paid to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustRefundsLCY[3];
                 AutoFormatType=1 }
 
@@ -697,7 +697,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Debitor an.;
                            ENU=Specifies the sum of other amounts for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustOtherAmountsLCY[3];
                 AutoFormatType=1 }
 
@@ -706,7 +706,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skonti an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of payment discounts granted to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscLCY[3];
                 AutoFormatType=1 }
 
@@ -715,7 +715,7 @@
                            ENU=Pmt. Disc. Tolerance (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment discount tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscTolLCY[3];
                 AutoFormatType=1 }
 
@@ -724,7 +724,7 @@
                            ENU=Payment Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentTolLCY[3];
                 AutoFormatType=1 }
 
@@ -733,7 +733,7 @@
                            ENU=To Date] }
 
     { 123 ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Text001;
                 Visible=FALSE }
 
@@ -742,7 +742,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt Ihren gesamten Verkaufsumsatz im Geschäftsjahr an.;
                            ENU=Specifies your total sales turnover in the fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[4];
                 AutoFormatType=1 }
 
@@ -751,7 +751,7 @@
                            ENU=Original Costs (LCY)];
                 ToolTipML=[DEU=Gibt die ursprünglichen Einstandsbeträge an, die bei der ursprünglichen Buchung mit dem Verkauf verknüpft waren.;
                            ENU=Specifies the original costs that were associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[4] - CustProfit[4];
                 AutoFormatType=1 }
 
@@ -760,7 +760,7 @@
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustProfit[4];
                 AutoFormatType=1 }
 
@@ -769,7 +769,7 @@
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den ursprünglichen Prozentsatz des Gewinns an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original percentage of profit that was associated with the sales when they were originally posted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[4] }
 
@@ -778,7 +778,7 @@
                            ENU=Adjusted Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Kosten an, die aufgrund von Änderungen der Einkaufspreise der Waren reguliert wurden.;
                            ENU=Specifies the costs that have been adjusted for changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustSalesLCY[4] - CustProfit[4] - AdjmtCostLCY[4];
                 AutoFormatType=1 }
 
@@ -787,7 +787,7 @@
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
                            ENU=Specifies the profit, taking into consideration changes in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AdjCustProfit[4];
                 AutoFormatType=1 }
 
@@ -796,7 +796,7 @@
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Prozentsatz des Gewinns für alle Verkäufe an, einschließlich der Änderungen an den Einkaufspreisen der Waren.;
                            ENU=Specifies the percentage of profit for all sales, including changes that occurred in the purchase prices of the goods.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[4] }
 
@@ -805,7 +805,7 @@
                            ENU=Adjustment Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Korrekturbeträge an.;
                            ENU=Specifies the sum of adjustment amounts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=-AdjmtCostLCY[4];
                 AutoFormatType=1 }
 
@@ -814,7 +814,7 @@
                            ENU=Inv. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Rechnungsrabattbeträge an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of invoice discount amounts granted the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustInvDiscAmountLCY[4];
                 AutoFormatType=1 }
 
@@ -823,7 +823,7 @@
                            ENU=Inv. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor in Rechnung gestellt wurden.;
                            ENU=Specifies the sum of amounts that have been invoiced to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -832,7 +832,7 @@
                            ENU=Reminder Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, für die der Debitor eine Zahlungserinnerung erhalten hat.;
                            ENU=Specifies the sum of amounts that the customer has been reminded to pay.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustReminderChargeAmtLCY[4];
                 AutoFormatType=1 }
 
@@ -841,7 +841,7 @@
                            ENU=Fin. Charges (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor anhand von Zinsrechnungen fakturiert wurden.;
                            ENU=Specifies the sum of amounts that the customer has been charged on finance charge memos.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=CustFinChargeAmtLCY[4];
                 AutoFormatType=1 }
 
@@ -850,7 +850,7 @@
                            ENU=Cr. Memo Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Beträge an, die dem Debitor zurückerstattet wurden.;
                            ENU=Specifies the sum of amounts that have been refunded to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustCrMemoAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -859,7 +859,7 @@
                            ENU=Payments (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der vom Debitor im laufenden Geschäftsjahr erhaltenen Zahlungen an.;
                            ENU=Specifies the sum of payments received from the customer in the current fiscal year.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentsLCY[4];
                 AutoFormatType=1 }
 
@@ -868,7 +868,7 @@
                            ENU=Refunds (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der an den Debitor gezahlten Rückerstattungen an.;
                            ENU=Specifies the sum of refunds paid to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustRefundsLCY[4];
                 AutoFormatType=1 }
 
@@ -877,7 +877,7 @@
                            ENU=Other Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe anderer Beträge für den Debitor an.;
                            ENU=Specifies the sum of other amounts for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustOtherAmountsLCY[4];
                 AutoFormatType=1 }
 
@@ -886,7 +886,7 @@
                            ENU=Pmt. Discounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skonti an, die dem Debitor gewährt wurden.;
                            ENU=Specifies the sum of payment discounts granted to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscLCY[4];
                 AutoFormatType=1 }
 
@@ -895,7 +895,7 @@
                            ENU=Pmt. Disc. Tolerance (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Skontotoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment discount tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentDiscTolLCY[4];
                 AutoFormatType=1 }
 
@@ -904,7 +904,7 @@
                            ENU=Payment Tolerances (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Zahlungstoleranz für den Debitor an.;
                            ENU=Specifies the sum of payment tolerance for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustPaymentTolLCY[4];
                 AutoFormatType=1 }
 

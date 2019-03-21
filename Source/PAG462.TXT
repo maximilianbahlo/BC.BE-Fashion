@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 156=R;
     CaptionML=[DEU=Ressourcen Einr.;
                ENU=Resources Setup];
+    ApplicationArea=#Jobs;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table314;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN

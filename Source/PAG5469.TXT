@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=API-Einrichtung;
                ENU=API Setup];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table8620;
     DelayedInsert=Yes;
@@ -17,6 +18,7 @@
                     ORDER(Ascending)
                     WHERE(Page ID=FILTER(<>0));
     PageType=List;
+    UsageCategory=Administration;
     OnInit=VAR
              PermissionManager@1000 : Codeunit 9002;
            BEGIN
@@ -74,7 +76,9 @@
                 ToolTipML=[DEU=Gibt die Seite des API-Webdiensts an, für die die Vorlage gilt.;
                            ENU=Specifies the API web service page that the template applies to.];
                 ApplicationArea=#All;
-                SourceExpr="Page ID" }
+                SourceExpr="Page ID";
+                TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page),
+                                                                   Object Subtype=CONST(API)) }
 
     { 4   ;2   ;Field     ;
                 ApplicationArea=#All;

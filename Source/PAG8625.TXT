@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,11 @@
     SourceTable=Table8613;
     DelayedInsert=Yes;
     PageType=ListPart;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 ConfigPackage@1000 : Record 8623;
+               BEGIN
                  SETFILTER("Company Filter (Source Table)",'%1',COMPANYNAME);
+                 AditionalOptionsEnabled := ConfigPackage.WRITEPERMISSION;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -60,8 +63,8 @@
                       Name=PackageErrors;
                       CaptionML=[DEU=Fehler;
                                  ENU=Errors];
-                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
-                                 ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Dynamics NAV and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
+                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Business Central importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
+                                 ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Business Central and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ErrorLog;
                       OnAction=BEGIN
@@ -114,7 +117,7 @@
                                  ENU=Get Related Tables];
                       ToolTipML=[DEU=Wählt Tabellen aus, die auf die vorhandenen ausgewählten Tabellen verweisen, die Sie auch dem Konfigurationspaket hinzufügen möchten.;
                                  ENU=Select tables that relate to existing selected tables that you also want to add to the configuration package.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=GetLines;
                       OnAction=VAR
                                  ConfigPackageTable@1000 : Record 8613;
@@ -171,6 +174,7 @@
                       ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
                                  ENU=Export the data in the package to Excel.];
                       ApplicationArea=#Basic,#Suite;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ConfigExcelExchange@1001 : Codeunit 8618;
@@ -187,6 +191,7 @@
                       ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
                                  ENU=Begin the migration of legacy data.];
                       ApplicationArea=#Basic,#Suite;
+                      Enabled=AditionalOptionsEnabled;
                       Image=ImportExcel;
                       OnAction=VAR
                                  ConfigExcelExchange@1000 : Codeunit 8618;
@@ -273,8 +278,8 @@
                 SourceExpr="Delete Recs Before Processing" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die eingerichtet wurde, um Daten zu verarbeiten, bevor Sie diese auf eine Dynamics NAV-Datenbank anwenden. Standardmäßig verwendet Dynamics NAV die Codeunit 8621.;
-                           ENU=Specifies the codeunit that has been set up to process data before you apply it to a Dynamics NAV database. By default, Dynamics NAV uses codeunit 8621.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die eingerichtet wurde, um Daten zu verarbeiten, bevor Sie diese auf eine Business Central-Datenbank anwenden. Standardmäßig verwendet Business Central die Codeunit 8621.;
+                           ENU=Specifies the codeunit that has been set up to process data before you apply it to a Business Central database. By default, Business Central uses codeunit 8621.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Processing Report ID";
@@ -360,7 +365,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung an, in der Sie eine Beschreibung angeben können.;
                            ENU=Specifies a comment in which you can provide a description];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Comments }
 
     { 22  ;2   ;Field     ;
@@ -398,6 +403,7 @@
       NoOfErrorsStyleTxt@1001 : Text INDATASET;
       SingleTableSelectedQst@1002 : TextConst '@@@="%1 = Table name";DEU=Eine Tabelle wurde ausgewählt. Möchten Sie fortfahren?;ENU=One table has been selected. Do you want to continue?';
       MultiRelationQst@1004 : TextConst 'DEU=Einige Felder haben 2 oder mehr zugehörige Tabellen.\Möchten Sie diese prüfen?;ENU=Some fields have 2 or more related tables.\Do you want check them?';
+      AditionalOptionsEnabled@1006 : Boolean;
 
     LOCAL PROCEDURE SelectionConfirmMessage@1() : Text;
     BEGIN

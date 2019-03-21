@@ -1,0 +1,47 @@
+﻿OBJECT Report 154 Income Statement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    AccessByPermission=TableData 15=R;
+    CaptionML=[DEU=GuV;
+               ENU=Income Statement];
+    ApplicationArea=#Basic,#Suite;
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   CODEUNIT.RUN(CODEUNIT::"Run Acc. Sched. Income Stmt.");
+                 END;
+
+    UsageCategory=ReportsAndAnalysis;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

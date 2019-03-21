@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -337,6 +337,9 @@
       IF CanEntriesMatch(
            BankAccReconciliationLine,TempLedgerEntryMatchingBuffer."Remaining Amount",TempLedgerEntryMatchingBuffer."Posting Date")
       THEN BEGIN
+        IF AccountType = TempBankStatementMatchingBuffer."Account Type"::Customer THEN
+          DirectDebitCollectionMatching(BankPmtApplRule,BankAccReconciliationLine,TempLedgerEntryMatchingBuffer);
+
         RelatedPartyMatching(BankPmtApplRule,TempLedgerEntryMatchingBuffer,BankAccReconciliationLine,AccountType);
 
         IF AccountType <> TempBankStatementMatchingBuffer."Account Type"::"Bank Account" THEN
@@ -388,6 +391,8 @@
         CustLedgerEntry."Document Type"::"Finance Charge Memo",
         CustLedgerEntry."Document Type"::Reminder);
 
+      OnInitCustomerLedgerEntriesMatchingBufferSetFilter(CustLedgerEntry,BankAccReconciliationLine);
+
       IF BankAccount.IsInLocalCurrency THEN BEGIN
         CustLedgerEntry.SETAUTOCALCFIELDS("Remaining Amt. (LCY)");
         IF SalesReceivablesSetup."Appln. between Currencies" = SalesReceivablesSetup."Appln. between Currencies"::None THEN BEGIN
@@ -423,6 +428,8 @@
         VendorLedgerEntry."Document Type"::"Finance Charge Memo",
         VendorLedgerEntry."Document Type"::Reminder);
 
+      OnInitVendorLedgerEntriesMatchingBufferSetFilter(VendorLedgerEntry,BankAccReconciliationLine);
+
       IF BankAccount.IsInLocalCurrency THEN BEGIN
         VendorLedgerEntry.SETAUTOCALCFIELDS("Remaining Amt. (LCY)");
         IF PurchasesPayablesSetup."Appln. between Currencies" = PurchasesPayablesSetup."Appln. between Currencies"::None THEN BEGIN
@@ -454,6 +461,8 @@
       BankAccLedgerEntry.SETRANGE(Open,TRUE);
       BankAccLedgerEntry.SETRANGE("Bank Account No.",BankAccReconciliationLine."Bank Account No.");
 
+      OnInitBankAccLedgerEntriesMatchingBufferSetFilter(BankAccLedgerEntry,BankAccReconciliationLine);
+
       IF BankAccount.IsInLocalCurrency THEN
         IF PurchasesPayablesSetup."Appln. between Currencies" = PurchasesPayablesSetup."Appln. between Currencies"::None THEN BEGIN
           GeneralLedgerSetup.GET;
@@ -464,7 +473,6 @@
       IF BankAccLedgerEntry.FINDSET THEN
         REPEAT
           TempLedgerEntryMatchingBuffer.InsertFromBankAccLedgerEntry(BankAccLedgerEntry);
-
         UNTIL BankAccLedgerEntry.NEXT = 0;
     END;
 
@@ -889,6 +897,36 @@
 
       IF NoOfEntries = 1 THEN
         BankPmtApplRule."Amount Incl. Tolerance Matched" := BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match"
+    END;
+
+    LOCAL PROCEDURE DirectDebitCollectionMatching@63(VAR BankPmtApplRule@1002 : Record 1252;BankAccReconciliationLine@1001 : Record 274;TempLedgerEntryMatchingBuffer@1000 : TEMPORARY Record 1248);
+    VAR
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1004 : Record 1208;
+    BEGIN
+      BankPmtApplRule."Direct Debit Collect. Matched" := BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered";
+
+      IF BankAccReconciliationLine."Transaction ID" = '' THEN
+        EXIT;
+
+      DirectDebitCollectionEntry.SETRANGE("Transaction ID",BankAccReconciliationLine."Transaction ID");
+      DirectDebitCollectionEntry.SETFILTER(Status,'%1|%2',
+        DirectDebitCollectionEntry.Status::"File Created",DirectDebitCollectionEntry.Status::Posted);
+
+      IF DirectDebitCollectionEntry.ISEMPTY THEN
+        EXIT;
+
+      BankPmtApplRule."Direct Debit Collect. Matched" := BankPmtApplRule."Direct Debit Collect. Matched"::No;
+
+      DirectDebitCollectionEntry.SETRANGE("Applies-to Entry No.",TempLedgerEntryMatchingBuffer."Entry No.");
+      IF DirectDebitCollectionEntry.FINDFIRST THEN
+        IF DirectDebitCollection.GET(DirectDebitCollectionEntry."Direct Debit Collection No.") THEN
+          IF (DirectDebitCollection.Status IN
+              [DirectDebitCollection.Status::"File Created",
+               DirectDebitCollection.Status::Posted,
+               DirectDebitCollection.Status::Closed])
+          THEN
+            BankPmtApplRule."Direct Debit Collect. Matched" := BankPmtApplRule."Direct Debit Collect. Matched"::Yes;
     END;
 
     LOCAL PROCEDURE GetStringNearness@24(Description@1002 : Text;CustVendValue@1005 : Text) : Integer;
@@ -1387,6 +1425,21 @@
             END;
         END;
       UNTIL (AppliedPmtEntry.NEXT = 0) OR (Difference = 0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitBankAccLedgerEntriesMatchingBufferSetFilter@67(VAR BankAccountLedgerEntry@1000 : Record 271;VAR BankAccReconciliationLine@1001 : Record 274);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitCustomerLedgerEntriesMatchingBufferSetFilter@62(VAR CustLedgerEntry@1000 : Record 21;VAR BankAccReconciliationLine@1001 : Record 274);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitVendorLedgerEntriesMatchingBufferSetFilter@65(VAR VendorLedgerEntry@1000 : Record 25;VAR BankAccReconciliationLine@1001 : Record 274);
+    BEGIN
     END;
 
     BEGIN

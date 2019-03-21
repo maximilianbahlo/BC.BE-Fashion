@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
     { 12  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der anzuhängenden Datei an.;
                            ENU=Specifies the type of file to attach.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail Attachment";
                 OnValidate=BEGIN
                              "E-Mail Format" := GetFormat;
@@ -88,7 +88,7 @@
                            ENU=Format];
                 ToolTipML=[DEU=Gibt an, wie Debitoren mit ihrer bevorzugten Methode zum Senden von Verkaufsbelegen eingerichtet werden.;
                            ENU=Specifies how customers are set up with their preferred method of sending sales documents.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="E-Mail Format";
                 OnValidate=BEGIN
                              LastFormat := "E-Mail Format";

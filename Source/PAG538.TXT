@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Dimensionskombinationen;
                ENU=Dimension Combinations];
+    ApplicationArea=#Dimensions;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -17,6 +18,7 @@
     SourceTable=Table348;
     DataCaptionExpr='';
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  MaximumNoOfCaptions := ARRAYLEN(MATRIX_CaptionSet);
                  MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
@@ -36,7 +38,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -54,7 +56,7 @@
                                  ENU=Previous Column];
                       ToolTipML=[DEU=Wechselt zur vorherigen Spalte.;
                                  ENU=Go to the previous column.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -72,7 +74,7 @@
                                  ENU=Next Column];
                       ToolTipML=[DEU=Navigieren Sie zur nächsten Spalte.;
                                  ENU=Go to the next column.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -90,7 +92,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -119,7 +121,7 @@
                            ENU=Show Column Name];
                 ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
                            ENU=Specifies that the names of columns are shown in the matrix window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              ShowColumnNameOnPush;
@@ -129,7 +131,7 @@
 
     { 1102601000;1;Part   ;
                 Name=MatrixForm;
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 PagePartID=Page9251 }
 
   }

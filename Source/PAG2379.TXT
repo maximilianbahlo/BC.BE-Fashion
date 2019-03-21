@@ -2,20 +2,40 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    Editable=No;
     CaptionML=[DEU=Auswählen;
                ENU=Select];
     InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5050;
     SourceTableView=SORTING(Name);
     PageType=List;
-    CardPageID=BC O365 Sales Customer Card;
     RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;Action    ;
+                      Name=_NEW_TEMP_;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Einen neuen Debitor erstellen.;
+                                 ENU=Create a new customer.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2318;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewCustomer;
+                      PromotedOnly=Yes;
+                      RunPageMode=Create }
+    }
   }
   CONTROLS
   {
@@ -52,6 +72,11 @@
     { 5   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="E-Mail" }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
   }
   CODE

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Team - Aufgaben;
-               ENU=Team - Tasks];
+    CaptionML=[DEU=Aufgaben des Teams;
+               ENU=Team Tasks];
+    ApplicationArea=#RelationshipMgmt;
     OnPreReport=BEGIN
                   TaskFilter := "To-do".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

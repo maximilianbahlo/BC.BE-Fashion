@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00,FA;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Rechnungsbuchungspuffer;
                ENU=Invoice Post. Buffer];
   }
@@ -112,11 +113,19 @@
                                                    CaptionML=[DEU=MwSt. %;
                                                               ENU=VAT %];
                                                    DecimalPlaces=1:1 }
+    { 35  ;   ;VAT Base Before Pmt. Disc.;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Bemessungsgrundlage vor Skonto;
+                                                              ENU=VAT Base Before Pmt. Disc.];
+                                                   AutoFormatType=1 }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 1000;   ;Additional Grouping Identifier;Code20;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Weiterer Gruppierungsbezeichner;
+                                                              ENU=Additional Grouping Identifier] }
     { 1700;   ;Deferral Code       ;Code10        ;TableRelation="Deferral Template"."Deferral Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Abgrenzungscode;
@@ -130,9 +139,9 @@
     { 5601;   ;FA Posting Type     ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anlagenbuchungsart;
                                                               ENU=FA Posting Type];
-                                                   OptionCaptionML=[DEU=" ,Anschaffung,Wartung";
-                                                                    ENU=" ,Acquisition Cost,Maintenance"];
-                                                   OptionString=[ ,Acquisition Cost,Maintenance] }
+                                                   OptionCaptionML=[DEU=" ,Anschaffungskosten,Wartung,,Aufwertung";
+                                                                    ENU=" ,Acquisition Cost,Maintenance,,Appreciation"];
+                                                   OptionString=[ ,Acquisition Cost,Maintenance,,Appreciation] }
     { 5602;   ;Depreciation Book Code;Code10      ;TableRelation="Depreciation Book";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=AfA Buchcode;
@@ -170,15 +179,10 @@
     { 5614;   ;Fixed Asset Line No.;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anlagenzeilennr.;
                                                               ENU=Fixed Asset Line No.] }
-    { 5483220;;FA Error Entry No.  ;Integer       ;TableRelation="FA Ledger Entry";
-                                                   CaptionML=[DEU=Anlagenstornoposten Lfd. Nr.;
-                                                              ENU=FA Error Entry No.];
-                                                   BlankZero=Yes;
-                                                   Description=FA }
   }
   KEYS
   {
-    {    ;Type,G/L Account,Gen. Bus. Posting Group,Gen. Prod. Posting Group,VAT Bus. Posting Group,VAT Prod. Posting Group,Tax Area Code,Tax Group Code,Tax Liable,Use Tax,Dimension Set ID,Job No.,Fixed Asset Line No.,Deferral Code;
+    {    ;Type,G/L Account,Gen. Bus. Posting Group,Gen. Prod. Posting Group,VAT Bus. Posting Group,VAT Prod. Posting Group,Tax Area Code,Tax Group Code,Tax Liable,Use Tax,Dimension Set ID,Job No.,Fixed Asset Line No.,Deferral Code,Additional Grouping Identifier;
                                                    Clustered=Yes }
   }
   FIELDGROUPS
@@ -191,9 +195,6 @@
 
     [External]
     PROCEDURE PrepareSales@1(VAR SalesLine@1000 : Record 37);
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       CLEAR(Rec);
       Type := SalesLine.Type;
@@ -215,9 +216,6 @@
         "Depr. until FA Posting Date" := SalesLine."Depr. until FA Posting Date";
         "Duplicate in Depreciation Book" := SalesLine."Duplicate in Depreciation Book";
         "Use Duplication List" := SalesLine."Use Duplication List";
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PrepareSalesPurch(Rec,SalesLine."No.",SalesLine."Qty. to Invoice (Base)");
-        // gbedv FA -------------------------------------------------- END
       END;
 
       IF "VAT Calculation Type" = "VAT Calculation Type"::"Sales Tax" THEN
@@ -266,6 +264,7 @@
       END;
       Amount := "VAT Base Amount";
       "Amount (ACY)" := "VAT Base Amount (ACY)";
+      "VAT Base Before Pmt. Disc." := "VAT Base Amount"
     END;
 
     LOCAL PROCEDURE CalcVATAmount@3(ValueInclVAT@1000 : Boolean;Value@1001 : Decimal;VATPercent@1002 : Decimal) : Decimal;
@@ -298,13 +297,11 @@
       "VAT Base Amount (ACY)" := TotalVATBaseACY;
       "VAT Amount (ACY)" := TotalVATACY;
       "VAT Difference" := VATDifference;
+      "VAT Base Before Pmt. Disc." := TotalAmount;
     END;
 
     [External]
     PROCEDURE PreparePurchase@6(VAR PurchLine@1000 : Record 39);
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       CLEAR(Rec);
       Type := PurchLine.Type;
@@ -333,9 +330,6 @@
         "Maintenance Code" := PurchLine."Maintenance Code";
         "Insurance No." := PurchLine."Insurance No.";
         "Budgeted FA No." := PurchLine."Budgeted FA No.";
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PrepareSalesPurch(Rec,PurchLine."No.",PurchLine."Qty. to Invoice (Base)");
-        // gbedv FA -------------------------------------------------- END
       END;
 
       IF "VAT Calculation Type" = "VAT Calculation Type"::"Sales Tax" THEN
@@ -360,6 +354,7 @@
       "VAT Base Amount (ACY)" := DiscountAmountACY;
       Amount := "VAT Base Amount";
       "Amount (ACY)" := "VAT Base Amount (ACY)";
+      "VAT Base Before Pmt. Disc." := "VAT Base Amount";
     END;
 
     [External]
@@ -475,6 +470,8 @@
     [External]
     PROCEDURE Update@12(InvoicePostBuffer@1000 : Record 49;VAR InvDefLineNo@1001 : Integer;VAR DeferralLineNo@1002 : Integer);
     BEGIN
+      OnBeforeInvPostBufferUpdate(Rec,InvoicePostBuffer);
+
       Rec := InvoicePostBuffer;
       IF FIND THEN BEGIN
         Amount += InvoicePostBuffer.Amount;
@@ -485,9 +482,13 @@
         "VAT Difference" += InvoicePostBuffer."VAT Difference";
         "VAT Base Amount (ACY)" += InvoicePostBuffer."VAT Base Amount (ACY)";
         Quantity += InvoicePostBuffer.Quantity;
+        "VAT Base Before Pmt. Disc." += InvoicePostBuffer."VAT Base Before Pmt. Disc.";
         IF NOT InvoicePostBuffer."System-Created Entry" THEN
           "System-Created Entry" := FALSE;
+        AdjustRoundingForUpdate;
+        OnBeforeInvPostBufferModify(Rec,InvoicePostBuffer);
         MODIFY;
+        OnAfterInvPostBufferModify(Rec,InvoicePostBuffer);
         InvDefLineNo := "Deferral Line No.";
       END ELSE BEGIN
         IF "Deferral Code" <> '' THEN BEGIN
@@ -497,6 +498,30 @@
         END;
         INSERT;
       END;
+
+      OnAfterInvPostBufferUpdate(Rec,InvoicePostBuffer);
+    END;
+
+    [External]
+    PROCEDURE UpdateVATBase@17(VAR TotalVATBase@1001 : Decimal;VAR TotalVATBaseACY@1000 : Decimal);
+    BEGIN
+      TotalVATBase := TotalVATBase - "VAT Base Amount";
+      TotalVATBaseACY := TotalVATBaseACY - "VAT Base Amount (ACY)"
+    END;
+
+    LOCAL PROCEDURE AdjustRoundingForUpdate@20();
+    BEGIN
+      AdjustRoundingFieldsPair(Amount,"Amount (ACY)");
+      AdjustRoundingFieldsPair("VAT Amount","VAT Amount (ACY)");
+      AdjustRoundingFieldsPair("VAT Base Amount","VAT Base Amount (ACY)");
+    END;
+
+    LOCAL PROCEDURE AdjustRoundingFieldsPair@21(VAR Value1@1000 : Decimal;VAR Value2@1001 : Decimal);
+    BEGIN
+      IF (Value1 = 0) AND (Value2 <> 0) THEN
+        Value2 := 0;
+      IF (Value1 <> 0) AND (Value2 = 0) THEN
+        Value1 := 0;
     END;
 
     [Integration]
@@ -514,18 +539,27 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterInvPostBufferModify@23(VAR InvoicePostBuffer@1000 : Record 49;FromInvoicePostBuffer@1001 : Record 49);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Field added
-                      - Function PrepareSales and PreparePurchase changed
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnAfterInvPostBufferUpdate@19(VAR InvoicePostBuffer@1000 : Record 49;VAR FromInvoicePostBuffer@1001 : Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInvPostBufferUpdate@18(VAR InvoicePostBuffer@1000 : Record 49;VAR FromInvoicePostBuffer@1001 : Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInvPostBufferModify@22(VAR InvoicePostBuffer@1000 : Record 49;FromInvoicePostBuffer@1001 : Record 49);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

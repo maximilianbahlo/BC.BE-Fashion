@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -16,7 +16,14 @@
                 TableData 5908=im,
                 TableData 5991=imd,
                 TableData 6507=ri;
-    OnRun=BEGIN
+    OnRun=VAR
+            IsHandled@1000 : Boolean;
+          BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
             IF NOT FIND('-') THEN
               EXIT;
 
@@ -129,6 +136,8 @@
         END;
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
       END;
+
+      OnAfterCode(ServShptLine);
     END;
 
     LOCAL PROCEDURE CheckServShptLine@3(VAR ServShptLine@1001 : Record 5991);
@@ -201,6 +210,8 @@
         "Invoiced Qty. (Base)" := QtyToConsumeBase;
 
         VALIDATE("Applies-from Entry",ItemEntryNo);
+
+        OnAfterCopyItemJnlLineFromServShpt(ItemJnlLine,ServShptHeader,ServShptLine);
 
         WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
           DATABASE::"Service Line",ServiceLine."Document Type"::Order,ServShptHeader."Order No.",ServShptLine."Order Line No.",
@@ -293,6 +304,9 @@
           QtyToConsume -= Quantity;
           QtyToConsumeBase -= "Quantity (Base)";
         END;
+
+        OnBeforePostItemJnlLineWithIT(ItemJnlLine);
+
         UndoPostingMgt.CollectItemLedgEntries(TempItemLedgerEntry,DATABASE::"Service Shipment Line",
           ServShptLine."Document No.",ServShptLine."Line No.",ServShptLine."Quantity (Base)",
           ServShptLine."Item Shpt. Entry No.");
@@ -342,6 +356,7 @@
             ReservEntry."Created By" := USERID;
             ReservEntry.UpdateItemTracking;
             ReservEntry."Appl.-to Item Entry" := "Entry No.";
+            OnBeforeReservEntryInsert(ReservEntry,TempTrkgItemLedgEntry2);
             ReservEntry.INSERT;
             TempReservEntry := ReservEntry;
             TempReservEntry.INSERT;
@@ -368,6 +383,7 @@
             TempGlobalItemEntryRelation."Item Entry No." := TempSSLItemLedgEntry."Entry No.";
             TempGlobalItemEntryRelation."Serial No." := TempSSLItemLedgEntry."Serial No.";
             TempGlobalItemEntryRelation."Lot No." := TempSSLItemLedgEntry."Lot No.";
+            OnBeforeTempGlobalItemEntryRelationInsert(TempGlobalItemEntryRelation,TempSSLItemLedgEntry);
             IF TempGlobalItemEntryRelation.INSERT THEN;
 
             TempSSLItemLedgEntry.NEXT;
@@ -464,6 +480,7 @@
       WITH ServShptLine DO BEGIN
         ServLine.GET(ServLine."Document Type"::Order,"Order No.","Order Line No.");
         UndoPostingMgt.UpdateServLineCnsm(ServLine,"Quantity Consumed","Qty. Consumed (Base)",TempGlobalItemLedgEntry);
+        OnAfterUpdateOrderLine(ServLine,ServShptLine);
       END;
     END;
 
@@ -500,6 +517,41 @@
         ItemLedgEntry."Document Line No." := NewServShptLine."Line No.";
         ItemLedgEntry.MODIFY;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@18(VAR ServiceShipmentLine@1000 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromServShpt@13(VAR ItemJournalLine@1000 : Record 83;ServiceShipmentHeader@1001 : Record 5990;ServiceShipmentLine@1002 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateOrderLine@19(VAR ServiceLine@1000 : Record 5902;VAR ServiceShipmentLine@1001 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLineWithIT@15(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReservEntryInsert@1(VAR ReservationEntry@1000 : Record 337;VAR ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempGlobalItemEntryRelationInsert@6(VAR ItemEntryRelation@1000 : Record 6507;VAR ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@20(VAR ServiceShipmentLine@1000 : Record 5991;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

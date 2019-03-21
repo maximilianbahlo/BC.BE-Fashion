@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -291,7 +291,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob alle der Zeile zugewiesenen Dimensionen angezeigt werden sollen.;
                              ENU=Specifies if you want all dimensions assigned to the line to be shown.];
-                  ApplicationArea=#Location;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowInternalInfo }
 
     }

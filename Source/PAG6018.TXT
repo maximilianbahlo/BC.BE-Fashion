@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Qualifikationen;
                ENU=Skill Codes];
+    ApplicationArea=#Service;
     SourceTable=Table5955;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -25,7 +27,7 @@
                                  ENU=&Resource Skills];
                       ToolTipML=[DEU=Informationen zu Qualifikationen, die Ressourcen zugewiesen werden können, anzeigen oder bearbeiten.;
                                  ENU=View or edit information about sills that can be assigned to resources.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Service;
                       RunObject=Page 6019;
                       RunPageView=SORTING(Skill Code)
                                   WHERE(Type=CONST(Resource));

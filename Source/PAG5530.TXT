@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                  ENU=Recalculate];
                       ToolTipML=[DEU=Aktualisieren Sie die Verfügbarkeitsnummern mit von anderen Benutzern vorgenommenen Änderungen.;
                                  ENU=Update the availability numbers with any changes made by other users.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Refresh;
@@ -99,7 +99,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"Item Availability by Variant",Item,Item."No.");
@@ -122,7 +122,7 @@
                                  ENU=BOM Level];
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Item,ItemAvailFormsMgt.ByBOM);
@@ -145,7 +145,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt den Artikel an, für den die Verfügbarkeit angezeigt wird.;
                            ENU=Specifies the item that availability is shown for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ItemNo;
                 TableRelation=Item;
                 OnValidate=BEGIN
@@ -165,7 +165,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt die Artikelvarianten an, für die die Verfügbarkeit angezeigt wird.;
                            ENU=Specifies item variants that availability is shown for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantFilter;
                 OnValidate=BEGIN
                              IF VariantFilter <> Item.GETFILTER("Variant Filter") THEN BEGIN
@@ -197,7 +197,7 @@
                            ENU=Location Filter];
                 ToolTipML=[DEU=Gibt den Standort an, für den die Verfügbarkeit angezeigt wird.;
                            ENU=Specifies the location that availability is shown for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=LocationFilter;
                 OnValidate=BEGIN
                              IF LocationFilter <> Item.GETFILTER("Location Filter") THEN BEGIN
@@ -253,7 +253,7 @@
                            ENU=Forecast Name];
                 ToolTipML=[DEU=Gibt eine Absatzplanung an, die Sie als Bedarf berücksichtigen sollten, wenn Sie die Verfügbarkeitszahlen des Artikels anzeigen.;
                            ENU=Specifies a production forecast you want to include as demand, when showing the item's availability figures.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ForecastName;
                 TableRelation="Production Forecast Name";
                 Importance=Promoted;
@@ -267,7 +267,7 @@
                            ENU=Include Planning Suggestions];
                 ToolTipML=[DEU=Gibt an, ob Vorschläge in Planungs- oder Bestellvorschlägen in den Verfügbarkeitszahlen enthalten sein sollen.;
                            ENU=Specifies whether to include suggestions in planning or requisition worksheets, in the availability figures.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IncludePlanningSuggestions;
                 OnValidate=BEGIN
                              IF IncludePlanningSuggestions THEN
@@ -282,7 +282,7 @@
                            ENU=Include Blanket Sales Orders];
                 ToolTipML=[DEU=Gibt an, dass der voraussichtliche Bedarf aus Rahmenaufträgen in Verfügbarkeitszahlen einbezogen ist.;
                            ENU=Specifies that anticipated demand from blanket sales orders is included in availability figures.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=IncludeBlanketOrders;
                 Editable=NOT IncludePlanningSuggestions;
                 OnValidate=BEGIN
@@ -302,7 +302,7 @@
                            ENU=Period];
                 ToolTipML=[DEU=Gibt das erste Datum in der ausgewählten Periode an, an dem ein Beschaffungs- oder Bedarfsereignis auftritt, das die Verfügbarkeitszahlen des Artikels ändert.;
                            ENU=Specifies the first date in the selected period where a supply or demand event occurs that changes the item's availability figures.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Editable=FALSE;
                 Style=Strong;
@@ -330,7 +330,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Herkunftsbelegs oder der Herkunftszeile an.;
                            ENU=Specifies the type of the source document or source line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
                 Editable=FALSE;
                 Style=Strong;
@@ -357,7 +357,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -367,7 +367,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Speicherort des Bedarfsbelegs an, aus dem das Fenster "Artikelverfügbarkeit nach Ereignis" geöffnet wurde.;
                            ENU=Specifies the location of the demand document, from which the Item Availability by Event window was opened.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -377,7 +377,7 @@
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Bedarf des Artikels an.;
                            ENU=Specifies the item's total demand.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gross Requirement";
                 Editable=FALSE;
                 Style=Strong;
@@ -386,7 +386,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie sich der Artikel im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                            ENU=Specifies how the how the item will develop over time according to supply and demand events.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Requirement";
                 Editable=FALSE;
                 Style=Strong;
@@ -395,7 +395,7 @@
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Artikel in bestehenden Beschaffungsaufträgen an.;
                            ENU=Specifies the sum of items on existing supply orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Scheduled Receipt";
                 Editable=FALSE;
                 Style=Strong;
@@ -404,7 +404,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie sich der Artikel im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                            ENU=Specifies how the how the item will develop over time according to supply and demand events.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Receipt";
                 Editable=FALSE;
                 Style=Strong;
@@ -413,7 +413,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen fertig gestellter Menge und geplanter Menge im Fertigungsauftrag an.;
                            ENU=Specifies the difference between the finished quantity and the planned quantity on the production order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Quantity (Base)";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -436,7 +436,7 @@
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die bei der Absatzplanung angefordert wird und auf der die Verfügbarkeitszahl basiert.;
                            ENU=Specifies the quantity that is demanded on the production forecast that the availability figure is based on.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Forecast;
                 Editable=FALSE;
                 Style=Strong;
@@ -445,7 +445,7 @@
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerbestand des Artikels an, einschließlich des voraussichtlichen Bedarfs aus Absatzplanungen oder Rahmenaufträgen.;
                            ENU=Specifies the item's inventory, including anticipated demand from production forecasts or blanket sales orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr="Forecasted Projected Inventory";
                 Editable=FALSE;
@@ -455,7 +455,7 @@
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die für die Absatzplanung verbleibt, nachdem die Planungsmenge in der Verfügbarkeitszeile verbraucht wurde.;
                            ENU=Specifies the quantity that remains on the production forecast, after the forecast quantity on the availability line has been consumed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Forecast";
                 Editable=FALSE;
                 Style=Strong;
@@ -482,7 +482,7 @@
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerbestand des Artikels an, einschließlich der vorgeschlagenen Lieferungen in Planungs- oder Bestellvorschlagszeilen.;
                            ENU=Specifies the item's inventory, including the suggested supplies that occur in planning or requisition worksheet lines.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr="Suggested Projected Inventory";
                 Editable=FALSE;

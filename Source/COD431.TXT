@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.02,IC;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -43,6 +43,25 @@
         CopyICOutboxTransaction."Line Action"::"Return to Inbox");
       ReturnToInbox(CopyICOutboxTransaction);
       CancelTrans(CopyICOutboxTransaction);
+    END;
+
+    LOCAL PROCEDURE ModifyAndRunOutboxTransactionNo@7(ICOutboxTransactionNo@1002 : Integer);
+    VAR
+      ICOutboxTransaction@1001 : Record 414;
+    BEGIN
+      ICOutboxTransaction.SETRANGE("Transaction No.",ICOutboxTransactionNo);
+      IF ICOutboxTransaction.FINDFIRST THEN BEGIN
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction.MODIFY;
+        RunOutboxTransactions(ICOutboxTransaction);
+      END;
+    END;
+
+    PROCEDURE ProcessAutoSendOutboxTransactionNo@9(ICOutboxTransactionNo@1002 : Integer);
+    BEGIN
+      CompanyInfo.GET;
+      IF CompanyInfo."Auto. Send Transactions" THEN
+        ModifyAndRunOutboxTransactionNo(ICOutboxTransactionNo);
     END;
 
     LOCAL PROCEDURE SendToExternalPartner@1(VAR ICOutboxTrans@1000 : Record 414);
@@ -243,12 +262,6 @@
         UNTIL ICOutboxTransaction.NEXT = 0
     END;
 
-    PROCEDURE CallSendToInternalPartner_FN@5079200(VAR ICOutboxTransaction_PT@5079200 : Record 414);
-    BEGIN
-      // Fashion IC
-      SendToInternalPartner(ICOutboxTransaction_PT);
-    END;
-
     LOCAL PROCEDURE CreateEmailItem@8(VAR EmailItem@1000 : Record 9500;SendTo@1001 : Text[250];Subject@1002 : Text[250];AttachmentFilePath@1003 : Text[250];AttachmentFileName@1004 : Text[250]);
     BEGIN
       EmailItem.Init;
@@ -264,9 +277,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

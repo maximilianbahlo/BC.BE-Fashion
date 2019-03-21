@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -155,7 +155,6 @@
     END;
 
     [TryFunction]
-    [Internal]
     PROCEDURE GetXMLStructure@1(VAR XMLBuffer@1000 : Record 1235;ServiceURL@1001 : Text);
     VAR
       XMLBufferWriter@1003 : Codeunit 1235;
@@ -210,6 +209,20 @@
       JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Update Currency Exchange Rates");
       IF JobQueueEntry.FINDFIRST THEN
         PAGE.RUN(PAGE::"Job Queue Entry Card",JobQueueEntry);
+    END;
+
+    [External]
+    PROCEDURE SetupService@9();
+    BEGIN
+      OnBeforeSetupCurrencyExchRateService(Rec);
+      IF ISEMPTY THEN
+        CODEUNIT.RUN(CODEUNIT::"Set Up Curr Exch Rate Service");
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnBeforeSetupCurrencyExchRateService@8(VAR CurrExchRateUpdateSetup@1000 : Record 1650);
+    BEGIN
     END;
 
     BEGIN

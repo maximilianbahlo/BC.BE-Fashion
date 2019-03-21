@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -137,6 +137,22 @@
   {
     VAR
       JobLogEntryNo@1000 : Integer;
+
+    PROCEDURE FindFilteredRec@63(RecordRef@1001 : RecordRef;VAR OutOfMapFilter@1002 : Boolean) Found : Boolean;
+    VAR
+      OutlookSynchNAVMgt@1000 : Codeunit 5301;
+      TempRecRef@1004 : RecordRef;
+    BEGIN
+      TempRecRef.OPEN(RecordRef.NUMBER,TRUE);
+      OutlookSynchNAVMgt.CopyRecordReference(RecordRef,TempRecRef,FALSE);
+      IF "Table ID" = RecordRef.NUMBER THEN
+        SetRecordRefFilter(TempRecRef)
+      ELSE
+        SetIntRecordRefFilter(TempRecRef);
+      Found := TempRecRef.FIND;
+      OutOfMapFilter := NOT Found;
+      TempRecRef.CLOSE;
+    END;
 
     [External]
     PROCEDURE FindMapping@16(TableNo@1001 : Integer;PrimaryKey@1000 : Variant) : Boolean;

@@ -1,0 +1,86 @@
+﻿OBJECT Report 5172 Delete Expired Sales Quotes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=NAVW113.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abgelaufene Verkaufsangebote löschen;
+               ENU=Delete Expired Sales Quotes];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table36;
+               DataItemTableView=WHERE(Document Type=CONST(Quote));
+               OnPreDataItem=BEGIN
+                               SETFILTER("Quote Valid Until Date",'<%1&<>%2',ValidToDate,0D);
+                               CounterTotal := COUNT;
+                               IF CounterTotal = 0 THEN BEGIN
+                                 MESSAGE(NothingToDeleteMsg);
+                                 CurrReport.BREAK;
+                               END;
+
+                               IF NOT CONFIRM(STRSUBSTNO(ConfirmQst,ValidToDate),FALSE) THEN
+                                 CurrReport.BREAK;
+
+                               DELETEALL(TRUE);
+                             END;
+
+               OnPostDataItem=BEGIN
+                                IF CounterTotal > 0 THEN
+                                  MESSAGE(QuotesDeletedMsg,CounterTotal)
+                              END;
+
+               ReqFilterFields=No.,Sell-to Customer No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   ValidToDate := WORKDATE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1   ;    ;Container ;
+                  ContainerType=ContentArea }
+
+      { 2   ;1   ;Field     ;
+                  Name=ValidToDate;
+                  CaptionML=[DEU=Gültig bis-Datum;
+                             ENU=Valid to date];
+                  ToolTipML=[DEU=Gibt an, wie lange das Angebot gültig ist.;
+                             ENU=Specifies how long the quote is valid.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ValidToDate }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      CounterTotal@1000 : Integer;
+      NothingToDeleteMsg@1001 : TextConst 'DEU=Es gibt nichts zu löschen.;ENU=There is nothing to delete.';
+      QuotesDeletedMsg@1002 : TextConst '@@@=%1 - number of quotes.;DEU=Gelöschte Angebote: %1.;ENU=Quotes deleted: %1.';
+      ConfirmQst@1003 : TextConst '@@@=%1 - date;DEU=Alle Angebote mit einem "Gültig bis-Datum für Angebot" kleiner als %1 werden gelöscht. Möchten Sie fortfahren?;ENU=All quotes with Quote Valid To Date less than %1 will be deleted. Do you want to continue?';
+      ValidToDate@1004 : Date;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

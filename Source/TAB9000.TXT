@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                Customized := TRUE;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Benutzergruppe;
                ENU=User Group];
     LookupPageID=Page9830;
@@ -120,7 +121,6 @@
       UserGroupMember.INSERT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ExportUserGroups@1(FileName@1000 : Text) : Text;
     VAR
       TempBlob@1004 : Record 99008535;
@@ -138,7 +138,6 @@
       EXIT(FileManagement.BLOBExport(TempBlob,FileName,FALSE));
     END;
 
-    [Internal]
     PROCEDURE ImportUserGroups@2(FileName@1000 : Text);
     VAR
       TempBlob@1004 : Record 99008535;

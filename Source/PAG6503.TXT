@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -64,7 +64,7 @@
                                  ENU=&Cancel Reservation];
                       ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
-                      ApplicationArea=#ItemTracking;
+                      ApplicationArea=#Reservation;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT EnableReservations THEN
@@ -101,7 +101,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Reservierung an.;
                            ENU=Specifies the status of the reservation.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reservation Status";
                 Visible=FALSE }
 
@@ -116,20 +116,20 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunftsart der Reservierungsposten verknüpft ist.;
                            ENU=Specifies for which source type the reservation entry is related to.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source Type";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunfts-ID der Reservierungsposten verknüpft ist.;
                            ENU=Specifies which source ID the reservation entry is related to.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Source ID" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort der Artikel an, die in diesem Posten reserviert wurden.;
                            ENU=Specifies the Location of the items that have been reserved in the entry.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 30  ;2   ;Field     ;
@@ -147,13 +147,13 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Lagerzugang der reservierten Artikel erwartet wird.;
                            ENU=Specifies the date on which the reserved items are expected to enter inventory.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Expected Receipt Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der im Posten reserviert wurde.;
                            ENU=Specifies the quantity of the item that has been reserved in the entry.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Quantity (Base)" }
 
     { 12  ;2   ;Field     ;
@@ -161,7 +161,7 @@
                            ENU=Reserved Qty. (Base)];
                 ToolTipML=[DEU=Gibt die Menge an, die für den Artikel reserviert wurde.;
                            ENU=Specifies the quantity that has been reserved for the item.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr=ReservedQtyBase;
                 Editable=FALSE }
 
@@ -170,7 +170,7 @@
                            ENU=Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die für Reservierungen verfügbar ist.;
                            ENU=Specifies the quantity of the item that is available for reservation.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserve;
                 Editable=FALSE }
@@ -180,7 +180,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
                            ENU=Specifies the quantity of the item that is reserved for the document type.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine }
 
@@ -188,13 +188,11 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -234,8 +232,8 @@
       QtyToReserve@1026 : Decimal;
       CaptionText@1029 : Text[80];
       EnableReservations@1030 : Boolean;
-      FunctionButton1Visible@19004938 : Boolean INDATASET;
-      FunctionButton2Visible@19075899 : Boolean INDATASET;
+      FunctionButton1Visible@8739 : Boolean INDATASET;
+      FunctionButton2Visible@9714 : Boolean INDATASET;
 
     [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);

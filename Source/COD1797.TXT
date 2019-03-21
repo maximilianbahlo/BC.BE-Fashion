@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -76,6 +76,34 @@
       PaymentTerms.VALIDATE("Due Date Calculation",DueDateCalculationToSet);
       PaymentTerms.INSERT(TRUE);
       EXIT(PaymentTerms.Code);
+    END;
+
+    PROCEDURE CreateTerritoryIfNeeded@11(CodeToSet@1001 : Code[10];Name@1002 : Text[50]) : Code[10];
+    VAR
+      Territory@1000 : Record 286;
+    BEGIN
+      IF Territory.GET(CodeToSet) THEN
+        EXIT(CodeToSet);
+
+      Territory.INIT;
+      Territory.VALIDATE(Code,CodeToSet);
+      Territory.VALIDATE(Name,Name);
+      Territory.INSERT(TRUE);
+      EXIT(Territory.Code);
+    END;
+
+    PROCEDURE CreateTaxAreaIfNeeded@13(CodeToSet@1001 : Code[20];Description@1002 : Text[50]) : Code[20];
+    VAR
+      TaxArea@1000 : Record 318;
+    BEGIN
+      IF TaxArea.GET(CodeToSet) THEN
+        EXIT(CodeToSet);
+
+      TaxArea.INIT;
+      TaxArea.VALIDATE(Code,CodeToSet);
+      TaxArea.VALIDATE(Description,Description);
+      TaxArea.INSERT(TRUE);
+      EXIT(TaxArea.Code);
     END;
 
     PROCEDURE CreatePaymentMethodIfNeeded@6(CodeToSet@1002 : Code[10];DescriptionToSet@1001 : Text[50]) : Code[10];
@@ -330,6 +358,50 @@
       TempDimensionSetEntry.VALIDATE("Dimension Value Code",DimensionValueCode);
       TempDimensionSetEntry.INSERT(TRUE);
       EXIT(DimensionManagement.GetDimensionSetID(TempDimensionSetEntry));
+    END;
+
+    [External]
+    PROCEDURE SetAlternativeContact@56(NameToSet@1003 : Text[50];AddressToSet@1004 : Text[50];Address2ToSet@1005 : Text[50];PostCodeToSet@1006 : Code[20];CityToSet@1007 : Text[30];CountryToSet@1012 : Code[10];EmailToset@1008 : Text[80];PhoneNoToSet@1009 : Text[30];FaxToSet@1010 : Text[30];MobileNoToSet@1011 : Text[30];LinkToTable@1013 : Integer;EntityNo@1014 : Code[20]);
+    VAR
+      Contact@1000 : Record 5050;
+      ContactBusinessRelation@1001 : Record 5054;
+      MarketingSetup@1002 : Record 5079;
+    BEGIN
+      IF NOT MarketingSetup.GET THEN
+        EXIT;
+
+      IF LinkToTable = DATABASE::Vendor THEN BEGIN
+        ContactBusinessRelation.SETRANGE("Business Relation Code",MarketingSetup."Bus. Rel. Code for Vendors");
+        ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Vendor);
+        ContactBusinessRelation.SETRANGE("No.",EntityNo);
+        IF NOT ContactBusinessRelation.FINDFIRST THEN
+          EXIT;
+      END ELSE
+        IF LinkToTable = DATABASE::Customer THEN BEGIN
+          ContactBusinessRelation.SETRANGE("Business Relation Code",MarketingSetup."Bus. Rel. Code for Customers");
+          ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+          ContactBusinessRelation.SETRANGE("No.",EntityNo);
+          IF NOT ContactBusinessRelation.FINDFIRST THEN
+            EXIT;
+        END ELSE
+          EXIT;
+
+      Contact.INIT;
+      Contact.VALIDATE(Name,NameToSet);
+      Contact.VALIDATE(Address,AddressToSet);
+      Contact.VALIDATE("Address 2",Address2ToSet);
+      Contact.VALIDATE("Post Code",PostCodeToSet);
+      Contact.VALIDATE(City,CityToSet);
+      Contact.VALIDATE("Country/Region Code",CountryToSet);
+      Contact.VALIDATE("E-Mail",EmailToset);
+      Contact.VALIDATE("Phone No.",PhoneNoToSet);
+      Contact.VALIDATE("Fax No.",FaxToSet);
+      Contact.VALIDATE("Mobile Phone No.",MobileNoToSet);
+      Contact.VALIDATE(Type,Contact.Type::Person);
+      Contact.VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+      ContactBusinessRelation.CALCFIELDS("Contact Name");
+      Contact.VALIDATE("Company Name",ContactBusinessRelation."Contact Name");
+      Contact.INSERT(TRUE);
     END;
 
     BEGIN

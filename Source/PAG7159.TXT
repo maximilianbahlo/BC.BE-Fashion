@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,6 @@
            END;
 
     OnOpenPage=BEGIN
-                 CanRunDotNet := FileManagement.CanRunDotNetOnClient;
                  CurrentAnalysisArea := CurrentAnalysisArea::Inventory;
 
                  GLSetup.GET;
@@ -64,7 +63,7 @@
                                  ENU=Reverse Lines and Columns];
                       ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
                                  ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Dimensions;
                       Image=Undo;
                       OnAction=VAR
                                  TempDimCode@1001 : Text[30];
@@ -86,8 +85,7 @@
                                  ENU=Export to Excel];
                       ToolTipML=[DEU=Exportiert die Informationen im Analysebericht in Excel.;
                                  ENU=Export the information in the analysis report to Excel.];
-                      ApplicationArea=#Advanced;
-                      Visible=CanRunDotNet;
+                      ApplicationArea=#Dimensions;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ItemAnalysisViewEntry@1000 : Record 7154;
@@ -98,8 +96,7 @@
                                    ItemAnalysisViewEntry,DateFilter,ItemFilter,Dim1Filter,Dim2Filter,Dim3Filter,LocationFilter);
                                  ItemAnalysisViewEntry.FINDFIRST;
                                  ItemAnalysisViewToExcel.ExportData(
-                                   ItemAnalysisViewEntry,LineDimCode,ColumnDimCode,ValueType,
-                                   PeriodType,ShowColumnName,DateFilter,ItemFilter,BudgetFilter,
+                                   ItemAnalysisViewEntry,ShowColumnName,DateFilter,ItemFilter,BudgetFilter,
                                    Dim1Filter,Dim2Filter,Dim3Filter,ShowActualBudget,LocationFilter,ShowOppositeSign);
                                END;
                                 }
@@ -111,7 +108,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt den tatsächlichen Analysebericht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the actual analysis report according to the selected filters and options.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -132,7 +129,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -146,7 +143,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -171,7 +168,7 @@
                            ENU=Analysis View Code];
                 ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
                            ENU=Specifies the code for the analysis view that the filter belongs to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=CurrentItemAnalysisViewCode;
                 OnValidate=BEGIN
                              ItemAnalysisMgt.CheckAnalysisView(CurrentAnalysisArea,CurrentItemAnalysisViewCode,ItemAnalysisView);
@@ -200,7 +197,7 @@
                            ENU=Show as Lines];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=LineDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -235,7 +232,7 @@
                            ENU=Show as Columns];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Spalten anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as columns in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ColumnDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -271,7 +268,7 @@
                            ENU=Specifies how data is shown in the analysis view.];
                 OptionCaptionML=[DEU=Verkaufsbetrag,Lagerbestandswert,Menge;
                                  ENU=Sales Amount,Inventory Value,Quantity];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ValueType }
 
     { 1907524401;1;Group  ;
@@ -283,12 +280,12 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
-                             ApplicationManagement@1002 : Codeunit 1;
+                             TextManagement@1000 : Codeunit 41;
                            BEGIN
-                             IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(DateFilter);
                              ItemStatisticsBuffer.SETFILTER("Date Filter",DateFilter);
                              DateFilter := ItemStatisticsBuffer.GETFILTER("Date Filter");
                              InternalDateFilter := DateFilter;
@@ -303,7 +300,7 @@
                            ENU=Item Filter];
                 ToolTipML=[DEU=Legt einen Filter zum Angeben der Artikel fest, für die Werte im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter to specify the items for which values will be shown in the matrix window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              ItemStatisticsBuffer.SETFILTER("Item Filter",ItemFilter);
@@ -328,7 +325,7 @@
                            ENU=Location Filter];
                 ToolTipML=[DEU=Gibt den Filter an, mit dem Inventurposten analysiert werden sollen.;
                            ENU=Specifies the filter through which you want to analyze inventory entries.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=LocationFilter;
                 OnValidate=BEGIN
                              ItemStatisticsBuffer.SETFILTER("Location Filter",LocationFilter);
@@ -460,7 +457,7 @@
                            ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=RoundingFactor }
 
     { 4   ;2   ;Field     ;
@@ -468,7 +465,7 @@
                            ENU=Show Column Name];
                 ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
                            ENU=Specifies that the names of columns are shown in the matrix window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(MATRIX_Step::Same);
@@ -480,7 +477,7 @@
                            ENU=Show Opposite Sign];
                 ToolTipML=[DEU=Gibt an, ob Sollbeträge als negative Beträge mit Minuszeichen und Habenbeträge als positive Beträge im Matrixfenster angezeigt werden.;
                            ENU=Specifies whether to show debits as negative amounts (with minus signs) and credits as positive amounts in the matrix window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowOppositeSign;
                 MultiLine=Yes }
 
@@ -495,7 +492,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -509,7 +506,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
 
@@ -522,7 +519,6 @@
       ItemAnalysisView@1023 : Record 7152;
       ItemStatisticsBuffer@1011 : Record 5821;
       ItemAnalysisMgt@1002 : Codeunit 7153;
-      FileManagement@1025 : Codeunit 419;
       MATRIX_CaptionSet@1131 : ARRAY [32] OF Text[80];
       MATRIX_CaptionRange@1132 : Text;
       FirstColumn@1018 : Text;
@@ -556,7 +552,6 @@
       Dim1FilterEnable@19054192 : Boolean INDATASET;
       Dim2FilterEnable@19062512 : Boolean INDATASET;
       Dim3FilterEnable@19011605 : Boolean INDATASET;
-      CanRunDotNet@1031 : Boolean;
 
     LOCAL PROCEDURE MATRIX_GenerateColumnCaptions@1145(MATRIX_SetWanted@1000 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR

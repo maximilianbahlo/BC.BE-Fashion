@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -97,7 +97,7 @@
                 Name=Balance Due (LCY);
                 CaptionML=[DEU=Fälliger Saldo (MW);
                            ENU=Balance Due (LCY)];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CalcOverDueBalance;
                 CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(WORKDATE)));
                 OnDrillDown=VAR
@@ -120,6 +120,33 @@
                 ApplicationArea=#Prepayments;
                 SourceExpr=GetInvoicedPrepmtAmountLCY }
 
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der vorgenommenen Zahlungen an den Kreditor an.;
+                           ENU=Specifies the sum of payments paid to the vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payments (LCY)" }
+
+    { 3   ;1   ;Field     ;
+                Name=LastPaymentDate;
+                CaptionML=[DEU=Letztes Fälligkeitsdatum;
+                           ENU=Last Payment Date];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der letzten Zahlung an, die an den Kreditor getätigt wurde.;
+                           ENU=Specifies the posting date of the last payment paid to the vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetLastPaymentDate;
+                OnDrillDown=VAR
+                              VendorLedgerEntry@1001 : Record 25;
+                              VendorLedgerEntries@1000 : Page 29;
+                            BEGIN
+                              CLEAR(VendorLedgerEntries);
+                              SetFilterLastPaymentDateEntry(VendorLedgerEntry);
+                              IF VendorLedgerEntry.FINDLAST THEN
+                                VendorLedgerEntries.SETRECORD(VendorLedgerEntry);
+                              VendorLedgerEntries.SETTABLEVIEW(VendorLedgerEntry);
+                              VendorLedgerEntries.RUN;
+                            END;
+                             }
+
   }
   CODE
   {
@@ -137,6 +164,23 @@
     PROCEDURE SetVendorNoVisibility@2(Visible@1000 : Boolean);
     BEGIN
       ShowVendorNo := Visible;
+    END;
+
+    LOCAL PROCEDURE GetLastPaymentDate@1() : Date;
+    VAR
+      VendorLedgerEntry@1000 : Record 25;
+    BEGIN
+      SetFilterLastPaymentDateEntry(VendorLedgerEntry);
+      IF VendorLedgerEntry.FINDLAST THEN;
+      EXIT(VendorLedgerEntry."Posting Date");
+    END;
+
+    LOCAL PROCEDURE SetFilterLastPaymentDateEntry@3(VAR VendorLedgerEntry@1000 : Record 25);
+    BEGIN
+      VendorLedgerEntry.SETCURRENTKEY("Document Type","Vendor No.","Posting Date","Currency Code");
+      VendorLedgerEntry.SETRANGE("Vendor No.","No.");
+      VendorLedgerEntry.SETRANGE("Document Type",VendorLedgerEntry."Document Type"::Payment);
+      VendorLedgerEntry.SETRANGE(Reversed,FALSE);
     END;
 
     BEGIN

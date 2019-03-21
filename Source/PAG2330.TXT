@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=USt-ID;
-               ENU=VAT Registration No.];
+    CaptionML=[DEU=" ";
+               ENU=" "];
     DeleteAllowed=No;
     SourceTable=Table79;
     PageType=CardPart;
@@ -144,6 +144,8 @@
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Telefonnummer;
+                           ENU=Phone Number];
                 ToolTipML=[DEU=Gibt die Telefonnummer Ihres Mandanten an.;
                            ENU=Specifies your company's phone number.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       NoSeries := Cont."No. Series";
       Cont.VALIDATE("E-Mail",Cust."E-Mail");
       Cont.TRANSFERFIELDS(Cust);
+      OnAfterTransferFieldsFromCustToCont(Cont,Cust);
       Cont."No." := ContNo ;
       Cont."No. Series" := NoSeries;
       Cont.VALIDATE(Name);
@@ -87,6 +88,7 @@
       WITH Cont DO BEGIN
         INIT;
         TRANSFERFIELDS(Cust);
+        OnAfterTransferFieldsFromCustToCont(Cont,Cust);
         VALIDATE(Name);
         VALIDATE("E-Mail");
         "No." := '';
@@ -109,7 +111,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE InsertNewContactPerson@4(VAR Cust@1001 : Record 18;LocalCall@1003 : Boolean);
     VAR
       ContComp@1000 : Record 5050;
@@ -155,6 +156,27 @@
               Contact.DELETE(TRUE);
           UNTIL NEXT = 0;
       END;
+    END;
+
+    PROCEDURE ContactNameIsBlank@7(CustomerNo@1000 : Code[20]) : Boolean;
+    VAR
+      Contact@1001 : Record 5050;
+      ContactBusinessRelation@1002 : Record 5054;
+    BEGIN
+      WITH ContactBusinessRelation DO BEGIN
+        SETCURRENTKEY("Link to Table","No.");
+        SETRANGE("Link to Table","Link to Table"::Customer);
+        SETRANGE("No.",CustomerNo);
+        IF NOT FINDFIRST THEN
+          EXIT(FALSE);
+        Contact.GET("Contact No.");
+        EXIT(Contact.Name = '');
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFieldsFromCustToCont@8(VAR Contact@1000 : Record 5050;Customer@1001 : Record 18);
+    BEGIN
     END;
 
     BEGIN

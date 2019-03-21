@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=XML-Schema-Viewer;
-               ENU=XML Schema Viewer];
+    CaptionML=[DEU=SEPA-Schema-Viewer;
+               ENU=SEPA Schema Viewer];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table9610;
     SourceTableView=SORTING(XML Schema Code,Sort Key);
     PageType=List;
+    UsageCategory=Tasks;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ansicht,Auswahl,Navigate;
                                 ENU=New,Process,Report,View,Selection,Navigate];
     OnOpenPage=BEGIN
@@ -248,7 +250,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Typ an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies a type. This field is intended only for internal use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Node Type";
                 Visible=FALSE;
                 Editable=FALSE }

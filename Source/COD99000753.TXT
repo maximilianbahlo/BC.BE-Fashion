@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
           RoutingLine."Routing No." := RoutingHeader."No.";
           RoutingLine."Version Code" := ToVersionCode;
           RoutingLine.INSERT;
+          OnCopyRountingOnAfterRoutingLineInsert(RoutingLine,RoutingLine2);
         UNTIL RoutingLine2.NEXT = 0;
 
       FromRoutingTool.SETRANGE("Routing No.",FromRoutingHeaderNo);
@@ -146,6 +147,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDeleteRouting@3(VAR RoutingHeader@1000 : Record 99000763;ToVersionCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyRountingOnAfterRoutingLineInsert@4(VAR RoutingLineTo@1000 : Record 99000764;VAR RoutingLineFrom@1001 : Record 99000764);
     BEGIN
     END;
 

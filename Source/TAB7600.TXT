@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                               ENU=Name] }
     { 3   ;   ;Customized Changes Exist;Boolean   ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Customized Calendar Change" WHERE (Base Calendar Code=FIELD(Code)));
-                                                   CaptionML=[DEU=Spezifische Änderungen vorh.;
+                                                   CaptionML=[DEU=Benutzerdefinierte Änderungen vorh.;
                                                               ENU=Customized Changes Exist];
                                                    Editable=No }
   }
@@ -49,7 +49,7 @@
   {
     VAR
       BaseCalendarLine@1001 : Record 7601;
-      Text001@1002 : TextConst 'DEU="Sie können diesen Datensatz nicht löschen. Es sind spezifische Kalenderänderungen für den Kalendercode=<%1> vorhanden.";ENU="You cannot delete this record. Customized calendar changes exist for calendar code=<%1>."';
+      Text001@1002 : TextConst 'DEU="Sie können diesen Datensatz nicht löschen. Es sind benutzerdefinierte Kalenderänderungen für den Kalendercode=<%1> vorhanden.";ENU="You cannot delete this record. Customized calendar changes exist for calendar code=<%1>."';
 
     BEGIN
     END.

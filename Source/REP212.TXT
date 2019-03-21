@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -494,7 +494,7 @@
                SourceExpr="Sales Line"."No." }
 
     { 159 ;4   ;Column  ;Type_SalesLine      ;
-               SourceExpr="Sales Line".Type }
+               SourceExpr=FORMAT("Sales Line".Type) }
 
     { 7   ;4   ;Column  ;LineNo_SalesLine    ;
                SourceExpr="Sales Line"."Line No." }

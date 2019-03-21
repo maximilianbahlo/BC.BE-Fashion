@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,13 +33,13 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
       DeleteItemTracking@1017 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@1(ProdOrderComp@1000 : Record 5407;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
+    PROCEDURE CreateReservation@1(ProdOrderComp@1000 : Record 5407;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -136,16 +136,8 @@
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
       FilterReservFor(ReservEntry,ProdOrderComp);
-      EXIT(ReservEntry.FINDLAST);
-    END;
-
-    LOCAL PROCEDURE ReservEntryExist@11(ProdOrderComp@1000 : Record 5407) : Boolean;
-    VAR
-      ReservEntry@1001 : Record 337;
-    BEGIN
-      ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
-      FilterReservFor(ReservEntry,ProdOrderComp);
-      EXIT(NOT ReservEntry.ISEMPTY);
+      IF NOT ReservEntry.ISEMPTY THEN
+        EXIT(ReservEntry.FINDLAST);
     END;
 
     [External]
@@ -208,6 +200,8 @@
       IF NewProdOrderComp."Line No." <> OldProdOrderComp."Line No." THEN
         HasError := TRUE;
 
+      OnVerifyChangeOnBeforeHasError(NewProdOrderComp,OldProdOrderComp,HasError,ShowError);
+
       IF HasError THEN
         IF (NewProdOrderComp."Item No." <> OldProdOrderComp."Item No.") OR
            FindReservEntry(NewProdOrderComp,TempReservEntry)
@@ -223,8 +217,7 @@
           ReservMgt.AutoTrack(NewProdOrderComp."Remaining Qty. (Base)");
         END;
 
-      IF HasError OR (NewProdOrderComp."Due Date" <> OldProdOrderComp."Due Date")
-      THEN BEGIN
+      IF HasError OR (NewProdOrderComp."Due Date" <> OldProdOrderComp."Due Date") THEN BEGIN
         AssignForPlanning(NewProdOrderComp);
         IF (NewProdOrderComp."Item No." <> OldProdOrderComp."Item No.") OR
            (NewProdOrderComp."Variant Code" <> OldProdOrderComp."Variant Code") OR
@@ -354,9 +347,11 @@
 
     [External]
     PROCEDURE DeleteLineConfirm@20(VAR ProdOrderComp@1000 : Record 5407) : Boolean;
+    VAR
+      ReservationEntry@1001 : Record 337;
     BEGIN
       WITH ProdOrderComp DO BEGIN
-        IF NOT ReservEntryExist(ProdOrderComp) THEN
+        IF NOT FindReservEntry(ProdOrderComp,ReservationEntry) THEN
           EXIT(TRUE);
 
         ReservMgt.SetProdOrderComponent(ProdOrderComp);
@@ -504,6 +499,11 @@
         TransLine."Variant Code",TransLine."Transfer-to Code",TransLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(ProdOrderComp,TransLine.Description,TransLine."Receipt Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@21(NewProdOrderComp@1000 : Record 5407;OldProdOrderComp@1001 : Record 5407;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

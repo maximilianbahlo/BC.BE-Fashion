@@ -2,21 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Preise;
                ENU=Prices];
-    ModifyAllowed=No;
     SourceTable=Table27;
     DataCaptionExpr=Description;
     SourceTableView=SORTING(Description);
     PageType=List;
-    CardPageID=BC O365 Item Card;
     RefreshOnActivate=Yes;
     OnInit=VAR
              O365SalesInitialSetup@6115 : Record 2110;
@@ -43,24 +41,24 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Bearbeiten;
                                  ENU=Edit];
-                      ToolTipML=[DEU=Die Preiskarte öffnen;
-                                 ENU=Opens the Price Card];
+                      ToolTipML=[DEU=Öffnet den Preis.;
+                                 ENU=Opens the Price.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      OnAction=BEGIN
-                                 PAGE.RUN(PAGE::"BC O365 Item Card",Rec);
-                               END;
-                                }
+                      RunObject=Page 2317;
+                      RunPageOnRec=Yes;
+                      Visible=FALSE }
       { 9       ;1   ;Action    ;
-                      Name=New;
-                      CaptionML=[DEU=Neuer Preis;
-                                 ENU=New price];
-                      ToolTipML=[DEU=Einen neuen Preis erstellen;
-                                 ENU=Create a new price];
+                      Name=_NEW_TEMP_;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Einen neuen Preis erstellen.;
+                                 ENU=Create a new price.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       RunObject=Page 2317;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
-                      Image=Invoicing-MDL-New;
+                      Image=NewItem;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
     }
   }
@@ -87,11 +85,7 @@
                 ToolTipML=[DEU=Gibt an, was Sie verkaufen.;
                            ENU=Specifies what you are selling.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Description;
-                OnDrillDown=BEGIN
-                              PAGE.RUNMODAL(PAGE::"BC O365 Item Card",Rec);
-                            END;
-                             }
+                SourceExpr=Description }
 
     { 38  ;2   ;Field     ;
                 CaptionML=[DEU=Preis;
@@ -105,8 +99,8 @@
 
     { 6   ;2   ;Field     ;
                 Name=<Unit Price>;
-                CaptionML=[DEU=Preis ist pro;
-                           ENU=Price is per];
+                CaptionML=[DEU=Preis pro;
+                           ENU=Price per];
                 ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
                            ENU=Specifies the price for one unit.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;

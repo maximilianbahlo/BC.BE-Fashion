@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -124,21 +124,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reason Code" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Stockout Warning" }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Location Code" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Posting Date" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Inventory To Date" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Document No." }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -171,9 +156,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

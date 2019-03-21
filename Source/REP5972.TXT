@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,19 @@
                    CompanyInfo.GET;
                    ServiceSetup.GET;
                    FormatDocument.SetLogoPosition(ServiceSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF "Service Contract Header".FINDSET THEN
+                       REPEAT
+                         IF "Service Contract Header"."Contact No." <> '' THEN
+                           SegManagement.LogDocument(24,"Service Contract Header"."Contract No.",0,0,DATABASE::Contact,
+                             "Service Contract Header"."Contact No.","Service Contract Header"."Salesperson Code",'','','')
+                         ELSE
+                           SegManagement.LogDocument(24,"Service Contract Header"."Contract No.",0,0,DATABASE::Customer,
+                             "Service Contract Header"."Customer No.","Service Contract Header"."Salesperson Code",'','','')
+                       UNTIL "Service Contract Header".NEXT = 0;
                  END;
 
   }
@@ -32,16 +45,6 @@
                                   ShowShippingAddr := "Ship-to Code" <> '' ;
                                   IF ShowShippingAddr THEN
                                     FormatAddr.ServContractShipto(ShipToAddr,"Service Contract Header");
-
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN BEGIN
-                                      IF "Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          24,"Contract No.",0,0,DATABASE::Contact,"Contact No.","Salesperson Code",'','','')
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          24,"Contract No.",0,0,DATABASE::Customer,"Customer No.","Salesperson Code",'','','')
-                                    END;
                                 END;
 
                ReqFilterFields=Contract No.,Customer No.;
@@ -477,6 +480,13 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       CommentsCaptionLbl@7447 : TextConst 'DEU=Bemerkungen;ENU=Comments';
       ServCommentLine2DtCaptionLbl@7864 : TextConst 'DEU=Datum;ENU=Date';
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     PROCEDURE InitializeRequestComment@1(ShowCommentsFrom@1000 : Boolean);
     BEGIN

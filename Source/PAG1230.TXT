@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Debitor an, für den das Lastschriftmandat aktiviert ist.;
                            ENU=Specifies the customer that the direct-debit mandate is activated for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Planzeile aufteilen Projekt;
                ENU=Job Split Planning Line];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   NoOfLinesSplit := 0;
@@ -22,6 +23,7 @@
                      MESSAGE(Text001);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

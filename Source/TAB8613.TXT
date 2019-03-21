@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
                ERROR(Text004);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Pakettabelle konfigurieren;
                ENU=Config. Package Table];
   }
@@ -200,18 +201,19 @@
     { 28  ;   ;Processing Report ID;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Report));
                                                    CaptionML=[DEU=Verarbeitungsberichts-ID;
                                                               ENU=Processing Report ID] }
-    { 29  ;   ;Parent Table ID     ;Integer       ;TableRelation="Config. Package Table"."Table ID" WHERE (Package Code=FIELD(Package Code),
-                                                                                                           Parent Table ID=CONST(0));
+    { 29  ;   ;Parent Table ID     ;Integer       ;TableRelation="Config. Package Table"."Table ID" WHERE (Package Code=FIELD(Package Code));
                                                    OnValidate=VAR
-                                                                ConfigPackageTableChild@1000 : Record 8613;
+                                                                Levels@1003 : Integer;
                                                               BEGIN
                                                                 IF "Table ID" = "Parent Table ID" THEN
-                                                                  FIELDERROR("Parent Table ID",STRSUBSTNO(CannotBeEqualToErr,FIELDCAPTION("Table ID")));
+                                                                  ERROR(CannotBeItsOwnParentErr);
 
-                                                                ConfigPackageTableChild.SETRANGE("Package Code","Package Code");
-                                                                ConfigPackageTableChild.SETRANGE("Parent Table ID","Table ID");
-                                                                IF NOT ConfigPackageTableChild.ISEMPTY THEN
-                                                                  FIELDERROR("Parent Table ID",STRSUBSTNO(CannotBeSetDueToRelatedTablesErr,"Table ID"));
+                                                                Levels := CheckchildrenTables(Rec);
+                                                                Levels += CheckParentTables(Rec);
+
+                                                                // There should be no more than 2 level of parents, children or both for any table.
+                                                                IF Levels > 2 THEN
+                                                                  ERROR(CannotAddParentErr);
                                                               END;
 
                                                    CaptionML=[DEU=Übergeordnete Tabellen-ID;
@@ -241,8 +243,10 @@
       ConfigPackageMgt@1004 : Codeunit 8611;
       HideValidationDialog@1010 : Boolean;
       i@1007 : Integer;
-      CannotBeEqualToErr@1011 : TextConst '@@@=%1 - name of the field "Table ID";DEU=darf nicht mit %1 identisch sein.;ENU=cannot be equal to %1.';
-      CannotBeSetDueToRelatedTablesErr@1012 : TextConst '@@@=%1 - an integer value;DEU=muss 0 entsprechen, da zugehörige Tabellen mit der übergeordneten Tabellen-ID %1 vorhanden sind.;ENU=must be 0 because there are related tables, where Parent Table ID is %1.';
+      CannotAddParentErr@1033 : TextConst 'DEU=Es kann keine übergeordnete Tabelle hinzugefügt werden. Diese Tabelle ist bereits in einer Hierarchie mit drei Ebenen enthalten, und weitere Ebenen sind nicht zulässig.;ENU=Cannot add a parent table. This table is already included in a three-level hierarchy, which is the maximum.';
+      CannotBeItsOwnParentErr@1034 : TextConst 'DEU=Die übergeordnete Tabelle kann nicht hinzugefügt werden. Eine Tabelle kann nicht sich selbst über- oder untergeordnet sein.;ENU=Cannot add the parent table. A table cannot be its own parent or child.';
+      CircularDependencyErr@1035 : TextConst 'DEU=Die übergeordnete Tabelle kann nicht hinzugefügt werden. Die Tabelle ist bereits ein untergeordnetes Element der ausgewählten Registerkarte.;ENU=Cannot add the parent table. The table is already the child of the selected tab.';
+      ParentTableNotFoundErr@1036 : TextConst '@@@=%1 - Table number;DEU=Die Tabelle ''%1'' wurde nicht gefunden.;ENU=Cannot find table %1.';
 
     LOCAL PROCEDURE InitPackageFields@1() : Boolean;
     VAR
@@ -324,7 +328,6 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE InitDimensionFields@3();
     VAR
       Dimension@1002 : Record 348;
@@ -461,7 +464,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ShowPackageFields@11();
     BEGIN
       ShowFilteredPackageFields('');
@@ -588,7 +590,6 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
-    [Internal]
     PROCEDURE GetNoOfDatabaseRecords@15() : Integer;
     VAR
       ConfigXMLExchange@1002 : Codeunit 8614;
@@ -602,6 +603,48 @@
 
       RecRef.OPEN("Table ID",FALSE,"Company Filter (Source Table)");
       EXIT(RecRef.COUNT);
+    END;
+
+    LOCAL PROCEDURE CheckParentTables@31(ConfigPackageTable@1050 : Record 8613) : Integer;
+    VAR
+      ParentsFound@1001 : Integer;
+    BEGIN
+      IF ConfigPackageTable."Parent Table ID" <> 0 THEN
+        REPEAT
+          IF NOT ConfigPackageTable.GET(ConfigPackageTable."Package Code",ConfigPackageTable."Parent Table ID") THEN
+            ERROR(ParentTableNotFoundErr,ConfigPackageTable."Parent Table ID");
+          // Check there is no circular dependency
+          IF ConfigPackageTable."Parent Table ID" = "Table ID" THEN
+            ERROR(CircularDependencyErr);
+          ParentsFound += 1;
+          IF ParentsFound > 2 THEN
+            EXIT(ParentsFound);
+        UNTIL ConfigPackageTable."Parent Table ID" = 0;
+      EXIT(ParentsFound);
+    END;
+
+    LOCAL PROCEDURE CheckchildrenTables@32(ConfigPackageTable@1060 : Record 8613) : Integer;
+    VAR
+      childrenFound@1001 : Integer;
+      TempCounter@1002 : Integer;
+    BEGIN
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackageTable."Package Code");
+      ConfigPackageTable.SETRANGE("Parent Table ID",ConfigPackageTable."Table ID");
+      childrenFound := 0;
+      IF ConfigPackageTable.FINDSET THEN BEGIN
+        REPEAT
+          // Check there is no circular dependency
+          IF ConfigPackageTable."Table ID" = "Parent Table ID" THEN
+            ERROR(CircularDependencyErr);
+          TempCounter := CheckchildrenTables(ConfigPackageTable);
+          IF childrenFound < TempCounter THEN
+            childrenFound := TempCounter;
+          IF childrenFound > 2 THEN
+            EXIT(childrenFound)
+        UNTIL ConfigPackageTable.NEXT = 0;
+        childrenFound += 1;
+      END;
+      EXIT(childrenFound);
     END;
 
     BEGIN

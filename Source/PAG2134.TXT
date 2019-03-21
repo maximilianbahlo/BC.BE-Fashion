@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -89,7 +89,7 @@
       OnInsertMenuItems(Rec);
       InsertPageMenuItem(PAGE::"O365 Sync with Microsoft Apps",SyncMSAppsLbl,'');
 
-      IF ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone THEN BEGIN
+      IF NOT ClientTypeManagement.IsPhoneClientType THEN BEGIN
         InsertPageWithParameterMenuItem(
           PAGE::"O365 Import from Excel Wizard",
           DummyCustomer.TABLENAME,
@@ -104,7 +104,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnInsertMenuItems@2(VAR O365SettingsMenu@1000 : Record 2132);
     BEGIN
     END;

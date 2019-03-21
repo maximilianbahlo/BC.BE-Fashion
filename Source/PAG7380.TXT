@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                                  ENU=Item Card];
                       ToolTipML=[DEU=Detaillierte Informationen über den Artikel anzeigen oder bearbeiten.;
                                  ENU=View or edit detailed information about the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=Item }
@@ -73,7 +73,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 6   ;2   ;Field     ;
@@ -85,7 +85,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
                            ENU=Specifies the shelf number of the item for informational use.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
 

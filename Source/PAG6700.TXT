@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1261=rimd;
     CaptionML=[DEU=Exchange-Synchronisierung einrichten;
                ENU=Exchange Sync. Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table6700;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
                                 ENU=New,Process,Report,Navigate];
     OnOpenPage=VAR

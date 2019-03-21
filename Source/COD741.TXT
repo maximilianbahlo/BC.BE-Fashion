@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW113.01,NAVDE13.01;
   }
   PROPERTIES
   {
@@ -20,13 +20,19 @@
     VAR
       VATReportsConfiguration@1040 : Record 746;
       ErrorMessage@1041 : Record 700;
+      IsValidated@1001 : Boolean;
     BEGIN
       VATReportHeader.CheckIfCanBeReleased(VATReportHeader);
-      VATReportsConfiguration.SETRANGE("VAT Report Type",VATReportHeader."VAT Report Config. Code");
-      IF VATReportsConfiguration.FINDFIRST AND (VATReportsConfiguration."Validate Codeunit ID" <> 0) THEN
-        CODEUNIT.RUN(VATReportsConfiguration."Validate Codeunit ID",VATReportHeader)
-      ELSE
-        CODEUNIT.RUN(CODEUNIT::"VAT Report Validate",VATReportHeader);
+
+      IsValidated := FALSE;
+      OnBeforeValidate(VATReportHeader,IsValidated);
+      IF NOT IsValidated THEN BEGIN
+        VATReportsConfiguration.SETRANGE("VAT Report Type",VATReportHeader."VAT Report Config. Code");
+        IF VATReportsConfiguration.FINDFIRST AND (VATReportsConfiguration."Validate Codeunit ID" <> 0) THEN
+          CODEUNIT.RUN(VATReportsConfiguration."Validate Codeunit ID",VATReportHeader)
+        ELSE
+          CODEUNIT.RUN(CODEUNIT::"VAT Report Validate",VATReportHeader);
+      END;
 
       ErrorMessage.SetContext(VATReportHeader.RECORDID);
       IF ErrorMessage.HasErrors(FALSE) THEN
@@ -90,6 +96,11 @@
             VATReportLine.MODIFYALL("Able to Correct Line",FALSE,FALSE);
           UNTIL CorrVATReportLine.NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidate@3(VAR VATReportHeader@1000 : Record 740;VAR IsValidated@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -92,7 +92,13 @@
       Finish@1001 : Boolean;
       t@1005 : Text;
       CustomerIdentification@1006 : Text[50];
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckCust(VATRegNo,Number,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Check := TRUE;
       t := '';
       Cust.SETCURRENTKEY("VAT Registration No.");
@@ -110,7 +116,7 @@
           AppendString(t,Finish,CustomerIdentification);
         UNTIL (Cust.NEXT = 0) OR Finish;
       END;
-      IF Check = FALSE THEN
+      IF NOT Check THEN
         MESSAGE(STRSUBSTNO(Text002,t));
     END;
 
@@ -120,7 +126,13 @@
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
       t@1005 : Text;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckVend(VATRegNo,Number,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Check := TRUE;
       t := '';
       Vend.SETCURRENTKEY("VAT Registration No.");
@@ -133,7 +145,7 @@
           AppendString(t,Finish,Vend."No.");
         UNTIL (Vend.NEXT = 0) OR Finish;
       END;
-      IF Check = FALSE THEN
+      IF NOT Check THEN
         MESSAGE(STRSUBSTNO(Text003,t));
     END;
 
@@ -143,7 +155,13 @@
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
       t@1005 : Text;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckContact(VATRegNo,Number,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Check := TRUE;
       t := '';
       Cont.SETCURRENTKEY("VAT Registration No.");
@@ -156,7 +174,7 @@
           AppendString(t,Finish,Cont."No.");
         UNTIL (Cont.NEXT = 0) OR Finish;
       END;
-      IF Check = FALSE THEN
+      IF NOT Check THEN
         MESSAGE(STRSUBSTNO(Text004,t));
     END;
 
@@ -204,6 +222,21 @@
           Finish := TRUE;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckCust@7(VATRegNo@1001 : Text[20];Number@1000 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckVend@8(VATRegNo@1001 : Text[20];Number@1000 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckContact@9(VATRegNo@1001 : Text[20];Number@1000 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

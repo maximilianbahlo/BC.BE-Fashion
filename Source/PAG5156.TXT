@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Debitorenvorlagenübersicht;
-               ENU=Customer Template List];
+    CaptionML=[DEU=Debitorenvorlagen;
+               ENU=Customer Templates];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5105;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Customer Template Card;
     ActionList=ACTIONS
     {
@@ -85,19 +87,19 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Country/Region Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gebietscode für die Debitorenvorlage an.;
                            ENU=Specifies the territory code for the customer template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Territory Code" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für die Debitorenvorlage an.;
                            ENU=Specifies the currency code for the customer template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
 
     { 1900000007;0;Container;

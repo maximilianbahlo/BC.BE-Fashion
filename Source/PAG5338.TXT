@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Integrationssynchronisierungsaufträge;
                ENU=Integration Synchronization Jobs];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     DeleteAllowed=Yes;
     ModifyAllowed=No;
@@ -20,6 +21,7 @@
     SourceTableView=SORTING(Start Date/Time,ID)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=Lists;
     OnAfterGetRecord=VAR
                        IntegrationTableMapping@1000 : Record 5335;
                        TableMetadata@1002 : Record 2000000136;
@@ -117,26 +119,26 @@
                 Visible=false }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag erstellt wurden.;
-                           ENU=Specifies the number of new records that were created in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Business Central-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag erstellt wurden.;
+                           ENU=Specifies the number of new records that were created in the destination database table (such as the Dynamics 365 for Sales Account entity or Business Central Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Inserted }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag bearbeitet wurden.;
-                           ENU=Specifies the number of records that were modified in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics 365-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag geändert wurden.;
+                           ENU=Specifies the number of records that were modified in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics 365 Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Modified }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Posten an, die während der Synchronisierung von Dynamics 365 for Sales- und Dynamics NAV-Daten gelöscht wurden.;
-                           ENU=Specifies entries that were deleted when synchronizing Dynamics 365 for Sales data and Dynamics NAV data.];
+                ToolTipML=[DEU=Gibt Posten an, die während der Synchronisierung von Dynamics 365 for Sales- und Dynamics 365-Daten gelöscht wurden.;
+                           ENU=Specifies entries that were deleted when synchronizing Dynamics 365 for Sales data and Dynamics 365 data.];
                 ApplicationArea=#Suite;
                 SourceExpr=Deleted }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics NAV-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag nicht geändert wurden.;
-                           ENU=Specifies the number of records that were not changed in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics NAV Customer table) by the integration synchronization job.];
+                ToolTipML=[DEU=Gibt die Anzahl der neuen Datensätze an, die in der Zieldatenbanktabelle (z. B. der Dynamics 365 for Sales-Entität "Konto" oder der Dynamics 365-Tabelle "Debitor") vom Integrationssynchronisierungsauftrag nicht geändert wurden.;
+                           ENU=Specifies the number of records that were not changed in the destination database table (such as the Dynamics 365 for Sales Account entity or Dynamics 365 Customer table) by the integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr=Unchanged }
 

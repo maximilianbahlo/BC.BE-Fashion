@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,7 +47,7 @@
                                              ENU=Update Unit Cost];
                                   ToolTipML=[DEU=Den Einstandspreis der Artikel für Fertigungsaufträge neu berechnen. Der Wert im Feld "Einstandspreis" der Fertigungsauftragszeile wird den ausgewählten Optionen entsprechend aktualisiert.;
                                              ENU=Recalculate the unit cost of production items on production orders. The value in the Unit Cost field on the production order line is updated according to the selected options.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Report 99001014;
                                   Image=UpdateUnitCost }
                   { 27      ;0   ;Action    ;
@@ -55,7 +55,7 @@
                                              ENU=Navigate];
                                   ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                              ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 344;
                                   Image=Navigate }
                 }
@@ -129,14 +129,14 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagerkommissionierungen an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory picks that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Invt. Picks to Production";
                 DrillDownPageID=Inventory Picks }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagereinlagerungen von Fertigung an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory put-always from production that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Invt. Put-aways from Prod.";
                 DrillDownPageID=Inventory Put-aways }
 

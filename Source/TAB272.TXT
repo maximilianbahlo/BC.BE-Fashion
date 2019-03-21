@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -179,7 +179,9 @@
       IF NOT FINDSET THEN
         ERROR(NothingToExportErr);
 
-      BankAcc.GET("Bank Account No.");
+      IF NOT BankAcc.GET("Bank Account No.") THEN
+        ERROR(NothingToExportErr);
+
       IF BankAcc.GetPosPayExportCodeunitID > 0 THEN
         CODEUNIT.RUN(BankAcc.GetPosPayExportCodeunitID,Rec)
       ELSE

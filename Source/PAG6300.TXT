@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -133,8 +133,8 @@
 
     { 9   ;3   ;Field     ;
                 Name=Para1.1.1;
-                CaptionML=[DEU=Wenn Sie eine Anwendung im Azure-Portal erfassen, können lokale Anwendungen mit Power BI-Diensten, Microsoft Flow, Office 365 Exchange und anderen Azure-Diensten direkt kommunizieren. Diese Erfassung ist nur einmal für jede Microsoft Dynamics NAV-Instanz erforderlich.;
-                           ENU=When you register an application in the Azure Portal, it enables on premise applications to communicate with Power BI, Microsoft Flow, Office 365 Exchange and other Azure services directly.  This registration is only required once for each Microsoft Dynamics NAV instance.];
+                CaptionML=[DEU=Wenn Sie eine Anwendung im Azure-Portal erfassen, können lokale Anwendungen mit Power BI-Diensten, Microsoft Flow, Office 365 Exchange und anderen Azure-Diensten direkt kommunizieren. Diese Erfassung ist nur einmal für jede Business Central-Instanz erforderlich.;
+                           ENU=When you register an application in the Azure Portal, it enables on premise applications to communicate with Power BI, Microsoft Flow, Office 365 Exchange and other Azure services directly.  This registration is only required once for each Business Central instance.];
                 ApplicationArea=#Basic,#Suite }
 
     { 24  ;3   ;Field     ;
@@ -142,8 +142,8 @@
 
     { 17  ;3   ;Field     ;
                 Name=Para1.1.2;
-                CaptionML=[DEU=Dieser Assistent führt Sie durch die zum Registrieren von Microsoft Dynamics NAV im Azure-Portal erforderlichen Schritte.;
-                           ENU=This wizard will guide you through the steps required to register Microsoft Dynamics NAV in the Azure Portal.];
+                CaptionML=[DEU=Dieser Assistent führt Sie durch die zum Registrieren von Business Central im Azure-Portal erforderlichen Schritte.;
+                           ENU=This wizard will guide you through the steps required to register Business Central in the Azure Portal.];
                 ApplicationArea=#Basic,#Suite }
 
     { 26  ;3   ;Field     ;
@@ -160,8 +160,8 @@
                 CaptionML=[DEU=Los geht's!;
                            ENU=Let's go!];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Wählen Sie "Weiter", um Microsoft Dynamics NAV im Azure-Portal zu registrieren und die zum Abschluss der Einrichtung erforderlichen Informationen abzurufen.;
-                                     ENU=Choose Next to step through the process of registering Microsoft Dynamics NAV in the Azure Portal and obtaining the necessary information to complete this setup.] }
+                InstructionalTextML=[DEU=Wählen Sie "Weiter", um Business Central im Azure-Portal zu registrieren und die zum Abschluss der Einrichtung erforderlichen Informationen abzurufen.;
+                                     ENU=Choose Next to step through the process of registering Business Central in the Azure Portal and obtaining the necessary information to complete this setup.] }
 
     { 2   ;1   ;Group     ;
                 Name=Step1;
@@ -172,14 +172,14 @@
 
     { 20  ;2   ;Group     ;
                 Name=Para2.1;
-                CaptionML=[DEU=Registrieren von Microsoft Dynamics NAV;
-                           ENU=Registering Microsoft Dynamics NAV];
+                CaptionML=[DEU=Registrierung von Business Central;
+                           ENU=Registering Business Central];
                 GroupType=Group }
 
     { 21  ;3   ;Field     ;
                 Name=Para2.1.1;
-                CaptionML=[DEU=Um eine Anwendungs-ID und einen Schlüssel zu erhalten oder einen Schlüssel für eine vorhandene ID neu zu erstellen, wählen Sie unten den Link "Autom. Registrierung" (empfohlen) aus oder geben Sie die Anwendungs-ID und den Schlüssel ein, die Sie im Azure-Portal manuell erstellt haben. Weitere Informationen zum manuellen Erstellen einer Anwendungs-ID und eines Schlüssel finden Sie im Abschnitt "Vorgehensweise: "Vorgehensweise: Dynamics NAV im Azure-Verwaltungsportal anmelden" in der Dokumentation.;
-                           ENU=To obtain an Application ID and Key, or to regenerate a Key for an existing Application ID, select the Auto Register link below (recommended) or enter the Application ID and Key you manually created in the Azure Portal.  You can also find more information on how to manually create an Application ID and Key in the 'How to:  Register Dynamics NAV in the Azure Management Portal' section of the documentation.];
+                CaptionML=[DEU=Um eine Anwendungs-ID und einen Schlüssel zu erhalten oder einen Schlüssel für eine vorhandene ID neu zu erstellen, wählen Sie unten den Link "Autom. Registrierung" (empfohlen) aus oder geben Sie die Anwendungs-ID und den Schlüssel ein, die Sie im Azure-Portal manuell erstellt haben. Weitere Informationen zum manuellen Erstellen einer Anwendungs-ID und eines Schlüssel finden Sie im Abschnitt "Vorgehensweise: Business Central im Azure-Verwaltungsportal anmelden" in der Dokumentation.;
+                           ENU=To obtain an Application ID and Key, or to regenerate a Key for an existing Application ID, select the Auto Register link below (recommended) or enter the Application ID and Key you manually created in the Azure Portal.  You can also find more information on how to manually create an Application ID and Key in the 'How to:  Register Business Central in the Azure Management Portal' section of the documentation.];
                 ApplicationArea=#Basic,#Suite }
 
     { 3   ;3   ;Part      ;
@@ -243,7 +243,7 @@
       NavRegistrationPortalTxt@1015 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=862265&version=v1&replyUrl=%1&keyExpiration=%2";ENU="https://go.microsoft.com/fwlink/?linkid=862265&version=v1&replyUrl=%1&keyExpiration=%2"';
       AutoRegisterTxt@1016 : TextConst 'DEU=Autom. Registrierung;ENU=Auto-Register';
       AutoRegisterTooltipTxt@1017 : TextConst 'DEU=Sie werden zum App-Registrierungsportal weitergeleitet.;ENU=You will be redirected to App Registration Portal.';
-      NavRegistrationNotSupportedMsg@1018 : TextConst 'DEU=Sie müssen den Windows-Client oder Web-Client verwenden, um Microsoft Dynamics NAV im Azure-Portal registrieren.;ENU=You must use the Windows Client or Web Client to register Microsoft Dynamics NAV in the Azure Portal.';
+      NavRegistrationNotSupportedMsg@1018 : TextConst 'DEU=Sie müssen den Windows-Client oder Web-Client verwenden, um Business Central im Azure-Portal zu registrieren.;ENU=You must use the Windows Client or Web Client to register Business Central in the Azure Portal.';
       NavRegistrationGenericErr@1019 : TextConst 'DEU=Fehler beim Registrieren der Anwendung. Bitte versuchen Sie es erneut, oder registrieren Sie die App manuell über das Azure-Portal.;ENU=An error occurred while registering the app. Please try again or manually register the app using Azure portal.';
 
     LOCAL PROCEDURE SetStep@1(NewStep@1000 : Option);

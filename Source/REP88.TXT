@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDE11.00.00.20783;
+    Version List=NAVW113.01,NAVDE13.01;
   }
   PROPERTIES
   {
     Permissions=TableData 254=imd;
-    CaptionML=[DEU=Zusammenfassende Meldung Disk;
-               ENU=VAT- VIES Declaration Disk];
+    CaptionML=[DEU=Zusammenfassende Meldung (CSV);
+               ENU=VAT- VIES Declaration (CSV)];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   FileName := FileManagement.ServerTempFileName('txt');
@@ -23,6 +24,7 @@
                    END
                  END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -130,20 +132,33 @@
                              ENU=Options] }
 
       { 1   ;2   ;Field     ;
+                  Name=ShowAmtInAddRepCurr;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
                   ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
                              ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 
+      { 1140000;2;Field     ;
+                  Name=SkipCustomerDataCheck;
+                  CaptionML=[DEU=Überprüfung der Daten des Debitoren überspringen;
+                             ENU=Skip Customer Data Check];
+                  ToolTipML=[DEU=Gibt an, ob die Überprüfung des Landes/der Region und der USt-IdNr. für den Debitor übersprungen werden soll.;
+                             ENU=Specifies if the report should skip the check of the customer's country/region and VAT registation number.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=SkipCustomerDataCheck }
+
       { 3   ;2   ;Field     ;
                   Name=FileVersion;
+                  CaptionML=[DEU=Dateiversion;
+                             ENU=File Version];
                   ToolTipML=[DEU=Gibt die Dateiversion an. Weitere Informationen finden Sie unter "https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html".;
                              ENU=Specifies the file version. For more information, see https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html];
                   OptionCaptionML=[DEU=Dateiversion (Elster online);
                                    ENU=File version (Elster online)];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=FileVersion }
 
       { 4   ;2   ;Field     ;
@@ -152,6 +167,7 @@
                              ENU=File version 2 (Elster online)];
                   ToolTipML=[DEU=Gibt die Version von ElsterOnline an. Weitere Informationen finden Sie unter "https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html".;
                              ENU=Specifies the version of ElsterOnline. For more information, see https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=FileVersion2 }
 
     }
@@ -182,6 +198,7 @@
       Period@1012 : Date;
       UseAmtsInAddCurr@1015 : Boolean;
       ToFileNameTxt@1018 : TextConst 'DEU=Default.csv;ENU=Default.csv';
+      SkipCustomerDataCheck@1140002 : Boolean;
       HideFileDialog@1024 : Boolean;
       FileVersion@1026 : Text[30];
       FileVersion2@1025 : Text[30];
@@ -201,10 +218,12 @@
             FIELDCAPTION("VAT Registration No."),FIELDCAPTION(Type),Type);
         END;
 
-        Cust.GET("Bill-to/Pay-to No.");
-        Cust.TESTFIELD("Country/Region Code");
-        Country.GET(Cust."Country/Region Code");
-        Cust.TESTFIELD("VAT Registration No.");
+        IF NOT SkipCustomerDataCheck THEN BEGIN
+          Cust.GET("Bill-to/Pay-to No.");
+          Cust.TESTFIELD("Country/Region Code");
+          Country.GET(Cust."Country/Region Code");
+          Cust.TESTFIELD("VAT Registration No.");
+        END;
         Country.GET("Country/Region Code");
         Country.TESTFIELD("EU Country/Region Code");
         NoOfGrTotal := NoOfGrTotal + 1;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -99,7 +99,7 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF NOT CurrReport.PREVIEW THEN
+                                IF NOT IsReportInPreviewMode THEN
                                   CODEUNIT.RUN(CODEUNIT::"Purch.HeaderArch-Printed","Purchase Header Archive");
                               END;
                                }
@@ -1291,7 +1291,7 @@
                              ENU=No. of Copies];
                   ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
                              ENU=Specifies how many copies of the document to print.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
@@ -1299,7 +1299,7 @@
                              ENU=Show Internal Information];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
                              ENU=Specifies if you want the printed report to show information that is only for internal use.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ShowInternalInfo }
 
     }
@@ -1429,6 +1429,13 @@
       ContinuedCaption_Control214Lbl@3441 : TextConst 'DEU=Fortsetzung;ENU=Continued';
       PrepmtVATAmountLine__VAT_Base__Control216CaptionLbl@3189 : TextConst 'DEU=Gesamt;ENU=Total';
       PrepmtPaymentTerms_DescriptionCaptionLbl@8942 : TextConst 'DEU=Vorausz. - Zahlungsbedingungen;ENU=Prepmt. Payment Terms';
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
 
     LOCAL PROCEDURE FormatAddressFields@2(VAR PurchaseHeaderArchive@1000 : Record 5109);
     BEGIN

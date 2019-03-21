@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -538,7 +538,6 @@
       Field32Visible@19017135 : Boolean INDATASET;
       QtytoallocateEnable@19054467 : Boolean INDATASET;
 
-    [Internal]
     PROCEDURE SetData@1109(DocumentType@1003 : Integer;DocumentNo@1000 : Code[20];EntryNo@1002 : Integer;NewMatrixColumnCaptions@1004 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1006 : ARRAY [32] OF Record 2000000007;Period@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period');
     BEGIN
       CurrentDocumentType := DocumentType;

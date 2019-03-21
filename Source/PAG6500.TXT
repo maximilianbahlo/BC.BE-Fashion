@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -112,7 +112,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der im Posten enthaltenen Artikel an, die für die Zeile reserviert sind, von der aus das Fenster "Reservierung" geöffnet wird.;
                            ENU=Specifies the quantity of items in the entry that are reserved for the line that the Reservation window is opened from.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Current Reserved Quantity";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -120,7 +120,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmenge des relevanten Artikels an, die in Belegen oder Posten der Art in der Zeile reserviert ist.;
                            ENU=Specifies the total quantity of the relevant item that is reserved on documents or entries of the type on the line.];
-                ApplicationArea=#ItemTracking;
+                ApplicationArea=#Reservation;
                 SourceExpr="Total Reserved Quantity";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -218,12 +218,12 @@
       MaxQuantity@1002 : Decimal;
       SelectedQuantity@1003 : Decimal;
       CurrBinCode@1005 : Code[20];
-      SelectedQuantityVisible@19045813 : Boolean INDATASET;
-      BinContentVisible@19045641 : Boolean INDATASET;
-      MaxQuantity1Visible@19054264 : Boolean INDATASET;
-      Selected1Visible@19001414 : Boolean INDATASET;
-      Undefined1Visible@19007737 : Boolean INDATASET;
-      SelectedQuantityEditable@19031275 : Boolean INDATASET;
+      SelectedQuantityVisible@9622 : Boolean INDATASET;
+      BinContentVisible@9450 : Boolean INDATASET;
+      MaxQuantity1Visible@8075 : Boolean INDATASET;
+      Selected1Visible@5215 : Boolean INDATASET;
+      Undefined1Visible@1540 : Boolean INDATASET;
+      SelectedQuantityEditable@5082 : Boolean INDATASET;
 
     [External]
     PROCEDURE SetSources@1(VAR ReservEntry@1000 : Record 337;VAR EntrySummary@1001 : Record 338);
@@ -275,6 +275,7 @@
       BinContentVisible := BinCode <> '';
       CurrBinCode := BinCode;
       CurrItemTrackingCode := ItemTrackingCode;
+      OnAfterSetCurrentBinAndItemTrkgCode(CurrBinCode,CurrItemTrackingCode,BinContentVisible,Rec,TempReservEntry);
     END;
 
     [External]
@@ -282,7 +283,13 @@
     VAR
       AvailableQty@1002 : Decimal;
       SelectedQty@1000 : Decimal;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeAutoSelectTrackingNo(Rec,MaxQuantity,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF MaxQuantity = 0 THEN
         EXIT;
 
@@ -416,10 +423,20 @@
       xFilterRec.COPY(Rec);
     END;
 
-    LOCAL PROCEDURE SelectedQuantityOnAfterValidat@19049896();
+    LOCAL PROCEDURE SelectedQuantityOnAfterValidat@3707();
     BEGIN
       UpdateSelectedQuantity;
       CurrPage.UPDATE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetCurrentBinAndItemTrkgCode@6(VAR CurrBinCode@1000 : Code[20];VAR CurrItemTrackingCode@1001 : Record 6502;VAR BinContentVisible@1002 : Boolean;VAR EntrySummary@1003 : Record 338;VAR ReservationEntry@1004 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoSelectTrackingNo@13(VAR EntrySummary@1000 : Record 338;VAR MaxQuantity@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

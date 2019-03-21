@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 32=rm,
                 TableData 337=rimd,
+                TableData 5406=rimd,
+                TableData 5407=rimd,
                 TableData 99000849=rimd;
     OnRun=BEGIN
           END;
@@ -141,6 +143,7 @@
         CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewSalesLine."Shipment Date";
       CalcReservEntry."Shipment Date" := NewSalesLine."Shipment Date";
+      OnSetSalesLineOnBeforeUpdateReservation(CalcReservEntry,NewSalesLine);
 
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForSalesLine."Outstanding Qty. (Base)") <= 0);
     END;
@@ -163,7 +166,7 @@
       CalcReservEntry."Expected Receipt Date" := NewReqLine."Due Date";
       CalcReservEntry."Shipment Date" := NewReqLine."Due Date";
       CalcReservEntry."Planning Flexibility" := NewReqLine."Planning Flexibility";
-
+      OnSetReqLineOnBeforeUpdateReservation(CalcReservEntry,NewReqLine);
       UpdateReservation(ForReqLine."Net Quantity (Base)" < 0);
     END;
 
@@ -185,7 +188,7 @@
       CalcReservEntry."Expected Receipt Date" := NewPurchLine."Expected Receipt Date";
       CalcReservEntry."Shipment Date" := NewPurchLine."Expected Receipt Date";
       CalcReservEntry."Planning Flexibility" := NewPurchLine."Planning Flexibility";
-
+      OnSetPurchLineOnBeforeUpdateReservation(CalcReservEntry,NewPurchLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForPurchLine."Outstanding Qty. (Base)") < 0);
     END;
 
@@ -205,7 +208,7 @@
         NewItemJnlLine."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewItemJnlLine."Posting Date";
       CalcReservEntry."Shipment Date" := NewItemJnlLine."Posting Date";
-
+      OnSetItemJnlLineOnBeforeUpdateReservation(CalcReservEntry,NewItemJnlLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForItemJnlLine."Quantity (Base)") < 0);
     END;
 
@@ -225,7 +228,7 @@
       CalcReservEntry."Expected Receipt Date" := NewProdOrderLine."Due Date";
       CalcReservEntry."Shipment Date" := NewProdOrderLine."Due Date";
       CalcReservEntry."Planning Flexibility" := NewProdOrderLine."Planning Flexibility";
-
+      OnSetProdOrderLineOnBeforeUpdateReservation(CalcReservEntry,NewProdOrderLine);
       UpdateReservation(ForProdOrderLine."Remaining Qty. (Base)" < 0);
     END;
 
@@ -245,7 +248,7 @@
         NewProdOrderComp."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewProdOrderComp."Due Date";
       CalcReservEntry."Shipment Date" := NewProdOrderComp."Due Date";
-
+      OnSetProdOrderCompOnBeforeUpdateReservation(CalcReservEntry,NewProdOrderComp);
       UpdateReservation(ForProdOrderComp."Remaining Qty. (Base)" > 0);
     END;
 
@@ -264,7 +267,7 @@
         NewAssemblyHeader."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewAssemblyHeader."Due Date";
       CalcReservEntry."Shipment Date" := NewAssemblyHeader."Due Date";
-
+      OnSetAssemblyHeaderOnBeforeUpdateReservation(CalcReservEntry,NewAssemblyHeader);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyHeader."Remaining Quantity (Base)") < 0);
     END;
 
@@ -285,7 +288,7 @@
         CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewAssemblyLine."Due Date";
       CalcReservEntry."Shipment Date" := NewAssemblyLine."Due Date";
-
+      OnSetAssemblyLineOnBeforeUpdateReservation(CalcReservEntry,NewAssemblyLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForAssemblyLine."Remaining Quantity (Base)") < 0);
     END;
 
@@ -305,7 +308,7 @@
         NewPlanningComponent."Variant Code",NewPlanningComponent."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewPlanningComponent."Due Date";
       CalcReservEntry."Shipment Date" := NewPlanningComponent."Due Date";
-
+      OnSetPlanningCompOnBeforeUpdateReservation(CalcReservEntry,NewPlanningComponent);
       UpdateReservation(ForPlanningComponent."Net Quantity (Base)" > 0);
     END;
 
@@ -332,7 +335,7 @@
         CalcReservEntry."Expected Receipt Date" := 0D;
         CalcReservEntry."Shipment Date" := 0D;
       END;
-
+      OnSetItemLedgEntryOnBeforeUpdateReservation(CalcReservEntry,NewItemLedgEntry);
       UpdateReservation(Positive);
     END;
 
@@ -364,7 +367,7 @@
             CalcReservEntry."Expected Receipt Date" := NewTransLine."Receipt Date";
           END;
       END;
-
+      OnSetTransLineOnBeforeUpdateReservation(CalcReservEntry,NewTransLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForTransLine."Outstanding Qty. (Base)") <= 0);
     END;
 
@@ -385,7 +388,7 @@
         CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewServiceLine."Needed by Date";
       CalcReservEntry."Shipment Date" := NewServiceLine."Needed by Date";
-
+      OnSetServLineOnBeforeUpdateReservation(CalcReservEntry,NewServiceLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForServiceLine."Outstanding Qty. (Base)") <= 0);
     END;
 
@@ -403,7 +406,7 @@
         NewJobJnlLine."Qty. per Unit of Measure");
       CalcReservEntry."Expected Receipt Date" := NewJobJnlLine."Posting Date";
       CalcReservEntry."Shipment Date" := NewJobJnlLine."Posting Date";
-
+      OnSetJobJnlLineOnBeforeUpdateReservation(CalcReservEntry,NewJobJnlLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobJnlLine."Quantity (Base)") < 0);
     END;
 
@@ -425,7 +428,7 @@
         CalcReservEntry."Item No." := '';
       CalcReservEntry."Expected Receipt Date" := NewJobPlanningLine."Planning Date";
       CalcReservEntry."Shipment Date" := NewJobPlanningLine."Planning Date";
-
+      OnSetJobPlanningLineOnBeforeUpdateReservation(CalcReservEntry,NewJobPlanningLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobPlanningLine."Remaining Qty. (Base)") <= 0);
     END;
 
@@ -657,11 +660,13 @@
       ReservForm@1006 : Page 498;
       CurrReservedQtyBase@1007 : Decimal;
     BEGIN
+      OnBeforeUpdateItemLedgEntryStats(CalcReservEntry);
       IF CalcItemLedgEntry.READPERMISSION THEN BEGIN
         InitFilter(ValueArray[i],AvailabilityDate);
         IF CalcItemLedgEntry.FINDSET THEN
           REPEAT
             CalcItemLedgEntry.CALCFIELDS("Reserved Quantity");
+            OnUpdateItemLedgEntryStatsUpdateTotals(CalcReservEntry,CalcItemLedgEntry,TotalAvailQty,QtyOnOutBound);
             ReservEntrySummary."Total Reserved Quantity" += CalcItemLedgEntry."Reserved Quantity";
             CalcSumValue += CalcItemLedgEntry."Remaining Quantity";
           UNTIL CalcItemLedgEntry.NEXT = 0;
@@ -1125,48 +1130,49 @@
 
       CASE ReservSummEntryNo OF
         1: // Item Ledger Entry
-          AutoReserveItemLedgEntry(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate);
+          AutoReserveItemLedgEntry(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate);
         12,
         16: // Purchase Line, Purchase Return Line
-          AutoReservePurchLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReservePurchLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         21: // Requisition Line
           AutoReserveReqLine(ReservSummEntryNo,AvailabilityDate);
         31,
         32,
         36: // Sales Line, Sales Return Line
-          AutoReserveSalesLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveSalesLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         61,
         62,
         63,
         64: // Prod. Order
-          AutoReserveProdOrderLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveProdOrderLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         71,
         72,
         73,
         74: // Prod. Order Component
-          AutoReserveProdOrderComp(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveProdOrderComp(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         91: // Planning Component
           AutoReservePlanningComp(ReservSummEntryNo,AvailabilityDate);
         101,
         102: // Transfer
-          AutoReserveTransLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveTransLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         110: // Service Line Order
-          AutoReserveServLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveServLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         133: // Job Planning Line Order
-          AutoReserveJobPlanningLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveJobPlanningLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         142: // Assembly Header
-          AutoReserveAssemblyHeader(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveAssemblyHeader(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         152: // Assembly Line
-          AutoReserveAssemblyLine(ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,
-            Search,NextStep);
+          AutoReserveAssemblyLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
       END;
     END;
 
@@ -1177,7 +1183,16 @@
       AllocationsChanged@1006 : Boolean;
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1001 : Decimal;
+      IsReserved@1008 : Boolean;
+      IsHandled@1011 : Boolean;
+      IsFound@1012 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveItemLedgEntry(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,CalcReservEntry);
+      IF IsReserved THEN
+        EXIT;
+
       IF NOT Location.GET(CalcReservEntry."Location Code") THEN
         CLEAR(Location);
 
@@ -1187,7 +1202,12 @@
         AllocationsChanged :=
           LateBindingMgt.ReleaseForReservation3(CalcItemLedgEntry,CalcReservEntry,RemainingQtyToReserveBase);
 
-      IF CalcItemLedgEntry.FIND(InvSearch) THEN BEGIN
+      IsFound := FALSE;
+      IsHandled := FALSE;
+      OnAutoReserveItemLedgEntryOnFindFirstItemLedgEntry(CalcReservEntry,CalcItemLedgEntry,InvSearch,IsHandled,IsFound);
+      IF NOT IsHandled THEN
+        IsFound := CalcItemLedgEntry.FIND(InvSearch);
+      IF IsFound THEN BEGIN
         IF Location."Bin Mandatory" OR Location."Require Pick" THEN BEGIN
           QtyOnOutBound :=
             CreatePick.CheckOutBound(
@@ -1229,7 +1249,7 @@
                 QtyThisLine := ROUND(QtyThisLineBase,0.00001);
               END;
 
-            OnAfterCalcReservation(CalcReservEntry,CalcItemLedgEntry,ReservSummEntryNo,QtyThisLine);
+            OnAfterCalcReservation(CalcReservEntry,CalcItemLedgEntry,ReservSummEntryNo,QtyThisLine,QtyThisLineBase);
 
             CallTrackingSpecification.InitTrackingSpecification(
               DATABASE::"Item Ledger Entry",0,'','',0,CalcItemLedgEntry."Entry No.",
@@ -1243,7 +1263,13 @@
               IF Location."Bin Mandatory" OR Location."Require Pick" THEN
                 TotalAvailQty := TotalAvailQty - QtyThisLineBase;
           END;
-        UNTIL (CalcItemLedgEntry.NEXT(InvNextStep) = 0) OR (RemainingQtyToReserveBase = 0);
+
+          IsHandled := FALSE;
+          IsFound := FALSE;
+          OnAutoReserveItemLedgEntryOnFindNextItemLedgEntry(CalcReservEntry,CalcItemLedgEntry,InvSearch,IsHandled,IsFound);
+          IF NOT IsHandled THEN
+            IsFound := CalcItemLedgEntry.NEXT(InvNextStep) <> 0;
+        UNTIL NOT IsFound OR (RemainingQtyToReserveBase = 0);
       END;
     END;
 
@@ -1252,7 +1278,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1006 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReservePurchLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcPurchLine.FIND(Search) THEN
         REPEAT
@@ -1294,7 +1327,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1006 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveSalesLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcSalesLine.FIND(Search) THEN
         REPEAT
@@ -1328,7 +1368,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1008 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveProdOrderLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcProdOrderLine.FIND(Search) THEN
         REPEAT
@@ -1357,7 +1404,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1006 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveProdOrderComp(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcProdOrderComp.FIND(Search) THEN
         REPEAT
@@ -1387,7 +1441,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1008 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveAssemblyHeader(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcAssemblyHeader.FIND(Search) THEN
         REPEAT
@@ -1416,7 +1477,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1006 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveAssemblyLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcAssemblyLine.FIND(Search) THEN
         REPEAT
@@ -1452,7 +1520,14 @@
       ReservQty@1006 : Decimal;
       LocationCode@1009 : Code[10];
       EntryDate@1008 : Date;
+      IsReserved@1012 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveTransLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcTransLine.FIND(Search) THEN
         REPEAT
@@ -1502,7 +1577,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
       ReservQty@1006 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveServLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcServiceLine.FIND(Search) THEN
         REPEAT
@@ -1531,7 +1613,14 @@
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1003 : Decimal;
       ReservQty@1004 : Decimal;
+      IsReserved@1010 : Boolean;
     BEGIN
+      IsReserved := FALSE;
+      OnBeforeAutoReserveJobPlanningLine(
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+      IF IsReserved THEN
+        EXIT;
+
       InitFilter(ReservSummEntryNo,AvailabilityDate);
       IF CalcJobPlanningLine.FIND(Search) THEN
         REPEAT
@@ -1747,8 +1836,8 @@
       QtyTracked@1008 : Decimal;
       QtyToReleaseForLotSN@1017 : Decimal;
       CurrentQty@1016 : Decimal;
-      CurrentSerialNo@1014 : Code[20];
-      CurrentLotNo@1015 : Code[20];
+      CurrentSerialNo@1014 : Code[50];
+      CurrentLotNo@1015 : Code[50];
       AvailabilityDate@1009 : Date;
       Release@1010 : 'Non-Inventory,Inventory';
       HandleItemTracking2@1013 : Boolean;
@@ -1994,7 +2083,7 @@
     PROCEDURE FieldFilterNeeded2@42(VAR ReservEntry@1000 : Record 337;SearchForSupply@1001 : Boolean;Field@1002 : 'Lot No.,Serial No.') : Boolean;
     VAR
       ReservEntry2@1003 : Record 337;
-      FieldValue@1004 : Code[20];
+      FieldValue@1004 : Code[50];
     BEGIN
       FieldFilter := '';
 
@@ -3242,7 +3331,7 @@
     END;
 
     [External]
-    PROCEDURE SetSerialLotNo@17(SerialNo@1001 : Code[20];LotNo@1000 : Code[20]);
+    PROCEDURE SetSerialLotNo@17(SerialNo@1001 : Code[50];LotNo@1000 : Code[50]);
     BEGIN
       CalcReservEntry."Serial No." := SerialNo;
       CalcReservEntry."Lot No." := LotNo;
@@ -3755,7 +3844,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckQuantityIsCompletelyReleased@113(QtyToRelease@1000 : Decimal;DeleteAll@1001 : Boolean;CurrentSerialNo@1002 : Code[20];CurrentLotNo@1003 : Code[20];ReservEntry@1004 : Record 337);
+    LOCAL PROCEDURE CheckQuantityIsCompletelyReleased@113(QtyToRelease@1000 : Decimal;DeleteAll@1001 : Boolean;CurrentSerialNo@1002 : Code[50];CurrentLotNo@1003 : Code[50];ReservEntry@1004 : Record 337);
     BEGIN
       IF QtyToRelease = 0 THEN
         EXIT;
@@ -3849,12 +3938,152 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCalcReservation@128(VAR ReservEntry@1000 : Record 337;VAR ItemLedgEntry@1001 : Record 32;VAR ResSummEntryNo@1002 : Integer;VAR QtyThisLine@1003 : Decimal);
+    LOCAL PROCEDURE OnAfterCalcReservation@128(VAR ReservEntry@1000 : Record 337;VAR ItemLedgEntry@1001 : Record 32;VAR ResSummEntryNo@1002 : Integer;VAR QtyThisLine@1003 : Decimal;VAR QtyThisLineBase@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAutoReserveItemLedgEntryOnFindFirstItemLedgEntry@152(CalcReservEntry@1000 : Record 337;VAR CalcItemLedgEntry@1001 : Record 32;VAR InvSearch@1002 : Text[1];VAR IsHandled@1003 : Boolean;VAR IsFound@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAutoReserveItemLedgEntryOnFindNextItemLedgEntry@159(CalcReservEntry@1000 : Record 337;VAR CalcItemLedgEntry@1001 : Record 32;VAR InvSearch@1002 : Text[1];VAR IsHandled@1003 : Boolean;VAR IsFound@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveItemLedgEntry@130(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;CalcReservEntry@1006 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReservePurchLine@133(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveSalesLine@139(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderLine@142(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderComp@143(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyHeader@144(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyLine@145(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveTransLine@146(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveServLine@149(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveJobPlanningLine@148(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateReservation@129(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337;VAR ItemLedgEntry@1002 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateItemLedgEntryStats@117(VAR CalcReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetAssemblyHeaderOnBeforeUpdateReservation@132(VAR ReservEntry@1000 : Record 337;AssemblyHeader@1001 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetAssemblyLineOnBeforeUpdateReservation@131(VAR ReservEntry@1000 : Record 337;AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetItemJnlLineOnBeforeUpdateReservation@125(VAR ReservEntry@1000 : Record 337;ItemJnlLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetItemLedgEntryOnBeforeUpdateReservation@136(VAR ReservEntry@1000 : Record 337;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetJobPlanningLineOnBeforeUpdateReservation@140(VAR ReservEntry@1000 : Record 337;JobPlanningLine@1001 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetJobJnlLineOnBeforeUpdateReservation@137(VAR ReservEntry@1000 : Record 337;JobJnlLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetSalesLineOnBeforeUpdateReservation@147(VAR ReservEntry@1000 : Record 337;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetPlanningCompOnBeforeUpdateReservation@134(VAR ReservEntry@1000 : Record 337;PlanningComponent@1001 : Record 99000829);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetProdOrderLineOnBeforeUpdateReservation@126(VAR ReservEntry@1000 : Record 337;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetProdOrderCompOnBeforeUpdateReservation@127(VAR ReservEntry@1000 : Record 337;ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetPurchLineOnBeforeUpdateReservation@122(VAR ReservEntry@1000 : Record 337;PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetReqLineOnBeforeUpdateReservation@124(VAR ReservEntry@1000 : Record 337;ReqLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetServLineOnBeforeUpdateReservation@123(VAR ReservEntry@1000 : Record 337;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetTransLineOnBeforeUpdateReservation@138(VAR ReservEntry@1000 : Record 337;TransferLine@1001 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateItemLedgEntryStatsUpdateTotals@141(CalcReservEntry@1000 : Record 337;VAR CalcItemLedgEntry@1001 : Record 32;TotalAvailQty@1002 : Decimal;QtyOnOutBound@1003 : Decimal);
     BEGIN
     END;
 

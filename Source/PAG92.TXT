@@ -2,27 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Projektposten;
                ENU=Job Ledger Entries];
+    ApplicationArea=#Jobs;
     SourceTable=Table169;
     SourceTableView=SORTING(Job No.,Posting Date)
                     ORDER(Descending);
     DataCaptionFields=Job No.;
     PageType=List;
-    OnOpenPage=BEGIN
-                 IF ActiveField = 1 THEN;
-                 IF ActiveField = 2 THEN;
-                 IF ActiveField = 3 THEN;
-                 IF ActiveField = 4 THEN;
-               END;
-
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -38,7 +33,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  xRec.ShowDimensions;
@@ -51,7 +46,7 @@
                                  ENU=Set Dimension Filter];
                       ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
                                  ENU=Limit the entries according to dimension filters that you specify.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
@@ -208,7 +203,7 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -445,7 +440,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
                            ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Set ID";
                 Visible=FALSE }
 
@@ -468,13 +463,6 @@
     VAR
       Navigate@1000 : Page 344;
       DimensionSetIDFilter@1001 : Page 481;
-      ActiveField@1007 : ' ,Cost,CostLCY,PriceLCY,Price';
-
-    [External]
-    PROCEDURE SetActiveField@3(ActiveField2@1000 : Integer);
-    BEGIN
-      ActiveField := ActiveField2;
-    END;
 
     BEGIN
     END.

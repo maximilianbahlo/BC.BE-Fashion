@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=USt-IdNr. prüfen;
-               ENU=VAT Registration No. Check];
+    CaptionML=[DEU=Stapelprüfung der USt.-Registrierungsnummer;
+               ENU=Batch VAT Registration No. Check];
+    ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    IF NOT FormatCheck AND NOT DuplicateCheck THEN BEGIN
                      FormatCheck := TRUE;
@@ -17,6 +18,7 @@
                    END;
                  END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -383,7 +385,7 @@
                              ENU=Format Check];
                   ToolTipML=[DEU=Gibt an, dass Sie eine Liste aller Debitoren, Kreditoren und Kontakte ausdrucken möchten, deren Umsatzsteueridentifikationsnummern nicht mit dem vorgeschriebenen Format des Ursprungslandes/der Ursprungsregion übereinstimmen.;
                              ENU=Specifies that you want to print a list of all customers, vendors, and contacts whose VAT registration numbers do not correspond to the prescribed VAT registration number format for the country/region of origin.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=FormatCheck }
 
       { 28  ;2   ;Field     ;
@@ -391,7 +393,7 @@
                              ENU=Duplicate Check];
                   ToolTipML=[DEU=Gibt an, dass Sie eine Liste aller Debitoren, Kreditoren und Kontakte ausdrucken möchten, deren Umsatzsteueridentifikationsnummer mehr als einmal verwendet wurde.;
                              ENU=Specifies that you want to print all customers, vendors, and contacts whose VAT registration number has been duplicated for more than one customer, vendor, or contact.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=DuplicateCheck }
 
     }

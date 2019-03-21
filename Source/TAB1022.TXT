@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InitFromJobPlanningLine@1(JobPlanningLine@1000 : Record 1003);
     BEGIN
       "Job No." := JobPlanningLine."Job No.";
@@ -80,6 +81,7 @@
       "Quantity Transferred" := JobPlanningLine."Qty. to Transfer to Invoice";
     END;
 
+    [External]
     PROCEDURE InitFromSales@3(SalesHeader@1000 : Record 36;PostingDate@1001 : Date;LineNo@1002 : Integer);
     BEGIN
       IF SalesHeader."Document Type" = SalesHeader."Document Type"::Invoice THEN

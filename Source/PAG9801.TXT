@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,23 +16,19 @@
     OnAfterGetRecord=BEGIN
                        IF User."User Name" <> '' THEN
                          CurrPage.CAPTION := User."User Name";
-                       PermissionEditable := ISNULLGUID("App ID");
                      END;
 
     OnNewRecord=BEGIN
                   IF User.GET("User Security ID") THEN;
-                  PermissionEditable := ISNULLGUID("App ID");
                   CALCFIELDS("App Name","Role Name");
                 END;
 
     OnInsertRecord=BEGIN
                      User.TESTFIELD("User Name");
-                     PermissionEditable := ISNULLGUID("App ID");
                      CALCFIELDS("App Name","Role Name");
                    END;
 
     OnModifyRecord=BEGIN
-                     PermissionEditable := ISNULLGUID("App ID");
                      CALCFIELDS("App Name","Role Name");
                    END;
 
@@ -45,7 +41,6 @@
                      UserGroupAccessControl.SETRANGE("Company Name","Company Name");
                      IF UserGroupAccessControl.FINDFIRST THEN
                        ERROR(InUserGroupErr,UserGroupAccessControl."User Group Code");
-                     PermissionEditable := ISNULLGUID("App ID");
                    END;
 
     ActionList=ACTIONS
@@ -61,10 +56,13 @@
                       ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
                                  ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9803;
-                      RunPageLink=Role ID=FIELD(Role ID);
-                      Enabled=PermissionEditable;
-                      Image=Permission }
+                      Image=Permission;
+                      OnAction=VAR
+                                 PermissionPagesMgt@1000 : Codeunit 9001;
+                               BEGIN
+                                 PermissionPagesMgt.ShowPermissions(Scope,"App ID","Role ID",FALSE);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -163,7 +161,6 @@
     VAR
       User@1000 : Record 2000000120;
       InUserGroupErr@1001 : TextConst '@@@="%1=a user group code, e.g. ADMIN or SALESDEPT";DEU=Sie können diesen Berechtigungssatz nicht entfernen, da er Teil der Benutzergruppe %1 ist.;ENU=You cannot remove this permission set because it is included in user group %1.';
-      PermissionEditable@1002 : Boolean;
       MultipleRoleIDErr@1003 : TextConst '@@@=%1 will be replaced with a Role ID code value from the Permission Set table;DEU=Der Berechtigungssatz %1 ist in diesem Kontext mehrfach definiert. Wählen Sie über die Suchschaltfläche den relevanten Berechtigungssatz aus.;ENU=The permission set %1 is defined multiple times in this context. Use the lookup button to select the relevant permission set.';
       SkipValidation@1004 : Boolean;
 

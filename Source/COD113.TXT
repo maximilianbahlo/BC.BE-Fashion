@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP9.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,23 +16,8 @@
             VendLedgEntry.LOCKTABLE;
             VendLedgEntry.FIND;
             VendLedgEntry."On Hold" := "On Hold";
-            // gbedv VAL ------------------------------------------------- BEGIN
-            VendLedgEntry.Description := Description;
-            // gbedv VAL ------------------------------------------------- END
             IF VendLedgEntry.Open THEN BEGIN
               VendLedgEntry."Due Date" := "Due Date";
-              // gbedv VAL ------------------------------------------------- BEGIN
-              IF OPPLicenseInfo.IsVaL THEN BEGIN
-                VALSetup.GET;
-                IF VALSetup."Vend. Ext. Doc. No. Changeable" THEN
-                  VendLedgEntry."External Document No." := "External Document No.";
-              END;
-              // gbedv VAL ------------------------------------------------- END
-              // gbedv PMT ------------------------------------------------- BEGIN
-              VendLedgEntry."Payment Method Code" := "Payment Method Code";
-              VendLedgEntry."Recipient Bank Account" := "Recipient Bank Account";
-              VendLedgEntry."Mandate ID" := "Mandate ID";
-              // gbedv PMT ------------------------------------------------- END
               DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.");
               DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
               DtldVendLedgEntry.MODIFYALL("Initial Entry Due Date","Due Date");
@@ -54,9 +39,6 @@
             VendLedgEntry.VALIDATE("Payment Reference","Payment Reference");
             OnBeforeVendLedgEntryModify(VendLedgEntry,Rec);
             VendLedgEntry.TESTFIELD("Entry No.","Entry No.");
-            // gbedv PMT ------------------------------------------------- BEGIN
-            VendLedgEntry."Customer Reference No." := "Customer Reference No.";
-            // gbedv PMT ------------------------------------------------- END
             VendLedgEntry.MODIFY;
             Rec := VendLedgEntry;
           END;
@@ -67,9 +49,6 @@
     VAR
       VendLedgEntry@1000 : Record 25;
       DtldVendLedgEntry@1001 : Record 380;
-      "+++OPplus+++"@5157803 : Integer;
-      VALSetup@5157802 : Record 5157863;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeVendLedgEntryModify@1(VAR VendLedgEntry@1000 : Record 25;FromVendLedgEntry@1214 : Record 25);
@@ -77,16 +56,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  01.11.08   Views and Lists
-      PMT  01.11.08   OPplus Payment
-      -----------------------------------------------------
-    }
     END.
   }
 }

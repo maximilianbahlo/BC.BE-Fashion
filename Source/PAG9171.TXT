@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Profilübersicht;
-               ENU=Profile List];
+    CaptionML=[DEU=Profile;
+               ENU=Profiles];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table2000000178;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Profile Card;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ressourcenübersetzung;
@@ -25,6 +27,7 @@
                  CanRunDotNetOnClient := FileManagement.CanRunDotNetOnClient;
                  RoleCenterSubtype := RoleCenterTxt;
                  IsSaaS := PermissionManager.SoftwareAsAService;
+                 IsWindowsClient := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
                  ConfPersonalizationMgt.HideSandboxProfiles(Rec);
                END;
 
@@ -74,6 +77,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Copy;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  Profile@1035 : Record 2000000178;
                                  CopyProfile@1034 : Report 9170;
@@ -96,6 +100,7 @@
                       Visible=NOT IsSaaS;
                       Enabled=Scope = Scope::System;
                       Image=Import;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  COMMIT;
                                  REPORT.RUNMODAL(REPORT::"Import Profiles",FALSE);
@@ -106,13 +111,14 @@
                       Name=ExportProfiles;
                       CaptionML=[DEU=Profile exportieren;
                                  ENU=Export Profiles];
-                      ToolTipML=[DEU=Ein Profil exportierten, zum Beispiel zum Wiederverwenden von Benutzeroberflächenkonfigurationen in anderen Dynamics NAV-Datenbanken.;
-                                 ENU=Export a profile, for example to reuse UI configurations in other Dynamics NAV databases.];
+                      ToolTipML=[DEU=Ein Profil exportierten, zum Beispiel zum Wiederverwenden von Benutzeroberflächenkonfigurationen in anderen Dynamics 365-Datenbanken.;
+                                 ENU=Export a profile, for example to reuse UI configurations in other Dynamics 365 databases.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=NOT IsSaaS;
                       Enabled=Scope = Scope::System;
                       Image=Export;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  Profile@1000 : Record 2000000178;
                                  ConfPersonalizationMgt@1001 : Codeunit 9170;
@@ -274,34 +280,48 @@
                 SourceExpr="Default Role Center" }
 
     { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Anpassung deaktivieren;
+                           ENU=Disable Personalization];
                 ToolTipML=[DEU=Gibt an, ob die Anpassung für Benutzer des Profils deaktiviert ist.;
                            ENU=Specifies whether personalization is disabled for users of the profile.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Disable Personalization" }
 
     { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Datensatznotizen verwenden;
+                           ENU=Use Record Notes];
                 ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
                            ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Use Record Notes" }
+                SourceExpr="Use Record Notes";
+                Visible=IsWindowsClient }
 
     { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Datensatz (Notizbuch);
+                           ENU=Record Notebook];
                 ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
                            ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Record Notebook" }
+                SourceExpr="Record Notebook";
+                Visible=IsWindowsClient }
 
     { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Seitennotizen verwenden;
+                           ENU=Use Page Notes];
                 ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
                            ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Use Page Notes" }
+                SourceExpr="Use Page Notes";
+                Visible=IsWindowsClient }
 
     { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Seite (Notizbuch);
+                           ENU=Page Notebook];
                 ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
                            ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Page Notebook" }
+                SourceExpr="Page Notebook";
+                Visible=IsWindowsClient }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -325,6 +345,7 @@
       RoleCenterTxt@1002 : TextConst '@@@={Locked};DEU=RoleCenter;ENU=RoleCenter';
       ListContainsTenantProfilesErr@1004 : TextConst 'DEU=Diese Aktion wird nicht von Tenant-Profilen unterstützt. Entfernen Sie alle Tenant Profile aus der Auswahl, und versuchen Sie es erneut.;ENU=Tenant Profiles does not support this action. Please remove any Tenant Profiles from selection and try again.';
       IsSaaS@1003 : Boolean;
+      IsWindowsClient@1005 : Boolean;
 
     [External]
     PROCEDURE FindFirstAllowedRec@13(Which@1000 : Text[1024]) : Boolean;

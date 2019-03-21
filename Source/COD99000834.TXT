@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,15 +34,15 @@
       SetFromRefNo@1015 : Integer;
       SetFromVariantCode@1016 : Code[10];
       SetFromLocationCode@1017 : Code[10];
-      SetFromSerialNo@1019 : Code[20];
-      SetFromLotNo@1020 : Code[20];
+      SetFromSerialNo@1019 : Code[50];
+      SetFromLotNo@1020 : Code[50];
       SetFromQtyPerUOM@1021 : Decimal;
       ApplySpecificItemTracking@1023 : Boolean;
       OverruleItemTracking@1024 : Boolean;
       DeleteItemTracking@1018 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@3(VAR PurchLine@1000 : Record 39;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
+    PROCEDURE CreateReservation@3(VAR PurchLine@1000 : Record 39;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
       SignFactor@1008 : Integer;
@@ -147,6 +147,7 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE ReservEntryExist@21(PurchLine@1000 : Record 39) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -221,6 +222,8 @@
           HasError := TRUE;
       VerifyPurchLine(NewPurchLine,OldPurchLine,HasError);
 
+      OnVerifyChangeOnBeforeHasError(NewPurchLine,OldPurchLine,HasError,ShowError);
+
       IF HasError THEN
         IF (NewPurchLine."No." <> OldPurchLine."No.") OR
            FindReservEntry(NewPurchLine,TempReservEntry)
@@ -236,8 +239,7 @@
           ReservMgt.AutoTrack(NewPurchLine."Outstanding Qty. (Base)");
         END;
 
-      IF HasError OR (NewPurchLine."Expected Receipt Date" <> OldPurchLine."Expected Receipt Date")
-      THEN BEGIN
+      IF HasError OR (NewPurchLine."Expected Receipt Date" <> OldPurchLine."Expected Receipt Date") THEN BEGIN
         AssignForPlanning(NewPurchLine);
         IF (NewPurchLine."No." <> OldPurchLine."No.") OR
            (NewPurchLine."Variant Code" <> OldPurchLine."Variant Code") OR
@@ -558,6 +560,11 @@
 
       IF NewPurchLine.Type <> OldPurchLine.Type THEN
         HasError := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@11(NewPurchLine@1000 : Record 39;OldPurchLine@1001 : Record 39;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

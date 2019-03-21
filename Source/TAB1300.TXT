@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Mini-Debitorenvorlage;
                ENU=Mini Customer Template];
   }
@@ -153,7 +154,8 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 92  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 104 ;   ;Reminder Terms Code ;Code10        ;TableRelation="Reminder Terms";
                                                    CaptionML=[DEU=Mahnmethodencode;
                                                               ENU=Reminder Terms Code] }
@@ -165,7 +167,7 @@
     { 7001;   ;Allow Line Disc.    ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 7602;   ;Validate EU Vat Reg. No.;Boolean   ;CaptionML=[DEU=EU-USt-IdNr. überprüfen;
+    { 7602;   ;Validate EU Vat Reg. No.;Boolean   ;CaptionML=[DEU=USt-IdNr. validieren;
                                                               ENU=Validate EU Vat Reg. No.] }
   }
   KEYS
@@ -210,6 +212,7 @@
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Block Payment Tolerance")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Allow Line Disc.")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Validate EU Vat Reg. No.")));
+      OnAfterCreateFieldRefArray(FieldRefArray,RecRef);
     END;
 
     LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [24] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
@@ -275,7 +278,7 @@
       ConfigTemplateManagement.CreateConfigTemplateAndLines(Code,"Template Name",DATABASE::Customer,FieldRefArray);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE NewCustomerFromTemplate@3(VAR Customer@1001 : Record 18) : Boolean;
     VAR
       ConfigTemplateHeader@1004 : Record 8618;
@@ -304,7 +307,7 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateCustomerFromTemplate@8(VAR Customer@1000 : Record 18);
     VAR
       ConfigTemplateHeader@1001 : Record 8618;
@@ -346,7 +349,7 @@
       Customer.FIND;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE UpdateCustomersFromTemplate@6(VAR Customer@1000 : Record 18);
     VAR
       ConfigTemplateHeader@1001 : Record 8618;
@@ -379,6 +382,11 @@
       IF ConfigTemplateHeader."Instance No. Series" = '' THEN
         EXIT;
       NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series",'',0D,Customer."No.",Customer."No. Series");
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCreateFieldRefArray@10(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;RecRef@1001 : RecordRef);
+    BEGIN
     END;
 
     BEGIN

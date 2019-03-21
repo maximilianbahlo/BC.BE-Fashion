@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                  ENU=Validate Actual URL];
                       ToolTipML=[DEU=Prüfen der effektiven API-URL.;
                                  ENU=Validate the actual API URL.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Enabled=IsActualUrlNotEmpty;
                       Image=ValidateEmailLoggingSetup;
@@ -50,7 +50,7 @@
                                  ENU=Validate Cached URL];
                       ToolTipML=[DEU=Überprüfen der zwischengespeicherten URL.;
                                  ENU=Validate the cached API URL.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Enabled=IsCachedUrlNotEmpty;
                       Image=ValidateEmailLoggingSetup;
@@ -66,7 +66,7 @@
                                  ENU=Test Actual URL];
                       ToolTipML=[DEU=Überprüfen der effektiven API-URL.;
                                  ENU=Verify the actual API URL.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Enabled=IsActualUrlNotEmpty;
                       Image=Link;
@@ -84,7 +84,7 @@
                                  ENU=Test Cached URL];
                       ToolTipML=[DEU=Überprüfen der zwischengespeicherten API-URL.;
                                  ENU=Verify the cached API URL.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Enabled=IsCachedUrlNotEmpty;
                       Image=Link;
@@ -102,7 +102,7 @@
                                  ENU=Renew Cached URL];
                       ToolTipML=[DEU=Erneuern der zwischengespeicherten API-URL.;
                                  ENU=Renew the cached API URL.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Image=Apply;
                       PromotedCategory=Process;
@@ -123,6 +123,42 @@
                                    MESSAGE(FailedSynchronizationMsg);
                                END;
                                 }
+      { 13      ;1   ;Action    ;
+                      Name=Test Actual Inv URL;
+                      CaptionML=[DEU=Test Actual Inv URL;
+                                 ENU=Test Actual Inv URL];
+                      ToolTipML=[DEU=Verify the actual API URL.;
+                                 ENU=Verify the actual API URL.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Enabled=IsActualUrlNotEmpty;
+                      Image=Link;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 O365NetPromoterScoreMgt@1000 : Codeunit 2333;
+                               BEGIN
+                                 TestInvApiUrl(O365NetPromoterScoreMgt.GetInvTestUrl(ActualApiUrl));
+                               END;
+                                }
+      { 14      ;1   ;Action    ;
+                      Name=Test Cached Inv URL;
+                      CaptionML=[DEU=Test Cached Inv URL;
+                                 ENU=Test Cached Inv URL];
+                      ToolTipML=[DEU=Verify the cached API URL.;
+                                 ENU=Verify the cached API URL.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Enabled=IsCachedUrlNotEmpty;
+                      Image=Link;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 O365NetPromoterScoreMgt@1000 : Codeunit 2333;
+                               BEGIN
+                                 TestInvApiUrl(O365NetPromoterScoreMgt.GetInvTestUrl(CachedApiUrl));
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -136,7 +172,7 @@
                            ENU=PUID];
                 ToolTipML=[DEU=Gibt die PUID an;
                            ENU=Specifies PUID];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Puid }
 
     { 8   ;1   ;Field     ;
@@ -145,7 +181,7 @@
                            ENU=Actual API URL];
                 ToolTipML=[DEU=Gibt die effektive API-URL an.;
                            ENU=Specifies the actual API URL.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=ActualApiUrl }
 
     { 3   ;1   ;Field     ;
@@ -154,7 +190,7 @@
                            ENU=Cached API URL];
                 ToolTipML=[DEU=Gibt die zwischengespeicherte API-URL an.;
                            ENU=Specifies the cached API URL.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=CachedApiUrl;
                 Editable=FALSE }
 
@@ -164,7 +200,7 @@
                            ENU=Cache Expire Time];
                 ToolTipML=[DEU=Gibt die Ablaufzeit für die Zwischenspeicherung an.;
                            ENU=Specifies the cache expiration time.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Expire Time" }
 
     { 5   ;1   ;Field     ;
@@ -232,6 +268,18 @@
       IsHttpUrl := WebRequestHelper.IsHttpUrl(Url);
       IsSecureHttpUrl := WebRequestHelper.IsSecureHttpUrl(Url);
       MESSAGE(ValidationMsg,Url,IsValidUri,IsHttpUrl,IsSecureHttpUrl);
+    END;
+
+    LOCAL PROCEDURE TestInvApiUrl@6(Url@1004 : Text);
+    VAR
+      O365NetPromoterScoreMgt@1002 : Codeunit 2333;
+      Response@1000 : Text;
+      ErrorMessage@1001 : Text;
+    BEGIN
+      IF O365NetPromoterScoreMgt.TestInvConnection(Url,Response,ErrorMessage) THEN
+        MESSAGE(TestSuccessfulMsg,Url,Response)
+      ELSE
+        MESSAGE(TestFailedMsg,Url,ErrorMessage);
     END;
 
     BEGIN

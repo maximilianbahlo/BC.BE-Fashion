@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -91,16 +91,14 @@
     PROCEDURE PrintRcptHeader@6(RcptHeader@1000 : Record 7316);
     BEGIN
       RcptHeader.SETRANGE("No.",RcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Receipt",TRUE,FALSE,RcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Receipt FN",TRUE,FALSE,RcptHeader); // FN TB 16.07.14
+      REPORT.RUN(REPORT::"Whse. - Receipt",TRUE,FALSE,RcptHeader);
     END;
 
     [External]
     PROCEDURE PrintPostedRcptHeader@3(PostedRcptHeader@1000 : Record 7318);
     BEGIN
       PostedRcptHeader.SETRANGE("No.",PostedRcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Posted Receipt",TRUE,FALSE,PostedRcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Receipt FN",TRUE,FALSE,PostedRcptHeader); // FN TB 16.07.14
+      REPORT.RUN(REPORT::"Whse. - Posted Receipt",TRUE,FALSE,PostedRcptHeader);
     END;
 
     [External]
@@ -114,11 +112,7 @@
     PROCEDURE PrintPostedShptHeader@5(PostedShptHeader@1000 : Record 7322);
     BEGIN
       PostedShptHeader.SETRANGE("No.",PostedShptHeader."No.");
-
-      // Fashion...
-      // statt:REPORT.RUN(REPORT::"Whse. - Posted Shipment",TRUE,FALSE,PostedShptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Shipment FN",TRUE,FALSE,PostedShptHeader);
-      // ...Fashion
+      REPORT.RUN(REPORT::"Whse. - Posted Shipment",TRUE,FALSE,PostedShptHeader);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
                            TaxArea@1004 : Record 318;
                            O365DocumentSendMgt@1003 : Codeunit 2158;
                            CurrencySymbol@1002 : Text[10];
+                           DummyCountryCode@1005 : Code[10];
                          BEGIN
                            CustomerName := "Sell-to Customer Name";
                            CustomerEmail := GetCustomerEmail;
@@ -67,16 +68,12 @@
                              CurrencySymbol := Currency.GetCurrencySymbol;
                            END;
                            CurrencyFormat := STRSUBSTNO('%1<precision, 2:2><standard format, 0>',CurrencySymbol);
-                           O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                           O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
                            IF ("Sell-to Customer No." = '') AND ("Quote Valid Until Date" < WORKDATE) THEN
                              "Quote Valid Until Date" := WORKDATE + 30;
                            CalcInvoiceDiscountAmount;
-                           IF "Sell-to Customer No." <> xRec."Sell-to Customer No." THEN
-                             O365SalesInvoiceMgmt.CustomerChanged;
-                           O365SalesInvoiceMgmt.NotifyOrWarnAboutCoupons(Rec);
-                           O365SalesInvoiceMgmt.GetCouponCodesAndCouponsExists(Rec,CouponCodes,CouponsExistsForCustomer);
 
-                           O365DocumentSendMgt.ShowEstimateFailedNotificationOnOpenPage(Rec);
+                           O365DocumentSendMgt.ShowSalesHeaderFailedNotification(Rec);
 
                            TaxAreaDescription := '';
                            IF "Tax Area Code" <> '' THEN
@@ -143,14 +140,16 @@
                       Enabled="Sell-to Customer Name" <> '';
                       Image=Invoicing-Document;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 IF NOT O365SendResendInvoice.MakeInvoiceFromQuote(Rec,TRUE) THEN
+                      OnAction=VAR
+                                 SalesHeader@1000 : Record 36;
+                               BEGIN
+                                 IF NOT O365SendResendInvoice.MakeInvoiceFromQuote(SalesHeader,Rec,TRUE) THEN
                                    EXIT;
 
                                  ForceExit := TRUE;
 
-                                 SETRECFILTER;
-                                 PAGE.RUN(PAGE::"O365 Sales Invoice",Rec);
+                                 SalesHeader.SETRECFILTER;
+                                 PAGE.RUN(PAGE::"O365 Sales Invoice",SalesHeader);
                                  CurrPage.CLOSE;
                                END;
                                 }
@@ -245,6 +244,7 @@
                 LookupPageID=O365 Customer Lookup;
                 OnValidate=VAR
                              Customer@1000 : Record 18;
+                             DummyCountryCode@1001 : Code[10];
                            BEGIN
                              IF NOT Customer.GET(Customer.GetCustNoOpenCard("Sell-to Customer Name",FALSE,TRUE)) THEN BEGIN
                                IF Customer.IsLookupRequested THEN
@@ -256,7 +256,7 @@
                              VALIDATE("Sell-to Customer No.",Customer."No.");
                              CustomerName := Customer.Name;
                              CustomerEmail := GetCustomerEmail;
-                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
                              CurrPage.UPDATE(TRUE);
                            END;
 
@@ -386,13 +386,14 @@
                 Editable=CurrPageEditable AND (CustomerName <> '');
                 OnAssistEdit=VAR
                                TempStandardAddress@1000 : TEMPORARY Record 730;
+                               DummyCountryCode@1001 : Code[10];
                              BEGIN
                                CurrPage.SAVERECORD;
                                COMMIT;
                                TempStandardAddress.CopyFromSalesHeaderSellTo(Rec);
                                IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN BEGIN
                                  FIND;
-                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress);
+                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,DummyCountryCode);
                                  CurrPage.UPDATE(TRUE);
                                END;
                              END;
@@ -442,7 +443,7 @@
                 Name=Invoice Discount Percent;
                 CaptionML=[DEU=Rabatt in %;
                            ENU=Discount %];
-                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld 'Total inkl. MwSt.' abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Invoice Discount Value";
@@ -540,26 +541,6 @@
 
                 ShowCaption=No }
 
-    { 34  ;2   ;Group     ;
-                Visible=CouponsExistsForCustomer;
-                GroupType=Group }
-
-    { 33  ;3   ;Field     ;
-                Name=CouponCodes;
-                CaptionML=[DEU=Coupons;
-                           ENU=Coupons];
-                ToolTipML=[DEU=Gibt die Coupon-Codes an, die für diese Rechnung verwendet werden.;
-                           ENU=Specifies the coupon codes used on this invoice.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=CouponCodes;
-                OnAssistEdit=VAR
-                               DisplayCoupons@1000 : Codeunit 2115;
-                             BEGIN
-                               DisplayCoupons.ShowCouponsForDocument("Document Type","No.");
-                             END;
-
-                QuickEntry=FALSE }
-
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Hinweis für Debitor;
                            ENU=Note for customer];
@@ -591,17 +572,15 @@
       ForceExit@1012 : Boolean;
       NoOfAttachmentsTxt@1010 : TextConst '@@@="%1=an integer number, starting at 0";DEU=Anhänge (%1);ENU=Attachments (%1)';
       InvDiscAmountVisible@1022 : Boolean;
-      CouponsExistsForCustomer@1015 : Boolean;
       SubTotalAmount@1020 : Decimal;
       DiscountTxt@1019 : Text;
       NoOfAttachmentsValueTxt@1011 : Text;
       CurrencyFormat@1013 : Text;
       AddDiscountTxt@1024 : TextConst 'DEU=Rabatt hinzufügen;ENU=Add discount';
       ChangeDiscountTxt@1023 : TextConst 'DEU=Rabatt ändern;ENU=Change discount';
-      DeleteQst@1009 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
+      DeleteQst@1009 : TextConst 'DEU=Möchten Sie die Schätzung wirklich verwerfen?;ENU=Are you sure that you want to discard the estimate?';
       AddAttachmentTxt@1026 : TextConst 'DEU=Anhang hinzufügen;ENU=Add attachment';
       TaxAreaDescription@1017 : Text[50];
-      CouponCodes@1021 : Text;
 
     LOCAL PROCEDURE LookupCustomerName@1(Text@1000 : Text) : Boolean;
     VAR

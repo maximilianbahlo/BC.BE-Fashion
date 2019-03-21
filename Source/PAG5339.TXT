@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Integrationssynchronisierungsfehler;
                ENU=Integration Synchronization Errors];
+    ApplicationArea=#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     LinksAllowed=No;
@@ -18,6 +19,7 @@
     SourceTableView=SORTING(Date/Time,Integration Synch. Job ID)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=Lists;
     OnAfterGetRecord=VAR
                        RecID@1002 : RecordID;
                      BEGIN
@@ -181,10 +183,9 @@
                 ApplicationArea=#Suite;
                 SourceExpr=OpenSourcePageTxt;
                 OnDrillDown=VAR
-                              OpenRecordID@1000 : RecordID;
+                              CRMSynchHelper@1000 : Codeunit 5342;
                             BEGIN
-                              OpenRecordID := "Source Record ID";
-                              ShowPage(OpenRecordID);
+                              CRMSynchHelper.ShowPage("Source Record ID");
                             END;
                              }
 
@@ -197,10 +198,9 @@
                 ApplicationArea=#Suite;
                 SourceExpr=OpenDestinationPageTxt;
                 OnDrillDown=VAR
-                              OpenRecordID@1000 : RecordID;
+                              CRMSynchHelper@1000 : Codeunit 5342;
                             BEGIN
-                              OpenRecordID := "Destination Record ID";
-                              ShowPage(OpenRecordID);
+                              CRMSynchHelper.ShowPage("Destination Record ID");
                             END;
                              }
 
@@ -208,42 +208,12 @@
   CODE
   {
     VAR
-      UnableToFindPageForRecordErr@1002 : TextConst '@@@=%1 ID of the record;DEU=Die Seite für den Datensatz %1 wurde nicht gefunden.;ENU=Unable to find page for record %1.';
       InvalidOrMissingSourceErr@1003 : TextConst 'DEU=Der Quelldatensatz wurde nicht gefunden.;ENU=The source record was not found.';
       InvalidOrMissingDestinationErr@1004 : TextConst 'DEU=Der Zieldatensatz wurde nicht gefunden.;ENU=The destination record was not found.';
       OpenSourcePageTxt@1005 : Text;
       OpenDestinationPageTxt@1006 : Text;
       OpenPageTok@1007 : TextConst 'DEU=Anzeigen;ENU=View';
       HasRecords@1000 : Boolean;
-
-    LOCAL PROCEDURE ShowPage@5(RecordID@1000 : RecordID);
-    VAR
-      TableMetadata@1003 : Record 2000000136;
-      PageManagement@1002 : Codeunit 700;
-      CRMIntegrationManagement@1001 : Codeunit 5330;
-      CrmId@1007 : GUID;
-      CrmIdFormattet@1008 : Text;
-    BEGIN
-      IF RecordID.TABLENO = 0 THEN
-        EXIT;
-      IF NOT TableMetadata.GET(RecordID.TABLENO) THEN
-        EXIT;
-
-      IF NOT TableMetadata.DataIsExternal THEN BEGIN
-        PageManagement.PageRun(RecordID);
-        EXIT;
-      END;
-
-      IF TableMetadata.TableType = TableMetadata.TableType::CRM THEN BEGIN
-        CrmIdFormattet := FORMAT(RecordID);
-        CrmIdFormattet := COPYSTR(CrmIdFormattet,STRPOS(CrmIdFormattet,':') + 1);
-        EVALUATE(CrmId,CrmIdFormattet);
-        HYPERLINK(CRMIntegrationManagement.GetCRMEntityUrlFromCRMID(RecordID.TABLENO,CrmId));
-        EXIT;
-      END;
-
-      ERROR(STRSUBSTNO(UnableToFindPageForRecordErr,FORMAT(RecordID,0,1)));
-    END;
 
     LOCAL PROCEDURE GetRecordID@8(VAR LocalRecordID@1001 : RecordID);
     VAR

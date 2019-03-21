@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Cashflowdatumsübersicht;
                ENU=Cash Flow Date List];
+    ApplicationArea=#Basic,#Suite;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -280,7 +282,7 @@
       CashFlow_Date_ListCaptionLbl@7401 : TextConst 'DEU=Cashflowdatumsübersicht;ENU=Cash Flow Date List';
       Service_Orders__Control59CaptionLbl@4779 : TextConst 'DEU=Serviceaufträge;ENU=Service Orders';
       SumTotal_Control18CaptionLbl@5806 : TextConst 'DEU=Cashflowinterferenz;ENU=Cash Flow Interference';
-      Purchase_Orders__Control15CaptionLbl@7540 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      Purchase_Orders__Control15CaptionLbl@7540 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
       Payables_Control12CaptionLbl@3548 : TextConst 'DEU=Verbindlichkeiten;ENU=Payables';
       Sales_Orders__Control9CaptionLbl@9072 : TextConst 'DEU=Verkaufsaufträge;ENU=Sales Orders';
       Receivables_Control2CaptionLbl@1444 : TextConst 'DEU=Forderungen;ENU=Receivables';

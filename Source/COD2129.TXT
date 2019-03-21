@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -39,8 +39,12 @@
       RowNo@1019 : Integer;
       LineRowNo@1020 : Integer;
       VATAmountTxt@1023 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
+      InvoiceStatusTxt@1024 : TextConst 'DEU=Status;ENU=Status';
+      ExportInvoicesCategoryLbl@1026 : TextConst '@@@={Locked};DEU=AL Export Invoices;ENU=AL Export Invoices';
+      ExportInvoicesFailedNoInvoicesTxt@1025 : TextConst '@@@={Locked};DEU=Export Invoices failed, there are no invoices.;ENU=Export Invoices failed, there are no invoices.';
+      ExportInvoicesSuccessTxt@1027 : TextConst '@@@={Locked};DEU=Export Invoices succeeded.;ENU=Export Invoices succeeded.';
+      ExportInvoicesFailedSendingTxt@1029 : TextConst '@@@={Locked};DEU=Export Invoices failed sending.;ENU=Export Invoices failed sending.';
 
-    [Internal]
     PROCEDURE ExportInvoicesToExcelandEmail@2(StartDate@1000 : Date;EndDate@1002 : Date;Email@1012 : Text[80]);
     VAR
       TempEmailItem@1011 : TEMPORARY Record 9500;
@@ -50,8 +54,11 @@
     BEGIN
       SalesInvoiceHeader.SETRANGE("Document Date",StartDate,EndDate);
 
-      IF NOT SalesInvoiceHeader.FINDSET THEN
+      IF NOT SalesInvoiceHeader.FINDSET THEN BEGIN
+        SENDTRACETAG('000023Z',ExportInvoicesCategoryLbl,VERBOSITY::Normal,
+          ExportInvoicesFailedNoInvoicesTxt,DATACLASSIFICATION::SystemMetadata);
         ERROR(NoInvoicesExportedErr);
+      END;
 
       TempExcelBuffer.RESET;
       InsertHeaderTextForSalesInvoices;
@@ -73,27 +80,18 @@
         EmailSuccess := Send(TRUE);
       END;
 
-      IF EmailSuccess THEN
+      IF EmailSuccess THEN BEGIN
+        SENDTRACETAG('0000240',ExportInvoicesCategoryLbl,VERBOSITY::Normal,
+          ExportInvoicesSuccessTxt,DATACLASSIFICATION::SystemMetadata);
         MESSAGE(InvoicesExportedMsg);
+      END ELSE
+        SENDTRACETAG('0000241',ExportInvoicesCategoryLbl,VERBOSITY::Warning,
+          ExportInvoicesFailedSendingTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     LOCAL PROCEDURE EnterCell@3(RowNo@1000 : Integer;ColumnNo@1001 : Integer;CellValue@1002 : Variant);
     BEGIN
-      TempExcelBuffer.INIT;
-      TempExcelBuffer.VALIDATE("Row No.",RowNo);
-      TempExcelBuffer.VALIDATE("Column No.",ColumnNo);
-
-      IF CellValue.ISDECIMAL OR CellValue.ISINTEGER THEN
-        TempExcelBuffer.VALIDATE("Cell Type",TempExcelBuffer."Cell Type"::Number)
-      ELSE
-        IF CellValue.ISDATE THEN
-          TempExcelBuffer.VALIDATE("Cell Type",TempExcelBuffer."Cell Type"::Date)
-        ELSE
-          TempExcelBuffer."Cell Value as Text" := COPYSTR(FORMAT(CellValue),1,MAXSTRLEN(TempExcelBuffer."Cell Value as Text" ));
-
-      TempExcelBuffer."Cell Value as Text" := FORMAT(CellValue);
-      TempExcelBuffer.Bold := CellBold;
-      TempExcelBuffer.INSERT(TRUE);
+      TempExcelBuffer.EnterCell(TempExcelBuffer,RowNo,ColumnNo,CellValue,CellBold,FALSE,FALSE);
     END;
 
     LOCAL PROCEDURE InsertSalesInvoiceSummary@8();
@@ -112,6 +110,7 @@
       EnterCell(RowNo,12,SalesInvoiceHeader."Amount Including VAT" - SalesInvoiceHeader.Amount);
       EnterCell(RowNo,13,SalesInvoiceHeader."Amount Including VAT");
       EnterCell(RowNo,14,SalesInvoiceHeader."Invoice Discount Amount");
+      EnterCell(RowNo,15,GetDocumentStatus(SalesInvoiceHeader));
     END;
 
     LOCAL PROCEDURE InsertSalesLineItem@9();
@@ -151,6 +150,8 @@
       EnterCell(RowNo,12,VATAmountTxt);
       EnterCell(RowNo,13,TotalIncludingVatFieldTxt);
       EnterCell(RowNo,14,SalesInvoiceHeader.FIELDCAPTION("Invoice Discount Amount"));
+      EnterCell(RowNo,15,InvoiceStatusTxt);
+
       CellBold := FALSE;
     END;
 
@@ -195,6 +196,16 @@
           END;
         UNTIL SalesInvoiceHeader.NEXT = 0;
       END;
+    END;
+
+    LOCAL PROCEDURE GetDocumentStatus@1(SalesInvoiceHeader@1001 : Record 112) Status : Text;
+    VAR
+      O365SalesDocument@1000 : Record 2103;
+    BEGIN
+      O365SalesDocument.SETRANGE("No.",SalesInvoiceHeader."No.");
+      O365SalesDocument.SETRANGE(Posted,TRUE);
+      IF O365SalesDocument.OnFind('+') THEN
+        Status := O365SalesDocument."Outstanding Status";
     END;
 
     BEGIN

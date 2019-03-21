@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,6 @@
     VAR
       SelectedRecord@1000 : Record 2000000167;
 
-    [Internal]
     PROCEDURE GetSelectedRecord@5(VAR CurrSelectedRecord@1000 : Record 2000000167);
     BEGIN
       CurrSelectedRecord := SelectedRecord;

@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitoren Buch.-Blattzeilen erstellen;
                ENU=Create Customer Journal Lines];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPostReport=BEGIN
                    MESSAGE(Text004);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -81,6 +83,7 @@
                                     GenJnlLine.VALIDATE("Journal Template Name",GenJnlLine.GETFILTER("Journal Template Name"));
                                     GenJnlLine.VALIDATE("Journal Batch Name",BatchName);
                                     GenJnlLine."Line No." := LineNo;
+                                    GenJnlLine.SetUpNewLine(LastGenJnlLine,0,TRUE);
                                     LineNo := LineNo + 10000;
 
                                     IF PostingDate <> 0D THEN

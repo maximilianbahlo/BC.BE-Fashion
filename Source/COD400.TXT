@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04,NOT;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       SMTPMailSetup@1003 : Record 409;
-      Mail@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage";
+      Mail@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage";
       Text002@1002 : TextConst '@@@="%1=file name";DEU=Die Anlage %1 ist nicht vorhanden, oder aus dem Programm kann nicht auf sie zugegriffen werden.;ENU=Attachment %1 does not exist or can not be accessed from the program.';
       SendResult@1004 : Text;
       Text003@1005 : TextConst '@@@="%1=an error message";DEU=Das Mailsystem hat den folgenden Fehler zurückgegeben: "%1".;ENU=The mail system returned the following error: "%1".';
@@ -29,10 +29,12 @@
     [External]
     PROCEDURE CreateMessage@1(SenderName@1008 : Text;SenderAddress@1000 : Text;Recipients@1001 : Text;Subject@1004 : Text;Body@1005 : Text;HtmlFormatted@1006 : Boolean);
     BEGIN
+      OnBeforeCreateMessage(SenderName,SenderAddress,Recipients,Subject,Body,HtmlFormatted);
+
       IF Recipients <> '' THEN
         CheckValidEmailAddresses(Recipients);
       CheckValidEmailAddresses(SenderAddress);
-      SMTPMailSetup.GET;
+      SMTPMailSetup.GetSetup;
       SMTPMailSetup.TESTFIELD("SMTP Server");
       IF NOT ISNULL(Mail) THEN BEGIN
         Mail.Dispose;
@@ -54,7 +56,7 @@
     [External]
     PROCEDURE TrySend@10() : Boolean;
     VAR
-      Password@1000 : Text[250];
+      Password@1000 : Text;
     BEGIN
       OnBeforeTrySend;
       SendResult := '';
@@ -86,6 +88,8 @@
     VAR
       Result@1001 : Text;
     BEGIN
+      OnBeforeAddRecipients(Recipients);
+
       CheckValidEmailAddresses(Recipients);
       Result := Mail.AddRecipients(Recipients);
       IF Result <> '' THEN
@@ -97,6 +101,8 @@
     VAR
       Result@1001 : Text;
     BEGIN
+      OnBeforeAddCC(Recipients);
+
       CheckValidEmailAddresses(Recipients);
       Result := Mail.AddCC(Recipients);
       IF Result <> '' THEN
@@ -108,6 +114,8 @@
     VAR
       Result@1001 : Text;
     BEGIN
+      OnBeforeAddBCC(Recipients);
+
       CheckValidEmailAddresses(Recipients);
       Result := Mail.AddBCC(Recipients);
       IF Result <> '' THEN
@@ -124,7 +132,6 @@
         ShowErrorNotification(BodyErr,Result);
     END;
 
-    [External]
     PROCEDURE AddAttachment@2(Attachment@1000 : Text;FileName@1002 : Text);
     VAR
       FileManagement@1003 : Codeunit 419;
@@ -138,6 +145,7 @@
       FileName := FileManagement.StripNotsupportChrInFileName(FileName);
       FileName := DELCHR(FileName,'=',';'); // Used for splitting multiple file names in Mail .NET component
 
+      FileManagement.IsAllowedPath(Attachment,FALSE);
       Result := Mail.AddAttachmentWithName(Attachment,FileName);
 
       IF Result <> '' THEN
@@ -169,7 +177,7 @@
     END;
 
     [External]
-    PROCEDURE GetSMTPMessage@35(VAR SMTPMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage");
+    PROCEDURE GetSMTPMessage@35(VAR SMTPMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage");
     BEGIN
       SMTPMessage := Mail;
     END;
@@ -177,26 +185,17 @@
     [External]
     PROCEDURE IsEnabled@11() : Boolean;
     BEGIN
-      IF SMTPMailSetup.FIND THEN
-        EXIT(NOT (SMTPMailSetup."SMTP Server" = ''));
-
-      EXIT(FALSE);
+      SMTPMailSetup.GetSetup;
+      EXIT(NOT (SMTPMailSetup."SMTP Server" = ''));
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
     [External]
     PROCEDURE HandleSMTPRegisterServiceConnection@14(VAR ServiceConnection@1000 : Record 1400);
     VAR
-      SMTPMailSetup@1001 : Record 409;
       RecRef@1002 : RecordRef;
     BEGIN
-      IF NOT SMTPMailSetup.GET THEN BEGIN
-        IF NOT SMTPMailSetup.WRITEPERMISSION THEN
-          EXIT;
-        SMTPMailSetup.INIT;
-        SMTPMailSetup.INSERT;
-      END;
-
+      SMTPMailSetup.GetSetup;
       RecRef.GETTABLE(SMTPMailSetup);
 
       ServiceConnection.Status := ServiceConnection.Status::Enabled;
@@ -221,6 +220,7 @@
 
     LOCAL PROCEDURE ShowErrorNotification@20(ErrorMessage@1000 : Text;SmtpResult@1002 : Text);
     VAR
+      NotificationLifecycleMgt@1009 : Codeunit 1511;
       Notification@1001 : Notification;
     BEGIN
       IF GUIALLOWED THEN BEGIN
@@ -228,7 +228,7 @@
         Notification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
         Notification.ADDACTION('Details',CODEUNIT::"SMTP Mail",'ShowNotificationDetail');
         Notification.SETDATA('Details',STRSUBSTNO(Text003,SmtpResult));
-        Notification.SEND;
+        NotificationLifecycleMgt.SendNotification(Notification,SMTPMailSetup.RECORDID);
         ERROR('');
       END;
       ERROR(Text003,SmtpResult);
@@ -297,18 +297,6 @@
       SMTPMailSetupConfig."SMTP Server" := GetO365SmtpServer;
       SMTPMailSetupConfig."SMTP Server Port" := GetDefaultSmtpPort;
       ApplyDefaultSmtpConnectionSettings(SMTPMailSetupConfig);
-    END;
-
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE SendWithNoError_FN@5079202() : Text;
-    BEGIN
-      // Fashion NOT ...
-      IF NOT TrySend THEN
-        EXIT(STRSUBSTNO(Text003,SendResult));
-      // ... Fashion NOT
     END;
 
     [External]
@@ -397,10 +385,27 @@
       EXIT(TRUE);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateMessage@27(VAR SenderName@1005 : Text;VAR SenderAddress@1004 : Text;VAR Recipients@1003 : Text;VAR Subject@1002 : Text;VAR Body@1001 : Text;HtmlFormatted@1000 : Boolean);
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddRecipients@29(VAR Recipients@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddCC@30(VAR Recipients@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddBCC@37(VAR Recipients@1000 : Text);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

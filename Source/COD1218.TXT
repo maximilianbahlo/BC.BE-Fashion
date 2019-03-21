@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,6 @@
       TempNameValueBufferPurchLine@1009 : TEMPORARY Record 823;
       UnableToApplyDiscountErr@1010 : TextConst '@@@=%1 - a decimal number;DEU=Der Rechnungsrabatt von %1 kann nicht angewendet werden. Der Rechnungsrabatt muss in mindestens einer Rechnungszeile zulässig sein und die Rechnungssumme darf nicht 0 sein.;ENU=The invoice discount of %1 cannot be applied. Invoice discount must be allowed on at least one invoice line and invoice total must not be 0.';
 
-    [Internal]
     PROCEDURE ProcessIntermediateData@1(DataExch@1001 : Record 1220);
     BEGIN
       ProcessHeaders(DataExch);

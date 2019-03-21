@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,50 +16,106 @@
   CODE
   {
     VAR
-      NavAzureKeyVaultClient@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureKeyVaultClient, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureKeyVaultClient.MachineLearningCredentialsHelper";
-      AzureKeyVaultSecretProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Encryption.IAzureKeyVaultSecretProvider";
+      NavAzureKeyVaultClient@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureKeyVaultClient, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureKeyVaultClient.MachineLearningCredentialsHelper";
+      AzureKeyVaultSecretProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Encryption.IAzureKeyVaultSecretProvider";
       ApplicationSecretsTxt@1002 : TextConst
         '@@@={Locked}',
-        'DEU=ml-forecast,qbo-consumerkey,qbo-consumersecret,amcname,amcpassword,YodleeCobrandName,YodleeCobrandPassword,YodleeServiceUri,YodleeFastlinkUrl,ExchangeAuthMethod,NpsApiUrl,NpsCacheLifeTime,NpsTimeBetweenRequests,webhooksadapteruri,webhooksadapterclientid,webhooksadapterclientsecret,webhooksadapterresourceuri,webhooksadapterauthority,c2graphclientid,c2graphsecret,c2graphresource,c2graphauthority,xeroimportapp-key,xeroimportapp-secret,qbo-businesscenter-consumerkey,qbo-businesscenter-consumersecret,walletpaymentrequesturl,qbo-datamigration-consumerkey,qbo-datamigration-consumersecret,govtalk-vendorid,MSWalletAADAppID,MSWalletAADAppKey,MSWalletAADIdentityService',
-        'ENU=ml-forecast,qbo-consumerkey,qbo-consumersecret,amcname,amcpassword,YodleeCobrandName,YodleeCobrandPassword,YodleeServiceUri,YodleeFastlinkUrl,ExchangeAuthMethod,NpsApiUrl,NpsCacheLifeTime,NpsTimeBetweenRequests,webhooksadapteruri,webhooksadapterclientid,webhooksadapterclientsecret,webhooksadapterresourceuri,webhooksadapterauthority,c2graphclientid,c2graphsecret,c2graphresource,c2graphauthority,xeroimportapp-key,xeroimportapp-secret,qbo-businesscenter-consumerkey,qbo-businesscenter-consumersecret,walletpaymentrequesturl,qbo-datamigration-consumerkey,qbo-datamigration-consumersecret,govtalk-vendorid,MSWalletAADAppID,MSWalletAADAppKey,MSWalletAADIdentityService';
+        'DEU=ml-forecast,qbo-consumerkey,qbo-consumersecret,amcname,amcpassword,YodleeCobrandName,YodleeCobrandPassword,YodleeServiceUri,YodleeFastlinkUrl,ExchangeAuthMethod,NpsApiUrl,NpsCacheLifeTime,NpsTimeBetweenRequests,webhooksadapteruri,webhooksadapterclientid,webhooksadapterclientsecret,webhooksadapterresourceuri,webhooksadapterauthority,c2graphclientid,c2graphsecret,c2graphresource,c2graphauthority,xeroimportapp-key,xeroimportapp-secret,qbo-businesscenter-consumerkey,qbo-businesscenter-consumersecret,walletpaymentrequesturl,qbo-datamigration-consumerkey,qbo-datamigration-consumersecret,govtalk-vendorid,MSWalletAADAppID,MSWalletAADAppKey,MSWalletAADIdentityService,MSWalletSignUpUrl,MSWalletMerchantAPI,MSWalletMerchantAPIResource,QBVisibleForInv,MailerResourceId,machinelearning,background-ml-enabled,extmgmt-marketplace-disable,opaycardoriginatorfornav,opaycardprivatekey,opaycardmerchantid,opaycarddisplayid,SmtpSetup',
+        'ENU=ml-forecast,qbo-consumerkey,qbo-consumersecret,amcname,amcpassword,YodleeCobrandName,YodleeCobrandPassword,YodleeServiceUri,YodleeFastlinkUrl,ExchangeAuthMethod,NpsApiUrl,NpsCacheLifeTime,NpsTimeBetweenRequests,webhooksadapteruri,webhooksadapterclientid,webhooksadapterclientsecret,webhooksadapterresourceuri,webhooksadapterauthority,c2graphclientid,c2graphsecret,c2graphresource,c2graphauthority,xeroimportapp-key,xeroimportapp-secret,qbo-businesscenter-consumerkey,qbo-businesscenter-consumersecret,walletpaymentrequesturl,qbo-datamigration-consumerkey,qbo-datamigration-consumersecret,govtalk-vendorid,MSWalletAADAppID,MSWalletAADAppKey,MSWalletAADIdentityService,MSWalletSignUpUrl,MSWalletMerchantAPI,MSWalletMerchantAPIResource,QBVisibleForInv,MailerResourceId,machinelearning,background-ml-enabled,extmgmt-marketplace-disable,opaycardoriginatorfornav,opaycardprivatekey,opaycardmerchantid,opaycarddisplayid,SmtpSetup';
       ImageAnalysisSecretTxt@1008 : TextConst '@@@={Locked};DEU=cognitive-vision-params;ENU=cognitive-vision-params';
-      SecretNotFoundErr@1003 : TextConst '@@@="%1 = Secret Name. %2 = Available secrets.";DEU=%1 ist kein Anwendungsschlüssel. Wählen Sie einen der folgenden Schlüssel: %2;ENU=%1 is not an application secret. Choose one of the following secrets: %2';
-      AzureMLApiUriTxt@1005 : TextConst '@@@={Locked};DEU=AzureMLApiUri;ENU=AzureMLApiUri';
-      AzureMLApiKeyTxt@1006 : TextConst '@@@={Locked};DEU=AzureMLApiKey;ENU=AzureMLApiKey';
-      AzureMLLimitTxt@1007 : TextConst '@@@={Locked};DEU=AzureMLLimit;ENU=AzureMLLimit';
+      SecretNotFoundErr@1003 : TextConst '@@@="%1 = Secret Name. %2 = Available secrets.";DEU=%1 ist kein Anwendungsschlüssel. Wählen Sie einen der folgenden Schlüssel: %2.;ENU=%1 is not an application secret. Choose one of the following secrets: %2.';
+      AzureForecastApiUriTxt@1005 : TextConst '@@@={Locked};DEU=AzureForecastApiUri;ENU=AzureForecastApiUri';
+      AzureForecastApiKeyTxt@1006 : TextConst '@@@={Locked};DEU=AzureForecastApiKey;ENU=AzureForecastApiKey';
+      AzureForecastLimitTypeTxt@1004 : TextConst 'DEU=AzureForecastLimitType;ENU=AzureForecastLimitType';
+      AzureForecastLimitTxt@1007 : TextConst '@@@={Locked};DEU=AzureForecastLimit;ENU=AzureForecastLimit';
       MissingImageAnalysisSecretErr@1011 : TextConst 'DEU=Es gibt einen fehlenden Konfigurationswert auf unserer Seite. Versuchen Sie es später erneut.;ENU=There is a missing configuration value on our end. Try again later.';
       CachedSecretsDictionary@1010 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.Dictionary`2";
+      AzureMachineLearingApiUriTxt@1014 : TextConst '@@@={Locked};DEU=AzureMachineLearningApiUri;ENU=AzureMachineLearningApiUri';
+      AzureMachineLearningApiKeyTxt@1013 : TextConst '@@@={Locked};DEU=AzureMachineLearningApiKey;ENU=AzureMachineLearningApiKey';
+      AzureMachineLearningLimitTypeTxt@1012 : TextConst 'DEU=AzureMachineLearningLimitType;ENU=AzureMachineLearningLimitType';
+      AzureMachineLearningLimitTxt@1009 : TextConst '@@@={Locked};DEU=AzureMachineLearningLimit;ENU=AzureMachineLearningLimit';
+      LimitTypeOption@1015 : 'Year,Month,Day,Hour';
+      SMTPSetupTxt@1016 : TextConst '@@@={Locked};DEU=SmtpSetup;ENU=SmtpSetup';
 
     [TryFunction]
-    [Internal]
-    PROCEDURE GetMachineLearningCredentials@2(VAR ApiUri@1000 : Text[250];VAR ApiKey@1001 : Text[200];VAR Limit@1002 : Decimal);
+    PROCEDURE GetMLForecastCredentials@2(VAR ApiUri@1000 : Text[250];VAR ApiKey@1001 : Text[200];VAR LimitType@1005 : Option;VAR Limit@1002 : Decimal);
     VAR
-      ResultArray@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
       LimitAsText@1004 : Text;
+      LimitTypeAsText@1003 : Text;
     BEGIN
-      IF KeyValuePairInBuffer(AzureMLApiUriTxt,ApiUri) AND
-         KeyValuePairInBuffer(AzureMLApiKeyTxt,ApiKey) AND
-         KeyValuePairInBuffer(AzureMLLimitTxt,LimitAsText)
+      IF KeyValuePairInBuffer(AzureForecastApiUriTxt,ApiUri) AND
+         KeyValuePairInBuffer(AzureForecastApiKeyTxt,ApiKey) AND
+         KeyValuePairInBuffer(AzureForecastLimitTypeTxt,LimitTypeAsText) AND
+         KeyValuePairInBuffer(AzureForecastLimitTxt,LimitAsText)
       THEN BEGIN
         EVALUATE(Limit,LimitAsText);
+        EVALUATE(LimitType,LimitTypeAsText);
         EXIT;
       END;
 
+      GetMLCredentials(NavAzureKeyVaultClient.GetMLForecastSecretName,ApiUri,ApiKey,LimitType,Limit);
+
+      StoreKeyValuePairInBuffer(AzureForecastApiUriTxt,ApiUri);
+      StoreKeyValuePairInBuffer(AzureForecastApiKeyTxt,ApiKey);
+      StoreKeyValuePairInBuffer(AzureForecastLimitTxt,FORMAT(Limit));
+      StoreKeyValuePairInBuffer(AzureForecastLimitTypeTxt,FORMAT(LimitType));
+    END;
+
+    [TryFunction]
+    PROCEDURE GetMachineLearningCredentials@10(VAR ApiUri@1003 : Text[250];VAR ApiKey@1002 : Text[200];VAR LimitType@1001 : Option;VAR Limit@1000 : Decimal);
+    VAR
+      LimitAsText@1005 : Text;
+      LimitTypeAsText@1004 : Text;
+    BEGIN
+      IF KeyValuePairInBuffer(AzureMachineLearingApiUriTxt,ApiUri) AND
+         KeyValuePairInBuffer(AzureMachineLearningApiKeyTxt,ApiKey) AND
+         KeyValuePairInBuffer(AzureMachineLearningLimitTypeTxt,LimitTypeAsText) AND
+         KeyValuePairInBuffer(AzureMachineLearningLimitTxt,LimitAsText)
+      THEN BEGIN
+        EVALUATE(Limit,LimitAsText);
+        EVALUATE(LimitType,LimitTypeAsText);
+        EXIT;
+      END;
+
+      GetMLCredentials(NavAzureKeyVaultClient.GetMachineLearningSecretName,ApiUri,ApiKey,LimitType,Limit);
+
+      StoreKeyValuePairInBuffer(AzureMachineLearingApiUriTxt,ApiUri);
+      StoreKeyValuePairInBuffer(AzureMachineLearningApiKeyTxt,ApiKey);
+      StoreKeyValuePairInBuffer(AzureMachineLearningLimitTxt,FORMAT(Limit));
+      StoreKeyValuePairInBuffer(AzureMachineLearningLimitTypeTxt,FORMAT(LimitType));
+    END;
+
+    LOCAL PROCEDURE GetMLCredentials@11(SecretName@1004 : Text;VAR ApiUri@1003 : Text[250];VAR ApiKey@1002 : Text[200];VAR LimitType@1001 : Option;VAR Limit@1000 : Decimal);
+    VAR
+      ResultArray@1005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
       NavAzureKeyVaultClient := NavAzureKeyVaultClient.MachineLearningCredentialsHelper;
       NavAzureKeyVaultClient.SetAzureKeyVaultProvider(AzureKeyVaultSecretProvider);
-      ResultArray := NavAzureKeyVaultClient.GetMLCredentials;
+      ResultArray := NavAzureKeyVaultClient.GetMLCredentials(SecretName);
       ApiKey := FORMAT(ResultArray.GetValue(0));
       ApiUri := FORMAT(ResultArray.GetValue(1));
       IF NOT ISNULL(ResultArray.GetValue(2)) THEN
         EVALUATE(Limit,FORMAT(ResultArray.GetValue(2)));
+      IF NOT ISNULL(ResultArray.GetValue(3)) THEN
+        LimitType := GetLimitTypeOptionFromText(FORMAT(ResultArray.GetValue(3)));
+    END;
 
-      StoreKeyValuePairInBuffer(AzureMLApiUriTxt,ApiUri);
-      StoreKeyValuePairInBuffer(AzureMLApiKeyTxt,ApiKey);
-      StoreKeyValuePairInBuffer(AzureMLLimitTxt,FORMAT(Limit));
+    LOCAL PROCEDURE GetLimitTypeOptionFromText@14(LimitTypeTxt@1000 : Text) : Integer;
+    BEGIN
+      CASE LimitTypeTxt OF
+        'Year':
+          EXIT(LimitTypeOption::Year);
+        'Month':
+          EXIT(LimitTypeOption::Month);
+        'Day':
+          EXIT(LimitTypeOption::Day);
+        'Hour':
+          EXIT(LimitTypeOption::Hour);
+      END;
     END;
 
     [TryFunction]
-    PROCEDURE GetImageAnalysisCredentials@8(VAR ApiKey@1000 : Text;VAR ApiUri@1001 : Text;VAR LimitType@1006 : 'Year,Month,Day,Hour';VAR LimitValue@1002 : Integer);
+    PROCEDURE GetImageAnalysisCredentials@8(VAR ApiKey@1000 : Text;VAR ApiUri@1001 : Text;VAR LimitType@1006 : Option;VAR LimitValue@1002 : Integer);
     VAR
       JSONManagement@1005 : Codeunit 5459;
       ImageAnalysisParameter@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -81,18 +137,7 @@
       IF LimitTypeTxt = '' THEN
         ERROR(MissingImageAnalysisSecretErr);
 
-      CASE LimitTypeTxt OF
-        'Year':
-          LimitType := LimitType::Year;
-        'Month':
-          LimitType := LimitType::Month;
-        'Day':
-          LimitType := LimitType::Day;
-        'Hour':
-          LimitType := LimitType::Hour;
-      END;
-
-      // EVALUATE(LimitType,LimitTypeTxt); // Bug 215359
+      LimitType := GetLimitTypeOptionFromText(LimitTypeTxt);
 
       JSONManagement.GetStringPropertyValueFromJObjectByName(ImageAnalysisParameter,'limitvalue',LimitValueTxt);
       IF LimitValueTxt = '' THEN
@@ -100,14 +145,48 @@
       EVALUATE(LimitValue,LimitValueTxt);
     END;
 
+    PROCEDURE GetSMTPCredentials@12(VAR SMTPMailSetup@1000 : Record 409);
+    VAR
+      JSONManagement@1008 : Codeunit 5459;
+      SMTPServerParameter@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      SMTPServerParameters@1007 : Text;
+      VaultAuthentication@1002 : Text;
+      VaultUserID@1003 : Text[250];
+      VaultSMTPServerPort@1004 : Text;
+      VaultSecureConnection@1005 : Text;
+      VaultPasswordKey@1006 : Text;
+    BEGIN
+      GetAzureKeyVaultSecret(SMTPServerParameters,SMTPSetupTxt);
+      JSONManagement.InitializeCollection(SMTPServerParameters);
+      IF JSONManagement.GetCollectionCount = 0 THEN
+        EXIT;
+      JSONManagement.GetJObjectFromCollectionByIndex(
+        SMTPServerParameter,
+        GetTenantBasedIdInRange(JSONManagement.GetCollectionCount) - 1);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Server',SMTPMailSetup."SMTP Server");
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'ServerPort',VaultSMTPServerPort);
+      IF VaultSMTPServerPort <> '' THEN
+        EVALUATE(SMTPMailSetup."SMTP Server Port",VaultSMTPServerPort);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Authentication',VaultAuthentication);
+      IF VaultAuthentication <> '' THEN
+        EVALUATE(SMTPMailSetup.Authentication,VaultAuthentication);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'User',VaultUserID);
+      SMTPMailSetup.VALIDATE("User ID",VaultUserID);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Password',VaultPasswordKey);
+      SMTPMailSetup.SetPassword(VaultPasswordKey);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'SecureConnection',VaultSecureConnection);
+      IF VaultSecureConnection <> '' THEN
+        EVALUATE(SMTPMailSetup."Secure Connection",VaultSecureConnection);
+    END;
+
     [TryFunction]
-    [Internal]
     PROCEDURE GetAzureKeyVaultSecret@1(VAR Secret@1001 : Text;SecretName@1000 : Text);
     VAR
       TypeHelper@1002 : Codeunit 10;
     BEGIN
       IF TypeHelper.GetOptionNo(SecretName,GetAllowedSecrets) = -1 THEN
-        ERROR(STRSUBSTNO(SecretNotFoundErr,SecretName,GetAllowedSecrets));
+        IF NOT (STRPOS(SecretName,'isv-') = 1) THEN
+          ERROR(SecretNotFoundErr,SecretName,GetAllowedSecrets);
 
       IF KeyValuePairInBuffer(SecretName,Secret) THEN
         EXIT;
@@ -119,14 +198,12 @@
       StoreKeyValuePairInBuffer(SecretName,Secret);
     END;
 
-    [Internal]
-    PROCEDURE SetAzureKeyVaultSecretProvider@5(NewAzureKeyVaultSecretProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Encryption.IAzureKeyVaultSecretProvider");
+    PROCEDURE SetAzureKeyVaultSecretProvider@5(NewAzureKeyVaultSecretProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Encryption.IAzureKeyVaultSecretProvider");
     BEGIN
       ClearBufferAndDotNetKeyvaultObjects;
       AzureKeyVaultSecretProvider := NewAzureKeyVaultSecretProvider;
     END;
 
-    [Internal]
     PROCEDURE IsEnable@3() : Boolean;
     BEGIN
       NavAzureKeyVaultClient := NavAzureKeyVaultClient.MachineLearningCredentialsHelper;
@@ -173,7 +250,7 @@
 
     LOCAL PROCEDURE GetAllowedSecrets@9() : Text;
     BEGIN
-      EXIT(ApplicationSecretsTxt + ',' + ImageAnalysisSecretTxt);
+      EXIT(ApplicationSecretsTxt + ',' + ImageAnalysisSecretTxt + ',isv-*');
     END;
 
     LOCAL PROCEDURE InitBuffer@16();

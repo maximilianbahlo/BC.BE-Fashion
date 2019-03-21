@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Aufträge;
+    CaptionML=[DEU=Verkaufsaufträge;
                ENU=Sales Orders];
     SourceTable=Table37;
     SourceTableView=WHERE(Document Type=FILTER(Order));
@@ -30,8 +30,7 @@
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
                       ApplicationArea=#Basic,#Suite;
-                      Description=FN RunObject Page changed;
-                      RunObject=Page 5079400;
+                      RunObject=Page 42;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=ViewOrder }
@@ -41,12 +40,23 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
                                END;
                                 }
+      { 5       ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=Delete Invoiced;
+                      CaptionML=[DEU=Erledigte Aufträge löschen;
+                                 ENU=Delete Invoiced Sales Orders];
+                      ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
+                                 ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
+                      ApplicationArea=#All;
+                      RunObject=Report 299;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -60,14 +70,8 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Einheit an, die für diese Verkaufszeile gebucht wird, wie Artikel, Ressource oder Sachkonto.;
                            ENU=Specifies the type of entity that will be posted for this sales line, such as Item, Resource, or G/L Account.];
-                ApplicationArea=#Advanced;
-                SourceExpr=Type }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an.;
-                           ENU=Specifies the document number.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Document No." }
+                SourceExpr=Type }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
@@ -75,33 +79,11 @@
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
-    { 5232650;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
                            ENU=Specifies a description of the entry of the product to be sold. To add a non-transactional text line, fill in the Description field only.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232655;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232656;2;Field     ;
-                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
@@ -115,6 +97,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
                            ENU=Specifies the currency code for the amount on this line.];
@@ -124,19 +112,19 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten verkauft werden.;
                            ENU=Specifies how many units are being sold.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Quantity }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der noch nicht gelieferten Einheiten in der Auftragszeile an.;
                            ENU=Specifies how many units on the order line have not yet been shipped.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Quantity" }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code" }
 
     { 34  ;2   ;Field     ;
@@ -155,13 +143,13 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
                            ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
                            ENU=Specifies the discount percentage that is granted for the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Discount %" }
 
     { 1900000007;0;Container;
@@ -182,9 +170,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

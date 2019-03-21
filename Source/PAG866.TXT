@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -117,7 +117,7 @@
                            ENU=Fixed Assets Disposal];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagenabgänge beziehen.;
                            ENU=Specifies amounts related to fixed assets disposal.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Disposal"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -128,10 +128,10 @@
 
     { 1011;2   ;Field     ;
                 Name=ManualRevenues;
-                CaptionML=[DEU=Neutrale Cashflowausgaben;
-                           ENU=Cash Flow Manual Expenses];
-                ToolTipML=[DEU=Gibt Beträge an, die sich auf neutrale Ausgaben beziehen.;
-                           ENU=Specifies amounts related to manual expenses.];
+                CaptionML=[DEU=Neutrale Cashfloweinnahmen;
+                           ENU=Cash Flow Manual Revenues];
+                ToolTipML=[DEU=Gibt Beträge an, die sich auf neutrale Einnahmen beziehen.;
+                           ENU=Specifies amounts related to manual revenues.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Cash Flow Manual Revenue"];
                 AutoFormatType=10;
@@ -158,11 +158,11 @@
 
     { 1015;2   ;Field     ;
                 Name=PurchaseOrders;
-                CaptionML=[DEU=Bestellungen;
+                CaptionML=[DEU=Einkaufsbestellungen;
                            ENU=Purchase Orders];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Bestellungen beziehen.;
                            ENU=Specifies amounts related to purchase orders.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Purchase Order"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -177,7 +177,7 @@
                            ENU=Fixed Assets Budget];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagen beziehen.;
                            ENU=Specifies amounts related to fixed assets.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#FixedAssets;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Budget"];
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;

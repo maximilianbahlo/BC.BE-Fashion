@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Service-DB (Verträge);
                ENU=Service Profit (Contracts)];
+    ApplicationArea=#Service;
     OnPreReport=BEGIN
                   ServContractFilter := "Service Contract Header".GETFILTERS;
                   TotalSalesAmount := 0;
@@ -19,6 +20,7 @@
                   TotalProfitAmount := 0;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

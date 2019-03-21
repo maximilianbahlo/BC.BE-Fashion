@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1518=rimd;
     CaptionML=[DEU=Meine Benachrichtigungen;
                ENU=My Notifications];
+    ApplicationArea=#All;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table1518;
     DataCaptionExpr='';
     PageType=ListPart;
+    UsageCategory=Documents;
     OnOpenPage=BEGIN
                  OnInitializingNotificationWithDefaultState;
                  SETRANGE("User Id",USERID);
@@ -85,11 +87,16 @@
     PROCEDURE InitializeNotificationsWithDefaultState@1();
     BEGIN
       OnInitializingNotificationWithDefaultState;
+      OnAfterInitializingNotificationWithDefaultState;
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@10();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitializingNotificationWithDefaultState@2();
     BEGIN
     END;
 

@@ -1,0 +1,32 @@
+﻿OBJECT Codeunit 1442 Headline RC Accountant
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            HeadlineRCAccountant@1000 : Record 1442;
+          BEGIN
+            HeadlineRCAccountant.GET;
+            WORKDATE := HeadlineRCAccountant."Workdate for computations";
+            OnComputeHeadlines;
+          END;
+
+  }
+  CODE
+  {
+
+    [Integration]
+    LOCAL PROCEDURE OnComputeHeadlines@1();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

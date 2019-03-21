@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
       Text008@1003 : TextConst 'DEU=Sie müssen eine Aktivitätenvorlage mit einem Anhang verwenden.;ENU=You must select an interaction template with an attachment.';
       AttachmentTok@1004 : TextConst 'DEU=Dateianhang;ENU=Attachment';
 
-    [Internal]
     PROCEDURE InsertAttachment@14(AttachmentNo@1000 : Integer) : Integer;
     VAR
       Attachment@1001 : Record 5062;
@@ -43,7 +42,6 @@
       EXIT(Attachment."No.");
     END;
 
-    [Internal]
     PROCEDURE Send@1(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -64,7 +62,6 @@
         DeliverEmailWithAttachment(TempDeliverySorterOther,InteractLogEntry);
     END;
 
-    [Internal]
     PROCEDURE SendUsingExchange@15(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -167,7 +164,6 @@
       EXIT(Cont."Fax No.");
     END;
 
-    [Internal]
     PROCEDURE GenerateHTMLContent@9(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Boolean;
     BEGIN
       IF NOT Attachment.IsHTML THEN
@@ -179,7 +175,6 @@
       EXIT(GenerateHTMLReadyAttachmentFromCustomLayout(Attachment,SegmentLine));
     END;
 
-    [Internal]
     PROCEDURE LoadHTMLContent@3(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Text;
     BEGIN
       IF NOT Attachment.IsHTML THEN

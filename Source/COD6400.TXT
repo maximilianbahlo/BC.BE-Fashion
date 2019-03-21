@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,8 @@
       FlowUrlTip1Txt@1022 : TextConst '@@@={Locked};DEU=https://tip1.flow.microsoft.com/;ENU=https://tip1.flow.microsoft.com/';
       FlowUrlTip2Txt@1023 : TextConst '@@@={Locked};DEU=https://tip2.flow.microsoft.com/;ENU=https://tip2.flow.microsoft.com/';
       FlowARMResourceUrlTxt@1000 : TextConst '@@@={Locked};DEU=https://management.core.windows.net/;ENU=https://management.core.windows.net/';
-      FlowGraphResourceUrlTxt@1018 : TextConst '@@@={Locked};DEU=https://graph.windows.net;ENU=https://graph.windows.net';
+      AzureADGraphResourceUrlTxt@1018 : TextConst '@@@={Locked};DEU=https://graph.windows.net;ENU=https://graph.windows.net';
+      MicrosoftGraphResourceUrlTxt@1009 : TextConst '@@@={Locked};DEU=https://graph.microsoft.com;ENU=https://graph.microsoft.com';
       FlowEnvironmentsProdApiTxt@1005 : TextConst '@@@={Locked};DEU="https://management.azure.com/providers/Microsoft.ProcessSimple/environments?api-version=2016-11-01";ENU="https://management.azure.com/providers/Microsoft.ProcessSimple/environments?api-version=2016-11-01"';
       FlowEnvironmentsTip1ApiTxt@1029 : TextConst '@@@={Locked};DEU="https://tip1.api.powerapps.com/providers/Microsoft.PowerApps/environments?api-version=2016-11-01";ENU="https://tip1.api.powerapps.com/providers/Microsoft.PowerApps/environments?api-version=2016-11-01"';
       FlowEnvironmentsTip2ApiTxt@1030 : TextConst '@@@={Locked};DEU="https://tip2.api.powerapps.com/providers/Microsoft.PowerApps/environments?api-version=2016-11-01";ENU="https://tip2.api.powerapps.com/providers/Microsoft.PowerApps/environments?api-version=2016-11-01"';
@@ -36,7 +37,7 @@
       FlowLinkUrlFormatTxt@1015 : TextConst '@@@={Locked};DEU=%1manage/environments/%2/flows/%3/details;ENU=%1manage/environments/%2/flows/%3/details';
       FlowManageLinkUrlFormatTxt@1017 : TextConst '@@@={Locked};DEU=%1manage/environments/%2/flows/;ENU=%1manage/environments/%2/flows/';
       FlowLinkInvalidFlowIdErr@1016 : TextConst 'DEU=Es wurde eine ungültige Flow-ID bereitgestellt.;ENU=An invalid Flow ID was provided.';
-      TemplateFilterTxt@1027 : TextConst '@@@={Locked};DEU=Dynamics 365 for Finance and Operations;ENU=Dynamics 365 for Finance and Operations';
+      TemplateFilterTxt@1027 : TextConst '@@@={Locked};DEU=Microsoft Dynamics 365 Business Central;ENU=Microsoft Dynamics 365 Business Central';
       SalesFilterTxt@1019 : TextConst '@@@={Locked};DEU=Sales;ENU=Sales';
       PurchasingFilterTxt@1020 : TextConst '@@@={Locked};DEU=Purchase;ENU=Purchase';
       JournalFilterTxt@1021 : TextConst '@@@={Locked};DEU=General Journal;ENU=General Journal';
@@ -101,9 +102,15 @@
     END;
 
     [External]
-    PROCEDURE GetFlowGraphResourceUrl@4() : Text;
+    PROCEDURE GetAzureADGraphhResourceUrl@4() : Text;
     BEGIN
-      EXIT(FlowGraphResourceUrlTxt);
+      EXIT(AzureADGraphResourceUrlTxt);
+    END;
+
+    [External]
+    PROCEDURE GetMicrosoftGraphhResourceUrl@31() : Text;
+    BEGIN
+      EXIT(MicrosoftGraphResourceUrlTxt);
     END;
 
     [External]
@@ -169,6 +176,12 @@
     PROCEDURE GetFlowPPEError@2() : Text;
     BEGIN
       EXIT(FlowPPEErr);
+    END;
+
+    PROCEDURE GetTemplateFilter@32() : Text;
+    BEGIN
+      // Gets the default text value that filters Flow templates when opening page 6400.
+      EXIT(TemplateFilterTxt);
     END;
 
     [External]

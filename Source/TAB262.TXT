@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,7 @@
       IntrastatJnlLine@1003 : Record 263;
       Month@1004 : Integer;
 
+    [External]
     PROCEDURE GetStatisticsStartDate@1() : Date;
     VAR
       Century@1000 : Integer;

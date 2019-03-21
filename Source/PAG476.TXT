@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Von Mandant;
                            ENU=From Company];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=SourceCompany.Name;
                 LookupPageID=Companies;
                 OnLookup=BEGIN
@@ -56,7 +56,7 @@
     { 12  ;2   ;Field     ;
                 OptionCaptionML=[DEU=Alle Einrichtungsdaten kopieren,Ausgewählte Daten kopieren:;
                                  ENU=Copy All Setup Information,Copy Selected Information:];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CopyMode;
                 OnValidate=BEGIN
                              IF CopyMode = CopyMode::Custom THEN
@@ -70,7 +70,7 @@
                 Name=TaxGroups;
                 CaptionML=[DEU=Steuergruppen;
                            ENU=Tax Groups];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CopyTable[1];
                 Enabled=TaxGroupsEnable;
                 OnValidate=BEGIN
@@ -82,7 +82,7 @@
                 Name=TaxJurisdictions;
                 CaptionML=[DEU=Steuerzuständigkeiten;
                            ENU=Tax Jurisdictions];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CopyTable[2];
                 Enabled=TaxJurisdictionsEnable;
                 OnValidate=BEGIN
@@ -94,7 +94,7 @@
                 Name=TaxAreas;
                 CaptionML=[DEU=Steuergebiete;
                            ENU=Tax Areas];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CopyTable[3];
                 Enabled=TaxAreasEnable;
                 OnValidate=BEGIN
@@ -106,7 +106,7 @@
                 Name=TaxDetail;
                 CaptionML=[DEU=Steuerdetails;
                            ENU=Tax Detail];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CopyTable[4];
                 Enabled=TaxDetailEnable;
                 OnValidate=BEGIN

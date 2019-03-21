@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Segmenteübersicht;
-               ENU=Segment List];
+    CaptionML=[DEU=Segmente;
+               ENU=Segments];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5076;
     DataCaptionFields=Campaign No.,Salesperson Code;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Segment;
     ActionList=ACTIONS
     {
@@ -64,7 +66,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der für dieses Segment und/oder die Aktivität verantwortlich ist.;
                            ENU=Specifies the code of the salesperson responsible for this segment and/or interaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Salesperson Code" }
 
     { 10  ;2   ;Field     ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -20,8 +20,12 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Gleichmäßig,Nach Betrag,Nach Gewicht,Nach Volumen;ENU=Equally,By Amount,By Weight,By Volume';
       SuggestItemChargeMsg@1001 : TextConst 'DEU=Wählen Sie aus, wie der zugewiesene Artikel Zu-/Abschlag verteilt wird, wenn der Beleg mehr als eine Zeile vom Typ "Artikel" hat.;ENU=Select how to distribute the assigned item charge when the document has more than one line of type Item.';
+      EquallyTok@1002 : TextConst 'DEU=Zu gleichen Teilen;ENU=Equally';
+      ByAmountTok@1003 : TextConst 'DEU=Nach Betrag;ENU=By Amount';
+      ByWeightTok@1004 : TextConst 'DEU=Nach Gewichtung;ENU=By Weight';
+      ByVolumeTok@1005 : TextConst 'DEU=Nach Volumen;ENU=By Volume';
+      ItemChargesNotAssignedErr@1006 : TextConst 'DEU=Es wurden keine Artikelzu-/-abschläge zugewiesen.;ENU=No item charges were assigned.';
 
     [External]
     PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[50];VAR NextLineNo@1006 : Integer);
@@ -52,6 +56,7 @@
         ItemChargeAssgntSales."Amount to Assign" := AmountToAssign;
         ItemChargeAssgntSales.VALIDATE("Qty. to Assign",QtyToAssign);
       END;
+      OnBeforeInsertItemChargeAssgntWithAssignValues(ItemChargeAssgntSales);
       ItemChargeAssgntSales.INSERT;
     END;
 
@@ -62,6 +67,8 @@
       ItemChargeAssgntSales@1003 : Record 5809;
       NextLineNo@1004 : Integer;
     BEGIN
+      OnBeforeCreateDocChargeAssgn(LastItemChargeAssgntSales,FromSalesLine);
+
       WITH LastItemChargeAssgntSales DO BEGIN
         FromSalesLine.SETRANGE("Document Type","Document Type");
         FromSalesLine.SETRANGE("Document No.","Document No.");
@@ -89,6 +96,8 @@
           UNTIL FromSalesLine.NEXT = 0;
         END;
       END;
+
+      OnAfterCreateDocChargeAssgnt(LastItemChargeAssgntSales,ShipmentNo);
     END;
 
     [External]
@@ -137,11 +146,13 @@
       UNTIL FromReturnRcptLine.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE SuggestAssignment@5(SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1002 : Decimal);
     VAR
       ItemChargeAssgntSales@1013 : Record 5809;
       Selection@1014 : Integer;
+      SelectionTxt@1005 : Text;
+      SuggestItemChargeMenuTxt@1003 : Text;
+      SuggestItemChargeMessageTxt@1004 : Text;
     BEGIN
       WITH SalesLine DO BEGIN
         TESTFIELD("Qty. to Invoice");
@@ -153,20 +164,41 @@
         EXIT;
 
       Selection := 1;
-      IF ItemChargeAssgntSales.COUNT > 1 THEN
-        Selection := STRMENU(Text000,2,SuggestItemChargeMsg);
-
+      SuggestItemChargeMenuTxt :=
+        STRSUBSTNO('%1,%2,%3,%4',AssignEquallyMenuText,AssignByAmountMenuText,AssignByWeightMenuText,AssignByVolumeMenuText);
+      IF ItemChargeAssgntSales.COUNT > 1 THEN BEGIN
+        Selection := 2;
+        SuggestItemChargeMessageTxt := SuggestItemChargeMsg;
+        OnBeforeShowSuggestItemChargeAssignStrMenu(SalesLine,SuggestItemChargeMenuTxt,SuggestItemChargeMessageTxt,Selection);
+        IF SuggestItemChargeMenuTxt = '' THEN
+          EXIT;
+        IF STRLEN(DELCHR(SuggestItemChargeMenuTxt,'=',DELCHR(SuggestItemChargeMenuTxt,'=',','))) > 1 THEN
+          Selection := STRMENU(SuggestItemChargeMenuTxt,Selection,SuggestItemChargeMessageTxt)
+        ELSE
+          Selection := 1;
+      END;
       IF Selection = 0 THEN
         EXIT;
-      SuggestAssignment2(SalesLine,TotalQtyToAssign,TotalAmtToAssign,Selection);
+
+      SelectionTxt := SELECTSTR(Selection,SuggestItemChargeMenuTxt);
+
+      AssignItemCharges(SalesLine,TotalQtyToAssign,TotalAmtToAssign,SelectionTxt);
     END;
 
     [External]
-    PROCEDURE SuggestAssignment2@6(SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1011 : Decimal;Selection@1014 : Integer);
+    PROCEDURE SuggestAssignment2@6(SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1011 : Decimal;Selection@1014 : 'Equally,By Amount,By Weight,By Volume');
+    BEGIN
+      // this function will be deprecated. Please use AssignItemCharges instead
+      AssignItemCharges(SalesLine,TotalQtyToAssign,TotalAmtToAssign,FORMAT(Selection))
+    END;
+
+    [External]
+    PROCEDURE AssignItemCharges@9(SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1011 : Decimal;SelectionTxt@1014 : Text);
     VAR
       Currency@1016 : Record 4;
       SalesHeader@1003 : Record 36;
       ItemChargeAssgntSales@1007 : Record 5809;
+      ItemChargesAssigned@1002 : Boolean;
     BEGIN
       SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
       IF NOT Currency.GET(SalesHeader."Currency Code") THEN
@@ -176,16 +208,42 @@
       ItemChargeAssgntSales.SETRANGE("Document No.",SalesLine."Document No.");
       ItemChargeAssgntSales.SETRANGE("Document Line No.",SalesLine."Line No.");
       IF ItemChargeAssgntSales.FINDFIRST THEN
-        CASE Selection OF
-          1:
+        CASE SelectionTxt OF
+          AssignEquallyMenuText:
             AssignEqually(ItemChargeAssgntSales,Currency,TotalQtyToAssign,TotalAmtToAssign);
-          2:
+          AssignByAmountMenuText:
             AssignByAmount(ItemChargeAssgntSales,Currency,SalesHeader,TotalQtyToAssign,TotalAmtToAssign);
-          3:
+          AssignByWeightMenuText:
             AssignByWeight(ItemChargeAssgntSales,Currency,TotalQtyToAssign);
-          4:
+          AssignByVolumeMenuText:
             AssignByVolume(ItemChargeAssgntSales,Currency,TotalQtyToAssign);
+          ELSE BEGIN
+            OnAssignItemCharges(
+              SelectionTxt,ItemChargeAssgntSales,Currency,SalesHeader,TotalQtyToAssign,TotalAmtToAssign,ItemChargesAssigned);
+            IF NOT ItemChargesAssigned THEN
+              ERROR(ItemChargesNotAssignedErr);
+          END;
         END;
+    END;
+
+    PROCEDURE AssignEquallyMenuText@23() : Text;
+    BEGIN
+      EXIT(EquallyTok)
+    END;
+
+    PROCEDURE AssignByAmountMenuText@24() : Text;
+    BEGIN
+      EXIT(ByAmountTok)
+    END;
+
+    PROCEDURE AssignByWeightMenuText@25() : Text;
+    BEGIN
+      EXIT(ByWeightTok)
+    END;
+
+    PROCEDURE AssignByVolumeMenuText@26() : Text;
+    BEGIN
+      EXIT(ByVolumeTok)
     END;
 
     LOCAL PROCEDURE AssignEqually@8(VAR ItemChargeAssignmentSales@1000 : Record 5809;Currency@1002 : Record 4;TotalQtyToAssign@1003 : Decimal;TotalAmtToAssign@1004 : Decimal);
@@ -217,6 +275,7 @@
           TotalQtyToAssign -= ItemChargeAssignmentSales."Qty. to Assign";
           TotalAmtToAssign -= ItemChargeAssignmentSales."Amount to Assign";
           RemainingNumOfLines := RemainingNumOfLines - 1;
+          OnAssignEquallyOnBeforeItemChargeAssignmentSalesModify(ItemChargeAssignmentSales);
           ItemChargeAssignmentSales.MODIFY;
         UNTIL TempItemChargeAssgntSales.NEXT = 0;
       END;
@@ -312,6 +371,7 @@
             TotalQtyToAssign -= ItemChargeAssignmentSales."Qty. to Assign";
             TotalAmtToAssign -= ItemChargeAssignmentSales."Amount to Assign";
             TotalAppliesToDocLineAmount -= TempItemChargeAssgntSales."Applies-to Doc. Line Amount";
+            OnAssignByAmountOnBeforeItemChargeAssignmentSalesModify(ItemChargeAssignmentSales);
             ItemChargeAssignmentSales.MODIFY;
           END;
         UNTIL TempItemChargeAssgntSales.NEXT = 0;
@@ -424,13 +484,6 @@
               DecimalArray[1] := ReturnRcptLine.Quantity;
               DecimalArray[2] := ReturnRcptLine."Gross Weight";
               DecimalArray[3] := ReturnRcptLine."Unit Volume";
-            END;
-          "Applies-to Doc. Type"::"Return Order":
-            BEGIN
-              SalesLine.GET("Applies-to Doc. No.","Applies-to Doc. Line No.");
-              DecimalArray[1] := SalesLine.Quantity;
-              DecimalArray[2] := SalesLine."Gross Weight";
-              DecimalArray[3] := SalesLine."Unit Volume";
             END;
           "Applies-to Doc. Type"::Shipment:
             BEGIN
@@ -553,6 +606,41 @@
             Currency."Amount Rounding Precision");
         ItemChargeAssgntLineQty := "Qty. to Invoice";
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDocChargeAssgnt@18(VAR LastItemChargeAssgntSales@1000 : Record 5809;VAR ShipmentNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateDocChargeAssgn@13(VAR LastItemChargeAssgntSales@1000 : Record 5809;VAR FromSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertItemChargeAssgntWithAssignValues@7(VAR ItemChargeAssgntSales@1000 : Record 5809);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowSuggestItemChargeAssignStrMenu@12(SalesLine@1000 : Record 37;VAR SuggestItemChargeMenuTxt@1002 : Text;VAR SuggestItemChargeMessageTxt@1001 : Text;VAR Selection@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignItemCharges@21(SelectionTxt@1006 : Text;VAR ItemChargeAssignmentSales@1004 : Record 5809;Currency@1003 : Record 4;SalesHeader@1002 : Record 36;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal;VAR ItemChargesAssigned@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignEquallyOnBeforeItemChargeAssignmentSalesModify@20(VAR ItemChargeAssignmentSales@1000 : Record 5809);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignByAmountOnBeforeItemChargeAssignmentSalesModify@27(VAR ItemChargeAssignmentSales@1000 : Record 5809);
+    BEGIN
     END;
 
     BEGIN

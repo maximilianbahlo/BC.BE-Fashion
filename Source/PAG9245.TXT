@@ -1,15 +1,15 @@
-﻿OBJECT Page 9245 Production Forecast Matrix
+﻿OBJECT Page 9245 Demand Forecast Matrix
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Absatzplanungsmatrix;
-               ENU=Production Forecast Matrix];
+    CaptionML=[DEU=Bedarfsplanungsmatrix;
+               ENU=Demand Forecast Matrix];
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -75,20 +75,20 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr="No.";
                 Editable=false }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
                            ENU=Specifies a description of the item.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr=Description;
                 Editable=false }
 
     { 1015;2   ;Field     ;
                 Name=Field1;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
@@ -105,7 +105,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field2;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
@@ -122,7 +122,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field3;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
@@ -139,7 +139,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field4;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
@@ -156,7 +156,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field5;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
@@ -173,7 +173,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field6;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
@@ -190,7 +190,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field7;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
@@ -207,7 +207,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field8;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
@@ -224,7 +224,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field9;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
@@ -241,7 +241,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field10;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
@@ -258,7 +258,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field11;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
@@ -275,7 +275,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field12;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
@@ -292,7 +292,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field13;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
@@ -309,7 +309,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field14;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
@@ -326,7 +326,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field15;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
@@ -343,7 +343,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field16;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
@@ -360,7 +360,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field17;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
@@ -377,7 +377,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field18;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
@@ -394,7 +394,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field19;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
@@ -411,7 +411,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field20;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
@@ -428,7 +428,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field21;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
@@ -445,7 +445,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field22;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
@@ -462,7 +462,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field23;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
@@ -479,7 +479,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field24;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
@@ -496,7 +496,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field25;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
@@ -513,7 +513,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field26;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
@@ -530,7 +530,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field27;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
@@ -547,7 +547,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field28;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
@@ -564,7 +564,7 @@
 
     { 1043;2   ;Field     ;
                 Name=Field29;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
@@ -581,7 +581,7 @@
 
     { 1044;2   ;Field     ;
                 Name=Field30;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
@@ -598,7 +598,7 @@
 
     { 1045;2   ;Field     ;
                 Name=Field31;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
@@ -615,7 +615,7 @@
 
     { 1046;2   ;Field     ;
                 Name=Field32;
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
@@ -696,7 +696,6 @@
         SETRANGE("Date Filter",0D,MatrixRecords[ColumnID]."Period End");
     END;
 
-    [Internal]
     PROCEDURE Load@1098(MatrixColumns1@1007 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 2000000007;ProductionForecastName1@1000 : Code[10];DateFilter1@1002 : Text;LocationFilter1@1001 : Text;ForecastType1@1004 : 'Sales Item,Component,Both';QtyType1@1003 : 'Net Change,Balance at Date';NoOfMatrixColumns1@1005 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

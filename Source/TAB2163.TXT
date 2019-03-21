@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,9 +18,9 @@
                                                               ENU=No.] }
     { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=Rechnung gesendet,Rechnung bezahlt,Entwurf Mahnung,Überfällige Rechnung,Fakturierung inaktiv,Schätzung gesendet,Schätzung akzeptiert,Schätzung läuft ab,Fehler beim Senden der Rechnungs-E-Mail,Fehler beim Senden der Schätzungs-E-Mail;
-                                                                    ENU=Invoice Sent,Invoice Paid,Draft Reminder,Invoice Overdue,Invoicing Inactivity,Estimate Sent,Estimate Accepted,Estimate Expiring,Invoice Email Failed,Estimate Email Failed];
-                                                   OptionString=Invoice Sent,Invoice Paid,Draft Reminder,Invoice Overdue,Invoicing Inactivity,Estimate Sent,Estimate Accepted,Estimate Expiring,Invoice Email Failed,Estimate Email Failed }
+                                                   OptionCaptionML=[DEU=Rechnung gesendet,Rechnung bezahlt,Entwurf Mahnung,Überfällige Rechnung,Fakturierung inaktiv,Schätzung gesendet,Schätzung akzeptiert,Schätzung läuft ab,Fehler beim Senden der Rechnungs-E-Mail,Fehler beim Senden der Schätzungs-E-Mail,KPI-Aktualisierung;
+                                                                    ENU=Invoice Sent,Invoice Paid,Draft Reminder,Invoice Overdue,Invoicing Inactivity,Estimate Sent,Estimate Accepted,Estimate Expiring,Invoice Email Failed,Estimate Email Failed,KPI Update];
+                                                   OptionString=Invoice Sent,Invoice Paid,Draft Reminder,Invoice Overdue,Invoicing Inactivity,Estimate Sent,Estimate Accepted,Estimate Expiring,Invoice Email Failed,Estimate Email Failed,KPI Update }
     { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
   }
@@ -63,6 +63,8 @@
           EXIT(O365C2GraphEventSettings."Inv. Email Failed Enabled");
         O365SalesEvent.Type::"Estimate Email Failed":
           EXIT(O365C2GraphEventSettings."Est. Email Failed Enabled");
+        O365SalesEvent.Type::"KPI Update":
+          EXIT(O365C2GraphEventSettings."Kpi Update Enabled");
       END;
 
       EXIT(FALSE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                DataSource=Status }
 
     { 5   ;1   ;Filter  ;                    ;
-               DataSource=Invoice }
+               DataSource=Partially Invoiced }
 
     { 6   ;1   ;Column  ;Count_Orders        ;
                MethodType=Totals;

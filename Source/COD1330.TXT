@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,17 +17,20 @@
   {
     VAR
       WarnUnpostedDocumentsTxt@1006 : TextConst 'DEU=Wegen nicht gebuchter Belege warnen.;ENU=Warn about unposted documents.';
-      WarnUnpostedDocumentsDescriptionTxt@1005 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen nicht gebuchten Beleg buchen.;ENU=Show warning when you close a document that you have not posted.';
+      WarnUnpostedDocumentsDescriptionTxt@1005 : TextConst 'DEU=Zeigt eine Warnung an, wenn Sie einen Beleg schließen, den Sie nicht gebucht haben.;ENU=Show warning when you close a document that you have not posted.';
       ConfirmAfterPostingDocumentsTxt@1004 : TextConst 'DEU=Nach dem Buchen von Belegen bestätigen.;ENU=Confirm after posting documents.';
       ConfirmAfterPostingDocumentsDescriptionTxt@1003 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen Beleg buchen, in dem Sie wählen können, ob der gebuchte Beleg angezeigt werden soll.;ENU=Show warning when you post a document where you can choose to view the posted document.';
-      ConfirmPostingAfterCurrentFiscalYearTxt@1002 : TextConst 'DEU=Confirm posting after the current fiscal year.;ENU=Confirm posting after the current fiscal year.';
-      ConfirmPostingAfterCurrentFiscalYearDescriptionTxt@1001 : TextConst 'DEU=Show warning when you post entries where the posting date is after the current fiscal year.;ENU=Show warning when you post entries where the posting date is after the current fiscal year.';
-      MarkBookingAsInvoicedWarningTxt@1007 : TextConst 'DEU=Bestätigen Sie die Kennzeichnungsbuchung als fakturiert.;ENU=Confirm marking booking as invoiced.';
+      ConfirmPostingAfterCurrentFiscalYearTxt@1002 : TextConst 'DEU=Bestätigen Sie die Buchung nach dem aktuellen Geschäftsjahr.;ENU=Confirm posting after the current fiscal year.';
+      ConfirmPostingAfterCurrentFiscalYearDescriptionTxt@1001 : TextConst 'DEU=Warnung anzeigen, wenn Posten gebucht werden, bei denen das Buchungsdatum nach dem aktuellen Geschäftsjahr liegt.;ENU=Show warning when you post entries where the posting date is after the current fiscal year.';
+      MarkBookingAsInvoicedWarningTxt@1007 : TextConst 'DEU=Bestätigen Sie die Kennzeichnung der Buchung als fakturiert.;ENU=Confirm marking booking as invoiced.';
       MarkBookingAsInvoicedWarningDescriptionTxt@1008 : TextConst 'DEU=Zeigt eine Warnung, wenn Sie einen Buchungstermin als fakturiert kennzeichnen.;ENU=Show warning when you mark a Booking appointment as invoiced.';
       OfficeUpdateNotificationTxt@1009 : TextConst 'DEU=Benachrichtigt Benutzer bei Outlook-Add-In-Update.;ENU=Notify user of Outlook add-in update.';
       OfficeUpdateNotificationDescriptionTxt@1010 : TextConst 'DEU=Bittet den Benutzer, Outlook-Add-In zu aktualisieren, wenn eine Aktualisierung verfügbar ist.;ENU=Ask user to update their Outlook add-in when an update is available.';
       AutomaticLineItemsDialogNotificationTxt@1011 : TextConst 'DEU=Artikel im Outlook-Add-In ermitteln;ENU=Discover line items in Outlook add-in';
       AutomaticLineItemsDialogNotificationDescriptionTxt@1012 : TextConst 'DEU=Überprüfen Sie den E-Mail-Text auf potenzielle Artikel, wenn Sie Dokumente im Outlook-Add-In erstellen.;ENU=Scan the email body for potential line items when you create documents in the Outlook add-in.';
+      ClosingUnreleasedOrdersNotificationTxt@1000 : TextConst 'DEU=Wegen nicht freigegebener Aufträge warnen.;ENU=Warn about unreleased orders.';
+      ClosingUnreleasedOrdersNotificationDescriptionTxt@1013 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen Auftrag schließen, den Sie nicht freigegeben haben.;ENU=Show warning when you close an order that you have not released.';
+      ClosingUnreleasedOrdersConfirmQst@1014 : TextConst 'DEU=Der Beleg wurde nicht freigegeben.\Möchten Sie den Assistenten wirklich beenden?;ENU=The document has not been released.\Are you sure you want to exit?';
 
     [External]
     PROCEDURE ShowConfirm@8(ConfirmQst@1000 : Text;InstructionType@1001 : Code[50]) : Boolean;
@@ -36,6 +39,12 @@
         EXIT(CONFIRM(ConfirmQst));
 
       EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ShowConfirmUnreleased@21() : Boolean;
+    BEGIN
+      EXIT(ShowConfirm(ClosingUnreleasedOrdersConfirmQst,ClosingUnreleasedOrdersCode));
     END;
 
     [External]
@@ -60,6 +69,14 @@
       UserPreference@1000 : Record 1306;
     BEGIN
       EXIT(NOT UserPreference.GET(USERID,InstructionType));
+    END;
+
+    [External]
+    PROCEDURE IsUnpostedEnabledForRecord@22(Record@1001 : Variant) : Boolean;
+    VAR
+      MyNotifications@1002 : Record 1518;
+    BEGIN
+      EXIT(MyNotifications.IsEnabledForRecord(GetClosingUnpostedDocumentNotificationId,Record));
     END;
 
     [External]
@@ -98,6 +115,12 @@
     END;
 
     [External]
+    PROCEDURE ClosingUnreleasedOrdersCode@19() : Code[50];
+    BEGIN
+      EXIT(UPPERCASE('ClosingUnreleasedOrders'));
+    END;
+
+    [External]
     PROCEDURE MarkBookingAsInvoicedWarningCode@15() : Code[50];
     BEGIN
       EXIT(UPPERCASE('MarkBookingAsInvoicedWarning'));
@@ -113,6 +136,15 @@
     PROCEDURE GetClosingUnpostedDocumentNotificationId@16() : GUID;
     BEGIN
       EXIT('612A2701-4BBB-4C5B-B4C0-629D96B60644');
+    END;
+
+    [External]
+    PROCEDURE GetDocumentTypeInvoiceFilter@11() : Text;
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
+      EXIT(SalesHeader.GETVIEW(FALSE));
     END;
 
     [External]
@@ -140,9 +172,27 @@
     END;
 
     [External]
+    PROCEDURE GetClosingUnreleasedOrdersNotificationId@9() : GUID;
+    BEGIN
+      EXIT('F76D6004-3FD8-2ABC-B14D-61B2AEB53ACF');
+    END;
+
+    [External]
     PROCEDURE GetAutomaticLineItemsDialogNotificationId@20() : GUID;
     BEGIN
       EXIT('7FFD2619-BCEF-48F1-B5D1-469DCE5E6631');
+    END;
+
+    [External]
+    PROCEDURE InsertDefaultUnpostedDoucumentNotification@23();
+    VAR
+      MyNotifications@1000 : Record 1518;
+    BEGIN
+      MyNotifications.InsertDefaultWithTableNumAndFilter(GetClosingUnpostedDocumentNotificationId,
+        WarnUnpostedDocumentsTxt,
+        WarnUnpostedDocumentsDescriptionTxt,
+        DATABASE::"Sales Header",
+        GetDocumentTypeInvoiceFilter);
     END;
 
     [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState)]
@@ -150,10 +200,7 @@
     VAR
       MyNotifications@1000 : Record 1518;
     BEGIN
-      MyNotifications.InsertDefault(GetClosingUnpostedDocumentNotificationId,
-        WarnUnpostedDocumentsTxt,
-        WarnUnpostedDocumentsDescriptionTxt,
-        IsEnabled(QueryPostOnCloseCode));
+      InsertDefaultUnpostedDoucumentNotification;
       MyNotifications.InsertDefault(GetOpeningPostedDocumentNotificationId,
         ConfirmAfterPostingDocumentsTxt,
         ConfirmAfterPostingDocumentsDescriptionTxt,
@@ -174,6 +221,10 @@
         OfficeUpdateNotificationTxt,
         OfficeUpdateNotificationDescriptionTxt,
         IsEnabled(OfficeUpdateNotificationCode));
+      MyNotifications.InsertDefault(GetClosingUnreleasedOrdersNotificationId,
+        ClosingUnreleasedOrdersNotificationTxt,
+        ClosingUnreleasedOrdersNotificationDescriptionTxt,
+        IsEnabled(ClosingUnreleasedOrdersCode));
     END;
 
     [EventSubscriber(Table,1518,OnStateChanged)]
@@ -200,6 +251,11 @@
             EnableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode)
           ELSE
             DisableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode);
+        GetClosingUnreleasedOrdersNotificationId:
+          IF NewEnabledState THEN
+            EnableMessageForCurrentUser(ClosingUnreleasedOrdersCode)
+          ELSE
+            DisableMessageForCurrentUser(ClosingUnreleasedOrdersCode);
       END;
     END;
 

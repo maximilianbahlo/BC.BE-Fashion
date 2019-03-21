@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       Text017@1006 : TextConst 'DEU=%1% MwSt.;ENU=%1% VAT';
       RoundingLineIsInserted@1002 : Boolean;
       IsInitialized@1005 : Boolean;
+      SuppressCommit@1009 : Boolean;
 
     [External]
     PROCEDURE Initialize@1(CurrencyCode@1000 : Code[10]);
@@ -60,6 +61,8 @@
       TotalVATACY@1007 : Decimal;
       TotalAmount@1008 : Decimal;
       TotalAmountACY@1009 : Decimal;
+      TotalVATBase@1011 : Decimal;
+      TotalVATBaseACY@1012 : Decimal;
     BEGIN
       IF (ServiceLine."Gen. Bus. Posting Group" <> GenPostingSetup."Gen. Bus. Posting Group") OR
          (ServiceLine."Gen. Prod. Posting Group" <> GenPostingSetup."Gen. Prod. Posting Group")
@@ -71,45 +74,51 @@
       TotalVATACY := ServiceLineACY."Amount Including VAT" - ServiceLineACY.Amount;
       TotalAmount := ServiceLine.Amount;
       TotalAmountACY := ServiceLineACY.Amount;
+      TotalVATBase := ServiceLine."VAT Base Amount";
+      TotalVATBaseACY := ServiceLineACY."VAT Base Amount";
 
       IF SalesSetup."Discount Posting" IN
          [SalesSetup."Discount Posting"::"Invoice Discounts",SalesSetup."Discount Posting"::"All Discounts"]
-      THEN
+      THEN BEGIN
         IF ServiceLine."VAT Calculation Type" = ServiceLine."VAT Calculation Type"::"Reverse Charge VAT" THEN
           InvPostingBuffer[1].CalcDiscountNoVAT(
             -ServiceLine."Inv. Discount Amount",-ServiceLineACY."Inv. Discount Amount")
         ELSE
           InvPostingBuffer[1].CalcDiscount(
             ServiceHeader."Prices Including VAT",-ServiceLine."Inv. Discount Amount",-ServiceLineACY."Inv. Discount Amount");
-      IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
-        InvPostingBuffer[1].SetAccount(
-          GenPostingSetup.GetSalesInvDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
-        IF ServiceLine."Line Discount %" = 100 THEN BEGIN
-          InvPostingBuffer[1]."VAT Base Amount" := 0;
-          InvPostingBuffer[1]."VAT Base Amount (ACY)" := 0;
-          InvPostingBuffer[1]."VAT Amount" := 0;
-          InvPostingBuffer[1]."VAT Amount (ACY)" := 0;
+        IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
+          InvPostingBuffer[1].SetAccount(
+            GenPostingSetup.GetSalesInvDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
+          InvPostingBuffer[1].UpdateVATBase(TotalVATBase,TotalVATBaseACY);
+          IF ServiceLine."Line Discount %" = 100 THEN BEGIN
+            InvPostingBuffer[1]."VAT Base Amount" := 0;
+            InvPostingBuffer[1]."VAT Base Amount (ACY)" := 0;
+            InvPostingBuffer[1]."VAT Amount" := 0;
+            InvPostingBuffer[1]."VAT Amount (ACY)" := 0;
+          END;
+          UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
         END;
-        UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
       END;
 
       IF SalesSetup."Discount Posting" IN
          [SalesSetup."Discount Posting"::"Line Discounts",SalesSetup."Discount Posting"::"All Discounts"]
-      THEN
+      THEN BEGIN
         IF ServiceLine."VAT Calculation Type" = ServiceLine."VAT Calculation Type"::"Reverse Charge VAT" THEN
           InvPostingBuffer[1].CalcDiscountNoVAT(
             -ServiceLine."Line Discount Amount",-ServiceLineACY."Line Discount Amount")
         ELSE
           InvPostingBuffer[1].CalcDiscount(
             ServiceHeader."Prices Including VAT",-ServiceLine."Line Discount Amount",-ServiceLineACY."Line Discount Amount");
-      IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
-        InvPostingBuffer[1].SetAccount(
-          GenPostingSetup.GetSalesLineDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
-        UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
+        IF (InvPostingBuffer[1].Amount <> 0) OR (InvPostingBuffer[1]."Amount (ACY)" <> 0) THEN BEGIN
+          InvPostingBuffer[1].SetAccount(
+            GenPostingSetup.GetSalesLineDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
+          InvPostingBuffer[1].UpdateVATBase(TotalVATBase,TotalVATBaseACY);
+          UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
+        END;
       END;
 
       InvPostingBuffer[1].SetAmounts(
-        TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,ServiceLine."VAT Difference",TotalAmount,TotalAmountACY);
+        TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,ServiceLine."VAT Difference",TotalVATBase,TotalVATBaseACY);
 
       CASE ServiceLine.Type OF
         ServiceLine.Type::"G/L Account":
@@ -117,7 +126,7 @@
         ServiceLine.Type::Cost:
           BEGIN
             ServCost.GET(ServiceLine."No.");
-            InvPostingBuffer[1].SetAccount(ServCost."Account No.",TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY)
+            InvPostingBuffer[1].SetAccount(ServCost."Account No.",TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
           END
         ELSE
           IF ServiceLine."Document Type" = ServiceLine."Document Type"::"Credit Memo" THEN
@@ -127,6 +136,7 @@
             InvPostingBuffer[1].SetAccount(
               GenPostingSetup.GetSalesAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
       END;
+      InvPostingBuffer[1].UpdateVATBase(TotalVATBase,TotalVATBaseACY);
       UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
     END;
 
@@ -170,6 +180,9 @@
     BEGIN
       IF RoundingLineInserted AND (RoundingLineNo = ServiceLine."Line No.") THEN
         EXIT;
+
+      OnBeforeDivideAmount(ServiceHeader,ServiceLine,QtyType,ServLineQty,TempVATAmountLine,TempVATAmountLineRemainder);
+
       WITH ServiceLine DO
         IF ServLineQty = 0 THEN BEGIN
           "Line Amount" := 0;
@@ -233,16 +246,10 @@
               TempVATAmountLineRemainder."VAT Amount" := 0;
               TempVATAmountLineRemainder."Amount Including VAT" := 0;
             END ELSE BEGIN
-              TempVATAmountLineRemainder."VAT Amount" :=
-                TempVATAmountLineRemainder."VAT Amount" +
-                TempVATAmountLine."VAT Amount" *
-                ("Line Amount" - "Inv. Discount Amount") /
-                (TempVATAmountLine."Line Amount" - TempVATAmountLine."Invoice Discount Amount");
-              TempVATAmountLineRemainder."Amount Including VAT" :=
-                TempVATAmountLineRemainder."Amount Including VAT" +
-                TempVATAmountLine."Amount Including VAT" *
-                ("Line Amount" - "Inv. Discount Amount") /
-                (TempVATAmountLine."Line Amount" - TempVATAmountLine."Invoice Discount Amount");
+              TempVATAmountLineRemainder."VAT Amount" +=
+                TempVATAmountLine."VAT Amount" * CalcLineAmount / TempVATAmountLine.CalcLineAmount;
+              TempVATAmountLineRemainder."Amount Including VAT" +=
+                TempVATAmountLine."Amount Including VAT" * CalcLineAmount / TempVATAmountLine.CalcLineAmount;
             END;
             IF "Line Discount %" <> 100 THEN
               "Amount Including VAT" :=
@@ -262,24 +269,21 @@
           END ELSE
             IF "VAT Calculation Type" = "VAT Calculation Type"::"Full VAT" THEN BEGIN
               IF "Line Discount %" <> 100 THEN
-                "Amount Including VAT" := "Line Amount" - "Inv. Discount Amount"
+                "Amount Including VAT" := CalcLineAmount
               ELSE
                 "Amount Including VAT" := 0;
               Amount := 0;
               "VAT Base Amount" := 0;
             END ELSE BEGIN
-              Amount := "Line Amount" - "Inv. Discount Amount";
+              Amount := CalcLineAmount;
               "VAT Base Amount" :=
                 ROUND(
                   Amount * (1 - ServiceHeader."VAT Base Discount %" / 100),Currency."Amount Rounding Precision");
               IF TempVATAmountLine."VAT Base" = 0 THEN
                 TempVATAmountLineRemainder."VAT Amount" := 0
               ELSE
-                TempVATAmountLineRemainder."VAT Amount" :=
-                  TempVATAmountLineRemainder."VAT Amount" +
-                  TempVATAmountLine."VAT Amount" *
-                  ("Line Amount" - "Inv. Discount Amount") /
-                  (TempVATAmountLine."Line Amount" - TempVATAmountLine."Invoice Discount Amount");
+                TempVATAmountLineRemainder."VAT Amount" +=
+                  TempVATAmountLine."VAT Amount" * CalcLineAmount / TempVATAmountLine.CalcLineAmount;
               IF "Line Discount %" <> 100 THEN
                 "Amount Including VAT" :=
                   Amount + ROUND(TempVATAmountLineRemainder."VAT Amount",Currency."Amount Rounding Precision")
@@ -291,6 +295,8 @@
 
           TempVATAmountLineRemainder.MODIFY;
         END;
+
+      OnAfterDivideAmount(ServiceHeader,ServiceLine,QtyType,ServLineQty,TempVATAmountLine,TempVATAmountLineRemainder);
     END;
 
     [External]
@@ -300,6 +306,8 @@
       NoVAT@1001 : Boolean;
       UseDate@1007 : Date;
     BEGIN
+      OnBeforeRoundAmount(ServiceHeader,ServiceLine,ServLineQty);
+
       WITH ServiceLine DO BEGIN
         IncrAmount(ServiceLine,TotalServiceLine,ServiceHeader."Prices Including VAT");
         Increment(TotalServiceLine."Net Weight",ROUND(ServLineQty * "Net Weight",0.00001));
@@ -363,6 +371,12 @@
                 TotalServiceLine."VAT Difference",ServiceHeader."Currency Factor")) -
             TotalServiceLineLCY."VAT Difference";
         END;
+        "VAT Base Amount" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              UseDate,ServiceHeader."Currency Code",
+              TotalServiceLine."VAT Base Amount",ServiceHeader."Currency Factor")) -
+          TotalServiceLineLCY."VAT Base Amount";
 
         IncrAmount(ServiceLine,TotalServiceLineLCY,ServiceHeader."Prices Including VAT");
         Increment(TotalServiceLineLCY."Unit Cost (LCY)",ROUND(ServLineQty * "Unit Cost (LCY)"));
@@ -387,6 +401,8 @@
         "Line Discount Amount" := -"Line Discount Amount";
         "Inv. Discount Amount" := -"Inv. Discount Amount";
       END;
+
+      OnAfterReverseAmount(ServiceLine);
     END;
 
     [External]
@@ -406,6 +422,9 @@
             Currency."Invoice Rounding Precision",
             Currency.InvoiceRoundingDirection),
           Currency."Amount Rounding Precision");
+
+      OnBeforeInvoiceRoundingAmount(
+        ServiceHeader,TotalServiceLine."Amount Including VAT",UseTempData,InvoiceRoundingAmount,SuppressCommit);
       IF InvoiceRoundingAmount <> 0 THEN BEGIN
         CustPostingGr.GET(ServiceHeader."Customer Posting Group");
         WITH ServiceLine DO BEGIN
@@ -445,7 +464,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE IncrAmount@13(VAR ServiceLine@1001 : Record 5902;VAR TotalServiceLine@1000 : Record 5902;PricesIncludingVAT@1002 : Boolean);
+    LOCAL PROCEDURE IncrAmount@13(ServiceLine@1001 : Record 5902;VAR TotalServiceLine@1000 : Record 5902;PricesIncludingVAT@1002 : Boolean);
     BEGIN
       WITH ServiceLine DO BEGIN
         IF PricesIncludingVAT OR
@@ -460,6 +479,8 @@
         Increment(TotalServiceLine."Inv. Discount Amount","Inv. Discount Amount");
         Increment(TotalServiceLine."Inv. Disc. Amount to Invoice","Inv. Disc. Amount to Invoice");
       END;
+
+      OnAfterIncrAmount(TotalServiceLine,ServiceLine);
     END;
 
     LOCAL PROCEDURE Increment@14(VAR Number@1000 : Decimal;Number2@1001 : Decimal);
@@ -706,6 +727,42 @@
         IF FINDLAST THEN;
         EXIT("Line No.");
       END;
+    END;
+
+    [External]
+    PROCEDURE SetSuppressCommit@210(NewSuppressCommit@1000 : Boolean);
+    BEGIN
+      SuppressCommit := NewSuppressCommit;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDivideAmount@7(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;QtyType@1004 : 'General,Invoicing,Shipping';ServLineQty@1003 : Decimal;VAR TempVATAmountLine@1005 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1002 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIncrAmount@21(VAR TotalServiceLine@1000 : Record 5902;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReverseAmount@15(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDivideAmount@22(VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1004 : Record 5902;QtyType@1003 : 'General,Invoicing,Shipping';ServLineQty@1002 : Decimal;VAR TempVATAmountLine@1001 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1000 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInvoiceRoundingAmount@11(VAR ServiceHeader@1005 : Record 5900;VAR AmountIncludingVAT@1003 : Decimal;UseTempData@1001 : Boolean;VAR InvoiceRoundingAmount@1000 : Decimal;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRoundAmount@23(VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1000 : Record 5902;ServLineQty@1002 : Decimal);
+    BEGIN
     END;
 
     BEGIN

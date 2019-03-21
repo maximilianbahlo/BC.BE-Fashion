@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Lagerplatzposten;
                ENU=Warehouse Entries];
+    ApplicationArea=#Warehouse;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table7312;
     PageType=List;
+    UsageCategory=History;
   }
   CONTROLS
   {
@@ -48,7 +50,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the code of the location to which the entry is linked.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
@@ -91,9 +93,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Lagerplatzpostens an.;
                            ENU=Specifies a description of the warehouse entry.];
@@ -103,17 +102,8 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Lagerplatzposten an.;
@@ -127,18 +117,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Remaining Quantity" }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Remaining Quantity (Base)" }
-
-    { 5232656;2;Field     ;
-                SourceExpr=Open }
-
-    { 5232657;2;Field     ;
-                SourceExpr=Positive }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -251,15 +229,6 @@
                 SourceExpr="User ID";
                 Visible=FALSE }
 
-    { 5232658;2;Field     ;
-                SourceExpr="Source Type Name" }
-
-    { 5232659;2;Field     ;
-                SourceExpr="To Location Code" }
-
-    { 5232660;2;Field     ;
-                SourceExpr="Registering Time" }
-
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
@@ -284,9 +253,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

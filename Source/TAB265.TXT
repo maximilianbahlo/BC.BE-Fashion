@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,10 +35,10 @@
                                                    OptionCaptionML=[DEU="Angebot/Anfrage,Auftrag/Bestellung,Rechnung,Gutschrift,R.-Auftrag/R.-Best.,Reklamation, ";
                                                                     ENU="Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, "];
                                                    OptionString=[Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order, ] }
-    { 9   ;   ;Lot No. Filter      ;Code20        ;FieldClass=FlowFilter;
+    { 9   ;   ;Lot No. Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Chargennr. Filter;
                                                               ENU=Lot No. Filter] }
-    { 10  ;   ;Serial No. Filter   ;Code20        ;FieldClass=FlowFilter;
+    { 10  ;   ;Serial No. Filter   ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Seriennr. Filter;
                                                               ENU=Serial No. Filter] }
   }

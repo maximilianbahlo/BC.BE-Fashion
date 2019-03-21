@@ -2,19 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.01,EDI,IC;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                WhseSetup.GET;
                IF "No." = '' THEN BEGIN
-                 // Fashion..
-                 // statt: WhseSetup.TESTFIELD("Whse. Receipt Nos.");
-                 WhseSetup.TESTFIELD("Posted Whse. Receipt Nos.");
-                 // ..Fashion
+                 WhseSetup.TESTFIELD("Whse. Receipt Nos.");
                  NoSeriesMgt.InitSeries(
                    WhseSetup."Posted Whse. Receipt Nos.",xRec."No. Series","Posting Date","No.","No. Series");
                END;
@@ -76,180 +73,12 @@
                                                                     ENU=" ,Partially Put Away,Completely Put Away"];
                                                    OptionString=[ ,Partially Put Away,Completely Put Away];
                                                    Editable=No }
-    { 5079291;;Vendor No.          ;Code20        ;TableRelation=Vendor;
-                                                   CaptionML=[DEU=Kreditorennr.;
-                                                              ENU=Vendor No.];
-                                                   Description=FN }
-    { 5079292;;Name                ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
-                                                   CaptionML=[DEU=Name;
-                                                              ENU=Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079293;;Shipping Agent Code ;Code20        ;TableRelation=Vendor;
-                                                   CaptionML=[DEU=Zusteller;
-                                                              ENU=Shipping Agent Code];
-                                                   Description=FN }
-    { 5079294;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN }
-    { 5079296;;Vendor Invoice No.  ;Code35        ;CaptionML=[DEU=Kred. Rechnungsnr.;
-                                                              ENU=Vendor Invoice No.];
-                                                   Description=FN, beterna USC 13.03.2018 Code20 => Code35 }
-    { 5079298;;Transport Reference ;Text30        ;CaptionML=[DEU=Transportreferenz;
-                                                              ENU=Transport Reference];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079299;;Est. Time of Departure ETD;Date    ;CaptionML=[DEU=voraussichtliche Abfahrtsdatum (ETD);
-                                                              ENU=Est. Time of Departure ETD];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079300;;Port of Departure   ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Ladehafen;
-                                                              ENU=Port of Departure];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079301;;Port of Arrival     ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Löschhafen;
-                                                              ENU=Port of Arrival];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079302;;Estimated Time of Arrival ETA;Date ;CaptionML=[DEU=voraussichtliche Ankunftsdatum (ETA);
-                                                              ENU=Estimated Time of Arrival ETA];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079303;;Bill of Lading No.  ;Code20        ;CaptionML=[DEU=Frachtbriefnr.;
-                                                              ENU=Bill of Lading No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079304;;Container No.       ;Code20        ;CaptionML=[DEU=Containernr.;
-                                                              ENU=Information Container No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079305;;No. of Boxes        ;Decimal       ;CaptionML=[DEU=Kartonanzahl;
-                                                              ENU=No. of Boxes];
-                                                   DecimalPlaces=0:2;
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079306;;Type of shipment    ;Option        ;CaptionML=[DEU=Art der Sendung;
-                                                              ENU=Type of shipment];
-                                                   OptionCaptionML=[DEU=" ,Paket,Palette";
-                                                                    ENU=" ,Package,Palette"];
-                                                   OptionString=[ ,Package,Palette];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079307;;Unit Volume         ;Decimal       ;CaptionML=[DEU=Volumen (mⁿ);
-                                                              ENU=Unit Volume (mⁿ)];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079308;;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht (kg);
-                                                              ENU=Weight (kg)];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079309;;Customs Registration No.;Text30    ;CaptionML=[DEU=Zollregistrierungsnummer;
-                                                              ENU=Customs Registration No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079310;;Container Type      ;Option        ;CaptionML=DEU=Containertyp;
-                                                   OptionCaptionML=[DEU=" ,20ft Container,40ft Container,40ft High Cube,LCL";
-                                                                    ENU=" ,20ft Container,40ft Container,40ft High Cube,LCL"];
-                                                   OptionString=[ ,20ft Container,40ft Container,40ft High Cube,LCL];
-                                                   Description=FN BEDAV FD 15.03.16 Advice }
-    { 5079311;;Transport Method    ;Code10        ;TableRelation="Transport Method";
-                                                   CaptionML=[DEU=Transportart;
-                                                              ENU=Transport Method];
-                                                   Description=FN BEDAV FD 15.03.16 Advice }
-    { 5079312;;Destination Type    ;Option        ;CaptionML=[DEU=Für Art;
-                                                              ENU=Destination Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Lagerort";
-                                                                    ENU=" ,Customer,Vendor,Location"];
-                                                   OptionString=[ ,Customer,Vendor,Location];
-                                                   Description=FN BEDAV FD 15.03.16 Advice }
-    { 5079313;;Destination No.     ;Code20        ;TableRelation=IF (Destination Type=CONST(Customer)) Customer.No.
-                                                                 ELSE IF (Destination Type=CONST(Vendor)) Vendor.No.
-                                                                 ELSE IF (Destination Type=CONST(Location)) Location.Code;
-                                                   CaptionML=[DEU=Für Nr.;
-                                                              ENU=Destination No.];
-                                                   Description=FN BEDAV FD 15.03.16 Advice }
-    { 5079314;;Destination Name    ;Text50        ;CaptionML=[DEU=Für Name;
-                                                              ENU=Destination Name];
-                                                   Description=FN BEDAV FD 15.03.16 Advice;
-                                                   Editable=No }
-    { 5079315;;Transport Method Desc.;Text50      ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Transport Method".Description WHERE (Code=FIELD(Transport Method)));
-                                                   CaptionML=[DEU=Transportart Beschreibung;
-                                                              ENU=Transport Method Description];
-                                                   Description=FN BEDAV LT 16.03.16 Advice;
-                                                   Editable=No }
-    { 5079442;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Posted Whse. Receipt Line".Quantity WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079443;;Total Amount        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Posted Whse. Receipt Line".Amount WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag;
-                                                              ENU=Total Amount];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079444;;Total Amount (LCY)  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Posted Whse. Receipt Line"."Amount (LCY)" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag (MW);
-                                                              ENU=Total Amount (LCY)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079448;;Expected Receipt Date;Date         ;CaptionML=[DEU=Erwartetes Wareneingangsdatum;
-                                                              ENU=Expected Receipt Date];
-                                                   Description=FN }
-    { 5079449;;Create Advice       ;Boolean       ;CaptionML=[DEU=Errichte Avis;
-                                                              ENU=Create Advice];
-                                                   Description=FN }
-    { 5079450;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079480;;Advice Created      ;Boolean       ;CaptionML=[DEU=Avis erstellt;
-                                                              ENU=Advice Created];
-                                                   Description=FN }
-    { 5079481;;Advice Created from ;Code50        ;TableRelation=User;
-                                                   CaptionML=[DEU=Avis erstellt von;
-                                                              ENU=Advice Created from];
-                                                   Description=FN }
-    { 5079482;;Advice Created Date ;Date          ;CaptionML=[DEU=Avis erstellt Datum;
-                                                              ENU=Advice Created Date];
-                                                   Description=FN }
-    { 5079483;;Advice Created Time ;Time          ;CaptionML=[DEU=Avis erstellt Zeit;
-                                                              ENU=Advice Created Time];
-                                                   Description=FN }
-    { 5079484;;Advice No.          ;Code20        ;TableRelation="Advice Header".No. WHERE (No.=FIELD(Advice No.));
-                                                   CaptionML=[DEU=Avisnr.;
-                                                              ENU=Advice No.];
-                                                   Description=FN }
-    { 5079485;;Canceled            ;Boolean       ;CaptionML=[DEU=Storniert;
-                                                              ENU=Canceled];
-                                                   Description=FN BEDAV SF 15.12.15;
-                                                   Editable=No }
-    { 5232600;;Created from IC Inbox Trans.;Boolean;
-                                                   CaptionML=[DEU=Errichtet aus IC-Eingangstransaktion;
-                                                              ENU=Created from IC Inbox Trans.];
-                                                   Description=FN IC }
-    { 5232601;;Shipment No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
-                                                              ENU=Shipment No.];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5407700;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
-                                                   Description=FN BL 27.05.2016 }
-    { 5407701;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN BL 27.05.2016 }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
     {    ;Location Code                            }
     {    ;Whse. Receipt No.                        }
-    {    ;Whse. Receipt No.,Source Type,Vendor Shipment No. }
   }
   FIELDGROUPS
   {
@@ -389,32 +218,15 @@
     PROCEDURE ErrorIfUserIsNotWhseEmployee@4();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text000,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 06.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text000,USERID);
+      END;
     END;
 
     BEGIN
-    {
-      Fashion EDI,IC
-
-      BEDAV USC 20.03.15 - Feld 5232661 angelegt
-                           Key Whse. Receipt No.,Created from IN DESADV,Send as RECADV,Vendor Shipment No. angelegt
-      BEDAV SF 09.03.16 new fields 5079298..5079309 Avise , new field 5079485
-      BEDAV FD 15.03.16 - new fields 5079310..5079311 Advice
-                        - Field 5079298 Boats Name renamed to Transport Reference (Name of Ship, Flight No., etc.)
-                        - Field 5079309 Tariff Number renamed to Customs Registration No.
-      Fashion CLI 06.04.16 Prüfung Lagermitarbeiter
-      BEDAV BL 27.05.2016 - neue Source Felder 5407700 - 5407701, alte EDI Felder 5079440 (Created From IN DESADV), 5079441 (IN DESADV No.), 5232661 (Send as RECADV) gelöscht
-                          - Key 4 angepasst statt: Whse. Receipt No.,Created From IN DESADV,Send as RECADV,Vendor Shipment No. -> Whse. Receipt No.,Source Type,Vendor Shipment No.
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
     END.
   }
 }

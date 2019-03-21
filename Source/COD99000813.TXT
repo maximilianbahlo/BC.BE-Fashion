@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     TableNo=246;
+    Permissions=TableData 5410=rid;
     OnRun=BEGIN
             ProductionExist := TRUE;
             AssemblyExist := TRUE;
@@ -161,6 +162,18 @@
       ReqLine2 := ReqLine;
       ReqLine2."Worksheet Template Name" := ReqWkshTempName;
       ReqLine2."Journal Batch Name" := ReqJournalName;
+
+      IF LineNo = 0 THEN BEGIN
+        // we need to find the last line in worksheet
+        ReqLine3.SETCURRENTKEY("Worksheet Template Name","Journal Batch Name","Line No.");
+        ReqLine3.SETRANGE("Worksheet Template Name",ReqWkshTempName);
+        ReqLine3.SETRANGE("Journal Batch Name",ReqJournalName);
+        IF ReqLine3.FINDLAST THEN
+          LineNo := ReqLine3."Line No.";
+      END;
+      LineNo += 10000;
+      ReqLine2."Line No." := LineNo;
+
       IF ReqLine2."Planning Line Origin" = ReqLine2."Planning Line Origin"::"Order Planning" THEN BEGIN
         ReqLine2."Planning Line Origin" := ReqLine2."Planning Line Origin"::" ";
         ReqLine2.Level := 0;
@@ -178,17 +191,6 @@
         ReqLine2."Needed Quantity (Base)" := 0;
         ReqLine2."Qty. per UOM (Demand)" := 0;
         ReqLine2."Unit Of Measure Code (Demand)" := '';
-
-        IF LineNo = 0 THEN BEGIN
-          // we need to find the last line in worksheet
-          ReqLine3.SETCURRENTKEY("Worksheet Template Name","Journal Batch Name","Line No.");
-          ReqLine3.SETRANGE("Worksheet Template Name",ReqWkshTempName);
-          ReqLine3.SETRANGE("Journal Batch Name",ReqJournalName);
-          IF ReqLine3.FINDLAST THEN
-            LineNo := ReqLine3."Line No.";
-        END;
-        LineNo += 10000;
-        ReqLine2."Line No." := LineNo;
       END;
       ReqLine2.INSERT;
 
@@ -308,6 +310,7 @@
 
               FinalizeOrderHeader(ProdOrder);
             END;
+          OnAfterProdOrderChgAndReshedule(ReqLine,ProdOrderLine);
         END ELSE BEGIN
           MESSAGE(STRSUBSTNO(CouldNotChangeSupplyTxt,"Ref. Order No.","Ref. Line No."));
           EXIT(FALSE);
@@ -332,6 +335,7 @@
         PurchLine.VALIDATE(Quantity,ReqLine.Quantity);
         PurchLine.VALIDATE("Expected Receipt Date",ReqLine."Due Date");
         PurchLine.VALIDATE("Planning Flexibility",ReqLine."Planning Flexibility");
+        OnPurchOrderChgAndResheduleOnBeforePurchLineModify(ReqLine,PurchLine);
         PurchLine.MODIFY(TRUE);
         ReqLineReserve.TransferReqLineToPurchLine(ReqLine,PurchLine,0,TRUE);
         ReqLineReserve.UpdateDerivedTracking(ReqLine);
@@ -343,7 +347,7 @@
         PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.");
         PrintPurchaseOrder(PurchHeader);
       END ELSE
-        ERROR(STRSUBSTNO(CouldNotChangeSupplyTxt,ReqLine."Ref. Order No.",ReqLine."Ref. Line No."));
+        ERROR(CouldNotChangeSupplyTxt,ReqLine."Ref. Order No.",ReqLine."Ref. Line No.");
     END;
 
     [External]
@@ -360,6 +364,7 @@
         TransLine.VALIDATE("Receipt Date",ReqLine."Due Date");
         TransLine."Shipment Date" := ReqLine."Transfer Shipment Date";
         TransLine.VALIDATE("Planning Flexibility",ReqLine."Planning Flexibility");
+        OnTransOrderChgAndResheduleOnBeforeTransLineModify(ReqLine,TransLine);
         TransLine.MODIFY(TRUE);
         ReqLineReserve.TransferReqLineToTransLine(ReqLine,TransLine,0,TRUE);
         ReqLineReserve.UpdateDerivedTracking(ReqLine);
@@ -391,6 +396,7 @@
           AsmHeader.VALIDATE(Quantity,Quantity);
           AsmHeader.VALIDATE("Planning Flexibility","Planning Flexibility");
           AsmHeader.VALIDATE("Due Date","Due Date");
+          OnAsmOrderChgAndResheduleOnBeforeAsmHeaderModify(ReqLine,AsmHeader);
           AsmHeader.MODIFY(TRUE);
           ReqLineReserve.TransferPlanningLineToAsmHdr(ReqLine,AsmHeader,0,TRUE);
           ReqLineReserve.UpdateDerivedTracking(ReqLine);
@@ -489,7 +495,7 @@
     END;
 
     [External]
-    PROCEDURE InsertProdOrder@8(ReqLine@1000 : Record 246;ProdOrderChoise@1001 : ' ,Planned,Firm Planned,Firm Planned & Print');
+    PROCEDURE InsertProdOrder@8(ReqLine@1000 : Record 246;ProdOrderChoice@1001 : ' ,Planned,Firm Planned,Firm Planned & Print');
     VAR
       MfgSetup@1002 : Record 99000765;
       Item@1003 : Record 27;
@@ -502,18 +508,19 @@
         HeaderExist := ProdOrder.GET(TempProductionOrder.Status,TempProductionOrder."No.");
 
       IF NOT HeaderExist THEN BEGIN
-        CASE ProdOrderChoise OF
-          ProdOrderChoise::Planned:
+        CASE ProdOrderChoice OF
+          ProdOrderChoice::Planned:
             MfgSetup.TESTFIELD("Planned Order Nos.");
-          ProdOrderChoise::"Firm Planned",ProdOrderChoise::"Firm Planned & Print":
+          ProdOrderChoice::"Firm Planned",
+          ProdOrderChoice::"Firm Planned & Print":
             MfgSetup.TESTFIELD("Firm Planned Order Nos.");
         END;
 
         ProdOrder.INIT;
-        IF ProdOrderChoise = ProdOrderChoise::"Firm Planned & Print" THEN
+        IF ProdOrderChoice = ProdOrderChoice::"Firm Planned & Print" THEN
           ProdOrder.Status := ProdOrder.Status::"Firm Planned"
         ELSE
-          ProdOrder.Status := ProdOrderChoise;
+          ProdOrder.Status := ProdOrderChoice;
         ProdOrder."No. Series" := ProdOrder.GetNoSeriesCode;
         IF ProdOrder."No. Series" = ReqLine."No. Series" THEN
           ProdOrder."No." := ReqLine."Ref. Order No.";
@@ -548,6 +555,8 @@
         InsertTempProdOrder(ReqLine,ProdOrder);
       END;
       InsertProdOrderLine(ReqLine,ProdOrder,Item);
+
+      OnAfterInsertProdOrder(ProdOrder,ProdOrderChoice,ReqLine);
     END;
 
     [External]
@@ -992,6 +1001,7 @@
           ProdOrderRtngLine.UpdateDatetime;
           OnAfterTransferPlanningRtngLine(PlanningRtngLine,ProdOrderRtngLine);
           ProdOrderRtngLine.INSERT;
+          OnAfterProdOrderRtngLineInsert(ProdOrderRtngLine,PlanningRtngLine,ProdOrder,ReqLine);
           CalcProdOrder.TransferTaskInfo(ProdOrderRtngLine,ReqLine."Routing Version Code");
         UNTIL PlanningRtngLine.NEXT = 0;
 
@@ -1353,6 +1363,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInsertProdOrder@38(VAR ProductionOrder@1000 : Record 5405;ProdOrderChoice@1002 : Integer;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterInsertProdOrderLine@45(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;VAR ProdOrderLine@1002 : Record 5406;Item@1003 : Record 27);
     BEGIN
     END;
@@ -1378,6 +1393,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterProdOrderRtngLineInsert@35(VAR ProdOrderRoutingLine@1000 : Record 5409;PlanningRoutingLine@1003 : Record 99000830;ProdOrder@1001 : Record 5405;RequisitionLine@1002 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProdOrderChgAndReshedule@39(VAR RequisitionLine@1000 : Record 246;VAR ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnInsertProdOrderWithReqLine@50(VAR ProductionOrder@1000 : Record 5405;VAR RequisitionLine@1001 : Record 246);
     BEGIN
     END;
@@ -1389,6 +1414,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnInsertTransLineWithReqLine@52(VAR TransferLine@1000 : Record 5741;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPurchOrderChgAndResheduleOnBeforePurchLineModify@40(VAR ReqLine@1000 : Record 246;VAR PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransOrderChgAndResheduleOnBeforeTransLineModify@41(VAR ReqLine@1001 : Record 246;VAR TransLine@1000 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAsmOrderChgAndResheduleOnBeforeAsmHeaderModify@42(VAR ReqLine@1001 : Record 246;VAR AssemblyHeader@1000 : Record 900);
     BEGIN
     END;
 

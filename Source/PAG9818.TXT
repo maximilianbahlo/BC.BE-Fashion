@@ -2,19 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 2000000120=R;
     Editable=No;
-    CaptionML=[DEU=Benutzersicherheits-Statusliste;
-               ENU=User Security Status List];
+    CaptionML=[DEU=Benutzersicherheitsstatus;
+               ENU=User Security Status];
+    ApplicationArea=#Basic,#Suite;
     LinksAllowed=No;
     SourceTable=Table9062;
     SourceTableView=[WHERE(User Security ID=FILTER(<>{00000000-0000-0000-0000-000000000000}))];
     PageType=List;
+    UsageCategory=Lists;
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnInit=VAR
@@ -38,6 +41,7 @@
                       Visible=SoftwareAsAService;
                       PromotedIsBig=Yes;
                       Image=Users;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  AzureADUserManagement@1000 : Codeunit 9010;

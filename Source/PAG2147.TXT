@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
   {
     VAR
       VATRegNoSrvConfig@1002 : Record 248;
-      TermsAndAgreementMsg@1003 : TextConst 'DEU=Sie greifen auf eine Website und die Dienste eines Drittanbieters zu. Sie sollten die Bedingungen und Datenschutzrichtlinien Dritter überprüfen, bevor Sie einen Einkauf tätigen oder deren Website oder Dienste nutzen.;ENU=You are accessing a third-party website and service. You should review the third-parties terms and privacy policy before acquiring or using its website or service.';
+      TermsAndAgreementMsg@1003 : TextConst 'DEU=Sie greifen auf eine Website und die Dienste eines Drittanbieters zu. Sie sollten die Bedingungen und Datenschutzrichtlinien Dritter überprüfen, bevor Sie einen Einkauf tätigen oder deren Website oder Dienste nutzen.;ENU=You are accessing a third-party website and service. You should review the third-party''s terms and privacy policy before acquiring or using its website or service.';
       TermsOfServiceLbl@1000 : TextConst 'DEU=MwSt.-Registrierungsdienst;ENU=VAT registration service(VIES) disclaimer';
 
     LOCAL PROCEDURE InitVATRegNrValidationSetup@22();

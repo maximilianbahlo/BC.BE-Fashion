@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=XBRL-Instance exp. - Spez. 2;
-               ENU=XBRL Export Instance - Spec. 2];
+    CaptionML=[DEU=XBRL-Spez.-2-Instanzdokument;
+               ENU=XBRL Spec. 2 Instance Document];
+    ApplicationArea=#XBRL;
     OnInitReport=BEGIN
                    GLSetup.GET;
                    CompanyInfo.GET;
@@ -39,6 +40,7 @@
                     "Source Type",'<>%1',"XBRL Taxonomy Line"."Source Type"::"Not Applicable");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

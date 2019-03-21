@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
       Consume@1007 : Boolean;
       Invoice@1000 : Boolean;
 
-    [Internal]
     PROCEDURE PostDocument@5(VAR Rec@1000 : Record 5900);
     VAR
       DummyServLine@1001 : TEMPORARY Record 5902;
@@ -38,7 +37,16 @@
     END;
 
     LOCAL PROCEDURE Code@2(VAR PassedServLine@1002 : Record 5902);
+    VAR
+      HideDialog@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      HideDialog := FALSE;
+      IsHandled := FALSE;
+      OnBeforeConfirmPost(ServiceHeader,HideDialog,Ship,Consume,Invoice,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ServiceHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
@@ -54,6 +62,9 @@
             IF NOT CONFIRM(Text001,FALSE,"Document Type") THEN
               EXIT;
         END;
+
+        OnAfterConfirmPost(ServiceHeader,Ship,Consume,Invoice);
+
         ServicePost.PostWithLines(ServiceHeader,PassedServLine,Ship,Consume,Invoice);
         GetReport(ServiceHeader);
         COMMIT;
@@ -96,6 +107,16 @@
               ServCrMemoHeader.PrintRecords(FALSE);
             END;
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmPost@1(ServiceHeader@1000 : Record 5900;Ship@1001 : Boolean;Consume@1002 : Boolean;Invoice@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmPost@4(VAR ServiceHeader@1003 : Record 5900;VAR HideDialog@1004 : Boolean;VAR Ship@1002 : Boolean;VAR Consume@1001 : Boolean;VAR Invoice@1000 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

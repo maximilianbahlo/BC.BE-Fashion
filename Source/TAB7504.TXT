@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -176,19 +176,12 @@
     PROCEDURE InsertRecord@2(VAR TempItemAttributeValue@1000 : TEMPORARY Record 7501;DefinedOnTableID@1003 : Integer;DefinedOnKeyValue@1004 : Code[20]);
     VAR
       ItemAttribute@1002 : Record 7500;
-      ValueDecimal@1001 : Decimal;
     BEGIN
       "Attribute ID" := TempItemAttributeValue."Attribute ID";
       ItemAttribute.GET(TempItemAttributeValue."Attribute ID");
       "Attribute Name" := ItemAttribute.Name;
       "Attribute Type" := ItemAttribute.Type;
-      IF IsNotBlankDecimal(TempItemAttributeValue.Value) THEN BEGIN
-        IF NOT EVALUATE(ValueDecimal,TempItemAttributeValue.Value,9) THEN
-          EVALUATE(ValueDecimal,TempItemAttributeValue.Value);
-        Value := FORMAT(ValueDecimal);
-      END ELSE
-        Value := FORMAT(TempItemAttributeValue.Value);
-
+      Value := TempItemAttributeValue.GetValueInCurrentLanguageWithoutUnitOfMeasure;
       Blocked := TempItemAttributeValue.Blocked;
       "Unit of Measure" := ItemAttribute."Unit of Measure";
       "Inherited-From Table ID" := DefinedOnTableID;
@@ -209,6 +202,8 @@
     VAR
       AttributeName@1001 : Text[250];
     BEGIN
+      OnBeforeFindItemAttributeCaseInsensitive(ItemAttribute,Rec);
+
       ItemAttribute.SETRANGE(Name,"Attribute Name");
       IF ItemAttribute.FINDFIRST THEN
         EXIT;
@@ -298,6 +293,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindAttributeValue@3(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
     BEGIN
       EXIT(FindAttributeValueFromRecord(ItemAttributeValue,Rec));
@@ -344,6 +340,11 @@
         EXIT(FALSE);
       ItemAttribute.GET("Attribute ID");
       EXIT(ItemAttribute.Type = ItemAttribute.Type::Decimal);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindItemAttributeCaseInsensitive@11(VAR ItemAttribute@1000 : Record 7500;VAR ItemAttributeValueSelection@1001 : Record 7504);
+    BEGIN
     END;
 
     BEGIN

@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Serviceaufträge;
                ENU=Service Orders];
+    ApplicationArea=#Service;
     SourceTable=Table5900;
     SourceTableView=WHERE(Document Type=CONST(Order));
     DataCaptionFields=Customer No.;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Service Order;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Logistik;
                                 ENU=New,Process,Report,Warehouse];
@@ -153,7 +155,7 @@
                       Image=Warehouse }
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
-                                 ENU=Whse. Shipment Lines];
+                                 ENU=Warehouse Shipment Lines];
                       ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
                                  ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
                       ApplicationArea=#Warehouse;
@@ -352,7 +354,7 @@
                       Name=Create Whse Shipment;
                       AccessByPermission=TableData 7320=R;
                       CaptionML=[DEU=Warenausgang erstellen;
-                                 ENU=Create Whse. Shipment];
+                                 ENU=Create Warehouse Shipment];
                       ToolTipML=[DEU=Bereitet die Kommissionierung und Auslieferung des Serviceartikels vor.;
                                  ENU=Prepare to pick and ship the service item.];
                       ApplicationArea=#Warehouse;
@@ -367,6 +369,15 @@
                                    INIT;
                                END;
                                 }
+      { 22      ;1   ;Action    ;
+                      Name=Delete Invoiced Orders;
+                      CaptionML=[DEU=Fakturierte Aufträge löschen;
+                                 ENU=Delete Invoiced Orders];
+                      ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
+                                 ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5914;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -520,7 +531,7 @@
 
     { 1102601030;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
-                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                           ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#Service;
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }

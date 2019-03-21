@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -131,6 +131,8 @@
       Workflow.SETRANGE(Template,TRUE);
       IF Workflow.ISEMPTY THEN
         InsertWorkflowTemplates;
+
+      OnAfterInitWorkflowTemplates;
     END;
 
     LOCAL PROCEDURE InsertWorkflowTemplates@24();
@@ -198,7 +200,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAddWorkflowCategoriesToLibrary@134();
     BEGIN
     END;
@@ -213,7 +214,8 @@
       Workflow.INSERT;
     END;
 
-    LOCAL PROCEDURE InsertWorkflowTemplate@52(VAR Workflow@1003 : Record 1501;WorkflowCode@1001 : Code[17];WorkflowDescription@1002 : Text[100];CategoryCode@1000 : Code[20]);
+    [External]
+    PROCEDURE InsertWorkflowTemplate@52(VAR Workflow@1003 : Record 1501;WorkflowCode@1001 : Code[17];WorkflowDescription@1002 : Text[100];CategoryCode@1000 : Code[20]);
     BEGIN
       Workflow.INIT;
       Workflow.Code := GetWorkflowTemplateCode(WorkflowCode);
@@ -257,6 +259,8 @@
       InsertTableRelation(
         DATABASE::"Incoming Document",IncomingDocument.FIELDNO("Entry No."),DATABASE::"Gen. Journal Line",
         DummyGenJournalLine.FIELDNO("Incoming Document Entry No."));
+
+      OnAfterInsertApprovalsTableRelations;
     END;
 
     LOCAL PROCEDURE InsertIncomingDocumentWorkflowTemplate@65();
@@ -458,7 +462,7 @@
       InsertNotificationArgument(NotifyResponseID,'',PAGE::"Payment Journal",'');
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertIncomingDocumentApprovalWorkflowTemplate@110();
     VAR
       Workflow@1000 : Record 1501;
@@ -882,6 +886,8 @@
       CreateAndApproveApprovalRequestResponseID@1021 : Integer;
       OpenDocumentResponseID@1003 : Integer;
       ShowMessageResponseID@1005 : Integer;
+      RestrictRecordUsageResponseID@1022 : Integer;
+      AllowRecordUsageResponseID@1024 : Integer;
     BEGIN
       SentForApprovalEventID := InsertEntryPointEventStep(Workflow,WorkflowEventHandling.RunWorkflowOnSendSalesDocForApprovalCode);
       InsertEventArgument(SentForApprovalEventID,DocSentForApprovalConditionString);
@@ -892,8 +898,11 @@
       CustomerCreditLimitExceededEventID := InsertEventStep(Workflow,
           WorkflowEventHandling.RunWorkflowOnCustomerCreditLimitExceededCode,CheckCustomerCreditLimitResponseID);
 
+      RestrictRecordUsageResponseID :=
+        InsertResponseStep(Workflow,WorkflowResponseHandling.RestrictRecordUsageCode,CustomerCreditLimitExceededEventID);
+
       SetStatusToPendingApprovalResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.SetStatusToPendingApprovalCode,
-          CustomerCreditLimitExceededEventID);
+          RestrictRecordUsageResponseID);
       CreateApprovalRequestResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.CreateApprovalRequestsCode,
           SetStatusToPendingApprovalResponseID);
       InsertApprovalArgument(CreateApprovalRequestResponseID,
@@ -908,7 +917,9 @@
       OnAllRequestsApprovedEventID := InsertEventStep(Workflow,WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
           SendApprovalRequestResponseID);
       InsertEventArgument(OnAllRequestsApprovedEventID,BuildNoPendingApprovalsConditions);
-      InsertResponseStep(Workflow,WorkflowResponseHandling.ReleaseDocumentCode,OnAllRequestsApprovedEventID);
+      AllowRecordUsageResponseID :=
+        InsertResponseStep(Workflow,WorkflowResponseHandling.AllowRecordUsageCode,OnAllRequestsApprovedEventID);
+      InsertResponseStep(Workflow,WorkflowResponseHandling.ReleaseDocumentCode,AllowRecordUsageResponseID);
 
       OnRequestApprovedEventID := InsertEventStep(Workflow,WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
           SendApprovalRequestResponseID);
@@ -931,7 +942,9 @@
       CancelAllApprovalsResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.CancelAllApprovalRequestsCode,
           OnRequestCanceledEventID);
       InsertNotificationArgument(CancelAllApprovalsResponseID,'',WorkflowStepArgument."Link Target Page",'');
-      OpenDocumentResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.OpenDocumentCode,CancelAllApprovalsResponseID);
+      AllowRecordUsageResponseID :=
+        InsertResponseStep(Workflow,WorkflowResponseHandling.AllowRecordUsageCode,CancelAllApprovalsResponseID);
+      OpenDocumentResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.OpenDocumentCode,AllowRecordUsageResponseID);
       ShowMessageResponseID := InsertResponseStep(Workflow,WorkflowResponseHandling.ShowMessageCode,OpenDocumentResponseID);
       InsertMessageArgument(ShowMessageResponseID,ApprovalRequestCanceledMsg);
 
@@ -991,7 +1004,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertCustomerApprovalWorkflow@78();
     VAR
       Workflow@1000 : Record 1501;
@@ -1026,7 +1039,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertVendorApprovalWorkflow@142();
     VAR
       Workflow@1000 : Record 1501;
@@ -1061,7 +1074,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertItemApprovalWorkflow@145();
     VAR
       Workflow@1000 : Record 1501;
@@ -1366,7 +1379,7 @@
       EXIT(SendToOCRWorkflowCodeTxt);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertDocApprovalWorkflowSteps@7(Workflow@1003 : Record 1501;DocSendForApprovalConditionString@1006 : Text;DocSendForApprovalEventCode@1001 : Code[128];DocCanceledConditionString@1009 : Text;DocCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1019 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1446,7 +1459,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,SendApprovalRequestResponseID);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertRecApprovalWorkflowSteps@76(Workflow@1003 : Record 1501;ConditionString@1006 : Text;RecSendForApprovalEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];RecCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1009 : Boolean;RemoveRestrictionOnCancel@1019 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1524,7 +1537,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,SendApprovalRequestResponseID);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertRecChangedApprovalWorkflowSteps@135(Workflow@1003 : Record 1501;RuleOperator@1006 : Option;RecChangedEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];VAR WorkflowStepArgument@1000 : Record 1523;TableNo@1024 : Integer;FieldNo@1027 : Integer;RecordChangeApprovalMsg@1019 : Text);
     VAR
       CustomerChangedEventID@1010 : Integer;
@@ -1591,7 +1604,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,ShowMessageResponseID);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertGenJnlBatchApprovalWorkflowSteps@8(Workflow@1003 : Record 1501;ConditionString@1006 : Text;RecSendForApprovalEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];RecCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1024 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1673,7 +1686,7 @@
       InsertMessageArgument(ShowMessageResponseID,GeneralJournalBatchIsNotBalancedMsg);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertGenJnlLineApprovalWorkflow@140(VAR Workflow@1001 : Record 1501;EventConditions@1002 : Text;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];SpecificApprover@1008 : Code[50];DueDateFormula@1003 : DateFormula);
     VAR
       WorkflowStepArgument@1007 : Record 1523;
@@ -1691,7 +1704,7 @@
         FALSE,FALSE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertPurchaseDocumentApprovalWorkflow@69(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -1726,7 +1739,7 @@
         WorkflowStepArgument,TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertSalesDocumentApprovalWorkflow@57(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       SalesHeader@1000 : Record 36;
@@ -1761,7 +1774,7 @@
         WorkflowStepArgument,TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE InsertSalesDocumentCreditLimitApprovalWorkflow@53(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       SalesHeader@1000 : Record 36;
@@ -1796,7 +1809,8 @@
         BuildSalesHeaderTypeConditions(DocumentType,SalesHeader.Status::"Pending Approval"),WorkflowStepArgument,TRUE);
     END;
 
-    LOCAL PROCEDURE InsertEntryPointEventStep@51(Workflow@1000 : Record 1501;FunctionName@1001 : Code[128]) : Integer;
+    [External]
+    PROCEDURE InsertEntryPointEventStep@51(Workflow@1000 : Record 1501;FunctionName@1001 : Code[128]) : Integer;
     VAR
       WorkflowStep@1003 : Record 1502;
     BEGIN
@@ -1817,7 +1831,8 @@
       EXIT(WorkflowStep.ID);
     END;
 
-    LOCAL PROCEDURE InsertResponseStep@13(Workflow@1001 : Record 1501;FunctionName@1000 : Code[128];PreviousStepID@1002 : Integer) : Integer;
+    [External]
+    PROCEDURE InsertResponseStep@13(Workflow@1001 : Record 1501;FunctionName@1000 : Code[128];PreviousStepID@1002 : Integer) : Integer;
     VAR
       WorkflowStep@1003 : Record 1502;
     BEGIN
@@ -1828,7 +1843,8 @@
       EXIT(WorkflowStep.ID);
     END;
 
-    LOCAL PROCEDURE InsertStep@30(VAR WorkflowStep@1000 : Record 1502;WorkflowCode@1001 : Code[20];StepType@1003 : Option;FunctionName@1002 : Code[128]);
+    [External]
+    PROCEDURE InsertStep@30(VAR WorkflowStep@1000 : Record 1502;WorkflowCode@1001 : Code[20];StepType@1003 : Option;FunctionName@1002 : Code[128]);
     BEGIN
       WITH WorkflowStep DO BEGIN
         VALIDATE("Workflow Code",WorkflowCode);
@@ -1838,13 +1854,15 @@
       END;
     END;
 
-    LOCAL PROCEDURE MarkWorkflowAsTemplate@74(VAR Workflow@1000 : Record 1501);
+    [External]
+    PROCEDURE MarkWorkflowAsTemplate@74(VAR Workflow@1000 : Record 1501);
     BEGIN
       Workflow.VALIDATE(Template,TRUE);
       Workflow.MODIFY(TRUE);
     END;
 
-    LOCAL PROCEDURE GetSequenceNumber@22(Workflow@1001 : Record 1501;PreviousStepID@1002 : Integer) : Integer;
+    [External]
+    PROCEDURE GetSequenceNumber@22(Workflow@1001 : Record 1501;PreviousStepID@1002 : Integer) : Integer;
     VAR
       WorkflowStep@1000 : Record 1502;
     BEGIN
@@ -1876,7 +1894,8 @@
       IF WorkflowTableRelation.INSERT THEN;
     END;
 
-    LOCAL PROCEDURE InsertWorkflowCategory@118(Code@1000 : Code[20];Description@1001 : Text[100]);
+    [External]
+    PROCEDURE InsertWorkflowCategory@118(Code@1000 : Code[20];Description@1001 : Text[100]);
     VAR
       WorkflowCategory@1002 : Record 1508;
     BEGIN
@@ -2050,12 +2069,14 @@
         UNTIL WorkflowStep.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetCustomTemplateToken@36(NewCustomTemplateToken@1000 : Code[3]);
     BEGIN
       CustomTemplateToken := NewCustomTemplateToken;
     END;
 
-    LOCAL PROCEDURE PopulateWorkflowStepArgument@5(VAR WorkflowStepArgument@1005 : Record 1523;ApproverType@1004 : Option;ApproverLimitType@1003 : Option;ApprovalEntriesPage@1002 : Integer;WorkflowUserGroupCode@1001 : Code[20];DueDateFormula@1000 : DateFormula;ShowConfirmationMessage@1006 : Boolean);
+    [External]
+    PROCEDURE PopulateWorkflowStepArgument@5(VAR WorkflowStepArgument@1005 : Record 1523;ApproverType@1004 : Option;ApproverLimitType@1003 : Option;ApprovalEntriesPage@1002 : Integer;WorkflowUserGroupCode@1001 : Code[20];DueDateFormula@1000 : DateFormula;ShowConfirmationMessage@1006 : Boolean);
     BEGIN
       WorkflowStepArgument.INIT;
       WorkflowStepArgument.Type := WorkflowStepArgument.Type::Response;
@@ -2083,7 +2104,7 @@
       EXIT(STRSUBSTNO(PendingApprovalsCondnTxt,Encode(ApprovalEntry.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildIncomingDocumentTypeConditions@182(Status@1002 : Option) : Text;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -2095,7 +2116,7 @@
           IncomingDocumentTypeCondnTxt,Encode(IncomingDocument.GETVIEW(FALSE)),Encode(IncomingDocumentAttachment.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildIncomingDocumentOCRTypeConditions@128(OCRStatus@1003 : Option) : Text;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -2107,7 +2128,7 @@
           IncomingDocumentTypeCondnTxt,Encode(IncomingDocument.GETVIEW(FALSE)),Encode(IncomingDocumentAttachment.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildPurchHeaderTypeConditions@64(DocumentType@1002 : Option;Status@1003 : Option) : Text;
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -2118,7 +2139,7 @@
       EXIT(STRSUBSTNO(PurchHeaderTypeCondnTxt,Encode(PurchaseHeader.GETVIEW(FALSE)),Encode(PurchaseLine.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildSalesHeaderTypeConditions@67(DocumentType@1002 : Option;Status@1003 : Option) : Text;
     VAR
       SalesHeader@1000 : Record 36;
@@ -2129,7 +2150,7 @@
       EXIT(STRSUBSTNO(SalesHeaderTypeCondnTxt,Encode(SalesHeader.GETVIEW(FALSE)),Encode(SalesLine.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildCustomerTypeConditions@160() : Text;
     VAR
       Customer@1000 : Record 18;
@@ -2137,7 +2158,7 @@
       EXIT(STRSUBSTNO(CustomerTypeCondnTxt,Encode(Customer.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildVendorTypeConditions@148() : Text;
     VAR
       Vendor@1000 : Record 23;
@@ -2145,7 +2166,7 @@
       EXIT(STRSUBSTNO(VendorTypeCondnTxt,Encode(Vendor.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildItemTypeConditions@149() : Text;
     VAR
       Item@1000 : Record 27;
@@ -2160,13 +2181,13 @@
       EXIT(BuildGeneralJournalBatchTypeConditionsFromRec(GenJournalBatch));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildGeneralJournalBatchTypeConditionsFromRec@131(VAR GenJournalBatch@1001 : Record 232) : Text;
     BEGIN
       EXIT(STRSUBSTNO(GeneralJournalBatchTypeCondnTxt,Encode(GenJournalBatch.GETVIEW(FALSE))));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE BuildGeneralJournalLineTypeConditions@33(VAR GenJournalLine@1000 : Record 81) : Text;
     BEGIN
       EXIT(STRSUBSTNO(GeneralJournalLineTypeCondnTxt,Encode(GenJournalLine.GETVIEW(FALSE))));
@@ -2176,7 +2197,8 @@
     VAR
       JobQueueEntry@1000 : Record 472;
     BEGIN
-      CreateJobQueueEntry(JobQueueEntry."Object Type to Run"::Report,REPORT::"Delegate Approval Requests",CURRENTDATETIME,1440);
+      IF TASKSCHEDULER.CANCREATETASK THEN
+        CreateJobQueueEntry(JobQueueEntry."Object Type to Run"::Report,REPORT::"Delegate Approval Requests",CURRENTDATETIME,1440);
     END;
 
     [External]
@@ -2201,16 +2223,28 @@
       END;
     END;
 
-    LOCAL PROCEDURE Encode@93(Text@1001 : Text) : Text;
+    [External]
+    PROCEDURE Encode@93(Text@1001 : Text) : Text;
     VAR
       XMLDOMManagement@1000 : Codeunit 6224;
     BEGIN
       EXIT(XMLDOMManagement.XMLEscape(Text));
     END;
 
+    [External]
     PROCEDURE GetGeneralJournalBatchIsNotBalancedMsg@37() Message : Text[250];
     BEGIN
       Message := GeneralJournalBatchIsNotBalancedMsg;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitWorkflowTemplates@58();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertApprovalsTableRelations@59();
+    BEGIN
     END;
 
     BEGIN

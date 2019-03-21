@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
       Text012@1013 : TextConst '@@@=The Sales Invoice Header 103001 does not exist in the system anymore. A printed copy of the document was created before deletion.;DEU=Folgendes ist nicht mehr vorhanden: %1 %2. Vor dem Löschen des Belegs wurde eine gedruckte Kopie erstellt.;ENU=The %1 %2 does not exist anymore. A printed copy of the document was created before the document was deleted.';
       NoOfSalesLinesCreated@1020 : Integer;
 
-    [Internal]
+    [External]
     PROCEDURE CreateSalesInvoice@9(VAR JobPlanningLine@1011 : Record 1003;CrMemo@1000 : Boolean);
     VAR
       SalesHeader@1010 : Record 36;
@@ -156,7 +156,7 @@
       TempJobPlanningLine.DELETEALL;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CreateSalesInvoiceJobTask@7(VAR JobTask2@1000 : Record 1001;PostingDate@1006 : Date;InvoicePerTask@1007 : Boolean;VAR NoOfInvoices@1008 : Integer;VAR OldJobNo@1004 : Code[20];VAR OldJobTaskNo@1009 : Code[20];LastJobTask@1010 : Boolean);
     VAR
       Cust@1003 : Record 18;
@@ -428,16 +428,21 @@
     LOCAL PROCEDURE CalculateInvoiceDiscount@25(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36);
     VAR
       TotalSalesHeader@1002 : Record 36;
-      SalesReceivablesSetup@1003 : Record 311;
+      SalesReceivablesSetup@1004 : Record 311;
+      PermissionManager@1003 : Codeunit 9002;
     BEGIN
       TotalSalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
       TotalSalesHeader.CALCFIELDS("Recalculate Invoice Disc.");
 
+      IF (NOT TotalSalesHeader."Recalculate Invoice Disc.") OR
+         (SalesLine."Document No." = '') OR
+         (TotalSalesHeader."Customer Posting Group" = '')
+      THEN
+        EXIT;
+
       SalesReceivablesSetup.GET;
-      IF SalesReceivablesSetup."Calc. Inv. Discount" AND
-         (SalesLine."Document No." <> '') AND
-         (TotalSalesHeader."Customer Posting Group" <> '') AND
-         TotalSalesHeader."Recalculate Invoice Disc."
+      IF PermissionManager.SoftwareAsAService OR
+         SalesReceivablesSetup."Calc. Inv. Discount"
       THEN
         CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
     END;
@@ -650,7 +655,14 @@
     END;
 
     LOCAL PROCEDURE UpdateSalesHeader@6(VAR SalesHeader@1000 : Record 36;Job@1001 : Record 167);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateSalesHeader(SalesHeader,Job,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesHeader."Bill-to Contact No." := Job."Bill-to Contact No.";
       SalesHeader."Bill-to Contact" := Job."Bill-to Contact";
       SalesHeader."Bill-to Name" := Job."Bill-to Name";
@@ -684,6 +696,7 @@
         SalesHeader.TESTFIELD("Currency Code",Job."Currency Code")
       ELSE
         SalesHeader.TESTFIELD("Currency Code",Job."Invoice Currency Code");
+      OnAfterTestSalesHeader(SalesHeader,Job);
     END;
 
     LOCAL PROCEDURE TestExchangeRate@12(VAR JobPlanningLine@1001 : Record 1003;PostingDate@1000 : Date);
@@ -768,6 +781,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeModifySalesLine@23(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36;Job@1002 : Record 167;JobPlanningLine@1003 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateSalesHeader@18(VAR SalesHeader@1000 : Record 36;Job@1001 : Record 167;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestSalesHeader@27(VAR SalesHeader@1000 : Record 36;Job@1001 : Record 167);
     BEGIN
     END;
 

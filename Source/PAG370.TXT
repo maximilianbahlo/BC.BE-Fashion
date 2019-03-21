@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -39,25 +39,6 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 42      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -80,7 +61,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Bank Account),
                                   No.=FIELD(No.);
@@ -91,7 +72,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(270),
                                   No.=FIELD(No.);
@@ -204,7 +185,7 @@
                                  ENU=Receivables-Payables];
                       ToolTipML=[DEU=Zeigt eine Übersicht über die Forderungen und Verbindlichkeiten für das Konto an, einschließlich fälliger Debitorensaldo- und Kreditorensaldobeträge.;
                                  ENU=View a summary of the receivables and payables for the account, including customer and vendor balance due amounts.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 355;
                       Promoted=Yes;
                       Image=ReceivablesPayables;
@@ -242,6 +223,23 @@
                       OnAction=BEGIN
                                  UnlinkStatementProvider;
                                  CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 47      ;1   ;Action    ;
+                      Name=RefreshOnlineBankAccount;
+                      CaptionML=[DEU=Onlinebankkonto aktualisieren;
+                                 ENU=Refresh Online Bank Account];
+                      ToolTipML=[DEU=Das Onlinebankkonto für das ausgewählte Bankkonto aktualisieren.;
+                                 ENU=Refresh the online bank account for the selected bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      Enabled=Linked;
+                      PromotedIsBig=Yes;
+                      Image=RefreshRegister;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 RefreshStatementProvider(Rec);
                                END;
                                 }
       { 41      ;1   ;Action    ;
@@ -303,7 +301,7 @@
                                  ENU=List];
                       ToolTipML=[DEU=Zeigt eine Liste allgemeiner Informationen zu Bankkonten wie Buchungsgruppe, Währungscode, Mindestsaldo und Saldo an.;
                                  ENU=View a list of general information about bank accounts, such as posting group, currency code, minimum balance, and balance.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 1402;
                       Promoted=Yes;
                       Image=Report;
@@ -314,7 +312,7 @@
                                  ENU=Detail Trial Balance];
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 1404;
                       Promoted=Yes;
                       Image=Report;
@@ -325,7 +323,7 @@
                                  ENU=Receivables-Payables];
                       ToolTipML=[DEU=Zeigt eine Übersicht über die Forderungen und Verbindlichkeiten für das Konto an, einschließlich fälliger Debitorensaldo- und Kreditorensaldobeträge.;
                                  ENU=View a summary of the receivables and payables for the account, including customer and vendor balance due amounts.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 5;
                       Image=Report;
                       PromotedCategory=Report }
@@ -334,7 +332,7 @@
                                  ENU=Check Details];
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 1406;
                       Promoted=Yes;
                       Image=Report;
@@ -527,7 +525,7 @@
                 Importance=Additional }
 
     { 1902768601;1;Group  ;
-                CaptionML=[DEU=Übertragung;
+                CaptionML=[DEU=Kontakt;
                            ENU=Communication] }
 
     { 6   ;2   ;Field     ;
@@ -761,16 +759,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

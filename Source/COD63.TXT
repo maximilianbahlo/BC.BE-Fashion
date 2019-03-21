@@ -2,22 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     TableNo=37;
-    OnRun=BEGIN
+    OnRun=VAR
+            HideDialog@1000 : Boolean;
+            IsHandled@1001 : Boolean;
+          BEGIN
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
             TESTFIELD(Type,Type::Item);
             TESTFIELD("Quantity Shipped",0);
             TESTFIELD("Return Qty. Received",0);
 
             CALCFIELDS("Reserved Qty. (Base)");
             TESTFIELD("Reserved Qty. (Base)",0);
-            TESTFIELD("Variant Code");  // Fashion BEDAV USC 27.07.15
-
             ReservMgt.SetSalesLine(Rec);
             ReservMgt.SetItemTrackingHandling(1);
             ReservMgt.DeleteReservEntries(TRUE,0);
@@ -32,32 +37,29 @@
             END;
             SalesHeader.GET("Document Type","Document No.");
             SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
-            FromBOMComp.SETRANGE("Parent Item No.","No.");
-            FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // BEDAV USC 13.07.16
-            NoOfBOMComp := FromBOMComp.COUNT;
-            IF NoOfBOMComp = 0 THEN
-              ERROR(
-                Text001,
-                "No.");
 
-            // Fashion BEDAV USC 27.07.15... nur Stückliste erlauben und keine Abfrage
-            Selection :=1;
-            //STATT:
-            //Selection := STRMENU(Text004,2);
-            // ...Fashion BEDAV USC 27.07.15
-            IF Selection = 0 THEN
-              EXIT;
+            OnBeforeConfirmExplosion(Rec,Selection,HideDialog);
+            IF NOT HideDialog THEN BEGIN
+              FromBOMComp.SETRANGE("Parent Item No.","No.");
+              NoOfBOMComp := FromBOMComp.COUNT;
+              IF NoOfBOMComp = 0 THEN
+                ERROR(Text001,"No.");
+
+              Selection := STRMENU(Text004,2);
+              IF Selection = 0 THEN
+                EXIT;
+            END ELSE
+              Selection := 2;
+
+            OnAfterConfirmExplosion(Rec,Selection,HideDialog);
 
             IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
               ToSalesLine := Rec;
               FromBOMComp.SETRANGE(Type,FromBOMComp.Type::Item);
               FromBOMComp.SETFILTER("No.",'<>%1','');
-              FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // Fashion BEDAV USC 27.07.15
               IF FromBOMComp.FINDSET THEN
                 REPEAT
                   FromBOMComp.TESTFIELD(Type,FromBOMComp.Type::Item);
-                  FromBOMComp.TESTFIELD("Variant Code");  // Fashion BEDAV USC 27.07.15 Komponente muss Varianten genau gepflegt sein!
-
                   Item.GET(FromBOMComp."No.");
                   ToSalesLine."Line No." := 0;
                   ToSalesLine."No." := FromBOMComp."No.";
@@ -87,11 +89,6 @@
               TransferExtendedText.InsertSalesExtText(ToSalesLine);
 
             ExplodeBOMCompLines(Rec);
-
-            // Fashion BEDAV USC 27.07.15...Am Ende angelegte Zeile löschen, da diese nur die "Vorlage" war
-            GET("Document Type","Document No.","Line No.");
-            DELETE(TRUE);
-            // ...Fashion BEDAV USC 27.07.15
           END;
 
   }
@@ -147,7 +144,6 @@
 
         FromBOMComp.RESET;
         FromBOMComp.SETRANGE("Parent Item No.","No.");
-        FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // BEDAV USC 13.07.16
         FromBOMComp.FINDSET;
         REPEAT
           ToSalesLine.INIT;
@@ -192,11 +188,10 @@
             IF NOT ItemTranslation.GET(FromBOMComp."No.",FromBOMComp."Variant Code",SalesHeader."Language Code") THEN
               ToSalesLine.Description := FromBOMComp.Description;
 
-          // Fashion BEDAV USC 27.07.15...
-          IF SalesLine."Line Discount %" <> 0 THEN
-            ToSalesLine.VALIDATE("Line Discount %",SalesLine."Line Discount %");
-          // ...Fashion BEDAV USC 27.07.15
           ToSalesLine."BOM Item No." := BOMItemNo;
+
+          OnInsertOfExplodedBOMLineToSalesLine(ToSalesLine,SalesLine,FromBOMComp);
+
           ToSalesLine.INSERT;
 
           ToSalesLine.VALIDATE("Qty. to Assemble to Order");
@@ -221,14 +216,36 @@
         IF TransferExtendedText.SalesCheckIfAnyExtText(ToSalesLine,FALSE) THEN
           TransferExtendedText.InsertSalesExtText(ToSalesLine);
       END;
+
+      OnAfterExplodeBOMCompLines(SalesLine,Selection);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmExplosion@5(VAR SalesLine@1002 : Record 37;VAR Selection@1001 : Integer;VAR HideDialog@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterExplodeBOMCompLines@7(VAR SalesLine@1000 : Record 37;Selection@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@4(VAR SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmExplosion@2(VAR SalesLine@1000 : Record 37;VAR Selection@1001 : Integer;VAR HideDialog@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertOfExplodedBOMLineToSalesLine@3(VAR ToSalesLine@1000 : Record 37;SalesLine@1001 : Record 37;BOMComponent@1002 : Record 90);
+    BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 27.07.15 diverse Anpassungen für Fashion-Felder (aus BrandsFashion ⁿbernommen)
-      BEDAV USC 13.07.16 fehlenden Variantenfilter eingebaut (Ticket 722)
-    }
     END.
   }
 }

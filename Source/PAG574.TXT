@@ -2,25 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Detaillierte Kreditorenposten;
-               ENU=Detailed Vendor Ledg. Entries];
+               ENU=Detailed Vendor Ledger Entries];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table380;
     DataCaptionFields=Vendor Ledger Entry No.,Vendor No.;
     PageType=List;
+    UsageCategory=History;
     OnInit=BEGIN
              AmountVisible := TRUE;
            END;
 
     OnOpenPage=BEGIN
-                 ShowAmounts;
+                 SetConrolVisibility;
                END;
 
     ActionList=ACTIONS
@@ -171,42 +173,42 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Ausgleich für den Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde. Dabei wird die Postennummer im Feld "Ausgleich aufgehoben von Lfd. Nr." verwendet.;
                            ENU=Specifies whether the entry has been unapplied (undone) from the Unapply Vendor Entries window by the entry no. shown in the Unapplied by Entry No. field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Unapplied;
                 Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, wenn der Ausgleich für den ursprünglichen Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde.;
                            ENU=Specifies the number of the correcting entry, if the original entry has been unapplied (undone) from the Unapply Vendor Entries window.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unapplied by Entry No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer des Kreditorenpostens an, zu dem dieser detaillierte Kreditorenposten erzeugt wurde.;
                            ENU=Specifies the entry number of the vendor ledger entry that the detailed vendor ledger entry line was created for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Ledger Entry No.";
                 Visible=FALSE }
 
@@ -237,7 +239,7 @@
       AmountVisible@1002 : Boolean;
       DebitCreditVisible@1001 : Boolean;
 
-    LOCAL PROCEDURE ShowAmounts@8();
+    LOCAL PROCEDURE SetConrolVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -138,6 +138,7 @@
     { 30  ;   ;Cash Accounts Balance;Decimal      ;FieldClass=Normal;
                                                    CaptionML=[DEU=Kassenkontosaldo;
                                                               ENU=Cash Accounts Balance];
+                                                   AutoFormatType=10;
                                                    AutoFormatExpr=GetAmountFormat }
     { 31  ;   ;Last Depreciated Posted Date;Date  ;FieldClass=FlowField;
                                                    CalcFormula=Max("FA Ledger Entry"."FA Posting Date" WHERE (FA Posting Type=CONST(Depreciation)));
@@ -148,6 +149,13 @@
                                                                                         Percent Complete=FILTER(<>100)));
                                                    CaptionML=[DEU=Ausstehende Aufgaben;
                                                               ENU=Pending Tasks] }
+    { 33  ;   ;Outstanding Vendor Invoices;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Vendor Ledger Entry" WHERE (Document Type=FILTER(Invoice),
+                                                                                                  Remaining Amount=FILTER(<0),
+                                                                                                  Applies-to ID=FILTER('')));
+                                                   CaptionML=[DEU=Ausstehende Kreditorenrechnungen;
+                                                              ENU=Outstanding Vendor Invoices];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -160,8 +168,10 @@
   {
 
     LOCAL PROCEDURE GetAmountFormat@1() : Text;
+    VAR
+      ActivitiesCue@1000 : Record 1313;
     BEGIN
-      EXIT('<Precision,0:0><Standard Format,0>');
+      EXIT(ActivitiesCue.GetAmountFormat);
     END;
 
     BEGIN

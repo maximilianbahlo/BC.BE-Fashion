@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Bankkonto - Scheckdetails;
                ENU=Bank Account - Check Details];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   BankAccFilter := "Bank Account".GETFILTERS;
                   BankAccDateFilter := "Bank Account".GETFILTER("Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

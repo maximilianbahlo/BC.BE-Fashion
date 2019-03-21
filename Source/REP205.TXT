@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN7.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Verkauf - Auftragsbestätigung;
+    CaptionML=[DEU=Auftragsbestätigung;
                ENU=Order Confirmation];
     OnInitReport=BEGIN
                    GLSetup.GET;
@@ -39,6 +39,26 @@
                     InitLogInteraction;
                 END;
 
+    OnPostReport=BEGIN
+                   IF LogInteraction AND Print THEN
+                     IF "Sales Header".FINDSET THEN
+                       REPEAT
+                         "Sales Header".CALCFIELDS("No. of Archived Versions");
+                         IF "Sales Header"."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(
+                             SegManagement.SalesOrderConfirmInterDocType,"Sales Header"."No.","Sales Header"."Doc. No. Occurrence",
+                             "Sales Header"."No. of Archived Versions",DATABASE::Contact,"Sales Header"."Bill-to Contact No."
+                             ,"Sales Header"."Salesperson Code","Sales Header"."Campaign No.","Sales Header"."Posting Description",
+                             "Sales Header"."Opportunity No.")
+                         ELSE
+                           SegManagement.LogDocument(
+                             SegManagement.SalesOrderConfirmInterDocType,"Sales Header"."No.","Sales Header"."Doc. No. Occurrence",
+                             "Sales Header"."No. of Archived Versions",DATABASE::Customer,"Sales Header"."Bill-to Customer No.",
+                             "Sales Header"."Salesperson Code","Sales Header"."Campaign No.","Sales Header"."Posting Description",
+                             "Sales Header"."Opportunity No.");
+                       UNTIL "Sales Header".NEXT = 0;
+                 END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -50,7 +70,7 @@
                ReqFilterHeadingML=[DEU=Verkaufsauftrag;
                                    ENU=Sales Order];
                OnPreDataItem=BEGIN
-                               Print := Print OR NOT CurrReport.PREVIEW;
+                               Print := Print OR NOT IsReportInPreviewMode;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -63,23 +83,9 @@
 
                                   IF Print THEN BEGIN
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
-                                       NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Arch. Orders and Ret. Orders"
+                                       NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
-
-                                    IF LogInteraction THEN BEGIN
-                                      CALCFIELDS("No. of Archived Versions");
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          SegManagement.SalesOrderConfirmInterDocType,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Contact,"Bill-to Contact No."
-                                          ,"Salesperson Code","Campaign No.","Posting Description","Opportunity No.")
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          SegManagement.SalesOrderConfirmInterDocType,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Customer,"Bill-to Customer No.",
-                                          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.");
-                                    END;
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
                                   END;
                                 END;
 
@@ -1359,7 +1365,7 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
-               ArchiveDocument := SalesSetup."Arch. Orders and Ret. Orders";
+               ArchiveDocument := SalesSetup."Archive Orders";
              END;
 
       OnOpenPage=BEGIN
@@ -1442,7 +1448,7 @@
   CODE
   {
     VAR
-      Text004@1004 : TextConst '@@@="%1 = Document No.";DEU=Verkauf - Auftragsbestätigung %1;ENU=Order Confirmation %1';
+      Text004@1004 : TextConst '@@@="%1 = Document No.";DEU=Auftragsbestätigung %1;ENU=Order Confirmation %1';
       PageCaptionCap@1005 : TextConst 'DEU=Seite %1 von %2;ENU=Page %1 of %2';
       GLSetup@1007 : Record 98;
       ShipmentMethod@1008 : Record 10;
@@ -1587,6 +1593,13 @@
       LogInteraction := LogInteractionFrom;
       Print := PrintFrom;
       DisplayAssemblyInformation := DisplayAsmInfo;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     LOCAL PROCEDURE InitLogInteraction@6();

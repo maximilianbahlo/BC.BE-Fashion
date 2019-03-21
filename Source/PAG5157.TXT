@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                  ENU=Invoice &Discounts];
                       ToolTipML=[DEU=Richtet verschiedene Rabatte ein, die auf Rechnungen für den Debitor angewendet werden. Ein Rechnungsrabatt wird dem Debitor automatisch gewährt, wenn die Summe auf einer Verkaufsrechnung einen bestimmten Betrag überschreitet.;
                                  ENU=Set up different discounts that are applied to invoices for the customer. An invoice discount is automatically granted to the customer when the total on a sales invoice exceeds a certain amount.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 23;
                       RunPageLink=Code=FIELD(Invoice Disc. Code);
                       Image=CalculateInvoiceDiscount }
@@ -76,49 +76,49 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gebietscode für die Debitorenvorlage an.;
                            ENU=Specifies the territory code for the customer template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Territory Code" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für die Debitorenvorlage an.;
                            ENU=Specifies the currency code for the customer template.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Debitorenbuchungsgruppe an, zu der die Debitorenvorlage gehört. Klicken Sie auf das Feld, um die Debitorenbuchungsgruppencodes im Fenster "Debitorenbuchungsgruppen" anzuzeigen.;
                            ENU=Specifies a code for the customer posting group to which the customer template will belong. To see the customer posting group codes in the Customer Posting Groups window, click the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer Posting Group" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Debitorenpreisgruppe an, zu der die Debitorenvorlage gehört. Klicken Sie auf das Feld, um die Preisgruppencodes im Fenster "Debitorenpreisgruppen" anzuzeigen.;
                            ENU=Specifies a code for the customer price group to which the customer template will belong. To see the price group codes in the Customer Price Groups window, click the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer Price Group" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Debitorenrabattgruppe an, zu der die Debitorenvorlage gehört. Klicken Sie auf das Feld, um die Debitorenrabattgruppencodes in der Tabelle "Debitorenrabattgruppe" anzuzeigen.;
                            ENU=Specifies the code for the customer discount group to which the customer template will belong. To see the customer discount group codes in the Customer Discount Group table, click the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer Disc. Group" }
 
     { 22  ;2   ;Field     ;
@@ -147,7 +147,7 @@
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
-                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                           ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Payment Method Code" }
 

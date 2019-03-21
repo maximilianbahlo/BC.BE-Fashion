@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -285,6 +285,24 @@
     END;
 
     [External]
+    PROCEDURE GetGLNDeliveryInfo@43(SalesHeader@1000 : Record 36;VAR ActualDeliveryDate@1003 : Text;VAR DeliveryID@1001 : Text;VAR DeliveryIDSchemeID@1002 : Text);
+    VAR
+      Customer@1004 : Record 18;
+    BEGIN
+      ActualDeliveryDate := FORMAT(SalesHeader."Shipment Date",0,9);
+
+      IF Customer.GET(SalesHeader."Sell-to Customer No.") THEN
+        DeliveryID := Customer.GLN
+      ELSE
+        DeliveryID := '';
+
+      IF DeliveryID <> '' THEN
+        DeliveryIDSchemeID := '0088'
+      ELSE
+        DeliveryIDSchemeID := '';
+    END;
+
+    [External]
     PROCEDURE GetDeliveryAddress@33(SalesHeader@1010 : Record 36;VAR DeliveryStreetName@1003 : Text;VAR DeliveryAdditionalStreetName@1004 : Text;VAR DeliveryCityName@1005 : Text;VAR DeliveryPostalZone@1006 : Text;VAR DeliveryCountrySubentity@1007 : Text;VAR DeliveryCountryIdCode@1008 : Text;VAR DeliveryCountryListID@1009 : Text);
     BEGIN
       DeliveryStreetName := SalesHeader."Ship-to Address";
@@ -402,7 +420,6 @@
       TaxTotalCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
     END;
 
-    [Internal]
     PROCEDURE GetTaxSubtotalInfo@89(VATAmtLine@1010 : Record 290;SalesHeader@1012 : Record 36;VAR TaxableAmount@1000 : Text;VAR TaxAmountCurrencyID@1001 : Text;VAR SubtotalTaxAmount@1002 : Text;VAR TaxSubtotalCurrencyID@1003 : Text;VAR TransactionCurrencyTaxAmount@1004 : Text;VAR TransCurrTaxAmtCurrencyID@1005 : Text;VAR TaxTotalTaxCategoryID@1006 : Text;VAR schemeID@1007 : Text;VAR TaxCategoryPercent@1008 : Text;VAR TaxTotalTaxSchemeID@1009 : Text);
     VAR
       GLSetup@1011 : Record 98;

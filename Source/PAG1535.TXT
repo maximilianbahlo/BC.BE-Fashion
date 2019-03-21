@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Dynamische Anfrageseite - Entitäten;
                ENU=Dynamic Request Page Entities];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table1515;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -43,7 +45,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
                            ENU=Specifies the name of the table that the workflow event condition applies to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Name";
                 Visible=FALSE }
 
@@ -62,7 +64,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der zugehörigen Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
                            ENU=Specifies the name of the related table that the workflow event condition applies to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Related Table Name";
                 Visible=FALSE }
 

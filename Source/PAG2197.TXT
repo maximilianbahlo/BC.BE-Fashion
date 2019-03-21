@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
                  SMTPMail@1002 : Codeunit 400;
                BEGIN
                  INIT;
-                 IF SMTPMailSetup.GET THEN BEGIN
+                 IF SMTPMailSetup.GetSetup AND SMTPMail.IsEnabled THEN BEGIN
                    TRANSFERFIELDS(SMTPMailSetup);
                    GetEmailProvider(SMTPMailSetup)
                  END ELSE BEGIN

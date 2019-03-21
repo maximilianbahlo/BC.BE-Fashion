@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       TemplateBatchNameMissingErr@1000 : TextConst 'DEU="Sie müssen die Felder für Fibu Buch.-Blattvorlagenname und Fibu Buch.-Blattname im Fenster für die Einrichtung für eingehende Dokumente ausfüllen. ";ENU="You must fill the General Journal Template Name and General Journal Batch Name fields in the Incoming Document Setup window. "';
       IncomingDocument@1004 : Record 130;
       ErrorMessage@1005 : Record 700;
+      NoSeriesMgt@1008 : Codeunit 396;
       CurrencyDoesNotExistErr@1006 : TextConst '@@@=%1 referee to a concrete currency;DEU=Die Währung %1 ist nicht vorhanden. Fügen Sie die Währung im Fenster "Währungen" hinzu.;ENU=The currency %1 does not exist. You must add the currency in the Currencies window.';
       CurrencyExchangeDoesNotExistErr@1007 : TextConst '@@@=%1 reference to a concrete currency,%2 to the date for the transaction;DEU=Es ist kein Wechselkurs für %1 in %2 vorhanden. Fügen Sie den Wechselkurs im Fenster "Währungen" hinzu.;ENU=No exchange rate exists for %1 on %2. You must add the exchange rate in the Currencies window.';
 
@@ -38,6 +39,7 @@
       GenJournalBatch@1007 : Record 232;
       GeneralLedgerSetup@1009 : Record 98;
       TextToAccountMappingFound@1000 : Boolean;
+      TempGenJournalLineInserted@1001 : Boolean;
     BEGIN
       IncomingDocumentsSetup.GET;
       IF (IncomingDocumentsSetup."General Journal Template Name" = '') OR
@@ -56,7 +58,9 @@
           LastGenJournalLine.VALIDATE("Journal Template Name",IncomingDocumentsSetup."General Journal Template Name");
           LastGenJournalLine.VALIDATE("Journal Batch Name",IncomingDocumentsSetup."General Journal Batch Name");
           LastGenJournalLine."Line No." := LastGenJournalLine."Line No." + 10000;
-          LastGenJournalLine.INSERT;
+          LastGenJournalLine.VALIDATE("Document No.",
+            NoSeriesMgt.GetNextNo(GenJournalBatch."No. Series",IncomingDocument."Document Date",FALSE));
+          TempGenJournalLineInserted := LastGenJournalLine.INSERT;
         END;
 
         // Create the gen jnl line out of the inc doc and text-to-account mapping
@@ -64,7 +68,11 @@
         GenJournalLine.VALIDATE("Journal Template Name",IncomingDocumentsSetup."General Journal Template Name");
         GenJournalLine.VALIDATE("Journal Batch Name",IncomingDocumentsSetup."General Journal Batch Name");
         GenJournalLine."Line No." := LastGenJournalLine."Line No." + 10000;
-        GenJournalLine.SetUpNewLine(LastGenJournalLine,LastGenJournalLine.Amount,TRUE);
+        LastGenJournalLine.CALCSUMS("Balance (LCY)");
+        GenJournalLine.SetUpNewLine(LastGenJournalLine,LastGenJournalLine."Balance (LCY)",TRUE);
+
+        IF TempGenJournalLineInserted THEN
+          LastGenJournalLine.DELETE;
 
         GenJournalLine."Document Type" := GetAttachedDocumentType;
 
@@ -119,6 +127,8 @@
         GenJournalLine.VALIDATE(Amount,IncomingDocument."Amount Incl. VAT");
         GenJournalLine.VALIDATE("Incoming Document Entry No.",IncomingDocument."Entry No.");
         GenJournalLine.VALIDATE(Description,IncomingDocument."Vendor Name");
+
+        OnBeforeGenJnlLineInsertFromIncomingDocument(GenJournalLine,IncomingDocument);
 
         IF NOT ErrorMessage.HasErrors(FALSE) THEN
           GenJournalLine.INSERT(TRUE);
@@ -202,6 +212,11 @@
         EXIT(FALSE);
       END;
       EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsertFromIncomingDocument@2(VAR GenJournalLine@1000 : Record 81;IncomingDocument@1001 : Record 130);
+    BEGIN
     END;
 
     BEGIN

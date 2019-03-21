@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,16 +12,10 @@
                AccountingPeriod2 := Rec;
                IF AccountingPeriod2.FIND('>') THEN
                  AccountingPeriod2.TESTFIELD("Date Locked",FALSE);
-               UpdateAvgItems(1);
-             END;
-
-    OnModify=BEGIN
-               UpdateAvgItems(2);
              END;
 
     OnDelete=BEGIN
                TESTFIELD("Date Locked",FALSE);
-               UpdateAvgItems(3);
              END;
 
     OnRename=BEGIN
@@ -29,7 +23,6 @@
                AccountingPeriod2 := Rec;
                IF AccountingPeriod2.FIND('>') THEN
                  AccountingPeriod2.TESTFIELD("Date Locked",FALSE);
-               UpdateAvgItems(4);
              END;
 
     CaptionML=[DEU=Buchhaltungsperiode;
@@ -100,12 +93,11 @@
       AccountingPeriod2@1001 : Record 50;
       InvtSetup@1002 : Record 313;
 
-    [Internal]
-    PROCEDURE UpdateAvgItems@1(UpdateType@1005 : Option);
+    PROCEDURE UpdateAvgItems@1();
     VAR
       ChangeAvgCostSetting@1002 : Codeunit 5810;
     BEGIN
-      ChangeAvgCostSetting.UpdateAvgCostFromAccPeriodChg(Rec,xRec,UpdateType);
+      ChangeAvgCostSetting.UpdateAvgCostFromAccPeriodChg(Rec);
     END;
 
     [External]
@@ -113,6 +105,9 @@
     VAR
       AccountingPeriod@1001 : Record 50;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(CALCDATE('<CY>',ReferenceDate));
+
       WITH AccountingPeriod DO BEGIN
         SETRANGE("New Fiscal Year",TRUE);
         SETRANGE("Starting Date",0D,ReferenceDate);
@@ -128,6 +123,9 @@
     VAR
       AccountingPeriod@1001 : Record 50;
     BEGIN
+      IF AccountingPeriod.ISEMPTY THEN
+        EXIT(CALCDATE('<-CY>',ReferenceDate));
+
       WITH AccountingPeriod DO BEGIN
         SETRANGE("New Fiscal Year",TRUE);
         SETRANGE("Starting Date",0D,ReferenceDate);

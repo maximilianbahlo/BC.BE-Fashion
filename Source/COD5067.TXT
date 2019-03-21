@@ -2,13 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -16,21 +15,8 @@
   CODE
   {
     VAR
-      EmailDraftLogging@1000 : Boolean;
       OpportunityCreatedFromIntLogEntryMsg@1001 : TextConst '@@@=%1 - opportunity code;DEU=Die Verkaufschance %1 wurde anhand des ausgewählten Aktivitätenprotokollpostens erstellt.;ENU=Opportunity %1 was created based on selected interaction log entry.';
       OpenOpportunityTxt@1002 : TextConst 'DEU=Offene Verkaufschance.;ENU=Open Opportunity.';
-
-    [External]
-    PROCEDURE SetEmailDraftLogging@2(NewEmailDraftLogging@1000 : Boolean);
-    BEGIN
-      EmailDraftLogging := NewEmailDraftLogging;
-    END;
-
-    [External]
-    PROCEDURE GetEmailDraftLogging@3() : Boolean;
-    BEGIN
-      EXIT(EmailDraftLogging);
-    END;
 
     [External]
     PROCEDURE ShowNotificationOpportunityCreated@1(InteractionLogEntry@1000 : Record 5065);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,8 @@
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
     { 9   ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
@@ -106,7 +107,8 @@
                                                               ENU=Comment];
                                                    Editable=No }
     { 31  ;   ;Remaining Amount    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Issued Fin. Charge Memo Line"."Remaining Amount" WHERE (Finance Charge Memo No.=FIELD(No.)));
+                                                   CalcFormula=Sum("Issued Fin. Charge Memo Line"."Remaining Amount" WHERE (Finance Charge Memo No.=FIELD(No.),
+                                                                                                                            Detailed Interest Rates Entry=CONST(No)));
                                                    CaptionML=[DEU=Restbetrag;
                                                               ENU=Remaining Amount];
                                                    Editable=No;
@@ -114,7 +116,8 @@
                                                    AutoFormatExpr="Currency Code" }
     { 32  ;   ;Interest Amount     ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Issued Fin. Charge Memo Line".Amount WHERE (Finance Charge Memo No.=FIELD(No.),
-                                                                                                                Type=CONST(Customer Ledger Entry)));
+                                                                                                                Type=CONST(Customer Ledger Entry),
+                                                                                                                Detailed Interest Rates Entry=CONST(No)));
                                                    CaptionML=[DEU=Zinsbetrag;
                                                               ENU=Interest Amount];
                                                    Editable=No;
@@ -129,7 +132,8 @@
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
     { 34  ;   ;VAT Amount          ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Issued Fin. Charge Memo Line"."VAT Amount" WHERE (Finance Charge Memo No.=FIELD(No.)));
+                                                   CalcFormula=Sum("Issued Fin. Charge Memo Line"."VAT Amount" WHERE (Finance Charge Memo No.=FIELD(No.),
+                                                                                                                      Detailed Interest Rates Entry=CONST(No)));
                                                    CaptionML=[DEU=MwSt.-Betrag;
                                                               ENU=VAT Amount];
                                                    Editable=No;
@@ -194,7 +198,7 @@
       DimMgt@1003 : Codeunit 408;
       FinanceChargeTxt@1004 : TextConst 'DEU=Registrierte Zinsrechnungen;ENU=Issued Finance Charge Memo';
 
-    [Internal]
+    [External]
     PROCEDURE PrintRecords@1(ShowRequestForm@1000 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1003 : Boolean);
     VAR
       DummyReportSelections@1001 : Record 77;

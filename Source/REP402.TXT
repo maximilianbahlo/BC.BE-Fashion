@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -1071,7 +1071,7 @@
                SourceExpr=QtyToHandleCaption }
 
     { 169 ;4   ;Column  ;Purchase_Line__Type ;
-               SourceExpr="Purchase Line".Type }
+               SourceExpr=FORMAT("Purchase Line".Type) }
 
     { 170 ;4   ;Column  ;Purchase_Line___Line_Amount_;
                SourceExpr="Purchase Line"."Line Amount";
@@ -1706,7 +1706,7 @@
                              ENU=Receive/Ship];
                   ToolTipML=[DEU=Gibt an, ob die geprüften Belege als empfangen/versendet, als fakturiert oder als empfangen/versendet und fakturiert gebucht werden sollen. Aktivieren Sie das Kontrollkästchen neben jeder Option, die ausgewählt werden soll.;
                              ENU=Specifies whether you want to post the documents that are being tested as received/shipped, as invoiced or as received/shipped and invoiced. Select the check box next to each option that you want to select.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ReceiveShipOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT ReceiveShipOnNextPostReq THEN
@@ -1720,7 +1720,7 @@
                              ENU=Invoice];
                   ToolTipML=[DEU=Gibt an, dass Rechnungen vor dem Buchen getestet werden, um z. B. zu prüfen, ob Buchungsdaten fehlen.;
                              ENU=Specifies invoices to test before you post them, to check whether there are any posting dates missing, etc.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=InvOnNextPostReq;
                   OnValidate=BEGIN
                                IF NOT InvOnNextPostReq THEN
@@ -1742,7 +1742,7 @@
                              ENU=Show Item Charge Assgnt.];
                   ToolTipML=[DEU=Gibt an, ob der Testbericht den Artikel Zu-/Abschlag anzeigen soll, der dem Einkaufsbeleg zugewiesen wurde.;
                              ENU=Specifies if you want the test report to show the item charge that has been assigned to the purchase document.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowItemChargeAssgnt }
 
     }
@@ -1789,7 +1789,6 @@
       Text038@1034 : TextConst 'DEU=Die Menge, die Sie jetzt fakturieren möchten, ist größer als die Menge der Rücklieferung %1.;ENU=The quantity you are attempting to invoice is greater than the quantity in return shipment %1.';
       PurchSetup@1035 : Record 312;
       GLSetup@1036 : Record 98;
-      UserSetup@1037 : Record 91;
       Vend@1038 : Record 23;
       VendLedgEntry@1039 : Record 25;
       PurchHeader@1040 : Record 38;
@@ -1824,8 +1823,6 @@
       TotalInclVATText@1067 : Text[50];
       TotalExclVATText@1068 : Text[50];
       QtyToHandleCaption@1069 : Text[30];
-      AllowPostingFrom@1070 : Date;
-      AllowPostingTo@1071 : Date;
       MaxQtyToBeInvoiced@1072 : Decimal;
       RemQtyToBeInvoiced@1073 : Decimal;
       QtyToBeInvoiced@1074 : Decimal;
@@ -2237,6 +2234,7 @@
 
     LOCAL PROCEDURE VerifyPostingDate@52(PurchaseHeader@1000 : Record 38);
     VAR
+      UserSetupManagement@1002 : Codeunit 5700;
       InvtPeriodEndDate@1001 : Date;
     BEGIN
       WITH PurchaseHeader DO
@@ -2246,28 +2244,13 @@
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
           ELSE BEGIN
-            IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-              IF USERID <> '' THEN
-                IF UserSetup.GET(USERID) THEN BEGIN
-                  AllowPostingFrom := UserSetup."Allow Posting From";
-                  AllowPostingTo := UserSetup."Allow Posting To";
-                END;
-              IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                AllowPostingFrom := GLSetup."Allow Posting From";
-                AllowPostingTo := GLSetup."Allow Posting To";
-              END;
-              IF AllowPostingTo = 0D THEN
-                AllowPostingTo := DMY2DATE(31,12,9999);
+            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+            IF IsInvtPosting THEN BEGIN
+              InvtPeriodEndDate := "Posting Date";
+              IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
+                AddError(
+                  STRSUBSTNO(Text010,FORMAT("Posting Date")))
             END;
-            IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-              AddError(STRSUBSTNO(Text010,FIELDCAPTION("Posting Date")))
-            ELSE
-              IF IsInvtPosting THEN BEGIN
-                InvtPeriodEndDate := "Posting Date";
-                IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
-                  AddError(
-                    STRSUBSTNO(Text010,FORMAT("Posting Date")))
-              END;
           END;
     END;
 

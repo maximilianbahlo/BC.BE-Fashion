@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ERROR(CannotChangeIDErr);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Steuergebietpuffer;
                ENU=Tax Area Buffer];
   }
@@ -34,8 +35,9 @@
     { 9600;   ;Type                ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Typ;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU="@@@={Locked};ENU=Sales Tax,VAT";
-                                                                    ENU="@@@={Locked};ENU=Sales Tax,VAT"];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=Sales Tax,VAT;
+                                                                    ENU=Sales Tax,VAT];
                                                    OptionString=Sales Tax,VAT }
   }
   KEYS

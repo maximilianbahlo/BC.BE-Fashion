@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,14 +25,14 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
                            ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Category Code";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Produktgruppe an, die für den Artikel gilt.;
                            ENU=Specifies the code for the product group that applies to the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 9   ;2   ;Field     ;
@@ -45,7 +45,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Produktgruppe an.;
                            ENU=Specifies the description of the product group.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

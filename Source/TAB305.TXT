@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -115,18 +115,23 @@
     { 26  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
+    { 30  ;   ;Detailed Interest Rates Entry;Boolean;
+                                                   CaptionML=[DEU=Detaillierter Zinsposten;
+                                                              ENU=Detailed Interest Rates Entry] }
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
                                                    Editable=No }
   }
   KEYS
   {
-    {    ;Finance Charge Memo No.,Line No.        ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
-                                                   MaintainSIFTIndex=No;
+    {    ;Finance Charge Memo No.,Line No.        ;MaintainSIFTIndex=No;
                                                    Clustered=Yes }
-    {    ;Finance Charge Memo No.,Type            ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
-                                                   MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
+    {    ;Finance Charge Memo No.,Type,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount;
+                                                   MaintainSQLIndex=No }
+    {    ;Finance Charge Memo No.,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount;
+                                                   MaintainSQLIndex=No }
   }
   FIELDGROUPS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,8 @@
     OnRun=VAR
             LocalJobPlanningLine@1000 : Record 1003;
           BEGIN
-            LocalJobPlanningLine.SETVIEW(GETVIEW);
+            LocalJobPlanningLine.SETRANGE("Job No.","Job No.");
+            LocalJobPlanningLine.SETRANGE("Job Task No.","Job Task No.");
             LocalJobPlanningLine.SETFILTER("Line Type",'%1|%2',"Line Type"::Budget,"Line Type"::"Both Budget and Billable");
             LocalJobPlanningLine.SETRANGE(Type,Type::Resource);
             LocalJobPlanningLine.SETFILTER("No.",'<>''''');
@@ -21,7 +22,8 @@
                 SetPlanningLine(LocalJobPlanningLine);
                 CreateAndSend;
               UNTIL LocalJobPlanningLine.NEXT = 0;
-            END;
+            END ELSE
+              MESSAGE(NoPlanningLinesMsg);
           END;
 
   }
@@ -40,6 +42,7 @@
       DateTimeFormatTxt@1010 : TextConst '@@@={Locked};DEU=<Year4><Month,2><Day,2>T<Hours24,2><Minutes,2><Seconds,2>;ENU=<Year4><Month,2><Day,2>T<Hours24,2><Minutes,2><Seconds,2>';
       ProdIDTxt@1011 : TextConst '@@@={Locked};DEU=//Microsoft Corporation//Dynamics 365//EN;ENU=//Microsoft Corporation//Dynamics 365//EN';
       Resource@1006 : Record 156;
+      NoPlanningLinesMsg@1007 : TextConst 'DEU=Es liegen keine entsprechenden Planzeilen für diese Aktion vor.;ENU=There are no applicable planning lines for this action.';
 
     [External]
     PROCEDURE SetPlanningLine@4(NewJobPlanningLine@1000 : Record 1003);
@@ -50,7 +53,6 @@
       UpdateResource;
     END;
 
-    [Internal]
     PROCEDURE CreateAndSend@13();
     VAR
       TempEmailItem@1000 : TEMPORARY Record 9500;
@@ -67,7 +69,6 @@
           TempEmailItem.Send(TRUE);
     END;
 
-    [Internal]
     PROCEDURE CreateRequest@14(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1000 : Text[80];
@@ -84,7 +85,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CreateCancellation@7(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1001 : Text[80];
@@ -193,6 +193,14 @@
       END;
     END;
 
+    LOCAL PROCEDURE GetContactPhone@16() : Text[30];
+    BEGIN
+      IF Contact."No." <> '' THEN
+        EXIT(Contact."Phone No.");
+
+      EXIT(Customer."Phone No.");
+    END;
+
     LOCAL PROCEDURE GetDescription@28() AppointmentDescription : Text;
     VAR
       AppointmentFormat@1002 : Text;
@@ -207,7 +215,7 @@
       AppointmentDescription := STRSUBSTNO(AppointmentFormat,
           Job."No.",Job.Description,
           JobTask."Job Task No.",JobTask.Description,
-          Contact.Name,Contact."Phone No.",
+          Customer.Contact,GetContactPhone,
           JobPlanningLine."Line Type",Resource.Name,JobPlanningLine.Description);
 
       AppointmentDescription += GetAdditionalResources;
@@ -218,10 +226,10 @@
 
     LOCAL PROCEDURE GetHtmlDescription@6(Description@1000 : Text) HtmlAppointDescription : Text;
     VAR
-      RegEx@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
+      TypeHelper@1001 : Codeunit 10;
     BEGIN
-      HtmlAppointDescription := RegEx.Replace(Description,'\\r','');
-      HtmlAppointDescription := RegEx.Replace(HtmlAppointDescription,'\\n','<br>');
+      HtmlAppointDescription := TypeHelper.RegexReplace(Description,'\\r','');
+      HtmlAppointDescription := TypeHelper.RegexReplace(HtmlAppointDescription,'\\n','<br>');
       HtmlAppointDescription := 'text/html:<html><body>' + HtmlAppointDescription + '</html></body>';
     END;
 
@@ -235,7 +243,7 @@
         IF ProjectManagerUser."Authentication Email" <> '' THEN
           EXIT(ProjectManagerUser."Authentication Email");
 
-      SMTPMailSetup.GET;
+      SMTPMailSetup.GetSetup;
       EXIT(SMTPMailSetup."User ID");
     END;
 
@@ -284,7 +292,8 @@
       IF Job."No." <> JobPlanningLine."Job No." THEN BEGIN
         Job.GET(JobPlanningLine."Job No.");
         Customer.GET(Job."Bill-to Customer No.");
-        Contact.GET(Customer."Primary Contact No.");
+        IF Customer."Primary Contact No." <> '' THEN
+          Contact.GET(Customer."Primary Contact No.");
         IF Job."Project Manager" <> '' THEN
           ProjectManagerResource.GET(Job."Project Manager");
       END;
@@ -308,11 +317,12 @@
     VAR
       LocalJobPlanningLineCalendar@1003 : Record 1034;
     BEGIN
-      IF RunTrigger THEN
-        IF LocalJobPlanningLineCalendar.HasBeenSent(Rec) THEN BEGIN
-          SetPlanningLine(Rec);
-          CreateAndSend;
-        END;
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+      IF LocalJobPlanningLineCalendar.HasBeenSent(Rec) THEN BEGIN
+        SetPlanningLine(Rec);
+        CreateAndSend;
+      END;
     END;
 
     BEGIN

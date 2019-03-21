@@ -2,17 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 2000000196=IMD;
     CaptionML=[DEU=Berichtseinstellungen;
                ENU=Report Settings];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table2000000196;
     PageType=List;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
     ShowFilter=No;
@@ -44,6 +47,7 @@
                                  PickReport@1000 : Page 1561;
                                  OptionDataTxt@1003 : Text;
                                BEGIN
+                                 PickReport.SetReportObjectId("Object ID");
                                  IF PickReport.RUNMODAL <> ACTION::OK THEN
                                    EXIT;
 

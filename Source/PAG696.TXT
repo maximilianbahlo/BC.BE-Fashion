@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                            ENU=Object Type];
                 ToolTipML=[DEU=Gibt den Objekttyp an.;
                            ENU=Specifies the type of the object.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Type" }
 
     { 4   ;2   ;Field     ;
@@ -36,7 +36,7 @@
                            ENU=Object ID];
                 ToolTipML=[DEU=Gibt die ID des Objekts an.;
                            ENU=Specifies the ID of the object.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object ID" }
 
     { 6   ;2   ;Field     ;
@@ -44,7 +44,7 @@
                            ENU=Object Name];
                 ToolTipML=[DEU=Gibt den Namen des Objekts an.;
                            ENU=Specifies the name of the object.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Name" }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                    Editable=Yes }
     { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 7   ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 7   ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
     { 8   ;   ;Service Item Group Code;Code10     ;TableRelation="Service Item Group";
                                                    CaptionML=[DEU=Serviceartikelgruppencode;

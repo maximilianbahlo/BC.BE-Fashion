@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigungsposten;
+    CaptionML=[DEU=Lieferanmahnungsposten;
                ENU=Delivery Reminder Ledger Entry];
     LookupPageID=Page5005276;
     DrillDownPageID=Page5005276;

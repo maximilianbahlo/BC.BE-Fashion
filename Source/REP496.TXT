@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
                              ENU=Receive];
                   ToolTipML=[DEU=Gibt an, ob die Bestellungen beim Buchen empfangen werden sollen. Wenn Sie ein Häkchen in dieses Feld setzen, gilt dies für alle Aufträge, die gebucht werden.;
                              ENU=Specifies whether the purchase orders will be received when posted. If you place a check mark in the box, it will apply to all the orders that are posted.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ReceiveReq }
 
       { 2   ;2   ;Field     ;
@@ -74,7 +74,7 @@
                              ENU=Invoice];
                   ToolTipML=[DEU=Gibt an, ob die Bestellungen beim Buchen fakturiert werden sollen. Wenn Sie ein Häkchen in dieses Feld setzen, gilt dies für alle Aufträge, die gebucht werden.;
                              ENU=Specifies whether the purchase orders will be invoiced when posted. If you place a check mark in the box, it will apply to all the orders that are posted.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=InvReq }
 
       { 3   ;2   ;Field     ;
@@ -83,7 +83,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Datum an, das vom Programm beim Buchen als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide der nachfolgenden Felder aktivieren.;
                              ENU=Specifies the date that the program will use as the document and/or posting date when you post if you place a checkmark in one or both of the following boxes.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
@@ -92,7 +92,7 @@
                              ENU=Replace Posting Date];
                   ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Aufträge durch das im Feld oben eingegebene Datum ersetzt werden soll.;
                              ENU=Specifies if you want to replace the orders' posting date with the date entered in the field above.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -106,7 +106,7 @@
                              ENU=Replace Document Date];
                   ToolTipML=[DEU=Gibt an, ob das Belegdatum der Bestellungen durch das Datum im Feld "Buchungsdatum" ersetzt werden soll.;
                              ENU=Specifies if you want to replace the purchase orders' document date with the date in the Posting Date field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=ReplaceDocumentDate }
 
       { 7   ;2   ;Field     ;
@@ -115,7 +115,7 @@
                              ENU=Calc. Inv. Discount];
                   ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Aufträge berechnet wird.;
                              ENU=Specifies if you want the invoice discount amount to be automatically calculated on the orders before posting.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Suite;
                   SourceExpr=CalcInvDisc;
                   OnValidate=VAR
                                PurchasesPayablesSetup@1000 : Record 312;

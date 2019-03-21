@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -114,8 +114,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die eindeutige Nummer für den MwSt.-Bericht an.;
-                           ENU=Specifies the unique number for the VAT report.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 OnAssistEdit=BEGIN
@@ -233,26 +233,31 @@
     { 1140012;2;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Unternehmens an, das dem MwSt.-Bericht zugeordnet ist.;
                            ENU=Specifies the company name that is associated with the VAT report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Company Name" }
 
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt die Adresse des Unternehmens an, das dem MwSt.-Bericht zugeordnet ist.;
                            ENU=Specifies the address of the company associated with the VAT report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Company Address" }
 
     { 1140019;2;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Unternehmens an, das den MwSt.-Bericht einreicht.;
                            ENU=Specifies the city of the company submitting the VAT report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=City }
 
     { 1140020;2;Field     ;
                 ToolTipML=[DEU=Gibt die PLZ des Unternehmens an, das den MwSt.-Bericht einreicht.;
                            ENU=Specifies the postal code of the company submitting the VAT report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code" }
 
     { 1140021;2;Field     ;
                 ToolTipML=[DEU=Gibt die Steuerbehörden-ID des Unternehmens an, das den MwSt.-Bericht einreicht.;
                            ENU=Specifies the Tax Office ID of the company submitting the VAT report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Tax Office ID" }
 
     { 1140022;1;Group     ;

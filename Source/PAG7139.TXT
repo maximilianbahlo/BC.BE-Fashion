@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsbudget - Überblick;
                ENU=Sales Budget Overview];
+    SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -177,6 +178,7 @@
                       Promoted=Yes;
                       Image=NextRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF (LineDimOption = LineDimOption::Period) OR (ColumnDimOption = ColumnDimOption::Period) THEN
                                    EXIT;
@@ -194,6 +196,7 @@
                       Promoted=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF (LineDimOption = LineDimOption::Period) OR (ColumnDimOption = ColumnDimOption::Period) THEN
                                    EXIT;
@@ -212,6 +215,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MATRIX_Step@1001 : 'Initial,Previous,Same,Next';
                                BEGIN
@@ -229,6 +233,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::PreviousColumn);
                                  UpdateMatrixSubForm;
@@ -244,6 +249,7 @@
                       PromotedIsBig=Yes;
                       Image=NextRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::NextColumn);
                                  UpdateMatrixSubForm;
@@ -259,6 +265,7 @@
                       PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MATRIX_Step@1001 : 'Initial,Previous,Same,Next';
                                BEGIN
@@ -368,15 +375,16 @@
                              EXIT(TRUE);
                            END;
                          END;
-                          }
+
+                ShowMandatory=TRUE }
 
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Wert anzeigen als;
                            ENU=Show Value as];
                 ToolTipML=[DEU=Gibt an, ob die Artikelwerte nach Verkaufsbetrag, Einstandsbetrag oder nach Menge angezeigt werden sollen.;
                            ENU=Specifies if you want to view the item values by sales amount, cost amount, or quantity.];
-                OptionCaptionML=[DEU=Verkaufsbetrag,Lagerverbrauchsbetrag,Menge;
-                                 ENU=Sales Amount,COGS Amount,Quantity];
+                OptionCaptionML=[DEU=Verkaufsbetrag,Einstandsbetrag,Menge;
+                                 ENU=Sales Amount,Cost Amount,Quantity];
                 ApplicationArea=#SalesBudget;
                 SourceExpr=ValueType;
                 OnValidate=BEGIN
@@ -442,9 +450,9 @@
                 ApplicationArea=#SalesBudget;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
-                             ApplicationManagement@1001 : Codeunit 1;
+                             TextManagement@1000 : Codeunit 41;
                            BEGIN
-                             IF ApplicationManagement.MakeDateFilter(DateFilter) = 0 THEN;
+                             TextManagement.MakeDateFilter(DateFilter);
                              ItemStatisticsBuffer.SETFILTER("Date Filter",DateFilter);
                              DateFilter := ItemStatisticsBuffer.GETFILTER("Date Filter");
                              InternalDateFilter := DateFilter;
@@ -626,7 +634,7 @@
       SourceTypeFilter@1017 : ' ,Customer,Vendor,Item';
       SourceNoFilter@1016 : Text;
       ItemFilter@1019 : Text;
-      ValueType@1018 : 'Sales Amount,COGS Amount,Quantity';
+      ValueType@1018 : 'Sales Amount,Cost Amount,Quantity';
       RoundingFactor@1028 : 'None,1,1000,1000000';
       LineDimOption@1001 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';
       ColumnDimOption@1000 : 'Item,Customer,Vendor,Period,Location,Global Dimension 1,Global Dimension 2,Budget Dimension 1,Budget Dimension 2,Budget Dimension 3';
@@ -708,7 +716,7 @@
             RecRef.GETTABLE(Item);
             RecRef.SETTABLE(Item);
             IF ItemFilter <> '' THEN BEGIN
-              FieldRef := RecRef.FIELDINDEX(1);
+              FieldRef := RecRef.FIELD(Item.FIELDNO("No."));
               FieldRef.SETFILTER(ItemFilter);
             END;
             MatrixMgt.GenerateMatrixData(
@@ -727,7 +735,7 @@
             RecRef.GETTABLE(Customer);
             RecRef.SETTABLE(Customer);
             IF SourceNoFilter <> '' THEN BEGIN
-              FieldRef := RecRef.FIELDINDEX(1);
+              FieldRef := RecRef.FIELD(Customer.FIELDNO("No."));
               FieldRef.SETFILTER(SourceNoFilter);
             END;
             MatrixMgt.GenerateMatrixData(

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kostenrechnungsauszug/Budget;
                ENU=Cost Acctg. Statement/Budget];
+    ApplicationArea=#CostAccounting;
     OnPreReport=BEGIN
                   DateFilterTxt := Text000 + "Cost Type".GETFILTER("Date Filter");
                   BudFilterTxt := Text001 + "Cost Type".GETFILTER("Budget Filter");
@@ -21,6 +22,7 @@
                     COFilterTxt := Text003 + "Cost Type".GETFILTER("Cost Object Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

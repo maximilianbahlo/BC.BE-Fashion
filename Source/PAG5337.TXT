@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Gekoppelte CRM-Felder;
-               ENU=CRM Coupled Fields];
+    CaptionML=[DEU=Gekoppelte Dynamics 365 for Sales-Felder;
+               ENU=Dynamics 365 for Sales Coupled Fields];
     SourceTable=Table5333;
     PageType=ListPart;
     SourceTableTemporary=Yes;
@@ -50,8 +50,8 @@
                 SourceExpr=Direction }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Wert des Felds in Dynamics NAV überprüft werden soll.;
-                           ENU=Specifies whether to validate the field's value in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Wert des Felds in Business Central überprüft werden soll.;
+                           ENU=Specifies whether to validate the field's value in Business Central.];
                 ApplicationArea=#Suite;
                 SourceExpr="Validate Field" }
 
@@ -59,7 +59,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE SetSourceRecord@1(CouplingRecordBuffer@1000 : Record 5332);
     VAR
       IntegrationFieldMapping@1004 : Record 5336;

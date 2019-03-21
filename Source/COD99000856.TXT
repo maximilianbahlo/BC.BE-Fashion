@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
       Text001@1004 : TextConst 'DEU=Absatzplanung;ENU=Production Forecast';
       Text002@1005 : TextConst 'DEU=Rahmenbestellung;ENU=Blanket Order';
       Text003@1006 : TextConst 'DEU=Sicherheitsbestand;ENU=Safety Stock Quantity';
-      Text004@1007 : TextConst 'DEU=Minimalbestand;ENU=Reorder Point';
+      Text004@1007 : TextConst 'DEU=Meldebestand;ENU=Reorder Point';
       Text005@1008 : TextConst 'DEU=Maximalbestand;ENU=Maximum Inventory';
       Text006@1009 : TextConst 'DEU=Bestellmenge;ENU=Reorder Quantity';
       Text007@1014 : TextConst 'DEU=Maximale Losgröße;ENU=Maximum Order Quantity';
@@ -67,47 +67,47 @@
     END;
 
     [External]
-    PROCEDURE LogSurplus@1(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;Reason@1003 : 'Surplus,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder');
+    PROCEDURE LogSurplus@1(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;SurplusType@1003 : 'None,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder');
     VAR
       Priority@1007 : Integer;
     BEGIN
       IF (Qty = 0) OR (SupplyLineNo = 0) THEN
         EXIT;
 
-      CASE Reason OF
-        Reason::BlanketOrder:
+      CASE SurplusType OF
+        SurplusType::BlanketOrder:
           Priority := 1;
-        Reason::Forecast:
+        SurplusType::Forecast:
           Priority := 1;
-        Reason::SafetyStock:
+        SurplusType::SafetyStock:
           Priority := 1;
-        Reason::ReorderPoint:
+        SurplusType::ReorderPoint:
           Priority := 1;
-        Reason::EmergencyOrder:
+        SurplusType::EmergencyOrder:
           Priority := 2;
-        Reason::MaxInventory:
+        SurplusType::MaxInventory:
           Priority := 3;
-        Reason::FixedOrderQty:
+        SurplusType::FixedOrderQty:
           Priority := 3;
-        Reason::MaxOrder:
+        SurplusType::MaxOrder:
           Priority := 4;
-        Reason::MinOrder:
+        SurplusType::MinOrder:
           Priority := 5;
-        Reason::OrderMultiple:
+        SurplusType::OrderMultiple:
           Priority := 6;
-        Reason::DampenerQty:
+        SurplusType::DampenerQty:
           Priority := 7;
         ELSE
-          Reason := Reason::Undefined;
+          SurplusType := SurplusType::Undefined;
       END;
 
-      IF Reason <> Reason::Undefined THEN BEGIN
+      IF SurplusType <> SurplusType::Undefined THEN BEGIN
         TempInvProfileTrack.INIT;
         TempInvProfileTrack.Priority := Priority;
         TempInvProfileTrack."Line No." := SupplyLineNo;
         TempInvProfileTrack."Demand Line No." := DemandLineNo;
         TempInvProfileTrack."Sequence No." := GetSequenceNo;
-        TempInvProfileTrack."Surplus Type" := Reason;
+        TempInvProfileTrack."Surplus Type" := SurplusType;
         TempInvProfileTrack."Source Type" := SourceType;
         TempInvProfileTrack."Source ID" := SourceID;
         TempInvProfileTrack."Quantity Tracked" := Qty;
@@ -116,14 +116,14 @@
     END;
 
     [External]
-    PROCEDURE ModifyLogEntry@12(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;Reason@1003 : 'Surplus,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder');
+    PROCEDURE ModifyLogEntry@12(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;SurplusType@1003 : Option);
     BEGIN
       IF (Qty = 0) OR (SupplyLineNo = 0) THEN
         EXIT;
 
       TempInvProfileTrack.SETRANGE("Line No.",SupplyLineNo);
       TempInvProfileTrack.SETRANGE("Demand Line No.",DemandLineNo);
-      TempInvProfileTrack.SETRANGE("Surplus Type",Reason);
+      TempInvProfileTrack.SETRANGE("Surplus Type",SurplusType);
       TempInvProfileTrack.SETRANGE("Source Type",SourceType);
       TempInvProfileTrack.SETRANGE("Source ID",SourceID);
       IF TempInvProfileTrack.FINDLAST THEN BEGIN

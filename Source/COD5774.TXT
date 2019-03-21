@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -30,6 +30,8 @@
       IF ProdOrder.Status <> ProdOrder.Status::Released THEN
         EXIT;
 
+      OnBeforeReleaseWhseProdOrder(ProdOrder);
+
       WITH ProdOrder DO BEGIN
         ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Location Code");
         ProdOrderComp.SETRANGE(Status,Status);
@@ -54,6 +56,8 @@
           OldSignFactor := CurrentSignFactor;
         UNTIL ProdOrderComp.NEXT = 0;
       END;
+
+      OnAfterRelease(ProdOrder);
     END;
 
     LOCAL PROCEDURE CreateWhseRqst@3(VAR ProdOrderComp@1000 : Record 5407;VAR ProdOrder@1001 : Record 5405);
@@ -329,12 +333,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterRelease@15(VAR ProductionOrder@1000 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateWhseRequest@12(VAR WarehouseRequest@1000 : Record 5765;ProdOrderComp@1002 : Record 5407;ProdOrder@1001 : Record 5405);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateWhsePickRequest@13(VAR WhsePickRequest@1000 : Record 7325;ProdOrderComp@1002 : Record 5407;ProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseWhseProdOrder@14(VAR ProdOrder@1000 : Record 5405);
     BEGIN
     END;
 

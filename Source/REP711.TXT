@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Artikel - Top 10 Liste;
-               ENU=Inventory - Top 10 List];
+    CaptionML=[DEU=Bestand - Top-10-Liste;
+               ENU=Inventory Top 10 List];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ItemFilter := Item.GETFILTERS;
                   ItemDateFilter := Item.GETFILTER("Date Filter");
@@ -17,6 +18,7 @@
                   Heading := FORMAT(SELECTSTR(ShowType + 1,Text005));
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -761,6 +763,7 @@
                     <TablixCell>
                       <CellContents>
                         <Textbox Name="Item__No__">
+                          <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>

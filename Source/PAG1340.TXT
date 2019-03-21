@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vorlagen;
                ENU=Templates];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table8618;
     PageType=List;
+    UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
     OnOpenPage=VAR

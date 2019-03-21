@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,12 +25,11 @@
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
       SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
       SalesLine.SETFILTER(Type,'<>%1',SalesLine.Type::" ");
+      SalesLine.SETFILTER("No.",'<>%1','');
+      SalesLine.SETRANGE(Quantity,0);
 
-      IF SalesLine.FINDSET THEN
-        REPEAT
-          IF (SalesLine."No." <> '') AND (SalesLine.Quantity = 0) THEN
-            ERROR(LinesMissingQuantityErr);
-        UNTIL SalesLine.NEXT = 0;
+      IF NOT SalesLine.ISEMPTY THEN
+        ERROR(LinesMissingQuantityErr);
     END;
 
     [External]
@@ -41,12 +40,11 @@
       PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
       PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
       PurchaseLine.SETFILTER(Type,'<>%1',PurchaseLine.Type::" ");
+      PurchaseLine.SETFILTER("No.",'<>%1','');
+      PurchaseLine.SETRANGE(Quantity,0);
 
-      IF PurchaseLine.FINDSET THEN
-        REPEAT
-          IF (PurchaseLine."No." <> '') AND (PurchaseLine.Quantity = 0) THEN
-            ERROR(LinesMissingQuantityErr);
-        UNTIL PurchaseLine.NEXT = 0;
+      IF NOT PurchaseLine.ISEMPTY THEN
+        ERROR(LinesMissingQuantityErr);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,8 +32,8 @@
                       ShortCutKey=Shift+Ctrl+p;
                       CaptionML=[DEU=Zugriffsrechte;
                                  ENU=Permissions];
-                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
-                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ToolTipML=[DEU=Zeigen Sie eine allgemeine Liste der Datenbankobjekte und die Zugriffsberechtigungen an, die in Berechtigungssätzen verwaltet werden, die Benutzern zugewiesen werden können, oder bearbeiten Sie diese. HINWEIS: Zum Anzeigen oder Bearbeiten der tatsächlichen Berechtigungen, die ein Benutzer über zugewiesene Berechtigungssätze erhält, wählen Sie die Aktion "Effektive Berechtigungen".;
+                                 ENU=View or edit a general listing of database objects and their access representing permissions that can be organized in permission sets to be assigned to users. NOTE: To view or edit the actual permissions that this user has through assigned permission sets, choose the Effective Permissions action.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9803;
                       RunPageLink=Role ID=FIELD(Role ID);
@@ -60,7 +60,7 @@
                            ENU=User Security ID];
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung (SID) für jede Windows-Anmeldung an, die in der aktuellen Datenbank erstellt wurde.;
                            ENU=Specifies the Windows security identification (SID) of each Windows login that has been created in the current database.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Security ID";
                 Visible=FALSE;
                 Editable=FALSE }

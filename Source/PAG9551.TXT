@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Microsoft SharePoint-Verbindungseinrichtung;
                ENU=Microsoft SharePoint Connection Setup];
+    ApplicationArea=#Advanced;
     InsertAllowed=No;
     SourceTable=Table2000000114;
     DelayedInsert=Yes;
     PageType=Card;
+    UsageCategory=Administration;
     OnInit=BEGIN
              DynamicEditable := FALSE;
            END;
@@ -43,7 +45,7 @@
                                  ENU=Test Connection];
                       ToolTipML=[DEU=Testet die Konfigurationseinstellungen mit dem Onlinebelegspeicherdienst.;
                                  ENU=Test the configuration settings against the online document storage service.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ValidateEmailLoggingSetup;
                       PromotedCategory=Process;
@@ -62,7 +64,7 @@
                                  ENU=Set Password];
                       ToolTipML=[DEU=Legt das Kennwort für den aktuellen Benutzernamen fest.;
                                  ENU=Set the password for the current User Name];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Enabled=DynamicEditable;
                       Image=EncryptionKeys;
@@ -102,7 +104,7 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Belegdienst an.;
                            ENU=Specifies a description for the document service.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 5   ;2   ;Field     ;
@@ -110,7 +112,7 @@
                            ENU=Location];
                 ToolTipML=[DEU=Gibt die URI für den Ort an, an dem Ihre Belege gespeichert werden, wie Ihre Website unter SharePoint Online.;
                            ENU=Specifies the URI for where your documents are stored, such as your site on SharePoint Online.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Location }
 
     { 7   ;2   ;Field     ;
@@ -118,7 +120,7 @@
                            ENU=Folder];
                 ToolTipML=[DEU=Gibt den Ordner im Dokumentrepository für diesen Belegdienst an, in dem Sie Belege speichern möchten.;
                            ENU=Specifies the folder in the document repository for this document service that you want documents to be stored in.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Folder }
 
     { 12  ;1   ;Group     ;
@@ -132,15 +134,15 @@
                            ENU=Document Repository];
                 ToolTipML=[DEU=Gibt den Ort an, an dem Ihr Belegdienstanbieter Ihre Belege speichert, wenn Sie Belege in einem freigegebenen Dokumentrepository speichern möchten.;
                            ENU=Specifies the location where your document service provider stores your documents, if you want to store documents in a shared document repository.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Repository" }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Benutzername;
                            ENU=User Name];
-                ToolTipML=[DEU=Gibt das Konto an, das Dynamics NAV Server verwenden muss, um sich beim Belegdienst anzumelden, wenn Sie ein freigegebenes Dokumentrepository verwenden möchten.;
-                           ENU=Specifies the account that Dynamics NAV Server must use to log on to the document service, if you want to use a shared document repository.];
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt das Konto an, das Business Central Server verwenden muss, um sich beim Belegdienst anzumelden, wenn Sie ein freigegebenes Dokumentrepository verwenden möchten.;
+                           ENU=Specifies the account that Business Central Server must use to log on to the document service, if you want to use a shared document repository.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Name" }
 
   }

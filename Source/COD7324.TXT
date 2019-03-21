@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN8.01,WHS;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
       TransferOrderPostPrint@1003 : Codeunit 5707;
       ItemTrackingRequired@1002 : Boolean;
       Selection@1004 : ' ,Shipment,Receipt';
+      ForceDelete@1005 : Boolean;
     BEGIN
       PostingReference := WhseSetup.GetNextReference;
 
@@ -105,6 +106,7 @@
         END;
 
         // Check Lines
+        OnBeforeCheckLines(WhseActivHeader);
         LineCount := 0;
         IF WhseActivLine.FIND('-') THEN BEGIN
           TempWhseActivLine.SETCURRENTKEY(
@@ -161,6 +163,7 @@
               PostWhseJnlLine(WhseActivLine);
             CreatePostedActivLine(WhseActivLine);
           UNTIL WhseActivLine.NEXT = 0;
+          OnCodeOnAfterCreatePostedWhseActivDocument(WhseActivHeader);
         END;
 
         // Modify/delete activity header and activity lines
@@ -170,7 +173,9 @@
           "Activity Type","No.","Whse. Document Type","Whse. Document No.");
         IF WhseActivLine.FIND('-') THEN
           REPEAT
-            IF WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle" THEN
+            ForceDelete := FALSE;
+            OnBeforeWhseActivLineDelete(WhseActivLine,ForceDelete);
+            IF (WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle") OR ForceDelete THEN
               WhseActivLine.DELETE
             ELSE BEGIN
               WhseActivLine.VALIDATE(
@@ -180,6 +185,7 @@
               WhseActivLine.VALIDATE(
                 "Qty. Handled",WhseActivLine.Quantity - WhseActivLine."Qty. Outstanding");
               WhseActivLine.MODIFY;
+              OnAfterWhseActivLineModify(WhseActivLine);
             END;
           UNTIL WhseActivLine.NEXT = 0;
 
@@ -214,6 +220,8 @@
 
     LOCAL PROCEDURE InsertTempWhseActivLine@10(WhseActivLine@1000 : Record 5767;ItemTrackingRequired@1001 : Boolean);
     BEGIN
+      OnBeforeInsertTempWhseActivLine(WhseActivLine,ItemTrackingRequired);
+
       WITH WhseActivLine DO BEGIN
         TempWhseActivLine.SetSourceFilter(
           "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE);
@@ -239,6 +247,8 @@
       PurchRelease@1001 : Codeunit 415;
       ModifyHeader@1000 : Boolean;
     BEGIN
+      OnBeforeInitSourceDocument(WhseActivHeader);
+
       WITH WhseActivHeader DO
         CASE "Source Type" OF
           DATABASE::"Purchase Line":
@@ -321,6 +331,7 @@
                   TransLine.VALIDATE("Qty. to Ship",0);
                   TransLine.VALIDATE("Qty. to Receive",0);
                   TransLine.MODIFY;
+                  OnAfterTransLineModify(TransLine);
                 UNTIL TransLine.NEXT = 0;
 
               IF (TransHeader."Posting Date" <> "Posting Date") AND ("Posting Date" <> 0D) THEN BEGIN
@@ -336,6 +347,8 @@
                 TransHeader.MODIFY;
             END;
         END;
+
+      OnAfterInitSourceDocument(WhseActivHeader);
     END;
 
     LOCAL PROCEDURE UpdateSourceDocument@8();
@@ -363,6 +376,7 @@
               PurchLine."Bin Code" := "Bin Code";
               PurchLine.MODIFY;
               OnAfterPurchLineModify(PurchLine);
+              OnUpdateSourceDocumentOnAfterPurchLineModify(PurchLine,TempWhseActivLine);
             END;
           DATABASE::"Sales Line":
             BEGIN
@@ -385,6 +399,7 @@
                 ATOLink.UpdateAsmBinCodeFromInvtPickLine(TempWhseActivLine);
               END;
               OnAfterSalesLineModify(SalesLine);
+              OnUpdateSourceDocumentOnAfterSalesLineModify(SalesLine,TempWhseActivLine);
             END;
           DATABASE::"Transfer Line":
             BEGIN
@@ -397,6 +412,7 @@
                 TransLine.VALIDATE("Qty. to Ship","Qty. to Handle");
               END;
               TransLine.MODIFY;
+              OnUpdateSourceDocumentOnAfterTransLineModify(TransLine,TempWhseActivLine);
             END;
         END;
     END;
@@ -510,9 +526,6 @@
     LOCAL PROCEDURE CreateWhseJnlLine@22(VAR WhseJnlLine@1001 : Record 7311;WhseActivLine@1000 : Record 5767);
     VAR
       WMSMgt@1003 : Codeunit 7302;
-      "---WHS---"@5079201 : Integer;
-      Item_LT@5079200 : Record 27;
-      "---WHS----"@5079202 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -592,20 +605,9 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        IF Item_LT.GET(WhseJnlLine."Item No.") THEN BEGIN
-          WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        END;
-        // ...Fashion WHS
-
       END;
+
+      OnAfterCreateWhseJnlLine(WhseJnlLine,WhseActivLine);
     END;
 
     LOCAL PROCEDURE CreatePostedActivHeader@2(WhseActivHeader@1000 : Record 5766);
@@ -732,8 +734,8 @@
         ItemJnlLine."Gen. Bus. Posting Group" := ProdOrder."Gen. Bus. Posting Group";
         GetItem("Item No.");
         ItemJnlLine."Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
-        ReserveProdOrderComp.TransferPOCompToItemJnlLine(
-          ProdOrderComp,ItemJnlLine,ItemJnlLine."Quantity (Base)");
+        OnPostConsumptionLineOnAfterCreateItemJnlLine(ItemJnlLine,ProdOrderLine);
+        ReserveProdOrderComp.TransferPOCompToItemJnlLine(ProdOrderComp,ItemJnlLine,ItemJnlLine."Quantity (Base)");
         ItemJnlPostLine.SetCalledFromInvtPutawayPick(TRUE);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
         ReserveProdOrderComp.UpdateItemTrackingAfterPosting(ProdOrderComp);
@@ -864,6 +866,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitSourceDocument@26(VAR WhseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseJnlLine@25(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSalesLineModify@1001(VAR SalesLine@1000 : Record 37);
     BEGIN
     END;
@@ -873,10 +885,62 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransLineModify@27(VAR TransferLine@1000 : Record 5741);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWhseActivLineModify@21(VAR WhseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnAfterCreatePostedWhseActivDocument@29(VAR WhseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTempWhseActivLine@23(VAR WhseActivLine@1001 : Record 5767;ItemTrackingRequired@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitSourceDocument@24(VAR WhseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckLines@30(VAR WhseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivLineDelete@34(WarehouseActivityLine@1000 : Record 5767;VAR ForceDelete@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostConsumptionLineOnAfterCreateItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateSourceDocumentOnAfterPurchLineModify@31(VAR PurchaseLine@1000 : Record 39;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateSourceDocumentOnAfterSalesLineModify@32(VAR SalesLine@1000 : Record 37;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateSourceDocumentOnAfterTransLineModify@33(VAR TransferLine@1000 : Record 5741;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

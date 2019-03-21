@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,12 +13,13 @@
     PageType=NavigatePage;
     RefreshOnActivate=Yes;
     OnInit=VAR
-             Designer@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
+             Designer@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
            BEGIN
              SaveVisible := TRUE;
              DownloadCode := FALSE;
              AppName := Designer.GetDesignerExtensionName();
              Publisher := Designer.GetDesignerExtensionPublisher();
+             DownloadCodeEnabled := Designer.GetDesignerExtensionShowMyCode();
              IF AppName = '' THEN
                NameAndPublisherEnabled := TRUE
              ELSE
@@ -41,7 +42,7 @@
                                  TempBlob@1004 : TEMPORARY Record 99008535;
                                  FileManagement@1003 : Codeunit 419;
                                  NvOutStream@1002 : OutStream;
-                                 Designer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
+                                 Designer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
                                  FileName@1000 : Text;
                                  CleanFileName@1005 : Text;
                                BEGIN
@@ -51,11 +52,14 @@
                                  IF STRLEN(Publisher) = 0 THEN
                                    ERROR(BlankPublisherErr);
 
+                                 IF NOT Designer.ExtensionNameAndPublisherIsValid(AppName,Publisher) THEN
+                                   ERROR(DuplicateNameAndPublisherErr);
+
                                  SaveVisible := FALSE;
 
                                  Designer.SaveDesignerExtension(AppName,Publisher);
 
-                                 IF DownloadCode THEN BEGIN
+                                 IF DownloadCode AND DownloadCodeEnabled THEN BEGIN
                                    TempBlob.Blob.CREATEOUTSTREAM(NvOutStream);
                                    Designer.GenerateDesignerPackageZipStream(NvOutStream,Publisher,AppName);
                                    FileName := STRSUBSTNO(ExtensionFileNameTxt,AppName,Publisher);
@@ -102,7 +106,8 @@
                 CaptionML=[DEU=Code herunterladen;
                            ENU=Download Code];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=DownloadCode }
+                SourceExpr=DownloadCode;
+                Enabled=DownloadCodeEnabled }
 
   }
   CODE
@@ -116,6 +121,8 @@
       BlankNameErr@1006 : TextConst '@@@=Specifies that field cannot be blank.;DEU=Der Name darf nicht leer sein.;ENU=Name cannot be blank.';
       BlankPublisherErr@1007 : TextConst '@@@=Specifies that field cannot be blank.;DEU=Der Herausgeber darf nicht leer sein.;ENU=Publisher cannot be blank.';
       NameAndPublisherEnabled@1001 : Boolean;
+      DownloadCodeEnabled@1008 : Boolean;
+      DuplicateNameAndPublisherErr@1009 : TextConst '@@@=An extension with the same name and publisher already exists.;DEU=Der angegebene Namen und der Herausgeber werden bereits in einer anderen Erweiterung verwendet. Geben Sie einen anderen Namen oder Herausgeber an.;ENU=The specified name and publisher are already used in another extension. Please specify another name or publisher.';
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
 
     [External]
-    PROCEDURE ExpectedQtyOnHand@7(VAR Item@1000 : Record 27;CalcAvailable@1002 : Boolean;ExtraNetNeed@1003 : Decimal;VAR Available@1004 : Decimal;PlannedOrderReceiptDate@1005 : Date) : Decimal;
+    PROCEDURE ExpectedQtyOnHand@7(VAR Item@1000 : Record 27;CalcAvailable@1002 : Boolean;ExtraNetNeed@1003 : Decimal;VAR Available@1004 : Decimal;PlannedOrderReceiptDate@1005 : Date) ExpectedQty : Decimal;
     VAR
       CopyOfItem@1006 : Record 27;
     BEGIN
@@ -26,10 +26,15 @@
       IF CalcAvailable THEN
         Available := CalcAvailableQty(Item,TRUE,PlannedOrderReceiptDate) - ExtraNetNeed;
       Item.COPY(CopyOfItem);
-      EXIT(CalcAvailableQty(Item,FALSE,0D) - ExtraNetNeed);
+
+      ExpectedQty := CalcAvailableQty(Item,FALSE,0D) - ExtraNetNeed;
+
+      OnAfterCalcExpectedQty(Item,CalcAvailable,ExtraNetNeed,Available,PlannedOrderReceiptDate,ExpectedQty);
+
+      EXIT(ExpectedQty);
     END;
 
-    LOCAL PROCEDURE CalcAvailableQty@3(VAR Item@1000 : Record 27;CalcAvailable@1003 : Boolean;PlannedOrderReceiptDate@1001 : Date) : Decimal;
+    LOCAL PROCEDURE CalcAvailableQty@3(VAR Item@1000 : Record 27;CalcAvailable@1003 : Boolean;PlannedOrderReceiptDate@1001 : Date) AvailableQty : Decimal;
     VAR
       CopyOfItem@1004 : Record 27;
       JobPlanningLine@1002 : Record 1003;
@@ -60,7 +65,7 @@
         IF JobPlanningLine.READPERMISSION THEN
           CALCFIELDS("Qty. on Job Order");
 
-        EXIT(
+        AvailableQty :=
           Inventory +
           "Qty. on Purch. Order" -
           "Qty. on Sales Order" -
@@ -74,7 +79,11 @@
           "Qty. on Job Order" -
           "Qty. on Purch. Return" +
           "Qty. on Assembly Order" +
-          "Qty. on Sales Return");
+          "Qty. on Sales Return";
+
+        OnAfterCalcAvailableQty(Item,CalcAvailable,PlannedOrderReceiptDate,AvailableQty);
+
+        EXIT(AvailableQty);
       END;
     END;
 
@@ -167,6 +176,16 @@
         ELSE
           QtyToOrder := NeededQty;
       END;
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCalcAvailableQty@4(VAR Item@1002 : Record 27;CalcAvailable@1001 : Boolean;PlannedOrderReceiptDate@1000 : Date;VAR AvailableQty@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCalcExpectedQty@10(VAR Item@1004 : Record 27;CalcAvailable@1003 : Boolean;ExtraNetNeed@1002 : Decimal;VAR Available@1001 : Decimal;PlannedOrderReceiptDate@1000 : Date;VAR ExpectedQty@1005 : Decimal);
+    BEGIN
     END;
 
     BEGIN

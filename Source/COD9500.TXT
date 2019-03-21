@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,6 @@
       DebuggerUrlTok@1008 : TextConst '@@@={Locked};DEU=debug;ENU=debug';
       ClientAddinDescriptionTxt@1009 : TextConst '@@@=%1 - product name;DEU=%1-Codeviewer-Steuerungs-Add-In;ENU=%1 Code Viewer control add-in';
 
-    [Internal]
     PROCEDURE OpenDebuggerTaskPage@2();
     BEGIN
       IF NOT CodeViewerControlRegistered THEN BEGIN
@@ -55,8 +54,8 @@
         DebuggerTaskPage.CLOSE;
     END;
 
-    [Internal]
-    PROCEDURE ProcessDebuggerBreak@3(ErrorMessage@1000 : Text);
+    [EventSubscriber(Codeunit,2000000009,OnDebuggerBreak)]
+    LOCAL PROCEDURE ProcessOnDebuggerBreak@3(ErrorMessage@1000 : Text);
     BEGIN
       LastErrorMessage := ErrorMessage;
       LastErrorMesssageIsNew := TRUE;
@@ -196,7 +195,6 @@
         IsInRecordContext(Path,LeftContext));
     END;
 
-    [Internal]
     PROCEDURE GetDebuggedSession@11(VAR DebuggedSessionRec@1000 : Record 2000000110);
     BEGIN
       DebuggedSessionRec := DebuggedSession;
@@ -236,6 +234,12 @@
     PROCEDURE ResetActionState@15();
     BEGIN
       ActionState := ActionState::None;
+    END;
+
+    [EventSubscriber(Codeunit,2000000006,OpenDebugger)]
+    LOCAL PROCEDURE OpenDebugger@9();
+    BEGIN
+      PAGE.RUN(PAGE::"Session List");
     END;
 
     BEGIN

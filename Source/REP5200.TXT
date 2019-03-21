@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Mitarbeiter - Etiketten;
-               ENU=Employee - Labels];
+    CaptionML=[DEU=Mitarbeiterbeschriftungen;
+               ENU=Employee Labels];
+    ApplicationArea=#Advanced;
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -155,7 +157,7 @@
                              ENU=Specifies either the current Alternative Address or the Home Address to be printed on the labels. Click the desired option field.];
                   OptionCaptionML=[DEU=Privatadresse,Aktuelle Alternativadresse;
                                    ENU=Home Address,Current Alternative Address];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#BasicHR;
                   SourceExpr=AddrFormat }
 
       { 1   ;2   ;Field     ;
@@ -165,7 +167,7 @@
                              ENU=Specifies which of the four different printing formats applies: 36*70 mm (3 columns), 37*70 mm (3 columns), 36*105 mm (2 columns) and 37*105 mm (2 columns).];
                   OptionCaptionML=[DEU=36 x 70 mm (3 Spalten),37 x 70 mm (3 Spalten),36 x 105 mm (2 Spalten),37 x 105 mm (2 Spalten);
                                    ENU=36 x 70 mm (3 columns),37 x 70 mm (3 columns),36 x 105 mm (2 columns),37 x 105 mm (2 columns)];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#BasicHR;
                   SourceExpr=LabelFormat }
 
     }

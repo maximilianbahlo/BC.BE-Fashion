@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,6 +58,7 @@
         UpdateApproverID;
         Status := Status::Submitted;
         MODIFY(TRUE);
+        OnAfterSubmit(TimeSheetLine);
       END;
     END;
 
@@ -70,6 +71,7 @@
         TESTFIELD(Status,Status::Submitted);
         Status := Status::Open;
         MODIFY(TRUE);
+        OnAfterReopenSubmitted(TimeSheetLine);
       END;
     END;
 
@@ -86,6 +88,7 @@
         UpdateApproverID;
         Status := Status::Submitted;
         MODIFY(TRUE);
+        OnAfterReopenApproved(TimeSheetLine);
       END;
     END;
 
@@ -99,6 +102,7 @@
         CheckApproverPermissions(TimeSheetLine);
         Status := Status::Rejected;
         MODIFY(TRUE);
+        OnAfterReject(TimeSheetLine);
       END;
     END;
 
@@ -120,6 +124,7 @@
           Type::Service:
             AfterApproveServiceOrderTmeSheetEntries(TimeSheetLine);
         END;
+        OnAfterApprove(TimeSheetLine);
       END;
     END;
 
@@ -146,6 +151,7 @@
           EmployeeAbsence.VALIDATE("Cause of Absence Code",TimeSheetDetail."Cause of Absence Code");
           EmployeeAbsence.VALIDATE("Unit of Measure Code",Resource."Base Unit of Measure");
           EmployeeAbsence.VALIDATE(Quantity,TimeSheetDetail.Quantity);
+          OnBeforeInsertEmployeeAbsence(EmployeeAbsence,TimeSheetLine,TimeSheetDetail);
           EmployeeAbsence.INSERT(TRUE);
 
           TimeSheetDetail.Posted := TRUE;
@@ -242,6 +248,36 @@
         ServHeader.GET(ServHeader."Document Type"::Order,TimeSheetLine."Service Order No.");
         TimeSheetMgt.CreateServDocLinesFromTSLine(ServHeader,TimeSheetLine);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertEmployeeAbsence@5(VAR EmployeeAbsence@1000 : Record 5207;TimeSheetLine@1001 : Record 951;VAR TimeSheetDetail@1002 : Record 952);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSubmit@19(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopenSubmitted@20(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopenApproved@21(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReject@14(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApprove@22(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
     END;
 
     BEGIN

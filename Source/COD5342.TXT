@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       BaseCurrencyIsNullErr@1006 : TextConst 'DEU=Die Basiswährung wurde nicht definiert. Deaktivieren Sie die CRM-Verbindung, und aktivieren Sie sie erneut, um die Einrichtung korrekt zu initialisieren.;ENU=The base currency is not defined. Disable and enable CRM connection to initialize setup properly.';
       CRMProductName@1019 : Codeunit 5344;
       CurrencyPriceListNameTxt@1020 : TextConst '@@@=%1 - currency code;DEU=Preisliste in %1;ENU=Price List in %1';
+      UnableToFindPageForRecordErr@1021 : TextConst '@@@=%1 ID of the record;DEU=Es wurde keine Seite für den Datensatz %1 gefunden.;ENU=Unable to find a page for record %1.';
 
     [External]
     PROCEDURE ClearCache@36();
@@ -58,7 +59,7 @@
       CLEAR(TempCRMUomschedule);
     END;
 
-    LOCAL PROCEDURE GetDefaultNAVPriceListName@28() : Text[50];
+    PROCEDURE GetDefaultNAVPriceListName@28() : Text[50];
     BEGIN
       EXIT(STRSUBSTNO(DefaultNAVPriceListNameTxt,PRODUCTNAME.SHORT));
     END;
@@ -159,7 +160,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE FindCRMDefaultPriceList@26(VAR CRMPricelevel@1000 : Record 5346);
     VAR
       CRMConnectionSetup@1003 : Record 5330;
@@ -226,14 +226,18 @@
       CRMIntegrationRecord@1003 : Record 5331;
       Customer@1002 : Record 18;
       CustomerRecordID@1001 : RecordID;
+      OutOfMapFilter@1005 : Boolean;
     BEGIN
       IF ISNULLGUID(AccountId) THEN
         EXIT(FALSE);
 
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(AccountId,DATABASE::Customer,CustomerRecordID) THEN
-        IF SynchRecordIfMappingExists(DATABASE::"CRM Account",AccountId) THEN
+        IF SynchRecordIfMappingExists(DATABASE::"CRM Account",AccountId,OutOfMapFilter) THEN BEGIN
           IF NOT CRMIntegrationRecord.FindRecordIDFromID(AccountId,DATABASE::Customer,CustomerRecordID) THEN
             EXIT(FALSE);
+        END ELSE
+          IF OutOfMapFilter THEN
+            EXIT(TRUE);
 
       IF Customer.GET(CustomerRecordID) THEN BEGIN
         ContactBusinessRelation.SETCURRENTKEY("Link to Table","No.");
@@ -244,7 +248,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE FindNAVLocalCurrencyInCRM@20(VAR CRMTransactioncurrency@1000 : Record 5345) : GUID;
     VAR
       NAVLCYCode@1001 : Code[10];
@@ -282,7 +285,6 @@
       EXIT(0.0000000001);
     END;
 
-    [Internal]
     PROCEDURE GetCRMLCYToFCYExchangeRate@12(ToCurrencyISOCode@1002 : Text[10]) : Decimal;
     VAR
       CRMConnectionSetup@1000 : Record 5330;
@@ -300,7 +302,6 @@
       EXIT(GetFCYtoFCYExchangeRate(CRMTransactioncurrency.ISOCurrencyCode,ToCurrencyISOCode));
     END;
 
-    [Internal]
     PROCEDURE GetFCYtoFCYExchangeRate@27(FromFCY@1002 : Code[10];ToFCY@1005 : Code[10]) : Decimal;
     VAR
       Currency@1003 : Record 4;
@@ -365,7 +366,6 @@
       CRMProduct.QuantityDecimal := CRMSetupDefaults.GetProductQuantityPrecision;
     END;
 
-    [Internal]
     PROCEDURE SetCRMDefaultPriceListOnProduct@22(VAR CRMProduct@1000 : Record 5348) AdditionalFieldsWereModified : Boolean;
     VAR
       CRMPricelevel@1001 : Record 5346;
@@ -392,34 +392,34 @@
       CRMProduct.StatusCode := CRMProduct.StatusCode::Retired;
     END;
 
-    [Internal]
     PROCEDURE SetContactParentCompany@2(AccountID@1003 : GUID;DestinationContactRecordRef@1007 : RecordRef) : Boolean;
     VAR
       CompanyContact@1000 : Record 5050;
       DestinationFieldRef@1006 : FieldRef;
+      Result@1001 : Boolean;
     BEGIN
       IF DestinationContactRecordRef.NUMBER <> DATABASE::Contact THEN
         ERROR(InvalidDestinationRecordNoErr);
 
-      IF FindCustomersContactByAccountId(CompanyContact,AccountID) THEN BEGIN
-        DestinationFieldRef := DestinationContactRecordRef.FIELD(CompanyContact.FIELDNO("Company No."));
-        DestinationFieldRef.VALUE := CompanyContact."No.";
-        DestinationFieldRef := DestinationContactRecordRef.FIELD(CompanyContact.FIELDNO("Company Name"));
-        DestinationFieldRef.VALUE := CompanyContact.Name;
-        EXIT(TRUE);
-      END;
+      Result := FindCustomersContactByAccountId(CompanyContact,AccountID);
+      DestinationFieldRef := DestinationContactRecordRef.FIELD(CompanyContact.FIELDNO("Company No."));
+      DestinationFieldRef.VALUE := CompanyContact."No.";
+      DestinationFieldRef := DestinationContactRecordRef.FIELD(CompanyContact.FIELDNO("Company Name"));
+      DestinationFieldRef.VALUE := CompanyContact.Name;
+      EXIT(Result);
     END;
 
-    [Internal]
-    PROCEDURE SynchRecordIfMappingExists@8(TableNo@1000 : Integer;PrimaryKey@1001 : Variant) : Boolean;
+    PROCEDURE SynchRecordIfMappingExists@8(TableNo@1000 : Integer;PrimaryKey@1001 : Variant;VAR OutOfMapFilter@1008 : Boolean) : Boolean;
     VAR
       IntegrationTableMapping@1002 : Record 5335;
       IntegrationSynchJob@1005 : Record 5338;
       CRMIntegrationTableSynch@1003 : Codeunit 5340;
       NewJobEntryId@1004 : GUID;
     BEGIN
-      IF IntegrationTableMapping.FindMapping(TableNo,PrimaryKey) THEN
+      IF IntegrationTableMapping.FindMapping(TableNo,PrimaryKey) THEN BEGIN
         NewJobEntryId := CRMIntegrationTableSynch.SynchRecord(IntegrationTableMapping,PrimaryKey,TRUE,FALSE);
+        OutOfMapFilter := CRMIntegrationTableSynch.GetOutOfMapFilter;
+      END;
 
       IF ISNULLGUID(NewJobEntryId) THEN
         EXIT(FALSE);
@@ -430,7 +430,6 @@
           (IntegrationSynchJob.Unchanged > 0));
     END;
 
-    [Internal]
     PROCEDURE UpdateCRMCurrencyIdIfChanged@9(CurrencyCode@1000 : Text;VAR DestinationCurrencyIDFieldRef@1001 : FieldRef) : Boolean;
     BEGIN
       // Given a source NAV currency code, find a currency with the same ISO code in CRM and update the target CRM currency value if needed
@@ -493,7 +492,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE UpdateCRMPriceListItem@1(VAR CRMProduct@1000 : Record 5348) AdditionalFieldsWereModified : Boolean;
     VAR
       CRMProductpricelevel@1001 : Record 5347;
@@ -503,6 +501,7 @@
 
       AdditionalFieldsWereModified := SetCRMDefaultPriceListOnProduct(CRMProduct);
       CRMProductpricelevel.SETRANGE(ProductId,CRMProduct.ProductId);
+      CRMProductpricelevel.SETRANGE(PriceLevelId,CRMProduct.PriceLevelId);
       IF CRMProductpricelevel.FINDFIRST THEN
         EXIT(UpdateCRMProductpricelevel(CRMProductpricelevel,CRMProduct) OR AdditionalFieldsWereModified);
 
@@ -723,7 +722,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateSalesPersonCodeIfChanged@4(SourceRecordRef@1008 : RecordRef;VAR DestinationRecordRef@1009 : RecordRef;SourceOwnerIDFieldNo@1004 : Integer;SourceOwnerTypeFieldNo@1010 : Integer;AllowedOwnerTypeValue@1011 : Option;DestinationSalesPersonCodeFieldNo@1005 : Integer) : Boolean;
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
@@ -735,6 +733,7 @@
       DestinationFieldRef@1006 : FieldRef;
       CRMSystemUserID@1001 : GUID;
       CurrentOptionValue@1012 : Integer;
+      OutOfMapFilter@1015 : Boolean;
     BEGIN
       IntegrationTableMapping.SETRANGE("Table ID",DATABASE::"Salesperson/Purchaser");
       IntegrationTableMapping.SETRANGE("Integration Table ID",DATABASE::"CRM Systemuser");
@@ -745,7 +744,7 @@
       CurrentOptionValue := OutlookSynchTypeConv.TextToOptionValue(FORMAT(SourceFieldRef.VALUE),SourceFieldRef.OPTIONSTRING);
       // Allow 0 as it is the default value for CRM options.
       IF (CurrentOptionValue <> 0) AND (CurrentOptionValue <> AllowedOwnerTypeValue) THEN
-        ERROR(STRSUBSTNO(CanOnlyUseSystemUserOwnerTypeErr,CRMProductName.SHORT));
+        ERROR(CanOnlyUseSystemUserOwnerTypeErr,CRMProductName.SHORT);
 
       SourceFieldRef := SourceRecordRef.FIELD(SourceOwnerIDFieldNo);
       CRMSystemUserID := SourceFieldRef.VALUE;
@@ -756,7 +755,7 @@
       DestinationFieldRef := DestinationRecordRef.FIELD(DestinationSalesPersonCodeFieldNo);
 
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMSystemUserID,DATABASE::"Salesperson/Purchaser",SalesPersonRecordID) THEN BEGIN
-        IF NOT SynchRecordIfMappingExists(DATABASE::"CRM Systemuser",CRMSystemUserID) THEN
+        IF NOT SynchRecordIfMappingExists(DATABASE::"CRM Systemuser",CRMSystemUserID,OutOfMapFilter) THEN
           EXIT(FALSE);
         IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMSystemUserID,DATABASE::"Salesperson/Purchaser",SalesPersonRecordID) THEN
           EXIT(FALSE);
@@ -848,7 +847,6 @@
       EXIT(Currency.Code);
     END;
 
-    [Internal]
     PROCEDURE GetCRMTransactioncurrency@30(CurrencyCode@1001 : Text) : GUID;
     VAR
       CRMTransactioncurrency@1000 : Record 5345;
@@ -1006,6 +1004,36 @@
     BEGIN
       SalesInvoiceHeader."Coupled to CRM" := TRUE;
       SalesInvoiceHeader.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE ShowPage@63(RecordID@1000 : RecordID);
+    VAR
+      TableMetadata@1003 : Record 2000000136;
+      PageManagement@1002 : Codeunit 700;
+      CRMIntegrationManagement@1001 : Codeunit 5330;
+      CrmId@1007 : GUID;
+      CrmIdText@1008 : Text;
+    BEGIN
+      IF RecordID.TABLENO = 0 THEN
+        EXIT;
+      IF NOT TableMetadata.GET(RecordID.TABLENO) THEN
+        EXIT;
+
+      IF NOT TableMetadata.DataIsExternal THEN BEGIN
+        PageManagement.PageRun(RecordID);
+        EXIT;
+      END;
+
+      IF TableMetadata.TableType = TableMetadata.TableType::CRM THEN BEGIN
+        CrmIdText := FORMAT(RecordID);
+        CrmIdText := COPYSTR(CrmIdText,STRPOS(CrmIdText,':') + 1);
+        EVALUATE(CrmId,CrmIdText);
+        HYPERLINK(CRMIntegrationManagement.GetCRMEntityUrlFromCRMID(RecordID.TABLENO,CrmId));
+        EXIT;
+      END;
+
+      ERROR(UnableToFindPageForRecordErr,FORMAT(RecordID,0,1));
     END;
 
     BEGIN

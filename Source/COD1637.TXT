@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,7 @@
     PROCEDURE HandleSalesCommand@1049(Customer@1000 : Record 18;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
     VAR
       OfficeMgt@1002 : Codeunit 1630;
-      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
     BEGIN
       CASE TempOfficeAddinContext.Command OF
         OutlookCommand.NewSalesCreditMemo:
@@ -85,7 +85,7 @@
     [External]
     PROCEDURE HandlePurchaseCommand@1050(Vendor@1000 : Record 23;TempOfficeAddinContext@1003 : TEMPORARY Record 1600);
     VAR
-      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OutlookCommand@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
     BEGIN
       CASE TempOfficeAddinContext.Command OF
         OutlookCommand.NewPurchaseCreditMemo:
@@ -408,12 +408,12 @@
       OfficeInvoice@1003 : Record 1606;
       OfficeMgt@1004 : Codeunit 1630;
     BEGIN
-      IF OfficeMgt.IsAvailable AND (Rec."Document Type" = Rec."Document Type"::Invoice) THEN BEGIN
-        OfficeMgt.GetContext(TempOfficeAddinContext);
-        IF TempOfficeAddinContext.IsAppointment THEN BEGIN
-          IF OfficeInvoice.GET(TempOfficeAddinContext."Item ID",Rec."No.",FALSE) THEN
-            OfficeInvoice.DELETE;
-        END;
+      IF Rec.ISTEMPORARY OR (NOT OfficeMgt.IsAvailable) OR (Rec."Document Type" <> Rec."Document Type"::Invoice) THEN
+        EXIT;
+      OfficeMgt.GetContext(TempOfficeAddinContext);
+      IF TempOfficeAddinContext.IsAppointment THEN BEGIN
+        IF OfficeInvoice.GET(TempOfficeAddinContext."Item ID",Rec."No.",FALSE) THEN
+          OfficeInvoice.DELETE;
       END;
     END;
 
@@ -439,7 +439,7 @@
       OfficeMgt@1000 : Codeunit 1630;
     BEGIN
       InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.AutomaticLineItemsDialogCode);
-      SENDTRACETAG('00001KG',OfficeMgt.TraceCategory,VERBOSITY::Verbose,SuggestedItemsDisabledTxt);
+      SENDTRACETAG('00001KG',OfficeMgt.TraceCategory,VERBOSITY::Verbose,SuggestedItemsDisabledTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Table,38,OnAfterInsertEvent)]
@@ -477,6 +477,8 @@
     VAR
       OfficeInvoice@1002 : Record 1606;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
       OfficeInvoice.UnlinkDocument(Rec."No.",FALSE);
     END;
 
@@ -485,6 +487,8 @@
     VAR
       OfficeInvoice@1002 : Record 1606;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
       OfficeInvoice.UnlinkDocument(Rec."No.",FALSE);
     END;
 

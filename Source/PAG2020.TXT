@@ -2,24 +2,38 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 2003=rimd;
     CaptionML=[DEU=Bildanalyseeinrichtung;
                ENU=Image Analysis Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table2020;
     PageType=Card;
+    UsageCategory=Administration;
     ShowFilter=No;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 CortanaIntelligenceUsage@1000 : Record 2003;
+               BEGIN
                  GetSingleInstance;
                  IF GetApiKey <> '' THEN
                    ApiKey := '***';
+                 IF ("Api Uri" <> '') AND (ApiKey <> '') THEN
+                   CortanaIntelligenceUsage.SetImageAnalysisIsSetup(TRUE)
+                 ELSE
+                   CortanaIntelligenceUsage.SetImageAnalysisIsSetup(FALSE);
+
+                 CortanaIntelligenceUsage.GetSingleInstance(CortanaIntelligenceUsage.Service::"Computer Vision");
+                 LimitType := CortanaIntelligenceUsage."Limit Period";
+                 LimitValue := CortanaIntelligenceUsage."Original Resource Limit";
+                 NumberOfCalls := CortanaIntelligenceUsage."Total Resource Usage";
                END;
 
     ActionList=ACTIONS
@@ -30,8 +44,8 @@
                       Name=SetupAction;
                       CaptionML=[DEU=Maschinelles Sehen API-Dokumentation;
                                  ENU=Computer Vision API Documentation];
-                      ToolTipML=[DEU=Einrichten eines Maschinelles Sehen-Kontos für Microsoft Cognitive Services, um eine Bildanalyse mit Dynamics NAV durchzuführen.;
-                                 ENU=Set up a Computer Vision account with Microsoft Cognitive Services to do image analysis with Dynamics NAV.];
+                      ToolTipML=[DEU=Einrichten eines Maschinelles Sehen-Kontos für Microsoft Cognitive Services, um eine Bildanalyse mit Dynamics 365 durchzuführen.;
+                                 ENU=Set up a Computer Vision account with Microsoft Cognitive Services to do image analysis with Dynamics 365.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -58,7 +72,12 @@
                 ToolTipML=[DEU=Gibt den URI-API für das Maschinelles Sehen-Konto für Microsoft Cognitive Services an.;
                            ENU=Specifies the API URI for the Computer Vision account to use with Microsoft Cognitive Services.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Api Uri" }
+                SourceExpr="Api Uri";
+                OnValidate=BEGIN
+                             IF ("Api Uri" <> '') AND (ApiKey <> '') THEN
+                               SetInfiniteAccess;
+                           END;
+                            }
 
     { 6   ;2   ;Field     ;
                 Name=<Api Key>;
@@ -71,6 +90,9 @@
                 SourceExpr=ApiKey;
                 OnValidate=BEGIN
                              SetApiKey(ApiKey);
+
+                             IF ("Api Uri" <> '') AND (ApiKey <> '') THEN
+                               SetInfiniteAccess;
                            END;
                             }
 
@@ -80,8 +102,8 @@
                 ToolTipML=[DEU=Gibt die Zeiteinheit für die Begrenzung der Verwendung des Maschinelles Sehen-Dienstes an.;
                            ENU=Specifies the unit of time to limit the usage of the Computer Vision service.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Limit type";
-                Editable=("Api Uri" <> '') AND ("ApiKey" <> '') }
+                SourceExpr=LimitType;
+                Editable=FALSE }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Grenzwert;
@@ -89,8 +111,8 @@
                 ToolTipML=[DEU=Gibt die Anzahl der Bilder an, die pro Zeiteinheit analysiert werden können.;
                            ENU=Specifies the number of images that can be analyzed per unit of time.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Limit value";
-                Editable=("Api Uri" <> '') AND ("ApiKey" <> '') }
+                SourceExpr=LimitValue;
+                Editable=FALSE }
 
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Durchgeführte Analysen;
@@ -98,7 +120,7 @@
                 ToolTipML=[DEU=Gibt die Anzahl der Bilder an, die pro Zeiteinheit analysiert wurden können.;
                            ENU=Specifies the number of images that have been analyzed per unit of time.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Number of calls";
+                SourceExpr=NumberOfCalls;
                 Editable=FALSE }
 
   }
@@ -106,6 +128,23 @@
   {
     VAR
       ApiKey@1000 : Text;
+      LimitType@1001 : 'Year,Month,Day,Hour';
+      LimitValue@1002 : Integer;
+      NumberOfCalls@1003 : Integer;
+
+    LOCAL PROCEDURE SetInfiniteAccess@35();
+    VAR
+      CortanaIntelligenceUsage@1000 : Record 2003;
+    BEGIN
+      CortanaIntelligenceUsage.SetImageAnalysisIsSetup(TRUE);
+      CortanaIntelligenceUsage.GetSingleInstance(CortanaIntelligenceUsage.Service::"Computer Vision");
+      LimitType := CortanaIntelligenceUsage."Limit Period"::Year;
+      CortanaIntelligenceUsage."Limit Period" := CortanaIntelligenceUsage."Limit Period"::Year;
+
+      LimitValue := 999;
+      CortanaIntelligenceUsage."Original Resource Limit" := 999;
+      CortanaIntelligenceUsage.MODIFY;
+    END;
 
     BEGIN
     END.

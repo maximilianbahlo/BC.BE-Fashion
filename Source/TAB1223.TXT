@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,10 @@
                DataExchFieldMapping.SETRANGE("Data Exch. Def Code","Data Exch. Def Code");
                DataExchFieldMapping.SETRANGE("Data Exch. Line Def Code","Data Exch. Line Def Code");
                DataExchFieldMapping.SETRANGE("Column No.","Column No.");
-               IF NOT DataExchFieldMapping.ISEMPTY THEN
-                 IF CONFIRM(STRSUBSTNO(DeleteFieldMappingQst,DataExchColumnDef.TABLECAPTION,DataExchFieldMapping.TABLECAPTION)) THEN
-                   DataExchFieldMapping.DELETEALL
-                 ELSE
-                   ERROR('')
+               IF NOT DataExchFieldMapping.ISEMPTY AND GUIALLOWED THEN
+                 IF NOT CONFIRM(STRSUBSTNO(DeleteFieldMappingQst,DataExchColumnDef.TABLECAPTION,DataExchFieldMapping.TABLECAPTION)) THEN
+                   ERROR('');
+               DataExchFieldMapping.DELETEALL;
              END;
 
     CaptionML=[DEU=Datenaustausch-Spaltendefinition;

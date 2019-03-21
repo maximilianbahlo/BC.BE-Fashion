@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -1143,7 +1143,7 @@
                              ENU=Show Dimensions];
                   ToolTipML=[DEU=Gibt an, ob Dimensionsinformationen zu den Buchungsblattzeilen in den Bericht einbezogen werden sollen.;
                              ENU=Specifies if you want dimensions information for the journal lines that you want to include in the report.];
-                  ApplicationArea=#Service;
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
     }
@@ -1164,7 +1164,6 @@
       Text007@1007 : TextConst 'DEU=%1 muss %2 sein für %3 %4.;ENU=%1 must be %2 for %3 %4.';
       Text008@1008 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
       Text009@1009 : TextConst 'DEU=%1 darf kein Ultimodatum sein.;ENU=%1 must not be a closing date.';
-      Text010@1010 : TextConst 'DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.';
       Text012@1011 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
       Text014@1013 : TextConst 'DEU=Servicebeleg: %1;ENU=Service Document: %1';
       Text015@1014 : TextConst 'DEU=%1 muss %2 sein.;ENU=%1 must be %2.';
@@ -1181,7 +1180,6 @@
       Text036@1032 : TextConst 'DEU=Die Menge, die Sie jetzt fakturieren möchten, ist größer als die Menge der Lieferung %1.;ENU=The quantity you are attempting to invoice is greater than the quantity in shipment %1.';
       ServiceSetup@1037 : Record 5911;
       GLSetup@1038 : Record 98;
-      UserSetup@1039 : Record 91;
       Cust@1040 : Record 18;
       ServiceHeader@1041 : Record 5900;
       ServiceLine@1042 : Record 5902;
@@ -1211,8 +1209,6 @@
       ReceiveInvText@1069 : Text[50];
       DimText@1070 : Text;
       ErrorText@1072 : ARRAY [99] OF Text[250];
-      AllowPostingFrom@1074 : Date;
-      AllowPostingTo@1075 : Date;
       MaxQtyToBeInvoiced@1077 : Decimal;
       RemQtyToBeInvoiced@1078 : Decimal;
       QtyToBeInvoiced@1079 : Decimal;
@@ -1552,6 +1548,8 @@
     END;
 
     LOCAL PROCEDURE VerifyPostingDate@52(ServiceHeader@1000 : Record 5900);
+    VAR
+      UserSetupManagement@1001 : Codeunit 5700;
     BEGIN
       WITH ServiceHeader DO
         IF "Posting Date" = 0D THEN
@@ -1559,25 +1557,8 @@
         ELSE
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
-          ELSE BEGIN
-            IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-              IF USERID <> '' THEN
-                IF UserSetup.GET(USERID) THEN BEGIN
-                  AllowPostingFrom := UserSetup."Allow Posting From";
-                  AllowPostingTo := UserSetup."Allow Posting To";
-                END;
-              IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
-                AllowPostingFrom := GLSetup."Allow Posting From";
-                AllowPostingTo := GLSetup."Allow Posting To";
-              END;
-              IF AllowPostingTo = 0D THEN
-                AllowPostingTo := DMY2DATE(31,12,9999);
-            END;
-            IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
-              AddError(
-                STRSUBSTNO(
-                  Text010,FIELDCAPTION("Posting Date")));
-          END;
+          ELSE
+            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
     END;
 
     BEGIN

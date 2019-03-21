@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Funktionen;
-               ENU=Functions];
+    CaptionML=[DEU=Miniformfunktionsgruppe;
+               ENU=Miniform Functions Group];
+    ApplicationArea=#ADCS;
     SourceTable=Table7702;
     PageType=List;
+    UsageCategory=Lists;
   }
   CONTROLS
   {
@@ -25,19 +27,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der die auf dem Endgerät verwendete Funktion repräsentiert.;
                            ENU=Specifies the code that represents the function used on the handheld device.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Funktion bzw. der Funktionsweise an.;
                            ENU=Specifies a short description of what the function is or how it functions.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Taste an, die die Funktion auslöst.;
                            ENU=Specifies the key that will trigger the function.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=KeyDef }
 
     { 1900000007;0;Container;

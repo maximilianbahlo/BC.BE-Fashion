@@ -2,19 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=10.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.06;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
-            SalesOrder@1002 : Page 5079400;
+            SalesOrder@1002 : Page 42;
             OpenPage@1001 : Boolean;
           BEGIN
-            // Fashion Variable SalesOrder geändert auf Page Fashion Sales Order
+            IF IsOnRunHandled(Rec) THEN
+              EXIT;
 
             TESTFIELD("Document Type","Document Type"::Quote);
             IF GUIALLOWED THEN
@@ -53,10 +54,19 @@
       SalesHeader2@1002 : Record 36;
       SalesQuoteToOrder@1003 : Codeunit 86;
 
+    LOCAL PROCEDURE IsOnRunHandled@1(VAR SalesHeader@1000 : Record 36) IsHandled : Boolean;
     BEGIN
-    {
-      Fashion
-    }
+      IsHandled := FALSE;
+      OnBeforeRun(SalesHeader,IsHandled);
+      EXIT(IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@2(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

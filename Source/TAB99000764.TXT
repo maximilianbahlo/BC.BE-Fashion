@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -302,7 +302,8 @@
       StdTaskQltyMeasure@1008 : Record 99000784;
       StdTaskComment@1009 : Record 99000783;
 
-    LOCAL PROCEDURE TestStatus@6();
+    [External]
+    PROCEDURE TestStatus@6();
     VAR
       RtngHeader@1000 : Record 99000763;
       RtngVersion@1001 : Record 99000786;

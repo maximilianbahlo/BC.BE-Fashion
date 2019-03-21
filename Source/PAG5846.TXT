@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,25 +25,25 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob sich der Lagerberichtsposten auf einen Artikel oder ein Sachkonto bezieht.;
                            ENU=Specifies whether the inventory report entry refers to an item or a general ledger account.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerberichtspostens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory report entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Inventory;
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownInventory(Rec);
@@ -53,7 +53,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inventory (Interim)";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownInventoryInterim(Rec);
@@ -73,7 +73,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Cost Applied Actual";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownDirectCostApplActual(Rec);
@@ -93,7 +93,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purchase Variance";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownPurchaseVariance(Rec);
@@ -103,7 +103,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inventory Adjmt.";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownInventoryAdjmt(Rec);
@@ -113,7 +113,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invt. Accrual (Interim)";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownInvtAccrualInterim(Rec);
@@ -123,7 +123,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=COGS;
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownCOGS(Rec);
@@ -133,7 +133,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="COGS (Interim)";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownCOGSInterim(Rec);
@@ -183,7 +183,7 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Mfg. Overhead Variance";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownMfgOverheadVariance(Rec);
@@ -193,7 +193,7 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Cost Applied WIP";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownDirectCostApplToWIP(Rec);
@@ -213,7 +213,7 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inventory To WIP";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownInvtToWIP(Rec);
@@ -223,7 +223,7 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="WIP To Interim";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownWIPToInvtInterim(Rec);
@@ -233,7 +233,7 @@
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der von der Art des Lagerbuchungsperioden-Postens abhängt.;
                            ENU=Specifies a value that depends on the type of the inventory period entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Cost Applied";
                 OnDrillDown=BEGIN
                               GetInvtReport.DrillDownDirectCostApplied(Rec);

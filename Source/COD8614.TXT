@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
       RecordProgressTxt@1022 : TextConst '@@@="%1=The name of the table being imported.";DEU=%1 Datensätze importieren;ENU=Import %1 records';
       AddPrefixMode@1033 : Boolean;
       WorkingFolder@1023 : Text;
+      PackageCodesMustMatchErr@1026 : TextConst 'DEU=Der auf dem Konfigurationspaket angegebene Paketcode muss mit dem Paketnamen im importierten Paket identisch sein.;ENU=The package code specified on the configuration package must be the same as the package name in the imported package.';
 
     LOCAL PROCEDURE AddXMLComment@35(VAR PackageXML@1102 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR Node@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";Comment@1001 : Text[250]);
     VAR
@@ -256,7 +257,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ExportPackage@4(ConfigPackage@1000 : Record 8623);
     VAR
       ConfigPackageTable@1001 : Record 8613;
@@ -269,7 +269,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ExportPackageXML@10(VAR ConfigPackageTable@1004 : Record 8613;XMLDataFile@1000 : Text) : Boolean;
     VAR
       ConfigPackage@1001 : Record 8623;
@@ -307,7 +306,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE ExportPackageXMLDocument@1100(VAR PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ConfigPackageTable@1101 : Record 8613;ConfigPackage@1001 : Record 8623;Advanced@1102 : Boolean);
     VAR
       DocumentElement@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
@@ -371,7 +369,6 @@
       ConfigPackageTable.MODIFY;
     END;
 
-    [Internal]
     PROCEDURE ImportPackageXMLFromClient@1024() : Boolean;
     VAR
       ServerFileName@1000 : Text;
@@ -387,28 +384,40 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
     PROCEDURE ImportPackageXML@12(XMLDataFile@1000 : Text) : Boolean;
     VAR
       PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
     BEGIN
       XMLDOMMgt.LoadXMLDocumentFromFile(XMLDataFile,PackageXML);
 
-      EXIT(ImportPackageXMLDocument(PackageXML));
+      EXIT(ImportPackageXMLDocument(PackageXML,''));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ImportPackageXMLFromStream@19(InStream@1000 : InStream) : Boolean;
     VAR
       PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
     BEGIN
       XMLDOMMgt.LoadXMLDocumentFromInStream(InStream,PackageXML);
 
-      EXIT(ImportPackageXMLDocument(PackageXML));
+      EXIT(ImportPackageXMLDocument(PackageXML,''));
     END;
 
-    [Internal]
-    PROCEDURE ImportPackageXMLDocument@1104(PackageXML@1107 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Boolean;
+    [External]
+    PROCEDURE ImportPackageXMLWithCodeFromStream@33(InStream@1000 : InStream;PackageCode@1001 : Code[20]) : Boolean;
+    VAR
+      PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+    BEGIN
+      XMLDOMMgt.LoadXMLDocumentFromInStream(InStream,PackageXML);
+      IF PackageCode <> '' THEN BEGIN
+        IF PackageCode <> GetPackageCode(PackageXML) THEN
+          ERROR(PackageCodesMustMatchErr);
+      END;
+
+      EXIT(ImportPackageXMLDocument(PackageXML,PackageCode));
+    END;
+
+    PROCEDURE ImportPackageXMLDocument@1104(PackageXML@1107 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";PackageCode@1001 : Code[20]) : Boolean;
     VAR
       ConfigPackage@1004 : Record 8623;
       ConfigPackageRecord@1008 : Record 8614;
@@ -417,7 +426,6 @@
       DocumentElement@1101 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
       TableNodes@1102 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       TableNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      PackageCode@1001 : Code[20];
       Value@1005 : Text;
       TableID@1003 : Integer;
       NodeCount@1000 : Integer;
@@ -426,22 +434,26 @@
       DocumentElement := PackageXML.DocumentElement;
 
       IF NOT ExcelMode THEN BEGIN
-        PackageCode := GetPackageCode(PackageXML);
-        IF ConfigPackage.GET(PackageCode) THEN BEGIN
-          ConfigPackage.CALCFIELDS("No. of Records");
-          Confirmed := TRUE;
-          IF NOT HideDialog THEN
-            IF ConfigPackage."No. of Records" > 0 THEN
-              IF NOT CONFIRM(PackageAllreadyContainsDataQst,TRUE,PackageCode) THEN
-                Confirmed := FALSE;
-          IF NOT Confirmed THEN
-            EXIT(FALSE);
-          ConfigPackage.DELETE(TRUE);
-          COMMIT;
-        END;
+        IF PackageCode = '' THEN BEGIN
+          PackageCode := GetPackageCode(PackageXML);
+          IF ConfigPackage.GET(PackageCode) THEN BEGIN
+            ConfigPackage.CALCFIELDS("No. of Records");
+            Confirmed := TRUE;
+            IF NOT HideDialog THEN
+              IF ConfigPackage."No. of Records" > 0 THEN
+                IF NOT CONFIRM(PackageAllreadyContainsDataQst,TRUE,PackageCode) THEN
+                  Confirmed := FALSE;
+            IF NOT Confirmed THEN
+              EXIT(FALSE);
+            ConfigPackage.DELETE(TRUE);
+            COMMIT;
+          END;
+          ConfigPackage.INIT;
+          ConfigPackage.Code := PackageCode;
+          ConfigPackage.INSERT;
+        END ELSE
+          ConfigPackage.GET(PackageCode);
 
-        ConfigPackage.INIT;
-        ConfigPackage.Code := PackageCode;
         ConfigPackage."Package Name" :=
           COPYSTR(
             GetAttribute(GetElementName(ConfigPackage.FIELDNAME("Package Name")),DocumentElement),1,
@@ -459,8 +471,7 @@
         Value := GetAttribute(GetElementName(ConfigPackage.FIELDNAME("Exclude Config. Tables")),DocumentElement);
         IF Value <> '' THEN
           EVALUATE(ConfigPackage."Exclude Config. Tables",Value);
-        IF NOT ConfigPackage.MODIFY THEN
-          ConfigPackage.INSERT;
+        ConfigPackage.MODIFY;
       END;
 
       TableNodes := DocumentElement.ChildNodes;
@@ -831,11 +842,14 @@
     VAR
       XMLDOMManagement@1001 : Codeunit 6224;
     BEGIN
+      OnBeforeGetElementName(NameIn);
+
       IF NOT XMLDOMManagement.IsValidXMLNameStartCharacter(NameIn[1]) THEN
         NameIn := '_' + NameIn;
       NameIn := COPYSTR(XMLDOMManagement.ReplaceXMLInvalidCharacters(NameIn,' '),1,MAXSTRLEN(NameIn));
       NameIn := DELCHR(NameIn,'=','?''`');
-      NameIn := DELCHR(CONVERTSTR(NameIn,'<>,./\+-&()%:','             '),'=',' ');
+      NameIn := CONVERTSTR(NameIn,'<>,./\+&()%:','            ');
+      NameIn := CONVERTSTR(NameIn,'-','_');
       NameIn := DELCHR(NameIn,'=',' ');
       EXIT(NameIn);
     END;
@@ -872,7 +886,6 @@
       EXIT(DataListTxt);
     END;
 
-    [External]
     PROCEDURE GetPackageCode@20(PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Code[20];
     VAR
       ConfigPackage@1002 : Record 8623;
@@ -904,7 +917,6 @@
       EXIT(FileManagement.CombinePath(WorkingFolder,GetMediaFolderName));
     END;
 
-    [Internal]
     PROCEDURE GetMediaFolder@37(VAR MediaFolderPath@1000 : Text;SourcePath@1001 : Text) : Boolean;
     VAR
       SourceDirectory@1002 : Text;
@@ -1001,12 +1013,25 @@
       EXIT(AllObj.GET(AllObj."Object Type"::Table,TableId));
     END;
 
-    [Internal]
     PROCEDURE DecompressPackage@6(ServerFileName@1000 : Text) DecompressedFileName : Text;
     BEGIN
       DecompressedFileName := FileManagement.ServerTempFileName('');
       IF NOT ConfigPckgCompressionMgt.ServersideDecompress(ServerFileName,DecompressedFileName) THEN
         ERROR(WrongFileTypeErr);
+    END;
+
+    [External]
+    PROCEDURE DecompressPackageToBlob@24(VAR TempBlob@1000 : Record 99008535;VAR TempBlobUncompressed@1001 : Record 99008535);
+    VAR
+      InStream@1002 : InStream;
+      OutStream@1003 : OutStream;
+      CompressionMode@1004 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.CompressionMode";
+      CompressedStream@1005 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.GZipStream";
+    BEGIN
+      TempBlob.Blob.CREATEINSTREAM(InStream);
+      CompressedStream := CompressedStream.GZipStream(InStream,CompressionMode.Decompress); // Decompress the stream
+      TempBlobUncompressed.Blob.CREATEOUTSTREAM(OutStream);  // Creates outstream to enable you to write data to the blob.
+      COPYSTREAM(OutStream,CompressedStream); // Copy contents from the CompressedStream to the OutStream, this populates the blob with the decompressed file.
     END;
 
     LOCAL PROCEDURE UploadXMLPackage@23(ServerFileName@1000 : Text) : Boolean;
@@ -1073,8 +1098,8 @@
 
       ConfigMediaBuffer.INIT;
       ConfigMediaBuffer."Package Code" := ConfigPackage.Code;
-      ConfigMediaBuffer."No." := ConfigMediaBuffer.GetNextNo;
       ConfigMediaBuffer."Media ID" := MediaIDGuidText;
+      ConfigMediaBuffer."No." := ConfigMediaBuffer.GetNextNo;
       ConfigMediaBuffer.INSERT;
 
       ConfigMediaBuffer."Media Blob".CREATEOUTSTREAM(MediaOutStream);
@@ -1126,6 +1151,7 @@
       ConfigPackageTable@1003 : Record 8613;
       ConfigPackageManagement@1001 : Codeunit 8611;
     BEGIN
+      ConfigMediaBuffer.SETRANGE("Package Code",ConfigPackage.Code);
       IF ConfigMediaBuffer.ISEMPTY THEN
         EXIT;
 
@@ -1156,6 +1182,11 @@
     BEGIN
       ConfigMediaBuffer.SETRANGE("Package Code",ConfigPackage.Code);
       ConfigMediaBuffer.DELETEALL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetElementName@32(VAR NameIn@1000 : Text[250]);
+    BEGIN
     END;
 
     BEGIN

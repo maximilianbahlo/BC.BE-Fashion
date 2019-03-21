@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,6 @@
     VAR
       OuterException@1000 : DotNet "'mscorlib'.System.Exception";
 
-    [Internal]
     PROCEDURE Catch@3(VAR Exception@1002 : DotNet "'mscorlib'.System.Exception";Type@1007 : DotNet "'mscorlib'.System.Type");
     BEGIN
       Collect;
@@ -25,7 +24,6 @@
         Rethrow;
     END;
 
-    [Internal]
     PROCEDURE Collect@1();
     BEGIN
       OuterException := GETLASTERROROBJECT;
@@ -75,7 +73,6 @@
       EXIT(Exception.Message);
     END;
 
-    [Internal]
     PROCEDURE Rethrow@4();
     VAR
       RootCauseMessage@1000 : Text;

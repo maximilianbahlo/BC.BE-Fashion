@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDE11.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Lagerbuchungspuffer;
                ENU=Invt. Posting Buffer];
   }
@@ -19,7 +20,7 @@
                                                    OptionCaptionML=[DEU=Lagerbestand (Interim),Lagerzugang (Interim),Lagerbestand,Aktiviert Lager,Lagerkorrektur,Direkte Kosten verrechnet,Gemeinkosten verrechnet,Einkaufsabweichung,LAGERVERBR,LAGERVERBR (Interim),Materialabweichung,Kapazitätsabweichung,Fremdarbeitskostenabweichung,Kap. Gemeinkostenabw.,Prod. Gemeinkostenabw.;
                                                                     ENU=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance];
                                                    OptionString=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance }
-    { 2   ;   ;Location Code       ;Code20        ;DataClassification=SystemMetadata;
+    { 2   ;   ;Location Code       ;Code10        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
     { 3   ;   ;Inventory Posting Group;Code20     ;DataClassification=SystemMetadata;

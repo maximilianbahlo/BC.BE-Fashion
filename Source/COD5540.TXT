@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -640,7 +640,6 @@
       EXIT(RecRef.GET(RecID));
     END;
 
-    [Internal]
     PROCEDURE TransferChangesToPlanningWksh@1170(VAR TimelineEventChange@1111 : Record 5541;ItemNo@1003 : Code[20];LocationFilter@1004 : Text;VariantFilter@1005 : Text;TemplateNameNewSupply@1006 : Code[10];WorksheetNameNewSupply@1007 : Code[10]) NewSupplyTransfer : Boolean;
     VAR
       LocationCodeNewSupply@1002 : Code[10];

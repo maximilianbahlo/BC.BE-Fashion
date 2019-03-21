@@ -1,19 +1,21 @@
-﻿OBJECT Report 5700 Nonstock Item Sales
+﻿OBJECT Report 5700 Catalog Item Sales
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Katalogartikel Verkauf;
-               ENU=Nonstock Item Sales];
+    CaptionML=[DEU=Katalogartikelverkäufe;
+               ENU=Catalog Item Sales];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ItemLedgerFilter := "Item Ledger Entry".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -156,7 +158,7 @@
       Item@1000 : Record 27;
       ItemLedgerFilter@1001 : Text;
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
-      NonstockItemSalesCaptionLbl@6844 : TextConst 'DEU=Katalogartikel - Verkauf;ENU=Nonstock Item - Sales';
+      NonstockItemSalesCaptionLbl@6844 : TextConst 'DEU=Katalogartikel - Verkäufe;ENU=Catalog Item - Sales';
       ItemNoCaptionLbl@7986 : TextConst 'DEU=Artikelnr.;ENU=Item No.';
       QuantityCaptionLbl@7263 : TextConst 'DEU=Menge;ENU=Quantity';
       AmountCaptionLbl@7794 : TextConst 'DEU=Betrag;ENU=Amount';

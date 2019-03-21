@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
       LessRowsThanExpectedErr@1002 : TextConst 'DEU=Das Diagramm für die Probebilanz ist nicht ordnungsgemäß eingerichtet. In den Kontenschemata befinden sich weniger Zeilen als erwartet.;ENU=The Trial Balance chart is not set up correctly. There are fewer rows in the account schedules than expected.';
       MoreRowsThanExpectedErr@1003 : TextConst 'DEU=Das Diagramm für die Probebilanz ist nicht ordnungsgemäß eingerichtet. In den Kontenschemata befinden sich mehr Zeilen als erwartet.;ENU=The Trial Balance chart is not set up correctly. There are more rows in the account schedules than expected.';
 
-    [Internal]
     PROCEDURE LoadData@7(VAR DescriptionsArr@1003 : ARRAY [9] OF Text[80];VAR ValuesArr@1002 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1001 : ARRAY [2] OF Text;NoOfColumns@1004 : Integer);
     BEGIN
       PeriodType := PeriodType::"Accounting Period";
@@ -111,13 +110,11 @@
       AccSchedManagement.DrillDown(TempColumnLayout,AccScheduleLine,PeriodType::Month);
     END;
 
-    [Internal]
     PROCEDURE NextPeriod@8(VAR DescriptionsArr@1001 : ARRAY [9] OF Text[80];VAR ValuesArr@1000 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1003 : ARRAY [2] OF Text;NoOfColumns@1002 : Integer);
     BEGIN
       UpdatePeriod(DescriptionsArr,ValuesArr,PeriodCaptionTxt,'>=',NoOfColumns);
     END;
 
-    [Internal]
     PROCEDURE PreviousPeriod@9(VAR DescriptionsArr@1001 : ARRAY [9] OF Text[80];VAR ValuesArr@1000 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1002 : ARRAY [2] OF Text;NoOfColumns@1003 : Integer);
     BEGIN
       UpdatePeriod(DescriptionsArr,ValuesArr,PeriodCaptionTxt,'<=',NoOfColumns);

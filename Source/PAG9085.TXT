@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Debitorenservicehistorie - Verk. an Deb.;
-               ENU=Customer Service History - Sell-to Customer];
+    CaptionML=[DEU=Verkauf an Debitor - Debitorenservicehistorie;
+               ENU=Sell-to Customer Service History];
     SourceTable=Table18;
     PageType=CardPart;
     OnOpenPage=BEGIN
@@ -61,7 +61,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt die Anzahl der Anfragen an, die für den Debitor vorhanden sind.;
                            ENU=Specifies the number of quotes that exist for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfQuotes;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -78,7 +78,7 @@
                            ENU=Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Bestellungen an, die für den Debitor vorhanden sind.;
                            ENU=Specifies the number of posted orders that exist for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfOrders;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -95,7 +95,7 @@
                            ENU=Invoices];
                 ToolTipML=[DEU=Gibt die Rechnung zum Serviceverlauf des Debitors an.;
                            ENU=Specifies the invoice related to the customer service history.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfInvoices;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -112,7 +112,7 @@
                            ENU=Credit Memos];
                 ToolTipML=[DEU=Gibt die Servicegutschriften für den Debitor an.;
                            ENU=Specifies service credit memos relating to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfCreditMemos;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -129,7 +129,7 @@
                            ENU=Pstd. Shipments];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Lieferungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted shipments have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedShipments;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -146,7 +146,7 @@
                            ENU=Pstd. Invoices];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Rechnungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted invoices have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedInvoices;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -163,7 +163,7 @@
                            ENU=Pstd. Credit Memos];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Gutschriften an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted credit memos have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedCreditMemos;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -185,7 +185,7 @@
                            ENU=Quotes];
                 ToolTipML=[DEU=Gibt die Anzahl der Anfragen an, die für den Debitor vorhanden sind.;
                            ENU=Specifies the number of quotes that exist for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfQuotes;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -203,7 +203,7 @@
                            ENU=Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der gebuchten Bestellungen an, die für den Debitor vorhanden sind.;
                            ENU=Specifies the number of posted orders that exist for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfOrders;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -221,7 +221,7 @@
                            ENU=Invoices];
                 ToolTipML=[DEU=Gibt die Rechnung zum Serviceverlauf des Debitors an.;
                            ENU=Specifies the invoice related to the customer service history.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfInvoices;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -239,7 +239,7 @@
                            ENU=Credit Memos];
                 ToolTipML=[DEU=Gibt die Servicegutschriften für den Debitor an.;
                            ENU=Specifies service credit memos relating to the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfCreditMemos;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -257,7 +257,7 @@
                            ENU=Pstd. Shipments];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Lieferungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted shipments have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedShipments;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -275,7 +275,7 @@
                            ENU=Pstd. Invoices];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Rechnungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted invoices have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedInvoices;
                 Editable=TRUE;
                 OnDrillDown=VAR
@@ -293,7 +293,7 @@
                            ENU=Pstd. Credit Memos];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Gutschriften an, die für den Debitor registriert wurden.;
                            ENU=Specifies how many posted credit memos have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Service;
                 SourceExpr=NoOfPostedCreditMemos;
                 Editable=TRUE;
                 OnDrillDown=VAR

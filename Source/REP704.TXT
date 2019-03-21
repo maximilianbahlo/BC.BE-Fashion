@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lager - Kontoblatt;
                ENU=Inventory - Transaction Detail];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ItemFilter := Item.GETFILTERS;
                   ItemDateFilter := Item.GETFILTER("Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -181,7 +183,7 @@
                              ENU=New Page per Item];
                   ToolTipML=[DEU=Gibt an, ob jedes Artikelbuchungsdetail auf einer getrennten Seite gedruckt werden soll.;
                              ENU=Specifies if you want each item transaction detail to be printed on a separate page.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintOnlyOnePerPage }
 
     }

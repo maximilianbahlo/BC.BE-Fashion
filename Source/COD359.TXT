@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       Text002@1002 : TextConst 'DEU=<Quarter>/<Year4>;ENU=<Quarter>/<Year4>';
       Text003@1003 : TextConst 'DEU=<Year4>;ENU=<Year4>';
       AccountingPeriod@1004 : Record 50;
+      AccountingPeriodMgt@1005 : Codeunit 360;
 
     [External]
     PROCEDURE FindDate@2(SearchString@1000 : Text[3];VAR Calendar@1001 : Record 2000000007;PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period') : Boolean;
@@ -33,8 +34,14 @@
       IF SearchString IN ['','=><'] THEN
         SearchString := '=<>';
       IF PeriodType = PeriodType::"Accounting Period" THEN BEGIN
-        SetAccountingPeriodFilter(Calendar);
-        Found := AccountingPeriod.FIND(SearchString);
+        AccountingPeriod.SETRANGE("Starting Date");
+        IF AccountingPeriod.ISEMPTY THEN BEGIN
+          AccountingPeriodMgt.InitDefaultAccountingPeriod(AccountingPeriod,GetCalendarPeriodMinDate(Calendar));
+          Found := TRUE;
+        END ELSE BEGIN
+          SetAccountingPeriodFilter(Calendar);
+          Found := AccountingPeriod.FIND(SearchString);
+        END;
         IF Found THEN
           CopyAccountingPeriod(Calendar);
       END ELSE BEGIN
@@ -51,8 +58,12 @@
       Calendar.SETRANGE("Period Type",PeriodType);
       Calendar."Period Type" := PeriodType;
       IF PeriodType = PeriodType::"Accounting Period" THEN BEGIN
-        SetAccountingPeriodFilter(Calendar);
-        NextStep := AccountingPeriod.NEXT(NextStep);
+        IF AccountingPeriod.ISEMPTY THEN
+          AccountingPeriodMgt.InitDefaultAccountingPeriod(AccountingPeriod,CALCDATE('<+1M>',GetCalendarPeriodMinDate(Calendar)))
+        ELSE BEGIN
+          SetAccountingPeriodFilter(Calendar);
+          NextStep := AccountingPeriod.NEXT(NextStep);
+        END;
         IF NextStep <> 0 THEN
           CopyAccountingPeriod(Calendar);
       END ELSE BEGIN
@@ -130,15 +141,25 @@
       AccountingPeriod."Starting Date" := Calendar."Period Start";
     END;
 
+    LOCAL PROCEDURE GetCalendarPeriodMinDate@10(VAR Calendar@1000 : Record 2000000007) : Date;
+    BEGIN
+      IF Calendar.GETFILTER("Period Start") <> '' THEN
+        EXIT(Calendar.GETRANGEMIN("Period Start"));
+      EXIT(Calendar."Period Start");
+    END;
+
     LOCAL PROCEDURE CopyAccountingPeriod@6(VAR Calendar@1000 : Record 2000000007);
     BEGIN
       Calendar.INIT;
       Calendar."Period Start" := AccountingPeriod."Starting Date";
       Calendar."Period Name" := AccountingPeriod.Name;
-      IF AccountingPeriod.NEXT = 0 THEN
-        Calendar."Period End" := DMY2DATE(31,12,9999)
+      IF AccountingPeriod.ISEMPTY THEN
+        Calendar."Period End" := AccountingPeriodMgt.GetDefaultPeriodEndingDate(Calendar."Period Start")
       ELSE
-        Calendar."Period End" := AccountingPeriod."Starting Date" - 1;
+        IF AccountingPeriod.NEXT = 0 THEN
+          Calendar."Period End" := DMY2DATE(31,12,9999)
+        ELSE
+          Calendar."Period End" := AccountingPeriod."Starting Date" - 1;
     END;
 
     [External]

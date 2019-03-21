@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                END;
 
     OnFindRecord=VAR
+                   PDFDocumentManagement@1003 : Codeunit 5467;
                    DocumentId@1005 : GUID;
                    DocumentIdFilter@1001 : Text;
                    FilterView@1000 : Text;
@@ -33,7 +34,7 @@
                      DocumentId := GetDocumentId(DocumentIdFilter);
                      IF ISNULLGUID(DocumentId) THEN
                        EXIT(FALSE);
-                     GeneratePdf(DocumentId);
+                     PdfGenerated := PDFDocumentManagement.GeneratePdf(DocumentId,Rec);
                    END;
                    EXIT(TRUE);
                  END;
@@ -77,8 +78,6 @@
   CODE
   {
     VAR
-      CannotFindDocumentErr@1006 : TextConst '@@@=%1 - Error Message;DEU=Der Beleg %1 kann nicht gefunden werden.;ENU=The document %1 cannot be found.';
-      CannotOpenFileErr@1005 : TextConst '@@@=%1 - Error Message;DEU=Das Öffnen der Datei schlug aufgrund des folgenden Fehlers fehl: \%1.;ENU=Opening the file failed because of the following error: \%1.';
       DocumentIDNotSpecifiedForAttachmentsErr@1010 : TextConst 'DEU=Sie müssen eine Beleg-ID angeben, um die PDF-Datei abzurufen.;ENU=You must specify a document ID to get the PDF.';
       DocumentDoesNotExistErr@1009 : TextConst 'DEU=Es ist kein Beleg mit der angegebenen ID vorhanden.;ENU=No document with the specified ID exists.';
       NativeAPILanguageHandler@1000 : Codeunit 2850;
@@ -111,71 +110,6 @@
       EVALUATE(DocumentId,FORMAT(DocumentIdFieldRef.VALUE));
 
       EXIT(DocumentId);
-    END;
-
-    LOCAL PROCEDURE GeneratePdf@21(DocumentId@1009 : GUID);
-    VAR
-      CompanyInformation@1004 : Record 79;
-      SalesInvoiceHeader@1002 : Record 112;
-      SalesHeader@1006 : Record 36;
-      ReportSelections@1005 : Record 77;
-      NativeReports@1011 : Codeunit 2822;
-      DocumentMailing@1003 : Codeunit 260;
-      GraphIntBusinessProfile@1013 : Codeunit 5442;
-      File@1007 : File;
-      InStream@1008 : InStream;
-      OutStream@1010 : OutStream;
-      Path@1001 : Text[250];
-      Name@1000 : Text[250];
-      ReportId@1012 : Integer;
-    BEGIN
-      GraphIntBusinessProfile.SyncFromGraphSynchronously;
-
-      CompanyInformation.GET;
-      SalesHeader.SETRANGE(Id,DocumentId);
-      IF SalesHeader.FINDFIRST THEN
-        CASE SalesHeader."Document Type" OF
-          SalesHeader."Document Type"::Invoice:
-            BEGIN
-              ReportId := NativeReports.DraftSalesInvoiceReportId;
-              ReportSelections.GetPdfReport(Path,ReportId,SalesHeader,SalesHeader."Sell-to Customer No.");
-              DocumentMailing.GetAttachmentFileName(Name,SalesHeader."No.",SalesHeader.GetDocTypeTxt,ReportId);
-            END;
-          SalesHeader."Document Type"::Quote:
-            BEGIN
-              ReportId := NativeReports.SalesQuoteReportId;
-              ReportSelections.GetPdfReport(Path,ReportId,SalesHeader,SalesHeader."Sell-to Customer No.");
-              DocumentMailing.GetAttachmentFileName(Name,SalesHeader."No.",SalesHeader.GetDocTypeTxt,ReportId);
-            END;
-          ELSE
-            ERROR(CannotFindDocumentErr,DocumentId);
-        END
-      ELSE BEGIN
-        SalesInvoiceHeader.SETRANGE(Id,DocumentId);
-        IF SalesInvoiceHeader.FINDFIRST THEN BEGIN
-          ReportId := NativeReports.PostedSalesInvoiceReportId;
-          ReportSelections.GetPdfReport(Path,ReportId,SalesInvoiceHeader,SalesInvoiceHeader."Sell-to Customer No.");
-          DocumentMailing.GetAttachmentFileName(Name,SalesInvoiceHeader."No.",SalesInvoiceHeader.GetDocTypeTxt,ReportId);
-        END ELSE
-          ERROR(CannotFindDocumentErr,DocumentId);
-      END;
-
-      IF NOT File.OPEN(Path) THEN
-        ERROR(CannotOpenFileErr,GETLASTERRORTEXT);
-
-      INIT;
-      Id := DocumentId;
-      "Document Id" := DocumentId;
-      "File Name" := Name;
-      Type := Type::PDF;
-      Content.CREATEOUTSTREAM(OutStream);
-      File.CREATEINSTREAM(InStream);
-      COPYSTREAM(OutStream,InStream);
-      File.CLOSE;
-      IF ERASE(Path) THEN;
-      INSERT(TRUE);
-
-      PdfGenerated := TRUE;
     END;
 
     BEGIN

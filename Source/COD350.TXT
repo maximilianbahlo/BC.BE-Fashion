@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -222,14 +222,6 @@
         END ELSE
           ShowStatisticalValue := FALSE;
       END;
-    END;
-
-    PROCEDURE GetDefaultSaveFolderPath@1140000() : Text;
-    VAR
-      SystemEnvironment@1140001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment" RUNONCLIENT;
-      SystemEnvironmentSpecialFolder@1140002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment+SpecialFolder" RUNONCLIENT;
-    BEGIN
-      EXIT(SystemEnvironment.GetFolderPath(SystemEnvironmentSpecialFolder.MyDocuments));
     END;
 
     BEGIN

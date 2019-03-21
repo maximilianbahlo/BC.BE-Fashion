@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -85,7 +85,6 @@
       ErrorType@1024 : 'IsPaid,VendorBlocked,ItemBlocked,AccountBlocked,IsCorrected,IsCorrective,SerieNumInv,SerieNumCM,SerieNumPostCM,ItemIsReturned,FromOrder,PostingNotAllowed,LineFromOrder,WrongItemType,LineFromJob,DimErr,DimCombErr,DimCombHeaderErr,ExtDocErr,InventoryPostClosed';
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
 
-    [Internal]
     PROCEDURE CancelPostedInvoice@4(VAR PurchInvHeader@1000 : Record 122) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -144,7 +143,6 @@
       CreateCopyDocument(PurchInvHeader,PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",FALSE);
     END;
 
-    [Internal]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR PurchInvHeader@1000 : Record 122;VAR PurchaseHeader@1002 : Record 38);
     BEGIN
       CancellingOnly := FALSE;
@@ -172,7 +170,6 @@
       TestDimensionOnHeader(PurchInvHeader);
       TestPurchaseLines(PurchInvHeader);
       TestIfAnyFreeNumberSeries(PurchInvHeader);
-      TestIfInvoiceIsBasedOnOrder(PurchInvHeader);
       TestExternalDocument(PurchInvHeader);
       TestInventoryPostingClosed(PurchInvHeader);
     END;
@@ -244,7 +241,7 @@
             IF PurchInvLine.Type = PurchInvLine.Type::Item THEN BEGIN
               Item.GET(PurchInvLine."No.");
 
-              IF Item.Type <> Item.Type::Service THEN
+              IF Item.IsInventoriableType THEN
                 IF (PurchInvLine.Quantity > 0) AND (PurchInvLine."Job No." = '') AND WasNotCancelled(PurchInvHeader."No.") THEN BEGIN
                   PurchInvLine.CalcReceivedPurchNotReturned(ReceivedQtyNoReturned,RevUnitCostLCY,FALSE);
                   IF PurchInvLine.Quantity <> ReceivedQtyNoReturned THEN
@@ -259,7 +256,7 @@
               IF NOT DimensionManagement.CheckDimValuePosting(TableID,No,PurchInvLine."Dimension Set ID") THEN
                 ErrorHelperAccount(ErrorType::DimErr,Item.TABLECAPTION,No[1],Item."No.",Item.Description);
 
-              IF Item.Type <> Item.Type::Service THEN
+              IF Item.IsInventoriableType THEN
                 TestInventoryPostingSetup(PurchInvLine);
 
               TestGenPostingSetup(PurchInvLine);
@@ -340,12 +337,6 @@
 
       IF (NOT CancellingOnly) AND (NoSeriesManagement.TryGetNextNo(PurchasesPayablesSetup."Invoice Nos.",PostingDate) = '') THEN
         ErrorHelperHeader(ErrorType::SerieNumInv,PurchInvHeader);
-    END;
-
-    LOCAL PROCEDURE TestIfInvoiceIsBasedOnOrder@17(PurchInvHeader@1000 : Record 122);
-    BEGIN
-      IF PurchInvHeader."Order No." <> '' THEN
-        ErrorHelperHeader(ErrorType::FromOrder,PurchInvHeader);
     END;
 
     LOCAL PROCEDURE TestExternalDocument@8(PurchInvHeader@1000 : Record 122);

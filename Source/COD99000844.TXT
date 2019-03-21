@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -115,6 +115,8 @@
 
       IF NewJobJnlLine."No." <> OldJobJnlLine."No." THEN
         HasError := TRUE;
+
+      OnVerifyChangeOnBeforeHasError(NewJobJnlLine,OldJobJnlLine,HasError,ShowError);
 
       IF HasError THEN BEGIN
         FindReservEntry(NewJobJnlLine,TempReservEntry);
@@ -247,6 +249,11 @@
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
 
       EXIT(TransferQty);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@16(NewJobJnlLine@1000 : Record 210;OldJobJnlLine@1001 : Record 210;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

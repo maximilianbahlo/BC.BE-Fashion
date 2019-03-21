@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,14 +18,26 @@
     DelayedInsert=Yes;
     PageType=List;
     SourceTableTemporary=Yes;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 IdentityManagement@1000 : Codeunit 9801;
+               BEGIN
+                 IF NOT IdentityManagement.IsInvAppId THEN BEGIN
+                   INSERT;
+                   EXIT;
+                 END;
+
                  BINDSUBSCRIPTION(NativeAPILanguageHandler);
                  LoadRecord;
                  SetCalculatedFields;
                END;
 
     OnModifyRecord=BEGIN
+                     IF UNBINDSUBSCRIPTION(NativeAPILanguageHandler) THEN;
+                     CLEAR(NativeAPILanguageHandler);
+                     BINDSUBSCRIPTION(NativeAPILanguageHandler);
+
                      SaveRecord;
+                     SetFileNameTemplates;
                    END;
 
   }
@@ -73,6 +85,8 @@
                              dnMatch := dnRegex.Match("Paypal Email Address",EmailValidatorRegexTxt);
                              IF ("Paypal Email Address" <> '') AND (NOT dnMatch.Success) THEN
                                ERROR(EmailInvalidErr);
+
+                             AssertCanChangePaypalSetup;
                            END;
                             }
 
@@ -164,6 +178,30 @@
                 ApplicationArea=#All;
                 SourceExpr="Amount Rounding Precision" }
 
+    { 23  ;2   ;Field     ;
+                Name=unitAmountRoundingPrecision;
+                CaptionML=[@@@={Locked};
+                           DEU=unitAmountRoundingPrecision;
+                           ENU=unitAmountRoundingPrecision];
+                ApplicationArea=#All;
+                SourceExpr="Unit-Amount Rounding Precision" }
+
+    { 25  ;2   ;Field     ;
+                Name=quantityRoundingPrecision;
+                CaptionML=[@@@={Locked};
+                           DEU=quantityRoundingPrecision;
+                           ENU=quantityRoundingPrecision];
+                ApplicationArea=#All;
+                SourceExpr="Quantity Rounding Precision" }
+
+    { 26  ;2   ;Field     ;
+                Name=taxRoundingPrecision;
+                CaptionML=[@@@={Locked};
+                           DEU=taxRoundingPrecision;
+                           ENU=taxRoundingPrecision];
+                ApplicationArea=#All;
+                SourceExpr="VAT/Tax Rounding Precision" }
+
     { 17  ;2   ;Field     ;
                 Name=draftInvoiceFileName;
                 CaptionML=[@@@={Locked};
@@ -237,30 +275,57 @@
                 ApplicationArea=#All;
                 SourceExpr=EnableSyncCoupons }
 
+    { 27  ;2   ;Field     ;
+                Name=updateVersion;
+                CaptionML=[@@@={Locked};
+                           DEU=updateVersion;
+                           ENU=updateVersion];
+                ToolTipML=[DEU=Gibt die Updateversion für den Tenant an.;
+                           ENU=Specifies the update version for the tenant.];
+                ApplicationArea=#All;
+                SourceExpr=UpdateVersion;
+                Editable=FALSE }
+
   }
   CODE
   {
     VAR
       EmailValidatorRegexTxt@1001 : TextConst '@@@={Locked};DEU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$;ENU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$';
-      EmailInvalidErr@1000 : TextConst 'DEU=Ungültige E-Mail-Adresse.;ENU=Invalid Email Address.';
+      EmailInvalidErr@1000 : TextConst 'DEU=Die E-Mail-Adresse ist nicht gültig.;ENU=Email address is not valid.';
       NativeAPILanguageHandler@1008 : Codeunit 2850;
       PostedInvoiceFileName@1004 : Text[250];
       DraftInvoiceFileName@1002 : Text[250];
       QuoteFileName@1003 : Text[250];
       DocNoPlaceholderTxt@1005 : TextConst '@@@={Locked};DEU={0};ENU={0}';
+      UpdateVersion@1010 : Text[250];
       TaxableGroupId@1006 : GUID;
       NonTaxableGroupId@1007 : GUID;
+      UpdateTxt@1009 : TextConst '@@@={Locked};DEU=Update %1 - Build %2;ENU=Update %1 - Build %2';
+      CannotSetUpPaypalErr@1030 : TextConst '@@@="""Business center"" refers to Office 365 Business center, a suite of Microsoft Office products targeting small business (Microsoft Invoicing is one of these products).";DEU=Die PayPal-Einrichtung kann hier nicht geändert werden. Sie können den Zahlungsverkehr in den Business Center-Einstellungen ändern.;ENU=You cannot change PayPal setup here. You can change the payment service in the Business center settings.';
 
     LOCAL PROCEDURE SetCalculatedFields@3();
+    BEGIN
+      SetFileNameTemplates;
+      SetTaxRelatedFields;
+      SetUpdateVersion;
+    END;
+
+    LOCAL PROCEDURE SetFileNameTemplates@4();
     VAR
       TempSalesInvoiceHeader@1004 : TEMPORARY Record 112;
       TempSalesHeader@1003 : TEMPORARY Record 36;
-      TaxableTaxGroup@1005 : Record 321;
-      NonTaxableTaxGroup@1006 : Record 321;
+      Language@1007 : Record 8;
       NativeReports@1001 : Codeunit 2822;
       DocumentMailing@1000 : Codeunit 260;
-      NativeEDMTypes@1002 : Codeunit 2801;
+      CurrentLanguageID@1008 : Integer;
     BEGIN
+      CurrentLanguageID := GLOBALLANGUAGE;
+      GLOBALLANGUAGE(Language.GetLanguageID(Language.GetUserLanguage));
+
+      CLEAR(PostedInvoiceFileName);
+      CLEAR(DraftInvoiceFileName);
+      CLEAR(QuoteFileName);
+
       DocumentMailing.GetAttachmentFileName(
         PostedInvoiceFileName,DocNoPlaceholderTxt,
         TempSalesInvoiceHeader.GetDocTypeTxt,NativeReports.PostedSalesInvoiceReportId);
@@ -275,6 +340,15 @@
         QuoteFileName,DocNoPlaceholderTxt,
         TempSalesHeader.GetDocTypeTxt,NativeReports.SalesQuoteReportId);
 
+      GLOBALLANGUAGE(CurrentLanguageID);
+    END;
+
+    LOCAL PROCEDURE SetTaxRelatedFields@8();
+    VAR
+      TaxableTaxGroup@1005 : Record 321;
+      NonTaxableTaxGroup@1006 : Record 321;
+      NativeEDMTypes@1002 : Codeunit 2801;
+    BEGIN
       IF NativeEDMTypes.GetTaxGroupFromTaxable(TRUE,TaxableTaxGroup) THEN
         TaxableGroupId := TaxableTaxGroup.Id
       ELSE
@@ -284,6 +358,63 @@
         NonTaxableGroupId := NonTaxableTaxGroup.Id
       ELSE
         CLEAR(NonTaxableGroupId);
+    END;
+
+    LOCAL PROCEDURE SetUpdateVersion@5();
+    VAR
+      ApplicationSystemConstants@1005 : Codeunit 9015;
+    BEGIN
+      UpdateVersion := STRSUBSTNO(UpdateTxt,ApplicationSystemConstants.BuildBranch,ApplicationSystemConstants.ApplicationBuild);
+    END;
+
+    [ServiceEnabled]
+    [External]
+    PROCEDURE SyncBizProfile@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      GraphIntBusinessProfile@1001 : Codeunit 5442;
+    BEGIN
+      GraphIntBusinessProfile.SyncFromGraphSynchronously;
+      SetActionResponse(ActionContext);
+    END;
+
+    [ServiceEnabled]
+    [External]
+    PROCEDURE FixTemplates@1(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      O365SalesInitialSetup@1001 : Codeunit 2110;
+    BEGIN
+      O365SalesInitialSetup.EnsureConfigurationTemplatateSelectionRuleExists(DATABASE::Customer);
+      O365SalesInitialSetup.EnsureConfigurationTemplatateSelectionRuleExists(DATABASE::Item);
+      SetActionResponse(ActionContext);
+    END;
+
+    [ServiceEnabled]
+    [External]
+    PROCEDURE FixIntegrationRecordIDs@2(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      GraphMgtGeneralTools@1001 : Codeunit 5465;
+    BEGIN
+      GraphMgtGeneralTools.ApiSetup;
+      SetActionResponse(ActionContext);
+    END;
+
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      ODataActionManagement@1003 : Codeunit 6711;
+    BEGIN
+      ODataActionManagement.AddKey(FIELDNO("Primary Key"),'');
+      ODataActionManagement.SetDeleteResponseLocation(ActionContext,PAGE::"Native - General Setting");
+    END;
+
+    LOCAL PROCEDURE AssertCanChangePaypalSetup@135();
+    VAR
+      PaypalAccountProxy@1000 : Codeunit 1060;
+      MsPayIsEnabled@1001 : Boolean;
+    BEGIN
+      PaypalAccountProxy.GetMsPayIsEnabled(MsPayIsEnabled);
+
+      IF MsPayIsEnabled THEN
+        ERROR(CannotSetUpPaypalErr);
     END;
 
     BEGIN

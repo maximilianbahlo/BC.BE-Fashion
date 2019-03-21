@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Versicherung - Unvers. Anlagen;
-               ENU=Insurance - Uninsured FAs];
+    CaptionML=[DEU=Nicht versicherte Anlagen;
+               ENU=Uninsured Fixed Assets];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   FAFilter := "Fixed Asset".GETFILTERS;
                   MakeAmountHeadLine;
@@ -18,6 +19,7 @@
                   DeprBook.GET(FASetup."Insurance Depr. Book");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

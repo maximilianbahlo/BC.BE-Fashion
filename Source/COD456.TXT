@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -120,36 +120,14 @@
 
     [External]
     PROCEDURE SetStatusToOnHoldIfInstanceInactiveFor@8(PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';NoOfPeriods@1004 : Integer;ObjectTypeToSetOnHold@1001 : Option;ObjectIdToSetOnHold@1000 : Integer) : Boolean;
+    VAR
+      LogInManagement@1002 : Codeunit 40;
     BEGIN
-      IF NOT UserLogonExistsWithinPeriod(PeriodType,NoOfPeriods) THEN BEGIN
+      IF NOT LogInManagement.AnyUserLoginExistsWithinPeriod(PeriodType,NoOfPeriods) THEN BEGIN
         SetJobQueueEntriesOnHold(ObjectTypeToSetOnHold,ObjectIdToSetOnHold);
         EXIT(TRUE);
       END;
       EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE UserLogonExistsWithinPeriod@2(PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period';NoOfPeriods@1002 : Integer) : Boolean;
-    VAR
-      SessionEvent@1003 : Record 2000000111;
-      PeriodFormManagement@1004 : Codeunit 359;
-      FromEventDateTime@1005 : DateTime;
-    BEGIN
-      FromEventDateTime := CREATEDATETIME(PeriodFormManagement.MoveDateByPeriod(TODAY,PeriodType,-NoOfPeriods),TIME);
-      SessionEvent.SETRANGE("Event Datetime",FromEventDateTime,CURRENTDATETIME);
-      SessionEvent.SETRANGE("Event Type",SessionEvent."Event Type"::Logon);
-      // Filter out sessions of type Web Service, Client Service, NAS, Background and Management Client
-      SessionEvent.SETFILTER("Client Type",'<%1|>%2',
-        SessionEvent."Client Type"::"Web Service",SessionEvent."Client Type"::"Management Client");
-      SessionEvent.SETRANGE("Database Name",GetDatabase);
-      EXIT(NOT SessionEvent.ISEMPTY);
-    END;
-
-    LOCAL PROCEDURE GetDatabase@3() : Text[250];
-    VAR
-      ActiveSession@1001 : Record 2000000110;
-    BEGIN
-      ActiveSession.GET(SERVICEINSTANCEID,SESSIONID);
-      EXIT(ActiveSession."Database Name");
     END;
 
     BEGIN

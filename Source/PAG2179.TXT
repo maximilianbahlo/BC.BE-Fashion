@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     PageType=List;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
-                 IsPhone := NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Web]);
+                 IsPhone := ClientTypeManagement.IsPhoneClientType;
                END;
 
     ActionList=ACTIONS
@@ -35,6 +35,7 @@
                       Visible=NOT IsPhone;
                       PromotedIsBig=Yes;
                       Image=Invoicing-New;
+                      PromotedCategory=New;
                       RunPageMode=Create }
       { 8       ;1   ;Action    ;
                       Name=_NEW_TEMP_MOBILE;
@@ -48,6 +49,7 @@
                       Visible=IsPhone;
                       PromotedIsBig=Yes;
                       Image=Invoicing-New;
+                      PromotedCategory=New;
                       RunPageMode=Create }
     }
   }

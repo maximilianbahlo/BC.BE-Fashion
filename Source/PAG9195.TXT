@@ -1,0 +1,53 @@
+﻿OBJECT Page 9195 Experience Tiers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Erfahrungsstufen;
+               ENU=Experience Tiers];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table9177;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnQueryClosePage=VAR
+                       ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+                     BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         EXIT(ApplicationAreaMgmtFacade.IsValidExperienceTierSelected("Experience Tier"));
+                       EXIT(TRUE);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bereich der Anwendungsfunktionen an, für die Felder und Aktionen angezeigt werden. Felder und Aktionen für nicht ausgewählte Anwendungsbereiche werden zur Vereinfachung der Benutzeroberfläche ausgeblendet.;
+                           ENU=Specifies the scope of the application functionality for which fields and actions are shown. Fields and action for non-selected application areas are hidden to simplify the user interface.];
+                ApplicationArea=#All;
+                SourceExpr="Experience Tier";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

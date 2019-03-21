@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee Relative),
                                   No.=FIELD(Employee No.),
@@ -46,45 +46,45 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Verwandtencode für den Mitarbeiter an.;
                            ENU=Specifies a relative code for the employee.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Relative Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Vornamen des Verwandten des Mitarbeiters an.;
                            ENU=Specifies the first name of the employee's relative.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="First Name" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zweiten Vornamen des Verwandten des Mitarbeiters an.;
                            ENU=Specifies the middle name of the employee's relative.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Middle Name";
                 Visible=FALSE }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Geburtsdatum des Verwandten an.;
                            ENU=Specifies the relative's date of birth.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Birth Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Verwandten an.;
                            ENU=Specifies the relative's telephone number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Phone No." }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Mitarbeiternummer des Verwandten an, falls dieser ebenfalls im Unternehmen arbeitet.;
                            ENU=Specifies the relative's employee number, if the relative also works at the company.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Relative's Employee No.";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung für diesen Posten eingegeben wurde.;
                            ENU=Specifies if a comment was entered for this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

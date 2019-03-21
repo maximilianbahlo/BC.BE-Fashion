@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Flow-Einträge;
                ENU=Flow Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table467;
     SourceTableView=SORTING(Entry No.)
                     ORDER(Ascending);
     PageType=List;
+    UsageCategory=Lists;
     OnOpenPage=BEGIN
                  IF NOT ShowAllResponses THEN
                    SETFILTER(Response,FORMAT(Response::Pending));

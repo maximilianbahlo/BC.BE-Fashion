@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                                  ENU=&Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Bl.-Zeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 619;
                       RunPageLink=Table ID=CONST(419),
                                   IC Partner Code=FIELD(IC Partner Code),

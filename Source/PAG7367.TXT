@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerplatzvorlagen;
                ENU=Bin Templates];
+    ApplicationArea=#Warehouse;
     SourceTable=Table7335;
     DelayedInsert=Yes;
     DataCaptionFields=Code,Description;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -38,7 +40,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode an, der für alle Lagerplätze gilt, die unter Verwendung dieser Vorlage erstellt werden.;
                            ENU=Specifies the location code that will apply to all the bins set up with this bin template.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 10  ;2   ;Field     ;

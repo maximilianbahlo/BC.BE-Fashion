@@ -1,17 +1,19 @@
-﻿OBJECT Page 99000921 Production Forecast Names
+﻿OBJECT Page 99000921 Demand Forecast Names
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Absatzplanungsnamen;
-               ENU=Production Forecast Names];
+    CaptionML=[DEU=Bedarfsplanungen;
+               ENU=Demand Forecasts];
+    ApplicationArea=#Planning;
     SourceTable=Table99000851;
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -22,15 +24,15 @@
                                  ENU=Edit Production Forecast];
                       ToolTipML=[DEU=Öffnen Sie die zugehörige Absatzplanung.;
                                  ENU=Open the related production forecast.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=EditForecast;
                       PromotedCategory=Process;
                       OnAction=VAR
-                                 ProductionForecast@1000 : Page 99000919;
+                                 DemandForecast@1000 : Page 99000919;
                                BEGIN
-                                 ProductionForecast.SetProductionForecastName(Name);
-                                 ProductionForecast.RUN;
+                                 DemandForecast.SetProductionForecastName(Name);
+                                 DemandForecast.RUN;
                                END;
                                 }
     }
@@ -46,13 +48,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Absatzplanung an.;
                            ENU=Specifies the name of the production forecast.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Absatzplanung an.;
                            ENU=Specifies a brief description of the production forecast.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

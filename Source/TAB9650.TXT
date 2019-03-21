@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -119,7 +119,6 @@
       "Last Modified by User" := USERID;
     END;
 
-    [Internal]
     PROCEDURE InitBuiltInLayout@11(ReportID@1003 : Integer;LayoutType@1004 : Option) : Code[20];
     VAR
       CustomReportLayout@1002 : Record 9650;
@@ -163,7 +162,6 @@
       EXIT(CustomReportLayout.Code);
     END;
 
-    [Internal]
     PROCEDURE CopyBuiltInLayout@13();
     VAR
       ReportLayoutLookup@1000 : Page 9651;
@@ -189,12 +187,10 @@
       END;
     END;
 
-    [Internal]
-    PROCEDURE GetCustomRdlc@10(ReportID@1000 : Integer) : Text;
+    PROCEDURE GetCustomRdlc@10(ReportID@1000 : Integer) RdlcTxt : Text;
     VAR
       ReportLayoutSelection@1003 : Record 9651;
       InStream@1002 : InStream;
-      RdlcTxt@1001 : Text;
       CustomLayoutCode@1004 : Code[20];
     BEGIN
       // Temporarily selected layout for Design-time report execution?
@@ -214,10 +210,9 @@
         InStream.READ(RdlcTxt);
       END;
 
-      EXIT(RdlcTxt);
+      OnAfterReportGetCustomRdlc("Report ID",RdlcTxt);
     END;
 
-    [Internal]
     PROCEDURE CopyRecord@7() : Code[20];
     VAR
       CustomReportLayout@1001 : Record 9650;
@@ -245,7 +240,6 @@
       EXIT(Code);
     END;
 
-    [Internal]
     PROCEDURE ImportLayout@6(DefaultFileName@1005 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -279,7 +273,6 @@
       ImportLayoutBlob(TempBlob,UPPERCASE(FileMgt.GetExtension(FileName)));
     END;
 
-    [Internal]
     PROCEDURE ImportLayoutBlob@17(VAR TempBlob@1000 : Record 99008535;FileExtension@1001 : Text[30]);
     VAR
       OutputTempBlob@1008 : Record 99008535;
@@ -327,7 +320,6 @@
         MESSAGE(ErrorMessage);
     END;
 
-    [Internal]
     PROCEDURE ExportLayout@1(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -345,7 +337,6 @@
       EXIT(FileMgt.BLOBExport(TempBlob,DefaultFileName,ShowFileDialog));
     END;
 
-    [Internal]
     PROCEDURE ValidateLayout@14(useConfirm@1002 : Boolean;UpdateContext@1003 : Boolean) : Boolean;
     VAR
       TempBlob@1005 : Record 99008535;
@@ -379,7 +370,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE UpdateLayout@22(ContinueOnError@1007 : Boolean;IgnoreDelete@1000 : Boolean) : Boolean;
     VAR
       ErrorMessage@1008 : Text;
@@ -401,7 +391,6 @@
       ERROR(ErrorMessage);
     END;
 
-    [Internal]
     PROCEDURE TryUpdateLayout@16(IgnoreDelete@1006 : Boolean) : Text;
     VAR
       InTempBlob@1003 : Record 99008535;
@@ -453,7 +442,6 @@
       OutStr.WRITETEXT(REPORT.WORDXMLPART("Report ID"));
     END;
 
-    [Internal]
     PROCEDURE ExportSchema@9(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -469,7 +457,6 @@
         EXIT(FileMgt.BLOBExport(TempBlob,DefaultFileName,ShowFileDialog));
     END;
 
-    [Internal]
     PROCEDURE EditLayout@4();
     BEGIN
       IF CanBeModified THEN BEGIN
@@ -494,7 +481,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE GetWordXmlPart@18(ReportID@1000 : Integer) : Text;
     VAR
       WordXmlPart@1001 : Text;
@@ -517,12 +503,11 @@
       ReportLayoutSelection.SetTempLayoutSelected('');
     END;
 
-    [Internal]
-    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
+    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
     VAR
       InTempBlob@1005 : Record 99008535;
       OutTempBlob@1010 : Record 99008535;
-      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
+      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
       DataInStream@1004 : InStream;
       DataOutStream@1003 : OutStream;
       ModifyLayout@1002 : Boolean;
@@ -571,7 +556,7 @@
     [TryFunction]
     LOCAL PROCEDURE TryValidateRdlcReport@15(VAR InStr@1002 : InStream);
     VAR
-      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
+      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
       RdlcString@1000 : Text;
     BEGIN
       InStr.READ(RdlcString);
@@ -609,7 +594,6 @@
       EXIT(NewCode);
     END;
 
-    [Internal]
     PROCEDURE CanBeModified@24() : Boolean;
     BEGIN
       IF NOT "Built-In" THEN
@@ -622,7 +606,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE NewExtensionLayout@26(ExtensionAppId@1000 : GUID;LayoutDataTable@1003 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable");
     VAR
       Row@1006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
@@ -923,6 +906,11 @@
         OutStr.WRITE(Content);
       END;
       MODIFY;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReportGetCustomRdlc@27(ReportId@1001 : Integer;VAR RdlcText@1000 : Text);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,6 @@
   CODE
   {
 
-    [Internal]
     PROCEDURE GetRec@1(NewCode@1000 : Code[20];CurrencyCode@1001 : Code[10];CurrencyDate@1002 : Date;BaseAmount@1003 : Decimal);
     VAR
       Currency@1004 : Record 4;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -96,15 +96,14 @@
       EXIT(STRSUBSTNO(MissingCredentialsQst,GetCredentialsErrText,OCRServiceSetup.TABLECAPTION));
     END;
 
-    [Internal]
     PROCEDURE Authenticate@5() : Boolean;
     VAR
-      ResponseString@1000 : Text;
+      AuthenticationSucceeded@1000 : Boolean;
     BEGIN
-      IF NOT TryAuthenticate(ResponseString) THEN
+      IF NOT TryAuthenticate(AuthenticationSucceeded) THEN
         EXIT(FALSE);
 
-      IF STRPOS(ResponseString,'<Status>Success</Status>') < 1 THEN
+      IF NOT AuthenticationSucceeded THEN
         LogActivityFailed(OCRServiceSetup.RECORDID,AuthenticateMsg,ConnectionFailedErr)
       ELSE
         LogActivitySucceeded(OCRServiceSetup.RECORDID,AuthenticateMsg,'');
@@ -113,13 +112,15 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryAuthenticate@27(VAR ResponseString@1006 : Text);
+    LOCAL PROCEDURE TryAuthenticate@27(VAR AuthenticationSucceeded@1006 : Boolean);
     VAR
       TempBlob@1003 : Record 99008535;
       HttpWebRequestMgt@1000 : Codeunit 1297;
       HttpStatusCode@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
       ResponseHeaders@1005 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection";
       InStr@1002 : InStream;
+      ResponseString@1007 : Text;
+      ResponseReceived@1001 : Boolean;
     BEGIN
       GetOcrServiceSetup(FALSE);
       HttpWebRequestMgt.Initialize(STRSUBSTNO('%1/authentication/rest/authenticate',OCRServiceSetup."Service URL"));
@@ -133,12 +134,17 @@
           OCRServiceSetup."User Name",OCRServiceSetup.GetPassword(OCRServiceSetup."Password Key")));
       TempBlob.INIT;
       TempBlob.Blob.CREATEINSTREAM(InStr);
-      HttpWebRequestMgt.GetResponse(InStr,HttpStatusCode,ResponseHeaders);
-      InStr.READTEXT(ResponseString);
-      HttpWebRequestMgt.GetCookie(AuthCookie);
+      ResponseReceived := HttpWebRequestMgt.GetResponse(InStr,HttpStatusCode,ResponseHeaders);
+
+      IF ResponseReceived THEN BEGIN
+        InStr.READTEXT(ResponseString);
+        AuthenticationSucceeded := STRPOS(ResponseString,'<Status>Success</Status>') >= 1;
+      END;
+
+      IF AuthenticationSucceeded THEN
+        HttpWebRequestMgt.GetCookie(AuthCookie);
     END;
 
-    [Internal]
     PROCEDURE UpdateOrganizationInfo@16(VAR OCRServiceSetup@1001 : Record 1270);
     VAR
       XMLDOMManagement@1008 : Codeunit 6224;
@@ -163,7 +169,6 @@
       OCRServiceSetup.MODIFY;
     END;
 
-    [Internal]
     PROCEDURE UpdateOcrDocumentTemplates@9();
     VAR
       OCRServiceDocumentTemplate@1003 : Record 1271;
@@ -191,14 +196,12 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE RsoGetRequest@13(PathQuery@1015 : Text;VAR ResponseStr@1000 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodGetTok,'',ResponseStr));
     END;
 
     [TryFunction]
-    [Internal]
     PROCEDURE RsoGetRequestBinary@26(PathQuery@1015 : Text;VAR ResponseStr@1000 : InStream;VAR ContentType@1005 : Text);
     VAR
       HttpWebRequestMgt@1001 : Codeunit 1297;
@@ -217,19 +220,16 @@
       ContentType := ResponseHeaders.Item('Content-Type');
     END;
 
-    [Internal]
     PROCEDURE RsoPutRequest@10(PathQuery@1015 : Text;Data@1001 : Text;VAR ResponseStr@1000 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodPutTok,Data,ResponseStr));
     END;
 
-    [Internal]
     PROCEDURE RsoPostRequest@41(PathQuery@1015 : Text;Data@1000 : Text;VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodPostTok,Data,ResponseStr));
     END;
 
-    [Internal]
     PROCEDURE RsoDeleteRequest@57(PathQuery@1015 : Text;Data@1000 : Text;VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodDeleteTok,Data,ResponseStr));
@@ -312,7 +312,6 @@
       OCRServiceSetup.TESTFIELD("Service URL");
     END;
 
-    [Internal]
     PROCEDURE StartUpload@18(NumberOfUploads@1000 : Integer) : Boolean;
     VAR
       ResponseStr@1001 : InStream;
@@ -333,7 +332,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE UploadImage@17(VAR TempBlob@1008 : Record 99008535;FileName@1010 : Text;ExternalReference@1014 : Text[50];Template@1002 : Code[20];LoggingRecordId@1003 : RecordID) : Boolean;
     VAR
       HttpRequestURL@1000 : Text;
@@ -347,7 +345,6 @@
       EXIT(UploadFile(TempBlob,HttpRequestURL,'*/*','application/octet-stream',LoggingRecordId));
     END;
 
-    [Internal]
     PROCEDURE UploadLearningDocument@36(VAR TempBlob@1008 : Record 99008535;DocumentId@1014 : Text;LoggingRecordId@1002 : RecordID) : Boolean;
     VAR
       HttpRequestURL@1003 : Text;
@@ -404,7 +401,6 @@
       LogActivityFailed(LoggingRecordId,UploadFileMsg,STRSUBSTNO(UploadFileFailedMsg,ResponseText));
     END;
 
-    [Internal]
     PROCEDURE UploadAttachment@21(VAR TempBlob@1008 : Record 99008535;FileName@1010 : Text;ExternalReference@1014 : Text[50];Template@1000 : Code[20];RelatedRecordId@1001 : RecordID) : Boolean;
     BEGIN
       IF NOT TempBlob.Blob.HASVALUE THEN
@@ -416,7 +412,6 @@
       EXIT(UploadImage(TempBlob,FileName,ExternalReference,Template,RelatedRecordId));
     END;
 
-    [Internal]
     PROCEDURE UploadCorrectedOCRFile@33(IncomingDocument@1001 : Record 130) : Boolean;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -438,7 +433,6 @@
       EXIT(UploadLearningDocument(TempBlob,DocumentId,IncomingDocument.RECORDID));
     END;
 
-    [Internal]
     PROCEDURE CorrectOCRFile@38(IncomingDocument@1001 : Record 130;VAR TempBlob@1000 : Record 99008535);
     VAR
       OCRFileXMLRootNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -469,7 +463,6 @@
       OCRFileXMLRootNode.OwnerDocument.Save(OutStream);
     END;
 
-    [Internal]
     PROCEDURE CorrectOCRFileNode@32(VAR OCRFileXMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";IncomingDocument@1001 : Record 130;FieldNo@1003 : Integer);
     VAR
       XMLDOMManagement@1002 : Codeunit 6224;
@@ -530,7 +523,6 @@
       IncomingDocument.TESTFIELD("Vendor Name");
     END;
 
-    [Internal]
     PROCEDURE GetOriginalOCRXMLRootNode@49(IncomingDocument@1004 : Record 130;VAR OriginalXMLRootNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -568,13 +560,11 @@
       EXIT(IncomingDocumentAttachment."OCR Service Document Reference");
     END;
 
-    [Internal]
     PROCEDURE GetDocumentList@15(VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoGetRequest('currentuser/documents?pageIndex=0&pageSize=1000',ResponseStr));
     END;
 
-    [Internal]
     PROCEDURE GetDocuments@12(ExternalBatchFilter@1002 : Text) : Integer;
     VAR
       TypeHelper@1005 : Codeunit 10;
@@ -625,7 +615,6 @@
       EXIT(DocCount);
     END;
 
-    [Internal]
     PROCEDURE GetDocumentsExcludeProcessed@23();
     VAR
       IncomingDocument@1009 : Record 130;
@@ -649,7 +638,6 @@
       GetBatches(TempIncomingDocumentAttachment,'');
     END;
 
-    [Internal]
     PROCEDURE GetDocumentStatus@43(ExternalBatchFilter@1002 : Text);
     VAR
       IncomingDocument@1009 : Record 130;
@@ -672,7 +660,6 @@
       GetBatches(TempIncomingDocumentAttachment,ExternalBatchFilter);
     END;
 
-    [Internal]
     PROCEDURE GetDocumentForAttachment@7(VAR IncomingDocumentAttachment@1003 : Record 133) : Integer;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -770,7 +757,6 @@
         UNTIL TempIncomingDocumentAttachment.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE GetDocumentId@50(ExternalBatchFilter@1000 : Text) : Text;
     VAR
       XMLDOMManagement@1003 : Codeunit 6224;
@@ -842,7 +828,6 @@
       EXIT(1);
     END;
 
-    [Internal]
     PROCEDURE UpdateIncomingDocWithOCRData@24(VAR IncomingDocument@1000 : Record 130;VAR XMLRootNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       Vendor@1006 : Record 23;
@@ -1027,14 +1012,12 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE TestConnection@46(VAR OCRServiceSetup@1000 : Record 1270);
     BEGIN
       IF SetupConnection(OCRServiceSetup) THEN
         MESSAGE(ConnectionSuccessMsg);
     END;
 
-    [Internal]
     PROCEDURE SetupConnection@40(VAR OCRServiceSetup@1000 : Record 1270) : Boolean;
     BEGIN
       IF NOT HasCredentials(OCRServiceSetup) THEN
@@ -1073,7 +1056,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE GetStatusHyperLink@83(IncomingDocument@1000 : Record 130) : Text;
     VAR
       IncomingDocumentAttachment@1001 : Record 133;

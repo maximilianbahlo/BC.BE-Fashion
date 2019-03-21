@@ -2,19 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Daten exportieren;
-               ENU=Export Data];
+    CaptionML=[DEU=In eine Datendatei exportieren;
+               ENU=Export to a Data File];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table2000000006;
     PageType=StandardDialog;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  Company@1000 : Record 2000000006;
@@ -111,7 +112,7 @@
                            ENU=Application Data];
                 ToolTipML=[DEU=Legt fest, dass die Daten, die die Anwendung in der Datenbank definieren, exportiert werden. Dies umfasst die Berechtigungen, die Berechtigungssätze, die Profile und die Formatvorlagen.;
                            ENU=Specifies that the data that defines the application in the database is exported. This includes the permissions, permission sets, profiles, and style sheets.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IncludeApplicationData;
                 Visible=IncludeApplicationDataVisible }
 
@@ -120,7 +121,7 @@
                            ENU=Application];
                 ToolTipML=[DEU=Legt fest, dass alle Anwendungsobjekte exportiert werden. Es sind keine Daten enthalten. Dies gleicht dem Exportieren aller Objekte in eine .fob-Datei.;
                            ENU=Specifies that all application objects are exported. Data is not included. This is similar to exporting all objects to an .fob file.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IncludeApplication;
                 Visible=IncludeApplicationVisible }
 

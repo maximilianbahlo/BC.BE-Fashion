@@ -2,21 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                IF Name = '' THEN
                  Name := Code;
-
-               CheckPositivePayExportFileType;
-             END;
-
-    OnModify=BEGIN
-               CheckPositivePayExportFileType;
              END;
 
     OnDelete=VAR
@@ -82,7 +76,7 @@
     { 18  ;   ;User Feedback Codeunit;Integer     ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
                                                    CaptionML=[DEU=Benutzerfeedback-Codeunit;
                                                               ENU=User Feedback Codeunit] }
-    { 19  ;   ;Custom Column Separator;Text1      ;CaptionML=[DEU=Benutzerdefiniertes Spaltentrennzeichen;
+    { 19  ;   ;Custom Column Separator;Text10     ;CaptionML=[DEU=Benutzerdefiniertes Spaltentrennzeichen;
                                                               ENU=Custom Column Separator] }
   }
   KEYS
@@ -97,7 +91,6 @@
   {
     VAR
       ColumnSeparatorMissingErr@1001 : TextConst 'DEU=Spaltentrennzeichen fehlt in der Definition.;ENU=Column separator is missing in the definition.';
-      PositivePayFileTypeErr@1000 : TextConst 'DEU=Die zu exportierende Positive Pay-Datei muss vom Typ ''Fester Text'' oder ''Variabler Text'' sein.;ENU=The positive pay file that you are exporting must be of type Fixed Text or Variable Text.';
 
     [External]
     PROCEDURE InsertRec@1(NewCode@1000 : Code[20];NewName@1001 : Text[100];NewType@1002 : Option;ProcessingXMLport@1003 : Integer;HeaderCount@1004 : Integer;HeaderTag@1005 : Text[250];FooterTag@1006 : Text[250]);
@@ -230,20 +223,6 @@
             CODEUNIT.RUN(DataExchMapping."Post-Mapping Codeunit",DataExch);
         UNTIL DataExchMapping.NEXT = 0;
       UNTIL DataExchLineDef.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE IsFixedOrVariableText@20() : Boolean;
-    BEGIN
-      EXIT("File Type" IN ["File Type"::"Fixed Text","File Type"::"Variable Text"]);
-    END;
-
-    LOCAL PROCEDURE CheckPositivePayExportFileType@22();
-    BEGIN
-      IF Type <> Type::"Positive Pay Export" THEN
-        EXIT;
-
-      IF NOT IsFixedOrVariableText THEN
-        ERROR(PositivePayFileTypeErr);
     END;
 
     BEGIN

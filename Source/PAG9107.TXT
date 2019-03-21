@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Ressourcenstatistik - laufendes Jahr;
-               ENU=Resource Statistics - Year To Date];
+    CaptionML=[DEU=Ressourcenstatistik;
+               ENU=Resource Statistics];
     SourceTable=Table156;
     PageType=CardPart;
     OnFindRecord=BEGIN

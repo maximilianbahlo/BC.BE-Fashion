@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=IC-Ausgangstransaktionen;
-               ENU=IC Outbox Transactions];
+    CaptionML=[DEU=Intercompany-Ausgangstransaktionen;
+               ENU=Intercompany Outbox Transactions];
+    ApplicationArea=#Intercompany;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table414;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Funktionen,Ausgangstransaktion;
                                 ENU=New,Process,Report,Functions,Outbox Transaction];
     ActionList=ACTIONS
@@ -68,7 +70,7 @@
                                  ENU=No Action];
                       ToolTipML=[DEU=Legen Sie das Feld "Zeilenaktion" in der ausgewählten Zeile auf "Keine Aktion" fest, um anzugeben, dass die Transaktion im Ausgang verbleibt.;
                                  ENU=Set the Line Action field on the selected line to No Action, to indicate that the transaction will remain in the outbox.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Intercompany;
                       Promoted=Yes;
                       Image=Cancel;
                       PromotedCategory=Category4;
@@ -156,7 +158,7 @@
                                  ENU=Complete Line Actions];
                       ToolTipML=[DEU=Abschließen der Zeile mit der festgelegten Aktion.;
                                  ENU=Complete the line with the action specified.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Intercompany;
                       RunObject=Codeunit 431;
                       Promoted=Yes;
                       Image=CompleteLine;
@@ -293,7 +295,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, was mit der Transaktion geschieht, wenn die Zeilenaktionen abgeschlossen werden. Wenn das Feld "Keine Aktion" enthält, verbleibt die Zeile im Ausgang. Enthält das Feld "An IC-Partner senden", wird die Transaktion zum Eingang Ihres Intercompanypartners gesendet.;
                            ENU=Specifies what happens to the transaction when you complete line actions. If the field contains No Action, the line will remain in the Outbox. If the field contains Send to IC Partner, the transaction will be sent to your intercompany partner's inbox.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Intercompany;
                 SourceExpr="Line Action" }
 
     { 1900000007;0;Container;

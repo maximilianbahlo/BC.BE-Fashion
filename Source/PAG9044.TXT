@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -133,14 +133,14 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagerkommissionierungen an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory picks that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Invt. Picks to Production";
                 DrillDownPageID=Inventory Picks }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagereinlagerungen von Fertigung an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory put-always from production that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Invt. Put-aways from Prod.";
                 DrillDownPageID=Inventory Put-aways }
 

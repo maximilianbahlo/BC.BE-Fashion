@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -42,9 +42,10 @@
       NoWFUserGroupMembersErr@1004 : TextConst 'DEU=Eine Workflow-Benutzergruppe mit mindestens einem Mitglied muss eingerichtet werden.;ENU=A workflow user group with at least one member must be set up.';
       DocStatusChangedMsg@1010 : TextConst '@@@=Order 1001 has been automatically approved. The status has been changed to Released.;DEU=%1 %2 wurde automatisch genehmigt. Der Status wurde in %3 geändert.;ENU=%1 %2 has been automatically approved. The status has been changed to %3.';
       UnsupportedRecordTypeErr@1011 : TextConst '@@@=Record type Customer is not supported by this workflow response.;DEU=Der Datensatztyp %1 wird von dieser Workflowreaktion nicht unterstützt.;ENU=Record type %1 is not supported by this workflow response.';
-      PrePostCheckErr@1012 : TextConst '@@@="%1=document type, %2=document no., e.g. Order 321 must be approved...";DEU=%1 %2 muss genehmigt und freigegeben sein, bevor diese Aktion ausgeführt werden kann.;ENU=%1 %2 must be approved and released before you can perform this action.';
+      SalesPrePostCheckErr@1012 : TextConst '@@@="%1=document type, %2=document no., e.g. Sales Order 321 must be approved...";DEU=Verkauf %1 %2 muss genehmigt und freigegeben werden, bevor diese Aktion ausgeführt werden kann.;ENU=Sales %1 %2 must be approved and released before you can perform this action.';
       WorkflowEventHandling@1071 : Codeunit 1520;
       WorkflowManagement@1070 : Codeunit 1501;
+      PurchPrePostCheckErr@1022 : TextConst '@@@="%1=document type, %2=document no., e.g. Purchase Order 321 must be approved...";DEU=Einkauf %1 %2 muss genehmigt und freigegeben werden, bevor diese Aktion ausgeführt werden kann.;ENU=Purchase %1 %2 must be approved and released before you can perform this action.';
       NoWorkflowEnabledErr@1101 : TextConst 'DEU=Für diesen Datensatztyp wurde kein Genehmigungsworkflow aktiviert.;ENU=No approval workflow for this record type is enabled.';
       ApprovalReqCanceledForSelectedLinesMsg@1019 : TextConst 'DEU=Die Genehmigungsanforderung für den ausgewählten Datensatz wurde storniert.;ENU=The approval request for the selected record has been canceled.';
       PendingJournalBatchApprovalExistsErr@1017 : TextConst '@@@=%1 is the Document No. of the journal line;DEU=Eine Genehmigungsanforderung ist bereits vorhanden.;ENU=An approval request already exists.';
@@ -150,19 +151,16 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnApproveApprovalRequest@68(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnRejectApprovalRequest@76(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnDelegateApprovalRequest@78(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
@@ -176,6 +174,11 @@
     [Integration]
     [External]
     PROCEDURE OnDeleteRecordInApprovalRequest@97(RecordIDToApprove@1000 : RecordID);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPopulateApprovalEntryArgument@111(VAR RecRef@1000 : RecordRef;VAR ApprovalEntryArgument@1001 : Record 454;WorkflowStepInstance@1002 : Record 1504);
     BEGIN
     END;
 
@@ -498,6 +501,8 @@
             ApprovalEntry2.MODIFY(TRUE);
             CreateApprovalEntryNotification(ApprovalEntry2,WorkflowStepInstance);
           UNTIL ApprovalEntry2.NEXT = 0;
+        IF FindApprovedApprovalEntryForWorkflowUserGroup(ApprovalEntry,WorkflowStepInstance) THEN
+          OnApproveApprovalRequest(ApprovalEntry);
         EXIT;
       END;
 
@@ -519,9 +524,12 @@
         EXIT;
       END;
 
+      IF FindOpenApprovalEntriesForWorkflowStepInstance(ApprovalEntry,WorkflowStepInstance."Record ID") THEN
+        EXIT;
+
       ApprovalEntry2.SETCURRENTKEY("Table ID","Document Type","Document No.","Sequence No.");
       ApprovalEntry2.SETRANGE("Record ID to Approve",ApprovalEntry."Record ID to Approve");
-      ApprovalEntry2.SETRANGE(Status,ApprovalEntry.Status::Created);
+      ApprovalEntry2.SETRANGE(Status,ApprovalEntry2.Status::Created);
 
       IF ApprovalEntry2.FINDFIRST THEN BEGIN
         ApprovalEntry3.COPYFILTERS(ApprovalEntry2);
@@ -557,7 +565,6 @@
         InformUserOnStatusChange(RecRef,WorkflowStepInstance.ID);
     END;
 
-    [Internal]
     PROCEDURE CreateAndAutomaticallyApproveRequest@44(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntryArgument@1002 : Record 454;
@@ -595,6 +602,8 @@
             CreateApprovalRequestForSpecificUser(WorkflowStepArgument,ApprovalEntryArgument);
           END;
       END;
+
+      OnAfterCreateApprReqForApprTypeSalespersPurchaser(WorkflowStepArgument,ApprovalEntryArgument);
     END;
 
     LOCAL PROCEDURE CreateApprReqForApprTypeApprover@31(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
@@ -615,6 +624,8 @@
         WorkflowStepArgument."Approver Limit Type"::"Specific Approver":
           CreateApprovalRequestForSpecificUser(WorkflowStepArgument,ApprovalEntryArgument);
       END;
+
+      OnAfterCreateApprReqForApprTypeApprover(WorkflowStepArgument,ApprovalEntryArgument);
     END;
 
     LOCAL PROCEDURE CreateApprReqForApprTypeWorkflowUserGroup@49(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
@@ -624,6 +635,8 @@
       ApproverId@1003 : Code[50];
       SequenceNo@1002 : Integer;
     BEGIN
+      IF NOT UserSetup.GET(USERID) THEN
+        ERROR(UserIdNotInSetupErr,USERID);
       SequenceNo := GetLastSequenceNo(ApprovalEntryArgument);
 
       WITH WorkflowUserGroupMember DO BEGIN
@@ -640,6 +653,8 @@
           MakeApprovalEntry(ApprovalEntryArgument,SequenceNo + "Sequence No.",ApproverId,WorkflowStepArgument);
         UNTIL NEXT = 0;
       END;
+
+      OnAfterCreateApprReqForApprTypeWorkflowUserGroup(WorkflowStepArgument,ApprovalEntryArgument);
     END;
 
     LOCAL PROCEDURE CreateApprovalRequestForChainOfApprovers@18(WorkflowStepArgument@1008 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
@@ -815,7 +830,7 @@
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CalcPurchaseDocAmount@24(PurchaseHeader@1002 : Record 38;VAR ApprovalAmount@1001 : Decimal;VAR ApprovalAmountLCY@1000 : Decimal);
     VAR
       TempPurchaseLine@1009 : TEMPORARY Record 39;
@@ -835,7 +850,7 @@
       ApprovalAmountLCY := TotalPurchaseLineLCY.Amount;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CalcSalesDocAmount@82(SalesHeader@1000 : Record 36;VAR ApprovalAmount@1001 : Decimal;VAR ApprovalAmountLCY@1002 : Decimal);
     VAR
       TempSalesLine@1009 : TEMPORARY Record 37;
@@ -921,6 +936,8 @@
             RecRef.SETTABLE(IncomingDocument);
             ApprovalEntryArgument."Document No." := FORMAT(IncomingDocument."Entry No.");
           END;
+        ELSE
+          OnPopulateApprovalEntryArgument(RecRef,ApprovalEntryArgument,WorkflowStepInstance);
       END;
     END;
 
@@ -1029,6 +1046,8 @@
 
     [External]
     PROCEDURE IsSufficientApprover@20(UserSetup@1001 : Record 91;ApprovalEntryArgument@1003 : Record 454) : Boolean;
+    VAR
+      IsSufficient@1000 : Boolean;
     BEGIN
       CASE ApprovalEntryArgument."Table ID" OF
         DATABASE::"Purchase Header":
@@ -1041,7 +1060,9 @@
           EXIT(IsSufficientGenJournalLineApprover(UserSetup,ApprovalEntryArgument));
       END;
 
-      EXIT(TRUE);
+      IsSufficient := TRUE;
+      OnAfterIsSufficientApprover(UserSetup,ApprovalEntryArgument,IsSufficient);
+      EXIT(IsSufficient);
     END;
 
     LOCAL PROCEDURE GetAvailableCreditLimit@25(SalesHeader@1000 : Record 36) : Decimal;
@@ -1052,8 +1073,8 @@
     [External]
     PROCEDURE PrePostApprovalCheckSales@38(VAR SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
-      IF (SalesHeader.Status = SalesHeader.Status::Open) AND IsSalesApprovalsWorkflowEnabled(SalesHeader) THEN
-        ERROR(PrePostCheckErr,SalesHeader."Document Type",SalesHeader."No.");
+      IF IsSalesHeaderPendingApproval(SalesHeader) THEN
+        ERROR(SalesPrePostCheckErr,SalesHeader."Document Type",SalesHeader."No.");
 
       EXIT(TRUE);
     END;
@@ -1061,13 +1082,13 @@
     [External]
     PROCEDURE PrePostApprovalCheckPurch@39(VAR PurchaseHeader@1001 : Record 38) : Boolean;
     BEGIN
-      IF (PurchaseHeader.Status = PurchaseHeader.Status::Open) AND IsPurchaseApprovalsWorkflowEnabled(PurchaseHeader) THEN
-        ERROR(PrePostCheckErr,PurchaseHeader."Document Type",PurchaseHeader."No.");
+      IF IsPurchaseHeaderPendingApproval(PurchaseHeader) THEN
+        ERROR(PurchPrePostCheckErr,PurchaseHeader."Document Type",PurchaseHeader."No.");
 
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE IsIncomingDocApprovalsWorkflowEnabled@102(VAR IncomingDocument@1002 : Record 130) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(IncomingDocument,WorkflowEventHandling.RunWorkflowOnSendIncomingDocForApprovalCode));
@@ -1079,13 +1100,31 @@
       EXIT(WorkflowManagement.CanExecuteWorkflow(PurchaseHeader,WorkflowEventHandling.RunWorkflowOnSendPurchaseDocForApprovalCode));
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE IsPurchaseHeaderPendingApproval@113(VAR PurchaseHeader@1000 : Record 38) : Boolean;
+    BEGIN
+      IF PurchaseHeader.Status <> PurchaseHeader.Status::Open THEN
+        EXIT(FALSE);
+
+      EXIT(IsPurchaseApprovalsWorkflowEnabled(PurchaseHeader));
+    END;
+
+    [External]
     PROCEDURE IsSalesApprovalsWorkflowEnabled@17(VAR SalesHeader@1002 : Record 36) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(SalesHeader,WorkflowEventHandling.RunWorkflowOnSendSalesDocForApprovalCode));
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE IsSalesHeaderPendingApproval@119(VAR SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      IF SalesHeader.Status <> SalesHeader.Status::Open THEN
+        EXIT(FALSE);
+
+      EXIT(IsSalesApprovalsWorkflowEnabled(SalesHeader));
+    END;
+
+    [External]
     PROCEDURE IsOverdueNotificationsWorkflowEnabled@42() : Boolean;
     VAR
       ApprovalEntry@1000 : Record 454;
@@ -1095,14 +1134,14 @@
           WorkflowEventHandling.RunWorkflowOnSendOverdueNotificationsCode));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE IsGeneralJournalBatchApprovalsWorkflowEnabled@70(VAR GenJournalBatch@1002 : Record 232) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(GenJournalBatch,
           WorkflowEventHandling.RunWorkflowOnSendGeneralJournalBatchForApprovalCode));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE IsGeneralJournalLineApprovalsWorkflowEnabled@72(VAR GenJournalLine@1002 : Record 81) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(GenJournalLine,
@@ -1121,7 +1160,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckIncomingDocApprovalsWorkflowEnabled@192(VAR IncomingDocument@1002 : Record 130) : Boolean;
     BEGIN
       IF NOT IsIncomingDocApprovalsWorkflowEnabled(IncomingDocument) THEN
@@ -1142,7 +1181,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckCustomerApprovalsWorkflowEnabled@11(VAR Customer@1002 : Record 18) : Boolean;
     BEGIN
       IF NOT WorkflowManagement.CanExecuteWorkflow(Customer,WorkflowEventHandling.RunWorkflowOnSendCustomerForApprovalCode) THEN BEGIN
@@ -1153,7 +1192,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckVendorApprovalsWorkflowEnabled@83(VAR Vendor@1002 : Record 23) : Boolean;
     BEGIN
       IF NOT WorkflowManagement.CanExecuteWorkflow(Vendor,WorkflowEventHandling.RunWorkflowOnSendVendorForApprovalCode) THEN BEGIN
@@ -1175,7 +1214,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckGeneralJournalBatchApprovalsWorkflowEnabled@74(VAR GenJournalBatch@1002 : Record 232) : Boolean;
     BEGIN
       IF NOT
@@ -1187,7 +1226,7 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE CheckGeneralJournalLineApprovalsWorkflowEnabled@73(VAR GenJournalLine@1002 : Record 81) : Boolean;
     BEGIN
       IF NOT
@@ -1352,6 +1391,7 @@
       PurchaseHeader@1003 : Record 38;
       IncomingDocument@1004 : Record 130;
       RecRef@1001 : RecordRef;
+      IsHandled@1005 : Boolean;
     BEGIN
       RecRef.GETTABLE(Variant);
 
@@ -1377,8 +1417,12 @@
             IncomingDocument.MODIFY(TRUE);
             Variant := IncomingDocument;
           END;
-        ELSE
-          ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnSetStatusToPendingApproval(RecRef,Variant,IsHandled);
+          IF NOT IsHandled THEN
+            ERROR(UnsupportedRecordTypeErr,RecRef.CAPTION);
+        END;
       END;
     END;
 
@@ -1669,7 +1713,6 @@
       DeleteApprovalCommentLines(RecordIDToApprove);
     END;
 
-    [Internal]
     PROCEDURE DeleteApprovalCommentLines@92(RecordIDToApprove@1000 : RecordID);
     VAR
       ApprovalCommentLine@1001 : Record 455;
@@ -1785,6 +1828,64 @@
     BEGIN
       UserSetup.GET(USERID);
       UserSetup.TESTFIELD("Approval Administrator");
+    END;
+
+    LOCAL PROCEDURE FindApprovedApprovalEntryForWorkflowUserGroup@122(VAR ApprovalEntry@1000 : Record 454;WorkflowStepInstance@1005 : Record 1504) : Boolean;
+    VAR
+      WorkflowStepArgument@1001 : Record 1523;
+      WorkflowResponseHandling@1003 : Codeunit 1521;
+      WorkflowInstance@1004 : Query 1501;
+    BEGIN
+      WorkflowInstance.SETRANGE(Function_Name,WorkflowResponseHandling.CreateApprovalRequestsCode);
+      WorkflowInstance.SETRANGE(Record_ID,WorkflowStepInstance."Record ID");
+      WorkflowInstance.SETRANGE(Code,WorkflowStepInstance."Workflow Code");
+      WorkflowInstance.SETRANGE(Type,WorkflowInstance.Type::Response);
+      WorkflowInstance.SETRANGE(Status,WorkflowInstance.Status::Completed);
+      WorkflowInstance.OPEN;
+      WHILE WorkflowInstance.READ DO
+        IF WorkflowStepInstance.GET(WorkflowInstance.Instance_ID,WorkflowInstance.Code,WorkflowInstance.Step_ID) THEN
+          IF WorkflowStepArgument.GET(WorkflowStepInstance.Argument) THEN
+            IF WorkflowStepArgument."Approver Type" = WorkflowStepArgument."Approver Type"::"Workflow User Group" THEN BEGIN
+              ApprovalEntry.SETRANGE(Status,ApprovalEntry.Status::Approved);
+              EXIT(ApprovalEntry.FINDLAST);
+            END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE FindOpenApprovalEntriesForWorkflowStepInstance@117(ApprovalEntry@1001 : Record 454;WorkflowStepInstanceRecID@1002 : RecordID) : Boolean;
+    VAR
+      ApprovalEntry2@1000 : Record 454;
+    BEGIN
+      ApprovalEntry2.SETFILTER("Record ID to Approve",'%1|%2',WorkflowStepInstanceRecID,ApprovalEntry."Record ID to Approve");
+      ApprovalEntry2.SETRANGE(Status,ApprovalEntry2.Status::Open);
+      ApprovalEntry2.SETRANGE("Workflow Step Instance ID",ApprovalEntry."Workflow Step Instance ID");
+      EXIT(NOT ApprovalEntry2.ISEMPTY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateApprReqForApprTypeWorkflowUserGroup@120(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateApprReqForApprTypeSalespersPurchaser@121(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateApprReqForApprTypeApprover@123(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsSufficientApprover@124(UserSetup@1001 : Record 91;ApprovalEntryArgument@1000 : Record 454;VAR IsSufficient@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetStatusToPendingApproval@126(RecRef@1000 : RecordRef;VAR Variant@1001 : Variant;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

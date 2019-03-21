@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,8 +20,8 @@
     VAR
       ODataWizardTxt@1000 : TextConst 'DEU=Berichtdaten einrichten;ENU=Set Up Reporting Data';
       TypeHelper@1064 : Codeunit 10;
-      WorksheetWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
-      WorkbookWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      WorksheetWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WorkbookWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
       ODataProtocolVersion@1001 : 'V3,V4';
       BalanceSheetHeadingTxt@1005 : TextConst 'DEU=Kontenplan;ENU=Balance Sheet';
       BalanceSheetNameTxt@1012 : TextConst '@@@={Locked};DEU=BalanceSheet;ENU=BalanceSheet';
@@ -76,11 +76,15 @@
       EndingBalanceStaticTxt@1055 : TextConst '@@@={Locked};DEU=Ending Balance;ENU=Ending Balance';
       AccountNameStaticTxt@1056 : TextConst '@@@={Locked};DEU=Account Name;ENU=Account Name';
       NetChangeStaticTxt@1057 : TextConst '@@@={Locked};DEU=Net Change;ENU=Net Change';
-      BalanceDueStaticTxt@1058 : TextConst 'DEU=Fälliger Saldo;ENU=Balance Due';
+      BalanceDueStaticTxt@1058 : TextConst '@@@={Locked};DEU=Balance Due;ENU=Balance Due';
       CurrentStaticTxt@1059 : TextConst '@@@={Locked};DEU=Current;ENU=Current';
       UpTo30StaticTxt@1060 : TextConst '@@@={Locked};DEU=Up to 30 Days;ENU=Up to 30 Days';
       Days31To60StaticTxt@1061 : TextConst '@@@={Locked};DEU=31-60 Days;ENU=31-60 Days';
       Over60StaticTxt@1062 : TextConst '@@@={Locked};DEU=Over 60 Days;ENU=Over 60 Days';
+      ExcelAddinProviderUrlTxt@1002 : TextConst '@@@={Locked};DEU=https://exceladdinprovider.smb.dynamics.com;ENU=https://exceladdinprovider.smb.dynamics.com';
+      ExcelAddinProviderUrlPPETxt@1063 : TextConst '@@@={Locked};DEU=https://exceladdinprovider.smb.dynamics-tie.com;ENU=https://exceladdinprovider.smb.dynamics-tie.com';
+      SandboxErr@1065 : TextConst 'DEU=Das Excel-Add-In ist derzeit nicht in Sandkastenumgebungen verfügbar.;ENU=The Excel Add-in is currently not available in sandbox environments.';
+      WebServiceErr@1066 : TextConst '@@@=%1 - Web service name;DEU=Der erforderliche Webdienst %1 für diesen Excel-Bericht ist nicht vorhanden.;ENU=The webservice %1 required for this excel report is missing.';
 
     [TryFunction]
     [External]
@@ -109,7 +113,6 @@
     END;
 
     [TryFunction]
-    [Internal]
     PROCEDURE GenerateODataV3FilterText@33(ServiceNameParam@1000 : Text;ObjectTypeParam@1003 : ',,,,,Codeunit,,,Page,Query';VAR FilterTextParam@1001 : Text);
     BEGIN
       ODataProtocolVersion := ODataProtocolVersion::V3;
@@ -119,7 +122,6 @@
     END;
 
     [TryFunction]
-    [Internal]
     PROCEDURE GenerateODataV4FilterText@26(ServiceNameParam@1000 : Text;ObjectTypeParam@1003 : ',,,,,Codeunit,,,Page,Query';VAR FilterTextParam@1001 : Text);
     BEGIN
       ODataProtocolVersion := ODataProtocolVersion::V4;
@@ -204,7 +206,7 @@
     LOCAL PROCEDURE CombineFiltersFromTables@41(VAR TenantWebService@1001 : Record 2000000168;TableItemFilterTextDictionaryParam@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.Dictionary`2";ODataClientType@1023 : ClientType) : Text;
     VAR
       KeyValuePair@1013 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.KeyValuePair`2";
-      ODataFilterGenerator@1005 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ODataFilterGenerator";
+      ODataFilterGenerator@1005 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ODataFilterGenerator";
       Filter@1021 : Text;
       Conjunction@1022 : Text;
       DataItemFilterText@1002 : Text;
@@ -340,6 +342,9 @@
       TenantWebServiceFilter@1002 : Record 6712;
       TenantWebServiceOData@1004 : Record 6710;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       // Delete the data from the OData concrete tables when a Tenant Web Service record is deleted.
       TenantWebServiceFilter.SETRANGE(TenantWebServiceID,Rec.RECORDID);
       TenantWebServiceColumns.SETRANGE(TenantWebServiceID,Rec.RECORDID);
@@ -359,10 +364,10 @@
         NavFieldName := INSSTR(NavFieldName,'Percent',i);
       NavFieldName := DELCHR(NavFieldName,'=','(.)<>%');
       NavFieldName := CONVERTSTR(NavFieldName,' ,:;?&"/-','_________');
+      NavFieldName := RemoveTrailingUnderscore(NavFieldName);
       EXIT(NavFieldName);
     END;
 
-    [Internal]
     PROCEDURE GetColumnsFromFilter@4(VAR TenantWebService@1004 : Record 2000000168;FilterText@1000 : Text;VAR ColumnList@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1");
     VAR
       TableItemFilterTextDictionary@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.Dictionary`2";
@@ -415,26 +420,23 @@
       END;
     END;
 
+    [External]
     PROCEDURE EditJournalWorksheetInExcel@15(PageCaption@1000 : Text[240];PageId@1001 : Text;JournalBatchName@1002 : Text;JournalTemplateName@1003 : Text);
     VAR
-      ApplicationManagement@1005 : Codeunit 1;
       Filter@1004 : Text;
     BEGIN
       CreateWorksheetWebService(PageCaption,PageId);
 
       Filter := STRSUBSTNO('Journal_Batch_Name eq ''%1'' and Journal_Template_Name eq ''%2''',JournalBatchName,JournalTemplateName);
-      ApplicationManagement.OnEditInExcel(PageCaption,Filter);
+      OnEditInExcel(PageCaption,Filter);
     END;
 
     PROCEDURE EditWorksheetInExcel@36(PageCaption@1000 : Text[240];PageId@1001 : Text;Filter@1002 : Text);
-    VAR
-      ApplicationManagement@1003 : Codeunit 1;
     BEGIN
       CreateWorksheetWebService(PageCaption,PageId);
-      ApplicationManagement.OnEditInExcel(PageCaption,Filter);
+      OnEditInExcel(PageCaption,Filter);
     END;
 
-    [Internal]
     PROCEDURE GenerateExcelWorkBook@37(ObjectTypeParm@1000 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text;ShowDialogParm@1003 : Boolean);
     VAR
       TenantWebService@1002 : Record 2000000168;
@@ -449,7 +451,6 @@
       GenerateExcelWorkBookWithColumns(ObjectTypeParm,ServiceNameParm,ShowDialogParm,TenantWebServiceColumns)
     END;
 
-    [Internal]
     PROCEDURE GenerateExcelWorkBookWithColumns@24(ObjectTypeParm@1000 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text;ShowDialogParm@1003 : Boolean;VAR TenantWebServiceColumns@1006 : Record 6711);
     VAR
       TenantWebService@1002 : Record 2000000168;
@@ -473,13 +474,13 @@
       FileManagement.BLOBExport(TempBlob,FileName,ShowDialogParm);
     END;
 
-    [Internal]
     PROCEDURE GenerateExcelTemplateWorkBook@39(ObjectTypeParm@1002 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text[50];ShowDialogParm@1000 : Boolean;StatementType@1012 : 'BalanceSheet,SummaryTrialBalance,CashFlowStatement,StatementOfRetainedEarnings,AgedAccountsReceivable,AgedAccountsPayable,IncomeStatement');
     VAR
-      WebService@1009 : Record 2000000076;
+      TenantWebService@1009 : Record 2000000168;
       TempBlob@1008 : TEMPORARY Record 99008535;
       MediaResources@1017 : Record 2000000182;
       FileManagement@1007 : Codeunit 419;
+      TenantManagement@1013 : Codeunit 417;
       OfficeAppInfo@1014 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.OfficeAppInfo";
       WorkbookSettingsManager@1022 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.WorkbookSettingsManager";
       SettingsObject@1025 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.DynamicsExtensionSettings";
@@ -489,8 +490,8 @@
       FileName@1005 : Text;
       TempFileName@1004 : Text[60];
     BEGIN
-      IF NOT WebService.GET(ObjectTypeParm,ServiceNameParm) THEN
-        EXIT;
+      IF NOT TenantWebService.GET(ObjectTypeParm,ServiceNameParm) THEN
+        ERROR(WebServiceErr,ServiceNameParm);
 
       OfficeAppInfo := OfficeAppInfo.OfficeAppInfo;
       OfficeAppInfo.Id := 'WA104379629';
@@ -498,7 +499,7 @@
       OfficeAppInfo.StoreType := 'OMEX';
       OfficeAppInfo.Version := '1.3.0.0';
 
-      HostName := GETURL(CLIENTTYPE::Web);
+      HostName := GetHostName;
       IF STRPOS(HostName,'?') <> 0 THEN
         HostName := COPYSTR(HostName,1,STRPOS(HostName,'?') - 1);
 
@@ -537,13 +538,14 @@
 
       SettingsObject := SettingsObject.DynamicsExtensionSettings;
       WorkbookSettingsManager.SettingsObject.Headers.Clear;
-      WorkbookSettingsManager.SettingsObject.Headers.Add('Company',WebService.CURRENTCOMPANY);
+      WorkbookSettingsManager.SettingsObject.Headers.Add('Company',TenantWebService.CURRENTCOMPANY);
       WorkbookSettingsManager.SetAppInfo(OfficeAppInfo);
       WorkbookSettingsManager.SetHostName(HostName);
+      WorkbookSettingsManager.SetAuthenticationTenant(TenantManagement.GetAadTenantId);
       WorkbookSettingsManager.SetLanguage(TypeHelper.LanguageIDToCultureName(WINDOWSLANGUAGE));
       WorkbookWriter.Close;
 
-      FileName := WebService."Service Name" + '.xltm';
+      FileName := TenantWebService."Service Name" + '.xltm';
       FileManagement.BLOBExport(TempBlob,FileName,ShowDialogParm);
     END;
 
@@ -638,10 +640,10 @@
       TenantWebServiceOData.MODIFY(TRUE);
     END;
 
-    [Internal]
     PROCEDURE CreateDataEntityExportInfo@18(VAR TenantWebService@1013 : Record 2000000168;VAR DataEntityExportInfoParam@1002 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.Export.DataEntityExportInfo";VAR TenantWebServiceColumns@1024 : Record 6711);
     VAR
       TenantWebServiceOData@1014 : Record 6710;
+      TenantManagement@1006 : Codeunit 417;
       ConnectionInfo@1010 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.Export.ConnectionInfo";
       OfficeAppInfo@1009 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.OfficeAppInfo";
       DataEntityInfo@1008 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.DataEntityInfo";
@@ -650,6 +652,7 @@
       FieldFilterCollectionNode@1003 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.FilterCollectionNode";
       FieldFilterCollectionNode2@1001 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.FilterCollectionNode";
       EntityFilterCollectionNode@1000 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.FilterCollectionNode";
+      AuthenticationOverrides@1011 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.AuthenticationOverrides";
       FilterClause@1029 : Text;
       HostName@1022 : Text;
       ServiceName@1033 : Text;
@@ -662,11 +665,16 @@
       OfficeAppInfo.StoreType := 'OMEX';
       OfficeAppInfo.Version := '1.3.0.0';
 
+      AuthenticationOverrides := AuthenticationOverrides.AuthenticationOverrides;
+      AuthenticationOverrides.Tenant := TenantManagement.GetAadTenantId;
+
       DataEntityExportInfoParam := DataEntityExportInfoParam.DataEntityExportInfo;
       DataEntityExportInfoParam.AppReference := OfficeAppInfo;
+      DataEntityExportInfoParam.Authentication := AuthenticationOverrides;
 
       ConnectionInfo := ConnectionInfo.ConnectionInfo;
-      HostName := GETURL(CLIENTTYPE::Web);
+      HostName := GetHostName;
+
       IF STRPOS(HostName,'?') <> 0 THEN
         HostName := COPYSTR(HostName,1,STRPOS(HostName,'?') - 1);
       ConnectionInfo.HostName := HostName;
@@ -1015,7 +1023,7 @@
       InsertODataRecord(TenantWebService,SelectQueryParam);
     END;
 
-    [EventSubscriber(Codeunit,1,OnEditInExcel)]
+    [EventSubscriber(Codeunit,6710,OnEditInExcel)]
     LOCAL PROCEDURE EditInExcel@34(ServiceName@1000 : Text[240];ODataFilter@1001 : Text);
     BEGIN
       IF STRPOS(ODataFilter,'$filter=') = 0 THEN
@@ -1040,6 +1048,7 @@
       Name := CONVERTSTR(Name,':','_');
 
       Name := RemoveDoubleUnderscore(Name);
+      Name := RemoveTrailingUnderscore(Name);
 
       EXIT(Name);
     END;
@@ -1053,6 +1062,12 @@
         Input := DELSTR(Input,UnderscorePos,2);
         Input := INSSTR(Input,'_',UnderscorePos);
       END;
+      EXIT(Input);
+    END;
+
+    LOCAL PROCEDURE RemoveTrailingUnderscore@46(Input@1000 : Text) : Text;
+    BEGIN
+      Input := DELCHR(Input,'>','_');
       EXIT(Input);
     END;
 
@@ -1079,10 +1094,10 @@
     END;
 
     [External]
-    PROCEDURE CreateTenantWebServiceColumnForQuery@16(TenantWebServiceRecordId@1002 : RecordID;FieldNumber@1001 : Integer;DataItem@1000 : Integer;MetaData@1007 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
+    PROCEDURE CreateTenantWebServiceColumnForQuery@16(TenantWebServiceRecordId@1002 : RecordID;FieldNumber@1001 : Integer;DataItem@1000 : Integer;MetaData@1007 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
     VAR
       TenantWebServiceColumns@1006 : Record 6711;
-      queryField@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
+      queryField@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
       FieldNameConverted@1003 : Text;
       i@1009 : Integer;
     BEGIN
@@ -1257,7 +1272,7 @@
     END;
 
     [External]
-    PROCEDURE GetTenantWebServiceMetadata@7(TenantWebService@1005 : Record 2000000168;VAR TenantWebServiceMetadata@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
+    PROCEDURE GetTenantWebServiceMetadata@7(TenantWebService@1005 : Record 2000000168;VAR TenantWebServiceMetadata@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
     VAR
       ObjectMetadata@1003 : Record 2000000071;
       inStream@1002 : InStream;
@@ -1270,6 +1285,53 @@
       ObjectMetadata.CALCFIELDS(Metadata);
       ObjectMetadata.Metadata.CREATEINSTREAM(inStream,TEXTENCODING::Windows);
       TenantWebServiceMetadata := TenantWebServiceMetadata.FromStream(inStream);
+    END;
+
+    [External]
+    PROCEDURE IsPPE@38() : Boolean;
+    VAR
+      EnvironmentMgt@1000 : Codeunit 9005;
+    BEGIN
+      EXIT(EnvironmentMgt.IsPPE);
+    END;
+
+    [External]
+    PROCEDURE IsSaaS@40() : Boolean;
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+    BEGIN
+      EXIT(PermissionManager.SoftwareAsAService);
+    END;
+
+    LOCAL PROCEDURE GetExcelAddinProviderServiceUrl@42() : Text;
+    VAR
+      TenantManagement@1000 : Codeunit 417;
+    BEGIN
+      IF TenantManagement.IsSandbox THEN
+        ERROR(SandboxErr);
+
+      IF IsPPE THEN
+        EXIT(ExcelAddinProviderUrlPPETxt);
+      EXIT(ExcelAddinProviderUrlTxt);
+    END;
+
+    [External]
+    PROCEDURE GetHostName@43() : Text;
+    BEGIN
+      IF IsSaaS THEN
+        EXIT(GetExcelAddinProviderServiceUrl);
+      EXIT(GETURL(CLIENTTYPE::Web));
+    END;
+
+    [EventSubscriber(Codeunit,2000000006,OnEditInExcel)]
+    LOCAL PROCEDURE ReRaiseOnEditInExcel@50(ServiceName@1000 : Text[240];ODataFilter@1001 : Text);
+    BEGIN
+      OnEditInExcel(ServiceName,ODataFilter)
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEditInExcel@47(ServiceName@1000 : Text[240];ODataFilter@1001 : Text);
+    BEGIN
     END;
 
     BEGIN

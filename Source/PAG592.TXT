@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Änderungsprotokoll Einrichtung;
                ENU=Change Log Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table402;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichten;
                                 ENU=New,Process,Report,Setup];
     OnOpenPage=BEGIN
@@ -65,7 +67,11 @@
                 ToolTipML=[DEU=Gibt an, dass das Änderungsprotokoll aktiv ist.;
                            ENU=Specifies that the change log is active.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Change Log Activated" }
+                SourceExpr="Change Log Activated";
+                OnValidate=BEGIN
+                             ConfirmActivationOfChangeLog;
+                           END;
+                            }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -83,6 +89,20 @@
   }
   CODE
   {
+    VAR
+      ActivateChangeLogQst@1000 : TextConst 'DEU=Durch die Aktivierung des Änderungsprotokolls kann die Leistung beeinträchtigt werden, insbesondere, wenn Sie Entitäten überwachen, die sich häufig ändern. Sollen Änderungen protokolliert werden?;ENU=Turning on the Change Log might slow things down, especially if you are monitoring entities that often change. Do you want to log changes?';
+
+    LOCAL PROCEDURE ConfirmActivationOfChangeLog@1();
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+    BEGIN
+      IF NOT "Change Log Activated" THEN
+        EXIT;
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT;
+      IF NOT CONFIRM(ActivateChangeLogQst,TRUE) THEN
+        ERROR('');
+    END;
 
     BEGIN
     END.

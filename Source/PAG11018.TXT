@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Umsatzsteuervoranmeldung an, für die der Eintrag erstellt wurde.;
                            ENU=Specifies the number of the Sales VAT Advance Notification for which the entry was created.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales VAT Adv. Notif. No.";
                 Visible=FALSE }
 

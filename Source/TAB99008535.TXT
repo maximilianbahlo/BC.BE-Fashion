@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,9 @@
   {
     VAR
       GlobalInStream@1000 : InStream;
+      GlobalOutStream@1012 : OutStream;
       ReadLinesInitialized@1001 : Boolean;
+      WriteLinesInitialized@1013 : Boolean;
       NoContentErr@1002 : TextConst 'DEU=Das BLOB-Feld ist leer.;ENU=The BLOB field is empty.';
       UnknownImageTypeErr@1003 : TextConst 'DEU=Unbekannter Bildtyp.;ENU=Unknown image type.';
       XmlCannotBeLoadedErr@1004 : TextConst 'DEU=XML kann nicht geladen werden.;ENU=The XML cannot be loaded.';
@@ -81,6 +83,14 @@
     END;
 
     [External]
+    PROCEDURE StartWritingTextLines@13(Encoding@1000 : TextEncoding);
+    BEGIN
+      CLEAR(Blob);
+      Blob.CREATEOUTSTREAM(GlobalOutStream,Encoding);
+      WriteLinesInitialized := TRUE;
+    END;
+
+    [External]
     PROCEDURE MoreTextLines@9() : Boolean;
     BEGIN
       IF NOT ReadLinesInitialized THEN
@@ -97,6 +107,14 @@
         EXIT('');
       GlobalInStream.READTEXT(ContentLine);
       EXIT(ContentLine);
+    END;
+
+    [External]
+    PROCEDURE WriteTextLine@14(Content@1000 : Text);
+    BEGIN
+      IF NOT WriteLinesInitialized THEN
+        StartWritingTextLines(TEXTENCODING::Windows);
+      GlobalOutStream.WRITETEXT(Content);
     END;
 
     [External]
@@ -167,6 +185,22 @@
       IF NOT TryGetImageFormatAsTxt(ImageFormatAsTxt) THEN
         ERROR(UnknownImageTypeErr);
       EXIT(ImageFormatAsTxt);
+    END;
+
+    [TryFunction]
+    [External]
+    PROCEDURE TryDownloadFromUrl@21(Url@1000 : Text);
+    VAR
+      FileManagement@1004 : Codeunit 419;
+      WebClient@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebClient";
+      MemoryStream@1002 : DotNet "'mscorlib'.System.IO.MemoryStream";
+      OutStr@1003 : OutStream;
+    BEGIN
+      FileManagement.IsAllowedPath(Url,FALSE);
+      WebClient := WebClient.WebClient;
+      MemoryStream := MemoryStream.MemoryStream(WebClient.DownloadData(Url));
+      Blob.CREATEOUTSTREAM(OutStr);
+      COPYSTREAM(OutStr,MemoryStream);
     END;
 
     [TryFunction]

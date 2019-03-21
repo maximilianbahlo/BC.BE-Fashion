@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Analysearten;
                ENU=Analysis Types];
+    ApplicationArea=#SalesAnalysis,#PurchaseAnalysis,#InventoryAnalysis;
     SourceTable=Table7113;
     DataCaptionFields=Code;
     PageType=List;
+    UsageCategory=Administration;
     OnAfterGetRecord=BEGIN
                        ItemLedgerEntryTypeFilterOnFor(FORMAT("Item Ledger Entry Type Filter"));
                        ValueEntryTypeFilterOnFormat(FORMAT("Value Entry Type Filter"));

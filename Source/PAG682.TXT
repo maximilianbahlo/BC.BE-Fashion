@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -114,7 +114,7 @@
     { 7   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Drucker an, auf dem der geplante Bericht gedruckt werden soll.;
                            ENU=Specifies the printer to use to print the scheduled report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Printer Name";
                 Importance=Additional;
                 Enabled="Report Output Type" = "Report Output Type"::Print }

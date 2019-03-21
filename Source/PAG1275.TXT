@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Belegaustauschdienst - Einrichtung;
                ENU=Document Exchange Service Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table1275;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Verschlüsselung;
                                 ENU=New,Process,Page,Encryption];
     ShowFilter=No;
@@ -104,7 +106,7 @@
                                  ENU=Encryption Management];
                       ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
                                  ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9905;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -163,8 +165,8 @@
                 ShowMandatory=TRUE }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist. Wenn Sie den Dienst aktivieren, werden mindestens zwei Aufgabenwarteschlangenposten zum Verarbeiten des Datenverkehrs elektronischer Belege in und aus Microsoft Dynamics NAV erstellt.;
-                           ENU=Specifies if the service is enabled. When you enable the service, at least two job queue entries are created to process the traffic of electronic documents in and out of Microsoft Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist. Wenn Sie den Dienst aktivieren, werden mindestens zwei Aufgabenwarteschlangenposten zum Verarbeiten des Datenverkehrs elektronischer Belege in und aus Microsoft Dynamics 365 erstellt.;
+                           ENU=Specifies if the service is enabled. When you enable the service, at least two job queue entries are created to process the traffic of electronic documents in and out of Microsoft Dynamics 365.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Enabled;
                 OnValidate=BEGIN

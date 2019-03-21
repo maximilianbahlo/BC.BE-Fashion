@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kreditor - Saldo nach Perioden;
                ENU=Vendor - Summary Aging];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
                 BEGIN
@@ -19,6 +20,7 @@
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -316,7 +318,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt den Beginn der Periode an, die vom Bericht abgedeckt ist, der fällige Beträge auflistet, die jedem Kreditor geschuldet werden.;
                              ENU=Specifies the beginning of the period covered by the report that lists payables owed to each vendor.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
                   SourceExpr=PeriodStartDate[2] }
 
@@ -325,7 +327,7 @@
                              ENU=Period Length];
                   ToolTipML=[DEU=Gibt an, wie lang die einzelnen drei Perioden sind. Für einen Monat geben Sie beispielsweise "1M" ein.;
                              ENU=Specifies the length of each of the three periods. For example, enter "1M" for one month.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength }
 
       { 3   ;2   ;Field     ;
@@ -333,7 +335,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
                              ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintAmountsInLCY }
 
     }

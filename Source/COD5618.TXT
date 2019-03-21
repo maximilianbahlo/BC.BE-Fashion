@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -106,6 +106,7 @@
     VAR
       FADeprBook@1001 : Record 5612;
       DepreciationCalc@1002 : Codeunit 5616;
+      AccountingPeriodMgt@1006 : Codeunit 360;
       DaysInPeriod@1003 : Integer;
       TotalNoOfDays@1004 : Integer;
       PeriodNo@1005 : Integer;
@@ -116,16 +117,19 @@
           Text000,
           DeprTableHeader.TABLECAPTION,DeprTableHeader.FIELDCAPTION(Code),DeprTableHeader.Code);
 
-      IF DeprTableHeader."Period Length" = DeprTableHeader."Period Length"::Period THEN BEGIN
-        AccountingPeriod.SETFILTER("Starting Date",'>=%1',FirstUserDefinedDeprDate);
-        IF AccountingPeriod.FIND('-') THEN ;
-        IF AccountingPeriod."Starting Date" <> FirstUserDefinedDeprDate THEN
-          ERROR(
-            Text001,
-            FADeprBook.FIELDCAPTION("First User-Defined Depr. Date"),FirstUserDefinedDeprDate,
-            AccountingPeriod.TABLECAPTION,AccountingPeriod.FIELDCAPTION("Starting Date"),
-            AccountingPeriod."Starting Date");
-      END;
+      IF DeprTableHeader."Period Length" = DeprTableHeader."Period Length"::Period THEN
+        IF AccountingPeriod.ISEMPTY THEN
+          AccountingPeriodMgt.InitDefaultAccountingPeriod(AccountingPeriod,FirstUserDefinedDeprDate)
+        ELSE BEGIN
+          AccountingPeriod.SETFILTER("Starting Date",'>=%1',FirstUserDefinedDeprDate);
+          IF AccountingPeriod.FIND('-') THEN ;
+          IF AccountingPeriod."Starting Date" <> FirstUserDefinedDeprDate THEN
+            ERROR(
+              Text001,
+              FADeprBook.FIELDCAPTION("First User-Defined Depr. Date"),FirstUserDefinedDeprDate,
+              AccountingPeriod.TABLECAPTION,AccountingPeriod.FIELDCAPTION("Starting Date"),
+              AccountingPeriod."Starting Date");
+        END;
       CASE DeprTableHeader."Period Length" OF
         DeprTableHeader."Period Length"::Period:
           DaysInPeriod := 0;

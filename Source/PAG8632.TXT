@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Konfigurierter Vorschlag;
-               ENU=Config. Worksheet];
+    CaptionML=[DEU=Konfigurationsvorschlag;
+               ENU=Configuration Worksheet];
+    ApplicationArea=#Suite;
     SourceTable=Table8622;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Vertical Sorting);
     PageType=List;
+    UsageCategory=Tasks;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel,Anzeigen;
                                 ENU=New,Process,Report,Excel,Show];
     OnOpenPage=BEGIN
@@ -184,8 +186,8 @@
       { 36      ;2   ;Action    ;
                       CaptionML=[DEU=Fehler;
                                  ENU=Errors];
-                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
-                                 ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Dynamics NAV and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
+                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration aufgetreten sind. Wenn Sie beispielsweise einen Debitor in Business Central importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
+                                 ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Business Central and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ErrorLog;
                       OnAction=BEGIN
@@ -372,8 +374,8 @@
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=In Vorlage exportieren;
                                  ENU=Export to Template];
-                      ToolTipML=[DEU=Die Daten in eine Excel-Arbeitsmappe exportieren, die als Vorlage dient, die auf der Struktur einer vorhandenen Datenbanktabelle basiert. Sie können die Vorlage dann verwenden, um Debitorendaten in einem konsistenten Format für den späteren Import in Dynamics NAV zu erfassen.;
-                                 ENU=Export the data to an Excel workbook to serve as a template that is based on the structure of an existing database table quickly. You can then use the template to gather together customer data in a consistent format for later import into Dynamics NAV.];
+                      ToolTipML=[DEU=Die Daten in eine Excel-Arbeitsmappe exportieren, die als Vorlage dient, die auf der Struktur einer vorhandenen Datenbanktabelle basiert. Sie können die Vorlage dann verwenden, um Debitorendaten in einem konsistenten Format für den späteren Import in Dynamics 365 zu erfassen.;
+                                 ENU=Export the data to an Excel workbook to serve as a template that is based on the structure of an existing database table quickly. You can then use the template to gather together customer data in a consistent format for later import into Dynamics 365.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -416,7 +418,7 @@
                                  ENU=Create G/L Journal Lines];
                       ToolTipML=[DEU=Die Fibu-Buch.-Blattzeilen für die Übertragung der alten Salden, die in den neuen Mandanten übertragen werden, erstellen.;
                                  ENU=Create G/L journal lines for the legacy account balances that you will transfer to the new company.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 8610;
                       Image=Report }
       { 52      ;2   ;Action    ;
@@ -506,8 +508,8 @@
                 SourceExpr="Package Exists" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Dynamics NAV-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
-                           ENU=Specifies the ID of the Dynamics NAV user who is responsible for the configuration worksheet.];
+                ToolTipML=[DEU=Gibt die ID des Business Central-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
+                           ENU=Specifies the ID of the Business Central user who is responsible for the configuration worksheet.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Responsible ID" }
 
@@ -554,7 +556,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Konfiguration Dimensionen als Spalten enthält. Wenn Sie das Kontrollkästchen "Dimensionen als Spalten" aktivieren, sind die Dimensionen in dem für die Konfiguration erstellten Excel-Arbeitsblatt enthalten. Zum Aktivieren dieses Kontrollkästchens müssen die Tabellen "Vorgabedimension" und "Dimensionswert" im Konfigurationspaket enthalten sein.;
                            ENU=Specifies whether the configuration includes dimensions as columns. When you select the Dimensions as Columns check box, the dimensions are included in the Excel worksheet that you create for configuration. In order to select this check box, you must include the Default Dimension and Dimension Value tables in the configuration package.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimensions as Columns" }
 
     { 8   ;2   ;Field     ;
@@ -566,7 +568,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Fragengruppen an, die im Konfigurationsfragebogen enthalten sind.;
                            ENU=Specifies the number of question groups that are contained on the configuration questionnaire.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="No. of Question Groups";
                 Visible=FALSE }
@@ -616,7 +618,7 @@
     { 41  ;1   ;Part      ;
                 CaptionML=[DEU=Links;
                            ENU=Links];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }

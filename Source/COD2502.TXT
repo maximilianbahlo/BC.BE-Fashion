@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,13 +18,19 @@
 
     [External]
     PROCEDURE LicenseCount@1(ProductId@1000 : Text;SkuId@1001 : Text) : Integer;
+    BEGIN
+      EXIT(GetIsvLicenseCount(ProductId,SkuId,''));
+    END;
+
+    [External]
+    PROCEDURE GetIsvLicenseCount@3(ProductId@1000 : Text;SkuId@1001 : Text;IsvPrefix@1003 : Text) : Integer;
     VAR
-      ExtensionLicenseInformationProvider@1002 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ExtensionLicenseInformationProvider";
+      DotNet_ExtLicInfoProvider@1002 : Codeunit 3017;
     BEGIN
       IF (ProductId = '') OR (SkuId = '') THEN
         EXIT(-1);
 
-      EXIT(ExtensionLicenseInformationProvider.ALLicenseCount(ProductId,SkuId));
+      EXIT(DotNet_ExtLicInfoProvider.ALLicenseCount(ProductId,SkuId,IsvPrefix));
     END;
 
     BEGIN

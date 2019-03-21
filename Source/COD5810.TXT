@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,18 +19,22 @@
 
             MODIFY;
 
-            AccPeriod.SETRANGE("New Fiscal Year",TRUE);
-            AccPeriod.FIND('-');
-            IF AccPeriod.Closed THEN BEGIN
-              AccPeriod.SETRANGE(Closed,FALSE);
+            IF AccPeriod.ISEMPTY THEN
+              StartingValuationDate := CALCDATE('<-CY>',WORKDATE)
+            ELSE BEGIN
+              AccPeriod.SETRANGE("New Fiscal Year",TRUE);
               AccPeriod.FIND('-');
-              StartingValuationDate := AccPeriod."Starting Date";
+              IF AccPeriod.Closed THEN BEGIN
+                AccPeriod.SETRANGE(Closed,FALSE);
+                AccPeriod.FIND('-');
+                StartingValuationDate := AccPeriod."Starting Date";
+              END;
+              REPEAT
+                AccPeriod."Average Cost Period" := "Average Cost Period";
+                AccPeriod."Average Cost Calc. Type" := "Average Cost Calc. Type";
+                AccPeriod.MODIFY;
+              UNTIL AccPeriod.NEXT = 0;
             END;
-            REPEAT
-              AccPeriod."Average Cost Period" := "Average Cost Period";
-              AccPeriod."Average Cost Calc. Type" := "Average Cost Calc. Type";
-              AccPeriod.MODIFY;
-            UNTIL AccPeriod.NEXT = 0;
 
             ProcessItemsFromDate(StartingValuationDate);
 
@@ -59,57 +63,23 @@
       Text001@1009 : TextConst 'DEU=Artikelnr.       #1######\;ENU=Item No.       #1######\';
       Text002@1008 : TextConst 'DEU=Bewertungsdatum  #2######;ENU=Valuation Date #2######';
 
-    [Internal]
-    PROCEDURE UpdateAvgCostFromAccPeriodChg@1(VAR AccPeriod@1004 : Record 50;PrevAccPeriod@1008 : Record 50;UpdateType@1000 : ' ,Insert,Modify,Delete,Rename');
+    PROCEDURE UpdateAvgCostFromAccPeriodChg@1(AccPeriod@1004 : Record 50);
     VAR
-      AccPeriod2@1006 : Record 50;
       StartingValuationDate@1002 : Date;
     BEGIN
       IF NOT InvtSetup.GET THEN
         EXIT;
 
-      WITH AccPeriod DO BEGIN
-        IF NOT ("New Fiscal Year" OR PrevAccPeriod."New Fiscal Year" OR
-                (InvtSetup."Average Cost Period" = InvtSetup."Average Cost Period"::"Accounting Period"))
-        THEN
-          EXIT;
+      IF NOT (AccPeriod."New Fiscal Year" OR
+              (InvtSetup."Average Cost Period" = InvtSetup."Average Cost Period"::"Accounting Period"))
+      THEN
+        EXIT;
 
-        StartingValuationDate := 0D;
-        AccPeriod2 := AccPeriod;
-        CASE UpdateType OF
-          UpdateType::Insert:
-            INSERT;
-          UpdateType::Delete:
-            DELETE;
-          UpdateType::Modify:
-            MODIFY;
-          UpdateType::Rename:
-            BEGIN
-              INSERT;
-              PrevAccPeriod.DELETE;
-              IF (PrevAccPeriod."Starting Date" < "Starting Date") AND
-                 (PrevAccPeriod."Starting Date" <> 0D)
-              THEN
-                AccPeriod2 := PrevAccPeriod;
-            END;
-        END;
+      StartingValuationDate := 0D;
 
-        IF AccPeriod2.NEXT(-1) <> 0 THEN
-          StartingValuationDate := AccPeriod2."Starting Date";
-        ProcessItemsFromDate(StartingValuationDate);
-
-        CASE UpdateType OF
-          UpdateType::Insert:
-            DELETE;
-          UpdateType::Delete:
-            INSERT;
-          UpdateType::Rename:
-            BEGIN
-              DELETE;
-              PrevAccPeriod.INSERT;
-            END;
-        END;
-      END;
+      IF AccPeriod.NEXT(-1) <> 0 THEN
+        StartingValuationDate := AccPeriod."Starting Date";
+      ProcessItemsFromDate(StartingValuationDate);
     END;
 
     LOCAL PROCEDURE ProcessItemsFromDate@3(StartingValuationDate@1000 : Date);
@@ -191,6 +161,52 @@
         EXIT(TRUE);
       END;
       EXIT(FALSE);
+    END;
+
+    [EventSubscriber(Table,50,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UpdateAvgCostOnAfterDeleteAccountingPeriod@2(VAR Rec@1000 : Record 50;RunTrigger@1001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      UpdateAvgCostFromAccPeriodChg(Rec);
+    END;
+
+    [EventSubscriber(Table,50,OnAfterInsertEvent)]
+    LOCAL PROCEDURE UpdateAvgCostOnAfterInsertAccountingPeriod@4(VAR Rec@1000 : Record 50;RunTrigger@1001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      UpdateAvgCostFromAccPeriodChg(Rec);
+    END;
+
+    [EventSubscriber(Table,50,OnAfterModifyEvent)]
+    LOCAL PROCEDURE UpdateAvgCostOnAfterModifyAccountingPeriod@5(VAR Rec@1000 : Record 50;VAR xRec@1001 : Record 50;RunTrigger@1002 : Boolean);
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      UpdateAvgCostFromAccPeriodChg(Rec);
+    END;
+
+    [EventSubscriber(Table,50,OnAfterRenameEvent)]
+    LOCAL PROCEDURE UpdateAvgCostOnAfterRenameAccountingPeriod@7(VAR Rec@1000 : Record 50;VAR xRec@1001 : Record 50;RunTrigger@1002 : Boolean);
+    VAR
+      AccountingPeriod@1003 : Record 50;
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT (Rec."New Fiscal Year" OR xRec."New Fiscal Year") THEN
+        EXIT;
+
+      IF (xRec."Starting Date" < Rec."Starting Date") AND (xRec."Starting Date" <> 0D) THEN
+        AccountingPeriod := xRec
+      ELSE
+        AccountingPeriod := Rec;
+
+      UpdateAvgCostFromAccPeriodChg(AccountingPeriod);
     END;
 
     BEGIN

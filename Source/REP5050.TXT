@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kontakt - Liste;
-               ENU=Contact - List];
+    CaptionML=[DEU=Kontaktliste;
+               ENU=Contact List];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ContactFilter := Contact.GETFILTERS;
 
@@ -17,6 +18,7 @@
                   RecPerPageNum := 4;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

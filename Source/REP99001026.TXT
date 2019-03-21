@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -159,6 +159,7 @@
                                   InvtProfileOffsetting@1010 : Codeunit 99000854;
                                   ReqQty@1007 : Decimal;
                                   WithInventory@1008 : Boolean;
+                                  IsHandled@1012 : Boolean;
                                 BEGIN
                                   BlockDynamicTracking(TRUE);
                                   VALIDATE("Routing Link Code");
@@ -219,8 +220,13 @@
                                     ProdOrder.VALIDATE("Source No.","Item No.");
                                     ProdOrder.VALIDATE(Quantity,ReqQty);
                                     ProdOrder."Location Code" := "Location Code";
+                                    OnProdOrderCompOnAfterGetRecordOnBeforeProdOrderModify(ProdOrder,MainProdOrder,"Prod. Order Component");
                                     ProdOrder.MODIFY;
-                                    CreateProdOrderLines.Copy(ProdOrder,1,"Variant Code",TRUE);
+
+                                    IsHandled := FALSE;
+                                    OnProdOrderCompOnAfterGetRecordOnBeforeCreateProdOrderLines(ProdOrder,IsHandled);
+                                    IF NOT IsHandled THEN
+                                      CreateProdOrderLines.Copy(ProdOrder,1,"Variant Code",TRUE);
                                     ProdOrderLine.SETRANGE(Status,ProdOrder.Status);
                                     ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrder."No.");
                                     ProdOrderLine.FIND('-');
@@ -390,6 +396,16 @@
 
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterLastProdOrderRtngLine@1001(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProdOrderCompOnAfterGetRecordOnBeforeProdOrderModify@4(VAR ProdOrder@1000 : Record 5405;MainProdOrder@1001 : Record 5405;ProdOrderComp@1002 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProdOrderCompOnAfterGetRecordOnBeforeCreateProdOrderLines@5(VAR ProdOrder@1000 : Record 5405;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

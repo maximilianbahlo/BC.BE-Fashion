@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -84,6 +84,28 @@
                             END;
                              }
 
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Anhänge;
+                           ENU=Attachments];
+                GroupType=Group }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Belege;
+                           ENU=Documents];
+                ToolTipML=[DEU=Gibt die Anzahl von Anhängen an.;
+                           ENU=Specifies the number of attachments.];
+                ApplicationArea=#All;
+                SourceExpr="Attached Doc Count";
+                OnDrillDown=VAR
+                              DocumentAttachmentDetails@1001 : Page 1173;
+                              RecRef@1000 : RecordRef;
+                            BEGIN
+                              RecRef.GETTABLE(Rec);
+                              DocumentAttachmentDetails.OpenForRecRef(RecRef);
+                              DocumentAttachmentDetails.RUNMODAL;
+                            END;
+                             }
+
   }
   CODE
   {
@@ -99,8 +121,7 @@
     BEGIN
       IF Type = Type::Item THEN BEGIN
         Item.GET("No.");
-        // PAGE.RUN(PAGE::"Item Card",Item);
-        Item.OpenItemDetailsPage_FN(Item);  // Fashion
+        PAGE.RUN(PAGE::"Item Card",Item);
       END;
     END;
 

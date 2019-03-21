@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
     OnDelete=BEGIN
                StdServiceLine.RESET;
                StdServiceLine.SETRANGE("Standard Service Code",Code);
-               IF FINDSET THEN
+               IF NOT StdServiceLine.ISEMPTY THEN
                  StdServiceLine.DELETEALL(TRUE);
              END;
 
@@ -128,6 +128,7 @@
 
           IF StdServLine.InsertLine THEN BEGIN
             ServLine."Line No." := GetNextLineNo(ServLine);
+            OnBeforeInsertServLine(ServLine);
             ServLine.INSERT(TRUE);
             InsertExtendedText(ServLine);
           END;
@@ -162,6 +163,11 @@
       ServLine."Dimension Set ID" :=
         DimensionManagement.GetCombinedDimensionSetID(
           DimensionSetIDArr,ServLine."Shortcut Dimension 1 Code",ServLine."Shortcut Dimension 2 Code");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertServLine@2(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

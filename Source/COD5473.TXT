@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -237,6 +237,7 @@
     PROCEDURE UpdateSocialNetworks@9(SocialLinksString@1000 : Text);
     VAR
       O365SocialNetwork@1001 : Record 2122;
+      TempO365SocialNetwork@1008 : TEMPORARY Record 2122;
       JSONMgt@1002 : Codeunit 5459;
       JArray@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
       JObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -250,25 +251,40 @@
         FOREACH JObject IN JArray DO BEGIN
           JSONMgt.GetPropertyValueFromJObjectByName(JObject,'displayName',FieldVariant);
           DisplayName := FORMAT(FieldVariant);
-          JSONMgt.GetPropertyValueFromJObjectByName(JObject,'address',FieldVariant);
-          Address := FORMAT(FieldVariant);
-          IF (DisplayName <> '') AND (Address <> '') THEN BEGIN
+          IF DisplayName <> '' THEN BEGIN
+            JSONMgt.GetPropertyValueFromJObjectByName(JObject,'address',FieldVariant);
+            Address := FORMAT(FieldVariant);
             O365SocialNetwork.FILTERGROUP(-1);
             O365SocialNetwork.SETRANGE(Code,DisplayName);
             O365SocialNetwork.SETRANGE(Name,DisplayName);
             IF O365SocialNetwork.FINDFIRST THEN BEGIN
-              O365SocialNetwork.URL := COPYSTR(Address,1,MAXSTRLEN(O365SocialNetwork.URL));
-              O365SocialNetwork.MODIFY;
+              O365SocialNetwork.VALIDATE(URL,COPYSTR(Address,1,MAXSTRLEN(O365SocialNetwork.URL)));
+              O365SocialNetwork.MODIFY(TRUE);
             END ELSE BEGIN
               O365SocialNetwork.INIT;
               O365SocialNetwork.Code := COPYSTR(DisplayName,1,MAXSTRLEN(O365SocialNetwork.Code));
               O365SocialNetwork.Name := COPYSTR(DisplayName,1,MAXSTRLEN(O365SocialNetwork.Name));
-              O365SocialNetwork.URL := COPYSTR(Address,1,MAXSTRLEN(O365SocialNetwork.URL));
+              O365SocialNetwork.VALIDATE(URL,COPYSTR(Address,1,MAXSTRLEN(O365SocialNetwork.URL)));
               O365SocialNetwork.INSERT(TRUE);
+            END;
+            IF NOT TempO365SocialNetwork.GET(DisplayName) THEN BEGIN
+              TempO365SocialNetwork.INIT;
+              TempO365SocialNetwork.Code := COPYSTR(DisplayName,1,MAXSTRLEN(TempO365SocialNetwork.Code));
+              TempO365SocialNetwork.INSERT;
             END;
           END;
         END;
       END;
+      O365SocialNetwork.RESET;
+      IF O365SocialNetwork.FINDSET THEN
+        REPEAT
+          IF NOT TempO365SocialNetwork.GET(O365SocialNetwork.Code) THEN
+            IF O365SocialNetwork."Media Resources Ref" <> '' THEN BEGIN
+              O365SocialNetwork.VALIDATE(URL,'');
+              O365SocialNetwork.MODIFY(TRUE);
+            END ELSE
+              O365SocialNetwork.DELETE(TRUE);
+        UNTIL O365SocialNetwork.NEXT = 0;
     END;
 
     [External]

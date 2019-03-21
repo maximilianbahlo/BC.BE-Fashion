@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 14=R;
     CaptionML=[DEU=Lagerplatzjournal - Menge;
                ENU=Warehouse Register - Quantity];
+    ApplicationArea=#Warehouse;
     OnPreReport=BEGIN
                   WhseRegFilter := "Warehouse Register".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

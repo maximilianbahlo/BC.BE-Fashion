@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -212,13 +212,16 @@
                 CaptionML=[@@@={Locked};
                            DEU=UnitOfMeasureId;
                            ENU=UnitOfMeasureId];
+                ToolTipML=[DEU=Legt die Einheit fest.;
+                           ENU=Specifies Unit of Measure.];
                 ApplicationArea=#All;
-                SourceExpr="Unit of Measure Id";
+                SourceExpr=UnitOfMeasureId;
                 OnValidate=VAR
                              SalesInvoiceAggregator@1001 : Codeunit 5477;
                              GraphMgtSalesInvLines@1004 : Codeunit 5476;
                              BlankGUID@1003 : GUID;
                            BEGIN
+                             VALIDATE("Unit of Measure Id",UnitOfMeasureId);
                              SalesInvoiceAggregator.VerifyCanUpdateUOM(Rec);
 
                              IF (UnitOfMeasureJSON = 'null') AND ("Unit of Measure Id" <> BlankGUID) THEN
@@ -482,6 +485,7 @@
       BothItemIdAndAccountIdAreSpecifiedErr@1014 : TextConst 'DEU=Sowohl itemId als auch accountId werden angegeben. Geben Sie nur einen der Werte an.;ENU=Both itemId and accountId are specified. Specify only one of them.';
       UnitOfMeasureValuesDontMatchErr@1011 : TextConst '@@@={Locked};DEU=The unit of measure values do not match to a specific Unit of Measure.;ENU=The unit of measure values do not match to a specific Unit of Measure.';
       UnitOfMeasureIdDoesNotMatchAUnitOfMeasureErr@1004 : TextConst '@@@={Locked};DEU=The "unitOfMeasureId" does not match to a Unit of Measure.;ENU=The "unitOfMeasureId" does not match to a Unit of Measure.';
+      UnitOfMeasureId@1013 : GUID;
 
     LOCAL PROCEDURE RegisterFieldSet@1(FieldNo@1000 : Integer);
     VAR
@@ -507,6 +511,7 @@
 
       CLEAR(Item);
       CLEAR(UnitOfMeasureJSON);
+      CLEAR(UnitOfMeasureId);
       CLEAR(InsertItem);
       CLEAR(LineObjectDetailsJSON);
     END;
@@ -518,6 +523,7 @@
     BEGIN
       LineObjectDetailsJSON := GraphMgtComplexTypes.GetSalesLineDescriptionComplexType(Rec);
       UnitOfMeasureJSON := GraphMgtSalesInvLines.GetUnitOfMeasureJSON(Rec);
+      UnitOfMeasureId := "Unit of Measure Id";
     END;
 
     LOCAL PROCEDURE RegisterItemFieldSet@11(FieldNo@1000 : Integer);

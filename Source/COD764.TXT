@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
       ChartDescriptionMsg@1000 : TextConst 'DEU=Zeigt die ausstehenden Zahlungsbeträge an Kreditoren zusammengefasst für den ausgewählten Zeitraum.\\Die erste Spalte zeigt den Betrag an ausstehenden Zahlungen, die nicht nach dem Fälligkeitsdatum liegen. Die folgende(n) Spalte(n) zeigt/zeigen überfällige Beträge innerhalb des ausgewählten Zeitraums ab dem Fälligkeitsdatum der Zahlung. Das Diagramm enthält die Beträge der überfälligen Zahlungen bis zu fünf Jahre zurück ab dem heutigen Datum je nach ausgewähltem Zeitraum.;ENU=Shows pending payment amounts to vendors summed for a period that you select.\\The first column shows the amount on pending payments that are not past the due date. The following column or columns show overdue amounts within the selected period from the payment due date. The chart shows overdue payment amounts going back up to five years from today''s date depending on the period that you select.';
       ChartPerVendorDescriptionMsg@1001 : TextConst 'DEU=Zeigt den ausstehenden Zahlungsbetrag an den Kreditor zusammengefasst für den ausgewählten Zeitraum.\Die erste Spalte zeigt den Betrag an ausstehenden Zahlungen, die nicht nach dem Fälligkeitsdatum liegen. Die folgende(n) Spalte(n) zeigt/zeigen überfällige Beträge innerhalb des ausgewählten Zeitraums ab dem Fälligkeitsdatum der Zahlung. Das Diagramm enthält die Beträge der überfälligen Zahlungen bis zu fünf Jahre zurück ab dem heutigen Datum je nach ausgewähltem Zeitraum.;ENU=Shows pending payment amount to the vendor summed for a period that you select.\The first column shows the amount on pending payments that are not past the due date. The following column or columns show overdue amounts within the selected period from the payment due date. The chart shows overdue payment amounts going back up to five years from today''s date depending on the period that you select.';
 
-    [Internal]
+    [External]
     PROCEDURE UpdateData@7(VAR BusChartBuf@1000 : Record 485;VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;
@@ -44,7 +44,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateDataPerVendor@2(VAR BusChartBuf@1000 : Record 485;VendorNo@1007 : Code[20];VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;

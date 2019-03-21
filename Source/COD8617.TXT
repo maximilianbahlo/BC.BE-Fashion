@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -89,7 +89,6 @@
       EXIT(TypeHelper.GetOptionNo(Value,OptionString));
     END;
 
-    [Internal]
     PROCEDURE GetRelationInfoByIDs@45(TableNo@1010 : Integer;FieldNo@1009 : Integer;VAR RelationTableNo@1000 : Integer;VAR RelationFieldNo@1001 : Integer) : Boolean;
     VAR
       Field@1008 : Record 2000000041;
@@ -127,7 +126,6 @@
       EXIT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE GetRelationTableID@1(TableID@1001 : Integer;FieldID@1003 : Integer) : Integer;
     VAR
       RecRef@1002 : RecordRef;
@@ -140,7 +138,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE IsRelationInKeyFields@2(TableNo@1000 : Integer;FieldNo@1001 : Integer) : Boolean;
     VAR
       RecRef@1004 : RecordRef;
@@ -158,7 +155,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE ValidateFieldRefRelationAgainstCompanyData@44(FieldRef@1009 : FieldRef;VAR ConfigPackageFieldOrder@1001 : Record 8616) : Text[250];
     VAR
       ConfigTryValidate@1005 : Codeunit 8613;
@@ -200,13 +196,13 @@
         UNTIL ConfigPackageFieldOrder.NEXT = 0;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE EvaluateValue@5(VAR FieldRef@1000 : FieldRef;Value@1002 : Text[250];XMLValue@1015 : Boolean) : Text[250];
     BEGIN
       EXIT(EvaluateValueBase(FieldRef,Value,XMLValue,FALSE));
     END;
 
-    [Internal]
+    [External]
     PROCEDURE EvaluateValueWithValidate@15(VAR FieldRef@1000 : FieldRef;Value@1002 : Text[250];XMLValue@1015 : Boolean) : Text[250];
     BEGIN
       EXIT(EvaluateValueBase(FieldRef,Value,XMLValue,TRUE));
@@ -483,7 +479,7 @@
       EXIT(9);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE IsKeyField@30(TableID@1005 : Integer;FieldID@1006 : Integer) : Boolean;
     VAR
       RecRef@1003 : RecordRef;
@@ -848,17 +844,17 @@
     [External]
     PROCEDURE LookupTable@62(VAR ObjectID@1000 : Integer);
     VAR
-      Object@1001 : Record 2000000001;
+      AllObj@1001 : Record 2000000038;
     BEGIN
-      LookupObject(Object.Type::Table,ObjectID);
+      LookupObject(AllObj."Object Type"::Table,ObjectID);
     END;
 
     [External]
     PROCEDURE LookupPage@63(VAR ObjectID@1000 : Integer);
     VAR
-      Object@1001 : Record 2000000001;
+      AllObj@1001 : Record 2000000038;
     BEGIN
-      LookupObject(Object.Type::Page,ObjectID);
+      LookupObject(AllObj."Object Type"::Page,ObjectID);
     END;
 
     [External]

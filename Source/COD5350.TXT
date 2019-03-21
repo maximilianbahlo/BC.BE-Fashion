@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,31 +46,29 @@
 
     LOCAL PROCEDURE UpdateAccountStatistics@13(JobLogEntryNo@1000 : Integer);
     VAR
-      IntegrationRecord@1007 : Record 5151;
       CRMIntegrationRecord@1006 : Record 5331;
       IntegrationTableSynch@1005 : Codeunit 5335;
-      CustomerRecordID@1004 : RecordID;
       RecRef@1003 : ARRAY [2] OF RecordRef;
-      CRMID@1002 : GUID;
       ErrorText@1001 : Text;
       SynchActionType@1008 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip,Delete';
     BEGIN
       IntegrationTableSynch.BeginIntegrationSynchJobLoging(
         TABLECONNECTIONTYPE::CRM,CODEUNIT::"CRM Statistics Job",JobLogEntryNo);
 
-      IntegrationRecord.SETRANGE("Table ID",DATABASE::Customer);
-      IntegrationRecord.SETRANGE("Deleted On",0DT);
-      IF IntegrationRecord.FINDSET THEN
+      CRMIntegrationRecord.SETRANGE("Table ID",DATABASE::Customer);
+      CRMIntegrationRecord.SETRANGE(Skipped,FALSE);
+      IF CRMIntegrationRecord.FINDSET(TRUE) THEN
         REPEAT
-          CustomerRecordID := IntegrationRecord."Record ID";
-          IF CRMIntegrationRecord.FindIDFromRecordID(CustomerRecordID,CRMID) THEN BEGIN
-            SynchActionType := UpdateCRMAccountStatisticsForCoupledCustomer(CustomerRecordID,CRMID,RecRef[1],RecRef[2],ErrorText);
-            IF SynchActionType = SynchActionType::Fail THEN
-              IntegrationTableSynch.LogSynchError(RecRef[1],RecRef[2],ErrorText)
-            ELSE
-              IntegrationTableSynch.IncrementSynchJobCounters(SynchActionType);
-          END;
-        UNTIL IntegrationRecord.NEXT = 0;
+          CLEAR(RecRef);
+          SynchActionType := UpdateCRMAccountStatisticsForCoupledCustomer(CRMIntegrationRecord,RecRef[1],RecRef[2],ErrorText);
+          IF SynchActionType = SynchActionType::Fail THEN BEGIN
+            CRMIntegrationRecord."Last Synch. CRM Job ID" := IntegrationTableSynch.LogSynchError(RecRef[1],RecRef[2],ErrorText);
+            CRMIntegrationRecord."Last Synch. CRM Result" := CRMIntegrationRecord."Last Synch. CRM Result"::Failure;
+            CRMIntegrationRecord.Skipped := TRUE;
+            CRMIntegrationRecord.MODIFY;
+          END ELSE
+            IntegrationTableSynch.IncrementSynchJobCounters(SynchActionType);
+        UNTIL CRMIntegrationRecord.NEXT = 0;
 
       IntegrationTableSynch.EndIntegrationSynchJobWithMsg(GetAccStatsUpdateFinalMessage);
     END;
@@ -90,20 +88,31 @@
       IntegrationTableSynch.EndIntegrationSynchJobWithMsg(GetInvStatusUpdateFinalMessage);
     END;
 
-    LOCAL PROCEDURE UpdateCRMAccountStatisticsForCoupledCustomer@2(CustomerRecordID@1000 : RecordID;CRMAccountID@1004 : GUID;VAR CustomerRecRef@1002 : RecordRef;VAR CRMAccountRecRef@1003 : RecordRef;VAR ErrorText@1006 : Text) : Integer;
+    LOCAL PROCEDURE UpdateCRMAccountStatisticsForCoupledCustomer@2(CRMIntegrationRecord@1008 : Record 5331;VAR CustomerRecRef@1002 : RecordRef;VAR CRMAccountRecRef@1003 : RecordRef;VAR ErrorText@1006 : Text) : Integer;
     VAR
-      Customer@1001 : Record 18;
+      Customer@1000 : Record 18;
       CRMAccount@1005 : Record 5341;
+      IntegrationRecord@1001 : Record 5151;
       SynchActionType@1007 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip,Delete';
+      CustomerExists@1004 : Boolean;
+      CRMAccountExists@1009 : Boolean;
     BEGIN
-      Customer.GET(CustomerRecordID);
-      CustomerRecRef.GETTABLE(Customer);
-      IF NOT CRMAccount.GET(CRMAccountID) THEN BEGIN
-        ErrorText := STRSUBSTNO(RecordFoundTxt,CRMAccount.TABLECAPTION,CRMAccountID);
-        EXIT(SynchActionType::Fail);
-      END;
-      CRMAccountRecRef.GETTABLE(CRMAccount);
-      EXIT(CreateOrUpdateCRMAccountStatistics(Customer,CRMAccount));
+      IntegrationRecord.GET(CRMIntegrationRecord."Integration ID");
+      CustomerExists := CustomerRecRef.GET(IntegrationRecord."Record ID");
+      IF CustomerExists THEN
+        CustomerRecRef.SETTABLE(Customer);
+      CRMAccountExists := CRMAccount.GET(CRMIntegrationRecord."CRM ID");
+      IF CRMAccountExists THEN
+        CRMAccountRecRef.GETTABLE(CRMAccount);
+      IF CustomerExists AND CRMAccountExists THEN
+        EXIT(CreateOrUpdateCRMAccountStatistics(Customer,CRMAccount));
+
+      IF NOT CRMAccountExists THEN
+        ErrorText := STRSUBSTNO(RecordFoundTxt,CRMAccount.TABLECAPTION,CRMIntegrationRecord."CRM ID");
+      IF NOT CustomerExists THEN
+        ErrorText := STRSUBSTNO(RecordFoundTxt,Customer.TABLECAPTION,IntegrationRecord."Record ID");
+
+      EXIT(SynchActionType::Fail);
     END;
 
     [External]

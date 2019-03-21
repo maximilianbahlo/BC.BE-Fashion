@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,13 @@
     [External]
     PROCEDURE CopyBOM@1(BOMHeaderNo@1000 : Code[20];FromVersionCode@1001 : Code[20];CurrentBOMHeader@1002 : Record 99000771;ToVersionCode@1003 : Code[20]);
     VAR
-      FromProdBOMComponent@1004 : Record 99000772;
-      ToProdBOMComponent@1005 : Record 99000772;
+      FromProdBOMLine@1004 : Record 99000772;
+      ToProdBOMLine@1005 : Record 99000772;
       FromProdBOMCompComment@1006 : Record 99000776;
       ToProdBOMCompComment@1007 : Record 99000776;
-      ProdBomVersion@1008 : Record 99000779;
+      ProdBOMVersion@1008 : Record 99000779;
+      SkipBOMDeletion@1009 : Boolean;
+      LineNo@1010 : Integer;
     BEGIN
       IF (CurrentBOMHeader."No." = BOMHeaderNo) AND
          (FromVersionCode = ToVersionCode)
@@ -43,48 +45,55 @@
             CurrentBOMHeader."No.",
             CurrentBOMHeader.Status);
       END ELSE BEGIN
-        ProdBomVersion.GET(
+        ProdBOMVersion.GET(
           CurrentBOMHeader."No.",ToVersionCode);
-        IF ProdBomVersion.Status = ProdBomVersion.Status::Certified THEN
+        IF ProdBOMVersion.Status = ProdBOMVersion.Status::Certified THEN
           ERROR(
             Text002,
-            ProdBomVersion.FIELDCAPTION(Status),
-            ProdBomVersion.TABLECAPTION,
-            ProdBomVersion."Production BOM No.",
-            ProdBomVersion."Version Code",
-            ProdBomVersion.Status);
+            ProdBOMVersion.FIELDCAPTION(Status),
+            ProdBOMVersion.TABLECAPTION,
+            ProdBOMVersion."Production BOM No.",
+            ProdBOMVersion."Version Code",
+            ProdBOMVersion.Status);
       END;
 
-      ToProdBOMComponent.SETRANGE("Production BOM No.",CurrentBOMHeader."No.");
-      ToProdBOMComponent.SETRANGE("Version Code",ToVersionCode);
-      ToProdBOMComponent.DELETEALL;
+      LineNo := 0;
+      SkipBOMDeletion := FALSE;
+      OnBeforeCopyBOM(CurrentBOMHeader,BOMHeaderNo,FromVersionCode,ToVersionCode,SkipBOMDeletion,LineNo);
+      IF NOT SkipBOMDeletion THEN BEGIN
+        ToProdBOMLine.SETRANGE("Production BOM No.",CurrentBOMHeader."No.");
+        ToProdBOMLine.SETRANGE("Version Code",ToVersionCode);
+        ToProdBOMLine.DELETEALL;
 
-      ToProdBOMCompComment.SETRANGE("Production BOM No.",CurrentBOMHeader."No.");
-      ToProdBOMCompComment.SETRANGE("Version Code",ToVersionCode);
-      ToProdBOMCompComment.DELETEALL;
+        ToProdBOMCompComment.SETRANGE("Production BOM No.",CurrentBOMHeader."No.");
+        ToProdBOMCompComment.SETRANGE("Version Code",ToVersionCode);
+        ToProdBOMCompComment.DELETEALL;
+      END;
 
-      FromProdBOMComponent.SETRANGE("Production BOM No.",BOMHeaderNo);
-      FromProdBOMComponent.SETRANGE("Version Code",FromVersionCode);
-      FromProdBOMComponent.SETRANGE("Base BOM",TRUE);  // Fashion
-
-      IF FromProdBOMComponent.FIND('-') THEN
+      FromProdBOMLine.SETRANGE("Production BOM No.",BOMHeaderNo);
+      FromProdBOMLine.SETRANGE("Version Code",FromVersionCode);
+      IF FromProdBOMLine.FIND('-') THEN
         REPEAT
-          ToProdBOMComponent := FromProdBOMComponent;
-          ToProdBOMComponent."Production BOM No." := CurrentBOMHeader."No.";
-          ToProdBOMComponent."Version Code" := ToVersionCode;
-          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
-          ToProdBOMComponent.INSERT;
-        UNTIL FromProdBOMComponent.NEXT = 0;
+          ToProdBOMLine := FromProdBOMLine;
+          ToProdBOMLine."Production BOM No." := CurrentBOMHeader."No.";
+          ToProdBOMLine."Version Code" := ToVersionCode;
+          IF SkipBOMDeletion THEN
+            ToProdBOMLine."Line No." := LineNo;
+          OnBeforeInsertProdBOMComponent(ToProdBOMLine,FromProdBOMLine);
+          ToProdBOMLine.INSERT;
+          OnAfterInsertProdBOMComponent(ToProdBOMLine,FromProdBOMLine,CurrentBOMHeader,SkipBOMDeletion,LineNo);
+        UNTIL FromProdBOMLine.NEXT = 0;
+
+      IF SkipBOMDeletion THEN
+        EXIT;
 
       FromProdBOMCompComment.SETRANGE("Production BOM No.",BOMHeaderNo);
       FromProdBOMCompComment.SETRANGE("Version Code",FromVersionCode);
-
       IF FromProdBOMCompComment.FIND('-') THEN
         REPEAT
           ToProdBOMCompComment := FromProdBOMCompComment;
           ToProdBOMCompComment."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMCompComment."Version Code" := ToVersionCode;
-          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
           ToProdBOMCompComment.INSERT;
         UNTIL FromProdBOMCompComment.NEXT = 0;
     END;
@@ -112,6 +121,21 @@
       END;
 
       ProdBOMVersionList2 := OldProdBOMVersionList;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyBOM@4(VAR ProdBOMHeader@1002 : Record 99000771;BOMHeaderNo@1000 : Code[20];FromVersionCode@1001 : Code[20];ToVersionCode@1003 : Code[20];VAR SkipBOMDeletion@1004 : Boolean;VAR LineNo@1005 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertProdBOMComponent@5(VAR ToProductionBOMLine@1001 : Record 99000772;VAR FromProductionBOMLine@1000 : Record 99000772;VAR ProductionBOMHeader@1002 : Record 99000771;VAR SkipBOMDeletion@1004 : Boolean;VAR LineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertProdBOMComponent@3(VAR ToProductionBOMLine@1000 : Record 99000772;VAR FromProductionBOMLine@1001 : Record 99000772);
+    BEGIN
     END;
 
     BEGIN

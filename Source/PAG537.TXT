@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
                                  ENU=Indent Dimension Values];
                       ToolTipML=[DEU=Rücken Sie Dimensionswerte zwischen einer Von-Summe und der zugehörigen Bis-Summe ein, um die Lesbarkeit der Liste zu verbessern.;
                                  ENU=Indent dimension values between a Begin-Total and the matching End-Total one level to make the list easier to read.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Codeunit 409;
                       RunPageOnRec=Yes;
                       Image=Indent }
@@ -63,7 +63,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Dimensionswert an.;
                            ENU=Specifies the code for the dimension value.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -71,7 +71,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen beschreibenden Namen für den Dimensionswert an.;
                            ENU=Specifies a descriptive name for the dimension value.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -79,13 +79,13 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zweck des Dimensionswerts an.;
                            ENU=Specifies the purpose of the dimension value.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Type" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ein Kontointervall oder eine Liste von Kontonummern an. Die Posten des Kontos werden zu einem Gesamtsaldo zusammengezählt. Wie Posten zusammengezählt werden, hängt vom Wert im Feld "Kontoart" ab.;
                            ENU=Specifies an account interval or a list of account numbers. The entries of the account will be totaled to give a total balance. How entries are totaled depends on the value in the Account Type field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Totaling;
                 OnLookup=VAR
                            DimVal@1002 : Record 349;
@@ -107,7 +107,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
                            ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Blocked }
 
     { 19  ;2   ;Field     ;
@@ -120,7 +120,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code fest, der für die Konsolidierung verwendet wird.;
                            ENU=Specifies the code that is used for consolidation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Consolidation Code";
                 Visible=FALSE }
 

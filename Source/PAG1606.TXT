@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -154,7 +154,7 @@
       PurchInvoicesLbl@1011 : TextConst 'DEU=Einkaufsrechnungen;ENU=Purchase Invoices';
       PurchCredMemosLbl@1010 : TextConst 'DEU=Einkaufsgutschriften;ENU=Purchase Credit Memos';
       OfficeDocumentHandler@1001 : Codeunit 1637;
-      PurchOrdersLbl@1000 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      PurchOrdersLbl@1000 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
 
     BEGIN
     END.

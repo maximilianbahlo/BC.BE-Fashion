@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP7.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       GenJnlTemplate.SETRANGE(Recurring,RecurringJnl);
       IF NOT RecurringJnl THEN
         GenJnlTemplate.SETRANGE(Type,PageTemplate);
+      OnTemplateSelectionSetFilter(GenJnlTemplate,PageTemplate);
 
       CASE GenJnlTemplate.COUNT OF
         0:
@@ -192,15 +193,74 @@
       GenJnlLine.FILTERGROUP := 2;
       GenJnlLine.SETRANGE("Journal Batch Name",CurrentJnlBatchName);
       GenJnlLine.FILTERGROUP := 0;
+      OnAfterSetName(GenJnlLine,CurrentJnlBatchName);
       IF GenJnlLine.FIND('-') THEN;
+    END;
+
+    PROCEDURE SetJournalSimplePageModePreference@180(SetToSimpleMode@1000 : Boolean;PageIdToSet@1001 : Integer);
+    VAR
+      JournalUserPreferences@1002 : Record 1182;
+    BEGIN
+      // sets journal page preference for a page
+      // preference set to simple page if SetToSimpleMode is true; else set to classic mode
+      JournalUserPreferences.RESET;
+      JournalUserPreferences.SETFILTER("User ID",'%1',USERSECURITYID);
+      JournalUserPreferences.SETFILTER("Page ID",'%1',PageIdToSet);
+      IF JournalUserPreferences.FINDFIRST THEN BEGIN
+        JournalUserPreferences."Is Simple View" := SetToSimpleMode;
+        JournalUserPreferences.MODIFY;
+      END ELSE BEGIN
+        CLEAR(JournalUserPreferences);
+        JournalUserPreferences."Page ID" := PageIdToSet;
+        JournalUserPreferences."Is Simple View" := SetToSimpleMode;
+        JournalUserPreferences."User ID" := USERSECURITYID;
+        JournalUserPreferences.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetJournalSimplePageModePreference@209(PageIdToCheck@1001 : Integer) : Boolean;
+    VAR
+      JournalUserPreferences@1000 : Record 1182;
+    BEGIN
+      // Get journal page mode preference for a page; By defaults this returns TRUE unless a preference
+      // is set
+      JournalUserPreferences.RESET;
+      JournalUserPreferences.SETFILTER("User ID",'%1',USERSECURITYID);
+      JournalUserPreferences.SETFILTER("Page ID",'%1',PageIdToCheck);
+      IF JournalUserPreferences.FINDFIRST THEN
+        EXIT(JournalUserPreferences."Is Simple View");
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetLastViewedJournalBatchName@210(PageIdToCheck@1001 : Integer) : Code[10];
+    VAR
+      JournalUserPreferences@1000 : Record 1182;
+    BEGIN
+      JournalUserPreferences.RESET;
+      JournalUserPreferences.SETFILTER("User ID",'%1',USERSECURITYID);
+      JournalUserPreferences.SETFILTER("Page ID",'%1',PageIdToCheck);
+      IF JournalUserPreferences.FINDFIRST THEN
+        EXIT(JournalUserPreferences."Journal Batch Name");
+      EXIT('');
+    END;
+
+    PROCEDURE SetLastViewedJournalBatchName@211(PageIdToCheck@1000 : Integer;GenJnlBatch@1002 : Code[10]);
+    VAR
+      JournalUserPreferences@1001 : Record 1182;
+    BEGIN
+      JournalUserPreferences.RESET;
+      JournalUserPreferences.SETFILTER("User ID",'%1',USERSECURITYID);
+      JournalUserPreferences.SETFILTER("Page ID",'%1',PageIdToCheck);
+      IF JournalUserPreferences.FINDFIRST THEN BEGIN
+        JournalUserPreferences."Journal Batch Name" := GenJnlBatch;
+        JournalUserPreferences.MODIFY;
+      END;
     END;
 
     [External]
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
     VAR
       GenJnlBatch@1002 : Record 232;
-      "+++OPplus+++"@5157802 : Integer;
-      GenJnlTemplate@5157803 : Record 80;
     BEGIN
       COMMIT;
       GenJnlBatch."Journal Template Name" := GenJnlLine.GETRANGEMAX("Journal Template Name");
@@ -208,15 +268,7 @@
       GenJnlBatch.FILTERGROUP(2);
       GenJnlBatch.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
       GenJnlBatch.FILTERGROUP(0);
-      // gbedv EA -------------------------------------------------- BEGIN
-      GenJnlTemplate.GET(GenJnlBatch."Journal Template Name");
-      IF GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended THEN BEGIN
-        IF PAGE.RUNMODAL(PAGE::"Ext. General Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
-          CurrentJnlBatchName := GenJnlBatch.Name;
-          SetName(CurrentJnlBatchName,GenJnlLine);
-        END;
-      END ELSE
-      // gbedv EA -------------------------------------------------- END
+      OnBeforeLookupName(GenJnlBatch);
       IF PAGE.RUNMODAL(0,GenJnlBatch) = ACTION::LookupOK THEN BEGIN
         CurrentJnlBatchName := GenJnlBatch.Name;
         SetName(CurrentJnlBatchName,GenJnlLine);
@@ -224,7 +276,7 @@
     END;
 
     [External]
-    PROCEDURE GetAccounts@7(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50];VAR BalAccName@1002 : Text[50]);
+    PROCEDURE GetAccounts@7(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100];VAR BalAccName@1002 : Text[50]);
     VAR
       GLAcc@1003 : Record 15;
       Cust@1004 : Record 18;
@@ -232,6 +284,7 @@
       BankAcc@1006 : Record 270;
       FA@1007 : Record 5600;
       IC@1008 : Record 413;
+      Employee@1009 : Record 5200;
     BEGIN
       IF (GenJnlLine."Account Type" <> LastGenJnlLine."Account Type") OR
          (GenJnlLine."Account No." <> LastGenJnlLine."Account No.")
@@ -257,6 +310,9 @@
             GenJnlLine."Account Type"::"IC Partner":
               IF IC.GET(GenJnlLine."Account No.") THEN
                 AccName := IC.Name;
+            GenJnlLine."Account Type"::Employee:
+              IF Employee.GET(GenJnlLine."Account No.") THEN
+                AccName := Employee."First Name" + ' ' + Employee."Last Name";
           END;
       END;
 
@@ -321,16 +377,22 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetName@11(VAR GenJournalLine@1000 : Record 81;CurrentJnlBatchName@1001 : Code[10]);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.12.12   Function LookupName
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupName@15(VAR GenJnlBatch@1000 : Record 232);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTemplateSelectionSetFilter@12(VAR GenJnlTemplate@1000 : Record 80;VAR PageTemplate@1001 : Option);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

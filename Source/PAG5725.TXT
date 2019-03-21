@@ -1,15 +1,15 @@
-﻿OBJECT Page 5725 Nonstock Item Card
+﻿OBJECT Page 5725 Catalog Item Card
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Katalogartikelkarte;
-               ENU=Nonstock Item Card];
+               ENU=Catalog Item Card];
     SourceTable=Table5718;
     PageType=Card;
     ActionList=ACTIONS
@@ -17,8 +17,8 @@
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 24      ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Katalogartikel;
-                                 ENU=Nonstoc&k Item];
+                      CaptionML=[DEU=Ka&talogartikel;
+                                 ENU=Ca&talog Item];
                       Image=NonStockItem }
       { 33      ;2   ;Action    ;
                       CaptionML=[DEU=Ersat&zartikel;
@@ -35,24 +35,11 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Nonstock Item),
                                   No.=FIELD(Entry No.);
                       Image=ViewComments }
-      { 1900000005;0 ;ActionContainer;
-                      ActionContainerType=NewDocumentItems }
-      { 1900294905;1 ;Action    ;
-                      CaptionML=[DEU=Neuer Artikel;
-                                 ENU=New Item];
-                      ToolTipML=[DEU=Erstellen Sie eine neue Artikelkarte basierend auf den Lagerhaltungsdaten.;
-                                 ENU=Create an item card based on the stockkeeping unit.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 30;
-                      Promoted=Yes;
-                      Image=NewItem;
-                      PromotedCategory=New;
-                      RunPageMode=Create }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 39      ;1   ;ActionGroup;
@@ -62,14 +49,14 @@
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=&Artikel erstellen;
                                  ENU=&Create Item];
-                      ToolTipML=[DEU=Konvertieren Sie die Katalogartikelkarte in einer normale Artikelkarte, entsprechend einer von Ihnen gewählten Artikelvorlage.;
-                                 ENU=Convert the nonstock item card to a normal item card, according to an item template that you choose.];
+                      ToolTipML=[DEU=Konvertiert die Katalogartikelkarte in eine normale Artikelkarte, entsprechend einer von Ihnen gewählten Artikelvorlage.;
+                                 ENU=Convert the catalog item card to a normal item card, according to an item template that you choose.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=NewItemNonStock;
                       PromotedCategory=Process;
                       OnAction=BEGIN
-                                 NonstockItemMgt.NonstockAutoItem(Rec);
+                                 CatalogItemMgt.NonstockAutoItem(Rec);
                                END;
                                 }
     }
@@ -97,13 +84,13 @@
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Hersteller des Katalogartikels an.;
-                           ENU=Specifies a code for the manufacturer of the nonstock item.];
+                           ENU=Specifies a code for the manufacturer of the catalog item.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Manufacturer Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie den Katalogartikel kaufen können.;
-                           ENU=Specifies the number of the vendor from whom you can purchase the nonstock item.];
+                           ENU=Specifies the number of the vendor from whom you can purchase the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No.";
                 Importance=Promoted }
@@ -117,14 +104,14 @@
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an, die die Anwendung für diesen Katalogartikel erzeugt hat.;
-                           ENU=Specifies the item number that the program has generated for this nonstock item.];
+                           ENU=Specifies the item number that the program has generated for this catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No.";
                 Importance=Additional }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Katalogartikels an.;
-                           ENU=Specifies a description of the nonstock item.];
+                           ENU=Specifies a description of the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
@@ -137,8 +124,8 @@
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Katalogartikelkarte zuletzt geändert wurde.;
-                           ENU=Specifies the date on which the nonstock item card was last modified.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the date on which the catalog item card was last modified.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Last Date Modified" }
 
     { 1905885101;1;Group  ;
@@ -147,14 +134,14 @@
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Listen-EK-Preis des Lieferanten des Katalogartikels an.;
-                           ENU=Specifies the published cost or vendor list price for the nonstock item.];
+                           ENU=Specifies the published cost or vendor list price for the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Published Cost";
                 Importance=Additional }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis an, den Sie mit dem Lieferanten für den Katalogartikel vereinbart haben.;
-                           ENU=Specifies the price you negotiated to pay for the nonstock item.];
+                           ENU=Specifies the price you negotiated to pay for the catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Negotiated Cost";
                 Importance=Additional }
@@ -168,8 +155,8 @@
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Bruttogewicht des Katalogartikels an, inklusive Verpackung.;
-                           ENU=Specifies the gross weight, including the weight of any packaging, of the nonstock item.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the gross weight, including the weight of any packaging, of the catalog item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gross Weight" }
 
     { 20  ;2   ;Field     ;
@@ -180,13 +167,13 @@
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Barcode des Katalogartikels an.;
-                           ENU=Specifies the bar code of the nonstock item.];
-                ApplicationArea=#Advanced;
+                           ENU=Specifies the bar code of the catalog item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bar Code" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Artikelvorlage an, die für diesen Katalogartikel verwendet wurde.;
-                           ENU=Specifies the code for the item template used for this nonstock item.];
+                           ENU=Specifies the code for the item template used for this catalog item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Template Code" }
 
@@ -207,7 +194,7 @@
   CODE
   {
     VAR
-      NonstockItemMgt@1000 : Codeunit 5703;
+      CatalogItemMgt@1000 : Codeunit 5703;
 
     BEGIN
     END.

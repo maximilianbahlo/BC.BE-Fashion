@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Formatvorlage;
                            ENU=Style Sheet];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=FileName;
                 OnValidate=VAR
                              TempBlob@1001 : Record 99008535;
@@ -45,7 +45,7 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description;
                 OnValidate=BEGIN
                              StyleSheet.Name := Description;
@@ -55,7 +55,7 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Zielprogramm;
                            ENU=Send-to Program];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ApplicationName;
                 OnValidate=BEGIN
                              FindApplication;
@@ -100,7 +100,6 @@
       StyleSheet.Date := TODAY;
     END;
 
-    [Internal]
     PROCEDURE GetStyleSheet@1(VAR ReturnStyleSheet@1000 : Record 2000000066);
     BEGIN
       ReturnStyleSheet := StyleSheet;
@@ -153,7 +152,11 @@
         EXIT;
       END;
       PathLength := STRLEN(FileMgt.GetDirectoryName(FileName));
-      Description := COPYSTR(FileName,PathLength + 2);
+      // If there is a path in the filename, we should cut away the path.
+      IF PathLength <> 0 THEN
+        Description := COPYSTR(FileName,PathLength + 2)
+      ELSE
+        Description := COPYSTR(FileName,1);
       StyleSheet.Name := Description;
       StyleSheet."Style Sheet" := TempBlob.Blob;
     END;

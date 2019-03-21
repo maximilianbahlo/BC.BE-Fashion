@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,12 @@
     PROCEDURE CheckReceiptOrderStatus@7(VAR SalesLine@1000 : Record 37);
     VAR
       CheckReceiptOrderStatus@1001 : Codeunit 99000777;
+      Checked@1002 : Boolean;
     BEGIN
+      OnBeforeCheckReceiptOrderStatus(SalesLine,Checked);
+      IF Checked THEN
+        EXIT;
+
       IF SalesLine."Document Type" <> SalesLine."Document Type"::Order THEN
         EXIT;
 
@@ -148,6 +153,11 @@
             PurchOrderLine.VALIDATE("Direct Unit Cost","Direct Unit Cost");
           END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckReceiptOrderStatus@2(SalesLine@1000 : Record 37;VAR Checked@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

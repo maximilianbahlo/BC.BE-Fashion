@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -141,7 +141,7 @@
 
     { 44  ;3   ;Field     ;
                 Name=CurrentMenuTypeValue;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CurrentMenuType;
                 Visible=FALSE }
 
@@ -200,7 +200,6 @@
       ShowRevLineEnable@19075015 : Boolean INDATASET;
       CurrentMenuTypeOpt@19019278 : 'x0,x1,x2,x3';
 
-    [Internal]
     PROCEDURE CopyLineToDoc@5();
     VAR
       FromSalesShptLine@1001 : Record 111;

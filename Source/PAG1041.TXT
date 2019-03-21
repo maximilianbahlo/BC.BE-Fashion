@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -195,7 +195,7 @@
                            ENU=Copy Dimensions];
                 ToolTipML=[DEU=Legt fest, dass die Dimensionen in die neue Projektaufgabe kopiert werden.;
                            ENU=Specifies that the dimensions will be copied to the new job task.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Dimensions;
                 SourceExpr=CopyDimensions }
 
   }

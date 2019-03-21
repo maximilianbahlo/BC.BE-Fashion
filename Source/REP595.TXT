@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348,OPP10.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
                 TableData 380=rimd;
     CaptionML=[DEU=Wechselkurse regulieren;
                ENU=Adjust Exchange Rates];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   IF EndDateReq = 0D THEN
                     EndDate := DMY2DATE(31,12,9999)
@@ -105,6 +106,7 @@
                      MESSAGE(RatesAdjustedMsg);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -950,6 +952,7 @@
                              ENU=Method];
                   OptionCaptionML=[DEU=Standard,Niedrigster Wert,BilMoG (Deutschland);
                                    ENU=Standard,Lowest Value,BilMoG (Germany)];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ValuationMethod;
                   OnValidate=BEGIN
                                UpdateControls;
@@ -962,6 +965,7 @@
                              ENU=Valuation Reference Date];
                   ToolTipML=[DEU=Gibt das Basisdatum an, das verwendet wird, um zu berechnen, welche Posten kurzfristige Posten sind.;
                              ENU=Specifies the base date that is used to calculate which entries are short-term entries.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ValuationPeriodEndDate;
                   Enabled=ValPerEndEnable;
                   OnValidate=BEGIN
@@ -975,6 +979,7 @@
                              ENU=Short term liabilities until];
                   ToolTipML=[DEU=Gibt das Basisdatum an, das verwendet wird, um kurzfristige Posten von langfristigen Posten zu unterscheiden.;
                              ENU=Specifies the date that is used to separate short-term entries from long-term entries.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=DueDateTo;
                   Enabled=DueDateLimitEnable;
                   OnValidate=BEGIN
@@ -1028,6 +1033,7 @@
                              ENU=Adjust Vendors];
                   ToolTipML=[DEU=Gibt an, ob Sie Wechselkursschwankungen für Kreditoren regulieren möchten.;
                              ENU=Specifies if you want to adjust vendors for currency fluctuations.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=AdjustVendor }
 
       { 1140004;2;Field     ;
@@ -1036,6 +1042,7 @@
                              ENU=Adjust Bank Accounts];
                   ToolTipML=[DEU=Gibt an, ob Sie Wechselkursschwankungen für Bankkonten regulieren möchten.;
                              ENU=Specifies if you want to adjust bank accounts for currency fluctuations.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=AdjustBank }
 
       { 9   ;2   ;Field     ;
@@ -1054,6 +1061,7 @@
                              ENU=Post];
                   ToolTipML=[DEU=Gibt an, ob es während der Anzeige einer Berichtsvorschau möglich sein soll, Regulierungen zu berechnen und zu buchen.;
                              ENU=Specifies if you want to calculate and post the adjustments when you preview the report.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PostSettlement }
 
     }
@@ -1225,9 +1233,6 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
-      "+++OPplus+++"@5157801 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     LOCAL PROCEDURE PostAdjmt@1(GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1450,7 +1455,6 @@
       END;
     END;
 
-    [Internal]
     LOCAL PROCEDURE AdjustVATEntries@12(VATType@1000 : Integer;UseTax@1001 : Boolean);
     BEGIN
       CLEAR(VATEntry2);
@@ -1511,7 +1515,6 @@
       END;
     END;
 
-    [Internal]
     LOCAL PROCEDURE AdjustVATAmount@4(VAR AmountLCY@1000 : Decimal;VAR AmountAddCurr@1001 : Decimal);
     BEGIN
       CASE GLSetup."VAT Exchange Rate Adjustment" OF
@@ -1753,13 +1756,7 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
-      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(FALSE);
-      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -1789,7 +1786,6 @@
         ERROR(Text018);
     END;
 
-    [Internal]
     PROCEDURE AdjustCustomerLedgerEntry@20(CusLedgerEntry@1001 : Record 21;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1005 : Record 480;
@@ -1978,7 +1974,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE AdjustVendorLedgerEntry@24(VendLedgerEntry@1001 : Record 25;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1006 : Record 480;
@@ -2317,15 +2312,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   12.03.15   Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

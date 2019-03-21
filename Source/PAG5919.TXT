@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Service Einrichtung;
-               ENU=Service Mgt. Setup];
+    CaptionML=[DEU=Serviceeinrichtung;
+               ENU=Service Management Setup];
+    ApplicationArea=#Service;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5911;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -138,13 +140,13 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Serviceaufträgen in Servicerechnungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from service orders to service invoices.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Invoice" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Serviceaufträgen in Lieferungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from service orders to shipments.];
-                ApplicationArea=#Service;
+                ApplicationArea=#Comments;
                 SourceExpr="Copy Comments Order to Shpt." }
 
     { 57  ;2   ;Field     ;
@@ -158,6 +160,10 @@
                            ENU=Specifies if approved time sheet lines are copied to the related service order. Select this field to make sure that time usage registered on approved time sheet lines is posted with the related service order.];
                 ApplicationArea=#Service;
                 SourceExpr="Copy Time Sheet to Order" }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Service;
+                SourceExpr="Skip Manual Reservation" }
 
     { 1904867001;1;Group  ;
                 CaptionML=[DEU=Pflichtfelder;

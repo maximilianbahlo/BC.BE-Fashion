@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,14 @@
                END;
 
     OnAfterGetCurrRecord=VAR
+                           DataMigrationFacade@1002 : Codeunit 6100;
                            StagingTableRecId@1001 : RecordID;
                            DummyRecordId@1000 : RecordID;
                          BEGIN
                            StagingTableRecId := "Source Staging Table Record ID";
                            StagingTableRecIdSpecified := StagingTableRecId <> DummyRecordId;
+
+                           DataMigrationFacade.OnInitDataMigrationError("Migration Type",BulkFixErrorsButtonEnabled);
                          END;
 
     ActionList=ACTIONS
@@ -45,6 +48,7 @@
                       Enabled=StagingTableRecIdSpecified;
                       PromotedIsBig=Yes;
                       Image=Delete;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  DataMigrationError@1001 : Record 1797;
@@ -71,6 +75,7 @@
                       Enabled=StagingTableRecIdSpecified;
                       PromotedIsBig=Yes;
                       Image=Edit;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  EditRecord;
@@ -87,20 +92,39 @@
                       Enabled=StagingTableRecIdSpecified;
                       PromotedIsBig=Yes;
                       Image=Refresh;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  DataMigrationError@1000 : Record 1797;
-                                 DataMigrationFacade@1002 : Codeunit 6100;
-                                 DataMigrationOverview@1001 : Page 1799;
                                BEGIN
                                  CheckAtLeastOneSelected;
                                  CurrPage.SETSELECTIONFILTER(DataMigrationError);
-                                 DataMigrationError.MODIFYALL("Scheduled For Retry",TRUE,TRUE);
+                                 StartMigration(DataMigrationError);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      Name=BulkFixErrors;
+                      CaptionML=[DEU=Stapelfehlerkorrektur;
+                                 ENU=Bulk-Fix Errors];
+                      ToolTipML=[DEU=Öffnet eine Liste aller Elemente, die Fehler enthalten. Sie können einige oder alle Fehler korrigieren und die aktualisierten Daten migrieren.;
+                                 ENU=Open a list of all entities that contained an error. You can fix some or all of the errors and migrate the updated data.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=BulkFixErrorsButtonEnabled;
+                      PromotedIsBig=Yes;
+                      Image=List;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 DataMigrationFacade@1000 : Codeunit 6100;
+                                 DataMigrationOverview@1001 : Page 1799;
+                               BEGIN
+                                 DataMigrationFacade.OnBatchEditFromErrorView("Migration Type","Destination Table ID");
 
-                                 DataMigrationFacade.StartMigration("Migration Type",TRUE);
+                                 IF NOT CONFIRM(STRSUBSTNO(MigrateEntitiesAgainQst,DataMigrationOverview.CAPTION),TRUE) THEN
+                                   EXIT;
 
-                                 MESSAGE(MigrationStartedMsg,DataMigrationOverview.CAPTION);
-                                 CurrPage.CLOSE;
+                                 StartMigration(Rec);
                                END;
                                 }
     }
@@ -136,6 +160,8 @@
       SkipSelectionConfirmQst@1004 : TextConst 'DEU=Die ausgewählten Fehler werden gelöscht und die entsprechenden Elemente werden nicht migriert. Möchten Sie fortfahren?;ENU=The selected errors will be deleted and the corresponding entities will not be migrated. Do you want to continue?';
       ExtensionNotInstalledErr@1005 : TextConst 'DEU=Leider hat jemand anscheinend die Datenmigrationserweiterung, die Sie verwenden möchten, deinstalliert. In diesem Fall entfernen wir alle Daten, die nicht vollständig migriert worden sind.;ENU=Sorry, but it looks like someone uninstalled the data migration extension you are trying to use. When that happens, we remove all data that was not fully migrated.';
       SkipEditNotificationMsg@1006 : TextConst 'DEU=Überspringen Sie die Fehler oder bearbeiten Sie die Entität, um die Fehler zu beheben, und migrieren Sie dann erneut.;ENU=Skip errors, or edit the entity to fix them, and then migrate again.';
+      MigrateEntitiesAgainQst@1008 : TextConst '@@@="%1 = caption of the Data Migration Overview page";DEU=Möchten Sie die aktualisierten Elemente migrieren?\\Wenn ja, dann aktualisieren Sie die Seite %1, damit Sie den Fortschritt verfolgen können.;ENU=Do you want to migrate the updated entities?\\If you do, remember to refresh the %1 page so you can follow the progress.';
+      BulkFixErrorsButtonEnabled@1009 : Boolean;
 
     LOCAL PROCEDURE CheckAtLeastOneSelected@1();
     VAR
@@ -171,6 +197,19 @@
     LOCAL PROCEDURE OpenStagingTablePage@5(PageId@1000 : Integer;StagingTableRecord@1001 : Variant);
     BEGIN
       PAGE.RUNMODAL(PageId,StagingTableRecord);
+    END;
+
+    LOCAL PROCEDURE StartMigration@4(VAR DataMigrationError@1000 : Record 1797);
+    VAR
+      DataMigrationFacade@1001 : Codeunit 6100;
+      DataMigrationOverview@1002 : Page 1799;
+    BEGIN
+      DataMigrationError.MODIFYALL("Scheduled For Retry",TRUE,TRUE);
+
+      DataMigrationFacade.StartMigration("Migration Type",TRUE);
+
+      MESSAGE(MigrationStartedMsg,DataMigrationOverview.CAPTION);
+      CurrPage.CLOSE;
     END;
 
     BEGIN

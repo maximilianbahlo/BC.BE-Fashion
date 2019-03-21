@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -150,7 +150,6 @@
       "Master Table No." := TableRightNo;
     END;
 
-    [Internal]
     PROCEDURE ValidateFieldValuePair@2();
     VAR
       RecRef@1000 : RecordRef;
@@ -238,7 +237,6 @@
       EXIT(COPYSTR(FilterExpression,ValueStartIndex + 1,STRLEN(FilterExpression) - ValueStartIndex - 1));
     END;
 
-    [Internal]
     PROCEDURE UpdateFilterExpression@6();
     VAR
       TempRecordRef@1000 : RecordRef;

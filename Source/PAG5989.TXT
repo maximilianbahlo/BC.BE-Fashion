@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Serviceartikelprotokoll;
                ENU=Service Item Log];
+    ApplicationArea=#Service;
     SourceTable=Table5942;
     DataCaptionExpr=GetCaptionHeader;
     SourceTableView=ORDER(Descending);
     PageType=List;
+    UsageCategory=Lists;
     OnInit=BEGIN
              ServiceItemNoVisible := TRUE;
            END;

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitor - Fällige Posten;
                ENU=Customer Detailed Aging];
+    ApplicationArea=#Basic,#Suite;
     EnableHyperlinks=Yes;
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
@@ -17,6 +18,7 @@
                   CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -249,7 +251,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das Enddatum der vom Bericht abgedeckten Periode an (z. B. 31.12.2017).;
                              ENU=Specifies the end of the period covered by the report (for example, 12/31/17).];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EndDate }
 
       { 3   ;2   ;Field     ;
@@ -258,7 +260,7 @@
                              ENU=Show Open Entries Only];
                   ToolTipML=[DEU=Gibt an, dass nur offene Posten angezeigt werden sollen, die sich auf die Liste der fälligen Salden der Debitoren beziehen.;
                              ENU=Specifies that you want to only show open entries relating to the list of the customers' balances that are due.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=OnlyOpen }
 
     }

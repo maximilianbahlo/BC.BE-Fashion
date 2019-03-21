@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                                  ENU=&Line];
                       Image=Line }
       { 17      ;2   ;Action    ;
+                      Name=ShowDocument;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
@@ -49,21 +50,25 @@
                                    Status::Released:
                                      PAGE.RUN(PAGE::"Released Production Order",ProdOrder);
                                  END;
+
+                                 OnAfterShowDocument(Rec,ProdOrder);
                                END;
                                 }
       { 49      ;2   ;Action    ;
+                      Name=ShowReservEntries;
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
                                END;
                                 }
       { 50      ;2   ;Action    ;
+                      Name=ShowTrackingLines;
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
@@ -106,7 +111,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -291,6 +296,11 @@
   {
     VAR
       ShortcutDimCode@1000 : ARRAY [8] OF Code[20];
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShowDocument@1(VAR ProdOrderLine@1000 : Record 5406;ProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
 
     BEGIN
     END.

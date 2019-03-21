@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -297,7 +297,6 @@
         SETRANGE("Date Filter",0D,MatrixRecords[MATRIX_ColumnOrdinal]."Period End");
     END;
 
-    [Internal]
     PROCEDURE Load@2(MatrixColumns1@1000 : ARRAY [12] OF Text[80];VAR MatrixRecords1@1001 : ARRAY [12] OF Record 2000000007;CurrentNoOfMatrixColumns@1008 : Integer;CostCenterFilter1@1002 : Code[20];CostObjectFilter1@1003 : Code[20];RoundingFactor1@1005 : 'None,1,1000,1000000';AmtType1@1007 : 'Balance at Date,Net Change');
     VAR
       i@1006 : Integer;

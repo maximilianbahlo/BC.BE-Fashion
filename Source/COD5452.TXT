@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       GraphDataSetup@1000 : Codeunit 5455;
-      ALForcedGraphSyncTelemetryTagTxt@1001 : TextConst '@@@={Locked};DEU=ALForcedGraphSync;ENU=ALForcedGraphSync';
+      ALGraphSyncSynchronouslyCategoryTxt@1001 : TextConst '@@@={Locked};DEU=AL Graph Sync Synchronously;ENU=AL Graph Sync Synchronously';
 
     [External]
     PROCEDURE IsGraphSyncEnabled@4() : Boolean;
@@ -60,6 +60,8 @@
 
       IntegrationTableMapping.GET(IntegrationTableMapping.Name);
       IntegrationTableMapping.SetFullSyncEndAndCommit;
+
+      OnAfterRunDeltaSyncForEntity(TableID);
     END;
 
     [External]
@@ -88,6 +90,8 @@
 
       IntegrationTableMapping.GET(IntegrationTableMapping.Name);
       IntegrationTableMapping.SetFullSyncEndAndCommit;
+
+      OnAfterRunFullSyncForEntity(TableID);
     END;
 
     [External]
@@ -158,7 +162,7 @@
       StartDateTime := CURRENTDATETIME;
 
       REPEAT
-        SLEEP(100);
+        SLEEP(300);
         IF NOT ISSESSIONACTIVE(SessionId) THEN
           EXIT;
 
@@ -189,14 +193,29 @@
     [EventSubscriber(Codeunit,5452,OnSyncSynchronouslyCannotStartSession)]
     LOCAL PROCEDURE HandleOnSyncSynchronouslyCannotStartSession@22(AdditionalDetails@1000 : Text);
     BEGIN
-      SENDTRACETAG('00001KX',ALForcedGraphSyncTelemetryTagTxt,VERBOSITY::Error,'Could not start the session. ' + AdditionalDetails);
+      SENDTRACETAG(
+        '00001KX',ALGraphSyncSynchronouslyCategoryTxt,VERBOSITY::Error,
+        'Could not start the session. ' + AdditionalDetails,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,5452,OnSyncSynchronouslyTimeout)]
     LOCAL PROCEDURE HandleOnSyncSynchronouslySessionTimeout@23(AdditionalDetails@1000 : Text);
     BEGIN
       SENDTRACETAG(
-        '00001KY',ALForcedGraphSyncTelemetryTagTxt,VERBOSITY::Error,'Timeout on the Forced Graph Sync. ' + AdditionalDetails);
+        '00001KY',ALGraphSyncSynchronouslyCategoryTxt,VERBOSITY::Error,
+        'Timeout on the Forced Graph Sync. ' + AdditionalDetails,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnAfterRunDeltaSyncForEntity@13(TableId@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnAfterRunFullSyncForEntity@14(TableId@1000 : Integer);
+    BEGIN
     END;
 
     BEGIN

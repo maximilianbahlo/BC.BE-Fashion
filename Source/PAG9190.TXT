@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Profilkonfiguration löschen;
                ENU=Delete Profile Configuration];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table2000000074;
     PageType=List;
+    UsageCategory=Lists;
   }
   CONTROLS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                  RoleCenterSubtype := RoleCenterTxt;
                  CanRunDotNetOnClient := FileManagement.CanRunDotNetOnClient;
                  IsSaaS := PermissionManager.SoftwareAsAService;
+                 IsWindowsClient := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
                  IF "Profile ID" = '' THEN
                    IsNewProfile := TRUE;
                END;
@@ -113,8 +114,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Profile e&xportieren;
                                  ENU=E&xport Profiles];
-                      ToolTipML=[DEU=Ein Profil exportierten, zum Beispiel zum Wiederverwenden von Benutzeroberflächenkonfigurationen in anderen Dynamics NAV-Datenbanken.;
-                                 ENU=Export a profile, for example to reuse UI configurations in other Dynamics NAV databases.];
+                      ToolTipML=[DEU=Ein Profil exportierten, zum Beispiel zum Wiederverwenden von Benutzeroberflächenkonfigurationen in anderen Dynamics 365-Datenbanken.;
+                                 ENU=Export a profile, for example to reuse UI configurations in other Dynamics 365 databases.];
                       ApplicationArea=#Basic,#Suite;
                       Visible=NOT IsSaaS;
                       Enabled=Scope = Scope::System;
@@ -255,6 +256,8 @@
                 SourceExpr="Profile ID" }
 
     { 8   ;3   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung des Profils an.;
                            ENU=Specifies a description of the profile.];
                 ApplicationArea=#Basic,#Suite;
@@ -312,6 +315,8 @@
                             }
 
     { 5   ;3   ;Field     ;
+                CaptionML=[DEU=Anpassung deaktivieren;
+                           ENU=Disable Personalization];
                 ToolTipML=[DEU=Gibt an, ob die Anpassung für Benutzer des Profils deaktiviert ist.;
                            ENU=Specifies whether personalization is disabled for users of the profile.];
                 ApplicationArea=#Basic,#Suite;
@@ -320,6 +325,7 @@
     { 3   ;2   ;Group     ;
                 CaptionML=[DEU=OneNote;
                            ENU=OneNote];
+                Visible=IsWindowsClient;
                 Enabled=Scope = Scope::System;
                 GroupType=Group }
 
@@ -370,6 +376,7 @@
       CanRunDotNetOnClient@1002 : Boolean;
       IsNewProfile@1003 : Boolean;
       IsSaaS@1004 : Boolean;
+      IsWindowsClient@1005 : Boolean;
 
     BEGIN
     END.

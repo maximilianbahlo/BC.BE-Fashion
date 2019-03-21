@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,8 +16,12 @@
     PageType=List;
     SourceTableTemporary=Yes;
     OnOpenPage=BEGIN
-                 FINDFIRST;
+                 RESET;
+                 IF ISEMPTY THEN
+                   ERROR(FlowServiceManagement.GetGenericError);
+
                  SortByEnvironmentNameAscending;
+                 FINDFIRST;
                END;
 
   }
@@ -58,6 +62,8 @@
   }
   CODE
   {
+    VAR
+      FlowServiceManagement@1000 : Codeunit 6400;
 
     LOCAL PROCEDURE EnsureOnlyOneSelection@3();
     BEGIN

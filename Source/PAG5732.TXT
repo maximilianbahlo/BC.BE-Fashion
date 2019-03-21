@@ -1,19 +1,21 @@
-﻿OBJECT Page 5732 Nonstock Item Setup
+﻿OBJECT Page 5732 Catalog Item Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Katalogartikel Einrichtung;
-               ENU=Nonstock Item Setup];
+    CaptionML=[DEU=Katalogartikel - Einrichtung;
+               ENU=Catalog Item Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5719;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -34,13 +36,13 @@
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Format der Nummer des Katalogartikels fest, die auf der Artikelkarte erscheint.;
-                           ENU=Specifies the format of the nonstock item number that appears on the item card.];
+                           ENU=Specifies the format of the catalog item number that appears on the item card.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Format" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Zeichen an, das die Elemente des Katalogartikelformats trennt, falls das Format einen Code und eine Nummer verwendet.;
-                           ENU=Specifies the character that separates the elements of your nonstock item number format, if the format uses both a code and a number.];
+                           ENU=Specifies the character that separates the elements of your catalog item number format, if the format uses both a code and a number.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Format Separator" }
 

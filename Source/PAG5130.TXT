@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Verkaufschancenposten;
                ENU=Opportunity Entries];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table5093;
     DataCaptionFields=Contact No.,Campaign No.,Salesperson Code,Sales Cycle Code,Sales Cycle Stage,Close Opportunity Code;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 3       ;    ;ActionContainer;
@@ -31,6 +33,15 @@
                       PromotedCategory=Process;
                       RunPageMode=View;
                       Scope=Repeater }
+      { 11      ;1   ;Action    ;
+                      Name=Delete Closed;
+                      CaptionML=[DEU=Geschlossene Posten löschen;
+                                 ENU=Delete Closed Entries];
+                      ToolTipML=[DEU=Geschlossene Verkaufschancenposten suchen und löschen.;
+                                 ENU=Find and delete closed opportunity entries.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5182;
+                      Image=Delete }
     }
   }
   CONTROLS
@@ -80,7 +91,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkaufsprozesses an, mit dem die Verkaufschance verknüpft ist.;
                            ENU=Specifies the code of the sales cycle to which the opportunity is linked.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Cycle Code";
                 Visible=FALSE }
 
@@ -93,7 +104,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Verkaufsprozessstufe der Verkaufschance vor diesem Posten an.;
                            ENU=Specifies the sales cycle stage of the opportunity before this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Previous Sales Cycle Stage";
                 Visible=FALSE }
 

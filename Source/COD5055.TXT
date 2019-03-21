@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
         TRANSFERFIELDS(Cont);
         "No." := ContBusRel."No.";
         "No. Series" := NoSeries;
+        OnAfterUpdateCustomer(Cust,Cont);
         MODIFY;
         IF ("VAT Registration No." <> '') AND ("VAT Registration No." <> VATRegNo) THEN
           VATRegistrationLogMgt.LogCustomer(Cust);
@@ -73,6 +74,7 @@
         "No." := ContBusRel."No.";
         "No. Series" := NoSeries;
         "Purchaser Code" := PurchaserCode;
+        OnAfterUpdateVendor(Vend,Cont);
         MODIFY;
         IF ("VAT Registration No." <> '') AND ("VAT Registration No." <> VATRegNo) THEN
           VATRegistrationLogMgt.LogVendor(Vend);
@@ -91,8 +93,24 @@
         "No." := ContBusRel."No.";
         "No. Series" := NoSeries;
         "Our Contact Code" := OurContactCode;
+        OnAfterUpdateBankAccount(BankAcc,Cont);
         MODIFY;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateCustomer@4(VAR Customer@1000 : Record 18;Contact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateVendor@5(VAR Vendor@1000 : Record 23;Contact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateBankAccount@6(VAR BankAccount@1000 : Record 270;Contact@1001 : Record 5050);
+    BEGIN
     END;
 
     BEGIN

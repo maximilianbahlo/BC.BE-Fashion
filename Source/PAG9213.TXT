@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -81,7 +81,6 @@
                 Name=Col1;
                 DrillDown=Yes;
                 ApplicationArea=#All;
-                BlankZero=Yes;
                 SourceExpr=MatrixCellData[1];
                 CaptionClass='3,' + MatrixColumnCaptions[1];
                 Visible=Col1Visible;
@@ -96,7 +95,6 @@
                 Name=Col2;
                 DrillDown=Yes;
                 ApplicationArea=#All;
-                BlankZero=Yes;
                 SourceExpr=MatrixCellData[2];
                 CaptionClass='3,' + MatrixColumnCaptions[2];
                 Visible=Col2Visible;
@@ -520,7 +518,6 @@
       Col31Visible@19075182 : Boolean INDATASET;
       Col32Visible@19075033 : Boolean INDATASET;
 
-    [Internal]
     PROCEDURE Load@1(VAR NewVerticalRec@1000 : Record 167;VAR NewHorizontalRec@1001 : Record 1003;NewMatrixColumnCaptions@1002 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1003 : ARRAY [32] OF Record 2000000007);
     BEGIN
       COPY(NewVerticalRec);

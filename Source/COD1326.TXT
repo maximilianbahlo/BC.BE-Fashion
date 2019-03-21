@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -18,27 +19,39 @@
       CustomerXCaptionTxt@1002 : TextConst 'DEU=Debitorenname;ENU=Customer Name';
       SalesLCYYCaptionTxt@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
       AllOtherCustomersTxt@1000 : TextConst 'DEU=Alle anderen Debitoren;ENU=All Other Customers';
+      IdentityManagement@1006 : Codeunit 9801;
+      LastUpdatedCustLedgerEntryNo@1003 : Integer;
+      SavedCustomerName@1004 : ARRAY [6] OF Text[50];
+      SavedSalesLCY@1005 : ARRAY [6] OF Decimal;
+      SalesAmountCaptionTxt@1008 : TextConst '@@@="%1=Currency Symbol (e.g. $)";DEU=Betrag ohne MwSt. (%1);ENU=Amount Excl. VAT (%1)';
 
-    [Internal]
+    [External]
     PROCEDURE UpdateChart@3(VAR BusChartBuf@1000 : Record 485);
     VAR
+      GLSetup@1004 : Record 98;
       ColumnIndex@1003 : Integer;
       CustomerName@1002 : ARRAY [11] OF Text[50];
       SalesLCY@1001 : ARRAY [11] OF Decimal;
     BEGIN
       WITH BusChartBuf DO BEGIN
         Initialize;
-        AddMeasure(SalesLCYYCaptionTxt,1,"Data Type"::Decimal,"Chart Type"::Pie);
+        IF GLSetup.GET THEN;
+        IF IdentityManagement.IsInvAppId THEN
+          AddMeasure(STRSUBSTNO(SalesAmountCaptionTxt,GLSetup.GetCurrencySymbol),1,"Data Type"::Decimal,"Chart Type"::Doughnut)
+        ELSE
+          AddMeasure(SalesLCYYCaptionTxt,1,"Data Type"::Decimal,"Chart Type"::Doughnut);
         SetXAxis(CustomerXCaptionTxt,"Data Type"::String);
-        CalcTopTenSalesCustomers(CustomerName,SalesLCY);
+        CalcTopSalesCustomers(CustomerName,SalesLCY);
         FOR ColumnIndex := 1 TO 6 DO BEGIN
+          IF SalesLCY[ColumnIndex] = 0 THEN
+            EXIT;
           AddColumn(CustomerName[ColumnIndex]);
           SetValueByIndex(0,ColumnIndex - 1,SalesLCY[ColumnIndex]);
         END;
       END;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE DrillDown@5(VAR BusChartBuf@1000 : Record 485);
     VAR
       CustomerName@1001 : Variant;
@@ -52,28 +65,42 @@
         DrillDownOtherCustList;
     END;
 
-    LOCAL PROCEDURE CalcTopTenSalesCustomers@9(VAR CustomerName@1002 : ARRAY [6] OF Text[50];VAR SalesLCY@1000 : ARRAY [6] OF Decimal);
+    LOCAL PROCEDURE CalcTopSalesCustomers@9(VAR CustomerName@1002 : ARRAY [6] OF Text[50];VAR SalesLCY@1000 : ARRAY [6] OF Decimal);
     VAR
       Customer@1003 : Record 18;
+      CustLedgerEntry@1004 : Record 21;
+      LastCustLedgerEntry@1005 : Record 21;
       ColumnIndex@1001 : Integer;
     BEGIN
-      ColumnIndex := 1;
-      Customer.CALCFIELDS("Sales (LCY)");
+      IF LastCustLedgerEntry.FINDLAST THEN;
+      IF LastUpdatedCustLedgerEntryNo = LastCustLedgerEntry."Entry No." THEN BEGIN // refresh if cust ledger has been updated
+        FOR ColumnIndex := 1 TO 6 DO BEGIN
+          CustomerName[ColumnIndex] := SavedCustomerName[ColumnIndex];
+          SalesLCY[ColumnIndex] := SavedSalesLCY[ColumnIndex];
+        END;
+        EXIT;
+      END;
+      ColumnIndex := 0;
+      CustLedgerEntry.CALCSUMS("Sales (LCY)");
+      SalesLCY[6] := CustLedgerEntry."Sales (LCY)";
       Customer.SETCURRENTKEY("Sales (LCY)");
       Customer.ASCENDING(FALSE);
       WITH Customer DO BEGIN
         IF FIND('-') THEN
           REPEAT
-            // Return Sales (LCY) for top 10 customer, and as 11th measure - the sum of Sales (LCY) for all other customers
-            IF ColumnIndex <= 5 THEN BEGIN
-              CustomerName[ColumnIndex] := Name;
-              SalesLCY[ColumnIndex] := "Sales (LCY)";
-            END ELSE
-              SalesLCY[6] += "Sales (LCY)";
             ColumnIndex := ColumnIndex + 1;
-          UNTIL NEXT = 0;
+            // Return Sales (LCY) for top 5 customer, and as 6th measure - the sum of Sales (LCY) for all other customers
+            CustomerName[ColumnIndex] := Name;
+            SalesLCY[ColumnIndex] := "Sales (LCY)";
+            SalesLCY[6] -= "Sales (LCY)";
+          UNTIL (NEXT = 0) OR (ColumnIndex = 5);
         CustomerName[6] := AllOtherCustomersTxt;
       END;
+      FOR ColumnIndex := 1 TO 6 DO BEGIN
+        SavedCustomerName[ColumnIndex] := CustomerName[ColumnIndex];
+        SavedSalesLCY[ColumnIndex] := SalesLCY[ColumnIndex];
+      END;
+      LastUpdatedCustLedgerEntryNo := LastCustLedgerEntry."Entry No.";
     END;
 
     LOCAL PROCEDURE DrillDownCust@1(DrillDownName@1000 : Text[50]);
@@ -82,7 +109,10 @@
     BEGIN
       Customer.SETRANGE(Name,DrillDownName);
       Customer.FINDFIRST;
-      PAGE.RUN(PAGE::"Customer Card",Customer);
+      IF IdentityManagement.IsInvAppId THEN
+        PAGE.RUN(PAGE::"BC O365 Sales Customer Card",Customer)
+      ELSE
+        PAGE.RUN(PAGE::"Customer Card",Customer);
     END;
 
     LOCAL PROCEDURE DrillDownOtherCustList@8();
@@ -92,7 +122,10 @@
       Customer.SETFILTER("No.",GetFilterToExcludeTopFiveCustomers);
       Customer.SETCURRENTKEY(Name);
       Customer.ASCENDING(TRUE);
-      PAGE.RUN(PAGE::"Customer List",Customer);
+      IF IdentityManagement.IsInvAppId THEN
+        PAGE.RUN(PAGE::"BC O365 Customer List",Customer)
+      ELSE
+        PAGE.RUN(PAGE::"Customer List",Customer);
     END;
 
     LOCAL PROCEDURE GetFilterToExcludeTopFiveCustomers@11() : Text;

@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Einlagerungsvorschlag;
-               ENU=Put-away Worksheet];
+    CaptionML=[DEU=Einlagerungsvorschläge;
+               ENU=Put-away Worksheets];
+    ApplicationArea=#Warehouse;
     SaveValues=Yes;
     InsertAllowed=No;
     SourceTable=Table7326;
     SourceTableView=SORTING(Worksheet Template Name,Name,Location Code,Sorting Sequence No.);
     DataCaptionFields=Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  WhseWkshSelected@1000 : Boolean;
@@ -325,7 +327,7 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -449,7 +451,7 @@
                 ContainerType=FactBoxArea }
 
     { 8   ;1   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SubPageLink=Item No.=FIELD(Item No.),
                             Variant Code=FIELD(Variant Code),
                             Location Code=FIELD(Location Code);

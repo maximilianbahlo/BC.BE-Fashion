@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
       ErrorsImportingPackageErr@1000 : TextConst '@@@="%1 = No. of errors, %2 = Package Code";DEU=%1 Fehler beim Importieren des Pakets %2.;ENU=%1 errors occurred when importing %2 package.';
       PathIsTooLongErr@1002 : TextConst '@@@="%1 = Max no. of characters";DEU=Der Pfad darf maximal %1 Zeichen lang sein.;ENU=The path cannot be longer than %1 characters.';
 
-    [Internal]
     PROCEDURE ImportAndApplyRapidStartPackage@1(PackageFileLocation@1000 : Text);
     VAR
       TempConfigSetup@1001 : TEMPORARY Record 8627;
@@ -28,7 +27,6 @@
       ApplyRapidStartPackage(TempConfigSetup);
     END;
 
-    [Internal]
     PROCEDURE ImportRapidStartPackage@2(PackageFileLocation@1000 : Text;VAR TempConfigSetup@1001 : TEMPORARY Record 8627);
     VAR
       DecompressedFileName@1003 : Text;
@@ -53,7 +51,7 @@
       TempConfigSetup.ImportPackage(DecompressedFileName);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ApplyRapidStartPackage@3(VAR TempConfigSetup@1000 : TEMPORARY Record 8627);
     VAR
       ErrorCount@1001 : Integer;
@@ -62,6 +60,40 @@
       IF ErrorCount > 0 THEN
         ERROR(ErrorsImportingPackageErr,ErrorCount,TempConfigSetup."Package Code");
       TempConfigSetup.ApplyAnswers;
+    END;
+
+    [External]
+    PROCEDURE ImportAndApplyRapidStartPackageStream@4(VAR TempBlob@1000 : Record 99008535);
+    VAR
+      TempConfigSetup@1001 : TEMPORARY Record 8627;
+    BEGIN
+      ImportRapidStartPackageStream(TempBlob,TempConfigSetup);
+      ApplyRapidStartPackage(TempConfigSetup);
+    END;
+
+    [External]
+    PROCEDURE ImportRapidStartPackageStream@5(VAR TempBlob@1000 : Record 99008535;VAR TempConfigSetup@1002 : TEMPORARY Record 8627);
+    VAR
+      TempBlobUncompressed@1001 : Record 99008535;
+      InStream@1003 : InStream;
+    BEGIN
+      IF TempConfigSetup.GET('ImportRS') THEN
+        TempConfigSetup.DELETE;
+      TempConfigSetup.INIT;
+      TempConfigSetup."Primary Key" := 'ImportRS';
+      TempConfigSetup."Package File Name" := 'ImportRapidStartPackageFromStream';
+      TempConfigSetup.INSERT;
+      // TempBlob contains the compressed .rapidstart file
+      // Decompress the file and put into the TempBlobUncompressed blob
+      TempConfigSetup.DecompressPackageToBlob(TempBlob,TempBlobUncompressed);
+
+      TempConfigSetup."Package File" := TempBlobUncompressed.Blob;
+      TempConfigSetup.CALCFIELDS("Package File");
+      TempConfigSetup."Package File".CREATEINSTREAM(InStream);
+
+      TempConfigSetup.SetHideDialog(TRUE);
+      TempConfigSetup.ReadPackageHeaderFromStream(InStream);
+      TempConfigSetup.ImportPackageFromStream(InStream);
     END;
 
     BEGIN

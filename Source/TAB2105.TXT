@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Zahlungsverlaufspuffer;
                ENU=O365 Payment History Buffer];
   }
@@ -53,7 +54,7 @@
       MarkAsUnpaidConfirmQst@1004 : TextConst 'DEU=Diese Zahlungsregistrierung abbrechen?;ENU=Cancel this payment registration?';
 
     [External]
-    PROCEDURE FillPaymentHistory@1(SalesInvoiceDocumentNo@1000 : Code[20];IncludeSalesInvoice@1001 : Boolean);
+    PROCEDURE FillPaymentHistory@1(SalesInvoiceDocumentNo@1000 : Code[20]);
     VAR
       InvoiceCustLedgerEntry@1002 : Record 21;
       PaymentCustLedgerEntry@1003 : Record 21;
@@ -67,9 +68,6 @@
       InvoiceCustLedgerEntry.SETRANGE("Document No.",SalesInvoiceDocumentNo);
       IF NOT InvoiceCustLedgerEntry.FINDFIRST THEN
         EXIT;
-
-      IF IncludeSalesInvoice THEN
-        CopyFromCustomerLedgerEntry(InvoiceCustLedgerEntry);
 
       IF PaymentCustLedgerEntry.GET(InvoiceCustLedgerEntry."Closed by Entry No.") THEN
         CopyFromCustomerLedgerEntry(PaymentCustLedgerEntry);
@@ -96,7 +94,6 @@
       INSERT(TRUE);
     END;
 
-    [Internal]
     PROCEDURE CancelPayment@2() : Boolean;
     VAR
       TempO365PaymentHistoryBuffer@1000 : TEMPORARY Record 2105;

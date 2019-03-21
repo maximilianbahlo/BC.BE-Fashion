@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,30 +15,6 @@
     DataCaptionFields=Vendor No.;
     PageType=List;
     CardPageID=Vendor Bank Account Card;
-    ActionList=ACTIONS
-    {
-      { 5157803 ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 5157804 ;1   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -54,9 +30,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
-    { 5157802;2;Field     ;
-                SourceExpr="Vendor No." }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Bank an, bei der dieses Bankkonto des Kreditors geführt wird.;
                            ENU=Specifies the name of the bank where the vendor has this bank account.];
@@ -66,14 +39,14 @@
     { 87  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
@@ -86,7 +59,7 @@
     { 93  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mit der Adresse verbundene Faxnummer an.;
                            ENU=Specifies the fax number associated with the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Fax No.";
                 Visible=FALSE }
 
@@ -106,14 +79,14 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den SWIFT-Code (internationale Bankidentifikationsnummer) der Bank an, bei der der Kreditor sein Konto hat.;
                            ENU=Specifies the SWIFT code (international bank identifier code) of the bank where the vendor has the account.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="SWIFT Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die internationale Bankkontonummer des Bankkontos an.;
                            ENU=Specifies the bank account's international bank account number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IBAN;
                 Visible=FALSE }
 
@@ -149,25 +122,6 @@
   {
 
     BEGIN
-    {
-
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.13   OPplus Payment
-                      - Vendor No. added
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.13   OPplus Payment
-                      - Vendor action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

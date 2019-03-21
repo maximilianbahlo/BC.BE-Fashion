@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE ClearLines@1040(VATReportHeader@1040 : Record 740);
     VAR
       ECSLVATReportLine@1041 : Record 362;

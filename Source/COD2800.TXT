@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       InsertNativeInvoicingODataWebService(PAGE::"Native - Customer Entity",ApiPrefixTxt + 'Customers',AllTenants);
       InsertNativeInvoicingODataWebService(PAGE::"Native - Item Entity",ApiPrefixTxt + 'Items',AllTenants);
       InsertNativeInvoicingODataWebService(PAGE::"Native - Sales Inv. Entity",ApiPrefixTxt + 'SalesInvoices',AllTenants);
+      InsertNativeInvoicingODataWebService(PAGE::"Native - Sales Inv. Overview",ApiPrefixTxt + 'SalesInvoiceOverview',AllTenants);
       InsertNativeInvoicingODataWebService(PAGE::"Native - Sales Quotes",ApiPrefixTxt + 'SalesQuotes',AllTenants);
       InsertNativeInvoicingODataWebService(PAGE::"Native - Tax Area",ApiPrefixTxt + 'TaxAreas',AllTenants);
       InsertNativeInvoicingODataWebService(PAGE::"Native - Tax Group Entity",ApiPrefixTxt + 'TaxGroups',AllTenants);

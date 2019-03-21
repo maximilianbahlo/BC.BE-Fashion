@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -166,7 +166,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Contact),
                                   No.=FIELD(No.),
@@ -234,8 +234,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 25      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -645,10 +645,15 @@
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
-                      OnAction=BEGIN
-                                 Cont := Rec;
-                                 Cont.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Contact Cover Sheet",TRUE,FALSE,Cont);
+                      OnAction=VAR
+                                 Contact@1001 : Record 5050;
+                                 ContactCoverSheetReportID@1000 : Integer;
+                               BEGIN
+                                 Contact := Rec;
+                                 Contact.SETRECFILTER;
+                                 ContactCoverSheetReportID := REPORT::"Contact Cover Sheet";
+                                 OnBeforePrintContactCoverSheet(ContactCoverSheetReportID);
+                                 REPORT.RUN(ContactCoverSheetReportID,TRUE,FALSE,Contact);
                                END;
                                 }
     }
@@ -682,23 +687,28 @@
                 ApplicationArea=#All;
                 SourceExpr=Name;
                 Importance=Promoted;
-                OnAssistEdit=BEGIN
-                               MODIFY;
-                               COMMIT;
-                               Cont.SETRANGE("No.","No.");
-                               IF Type = Type::Person THEN BEGIN
+                OnAssistEdit=VAR
+                               Contact@1000 : Record 5050;
+                             BEGIN
+                               IF "No." = '' THEN BEGIN
+                                 INSERT(TRUE);
+                                 COMMIT;
+                               END;
+                               Contact := Rec;
+                               Contact.SETRECFILTER;
+                               IF Contact.Type = Contact.Type::Person THEN BEGIN
                                  CLEAR(NameDetails);
-                                 NameDetails.SETTABLEVIEW(Cont);
-                                 NameDetails.SETRECORD(Cont);
+                                 NameDetails.SETTABLEVIEW(Contact);
+                                 NameDetails.SETRECORD(Contact);
                                  NameDetails.RUNMODAL;
                                END ELSE BEGIN
                                  CLEAR(CompanyDetails);
-                                 CompanyDetails.SETTABLEVIEW(Cont);
-                                 CompanyDetails.SETRECORD(Cont);
+                                 CompanyDetails.SETTABLEVIEW(Contact);
+                                 CompanyDetails.SETRECORD(Contact);
                                  CompanyDetails.RUNMODAL;
                                END;
-                               GET("No.");
-                               CurrPage.UPDATE;
+                               Rec := Contact;
+                               CurrPage.UPDATE(FALSE);
                              END;
 
                 ShowMandatory=TRUE }
@@ -994,7 +1004,7 @@
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gebietscode für den Kontakt an.;
                            ENU=Specifies the territory code for the contact.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Territory Code";
                 Importance=Additional }
 
@@ -1049,7 +1059,6 @@
   CODE
   {
     VAR
-      Cont@1000 : Record 5050;
       CRMIntegrationManagement@1011 : Codeunit 5330;
       CompanyDetails@1001 : Page 5054;
       NameDetails@1002 : Page 5055;
@@ -1111,6 +1120,11 @@
         "Parental Consent Received" := FALSE;
         ParentalConsentReceivedEnable := FALSE;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintContactCoverSheet@3(VAR ContactCoverSheetReportID@1000 : Integer);
+    BEGIN
     END;
 
     BEGIN

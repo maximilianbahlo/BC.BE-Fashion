@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
 
                   CostRegister.FINDLAST;
                   IF CostRegister."No." > CostRegister3."No." THEN
-                    ERROR(STRSUBSTNO(CostRegisterHasBeenModifiedErr,CostRegister."No."));
+                    ERROR(CostRegisterHasBeenModifiedErr,CostRegister."No.");
 
                   Window.OPEN(Text005 +
                     Text006 );

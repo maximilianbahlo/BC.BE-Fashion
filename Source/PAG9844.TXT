@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                            ENU=Plan];
                 ToolTipML=[DEU=Gibt den Namen des Abonnementplans an.;
                            ENU=Specifies the name of the subscription plan.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Plan Name" }
 
     { 4   ;2   ;Field     ;
@@ -36,7 +36,7 @@
                            ENU=Permission Set];
                 ToolTipML=[DEU=Gibt die ID des Berechtigungssatzes an.;
                            ENU=Specifies the ID of the permission set.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Permission Set ID" }
 
   }

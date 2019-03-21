@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -53,10 +53,6 @@
                                                                       VALIDATE("No.",CustPostingGr."Add. Fee per Line Account");
                                                                   END;
                                                                 END;
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF Type = Type::"Customer Ledger Entry" THEN
-                                                                  "Entry Type" := "Entry Type"::"Customer Ledger Entry";
-                                                                // gbedv EXT -------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=Art;
@@ -66,23 +62,10 @@
                                                    OptionString=[ ,G/L Account,Customer Ledger Entry,Line Fee] }
     { 5   ;   ;Entry No.           ;Integer       ;TableRelation="Cust. Ledger Entry";
                                                    OnValidate=BEGIN
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                  ERROR(MustBeErr,FIELDCAPTION("Entry Type"),CustLedgEntry.TABLECAPTION,VendLedgEntry.TABLECAPTION);
-                                                                IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                                                                  GetReminderHeader;
-                                                                  ExtReminderTools.VL_ValidateEntryNo_Remline(Rec,CurrFieldNo,ReminderHeader);
-                                                                  CalcFinChrg;
-                                                                  EXIT;
-                                                                END;
-                                                                // gbedv EXT -------------------------------------------------- END
                                                                 TESTFIELD(Type,Type::"Customer Ledger Entry");
                                                                 GetReminderHeader;
                                                                 CustLedgEntry.GET("Entry No.");
                                                                 CustLedgEntry.TESTFIELD(Open,TRUE);
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF NOT OPPLicInfo.IsExtendedLicensed THEN
-                                                                // gbedv EXT -------------------------------------------------- END
                                                                 CustLedgEntry.TESTFIELD("Customer No.",ReminderHeader."Customer No.");
                                                                 IF CustLedgEntry."Currency Code" <> ReminderHeader."Currency Code" THEN
                                                                   ERROR(
@@ -98,18 +81,14 @@
                                                                 CustLedgEntry.CALCFIELDS(Amount,"Remaining Amount");
                                                                 "Original Amount" := CustLedgEntry.Amount;
                                                                 "Remaining Amount" := CustLedgEntry."Remaining Amount";
+                                                                OnAfterCopyFromCustLedgEntry(Rec,CustLedgEntry);
+
                                                                 "No. of Reminders" := GetNoOfReminderForCustLedgEntry("Entry No.");
 
                                                                 CalcFinChrg;
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              // gbedv EXT -------------------------------------------------- BEGIN
-                                                              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                                                                ExtReminderTools.VL_Lookup_RemLine(Rec);
-                                                                EXIT;
-                                                              END;
-                                                              // gbedv EXT -------------------------------------------------- END
                                                               IF Type <> Type::"Customer Ledger Entry" THEN
                                                                 EXIT;
                                                               SetCustLedgEntryView;
@@ -138,11 +117,6 @@
                                                    Editable=No }
     { 10  ;   ;Document Type       ;Option        ;OnValidate=BEGIN
                                                                 TESTFIELD(Type,Type::"Customer Ledger Entry");
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF OPPLicInfo.IsExtendedLicensed THEN
-                                                                  IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                    ERROR(MustBeErr,FIELDCAPTION("Entry Type"),CustLedgEntry.TABLECAPTION,VendLedgEntry.TABLECAPTION);
-                                                                // gbedv EXT -------------------------------------------------- END
                                                                 VALIDATE("Document No.");
                                                               END;
 
@@ -153,19 +127,8 @@
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 11  ;   ;Document No.        ;Code20        ;OnValidate=BEGIN
                                                                 TESTFIELD(Type,Type::"Customer Ledger Entry");
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF OPPLicInfo.IsExtendedLicensed THEN
-                                                                  IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                    ERROR(MustBeErr,FIELDCAPTION("Entry Type"),CustLedgEntry.TABLECAPTION,VendLedgEntry.TABLECAPTION);
-                                                                // gbedv EXT -------------------------------------------------- END
                                                                 "Entry No." := 0;
                                                                 IF "Document No." <> '' THEN BEGIN
-                                                                  // gbedv EXT -------------------------------------------------- BEGIN
-                                                                  IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                                                                    ExtReminderTools.VL_ValidateDocNo_Remline(Rec);
-                                                                    EXIT;
-                                                                  END;
-                                                                  // gbedv EXT -------------------------------------------------- END
                                                                   SetCustLedgEntryView;
                                                                   IF "Document Type" <> 0 THEN
                                                                     CustLedgEntry.SETRANGE("Document Type","Document Type");
@@ -178,25 +141,7 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              // gbedv EXT -------------------------------------------------- BEGIN
-                                                              IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                EXIT;
-                                                              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                                                                ExtReminderTools.VL_LookupDocNo_RemLine(Rec);
-                                                                EXIT;
-                                                              END;
-                                                              // gbedv EXT -------------------------------------------------- END
-                                                              IF Type <> Type::"Customer Ledger Entry" THEN
-                                                                EXIT;
-                                                              SetCustLedgEntryView;
-                                                              IF "Document Type" <> 0 THEN
-                                                                CustLedgEntry.SETRANGE("Document Type","Document Type");
-                                                              IF "Document No." <> '' THEN
-                                                                CustLedgEntry.SETRANGE("Document No.","Document No.");
-                                                              IF CustLedgEntry.FINDFIRST THEN;
-                                                              CustLedgEntry.SETRANGE("Document Type");
-                                                              CustLedgEntry.SETRANGE("Document No.");
-                                                              LookupCustLedgEntry;
+                                                              LookupDocNo;
                                                             END;
 
                                                    CaptionML=[DEU=Belegnr.;
@@ -239,15 +184,6 @@
                                                                     Type::"Line Fee":
                                                                       FillLineWithGLAccountData("No.");
                                                                   END;
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF ("No." <> '') AND ("Entry Type" = "Entry Type"::"Vendor Ledger Entry") THEN BEGIN
-                                                                  ReminderLine.Type := ReminderLine.Type::" ";
-                                                                  ReminderLine2.Type := ReminderLine2.Type::"G/L Account";
-                                                                  ERROR(
-                                                                    MustBeErr,
-                                                                    FIELDCAPTION("Entry Type"),ReminderLine.Type,ReminderLine2.Type);
-                                                                END;
-                                                                // gbedv EXT -------------------------------------------------- END
                                                               END;
 
                                                    CaptionML=[DEU=Nr.;
@@ -297,11 +233,6 @@
                                                    AutoFormatExpr=GetCurrencyCodeFromHeader }
     { 17  ;   ;Interest Rate       ;Decimal       ;OnValidate=BEGIN
                                                                 TESTFIELD(Type,Type::"Customer Ledger Entry");
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF OPPLicInfo.IsExtendedLicensed THEN
-                                                                  IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                    ERROR(MustBeErr,FIELDCAPTION("Entry Type"),CustLedgEntry.TABLECAPTION,VendLedgEntry.TABLECAPTION);
-                                                                // gbedv EXT -------------------------------------------------- END
                                                                 TESTFIELD("Entry No.");
                                                                 CalcFinChrg;
                                                               END;
@@ -477,50 +408,11 @@
 
                                                    CaptionML=[DEU=Ausgleich mit Belegnr.;
                                                               ENU=Applies-to Document No.] }
+    { 30  ;   ;Detailed Interest Rates Entry;Boolean;
+                                                   CaptionML=[DEU=Detaillierter Zinsposten;
+                                                              ENU=Detailed Interest Rates Entry] }
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
-                                                   Editable=No }
-    { 5157842;;Account No.         ;Code20        ;TableRelation=IF (Entry Type=CONST(Customer Ledger Entry)) Customer
-                                                                 ELSE IF (Entry Type=CONST(Vendor Ledger Entry)) Vendor;
-                                                   CaptionML=[DEU=Kontonr.;
-                                                              ENU=Account No.];
-                                                   Description=EXT;
-                                                   Editable=No }
-    { 5157843;;Our Account No.     ;Text20        ;CaptionML=[DEU=Unsere Kontonr.;
-                                                              ENU=Our Account No.];
-                                                   Description=EXT;
-                                                   Editable=No }
-    { 5157844;;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
-                                                              ENU=Entry Type];
-                                                   OptionCaptionML=[DEU=" ,Debitorenposten,Kreditorenposten";
-                                                                    ENU=" ,Customer Ledger Entry,Vendor Ledger Entry"];
-                                                   OptionString=[ ,Customer Ledger Entry,Vendor Ledger Entry];
-                                                   Description=EXT;
-                                                   Editable=No }
-    { 5157845;;Vendor Ledger Entry No.;Integer    ;TableRelation=IF (Entry Type=CONST(Vendor Ledger Entry)) "Vendor Ledger Entry";
-                                                   OnValidate=BEGIN
-                                                                // gbedv EXT -------------------------------------------------- BEGIN
-                                                                IF NOT ("Entry Type" IN ["Entry Type"::"Customer Ledger Entry","Entry Type"::"Vendor Ledger Entry"]) THEN
-                                                                  ERROR(MustBeErr,FIELDCAPTION("Entry Type"),CustLedgEntry.TABLECAPTION,VendLedgEntry.TABLECAPTION);
-                                                                IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                                                                  GetReminderHeader;
-                                                                  ExtReminderTools.VL_ValidateEntryNo_Remline(Rec,CurrFieldNo,ReminderHeader);
-                                                                  CalcFinChrg;
-                                                                  EXIT;
-                                                                END;
-                                                                // gbedv EXT -------------------------------------------------- END
-                                                              END;
-
-                                                   CaptionML=[DEU=Kreditorenposten Lfd. Nr.;
-                                                              ENU=Vendor Ledger Entry No.];
-                                                   BlankZero=Yes;
-                                                   Description=EXT }
-    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(Customer),
-                                                                                                        Entry No.=FIELD(Entry No.)));
-                                                   CaptionML=[DEU=Postenbemerkung;
-                                                              ENU=Entry Comment];
-                                                   Description=VAL;
                                                    Editable=No }
   }
   KEYS
@@ -528,9 +420,12 @@
     {    ;Reminder No.,Line No.                   ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
                                                    MaintainSIFTIndex=No;
                                                    Clustered=Yes }
-    {    ;Reminder No.,Type,Line Type             ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
+    {    ;Reminder No.,Type,Line Type,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount;
                                                    MaintainSQLIndex=No;
                                                    MaintainSIFTIndex=No }
+    {    ;Reminder No.,Detailed Interest Rates Entry;
+                                                   SumIndexFields=Amount,VAT Amount,Remaining Amount }
   }
   FIELDGROUPS
   {
@@ -561,18 +456,25 @@
       EntryNotOverdueErr@1020 : TextConst '@@@="%1 = Document Type, %2 = Document No., %3 = Table name";DEU=%1 %2 in %3 ist nicht überfällig.;ENU=%1 %2 in %3 is not overdue.';
       LineFeeAlreadyIssuedErr@1021 : TextConst '@@@="%1 = Document TYpe, %2 = Document No, %3 = Level number";DEU=Die Positionsgebühr für %1 %2 auf Mahnstufe %3 wurde bereits erfasst.;ENU=The line fee for %1 %2 on reminder level %3 has already been issued.';
       MustBePositiveErr@1022 : TextConst 'DEU=%1 muss positiv sein.;ENU=%1 must be positive.';
-      "+++OPplus+++"@5157802 : Integer;
-      VendLedgEntry@5157842 : Record 25;
-      ExtReminderTools@5157803 : Codeunit 5157820;
-      OPPLicInfo@5157804 : Codeunit 5158000;
+      NrOfLinesToInsert@1023 : Integer;
+      NotEnoughSpaceToInsertErr@1025 : TextConst 'DEU=Es ist nicht genügend Platz vorhanden, um die zusätzlichen Zinssätze einzufügen.;ENU=There is not enough space to insert lines with additional interest rates.';
+      InvalidInterestRateDateErr@1024 : TextConst '@@@=%1 - date;DEU=Erstellen Sie einen Zinssatz mit einem Startdatum vor dem %1.;ENU=Create interest rate with start date prior to %1.';
 
     LOCAL PROCEDURE CalcFinChrg@6();
     VAR
-      DtldCLE@1001 : Record 379;
+      DetailedCustLedgEntry@1001 : Record 379;
       IssuedReminderHeader@1004 : Record 297;
+      FinanceChargeInterestRate@1000 : Record 572;
+      ExtraReminderLine@1005 : Record 296;
       InterestStartDate@1002 : Date;
       LineFee@1003 : Decimal;
+      UseDueDate@1014 : Date;
+      UseCalcDate@1013 : Date;
+      UseInterestRate@1009 : Decimal;
+      CumAmount@1007 : Decimal;
     BEGIN
+      OnBeforeCalcFinChrg(Rec,ReminderHeader);
+
       GetReminderHeader;
       "Interest Rate" := 0;
       Amount := 0;
@@ -580,19 +482,14 @@
       "VAT Calculation Type" := "VAT Calculation Type"::"Normal VAT";
       "Gen. Prod. Posting Group" := '';
       "VAT Prod. Posting Group" := '';
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-        VendLedgEntry.GET("Vendor Ledger Entry No.");
-        IF (VendLedgEntry."On Hold" <> '') OR ("Due Date" >= ReminderHeader."Document Date") THEN
-          EXIT;
-      END ELSE BEGIN
-      // gbedv EXT -------------------------------------------------- END
+      ExtraReminderLine := Rec;
+      ExtraReminderLine.SETRANGE("Reminder No.","Reminder No.");
+      ExtraReminderLine.SETRANGE("Detailed Interest Rates Entry",TRUE);
+      ExtraReminderLine.SETRANGE("Entry No.","Entry No.");
+      ExtraReminderLine.DELETEALL;
       CustLedgEntry.GET("Entry No.");
       IF (CustLedgEntry."On Hold" <> '') OR ("Due Date" >= ReminderHeader."Document Date") THEN
         EXIT;
-      // gbedv EXT -------------------------------------------------- BEGIN
-      END;
-      // gbedv EXT -------------------------------------------------- END
 
       ReminderLevel.SETRANGE("Reminder Terms Code",ReminderHeader."Reminder Terms Code");
       IF ReminderHeader."Use Header Level" THEN
@@ -604,17 +501,17 @@
       IF (NOT ReminderLevel."Calculate Interest") OR (ReminderHeader."Fin. Charge Terms Code" = '') THEN
         EXIT;
       FinChrgTerms.GET(ReminderHeader."Fin. Charge Terms Code");
-      "Interest Rate" := FinChrgTerms."Interest Rate";
+
+      CalcFinanceChargeInterestRate(FinanceChargeInterestRate,UseDueDate,UseInterestRate,UseCalcDate);
+
       CASE FinChrgTerms."Interest Calculation Method" OF
         FinChrgTerms."Interest Calculation Method"::"Average Daily Balance":
           BEGIN
             CalcInterest := FALSE;
-            FinChrgTerms.TESTFIELD("Interest Period (Days)");
-            // gbedv EXT -------------------------------------------------- BEGIN
-            IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN
-              InterestCalcDate := VendLedgEntry."Due Date"
+            IF NrOfLinesToInsert = 0 THEN
+              FinChrgTerms.TESTFIELD("Interest Period (Days)")
             ELSE
-            // gbedv EXT -------------------------------------------------- END
+              FinanceChargeInterestRate.TESTFIELD("Interest Period (Days)");
             InterestCalcDate := CustLedgEntry."Due Date";
             ReminderEntry.SETCURRENTKEY("Customer Entry No.");
             ReminderEntry.SETRANGE("Customer Entry No.","Entry No.");
@@ -629,30 +526,25 @@
                 InterestCalcDate := ReminderEntry."Document Date";
             IF InterestCalcDate < ReminderHeader."Document Date" THEN BEGIN
               CalcInterest := TRUE;
-              // gbedv EXT -------------------------------------------------- BEGIN
-              IF "Entry Type" = "Entry Type"::"Vendor Ledger Entry" THEN
-                ExtReminderTools.VL_CalcInterest(Rec,InterestStartDate,InterestCalcDate,VendLedgEntry,ReminderHeader)
-              ELSE BEGIN
-              // gbedv EXT -------------------------------------------------- END
-              DtldCLE.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
-              DtldCLE.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
-              DtldCLE.SETFILTER("Entry Type",'%1|%2|%3|%4|%5',
-                DtldCLE."Entry Type"::"Initial Entry",
-                DtldCLE."Entry Type"::Application,
-                DtldCLE."Entry Type"::"Payment Tolerance",
-                DtldCLE."Entry Type"::"Payment Discount Tolerance (VAT Excl.)",
-                DtldCLE."Entry Type"::"Payment Discount Tolerance (VAT Adjustment)");
-              DtldCLE.SETRANGE("Posting Date",0D,ReminderHeader."Document Date");
-              IF DtldCLE.FIND('-') THEN
+              DetailedCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+              DetailedCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+              DetailedCustLedgEntry.SETFILTER("Entry Type",'%1|%2|%3|%4|%5',
+                DetailedCustLedgEntry."Entry Type"::"Initial Entry",
+                DetailedCustLedgEntry."Entry Type"::Application,
+                DetailedCustLedgEntry."Entry Type"::"Payment Tolerance",
+                DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Excl.)",
+                DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Adjustment)");
+              DetailedCustLedgEntry.SETRANGE("Posting Date",0D,ReminderHeader."Document Date");
+              IF DetailedCustLedgEntry.FIND('-') THEN
                 REPEAT
-                  IF DtldCLE."Entry Type" = DtldCLE."Entry Type"::"Initial Entry" THEN
+                  IF DetailedCustLedgEntry."Entry Type" = DetailedCustLedgEntry."Entry Type"::"Initial Entry" THEN
                     InterestStartDate := CustLedgEntry."Due Date"
                   ELSE
-                    InterestStartDate := DtldCLE."Posting Date";
+                    InterestStartDate := DetailedCustLedgEntry."Posting Date";
                   IF InterestCalcDate > InterestStartDate THEN
                     InterestStartDate := InterestCalcDate;
-                  Amount := Amount + DtldCLE.Amount * (ReminderHeader."Document Date" - InterestStartDate);
-                UNTIL DtldCLE.NEXT = 0;
+                  Amount := Amount + DetailedCustLedgEntry.Amount * (ReminderHeader."Document Date" - InterestStartDate);
+                UNTIL DetailedCustLedgEntry.NEXT = 0;
               IF NOT FinChrgTerms."Add. Line Fee in Interest" THEN
                 IF CustLedgEntry."Document Type" = CustLedgEntry."Document Type"::Reminder THEN
                   IF IssuedReminderHeader.GET(CustLedgEntry."Document No.") THEN BEGIN
@@ -662,18 +554,29 @@
                     IF Amount < 0 THEN
                       Amount := 0;
                   END;
-              // gbedv EXT -------------------------------------------------- BEGIN
-              END;
-              // gbedv EXT -------------------------------------------------- END
             END;
             IF CalcInterest THEN
               Amount := Amount / FinChrgTerms."Interest Period (Days)" * "Interest Rate" / 100
             ELSE
               Amount := 0;
+            IF (InterestCalcDate < ReminderHeader."Document Date") AND (NrOfLinesToInsert = 0) THEN
+              IF NrOfLinesToInsert = 0 THEN
+                CumulateDetailedEntries(
+                  Amount,UseDueDate,UseCalcDate,UseInterestRate,FinChrgTerms."Interest Period (Days)")
+              ELSE
+                CumulateDetailedEntries(
+                  Amount,UseDueDate,UseCalcDate,UseInterestRate,FinanceChargeInterestRate."Interest Period (Days)");
+            IF (NrOfLinesToInsert > 0) AND
+               (FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance")
+            THEN
+              CreateMulitplyInterestRateEntries(
+                ExtraReminderLine,FinanceChargeInterestRate,UseDueDate,UseInterestRate,UseCalcDate,CumAmount);
+
+            IF CumAmount <> 0 THEN
+              VALIDATE(Amount,CumAmount);
           END;
         FinChrgTerms."Interest Calculation Method"::"Balance Due":
-          IF "Due Date" < ReminderHeader."Document Date"
-          THEN
+          IF "Due Date" < ReminderHeader."Document Date" THEN
             Amount := "Remaining Amount" * "Interest Rate" / 100;
       END;
       IF Amount <> 0 THEN BEGIN
@@ -683,17 +586,14 @@
         VALIDATE("Gen. Prod. Posting Group",GLAcc."Gen. Prod. Posting Group");
         VALIDATE("VAT Prod. Posting Group",GLAcc."VAT Prod. Posting Group");
       END;
+
+      OnAfterCalcFinChrg(Rec,ReminderHeader);
     END;
 
     LOCAL PROCEDURE SetCustLedgEntryView@9();
     BEGIN
       GetReminderHeader;
       CustLedgEntry.SETCURRENTKEY("Customer No.",Open);
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF ("Account No." <> ReminderHeader."Customer No.") AND ("Account No." <> '') THEN
-        CustLedgEntry.SETRANGE("Customer No.","Account No.")
-      ELSE
-      // gbedv EXT -------------------------------------------------- END
       CustLedgEntry.SETRANGE("Customer No.",ReminderHeader."Customer No.");
       CustLedgEntry.SETRANGE(Open,TRUE);
     END;
@@ -801,21 +701,175 @@
         ReminderLevel.INIT;
     END;
 
+    LOCAL PROCEDURE CumulateDetailedEntries@3(VAR CumAmount@1004 : Decimal;UseDueDate@1003 : Date;UseCalcDate@1002 : Date;UseInterestRate@1001 : Decimal;UseInterestPeriod@1000 : Decimal);
+    VAR
+      IssuedReminderHeader@1008 : Record 297;
+      DetailedCustLedgEntry@1006 : Record 379;
+      InterestStartDate@1005 : Date;
+      LineFee@1007 : Decimal;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      CalcInterest := TRUE;
+      DetailedCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+      DetailedCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+      DetailedCustLedgEntry.SETFILTER("Entry Type",'%1|%2|%3|%4|%5',
+        DetailedCustLedgEntry."Entry Type"::"Initial Entry",
+        DetailedCustLedgEntry."Entry Type"::Application,
+        DetailedCustLedgEntry."Entry Type"::"Payment Tolerance",
+        DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Excl.)",
+        DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance (VAT Adjustment)");
+      DetailedCustLedgEntry.SETRANGE("Posting Date",0D,ReminderHeader."Document Date");
+      CumAmount := 0;
+      IF DetailedCustLedgEntry.FIND('-') THEN
+        REPEAT
+          IF DetailedCustLedgEntry."Entry Type" = DetailedCustLedgEntry."Entry Type"::"Initial Entry" THEN
+            InterestStartDate := UseDueDate
+          ELSE
+            IF UseDueDate < DetailedCustLedgEntry."Posting Date" THEN
+              InterestStartDate := DetailedCustLedgEntry."Posting Date";
+          IF InterestCalcDate > InterestStartDate THEN
+            InterestStartDate := InterestCalcDate;
+          IF InterestStartDate < UseCalcDate THEN
+            CumAmount := CumAmount + (DetailedCustLedgEntry.Amount * (UseCalcDate - InterestStartDate));
+        UNTIL DetailedCustLedgEntry.NEXT = 0;
+      IF NOT FinChrgTerms."Add. Line Fee in Interest" THEN
+        IF CustLedgEntry."Document Type" = CustLedgEntry."Document Type"::Reminder THEN
+          IF IssuedReminderHeader.GET(CustLedgEntry."Document No.") THEN BEGIN
+            IssuedReminderHeader.CALCFIELDS("Add. Fee per Line");
+            LineFee := IssuedReminderHeader."Add. Fee per Line" + IssuedReminderHeader.CalculateLineFeeVATAmount;
+            CumAmount := CumAmount - LineFee * (ReminderHeader."Document Date" - InterestStartDate);
+            IF CumAmount < 0 THEN
+              CumAmount := 0;
+          END;
+      IF CalcInterest THEN
+        CumAmount := ROUND(CumAmount / UseInterestPeriod * UseInterestRate / 100,Currency."Amount Rounding Precision")
+      ELSE
+        CumAmount := 0;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  01.11.08   Extended Application (Extension)
-                      - New Field added
-                      - Table relations extended
-                      - Functions added and changed
-      VAL  04.07.16   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
+    PROCEDURE LookupDocNo@5();
+    BEGIN
+      IF Type <> Type::"Customer Ledger Entry" THEN
+        EXIT;
+      SetCustLedgEntryView;
+      IF "Document Type" <> 0 THEN
+        CustLedgEntry.SETRANGE("Document Type","Document Type");
+      IF "Document No." <> '' THEN
+        CustLedgEntry.SETRANGE("Document No.","Document No.");
+      IF CustLedgEntry.FINDFIRST THEN;
+      CustLedgEntry.SETRANGE("Document Type");
+      CustLedgEntry.SETRANGE("Document No.");
+      LookupCustLedgEntry;
+    END;
+
+    LOCAL PROCEDURE CalcFinanceChargeInterestRate@17(VAR FinanceChargeInterestRate@1003 : Record 572;VAR UseDueDate@1000 : Date;VAR UseInterestRate@1001 : Decimal;VAR UseCalcDate@1002 : Date);
+    VAR
+      LastRateFound@1004 : Boolean;
+    BEGIN
+      UseDueDate := CustLedgEntry."Due Date";
+      UseInterestRate := FinChrgTerms."Interest Rate";
+      UseCalcDate := 0D;
+      NrOfLinesToInsert := 0;
+
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.SETRANGE("Fin. Charge Terms Code",ReminderHeader."Fin. Charge Terms Code");
+      FinanceChargeInterestRate."Fin. Charge Terms Code" := ReminderHeader."Fin. Charge Terms Code";
+      IF FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance" THEN
+        FinanceChargeInterestRate."Start Date" := CALCDATE('<+1D>',CustLedgEntry."Due Date")
+      ELSE
+        FinanceChargeInterestRate."Start Date" := ReminderHeader."Document Date";
+      NrOfLinesToInsert := 0;
+      LastRateFound := FALSE;
+      IF FinanceChargeInterestRate.FIND('=<') THEN BEGIN
+        UseInterestRate := FinanceChargeInterestRate."Interest Rate";
+        IF FinChrgTerms."Interest Calculation Method" = FinChrgTerms."Interest Calculation Method"::"Average Daily Balance" THEN
+          REPEAT
+            IF FinanceChargeInterestRate."Start Date" <= ReminderHeader."Document Date" THEN
+              NrOfLinesToInsert := NrOfLinesToInsert + 1
+            ELSE
+              LastRateFound := TRUE;
+          UNTIL LastRateFound OR (FinanceChargeInterestRate.NEXT = 0);
+        IF UseCalcDate = 0D THEN BEGIN
+          FinanceChargeInterestRate.NEXT(-1);
+          UseCalcDate := FinanceChargeInterestRate."Start Date";
+        END;
+      END ELSE
+        IF FinanceChargeInterestRate.COUNT > 0 THEN
+          ERROR(InvalidInterestRateDateErr,FinanceChargeInterestRate."Start Date");
+
+      IF (UseCalcDate = 0D) OR (UseCalcDate < ReminderHeader."Document Date") THEN
+        UseCalcDate := ReminderHeader."Document Date";
+      "Interest Rate" := UseInterestRate;
+    END;
+
+    LOCAL PROCEDURE CreateMulitplyInterestRateEntries@7(VAR ExtraReminderLine@1000 : Record 296;VAR FinanceChargeInterestRate@1003 : Record 572;VAR UseDueDate@1005 : Date;VAR UseInterestRate@1007 : Decimal;VAR UseCalcDate@1008 : Date;VAR CumAmount@1010 : Decimal);
+    VAR
+      LineSpacing@1001 : Integer;
+      NextLineNo@1002 : Integer;
+      UseInterestPeriod@1004 : Integer;
+      CurrInterestRateStartDate@1006 : Date;
+    BEGIN
+      ExtraReminderLine.RESET;
+      ExtraReminderLine.SETRANGE("Reminder No.","Reminder No.");
+      ExtraReminderLine := Rec;
+      IF ExtraReminderLine.FIND('>') THEN BEGIN
+        LineSpacing := (ExtraReminderLine."Line No." - "Line No.") DIV
+          (1 + NrOfLinesToInsert);
+        IF LineSpacing = 0 THEN
+          ERROR(NotEnoughSpaceToInsertErr);
+      END ELSE
+        LineSpacing := 10000;
+      NextLineNo := "Line No." + LineSpacing;
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.SETRANGE("Fin. Charge Terms Code",ReminderHeader."Fin. Charge Terms Code");
+      FinanceChargeInterestRate."Fin. Charge Terms Code" := ReminderHeader."Fin. Charge Terms Code";
+      FinanceChargeInterestRate."Start Date" := CALCDATE('<+1D>',CustLedgEntry."Due Date");
+      IF FinanceChargeInterestRate.FIND('=<') THEN
+        REPEAT
+          FinanceChargeInterestRate.TESTFIELD("Interest Period (Days)");
+          UseInterestPeriod := FinanceChargeInterestRate."Interest Period (Days)";
+          UseDueDate := CALCDATE('<-1D>',FinanceChargeInterestRate."Start Date");
+          CurrInterestRateStartDate := FinanceChargeInterestRate."Start Date";
+          UseInterestRate := FinanceChargeInterestRate."Interest Rate";
+          IF FinanceChargeInterestRate.NEXT <> 0 THEN BEGIN
+            IF FinanceChargeInterestRate."Start Date" <= ReminderHeader."Document Date" THEN
+              UseCalcDate := CALCDATE('<-1D>',FinanceChargeInterestRate."Start Date")
+            ELSE
+              UseCalcDate := ReminderHeader."Document Date";
+          END ELSE
+            UseCalcDate := ReminderHeader."Document Date";
+          ExtraReminderLine := Rec;
+          ExtraReminderLine."Line No." := NextLineNo;
+          ExtraReminderLine."Due Date" := CALCDATE('<+1D>',InterestCalcDate);
+          IF CurrInterestRateStartDate > ExtraReminderLine."Due Date" THEN
+            ExtraReminderLine."Due Date" := CurrInterestRateStartDate;
+          ExtraReminderLine."Interest Rate" := UseInterestRate;
+          CumulateDetailedEntries(ExtraReminderLine.Amount,UseDueDate,UseCalcDate,UseInterestRate,UseInterestPeriod);
+          IF ExtraReminderLine.Amount <> 0 THEN BEGIN
+            CumAmount := CumAmount + ExtraReminderLine.Amount;
+            ExtraReminderLine."Detailed Interest Rates Entry" := TRUE;
+            ExtraReminderLine.INSERT;
+            NextLineNo := ExtraReminderLine."Line No." + LineSpacing;
+          END;
+          NrOfLinesToInsert := NrOfLinesToInsert - 1;
+        UNTIL NrOfLinesToInsert = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromCustLedgEntry@8(VAR ReminderLine@1000 : Record 296;CustLedgerEntry@1001 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcFinChrg@13(VAR ReminderLine@1000 : Record 296;VAR ReminderHeader@1001 : Record 295);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcFinChrg@10(VAR ReminderLine@1000 : Record 296;VAR ReminderHeader@1001 : Record 295);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

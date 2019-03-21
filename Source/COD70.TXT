@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
             UpdateHeader := TRUE;
             CalculateInvoiceDiscount(TempPurchHeader,TempPurchLine);
 
-            Rec := PurchLine;
+            IF GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
           END;
 
   }
@@ -36,16 +36,20 @@
       CurrencyDate@1009 : Date;
       UpdateHeader@1010 : Boolean;
 
-    [Internal]
     PROCEDURE CalculateInvoiceDiscount@1(VAR PurchHeader@1000 : Record 38;VAR PurchLine2@1001 : Record 39);
     VAR
       TempVATAmountLine@1002 : TEMPORARY Record 290;
       PurchSetup@1003 : Record 312;
       TempServiceChargeLine@1005 : TEMPORARY Record 39;
+      PurchCalcDiscByType@1004 : Codeunit 66;
+      IsHandled@1006 : Boolean;
     BEGIN
       PurchSetup.GET;
 
-      OnBeforeCalcPurchaseDiscount(PurchHeader);
+      IsHandled := FALSE;
+      OnBeforeCalcPurchaseDiscount(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH PurchLine DO BEGIN
         LOCKTABLE;
@@ -61,7 +65,7 @@
         PurchLine2.SETRANGE("No.",VendPostingGr."Service Charge Acc.");
         IF PurchLine2.FINDSET(TRUE,FALSE) THEN
           REPEAT
-            PurchLine2.VALIDATE("Direct Unit Cost",0);
+            PurchLine2."Direct Unit Cost" := 0;
             PurchLine2.MODIFY;
             TempServiceChargeLine := PurchLine2;
             TempServiceChargeLine.INSERT;
@@ -167,6 +171,7 @@
         END;
       END;
 
+      PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchHeader);
       OnAfterCalcPurchaseDiscount(PurchHeader);
     END;
 
@@ -178,7 +183,6 @@
       EXIT(VendInvDisc.FINDFIRST);
     END;
 
-    [Internal]
     PROCEDURE CalculateIncDiscForHeader@2(VAR PurchHeader@1002 : Record 38);
     VAR
       PurchSetup@1000 : Record 312;
@@ -194,18 +198,17 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CalculateInvoiceDiscountOnLine@24(VAR PurchLineToUpdate@1001 : Record 39);
     VAR
       PurchHeaderTemp@1003 : Record 38;
     BEGIN
       PurchLine.COPY(PurchLineToUpdate);
 
-      PurchHeaderTemp.GET(PurchLineToUpdate."Document Type",PurchLineToUpdate."Document No.");
+      PurchHeaderTemp.GET(PurchLine."Document Type",PurchLine."Document No.");
       UpdateHeader := FALSE;
-      CalculateInvoiceDiscount(PurchHeaderTemp,PurchLineToUpdate);
+      CalculateInvoiceDiscount(PurchHeaderTemp,PurchLine);
 
-      PurchLineToUpdate.COPY(PurchLine);
+      IF PurchLineToUpdate.GET(PurchLineToUpdate."Document Type",PurchLineToUpdate."Document No.",PurchLineToUpdate."Line No.") THEN;
     END;
 
     LOCAL PROCEDURE UpdatePrepmtLineAmount@7(PurchaseHeader@1000 : Record 38);
@@ -230,13 +233,11 @@
     END;
 
     [Integration]
-    [External]
-    LOCAL PROCEDURE OnBeforeCalcPurchaseDiscount@4(VAR PurchaseHeader@1000 : Record 38);
+    LOCAL PROCEDURE OnBeforeCalcPurchaseDiscount@4(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnAfterCalcPurchaseDiscount@5(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;

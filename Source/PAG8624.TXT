@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -16,13 +16,9 @@
     DataCaptionExpr=FormCaption;
     SourceTableView=SORTING(Package Code,Table ID,Processing Order);
     PageType=List;
-    OnInit=BEGIN
-             SetActionVisibility;
-           END;
-
     OnAfterGetRecord=BEGIN
-                       IncludedEnabled := NOT "Primary Key";
-                       ValidateEnabled := NOT "Primary Key";
+                       IncludedEditable := NOT "Primary Key";
+                       ValidateEditable := NOT "Primary Key";
                      END;
 
     OnAfterGetCurrRecord=VAR
@@ -43,7 +39,7 @@
                                  ENU=Set Included];
                       ToolTipML=[DEU=Legt fest, dass das Feld im Paket enthalten ist.;
                                  ENU=Specify that the field is included in the package.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Completed;
                       PromotedCategory=Process;
@@ -60,7 +56,7 @@
                                  ENU=Clear Included];
                       ToolTipML=[DEU=Deaktiviert die enthaltenen Felder. Zum Einfügen aller Felder wählen Sie die Aktion "Eingeschlossene festlegen".;
                                  ENU=Deselect the included fields. To include all fields, choose the Set Included action.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ResetStatus;
                       PromotedCategory=Process;
@@ -76,8 +72,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zuordnung;
                                  ENU=Mapping];
-                      ToolTipML=[DEU=Während der Migration von Daten die Zuordnung von Werten aus einem vorhandenen ERP-System zur Dynamics NAV-Implementierung anzeigen.;
-                                 ENU=View the mapping of values from an existing ERP system into the Dynamics NAV implementation during the migration of data.];
+                      ToolTipML=[DEU=Zeigt während der Migration von Daten die Zuordnung von Werten aus einem vorhandenen ERP-System zur Business Central-Implementierung an.;
+                                 ENU=View the mapping of values from an existing ERP system into the Business Central implementation during the migration of data.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=MapAccounts;
@@ -165,13 +161,12 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
-                Editable=ActionVisible;
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID für die Tabelle an, die Teil des Migrationsprozesses ist.;
                            ENU=Specifies the ID for the table that is part of the migration process.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -179,7 +174,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Feld in der Tabelle Teil des Dimensionsdefinitionssatzes ist.;
                            ENU=Specifies whether the field in the table is part of the dimension definition set.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Dimension }
 
     { 4   ;2   ;Field     ;
@@ -200,7 +195,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Caption des Felds für die Tabelle an, die Teil des Migrationsprozesses ist. Die Caption wird aus der Eigenschaft "Caption" für das Feld übernommen.;
                            ENU=Specifies the caption of the field for the table that is part of the migration process. The caption comes from the Caption property for the field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Caption";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -210,14 +205,14 @@
                            ENU=Specifies whether the field is included in the migration. Select the check box to include the field in the migration process. By default, when you select the check box, the Field Caption check box is also selected. You can clear this check box if you do not want to enable validation for the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Include Field";
-                Enabled=IncludedEnabled }
+                Editable=IncludedEditable }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Informationen in einem Feld bei der Migration überprüft werden sollen. Aktivieren Sie das Kontrollkästchen, wenn Sie die Überprüfung für das Feld aktivieren möchten. Dies ist dann nützlich, wenn Sie die Daten auf einen vorgegebenen Satz von Optionen beschränken möchten.;
                            ENU=Specifies whether the information in a field is to be validated during migration. Select the check box if you want to enable validation for the field. This is useful when you want to limit data to a prescribed set of options.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Validate Field";
-                Enabled=ValidateEnabled }
+                Editable=ValidateEditable }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Reihenfolge an, in der die Daten der Felder im Paket angewendet werden sollen. Wenn die Geschäftslogik erfordert, dass ein bestimmtes Feld ausgefüllt werden muss, bevor ein anderes Feld Daten enthalten kann, können Sie mithilfe des Felds "Verarbeitungsauftrag" die entsprechende Reihenfolge festlegen. Verwenden Sie zum Angeben der Reihenfolge die Befehle "Nach oben" und "Nach unten" auf der Registerkarte "Aktionen" im Fenster "Paketfelder konfigurieren". Wenn Sie die Konfigurationsinformationen in Excel exportieren, ist die angegebene Verarbeitungsreihenfolge die Reihenfolge, in der die Felder in Excel in Spalten aufgelistet werden.;
@@ -230,14 +225,21 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Feld Teil der Definition des Primärschlüssels für die Tabelle ist.;
                            ENU=Specifies whether the field is part of the definition of the primary key for the table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Primary Key";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die AutoIncrement-Eigenschaft für das Feld auf "Ja" festgelegt ist, das Feld jedoch kein Bestandteil des Primärschlüssels für die Tabelle ist.;
+                           ENU=Specifies whether the field has the AutoIncrement property set to Yes, but is not part of the definition of the primary key for the table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AutoIncrement;
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Feld lokalisiert werden soll.;
                            ENU=Specifies whether the field is to be localized.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Localize Field";
                 Visible=FALSE }
@@ -256,8 +258,8 @@
                 SourceExpr="Relation Table Caption" }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob während des Konfigurationsmigrationsprozesses zusätzliche Werte in der Datenbank erstellt werden können. Aktivieren Sie das Kontrollkästchen, um anzugeben, dass diesem Feld in Dynamics NAV beim Import von Daten aus Excel zusätzliche Codes hinzugefügt werden können.;
-                           ENU=Specifies whether you can create additional values in the database during the configuration migration process. Select the check box to indicate that additional codes can be added to that field in Dynamics NAV during the import of data from Excel.];
+                ToolTipML=[DEU=Gibt an, ob während des Konfigurationsmigrationsprozesses zusätzliche Werte in der Datenbank erstellt werden können. Aktivieren Sie das Kontrollkästchen, um anzugeben, dass diesem Feld in Business Central beim Import von Daten aus Excel zusätzliche Codes hinzugefügt werden können.;
+                           ENU=Specifies whether you can create additional values in the database during the configuration migration process. Select the check box to indicate that additional codes can be added to that field in Business Central during the import of data from Excel.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Create Missing Codes" }
 
@@ -291,10 +293,9 @@
   CODE
   {
     VAR
-      IncludedEnabled@1001 : Boolean;
-      ValidateEnabled@1002 : Boolean;
-      ChangeTableRelationEnabled@1003 : Boolean;
-      ActionVisible@1000 : Boolean;
+      IncludedEditable@1000 : Boolean;
+      ValidateEditable@1001 : Boolean;
+      ChangeTableRelationEnabled@1002 : Boolean;
 
     LOCAL PROCEDURE FormCaption@1() : Text[1024];
     VAR
@@ -318,13 +319,6 @@
       ConfigPackageField2."Processing Order" := ProcessingOrder;
       ConfigPackageField1.MODIFY;
       ConfigPackageField2.MODIFY;
-    END;
-
-    LOCAL PROCEDURE SetActionVisibility@2();
-    VAR
-      ApplicationAreaSetup@1000 : Record 9178;
-    BEGIN
-      ActionVisible := NOT ApplicationAreaSetup.IsFoundationEnabled; // Only hide for Basic and Suite
     END;
 
     BEGIN

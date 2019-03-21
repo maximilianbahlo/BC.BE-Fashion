@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -177,6 +177,7 @@
         UpdateDescription;
         UpdateDatetime;
 
+        OnBeforeInsertReqWkshLine(ReqLine,SalesLine,SpecOrder);
         INSERT;
         ItemTrackingMgt.CopyItemTracking(SalesLine.RowID1,RowID1,TRUE);
         IF GetDim = GetDim::"Sales Line" THEN BEGIN
@@ -185,12 +186,23 @@
           "Dimension Set ID" := SalesLine."Dimension Set ID";
           MODIFY;
         END;
+        OnAfterInsertReqWkshLine(ReqLine,SalesLine);
       END;
     END;
 
     PROCEDURE InitializeRequest@3(NewRetrieveDimensionsFrom@1000 : Option);
     BEGIN
       GetDim := NewRetrieveDimensionsFrom;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertReqWkshLine@5(VAR ReqLine@1000 : Record 246;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReqWkshLine@4(VAR ReqLine@1000 : Record 246;SalesLine@1001 : Record 37;SpecOrder@1002 : Integer);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -33,9 +33,8 @@
                        O365SalesManagement@1000 : Codeunit 2107;
                      BEGIN
                        OutStandingStatusStyle := '';
-                       TotalInvoicedStyle := '';
 
-                       O365SalesManagement.GetO365DocumentBrickStyle(Rec,OutStandingStatusStyle,TotalInvoicedStyle);
+                       O365SalesManagement.GetO365DocumentBrickStyle(Rec,OutStandingStatusStyle);
                      END;
 
     ActionList=ACTIONS
@@ -121,7 +120,7 @@
                       Image=DocumentEdit;
                       Scope=Repeater;
                       OnAction=BEGIN
-                                 OpenInvoice;
+                                 OpenDocument;
                                END;
                                 }
       { 28      ;1   ;Action    ;
@@ -151,14 +150,10 @@
                       ToolTipML=[DEU=Eine neue Rechnung erstellen.;
                                  ENU=Create a new Invoice.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2310;
                       Visible=NOT HideActions;
                       Image=New;
-                      OnAction=VAR
-                                 O365SalesDocument@1000 : Record 2103;
-                               BEGIN
-                                 O365SalesDocument.CreateDocument(PAGE::"O365 Sales Invoice",O365SalesDocument."Document Type"::Invoice);
-                               END;
-                                }
+                      RunPageMode=Create }
     }
   }
   CONTROLS
@@ -233,8 +228,7 @@
                 ToolTipML=[DEU=Gibt den gesamten fakturierten Betrag an.;
                            ENU=Specifies the total invoiced amount.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Total Invoiced Amount";
-                StyleExpr=TotalInvoicedStyle }
+                SourceExpr="Total Invoiced Amount" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ausstehenden Betrag an, d. h. den Betrag, der noch nicht bezahlt wurde.;
@@ -258,7 +252,6 @@
   {
     VAR
       OutStandingStatusStyle@1005 : Text[30];
-      TotalInvoicedStyle@1000 : Text;
       HideActions@1001 : Boolean;
 
     PROCEDURE SetHideActions@1(NewHideActions@1000 : Boolean);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,11 +39,7 @@
                                                               ENU=Difference];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 9   ;   ;Applied Amount      ;Decimal       ;OnLookup=BEGIN
-                                                              DisplayApplication;
-                                                            END;
-
-                                                   CaptionML=[DEU=Ausgleichsbetrag;
+    { 9   ;   ;Applied Amount      ;Decimal       ;CaptionML=[DEU=Ausgleichsbetrag;
                                                               ENU=Applied Amount];
                                                    Editable=No;
                                                    AutoFormatType=1;
@@ -53,11 +49,7 @@
                                                    OptionCaptionML=[DEU=Bankposten,Scheckposten,Differenz;
                                                                     ENU=Bank Account Ledger Entry,Check Ledger Entry,Difference];
                                                    OptionString=Bank Account Ledger Entry,Check Ledger Entry,Difference }
-    { 11  ;   ;Applied Entries     ;Integer       ;OnLookup=BEGIN
-                                                              DisplayApplication;
-                                                            END;
-
-                                                   CaptionML=[DEU=Ausgegl. Posten;
+    { 11  ;   ;Applied Entries     ;Integer       ;CaptionML=[DEU=Ausgegl. Posten;
                                                               ENU=Applied Entries];
                                                    Editable=No }
     { 12  ;   ;Value Date          ;Date          ;CaptionML=[DEU=Valutadatum;
@@ -65,6 +57,8 @@
     { 14  ;   ;Check No.           ;Code20        ;AccessByPermission=TableData 272=R;
                                                    CaptionML=[DEU=Schecknummer;
                                                               ENU=Check No.] }
+    { 70  ;   ;Transaction ID      ;Text50        ;CaptionML=[DEU=Transaktions-ID;
+                                                              ENU=Transaction ID] }
   }
   KEYS
   {
@@ -83,7 +77,7 @@
       BankAccLedgEntry@1001 : Record 271;
       CheckLedgEntry@1002 : Record 272;
 
-    LOCAL PROCEDURE DisplayApplication@1();
+    PROCEDURE DisplayApplication@1();
     BEGIN
       CASE Type OF
         Type::"Bank Account Ledger Entry":

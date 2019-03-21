@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -121,7 +121,6 @@
     VAR
       IntegrationRecordArchive@1001 : Record 5152;
       GraphSyncRunner@1004 : Codeunit 5452;
-      BackgroundSessionAllowed@1002 : Boolean;
     BEGIN
       IF EntityRecordRef.ISTEMPORARY THEN
         EXIT;
@@ -135,13 +134,32 @@
       IF NOT IntegrationRecordArchive.FindByRecordId(EntityRecordRef.RECORDID) THEN
         EXIT;
 
-      // run in background session
-      BackgroundSessionAllowed := TRUE;
-      OnBeforeRunGraphSyncBackgroundSession(BackgroundSessionAllowed);
-      IF BackgroundSessionAllowed THEN
+      IF CanScheduleSyncTasks THEN
         TASKSCHEDULER.CREATETASK(CODEUNIT::"Graph Sync. Runner - OnDelete",0,TRUE,COMPANYNAME,0DT,IntegrationRecordArchive.RECORDID)
       ELSE
         CODEUNIT.RUN(CODEUNIT::"Graph Sync. Runner - OnDelete",IntegrationRecordArchive);
+    END;
+
+    [External]
+    PROCEDURE UpdateGraphOnAfterInsert@16(VAR EntityRecordRef@1000 : RecordRef);
+    VAR
+      GraphDataSetup@1005 : Codeunit 5455;
+      GraphSyncRunner@1004 : Codeunit 5452;
+    BEGIN
+      IF EntityRecordRef.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT GraphSyncRunner.IsGraphSyncEnabled THEN
+        EXIT;
+
+      IF NOT CanSyncOnInsert THEN
+        EXIT;
+
+      IF NOT GraphDataSetup.CanSyncRecord(EntityRecordRef) THEN
+        EXIT;
+
+      // When a record is inserted, schedule a sync after a short period of time
+      RescheduleTask(CODEUNIT::"Graph Subscription Management",CODEUNIT::"Graph Delta Sync",0,10000);
     END;
 
     [External]
@@ -149,7 +167,6 @@
     VAR
       IntegrationRecord@1003 : Record 5151;
       GraphSyncRunner@1004 : Codeunit 5452;
-      BackgroundSessionAllowed@1001 : Boolean;
     BEGIN
       IF EntityRecordRef.ISTEMPORARY THEN
         EXIT;
@@ -163,13 +180,43 @@
       IF NOT IntegrationRecord.FindByRecordId(EntityRecordRef.RECORDID) THEN
         EXIT;
 
-      // run in background session
-      BackgroundSessionAllowed := TRUE;
-      OnBeforeRunGraphSyncBackgroundSession(BackgroundSessionAllowed);
-      IF BackgroundSessionAllowed THEN
-        TASKSCHEDULER.CREATETASK(CODEUNIT::"Graph Sync. Runner - OnModify",0,TRUE,COMPANYNAME,0DT,IntegrationRecord.RECORDID)
-      ELSE
+      RescheduleTask(CODEUNIT::"Graph Sync. Runner - OnModify",0,IntegrationRecord.RECORDID,10000);
+      IF NOT CanScheduleSyncTasks THEN
         CODEUNIT.RUN(CODEUNIT::"Graph Sync. Runner - OnModify",IntegrationRecord);
+    END;
+
+    LOCAL PROCEDURE CanRefreshSubscriptions@23() : Boolean;
+    VAR
+      ScheduledTask@1000 : Record 2000000175;
+    BEGIN
+      IF CURRENTCLIENTTYPE = CLIENTTYPE::Background THEN
+        EXIT(FALSE);
+
+      // Always allow this for UI sessions
+      IF CURRENTCLIENTTYPE IN [CLIENTTYPE::Phone,CLIENTTYPE::Tablet,CLIENTTYPE::Web,CLIENTTYPE::Windows] THEN
+        EXIT(TRUE);
+
+      ScheduledTask.SETRANGE(Company,COMPANYNAME);
+      ScheduledTask.SETRANGE("Run Codeunit",CODEUNIT::"Graph Subscription Management");
+
+      // In other cases (web services), we need to apply a threshold
+      // The maximum number of refresh tasks is around 20. If we are
+      // already at that number, do not schedule more delta syncs.
+      EXIT(ScheduledTask.COUNT < 20);
+    END;
+
+    LOCAL PROCEDURE CanScheduleSyncTasks@20() AllowBackgroundSessions : Boolean;
+    BEGIN
+      IF TASKSCHEDULER.CANCREATETASK THEN BEGIN
+        AllowBackgroundSessions := TRUE;
+        OnBeforeRunGraphSyncBackgroundSession(AllowBackgroundSessions);
+      END;
+    END;
+
+    LOCAL PROCEDURE CanSyncOnInsert@26() CanSync : Boolean;
+    BEGIN
+      CanSync := NOT GUIALLOWED;
+      OnCanSyncOnInsert(CanSync);
     END;
 
     LOCAL PROCEDURE CheckGraphSubscriptions@1(VAR SyncMode@1001 : Option);
@@ -198,6 +245,26 @@
       IF GraphSubscription.CreateGraphSubscription(GraphSubscription,EntityEndpoint) THEN
         IF GraphSubscription.CreateWebhookSubscription(WebhookSubscription) THEN
           COMMIT;
+    END;
+
+    LOCAL PROCEDURE RescheduleTask@25(CodeunitID@1000 : Integer;FailureCodeunitID@1005 : Integer;RecordID@1001 : Variant;DelayMillis@1002 : Integer);
+    VAR
+      ScheduledTask@1004 : Record 2000000175;
+      NextTask@1003 : DateTime;
+    BEGIN
+      NextTask := CURRENTDATETIME + DelayMillis;
+
+      ScheduledTask.SETRANGE(Company,COMPANYNAME);
+      ScheduledTask.SETRANGE("Run Codeunit",CodeunitID);
+      ScheduledTask.SETFILTER("Not Before",'<%1',NextTask);
+
+      IF RecordID.ISRECORDID THEN
+        ScheduledTask.SETRANGE(Record,RecordID);
+
+      IF ScheduledTask.FINDFIRST THEN
+        TASKSCHEDULER.CANCELTASK(ScheduledTask.ID);
+
+      OnScheduleSyncTask(CodeunitID,FailureCodeunitID,NextTask,RecordID);
     END;
 
     LOCAL PROCEDURE ScheduleFutureSubscriptionRefreshes@14();
@@ -231,7 +298,8 @@
       TasksToCreate := MaximumNumberOfTasks - ScheduledTask.COUNT;
       FOR i := MaximumNumberOfTasks DOWNTO MaximumNumberOfTasks - TasksToCreate + 1 DO BEGIN
         DistanceIntoFuture := i * RefreshFrequency + BufferTime;
-        OnScheduleSubscriptionRefreshTask(CURRENTDATETIME + DistanceIntoFuture);
+        OnScheduleSyncTask(
+          CODEUNIT::"Graph Subscription Management",CODEUNIT::"Graph Delta Sync",CURRENTDATETIME + DistanceIntoFuture,0);
         TasksCreated += 1;
       END;
 
@@ -240,19 +308,22 @@
       ScheduledTask.SETFILTER("Not Before",'>%1',LastTaskNotBefore);
       IF ScheduledTask.ISEMPTY THEN BEGIN
         DistanceIntoFuture := MaximumNumberOfTasks * RefreshFrequency;
-        OnScheduleSubscriptionRefreshTask(CURRENTDATETIME + DistanceIntoFuture);
+        OnScheduleSyncTask(
+          CODEUNIT::"Graph Subscription Management",CODEUNIT::"Graph Delta Sync",CURRENTDATETIME + DistanceIntoFuture,0);
         TasksCreated += 1;
       END;
 
       // Schedule one to happen immediately so that a delta sync will be triggered by the call
-      OnScheduleSubscriptionRefreshTask(CURRENTDATETIME + BufferTime);
+      OnScheduleSyncTask(CODEUNIT::"Graph Subscription Management",CODEUNIT::"Graph Delta Sync",CURRENTDATETIME + BufferTime,0);
       TasksCreated += 1;
 
       TasksToCreate := TasksCreated;
-      SENDTRACETAG('0000170',TraceCategory,VERBOSITY::Verbose,STRSUBSTNO(SubscriptionRefreshTasksTxt,TasksToCreate));
+      SENDTRACETAG(
+        '0000170',TraceCategory,VERBOSITY::Normal,STRSUBSTNO(SubscriptionRefreshTasksTxt,TasksToCreate),
+        DATACLASSIFICATION::SystemMetadata);
     END;
 
-    [EventSubscriber(Codeunit,1,OnAfterCompanyOpen)]
+    [EventSubscriber(Codeunit,40,OnAfterCompanyOpen)]
     LOCAL PROCEDURE AddOrUpdateGraphSubscriptionOnAfterCompanyOpen@7();
     VAR
       GraphSyncRunner@1001 : Codeunit 5452;
@@ -270,33 +341,30 @@
       IF NOT GraphSyncRunner.IsGraphSyncEnabled THEN
         EXIT;
 
-      IF GUIALLOWED THEN
+      IF CanRefreshSubscriptions THEN
         ScheduleFutureSubscriptionRefreshes;
     END;
 
-    [EventSubscriber(Codeunit,5450,OnScheduleSubscriptionRefreshTask)]
-    LOCAL PROCEDURE InvokeTaskSchedulerOnScheduleSubscriptionRefreshTask@15(NotBefore@1000 : DateTime);
-    VAR
-      BackgroundSessionAllowed@1001 : Boolean;
+    [EventSubscriber(Codeunit,5450,OnScheduleSyncTask)]
+    LOCAL PROCEDURE InvokeTaskSchedulerOnScheduleSyncTask@15(CodeunitID@1000 : Integer;FailureCodeunitID@1001 : Integer;NotBefore@1002 : DateTime;RecordID@1003 : Variant);
     BEGIN
-      BackgroundSessionAllowed := TRUE;
-      OnBeforeRunGraphSyncBackgroundSession(BackgroundSessionAllowed);
-      IF BackgroundSessionAllowed THEN
-        TASKSCHEDULER.CREATETASK(CODEUNIT::"Graph Subscription Management",CODEUNIT::"Graph Delta Sync",TRUE,COMPANYNAME,NotBefore);
+      IF CanScheduleSyncTasks THEN BEGIN
+        IF RecordID.ISRECORDID THEN
+          TASKSCHEDULER.CREATETASK(CodeunitID,FailureCodeunitID,TRUE,COMPANYNAME,NotBefore,RecordID)
+        ELSE
+          TASKSCHEDULER.CREATETASK(CodeunitID,FailureCodeunitID,TRUE,COMPANYNAME,NotBefore);
+      END;
     END;
 
     [EventSubscriber(Table,2000000194,OnAfterInsertEvent)]
     LOCAL PROCEDURE SyncToNavOnWebhookNotificationInsert@4(VAR Rec@1000 : Record 2000000194;RunTrigger@1001 : Boolean);
     VAR
       GraphSyncRunner@1006 : Codeunit 5452;
-      BackgroundSessionAllowed@1002 : Boolean;
     BEGIN
       IF NOT GraphSyncRunner.IsGraphSyncEnabled THEN
         EXIT;
 
-      BackgroundSessionAllowed := TRUE;
-      OnBeforeRunGraphSyncBackgroundSession(BackgroundSessionAllowed);
-      IF BackgroundSessionAllowed THEN
+      IF CanScheduleSyncTasks THEN
         TASKSCHEDULER.CREATETASK(CODEUNIT::"Graph Webhook Sync To NAV",0,TRUE,COMPANYNAME,0DT,Rec.RECORDID)
       ELSE
         CODEUNIT.RUN(CODEUNIT::"Graph Webhook Sync To NAV",Rec);
@@ -313,12 +381,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCanSyncOnInsert@22(VAR CanSync@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetSourceRecordRef@19(VAR GraphRecordRef@1000 : RecordRef;WebhookNotification@1001 : Record 2000000194;IntegrationTableID@1002 : Integer;VAR Retrieved@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnScheduleSubscriptionRefreshTask@11(NotBefore@1000 : DateTime);
+    LOCAL PROCEDURE OnScheduleSyncTask@11(CodeunitID@1001 : Integer;FailureCodeunitID@1002 : Integer;NotBefore@1000 : DateTime;RecordID@1003 : Variant);
     BEGIN
     END;
 

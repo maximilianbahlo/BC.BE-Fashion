@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Zuständigkeitseinheiten-Übers.;
-               ENU=Responsibility Center List];
+    CaptionML=[DEU=Zuständigkeitseinheiten;
+               ENU=Responsibility Centers];
+    ApplicationArea=#Advanced;
     SourceTable=Table5714;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Responsibility Center Card;
     ActionList=ACTIONS
     {
@@ -67,19 +69,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheitsliste an.;
                            ENU=Specifies the responsibility center list code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an.;
                            ENU=Specifies the name.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr=Name }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Standort der Zuständigkeitseinheit an.;
                            ENU=Specifies the location of the responsibility center.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 1900000007;0;Container;

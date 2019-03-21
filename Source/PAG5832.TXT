@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Kapazitätsposten;
                ENU=Capacity Ledger Entries];
+    ApplicationArea=#Manufacturing;
     SourceTable=Table5832;
     DataCaptionExpr=GetCaption;
     SourceTableView=SORTING(Entry No.)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -56,7 +58,7 @@
                                  ENU=&Value Entries];
                       ToolTipML=[DEU=Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.;
                                  ENU=View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Capacity Ledger Entry No.,Entry Type);
                       RunPageLink=Capacity Ledger Entry No.=FIELD(Entry No.);
@@ -68,7 +70,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -95,19 +97,19 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the posting date of the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Posting Date" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, in welcher Auftragsart der Posten erstellt wurde.;
                            ENU=Specifies which type of order the entry was created in.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Order Type" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, der den Posten erstellt hat.;
                            ENU=Specifies the number of the order that created the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Order No." }
 
     { 19  ;2   ;Field     ;
@@ -134,19 +136,19 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Kapazitätspostens an.;
                            ENU=Specifies the type of capacity entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Postens an.;
                            ENU=Specifies the document number of the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
@@ -159,20 +161,20 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an.;
                            ENU=Specifies the item number.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Item No." }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 49  ;2   ;Field     ;
@@ -185,14 +187,14 @@
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit der Kapazität an, die in diesem Posten gebucht wurde.;
                            ENU=Specifies the starting time of the capacity posted with this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit der Kapazität an, die in diesem Posten gebucht wurde.;
                            ENU=Specifies the ending time of the capacity posted with this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time";
                 Visible=FALSE }
 
@@ -206,14 +208,14 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie lange es dauert, die Maschinen für diesen Posten einzurichten.;
                            ENU=Specifies how long it takes to set up the machines for this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Laufzeit dieses Postens an.;
                            ENU=Specifies the run time of this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Run Time";
                 Visible=FALSE }
 
@@ -227,7 +229,7 @@
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge dieses Postens in Basiseinheiten an.;
                            ENU=Specifies the quantity of this entry, in base units of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Quantity }
 
     { 26  ;2   ;Field     ;
@@ -245,7 +247,7 @@
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die direkten Kosten der Mengenbuchung in MW an.;
                            ENU=Specifies the direct cost in LCY of the quantity posting.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Direct Cost" }
 
     { 43  ;2   ;Field     ;
@@ -257,7 +259,7 @@
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die direkten Kosten in der Berichtswährung an.;
                            ENU=Specifies the direct cost in the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Direct Cost (ACY)";
                 Visible=FALSE }
 
@@ -299,14 +301,14 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten vollständig fakturiert wurde oder ob weitere gebuchte Rechnungen erwartet werden.;
                            ENU=Specifies if the entry has been fully invoiced or if more posted invoices are expected.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Completely Invoiced";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Entry No." }
 
     { 5   ;2   ;Field     ;

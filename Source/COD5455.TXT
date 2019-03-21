@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,36 @@
         IF NOT INSERT(TRUE) THEN
           MODIFY(TRUE);
       END;
+    END;
+
+    [External]
+    PROCEDURE CanSyncRecord@8(EntityRecRef@1000 : RecordRef) CanSync : Boolean;
+    VAR
+      IntegrationFieldMapping@1001 : Record 5336;
+      EmptyRecordRef@1004 : RecordRef;
+      FieldRef@1003 : FieldRef;
+      EmptyFieldRef@1005 : FieldRef;
+      MappingName@1002 : Code[20];
+      Handled@1006 : Boolean;
+    BEGIN
+      // Determines whether the record is empty based on the fields
+      // within the integration field mapping table
+
+      OnCheckCanSyncRecord(EntityRecRef,CanSync,Handled);
+      IF Handled THEN
+        EXIT;
+
+      EmptyRecordRef.OPEN(EntityRecRef.NUMBER);
+      EmptyRecordRef.INIT;
+
+      MappingName := GetMappingCodeForTable(EntityRecRef.NUMBER);
+      IntegrationFieldMapping.SETRANGE("Integration Table Mapping Name",MappingName);
+      IF IntegrationFieldMapping.FINDSET THEN
+        REPEAT
+          FieldRef := EntityRecRef.FIELD(IntegrationFieldMapping."Field No.");
+          EmptyFieldRef := EmptyRecordRef.FIELD(IntegrationFieldMapping."Field No.");
+          CanSync := FieldRef.VALUE <> EmptyFieldRef.VALUE;
+        UNTIL (IntegrationFieldMapping.NEXT = 0) OR CanSync;
     END;
 
     [External]
@@ -134,6 +164,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAddIntegrationMapping@9(MappingCode@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCanSyncRecord@11(EntityRecordRef@1000 : RecordRef;VAR CanSyncRecord@1001 : Boolean;VAR Handled@1002 : Boolean);
     BEGIN
     END;
 

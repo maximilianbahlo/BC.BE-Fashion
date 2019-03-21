@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,43 @@
   }
   CODE
   {
+    VAR
+      OneMonthTxt@1000 : TextConst '@@@={Locked};DEU=1M(8D);ENU=1M(8D)';
+      CMTxt@1001 : TextConst '@@@={Locked};DEU=CM;ENU=CM';
+
+    PROCEDURE ExcludedOneMonthPaymentTermCode@1() : Text[10];
+    BEGIN
+      EXIT(OneMonthTxt);
+    END;
+
+    PROCEDURE ExcludedCurrentMonthPaymentTermCode@4() : Text[10];
+    BEGIN
+      EXIT(CMTxt);
+    END;
+
+    PROCEDURE IncludePaymentTermCode@3(PaymentTermCode@1000 : Code[10]) : Boolean;
+    BEGIN
+      EXIT(NOT (PaymentTermCode IN [OneMonthTxt,CMTxt]));
+    END;
+
+    PROCEDURE RefreshRecords@2();
+    VAR
+      PaymentTerms@1000 : Record 3;
+      CurrentRecordCode@1001 : Code[10];
+    BEGIN
+      CurrentRecordCode := Code;
+      DELETEALL;
+      IF PaymentTerms.FINDSET THEN
+        REPEAT
+          IF IncludePaymentTermCode(PaymentTerms.Code) THEN BEGIN
+            Code := PaymentTerms.Code;
+            Description := PaymentTerms.GetDescriptionInCurrentLanguage;
+            "Due Date Calculation" := PaymentTerms."Due Date Calculation";
+            IF INSERT THEN;
+          END;
+        UNTIL PaymentTerms.NEXT = 0;
+      IF GET(CurrentRecordCode) THEN;
+    END;
 
     BEGIN
     END.

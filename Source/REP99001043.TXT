@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Fert.-Stückl. Artikel ersetzen;
                ENU=Exchange Production BOM Item];
+    ApplicationArea=#Manufacturing;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    Recertify := TRUE;
@@ -30,6 +31,7 @@
                     ERROR(ItemBOMExchangeErr,SELECTSTR(Type[1] + 1,TypeTxt),No[1],SELECTSTR(Type[2] + 1,TypeTxt),No[2]);
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

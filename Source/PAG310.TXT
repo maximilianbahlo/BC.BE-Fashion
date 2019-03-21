@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zollpositionen;
                ENU=Tariff Numbers];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table260;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -24,19 +26,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Basic,#Suite,#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
                            ENU=Specifies a description of the item.];
-                ApplicationArea=#Basic,#Suite,#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zollbehörden Angaben zu besonderen Mengen und Maßeinheiten für den Artikel verlangen.;
                            ENU=Specifies whether the customs and tax authorities require information about quantity and unit of measure for this item.];
-                ApplicationArea=#Basic,#Suite,#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Supplementary Units" }
 
     { 1900000007;0;Container;

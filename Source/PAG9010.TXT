@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -16,16 +16,18 @@
     {
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
-      { 107     ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitsp&lan;
-                                 ENU=Ro&uting Sheet];
-                      ToolTipML=[DEU=Basisinformationen zu Arbeitsplänen anzeigen, zum Beispiel Weitergabemenge, Rüstzeit, Bearbeitungszeit und Zeiteinheit. Dieser Bericht zeigt die Arbeitsgänge, die in diesem Arbeitsplan ausgeführt werden, die verwendeten Arbeitsplätze oder Arbeitsplatzgruppen, das Personal, die Werkzeuge und die Beschreibung jedes Arbeitsgangs.;
+      { 109     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kapazität;
+                                 ENU=Capacity] }
+      { 56      ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitsplan;
+                                 ENU=Routing Sheet];
+                      ToolTipML=[DEU=Zeigt Basisinformationen zu Arbeitsplänen an, zum Beispiel Weitergabemenge, Rüstzeit, Bearbeitungszeit und Zeiteinheit. Dieser Bericht enthält die Arbeitsgänge, die in diesem Arbeitsplan ausgeführt werden, die verwendeten Arbeitsplätze oder Arbeitsplatzgruppen, das Personal, die Werkzeuge und die Beschreibung jedes Arbeitsgangs.;
                                  ENU=View basic information for routings, such as send-ahead quantity, setup time, run time and time unit. This report shows you the operations to be performed in this routing, the work or machine centers to be used, the personnel, the tools, and the description of each operation.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000787;
                       Image=Report }
-      { 109     ;1   ;Separator  }
-      { 108     ;1   ;Action    ;
+      { 108     ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Lagere&inlagerungen;
                                  ENU=Inventory - &Availability Plan];
                       ToolTipML=[DEU=Zeigt eine Liste mit der Menge eines jeden Artikels in Debitorenaufträgen, Bestellungen und Umlagerungsaufträgen sowie die verfügbare Menge im Lagerbestand an. Die Liste ist in Spalten unterteilt, die sechs Perioden mit dem jeweiligen Start- und Enddatum sowie die Zeiträume vor und nach diesen Perioden abdecken. Es empfiehlt sich, diese Liste bei der Lagereinkaufsplanung zu verwenden.;
@@ -33,32 +35,34 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 707;
                       Image=ItemAvailability }
-      { 110     ;1   ;Action    ;
-                      CaptionML=[DEU=Terminabhängige &Planung;
-                                 ENU=&Planning Availability];
+      { 110     ;2   ;Action    ;
+                      CaptionML=[DEU=Terminabhängige Planung;
+                                 ENU=Planning Availability];
                       ToolTipML=[DEU=Alle bekannten Anforderungen und Wareneingänge für die gewählten Artikel zu einem bestimmten Datum anzeigen. Verwenden Sie diesen Bericht, um sich einen schnellen Überblick über die Bedarfs- und Versorgungssituation zu verschaffen. Der Bericht zeigt die Artikelnummer und die Beschreibung sowie den aktuellen Lagerbestand.;
                                  ENU=View all known existing requirements and receipts for the items that you select on a specific date. You can use the report to get a quick picture of the current demand-supply situation for an item. The report displays the item number and description plus the actual quantity in inventory.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99001048;
                       Image=Report }
-      { 13      ;1   ;Action    ;
-                      CaptionML=[DEU=Auft&ragsvorratsliste;
-                                 ENU=&Capacity Task List];
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Auftragsvorratsliste;
+                                 ENU=Capacity Task List];
                       ToolTipML=[DEU=Zeigt die Fertigungsaufträge an, die darauf warten, von den Arbeitsplätzen und Arbeitsplatzgruppen bearbeitet zu werden. Die Kapazität der Arbeitsplatzgruppe oder des Arbeitsplatzes wird angezeigt. Der Bericht enthält Informationen, wie z. B. Start- und Endzeit und Datum sowie die Einsatzmenge je Fertigungsauftrag.;
                                  ENU=View the production orders that are waiting to be processed at the work centers and machine centers. Printouts are made for the capacity of the work center or machine center). The report includes information such as starting and ending time, date per production order and input quantity.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000780;
                       Image=Report }
-      { 18      ;1   ;Action    ;
-                      CaptionML=[DEU=Fremdbearbeiter - &Versandliste;
-                                 ENU=Subcontractor - &Dispatch List];
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Fremdbearbeiter - Versandliste;
+                                 ENU=Subcontractor - Dispatch List];
                       ToolTipML=[DEU=Eine Liste der Materialien anzeigen, die zur Fertigung an Subunternehmer gesendet werden.;
                                  ENU=View the list of material to be sent to manufacturing subcontractors.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000789;
                       Image=Report }
-      { 111     ;1   ;Separator  }
-      { 112     ;1   ;Action    ;
+      { 111     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Produktion;
+                                 ENU=Production] }
+      { 112     ;2   ;Action    ;
                       CaptionML=[DEU=Fertigungsauftrag - &Fehlteilliste;
                                  ENU=Production Order - &Shortage List];
                       ToolTipML=[DEU=Eine Liste der Fehlteile je Fertigungsauftrag anzeigen. In diesem Bericht wird die Entwicklung des Lagerbestands ab heute bis zum angegebenen Tag angezeigt, zum Beispiel ob Bestellungen noch offen sind.;
@@ -66,7 +70,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000788;
                       Image=Report }
-      { 49      ;1   ;Action    ;
+      { 49      ;2   ;Action    ;
                       CaptionML=[DEU=D&etailkalkulation;
                                  ENU=D&etailed Calculation];
                       ToolTipML=[DEU=Eine Übersicht der Kosten je Artikel mit Berücksichtigung des Ausschusses anzeigen.;
@@ -74,8 +78,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000756;
                       Image=Report }
-      { 113     ;1   ;Separator  }
-      { 114     ;1   ;Action    ;
+      { 114     ;2   ;Action    ;
                       CaptionML=[DEU=Fertigungsauf&trag - Berechnung;
                                  ENU=P&roduction Order - Calculation];
                       ToolTipML=[DEU=Eine Übersicht der vorhandenen Fertigungsaufträge und deren Kosten anzeigen, z. B. Soll-Arbeitsgangkosten, Soll-Komponentenkosten und Gesamtkosten.;
@@ -83,7 +86,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 99000767;
                       Image=Report }
-      { 115     ;1   ;Action    ;
+      { 115     ;2   ;Action    ;
                       CaptionML=[DEU=Stat&us;
                                  ENU=Sta&tus];
                       ToolTipML=[DEU=Fertigungsaufträge nach Status anzeigen.;
@@ -91,7 +94,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Report 706;
                       Image=Report }
-      { 116     ;1   ;Action    ;
+      { 116     ;2   ;Action    ;
                       CaptionML=[DEU=Lager&bewertung - Aktiviert;
                                  ENU=Inventory &Valuation WIP];
                       ToolTipML=[DEU=Den Lagerwert ausgewählter Fertigungsaufträge in Ihrem Lager für unfertige Arbeit anzeigen. Der Bericht zeigt auch Informationen über den Wert von Verbrauch, Kapazitätsauslastung und der Menge, die für unfertige Arbeit gebucht wurden.;
@@ -166,7 +169,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 9310 }
       { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
@@ -264,7 +267,9 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Item),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 23      ;2   ;Action    ;
                       Name=ItemReclassificationJournals;
                       CaptionML=[DEU=Artikel Umlag. Buch.-Blätter;
@@ -274,7 +279,9 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Transfer),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 24      ;2   ;Action    ;
                       Name=RevaluationJournals;
                       CaptionML=[DEU=Neubewertungs Buch.-Blätter;
@@ -284,7 +291,9 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Revaluation),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 20      ;1   ;ActionGroup;
                       CaptionML=[DEU=Arbeitsscheine;
                                  ENU=Worksheets];
@@ -298,7 +307,9 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 295;
                       RunPageView=WHERE(Template Type=CONST(Planning),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 32      ;2   ;Action    ;
                       Name=RequisitionWorksheets;
                       CaptionML=[DEU=Bestellvorschläge;
@@ -308,7 +319,9 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 295;
                       RunPageView=WHERE(Template Type=CONST(Req.),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 34      ;2   ;Action    ;
                       Name=SubcontractingWorksheets;
                       CaptionML=[DEU=Fremdarbeitenvorschläge;
@@ -318,14 +331,18 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 295;
                       RunPageView=WHERE(Template Type=CONST(For. Labor),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Einst.-Preis (fest) Vorschlag;
                                  ENU=Standard Cost Worksheet];
                       ToolTipML=[DEU=Standardkosten überprüfen oder aktualisieren. Einkäufer, Fertigungs- oder Montage-Manager können mit diesem Arbeitsblatt simulieren, wie es sich auf die Kosten des gefertigten oder montierten Artikels auswirkt, wenn die Standardkosten für Verbrauch oder die Inanspruchnahme von Fertigungskapazität oder Montageressourcen geändert wird. Sie können festlegen, dass eine Änderung an einem bestimmten Datum wirksam wird.;
                                  ENU=Review or update standard costs. Purchasers, production or assembly managers can use the worksheet to simulate the effect on the cost of the manufactured or assembled item if the standard cost for consumption, production capacity usage, or assembly resource usage is changed. You can set a cost change to take effect on a specified date.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 5840 }
+                      RunObject=Page 5840;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 2       ;1   ;ActionGroup;
                       CaptionML=[DEU=Fertigungsstammdaten;
                                  ENU=Product Design];
@@ -338,7 +355,9 @@
                                  ENU=Open the item's production bill of material to view or edit its components.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 99000787;
-                      Image=BOM }
+                      Promoted=Yes;
+                      Image=BOM;
+                      PromotedCategory=Process }
       { 25      ;2   ;Action    ;
                       Name=ProductionBOMCertified;
                       CaptionML=[DEU=Zertifiziert;
@@ -354,28 +373,38 @@
                       ToolTipML=[DEU=Vorgangsreihenfolgen und Verarbeitungsdauer für gefertigte Artikel anzeigen oder bearbeiten.;
                                  ENU=View or edit operation sequences and process times for produced items.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000764 }
+                      RunObject=Page 99000764;
+                      Promoted=Yes;
+                      Image=Route;
+                      PromotedCategory=Process }
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=Verbindungen;
                                  ENU=Routing Links];
                       ToolTipML=[DEU=Links anzeigen oder bearbeiten, die zwischen Fertigungsstücklisten und Arbeitsgänge eingerichtet wurden, um die zeitlich optimierte Buchung der Komponenten sicherzustellen.;
                                  ENU=View or edit links that are set up between production BOM lines and routing lines to ensure just-in-time flushing of components.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000798 }
+                      RunObject=Page 99000798;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=Standardkataloge;
                                  ENU=Standard Tasks];
                       ToolTipML=[DEU=FA-Arbeitsgänge anzeigen oder bearbeiten.;
                                  ENU=View or edit standard production operations.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000799 }
+                      RunObject=Page 99000799;
+                      Promoted=Yes;
+                      Image=TaskList;
+                      PromotedCategory=Process }
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Fertigungsfamilien;
                                  ENU=Families];
                       ToolTipML=[DEU=Eine Gruppe von Fertigungsartikeln, deren Fertigungsprozesse einander ähneln, anzeigen oder bearbeiten. Durch die Bildung von Fertigungsfamilien können einige Artikel in einem Arbeitsschritt mehrfach gefertigt werden, wodurch der Materialverbrauch optimiert wird.;
                                  ENU=View or edit a grouping of production items whose relationship is based on the similarity of their manufacturing processes. By forming production families, some items can be manufactured twice or more in one production, which will optimize material consumption.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000791 }
+                      RunObject=Page 99000791;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 30      ;2   ;Action    ;
                       Name=ProdDesign_Items;
                       CaptionML=[DEU=Artikel;
@@ -384,7 +413,9 @@
                                  ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 31;
-                      Image=Item }
+                      Promoted=Yes;
+                      Image=Item;
+                      PromotedCategory=Process }
       { 31      ;2   ;Action    ;
                       Name=ProdDesign_ItemsProduced;
                       CaptionML=[DEU=Produziert;
@@ -393,7 +424,9 @@
                                  ENU=View the list of production items.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 31;
-                      RunPageView=WHERE(Replenishment System=CONST(Prod. Order)) }
+                      RunPageView=WHERE(Replenishment System=CONST(Prod. Order));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 36      ;2   ;Action    ;
                       Name=ProdDesign_ItemsRawMaterials;
                       CaptionML=[DEU=Rohmaterialien;
@@ -403,7 +436,9 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 31;
                       RunPageView=WHERE(Low-Level Code=FILTER(>0),
-                                        Replenishment System=CONST(Purchase)) }
+                                        Replenishment System=CONST(Purchase));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerhaltungsdaten;
                                  ENU=Stockkeeping Units];
@@ -411,7 +446,9 @@
                                  ENU="Open the list of item SKUs to view or edit instances of item at different locations or with different variants. "];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 5701;
-                      Image=SKU }
+                      Promoted=Yes;
+                      Image=SKU;
+                      PromotedCategory=Process }
       { 38      ;1   ;ActionGroup;
                       CaptionML=[DEU=Kapazitäten;
                                  ENU=Capacities];
@@ -423,7 +460,10 @@
                       ToolTipML=[DEU=Arbeitsgruppen anzeigen oder bearbeiten.;
                                  ENU=View or edit the list of work centers.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000755 }
+                      RunObject=Page 99000755;
+                      Promoted=Yes;
+                      Image=WorkCenter;
+                      PromotedCategory=Process }
       { 40      ;2   ;Action    ;
                       Name=WorkCentersInternal;
                       CaptionML=[DEU=Intern;
@@ -449,14 +489,20 @@
                       ToolTipML=[DEU=Die Liste der Arbeitsplätze anzeigen.;
                                  ENU=View the list of machine centers.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000761 }
+                      RunObject=Page 99000761;
+                      Promoted=Yes;
+                      Image=MachineCenter;
+                      PromotedCategory=Process }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Angemeldete Fehlzeit;
                                  ENU=Registered Absence];
                       ToolTipML=[DEU=Abwesenheitsstunden für Arbeitsplatzgruppen und Arbeitsplätze anzeigen.;
                                  ENU=View absence hours for work or machine centers.];
                       ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000920 }
+                      RunObject=Page 99000920;
+                      Promoted=Yes;
+                      Image=Absence;
+                      PromotedCategory=Process }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Kreditoren;
                                  ENU=Vendors];
@@ -464,7 +510,9 @@
                                  ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 27;
-                      Image=Vendor }
+                      Promoted=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Process }
       { 1       ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 53      ;1   ;Action    ;
@@ -524,11 +572,10 @@
                       RunPageMode=Create }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 67      ;1   ;Separator ;
+      { 67      ;1   ;ActionGroup;
                       CaptionML=[DEU=Aufgaben;
-                                 ENU=Tasks];
-                      IsHeader=Yes }
-      { 46      ;1   ;Action    ;
+                                 ENU=Tasks] }
+      { 46      ;2   ;Action    ;
                       CaptionML=[DEU=Artikel &Buch.-Blatt;
                                  ENU=Item &Journal];
                       ToolTipML=[DEU=Die physische Menge der Artikel im Lager anpassen.;
@@ -536,7 +583,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 40;
                       Image=Journals }
-      { 47      ;1   ;Action    ;
+      { 47      ;2   ;Action    ;
                       CaptionML=[DEU=Bes&tellvorschlag;
                                  ENU=Re&quisition Worksheet];
                       ToolTipML=[DEU=Beschaffungsaufträge automatisch planen, um neuen Bedarf zu erfüllen. Mit diesem Arbeitsblatt können Sie nur Bestellungen und Umlagerungsaufträge planen.;
@@ -544,7 +591,7 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 291;
                       Image=Worksheet }
-      { 48      ;1   ;Action    ;
+      { 48      ;2   ;Action    ;
                       CaptionML=[DEU=Planungsvors&chlag;
                                  ENU=Planning Works&heet];
                       ToolTipML=[DEU=Beschaffungsaufträge automatisch planen, um neuen Bedarf zu erfüllen.;
@@ -552,7 +599,7 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 99000852;
                       Image=PlanningWorksheet }
-      { 4       ;1   ;Action    ;
+      { 4       ;2   ;Action    ;
                       CaptionML=[DEU=Artikelverfügbarkeit nach Zeitachse;
                                  ENU=Item Availability by Timeline];
                       ToolTipML=[DEU=Eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge abrufen. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
@@ -560,7 +607,7 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 5540;
                       Image=Timeline }
-      { 8       ;1   ;Action    ;
+      { 8       ;2   ;Action    ;
                       CaptionML=[DEU=Fremdarbeitenv&orschlag;
                                  ENU=Subcontracting &Worksheet];
                       ToolTipML=[DEU=Den benötigten Fertigungsbedarf berechnen, nach den Fertigungsaufträgen suchen, bei denen Material an einen Subunternehmer gesendet werden kann, und automatisch aus Arbeitsplänen für Fertigungsaufträge Einkaufsbestellungen für vergebene Arbeitsgänge erstellen.;
@@ -568,8 +615,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 99000886;
                       Image=SubcontractingWorksheet }
-      { 45      ;1   ;Separator  }
-      { 122     ;1   ;Action    ;
+      { 122     ;2   ;Action    ;
                       CaptionML=[DEU=FA-Status än&dern;
                                  ENU=Change Pro&duction Order Status];
                       ToolTipML=[DEU=Den Status des Fertigungsauftrags ändern, z. B. "Freigegeben".;
@@ -577,7 +623,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 99000914;
                       Image=ChangeStatus }
-      { 123     ;1   ;Action    ;
+      { 123     ;2   ;Action    ;
                       CaptionML=[DEU=Au&ftragsplanung;
                                  ENU=Order Pla&nning];
                       ToolTipML=[DEU=Beschaffungsaufträge einzeln planen, um neuen Bedarf zu erfüllen.;
@@ -585,19 +631,18 @@
                       ApplicationArea=#Planning;
                       RunObject=Page 5522;
                       Image=Planning }
-      { 84      ;1   ;Separator ;
+      { 84      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verwaltung;
-                                 ENU=Administration];
-                      IsHeader=Yes }
-      { 124     ;1   ;Action    ;
+                                 ENU=Administration] }
+      { 124     ;2   ;Action    ;
                       CaptionML=[DEU=L&ieferterminzusagen Einr.;
                                  ENU=Order Promising S&etup];
                       ToolTipML=[DEU=Die Unternehmensrichtlinien für die Berechnung der Lieferdaten konfigurieren.;
                                  ENU=Configure your company's policies for calculating delivery dates.];
-                      ApplicationArea=#Planning;
+                      ApplicationArea=#OrderPromising;
                       RunObject=Page 99000958;
                       Image=OrderPromisingSetup }
-      { 125     ;1   ;Action    ;
+      { 125     ;2   ;Action    ;
                       CaptionML=[DEU=&Produktion Einrichtung;
                                  ENU=&Manufacturing Setup];
                       ToolTipML=[DEU=Definiert die Unternehmensrichtlinien für die Produktion, z. B. den standardmäßigen Sicherheitszuschlag für die Beschaffungszeit und die Anzeige von Warnungen im Planungsvorschlag.;
@@ -605,11 +650,10 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 99000768;
                       Image=ProductionSetup }
-      { 89      ;1   ;Separator ;
+      { 89      ;1   ;ActionGroup;
                       CaptionML=[DEU=Historie;
-                                 ENU=History];
-                      IsHeader=Yes }
-      { 126     ;1   ;Action    ;
+                                 ENU=History] }
+      { 126     ;2   ;Action    ;
                       CaptionML=[DEU=Artikelablauf&verfolgung;
                                  ENU=Item &Tracing];
                       ToolTipML=[DEU=Verfolgt nach, wo eine Chargen- oder Seriennummer, die dem Artikel zugewiesen wurde, verwendet wurde. So können Sie beispielsweise herausfinden, von welcher Charge eine fehlerhafte Komponente herrührte, oder Sie können herausfinden, welche Debitoren Artikel mit der fehlerhaften Komponente erhalten haben.;
@@ -617,7 +661,7 @@
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 6520;
                       Image=ItemTracing }
-      { 90      ;1   ;Action    ;
+      { 90      ;2   ;Action    ;
                       CaptionML=[DEU=Navi&gate;
                                  ENU=Navi&gate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
@@ -634,36 +678,37 @@
 
     { 1900724808;1;Group   }
 
+    { 45  ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1447;
+                PartType=Page }
+
     { 1905113808;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page9038;
                 PartType=Page }
 
     { 1900724708;1;Group   }
 
     { 54  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page675;
-                Visible=false;
+                Visible=FALSE;
                 PartType=Page }
 
     { 1905989608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9152;
                 PartType=Page }
 
     { 55  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PagePartID=Page681;
-                PartType=Page }
-
-    { 1903012608;2;Part   ;
-                ApplicationArea=#Advanced;
-                PagePartID=Page9175;
+                Visible=FALSE;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 PartType=System;
                 SystemPartID=MyNotes }
 

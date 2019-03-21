@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Intrastat Buch.-Blatt;
-               ENU=Intrastat Journal];
+               ENU=Intrastat Journals];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table263;
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     AutoSplitKey=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Ausgleich,Lohn,Genehmigen,Seite;
                                 ENU=New,Process,Report,Bank,Application,Payroll,Approve,Page];
@@ -41,7 +43,8 @@
                END;
 
     OnAfterGetCurrRecord=BEGIN
-                           UpdateStatisticalValue;
+                           IF ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::ODataV4 THEN
+                             UpdateStatisticalValue;
                          END;
 
     ActionList=ACTIONS
@@ -118,6 +121,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Diskette Etiketten;
                                  ENU=Disk Labels];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Description;
                       OnAction=BEGIN
                                  DocPrint.PrintIntrastatDisklabel;
@@ -173,8 +177,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
-                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an.;
+                           ENU=Specifies the name of the journal batch.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -233,26 +237,26 @@
                 SourceExpr="Item Description" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
-                           ENU=Specifies the country/region of the address.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode für den Artikelposten an.;
+                           ENU=Specifies the country/region code for the item entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
-                           ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
+                ToolTipML=[DEU=Gibt den Transaktionstyp für den Artikelposten an.;
+                           ENU=Specifies the transaction type for the item entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction Type" }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
-                           ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
+                ToolTipML=[DEU=Gibt den Spezifikationscode für die Artikeltransaktion in der Buch.-Blattzeile an.;
+                           ENU=Specifies the transaction specification code for the item transaction on this journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction Specification" }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
-                           ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
+                ToolTipML=[DEU=Gibt den Verkehrszweig für den Artikelposten an.;
+                           ENU=Specifies the transport method for the item entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transport Method" }
 
@@ -264,8 +268,8 @@
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
-                           ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
+                ToolTipML=[DEU=Gibt den Code für die Region des Debitors oder Kreditors an, mit dem Sie die Artikel in der Buch.-Blattzeile gehandelt haben.;
+                           ENU=Specifies the code for the area of the customer or vendor with which you traded the items on this journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Area;
                 Visible=FALSE }
@@ -273,6 +277,7 @@
     { 1140000;2;Field     ;
                 ToolTipML=[DEU=Gibt einen Code des Landes/der Region an, in dem/der der Artikel hergestellt oder verarbeitet wurde.;
                            ENU=Specifies a code for the country/region where the item was produced or processed.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region of Origin Code" }
 
     { 22  ;2   ;Field     ;
@@ -342,6 +347,12 @@
                            ENU=Specifies a reference number used by the customs and tax authorities.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Internal Ref. No." }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Liefermethode des Artikels an.;
+                           ENU=Specifies the item's shipment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shpt. Method Code" }
 
     { 40  ;1   ;Group      }
 

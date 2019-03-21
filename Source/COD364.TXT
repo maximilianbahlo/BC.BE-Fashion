@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -98,6 +98,9 @@
           PurchCrMemoLine.INSERT;
         END;
       END;
+
+      OnAfterDeleteHeader(
+        PurchHeader,PurchRcptHeader,PurchInvHeader,PurchCrMemoHdr,ReturnShptHeader,PurchInvHeaderPrepmt,PurchCrMemoHdrPrepmt);
     END;
 
     [External]
@@ -108,6 +111,7 @@
       PurchRcptLine.SETRANGE("Document No.",PurchRcptHeader."No.");
       IF PurchRcptLine.FIND('-') THEN
         REPEAT
+          OnBeforeDeletePurchRcptLines(PurchRcptLine);
           PurchRcptLine.TESTFIELD("Quantity Invoiced",PurchRcptLine.Quantity);
           PurchRcptLine.DELETE;
         UNTIL PurchRcptLine.NEXT = 0;
@@ -125,6 +129,7 @@
       PurchInvLine.SETRANGE("Document No.",PurchInvHeader."No.");
       IF PurchInvLine.FIND('-') THEN
         REPEAT
+          OnBeforeDeletePurchInvLines(PurchInvLine);
           PurchInvLine.DELETE;
           ItemTrackingMgt.DeleteValueEntryRelation(PurchInvLine.RowID1);
         UNTIL PurchInvLine.NEXT = 0;
@@ -140,6 +145,7 @@
       PurchCrMemoLine.SETRANGE("Document No.",PurchCrMemoHeader."No.");
       IF PurchCrMemoLine.FIND('-') THEN
         REPEAT
+          OnBeforeDeletePurchCrMemoLines(PurchCrMemoLine);
           PurchCrMemoLine.DELETE;
         UNTIL PurchCrMemoLine.NEXT = 0;
       ItemTrackingMgt.DeleteItemEntryRelation(
@@ -156,6 +162,7 @@
       ReturnShipmentLine.SETRANGE("Document No.",ReturnShptHeader."No.");
       IF ReturnShipmentLine.FIND('-') THEN
         REPEAT
+          OnBeforeDeletePurchShptLines(ReturnShipmentLine);
           ReturnShipmentLine.TESTFIELD("Quantity Invoiced",ReturnShipmentLine.Quantity);
           ReturnShipmentLine.DELETE;
         UNTIL ReturnShipmentLine.NEXT = 0;
@@ -170,6 +177,10 @@
     VAR
       PurchSetup@1007 : Record 312;
     BEGIN
+      OnBeforeInitDeleteHeader(
+        PurchHeader,PurchRcptHeader,PurchInvHeader,PurchCrMemoHdr,ReturnShptHeader,PurchInvHeaderPrepmt,PurchCrMemoHdrPrepmt,
+        SourceCode);
+
       WITH PurchHeader DO BEGIN
         CLEAR(PurchRcptHeader);
         CLEAR(PurchInvHeader);
@@ -267,9 +278,39 @@
       PurchSetup@1000 : Record 312;
     BEGIN
       PurchSetup.GET;
-      IF PurchSetup."Allow Document Deletion Before" <> 0D THEN
-        IF PostingDate >= PurchSetup."Allow Document Deletion Before" THEN
-          ERROR(STRSUBSTNO(DocumentDeletionErr,PurchSetup."Allow Document Deletion Before"));
+      PurchSetup.TESTFIELD("Allow Document Deletion Before");
+      IF PostingDate >= PurchSetup."Allow Document Deletion Before" THEN
+        ERROR(DocumentDeletionErr,PurchSetup."Allow Document Deletion Before");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteHeader@9(VAR PurchaseHeader@1000 : Record 38;VAR PurchRcptHeader@1001 : Record 120;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR ReturnShipmentHeader@1004 : Record 6650;VAR PurchInvHeaderPrepmt@1005 : Record 122;VAR PurchCrMemoHdrPrepmt@1006 : Record 124);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchRcptLines@5(PurchRcptLine@1000 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchInvLines@6(PurchInvLine@1000 : Record 123);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchCrMemoLines@7(PurchCrMemoLine@1000 : Record 125);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchShptLines@8(ReturnShptLine@1000 : Record 6651);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitDeleteHeader@10(VAR PurchHeader@1007 : Record 38;VAR PurchRcptHeader@1006 : Record 120;VAR PurchInvHeader@1005 : Record 122;VAR PurchCrMemoHdr@1004 : Record 124;VAR ReturnShptHeader@1003 : Record 6650;VAR PurchInvHeaderPrepmt@1002 : Record 122;VAR PurchCrMemoHdrPrepmt@1001 : Record 124;VAR SourceCode@1000 : Code[10]);
+    BEGIN
     END;
 
     BEGIN

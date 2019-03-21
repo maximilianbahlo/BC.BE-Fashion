@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -176,14 +176,16 @@
         ResEntryFound := TRUE;
         ForceRequest := TRUE;
         IF DateConflict(TransLine."Shipment Date",ForceRequest) THEN
-          IssueError(TransLine."Shipment Date");
+          IF ForceRequest THEN
+            IssueError(TransLine."Shipment Date");
         UpdateDate(ReservEntry,TransLine."Shipment Date");
       END;
       IF ReserveTransLine.FindReservEntry(TransLine,ReservEntry,Direction::Inbound) THEN BEGIN
         ResEntryFound := TRUE;
         ForceRequest := TRUE;
         IF DateConflict(TransLine."Receipt Date",ForceRequest) THEN
-          IssueError(TransLine."Receipt Date");
+          IF ForceRequest THEN
+            IssueError(TransLine."Receipt Date");
         UpdateDate(ReservEntry,TransLine."Receipt Date");
       END;
       IF NOT ResEntryFound THEN

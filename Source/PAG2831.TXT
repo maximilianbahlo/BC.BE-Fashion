@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
                      // It does not get validated automatically
                      VALIDATE("Applies-to Invoice Id","Applies-to Invoice Id");
 
+                     VerifyPaymentDate("Payment Date","Applies-to Invoice Id");
                      CheckIfAmountExceedsRemainingAmount(Amount,"Applies-to Invoice No.","Payment Date");
 
                      NativePayments.InsertJournalLine(Rec,GenJournalLine);
@@ -179,19 +180,20 @@
   CODE
   {
     VAR
-      PaymentNoShouldNotBeSpecifiedErr@1015 : TextConst 'DEU="""paymentNo"" darf nicht angegeben werden.";ENU=The "paymentNo" should not be specified.';
-      CustomerIdDoesNotMatchACustomerErr@1011 : TextConst '@@@={Locked};DEU=The "customerId" does not match to a Customer.;ENU=The "customerId" does not match to a Customer.';
-      AppliesToInvoiceIdDoesNotMatchAPostedInvoiceErr@1010 : TextConst '@@@={Locked};DEU=The "appliesToInvoiceId" should be the ID of an Open, Paid, Corrective, or Canceled Invoice.;ENU=The "appliesToInvoiceId" should be the ID of an Open, Paid, Corrective, or Canceled Invoice.';
-      PaymentMethodIdDoesNotMatchAPaymentMethodErr@1009 : TextConst '@@@={Locked};DEU=The "paymentMethodId" does not match to a Payment Method.;ENU=The "paymentMethodId" does not match to a Payment Method.';
-      AmountShouldBePositiveErr@1001 : TextConst 'DEU="""amount"" muss eine positive Zahl sein.";ENU=The"amount" should be a positive number.';
-      AppliesToInvoiceIdShouldBeSpecifiedErr@1005 : TextConst 'DEU="""appliesToInvoiceId"" darf nicht angegeben werden.";ENU=The "appliesToInvoiceId" should be specified.';
-      PaymentMethodIdShouldBeSpecifiedErr@1000 : TextConst 'DEU="""paymentMethodId"" muss angegeben werden.";ENU=The "paymentMethodId" should be specified.';
-      AmountExceedsRemainingAmountErr@1003 : TextConst 'DEU="""amount"" überschreitet den Restbetrag der Rechnung.";ENU=The "amount" exceeds the remaining amount of the invoice.';
-      AmountExceedsRemainingDiscountAmountErr@1002 : TextConst 'DEU="""amount"" überschreitet den Restbetrag der Rechnung nach der Anwendung des Rabatts.";ENU=The "amount" exceeds the remaining amount after discount of the invoice.';
+      PaymentNoShouldNotBeSpecifiedErr@1015 : TextConst 'DEU=Das Feld "paymentNo" darf nicht angegeben werden.;ENU=The paymentNo field must not be specified.';
+      CustomerIdDoesNotMatchACustomerErr@1011 : TextConst '@@@={Locked};DEU=The customerId field does not match an existing customer.;ENU=The customerId field does not match an existing customer.';
+      AppliesToInvoiceIdDoesNotMatchAPostedInvoiceErr@1010 : TextConst '@@@={Locked};DEU=The appliesToInvoiceId field must be the ID of an Open, Paid, Corrective, or Canceled Invoice.;ENU=The appliesToInvoiceId field must be the ID of an Open, Paid, Corrective, or Canceled Invoice.';
+      PaymentMethodIdDoesNotMatchAPaymentMethodErr@1009 : TextConst '@@@={Locked};DEU=The paymentMethodId field does not match a payment method.;ENU=The paymentMethodId field does not match a payment method.';
+      AmountShouldBePositiveErr@1001 : TextConst 'DEU=Der Betrag muss eine positive Zahl sein.;ENU=The amount must be a positive number.';
+      AppliesToInvoiceIdShouldBeSpecifiedErr@1005 : TextConst 'DEU=Das Feld "appliesToInvoiceId" muss angegeben werden.;ENU=The appliesToInvoiceId field must be specified.';
+      PaymentMethodIdShouldBeSpecifiedErr@1000 : TextConst 'DEU=Das Feld "paymentMethodId" muss angegeben werden.;ENU=The paymentMethodId field must be specified.';
+      AmountExceedsRemainingAmountErr@1003 : TextConst 'DEU=Der Betrag überschreitet den Restbetrag der Rechnung.;ENU=The amount exceeds the remaining amount of the invoice.';
+      AmountExceedsRemainingDiscountAmountErr@1002 : TextConst 'DEU=Der Betrag überschreitet den Restbetrag der Rechnung nach Abzug des Rabatts.;ENU=The amount exceeds the remaining amount after discount of the invoice.';
       TempNativePayment@1014 : TEMPORARY Record 2831;
       NativePayments@1017 : Codeunit 2831;
       PaymentsLoaded@1006 : Boolean;
       CanOnlyCancelLastPaymentErr@1012 : TextConst 'DEU=Nur die letzte Zahlung kann abgebrochen werden.;ENU=Only the last payment can be canceled.';
+      PaymentDateBeforeInvoicePostingDateErr@1004 : TextConst 'DEU=Das Zahlungsdatum muss nach dem Rechnungsdatum der Rechnung liegen, auf die die Zahlung angewendet wird.;ENU=The payment date has to be after the invoice date of the invoice the payment is applied to.';
 
     LOCAL PROCEDURE CheckNecessaryFields@4();
     VAR
@@ -225,6 +227,16 @@
          (ABS(PaymentAmount) > RemAmountAfterDiscount)
       THEN
         ERROR(AmountExceedsRemainingDiscountAmountErr);
+    END;
+
+    LOCAL PROCEDURE VerifyPaymentDate@2(PaymentDate@1000 : Date;InvoiceId@1001 : GUID);
+    VAR
+      SalesInvoiceEntityAggregate@1002 : Record 5475;
+    BEGIN
+      SalesInvoiceEntityAggregate.SETRANGE(Id,InvoiceId);
+      SalesInvoiceEntityAggregate.FINDFIRST;
+      IF PaymentDate < SalesInvoiceEntityAggregate."Document Date" THEN
+        ERROR(PaymentDateBeforeInvoicePostingDateErr);
     END;
 
     BEGIN

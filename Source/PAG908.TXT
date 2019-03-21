@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels für diesen Montageauftragskopf reserviert sind.;
                            ENU=Specifies how many units of the assembly item are reserved for this assembly order header.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity" }
 
     { 8   ;2   ;Field     ;
@@ -140,7 +140,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikelvariante des Artikels an, der montiert wird.;
                            ENU=Specifies the code of the item variant of the item that is being assembled.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 15  ;2   ;Field     ;
@@ -176,7 +176,6 @@
       QtyAvailToMake@1011 : Decimal;
       QtyAvailTooLow@1001 : Boolean;
 
-    [Internal]
     PROCEDURE SetData@1(VAR TempAssemblyHeader2@1000 : TEMPORARY Record 900;VAR TempAssemblyLine2@1001 : TEMPORARY Record 901);
     VAR
       TempAssemblyLine@1002 : TEMPORARY Record 901;

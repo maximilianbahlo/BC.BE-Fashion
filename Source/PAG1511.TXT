@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Benachrichtigungsposten;
                ENU=Notification Entries];
+    ApplicationArea=#Suite;
     SourceTable=Table1511;
     SourceTableView=SORTING(Created Date-Time)
                     ORDER(Ascending);
     PageType=List;
+    UsageCategory=Lists;
     ActionList=ACTIONS
     {
       { 7       ;    ;ActionContainer;
@@ -33,7 +35,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Benachrichtigung an.;
                            ENU=Specifies the ID of the notification entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ID;
                 Visible=FALSE }
 

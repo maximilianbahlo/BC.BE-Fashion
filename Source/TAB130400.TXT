@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -75,7 +75,6 @@
       CALTestSuiteXML@1001 : XMLport 130400;
       CALTestResultsXML@1000 : XMLport 130401;
 
-    [Internal]
     PROCEDURE ExportTestSuiteSetup@1();
     VAR
       CALTestSuite@1000 : Record 130400;
@@ -96,7 +95,6 @@
       FileMgt.BLOBExport(TempBlob,UTTxt + Name,TRUE);
     END;
 
-    [Internal]
     PROCEDURE ImportTestSuiteSetup@2();
     VAR
       TempBlob@1002 : Record 99008535;
@@ -109,7 +107,6 @@
       CALTestSuiteXML.IMPORT;
     END;
 
-    [Internal]
     PROCEDURE ExportTestSuiteResult@4();
     VAR
       CALTestSuite@1000 : Record 130400;
@@ -130,7 +127,6 @@
       FileMgt.BLOBExport(TempBlob,UTTxt + Name,TRUE);
     END;
 
-    [Internal]
     PROCEDURE ImportTestSuiteResult@3();
     VAR
       TempBlob@1002 : Record 99008535;

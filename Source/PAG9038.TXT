@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -13,7 +13,9 @@
     SourceTable=Table9056;
     PageType=CardPart;
     RefreshOnActivate=Yes;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1000 : Codeunit 1430;
+               BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
@@ -21,13 +23,71 @@
                  END;
 
                  SETRANGE("User ID Filter",USERID);
+
+                 RoleCenterNotificationMgt.ShowChangeToPremiumExpNotification;
+
+                 ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
                END;
 
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die zur Rolle gehören.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueRecordRef@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef.GETTABLE(Rec);
+                                 CueSetup.OpenCustomizePageForCurrentUser(CueRecordRef.NUMBER);
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
+
+    { 20  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 13      ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 14      ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
 
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Fertigungsaufträge;
@@ -56,7 +116,7 @@
                                              ENU=Navigate];
                                   ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                              ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 344;
                                   Image=Navigate }
                 }
@@ -94,7 +154,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                   { 16      ;0   ;Action    ;
@@ -102,7 +162,7 @@
                                              ENU=Edit Planning Worksheet];
                                   ToolTipML=[DEU=Beschaffungsaufträge automatisch planen, um neuen Bedarf zu erfüllen.;
                                              ENU=Plan supply orders automatically to fulfill new demand.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 99000852 }
                   { 17      ;0   ;Action    ;
                                   CaptionML=[DEU=Fremdarbeitenvorschlag bearbeiten;
@@ -120,7 +180,7 @@
                            ENU=My Purchase Orders];
                 ToolTipML=[DEU=Gibt die Anzahl von Bestellungen an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of purchase orders that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -135,7 +195,7 @@
                                              ENU=New Item];
                                   ToolTipML=[DEU=Erstellen Sie eine neue Artikelkarte basierend auf den Lagerhaltungsdaten.;
                                              ENU=Create an item card based on the stockkeeping unit.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 30;
                                   Image=NewItem;
                                   RunPageMode=Create }
@@ -190,6 +250,10 @@
   }
   CODE
   {
+    VAR
+      CueSetup@1000 : Codeunit 9701;
+      PermissionManager@1001 : Codeunit 9002;
+      ShowIntelligentCloud@1002 : Boolean;
 
     BEGIN
     END.

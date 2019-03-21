@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.03;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -47,21 +47,11 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  FIND;
                                  ShowReservation;
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 CallTransferLineMatrix_FN;   // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -99,7 +89,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -122,7 +112,7 @@
                                  ENU=BOM Level];
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Location;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByBOM);
@@ -136,10 +126,10 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
-                                 ShowReclasDimensions_FN; //BEDAV HW 30.10.15 statt ShowDimensions;
+                                 ShowDimensions;
                                END;
                                 }
       { 1900295404;2 ;ActionGroup;
@@ -168,14 +158,6 @@
                                  OpenItemTrackingLines(1);
                                END;
                                 }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=IDNR-Reservierungsposten;
-                                 ENU=Ident &Reservation Entries];
-                      Description=FN;
-                      OnAction=BEGIN
-                                 ShowIDNREntries_FN;   // Fashion
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -192,21 +174,17 @@
                 ApplicationArea=#Location;
                 SourceExpr="Item No." }
 
-    { 5079209;2;Field     ;
-                SourceExpr="Item No. 2";
-                Visible=FALSE }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob das durch diese Zeile dargestellte Angebot bei der Berechnung von Aktionsmeldungen durch das Planungssystem berücksichtigt wird.;
                            ENU=Specifies whether the supply represented by this line is considered by the planning system when calculating action messages.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Planning Flexibility";
                 Visible=FALSE }
 
@@ -215,22 +193,6 @@
                            ENU=Specifies a description of the entry.];
                 ApplicationArea=#Location;
                 SourceExpr=Description }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Ident Numbers Type";
-                Visible=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079208;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerplatz an, von dem aus die Artikel umgelagert werden.;
@@ -256,33 +218,29 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. nach Lagerort" an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-to location.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Inbnd.";
-                Visible=FALSE }
+                SourceExpr="Reserved Quantity Inbnd." }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten im gelieferten Umlagerungsauftrag reserviert sind.;
                            ENU=Specifies how many units on the shipped transfer order are reserved.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Shipped";
-                Visible=FALSE }
+                SourceExpr="Reserved Quantity Shipped" }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. von Lagerort" an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-from location.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 BlankZero=Yes;
-                SourceExpr="Reserved Quantity Outbnd.";
-                Visible=FALSE }
+                SourceExpr="Reserved Quantity Outbnd." }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Location;
-                SourceExpr="Unit of Measure Code";
-                Visible=FALSE }
+                SourceExpr="Unit of Measure Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
@@ -346,23 +304,13 @@
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
                 ApplicationArea=#Location;
-                SourceExpr="Shipment Date";
-                Visible=FALSE }
+                SourceExpr="Shipment Date" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferung am Lagerort von "Umlag. nach Lagerort" erwarten.;
                            ENU=Specifies the date that you expect the transfer-to location to receive the shipment.];
                 ApplicationArea=#Location;
-                SourceExpr="Receipt Date";
-                Visible=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="New Gross Sales Price (LCY)";
-                Editable=false }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Tran. Gross Sales Price (LCY)";
-                Editable=false }
+                SourceExpr="Receipt Date" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
@@ -402,30 +350,23 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
                            ENU=Specifies the number of the item ledger entry that the document or journal line is applied to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Appl.-to Item Entry";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Location;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Location;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
-
-    { 5079210;2;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
-                SourceExpr="Is Innercompany Posting";
-                Visible=FALSE;
-                Editable=FALSE }
 
     { 300 ;2   ;Field     ;
                 ApplicationArea=#Location;
@@ -518,46 +459,7 @@
       CurrPage.UPDATE(SetSaveRecord);
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE ShowIDNREntries_FN@5079201();
-    VAR
-      ReservationEntry_LT@5079200 : Record 337;
-    BEGIN
-      // Fashion...
-      ReservationEntry_LT.SETFILTER("Source Type",'= %1',DATABASE::"Transfer Line");
-      ReservationEntry_LT.SETFILTER("Source ID","Document No.");
-      ReservationEntry_LT.SETRANGE("Source Ref. No.","Line No.");
-      ReservationEntry_LT.SETRANGE("Reservation Status",ReservationEntry_LT."Reservation Status"::Surplus);
-      PAGE.RUNMODAL(PAGE::"Ident No. Reservation Entries",ReservationEntry_LT);
-      // ...Fashion
-    END;
-
-    PROCEDURE CallTransferLineMatrix_FN@5079202();
-    VAR
-      TransferLineMatrix_LP@5079200 : Page 5079368;
-    BEGIN
-      // Fashion...
-      TransferLineMatrix_LP.SetTransferLine(Rec);
-      TransferLineMatrix_LP.RUNMODAL;
-      // ...Fashion
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079203();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      BEDAV HW 30.10.15 Anp. Action Dimension - ShowReclasDimensions_FN (ID 534)
-    }
     END.
   }
 }

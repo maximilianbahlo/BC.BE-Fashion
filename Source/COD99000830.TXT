@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01,NAVDACH13.01;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       Inbound@1009 : Boolean;
       UseQtyToInvoice@1010 : Boolean;
       QtyToHandleAndInvoiceIsSet@1024 : Boolean;
+      LastProcessedSourceID@1007 : Text;
 
     [External]
     PROCEDURE CreateEntry@5(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[50];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date;TransferredFromEntryNo@1007 : Integer;Status@1008 : 'Reservation,Tracking,Surplus,Prospect');
@@ -70,6 +71,8 @@
         ReservEntry."Qty. to Handle (Base)" := ReservEntry."Quantity (Base)";
         ReservEntry."Qty. to Invoice (Base)" := ReservEntry."Quantity (Base)";
       END;
+
+      OnCreateEntryOnBeforeSurplusCondition(ReservEntry);
 
       IF Status < Status::Surplus THEN BEGIN
         InsertReservEntry2.TESTFIELD("Source Type");
@@ -150,7 +153,7 @@
     END;
 
     [External]
-    PROCEDURE CreateReservEntryFor@40(ForType@1000 : Option;ForSubtype@1001 : Integer;ForID@1002 : Code[20];ForBatchName@1003 : Code[10];ForProdOrderLine@1004 : Integer;ForRefNo@1005 : Integer;ForQtyPerUOM@1006 : Decimal;Quantity@1010 : Decimal;QuantityBase@1007 : Decimal;ForSerialNo@1008 : Code[20];ForLotNo@1009 : Code[20]);
+    PROCEDURE CreateReservEntryFor@40(ForType@1000 : Option;ForSubtype@1001 : Integer;ForID@1002 : Code[20];ForBatchName@1003 : Code[10];ForProdOrderLine@1004 : Integer;ForRefNo@1005 : Integer;ForQtyPerUOM@1006 : Decimal;Quantity@1010 : Decimal;QuantityBase@1007 : Decimal;ForSerialNo@1008 : Code[50];ForLotNo@1009 : Code[50]);
     VAR
       Sign@1011 : Integer;
     BEGIN
@@ -166,7 +169,7 @@
     END;
 
     [External]
-    PROCEDURE CreateReservEntryFrom@57(FromType@1000 : Option;FromSubtype@1001 : Integer;FromID@1002 : Code[20];FromBatchName@1003 : Code[10];FromProdOrderLine@1004 : Integer;FromRefNo@1005 : Integer;FromQtyPerUOM@1006 : Decimal;FromSerialNo@1007 : Code[20];FromLotNo@1008 : Code[20]);
+    PROCEDURE CreateReservEntryFrom@57(FromType@1000 : Option;FromSubtype@1001 : Integer;FromID@1002 : Code[20];FromBatchName@1003 : Code[10];FromProdOrderLine@1004 : Integer;FromRefNo@1005 : Integer;FromQtyPerUOM@1006 : Decimal;FromSerialNo@1007 : Code[50];FromLotNo@1008 : Code[50]);
     BEGIN
       InsertReservEntry2.INIT;
       InsertReservEntry2.SetSource(FromType,FromSubtype,FromID,FromRefNo,FromBatchName,FromProdOrderLine);
@@ -207,7 +210,7 @@
     END;
 
     [External]
-    PROCEDURE SetNewSerialLotNo@11(NewSerialNo@1001 : Code[20];NewLotNo@1000 : Code[20]);
+    PROCEDURE SetNewSerialLotNo@11(NewSerialNo@1001 : Code[50];NewLotNo@1000 : Code[50]);
     BEGIN
       InsertReservEntry."New Serial No." := NewSerialNo;
       InsertReservEntry."New Lot No." := NewLotNo;
@@ -268,8 +271,8 @@
       QtyToHandleThisLine@1014 : Decimal;
       QtyToInvoiceThisLine@1013 : Decimal;
       QtyInvoiced@1015 : Decimal;
-      CarriedSerialNo@1022 : Code[20];
-      CarriedLotNo@1023 : Code[20];
+      CarriedSerialNo@1022 : Code[50];
+      CarriedLotNo@1023 : Code[50];
       UseQtyToHandle@1012 : Boolean;
       SNRequired@1018 : Boolean;
       LNRequired@1019 : Boolean;
@@ -426,6 +429,8 @@
 
     [External]
     PROCEDURE SignFactor@2(VAR ReservEntry@1000 : Record 337) : Integer;
+    VAR
+      Sign@1001 : Integer;
     BEGIN
       // Demand is regarded as negative, supply is regarded as positive.
       CASE ReservEntry."Source Type" OF
@@ -484,6 +489,9 @@
           ELSE
             EXIT(-1);
       END;
+
+      OnAfterSignFactor(ReservEntry,Sign);
+      EXIT(Sign);
     END;
 
     LOCAL PROCEDURE CheckValidity@3(VAR ReservEntry@1000 : Record 337);
@@ -840,6 +848,7 @@
       SurplusReservEntry@1006 : Record 337;
       ReservEntryTo@1005 : Record 337;
     BEGIN
+      // obsolete
       ReservEntryFrom.RESET;
       ReservEntryFrom.SetSourceFilter(DATABASE::"Transfer Line",1,TransHeader."No.",-1,FALSE);
       ReservEntryFrom.SetSourceFilter2('',0);
@@ -875,16 +884,30 @@
       IF FromReservationEntry.GET(ReservationEntryNo,FALSE) THEN
         IF (FromReservationEntry."Source Type" = DATABASE::"Transfer Line") AND
            (FromReservationEntry."Source Subtype" = 0) AND
-           FromReservationEntry.TrackingExists
+           FromReservationEntry.TrackingExists AND
+           NeedSynchronizeItemTrackingToOutboundTransfer(FromReservationEntry)
         THEN BEGIN
-          ToReservationEntry.SetSourceFilter(
-            DATABASE::"Transfer Line",1,FromReservationEntry."Source ID",FromReservationEntry."Source Ref. No.",FALSE);
-          IF ToReservationEntry.FINDSET THEN
-            REPEAT
-              CLEAR(ItemTrackingManagement);
-              ItemTrackingManagement.SynchronizeItemTrackingByPtrs(FromReservationEntry,ToReservationEntry);
-            UNTIL ToReservationEntry.NEXT = 0;
+          ToReservationEntry := FromReservationEntry;
+          ToReservationEntry."Source Subtype" := 1;
+          ItemTrackingManagement.SynchronizeItemTrackingByPtrs(FromReservationEntry,ToReservationEntry);
         END;
+    END;
+
+    LOCAL PROCEDURE NeedSynchronizeItemTrackingToOutboundTransfer@32(ReservationEntry@1000 : Record 337) : Boolean;
+    VAR
+      ItemTrackingMgt@1001 : Codeunit 6500;
+      CurrSourceID@1002 : Text;
+    BEGIN
+      WITH ReservationEntry DO
+        CurrSourceID :=
+          ItemTrackingMgt.ComposeRowID(
+            "Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
+
+      IF LastProcessedSourceID = CurrSourceID THEN
+        EXIT(FALSE);
+
+      LastProcessedSourceID := CurrSourceID;
+      EXIT(TRUE);
     END;
 
     [Integration]
@@ -893,7 +916,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSignFactor@27(ReservationEntry@1000 : Record 337;VAR Sign@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUseOldReservEntry@30(VAR ReservEntry@1000 : Record 337;VAR InsertReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateEntryOnBeforeSurplusCondition@10(VAR ReservEntry@1000 : Record 337);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.06.01;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
     OnRun=BEGIN
             FIND;
             "No. Printed" := "No. Printed" + 1;
+            OnBeforeModify(Rec);
             MODIFY;
             COMMIT;
           END;
@@ -20,6 +21,11 @@
   }
   CODE
   {
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModify@1(VAR PurchCrMemoHdr@1000 : Record 124);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=&Teams;
                                  ENU=Tea&ms];
-                      ToolTipML=[DEU=Zeigt sämtliche Teams an oder ermöglicht deren Bearbeitung, von denen der Vertriebsmitarbeiter/Einkäufer ein Mitglied ist.;
+                      ToolTipML=[DEU=Zeigt sämtliche Teams an oder ermöglicht deren Bearbeitung, von denen der Verkäufer/Einkäufer ein Mitglied ist.;
                                  ENU=View or edit any teams that the salesperson/purchaser is a member of.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5107;
@@ -65,7 +65,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(13),
                                   No.=FIELD(Code);
@@ -85,7 +85,7 @@
       { 26      ;2   ;Action    ;
                       CaptionML=[DEU=Ka&mpagnen;
                                  ENU=C&ampaigns];
-                      ToolTipML=[DEU=Zeigt sämtliche Kampagnen an oder ermöglicht deren Bearbeitung, denen der Vertriebsmitarbeiter/Einkäufer zugewiesen ist.;
+                      ToolTipML=[DEU=Zeigt sämtliche Kampagnen an oder ermöglicht deren Bearbeitung, denen der Verkäufer/Einkäufer zugewiesen ist.;
                                  ENU=View or edit any campaigns that the salesperson/purchaser is assigned to.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5087;
@@ -186,8 +186,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 9       ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -318,13 +318,13 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 1900000007;0;Container;

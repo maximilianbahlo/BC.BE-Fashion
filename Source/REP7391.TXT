@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -406,6 +406,7 @@
     PROCEDURE InsertTempTrackingSpec@7(WarehouseEntry@1000 : Record 7312;QtyOnBin@1001 : Decimal;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
     BEGIN
       WITH WarehouseEntry DO BEGIN
+        TempTrackingSpecification.INIT;
         TempTrackingSpecification.SetSkipSerialNoQtyValidation(TRUE);
         TempTrackingSpecification.VALIDATE("Serial No.","Serial No.");
         TempTrackingSpecification.SetSkipSerialNoQtyValidation(FALSE);
@@ -418,6 +419,7 @@
         TempTrackingSpecification.VALIDATE("Quantity (Base)",QtyOnBin);
         TempTrackingSpecification."Entry No." += 1;
         TempTrackingSpecification.INSERT;
+        OnAfterInsertTempTrackingSpec(TempTrackingSpecification,WarehouseEntry);
       END;
     END;
 
@@ -429,7 +431,7 @@
       EXIT(ROUND(QtyBase / QtyPerUOM,0.00001));
     END;
 
-    LOCAL PROCEDURE GetQtyToEmptyBase@47(LotNo@1001 : Code[20];SerialNo@1002 : Code[20]) : Decimal;
+    LOCAL PROCEDURE GetQtyToEmptyBase@47(LotNo@1001 : Code[50];SerialNo@1002 : Code[50]) : Decimal;
     VAR
       BinContent@1000 : Record 7302;
     BEGIN
@@ -449,6 +451,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertTempTrackingSpec@14(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;WarehouseEntry@1001 : Record 7312);
     BEGIN
     END;
 

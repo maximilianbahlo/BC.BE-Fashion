@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CAL Test Tool;
-               ENU=CAL Test Tool];
+    CaptionML=[DEU=Test Tool;
+               ENU=Test Tool];
+    ApplicationArea=#Advanced;
     SaveValues=Yes;
     DeleteAllowed=Yes;
     ModifyAllowed=Yes;
@@ -17,6 +18,7 @@
     DataCaptionExpr=CurrentSuiteName;
     DelayedInsert=Yes;
     PageType=Worksheet;
+    UsageCategory=Administration;
     AutoSplitKey=Yes;
     OnOpenPage=BEGIN
                  IF NOT CALTestSuite.GET(CurrentSuiteName) THEN

@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Verkäufer - Aufgaben;
-               ENU=Salesperson - Tasks];
+    CaptionML=[DEU=Aufgaben des Verkäufers;
+               ENU=Salesperson Tasks];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   TaskFilter := "To-do".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

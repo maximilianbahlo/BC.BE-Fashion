@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -215,6 +215,22 @@
       PAGE.RUNMODAL(PAGE::"Vendor Ledger Entries",VendorLedgerEntry);
     END;
 
+    PROCEDURE ShowGLSetup@8(Notification@1000 : Notification);
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      PAGE.RUNMODAL(PAGE::"General Ledger Setup",GeneralLedgerSetup);
+    END;
+
+    PROCEDURE ShowUserSetup@7(Notification@1000 : Notification);
+    VAR
+      UserSetup@1001 : Record 91;
+    BEGIN
+      UserSetup.SETRANGE("User ID",USERID);
+      PAGE.RUNMODAL(PAGE::"User Setup",UserSetup);
+    END;
+
     LOCAL PROCEDURE GetVendorFullAddress@57(Vendor@1000 : Record 23) : Text;
     VAR
       AddressArray@1002 : ARRAY [7] OF Text;
@@ -284,11 +300,11 @@
     END;
 
     [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState)]
-    PROCEDURE DisablePurchExternalDocAlreadyExistNotificationOnInitializingWithDefaultState@3();
+    LOCAL PROCEDURE EnablePurchExternalDocAlreadyExistNotificationOnInitializingWithDefaultState@3();
     VAR
       PurchaseHeader@1000 : Record 38;
     BEGIN
-      PurchaseHeader.SetShowExternalDocAlreadyExistNotificationDefaultState(FALSE);
+      PurchaseHeader.SetShowExternalDocAlreadyExistNotificationDefaultState(TRUE);
     END;
 
     BEGIN

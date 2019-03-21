@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,12 +32,12 @@
       SetFromRefNo@1014 : Integer;
       SetFromVariantCode@1015 : Code[10];
       SetFromLocationCode@1016 : Code[10];
-      SetFromSerialNo@1018 : Code[20];
-      SetFromLotNo@1019 : Code[20];
+      SetFromSerialNo@1018 : Code[50];
+      SetFromLotNo@1019 : Code[50];
       SetFromQtyPerUOM@1020 : Decimal;
 
     [External]
-    PROCEDURE CreateReservation@1(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
+    PROCEDURE CreateReservation@1(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       PlanningDate@1007 : Date;
       SignFactor@1006 : Integer;

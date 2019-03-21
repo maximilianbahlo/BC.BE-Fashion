@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einrichtung Bankdaten-Konvertierungsservice;
                ENU=Bank Data Conv. Service Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     SourceTable=Table1260;
     PageType=Card;
+    UsageCategory=Administration;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Bankname,Verschlüsselung;
                                 ENU=New,Process,Page,Bank Name,Encryption];
     OnOpenPage=BEGIN
@@ -68,7 +70,7 @@
                                  ENU=Encryption Management];
                       ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
                                  ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9905;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -137,6 +139,12 @@
                            ENU=Specifies the web site where the provider of the bank data conversion service publishes status and support information about the service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Support URL" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Standardnamespace für den Bankdaten-Konvertierungsdienst an.;
+                           ENU=Specifies the default namespace for the bank data conversion service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Namespace API Version" }
 
   }
   CODE

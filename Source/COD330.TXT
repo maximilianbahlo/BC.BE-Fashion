@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,8 @@
       ReqWkshTmpl.SETRANGE("Page ID",PageID);
       ReqWkshTmpl.SETRANGE(Recurring,RecurringJnl);
       ReqWkshTmpl.SETRANGE(Type,Type);
+      OnTemplateSelectionSetFilter(ReqWkshTmpl,Type);
+
       CASE ReqWkshTmpl.COUNT OF
         0:
           BEGIN
@@ -93,6 +95,8 @@
     [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     BEGIN
+      OnBeforeOpenJnl(CurrentJnlBatchName,ReqLine);
+
       CheckTemplateName(ReqLine.GETRANGEMAX("Worksheet Template Name"),CurrentJnlBatchName);
       ReqLine.FILTERGROUP := 2;
       ReqLine.SETRANGE("Journal Batch Name",CurrentJnlBatchName);
@@ -200,6 +204,7 @@
       ReqWkshName.FILTERGROUP(2);
       ReqWkshName.SETRANGE("Worksheet Template Name",ReqWkshName."Worksheet Template Name");
       ReqWkshName.FILTERGROUP(0);
+      OnBeforeLookupName(ReqWkshName);
       IF PAGE.RUNMODAL(0,ReqWkshName) = ACTION::LookupOK THEN BEGIN
         CurrentJnlBatchName := ReqWkshName.Name;
         SetName(CurrentJnlBatchName,ReqLine);
@@ -245,6 +250,28 @@
       ReqLine.Type := LastReqLine.Type;
       ReqLine."Recurring Method" := LastReqLine."Recurring Method";
       ReqLine."Order Date" := LastReqLine."Order Date";
+
+      OnAfterSetUpNewLine(ReqLine,LastReqLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@12(VAR ReqLine@1000 : Record 246;VAR LastReqLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupName@15(VAR ReqWkshName@1000 : Record 245);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOpenJnl@13(VAR CurrentJnlBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTemplateSelectionSetFilter@11(VAR ReqWkshTemplate@1000 : Record 244;VAR Type@1001 : Option);
+    BEGIN
     END;
 
     BEGIN

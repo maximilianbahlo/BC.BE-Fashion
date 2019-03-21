@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -41,14 +41,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine ID an, mit der der Benutzer eindeutig identifiziert wird. Dieser Wert wird automatisch erzeugt und sollte nicht geändert werden.;
                            ENU=Specifies an ID that uniquely identifies the user. This value is generated automatically and should not be changed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User Security ID";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung des Benutzers an. Dies ist nur für die Windows-Authentifizierung relevant.;
                            ENU=Specifies the Windows Security ID of the user. This is only relevant for Windows authentication.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Windows Security ID";
                 Visible=FALSE }
 
@@ -57,7 +57,7 @@
                 ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt das Microsoft-Konto an, mit dem sich dieser Benutzer an Office 365 oder SharePoint Online anmeldet.;
                            ENU=Specifies the Microsoft account that this user signs into Office 365 or SharePoint Online with.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Authentication Email";
                 Visible=FALSE }
 
@@ -65,7 +65,7 @@
   CODE
   {
 
-    [Internal]
+    [External]
     PROCEDURE GetSelectionFilter@2(VAR User@1000 : Record 2000000120);
     BEGIN
       CurrPage.SETSELECTIONFILTER(User);

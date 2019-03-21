@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -143,7 +143,7 @@
     { 5   ;3   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob der Beleg als elektronischer Beleg gesendet wird, den der Debitor in sein System importieren kann, wenn Sie die Schaltfläche "Buchen und senden" wählen. Zur Verwendung dieser Option müssen Sie auch das Feld "Elektronisches Format" ausfüllen. Alternativ kann die Datei auf der Festplatte gespeichert werden.;
                            ENU=Specifies if the document is sent as an electronic document that the customer can import into their system when you choose the Post and Send button. To use this option, you must also fill the Electronic Format field. Alternatively, the file can be saved to disk.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Electronic Document";
                 OnValidate=BEGIN
                              VerifySelectedOptionsValid;
@@ -161,7 +161,7 @@
                            ENU=Format];
                 ToolTipML=[DEU=Legt fest, welches Format für das Senden elektronischer Belege verwendet wird. Füllen Sie dieses Feld aus, wenn Sie im Feld "Elektronischer Beleg" die Option "Lautlos" ausgewählt haben.;
                            ENU=Specifies which format to use for electronic document sending. You must fill this field if you selected the Silent option in the Electronic Document field.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Electronic Format";
                 OnValidate=BEGIN
                              SetSendMethodToCustom;

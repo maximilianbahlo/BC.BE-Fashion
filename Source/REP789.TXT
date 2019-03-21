@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
-                                 ERROR(STRSUBSTNO(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date")));
+                                 ERROR(Text003,EntrdDateComprReg.FIELDCAPTION("Ending Date"));
 
                                Window.OPEN(
                                  Text004 +
@@ -103,7 +103,7 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das erste Datum der Periode an, ab dem das Programm Inventurposten vorschlägt. Die Stapelverarbeitung umfasst alle Posten ab diesem Datum bis zum Enddatum.;
                              ENU=Specifies the first date of the period from which the program will suggest physical inventory ledger entries. The batch job will include all entries from this date to the ending date.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
@@ -112,7 +112,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das letzte Datum der Periode an, aus der die Anwendung Inventurposten vorschlagen soll.;
                              ENU=Specifies the last date of the period from which the program will suggest physical inventory ledger entries.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
     }

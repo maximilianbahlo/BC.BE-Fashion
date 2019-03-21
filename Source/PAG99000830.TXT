@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  PageShowReservation;
@@ -100,7 +100,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -135,7 +135,7 @@
                                  ENU=Reservation Entries];
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
-                      ApplicationArea=#Manufacturing;
+                      ApplicationArea=#Reservation;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -206,21 +206,12 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Item No." }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der gefertigte Artikel verfügbar sein muss. Das Datum wird aus dem Kopf des Fertigungsauftrags kopiert.;
@@ -231,7 +222,7 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob das durch diese Zeile dargestellte Angebot bei der Berechnung von Aktionsmeldungen durch das Planungssystem berücksichtigt wird.;
                            ENU=Specifies whether the supply represented by this line is considered by the planning system when calculating action messages.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Planning;
                 SourceExpr="Planning Flexibility";
                 Visible=FALSE }
 
@@ -352,7 +343,7 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE }
 
@@ -466,7 +457,7 @@
     VAR
       ItemAvailFormsMgt@1000 : Codeunit 353;
       ShortcutDimCode@1001 : ARRAY [8] OF Code[20];
-      DescriptionIndent@19057867 : Integer INDATASET;
+      DescriptionIndent@1680 : Integer INDATASET;
 
     LOCAL PROCEDURE ShowComponents@1();
     VAR
@@ -499,15 +490,12 @@
       CurrPage.UPDATE(SetSaveRecord);
     END;
 
-    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    LOCAL PROCEDURE DescriptionOnFormat@7660();
     BEGIN
       DescriptionIndent := "Planning Level Code";
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

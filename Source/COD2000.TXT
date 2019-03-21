@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -36,13 +36,15 @@
       NegativeNumberOfPeriodsErr@1007 : TextConst 'DEU=NumberOfPeriods muss positiv sein.;ENU=NumberOfPeriods Must be strictly positive.';
       MaximumHistoricalPeriods@1014 : Integer;
       TimeSeriesModelOption@1016 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL';
+      UseStandardCredentials@1017 : Boolean;
 
     [External]
-    PROCEDURE Initialize@9(Uri@1000 : Text;Key@1001 : Text;TimeOutSeconds@1002 : Integer);
+    PROCEDURE Initialize@9(Uri@1000 : Text;Key@1001 : Text;TimeOutSeconds@1002 : Integer;UseStdCredentials@1003 : Boolean);
     BEGIN
       ApiUri := Uri;
       ApiKey := Key;
       TimeOutSec := TimeOutSeconds;
+      UseStandardCredentials := UseStdCredentials;
 
       AzureMLConnector.Initialize(ApiKey,ApiUri,TimeOutSec);
       MinimumHistoricalPeriods := 5;
@@ -50,7 +52,6 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::Initialized;
     END;
 
-    [Internal]
     PROCEDURE SetMessageHandler@19(MessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       AzureMLConnector.SetMessageHandler(MessageHandler);
@@ -122,7 +123,7 @@
       CreateTimeSeriesInput;
       CreateTimeSeriesParameters(ForecastingPeriods,ConfidenceLevel,TimeSeriesModel);
 
-      IF NOT AzureMLConnector.SendToAzureML THEN
+      IF NOT AzureMLConnector.SendToAzureMLInternal(UseStandardCredentials) THEN
         ERROR(GETLASTERRORTEXT);
 
       LoadTimeSeriesForecast;

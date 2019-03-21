@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -587,14 +587,14 @@
                          BEGIN
                            PageTableField.SETFILTER("Page ID",FORMAT(PageId));
 
-                           CASE FieldType OF
-                             'Text','Code':
-                               PageTableField.SETFILTER(Type,'%1|%2',PageTableField.Type::Text,PageTableField.Type::Code);
-                             'Integer':
-                               PageTableField.SETFILTER(Type,'%1',PageTableField.Type::Integer);
-                             'Date':
-                               PageTableField.SETFILTER(Type,'%1',PageTableField.Type::Date);
-                           END;
+                           IF (FieldType = 'Text') OR (FieldType = 'Code') THEN
+                             PageTableField.SETFILTER(Type,'%1|%2',PageTableField.Type::Text,PageTableField.Type::Code)
+                           ELSE
+                             IF FieldType = 'Integer' THEN
+                               PageTableField.SETFILTER(Type,'%1',PageTableField.Type::Integer)
+                             ELSE
+                               IF FieldType = 'Date' THEN
+                                 PageTableField.SETFILTER(Type,'%1',PageTableField.Type::Date);
 
                            IF PAGE.RUNMODAL(PAGE::"Page Fields Selection List",PageTableField) = ACTION::LookupOK THEN
                              CurrentTableFilterFieldName := PageTableField.Caption;
@@ -657,9 +657,9 @@
   CODE
   {
     VAR
-      NavDesignerProperty@1017 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.DesignerFieldProperty";
-      NavDesignerFieldType@1050 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.DesignerFieldType";
-      NavDesigner@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
+      NavDesignerProperty@1017 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.DesignerFieldProperty";
+      NavDesignerFieldType@1050 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.DesignerFieldType";
+      NavDesigner@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
       PropertyDictionary@1037 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.Dictionary`2";
       IsNextVisible@1001 : Boolean;
       IsBackVisible@1004 : Boolean;

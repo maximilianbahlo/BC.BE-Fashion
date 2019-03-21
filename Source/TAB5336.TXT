@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,8 +36,25 @@
     { 9   ;   ;Validate Integration Table Fld;Boolean;
                                                    CaptionML=[DEU=Integrationstabellen-Feldnr. prüfen;
                                                               ENU=Validate Integration Table Fld] }
-    { 10  ;   ;Clear Value on Failed Sync;Boolean ;CaptionML=[DEU=Wert bei fehlgeschlagener Synchronisierung löschen;
+    { 10  ;   ;Clear Value on Failed Sync;Boolean ;OnValidate=BEGIN
+                                                                TESTFIELD("Not Null",FALSE)
+                                                              END;
+
+                                                   CaptionML=[DEU=Wert bei fehlgeschlagener Synchronisierung löschen;
                                                               ENU=Clear Value on Failed Sync] }
+    { 11  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Aktiviert,Deaktiviert;
+                                                                    ENU=Enabled,Disabled];
+                                                   OptionString=Enabled,Disabled }
+    { 12  ;   ;Not Null            ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Clear Value on Failed Sync",FALSE);
+                                                                IF NOT IsGUIDField THEN
+                                                                  ERROR(NotNullIsApplicableForGUIDErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Nicht Null;
+                                                              ENU=Not Null] }
   }
   KEYS
   {
@@ -48,6 +65,8 @@
   }
   CODE
   {
+    VAR
+      NotNullIsApplicableForGUIDErr@1000 : TextConst 'DEU=Der Wert "Nicht Null" gilt nur für GUID-Felder.;ENU=The Not Null value is applicable for GUID fields only.';
 
     [External]
     PROCEDURE CreateRecord@5(IntegrationTableMappingName@1000 : Code[20];TableFieldNo@1001 : Integer;IntegrationTableFieldNo@1002 : Integer;SynchDirection@1004 : Option;ConstValue@1005 : Text;ValidateField@1003 : Boolean;ValidateIntegrationTableField@1006 : Boolean);
@@ -62,6 +81,17 @@
       "Validate Field" := ValidateField;
       "Validate Integration Table Fld" := ValidateIntegrationTableField;
       INSERT;
+    END;
+
+    LOCAL PROCEDURE IsGUIDField@2() : Boolean;
+    VAR
+      Field@1002 : Record 2000000041;
+      IntegrationTableMapping@1003 : Record 5335;
+      TypeHelper@1000 : Codeunit 10;
+    BEGIN
+      IntegrationTableMapping.GET("Integration Table Mapping Name");
+      IF TypeHelper.GetField(IntegrationTableMapping."Integration Table ID","Integration Table Field No.",Field) THEN
+        EXIT(Field.Type = Field.Type::GUID);
     END;
 
     BEGIN

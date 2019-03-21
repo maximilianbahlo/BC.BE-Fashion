@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                      END;
 
     OnAfterGetCurrRecord=BEGIN
-                           IF Status = Status::Incomplete THEN
+                           IF Status IN [Status::Incomplete,Status::Scheduled] THEN
                              IsRerunEnabled := TRUE
                            ELSE
                              IF Status = Status::" " THEN
@@ -40,13 +40,28 @@
                       AccessByPermission=TableData 483=M;
                       CaptionML=[DEU=Erneut ausführen;
                                  ENU=Rerun];
-                      ToolTipML=[DEU=Die erneute Ausführung eines unvollständigen Auftrags planen.;
-                                 ENU=Schedule an incomplete job for repeated execution.];
+                      ToolTipML=[DEU=Startet noch nicht abgeschlossene Aufträge für eine globale Dimensionsänderung neu. Projekte werden möglicherweise aufgrund von Kapazitätsprobleme mit dem Status "Unvollständig" beendet. Derartige Probleme können in der Regel durch Auswahl der Aktion "Erneut ausführen" behoben werden.;
+                                 ENU=Restart incomplete jobs for global dimension change. Jobs may stop with the Incomplete status because of capacity issues. Such issues can typically be resolved by choosing the Rerun action.];
                       ApplicationArea=#Suite;
                       Enabled=IsRerunEnabled;
                       Image=RefreshLines;
+                      OnAction=VAR
+                                 ChangeGlobalDimensions@1000 : Codeunit 483;
+                               BEGIN
+                                 ChangeGlobalDimensions.Rerun(Rec);
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=ShowError;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Error];
+                      ToolTipML=[DEU=Zeigt eine Meldung im Fenster "Aufgabenwarteschlangen-Protokolleinträge" über den Fehler an, aufgrund dessen der globale Dimensionsänderungsauftrag beendet wurde.;
+                                 ENU=View a message in the Job Queue Log Entries window about the error that stopped the global dimension change job.];
+                      ApplicationArea=#Suite;
+                      Enabled=IsRerunEnabled;
+                      Image=ErrorLog;
                       OnAction=BEGIN
-                                 Rerun;
+                                 ShowError;
                                END;
                                 }
     }

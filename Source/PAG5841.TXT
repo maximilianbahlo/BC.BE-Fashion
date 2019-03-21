@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einst.-Preis (fest) Vorschlag;
                ENU=Standard Cost Worksheet];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table5841;
     DelayedInsert=Yes;
     DataCaptionFields=Standard Cost Worksheet Name;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  IF "Standard Cost Worksheet Name" <> '' THEN // called from batch
                    CurrWkshName := "Standard Cost Worksheet Name";

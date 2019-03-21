@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -144,6 +144,8 @@
               PaymentMethod.Code := COPYSTR("Key 1",1,MAXSTRLEN(PaymentMethod.Code));
               PAGE.RUN(0,PaymentMethod);
             END;
+          ELSE
+            OnShowExtensionPage(GLAccWhereUsed);
         END;
     END;
 
@@ -175,6 +177,8 @@
 
     LOCAL PROCEDURE ShowGLAccWhereUsed@3();
     BEGIN
+      OnBeforeShowGLAccWhereUsed(GLAccWhereUsed);
+
       GLAccWhereUsed.SETCURRENTKEY("Table Name");
       PAGE.RUNMODAL(0,GLAccWhereUsed);
     END;
@@ -695,14 +699,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnShowExtensionPage@19(GLAccountWhereUsed@1000 : Record 180);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCheckPostingGroups@20(VAR TempGLAccountWhereUsed@1001 : TEMPORARY Record 180;GLAccNo@1000 : Code[20]);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowGLAccWhereUsed@22(VAR GLAccountWhereUsed@1000 : Record 180);
     BEGIN
-    {
-      Change in CheckGenPostingSetup
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

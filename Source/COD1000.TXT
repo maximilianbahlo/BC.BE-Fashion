@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,6 @@
       RecognizedAllocationPercentage@1016 : Decimal;
       CannotModifyAssociatedEntriesErr@1009 : TextConst '@@@="%1=The job task table name.";DEU=''%1'' kann nicht geändert werden, da dem Projekt WIP-Projektposten zugeordnet sind.;ENU=The %1 cannot be modified because the job has associated job WIP entries.';
 
-    [Internal]
     PROCEDURE JobCalcWIP@8(VAR Job@1000 : Record 167;WIPPostingDate2@1007 : Date;DocNo2@1009 : Code[20]);
     VAR
       JobTask@1002 : Record 1001;
@@ -697,7 +696,6 @@
         UNTIL TempJobWIPBuffer[1].NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE CalcGLWIP@3(JobNo@1000 : Code[20];JustReverse@1001 : Boolean;DocNo@1007 : Code[20];PostingDate@1008 : Date;NewPostDate@1012 : Boolean);
     VAR
       SourceCodeSetup@1009 : Record 242;
@@ -1015,8 +1013,10 @@
     [EventSubscriber(Table,1001,OnBeforeRenameEvent)]
     PROCEDURE VerifyJobWIPEntryOnBeforeRename@41(VAR Rec@1000 : Record 1001;VAR xRec@1001 : Record 1001;RunTrigger@1002 : Boolean);
     BEGIN
-      IF NOT Rec.ISTEMPORARY THEN
-        VerifyJobWIPEntryIsEmpty(Rec."Job No.");
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      VerifyJobWIPEntryIsEmpty(Rec."Job No.");
     END;
 
     LOCAL PROCEDURE JobTaskWIPRelatedFieldsAreModified@17(JobTask@1001 : Record 1001) : Boolean;

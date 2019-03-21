@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,12 +29,11 @@
       ImportFromExcelTxt@1009 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
       ExcelFileExtensionTok@1010 : TextConst 'DEU=*.xlsx;ENU=*.xlsx';
       ExcelValidationErr@1013 : TextConst '@@@=%1 - product name;DEU=Die importierte Datei ist beschädigt. Sie enthält Spalten, die in %1 nicht zugeordnet werden können.;ENU=The file that you imported is corrupted. It contains columns that cannot be mapped to %1.';
-      OpenAdvancedQst@1011 : TextConst 'DEU=Die erweiterte Einrichtungsumgebung erfordert das Festlegen der Konfiguration der Datenbanktabellen. Wir empfehlen, dass Sie nur auf die erweiterte Einrichtung zugreifen, wenn Sie mit RapidStart Services vertraut sind.\\Möchten Sie fortfahren?;ENU=The advanced setup experience requires you to specify how database tables are configured. We recommend that you only access the advanced setup if you are familiar with RapidStart Services.\\Do you want to continue?';
+      OpenAdvancedQst@1011 : TextConst 'DEU=Die erweiterte Einrichtungserfahrung erfordert das Festlegen der Konfiguration der Datenbanktabellen. Wir empfehlen, dass Sie nur auf die erweiterte Einrichtung zugreifen, wenn Sie mit RapidStart Services vertraut sind.\\Möchten Sie fortfahren?;ENU=The advanced setup experience requires you to specify how database tables are configured. We recommend that you only access the advanced setup if you are familiar with RapidStart Services.\\Do you want to continue?';
       ExcelFileNameTok@1012 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=DatenImport_Dynamics365%1.xlsx;ENU=DataImport_Dynamics365%1.xlsx';
       SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen angegeben. Um zusätzliche Arbeit und mögliche Fehler zu vermeiden, sollten Sie jetzt Importeinstellungen angeben, statt die Daten zu einem späteren Zeitpunkt aktualisieren zu müssen.\\Möchten Sie diese Einstellungen angeben?;ENU=Wait a minute. You have not specified import settings. To avoid extra work and potential errors, we recommend that you specify import settings now, rather than update the data later.\\Do you want to specify the settings?';
       ValidateErrorsBeforeApplyQst@1023 : TextConst 'DEU=Einige Felder werden nicht angewendet, da in den importierten Daten Fehler gefunden wurden.\\Möchten Sie fortfahren?;ENU=Some of the fields will not be applied because errors were found in the imported data.\\Do you want to continue?';
 
-    [Internal]
     PROCEDURE ImportExcelData@2() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -53,7 +52,6 @@
       EXIT(FALSE);
     END;
 
-    [Internal]
     PROCEDURE ImportExcelDataByFileName@56(FileName@1000 : Text[250]);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -68,7 +66,38 @@
       Window.CLOSE;
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE ImportExcelDataStream@30() : Boolean;
+    VAR
+      FileManagement@1001 : Codeunit 419;
+      FileStream@1000 : InStream;
+      Name@1002 : Text;
+    BEGIN
+      CLEARLASTERROR;
+
+      // There is no way to check if NVInStream is null before using it after calling the
+      // UPLOADINTOSTREAM therefore if result is false this is the only way we can throw the error.
+      Name := ExcelFileExtensionTok;
+
+      IF NOT UPLOADINTOSTREAM(ImportFromExcelTxt,'',FileManagement.GetToFilterText('','.xlsx'),Name,FileStream) THEN
+        EXIT(FALSE);
+      ImportExcelDataByStream(FileStream);
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ImportExcelDataByStream@27(FileStream@1000 : InStream);
+    VAR
+      Window@1001 : Dialog;
+    BEGIN
+      Window.OPEN(ImportingMsg);
+
+      CreatePackageMetadata;
+      ValidateTemplateAndImportDataStream(FileStream);
+
+      Window.CLOSE;
+    END;
+
     PROCEDURE ExportExcelTemplate@4() : Boolean;
     VAR
       FileName@1001 : Text;
@@ -78,7 +107,6 @@
       EXIT(ExportExcelTemplateByFileName(FileName,HideDialog));
     END;
 
-    [Internal]
     PROCEDURE ExportExcelTemplateByFileName@35(VAR FileName@1000 : Text;HideDialog@1001 : Boolean) : Boolean;
     VAR
       ConfigPackageTable@1002 : Record 8613;
@@ -103,15 +131,16 @@
     VAR
       ConfigPackage@1000 : Record 8623;
       ConfigPackageManagement@1009 : Codeunit 8611;
-      ApplicationManagement@1010 : Codeunit 1;
+      LanguageManagement@1010 : Codeunit 43;
+      ApplicationSystemConstants@1001 : Codeunit 9015;
     BEGIN
       ConfigPackage.SETRANGE(Code,PackageCodeTxt);
       ConfigPackage.DELETEALL(TRUE);
 
       ConfigPackageManagement.InsertPackage(ConfigPackage,PackageCodeTxt,PackageNameTxt,FALSE);
-      ConfigPackage."Language ID" := ApplicationManagement.ApplicationLanguage;
+      ConfigPackage."Language ID" := LanguageManagement.ApplicationLanguage;
       ConfigPackage."Product Version" :=
-        COPYSTR(ApplicationManagement.ApplicationVersion,1,STRLEN(ConfigPackage."Product Version"));
+        COPYSTR(ApplicationSystemConstants.ApplicationVersion,1,STRLEN(ConfigPackage."Product Version"));
       ConfigPackage.MODIFY;
 
       InsertPackageTables;
@@ -280,84 +309,115 @@
 
     LOCAL PROCEDURE ValidateTemplateAndImportData@29(FileName@1000 : Text);
     VAR
-      TempExcelBuffer@1001 : TEMPORARY Record 370;
-      ConfigPackage@1002 : Record 8623;
-      ConfigPackageTable@1003 : Record 8613;
-      ConfigPackageRecord@1005 : Record 8614;
-      ConfigPackageField@1004 : Record 8616;
-      ColumnHeaderRow@1006 : Integer;
-      ColumnCount@1007 : Integer;
-      RecordNo@1008 : Integer;
-      FieldID@1009 : ARRAY [250] OF Integer;
-      I@1010 : Integer;
+      TempExcelBuffer@1010 : TEMPORARY Record 370;
+      ConfigPackage@1009 : Record 8623;
+      ConfigPackageTable@1008 : Record 8613;
+      ConfigPackageField@1006 : Record 8616;
     BEGIN
       ConfigPackage.GET(PackageCodeTxt);
       ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
-
-      ColumnHeaderRow := 3; // Data is stored in the Excel sheets starting from row 3
 
       IF ConfigPackageTable.FINDSET THEN
         REPEAT
           ConfigPackageField.RESET;
 
           // Check if Excel file contains data sheets with the supported master tables (Customer, Vendor, Item)
-          IF IsTableInExcel(TempExcelBuffer,FileName,ConfigPackageTable) THEN BEGIN
-            TempExcelBuffer.ReadSheet;
-            // Jump to the Columns' header row
-            TempExcelBuffer.SETFILTER("Row No.",'%1..',ColumnHeaderRow);
-
-            ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
-            ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
-
-            ColumnCount := 0;
-
-            IF TempExcelBuffer.FINDSET THEN
-              REPEAT
-                IF TempExcelBuffer."Row No." = ColumnHeaderRow THEN BEGIN // Columns' header row
-                  ConfigPackageField.SETRANGE("Field Caption",TempExcelBuffer."Cell Value as Text");
-
-                  // Column can be mapped to a field, data will be imported to NAV
-                  IF ConfigPackageField.FINDFIRST THEN BEGIN
-                    FieldID[TempExcelBuffer."Column No."] := ConfigPackageField."Field ID";
-                    ConfigPackageField."Include Field" := TRUE;
-                    ConfigPackageField.MODIFY;
-                    ColumnCount += 1;
-                  END ELSE // Error is thrown when the template is corrupted (i.e., there are columns in Excel file that cannot be mapped to NAV)
-                    ERROR(ExcelValidationErr,PRODUCTNAME.SHORT);
-                END ELSE BEGIN // Read data row by row
-                  // A record is created with every new row
-                  ConfigPackageManagement.InitPackageRecord(ConfigPackageRecord,PackageCodeTxt,
-                    ConfigPackageTable."Table ID");
-                  RecordNo := ConfigPackageRecord."No.";
-                  IF ConfigPackageTable."Table ID" = 15 THEN BEGIN
-                    FOR I := 1 TO ColumnCount DO
-                      IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN // Mapping for Account fields
-                        InsertAccountsFieldData(ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
-                  END ELSE BEGIN
-                    FOR I := 1 TO ColumnCount DO
-                      IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN
-                        // Fields are populated in the record created
-                        InsertFieldData(
-                          ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
-                      ELSE
-                        InsertFieldData(
-                          ConfigPackageTable."Table ID",RecordNo,FieldID[I],'');
-                  END;
-
-                  // Go to next line
-                  TempExcelBuffer.SETFILTER("Row No.",'%1..',TempExcelBuffer."Row No." + 1);
-                END;
-              UNTIL TempExcelBuffer.NEXT = 0;
-
-            TempExcelBuffer.RESET;
-            TempExcelBuffer.DELETEALL;
-            TempExcelBuffer.CloseBook;
-          END ELSE BEGIN
+          IF IsTableInExcel(TempExcelBuffer,FileName,ConfigPackageTable) THEN
+            ValidateTemplateAndImportDataCommon(TempExcelBuffer,ConfigPackageField,ConfigPackageTable)
+          ELSE BEGIN
             // Table is removed from the configuration package because it doen't exist in the Excel file
-            TempExcelBuffer.QuitExcel;
+            TempExcelBuffer.CloseBook;
             ConfigPackageTable.DELETE(TRUE);
           END;
         UNTIL ConfigPackageTable.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ValidateTemplateAndImportDataStream@37(FileStream@1000 : InStream);
+    VAR
+      TempExcelBuffer@1010 : TEMPORARY Record 370;
+      ConfigPackage@1009 : Record 8623;
+      ConfigPackageTable@1008 : Record 8613;
+      ConfigPackageField@1006 : Record 8616;
+    BEGIN
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
+
+      IF ConfigPackageTable.FINDSET THEN
+        REPEAT
+          ConfigPackageField.RESET;
+
+          // Check if Excel file contains data sheets with the supported master tables (Customer, Vendor, Item)
+          IF IsTableInExcelStream(TempExcelBuffer,FileStream,ConfigPackageTable) THEN
+            ValidateTemplateAndImportDataCommon(TempExcelBuffer,ConfigPackageField,ConfigPackageTable)
+          ELSE BEGIN
+            // Table is removed from the configuration package because it doen't exist in the Excel file
+            TempExcelBuffer.CloseBook;
+            ConfigPackageTable.DELETE(TRUE);
+          END;
+        UNTIL ConfigPackageTable.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ValidateTemplateAndImportDataCommon@41(VAR TempExcelBuffer@1000 : TEMPORARY Record 370;VAR ConfigPackageField@1009 : Record 8616;VAR ConfigPackageTable@1001 : Record 8613);
+    VAR
+      ConfigPackageRecord@1008 : Record 8614;
+      ColumnHeaderRow@1006 : Integer;
+      ColumnCount@1005 : Integer;
+      RecordNo@1004 : Integer;
+      FieldID@1003 : ARRAY [250] OF Integer;
+      I@1002 : Integer;
+    BEGIN
+      ColumnHeaderRow := 3; // Data is stored in the Excel sheets starting from row 3
+
+      TempExcelBuffer.ReadSheet;
+      // Jump to the Columns' header row
+      TempExcelBuffer.SETFILTER("Row No.",'%1..',ColumnHeaderRow);
+
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
+
+      ColumnCount := 0;
+
+      IF TempExcelBuffer.FINDSET THEN
+        REPEAT
+          IF TempExcelBuffer."Row No." = ColumnHeaderRow THEN BEGIN // Columns' header row
+            ConfigPackageField.SETRANGE("Field Caption",TempExcelBuffer."Cell Value as Text");
+
+            // Column can be mapped to a field, data will be imported to NAV
+            IF ConfigPackageField.FINDFIRST THEN BEGIN
+              FieldID[TempExcelBuffer."Column No."] := ConfigPackageField."Field ID";
+              ConfigPackageField."Include Field" := TRUE;
+              ConfigPackageField.MODIFY;
+              ColumnCount += 1;
+            END ELSE // Error is thrown when the template is corrupted (i.e., there are columns in Excel file that cannot be mapped to NAV)
+              ERROR(ExcelValidationErr,PRODUCTNAME.MARKETING);
+          END ELSE BEGIN // Read data row by row
+            // A record is created with every new row
+            ConfigPackageManagement.InitPackageRecord(ConfigPackageRecord,PackageCodeTxt,
+              ConfigPackageTable."Table ID");
+            RecordNo := ConfigPackageRecord."No.";
+            IF ConfigPackageTable."Table ID" = 15 THEN BEGIN
+              FOR I := 1 TO ColumnCount DO
+                IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN // Mapping for Account fields
+                  InsertAccountsFieldData(ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
+            END ELSE BEGIN
+              FOR I := 1 TO ColumnCount DO
+                IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN
+                  // Fields are populated in the record created
+                  InsertFieldData(
+                    ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
+                ELSE
+                  InsertFieldData(
+                    ConfigPackageTable."Table ID",RecordNo,FieldID[I],'');
+            END;
+
+            // Go to next line
+            TempExcelBuffer.SETFILTER("Row No.",'%1..',TempExcelBuffer."Row No." + 1);
+          END;
+        UNTIL TempExcelBuffer.NEXT = 0;
+
+      TempExcelBuffer.RESET;
+      TempExcelBuffer.DELETEALL;
+      TempExcelBuffer.CloseBook;
     END;
 
     [TryFunction]
@@ -373,6 +433,22 @@
     LOCAL PROCEDURE TryOpenExcel@34(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileName@1003 : Text;SheetName@1000 : Text[250]);
     BEGIN
       TempExcelBuffer.OpenBook(FileName,SheetName);
+    END;
+
+    LOCAL PROCEDURE IsTableInExcelStream@39(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileStream@1003 : InStream;ConfigPackageTable@1001 : Record 8613) : Boolean;
+    BEGIN
+      ConfigPackageTable.CALCFIELDS("Table Name","Table Caption");
+
+      IF OpenExcelStream(TempExcelBuffer,FileStream,ConfigPackageTable."Table Name") = '' THEN
+        EXIT(TRUE);
+      IF OpenExcelStream(TempExcelBuffer,FileStream,ConfigPackageTable."Table Caption") = '' THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE OpenExcelStream@38(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileStream@1003 : InStream;SheetName@1000 : Text[250]) : Text;
+    BEGIN
+      EXIT(TempExcelBuffer.OpenBookStream(FileStream,SheetName));
     END;
 
     LOCAL PROCEDURE InsertFieldData@69(TableNo@1000 : Integer;RecordNo@1001 : Integer;FieldNo@1002 : Integer;Value@1003 : Text[250]);
@@ -607,13 +683,11 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnUploadFile@23(VAR ServerFileName@1000 : Text);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnDownloadTemplate@31(VAR HideDialog@1000 : Boolean);
     BEGIN
     END;

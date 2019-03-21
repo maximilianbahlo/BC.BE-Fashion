@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,13 +34,13 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zur Kennzeichnung des elektronischen Belegformats im System an.;
                            ENU=Specifies a code to identify the electronic document format in the system.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das elektronische Belegformat an.;
                            ENU=Specifies the electronic document format.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
   }

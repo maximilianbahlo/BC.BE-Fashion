@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -135,7 +135,6 @@
     END;
 
     [EventSubscriber(Codeunit,5347,OnBeforeDeleteRecord)]
-    [Internal]
     LOCAL PROCEDURE OnBeforeDeleteRecord@13(IntegrationTableMapping@1000 : Record 5335;VAR DestinationRecordRef@1001 : RecordRef);
     VAR
       Contact@1003 : Record 5050;
@@ -599,10 +598,8 @@
       ContactBusinessRelation.SETRANGE("Contact No.",DeletedContact."No.");
       ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
       IF ContactBusinessRelation.FINDFIRST THEN
-        IF Customer.GET(ContactBusinessRelation."No.") THEN BEGIN
-          Customer.Blocked := Customer.Blocked::All;
-          Customer.MODIFY;
-        END;
+        IF Customer.GET(ContactBusinessRelation."No.") THEN
+          DeleteOrBlockCustomer(Customer);
 
       ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Vendor);
       IF ContactBusinessRelation.FINDFIRST THEN
@@ -617,6 +614,10 @@
           BankAccount.Blocked := TRUE;
           BankAccount.MODIFY;
         END;
+
+      ContactBusinessRelation.RESET;
+      ContactBusinessRelation.SETRANGE("Contact No.",DeletedContact."No.");
+      ContactBusinessRelation.DELETEALL;
     END;
 
     LOCAL PROCEDURE SetIntegrationIdFieldOnGraph@17(VAR Contact@1000 : Record 5050;VAR GraphContact@1001 : Record 5450);
@@ -688,6 +689,17 @@
     LOCAL PROCEDURE GetGraphContact@24(VAR GraphContact@1000 : Record 5450;GraphIntegrationRecord@1001 : Record 5451);
     BEGIN
       GraphContact.GET(GraphIntegrationRecord."Graph ID");
+    END;
+
+    LOCAL PROCEDURE DeleteOrBlockCustomer@23(VAR Customer@1000 : Record 18);
+    BEGIN
+      // If there are any open or posted documents for the customer, then the customer is marked as blocked
+      IF Customer.HasAnyOpenOrPostedDocuments THEN BEGIN
+        Customer.VALIDATE(Blocked,Customer.Blocked::All);
+        Customer.MODIFY(TRUE);
+        // If there are no documents, then the customer is deleted
+      END ELSE
+        Customer.DELETE(TRUE);
     END;
 
     BEGIN

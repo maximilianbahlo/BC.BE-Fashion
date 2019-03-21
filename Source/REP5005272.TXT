@@ -2,25 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigung - Test;
+    CaptionML=[DEU=Lieferanmahnung - Test;
                ENU=Delivery Reminder - Test];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   ReminderHeaderFilter := "Delivery Reminder Header".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
     { 3066;    ;DataItem;                    ;
                DataItemTable=Table5005270;
                DataItemTableView=SORTING(No.);
-               ReqFilterHeadingML=[DEU=Lieferbenachrichtigung;
+               ReqFilterHeadingML=[DEU=Lieferanmahnung;
                                    ENU=Delivery Reminder];
                OnAfterGetRecord=BEGIN
                                   IF "Vendor No." = '' THEN
@@ -354,7 +356,7 @@
       FormatAdrProfessional@1140013 : Codeunit 5005397;
       VendAddr@1140014 : ARRAY [8] OF Text[80];
       ReminderHeaderFilter@1140015 : Text[250];
-      ReferenceText@1140016 : Text[30];
+      ReferenceText@1140016 : Text[35];
       ErrorText@1140017 : ARRAY [99] OF Text[250];
       AllowPostingFrom@1140018 : Date;
       AllowPostingTo@1140019 : Date;
@@ -363,7 +365,7 @@
       ErrorCounter@1140022 : Integer;
       Continue@1140023 : Boolean;
       TypeInt@1140024 : Integer;
-      Delivery_Reminder___TestCaptionLbl@6704 : TextConst 'DEU=Lieferbenachrichtigung - Test;ENU=Delivery Reminder - Test';
+      Delivery_Reminder___TestCaptionLbl@6704 : TextConst 'DEU=Lieferanmahnung - Test;ENU=Delivery Reminder - Test';
       CurrReport_PAGENOCaptionLbl@1143005 : TextConst 'DEU=Seite;ENU=Page';
       Delivery_Reminder_Header___Document_Date_CaptionLbl@8978 : TextConst 'DEU=Belegdatum;ENU=Document Date';
       Delivery_Reminder_Header___Posting_Date_CaptionLbl@8250 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';

@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Berichtsauswahl - Verkauf;
                ENU=Report Selection - Sales];
+    ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -33,8 +35,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Angebot,Rahmenauftrag,Auftrag,Rechnung,Arbeitsschein,Reklamation,Gutschrift,Lieferung,Rücksendung,Verkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. V.Angebot,Arch. V.Auftrag,Arch. V.Reklamation,Kommissionieranweisung,Kontoauszug,Rechnungsentwurf,Proforma-Rechnung;
-                                 ENU=Quote,Blanket Order,Order,Invoice,Work Order,Return Order,Credit Memo,Shipment,Return Receipt,Sales Document - Test,Prepayment Document - Test,S.Arch. Quote,S.Arch. Order,S. Arch. Return Order,Pick Instruction,Customer Statement,Draft Invoice,Pro Forma Invoice];
+                OptionCaptionML=[DEU=Angebot,Rahmenauftrag,Auftrag,Rechnung,Arbeitsschein,Reklamation,Gutschrift,Lieferung,Rücksendung,Verkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. V.Angebot,Arch. V.Auftrag,Arch. V.Reklamation,Kommissionieranweisung,Kontoauszug,Rechnungsentwurf,Proforma-Rechnung,Arch. Rahmenauftrag;
+                                 ENU=Quote,Blanket Order,Order,Invoice,Work Order,Return Order,Credit Memo,Shipment,Return Receipt,Sales Document - Test,Prepayment Document - Test,S.Arch. Quote,S.Arch. Order,S. Arch. Return Order,Pick Instruction,Customer Statement,Draft Invoice,Pro Forma Invoice,S. Arch. Blanket Order];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
@@ -116,7 +118,7 @@
   CODE
   {
     VAR
-      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Work Order,Return Order,Credit Memo,Shipment,Return Receipt,Sales Document - Test,Prepayment Document - Test,S.Arch. Quote,S.Arch. Order,S. Arch. Return Order,Pick Instruction,Customer Statement,Draft Invoice,Pro Forma Invoice';
+      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Work Order,Return Order,Credit Memo,Shipment,Return Receipt,Sales Document - Test,Prepayment Document - Test,S.Arch. Quote,S.Arch. Order,S. Arch. Return Order,Pick Instruction,Customer Statement,Draft Invoice,Pro Forma Invoice,S. Arch. Blanket Order';
 
     LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
     BEGIN
@@ -160,15 +162,14 @@
           SETRANGE(Usage,Usage::"C.Statement");
         ReportUsage2::"Pro Forma Invoice":
           SETRANGE(Usage,Usage::"Pro Forma S. Invoice");
+        ReportUsage2::"S. Arch. Blanket Order":
+          SETRANGE(Usage,Usage::"S. Arch. Blanket Order");
       END;
       FILTERGROUP(0);
       CurrPage.UPDATE;
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

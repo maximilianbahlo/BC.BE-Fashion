@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN11.00,NOT;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,14 +14,16 @@
     OnInsert=BEGIN
                IF ISNULLGUID(ID) THEN
                  ID := CREATEGUID;
-               SetDefaultValues;
+               SetDefaultValues(TRUE);
              END;
 
-    OnModify=BEGIN
-               IF AreRunParametersChanged THEN
+    OnModify=VAR
+               RunParametersChanged@1000 : Boolean;
+             BEGIN
+               RunParametersChanged := AreRunParametersChanged;
+               IF RunParametersChanged THEN
                  Reschedule;
-               SetDefaultValues;
-               "On Hold Due to Inactivity" := FALSE;
+               SetDefaultValues(RunParametersChanged);
              END;
 
     OnDelete=BEGIN
@@ -30,6 +32,7 @@
                CancelTask;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Aufgabenwarteschlangenposten;
                ENU=Job Queue Entry];
     LookupPageID=Page672;
@@ -167,9 +170,9 @@
                                                    Editable=No }
     { 13  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
                                                               ENU=Status];
-                                                   OptionCaptionML=[DEU=Bereit,In Bearbeitung,Fehler,Warten,Beendet;
-                                                                    ENU=Ready,In Process,Error,On Hold,Finished];
-                                                   OptionString=Ready,In Process,Error,On Hold,Finished;
+                                                   OptionCaptionML=[DEU=Bereit,In Bearbeitung,Fehler,Abwarten,Beendet,Abwarten mit Leerlaufzeitlimit;
+                                                                    ENU=Ready,In Process,Error,On Hold,Finished,On Hold with Inactivity Timeout];
+                                                   OptionString=Ready,In Process,Error,On Hold,Finished,On Hold with Inactivity Timeout;
                                                    Editable=No }
     { 14  ;   ;Priority            ;Integer       ;InitValue=1000;
                                                    CaptionML=[DEU=Priorität;
@@ -312,6 +315,7 @@
                                                                 ELSE BEGIN
                                                                   CLEAR(XML);
                                                                   MESSAGE(RequestPagesOptionsDeletedMsg);
+                                                                  "User ID" := USERID;
                                                                 END;
                                                               END;
 
@@ -329,54 +333,12 @@
                                                               ENU=Scheduled] }
     { 50  ;   ;Manual Recurrence   ;Boolean       ;CaptionML=[DEU=Manuelle Wiederholung;
                                                               ENU=Manual Recurrence] }
-    { 51  ;   ;On Hold Due to Inactivity;Boolean  ;CaptionML=[DEU=Warten aufgrund von Inaktivität;
-                                                              ENU=On Hold Due to Inactivity];
-                                                   Editable=No }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Next Start Calculation;DateFormula ;OnValidate=VAR
-                                                                EmptyDF_L@5079200 : DateFormula;
-                                                              BEGIN
-                                                                // Fashion NOT...
-                                                                IF "Next Start Calculation" <> EmptyDF_L THEN BEGIN
-                                                                  "Run on Mondays"    := FALSE;
-                                                                  "Run on Tuesdays"   := FALSE;
-                                                                  "Run on Wednesdays" := FALSE;
-                                                                  "Run on Thursdays"  := FALSE;
-                                                                  "Run on Fridays"    := FALSE;
-                                                                  "Run on Saturdays"  := FALSE;
-                                                                  "Run on Sundays"    := FALSE;
-                                                                  VALIDATE("No. of Minutes between Runs",0);
-                                                                  "Recurring Job"     := TRUE;
-                                                                END;
-                                                                // ...Fashion NOT
-                                                              END;
-
-                                                   CaptionML=[DEU=Startdatumsformel (ausgehend vom 1. des lfd. Monats);
-                                                              ENU=Next Start Calculation];
-                                                   Description=FN }
-    { 5079303;;No. of Seconds between Runs;Integer;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "No. of Seconds between Runs" <> 0 THEN
-                                                                  TESTFIELD("No. of Minutes between Runs",0);
-
-                                                                SetRecurringField;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Anzahl der Sekunden zwischen Ausführungen;
-                                                              ENU=No. of Seconds between Runs];
-                                                   Description=FN }
-    { 5079304;;Delete Date Formular Job Q. L.;DateFormula;
-                                                   CaptionML=[DEU=Datumsformel Löschen alter Aufgabenwarteschlangen-Protokolleintrag;
-                                                              ENU=Delete Date Formular Job Queue Log Entry];
-                                                   Description=FN BEDAV SF 16.03.16 }
+    { 51  ;   ;On Hold Due to Inactivity;Boolean  ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Functionality moved into new job queue status;
+                                                   CaptionML=[DEU=Warten aufgrund von Inaktivität;
+                                                              ENU=On Hold Due to Inactivity] }
+    { 52  ;   ;Inactivity Timeout Period;Integer  ;CaptionML=[DEU=Leerlaufzeitspanne;
+                                                              ENU=Inactivity Timeout Period] }
   }
   KEYS
   {
@@ -423,7 +385,7 @@
     [External]
     PROCEDURE IsReadyToStart@60() : Boolean;
     BEGIN
-      EXIT(Status IN [Status::Ready,Status::"In Process"]);
+      EXIT(Status IN [Status::Ready,Status::"In Process",Status::"On Hold with Inactivity Timeout"]);
     END;
 
     [External]
@@ -462,18 +424,16 @@
       SetStatusValue(Status::Error);
     END;
 
-    [Internal]
-    PROCEDURE SetResult@39(IsSuccess@1000 : Boolean;IsInactive@1001 : Boolean);
+    PROCEDURE SetResult@39(IsSuccess@1000 : Boolean;PrevStatus@1002 : Option);
     BEGIN
       IF (Status = Status::"On Hold") OR "Manual Recurrence" THEN
         EXIT;
-      IF IsSuccess THEN BEGIN
-        IF "Recurring Job" AND IsInactive THEN BEGIN
-          Status := Status::"On Hold";
-          "On Hold Due to Inactivity" := TRUE;
-        END ELSE
+      IF IsSuccess THEN
+        IF "Recurring Job" AND (PrevStatus IN [Status::"On Hold",Status::"On Hold with Inactivity Timeout"]) THEN
+          Status := PrevStatus
+        ELSE
           Status := Status::Finished
-      END ELSE BEGIN
+      ELSE BEGIN
         Status := Status::Error;
         SetErrorMessage(GETLASTERRORTEXT);
       END;
@@ -492,7 +452,7 @@
     PROCEDURE FinalizeRun@44();
     BEGIN
       CASE Status OF
-        Status::Finished:
+        Status::Finished,Status::"On Hold with Inactivity Timeout":
           CleanupAfterExecution;
         Status::Error:
           HandleExecutionError;
@@ -521,12 +481,7 @@
       JobQueueLogEntry.Status := JobQueueLogEntry.Status::"In Process";
       JobQueueLogEntry."Processed by User ID" := USERID;
       JobQueueLogEntry."Job Queue Category Code" := "Job Queue Category Code";
-
-      // Fashion beterna USC 10.11.17 #1025...
-      JobQueueLogEntry."Success Notification" := "Success Notification";
-      JobQueueLogEntry."Error Notification" := "Error Notification";
-      // ...Fashion beterna USC 10.11.17 #1025
-
+      OnBeforeInsertLogEntry(JobQueueLogEntry,Rec);
       JobQueueLogEntry.INSERT(TRUE);
       LastJobQueueLogEntryNo := JobQueueLogEntry."Entry No.";
     END;
@@ -537,9 +492,11 @@
       IF Status = Status::Error THEN BEGIN
         JobQueueLogEntry.Status := JobQueueLogEntry.Status::Error;
         JobQueueLogEntry.SetErrorMessage(GetErrorMessage);
+        JobQueueLogEntry.SetErrorCallStack(GETLASTERRORCALLSTACK);
       END ELSE
         JobQueueLogEntry.Status := JobQueueLogEntry.Status::Success;
       JobQueueLogEntry."End Date/Time" := CURRENTDATETIME;
+      OnBeforeModifyLogEntry(JobQueueLogEntry,Rec);
       JobQueueLogEntry.MODIFY(TRUE);
     END;
 
@@ -581,6 +538,8 @@
     BEGIN
       RefreshLocked;
       ClearServiceValues;
+      IF (Status = Status::"On Hold with Inactivity Timeout") AND ("Inactivity Timeout Period" > 0) THEN
+        "Earliest Start Date/Time" := CURRENTDATETIME;
       Status := Status::"On Hold";
       SetStatusValue(Status::Ready);
     END;
@@ -604,7 +563,13 @@
 
     [External]
     PROCEDURE ScheduleTask@36() : GUID;
+    VAR
+      TaskGUID@1000 : GUID;
     BEGIN
+      OnBeforeScheduleTask(Rec,TaskGUID);
+      IF NOT ISNULLGUID(TaskGUID) THEN
+        EXIT(TaskGUID);
+
       EXIT(
         TASKSCHEDULER.CREATETASK(
           CODEUNIT::"Job Queue Dispatcher",
@@ -615,10 +580,12 @@
     LOCAL PROCEDURE Reschedule@31();
     BEGIN
       CancelTask;
-      IF Status = Status::Ready THEN BEGIN
-        SetDefaultValues;
+      IF Status IN [Status::Ready,Status::"On Hold with Inactivity Timeout"] THEN BEGIN
+        SetDefaultValues(FALSE);
         EnqueueTask;
       END;
+
+      OnAfterReschedule(Rec);
     END;
 
     [External]
@@ -654,16 +621,25 @@
         ("Parameter String" <> xRec."Parameter String"));
     END;
 
-    LOCAL PROCEDURE SetDefaultValues@6();
+    LOCAL PROCEDURE SetDefaultValues@6(SetupUserId@1002 : Boolean);
+    VAR
+      Language@1001 : Record 8;
+      IdentityManagement@1000 : Codeunit 9801;
     BEGIN
       "Last Ready State" := CURRENTDATETIME;
-      "User Language ID" := GLOBALLANGUAGE;
-      "User ID" := USERID;
+      IF IdentityManagement.IsInvAppId THEN
+        "User Language ID" := Language.GetLanguageID(Language.GetUserLanguage)
+      ELSE
+        "User Language ID" := GLOBALLANGUAGE;
+      IF SetupUserId THEN
+        "User ID" := USERID;
       "No. of Attempts to Run" := 0;
     END;
 
     LOCAL PROCEDURE ClearServiceValues@9();
     BEGIN
+      OnBeforeClearServiceValues(Rec);
+
       "User Session Started" := 0DT;
       "User Service Instance ID" := 0;
       "User Session ID" := 0;
@@ -678,7 +654,10 @@
 
       IF "Recurring Job" THEN BEGIN
         ClearServiceValues;
-        "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME);
+        IF Status = Status::"On Hold with Inactivity Timeout" THEN
+          "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeHoldDuetoInactivityJob(Rec,CURRENTDATETIME)
+        ELSE
+          "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME);
         EnqueueTask;
       END ELSE
         DELETE;
@@ -719,24 +698,27 @@
     VAR
       JobQueueDispatcher@1001 : Codeunit 448;
     BEGIN
+      OnBeforeSetStatusValue(Rec,xRec,NewStatus);
+
       IF NewStatus = Status THEN
         EXIT;
       CASE NewStatus OF
         Status::Ready:
           BEGIN
-            SetDefaultValues;
-            IF "On Hold Due to Inactivity" THEN
-              "Earliest Start Date/Time" :=
-                JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME)
-            ELSE
-              "Earliest Start Date/Time" := JobQueueDispatcher.CalcInitialRunTime(Rec,CURRENTDATETIME);
+            SetDefaultValues(FALSE);
+            "Earliest Start Date/Time" := JobQueueDispatcher.CalcInitialRunTime(Rec,CURRENTDATETIME);
             EnqueueTask;
           END;
         Status::"On Hold":
           CancelTask;
+        Status::"On Hold with Inactivity Timeout":
+          IF "Inactivity Timeout Period" > 0 THEN BEGIN
+            SetDefaultValues(FALSE);
+            "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeHoldDuetoInactivityJob(Rec,CURRENTDATETIME);
+            EnqueueTask;
+          END;
       END;
       Status := NewStatus;
-      "On Hold Due to Inactivity" := FALSE;
       MODIFY;
     END;
 
@@ -835,7 +817,6 @@
       EXIT(Params);
     END;
 
-    [Internal]
     PROCEDURE SetReportParameters@20(Params@1002 : Text);
     VAR
       OutStr@1001 : OutStream;
@@ -853,20 +834,23 @@
       MODIFY;
     END;
 
-    [Internal]
     PROCEDURE RunReportRequestPage@18();
     VAR
       Params@1000 : Text;
+      OldParams@1001 : Text;
     BEGIN
       IF "Object Type to Run" <> "Object Type to Run"::Report THEN
         EXIT;
       IF "Object ID to Run" = 0 THEN
         EXIT;
 
-      Params := REPORT.RUNREQUESTPAGE("Object ID to Run",GetReportParameters);
+      OldParams := GetReportParameters;
+      Params := REPORT.RUNREQUESTPAGE("Object ID to Run",OldParams);
 
-      IF Params <> '' THEN
+      IF (Params <> '') AND (Params <> OldParams) THEN BEGIN
+        "User ID" := USERID;
         SetReportParameters(Params);
+      END;
     END;
 
     [External]
@@ -974,54 +958,6 @@
       EXIT(FINDFIRST);
     END;
 
-    PROCEDURE "#####Fashion#####"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE RunJobQueueManually_FN@5079200(VAR JobQueueEntry_PT@5079200 : Record 472);
-    VAR
-      AllObjWithCaption@5079204 : Record 2000000058;
-      WinAccControl@5079203 : Record 2000000053;
-      JobQueueStartCodeunit_LC@5079201 : Codeunit 449;
-      HasPermission@5079202 : Boolean;
-      Text001_L@5079205 : TextConst 'DEU=Aufgabenwarteschlangenposten ausgeführt.;ENU=Job Queue Entry started.';
-    BEGIN
-      // Fashion FN FL 24.04.15...
-      // Kopie der Fkt. aus C449 "Job Queue Start Codeunit", OnRun Trigger
-      // Auskommentierung nachfolgend... :
-
-      WITH JobQueueEntry_PT DO BEGIN
-      //!!  IF NOT "Run in User Session" THEN BEGIN
-      //!!    HasPermission := WinAccControl.ISEMPTY;
-      //!!    IF NOT HasPermission THEN
-      //!!      HasPermission := HasWinPermission("User ID","Object Type to Run","Object ID to Run");
-      //!!    IF NOT HasPermission THEN BEGIN
-      //!!      IF AllObjWithCaption.GET("Object Type to Run","Object ID to Run") THEN;
-      //!!      ERROR(Text001,"User ID","Object Type to Run","Object ID to Run",AllObjWithCaption."Object Caption");
-      //!!    END;
-      //!!  END;
-
-        CASE "Object Type to Run" OF
-          "Object Type to Run"::Codeunit:
-            CODEUNIT.RUN("Object ID to Run",JobQueueEntry_PT);
-          "Object Type to Run"::Report:
-            // Fashion FN TB 13.07.16 ...
-            JobQueueStartCodeunit_LC.RunReportManually("Object ID to Run",JobQueueEntry_PT);
-            //statt: REPORT.RUN("Object ID to Run",FALSE);
-            // ... Fashion FN TB 13.07.16
-        END;
-      END;
-
-      // Commit any remaining transactions from the target codeunit\report. This is necessary due
-      // to buffered record insertion which may not have surfaced errors in CODEUNIT.RUN above.
-      COMMIT;
-
-
-      MESSAGE(Text001_L);
-      // ...Fashion FN FL 24.04.15
-    END;
-
-    [Internal]
     PROCEDURE GetDefaultDescription@28() : Text[250];
     VAR
       DefaultDescription@1004 : Text[250];
@@ -1092,8 +1028,7 @@
     PROCEDURE FilterInactiveOnHoldEntries@53();
     BEGIN
       RESET;
-      SETRANGE(Status,Status::"On Hold");
-      SETRANGE("On Hold Due to Inactivity",TRUE);
+      SETRANGE(Status,Status::"On Hold with Inactivity Timeout");
     END;
 
     [External]
@@ -1102,20 +1037,42 @@
       OnFindingIfJobNeedsToBeRun(Result);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterReschedule@62(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeClearServiceValues@55(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertLogEntry@56(VAR JobQueueLogEntry@1000 : Record 474;VAR JobQueueEntry@1001 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyLogEntry@57(VAR JobQueueLogEntry@1000 : Record 474;VAR JobQueueEntry@1001 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeScheduleTask@59(VAR JobQueueEntry@1000 : Record 472;VAR TaskGUID@1001 : GUID);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetStatusValue@61(VAR JobQueueEntry@1000 : Record 472;VAR xJobQueueEntry@1001 : Record 472;VAR NewStatus@1002 : Option);
+    BEGIN
+    END;
+
     [Integration(TRUE)]
     LOCAL PROCEDURE OnFindingIfJobNeedsToBeRun@50(VAR Result@1000 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-
-      BEDAV FL 24.04.15 RunJobQueueManually
-      BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
-      BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
-      beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
-    }
     END.
   }
 }

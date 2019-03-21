@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FA;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -64,7 +64,14 @@
     END;
 
     LOCAL PROCEDURE CheckType@4(VAR FALedgEntry@1000 : Record 5601);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckType(FALedgEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH FALedgEntry DO
         IF ("FA Posting Type" > "FA Posting Type"::"Salvage Value") OR
            ("FA Posting Category" <> "FA Posting Category"::" ")
@@ -99,6 +106,7 @@
         VALIDATE(Amount,-Amount);
         VALIDATE(Correction,DeprBook."Mark Errors as Corrections");
         "Line No." := "Line No." + 10000;
+        OnBeforeFAJnlLineInsert(FAJnlLine,FALedgEntry);
         INSERT(TRUE);
       END;
     END;
@@ -106,8 +114,6 @@
     LOCAL PROCEDURE InsertGenJnlLine@7(VAR FALedgEntry@1000 : Record 5601;BalAccount@1001 : Boolean);
     VAR
       FAInsertGLAcc@1002 : Codeunit 5601;
-      "+++OPplus+++"@5483220 : Boolean;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       IF NOT GenJnlUsedOnce THEN BEGIN;
         GenJnlLine.LOCKTABLE;
@@ -130,30 +136,29 @@
         VALIDATE(Correction,DeprBook."Mark Errors as Corrections");
         "Posting No. Series" := FAJnlSetup.GetGenNoSeries(GenJnlLine);
         "Line No." := "Line No." + 10000;
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerMgt.SetFAVATCorrection(GenJnlLine,FALedgEntry);
-        OPplusTriggerMgt.SetScrappingGJLineFromReverse(GenJnlLine,FALedgEntry);
-        // gbedv FA ------------------------------------------------- END
+        OnBeforeGenJnlLineInsert(GenJnlLine,FALedgEntry);
         INSERT(TRUE);
         IF BalAccount THEN
           FAInsertGLAcc.GetBalAcc(GenJnlLine);
-        // gbedv FA ------------------------------------------------- BEGIN
-        IF NOT BalAccount THEN
-          OPplusTriggerMgt.InsertFACustVendLineCorrection(GenJnlLine,FALedgEntry);
-        // gbedv FA ------------------------------------------------- END
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckType@2(FALedgerEntry@1000 : Record 5601;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFAJnlLineInsert@5(VAR FAJournalLine@1000 : Record 5621;FALedgerEntry@1001 : Record 5601);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@3(VAR GenJournalLine@1000 : Record 81;FALedgerEntry@1001 : Record 5601);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

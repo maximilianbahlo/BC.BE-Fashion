@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zusätzlichen Teil des Unternehmensnamens für die alternative Adresse an.;
                            ENU=Specifies the additional part of the company name for the alternate address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Company Name 2";
                 Visible=FALSE }
 
@@ -70,35 +70,35 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Address 2";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort der alternativen Adresse des Kontakts an.;
                            ENU=Specifies the city of the contact's alternate address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=City;
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bundesregion für die alternative Adresse des Kontakts an.;
                            ENU=Specifies the county for the contact's alternate address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=County;
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
@@ -111,7 +111,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Faxnummer für die alternative Adresse an.;
                            ENU=Specifies the fax number for the alternate address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Fax No.";
                 Visible=FALSE }
 
@@ -119,7 +119,7 @@
                 ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse für den Kontakt an der alternativen Adresse an.;
                            ENU=Specifies the e-mail address for the contact at the alternate address.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="E-Mail";
                 Visible=FALSE }
 

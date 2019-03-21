@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,13 +17,13 @@
   {
     VAR
       RoleCenterEmailErrorIDTxt@1001 : TextConst 'DEU=c3c760b9-6405-aaaa-b2a6-1affb70c38bf;ENU=c3c760b9-6405-aaaa-b2a6-1affb70c38bf';
-      InvoicePageEmailErrorIDTxt@1013 : TextConst 'DEU=9c8d5ebc-8c62-45a7-bc77-e260691e6de0;ENU=9c8d5ebc-8c62-45a7-bc77-e260691e6de0';
+      DocumentPageEmailErrorIDTxt@1013 : TextConst 'DEU=9c8d5ebc-8c62-45a7-bc77-e260691e6de0;ENU=9c8d5ebc-8c62-45a7-bc77-e260691e6de0';
       ShowDocumentsActionLbl@1002 : TextConst 'DEU=Belege anzeigen;ENU=Show documents';
+      IgnoreTheseFailuresActionLbl@1016 : TextConst 'DEU=Ignorieren;ENU=Ignore';
       EmailSetupActionLbl@1003 : TextConst 'DEU=E-Mail einrichten;ENU=Set up email';
       EditCustomerActionLbl@1004 : TextConst 'DEU=Debitor bearbeiten;ENU=Edit customer';
       ResendForegroundActionLbl@1005 : TextConst 'DEU=Jetzt erneut übermitteln;ENU=Resend now';
       SomeDocumentsFailedMsg@1006 : TextConst 'DEU=Einige Belege konnten nicht gesendet werden.;ENU=Some documents could not be sent.';
-      O365SalesDocumentFailedCaptionLbl@1007 : TextConst 'DEU=Belege nicht gesendet;ENU=Documents not sent';
       EmailFailedCheckSetupMsg@1000 : TextConst 'DEU=Die letzte E-Mail für diesen Beleg konnte nicht gesendet werden. Überprüfen Sie die E-Mail-Einrichtung.;ENU=The last email about this document could not be sent. Check your email setup.';
       EmailFailedCheckCustomerMsg@1008 : TextConst 'DEU=Die letzte E-Mail zu diesem Beleg konnte nicht gesendet werden. Überprüfen Sie die E-Mail-Adresse des Debitors.;ENU=The last email about this document could not be sent. Check the customer''s email address.';
       EmailFailedGenericMsg@1009 : TextConst 'DEU=Die letzte E-Mail für diesen Beleg konnte nicht gesendet werden.;ENU=The last email about this document could not be sent.';
@@ -32,8 +32,9 @@
       EstimateSuccesfullyResentMsg@1012 : TextConst 'DEU=Die Schätzung wurde erfolgreich gesendet.;ENU=The estimate was succesfully sent.';
       ClientTypeManagement@1014 : Codeunit 4;
       NotificationLifecycleMgt@1015 : Codeunit 1511;
+      ResendDocumentFromUIMsg@1020 : TextConst 'DEU=Verwenden Sie die Aktivität auf der Dokumentenseite, um dieses Dokument erneut zu senden.;ENU=To resend this document, use the action in the document page.';
 
-    LOCAL PROCEDURE ShowSendFailedNotificationForDocument@9(DocumentType@1001 : Option;DocumentNo@1000 : Code[20];Posted@1003 : Boolean;DocumentRecordId@1005 : RecordID);
+    LOCAL PROCEDURE ShowSendFailedNotificationForDocument@9(DocumentType@1001 : Option;DocumentNo@1000 : Code[20];Posted@1003 : Boolean;DocumentRecordId@1005 : RecordID;ShowActions@1020 : Boolean);
     VAR
       O365DocumentSentHistory@1004 : Record 2158;
       ErrorCode@1002 : Text;
@@ -46,11 +47,10 @@
       ELSE
         ErrorCode := '';
 
-      SendNotificationFromErrorCode(DocumentNo,O365DocumentSentHistory."Source No.",Posted,
-        ErrorCode,DocumentRecordId);
+      SendNotificationFromErrorCode(O365DocumentSentHistory."Source No.",ErrorCode,DocumentRecordId,ShowActions);
     END;
 
-    PROCEDURE ShowInvoiceFailedNotificationOnOpenPage@12(SalesInvoiceHeader@1001 : Record 112);
+    PROCEDURE ShowSalesInvoiceHeaderFailedNotification@12(SalesInvoiceHeader@1001 : Record 112);
     VAR
       DummyO365DocumentSentHistory@1004 : Record 2158;
     BEGIN
@@ -63,17 +63,17 @@
          (SalesInvoiceHeader."Last Email Sent Status" = SalesInvoiceHeader."Last Email Sent Status"::Error)
       THEN
         ShowSendFailedNotificationForDocument(
-          DummyO365DocumentSentHistory."Document Type"::Invoice,SalesInvoiceHeader."No.",TRUE,SalesInvoiceHeader.RECORDID);
+          DummyO365DocumentSentHistory."Document Type"::Invoice,SalesInvoiceHeader."No.",TRUE,SalesInvoiceHeader.RECORDID,TRUE);
     END;
 
-    PROCEDURE ShowEstimateFailedNotificationOnOpenPage@2(SalesHeaderEstimate@1001 : Record 36);
+    PROCEDURE ShowSalesHeaderFailedNotification@2(SalesHeader@1001 : Record 36);
     BEGIN
-      SalesHeaderEstimate.CALCFIELDS("Last Email Sent Time","Last Email Sent Status");
-      IF (SalesHeaderEstimate."Last Email Sent Time" <> 0DT) AND
-         (SalesHeaderEstimate."Last Email Sent Status" = SalesHeaderEstimate."Last Email Sent Status"::Error)
+      SalesHeader.CALCFIELDS("Last Email Sent Time","Last Email Sent Status");
+      IF (SalesHeader."Last Email Sent Time" <> 0DT) AND
+         (SalesHeader."Last Email Sent Status" = SalesHeader."Last Email Sent Status"::Error)
       THEN
-        ShowSendFailedNotificationForDocument(
-          SalesHeaderEstimate."Document Type",SalesHeaderEstimate."No.",FALSE,SalesHeaderEstimate.RECORDID);
+        ShowSendFailedNotificationForDocument(SalesHeader."Document Type",SalesHeader."No.",FALSE,
+          SalesHeader.RECORDID,SalesHeader."Document Type" = SalesHeader."Document Type"::Quote);
     END;
 
     LOCAL PROCEDURE GetEmailErrorCode@1(ErrorText@1000 : Text) : Text;
@@ -95,15 +95,14 @@
       EXIT(ErrorText);
     END;
 
-    LOCAL PROCEDURE SendNotificationFromErrorCode@13(DocumentNo@1001 : Code[20];CustomerNo@1002 : Code[20];Posted@1004 : Boolean;ErrorCode@1005 : Text;DocumentRecordId@1006 : RecordID);
+    LOCAL PROCEDURE SendNotificationFromErrorCode@13(CustomerNo@1002 : Code[20];ErrorCode@1005 : Text;DocumentRecordId@1006 : RecordID;ShowActions@1020 : Boolean);
     VAR
       TargetNotification@1000 : Notification;
     BEGIN
-      TargetNotification.ID(InvoicePageEmailErrorIDTxt);
+      TargetNotification.ID(DocumentPageEmailErrorIDTxt);
       TargetNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
-      TargetNotification.SETDATA('DocNo',FORMAT(DocumentNo));
       TargetNotification.SETDATA('CustNo',FORMAT(CustomerNo));
-      TargetNotification.SETDATA('Posted',FORMAT(Posted));
+      TargetNotification.SETDATA('DocumentRecordId',FORMAT(DocumentRecordId));
       TargetNotification.SETDATA('ErrCode',ErrorCode);
 
       CASE ErrorCode OF
@@ -111,15 +110,17 @@
           BEGIN
             TargetNotification.MESSAGE(EmailFailedCheckSetupMsg);
             // Update tests in COD138958 when MethodName changed
-            TargetNotification.ADDACTION(
-              EmailSetupActionLbl,CODEUNIT::"O365 Document Send Mgt",'OpenSetupEmailFromNotification');
+            IF ShowActions THEN
+              TargetNotification.ADDACTION(
+                EmailSetupActionLbl,CODEUNIT::"O365 Document Send Mgt",'OpenSetupEmailFromNotification');
           END;
         '5.1.6':
           BEGIN
             TargetNotification.MESSAGE(EmailFailedCheckCustomerMsg);
             // Update tests in COD138958 when MethodName changed
-            TargetNotification.ADDACTION(
-              EditCustomerActionLbl,CODEUNIT::"O365 Document Send Mgt",'OpenCustomerFromNotification');
+            IF ShowActions THEN
+              TargetNotification.ADDACTION(
+                EditCustomerActionLbl,CODEUNIT::"O365 Document Send Mgt",'OpenCustomerFromNotification');
           END;
         '':
           TargetNotification.MESSAGE(EmailFailedGenericMsg);
@@ -128,8 +129,9 @@
       END;
 
       // Update tests in COD138958 when MethodName changed
-      TargetNotification.ADDACTION(
-        ResendForegroundActionLbl,CODEUNIT::"O365 Document Send Mgt",'ResendDocumentFromNotification');
+      IF ShowActions THEN
+        TargetNotification.ADDACTION(
+          ResendForegroundActionLbl,CODEUNIT::"O365 Document Send Mgt",'ResendDocumentFromNotification');
       NotificationLifecycleMgt.SendNotification(TargetNotification,DocumentRecordId);
     END;
 
@@ -138,23 +140,34 @@
       SalesInvoiceHeader@1005 : Record 112;
       SalesHeader@1003 : Record 36;
       DocumentMailing@1004 : Codeunit 260;
-      DocumentNo@1002 : Text;
-      Posted@1001 : Boolean;
+      DocumentRecordId@1030 : RecordID;
     BEGIN
-      IF NOT (EmailFailedNotification.HASDATA('DocNo') AND EmailFailedNotification.HASDATA('Posted')) THEN
+      IF NOT EmailFailedNotification.HASDATA('DocumentRecordId') THEN
         EXIT;
 
-      EVALUATE(DocumentNo,EmailFailedNotification.GETDATA('DocNo'));
-      EVALUATE(Posted,EmailFailedNotification.GETDATA('Posted'));
+      IF NOT EVALUATE(DocumentRecordId,EmailFailedNotification.GETDATA('DocumentRecordId')) THEN
+        EXIT;
 
-      IF Posted THEN BEGIN
-        SalesInvoiceHeader.GET(DocumentNo);
-        IF DocumentMailing.SendPostedInvoiceInForeground(SalesInvoiceHeader) THEN
-          MESSAGE(InvoiceSuccesfullyResentMsg);
-      END ELSE BEGIN
-        SalesHeader.GET(SalesHeader."Document Type"::Quote,DocumentNo);
-        IF DocumentMailing.SendQuoteInForeground(SalesHeader) THEN
-          MESSAGE(EstimateSuccesfullyResentMsg);
+      CASE DocumentRecordId.TABLENO OF
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            SalesInvoiceHeader.GET(DocumentRecordId);
+            IF DocumentMailing.SendPostedInvoiceInForeground(SalesInvoiceHeader) THEN
+              MESSAGE(InvoiceSuccesfullyResentMsg);
+          END;
+        DATABASE::"Sales Header":
+          BEGIN
+            SalesHeader.GET(DocumentRecordId);
+            CASE SalesHeader."Document Type" OF
+              SalesHeader."Document Type"::Quote:
+                IF DocumentMailing.SendQuoteInForeground(SalesHeader) THEN
+                  MESSAGE(EstimateSuccesfullyResentMsg);
+              ELSE
+                MESSAGE(ResendDocumentFromUIMsg);
+            END;
+          END;
+        ELSE
+          MESSAGE(ResendDocumentFromUIMsg);
       END;
     END;
 
@@ -169,7 +182,7 @@
       CustomerNo := EmailFailedNotification.GETDATA('CustNo');
 
       IF Customer.GET(CustomerNo) THEN
-        IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
+        IF ClientTypeManagement.IsPhoneClientType THEN
           PAGE.RUN(PAGE::"O365 Sales Customer Card",Customer)
         ELSE
           PAGE.RUN(PAGE::"BC O365 Sales Customer Card",Customer)
@@ -197,6 +210,8 @@
         // Update tests in COD138958 when MethodName changed
         RoleCenterNotification.ADDACTION(
           ShowDocumentsActionLbl,CODEUNIT::"O365 Document Send Mgt",'ShowSendingFailedDocumentList');
+        RoleCenterNotification.ADDACTION(
+          IgnoreTheseFailuresActionLbl,CODEUNIT::"O365 Document Send Mgt",'ClearNotificationsForAllDocumentsAction');
         NotificationLifecycleMgt.SendNotification(RoleCenterNotification,DummyO365SalesDocument.RECORDID);
         SetAllToNotified;
       END;
@@ -205,16 +220,11 @@
     PROCEDURE ShowSendingFailedDocumentList@20(RoleCenterSendingFailedNotification@1000 : Notification);
     VAR
       O365SalesDocument@1002 : Record 2103;
-      O365CustomerSalesDocuments@1003 : Page 2109;
     BEGIN
       O365SalesDocument.SETRANGE("Last Email Sent Status",O365SalesDocument."Last Email Sent Status"::Error);
-      O365SalesDocument.SETRANGE("Document Type",O365SalesDocument."Document Type"::Quote);
       O365SalesDocument.SETRANGE("Last Email Notif Cleared",FALSE);
 
-      O365CustomerSalesDocuments.SETTABLEVIEW(O365SalesDocument);
-      O365CustomerSalesDocuments.SetDisplayFailedMode(TRUE);
-      O365CustomerSalesDocuments.CAPTION(O365SalesDocumentFailedCaptionLbl);
-      O365CustomerSalesDocuments.RUN;
+      PAGE.RUN(PAGE::"BC O365 Sent Documents List",O365SalesDocument);
     END;
 
     LOCAL PROCEDURE GetFailedNotNotifiedDocuments@1023(CountOnlyNotNotified@1001 : Boolean) DocumentsFailedSending : Integer;
@@ -237,7 +247,7 @@
       O365DocumentSentHistory.MODIFYALL(Notified,TRUE,TRUE);
     END;
 
-    PROCEDURE SetDocumentNotificationToCleared@8(DocNo@1001 : Code[20];Posted@1002 : Boolean;DocType@1003 : Option);
+    PROCEDURE ClearNotificationsForDocument@8(DocNo@1001 : Code[20];Posted@1002 : Boolean;DocType@1003 : Option);
     VAR
       O365DocumentSentHistory@1000 : Record 2158;
     BEGIN
@@ -252,7 +262,7 @@
       END;
     END;
 
-    PROCEDURE SetAllDocumentsNotificationsToCleared@7();
+    PROCEDURE ClearNotificationsForAllDocuments@7();
     VAR
       O365DocumentSentHistory@1000 : Record 2158;
     BEGIN
@@ -260,11 +270,16 @@
       O365DocumentSentHistory.MODIFYALL(NotificationCleared,TRUE,TRUE);
     END;
 
-    PROCEDURE RecallEmailFailedNotificationForInvoice@17();
+    PROCEDURE ClearNotificationsForAllDocumentsAction@10(TheNotification@1001 : Notification);
+    BEGIN
+      ClearNotificationsForAllDocuments;
+    END;
+
+    PROCEDURE RecallEmailFailedNotification@17();
     VAR
       LocalNotification@1005 : Notification;
     BEGIN
-      LocalNotification.ID(InvoicePageEmailErrorIDTxt);
+      LocalNotification.ID(DocumentPageEmailErrorIDTxt);
       IF LocalNotification.RECALL THEN;
     END;
 

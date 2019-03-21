@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Abgrenzungsvorlagenliste;
-               ENU=Deferral Template List];
+    CaptionML=[DEU=Abgrenzungsvorlagen;
+               ENU=Deferral Templates];
+    ApplicationArea=#Suite;
     SourceTable=Table1700;
     PageType=List;
+    UsageCategory=Administration;
     CardPageID=Deferral Template Card;
   }
   CONTROLS

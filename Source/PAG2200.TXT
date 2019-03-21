@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,10 @@
     ModifyAllowed=No;
     SourceTable=Table2200;
     SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION;
+               END;
+
     OnFindRecord=VAR
                    SalesHeader@1001 : Record 36;
                    SalesInvoiceHeader@1002 : Record 112;
@@ -64,6 +68,7 @@
     LOCAL PROCEDURE GetDocumentFromPostedInvoice@1(SalesInvoiceHeader@1000 : Record 112);
     VAR
       ReportSelections@1001 : Record 77;
+      FileManagement@1005 : Codeunit 419;
       Convert@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
       FileObj@1009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File";
       OutStr@1003 : OutStream;
@@ -74,6 +79,7 @@
         DocumentPath,ReportSelections.Usage::"S.Invoice",SalesInvoiceHeader,SalesInvoiceHeader."Sell-to Customer No.");
 
       Base64.CREATEOUTSTREAM(OutStr);
+      FileManagement.IsAllowedPath(DocumentPath,FALSE);
       OutStr.WRITETEXT(Convert.ToBase64String(FileObj.ReadAllBytes(DocumentPath)));
 
       Binary.IMPORT(DocumentPath);
@@ -84,6 +90,7 @@
     LOCAL PROCEDURE GetDocumentFromDraftInvoice@2(SalesHeader@1000 : Record 36);
     VAR
       ReportSelections@1001 : Record 77;
+      FileManagement@1006 : Codeunit 419;
       Convert@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
       FileObj@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File";
       OutStr@1005 : OutStream;
@@ -94,6 +101,7 @@
         DocumentPath,ReportSelections.Usage::"S.Invoice Draft",SalesHeader,SalesHeader."Sell-to Customer No.");
 
       Base64.CREATEOUTSTREAM(OutStr);
+      FileManagement.IsAllowedPath(DocumentPath,FALSE);
       OutStr.WRITETEXT(Convert.ToBase64String(FileObj.ReadAllBytes(DocumentPath)));
 
       Binary.IMPORT(DocumentPath);

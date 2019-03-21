@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Versicherungsjournale;
                ENU=Insurance Registers];
+    ApplicationArea=#FixedAssets;
     SourceTable=Table5636;
     PageType=List;
+    UsageCategory=History;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -33,6 +35,17 @@
                       PromotedIsBig=Yes;
                       Image=InsuranceLedger;
                       PromotedCategory=Process }
+      { 5       ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=Delete Empty;
+                      CaptionML=[DEU=Leere Journale löschen;
+                                 ENU=Delete Empty Registers];
+                      ToolTipML=[DEU=Leere Versicherungsjournale suchen und löschen.;
+                                 ENU=Find and delete empty insurance registers.];
+                      ApplicationArea=#All;
+                      RunObject=Report 5695;
+                      Image=Delete }
     }
   }
   CONTROLS

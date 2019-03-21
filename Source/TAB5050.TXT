@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,FN11.02;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -153,43 +153,52 @@
                  Type::Person:
                    BEGIN
                      ContJobResp.SETRANGE("Contact No.","No.");
-                     ContJobResp.DELETEALL;
+                     IF NOT ContJobResp.ISEMPTY THEN
+                       ContJobResp.DELETEALL;
 
                      InteractLogEntry.SETCURRENTKEY("Contact Company No.","Contact No.");
                      InteractLogEntry.SETRANGE("Contact Company No.","Company No.");
                      InteractLogEntry.SETRANGE("Contact No.","No.");
-                     InteractLogEntry.MODIFYALL("Contact No.","Company No.");
+                     IF NOT InteractLogEntry.ISEMPTY THEN
+                       InteractLogEntry.MODIFYALL("Contact No.","Company No.");
 
                      Opp.RESET;
                      Opp.SETCURRENTKEY("Contact Company No.","Contact No.");
                      Opp.SETRANGE("Contact Company No.","Company No.");
                      Opp.SETRANGE("Contact No.","No.");
-                     Opp.MODIFYALL("Contact No.","Company No.");
+                     IF NOT Opp.ISEMPTY THEN
+                       Opp.MODIFYALL("Contact No.","Company No.");
 
                      Task.RESET;
                      Task.SETCURRENTKEY("Contact Company No.","Contact No.");
                      Task.SETRANGE("Contact Company No.","Company No.");
                      Task.SETRANGE("Contact No.","No.");
-                     Task.MODIFYALL("Contact No.","Company No.");
+                     IF NOT Task.ISEMPTY THEN
+                       Task.MODIFYALL("Contact No.","Company No.");
                    END;
                END;
 
                ContMailingGrp.SETRANGE("Contact No.","No.");
-               ContMailingGrp.DELETEALL;
+               IF NOT ContMailingGrp.ISEMPTY THEN
+                 ContMailingGrp.DELETEALL;
 
                ContProfileAnswer.SETRANGE("Contact No.","No.");
-               ContProfileAnswer.DELETEALL;
+               IF NOT ContProfileAnswer.ISEMPTY THEN
+                 ContProfileAnswer.DELETEALL;
 
                RMCommentLine.SETRANGE("Table Name",RMCommentLine."Table Name"::Contact);
                RMCommentLine.SETRANGE("No.","No.");
                RMCommentLine.SETRANGE("Sub No.",0);
-               RMCommentLine.DELETEALL;
+               IF NOT RMCommentLine.ISEMPTY THEN
+                 RMCommentLine.DELETEALL;
 
                ContAltAddr.SETRANGE("Contact No.","No.");
-               ContAltAddr.DELETEALL;
+               IF NOT ContAltAddr.ISEMPTY THEN
+                 ContAltAddr.DELETEALL;
 
                ContAltAddrDateRange.SETRANGE("Contact No.","No.");
-               ContAltAddrDateRange.DELETEALL;
+               IF NOT ContAltAddrDateRange.ISEMPTY THEN
+                 ContAltAddrDateRange.DELETEALL;
 
                VATRegistrationLogMgt.DeleteContactLog(Rec);
 
@@ -315,13 +324,14 @@
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 92  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
-                                                              ENU=County] }
+                                                              ENU=County];
+                                                   CaptionClass='5,1,' + "Country/Region Code" }
     { 102 ;   ;E-Mail              ;Text80        ;OnValidate=VAR
                                                                 MailManagement@1000 : Codeunit 9520;
                                                               BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
                                                                 IF ("Search E-Mail" = UPPERCASE(xRec."E-Mail")) OR ("Search E-Mail" = '') THEN
                                                                   "Search E-Mail" := "E-Mail";
-                                                                MailManagement.ValidateEmailAddressField("E-Mail");
                                                               END;
 
                                                    ExtendedDatatype=E-Mail;
@@ -400,19 +410,23 @@
                                                                     Opp.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     Opp.SETRANGE("Contact Company No.",xRec."Company No.");
                                                                     Opp.SETRANGE("Contact No.","No.");
-                                                                    Opp.MODIFYALL("Contact No.",xRec."Company No.");
+                                                                    IF NOT Opp.ISEMPTY THEN
+                                                                      Opp.MODIFYALL("Contact No.",xRec."Company No.");
                                                                     OppEntry.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     OppEntry.SETRANGE("Contact Company No.",xRec."Company No.");
                                                                     OppEntry.SETRANGE("Contact No.","No.");
-                                                                    OppEntry.MODIFYALL("Contact No.",xRec."Company No.");
+                                                                    IF NOT OppEntry.ISEMPTY THEN
+                                                                      OppEntry.MODIFYALL("Contact No.",xRec."Company No.");
                                                                     Task.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     Task.SETRANGE("Contact Company No.",xRec."Company No.");
                                                                     Task.SETRANGE("Contact No.","No.");
-                                                                    Task.MODIFYALL("Contact No.",xRec."Company No.");
+                                                                    IF NOT Task.ISEMPTY THEN
+                                                                      Task.MODIFYALL("Contact No.",xRec."Company No.");
                                                                     InteractLogEntry.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     InteractLogEntry.SETRANGE("Contact Company No.",xRec."Company No.");
                                                                     InteractLogEntry.SETRANGE("Contact No.","No.");
-                                                                    InteractLogEntry.MODIFYALL("Contact No.",xRec."Company No.");
+                                                                    IF NOT InteractLogEntry.ISEMPTY THEN
+                                                                      InteractLogEntry.MODIFYALL("Contact No.",xRec."Company No.");
                                                                     ContBusRel.RESET;
                                                                     ContBusRel.SETCURRENTKEY("Link to Table","No.");
                                                                     ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
@@ -433,24 +447,29 @@
                                                                     SalesHeader.RESET;
                                                                     SalesHeader.SETCURRENTKEY("Bill-to Contact No.");
                                                                     SalesHeader.SETRANGE("Bill-to Contact No.","No.");
-                                                                    SalesHeader.MODIFYALL("Bill-to Contact No.",xRec."Company No.");
+                                                                    IF NOT SalesHeader.ISEMPTY THEN
+                                                                      SalesHeader.MODIFYALL("Bill-to Contact No.",xRec."Company No.");
                                                                   END ELSE BEGIN
                                                                     Opp.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     Opp.SETRANGE("Contact Company No.",'');
                                                                     Opp.SETRANGE("Contact No.","No.");
-                                                                    Opp.MODIFYALL("Contact Company No.","Company No.");
+                                                                    IF NOT Opp.ISEMPTY THEN
+                                                                      Opp.MODIFYALL("Contact Company No.","Company No.");
                                                                     OppEntry.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     OppEntry.SETRANGE("Contact Company No.",'');
                                                                     OppEntry.SETRANGE("Contact No.","No.");
-                                                                    OppEntry.MODIFYALL("Contact Company No.","Company No.");
+                                                                    IF NOT OppEntry.ISEMPTY THEN
+                                                                      OppEntry.MODIFYALL("Contact Company No.","Company No.");
                                                                     Task.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     Task.SETRANGE("Contact Company No.",'');
                                                                     Task.SETRANGE("Contact No.","No.");
-                                                                    Task.MODIFYALL("Contact Company No.","Company No.");
+                                                                    IF NOT Task.ISEMPTY THEN
+                                                                      Task.MODIFYALL("Contact Company No.","Company No.");
                                                                     InteractLogEntry.SETCURRENTKEY("Contact Company No.","Contact No.");
                                                                     InteractLogEntry.SETRANGE("Contact Company No.",'');
                                                                     InteractLogEntry.SETRANGE("Contact No.","No.");
-                                                                    InteractLogEntry.MODIFYALL("Contact Company No.","Company No.");
+                                                                    IF NOT InteractLogEntry.ISEMPTY THEN
+                                                                      InteractLogEntry.MODIFYALL("Contact Company No.","Company No.");
                                                                   END;
 
                                                                   IF CurrFieldNo <> 0 THEN
@@ -747,63 +766,8 @@
                                                    ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
-    { 8050;   ;Xrm Id              ;GUID          ;CaptionML=[DEU=Xrm-ID;
+    { 8050;   ;Xrm Id              ;GUID          ;CaptionML=[DEU=Xrm Id;
                                                               ENU=Xrm Id];
-                                                   Editable=No }
-    { 5079200;;Turnover            ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Contact),
-                                                                                                                       Source No.=FIELD(No.),
-                                                                                                                       Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz;
-                                                              ENU=Turnover];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079203;;Salesperson         ;Boolean       ;CaptionML=[DEU=Angestellter;
-                                                              ENU=Salesperson];
-                                                   Description=FN CRM }
-    { 5079204;;Customer No.        ;Code20        ;TableRelation=Customer;
-                                                   CaptionML=[DEU=Debitorennr.;
-                                                              ENU=Customer No.];
-                                                   Description=FN CRM }
-    { 5079205;;Turnover as Customer;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Customer),
-                                                                                                                      Source No.=FIELD(Customer No.),
-                                                                                                                      Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz als Debitor;
-                                                              ENU=Turnover as Customer];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079207;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN CRM }
-    { 5079208;;Buys                ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(No),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Käufe;
-                                                              ENU=Buys];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079209;;Returns             ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(Yes),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Retouren;
-                                                              ENU=Returns];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079210;;Retail Actions      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Segment Line" WHERE (Contact No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Aktionen;
-                                                              ENU=Retail Actions];
-                                                   Description=FN CRM;
                                                    Editable=No }
   }
   KEYS
@@ -820,10 +784,6 @@
     {    ;City                                     }
     {    ;Post Code                                }
     {    ;Phone No.                                }
-    {    ;Name,First Name,City,Post Code,Address  ;MaintainSIFTIndex=No }
-    {    ;Country/Region Code                     ;MaintainSIFTIndex=No }
-    {    ;First Name                              ;MaintainSIFTIndex=No }
-    {    ;Customer No.                            ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -844,7 +804,6 @@
       Text010@1010 : TextConst 'DEU=%1 %2 ist nicht mit einer anderen Tabelle verknüpft.;ENU=The %2 record of the %1 is not linked with any other table.';
       RMSetup@1012 : Record 5079;
       Salesperson@1927 : Record 13;
-      Salesperson_GT@5079201 : Record 13;
       DuplMgt@1015 : Codeunit 5060;
       NoSeriesMgt@1016 : Codeunit 396;
       UpdateCustVendBank@1017 : Codeunit 5055;
@@ -857,7 +816,6 @@
       Text021@1023 : TextConst 'DEU=Sie müssen formelle und informelle Anredeformeln in der Sprache %1 für den Kontakt %2 einrichten.;ENU=You have to set up formal and informal salutation formulas in %1  language for the %2 contact.';
       Text022@1034 : TextConst 'DEU=Die Erstellung des Debitors wurde abgebrochen.;ENU=The creation of the customer has been aborted.';
       Text033@1008 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
-      FashionNoMessage_G@5079200 : Boolean;
       SelectContactErr@1004 : TextConst 'DEU=Sie müssen einen vorhandenen Kontakt auswählen.;ENU=You must select an existing contact.';
       AlreadyExistErr@1024 : TextConst '@@@="%1=Contact table caption;%2=Contact number;%3=Contact Business Relation table caption;%4=Contact Business Relation Link to Table value;%5=Contact Business Relation number";DEU=%1 %2 hat bereits eine %3 mit %4 %5.;ENU=%1 %2 already has a %3 with %4 %5.';
       HideValidationDialog@1025 : Boolean;
@@ -1105,7 +1063,6 @@
       CustTemplate@1003 : Record 5105;
       DefaultDim@1005 : Record 352;
       DefaultDim2@1004 : Record 352;
-      Contact2_LT@5079200 : Record 5050;
       ContBusRel@1008 : Record 5054;
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
@@ -1120,7 +1077,7 @@
       CLEAR(Cust);
       Cust.SetInsertFromContact(TRUE);
       Cust."Contact Type" := Type;
-      OnBeforeCustomerInsert(Cust);
+      OnBeforeCustomerInsert(Cust,CustomerTemplate);
       Cust.INSERT(TRUE);
       Cust.SetInsertFromContact(FALSE);
 
@@ -1133,14 +1090,8 @@
       UpdateCustVendBank.UpdateCustomer(Rec,ContBusRel);
 
       Cust.GET(ContBusRel."No.");
-      // Fashion...
-      // statt:
-      // IF Type = Type::Company THEN BEGIN
-      IF (Type=Type::Company) AND (Cust.Name = '') THEN BEGIN
-      // ...Fashion
+      IF Type = Type::Company THEN
         Cust.VALIDATE(Name,"Company Name");
-        Cust.VALIDATE("Country/Region Code","Country/Region Code");
-      END;
       Cust.MODIFY;
 
       IF CustTemplate.Code <> '' THEN BEGIN
@@ -1168,6 +1119,8 @@
         Cust."Payment Method Code" := CustTemplate."Payment Method Code";
         Cust."Prices Including VAT" := CustTemplate."Prices Including VAT";
         Cust."Shipment Method Code" := CustTemplate."Shipment Method Code";
+        Cust.UpdateReferencedIds;
+        OnCreateCustomerOnTransferFieldsFromTemplate(Cust,CustTemplate);
         Cust.MODIFY;
 
         DefaultDim.SETRANGE("Table ID",DATABASE::"Customer Template");
@@ -1190,16 +1143,8 @@
       IF OfficeMgt.IsAvailable THEN
         PAGE.RUN(PAGE::"Customer Card",Cust)
       ELSE
-      // Fashion...
-      BEGIN
-        Contact2_LT.GET("No.");
-        Contact2_LT."Customer No." := Cust."No.";
-        Contact2_LT.MODIFY;
-        // ...Fashion
-        IF NOT FashionNoMessage_G  THEN  // Fashion
         IF NOT HideValidationDialog THEN
           MESSAGE(RelatedRecordIsCreatedMsg,Cust.TABLECAPTION);
-      END; //Fashion
     END;
 
     [External]
@@ -1372,6 +1317,7 @@
       EXIT("Phone No.");
     END;
 
+    [External]
     PROCEDURE ShowCustVendBank@12();
     VAR
       ContBusRel@1000 : Record 5054;
@@ -1586,9 +1532,11 @@
             REPEAT
               SalesHeader2.GET(SalesHeader."Document Type",SalesHeader."No.");
               SalesHeader2."Sell-to Customer No." := Customer."No.";
+              SalesHeader2."Sell-to Customer Name" := Customer.Name;
               SalesHeader2."Sell-to Customer Template Code" := '';
               IF SalesHeader2."Sell-to Contact No." = SalesHeader2."Bill-to Contact No." THEN BEGIN
                 SalesHeader2."Bill-to Customer No." := Customer."No.";
+                SalesHeader2."Bill-to Name" := Customer.Name;
                 SalesHeader2."Bill-to Customer Template Code" := '';
                 SalesHeader2."Salesperson Code" := Customer."Salesperson Code";
               END;
@@ -1615,6 +1563,7 @@
               SalesLine.SETRANGE("Document No.",SalesHeader2."No.");
               SalesLine.MODIFYALL("Bill-to Customer No.",SalesHeader2."Bill-to Customer No.");
             UNTIL SalesHeader.NEXT = 0;
+          OnAfterUpdateQuotesForContact(Cont,Customer);
         UNTIL Cont.NEXT = 0;
     END;
 
@@ -1705,6 +1654,8 @@
           NamePart[5] := "Company Name";
       END;
 
+      OnAfterGetSalutation(SalutationType,LanguageCode,NamePart);
+
       FOR i := 1 TO 5 DO
         IF NamePart[i] = '' THEN BEGIN
           SubStr := '%' + FORMAT(i) + ' ';
@@ -1716,7 +1667,6 @@
       EXIT(STRSUBSTNO(SalutationFormula.Salutation,NamePart[1],NamePart[2],NamePart[3],NamePart[4],NamePart[5]))
     END;
 
-    [Internal]
     PROCEDURE InheritCompanyToPersonData@24(NewCompanyContact@1000 : Record 5050);
     BEGIN
       "Company Name" := NewCompanyContact.Name;
@@ -1798,7 +1748,14 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE GetHideValidationDialog@123() : Boolean;
+    VAR
+      IdentityManagement@1000 : Codeunit 9801;
+    BEGIN
+      EXIT(HideValidationDialog OR IdentityManagement.IsInvAppId);
+    END;
+
     PROCEDURE DisplayMap@36();
     VAR
       MapPoint@1001 : Record 800;
@@ -1841,15 +1798,6 @@
               Vend.MODIFY;
             END;
       END;
-    END;
-
-    PROCEDURE "###FASHION###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE SetNoMessage_FN@5079200(NoMessage_P@1117300000 : Boolean);
-    BEGIN
-      FashionNoMessage_G := NoMessage_P; // Fashion
     END;
 
     LOCAL PROCEDURE GetCompNo@19(ContactText@1000 : Text) : Text;
@@ -1940,7 +1888,23 @@
       CompanyDetails.RUNMODAL;
     END;
 
-    LOCAL PROCEDURE CheckForExistingRelationships@20(LinkToTable@1000 : ' ,Customer,Vendor,Bank Account');
+    PROCEDURE LookupCustomerTemplate@53() : Code[20];
+    VAR
+      CustomerTemplate@1001 : Record 5105;
+      CustomerTemplateList@1000 : Page 5156;
+    BEGIN
+      CustomerTemplate.FILTERGROUP(2);
+      CustomerTemplate.SETRANGE("Contact Type",Type);
+      CustomerTemplate.FILTERGROUP(0);
+      CustomerTemplateList.LOOKUPMODE := TRUE;
+      CustomerTemplateList.SETTABLEVIEW(CustomerTemplate);
+      IF CustomerTemplateList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        CustomerTemplateList.GETRECORD(CustomerTemplate);
+        EXIT(CustomerTemplate.Code);
+      END;
+    END;
+
+    PROCEDURE CheckForExistingRelationships@20(LinkToTable@1000 : ' ,Customer,Vendor,Bank Account');
     VAR
       Contact@1001 : Record 5050;
       ContBusRel@1003 : Record 5054;
@@ -2020,8 +1984,7 @@
       SalesHeader.VALIDATE("Document Date",WORKDATE);
       SalesHeader.VALIDATE("Sell-to Contact No.","No.");
       SalesHeader.MODIFY;
-      COMMIT;
-      PAGE.RUNMODAL(PAGE::"Sales Quote",SalesHeader);
+      PAGE.RUN(PAGE::"Sales Quote",SalesHeader);
     END;
 
     PROCEDURE ContactToCustBusinessRelationExist@44() : Boolean;
@@ -2040,6 +2003,7 @@
         ERROR(ProfileForMinorErr);
     END;
 
+    [External]
     PROCEDURE CheckIfPrivacyBlocked@48(IsPosting@1000 : Boolean);
     BEGIN
       IF "Privacy Blocked" THEN BEGIN
@@ -2057,34 +2021,39 @@
 
     LOCAL PROCEDURE ValidateSalesPerson@433();
     BEGIN
-      // Fashion beterna USC 12.07.18 Upgrade NAV 2018 CU05..
-      // Salesperson.GET gibt Fehler, da FN-Feld "Salesperson" exisitiert
       IF "Salesperson Code" <> '' THEN
-        IF Salesperson_GT.GET("Salesperson Code") THEN
-          IF Salesperson_GT.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson_GT) THEN
-            ERROR(Salesperson_GT.GetPrivacyBlockedGenericText(Salesperson_GT,TRUE))
-      // statt...
-      // IF "Salesperson Code" <> '' THEN
-      //  IF Salesperson.GET("Salesperson Code") THEN
-      //    IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
-      //      ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE))
-      // ..Fashion
+        IF Salesperson.GET("Salesperson Code") THEN
+          IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
+            ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE))
     END;
 
-    [Integration(TRUE)]
-    [External]
-    PROCEDURE OnBeforeVendorInsert@43(VAR Vend@1000 : Record 23);
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSalutation@54(VAR SalutationType@1001 : 'Formal,Informal';VAR LanguageCode@1000 : Code[10];VAR NamePart@1002 : ARRAY [5] OF Text[50]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateQuotesForContact@56(Contact@1000 : Record 5050;Customer@1001 : Record 18);
     BEGIN
     END;
 
     [Integration(TRUE)]
-    [External]
-    PROCEDURE OnBeforeCustomerInsert@42(VAR Cust@1000 : Record 18);
+    LOCAL PROCEDURE OnBeforeVendorInsert@43(VAR Vend@1000 : Record 23);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnBeforeCustomerInsert@42(VAR Cust@1000 : Record 18;CustomerTemplate@1001 : Code[10]);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeIsUpdateNeeded@49(Contact@1000 : Record 5050;xContact@1001 : Record 5050;VAR UpdateNeeded@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateCustomerOnTransferFieldsFromTemplate@55(VAR Customer@1000 : Record 18;CustomerTemplate@1001 : Record 5105);
     BEGIN
     END;
 
@@ -2142,8 +2111,9 @@
       IF Contact.FINDFIRST THEN
         EXIT(Contact."No.");
 
-      ContactWithoutQuote := CONVERTSTR(ContactText,'''','?');
+      Contact.SETCURRENTKEY(Name);
 
+      ContactWithoutQuote := CONVERTSTR(ContactText,'''','?');
       Contact.SETFILTER(Name,'''@' + ContactWithoutQuote + '''');
       IF Contact.FINDFIRST THEN
         EXIT(Contact."No.");
@@ -2235,14 +2205,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection
-                     Country/Region Code  => Contact Selection
-                     First Name  => Contact Selection
-                     Customer No.  => Contact Selection
-
-      beterna USC 12.07.18 Upgrade NAV 2018 CU05 - Anpassung notwendig
-    }
     END.
   }
 }

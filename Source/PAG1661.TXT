@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -406,13 +406,11 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnImportPayrollTransactions@4(VAR TempServiceConnection@1001 : TEMPORARY Record 1400;VAR TempImportGLTransaction@1000 : TEMPORARY Record 1661);
     BEGIN
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnCreateSampleFile@3(TempServiceConnection@1000 : TEMPORARY Record 1400);
     BEGIN
     END;

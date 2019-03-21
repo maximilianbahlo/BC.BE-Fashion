@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -200,6 +200,9 @@
                                                               ENU=Posted Service Shipment Nos.] }
     { 76  ;   ;Shipment on Invoice ;Boolean       ;CaptionML=[DEU=Lieferschein b. VK-Rechnung;
                                                               ENU=Shipment on Invoice] }
+    { 77  ;   ;Skip Manual Reservation;Boolean    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Manuelle Reservierung überspringen;
+                                                              ENU=Skip Manual Reservation] }
     { 81  ;   ;Copy Comments Order to Invoice;Boolean;
                                                    InitValue=Yes;
                                                    CaptionML=[DEU=Bem. Auftrag in Rechnung kop.;

@@ -2,31 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN8.02;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchter Inventurauftrag;
                ENU=Posted Phys. Invt. Order];
     InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5005354;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -39,6 +25,7 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005373;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -47,6 +34,7 @@
       { 1140027 ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005366;
                       RunPageLink=Document Type=CONST(Posted Order),
                                   Order No.=FIELD(No.),
@@ -55,6 +43,7 @@
       { 1140028 ;2   ;Action    ;
                       CaptionML=[DEU=&Erfassungen;
                                  ENU=&Recordings];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5005363;
                       RunPageView=SORTING(Order No.,Recording No.);
                       RunPageLink=Order No.=FIELD(No.);
@@ -62,6 +51,7 @@
       { 1140029 ;2   ;Action    ;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
+                      ApplicationArea=#Warehouse;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -74,6 +64,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -84,6 +75,7 @@
       { 1140039 ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -96,6 +88,7 @@
       { 1903725706;1 ;Action    ;
                       CaptionML=[DEU=Geb. Inventurauftr.-Diff.;
                                  ENU=Posted Phys. Invt. Order Diff.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Report 5005351;
                       Promoted=No;
                       Image=Report;
@@ -109,24 +102,26 @@
 
     { 1140000;1;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General];
-                Editable=FALSE }
+                           ENU=General] }
 
     { 1140001;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the No. of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No.";
                 Editable=FALSE }
 
     { 1140021;2;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Description of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 1140015;2;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Location Code of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
@@ -134,47 +129,55 @@
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die für die Tabelle "Inventurauftragskopf" verantwortliche Person an.;
                            ENU=Specifies the Person Responsible of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Person Responsible";
                 Editable=FALSE }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl beendeter Erfassungen an.;
                            ENU=Specifies the No. Finished Recordings.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Finished Recordings";
                 Editable=FALSE }
 
     { 1140007;2;Field     ;
                 ToolTipML=[DEU=Gibt das Bestelldatum der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Order Date of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Order Date";
                 Editable=FALSE }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum der Tabelle "Inventurauftragskopf" an.;
                            ENU=Specifies the Posting Date of the table physical inventory order header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posting Date";
                 Editable=FALSE }
 
     { 1140019;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Inventurauftragskopfes an, von dem aus der Inventurauftrag gebucht wurde.;
                            ENU=Specifies the number of the physical inventory header, from which the posted physical inventory order was posted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Pre-Assigned No.";
                 Editable=FALSE }
 
     { 1140011;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Editable=FALSE }
 
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
     { 1140031;1;Part      ;
                 Name=OrderLines;
+                ApplicationArea=#Warehouse;
                 SubPageView=SORTING(Document No.,Line No.);
                 SubPageLink=Document No.=FIELD(No.);
                 PagePartID=Page5005360 }
@@ -186,10 +189,6 @@
       PrintDocumentComfort@1140001 : Codeunit 5005396;
 
     BEGIN
-    {
-      Fashion INV
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

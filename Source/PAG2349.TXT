@@ -1,0 +1,51 @@
+﻿OBJECT Page 2349 BC O365 Mobile App
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=NAVW113.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=" ";
+               ENU=" "];
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 5   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Did you know that you can also get Microsoft Invoicing on your phone?;
+                                     ENU=Did you know that you can also get Microsoft Invoicing on your phone?] }
+
+    { 2   ;1   ;Field     ;
+                Name=Learn more;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=LearnMoreLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              SENDTRACETAG('00006ZG',InvoicingMobileAppSettingsCategoryLbl,VERBOSITY::Normal,
+                                LearnMoreTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
+                              HYPERLINK(InvoicingDocsUrlTok);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      LearnMoreLbl@1001 : TextConst 'DEU=Learn more;ENU=Learn more';
+      InvoicingDocsUrlTok@1000 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=2030384";ENU="https://go.microsoft.com/fwlink/?linkid=2030384"';
+      InvoicingMobileAppSettingsCategoryLbl@1006 : TextConst '@@@={LOCKED};DEU=AL Invoicing Mobile App Settings;ENU=AL Invoicing Mobile App Settings';
+      LearnMoreTelemetryTxt@1005 : TextConst '@@@={LOCKED};DEU=Learn more link has been clicked.;ENU=Learn more link has been clicked.';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 ShowAmounts;
+                 SetConrolVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -127,7 +127,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Bankposten positiv ist.;
                            ENU=Specifies if the bank ledger entry is positive.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Positive;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -135,7 +135,7 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
                            ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account Type";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -143,7 +143,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
                            ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -151,7 +151,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Auszugsstatus des Bankpostens an.;
                            ENU=Specifies the statement status of the bank account ledger entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Statement Status";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -159,7 +159,7 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Bankkontoauszug an, mit dem der Sachkontoposten ausgeglichen wurde, wenn der Auszugsstatus "Bankpostenausgleich" ist.;
                            ENU=Specifies the bank account statement that the ledger entry has been applied to, if the Statement Status is Bank Account Ledger Applied.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Statement No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -167,7 +167,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Auszugszeile an, die mit dieser Postenzeile ausgeglichen wurde.;
                            ENU=Specifies the number of the statement line that has been applied to by this ledger entry line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Statement Line No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -181,7 +181,7 @@
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -189,7 +189,7 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -293,7 +293,7 @@
       EXIT(BankAccountLedgerEntry.Amount);
     END;
 
-    LOCAL PROCEDURE ShowAmounts@8();
+    LOCAL PROCEDURE SetConrolVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

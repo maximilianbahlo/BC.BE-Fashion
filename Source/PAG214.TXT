@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Ressourcengr.-Kapazität;
-               ENU=Res. Group Capacity];
+               ENU=Resource Group Capacity];
+    ApplicationArea=#Jobs;
     SaveValues=Yes;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -18,6 +19,7 @@
     SourceTable=Table152;
     DataCaptionExpr='';
     PageType=ListPlus;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetColumns(SetWanted::Initial);
                  UpdateMatrixSubform;
@@ -149,7 +151,6 @@
       PKFirstRecInCurrSet@1013 : Text[100];
       CurrSetLength@1012 : Integer;
 
-    [Internal]
     PROCEDURE SetColumns@11(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

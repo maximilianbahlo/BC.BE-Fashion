@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -285,7 +285,7 @@
                 CaptionML=[DEU="";
                            ENU=""];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Wir können Ihnen eine Beispiel-E-Mail-Nachricht von einem Kontakt in diesem Testunternehmen senden, damit Sie die Outlook-Add-in-Umgebung testen können. Aktivieren Sie das Kontrollkästchen, damit eine Test-E-Mail an Ihr Postfach gesendet wird.;
+                InstructionalTextML=[DEU=Wir können Ihnen eine Beispiel-E-Mail-Nachricht von einem Kontakt in dieser Testfirma senden, damit Sie die Outlook-Add-in-Umgebung testen können. Aktivieren Sie das Kontrollkästchen, damit eine Test-E-Mail an Ihr Postfach gesendet wird.;
                                      ENU=We can send you a sample email message from a contact in this evaluation company so that you can try out the Outlook add-in experience. To have a sample email sent to your inbox, select the checkbox.] }
 
     { 23  ;3   ;Field     ;
@@ -502,7 +502,7 @@
       IF SetupEmails THEN BEGIN
         ProgressWindow.UPDATE(1,DeploySampleMailMsg);
         ProgressWindow.UPDATE(2,9000);
-        ExchangeAddinSetup.DeploySampleEmails;
+        ExchangeAddinSetup.DeploySampleEmails(Email);
       END;
 
       ProgressWindow.UPDATE(2,10000);

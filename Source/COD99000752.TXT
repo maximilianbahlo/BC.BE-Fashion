@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -297,6 +297,8 @@
       CalcSequenceBack(RtngHeader,VersionCode);
       CalcSequenceForward(RtngHeader,VersionCode);
 
+      OnBeforeFindRoutingLines(RtngHeader,VersionCode);
+
       IF RtngLine.FIND('-') THEN
         REPEAT
           IF RtngLine."Next Operation No." <> '' THEN BEGIN
@@ -431,6 +433,11 @@
               Text007,
               RtngLine."Routing No.");
         UNTIL RtngLine.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindRoutingLines@13(VAR RoutingHeader@1000 : Record 99000763;VersionCode@1001 : Code[20]);
+    BEGIN
     END;
 
     BEGIN

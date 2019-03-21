@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,7 @@
                                   SubsequentAction::"create and show":
                                     Show;
                                   SubsequentAction::"create and transmit":
-                                    CODEUNIT.RUN(CODEUNIT::"Sales VAT Adv. Notif.-Transmit","Sales VAT Advance Notification");
+                                    TransmitXMLFile;
                                   SubsequentAction::"Only create":
                                     MESSAGE(Text1140005,TABLECAPTION);
                                 END;
@@ -120,7 +120,7 @@
       CompanyInfo@1140008 : Record 79;
       Country@1140009 : Record 9;
       ElectronicVATDeclSetup@1140026 : Record 11013;
-      ApplicationMgt@1140010 : Codeunit 1;
+      ApplicationSystemConstants@1140010 : Codeunit 9015;
       XMLDOMMgt@1140011 : Codeunit 6224;
       Window@1140012 : Dialog;
       SubsequentAction@1140013 : 'Only create,create and show,create and transmit';
@@ -254,7 +254,7 @@
 
       Version :=
         COPYSTR(
-          'Navision ' + ApplicationMgt.ApplicationVersion + ' Build # ' + ApplicationMgt.ApplicationBuild,
+          'Navision ' + ApplicationSystemConstants.ApplicationVersion + ' Build # ' + ApplicationSystemConstants.ApplicationBuild,
           1,MAXSTRLEN(Version));
 
       IF "Sales VAT Advance Notification".Period = "Sales VAT Advance Notification".Period::Month THEN
@@ -612,15 +612,28 @@
 
     LOCAL PROCEDURE GetProductVersion@1140010() : Text[50];
     VAR
-      ApplicationManagement@1140001 : Codeunit 1;
+      ApplicationSystemConstants@1140001 : Codeunit 9015;
       ProductVersion@1140000 : Text;
       Result@1140002 : Text[50];
     BEGIN
-      ProductVersion := ApplicationManagement.ApplicationVersion;
+      ProductVersion := ApplicationSystemConstants.ApplicationVersion;
       OnGetProductVersion(ProductVersion);
       Result := COPYSTR(ProductVersion,1,MAXSTRLEN(Result));
 
       EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE TransmitXMLFile@1140012();
+    VAR
+      SalesVATAdvanceNotification@1140002 : Record 11011;
+      ElsterTransmit@1140001 : Report 11017;
+      PermissionManager@1140000 : Codeunit 9002;
+    BEGIN
+      ElsterTransmit.USEREQUESTPAGE(PermissionManager.SoftwareAsAService);
+      SalesVATAdvanceNotification := "Sales VAT Advance Notification";
+      SalesVATAdvanceNotification.SETRECFILTER;
+      ElsterTransmit.SETTABLEVIEW(SalesVATAdvanceNotification);
+      ElsterTransmit.RUNMODAL;
     END;
 
     [Integration]

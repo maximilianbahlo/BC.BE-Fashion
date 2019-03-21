@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,9 @@
     AutoSplitKey=Yes;
     ShowFilter=No;
     OnOpenPage=VAR
-                 ApplicationAreaSetup@1000 : Record 9178;
+                 ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
                BEGIN
-                 IF ApplicationAreaSetup.IsBasicOnlyEnabled THEN
+                 IF ApplicationAreaMgmtFacade.IsBasicOnlyEnabled THEN
                    CurrPage.EDITABLE := FALSE;
                END;
 
@@ -121,7 +121,7 @@
                 Width=1;
                 ToolTipML=[DEU=Gibt die Beziehung des Workflowschritts unter übergeordneten Workflowschritten an.;
                            ENU=Specifies the relationship of the workflow step under parent workflow steps.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Indent;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -161,7 +161,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflowschritt an, der den Workflow startet. Der erste Workflowschritt weist immer den Typ "Einstiegspunkt" auf.;
                            ENU=Specifies the workflow step that starts the workflow. The first workflow step is always of type Entry Point.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Entry Point";
                 Visible=FALSE;
                 Editable=IsNotTemplate }

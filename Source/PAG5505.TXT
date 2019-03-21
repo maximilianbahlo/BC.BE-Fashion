@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
     SourceTable=Table5505;
     DelayedInsert=Yes;
     PageType=API;
+    ChangeTrackingAllowed=Yes;
     EntitySetName=salesQuotes;
     EntityName=salesQuote;
     OnOpenPage=BEGIN
@@ -89,6 +90,7 @@
                            ENU=id];
                 ApplicationArea=#All;
                 SourceExpr=Id;
+                Editable=FALSE;
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO(Id));
                            END;
@@ -101,6 +103,7 @@
                            ENU=Number];
                 ApplicationArea=#All;
                 SourceExpr="No.";
+                Editable=FALSE;
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO("No."));
                            END;
@@ -331,34 +334,6 @@
                            END;
                             }
 
-    { 13  ;2   ;Field     ;
-                Name=paymentTerms;
-                CaptionML=[@@@={Locked};
-                           DEU=paymentTerms;
-                           ENU=paymentTerms];
-                ApplicationArea=#All;
-                SourceExpr="Payment Terms Code";
-                OnValidate=BEGIN
-                             IF PaymentTerms.Code <> '' THEN BEGIN
-                               IF PaymentTerms.Code <> "Payment Terms Code" THEN
-                                 ERROR(PaymentTermsValuesDontMatchErr);
-                               EXIT;
-                             END;
-
-                             IF "Payment Terms Code" = '' THEN
-                               "Payment Terms Id" := BlankGUID
-                             ELSE BEGIN
-                               IF NOT PaymentTerms.GET("Payment Terms Code") THEN
-                                 ERROR(PaymentTermsCodeDoesNotMatchAPaymentTermsErr);
-
-                               "Payment Terms Id" := PaymentTerms.Id;
-                             END;
-
-                             RegisterFieldSet(FIELDNO("Payment Terms Id"));
-                             RegisterFieldSet(FIELDNO("Payment Terms Code"));
-                           END;
-                            }
-
     { 27  ;2   ;Field     ;
                 Name=shipmentMethodId;
                 CaptionML=[@@@={Locked};
@@ -375,34 +350,6 @@
                                  ERROR(ShipmentMethodIdDoesNotMatchAShipmentMethodErr);
 
                                "Shipment Method Code" := ShipmentMethod.Code;
-                             END;
-
-                             RegisterFieldSet(FIELDNO("Shipment Method Id"));
-                             RegisterFieldSet(FIELDNO("Shipment Method Code"));
-                           END;
-                            }
-
-    { 12  ;2   ;Field     ;
-                Name=shipmentMethod;
-                CaptionML=[@@@={Locked};
-                           DEU=shipmentMethod;
-                           ENU=shipmentMethod];
-                ApplicationArea=#All;
-                SourceExpr="Shipment Method Code";
-                OnValidate=BEGIN
-                             IF ShipmentMethod.Code <> '' THEN BEGIN
-                               IF ShipmentMethod.Code <> "Shipment Method Code" THEN
-                                 ERROR(ShipmentMethodValuesDontMatchErr);
-                               EXIT;
-                             END;
-
-                             IF "Shipment Method Code" = '' THEN
-                               "Shipment Method Id" := BlankGUID
-                             ELSE BEGIN
-                               IF NOT ShipmentMethod.GET("Shipment Method Code") THEN
-                                 ERROR(ShipmentMethodCodeDoesNotMatchAShipmentMethodErr);
-
-                               "Shipment Method Id" := ShipmentMethod.Id;
                              END;
 
                              RegisterFieldSet(FIELDNO("Shipment Method Id"));
@@ -432,6 +379,18 @@
                 PagePartID=Page5506;
                 EntitySetName=salesQuoteLines;
                 EntityName=salesQuoteLine;
+                PartType=Page }
+
+    { 12  ;2   ;Part      ;
+                Name=pdfDocument;
+                CaptionML=[@@@={Locked};
+                           DEU=PDF Document;
+                           ENU=PDF Document];
+                ApplicationArea=#All;
+                SubPageLink=Document Id=FIELD(Id);
+                PagePartID=Page5529;
+                EntitySetName=pdfDocument;
+                EntityName=pdfDocument;
                 PartType=Page }
 
     { 14  ;2   ;Field     ;
@@ -564,12 +523,8 @@
       CurrencyValuesDontMatchErr@1012 : TextConst '@@@={Locked};DEU=The currency values do not match to a specific Currency.;ENU=The currency values do not match to a specific Currency.';
       CurrencyIdDoesNotMatchACurrencyErr@1011 : TextConst '@@@={Locked};DEU=The "currencyId" does not match to a Currency.;ENU=The "currencyId" does not match to a Currency.';
       CurrencyCodeDoesNotMatchACurrencyErr@1010 : TextConst '@@@={Locked};DEU=The "currencyCode" does not match to a Currency.;ENU=The "currencyCode" does not match to a Currency.';
-      PaymentTermsValuesDontMatchErr@1017 : TextConst '@@@={Locked};DEU=The payment terms values do not match to a specific Payment Terms.;ENU=The payment terms values do not match to a specific Payment Terms.';
       PaymentTermsIdDoesNotMatchAPaymentTermsErr@1016 : TextConst '@@@={Locked};DEU=The "paymentTermsId" does not match to a Payment Terms.;ENU=The "paymentTermsId" does not match to a Payment Terms.';
-      PaymentTermsCodeDoesNotMatchAPaymentTermsErr@1015 : TextConst '@@@={Locked};DEU=The "paymentTermsCode" does not match to a Payment Terms.;ENU=The "paymentTermsCode" does not match to a Payment Terms.';
-      ShipmentMethodValuesDontMatchErr@1020 : TextConst '@@@={Locked};DEU=The shipment method values do not match to a specific Shipment Method.;ENU=The shipment method values do not match to a specific Shipment Method.';
       ShipmentMethodIdDoesNotMatchAShipmentMethodErr@1019 : TextConst '@@@={Locked};DEU=The "shipmentMethodId" does not match to a Shipment Method.;ENU=The "shipmentMethodId" does not match to a Shipment Method.';
-      ShipmentMethodCodeDoesNotMatchAShipmentMethodErr@1018 : TextConst '@@@={Locked};DEU=The "shipmentMethodCode" does not match to a Shipment Method.;ENU=The "shipmentMethodCode" does not match to a Shipment Method.';
       DiscountAmountSet@1027 : Boolean;
       InvoiceDiscountAmount@1026 : Decimal;
       BlankGUID@1022 : GUID;
@@ -785,7 +740,7 @@
       SalesHeader.EmailRecords(FALSE);
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -798,7 +753,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1001 : Record 36;
       SalesQuoteToInvoice@1005 : Codeunit 1305;
@@ -812,7 +767,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1005 : Record 36;
     BEGIN

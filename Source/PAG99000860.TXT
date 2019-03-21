@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,26 +52,26 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="No." }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
                            ENU=Specifies text that describes the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzlichen Text an, der den Posten oder die Bemerkung über die Bestellvorschlagszeile beschreibt.;
                            ENU=Specifies additional text describing the entry, or a remark about the requisition worksheet line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
@@ -92,14 +92,14 @@
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
                            ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an.;
                            ENU=Specifies the number of units of the item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=Quantity;
                 Visible=FALSE }
 
@@ -113,33 +113,33 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Lieferdatum der Artikel an.;
                            ENU=Specifies the date when you can expect to receive the items.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Due Date" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit des Fertigungsprozesses an.;
                            ENU=Specifies the starting time of the manufacturing process.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Fertigungsprozesses an, wenn es sich bei der geplanten Beschaffung um einen Fertigungsauftrag handelt.;
                            ENU=Specifies the starting date of the manufacturing process, if the planned supply is a production order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Starting Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit für den Fertigungsprozess an.;
                            ENU=Specifies the ending time for the manufacturing process.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Time";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum des Fertigungsprozesses an, wenn es sich bei dem geplanten Vorrat um einen Fertigungsauftrag handelt.;
                            ENU=Specifies the ending date of the manufacturing process, if the planned supply is a production order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Ending Date" }
 
     { 61  ;2   ;Field     ;

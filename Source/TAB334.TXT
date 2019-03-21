@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                                                    OptionCaptionML=[DEU=Formel,Bewegung,Saldo bis Datum,Saldovortrag,Jahr bis Datum,Rest des Geschäftsjahres,Gesamtes Geschäftsjahr;
                                                                     ENU=Formula,Net Change,Balance at Date,Beginning Balance,Year to Date,Rest of Fiscal Year,Entire Fiscal Year];
                                                    OptionString=Formula,Net Change,Balance at Date,Beginning Balance,Year to Date,Rest of Fiscal Year,Entire Fiscal Year }
-    { 6   ;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Postenart;
+    { 6   ;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Art des Postens;
                                                               ENU=Ledger Entry Type];
                                                    OptionCaptionML=[DEU=Posten,Budgetposten;
                                                                     ENU=Entries,Budget Entries];
@@ -358,7 +358,6 @@
       EXIT(Token);
     END;
 
-    [Internal]
     PROCEDURE LookUpDimFilter@57(DimNo@1000 : Integer;VAR Text@1001 : Text[250]) : Boolean;
     VAR
       DimVal@1002 : Record 349;
@@ -391,7 +390,8 @@
       EXIT(FALSE)
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@4(AnalysisViewDimType@1000 : Integer) : Text[250];
+    [External]
+    PROCEDURE GetCaptionClass@4(AnalysisViewDimType@1000 : Integer) : Text[250];
     BEGIN
       GetColLayoutSetup;
       CASE AnalysisViewDimType OF

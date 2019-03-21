@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                              ENU=New Purchase Quote];
                                   ToolTipML=[DEU=Bereitet die Anforderung für Angebot vor;
                                              ENU=Prepare a request for quote];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Suite;
                                   RunObject=Page 49;
                                   RunPageMode=Create }
                   { 8       ;0   ;Action    ;
@@ -54,7 +54,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Suite;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                   { 7       ;0   ;Action    ;
@@ -62,7 +62,7 @@
                                              ENU=Edit Purchase Journal];
                                   ToolTipML=[DEU=Bucht Einkaufsrechnungen in einem Einkauf Buch.-Blatt, das bereits Buch.-Blattzeilen enthalten kann.;
                                              ENU=Post purchase invoices in a purchase journal that may already contain journal lines.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 254 }
                 }
                  }
@@ -70,14 +70,14 @@
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl zu sendender oder zu bestätigender Belege an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of documents to send or confirm that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="To Send or Confirm";
                 DrillDownPageID=Purchase Order List }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl anstehender Aufträge an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of upcoming orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Upcoming Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -92,7 +92,7 @@
                                              ENU=Navigate];
                                   ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                              ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 344;
                                   Image=Navigate }
                   { 17      ;0   ;Action    ;
@@ -100,7 +100,7 @@
                                              ENU=New Purchase Return Order];
                                   ToolTipML=[DEU=Verarbeitet eine Rücksendung oder Erstattung, die eine Lagerbestandsbearbeitung erfordert, durch das Erstellen einer neuen Einkaufsreklamation.;
                                              ENU=Process a return or refund that requires inventory handling by creating a new purchase return order.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#PurchReturnOrder;
                                   RunObject=Page 6640;
                                   RunPageMode=Create }
                 }
@@ -112,7 +112,7 @@
                            ENU=Outstanding Purchase Orders];
                 ToolTipML=[DEU=Gibt die Anzahl ausstehender Bestellungen an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of outstanding purchase orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Outstanding Purchase Orders";
                 DrillDownPageID=Purchase Order List;
                 OnDrillDown=BEGIN
@@ -123,7 +123,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Einkaufsreklamationen an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of purchase return orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Purchase Return Orders - All";
                 DrillDownPageID=Purchase Return Order List }
 
@@ -138,7 +138,7 @@
                            ENU=Received, Not Invoiced];
                 ToolTipML=[DEU=Gibt die nicht fakturierten, eingegangenen Aufträge an. Die Aufträge, die im Rollencenter "Einkäufer" im Einkaufsstapel angezeigt und nach dem heutigen Datum gefiltert werden.;
                            ENU=Specifies received orders that are not invoiced. The orders are displayed in the Purchase Cue on the Purchasing Agent role center, and filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Not Invoiced";
                 DrillDownPageID=Purchase Order List;
                 OnDrillDown=BEGIN
@@ -152,7 +152,7 @@
                            ENU=Partially Invoiced];
                 ToolTipML=[DEU=Gibt die Anzahl teilweise fakturierter Aufträge an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of partially invoiced orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Partially Invoiced";
                 DrillDownPageID=Purchase Order List;
                 OnDrillDown=BEGIN

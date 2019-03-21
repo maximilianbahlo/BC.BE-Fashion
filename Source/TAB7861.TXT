@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=MS-PayPal Standard-Vorlage;
                ENU=MS- PayPal Standard Template];
   }
@@ -48,129 +49,6 @@
   }
   CODE
   {
-    VAR
-      UpdatingPayPalLogoFailedTxt@1000 : TextConst 'DEU=Fehler beim Aktualisieren des PayPal-Logos.;ENU=Updating PayPal logo failed.';
-      PayPalContextTxt@1001 : TextConst 'DEU=PayPal Standard;ENU=PayPal Standard';
-
-    PROCEDURE GetTargetURL@10() : Text;
-    VAR
-      InStream@1000 : InStream;
-      TargetURL@1002 : Text;
-    BEGIN
-      TargetURL := '';
-      CALCFIELDS("Target URL");
-      IF "Target URL".HASVALUE THEN BEGIN
-        "Target URL".CREATEINSTREAM(InStream);
-        InStream.READ(TargetURL);
-      END;
-      EXIT(TargetURL);
-    END;
-
-    PROCEDURE SetTargetURL@20(TargetURL@1000 : Text);
-    VAR
-      WebRequestHelper@1002 : Codeunit 1299;
-      OutStream@1001 : OutStream;
-    BEGIN
-      WebRequestHelper.IsValidUri(TargetURL);
-      WebRequestHelper.IsHttpUrl(TargetURL);
-      WebRequestHelper.IsSecureHttpUrl(TargetURL);
-
-      "Target URL".CREATEOUTSTREAM(OutStream);
-      OutStream.WRITE(TargetURL);
-      MODIFY;
-    END;
-
-    PROCEDURE SetTargetURLNoVerification@120(TargetURL@1000 : Text);
-    VAR
-      OutStream@1001 : OutStream;
-    BEGIN
-      "Target URL".CREATEOUTSTREAM(OutStream);
-      OutStream.WRITE(TargetURL);
-      MODIFY;
-    END;
-
-    PROCEDURE GetLogoURL@2() : Text;
-    VAR
-      InStream@1000 : InStream;
-      LogoURL@1002 : Text;
-    BEGIN
-      LogoURL := '';
-      CALCFIELDS("Logo URL");
-      IF "Logo URL".HASVALUE THEN BEGIN
-        "Logo URL".CREATEINSTREAM(InStream);
-        InStream.READ(LogoURL);
-      END;
-      EXIT(LogoURL);
-    END;
-
-    PROCEDURE SetLogoURL@1(LogoURL@1000 : Text);
-    VAR
-      WebRequestHelper@1002 : Codeunit 1299;
-      OutStream@1001 : OutStream;
-    BEGIN
-      WebRequestHelper.IsValidUri(LogoURL);
-      WebRequestHelper.IsHttpUrl(LogoURL);
-      WebRequestHelper.IsSecureHttpUrl(LogoURL);
-
-      "Logo URL".CREATEOUTSTREAM(OutStream);
-      OutStream.WRITE(LogoURL);
-      MODIFY;
-    END;
-
-    PROCEDURE SetLogoURLNoVerification@131(LogoURL@1000 : Text);
-    VAR
-      OutStream@1001 : OutStream;
-    BEGIN
-      "Logo URL".CREATEOUTSTREAM(OutStream);
-      OutStream.WRITE(LogoURL);
-      MODIFY;
-    END;
-
-    PROCEDURE RefreshLogoIfNeeded@5();
-    BEGIN
-      IF ("Logo Last Update DateTime" <= (CURRENTDATETIME - "Logo Update Frequency")) AND ("Logo Update Frequency" <> 0) THEN
-        IF UpdateLogoFromURL(GetLogoURL) THEN
-          EXIT;
-
-      CALCFIELDS(Logo);
-    END;
-
-    PROCEDURE UpdateLogoFromURL@18(LogoURL@1000 : Text) : Boolean;
-    VAR
-      TempBlob@1006 : TEMPORARY Record 99008535;
-      ActivityLog@1001 : Record 710;
-      ResponseInStream@1002 : InStream;
-      LogoOutStream@1005 : OutStream;
-    BEGIN
-      IF LogoURL = '' THEN
-        EXIT(FALSE);
-
-      TempBlob.INIT;
-      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
-      TempBlob.INSERT;
-
-      IF NOT DownloadLogo(ResponseInStream,LogoURL) THEN BEGIN
-        ActivityLog.LogActivity(Rec,ActivityLog.Status::Failed,PayPalContextTxt,UpdatingPayPalLogoFailedTxt,GETLASTERRORTEXT);
-        EXIT(FALSE);
-      END;
-
-      Logo.CREATEOUTSTREAM(LogoOutStream);
-      COPYSTREAM(LogoOutStream,ResponseInStream);
-      "Logo Last Update DateTime" := CURRENTDATETIME;
-      MODIFY(TRUE);
-      EXIT(TRUE);
-    END;
-
-    LOCAL PROCEDURE DownloadLogo@3(VAR ResponseInStream@1000 : InStream;LogoURL@1004 : Text) : Boolean;
-    VAR
-      HttpWebRequestMgt@1005 : Codeunit 1297;
-      HttpStatusCode@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
-      ResponseHeaders@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection";
-    BEGIN
-      HttpWebRequestMgt.Initialize(LogoURL);
-      HttpWebRequestMgt.DisableUI;
-      EXIT(HttpWebRequestMgt.GetResponse(ResponseInStream,HttpStatusCode,ResponseHeaders));
-    END;
 
     BEGIN
     END.

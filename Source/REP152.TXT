@@ -1,0 +1,46 @@
+﻿OBJECT Report 152 Calculate Low Level Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stücklistenebene berechnen;
+               ENU=Calculate Low Level Code];
+    ApplicationArea=#Manufacturing;
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   CODEUNIT.RUN(CODEUNIT::"Calc. Low-level code");
+                 END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

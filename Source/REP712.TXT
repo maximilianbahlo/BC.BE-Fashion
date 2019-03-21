@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lager - Verkaufsstatistik;
-               ENU=Inventory - Sales Statistics];
+    CaptionML=[DEU=Bestand - Verkaufsstatistik;
+               ENU=Inventory Sales Statistics];
+    ApplicationArea=#Suite;
     OnPreReport=BEGIN
                   GLSetup.GET;
 
@@ -30,6 +31,7 @@
                   END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

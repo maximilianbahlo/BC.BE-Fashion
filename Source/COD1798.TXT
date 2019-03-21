@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -68,9 +68,9 @@
       StartTime@1002 : DateTime;
       RetryTxt@1003 : TextConst '@@@={Locked};DEU=Retry;ENU=Retry';
       DataMigrationNotCompletedQst@1005 : TextConst '@@@=%1 is the caption for Data Migration Overview;DEU=Es wird bereits eine Datenmigration ausgeführt. Um den Status der Migration anzuzeigen, wechseln Sie zur Seite %1. Möchten Sie das jetzt tun?;ENU=A data migration is already in progress. To see the status of the migration, go to the %1 page. Do you want to do that now?';
-      CustomerTableNotEmptyErr@1004 : TextConst 'DEU=Die Migration wurde angehalten, da wir einige Debitoren in Dynamics NAV gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some customers in Dynamics NAV. You must delete them and then restart the migration.';
-      ItemTableNotEmptyErr@1006 : TextConst 'DEU=Die Migration wurde angehalten, da wir einige Artikel in Dynamics NAV gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some items in Dynamics NAV. You must delete them and then restart the migration.';
-      VendorTableNotEmptyErr@1007 : TextConst 'DEU=Die Migration wurde angehalten, da wir einige Kreditoren in Dynamics NAV gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some vendors in Dynamics NAV. You must delete them and then restart the migration.';
+      CustomerTableNotEmptyErr@1004 : TextConst '@@@="%1 product name ";DEU=Die Migration wurde angehalten, da wir einige Debitoren in %1 gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some customers in %1. You must delete them and then restart the migration.';
+      ItemTableNotEmptyErr@1006 : TextConst '@@@="%1 product name ";DEU=Die Migration wurde angehalten, da wir einige Artikel in %1 gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some items in %1. You must delete them and then restart the migration.';
+      VendorTableNotEmptyErr@1007 : TextConst '@@@="%1 product name ";DEU=Die Migration wurde angehalten, da wir einige Kreditoren in %1 gefunden haben. Sie müssen diese löschen und die Migration dann neu starten.;ENU=The migration has stopped because we found some vendors in %1. You must delete them and then restart the migration.';
       DataMigrationInProgressMsg@1008 : TextConst '@@@="%1 product name ";DEU=Die Daten werden nach %1 migriert.;ENU=We''re migrating data to %1.';
       DataMigrationCompletedWithErrosMsg@1015 : TextConst '@@@=%1 Data Migration Overview page;DEU=Die Datenmigration wurde aufgrund von Fehlern angehalten. Wechseln Sie zur Seite %1, um die Fehler zu beheben.;ENU=Data migration has stopped due to errors. Go to the %1 page to fix them.';
       DataMigrationEntriesToPostMsg@1018 : TextConst 'DEU=Die Datenmigration ist abgeschlossen, aber es müssen noch einige Dinge erledigt werden. Wechseln Sie zur Seite "Datenmigrationsübersicht", um weitere Informationen zu erhalten.;ENU=Data migration is complete, however, there are still a few things to do. Go to the Data Migration Overview page for more information.';
@@ -82,6 +82,10 @@
       GoThereNowTxt@1016 : TextConst 'DEU=Jetzt dorthin wechseln;ENU=Go there now';
       MoreInfoTxt@1017 : TextConst 'DEU=Weitere Informationen;ENU=Learn more';
       DataMigrationHelpTopicURLTxt@1009 : TextConst '@@@=Locked;DEU="https://go.microsoft.com/fwlink/?linkid=859445";ENU="https://go.microsoft.com/fwlink/?linkid=859445"';
+      CustomerContactNotificationNameTxt@1020 : TextConst 'DEU=Zeigt einen Vorschlag zum Erstellen von Kontakten für neu erstellte Debitoren an.;ENU=Show a suggestion to create contacts for newly created customers.';
+      VendorContactNotificationNameTxt@1021 : TextConst 'DEU=Zeigt einen Vorschlag zum Erstellen von Kontakten für neu erstellte Kreditoren an.;ENU=Show a suggestion to create contacts for newly created vendors.';
+      CustContactNotificationDescTxt@1022 : TextConst 'DEU=Zeigt einen Vorschlag zum Erstellen von Kontakten für Debitoren an.;ENU=Show a suggestion to create contacts for customers.';
+      VendContactNotificationDescTxt@1023 : TextConst 'DEU=Zeigt einen Vorschlag zum Erstellen von Kontakten für Kreditoren an.;ENU=Show a suggestion to create contacts for vendors.';
 
     LOCAL PROCEDURE HandleEntityMigration@25(VAR DataMigrationStatus@1003 : Record 1799;BaseAppMigrationCodeunitToRun@1000 : Integer;Retry@1004 : Boolean);
     VAR
@@ -114,6 +118,7 @@
               DataMigrationStatus.Status::Failed);
           END;
         END;
+      COMMIT; // save the dashboard as the job could fail on the next task
     END;
 
     LOCAL PROCEDURE StagingTableEntityMigration@39(DataMigrationStatus@1003 : Record 1799;BaseAppCodeunitToRun@1000 : Integer;Retry@1008 : Boolean);
@@ -303,7 +308,8 @@
         '00001I7',
         STRSUBSTNO('Data Migration (%1)',DataMigrationStatus."Migration Type"),
         VERBOSITY::Normal,
-        Message);
+        Message,
+        DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,1798,OnAfterMigrationFinished,"",Skip,Skip)]
@@ -342,7 +348,8 @@
         '00001DA',
         STRSUBSTNO('Data Migration (%1)',DataMigrationStatus."Migration Type"),
         VERBOSITY::Normal,
-        Message);
+        Message,
+        DATACLASSIFICATION::SystemMetadata);
     END;
 
     [External]
@@ -462,9 +469,9 @@
         EXIT;
 
       // check tables are clear. For GL accounts, we delete them automatically
-      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Customer,CustomerTableNotEmptyErr);
-      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Vendor,VendorTableNotEmptyErr);
-      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Item,ItemTableNotEmptyErr);
+      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Customer,STRSUBSTNO(CustomerTableNotEmptyErr,PRODUCTNAME.SHORT));
+      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Vendor,STRSUBSTNO(VendorTableNotEmptyErr,PRODUCTNAME.SHORT));
+      ThrowErrorIfTableNotEmpty(MigrationType,DATABASE::Item,STRSUBSTNO(ItemTableNotEmptyErr,PRODUCTNAME.SHORT));
     END;
 
     LOCAL PROCEDURE ThrowErrorIfTableNotEmpty@17(MigrationType@1004 : Text[250];TableId@1000 : Integer;ErrorMessageErr@1001 : Text);
@@ -534,6 +541,16 @@
       EXIT('47707336-D917-4238-942F-39715F52BE4E');
     END;
 
+    PROCEDURE GetCustomerContactNotificationId@31() : GUID;
+    BEGIN
+      EXIT('351199D7-6C9B-40F1-8E78-ff9E67C546C9');
+    END;
+
+    PROCEDURE GetVendorContactNotificationId@32() : GUID;
+    BEGIN
+      EXIT('08DB77DB-1F41-4379-8615-1B581A0225FA');
+    END;
+
     LOCAL PROCEDURE IsGlobalNotificationEnabled@24() : Boolean;
     VAR
       MyNotifications@1001 : Record 1518;
@@ -547,6 +564,8 @@
       MyNotifications@1000 : Record 1518;
     BEGIN
       MyNotifications.InsertDefault(GetGlobalNotificationId,DataMigrationNotificationNameTxt,DataMigrationNotificationDescTxt,TRUE);
+      InsertDefaultCustomerContactNotification(TRUE);
+      InsertDefaultVendorContactNotification(TRUE);
     END;
 
     [External]
@@ -584,7 +603,6 @@
       UNTIL DataMigrationStatus.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE DestTableHasAnyTransactions@40(VAR DataMigrationStatus@1000 : Record 1799;VAR JournalBatchName@1004 : Code[10]) : Boolean;
     VAR
       GenJournalLine@1002 : Record 81;
@@ -662,14 +680,55 @@
         UNTIL MyNotifications.NEXT = 0;
     END;
 
-    [EventSubscriber(Table,1797,OnAfterErrorInserted)]
-    LOCAL PROCEDURE OnAfterErrorInsertedSubscriber@30(MigrationType@1000 : Text;ErrorMessage@1001 : Text);
+    PROCEDURE InsertDefaultCustomerContactNotification@33(Enabled@1001 : Boolean);
+    VAR
+      MyNotifications@1000 : Record 1518;
     BEGIN
-      SENDTRACETAG(
-        '00001HY',
-        STRSUBSTNO('Data Migration (%1)',MigrationType),
-        VERBOSITY::Error,
-        ErrorMessage);
+      MyNotifications.InsertDefault(
+        GetCustomerContactNotificationId,CustomerContactNotificationNameTxt,CustContactNotificationDescTxt,Enabled);
+    END;
+
+    PROCEDURE InsertDefaultVendorContactNotification@34(Enabled@1001 : Boolean);
+    VAR
+      MyNotifications@1000 : Record 1518;
+    BEGIN
+      MyNotifications.InsertDefault(
+        GetVendorContactNotificationId,VendorContactNotificationNameTxt,VendContactNotificationDescTxt,Enabled);
+    END;
+
+    PROCEDURE UpdateMigrationStatus@35(VAR DataMigrationStatus@1002 : Record 1799);
+    VAR
+      JobQueueEntry@1001 : Record 472;
+    BEGIN
+      IF NOT (DataMigrationStatus.Status IN [DataMigrationStatus.Status::Pending,DataMigrationStatus.Status::"In Progress"]) THEN
+        EXIT;
+      JobQueueEntry.SETFILTER(Status,'%1|%2',JobQueueEntry.Status::Ready,JobQueueEntry.Status::"In Process");
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Data Migration Mgt.");
+      IF JobQueueEntry.FINDFIRST THEN
+        EXIT;
+
+      JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Error);
+      IF JobQueueEntry.FINDFIRST THEN BEGIN
+        DataMigrationStatus.VALIDATE(Status,DataMigrationStatus.Status::Failed);
+        DataMigrationStatus.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE CheckIfMigrationIsCompleted@21(CurrentDataMigrationStatus@1000 : Record 1799);
+    VAR
+      DataMigrationStatus@1001 : Record 1799;
+      DataMigrationFacade@1003 : Codeunit 6100;
+    BEGIN
+      DataMigrationStatus.SETRANGE("Migration Type",CurrentDataMigrationStatus."Migration Type");
+      DataMigrationStatus.SETFILTER("Destination Table ID",'<>%1',CurrentDataMigrationStatus."Destination Table ID");
+      DataMigrationStatus.SETFILTER(
+        Status,
+        '%1|%2|%3',
+        DataMigrationStatus.Status::"In Progress",
+        DataMigrationStatus.Status::Pending,
+        DataMigrationStatus.Status::"Completed with Errors");
+      IF DataMigrationStatus.ISEMPTY THEN
+        DataMigrationFacade.OnMigrationCompleted(CurrentDataMigrationStatus);
     END;
 
     BEGIN

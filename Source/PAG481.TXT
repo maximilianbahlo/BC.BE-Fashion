@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -59,7 +59,7 @@
                                  ENU=Clear Filter];
                       ToolTipML=[DEU=Den Filter für alle Dimensionen entfernen;
                                  ENU=Remove the filter for all dimensions.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ClearFilter;
@@ -84,7 +84,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Dimension an.;
                            ENU=Specifies the code for the dimension.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 TableRelation=Dimension.Code;
                 OnValidate=VAR
@@ -112,7 +112,7 @@
                            ENU=Filter];
                 ToolTipML=[DEU=Gibt den Filter für die Dimensionswerte an.;
                            ENU=Specifies the filter for the dimension values.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=DimensionValueFilter;
                 OnValidate=BEGIN
                              TempDimensionSetIDFilterLine.Code := '';

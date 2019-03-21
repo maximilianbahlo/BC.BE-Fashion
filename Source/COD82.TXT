@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00,IC;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
       ReceiveInvoiceQst@1002 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
       SendReportAsEmail@1009 : Boolean;
 
-    [Internal]
     PROCEDURE PostAndEmail@10(VAR ParmSalesHeader@1000 : Record 36);
     VAR
       SalesHeader@1001 : Record 36;
@@ -42,15 +41,20 @@
     VAR
       SalesSetup@1001 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
-      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
       HideDialog@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
       HideDialog := FALSE;
+      IsHandled := FALSE;
+      OnBeforeConfirmPost(SalesHeader,HideDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
-      OnBeforeConfirmPost(SalesHeader,HideDialog);
       IF NOT HideDialog THEN
         IF NOT ConfirmPost(SalesHeader) THEN
           EXIT;
+
+      OnAfterConfirmPost(SalesHeader);
 
       SalesSetup.GET;
       IF SalesSetup."Post & Print with Job Queue" AND NOT SendReportAsEmail THEN
@@ -106,7 +110,6 @@
             END;
           "Document Type"::"Return Order":
             BEGIN
-              TESTFIELD("IC Source Company",'');  // Fashion IC
               Selection := STRMENU(ReceiveInvoiceQst,3);
               IF Selection = 0 THEN
                 EXIT(FALSE);
@@ -133,8 +136,6 @@
     VAR
       ReturnRcptHeader@1000 : Record 6660;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
-
       ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
       IF ReturnRcptHeader.FIND THEN;
       ReturnRcptHeader.SETRECFILTER;
@@ -149,7 +150,6 @@
     VAR
       SalesInvHeader@1003 : Record 112;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesInvHeader."No." := SalesHeader."No."
       ELSE
@@ -167,7 +167,6 @@
     VAR
       SalesShptHeader@1001 : Record 110;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       SalesShptHeader."No." := SalesHeader."Last Shipping No.";
       IF SalesShptHeader.FIND THEN;
       SalesShptHeader.SETRECFILTER;
@@ -182,7 +181,6 @@
     VAR
       SalesCrMemoHeader@1003 : Record 114;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesCrMemoHeader."No." := SalesHeader."No."
       ELSE
@@ -202,15 +200,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterConfirmPost@12(SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-      BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

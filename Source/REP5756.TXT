@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerort erstellen;
                ENU=Create Warehouse Location];
+    ApplicationArea=#Warehouse;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   WhseEntry@1000 : Record 7312;
@@ -149,6 +150,7 @@
                    END;
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

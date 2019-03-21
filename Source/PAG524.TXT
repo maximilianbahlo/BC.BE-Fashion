@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Berichtsauswahl - Mahnung;
-               ENU=Report Selection - Reminder];
+    CaptionML=[DEU=Berichtsauswahlen - Mahnung/Zinsrechnung;
+               ENU=Report Selections Reminder/Finance Charge];
+    ApplicationArea=#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
+    UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -34,7 +36,7 @@
                            ENU=Specifies which type of document the report is used for.];
                 OptionCaptionML=[DEU=Mahnung,Zinsrechnung,Mahnung-Test,Zinsrechnung-Test;
                                  ENU=Reminder,Fin. Charge,Reminder Test,Fin. Charge Test];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
                              SetUsageFilter(TRUE);
@@ -47,13 +49,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge anzeigt.;
                            ENU=Specifies a number that indicates where this report is in the printing order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Sequence }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
                            ENU=Specifies the object ID of the report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
@@ -61,7 +63,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
                            ENU=Specifies the display name of the report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Report Caption";
                 LookupPageID=Objects }
 
@@ -136,9 +138,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

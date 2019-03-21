@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=replacing burntIn Extension tables with V2 Extension;
     CaptionML=[DEU=Fehlgeschlagene MS-QBO-Synchronisierungen;
                ENU=MS-QBO Failed Syncs];
   }
@@ -34,87 +36,6 @@
   }
   CODE
   {
-
-    PROCEDURE Log@1(RecordIdToLog@1000 : RecordID;ErrorMessage@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String");
-    BEGIN
-      INIT;
-      SetKeyFields(RecordIdToLog);
-      WriteError(ErrorMessage);
-      INSERT;
-    END;
-
-    LOCAL PROCEDURE WriteError@4(ErrorMessage@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String");
-    VAR
-      TypeHelper@1002 : Codeunit 10;
-      RecordRef@1001 : RecordRef;
-      FieldRef@1003 : FieldRef;
-    BEGIN
-      IF ErrorMessage.Length > 250 THEN
-        "Short Error" := ErrorMessage.Substring(0,250)
-      ELSE
-        "Short Error" := ErrorMessage;
-      RecordRef.GETTABLE(Rec);
-      FieldRef := RecordRef.FIELD(FIELDNO("Detailed Error"));
-      TypeHelper.WriteBlob(FieldRef,FORMAT(ErrorMessage));
-      RecordRef.SETTABLE(Rec);
-    END;
-
-    PROCEDURE Clear@3(RecordIdToClear@1000 : RecordID);
-    BEGIN
-      SetKeyFields(RecordIdToClear);
-
-      SETRANGE(Type,Type);
-      SETRANGE("No.","No.");
-      DELETEALL;
-      RESET;
-    END;
-
-    PROCEDURE FoundFromRecordId@2(RecordIdToSearch@1001 : RecordID) : Boolean;
-    VAR
-      MSQBOFailedSyncs@1000 : Record 7827;
-    BEGIN
-      SetKeyFields(RecordIdToSearch);
-      EXIT(MSQBOFailedSyncs.FoundFromKeyValues(Type,"No."));
-    END;
-
-    PROCEDURE FoundFromKeyValues@8(TypeParam@1000 : Option;NumberParam@1001 : Code[20]) Result : Boolean;
-    BEGIN
-      SETRANGE(Type,TypeParam);
-      SETRANGE("No.",NumberParam);
-      Result := FINDFIRST;
-      RESET;
-    END;
-
-    LOCAL PROCEDURE SetKeyFields@5(RecordIdToGetKeyValuesFrom@1000 : RecordID);
-    VAR
-      Item@1004 : Record 27;
-      Customer@1003 : Record 18;
-      SalesInvoiceHeader@1002 : Record 112;
-      RecordRef@1001 : RecordRef;
-    BEGIN
-      RecordRef.OPEN(RecordIdToGetKeyValuesFrom.TABLENO);
-      RecordRef.GET(RecordIdToGetKeyValuesFrom);
-      CASE RecordIdToGetKeyValuesFrom.TABLENO OF
-        DATABASE::Item:
-          BEGIN
-            Type := Type::Item;
-            RecordRef.SETTABLE(Item);
-            "No." := Item."No.";
-          END;
-        DATABASE::Customer:
-          BEGIN
-            Type := Type::Customer;
-            RecordRef.SETTABLE(Customer);
-            "No." := Customer."No.";
-          END;
-        DATABASE::"Sales Invoice Header":
-          BEGIN
-            Type := Type::SalesInvoice;
-            RecordRef.SETTABLE(SalesInvoiceHeader);
-            "No." := SalesInvoiceHeader."No.";
-          END;
-      END;
-    END;
 
     BEGIN
     END.

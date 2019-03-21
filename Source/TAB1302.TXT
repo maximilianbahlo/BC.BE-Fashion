@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
                END;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Dimensionenvorlage;
                ENU=Dimensions Template];
   }
@@ -109,6 +110,7 @@
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Dimension Code")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Dimension Value Code")));
       AddToArray(FieldRefArray,I,RecRef.FIELD(FIELDNO("Value Posting")));
+      OnAfterCreateFieldRefArray(FieldRefArray,RecRef);
     END;
 
     LOCAL PROCEDURE AddToArray@4(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;VAR I@1001 : Integer;CurrFieldRef@1002 : FieldRef);
@@ -239,6 +241,11 @@
       ConfigTemplateManagement.CreateConfigTemplateAndLines(
         NewTemplateCode,MasterRecordTemplateCode,DATABASE::"Default Dimension",FieldRefArray);
       ConfigTemplateManagement.AddRelatedTemplate(MasterRecordTemplateCode,NewTemplateCode);
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCreateFieldRefArray@5(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;RecRef@1001 : RecordRef);
+    BEGIN
     END;
 
     BEGIN

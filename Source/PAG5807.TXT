@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                                  ENU=Set Dimension Filter];
                       ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
                                  ENU=Limit the entries according to dimension filters that you specify.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
@@ -50,7 +50,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Bewertungsdatum an, von dem an dieser Posten bei der Berechnung des durchschnittlichen Einstandspreises berücksichtigt wird.;
                            ENU=Specifies the valuation date from which the entry is included in the average cost calculation.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Valuation Date";
                 Visible=FALSE }
 
@@ -94,14 +94,14 @@
     { 106 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Zeile des gebuchten Belegs an, die dem Wertposten entspricht.;
                            ENU=Specifies the line number of the line on the posted document that corresponds to the value entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Line No.";
                 Visible=FALSE }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikel Zu-/Abschlagsnummer des Wertpostens an.;
                            ENU=Specifies the item charge number of the value entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Charge No." }
 
     { 12  ;2   ;Field     ;
@@ -113,14 +113,14 @@
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
                            ENU=Specifies the code explaining why the item was returned.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
     { 94  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den erwarteten Preis des Artikels für einen Verkaufsposten an, d. h., dass dieser noch nicht fakturiert wurde.;
                            ENU=Specifies the expected price of the item for a sales entry, which means that it has not been invoiced yet.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Amount (Expected)";
                 Visible=FALSE }
 
@@ -157,35 +157,35 @@
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den in der Finanzbuchhaltung auf das Interimskonto gebuchten Soll-Kostenbetrag an.;
                            ENU=Specifies the expected cost amount that has been posted to the interim account in the general ledger.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Expected Cost Posted to G/L";
                 Visible=FALSE }
 
     { 100 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Soll-Kosten der Artikel in der Berichtswährung an.;
                            ENU=Specifies the expected cost of the items in the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Expected) (ACY)";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten der fakturierten Artikel an, wenn Sie in einer Berichtswährung buchen.;
                            ENU=Specifies the cost of the items that have been invoiced, if you post in an additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Actual) (ACY)";
                 Visible=FALSE }
 
     { 102 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die lagerwertunabhängigen Kosten, also einen Artikel Zu-/Abschlag, der einem ausgehenden Posten zugeordnet ist, in der Berichtswährung an.;
                            ENU=Specifies the non-inventoriable cost, that is an item charge assigned to an outbound entry in the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Amount (Non-Invtbl.)(ACY)";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, der in die Finanzbuchhaltung gebucht wurde, wenn Sie in einer Berichtswährung buchen.;
                            ENU=Specifies the amount that has been posted to the general ledger if you post in an additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cost Posted to G/L (ACY)";
                 Visible=FALSE }
 
@@ -235,49 +235,49 @@
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Wertpostens an, wenn er sich auf einen Kapazitätsposten bezieht.;
                            ENU=Specifies the type of value entry when it relates to a capacity entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
                 Visible=FALSE }
 
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Rabattbetrag dieses Wertpostens an.;
                            ENU=Specifies the total discount amount of this value entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Discount Amount";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verkäufer bzw. Einkäufer an, der mit dem Posten verknüpft ist.;
                            ENU=Specifies which salesperson or purchaser is linked to the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Salespers./Purch. Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Buchungsgruppe des Artikels, Debitors oder Kreditors für den Artikelposten an, mit dem dieser Wertposten verknüpft ist.;
                            ENU=Specifies the posting group for the item, customer, or vendor for the item entry that this value entry is linked to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source Posting Group";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
                            ENU=Specifies the source code that specifies where the entry was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
@@ -296,14 +296,14 @@
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
@@ -322,7 +322,7 @@
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
                            ENU=Specifies the date when the related document was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
@@ -341,7 +341,7 @@
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, der den Posten erstellt hat.;
                            ENU=Specifies the number of the order that created the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order No.";
                 Visible=FALSE }
 
@@ -354,28 +354,28 @@
     { 1000;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Projekts an, auf das sich der Wertposten bezieht.;
                            ENU=Specifies the number of the job that the value entry relates to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 1002;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
                            ENU=Specifies the number of the related job task.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 1004;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Projektpostens an, auf den sich der Wertposten bezieht.;
                            ENU=Specifies the number of the job ledger entry that the value entry relates to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Jobs;
                 SourceExpr="Job Ledger Entry No.";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
                            ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Set ID";
                 Visible=FALSE }
 

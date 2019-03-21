@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelablaufverfolgung;
                ENU=Item Tracing];
+    ApplicationArea=#ItemTracking;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table6520;
     PageType=Worksheet;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     OnInit=BEGIN
              NavigateEnable := TRUE;
@@ -300,7 +302,7 @@
                            ENU=Variant Filter];
                 ToolTipML=[DEU=Gibt den Variantencode oder einen Filter für die Variantencodes an, die Sie verfolgen möchten.;
                            ENU=Specifies the variant code or a filter on the variant codes that you would like to trace.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr=VariantFilter;
                 OnValidate=BEGIN
                              IF ItemNoFilter = '' THEN
@@ -407,7 +409,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 

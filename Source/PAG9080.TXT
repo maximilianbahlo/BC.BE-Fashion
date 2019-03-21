@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                            ENU=Ongoing Sales Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales blanket orders that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -83,7 +83,7 @@
                            ENU=Ongoing Sales Return Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales return orders that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -119,7 +119,7 @@
                            ENU=Posted Sales Return Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Verkaufsrücksendungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of posted sales return receipts that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No. of Pstd. Return Receipts";
                 DrillDownPageID=Posted Return Receipts }
 
@@ -152,7 +152,7 @@
                            ENU=Ongoing Sales Blanket Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Rahmenaufträge an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales blanket orders that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="No. of Blanket Orders";
                 DrillDownPageID=Blanket Sales Orders }
 
@@ -182,7 +182,7 @@
                            ENU=Ongoing Sales Return Orders];
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of sales return orders that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No. of Return Orders";
                 DrillDownPageID=Sales Return Order List }
 
@@ -222,7 +222,7 @@
                            ENU=Posted Sales Return Receipts];
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Verkaufsrücksendungen an, die für den Debitor registriert wurden.;
                            ENU=Specifies the number of posted sales return receipts that have been registered for the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No. of Pstd. Return Receipts";
                 DrillDownPageID=Posted Return Receipts }
 

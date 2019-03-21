@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Workflows;
                ENU=Workflows];
+    ApplicationArea=#Suite;
     SourceTable=Table1500;
     SourceTableView=WHERE(Template=CONST(No));
     PageType=List;
+    UsageCategory=Lists;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Flow;
@@ -230,8 +232,8 @@
                       Name=ExportWorkflow;
                       CaptionML=[DEU=In Datei exportieren;
                                  ENU=Export to File];
-                      ToolTipML=[DEU=Exportiert den Workflow in eine Datei, die in eine andere Dynamics NAV-Datenbank importiert werden kann.;
-                                 ENU=Export the workflow to a file that can be imported in another Dynamics NAV database.];
+                      ToolTipML=[DEU=Exportiert den Workflow in eine Datei, die in eine andere Dynamics 365-Datenbank importiert werden kann.;
+                                 ENU=Export the workflow to a file that can be imported in another Dynamics 365 database.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=ExportEnabled;
@@ -321,14 +323,14 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflowtyp an (z. B. "Verwaltung" oder "Finanzen").;
                            ENU=Specifies the workflow type, such as Administration or Finance.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Category Code";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflow an, zu dem der Workflowschritt gehört.;
                            ENU=Specifies the workflow that the workflow step belongs to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Workflow Code";
                 Visible=FALSE }
 

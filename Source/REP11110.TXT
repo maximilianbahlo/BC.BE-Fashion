@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20348;
+    Version List=NAVDACH13.00,NAVDE13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=MwSt.-Abrechnung AT;
-               ENU=VAT Statement AT];
+    CaptionML=[DEU=MwSt.-Abrechnung Österreich;
+               ENU=VAT Statement Austria];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   Companyinfo.GET;
@@ -334,8 +334,8 @@
                   Name=NumberPar6Abs1;
                   CaptionML=[DEU=Nummer Art. 6 Abs. 1;
                              ENU=Number Art. 6 Abs. 1];
-                  ToolTipML=[DEU="Gibt die Nummer gemäß ⌡15;6 Absatz 1 an, wenn Sie steuerfreie Einnahmen ohne Vorsteuerabzug (Position 020) geltend machen möchten.";
-                             ENU=Specifies the number according to 6 section 1 if you want to claim tax-free revenues without input tax reduction (position 020).];
+                  ToolTipML=[DEU=Gibt die Nummer gemäß Artikel 6 Absatz 1 an, wenn Sie steuerfreie Einnahmen ohne Vorsteuerabzug geltend machen möchten.;
+                             ENU=Specifies the number according to article 6 section 1 if you want to claim tax-free revenues without input tax reduction.];
                   ApplicationArea=#Basic,#Suite;
                   Numeric=Yes;
                   BlankZero=Yes;

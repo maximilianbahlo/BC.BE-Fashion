@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,6 @@
     SourceTable=Table395;
     SourceTableView=SORTING(XBRL Taxonomy Name,Presentation Order);
     PageType=Worksheet;
-    SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  XBRLTaxonomy@1000 : Record 394;
                  XBRLTaxonomyLabel@1001 : Record 401;
@@ -39,8 +38,6 @@
                      IF XBRLTaxonomyLabel.FINDFIRST THEN
                        CurrentLang := XBRLTaxonomyLabel."XML Language Identifier"
                    END;
-
-                 ExpandAll;
                END;
 
     OnFindRecord=BEGIN
@@ -50,42 +47,11 @@
                    EXIT(FIND(Which));
                  END;
 
-    OnAfterGetRecord=VAR
-                       XBRLLine@1102601000 : Record 395;
-                     BEGIN
-                       IF IsExpanded(Rec) THEN
-                         ActualExpansionStatus := 1
-                       ELSE
-                         IF HasChildren(Rec) THEN
-                           ActualExpansionStatus := 0
-                         ELSE
-                           ActualExpansionStatus := 2;
-
-                       XBRLLine.GET("XBRL Taxonomy Name","Line No.");
-                       IF ("Source Type" <> XBRLLine."Source Type") OR
-                          ("Constant Amount" <> XBRLLine."Constant Amount") OR
-                          (Description <> XBRLLine.Description)
-                       THEN BEGIN
-                         XBRLLine.CALCFIELDS(Label,Information,Rollup,"G/L Map Lines",Notes,Reference);
-                         Rec := XBRLLine;
-                         MODIFY;
-                       END;
-
+    OnAfterGetRecord=BEGIN
                        IF Label = '' THEN
                          Label := Name;
                        LabelOnFormat;
                      END;
-
-    OnModifyRecord=VAR
-                     XBRLLine@1102601000 : Record 395;
-                   BEGIN
-                     XBRLLine.GET("XBRL Taxonomy Name","Line No.");
-                     XBRLLine := Rec;
-                     XBRLLine.MODIFY;
-                     Rec := XBRLLine;
-                     MODIFY;
-                     EXIT(FALSE);
-                   END;
 
     ActionList=ACTIONS
     {
@@ -116,12 +82,11 @@
                       ToolTipML=[DEU=Zeigt Informationen zu dieser Zeile in der Tabelle "Bemerkung". Die Information wurde beim Import der Taxonomie aus dem Merkmal Info importiert.;
                                  ENU=View information in the Comment table about this line. The information was imported from the info attribute when the taxonomy was imported.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 585;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Comment Type=CONST(Information),
-                                  Label Language Filter=FIELD(Label Language Filter);
-                      Image=Info }
+                      Image=Info;
+                      OnAction=BEGIN
+                                 OpenInformation;
+                               END;
+                                }
       { 30      ;2   ;Action    ;
                       Name=Reference;
                       CaptionML=[DEU=Re&ferenz;
@@ -129,23 +94,31 @@
                       ToolTipML=[DEU=Zeigt an, ob die Tabelle "Bemerkung" eine Referenz zu offiziellen Materialien enthält, die zu dieser Zeile zur Verfügung stehen. Die Referenz wurde beim Import der Taxonomie aus der Referenz-Linkbase importiert.;
                                  ENU=View if the Comment table contains a reference to official material that you can read about this line. The reference was imported from the reference linkbase when the taxonomy was imported.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 585;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Comment Type=CONST(Reference),
-                                  Label Language Filter=FIELD(Label Language Filter);
-                      Image=EntriesList }
+                      Image=EntriesList;
+                      OnAction=BEGIN
+                                 OpenReference;
+                               END;
+                                }
       { 25      ;2   ;Action    ;
+                      Name=Rollups;
                       CaptionML=[DEU=Roll-ups;
                                  ENU=Rollups];
                       ToolTipML=[DEU=Zeigt an, wie die XBRL-Informationen aus anderen Zeilen berechnet wurden.;
                                  ENU=View how XBRL information is rolled up from other lines.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 587;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Label Language Filter=FIELD(Label Language Filter);
-                      Image=Totals }
+                      Image=Totals;
+                      OnAction=VAR
+                                 XBRLRollupLine@1000 : Record 398;
+                               BEGIN
+                                 XBRLRollupLine.FILTERGROUP(2);
+                                 XBRLRollupLine.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+                                 XBRLRollupLine.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+                                 XBRLRollupLine.SETRANGE("Label Language Filter","Label Language Filter");
+                                 XBRLRollupLine.FILTERGROUP(0);
+
+                                 PAGE.RUNMODAL(PAGE::"XBRL Rollup Lines",XBRLRollupLine);
+                               END;
+                                }
       { 26      ;2   ;Action    ;
                       Name=Notes;
                       CaptionML=[DEU=Notizen;
@@ -153,43 +126,52 @@
                       ToolTipML=[DEU=Zeigt sämtliche Notizen zu diesem Zeilenelement an, die in die Tabelle "Bemerkung" eingegeben wurden.;
                                  ENU=View any notes entered in the Comment table about this line element.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 585;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Comment Type=CONST(Notes),
-                                  Label Language Filter=FIELD(Label Language Filter);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Notes;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenNotes;
+                               END;
+                                }
       { 27      ;2   ;Action    ;
+                      Name=GLMapLines;
                       CaptionML=[DEU=Finanzb.-Abbildungszeilen;
                                  ENU=G/L Map Lines];
                       ToolTipML=[DEU=Zeigt an, welche Sachkonten zur Berechnung des Betrages, der für diese Zeile exportiert wird, verwendet werden.;
                                  ENU=View which general ledger accounts will be used to calculate the amount that will be exported for this line.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 586;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Label Language Filter=FIELD(Label Language Filter);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=CompareCOA;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenGLMapLines;
+                               END;
+                                }
       { 34      ;2   ;Action    ;
+                      Name=Constants;
                       CaptionML=[DEU=K&onstanten;
                                  ENU=C&onstants];
                       ToolTipML=[DEU=Zeigt datumsspezifische Konstantenbeträge an, die exportiert werden sollen, oder erstellt diese.;
                                  ENU=View or create date-specific constant amounts to be exported.];
                       ApplicationArea=#XBRL;
-                      RunObject=Page 598;
-                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
-                                  XBRL Taxonomy Line No.=FIELD(Line No.),
-                                  Label Language Filter=FIELD(Label Language Filter);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AmountByPeriod;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 XBRLLineConstant@1000 : Record 408;
+                               BEGIN
+                                 XBRLLineConstant.FILTERGROUP(2);
+                                 XBRLLineConstant.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+                                 XBRLLineConstant.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+                                 XBRLLineConstant.SETRANGE("Label Language Filter","Label Language Filter");
+                                 XBRLLineConstant.FILTERGROUP(0);
+
+                                 PAGE.RUNMODAL(PAGE::"XBRL Line Constants",XBRLLineConstant);
+                               END;
+                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 43      ;1   ;ActionGroup;
@@ -197,6 +179,7 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 45      ;2   ;Action    ;
+                      Name=CopyXBRLSetup;
                       Ellipsis=Yes;
                       CaptionML=[DEU=XBRL Einrichtung kopieren;
                                  ENU=Copy XBRL Setup];
@@ -242,6 +225,8 @@
                            IF PAGE.RUNMODAL(0,XBRLTaxonomy) <> ACTION::LookupOK THEN
                              EXIT(FALSE);
 
+                           CurrentTaxonomy := XBRLTaxonomy.Name;
+                           CurrentTaxonomyOnAfterValidate;
                            Text := XBRLTaxonomy.Name;
                            EXIT(TRUE);
                          END;
@@ -328,25 +313,42 @@
                 ToolTipML=[DEU=Legt fest, ob Informationen zu dieser Zeile in der Tabelle "Bemerkung" sind. Die Information wurde beim Import der Taxonomie aus dem Merkmal Info importiert.;
                            ENU=Specifies if there is information in the Comment table about this line. The information was imported from the info attribute when the taxonomy was imported.];
                 ApplicationArea=#XBRL;
-                SourceExpr=Information }
+                SourceExpr=Information;
+                OnDrillDown=BEGIN
+                              OpenInformation;
+                            END;
+                             }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Tabelle "Bemerkung" eine Referenz zu offiziellen Materialien enthält, die zu dieser Zeile zur Verfügung stehen. Die Referenz wurde beim Import der Taxonomie aus der Referenz-Linkbase importiert.;
                            ENU=Specifies if the Comment table contains a reference to official material that you can read about this line. The reference was imported from the reference linkbase when the taxonomy was imported.];
                 ApplicationArea=#XBRL;
-                SourceExpr=Reference }
+                SourceExpr=Reference;
+                OnDrillDown=BEGIN
+                              OpenReference;
+                            END;
+                             }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Notizen zu diesem Zeilenelement in die Tabelle "Bemerkung" eingegeben wurden.;
                            ENU=Specifies if there are notes entered in the Comment table about this line element.];
                 ApplicationArea=#XBRL;
-                SourceExpr=Notes }
+                SourceExpr=Notes;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              OpenNotes;
+                            END;
+                             }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Sachkonten zur Berechnung des Betrages, der für diese Zeile exportiert wird, verwendet werden.;
                            ENU=Specifies which general ledger accounts will be used to calculate the amount that will be exported for this line.];
                 ApplicationArea=#XBRL;
-                SourceExpr="G/L Map Lines" }
+                SourceExpr="G/L Map Lines";
+                OnDrillDown=BEGIN
+                              OpenGLMapLines;
+                            END;
+                             }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Tabelle "Roll-up-Zeile" zu dieser Zeile Datensätze enthält. Diese Daten wurden beim Import der Taxonomie importiert.;
@@ -417,7 +419,6 @@
     VAR
       CurrentTaxonomy@1004 : Code[20];
       CurrentLang@1001 : Text[10];
-      ActualExpansionStatus@1000 : Integer;
       Text001@1002 : TextConst 'DEU=Für die Sprache %1 wurden keine Beschriftungen angegeben.;ENU=Labels are not defined for language %1.';
       Text002@1006 : TextConst 'DEU=Für %1 wurden keine Beschriftungen angegeben.;ENU=There are no labels defined for %1.';
       OnlyShowPresentation@1003 : Boolean;
@@ -428,63 +429,7 @@
     PROCEDURE SetCurrentSchema@2(NewCurrentTaxonomy@1000 : Code[20]);
     BEGIN
       CurrentTaxonomy := NewCurrentTaxonomy;
-    END;
-
-    LOCAL PROCEDURE InitTempTable@4();
-    VAR
-      XBRLLine@1000 : Record 395;
-    BEGIN
       ResetFilter;
-      DELETEALL;
-      XBRLLine.SETRANGE("XBRL Taxonomy Name",CurrentTaxonomy);
-      XBRLLine.SETRANGE(Level,0);
-      IF XBRLLine.FIND('-') THEN
-        REPEAT
-          Rec := XBRLLine;
-          INSERT;
-        UNTIL XBRLLine.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE ExpandAll@12();
-    VAR
-      XBRLLine@1000 : Record 395;
-    BEGIN
-      ResetFilter;
-      DELETEALL;
-      XBRLLine.SETRANGE("XBRL Taxonomy Name",CurrentTaxonomy);
-      IF XBRLLine.FIND('-') THEN
-        REPEAT
-          Rec := XBRLLine;
-          INSERT;
-        UNTIL XBRLLine.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE HasChildren@19(ActualXBRLLine@1000 : Record 395) : Boolean;
-    VAR
-      XBRLLine2@1001 : Record 395;
-    BEGIN
-      XBRLLine2 := ActualXBRLLine;
-      XBRLLine2.SETCURRENTKEY("XBRL Taxonomy Name","Presentation Order");
-      XBRLLine2.SETRANGE("XBRL Taxonomy Name",ActualXBRLLine."XBRL Taxonomy Name");
-      IF XBRLLine2.NEXT = 0 THEN
-        EXIT(FALSE);
-
-      EXIT(XBRLLine2.Level > ActualXBRLLine.Level);
-    END;
-
-    LOCAL PROCEDURE IsExpanded@20(ActualXBRLLine@1000 : Record 395) : Boolean;
-    VAR
-      xXBRLLine@1001 : Record 395;
-      Found@1002 : Boolean;
-    BEGIN
-      xXBRLLine.COPY(Rec);
-      ResetFilter;
-      Rec := ActualXBRLLine;
-      Found := (NEXT <> 0);
-      IF Found THEN
-        Found := (Level > ActualXBRLLine.Level);
-      COPY(xXBRLLine);
-      EXIT(Found);
     END;
 
     LOCAL PROCEDURE SetFilters@11();
@@ -500,8 +445,6 @@
     LOCAL PROCEDURE ResetFilter@3();
     BEGIN
       RESET;
-      SETCURRENTKEY("XBRL Taxonomy Name","Presentation Order");
-      FILTERGROUP(2);
       SETRANGE("XBRL Taxonomy Name",CurrentTaxonomy);
       FILTERGROUP(0);
       SetFilters;
@@ -509,17 +452,67 @@
 
     LOCAL PROCEDURE CurrentTaxonomyOnAfterValidate@19000234();
     BEGIN
-      FILTERGROUP(2);
-      SETRANGE("XBRL Taxonomy Name",CurrentTaxonomy);
-      FILTERGROUP(0);
-      SETRANGE("XBRL Taxonomy Name");
-      InitTempTable;
-      CurrPage.UPDATE(FALSE);
+      ResetFilter;
     END;
 
     LOCAL PROCEDURE LabelOnFormat@19054229();
     BEGIN
-      LabelEmphasize := (Level = 0) OR (ActualExpansionStatus < 2);
+      LabelEmphasize := Level = 0;
+    END;
+
+    LOCAL PROCEDURE OpenInformation@4();
+    VAR
+      XBRLCommentLine@1000 : Record 396;
+    BEGIN
+      XBRLCommentLine.FILTERGROUP(2);
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+      XBRLCommentLine.SETRANGE("Comment Type",XBRLCommentLine."Comment Type"::Information);
+      XBRLCommentLine.SETRANGE("Label Language Filter","Label Language Filter");
+      XBRLCommentLine.FILTERGROUP(0);
+
+      PAGE.RUNMODAL(PAGE::"XBRL Comment Lines",XBRLCommentLine);
+    END;
+
+    LOCAL PROCEDURE OpenReference@5();
+    VAR
+      XBRLCommentLine@1000 : Record 396;
+    BEGIN
+      XBRLCommentLine.FILTERGROUP(2);
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+      XBRLCommentLine.SETRANGE("Comment Type",XBRLCommentLine."Comment Type"::Reference);
+      XBRLCommentLine.SETRANGE("Label Language Filter","Label Language Filter");
+      XBRLCommentLine.FILTERGROUP(0);
+
+      PAGE.RUNMODAL(PAGE::"XBRL Comment Lines",XBRLCommentLine);
+    END;
+
+    LOCAL PROCEDURE OpenNotes@8();
+    VAR
+      XBRLCommentLine@1000 : Record 396;
+    BEGIN
+      XBRLCommentLine.FILTERGROUP(2);
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+      XBRLCommentLine.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+      XBRLCommentLine.SETRANGE("Comment Type",XBRLCommentLine."Comment Type"::Notes);
+      XBRLCommentLine.SETRANGE("Label Language Filter","Label Language Filter");
+      XBRLCommentLine.FILTERGROUP(0);
+
+      PAGE.RUNMODAL(PAGE::"XBRL Comment Lines",XBRLCommentLine);
+    END;
+
+    LOCAL PROCEDURE OpenGLMapLines@12();
+    VAR
+      XBRLGLMapLine@1000 : Record 397;
+    BEGIN
+      XBRLGLMapLine.FILTERGROUP(2);
+      XBRLGLMapLine.SETRANGE("XBRL Taxonomy Name","XBRL Taxonomy Name");
+      XBRLGLMapLine.SETRANGE("XBRL Taxonomy Line No.","Line No.");
+      XBRLGLMapLine.SETRANGE("Label Language Filter","Label Language Filter");
+      XBRLGLMapLine.FILTERGROUP(0);
+
+      PAGE.RUNMODAL(PAGE::"XBRL G/L Map Lines",XBRLGLMapLine);
     END;
 
     BEGIN

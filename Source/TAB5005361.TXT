@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,9 @@
     { 2   ;   ;Order Line No.      ;Integer       ;TableRelation="Phys. Inventory Order Line"."Line No." WHERE (Document No.=FIELD(Order No));
                                                    CaptionML=[DEU=Auftragszeilennr.;
                                                               ENU=Order Line No.] }
-    { 3   ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 3   ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 4   ;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 4   ;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
     { 30  ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
                                                               ENU=Quantity (Base)];

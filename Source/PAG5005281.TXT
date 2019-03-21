@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferbenachrichtigungsstufen;
+    CaptionML=[DEU=Lieferanmahnungsstufen;
                ENU=Delivery Reminder Levels];
     SourceTable=Table5005277;
     DataCaptionFields=Reminder Terms Code;
@@ -76,13 +76,13 @@
                 Visible="Reminder Terms CodeVisible" }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer dieser Lieferbenachrichtigungsstufe an.;
+                ToolTipML=[DEU=Gibt die Nummer dieser Lieferanmahnungsstufe an.;
                            ENU=Specifies the number of this delivery reminder level.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Fälligkeitsdatum der Lieferbenachrichtigung berechnet wird.;
+                ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Fälligkeitsdatum der Lieferanmahnung berechnet wird.;
                            ENU=Specifies a formula that determines how the due date is calculated on the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date Calculation" }

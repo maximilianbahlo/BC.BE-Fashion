@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
   }
   CODE
   {
+    VAR
+      TypeHelper@1000 : Codeunit 10;
 
     [External]
     PROCEDURE Lookup@1(CRMTableID@1001 : Integer;NAVTableId@1004 : Integer;SavedCRMId@1000 : GUID;VAR CRMId@1002 : GUID) : Boolean;
@@ -50,11 +52,11 @@
       CRMAccountList@1001 : Page 5341;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMAccount.GET(CRMId);
-        CRMAccountList.SETRECORD(CRMAccount);
+        IF CRMAccount.GET(CRMId) THEN
+          CRMAccountList.SETRECORD(CRMAccount);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMAccount.GET(SavedCRMId);
-        CRMAccountList.SetCurrentlyCoupledCRMAccount(OriginalCRMAccount);
+          IF OriginalCRMAccount.GET(SavedCRMId) THEN
+            CRMAccountList.SetCurrentlyCoupledCRMAccount(OriginalCRMAccount);
       END;
       CRMAccount.SETVIEW(IntTableFilter);
       CRMAccountList.SETTABLEVIEW(CRMAccount);
@@ -74,11 +76,11 @@
       CRMContactList@1000 : Page 5342;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMContact.GET(CRMId);
-        CRMContactList.SETRECORD(CRMContact);
+        IF CRMContact.GET(CRMId) THEN
+          CRMContactList.SETRECORD(CRMContact);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMContact.GET(SavedCRMId);
-        CRMContactList.SetCurrentlyCoupledCRMContact(OriginalCRMContact);
+          IF OriginalCRMContact.GET(SavedCRMId) THEN
+            CRMContactList.SetCurrentlyCoupledCRMContact(OriginalCRMContact);
       END;
       CRMContact.SETVIEW(IntTableFilter);
       CRMContactList.SETTABLEVIEW(CRMContact);
@@ -98,11 +100,11 @@
       CRMSystemuserList@1000 : Page 5340;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMSystemuser.GET(CRMId);
-        CRMSystemuserList.SETRECORD(CRMSystemuser);
+        IF CRMSystemuser.GET(CRMId) THEN
+          CRMSystemuserList.SETRECORD(CRMSystemuser);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMSystemuser.GET(SavedCRMId);
-        CRMSystemuserList.SetCurrentlyCoupledCRMSystemuser(OriginalCRMSystemuser);
+          IF OriginalCRMSystemuser.GET(SavedCRMId) THEN
+            CRMSystemuserList.SetCurrentlyCoupledCRMSystemuser(OriginalCRMSystemuser);
       END;
       CRMSystemuser.SETVIEW(IntTableFilter);
       CRMSystemuserList.SETTABLEVIEW(CRMSystemuser);
@@ -122,11 +124,11 @@
       CRMTransactionCurrencyList@1000 : Page 5345;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMTransactioncurrency.GET(CRMId);
-        CRMTransactionCurrencyList.SETRECORD(CRMTransactioncurrency);
+        IF CRMTransactioncurrency.GET(CRMId) THEN
+          CRMTransactionCurrencyList.SETRECORD(CRMTransactioncurrency);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMTransactioncurrency.GET(SavedCRMId);
-        CRMTransactionCurrencyList.SetCurrentlyCoupledCRMTransactioncurrency(OriginalCRMTransactioncurrency);
+          IF OriginalCRMTransactioncurrency.GET(SavedCRMId) THEN
+            CRMTransactionCurrencyList.SetCurrentlyCoupledCRMTransactioncurrency(OriginalCRMTransactioncurrency);
       END;
       CRMTransactioncurrency.SETVIEW(IntTableFilter);
       CRMTransactionCurrencyList.SETTABLEVIEW(CRMTransactioncurrency);
@@ -146,11 +148,11 @@
       CRMPricelevelList@1000 : Page 5346;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMPricelevel.GET(CRMId);
-        CRMPricelevelList.SETRECORD(CRMPricelevel);
+        IF CRMPricelevel.GET(CRMId) THEN
+          CRMPricelevelList.SETRECORD(CRMPricelevel);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMPricelevel.GET(SavedCRMId);
-        CRMPricelevelList.SetCurrentlyCoupledCRMPricelevel(OriginalCRMPricelevel);
+          IF OriginalCRMPricelevel.GET(SavedCRMId) THEN
+            CRMPricelevelList.SetCurrentlyCoupledCRMPricelevel(OriginalCRMPricelevel);
       END;
       CRMPricelevel.SETVIEW(IntTableFilter);
       CRMPricelevelList.SETTABLEVIEW(CRMPricelevel);
@@ -170,11 +172,11 @@
       CRMProductList@1000 : Page 5348;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMProduct.GET(CRMId);
-        CRMProductList.SETRECORD(CRMProduct);
+        IF CRMProduct.GET(CRMId) THEN
+          CRMProductList.SETRECORD(CRMProduct);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMProduct.GET(SavedCRMId);
-        CRMProductList.SetCurrentlyCoupledCRMProduct(OriginalCRMProduct);
+          IF OriginalCRMProduct.GET(SavedCRMId) THEN
+            CRMProductList.SetCurrentlyCoupledCRMProduct(OriginalCRMProduct);
       END;
       CRMProduct.SETVIEW(IntTableFilter);
       CRMProductList.SETTABLEVIEW(CRMProduct);
@@ -194,11 +196,11 @@
       CRMUnitGroupList@1000 : Page 5362;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMUomschedule.GET(CRMId);
-        CRMUnitGroupList.SETRECORD(CRMUomschedule);
+        IF CRMUomschedule.GET(CRMId) THEN
+          CRMUnitGroupList.SETRECORD(CRMUomschedule);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMUomschedule.GET(SavedCRMId);
-        CRMUnitGroupList.SetCurrentlyCoupledCRMUomschedule(OriginalCRMUomschedule);
+          IF OriginalCRMUomschedule.GET(SavedCRMId) THEN
+            CRMUnitGroupList.SetCurrentlyCoupledCRMUomschedule(OriginalCRMUomschedule);
       END;
       CRMUomschedule.SETVIEW(IntTableFilter);
       CRMUnitGroupList.SETTABLEVIEW(CRMUomschedule);
@@ -218,11 +220,11 @@
       CRMOpportunityList@1000 : Page 5343;
     BEGIN
       IF NOT ISNULLGUID(CRMId) THEN BEGIN
-        CRMOpportunity.GET(CRMId);
-        CRMOpportunityList.SETRECORD(CRMOpportunity);
+        IF CRMOpportunity.GET(CRMId) THEN
+          CRMOpportunityList.SETRECORD(CRMOpportunity);
         IF NOT ISNULLGUID(SavedCRMId) THEN
-          OriginalCRMOpportunity.GET(SavedCRMId);
-        CRMOpportunityList.SetCurrentlyCoupledCRMOpportunity(OriginalCRMOpportunity);
+          IF OriginalCRMOpportunity.GET(SavedCRMId) THEN
+            CRMOpportunityList.SetCurrentlyCoupledCRMOpportunity(OriginalCRMOpportunity);
       END;
       CRMOpportunity.SETVIEW(IntTableFilter);
       CRMOpportunityList.SETTABLEVIEW(CRMOpportunity);
@@ -246,6 +248,48 @@
       IF IntegrationTableMapping.FINDFIRST THEN
         EXIT(IntegrationTableMapping.GetIntegrationTableFilter);
       EXIT('');
+    END;
+
+    PROCEDURE GetIntegrationTableMappingView@11(TableId@1001 : Integer) : Text;
+    VAR
+      Field@1004 : Record 2000000041;
+      IntegrationTableMapping@1006 : Record 5335;
+      RecRef@1011 : ARRAY [2] OF RecordRef;
+      FieldRef@1003 : ARRAY [2] OF FieldRef;
+      FieldFilter@1005 : ARRAY [2] OF Text;
+    BEGIN
+      RecRef[1].OPEN(TableId);
+      RecRef[2].OPEN(TableId);
+
+      IntegrationTableMapping.SETRANGE("Synch. Codeunit ID",CODEUNIT::"CRM Integration Table Synch.");
+      IntegrationTableMapping.SETRANGE("Integration Table ID",TableId);
+      IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
+      IntegrationTableMapping.SETRANGE("Int. Table UID Field Type",Field.Type::GUID);
+      IF IntegrationTableMapping.FINDSET THEN
+        REPEAT
+          FieldFilter[2] := IntegrationTableMapping.GetIntegrationTableFilter;
+          IF FieldFilter[2] <> '' THEN BEGIN
+            RecRef[2].SETVIEW(FieldFilter[2]);
+
+            IF TypeHelper.FindFields(TableId,Field) THEN
+              REPEAT
+                FieldRef[1] := RecRef[1].FIELD(Field."No.");
+                FieldRef[2] := RecRef[2].FIELD(Field."No.");
+
+                FieldFilter[1] := FieldRef[1].GETFILTER;
+                FieldFilter[2] := FieldRef[2].GETFILTER;
+
+                IF FieldFilter[2] <> '' THEN
+                  IF FieldFilter[1] = '' THEN
+                    FieldRef[1].SETFILTER(FieldFilter[2])
+                  ELSE
+                    FieldRef[1].SETFILTER(STRSUBSTNO('%1|%2',FieldFilter[1],FieldFilter[2]));
+
+              UNTIL Field.NEXT = 0;
+          END;
+        UNTIL IntegrationTableMapping.NEXT = 0;
+
+      EXIT(RecRef[1].GETVIEW);
     END;
 
     BEGIN

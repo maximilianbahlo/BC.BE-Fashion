@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -105,13 +105,13 @@
     { 44  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
                                                    CaptionML=[DEU=Lieferbedingungscode;
                                                               ENU=Shipment Method Code] }
-    { 6500;   ;Serial No.          ;Code20        ;OnLookup=BEGIN
+    { 6500;   ;Serial No.          ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",0,"Serial No.");
                                                             END;
 
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 6501;   ;Lot No.             ;Code20        ;OnLookup=BEGIN
+    { 6501;   ;Lot No.             ;Code50        ;OnLookup=BEGIN
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",1,"Lot No.");
                                                             END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -435,7 +435,6 @@
         OutputText := SELECTSTR(InputInteger + 1,OptionString);
     END;
 
-    [Internal]
     PROCEDURE FieldOptionValueToText@26(InputInteger@1000 : Integer;OptionRecordId@1001 : Integer;OptionFieldId@1002 : Integer) OutputText : Text;
     VAR
       OptionString@1003 : Text;
@@ -630,14 +629,12 @@
         OutBoolean := '0';
     END;
 
-    [Internal]
     PROCEDURE PrepareFieldValueForXML@5(FldRef@1000 : FieldRef) OutText : Text;
     VAR
       RecID@1003 : RecordID;
       Date@1005 : Date;
       Time@1002 : Time;
       DateTime@1006 : DateTime;
-      Integer@1007 : Integer;
       BigInt@1001 : BigInteger;
       Decimal@1011 : Decimal;
       Bool@1004 : Boolean;
@@ -647,10 +644,7 @@
 
       CASE FORMAT(FldRef.TYPE) OF
         'Option':
-          BEGIN
-            EVALUATE(Integer,FORMAT(FldRef.VALUE));
-            OutText := FORMAT(Integer);
-          END;
+          OutText := FORMAT(FldRef);
         'Text','Code':
           OutText := FORMAT(FldRef.VALUE);
         'Date':
@@ -698,12 +692,11 @@
         ELSE BEGIN
           RecID := FldRef.RECORD.RECORDID;
           Field.GET(RecID.TABLENO,FldRef.NUMBER);
-          ERROR(STRSUBSTNO(Text003,Field."Field Caption",FldRef.RECORD.CAPTION));
+          ERROR(Text003,Field."Field Caption",FldRef.RECORD.CAPTION);
         END;
       END;
     END;
 
-    [Internal]
     PROCEDURE SetValueFormat@6(FormattedValue@1000 : Text;FldRef@1001 : FieldRef) OutText : Text;
     VAR
       RecID@1011 : RecordID;

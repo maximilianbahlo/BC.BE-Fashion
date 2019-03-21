@@ -1,10 +1,10 @@
-﻿OBJECT Page 9215 Res. All. per Service Matrix
+﻿OBJECT Page 9215 Res. All. per Service  Matrix
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -580,7 +580,6 @@
       Col31Visible@19075182 : Boolean INDATASET;
       Col32Visible@19075033 : Boolean INDATASET;
 
-    [Internal]
     PROCEDURE Load@1(VAR NewVerticalRec@1000 : Record 5900;VAR NewHorizontalRec@1001 : Record 5950;NewMatrixColumnCaptions@1002 : ARRAY [32] OF Text[10];VAR NewMatrixDateFilters@1003 : ARRAY [32] OF Record 2000000007;Periods@1004 : Integer);
     BEGIN
       Itterations := Periods;

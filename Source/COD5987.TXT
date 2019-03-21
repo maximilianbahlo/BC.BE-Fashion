@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -103,7 +103,6 @@
           Location.GET(LocationCode);
     END;
 
-    [Internal]
     PROCEDURE PostItemJnlLine@10(VAR ServiceLine@1000 : Record 5902;QtyToBeShipped@1001 : Decimal;QtyToBeShippedBase@1002 : Decimal;QtyToBeConsumed@1016 : Decimal;QtyToBeConsumedBase@1017 : Decimal;QtyToBeInvoiced@1003 : Decimal;QtyToBeInvoicedBase@1004 : Decimal;ItemLedgShptEntryNo@1005 : Integer;VAR TrackingSpecification@1009 : Record 336;VAR TempTrackingSpecificationInv@1024 : Record 336;VAR TempHandlingSpecification@1023 : Record 336;VAR TempTrackingSpecification@1008 : TEMPORARY Record 336;VAR ServShptHeader@1006 : Record 5990;ServShptLineDocNo@1022 : Code[20]) : Integer;
     VAR
       ItemJnlLine@1014 : Record 83;
@@ -306,10 +305,10 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PostInvoicePostBufferLine@2(VAR InvoicePostBuffer@1002 : Record 49;DocType@1003 : Integer;DocNo@1004 : Code[20];ExtDocNo@1005 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
+      GLEntryNo@1001 : Integer;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -323,11 +322,12 @@
         CopyFromInvoicePostBuffer(InvoicePostBuffer);
         "Gen. Posting Type" := "Gen. Posting Type"::Sale;
 
-        GenJnlPostLine.RunWithCheck(GenJnlLine);
+        OnBeforePostInvoicePostBuffer(GenJnlLine,InvoicePostBuffer,ServiceHeader,GenJnlPostLine);
+        GLEntryNo := GenJnlPostLine.RunWithCheck(GenJnlLine);
+        OnAfterPostInvoicePostBuffer(GenJnlLine,InvoicePostBuffer,ServiceHeader,GLEntryNo,GenJnlPostLine);
       END;
     END;
 
-    [Internal]
     PROCEDURE PostCustomerEntry@3(VAR TotalServiceLine@1004 : Record 5902;VAR TotalServiceLineLCY@1005 : Record 5902;DocType@1003 : Integer;DocNo@1002 : Code[20];ExtDocNo@1001 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
@@ -360,7 +360,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PostBalancingEntry@11(VAR TotalServiceLine@1002 : Record 5902;VAR TotalServiceLineLCY@1006 : Record 5902;DocType@1005 : Integer;DocNo@1004 : Code[20];ExtDocNo@1003 : Code[20]);
     VAR
       CustLedgEntry@1000 : Record 21;
@@ -499,27 +498,23 @@
       ServLedgEntryPostSale.FinishServiceRegister(nextServEntryNo,nextWarrantyEntryNo);
     END;
 
-    [Internal]
     PROCEDURE InsertServLedgerEntry@6(VAR NextEntryNo@1002 : Integer;VAR ServiceHeader@1006 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1001 : Decimal;DocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
         ServLedgEntryPostSale.InsertServLedgerEntry(NextEntryNo,ServiceHeader,ServiceLine,ServItemLine,Qty,DocNo));
     END;
 
-    [Internal]
     PROCEDURE InsertServLedgerEntrySale@16(VAR passedNextEntryNo@1005 : Integer;VAR ServHeader@1004 : Record 5900;VAR ServLine@1003 : Record 5902;VAR ServItemLine@1006 : Record 5901;Qty@1002 : Decimal;QtyToCharge@1001 : Decimal;GenJnlLineDocNo@1000 : Code[20];DocLineNo@1007 : Integer);
     BEGIN
       ServLedgEntryPostSale.InsertServLedgerEntrySale(
         passedNextEntryNo,ServHeader,ServLine,ServItemLine,Qty,QtyToCharge,GenJnlLineDocNo,DocLineNo);
     END;
 
-    [Internal]
     PROCEDURE CreateCreditEntry@20(VAR passedNextEntryNo@1003 : Integer;VAR ServHeader@1002 : Record 5900;VAR ServLine@1001 : Record 5902;GenJnlLineDocNo@1000 : Code[20]);
     BEGIN
       ServLedgEntryPostSale.CreateCreditEntry(passedNextEntryNo,ServHeader,ServLine,GenJnlLineDocNo);
     END;
 
-    [Internal]
     PROCEDURE InsertWarrantyLedgerEntry@1(VAR NextWarrantyEntryNo@1001 : Integer;VAR ServiceHeader@1002 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1006 : Decimal;GenJnlLineDocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
@@ -569,14 +564,13 @@
       TempValueEntryRelation.DELETEALL;
     END;
 
-    [Internal]
     PROCEDURE PostJobJnlLine@38(VAR ServHeader@1004 : Record 5900;ServLine@1012 : Record 5902;QtyToBeConsumed@1018 : Decimal) : Boolean;
     VAR
       JobJnlLine@1000 : Record 210;
       SourceCodeSetup@1006 : Record 242;
       ServiceCost@1011 : Record 5905;
       Job@1016 : Record 167;
-      JT@1015 : Record 1001;
+      JobTask@1015 : Record 1001;
       Item@1017 : Record 27;
       JobJnlPostLine@1008 : Codeunit 1012;
       CurrencyFactor@1001 : Decimal;
@@ -588,14 +582,12 @@
 
         TESTFIELD("Job Task No.");
         Job.LOCKTABLE;
-        JT.LOCKTABLE;
+        JobTask.LOCKTABLE;
         Job.GET("Job No.");
-        JT.GET("Job No.","Job Task No.");
+        JobTask.GET("Job No.","Job Task No.");
 
         JobJnlLine.INIT;
-
         JobJnlLine.DontCheckStdCost;
-
         JobJnlLine.VALIDATE("Job No.","Job No.");
         JobJnlLine.VALIDATE("Job Task No.","Job Task No.");
         JobJnlLine.VALIDATE("Line Type","Job Line Type");
@@ -618,21 +610,18 @@
               JobJnlLine."No." := ServiceCost."Account No.";
             END;
         END; // Case Type
+
         JobJnlLine.VALIDATE("No.");
         JobJnlLine.Description := Description;
         JobJnlLine."Description 2" := "Description 2";
-
         JobJnlLine."Variant Code" := "Variant Code";
-
         JobJnlLine."Unit of Measure Code" := "Unit of Measure Code";
         JobJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         JobJnlLine.VALIDATE(Quantity,-QtyToBeConsumed);
-
         JobJnlLine."Document No." := ServHeader."Shipping No.";
         JobJnlLine."Service Order No." := "Document No.";
         JobJnlLine."External Document No." := ServHeader."Shipping No.";
         JobJnlLine."Posted Service Shipment No." := ServHeader."Shipping No.";
-
         IF Type = Type::Item THEN BEGIN
           Item.GET("No.");
           IF Item."Costing Method" = Item."Costing Method"::Standard THEN
@@ -641,7 +630,6 @@
             JobJnlLine.VALIDATE("Unit Cost (LCY)","Unit Cost (LCY)")
         END ELSE
           JobJnlLine.VALIDATE("Unit Cost (LCY)","Unit Cost (LCY)");
-
         IF "Currency Code" = Job."Currency Code" THEN
           JobJnlLine.VALIDATE("Unit Price","Unit Price");
         IF "Currency Code" <> '' THEN BEGIN
@@ -654,29 +642,23 @@
           JobJnlLine.VALIDATE("Unit Price (LCY)",UnitPriceLCY);
         END ELSE
           JobJnlLine.VALIDATE("Unit Price (LCY)","Unit Price");
-
         JobJnlLine.VALIDATE("Line Discount %","Line Discount %");
-
         JobJnlLine."Job Planning Line No." := "Job Planning Line No.";
         JobJnlLine."Remaining Qty." := "Job Remaining Qty.";
         JobJnlLine."Remaining Qty. (Base)" := "Job Remaining Qty. (Base)";
-
         JobJnlLine."Location Code" := "Location Code";
         JobJnlLine."Entry Type" := JobJnlLine."Entry Type"::Usage;
-
         JobJnlLine."Posting Group" := "Posting Group";
         JobJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
         JobJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         JobJnlLine."Customer Price Group" := "Customer Price Group";
-
         SourceCodeSetup.GET;
         JobJnlLine."Source Code" := SourceCodeSetup."Service Management";
-
         JobJnlLine."Work Type Code" := "Work Type Code";
-
         JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
         JobJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         JobJnlLine."Dimension Set ID" := "Dimension Set ID";
+        OnAfterTransferValuesToJobJnlLine(JobJnlLine,ServLine);
       END;
 
       JobJnlPostLine.RunWithCheck(JobJnlLine);
@@ -687,6 +669,21 @@
     PROCEDURE SetPostingDate@39(PostingDate@1000 : Date);
     BEGIN
       ServiceLinePostingDate := PostingDate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostInvoicePostBuffer@26(VAR GenJournalLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;ServiceHeader@1002 : Record 5900;GLEntryNo@1003 : Integer;VAR GenJnlPostLine@1004 : Codeunit 12);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferValuesToJobJnlLine@27(VAR JobJournalLine@1000 : Record 210;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostInvoicePostBuffer@25(VAR GenJournalLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;ServiceHeader@1002 : Record 5900;VAR GenJnlPostLine@1003 : Codeunit 12);
+    BEGIN
     END;
 
     BEGIN

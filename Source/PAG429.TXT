@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebiete;
                ENU=Territories];
+    ApplicationArea=#RelationshipMgmt;
     SourceTable=Table286;
     PageType=List;
+    UsageCategory=Lists;
   }
   CONTROLS
   {
@@ -24,13 +26,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Gebietscode an.;
                            ENU=Specifies a territory code.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Gebiets an.;
                            ENU=Specifies a description of the territory.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

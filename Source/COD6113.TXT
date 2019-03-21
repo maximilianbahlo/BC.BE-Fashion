@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -430,6 +430,31 @@
     END;
 
     [External]
+    PROCEDURE CreateBOMComponent@21(ComponentItemNo@1003 : Code[20];Quantity@1002 : Decimal;Position@1004 : Code[10];BOMType@1006 : Option);
+    VAR
+      BOMComponent@1000 : Record 90;
+      LineNo@1001 : Integer;
+    BEGIN
+      IF NOT ItemIsSet THEN
+        ERROR(InternalItemNotSetErr);
+
+      BOMComponent.SETRANGE("Parent Item No.",GlobalItem."No.");
+      IF BOMComponent.FINDLAST THEN
+        LineNo := BOMComponent."Line No." + 1000
+      ELSE
+        LineNo := 1000;
+
+      BOMComponent.INIT;
+      BOMComponent.VALIDATE("Parent Item No.",GlobalItem."No.");
+      BOMComponent.VALIDATE("Line No.",LineNo);
+      BOMComponent.VALIDATE(Type,BOMType);
+      BOMComponent.VALIDATE("No.",ComponentItemNo);
+      BOMComponent.VALIDATE("Quantity per",Quantity);
+      BOMComponent.VALIDATE(Position,Position);
+      BOMComponent.INSERT(TRUE);
+    END;
+
+    [External]
     PROCEDURE SetItemTrackingCode@13(TrackingCodeToSet@1002 : Code[10]);
     BEGIN
       IF NOT ItemIsSet THEN
@@ -445,6 +470,25 @@
         ERROR(InternalItemNotSetErr);
 
       GlobalItem.VALIDATE("Base Unit of Measure",BaseUnitOfMeasureToSet);
+    END;
+
+    [External]
+    PROCEDURE SetPurchUnitOfMeasure@59(PurchUnitOfMeasureToSet@1002 : Code[10]);
+    VAR
+      ItemUnitOfMeasure@1000 : Record 5404;
+    BEGIN
+      IF NOT ItemIsSet THEN
+        ERROR(InternalItemNotSetErr);
+
+      IF NOT ItemUnitOfMeasure.GET(GlobalItem."No.",PurchUnitOfMeasureToSet) THEN BEGIN
+        ItemUnitOfMeasure.INIT;
+        ItemUnitOfMeasure.VALIDATE("Item No.",GlobalItem."No.");
+        ItemUnitOfMeasure.VALIDATE(Code,PurchUnitOfMeasureToSet);
+        ItemUnitOfMeasure.VALIDATE("Qty. per Unit of Measure",1);
+        ItemUnitOfMeasure.INSERT;
+      END;
+
+      GlobalItem.VALIDATE("Purch. Unit of Measure",PurchUnitOfMeasureToSet);
     END;
 
     [External]
@@ -587,6 +631,24 @@
     END;
 
     [External]
+    PROCEDURE SetUnitPrice@20(UnitPriceToSet@1000 : Decimal);
+    BEGIN
+      IF NOT ItemIsSet THEN
+        ERROR(InternalItemNotSetErr);
+
+      GlobalItem.VALIDATE("Unit Price",UnitPriceToSet);
+    END;
+
+    [External]
+    PROCEDURE SetUnitListPrice@22(UnitListPriceToSet@1000 : Decimal);
+    BEGIN
+      IF NOT ItemIsSet THEN
+        ERROR(InternalItemNotSetErr);
+
+      GlobalItem.VALIDATE("Unit List Price",UnitListPriceToSet);
+    END;
+
+    [External]
     PROCEDURE SetLastDateModified@42(LastDateModifiedToSet@1000 : Date);
     BEGIN
       IF NOT ItemIsSet THEN
@@ -660,6 +722,15 @@
       GlobalItem.VALIDATE("Gen. Prod. Posting Group",GenProductPostingGroupCode);
 
       EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SetSearchDescription@58(SearchDescriptionToSet@1000 : Code[50]);
+    BEGIN
+      IF NOT ItemIsSet THEN
+        ERROR(InternalItemNotSetErr);
+
+      GlobalItem.VALIDATE("Search Description",SearchDescriptionToSet);
     END;
 
     [Integration(TRUE)]

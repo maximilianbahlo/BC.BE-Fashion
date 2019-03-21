@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN7.04;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -88,8 +88,8 @@
                                                               ENU=Copy Comments Order to Rcpt.] }
     { 5718;   ;Nonstock Item Nos.  ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5718=R;
-                                                   CaptionML=[DEU=Katalogartikelnummern;
-                                                              ENU=Nonstock Item Nos.] }
+                                                   CaptionML=[DEU=Katalogartikelnr.;
+                                                              ENU=Catalog Item Nos.] }
     { 5790;   ;Outbound Whse. Handling Time;DateFormula;
                                                    AccessByPermission=TableData 14=R;
                                                    CaptionML=[DEU=Ausgeh. Lagerdurchlaufzeit;
@@ -116,7 +116,7 @@
                                                    OptionCaptionML=[DEU=FIFO,LIFO,Spezifisch,Durchschnitt,Standard;
                                                                     ENU=FIFO,LIFO,Specific,Average,Standard];
                                                    OptionString=FIFO,LIFO,Specific,Average,Standard }
-    { 5804;   ;Average Cost Calc. Type;Option     ;InitValue=Item;
+    { 5804;   ;Average Cost Calc. Type;Option     ;InitValue=Item & Location & Variant;
                                                    OnValidate=BEGIN
                                                                 TESTFIELD("Average Cost Calc. Type");
                                                                 IF "Average Cost Calc. Type" <> xRec."Average Cost Calc. Type" THEN
@@ -180,12 +180,6 @@
     { 5005352;;Posted Phys. Inv. Order Nos.;Code20;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Inventurauftrag Nummern;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
-    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
-                                                              ENU=Logo Position on Documents];
-                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
-                                                                    ENU=No Logo,Left,Center,Right];
-                                                   OptionString=No Logo,Left,Center,Right;
-                                                   Description=FN }
   }
   KEYS
   {

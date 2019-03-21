@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -46,17 +46,13 @@
                                           SalesLine.SETRANGE("Qty. Shipped Not Invoiced");
                                           SalesLine2.SETRANGE("Blanket Order No.","No.");
                                           IF NOT SalesLine2.FINDFIRST THEN BEGIN
+                                            ArchiveManagement.AutoArchiveSalesDocument("Sales Header");
                                             SalesLine.SETFILTER("Qty. to Assemble to Order",'<>0');
                                             IF SalesLine.FINDSET THEN
                                               REPEAT
                                                 ATOLink.DeleteAsmFromSalesLine(SalesLine);
                                               UNTIL SalesLine.NEXT = 0;
                                             SalesLine.SETRANGE("Qty. to Assemble to Order");
-
-                                            SalesSetup.GET;
-                                            IF SalesSetup."Archiving Blanket Sales Order" THEN
-                                              ArchiveManagement.ArchSalesDocumentNoConfirm("Sales Header");
-
                                             SalesLine.DELETEALL;
 
                                             SalesCommentLine.SETRANGE("Document Type","Document Type");
@@ -65,6 +61,7 @@
 
                                             ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
+                                            OnBeforeDeleteSalesHeader("Sales Header");
                                             DELETE;
 
                                             COMMIT;
@@ -97,9 +94,13 @@
       SalesLine@1001 : Record 37;
       SalesLine2@1002 : Record 37;
       SalesCommentLine@1003 : Record 44;
+      ArchiveManagement@1007 : Codeunit 5063;
       Window@1005 : Dialog;
-      SalesSetup@1140000 : Record 311;
-      ArchiveManagement@1140001 : Codeunit 5063;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteSalesHeader@1(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=WIP berechnen Projekt;
                ENU=Job Calculate WIP];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
     OnPreReport=VAR
                   NewNoSeriesCode@1000 : Code[20];
@@ -55,6 +56,7 @@
                      MESSAGE(Text001);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

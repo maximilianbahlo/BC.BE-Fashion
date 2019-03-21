@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                                  ENU=Insert &Items];
                       ToolTipML=[DEU=Fügt einen oder mehrere Artikel ein, die im Verkaufsanalysebericht berücksichtigt werden sollen.;
                                  ENU=Insert one or more items that you want to include in the sales analysis report.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=Item;
                       OnAction=BEGIN
                                  InsertLine(0);
@@ -65,7 +65,7 @@
                                  ENU=Insert Ite&m Groups];
                       ToolTipML=[DEU=Fügt eine oder mehrere Artikelgruppen ein, die im Verkaufsanalysebericht berücksichtigt werden sollen.;
                                  ENU=Insert one or more item groups that you want to include in the sales analysis report.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=ItemGroup;
                       OnAction=BEGIN
                                  InsertLine(3);
@@ -77,7 +77,7 @@
                                  ENU=Renumber Lines];
                       ToolTipML=[DEU=Nummeriert Zeilen im Analysebericht fortlaufend ab einer Nummer, die Sie angeben, neu.;
                                  ENU=Renumber lines in the analysis report sequentially from a number that you specify.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#InventoryAnalysis;
                       Image=Refresh;
                       OnAction=VAR
                                  AnalysisLine@1000 : Record 7114;
@@ -101,7 +101,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
                            ENU=Specifies the name of the record.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=CurrentAnalysisLineTempl;
                 OnValidate=BEGIN
                              AnalysisReportMgt.CheckAnalysisLineTemplName(CurrentAnalysisLineTempl,Rec);
@@ -123,7 +123,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Zeilenreferenznummer für die Analysezeile an.;
                            ENU=Specifies a row reference number for the analysis line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr="Row Ref. No.";
                 StyleExpr='Strong';
                 OnValidate=BEGIN
@@ -134,7 +134,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Analysezeile an.;
                            ENU=Specifies a description for the analysis line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Description;
                 StyleExpr='Strong' }
 
@@ -143,13 +143,13 @@
                            ENU=Specifies the type of totaling for the analysis line. The type determines which items within the totaling range that you specify in the Range field will be totaled.];
                 OptionCaptionML=[DEU=Artikel,Artikelgruppe,,,,,Formel;
                                  ENU=Item,Item Group,,,,,Formula];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer oder Formel der Art an, die zur Berechnung der Summe für diese Zeile verwendet werden soll.;
                            ENU=Specifies the number or formula of the type to use to calculate the total for this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Range;
                 OnLookup=BEGIN
                            EXIT(LookupTotalingRange(Text));
@@ -189,44 +189,44 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob beim Drucken des Analyseberichts nach der aktuellen Zeile ein Seitenumbruch eingefügt werden soll.;
                            ENU=Specifies if you want a page break after the current line when you print the analysis report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr="New Page" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Analysezeile beim Drucken des Berichts berücksichtigt werden soll.;
                            ENU=Specifies whether you want the analysis line to be included when you print the report.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Show }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile fett gedruckt werden sollen.;
                            ENU=Specifies if you want the amounts in this line to be printed in bold.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Bold }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einrückung der Zeile an.;
                            ENU=Specifies the indentation of the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Indentation;
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile kursiv gedruckt werden sollen.;
                            ENU=Specifies if you want the amounts in this line to be printed in italics.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Italic }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile beim Drucken unterstrichen werden sollen.;
                            ENU=Specifies if you want the amounts in this line to be underlined when printed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr=Underline }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Verkäufe und Abgänge als positive Beträge und Einkäufe und Zugänge als negative Beträge angezeigt werden sollen.;
                            ENU=Specifies if you want sales and negative adjustments to be shown as positive amounts and purchases and positive adjustments to be shown as negative amounts.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#InventoryAnalysis;
                 SourceExpr="Show Opposite Sign" }
 
     { 1900000007;0;Container;

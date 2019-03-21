@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -200,29 +200,35 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Custom 1" }
 
-    { 34  ;4   ;Field     ;
-                ToolTipML=[DEU=Gibt den Buchwert der Anlage an.;
-                           ENU=Specifies the book value for the fixed asset.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Book Value" }
-
     { 36  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt den geschätzten verbleibenden Wert einer Anlage an, der nicht mehr verwendet werden kann.;
                            ENU=Specifies the estimated residual value of a fixed asset when it can no longer be used.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Salvage Value" }
 
-    { 38  ;4   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage an.;
-                           ENU=Specifies the depreciable basis amount for the fixed asset.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Depreciable Basis" }
-
     { 41  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtsumme der auf diese Anlage gebuchten Sonderabschreibungsposten 2 in MW an.;
                            ENU=Specifies the total LCY amount for custom 2 entries for the fixed asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Custom 2" }
+
+    { 2   ;2   ;Group     ;
+                GroupType=FixedLayout }
+
+    { 3   ;3   ;Group     ;
+                GroupType=Group }
+
+    { 34  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Buchwert der Anlage an.;
+                           ENU=Specifies the book value for the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Book Value" }
+
+    { 38  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage an.;
+                           ENU=Specifies the depreciable basis amount for the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciable Basis" }
 
     { 43  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt die gesamten Wartungskosten der Anlage an.;

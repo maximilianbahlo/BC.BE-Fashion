@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -13,9 +13,12 @@
                ENU=Sales - Credit Memo];
     OnInitReport=BEGIN
                    GLSetup.GET;
+                   CompanyInfo.SETAUTOCALCFIELDS(Picture);
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    CompanyInfo.VerifyAndSetPaymentInfo;
+                   TempBlobCompanyLogo.Blob := CompanyInfo.Picture;
+                   TempBlobCompanyLogo.INSERT;
                  END;
 
     OnPreReport=BEGIN
@@ -27,6 +30,21 @@
 
                   CompanyLogoPosition := SalesSetup."Logo Position on Documents";
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF Header.FINDSET THEN
+                       REPEAT
+                         IF Header."Bill-to Contact No." <> '' THEN
+                           SegManagement.LogDocument(
+                             6,Header."No.",0,0,DATABASE::Contact,Header."Bill-to Contact No.",Header."Salesperson Code",
+                             Header."Campaign No.",Header."Posting Description",'')
+                         ELSE
+                           SegManagement.LogDocument(
+                             6,Header."No.",0,0,DATABASE::Customer,Header."Bill-to Customer No.",Header."Salesperson Code",
+                             Header."Campaign No.",Header."Posting Description",'');
+                       UNTIL Header.NEXT = 0;
+                 END;
 
     PreviewMode=PrintLayout;
     DefaultLayout=Word;
@@ -46,7 +64,7 @@
                OnAfterGetRecord=VAR
                                   CurrencyExchangeRate@1000 : Record 330;
                                 BEGIN
-                                  IF NOT CurrReport.PREVIEW THEN
+                                  IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Sales Cr. Memo-Printed",Header);
 
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
@@ -62,17 +80,6 @@
                                     CalculatedExchRate :=
                                       ROUND(1 / "Currency Factor" * CurrencyExchangeRate."Exchange Rate Amount",0.000001);
                                     ExchangeRateText := STRSUBSTNO(ExchangeRateTxt,CalculatedExchRate,CurrencyExchangeRate."Exchange Rate Amount");
-                                  END;
-
-                                  IF LogInteraction AND NOT CurrReport.PREVIEW THEN BEGIN
-                                    IF "Bill-to Contact No." <> '' THEN
-                                      SegManagement.LogDocument(
-                                        6,"No.",0,0,DATABASE::Contact,"Bill-to Contact No.","Salesperson Code",
-                                        "Campaign No.","Posting Description",'')
-                                    ELSE
-                                      SegManagement.LogDocument(
-                                        6,"No.",0,0,DATABASE::Customer,"Bill-to Customer No.","Salesperson Code",
-                                        "Campaign No.","Posting Description",'');
                                   END;
 
                                   TotalSubTotal := 0;
@@ -433,7 +440,7 @@
                                TransHeaderAmount := 0;
                                PrevLineAmount := 0;
                                FirstLineHasBeenOutput := FALSE;
-                               CompanyInfo.CALCFIELDS(Picture);
+                               CompanyInfo.Picture := TempBlobCompanyLogo.Blob;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -624,11 +631,9 @@
                SourceExpr=Quantity }
 
     { 61  ;3   ;Column  ;UnitOfMeasure_AssemblyLine;
-               DecimalPlaces=0:5;
                SourceExpr=GetUOMText("Unit of Measure Code") }
 
     { 178 ;3   ;Column  ;VariantCode_AssemblyLine;
-               DecimalPlaces=0:5;
                SourceExpr="Variant Code" }
 
     { 6558;1   ;DataItem;VATAmountLine       ;
@@ -922,7 +927,7 @@
   {
     VAR
       SalesCreditMemoNoLbl@1004 : TextConst 'DEU=Verkauf - Gutschrift %1;ENU=Sales - Credit Memo %1';
-      SalespersonLbl@1003 : TextConst 'DEU=Vertriebsmitarbeiter;ENU=Sales person';
+      SalespersonLbl@1003 : TextConst 'DEU=Verkäufer;ENU=Sales person';
       CompanyInfoBankAccNoLbl@1045 : TextConst 'DEU=Kontonr.;ENU=Account No.';
       CompanyInfoBankNameLbl@1046 : TextConst 'DEU=Bank;ENU=Bank';
       CompanyInfoGiroNoLbl@1049 : TextConst 'DEU=Postgirokontonr.;ENU=Giro No.';
@@ -959,6 +964,7 @@
       PaymentTerms@1009 : Record 3;
       PaymentMethod@1038 : Record 289;
       SalespersonPurchaser@1010 : Record 13;
+      TempBlobCompanyLogo@1200 : TEMPORARY Record 99008535;
       CompanyInfo@1011 : Record 79;
       SalesSetup@1048 : Record 311;
       Cust@1012 : Record 18;
@@ -968,9 +974,9 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1054 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[90];
+      ShipToAddr@1022 : ARRAY [8] OF Text[90];
+      CompanyAddr@1023 : ARRAY [8] OF Text[90];
       SalesPersonText@1025 : Text[30];
       TotalText@1028 : Text[50];
       TotalExclVATText@1029 : Text[50];
@@ -1052,6 +1058,13 @@
       EXIT(Header."Posting Date");
     END;
 
+    LOCAL PROCEDURE IsReportInPreviewMode@7() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
+    END;
+
     LOCAL PROCEDURE DocumentCaption@4() : Text[250];
     BEGIN
       IF Header."Prepayment Credit Memo" THEN
@@ -1101,10 +1114,11 @@
         FormatDocument.SetTotalLabels("Currency Code",TotalText,TotalInclVATText,TotalExclVATText);
         FormatDocument.SetSalesPerson(SalespersonPurchaser,"Salesperson Code",SalesPersonText);
         FormatDocument.SetPaymentTerms(PaymentTerms,"Payment Terms Code","Language Code");
-        FormatDocument.SetPaymentMethod(PaymentMethod,"Payment Method Code");
+        FormatDocument.SetPaymentMethod(PaymentMethod,"Payment Method Code","Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod,"Shipment Method Code","Language Code");
 
-        FormatDocument.SetText("Applies-to Doc. No." <> '',STRSUBSTNO('%1 %2',FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
+        AppliesToText :=
+          FormatDocument.SetText("Applies-to Doc. No." <> '',STRSUBSTNO('%1 %2',FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
       END;
     END;
 
@@ -8720,9 +8734,6 @@
                               </Style>
                             </Textbox>
                           </ReportItems>
-                          <PageBreak>
-                            <BreakLocation>End</BreakLocation>
-                          </PageBreak>
                           <KeepTogether>true</KeepTogether>
                           <OmitBorderOnPageBreak>true</OmitBorderOnPageBreak>
                           <Style>

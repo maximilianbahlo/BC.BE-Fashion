@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Bewertung der vollständigen CRM- Synchronisierung;
-               ENU=CRM Full Synch. Review];
+    CaptionML=[DEU=Bewertung der vollständigen Synchronisierung mit Dynamics 365 for Sales;
+               ENU=Dynamics 365 for Sales Full Synch. Review];
     SourceTable=Table5373;
     PageType=Worksheet;
     OnOpenPage=BEGIN
@@ -31,8 +31,8 @@
                       Name=Start;
                       CaptionML=[DEU=Starten;
                                  ENU=Start];
-                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition auf der Seite "Integrationstabellenzuordnungen".;
-                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics 365 for Sales entities, as defined on the Integration Table Mappings page.];
+                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Business Central-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition auf der Seite "Integrationstabellenzuordnungen".;
+                                 ENU=Start all the default integration jobs for synchronizing Business Central record types and Dynamics 365 for Sales entities, as defined on the Integration Table Mappings page.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=ActionStartEnabled;

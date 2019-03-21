@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1612=rimd;
-    CaptionML=[DEU=Dynamics CRM-Administratoranmeldeinformationen;
-               ENU=Dynamics CRM Admin Credentials];
+    CaptionML=[DEU=Dynamics 365 for Sales-Administratoranmeldeinformationen;
+               ENU=Dynamics 365 for Sales Admin Credentials];
     SourceTable=Table1612;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;

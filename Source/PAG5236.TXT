@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Personaleinheiten;
                ENU=Human Resource Units of Measure];
+    ApplicationArea=#Advanced;
     SourceTable=Table5220;
     PageType=List;
+    UsageCategory=Administration;
   }
   CONTROLS
   {
@@ -24,13 +26,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen der Einheitencodes an.;
                            ENU=Specifies one of the unit of measure codes.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge pro Einheit an.;
                            ENU=Specifies the quantity, per unit of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Qty. per Unit of Measure" }
 
     { 1900000007;0;Container;

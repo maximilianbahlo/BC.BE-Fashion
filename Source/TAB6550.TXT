@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,7 @@
                                                               ENU=Source Prod. Order Line] }
     { 15  ;   ;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunftsref.-Nr.;
                                                               ENU=Source Ref. No.] }
-    { 24  ;   ;Serial No.          ;Code20        ;OnValidate=BEGIN
+    { 24  ;   ;Serial No.          ;Code50        ;OnValidate=BEGIN
                                                                 IF "Serial No." <> xRec."Serial No." THEN BEGIN
                                                                   TESTFIELD("Quantity Handled (Base)",0);
                                                                   IF IsReclass("Source Type","Source Batch Name") THEN
@@ -124,9 +124,9 @@
                                                                     ENU=,ExpDate blocked];
                                                    OptionString=,ExpDate blocked;
                                                    Editable=No }
-    { 80  ;   ;New Serial No.      ;Code20        ;CaptionML=[DEU=Neue Seriennr.;
+    { 80  ;   ;New Serial No.      ;Code50        ;CaptionML=[DEU=Neue Seriennr.;
                                                               ENU=New Serial No.] }
-    { 81  ;   ;New Lot No.         ;Code20        ;CaptionML=[DEU=Neue Chargennr.;
+    { 81  ;   ;New Lot No.         ;Code50        ;CaptionML=[DEU=Neue Chargennr.;
                                                               ENU=New Lot No.] }
     { 90  ;   ;Source Type Filter  ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Herkunftsartenfilter;
@@ -159,7 +159,7 @@
     { 94  ;   ;Created by Whse. Activity Line;Boolean;
                                                    CaptionML=[DEU=Erstellt durch Lageraktivitätszeile;
                                                               ENU=Created by Whse. Activity Line] }
-    { 5400;   ;Lot No.             ;Code20        ;OnValidate=BEGIN
+    { 5400;   ;Lot No.             ;Code50        ;OnValidate=BEGIN
                                                                 IF "Lot No." <> xRec."Lot No." THEN BEGIN
                                                                   TESTFIELD("Quantity Handled (Base)",0);
                                                                   IF IsReclass("Source Type","Source Batch Name") THEN
@@ -331,6 +331,8 @@
       "Lot No." := ItemLedgerEntry."Lot No.";
       "Warranty Date" := ItemLedgerEntry."Warranty Date";
       "Expiration Date" := ItemLedgerEntry."Expiration Date";
+
+      OnAfterCopyTrackingFromItemLedgEntry(Rec,ItemLedgerEntry);
     END;
 
     [External]
@@ -340,6 +342,8 @@
       "Lot No." := ReservEntry."Lot No.";
       "Warranty Date" := ReservEntry."Warranty Date";
       "Expiration Date" := ReservEntry."Expiration Date";
+
+      OnAfterCopyTrackingFromReservEntry(Rec,ReservEntry);
     END;
 
     [External]
@@ -377,7 +381,7 @@
     END;
 
     [External]
-    PROCEDURE SetTracking@5(SerialNo@1001 : Code[20];LotNo@1000 : Code[20];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
+    PROCEDURE SetTracking@5(SerialNo@1001 : Code[50];LotNo@1000 : Code[50];WarrantyDate@1002 : Date;ExpirationDate@1003 : Date);
     BEGIN
       "Serial No." := SerialNo;
       "Lot No." := LotNo;
@@ -386,7 +390,7 @@
     END;
 
     [External]
-    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    PROCEDURE SetTrackingFilter@34(SerialNo@1000 : Code[50];LotNo@1001 : Code[50]);
     BEGIN
       SETRANGE("Serial No.",SerialNo);
       SETRANGE("Lot No.",LotNo);
@@ -417,6 +421,16 @@
     PROCEDURE TrackingExists@3() : Boolean;
     BEGIN
       EXIT(("Lot No." <> '') OR ("Serial No." <> ''));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromItemLedgEntry@11(VAR WhseItemTrackingLine@1000 : Record 6550;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyTrackingFromReservEntry@12(VAR WhseItemTrackingLine@1000 : Record 6550;ReservationEntry@1001 : Record 337);
+    BEGIN
     END;
 
     BEGIN

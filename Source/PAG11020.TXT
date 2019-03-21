@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.21836;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,13 @@
                ENU=Certificates];
     SourceTable=Table11014;
     PageType=List;
+    OnOpenPage=VAR
+                 PermissionManager@1140000 : Codeunit 9002;
+               BEGIN
+                 IF PermissionManager.SoftwareAsAService THEN
+                   ERROR(NotAvailableErr);
+               END;
+
     OnAfterGetRecord=BEGIN
                        IsPFXUploaded := "PFX File".HASVALUE;
                        IsElsterCertUploaded := "Elster Certificate".HASVALUE;
@@ -43,6 +50,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Certificate;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TempBlob@1140004 : Record 99008535;
                                BEGIN
@@ -62,6 +70,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=EncryptionKeys;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TempBlob@1140002 : Record 99008535;
                                BEGIN
@@ -73,7 +82,7 @@
                                END;
                                 }
       { 1140003 ;1   ;Action    ;
-                      Name=Set Pfx File Password;
+                      Name=Set PFX File Password;
                       CaptionML=[DEU=Kennwort der PFX-Datei festlegen;
                                  ENU=Set PFX File Password];
                       ToolTipML=[DEU=Definiert ein Kennwort für den Zugriff auf die PFX-Datei.;
@@ -82,6 +91,7 @@
                       RunPageOnRec=Yes;
                       Promoted=Yes;
                       Image=ServiceCode;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  SetElsterPassword@1140000 : Page 11022;
                                BEGIN
@@ -98,6 +108,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=EncryptionKeys;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TempBlob@1140002 : Record 99008535;
                                BEGIN
@@ -110,14 +121,15 @@
                                 }
       { 1140007 ;1   ;Action    ;
                       Name=Set Client PFX File Password;
-                      CaptionML=[DEU=Set Client File Password;
+                      CaptionML=[DEU=Kennwort für Clientdatei festlegen;
                                  ENU=Set Client File Password];
-                      ToolTipML=[DEU=Define a password for accessing the Client Certificate file.;
+                      ToolTipML=[DEU=Ein Kennwort für den Zugriff auf die Clientzertifikatsdatei festlegen.;
                                  ENU=Define a password for accessing the Client Certificate file.];
                       ApplicationArea=#Basic,#Suite;
                       RunPageOnRec=Yes;
                       Promoted=Yes;
                       Image=ServiceCode;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  SetElsterPassword@1140000 : Page 11022;
                                BEGIN
@@ -184,6 +196,7 @@
       ElsterCertUploadedMsg@1140008 : TextConst 'DEU=Das Elster-Zertifikat wurde hochgeladen.;ENU=The Elster Certificate was successfully uploaded.';
       PFXFileUploadedMsg@1140009 : TextConst 'DEU=Die PFX-Datei wurde hochgeladen.;ENU=The PFX File was successfully uploaded.';
       IsClientCertUploaded@1140013 : Boolean;
+      NotAvailableErr@1140012 : TextConst 'DEU=Diese Funktion steht in der Online-Version von Business Central nicht zur Verfügung.;ENU=This functionality is not available in the online version of Business Central.';
 
     BEGIN
     END.

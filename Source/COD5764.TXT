@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
-    Time=16:22:57;
-    Version List=NAVW111.00,FN11.00;
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,35 +27,25 @@
     LOCAL PROCEDURE Code@1();
     VAR
       Invoice@1001 : Boolean;
-      CreateInvoice_L@5079201 : Boolean;
-      Text002_L@5079200 : TextConst 'DEU=&Liefern,,Liefern und &Rechnung errichten;ENU=&Ship,,Ship and &Create Invoice';
-      Text003_L@5079202 : TextConst 'DEU=&Liefern,,;ENU=&Ship';
       HideDialog@1000 : Boolean;
+      IsPosted@1002 : Boolean;
     BEGIN
-      OnBeforeConfirmWhseShipmentPost(WhseShptLine,HideDialog,Invoice);
-      WITH WhseShptLine DO BEGIN
-        IF NOT HideDialog THEN
-          IF FIND THEN BEGIN
-            // Fashion...
-            CASE TRUE OF
-              IfCombineShipment_FN(WhseShptLine) :  Selection := STRMENU(Text003_L,1);
-              IfTransferCustomer_FN(WhseShptLine) : Selection := STRMENU(Text003_L,1);
-              "Source Type" = DATABASE::"Transfer Line" : Selection := STRMENU(Text003_L,1);  // BEDAV TK 09.07.2015
-              ELSE                                  Selection := STRMENU(Text002_L,3);
-            END;
+      HideDialog := FALSE;
+      IsPosted := FALSE;
+      OnBeforeConfirmWhseShipmentPost(WhseShptLine,HideDialog,Invoice,IsPosted);
+      IF IsPosted THEN
+        EXIT;
 
+      WITH WhseShptLine DO BEGIN
+        IF FIND THEN
+          IF NOT HideDialog THEN BEGIN
+            Selection := STRMENU(ShipInvoiceQst,1);
             IF Selection = 0 THEN
               EXIT;
-            CreateInvoice_L := Selection IN [3];
-            // statt:
-            // Selection := STRMENU(ShipInvoiceQst,1);
-            // IF Selection = 0 THEN
-              // EXIT;
-            // ...Fashion
             Invoice := (Selection = 2);
           END;
 
-        WhsePostShipment.SetCreateInvoice_FN(CreateInvoice_L);   // Fashion
+        OnAfterConfirmPost(WhseShptLine,Invoice);
 
         WhsePostShipment.SetPostingSettings(Invoice);
         WhsePostShipment.SetPrint(FALSE);
@@ -65,41 +55,17 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    [Integration]
+    LOCAL PROCEDURE OnAfterConfirmPost@2(WhseShipmentLine@1000 : Record 7321;Invoice@1001 : Boolean);
     BEGIN
-    END;
-
-    PROCEDURE IfCombineShipment_FN@5079201(WarehouseShipmentLine_PT@5079200 : Record 7321) : Boolean;
-    VAR
-      SalesHeader_LT@5079201 : Record 36;
-    BEGIN
-      // Fashion...
-      IF WarehouseShipmentLine_PT."Source Type" = DATABASE::"Sales Line" THEN
-        SalesHeader_LT.GET(WarehouseShipmentLine_PT."Source Subtype",WarehouseShipmentLine_PT."Source No.");
-      EXIT(SalesHeader_LT."Combine Shipments");
-      // ...Fashion
-    END;
-
-    PROCEDURE IfTransferCustomer_FN@5079202(WarehouseShipmentLine_PT@5079200 : Record 7321) : Boolean;
-    VAR
-      SalesHeader_LT@5079201 : Record 36;
-    BEGIN
-      // Fashion...
-      IF WarehouseShipmentLine_PT."Source Type" = DATABASE::"Sales Line" THEN
-        SalesHeader_LT.GET(WarehouseShipmentLine_PT."Source Subtype",WarehouseShipmentLine_PT."Source No.");
-      EXIT(SalesHeader_LT."Transfer Customer");
-      // ...Fashion
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmWhseShipmentPost@8(VAR WhseShptLine@1000 : Record 7321;VAR HideDialog@1001 : Boolean;VAR Invoice@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmWhseShipmentPost@8(VAR WhseShptLine@1000 : Record 7321;VAR HideDialog@1001 : Boolean;VAR Invoice@1002 : Boolean;VAR IsPosted@1003 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      BEDAV TK 09.07.2015 Warenausgang aus Umlagerungsauftrag bucht keine Rechnung
-    }
     END.
   }
 }

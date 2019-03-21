@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Ressourcenübersicht;
-               ENU=Resource List];
+    CaptionML=[DEU=Ressourcen;
+               ENU=Resources];
+    ApplicationArea=#Jobs;
     SourceTable=Table156;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Resource Card;
     OnOpenPage=VAR
                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -52,7 +54,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Resource),
                                   No.=FIELD(No.);
@@ -67,7 +69,7 @@
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(156),
                                   No.=FIELD(No.);
@@ -78,7 +80,7 @@
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Dimensions;
                       Image=DimensionSets;
                       OnAction=VAR
                                  Res@1001 : Record 156;
@@ -181,8 +183,8 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 13      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -271,7 +273,7 @@
                                  ENU=Resource Allocated per Service &Order];
                       ToolTipML=[DEU=Zeigt die Serviceauftragszuordnungen der Ressource an.;
                                  ENU=View the service order allocations of the resource.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 6008;
                       RunPageLink=Resource Filter=FIELD(No.);
                       Image=ViewServiceOrder }
@@ -472,7 +474,7 @@
                 Visible=FALSE }
 
     { 90  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
                            ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Privacy Blocked";
@@ -531,6 +533,22 @@
     VAR
       CRMIntegrationEnabled@1001 : Boolean;
       CRMIsCoupledToRecord@1000 : Boolean;
+
+    [External]
+    PROCEDURE GetSelectionFilter@2() : Text;
+    VAR
+      Resource@1001 : Record 156;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Resource);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForResource(Resource));
+    END;
+
+    [External]
+    PROCEDURE SetSelection@1(VAR Resource@1000 : Record 156);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Resource);
+    END;
 
     BEGIN
     END.

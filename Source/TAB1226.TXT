@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -142,11 +142,14 @@
     { 90  ;   ;Invoice Date        ;Date          ;CaptionML=[DEU=Rechnungsdatum;
                                                               ENU=Invoice Date] }
     { 91  ;   ;Recipient County    ;Text30        ;CaptionML=[DEU=Landkreis Empfänger;
-                                                              ENU=Recipient County] }
+                                                              ENU=Recipient County];
+                                                   CaptionClass='5,1,' + "Recipient Country/Region Code" }
     { 92  ;   ;Recipient Bank County;Text30       ;CaptionML=[DEU=Landkreis Empfängerbank;
-                                                              ENU=Recipient Bank County] }
+                                                              ENU=Recipient Bank County];
+                                                   CaptionClass='5,1,' + "Recipient Bank Country/Region" }
     { 93  ;   ;Sender Bank County  ;Text30        ;CaptionML=[DEU=Landkreis Absenderbank;
-                                                              ENU=Sender Bank County] }
+                                                              ENU=Sender Bank County];
+                                                   CaptionClass='5,1,' + "Sender Bank Country/Region" }
     { 100 ;   ;Payment Information ID;Text50      ;CaptionML=[DEU=Zahlungsinformationen-ID;
                                                               ENU=Payment Information ID] }
     { 101 ;   ;End-to-End ID       ;Text50        ;CaptionML=[DEU=End-to-End-ID;
@@ -450,6 +453,7 @@
       IF Employee.GetBankAccountNo = '' THEN
         ERROR(EmployeeMustHaveBankAccountNoErr,Employee.FullName);
       "Recipient Bank Acc. No." := COPYSTR(Employee.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+      "Recipient Bank BIC" := Employee."SWIFT Code";
     END;
 
     [External]

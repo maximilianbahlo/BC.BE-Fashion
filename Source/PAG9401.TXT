@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -60,7 +60,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt dieses Felds aus dem Feld "MwSt.-Kennzeichen" in der Tabelle "MwSt.-Buchungsmatrix Einr." an.;
                            ENU=Specifies the contents of this field from the VAT Identifier field in the VAT Posting Setup table.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Identifier";
                 Visible=FALSE }
 
@@ -73,7 +73,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie die Mehrwertsteuer für den Einkauf und Verkauf von Artikeln mit dieser Kombination aus MwSt.-Geschäfts- und MwSt.-Produktbuchungsgruppe berechnet werden soll.;
                            ENU=Specifies how VAT will be calculated for purchases or sales of items with this particular combination of VAT business posting group and VAT product posting group.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Calculation Type";
                 Visible=FALSE }
 
@@ -88,7 +88,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bemessungsgrundlage des Rechnungsrabatts an.;
                            ENU=Specifies the invoice discount base amount.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Disc. Base Amount";
                 AutoFormatType=1;
                 AutoFormatExpr=CurrencyCode;
@@ -97,7 +97,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für ein bestimmtes MwSt.-Kennzeichen an.;
                            ENU=Specifies the invoice discount amount for a specific VAT identifier.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invoice Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr=CurrencyCode;
@@ -142,7 +142,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den berechneten MwSt.-Betrag an und wird nur als Referenz verwendet, wenn der Benutzer den MwSt.-Betrag manuell ändert.;
                            ENU=Specifies the calculated VAT amount and is only used for reference when the user changes the VAT Amount manually.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calculated VAT Amount";
                 AutoFormatType=1;
                 AutoFormatExpr=CurrencyCode;
@@ -151,7 +151,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und einem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
                            ENU=Specifies the difference between the calculated VAT amount and a VAT amount that you have entered manually.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Difference";
                 AutoFormatType=1;
                 AutoFormatExpr=CurrencyCode;

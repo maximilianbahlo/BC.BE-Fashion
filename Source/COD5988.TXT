@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -114,9 +114,10 @@
       ServPostingJnlsMgt.Initialize(ServHeader,Consume,Invoice);
       ServAmountsMgt.Initialize(ServHeader."Currency Code"); // roundingLineInserted is set to FALSE;
       TrackingSpecificationExists := FALSE;
+
+      OnAfterInitialize(PassedServiceHeader,PassedServiceLine);
     END;
 
-    [Internal]
     PROCEDURE CalcInvDiscount@39();
     BEGIN
       IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
@@ -125,7 +126,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PostDocumentLines@10(VAR Window@1000 : Dialog);
     VAR
       ServiceLineACY@1010 : Record 5902;
@@ -474,7 +474,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE UpdateDocumentLines@17();
     BEGIN
       WITH ServHeader DO BEGIN
@@ -548,10 +547,12 @@
             ServItemLine.INSERT; // temptable
           UNTIL PServItemLine.NEXT = 0;
       END;
+
+      OnAfterPrepareDocument(PassedServHeader,PassedServLine);
     END;
 
     [External]
-    PROCEDURE PrepareShipmentHeader@11();
+    PROCEDURE PrepareShipmentHeader@11() : Code[20];
     VAR
       ServLine@1003 : Record 5902;
       PServShptHeader@1001 : Record 5990;
@@ -567,20 +568,19 @@
           PServShptLine.LOCKTABLE;
           ServShptHeader.INIT;
           ServShptHeader.TRANSFERFIELDS(ServHeader);
-
           ServShptHeader."No." := "Shipping No.";
           IF "Document Type" = "Document Type"::Order THEN BEGIN
             ServShptHeader."Order No. Series" := "No. Series";
             ServShptHeader."Order No." := "No.";
           END;
-
           IF ServMgtSetup."Copy Comments Order to Shpt." THEN
             RecordLinkManagement.CopyLinks(ServHeader,ServShptHeader);
-
           ServShptHeader."Source Code" := SrcCode;
           ServShptHeader."User ID" := USERID;
           ServShptHeader."No. Printed" := 0;
+          OnBeforeServShptHeaderInsert(ServShptHeader,ServHeader);
           ServShptHeader.INSERT;
+          OnAfterServShptHeaderInsert(ServShptHeader,ServHeader);
 
           CLEAR(ServLogMgt);
           ServLogMgt.ServOrderShipmentPost("No.",ServShptHeader."No.");
@@ -598,7 +598,9 @@
               // create SSIL
               ServShptItemLine.TRANSFERFIELDS(ServItemLine);
               ServShptItemLine."No." := ServShptHeader."No.";
+              OnBeforeServShptItemLineInsert(ServShptItemLine,ServItemLine);
               ServShptItemLine.INSERT;
+              OnAfterServShptItemLineInsert(ServShptItemLine,ServItemLine);
 
               // set mgt. date and service dates
               IF (ServItemLine."Contract No." <> '') AND (ServItemLine."Contract Line No." <> 0) AND
@@ -622,6 +624,9 @@
         END;
 
         ServItemMgt.CopyReservationEntryService(ServHeader);
+
+        OnAfterPrepareShipmentHeader(ServShptHeader,ServHeader);
+        EXIT(ServShptHeader."No.");
       END;
     END;
 
@@ -630,8 +635,7 @@
       WarrantyLedgerEntry@1002 : Record 5908;
     BEGIN
       WITH passedServLine DO BEGIN
-        IF (ServShptHeader."No." <> '') AND ("Shipment No." = '') AND NOT ServAmountsMgt.RoundingLineInserted
-        THEN BEGIN
+        IF (ServShptHeader."No." <> '') AND ("Shipment No." = '') AND NOT ServAmountsMgt.RoundingLineInserted THEN BEGIN
           // Insert shipment line
           ServShptLine.INIT;
           ServShptLine.TRANSFERFIELDS(passedServLine);
@@ -639,25 +643,20 @@
           ServShptLine.Quantity := "Qty. to Ship";
           ServShptLine."Quantity (Base)" := "Qty. to Ship (Base)";
           ServShptLine."Appl.-to Warranty Entry" := passedWarrantyNo;
-
-          IF ABS("Qty. to Consume") > ABS("Qty. to Ship" - "Qty. to Invoice")
-          THEN BEGIN
+          IF ABS("Qty. to Consume") > ABS("Qty. to Ship" - "Qty. to Invoice") THEN BEGIN
             ServShptLine."Quantity Consumed" := "Qty. to Ship" - "Qty. to Invoice";
             ServShptLine."Qty. Consumed (Base)" := "Qty. to Ship (Base)" - "Qty. to Invoice (Base)";
           END ELSE BEGIN
             ServShptLine."Quantity Consumed" := "Qty. to Consume";
             ServShptLine."Qty. Consumed (Base)" := "Qty. to Consume (Base)";
           END;
-
-          IF ABS("Qty. to Invoice") > ABS("Qty. to Ship" - "Qty. to Consume")
-          THEN BEGIN
+          IF ABS("Qty. to Invoice") > ABS("Qty. to Ship" - "Qty. to Consume") THEN BEGIN
             ServShptLine."Quantity Invoiced" := "Qty. to Ship" - "Qty. to Consume";
             ServShptLine."Qty. Invoiced (Base)" := "Qty. to Ship (Base)" - "Qty. to Consume (Base)";
           END ELSE BEGIN
             ServShptLine."Quantity Invoiced" := "Qty. to Invoice";
             ServShptLine."Qty. Invoiced (Base)" := "Qty. to Invoice (Base)";
           END;
-
           ServShptLine."Qty. Shipped Not Invoiced" := ServShptLine.Quantity -
             ServShptLine."Quantity Invoiced" - ServShptLine."Quantity Consumed";
           ServShptLine."Qty. Shipped Not Invd. (Base)" := ServShptLine."Quantity (Base)" -
@@ -674,8 +673,9 @@
 
           CALCFIELDS("Service Item Line Description");
           ServShptLine."Service Item Line Description" := "Service Item Line Description";
-
+          OnBeforeServShptLineInsert(ServShptLine,ServLine);
           ServShptLine.INSERT;
+          OnAfterServShptLineInsert(ServShptLine,ServLine);
           CheckCertificateOfSupplyStatus(ServShptHeader,ServShptLine);
         END;
         // end inserting Service Shipment Line
@@ -694,14 +694,13 @@
     END;
 
     [External]
-    PROCEDURE PrepareInvoiceHeader@12(VAR Window@1001 : Dialog);
+    PROCEDURE PrepareInvoiceHeader@12(VAR Window@1001 : Dialog) : Code[20];
     VAR
       RecordLinkManagement@1000 : Codeunit 447;
     BEGIN
       WITH ServHeader DO BEGIN
         ServInvHeader.INIT;
         ServInvHeader.TRANSFERFIELDS(ServHeader);
-
         IF "Document Type" = "Document Type"::Order THEN BEGIN
           ServInvHeader."No." := "Posting No.";
           ServInvHeader."Pre-Assigned No. Series" := '';
@@ -716,14 +715,14 @@
             Window.UPDATE(1,STRSUBSTNO(Text007,"Document Type","No.",ServInvHeader."No."));
           END;
         END;
-
         IF ServMgtSetup."Copy Comments Order to Invoice" THEN
           RecordLinkManagement.CopyLinks(ServHeader,ServInvHeader);
-
         ServInvHeader."Source Code" := SrcCode;
         ServInvHeader."User ID" := USERID;
         ServInvHeader."No. Printed" := 0;
+        OnBeforeServInvHeaderInsert(ServInvHeader,ServHeader);
         ServInvHeader.INSERT;
+        OnAfterServInvHeaderInsert(ServInvHeader,ServHeader);
 
         CLEAR(ServLogMgt);
         CASE "Document Type" OF
@@ -743,6 +742,9 @@
             DummyServCommentLine."Table Name"::"Service Header",
             DummyServCommentLine."Table Name"::"Service Invoice Header",
             "No.",ServInvHeader."No.","Document Type");
+
+        OnAfterPrepareInvoiceHeader(ServInvHeader,ServHeader);
+        EXIT(ServInvHeader."No.");
       END;
     END;
 
@@ -754,15 +756,16 @@
         ServInvLine."Document No." := ServInvHeader."No.";
         ServInvLine.Quantity := "Qty. to Invoice";
         ServInvLine."Quantity (Base)" := "Qty. to Invoice (Base)";
-
         CALCFIELDS("Service Item Line Description");
         ServInvLine."Service Item Line Description" := "Service Item Line Description";
+        OnBeforeServInvLineInsert(ServInvLine,passedServLine);
         ServInvLine.INSERT;
+        OnAfterServInvLineInsert(ServInvLine,passedServLine);
       END;
     END;
 
     [External]
-    PROCEDURE PrepareCrMemoHeader@14(VAR Window@1001 : Dialog);
+    PROCEDURE PrepareCrMemoHeader@14(VAR Window@1001 : Dialog) : Code[20];
     VAR
       RecordLinkManagement@1000 : Codeunit 447;
     BEGIN
@@ -775,13 +778,13 @@
           ServCrMemoHeader."No." := "Posting No.";
           Window.UPDATE(1,STRSUBSTNO(Text008,"Document Type","No.",ServCrMemoHeader."No."));
         END;
-
         RecordLinkManagement.CopyLinks(ServHeader,ServCrMemoHeader);
-
         ServCrMemoHeader."Source Code" := SrcCode;
         ServCrMemoHeader."User ID" := USERID;
         ServCrMemoHeader."No. Printed" := 0;
+        OnBeforeServCrMemoHeaderInsert(ServCrMemoHeader,ServHeader);
         ServCrMemoHeader.INSERT;
+        OnAfterServCrMemoHeaderInsert(ServCrMemoHeader,ServHeader);
 
         CLEAR(ServLogMgt);
         ServLogMgt.ServCrMemoPost("No.",ServCrMemoHeader."No.");
@@ -793,6 +796,9 @@
           DummyServCommentLine."Table Name"::"Service Header",
           DummyServCommentLine."Table Name"::"Service Cr.Memo Header",
           "No.",ServCrMemoHeader."No.");
+
+        OnAfterPrepareCrMemoHeader(ServCrMemoHeader,ServHeader);
+        EXIT(ServCrMemoHeader."No.");
       END;
     END;
 
@@ -809,13 +815,17 @@
         ServCrMemoLine."Quantity (Base)" := "Qty. to Invoice (Base)";
         CALCFIELDS("Service Item Line Description");
         ServCrMemoLine."Service Item Line Description" := "Service Item Line Description";
+        OnBeforeServCrMemoLineInsert(ServCrMemoLine,passedServLine);
         ServCrMemoLine.INSERT;
+        OnAfterServCrMemoLineInsert(ServCrMemoLine,passedServLine);
       END;
     END;
 
     [External]
     PROCEDURE Finalize@9(VAR PassedServHeader@1000 : Record 5900);
     BEGIN
+      OnBeforeFinalize(PassedServHeader);
+
       // finalize codeunits calls
       ServPostingJnlsMgt.Finalize;
 
@@ -832,7 +842,7 @@
         FinalizeDeleteLines;
         FinalizeDeleteServOrdAllocat;
         FinalizeDeleteItemLines;
-        FinalizeDeleteComments(PassedServHeader."Document Type");
+        FinalizeDeleteComments;
         FinalizeDeleteHeader(PassedServHeader);
       END ELSE BEGIN
         // Service Lines, Service Item Lines, Service Header
@@ -840,13 +850,16 @@
         FinalizeItemLines;
         FinalizeHeader(PassedServHeader);
       END;
+
+      OnAfterFinalize(PassedServHeader);
     END;
 
     LOCAL PROCEDURE FinalizeHeader@3(VAR PassedServHeader@1000 : Record 5900);
     BEGIN
-      // finalize Service Header
       PassedServHeader.COPY(ServHeader);
       ServHeader.DELETEALL;
+
+      OnAfterFinalizeHeader(PassedServHeader);
     END;
 
     LOCAL PROCEDURE FinalizeLines@4();
@@ -928,6 +941,8 @@
       PServShptItemLine@1003 : Record 5989;
       PServShptLine@1000 : Record 5991;
     BEGIN
+      OnBeforeFinalizeShipmentDocument(ServShptHeader);
+
       ServShptHeader.RESET;
       IF ServShptHeader.FINDFIRST THEN BEGIN
         PServShptHeader.INIT;
@@ -960,6 +975,8 @@
       PServInvHeader@1000 : Record 5992;
       PServInvLine@1001 : Record 5993;
     BEGIN
+      OnBeforeFinalizeInvoiceDocument(ServInvHeader);
+
       ServInvHeader.RESET;
       IF ServInvHeader.FINDFIRST THEN BEGIN
         PServInvHeader.INIT;
@@ -983,6 +1000,8 @@
       PServCrMemoHeader@1000 : Record 5994;
       PServCrMemoLine@1001 : Record 5995;
     BEGIN
+      OnBeforeFinalizeCrMemoDocument(ServCrMemoHeader);
+
       ServCrMemoHeader.RESET;
       IF ServCrMemoHeader.FINDFIRST THEN BEGIN
         PServCrMemoHeader.INIT;
@@ -1803,12 +1822,9 @@
           UNTIL NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FinalizeDeleteComments@48(TableSubType@1000 : Option);
+    LOCAL PROCEDURE FinalizeDeleteComments@48();
     BEGIN
       ServiceCommentLine.SETRANGE("No.",ServHeader."No.");
-      ServiceCommentLine.SETRANGE(Type,ServiceCommentLine.Type::General);
-      ServiceCommentLine.SETRANGE("Table Name",ServiceCommentLine."Table Name"::"Service Header");
-      ServiceCommentLine.SETRANGE("Table Subtype",TableSubType);
       ServiceCommentLine.DELETEALL;
     END;
 
@@ -1933,7 +1949,8 @@
         THEN BEGIN
           CertificateOfSupply.InitFromService(ServShptHeader);
           CertificateOfSupply.SetRequired(ServShptHeader."No.");
-        END
+          OnAfterCheckCertificateOfSupplyStatus(ServShptHeader,ServShptLine);
+        END;
     END;
 
     [Integration]
@@ -1971,6 +1988,136 @@
         DocNo := ServShptHeader."No.";
 
       ServPostingJnlsMgt.PostResJnlLineShip(TempServLine,DocNo,'');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckCertificateOfSupplyStatus@77(ServShptHeader@1001 : Record 5990;ServShptLine@1000 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinalize@65(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinalizeHeader@82(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrepareDocument@87(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrepareShipmentHeader@83(VAR ServiceShptHeader@1000 : Record 5990;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrepareInvoiceHeader@84(VAR ServiceInvHeader@1000 : Record 5992;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrepareCrMemoHeader@85(VAR ServiceCrMemoHeader@1000 : Record 5994;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServShptHeaderInsert@72(VAR ServiceShipmentHeader@1000 : Record 5990;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServShptItemLineInsert@74(VAR ServiceShptItemLine@1000 : Record 5989;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServInvHeaderInsert@76(VAR ServiceInvoiceHeader@1000 : Record 5992;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServInvLineInsert@78(VAR ServiceInvoiceLine@1000 : Record 5993;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServCrMemoHeaderInsert@80(VAR ServiceCrMemoHeader@1000 : Record 5994;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServCrMemoLineInsert@79(VAR ServiceCrMemoLine@1000 : Record 5995;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalize@63(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizeCrMemoDocument@69(VAR ServiceCrMemoHeader@1000 : Record 5994);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizeInvoiceDocument@68(VAR ServiceInvoiceHeader@1000 : Record 5992);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizeShipmentDocument@66(VAR ServiceShipmentHeader@1000 : Record 5990);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServInvHeaderInsert@59(VAR ServiceInvoiceHeader@1000 : Record 5992;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServInvLineInsert@64(VAR ServiceInvoiceLine@1000 : Record 5993;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServCrMemoHeaderInsert@71(VAR ServiceCrMemoHeader@1000 : Record 5994;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServCrMemoLineInsert@70(VAR ServiceCrMemoLine@1000 : Record 5995;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServShptHeaderInsert@60(VAR ServiceShipmentHeader@1000 : Record 5990;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServShptLineInsert@67(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServShptItemLineInsert@73(VAR ServiceShptItemLine@1000 : Record 5989;ServiceItemLine@1001 : Record 5901);
+    BEGIN
     END;
 
     BEGIN

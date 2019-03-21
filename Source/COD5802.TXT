@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDE11.00.00.20348;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -265,6 +265,8 @@
           ELSE
             ErrorNonValidCombination(ValueEntry);
         END;
+
+      OnAfterBufferSalesPosting(TempInvtPostBuf,ValueEntry,PostBufDimNo);
     END;
 
     LOCAL PROCEDURE BufferOutputPosting@9(ValueEntry@1000 : Record 5802;CostToPost@1004 : Decimal;CostToPostACY@1003 : Decimal;ExpCostToPost@1002 : Decimal;ExpCostToPostACY@1001 : Decimal);
@@ -566,15 +568,21 @@
 
     LOCAL PROCEDURE InitInvtPostBuf@10(ValueEntry@1000 : Record 5802;AccType@1001 : Option;BalAccType@1002 : Option;CostToPost@1004 : Decimal;CostToPostACY@1003 : Decimal;InterimAccount@1007 : Boolean);
     BEGIN
+      OnBeforeInitInvtPostBuf(ValueEntry);
+
       PostBufDimNo := PostBufDimNo + 1;
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,AccType,BalAccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],CostToPost,CostToPostACY,InterimAccount);
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
+      OnAfterInitTempInvtPostBuf;
 
       PostBufDimNo := PostBufDimNo + 1;
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,BalAccType,AccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],-CostToPost,-CostToPostACY,InterimAccount);
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
+      OnAfterInitTempInvtPostBuf;
+
+      OnAfterInitInvtPostBuf(ValueEntry);
     END;
 
     LOCAL PROCEDURE SetAccNo@18(VAR InvtPostBuf@1001 : Record 48;ValueEntry@1006 : Record 5802;AccType@1005 : Option;BalAccType@1000 : Option);
@@ -833,7 +841,6 @@
           FALSE);
     END;
 
-    [Internal]
     PROCEDURE PostInvtPostBufPerPostGrp@19(DocNo@1001 : Code[20];Desc@1000 : Text[50]);
     VAR
       ValueEntry@1003 : Record 5802;
@@ -847,6 +854,7 @@
     BEGIN
       WITH GlobalInvtPostBuf DO BEGIN
         RESET;
+        OnPostInvtPostBufferOnBeforeFind(GlobalInvtPostBuf);
         IF NOT FINDSET THEN
           EXIT;
 
@@ -873,7 +881,7 @@
               IF NOT RunOnlyCheck THEN BEGIN
                 IF NOT CalledFromItemPosting THEN
                   GenJnlPostLine.SetOverDimErr;
-                OnBeforePostInvtPostBuf(GenJnlLine,GlobalInvtPostBuf,ValueEntry);
+                OnBeforePostInvtPostBuf(GenJnlLine,GlobalInvtPostBuf,ValueEntry,GenJnlPostLine);
                 GenJnlPostLine.RunWithCheck(GenJnlLine)
               END ELSE
                 GenJnlCheckLine.RunCheck(GenJnlLine)
@@ -1067,7 +1075,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterBufferSalesPosting@12(VAR TempInvtPostingBuffer@1000 : ARRAY [4] OF TEMPORARY Record 48;ValueEntry@1001 : Record 5802;PostBufDimNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCalcCostToPostFromBuffer@37(VAR ValueEntry@1000 : Record 5802;VAR CostToPost@1001 : Decimal;VAR CostToPostACY@1002 : Decimal;VAR ExpCostToPost@1003 : Decimal;VAR ExpCostToPostACY@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitInvtPostBuf@43(VAR ValueEntry@1000 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitTempInvtPostBuf@46();
     BEGIN
     END;
 
@@ -1076,8 +1099,18 @@
     BEGIN
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforeInitInvtPostBuf@42(VAR ValueEntry@1000 : Record 5802);
+    BEGIN
+    END;
+
     [Integration]
-    LOCAL PROCEDURE OnBeforePostInvtPostBuf@41(VAR GenJournalLine@1000 : Record 81;InvtPostingBuffer@1001 : Record 48;ValueEntry@1002 : Record 5802);
+    LOCAL PROCEDURE OnBeforePostInvtPostBuf@41(VAR GenJournalLine@1000 : Record 81;VAR InvtPostingBuffer@1001 : Record 48;ValueEntry@1002 : Record 5802;VAR GenJnlPostLine@1003 : Codeunit 12);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnPostInvtPostBufferOnBeforeFind@45(VAR GlobalInvtPostBuf@1000 : Record 48);
     BEGIN
     END;
 

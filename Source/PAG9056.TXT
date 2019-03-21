@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -106,8 +106,8 @@
                                   ApplicationArea=#Warehouse;
                                   RunObject=Page 7351 }
                   { 22      ;0   ;Action    ;
-                                  CaptionML=[DEU=Log. Art. Buch.-Blatt bearbeiten;
-                                             ENU=Edit Whse. Item Journal];
+                                  CaptionML=[DEU=Logistik Artikel Buch.-Blatt bearbeiten;
+                                             ENU=Edit Warehouse Item Journal];
                                   ToolTipML=[DEU=Die Menge eines Artikels in einem oder mehreren bestimmten Lagerplätzen anpassen. Beispielsweise können sich einige Artikel in einem Lagerplatz befinden und nicht im System registriert sein, oder es ist u. U. nicht möglich, die erforderliche Menge zu entnehmen, da sich weniger Artikel an einem Lagerplatz befinden, als von der Anwendung berechnet wurde. Der Lagerplatz wird dann entsprechend der tatsächlichen Menge am Lagerplatz aktualisiert. Außerdem wird eine Ausgleichsmenge im Ausgleichslagerplatz zur Synchronisierung mit den Posten erstellt, die Sie dann mit einem Buchungs-Artikelbuchhaltungsblatt buchen können.;
                                              ENU=Adjust the quantity of an item in a particular bin or bins. For instance, you might find some items in a bin that are not registered in the system, or you might not be able to pick the quantity needed because there are fewer items in a bin than was calculated by the program. The bin is then updated to correspond to the actual quantity in the bin. In addition, it creates a balancing quantity in the adjustment bin, for synchronization with item ledger entries, which you can then post with an item journal.];
                                   ApplicationArea=#Warehouse;

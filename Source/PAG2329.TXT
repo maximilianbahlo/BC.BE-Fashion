@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=" ";
-               ENU=" "];
+    CaptionML=[@@@=CC and BCC are the acronyms for Carbon Copy and Blind Carbon Copy;
+               DEU=Cc/Bcc;
+               ENU=CC/BCC];
     InsertAllowed=No;
     PageType=Card;
   }
@@ -17,6 +18,11 @@
   {
     { 1   ;    ;Container ;
                 ContainerType=ContentArea }
+
+    { 12  ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=You can add email addresses to include your accountant or yourself for all sent invoices and estimates.;
+                                     ENU=You can add email addresses to include your accountant or yourself for all sent invoices and estimates.] }
 
     { 2   ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite,#Invoicing;

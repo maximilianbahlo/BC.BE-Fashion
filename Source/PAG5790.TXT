@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.05,SAL;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,14 +13,6 @@
     SourceTable=Table5790;
     DataCaptionFields=Shipping Agent Code;
     PageType=List;
-    OnOpenPage=BEGIN
-                 ShowControls;  // Fashion BEDAV BSF 31.03.16
-               END;
-
-    OnAfterGetRecord=BEGIN
-                       ShowControls;  // Fashion BEDAV BSF 31.03.16
-                     END;
-
   }
   CONTROLS
   {
@@ -52,16 +44,16 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt einen anpassbaren Kalender zur Lieferungsplanung an, der die Arbeitstage und die Feiertage des Zustellers enthält.;
                            ENU=Specifies a customizable calendar for shipment planning that holds the shipping agent's working days and holidays.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr="Base Calendar Code" }
 
     { 13  ;2   ;Field     ;
                 Name=CustomizedCalendar;
-                CaptionML=[DEU=Spezifischer Kalender;
+                CaptionML=[DEU=Benutzerdefinierter Kalender;
                            ENU=Customized Calendar];
                 ToolTipML=[DEU=Gibt an, ob Sie einen angepassten Kalender für den Zusteller eingerichtet haben.;
                            ENU=Specifies if you have set up a customized calendar for the shipping agent.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr=CalendarMgmt.CustomizedCalendarExistText(CustomizedCalendar."Source Type"::"Shipping Agent","Shipping Agent Code",Code,"Base Calendar Code");
                 OnDrillDown=BEGIN
                               CurrPage.SAVERECORD;
@@ -70,82 +62,6 @@
                                 CustomizedCalEntry."Source Type"::"Shipping Agent","Shipping Agent Code",Code,"Base Calendar Code");
                             END;
                              }
-
-    { 5079200;2;Field     ;
-                SourceExpr="DHL ProductCode";
-                Visible=ShowDhlBoth_G }
-
-    { 5079201;2;Field     ;
-                SourceExpr="DHL allow partially delivery";
-                Visible=ShowDhlIntra_G }
-
-    { 5079202;2;Field     ;
-                SourceExpr="DHL Multipack";
-                Visible=ShowDhlIntra_G }
-
-    { 5079203;2;Field     ;
-                SourceExpr="DHL Teilnahme";
-                Visible=ShowDhlVers_G }
-
-    { 5079204;2;Field     ;
-                SourceExpr="DHL Go Green";
-                Visible=ShowDhlVers_G }
-
-    { 5079205;2;Field     ;
-                SourceExpr="DHL Notification";
-                Visible=ShowDhlVers_G }
-
-    { 5079206;2;Field     ;
-                SourceExpr="DHL Return Label";
-                Visible=ShowDhlVers_G }
-
-    { 5079207;2;Field     ;
-                SourceExpr="DHL Export Doc.";
-                Visible=ShowDhlVers_G }
-
-    { 5079208;2;Field     ;
-                SourceExpr="DHL Notice of non Deliverabil.";
-                Visible=ShowDhlVers_G }
-
-    { 5079213;2;Field     ;
-                SourceExpr="DHL Add. Insurance";
-                Visible=ShowDhlVers_G }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Insurance Amount";
-                Visible=ShowDhlVers_G }
-
-    { 5079210;2;Field     ;
-                SourceExpr="UPS Service Code";
-                Visible=ShowUps_G }
-
-    { 5079209;2;Field     ;
-                SourceExpr="UPS Multipack";
-                Visible=ShowUps_G }
-
-    { 5079211;2;Field     ;
-                SourceExpr="UPS Return Shipment";
-                Visible=ShowUps_G }
-
-    { 5079212;2;Field     ;
-                SourceExpr="UPS Ret. Ship. Code";
-                Visible=ShowUps_G }
-
-    { 5079214;2;Field     ;
-                SourceExpr="DPD Ship. Service";
-                Visible=ShowDpd_G }
-
-    { 5079216;2;Field     ;
-                SourceExpr="PCH ServiceGroupID";
-                Visible=ShowPCH_G }
-
-    { 5079217;2;Field     ;
-                SourceExpr="PCH Basic Sevice Code";
-                Visible=ShowPCH_G }
-
-    { 5079218;2;Field     ;
-                SourceExpr="PCH Retoure";
-                Visible=ShowPCH_G }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -166,45 +82,9 @@
     VAR
       CustomizedCalEntry@1001 : Record 7603;
       CustomizedCalendar@1003 : Record 7602;
-      ShowDhlBoth_G@5079200 : Boolean;
-      ShowDhlIntra_G@5079203 : Boolean;
-      ShowDhlVers_G@5079204 : Boolean;
-      ShowUps_G@5079201 : Boolean;
-      ShowDpd_G@5079202 : Boolean;
-      ShowPCH_G@5079205 : Boolean;
       CalendarMgmt@1000 : Codeunit 7600;
 
-    LOCAL PROCEDURE ShowControls@5079201();
-    VAR
-      ShippingAgent_LT@5079200 : Record 291;
     BEGIN
-      // Fashion BEDAV BSF 31.03.16 ...
-      IF NOT ShippingAgent_LT.GET("Shipping Agent Code") THEN BEGIN
-        CLEAR(ShippingAgent_LT);
-        IF GETFILTER("Shipping Agent Code") <> '' THEN
-          ShippingAgent_LT.Code := GETFILTER("Shipping Agent Code");
-      END;
-      ShowDhlIntra_G := ShippingAgent_LT."Interface Type" = ShippingAgent_LT."Interface Type"::"DHL Intraship";
-      // Fashion BEDAV BSF 03.05.17 ...
-      ShowDhlVers_G := ShippingAgent_LT."Interface Type" = ShippingAgent_LT."Interface Type"::"DHL Versenden";
-      ShowDhlBoth_G := ShowDhlVers_G OR ShowDhlIntra_G;
-      // ... Fashion BEDAV BSF 03.05.17
-      ShowUps_G := ShippingAgent_LT."Interface Type" = ShippingAgent_LT."Interface Type"::UPS;
-      ShowDpd_G := ShippingAgent_LT."Interface Type" IN
-        [ShippingAgent_LT."Interface Type"::"DPD Cloud",ShippingAgent_LT."Interface Type"::"Core DPD"];
-      // ... Fashion BEDAV BSF 31.03.16
-
-      ShowPCH_G := ShippingAgent_LT."Interface Type" = ShippingAgent_LT."Interface Type"::"Post CH"; // beterna YB 31.08.17
-    END;
-
-    BEGIN
-    {
-      Fashion SAL
-
-      BEDAV BSF 31.03.16 - neue Controls für DHL, UPS, DPD
-      BEDAV BSF 03.05.17 -  Anzeige für "DHL Versenden"
-      beterna YB 31.08.17 - Anzeige "Post CH"
-    }
     END.
   }
 }

@@ -2,21 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=Yes;
     CaptionML=[DEU=Benutzeraufgaben;
                ENU=User Tasks];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=Yes;
     ModifyAllowed=No;
     SourceTable=Table1170;
     DelayedInsert=Yes;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=User Task Card;
     RefreshOnActivate=Yes;
     OnAfterGetRecord=BEGIN
@@ -31,6 +33,10 @@
                       ActionContainerType=NewDocumentItems }
       { 14      ;1   ;Action    ;
                       Name=Mark Complete;
+                      CaptionML=[DEU=Als abgeschlossen markieren;
+                                 ENU=Mark as Completed];
+                      ToolTipML=[DEU=Geben Sie an, dass der Vorgang abgeschlossen ist. Das Feld "% abgeschlossen" wird auf 100 festgelegt.;
+                                 ENU=Indicate that the task is completed. The % Complete field is set to 100.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CheckList;
@@ -61,6 +67,17 @@
                                  RunReportOrPageLink;
                                END;
                                 }
+      { 16      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;Action    ;
+                      Name=Delete User Tasks;
+                      CaptionML=[DEU=Benutzeraufgaben löschen;
+                                 ENU=Delete User Tasks];
+                      ToolTipML=[DEU=Benutzeraufgaben suchen und löschen.;
+                                 ENU=Find and delete user tasks.];
+                      ApplicationArea=#All;
+                      RunObject=Report 1170;
+                      Image=Delete }
     }
   }
   CONTROLS

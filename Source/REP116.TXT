@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -40,6 +40,16 @@
     OnPreReport=BEGIN
                   InitRequestPageDataInternal;
                 END;
+
+    OnPostReport=BEGIN
+                   IF LogInteraction AND NOT IsReportInPreviewMode THEN
+                     IF Customer.FINDSET THEN
+                       REPEAT
+                         SegManagement.LogDocument(
+                           7,FORMAT(Customer."Last Statement No."),0,0,DATABASE::Customer,Customer."No.",Customer."Salesperson Code",'',
+                           Text003 + FORMAT(Customer."Last Statement No."),'');
+                       UNTIL Customer.NEXT = 0;
+                 END;
 
   }
   DATASET
@@ -95,7 +105,7 @@
                                   FormatAddr.Customer(CustAddr,Customer);
                                   CurrReport.PAGENO := 1;
 
-                                  IF NOT CurrReport.PREVIEW THEN BEGIN
+                                  IF NOT IsReportInPreviewMode THEN BEGIN
                                     LOCKTABLE;
                                     FIND;
                                     "Last Statement No." := "Last Statement No." + 1;
@@ -104,11 +114,6 @@
                                   END ELSE
                                     "Last Statement No." := "Last Statement No." + 1;
 
-                                  IF LogInteraction THEN
-                                    IF NOT CurrReport.PREVIEW THEN
-                                      SegManagement.LogDocument(
-                                        7,FORMAT("Last Statement No."),0,0,DATABASE::Customer,"No.","Salesperson Code",'',
-                                        Text003 + FORMAT("Last Statement No."),'');
                                   IsFirstLoop := FALSE;
                                 END;
 
@@ -196,7 +201,6 @@
                SourceExpr=FORMAT(EndDate) }
 
     { 34  ;2   ;Column  ;LastStatmntNo_Cust  ;
-               DecimalPlaces=0:0;
                SourceExpr=FORMAT(Customer."Last Statement No.") }
 
     { 3   ;2   ;Column  ;CustAddr7           ;
@@ -830,7 +834,7 @@
                              ENU=Chosen Output];
                   ToolTipML=[DEU=Gibt an, wie der Bericht ausgegeben werden soll (z. B. Drucker oder Excel).;
                              ENU=Specifies how to output the report, such as Print or Excel.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ChosenOutputMethod;
                   Visible=False }
 
@@ -847,7 +851,7 @@
                              ENU=Print remaining statements];
                   ToolTipML=[DEU=Gibt an, ob verbleibende Auszüge gedruckt werden sollen.;
                              ENU=Specifies if you want to print remaining statements.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintRemaining }
 
     }
@@ -1028,6 +1032,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewPrintEntriesDue@1000 : Boolean;NewPrintAllHavingEntry@1001 : Boolean;NewPrintAllHavingBal@1002 : Boolean;NewPrintReversedEntries@1003 : Boolean;NewPrintUnappliedEntries@1004 : Boolean;NewIncludeAgingBand@1005 : Boolean;NewPeriodLength@1006 : Text[30];NewDateChoice@1007 : Option;NewLogInteraction@1008 : Boolean;NewStartDate@1009 : Date;NewEndDate@1010 : Date);
     BEGIN
       InitRequestPageDataInternal;
@@ -1043,6 +1048,13 @@
       LogInteraction := NewLogInteraction;
       StartDate := NewStartDate;
       EndDate := NewEndDate;
+    END;
+
+    LOCAL PROCEDURE IsReportInPreviewMode@8() : Boolean;
+    VAR
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
     PROCEDURE InitRequestPageDataInternal@1091();

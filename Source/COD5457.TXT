@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       GraphSubscriptionManagement@1010 : Codeunit 5450;
       UpdatingGraphRecordTxt@1011 : TextConst '@@@={Locked};DEU=Updating record for table %1 in Graph.;ENU=Updating record for table %1 in Graph.';
       DeletingGraphRecordTxt@1004 : TextConst '@@@={Locked};DEU=Deleting record for table %1 in Graph.;ENU=Deleting record for table %1 in Graph.';
+      InsertingGraphRecordTxt@1014 : TextConst '@@@={Locked};DEU=Inserting record for table %1 in Graph.;ENU=Inserting record for table %1 in Graph.';
       FullSyncTxt@1013 : TextConst '@@@={Locked};DEU=Starting full Graph sync for Contact.;ENU=Starting full Graph sync for Contact.';
       DeltaSyncTxt@1012 : TextConst '@@@={Locked};DEU=Starting delta Graph sync for Contact.;ENU=Starting delta Graph sync for Contact.';
 
@@ -146,6 +147,22 @@
       GraphSubscriptionMgt.AddOrUpdateGraphSubscription(FirstTimeSync,WebhookExists,WebhookSubscription,EntityListEndpoint);
     END;
 
+    [EventSubscriber(Codeunit,5455,OnCheckCanSyncRecord)]
+    LOCAL PROCEDURE OnCheckCanSyncRecord@33(EntityRecordRef@1000 : RecordRef;VAR CanSyncRecord@1001 : Boolean;VAR Handled@1003 : Boolean);
+    VAR
+      Contact@1002 : Record 5050;
+    BEGIN
+      IF EntityRecordRef.NUMBER <> GetEntityTableID THEN
+        EXIT;
+
+      IF NOT SyncEnabled THEN
+        EXIT;
+
+      EntityRecordRef.SETTABLE(Contact);
+      CanSyncRecord := NOT (Contact.Name IN ['',' ']);
+      Handled := TRUE;
+    END;
+
     [EventSubscriber(Codeunit,5455,OnCreateIntegrationMappings)]
     LOCAL PROCEDURE OnCreateContactIntegrationMappings@6();
     VAR
@@ -160,10 +177,13 @@
       IF IntegrationMappingCode = '' THEN BEGIN
         WebhookSubscription.SETRANGE("Subscription ID",SubscriptionID);
         IF GetWebhookSubscription(WebhookSubscription) THEN BEGIN
-          SENDTRACETAG('00001BF',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FoundWebhookTxt);
+          SENDTRACETAG(
+            '00001BF',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FoundWebhookTxt,DATACLASSIFICATION::SystemMetadata);
           IntegrationMappingCode := IntegrationMappingCodeTxt
         END ELSE BEGIN
-          SENDTRACETAG('00001BG',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,MissingWebhookTxt);
+          SENDTRACETAG(
+            '00001BG',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+            MissingWebhookTxt,DATACLASSIFICATION::SystemMetadata);
           WebhookSubscription.SETRANGE("Subscription ID");
         END;
       END;
@@ -258,7 +278,9 @@
     VAR
       GraphConnectionSetup@1000 : Codeunit 5456;
     BEGIN
-      SENDTRACETAG('00001BH',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,RegisterConnectionsTxt);
+      SENDTRACETAG(
+        '00001BH',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+        RegisterConnectionsTxt,DATACLASSIFICATION::SystemMetadata);
 
       GraphConnectionSetup.RegisterConnectionForEntity(
         InboundConnectionNameTxt,GetInboundConnectionString,
@@ -272,7 +294,8 @@
       GraphSyncRunner@1000 : Codeunit 5452;
     BEGIN
       IF SyncEnabled THEN BEGIN
-        SENDTRACETAG('00001BI',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,DeltaSyncTxt);
+        SENDTRACETAG(
+          '00001BI',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,DeltaSyncTxt,DATACLASSIFICATION::SystemMetadata);
         GraphSyncRunner.RunDeltaSyncForEntity(DATABASE::Contact);
       END;
     END;
@@ -283,7 +306,8 @@
       GraphSyncRunner@1000 : Codeunit 5452;
     BEGIN
       IF SyncEnabled THEN BEGIN
-        SENDTRACETAG('00001BJ',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FullSyncTxt);
+        SENDTRACETAG(
+          '00001BJ',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FullSyncTxt,DATACLASSIFICATION::SystemMetadata);
         GraphSyncRunner.RunFullSyncForEntity(DATABASE::Contact);
       END;
     END;
@@ -311,13 +335,17 @@
               IF IntegrationRecord."Integration ID" = GraphIntegrationId THEN BEGIN
                 DestinationFound := TRUE;
                 DestinationRecordRef.GETTABLE(GraphContact);
-                SENDTRACETAG('00001BK',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,FoundUncoupledGraphRecordTxt);
+                SENDTRACETAG(
+                  '00001BK',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+                  FoundUncoupledGraphRecordTxt,DATACLASSIFICATION::SystemMetadata);
                 EXIT;
               END;
           UNTIL GraphContact.NEXT = 0;
       END;
 
-      SENDTRACETAG('00001BL',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,MissingUncoupledGraphRecordTxt);
+      SENDTRACETAG(
+        '00001BL',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+        MissingUncoupledGraphRecordTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Table,5050,OnAfterDeleteEvent)]
@@ -329,9 +357,24 @@
       IF SyncEnabled THEN BEGIN
         EntityRecordRef.GETTABLE(Rec);
         SENDTRACETAG(
-          '00001BM',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Verbose,
-          STRSUBSTNO(UpdatingGraphRecordTxt,EntityRecordRef.NUMBER));
+          '00001BM',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+          STRSUBSTNO(DeletingGraphRecordTxt,EntityRecordRef.NUMBER),DATACLASSIFICATION::SystemMetadata);
         GraphSubscriptionManagement.UpdateGraphOnAfterDelete(EntityRecordRef);
+      END;
+    END;
+
+    [EventSubscriber(Table,5050,OnAfterInsertEvent)]
+    LOCAL PROCEDURE UpdateGraphOnAfterContactInsert@32(VAR Rec@1000 : Record 5050;RunTrigger@1001 : Boolean);
+    VAR
+      GraphSubscriptionManagement@1002 : Codeunit 5450;
+      EntityRecordRef@1003 : RecordRef;
+    BEGIN
+      IF SyncEnabled THEN BEGIN
+        EntityRecordRef.GETTABLE(Rec);
+        SENDTRACETAG(
+          '00001P5',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+          STRSUBSTNO(InsertingGraphRecordTxt,EntityRecordRef.NUMBER),DATACLASSIFICATION::SystemMetadata);
+        GraphSubscriptionManagement.UpdateGraphOnAfterInsert(EntityRecordRef);
       END;
     END;
 
@@ -344,8 +387,8 @@
       IF SyncEnabled THEN BEGIN
         EntityRecordRef.GETTABLE(Rec);
         SENDTRACETAG(
-          '00001BN',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Verbose,
-          STRSUBSTNO(DeletingGraphRecordTxt,EntityRecordRef.NUMBER));
+          '00001BN',GraphSubscriptionManagement.TraceCategory,VERBOSITY::Normal,
+          STRSUBSTNO(UpdatingGraphRecordTxt,EntityRecordRef.NUMBER),DATACLASSIFICATION::SystemMetadata);
         GraphSubscriptionManagement.UpdateGraphOnAfterModify(EntityRecordRef);
       END;
     END;

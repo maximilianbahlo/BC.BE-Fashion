@@ -2,16 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Unternehmensinformationen;
-               ENU=Business Information];
+    CaptionML=[DEU=" ";
+               ENU=" "];
     DeleteAllowed=No;
     SourceTable=Table79;
+    PageType=CardPart;
     OnInit=BEGIN
              Initialize;
            END;
@@ -21,6 +22,8 @@
                          BEGIN
                            TempStandardAddress.CopyFromCompanyInformation(Rec);
                            FullAddress := TempStandardAddress.ToString;
+
+                           GetOrSetBrandColor;
                          END;
 
   }
@@ -29,21 +32,17 @@
     { 1   ;    ;Container ;
                 ContainerType=ContentArea }
 
-    { 11  ;1   ;Group     ;
+    { 18  ;1   ;Group     ;
+                GroupType=Group }
+
+    { 11  ;2   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Prüfen Sie Ihre Unternehmensinformationen. Sie werden auf dem Rechnungslayout angezeigt.;
-                                     ENU=Check your business information. This will be shown on your invoice layout.] }
+                InstructionalTextML=[DEU=Unternehmenslogo hochladen;
+                                     ENU=Upload your company logo] }
 
-    { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen Ihres Mandanten an.;
-                           ENU=Specifies the name of your company.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                NotBlank=Yes;
-                SourceExpr=Name }
-
-    { 13  ;2   ;Field     ;
-                CaptionML=[DEU=Ihr Logo hinzufügen;
-                           ENU=Add your logo];
+    { 13  ;3   ;Field     ;
+                CaptionML=[DEU=Ihr Logo;
+                           ENU=Your logo];
                 ToolTipML=[DEU=Gibt das Logo Ihres Mandanten an.;
                            ENU=Specifies your company's logo.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -53,40 +52,50 @@
                            END;
                             }
 
-    { 4   ;2   ;Field     ;
+    { 5   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 10  ;3   ;Field     ;
+                CaptionML=[DEU=Unternehmensname;
+                           ENU=Company name];
+                ToolTipML=[DEU=Gibt den Namen Ihres Mandanten an.;
+                           ENU=Specifies the name of your company.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr=Name;
+                Importance=Promoted }
+
+    { 4   ;3   ;Field     ;
+                CaptionML=[DEU=Markenfarbe;
+                           ENU=Brand color];
                 ToolTipML=[DEU=Gibt den Markenfarbcode an.;
                            ENU=Specifies the brand color code.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Brand Color Code";
-                OnLookup=VAR
-                           O365BrandColor@1001 : Record 2121;
-                           O365BrandColors@1000 : Page 2158;
-                         BEGIN
-                           O365BrandColors.LOOKUPMODE := TRUE;
-                           IF O365BrandColors.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                             O365BrandColors.GETRECORD(O365BrandColor);
-                             VALIDATE("Brand Color Code",O365BrandColor.Code);
-                           END;
-                         END;
-                          }
-
-    { 3   ;2   ;Field     ;
-                Name=SocialsLink;
-                DrillDown=Yes;
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=SocialsLbl;
+                SourceExpr=BrandColorName;
                 Editable=FALSE;
-                OnDrillDown=BEGIN
-                              PAGE.RUNMODAL(PAGE::"O365 Social Networks");
-                            END;
+                OnAssistEdit=VAR
+                               O365BrandColor@1001 : Record 2121;
+                               O365BrandColors@1000 : Page 2158;
+                             BEGIN
+                               IF O365BrandColor.GET("Brand Color Code") THEN;
 
-                ShowCaption=No }
+                               O365BrandColors.LOOKUPMODE := TRUE;
+                               O365BrandColors.SETRECORD(O365BrandColor);
+                               IF O365BrandColors.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                 O365BrandColors.GETRECORD(O365BrandColor);
+                                 VALIDATE("Brand Color Code",O365BrandColor.Code);
+                               END;
 
-    { 2   ;2   ;Field     ;
+                               CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 2   ;3   ;Field     ;
                 CaptionML=[DEU=Adresse;
                            ENU=Address];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=FullAddress;
+                Editable=FALSE;
                 OnAssistEdit=VAR
                                TempStandardAddress@1000 : TEMPORARY Record 730;
                              BEGIN
@@ -101,11 +110,13 @@
 
                 QuickEntry=FALSE }
 
-    { 25  ;2   ;Field     ;
+    { 25  ;3   ;Field     ;
+                CaptionML=[DEU=Umsatzsteuer-Identifikationsnummer;
+                           ENU=VAT registration number];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="VAT Registration No." }
 
-    { 9   ;2   ;Field     ;
+    { 9   ;3   ;Field     ;
                 ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse Ihres Mandanten an.;
                            ENU=Specifies your company's email address.];
@@ -119,18 +130,37 @@
                            END;
                             }
 
-    { 8   ;2   ;Field     ;
+    { 8   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Website Ihres Mandanten an.;
                            ENU=Specifies your company's web site.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Home Page";
                 Visible=FALSE }
 
-    { 7   ;2   ;Field     ;
+    { 7   ;3   ;Field     ;
+                CaptionML=[DEU=Telefonnummer;
+                           ENU=Phone number];
                 ToolTipML=[DEU=Gibt die Telefonnummer Ihres Mandanten an.;
                            ENU=Specifies your company's phone number.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Phone No." }
+
+    { 3   ;3   ;Field     ;
+                Name=SocialsLink;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Links zu den sozialen Medien Ihres Unternehmens an. Diese Links werden den von Ihnen versendeten E-Mails hinzugefügt.;
+                           ENU=Specifies the links to your company's social media. We will add these links to the emails you send.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=SocialsLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              COMMIT;
+                              PAGE.RUNMODAL(PAGE::"O365 Social Networks");
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ShowCaption=No }
 
   }
   CODE
@@ -138,6 +168,7 @@
     VAR
       FullAddress@1000 : Text;
       SocialsLbl@1001 : TextConst 'DEU=Soziale Netzwerke;ENU=Social networks';
+      BrandColorName@1002 : Text;
 
     LOCAL PROCEDURE Initialize@3();
     BEGIN
@@ -146,6 +177,17 @@
         INIT;
         INSERT;
       END;
+    END;
+
+    LOCAL PROCEDURE GetOrSetBrandColor@2();
+    VAR
+      O365BrandColor@1000 : Record 2121;
+    BEGIN
+      IF NOT O365BrandColor.GET("Brand Color Code") THEN
+        IF O365BrandColor.FINDFIRST THEN
+          VALIDATE("Brand Color Code",O365BrandColor.Code);
+
+      BrandColorName := O365BrandColor.Name;
     END;
 
     BEGIN

@@ -2,16 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lagerp. Erst.-Vorsch.-Vorlagen;
-               ENU=Bin Creation Wksh. Templates];
+    AccessByPermission=TableData 7354=R;
+    CaptionML=[DEU=Lagerpl. Erst.-Vorschl.-Vorlagen;
+               ENU=Bin Creation Worksheet Templates];
+    ApplicationArea=#Warehouse;
     SourceTable=Table7336;
     PageType=List;
+    UsageCategory=Administration;
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
                  DataSensitivity@1003 : Record 2000000159;
                  PermissionManager@1001 : Codeunit 9002;
                  RoleCenterNotificationMgt@1002 : Codeunit 1430;
+                 ConfPersonalizationMgt@1004 : Codeunit 9170;
                BEGIN
                  SoftwareAsAService := PermissionManager.SoftwareAsAService;
                  IF SoftwareAsAService THEN
@@ -35,6 +36,8 @@
                  UnclassifiedFields := DataSensitivity.COUNT;
 
                  RoleCenterNotificationMgt.ShowNotifications;
+                 ConfPersonalizationMgt.OnRoleCenterOpen;
+                 ShowIntelligentCloud := NOT SoftwareAsAService;
 
                  IF PageNotifier.IsAvailable THEN BEGIN
                    PageNotifier := PageNotifier.Create;
@@ -56,10 +59,43 @@
                            ENU=CueContainer];
                 ContainerType=ContentArea }
 
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Intelligente Cloud;
+                           ENU=Intelligent Cloud];
+                Visible=ShowIntelligentCloud;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 8       ;    ;Action    ;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
+                                             ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 4010;
+                                  Image=TileInfo;
+                                  RunPageMode=View }
+                  { 10      ;    ;Action    ;
+                                  Name=<Intelligent Cloud Insights>;
+                                  CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
+                                             ENU=Intelligent Cloud Insights];
+                                  ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
+                                             ENU=View your Intelligent Cloud insights.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileCloud;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloud@1000 : Page 4010;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                           END;
+                                            }
+                }
+                 }
+
     { 2   ;1   ;Group     ;
-                CaptionML=[DEU=Benutzersicherheit;
-                           ENU=User Security];
-                GroupType=CueGroup }
+                GroupType=CueGroup;
+                Layout=Wide }
 
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Benutzer - Zum Überprüfen;
@@ -74,8 +110,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Benutzer - Ohne Abonnementpläne;
                            ENU=Users - Without Subscription Plans];
-                ToolTipML=[DEU=Gibt Benutzer an, die kein Abonnement für die Verwendung von Dynamics NAV besitzen.;
-                           ENU=Specifies users without subscription to use Dynamics NAV.];
+                ToolTipML=[DEU=Gibt Benutzer an, die kein Abonnement zur Nutzung von Business Central besitzen.;
+                           ENU=Specifies users without subscription to use Business Central.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Users - Without Subscriptions";
                 Visible=SoftwareAsAService;
@@ -99,7 +135,7 @@
                            ENU=Number of plans];
                 ToolTipML=[DEU=Gibt die Anzahl der Pläne an.;
                            ENU=Specifies the number of plans.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=NumberOfPlans;
                 Visible=SoftwareAsAService;
                 OnDrillDown=VAR
@@ -137,10 +173,11 @@
   CODE
   {
     VAR
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       SoftwareAsAService@1000 : Boolean;
       NumberOfPlans@1001 : Integer;
       UnclassifiedFields@1003 : Integer;
+      ShowIntelligentCloud@1004 : Boolean;
 
     LOCAL PROCEDURE GetNumberOfPlans@9() : Integer;
     VAR

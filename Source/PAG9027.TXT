@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                                  ENU=Bu&dget];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von erwarteten Beträgen für einen Bereich von Buchhaltungsperioden;
                                  ENU=View or edit estimated amounts for a range of accounting periods.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 8;
                       Image=Report }
       { 36      ;2   ;Action    ;
@@ -56,7 +56,7 @@
                                  ENU=Trial Bala&nce/Budget];
                       ToolTipML=[DEU=Zeigt eine Rohbilanz im Vergleich zu einem Budget an. Sie können beispielsweise die Ansicht einer Rohbilanz für ausgewählte Dimensionen wählen. Der Bericht kann beim Abschluss einer Buchhaltungsperiode oder eines Geschäftsjahres verwendet werden.;
                                  ENU=View a trial balance in comparison to a budget. You can choose to see a trial balance for selected dimensions. You can use the report at the close of an accounting period or fiscal year.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 9;
                       Image=Report }
       { 37      ;2   ;Action    ;
@@ -96,7 +96,7 @@
                                  ENU=Dimensions - Total];
                       ToolTipML=[DEU=Anzeigen der Verwendung von Dimensionen oder Dimensionssätzen für die Zeilen auf Basis von Gesamtsummen über einen bestimmten Zeitraum und für eine bestimmte Analyseansicht;
                                  ENU=View how dimensions or dimension sets are used on entries based on total amounts over a specified period and for a specified analysis view.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       RunObject=Report 27;
                       Image=Report }
       { 49      ;1   ;ActionGroup;
@@ -107,7 +107,7 @@
                                  ENU=Cash Flow Date List];
                       ToolTipML=[DEU=Planungsposten für einen von Ihnen angegebenen Zeitraum anzeigen. Die registrierten Cashflowplanungsposten werden nach Quelltypen organisiert, wie Forderungen, Verkaufsaufträge, Verbindlichkeiten und Bestellungen. Sie können die Anzahl der Perioden sowie deren Länge angeben.;
                                  ENU=View forecast entries for a period of time that you specify. The registered cash flow forecast entries are organized by source types, such as receivables, sales orders, payables, and purchase orders. You specify the number of periods and their length.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 846;
                       Image=Report }
       { 115     ;1   ;ActionGroup;
@@ -143,9 +143,9 @@
       { 54      ;2   ;Action    ;
                       CaptionML=[DEU=USt-&IdNr. prüfen;
                                  ENU=&VAT Registration No. Check];
-                      ToolTipML=[DEU=Einen USt.-ID-Überprüfungsdienst zum Überprüfen der USt.-ID-Nummer eines Geschäftspartner verwenden.;
+                      ToolTipML=[DEU=Einen USt.-ID-Validierungsdienst zum Validieren der USt.-ID-Nummer eines Geschäftspartners verwenden.;
                                  ENU=Use an EU VAT number validation service to validated the VAT number of a business partner.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 32;
                       Image=Report }
       { 55      ;2   ;Action    ;
@@ -153,7 +153,7 @@
                                  ENU=VAT E&xceptions];
                       ToolTipML=[DEU=Zeigt die MwSt.-Posten an, die gebucht wurden und in Verbindung mit einer MwSt.-Differenz in ein Fibujournal eingefügt wurden. Der Bericht wird verwendet, um Korrekturen an MwSt.-Beträgen, die für interne oder externe Prüfungszwecke berechnet wurden, zu dokumentieren.;
                                  ENU=View the VAT entries that were posted and placed in a general ledger register in connection with a VAT difference. The report is used to document adjustments made to VAT amounts that were calculated for use in internal or external auditing.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 31;
                       Image=Report }
       { 56      ;2   ;Action    ;
@@ -161,7 +161,7 @@
                                  ENU=VAT &Statement];
                       ToolTipML=[DEU=Eine Abrechnung der gebuchten Mehrwertsteuer anzeigen und die für die ausgewählte Periode fälligen Zahlungen an die Zollbehörde berechnen.;
                                  ENU=View a statement of posted VAT and calculate the duty liable to the customs authorities for the selected period.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 12;
                       Image=Report }
       { 57      ;2   ;Action    ;
@@ -169,7 +169,7 @@
                                  ENU=VAT - VIES Declaration Tax Aut&h];
                       ToolTipML=[DEU=Zeigt Informationen zu den Zoll- und Steuerbehörden für Verkäufe in andere EU-Länder/-Regionen. Wenn die Daten gedruckt werden sollen, können Sie den Bericht "Zusammenfassende Meldung Disk" verwenden.;
                                  ENU=View information to the customs and tax authorities for sales to other EU countries/regions. If the information must be printed to a file, you can use the VAT- VIES Declaration Disk report.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 19;
                       Image=Report }
       { 58      ;2   ;Action    ;
@@ -177,7 +177,7 @@
                                  ENU=VAT - VIES Declaration Dis&k];
                       ToolTipML=[DEU=Die Verkäufe an andere Länder oder Regionen innerhalb der Europäischen Union (EU) an die Behörden melden. Wenn die Daten auf einem Drucker gedruckt werden müssen, können Sie den Bericht "Zusammenfassende Meldung" verwenden. Die Daten werden im selben Format angezeigt wie in dem Formular der Behörden.;
                                  ENU=Report your sales to other EU countries or regions to the customs and tax authorities. If the information must be printed out on a printer, you can use the VAT- VIES Declaration Tax Auth report. The information is shown in the same format as in the declaration list from the customs and tax authorities.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 88;
                       Image=Report }
       { 59      ;2   ;Action    ;
@@ -185,7 +185,7 @@
                                  ENU=EC Sales &List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln.;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 130;
                       Image=Report }
       { 60      ;1   ;ActionGroup;
@@ -196,7 +196,7 @@
                                  ENU=&Intrastat - Checklist];
                       ToolTipML=[DEU=Zeigt eine Prüfung an, mit der Sie mögliche Fehler vor dem Drucken feststellen können und die als Dokumentation für den Druck dient. Sie können den Bericht verwenden, um das Intrastat-Buchungsblatt zu überprüfen, bevor Sie die Stapelverarbeitung "Intrastat - Diskette erstellen" verwenden.;
                                  ENU=View a checklist that you can use to find possible errors before printing and also as documentation for what is printed. You can use the report to check the Intrastat journal before you use the Intrastat - Make Disk Tax Auth batch job.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 502;
                       Image=Report }
       { 62      ;2   ;Action    ;
@@ -204,7 +204,7 @@
                                  ENU=Intrastat - For&m];
                       ToolTipML=[DEU=Alle Informationen anzeigen, die in das Intrastat-Formular übertragen werden müssen.;
                                  ENU=View all the information that must be transferred to the printed Intrastat form.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 501;
                       Image=Report }
       { 4       ;1   ;ActionGroup;
@@ -283,16 +283,16 @@
                                  ENU=Balance];
                       ToolTipML=[DEU=Zeigt eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
                                  ENU=View a summary of the bank account balance in different periods.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
                       Image=Balance }
       { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
+                      CaptionML=[DEU=Einkaufsbestellungen;
                                  ENU=Purchase Orders];
                       ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
                                  ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9307 }
       { 13      ;1   ;Action    ;
                       Name=CustomersBalance;
@@ -300,7 +300,7 @@
                                  ENU=Balance];
                       ToolTipML=[DEU=Zeigt eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
                                  ENU=View a summary of the bank account balance in different periods.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
                       Image=Balance }
@@ -359,12 +359,152 @@
                       RunObject=Page 327 }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
+      { 172     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Finanzen;
+                                 ENU=Finance];
+                      ToolTipML=[DEU=Erfasst und verarbeitet Zahlungen, bereitet Auszüge vor und stimmt Bankkonten ab.;
+                                 ENU=Collect and make payments, prepare statements, and reconcile bank accounts.];
+                      Image=Journals }
+      { 179     ;2   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blätter;
+                                 ENU=General Journals];
+                      ToolTipML=[DEU=Finanztransaktionen direkt in Sachkonten und anderen Konten buchen, wie etwa Bank-, Debitoren-, Kreditoren- und Mitarbeiterkonten. Bei der Buchung mit einem Fibu Buch.-Blatt werden immer Posten für Sachkonten erstellt. Dies ist auch der Fall, wenn Sie beispielsweise eine Buch.-Blattzeile in einem Debitorenkonto buchen, weil ein Posten über eine Buchungsgruppe auf ein Fibu-Debitorenkonto gebucht wird.;
+                                 ENU=Post financial transactions directly to general ledger accounts and other accounts, such as bank, customer, vendor, and employee accounts. Posting with a general journal always creates entries on general ledger accounts. This is true even when, for example, you post a journal line to a customer account, because an entry is posted to a general ledger receivables account through a posting group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(No));
+                      Image=Journal }
+      { 180     ;2   ;Action    ;
+                      CaptionML=[DEU=Wiederk. Fibu Buch.-Blätter;
+                                 ENU=Recurring General Journals];
+                      ToolTipML=[DEU=Definieren, wie Transaktionen, die wiederholt ohne oder mit wenigen Änderungen in Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- oder Anlagekonten auftreten, gebucht werden;
+                                 ENU=Define how to post transactions that recur with few or no changes to general ledger, bank, customer, vendor, or fixed asset accounts];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(Yes)) }
+      { 170     ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenplan;
+                                 ENU=Chart of Accounts];
+                      ToolTipML=[DEU=Sachkonten anzeigen oder organisieren, die Ihre Finanzdaten enthalten. Alle Werte aus Geschäftstransaktionen oder internen Korrekturen enden in bestimmten Sachkonten. Business Central enthält einen Standardkontenplan, der Unternehmen in Ihrem Land unterstützt. Sie können allerdings die Standardkonten ändern und neue hinzufügen.;
+                                 ENU=View or organize the general ledger accounts that store your financial data. All values from business transactions or internal adjustments end up in designated G/L accounts. Business Central includes a standard chart of accounts that is ready to support businesses in your country, but you can change the default accounts and add new ones.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 16;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 169     ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkontokategorien;
+                                 ENU=G/L Account Categories];
+                      ToolTipML=[DEU=Die Struktur Ihrer Finanzberichte personalisieren, indem Sie Ihre Sachkonten Kontokategorien zuordnen. Sie können Kategoriegruppen erstellen, indem Sie Unterkategorien darunter einrücken. Jede Gruppierung zeigt einen Gesamtsaldo. Wenn Sie die Aktion "Kontenschemata generieren" wählen, werden die Kontenschemata für die zugrunde liegenden Finanzberichte aktualisiert. Beim nächsten Erstellen eines dieser Berichte, wie etwa Saldoauszug, werden je nach Ihren Änderungen neue Summen und Unterposten hinzugefügt.;
+                                 ENU=Personalize the structure of your financial statements by mapping general ledger accounts to account categories. You can create category groups by indenting subcategories under them. Each grouping shows a total balance. When you choose the Generate Account Schedules action, the account schedules for the underlying financial reports are updated. The next time you run one of these reports, such as the balance statement, new totals and subentries are added, based on your changes.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 790;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 162     ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      ToolTipML=[DEU=Die verschiedenen Währungen anzeigen, in denen Sie Handel treiben, oder die Wechselkurse aktualisieren, indem Sie die neuesten Kurse bei einem externen Dienstanbieter abrufen.;
+                                 ENU=View the different currencies that you trade in or update the exchange rates by getting the latest rates from an external service provider.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5;
+                      Promoted=Yes;
+                      Image=Currency;
+                      PromotedCategory=Process }
+      { 178     ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter;
+                                 ENU=Employees];
+                      ToolTipML=[DEU=Mitarbeiterdetails und dazugehörende Informationen anzeigen oder ändern, wie etwa Qualifikationen und Bilder, oder Abwesenheiten der Mitarbeiter registrieren und analysieren. Sind die Mitarbeiterdatensätze auf dem neuesten Stand, vereinfacht dies personalbezogene Aufgaben. Ändert sich beispielsweise die Adresse eines Mitarbeiters, kann dies auf der Mitarbeiterkarte erfasst werden.;
+                                 ENU=View or modify employees' details and related information, such as qualifications and pictures, or register and analyze employee absence. Keeping up-to-date records about your employees simplifies personnel tasks. For example, if an employee's address changes, you register this on the employee card.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5201;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statements];
+                      ToolTipML=[DEU=Eine Aufstellung der gebuchten MwSt.-Beträge anzeigen, Ihren MwSt.-Abrechnungsbetrag für eine bestimmte Periode berechnen, wie etwa ein Quartal, und auf das Begleichen bei der Steuerbehörde vorbereiten.;
+                                 ENU=View a statement of posted VAT amounts, calculate your VAT settlement amount for a certain period, such as a quarter, and prepare to send the settlement to the tax authorities.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 320;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-Blatt;
+                                 ENU=Intrastat Journals];
+                      ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
+                                 ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 327;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Analyseansichten;
+                                 ENU=Analysis Views];
+                      ToolTipML=[DEU=Analysieren Sie die Beträge in der Finanzbuchhaltung mithilfe der bereits eingerichteten Analyseansichten.;
+                                 ENU=Analyze amounts in your general ledger by their dimensions using analysis views that you have set up.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 556;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 93      ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenschemata;
+                                 ENU=Account Schedules];
+                      ToolTipML=[DEU=Einblicke in die in Ihrem Kontenplan gespeicherten Finanzdaten gewinnen. Mit Kontenschemata werden die Werte in Sachkonten analysiert und Sachposten mit Finanzbudgetposten verglichen. Sie können z. B. die Sachposten als prozentualen Anteil der Sachkonto-Budgetposten anzeigen. Kontenschemata stellen die Daten für wichtige Finanzberichte und Ansichten bereit, z. B. das Cashflowdiagramm.;
+                                 ENU=Get insight into the financial data stored in your chart of accounts. Account schedules analyze figures in G/L accounts, and compare general ledger entries with general ledger budget entries. For example, you can view the general ledger entries as percentages of the budget entries. Account schedules provide the data for core financial statements and views, such as the Cash Flow chart.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 103;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 166     ;2   ;Action    ;
+                      CaptionML=[DEU=Abgrenzungen;
+                                 ENU=Deferrals];
+                      ToolTipML=[DEU=Einnahmen oder Ausgaben auf die entsprechenden Buchungsperioden statt das Buchungsdatum der Transaktion verteilen. Richten Sie eine Abgrenzungsvorlage für die Ressource, den Artikel oder das Sachkonto zum Buchen der Einnahmen oder Ausgaben ein. Beim Buchen des zugehörigen Verkaufs- oder Einkaufsbelegs wird die Einnahme oder Ausgabe entsprechend einem Abgrenzungsschema, das durch die Einstellungen der Abgrenzungsvorlage und durch das Buchungsdatum bestimmt wird, den betreffenden Buchungsperioden zugeordnet.;
+                                 ENU=Distribute revenues or expenses to the relevant accounting periods instead of the date of posting the transaction. Set up a deferral template for the resource, item, or G/L account that the revenue or expense will be posted for. When you post the related sales or purchase document, the revenue or expense is deferred to the involved accounting periods, according to a deferral schedule that is governed by settings in the deferral template and the posting date.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1701 }
+      { 44      ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 536;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process }
       { 107     ;1   ;ActionGroup;
                       CaptionML=[DEU=Buch.-Blätter;
                                  ENU=Journals];
-                      ToolTipML=[DEU=Zeigt unterschiedliche Buch.-Blatt-Typen an;
-                                 ENU=View different types of journals.];
+                      ToolTipML=[DEU=Bucht finanzielle Transaktionen.;
+                                 ENU=Post financial transactions.];
                       Image=Journals }
+      { 1102601001;2 ;Action    ;
+                      Name=GeneralJournals;
+                      CaptionML=[DEU=Fibu Buch.-Blätter;
+                                 ENU=General Journals];
+                      ToolTipML=[DEU=Finanztransaktionen direkt in Sachkonten und anderen Konten buchen, wie etwa Bank-, Debitoren-, Kreditoren- und Mitarbeiterkonten. Bei der Buchung mit einem Fibu Buch.-Blatt werden immer Posten für Sachkonten erstellt. Dies ist auch der Fall, wenn Sie beispielsweise eine Buch.-Blattzeile in einem Debitorenkonto buchen, weil ein Posten über eine Buchungsgruppe auf ein Fibu-Debitorenkonto gebucht wird.;
+                                 ENU=Post financial transactions directly to general ledger accounts and other accounts, such as bank, customer, vendor, and employee accounts. Posting with a general journal always creates entries on general ledger accounts. This is true even when, for example, you post a journal line to a customer account, because an entry is posted to a general ledger receivables account through a posting group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      Image=Journal;
+                      PromotedCategory=Process }
+      { 3       ;2   ;Action    ;
+                      Name=<Action3>;
+                      CaptionML=[DEU=Wiederk. Buch.-Blätter;
+                                 ENU=Recurring General Journals];
+                      ToolTipML=[DEU=Definieren, wie Transaktionen, die wiederholt ohne oder mit wenigen Änderungen von Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- oder Anlagekonten auftreten, gebucht werden;
+                                 ENU=Define how to post transactions that recur with few or no changes to general ledger, bank, customer, vendor, or fixed asset accounts];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(Yes));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 117     ;2   ;Action    ;
                       Name=PurchaseJournals;
                       CaptionML=[DEU=Einkaufs Buch.-Blätter;
@@ -385,6 +525,29 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Sales),
                                         Recurring=CONST(No)) }
+      { 1102601000;2 ;Action    ;
+                      Name=ICGeneralJournals;
+                      CaptionML=[DEU=IC-Fibu Buch.-Blätter;
+                                 ENU=IC General Journals];
+                      ToolTipML=[DEU=Intercompanytransaktionen buchen. Die Buch.-Blattzeilen müssen entweder ein IC-Partnerkonto oder ein Debitor- bzw. Kreditorkonto enthalten, dem ein Intercompanypartnercode zugewiesen wurde.;
+                                 ENU=Post intercompany transactions. IC general journal lines must contain either an IC partner account or a customer or vendor account that has been assigned an intercompany partner code.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Intercompany),
+                                        Recurring=CONST(No)) }
+      { 1102601002;2 ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-Blatt;
+                                 ENU=Intrastat Journals];
+                      ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
+                                 ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 327;
+                      Image=Report }
+      { 175     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsmanagement;
+                                 ENU=Cash Management];
+                      ToolTipML=[DEU="Ein- und ausgehende Zahlungen verarbeiten. Bankkonten und Dienstverbindungen für das Onlinebanking einrichten.  ";
+                                 ENU="Process incoming and outgoing payments. Set up bank accounts and service connections for electronic banking.  "] }
       { 113     ;2   ;Action    ;
                       Name=CashReceiptJournals;
                       CaptionML=[DEU=Zlg.-Eing. Buch.-Blätter;
@@ -395,7 +558,9 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Cash Receipts),
                                         Recurring=CONST(No));
-                      Image=Journals }
+                      Promoted=Yes;
+                      Image=Journals;
+                      PromotedCategory=Process }
       { 114     ;2   ;Action    ;
                       Name=PaymentJournals;
                       CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
@@ -406,36 +571,149 @@
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Payments),
                                         Recurring=CONST(No));
-                      Image=Journals }
-      { 1102601000;2 ;Action    ;
-                      Name=ICGeneralJournals;
-                      CaptionML=[DEU=IC-Fibu Buch.-Blätter;
-                                 ENU=IC General Journals];
-                      ToolTipML=[DEU=Intercompanytransaktionen buchen. Die Buch.-Blattzeilen müssen entweder ein IC-Partnerkonto oder ein Debitor- bzw. Kreditorkonto enthalten, dem ein Intercompanypartnercode zugewiesen wurde.;
-                                 ENU=Post intercompany transactions. IC general journal lines must contain either an IC partner account or a customer or vendor account that has been assigned an intercompany partner code.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 251;
-                      RunPageView=WHERE(Template Type=CONST(Intercompany),
-                                        Recurring=CONST(No)) }
-      { 1102601001;2 ;Action    ;
-                      Name=GeneralJournals;
-                      CaptionML=[DEU=Fibu Buch.-Blätter;
-                                 ENU=General Journals];
-                      ToolTipML=[DEU=Finanztransaktionen direkt in Sachkonten und anderen Konten buchen, wie etwa Bank-, Debitoren-, Kreditoren- und Mitarbeiterkonten. Bei der Buchung mit einem Fibu Buch.-Blatt werden immer Posten für Sachkonten erstellt. Dies ist auch der Fall, wenn Sie beispielsweise eine Buch.-Blattzeile in einem Debitorenkonto buchen, weil ein Posten über eine Buchungsgruppe auf ein Fibu-Debitorenkonto gebucht wird.;
-                                 ENU=Post financial transactions directly to general ledger accounts and other accounts, such as bank, customer, vendor, and employee accounts. Posting with a general journal always creates entries on general ledger accounts. This is true even when, for example, you post a journal line to a customer account, because an entry is posted to a general ledger receivables account through a posting group.];
+                      Promoted=Yes;
+                      Image=Journals;
+                      PromotedCategory=Process }
+      { 164     ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ToolTipML=[DEU=Detaillierte Informationen über Ihr Bankkonto anzeigen oder einrichten, wie etwa die zu verwendende Währung, das Format der Bankdateien, die Sie als elektronische Zahlungen importieren und exportieren sowie die Nummerierung von Schecks.;
+                                 ENU=View or set up detailed information about your bank account, such as which currency to use, the format of bank files that you import and export as electronic payments, and the numbering of checks.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 251;
-                      RunPageView=WHERE(Template Type=CONST(General),
-                                        Recurring=CONST(No));
-                      Image=Journal }
-      { 1102601002;2 ;Action    ;
-                      CaptionML=[DEU=Intrastat Buch.-Blatt;
-                                 ENU=Intrastat Journals];
-                      ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
-                                 ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 327;
-                      Image=Report }
+                      RunObject=Page 371;
+                      Promoted=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process }
+      { 165     ;2   ;Action    ;
+                      CaptionML=[DEU=Lastschriften;
+                                 ENU=Direct Debit Collections];
+                      ToolTipML=[DEU=Ihre Bank anweisen, Zahlungsbeträge vom Bankkonto des Debitors abzuziehen und sie an das Konto Ihres Unternehmens zu überweisen. Eine Lastschrift enthält Informationen über das Bankkonto des Debitors, die betroffenen Verkaufsrechnungen und die Debitorenvereinbarung, das sogenannte Lastschriftmandat. Aus dem resultierenden Lastschriftposten können Sie dann eine XML-Datei exportieren, die Sie zur Verarbeitung an Ihre Bank senden oder hochladen.;
+                                 ENU=Instruct your bank to withdraw payment amounts from your customer's bank account and transfer them to your company's account. A direct debit collection holds information about the customer's bank account, the affected sales invoices, and the customer's agreement, the so-called direct-debit mandate. From the resulting direct-debit collection entry, you can then export an XML file that you send or upload to your bank for processing.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1207;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 163     ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
+                                 ENU=Payment Recon. Journals];
+                      ToolTipML=[DEU=Unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abstimmen. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
+                                 ENU=Reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1294;
+                      Promoted=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process }
+      { 176     ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontoauszüge;
+                                 ENU=Bank Acc. Statements];
+                      ToolTipML=[DEU=Zeigt Auszüge für ausgewählte Bankkonten an. Der Bericht enthält für jede Banktransaktion eine Beschreibung, einen Ausgleichsbetrag, einen Auszugsbetrag und andere Daten.;
+                                 ENU=View statements for selected bank accounts. For each bank transaction, the report shows a description, an applied amount, a statement amount, and other information.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 389;
+                      Promoted=Yes;
+                      Image=BankAccountStatement;
+                      PromotedCategory=Process }
+      { 120     ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsbedingungen;
+                                 ENU=Payment Terms];
+                      ToolTipML=[DEU=Richtet die Zahlungsbedingungen ein, die Sie auf Debitorenkarten oder Verkaufsbelegen auswählen, um die Zahlungsfrist für den Kunden (z. B. innerhalb von 14 Tagen) festzulegen.;
+                                 ENU=Set up the payment terms that you select from customer cards or sales documents to define when the customer must pay, such as within 14 days.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 4;
+                      Promoted=Yes;
+                      Image=Payment;
+                      PromotedCategory=Process }
+      { 121     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Cashflow;
+                                 ENU=Cash Flow];
+                      ToolTipML=[DEU=Überwachen des Cashflows und Einrichten der Cashflowplanung;
+                                 ENU=Monitor your cash flow and set up cash flow forecasts.] }
+      { 102     ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflowplanungen;
+                                 ENU=Cash Flow Forecasts];
+                      ToolTipML=[DEU=Verschiedene Finanzdatenquellen kombinieren, um zu ermitteln, wann u. U. ein Liquiditätsüberschuss oder Defizit auftritt oder ob Sie Schulden zurückzahlen oder ein Darlehen für anstehende Ausgaben aufnehmen sollten;
+                                 ENU=Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 849;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 142     ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflow-Kontenplan;
+                                 ENU=Chart of Cash Flow Accounts];
+                      ToolTipML=[DEU=Zeigt ein Diagramm mit einer grafischen Darstellung mindestens eines Cashflow-Kontenplans und mindestens einer Cashfloweinrichtung für die enthaltenen Sach-, Einkaufs-, Verkaufs-, Dienstleistungen oder Anlagenkonten an.;
+                                 ENU=View a chart contain a graphical representation of one or more cash flow accounts and one or more cash flow setups for the included general ledger, purchase, sales, services, or fixed assets accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 851;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 174     ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashfloweinnahmen;
+                                 ENU=Cash Flow Manual Revenues];
+                      ToolTipML=[DEU=Erfasst neutrale Einnahmen, z. B. Mieteinnahmen, Zinsen aus Finanzanlagen oder neues Privatkapital, die in die Cashflowplanung eingehen sollen.;
+                                 ENU=Record manual revenues, such as rental income, interest from financial assets, or new private capital to be used in cash flow forecasting.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 857;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 177     ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashflowausgaben;
+                                 ENU=Cash Flow Manual Expenses];
+                      ToolTipML=[DEU=Erfasst neutrale Ausgaben, z. B. Gehälter, Zinsen auf Kredite oder geplante Investitionen, die in die Cashflowplanung eingehen sollen.;
+                                 ENU=Record manual expenses, such as salaries, interest on credit, or planned investments to be used in cash flow forecasting.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 859;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 84      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kostenrechnung;
+                                 ENU=Cost Accounting];
+                      ToolTipML=[DEU=Zuordnen der tatsächlichen und budgetierten Kosten für Arbeitsgänge, Abteilungen, Produkte und Projekte zur Analyse der Rentabilität Ihres Unternehmens;
+                                 ENU=Allocate actual and budgeted costs of operations, departments, products, and projects to analyze the profitability of your company.] }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenarten;
+                                 ENU=Cost Types];
+                      ToolTipML=[DEU=Zeigt den Kostenartenplan mit einer an den Kontenplan der Finanzbuchhaltung angelehnten Struktur und ähnlichen Funktionen an. Sie können die Finanzbuchhaltungs-GuV-Konten übertragen oder Ihren eigenen Kostenartenplan erstellen.;
+                                 ENU=View the chart of cost types with a structure and functionality that resembles the general ledger chart of accounts. You can transfer the general ledger income statement accounts or create your own chart of cost types.];
+                      ApplicationArea=#CostAccounting;
+                      RunObject=Page 1100;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 75      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenstellen;
+                                 ENU=Cost Centers];
+                      ToolTipML=[DEU=Die Kostenstellen verwalten, d. h. die für Kosten und Einnahmen zuständigen Abteilungen und Profiteinheiten. Häufig sind mehr Kostenstellen in der Kostenrechnung eingerichtet als in den in der Finanzbuchhaltung konfigurierten Dimensionen. In der Finanzbuchhaltung werden normalerweise nur die Kostenstellen der ersten Ebene für direkte Kosten und erstmalige Kosten verwendet. In der Kostenrechnung werden zusätzliche Kostenstellen für zusätzliche Verteilungsebenen erstellt.;
+                                 ENU=Manage cost centers, which are departments and profit centers that are responsible for costs and income. Often, there are more cost centers set up in cost accounting than in any dimension that is set up in the general ledger. In the general ledger, usually only the first level cost centers for direct costs and the initial costs are used. In cost accounting, additional cost centers are created for additional allocation levels.];
+                      ApplicationArea=#CostAccounting;
+                      RunObject=Page 1122;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 74      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenträger;
+                                 ENU=Cost Objects];
+                      ToolTipML=[DEU=Kostenträger einrichten, bei denen es sich um Produkte, Produktgruppen oder Services eines Unternehmens handelt. Dies sind die Fertigerzeugnisse eines Unternehmens, die die Kosten verursachen. Kostenstellen können mit Abteilungen und Kostenträger mit Projekten in Ihrem Unternehmen verknüpft werden.;
+                                 ENU=Set up cost objects, which are products, product groups, or services of a company. These are the finished goods of a company that carry the costs. You can link cost centers to departments and cost objects to projects in your company.];
+                      ApplicationArea=#CostAccounting;
+                      RunObject=Page 1123;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenzuteilungen;
+                                 ENU=Cost Allocations];
+                      ToolTipML=[DEU=Verteilungsregeln zum Verteilen der Kosten und Einnahmen zwischen Kostenarten, Kostenstellen und Kostenträgern verwalten. Jede Zuordnung besteht aus einer Zuordnungsquelle und mindestens einem Verteilungsziel. Beispielsweise sind alle Kosten für die Kostenart "Strom und Heizung" eine Verteilungsquelle. Sie sollten die Kosten auf die Kostenstellen "Werkstatt", "Produktion" und "Verkauf" verteilen, die drei Verteilungsziele darstellen.;
+                                 ENU=Manage allocation rules to allocate costs and revenues between cost types, cost centers, and cost objects. Each allocation consists of an allocation source and one or more allocation targets. For example, all costs for the cost type Electricity and Heating are an allocation source. You want to allocate the costs to the cost centers Workshop, Production, and Sales, which are three allocation targets.];
+                      ApplicationArea=#CostAccounting;
+                      RunObject=Page 1102;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 1       ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenbudgets;
+                                 ENU=Cost Budgets];
+                      ToolTipML=[DEU=Kostenrechnungsbudgets einrichten, die basierend auf Kostenarten erstellt werden, z. B. ein Budget für die Finanzbuchhaltung, das basierend auf Sachkonten erstellt würde. Ein Kostenbudget wird für einen bestimmten Zeitraum erstellt, z. B. ein Geschäftsjahr. Es können beliebig viele Kostenbudgets erstellt werden. Sie können ein neues Kostenbudget manuell erstellen, indem Sie es importieren oder indem Sie ein vorhandenes Kostenbudget als Budgetbasis kopieren.;
+                                 ENU=Set up cost accounting budgets that are created based on cost types just as a budget for the general ledger is created based on general ledger accounts. A cost budget is created for a certain period of time, for example, a fiscal year. You can create as many cost budgets as needed. You can create a new cost budget manually, or by importing a cost budget, or by copying an existing cost budget as the budget base.];
+                      ApplicationArea=#CostAccounting;
+                      RunObject=Page 1116;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 16      ;1   ;ActionGroup;
                       CaptionML=[DEU=Anlagen;
                                  ENU=Fixed Assets];
@@ -448,14 +726,9 @@
                       ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen und überwacht Anlagenstatistiken.;
                                  ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
                       ApplicationArea=#FixedAssets;
-                      RunObject=Page 5601 }
-      { 18      ;2   ;Action    ;
-                      CaptionML=[DEU=Versicherung;
-                                 ENU=Insurance];
-                      ToolTipML=[DEU=Verwalten Sie Versicherungspolicen für Anlagen und überwachen Sie den Versicherungsschutz.;
-                                 ENU=Manage insurance policies for fixed assets and monitor insurance coverage.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5645 }
+                      RunObject=Page 5601;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Anlagen Fibu Buch.-Blätter;
                                  ENU=Fixed Assets G/L Journals];
@@ -464,7 +737,9 @@
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 251;
                       RunPageView=WHERE(Template Type=CONST(Assets),
-                                        Recurring=CONST(No)) }
+                                        Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Anlagen Buch.-Blätter;
                                  ENU=Fixed Assets Journals];
@@ -472,31 +747,36 @@
                                  ENU=Post fixed asset transactions, such as acquisition and depreciation book without integration to the general ledger.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5633;
-                      RunPageView=WHERE(Recurring=CONST(No)) }
+                      RunPageView=WHERE(Recurring=CONST(No));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Anlagen Umbuch. Buch.-Blätter;
                                  ENU=Fixed Assets Reclass. Journals];
                       ToolTipML=[DEU=Überträgt, teilt oder kombiniert Anlagen durch Vorbereiten von Umbuchungsposten, die im Anlagen Buch.-Blatt gebucht werden.;
                                  ENU=Transfer, split, or combine fixed assets by preparing reclassification entries to be posted in the fixed asset journal.];
                       ApplicationArea=#FixedAssets;
-                      RunObject=Page 5640 }
+                      RunObject=Page 5640;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Versicherung;
+                                 ENU=Insurance];
+                      ToolTipML=[DEU=Verwalten Sie Versicherungspolicen für Anlagen und überwachen Sie den Versicherungsschutz.;
+                                 ENU=Manage insurance policies for fixed assets and monitor insurance coverage.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5645;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 22      ;2   ;Action    ;
                       CaptionML=[DEU=Vers. Buch.-Blätter;
                                  ENU=Insurance Journals];
                       ToolTipML=[DEU=Buchen Sie Einträge in den Versicherungsposten.;
                                  ENU=Post entries to the insurance coverage ledger.];
                       ApplicationArea=#FixedAssets;
-                      RunObject=Page 5655 }
-      { 3       ;2   ;Action    ;
-                      Name=<Action3>;
-                      CaptionML=[DEU=Wiederk. Buch.-Blätter;
-                                 ENU=Recurring General Journals];
-                      ToolTipML=[DEU=Definieren, wie Transaktionen, die wiederholt ohne oder mit wenigen Änderungen von Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- oder Anlagekonten auftreten, gebucht werden;
-                                 ENU=Define how to post transactions that recur with few or no changes to general ledger, bank, customer, vendor, or fixed asset accounts];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 251;
-                      RunPageView=WHERE(Template Type=CONST(General),
-                                        Recurring=CONST(Yes)) }
+                      RunObject=Page 5655;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Wiederk. Anl. Buch.-Blätter;
                                  ENU=Recurring Fixed Asset Journals];
@@ -504,85 +784,14 @@
                                  ENU=Post recurring fixed asset transactions, such as acquisition and depreciation book without integration to the general ledger.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5633;
-                      RunPageView=WHERE(Recurring=CONST(Yes)) }
-      { 121     ;1   ;ActionGroup;
-                      CaptionML=[DEU=Cashflow;
-                                 ENU=Cash Flow];
-                      ToolTipML=[DEU=Überwachen des Cashflows und Einrichten der Cashflowplanung;
-                                 ENU=Monitor your cash flow and set up cash flow forecasts.] }
-      { 102     ;2   ;Action    ;
-                      CaptionML=[DEU=Cashflowplanungen;
-                                 ENU=Cash Flow Forecasts];
-                      ToolTipML=[DEU=Verschiedene Finanzdatenquellen kombinieren, um zu ermitteln, wann u. U. ein Liquiditätsüberschuss oder Defizit auftritt oder ob Sie Schulden zurückzahlen oder ein Darlehen für anstehende Ausgaben aufnehmen sollten;
-                                 ENU=Combine various financial data sources to find out when a cash surplus or deficit might happen or whether you should pay down debt, or borrow to meet upcoming expenses.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 849 }
-      { 142     ;2   ;Action    ;
-                      CaptionML=[DEU=Cashflow-Kontenplan;
-                                 ENU=Chart of Cash Flow Accounts];
-                      ToolTipML=[DEU=Zeigt ein Diagramm mit einer grafischen Darstellung mindestens eines Cashflow-Kontenplans und mindestens einer Cashfloweinrichtung für die enthaltenen Sach-, Einkaufs-, Verkaufs-, Dienstleistungen oder Anlagenkonten an.;
-                                 ENU=View a chart contain a graphical representation of one or more cash flow accounts and one or more cash flow setups for the included general ledger, purchase, sales, services, or fixed assets accounts.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 851 }
-      { 174     ;2   ;Action    ;
-                      CaptionML=[DEU=Neutrale Cashfloweinnahmen;
-                                 ENU=Cash Flow Manual Revenues];
-                      ToolTipML=[DEU=Erfasst neutrale Einnahmen, z. B. Mieteinnahmen, Zinsen aus Finanzanlagen oder neues Privatkapital, die in die Cashflowplanung eingehen sollen.;
-                                 ENU=Record manual revenues, such as rental income, interest from financial assets, or new private capital to be used in cash flow forecasting.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 857 }
-      { 177     ;2   ;Action    ;
-                      CaptionML=[DEU=Neutrale Cashflowausgaben;
-                                 ENU=Cash Flow Manual Expenses];
-                      ToolTipML=[DEU=Erfasst neutrale Ausgaben, z. B. Gehälter, Zinsen auf Kredite oder geplante Investitionen, die in die Cashflowplanung eingehen sollen.;
-                                 ENU=Record manual expenses, such as salaries, interest on credit, or planned investments to be used in cash flow forecasting.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 859 }
-      { 84      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Kostenrechnung;
-                                 ENU=Cost Accounting];
-                      ToolTipML=[DEU=Zuordnen der tatsächlichen und budgetierten Kosten für Arbeitsgänge, Abteilungen, Produkte und Projekte zur Analyse der Rentabilität Ihres Unternehmens;
-                                 ENU=Allocate actual and budgeted costs of operations, departments, products, and projects to analyze the profitability of your company.] }
-      { 77      ;2   ;Action    ;
-                      CaptionML=[DEU=Kostenarten;
-                                 ENU=Cost Types];
-                      ToolTipML=[DEU=Zeigt den Kostenartenplan mit einer an den Kontenplan der Finanzbuchhaltung angelehnten Struktur und ähnlichen Funktionen an. Sie können die Finanzbuchhaltungs-GuV-Konten übertragen oder Ihren eigenen Kostenartenplan erstellen.;
-                                 ENU=View the chart of cost types with a structure and functionality that resembles the general ledger chart of accounts. You can transfer the general ledger income statement accounts or create your own chart of cost types.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 1100 }
-      { 75      ;2   ;Action    ;
-                      CaptionML=[DEU=Kostenstellen;
-                                 ENU=Cost Centers];
-                      ToolTipML=[DEU=Die Kostenstellen verwalten, d. h. die für Kosten und Einnahmen zuständigen Abteilungen und Profiteinheiten. Häufig sind mehr Kostenstellen in der Kostenrechnung eingerichtet als in den in der Finanzbuchhaltung konfigurierten Dimensionen. In der Finanzbuchhaltung werden normalerweise nur die Kostenstellen der ersten Ebene für direkte Kosten und erstmalige Kosten verwendet. In der Kostenrechnung werden zusätzliche Kostenstellen für zusätzliche Verteilungsebenen erstellt.;
-                                 ENU=Manage cost centers, which are departments and profit centers that are responsible for costs and income. Often, there are more cost centers set up in cost accounting than in any dimension that is set up in the general ledger. In the general ledger, usually only the first level cost centers for direct costs and the initial costs are used. In cost accounting, additional cost centers are created for additional allocation levels.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 1122 }
-      { 74      ;2   ;Action    ;
-                      CaptionML=[DEU=Kostenträger;
-                                 ENU=Cost Objects];
-                      ToolTipML=[DEU=Kostenträger einrichten, bei denen es sich um Produkte, Produktgruppen oder Services eines Unternehmens handelt. Dies sind die Fertigerzeugnisse eines Unternehmens, die die Kosten verursachen. Kostenstellen können mit Abteilungen und Kostenträger mit Projekten in Ihrem Unternehmen verknüpft werden.;
-                                 ENU=Set up cost objects, which are products, product groups, or services of a company. These are the finished goods of a company that carry the costs. You can link cost centers to departments and cost objects to projects in your company.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 1123 }
-      { 63      ;2   ;Action    ;
-                      CaptionML=[DEU=Kostenzuteilungen;
-                                 ENU=Cost Allocations];
-                      ToolTipML=[DEU=Verteilungsregeln zum Verteilen der Kosten und Einnahmen zwischen Kostenarten, Kostenstellen und Kostenträgern verwalten. Jede Zuordnung besteht aus einer Zuordnungsquelle und mindestens einem Verteilungsziel. Beispielsweise sind alle Kosten für die Kostenart "Strom und Heizung" eine Verteilungsquelle. Sie sollten die Kosten auf die Kostenstellen "Werkstatt", "Produktion" und "Verkauf" verteilen, die drei Verteilungsziele darstellen.;
-                                 ENU=Manage allocation rules to allocate costs and revenues between cost types, cost centers, and cost objects. Each allocation consists of an allocation source and one or more allocation targets. For example, all costs for the cost type Electricity and Heating are an allocation source. You want to allocate the costs to the cost centers Workshop, Production, and Sales, which are three allocation targets.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 1102 }
-      { 1       ;2   ;Action    ;
-                      CaptionML=[DEU=Kostenbudgets;
-                                 ENU=Cost Budgets];
-                      ToolTipML=[DEU=Kostenrechnungsbudgets einrichten, die basierend auf Kostenarten erstellt werden, z. B. ein Budget für die Finanzbuchhaltung, das basierend auf Sachkonten erstellt würde. Ein Kostenbudget wird für einen bestimmten Zeitraum erstellt, z. B. ein Geschäftsjahr. Es können beliebig viele Kostenbudgets erstellt werden. Sie können ein neues Kostenbudget manuell erstellen, indem Sie es importieren oder indem Sie ein vorhandenes Kostenbudget als Budgetbasis kopieren.;
-                                 ENU=Set up cost accounting budgets that are created based on cost types just as a budget for the general ledger is created based on general ledger accounts. A cost budget is created for a certain period of time, for example, a fiscal year. You can create as many cost budgets as needed. You can create a new cost budget manually, or by importing a cost budget, or by copying an existing cost budget as the budget base.];
-                      ApplicationArea=#CostAccounting;
-                      RunObject=Page 1116 }
+                      RunPageView=WHERE(Recurring=CONST(Yes));
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Gebuchte Belege;
                                  ENU=Posted Documents];
-                      ToolTipML=[DEU=Zeigt die Historie für Verkäufe, Lieferungen und Lager an.;
-                                 ENU=View history for sales, shipments, and inventory.];
+                      ToolTipML=[DEU=Zeigt die Buchungshistorie für Verkäufe, Lieferungen und Lager an.;
+                                 ENU=View the posting history for sales, shipments, and inventory.];
                       Image=FiledPosted }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Verkaufsrechnungen;
@@ -617,41 +826,74 @@
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Registrierte Mahnungen;
                                  ENU=Issued Reminders];
-                      ToolTipML=[DEU=Zeigt die Liste der registrierte Mahnungen an.;
-                                 ENU=View the list of issued reminders.];
-                      ApplicationArea=#Advanced;
+                      ToolTipML=[DEU=Öffnet die Liste der registrierte Mahnungen.;
+                                 ENU=Open the list of issued reminders.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 440;
                       Image=OrderReminder }
       { 30      ;2   ;Action    ;
                       CaptionML=[DEU=Registrierte Zinsrechnungen;
                                  ENU=Issued Fin. Charge Memos];
-                      ToolTipML=[DEU=Zeigt die Liste der registrierten Zinsrechnungen an.;
-                                 ENU=View the list of issued finance charge memos.];
-                      ApplicationArea=#Advanced;
+                      ToolTipML=[DEU=Öffnet die Liste der registrierten Zinsrechnungen.;
+                                 ENU=Open the list of issued finance charge memos.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 452;
                       Image=PostedMemo }
       { 92      ;2   ;Action    ;
                       CaptionML=[DEU=Fibujournale;
                                  ENU=G/L Registers];
-                      ToolTipML=[DEU=Zeigt Sachposten an.;
-                                 ENU=View posted G/L entries.];
+                      ToolTipML=[DEU=Buchprüfungsdetails für alle Sachposten anzeigen. Jedes Mal, wenn ein Posten gebucht wird, wird ein Journaleintrag erzeugt, aus dem die erste und die letzte Nummer der zugehörigen Posten ersichtlich sind, um zu dokumentieren, wann die Posten gebucht wurden.;
+                                 ENU=View auditing details for all general ledger entries. Every time an entry is posted, a register is created in which you can see the first and last number of its entries in order to document when entries were posted.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 116;
                       Image=GLRegisters }
       { 83      ;2   ;Action    ;
                       CaptionML=[DEU=Kostenrechnungsjournale;
                                  ENU=Cost Accounting Registers];
-                      ToolTipML=[DEU="Gibt einen Überblick über alle Kostenposten sortiert nach Buchungsdatum. ";
-                                 ENU="Get an overview of all cost entries sorted by posting date. "];
+                      ToolTipML=[DEU=Buchprüfungsdetails für alle Kostenrechnungsposten anzeigen. Jedes Mal, wenn ein Posten gebucht wird, wird ein Journaleintrag erzeugt, aus dem die erste und die letzte Nummer der zugehörigen Posten ersichtlich sind, um zu dokumentieren, wann die Posten gebucht wurden.;
+                                 ENU=View auditing details for all cost accounting entries. Every time an entry is posted, a register is created in which you can see the first and last number of its entries in order to document when entries were posted.];
                       ApplicationArea=#CostAccounting;
                       RunObject=Page 1104 }
       { 91      ;2   ;Action    ;
                       CaptionML=[DEU=Kostenrechnungsbudgetjournale;
                                  ENU=Cost Accounting Budget Registers];
-                      ToolTipML=[DEU="Gibt einen Überblick über alle Kostenbudgetposten sortiert nach Buchungsdatum. ";
-                                 ENU="Get an overview of all cost budget entries sorted by posting date. "];
+                      ToolTipML=[DEU=Buchprüfungsdetails für alle Kostenrechnungsbudgetposten anzeigen. Jedes Mal, wenn ein Posten gebucht wird, wird ein Journaleintrag erzeugt, aus dem die erste und die letzte Nummer der zugehörigen Posten ersichtlich sind, um zu dokumentieren, wann die Posten gebucht wurden.;
+                                 ENU=View auditing details for all cost accounting budget entries. Every time an entry is posted, a register is created in which you can see the first and last number of its entries in order to document when entries were posted.];
                       ApplicationArea=#CostAccounting;
                       RunObject=Page 1121 }
+      { 167     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Intercompany;
+                                 ENU=Intercompany];
+                      ToolTipML=[DEU=Einrichten von Buchhaltungsperioden, Zahlungsbedingungen und andere wichtigen Finanzbereichen;
+                                 ENU=Set up accounting periods, payments terms, and other core financial areas.];
+                      Image=ProductDesign }
+      { 168     ;2   ;Action    ;
+                      CaptionML=[DEU=Partner;
+                                 ENU=Partners];
+                      ToolTipML=[DEU=Richtet die einzelnen Unternehmen oder eine Abteilung innerhalb der Unternehmensgruppe als Intercompanypartner vom Typ Debitor oder Kreditor ein. Intercompanypartner können dann in reguläre Einkaufsbelege oder Buch.-Blattzeilen eingefügt werden, die über das Intercompanyeingang/-ausgangssystem ausgetauscht und auf die vereinbarten Konten in einem Intercompanykontenplan gebucht werden.;
+                                 ENU=Set up each company or department within the group of companies as an intercompany partner of type Vendor or Customer. Intercompany partners can then be inserted on regular sales and purchase documents or journal lines that are exchanged through the intercompany inbox/outbox system and posted to agreed accounts in an intercompany chart of accounts.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 608;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 171     ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenplan;
+                                 ENU=Chart of Accounts];
+                      ToolTipML=[DEU=Verwaltet Intercompanytransaktionen innerhalb der Unternehmensgruppe in einem ausgerichteten Kontenplan, in dem die gleichen Kontonummern und Einstellungen verwendet werden. In der Einrichtungsphase kann die Muttergesellschaft der Gruppe eine vereinfachte Version des eigenen Kontenplans erstellen und in eine XML-Datei exportieren, die jede Niederlassung schnell implementieren kann.;
+                                 ENU=Manage intercompany transactions within your group of companies in an aligned chart of accounts that uses the same account numbers and settings. In the setup phase, the parent company of the group can create a simplified version of their own chart of accounts and exports it to an XML file that each subsidiary can quickly implement.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 605;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 173     ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Erlaubt Unternehmen innerhalb einer Gruppe Transaktionen mit Dimensionen auszutauschen und finanzielle Analyse nach Dimensionen für die Gruppe auszuführen. Die Muttergesellschaft der Gruppe kann eine vereinfachte Version des eigenen Satzes von Dimensionen erstellen und in eine XML-Datei exportieren, die von den einzelnen Niederlassungen in das Fenster "Intercompanydimensionen" importiert und dann eigenen Dimensionen zugeordnet werden kann.;
+                                 ENU=Enable companies within a group to exchange transactions with dimensions and to perform financial analysis by dimensions across the group. The parent company of the group can create a simplified version of their own set of dimensions and export them to an XML file that each subsidiary can import into the intercompany Dimensions window and then map them to their own dimensions.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 600;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 31      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verwaltung;
                                  ENU=Administration];
@@ -688,28 +930,6 @@
                                  ENU=View or edit the number series that are used to organize transactions];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 456 }
-      { 120     ;2   ;Action    ;
-                      CaptionML=[DEU=Zahlungsbedingungen;
-                                 ENU=Payment Terms];
-                      ToolTipML=[DEU=Richtet die Zahlungsbedingungen ein, die Sie auf Debitorenkarten oder Verkaufsbelegen auswählen, um die Zahlungsfrist für den Kunden (z. B. innerhalb von 14 Tagen) festzulegen.;
-                                 ENU=Set up the payment terms that you select from customer cards or sales documents to define when the customer must pay, such as within 14 days.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 4;
-                      Image=Payment }
-      { 43      ;2   ;Action    ;
-                      CaptionML=[DEU=Analyseansichten;
-                                 ENU=Analysis Views];
-                      ToolTipML=[DEU=Analysieren Sie die Beträge in der Finanzbuchhaltung mithilfe der bereits eingerichteten Analyseansichten.;
-                                 ENU=Analyze amounts in your general ledger by their dimensions using analysis views that you have set up.];
-                      ApplicationArea=#Advanced;
-                      RunObject=Page 556 }
-      { 93      ;2   ;Action    ;
-                      CaptionML=[DEU=Kontenschemata;
-                                 ENU=Account Schedules];
-                      ToolTipML=[DEU=Einblicke in die in Ihrem Kontenplan gespeicherten Finanzdaten gewinnen. Mit Kontenschemata werden die Werte in Sachkonten analysiert und Sachposten mit Finanzbudgetposten verglichen. Sie können z. B. die Sachposten als prozentualen Anteil der Sachkonto-Budgetposten anzeigen. Kontenschemata stellen die Daten für wichtige Finanzberichte und Ansichten bereit, z. B. das Cashflowdiagramm.;
-                                 ENU=Get insight into the financial data stored in your chart of accounts. Account schedules analyze figures in G/L accounts, and compare general ledger entries with general ledger budget entries. For example, you can view the general ledger entries as percentages of the budget entries. Account schedules provide the data for core financial statements and views, such as the Cash Flow chart.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 103 }
       { 116     ;2   ;Action    ;
                       CaptionML=[DEU=Sachkontokategorien;
                                  ENU=G/L Account Categories];
@@ -717,14 +937,6 @@
                                  ENU=Personalize the structure of your financial statements by mapping general ledger accounts to account categories. You can create category groups by indenting subcategories under them. Each grouping shows a total balance. When you choose the Generate Account Schedules action, the account schedules for the underlying financial reports are updated. The next time you run one of these reports, such as the balance statement, new totals and subentries are added, based on your changes.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 790 }
-      { 44      ;2   ;Action    ;
-                      CaptionML=[DEU=Dimensionen;
-                                 ENU=Dimensions];
-                      ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 536;
-                      Image=Dimensions }
       { 45      ;2   ;Action    ;
                       CaptionML=[DEU=Bankkontobuchungsgruppen;
                                  ENU=Bank Account Posting Groups];
@@ -905,6 +1117,7 @@
       { 105     ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 66      ;1   ;Action    ;
+                      AccessByPermission=TableData 36=IMD;
                       CaptionML=[DEU=Verkaufs&gutschrift;
                                  ENU=Sales &Credit Memo];
                       ToolTipML=[DEU=Erstellt eine neue Verkaufsgutschrift, um eine gebuchte Verkaufsrechnung zurückzusetzen.;
@@ -916,6 +1129,7 @@
                       PromotedCategory=Process;
                       RunPageMode=Create }
       { 65      ;1   ;Action    ;
+                      AccessByPermission=TableData 38=IMD;
                       CaptionML=[DEU=&Einkaufsgutschrift;
                                  ENU=P&urchase Credit Memo];
                       ToolTipML=[DEU=Erstellt eine neue Einkaufsgutschrift, um an einen Kreditor zurückgesendete Artikel verwalten zu können.;
@@ -955,7 +1169,7 @@
                                  ENU=Analysis &Views];
                       ToolTipML=[DEU=Analysieren Sie die Beträge in der Finanzbuchhaltung mithilfe der bereits eingerichteten Analyseansichten.;
                                  ENU=Analyze amounts in your general ledger by their dimensions using analysis views that you have set up.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 556;
                       Image=AnalysisView }
       { 98      ;2   ;Action    ;
@@ -982,9 +1196,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Konsolidierung von Daten&bank importieren;
                                  ENU=Import Co&nsolidation from Database];
-                      ToolTipML=[DEU=Posten aus den Konzernmandanten importieren, die in die Konsolidierung einbezogen werden. Wenn der Konzernmandant aus derselben Datenbank in Dynamics NAV wie die konsolidierten Mandanten stammt, können Sie die Stapelverarbeitung verwenden.;
-                                 ENU=Import entries from the business units that will be included in a consolidation. You can use the batch job if the business unit comes from the same database in Dynamics NAV as the consolidated company.];
-                      ApplicationArea=#Advanced;
+                      ToolTipML=[DEU=Importiert Posten aus den Konzernmandanten, die in die Konsolidierung einbezogen werden. Wenn der Konzernmandant aus derselben Datenbank in Business Central wie die konsolidierten Mandanten stammt, können Sie die Stapelverarbeitung verwenden.;
+                                 ENU=Import entries from the business units that will be included in a consolidation. You can use the batch job if the business unit comes from the same database in Business Central as the consolidated company.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 90;
                       Image=ImportDatabase }
       { 70      ;2   ;Action    ;
@@ -1005,6 +1219,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ApplyEntries;
+                      PromotedCategory=Process;
                       RunPageMode=View }
       { 71      ;2   ;Action    ;
                       Ellipsis=Yes;
@@ -1028,7 +1243,7 @@
                                  ENU=Intrastat &Journal];
                       ToolTipML=[DEU=Den Wert Ihrer Einkäufe und Verkäufe bei Geschäftspartnern in der EU zu Statistikzwecken zusammenfassen und für das Senden zur zuständigen Behörde vorbereiten.;
                                  ENU=Summarize the value of your purchases and sales with business partners in the EU for statistical purposes and prepare to send it to the relevant authority.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 327;
                       Image=Journal }
       { 81      ;2   ;Action    ;
@@ -1036,7 +1251,7 @@
                                  ENU=Calc. and Pos&t VAT Settlement];
                       ToolTipML=[DEU=Schließt offene MwSt.-Posten und überträgt Vor- und Umsatzsteuerbeträge auf das MwSt.-Abrechnungskonto. Die Stapelverarbeitung ermittelt für jede MwSt-Buchungsgruppe die MwSt.-Posten in der Tabelle "MwSt.-Posten", die in den Filtern im Fenster "Definition" enthalten sind.;
                                  ENU=Close open VAT entries and transfers purchase and sales VAT amounts to the VAT settlement account. For every VAT posting group, the batch job finds all the VAT entries in the VAT Entry table that are included in the filters in the definition window.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 20;
                       Image=SettleOpenTransactions }
       { 97      ;1   ;ActionGroup;
@@ -1048,7 +1263,7 @@
                                  ENU=C&reate Reminders];
                       ToolTipML=[DEU=Erstellt Mahnungen für einen oder mehrere Debitoren mit überfälligen Zahlungen.;
                                  ENU=Create reminders for one or more customers with overdue payments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Report 188;
                       Image=CreateReminders }
       { 79      ;2   ;Action    ;
@@ -1057,7 +1272,7 @@
                                  ENU=Create Finance Charge &Memos];
                       ToolTipML=[DEU=Erstellt Zinsrechnungen für einen oder mehrere Debitoren mit überfälligen Zahlungen.;
                                  ENU=Create finance charge memos for one or more customers with overdue payments.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Report 191;
                       Image=CreateFinanceChargememo }
       { 150     ;1   ;ActionGroup;
@@ -1119,8 +1334,8 @@
                       Name=ExcelTemplatesBalanceSheet;
                       CaptionML=[DEU=Bilanz;
                                  ENU=Balance Sheet];
-                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Anlagen, den Verbindlichkeiten und dem Eigenkapital öffnen.;
-                                 ENU=Open a spreadsheet that shows assets, liabilities, and equity.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens auflistet.;
+                                 ENU=Open a spreadsheet that shows your company's assets, liabilities, and equity.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 576;
                       Image=Report }
@@ -1128,8 +1343,8 @@
                       Name=ExcelTemplateIncomeStmt;
                       CaptionML=[DEU=GuV;
                                  ENU=Income Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Einnahmen und Ausgaben des Unternehmens öffnen.;
-                                 ENU=Open a spreadsheet that shows the company income and expenses.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt mit den Einnahmen und Ausgaben Ihres Unternehmens öffnen.;
+                                 ENU=Open a spreadsheet that shows your company's income and expenses.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 577;
                       Image=Report }
@@ -1146,8 +1361,8 @@
                       Name=ExcelTemplateRetainedEarn;
                       CaptionML=[DEU=Auszug nicht ausgeschüttete Gewinne;
                                  ENU=Retained Earnings Statement];
-                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen nicht ausgeschütteter Gewinne, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
-                                 ENU=Open a spreadsheet that shows changes in retained earnings based on net income from the other financial statements.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das Änderungen Ihres Unternehmens bei nicht ausgeschütteten Gewinnen, basierend auf Nettoeinnahmen aus anderen Finanzberichten, anzeigt.;
+                                 ENU=Open a spreadsheet that shows your company's changes in retained earnings based on net income from the other financial statements.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 579;
                       Image=Report }
@@ -1173,8 +1388,8 @@
                       Name=ExcelTemplateAgedAccRec;
                       CaptionML=[DEU=Debitor-Saldenrückblick;
                                  ENU=Aged Accounts Receivable];
-                      ToolTipML=[DEU=Zeigt in vier Perioden aufgeteilt eine Übersicht darüber an, wann Debitorenzahlungen fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
-                                 ENU=View an overview of when customer payments are due or overdue, divided into four periods. You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
+                      ToolTipML=[DEU=Ein Arbeitsblatt öffnen, das nach Periode anzeigt, wann Debitorenzahlungen fällig oder überfällig sind.;
+                                 ENU=Open a spreadsheet that shows when customer payments are due or overdue by period.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 582;
                       Image=Report }
@@ -1201,8 +1416,8 @@
       { 85      ;2   ;Action    ;
                       CaptionML=[DEU=Finanzbu&chhaltung Einrichtung;
                                  ENU=General &Ledger Setup];
-                      ToolTipML=[DEU=Finanztransaktionen direkt in Sachkonten und anderen Konten buchen, wie etwa Bank-, Debitoren-, Kreditoren- und Mitarbeiterkonten. Bei der Buchung mit einem Fibu Buch.-Blatt werden immer Posten für Sachkonten erstellt. Dies ist auch der Fall, wenn Sie beispielsweise eine Buch.-Blattzeile in einem Debitorenkonto buchen, weil ein Posten über eine Buchungsgruppe auf ein Fibu-Debitorenkonto gebucht wird.;
-                                 ENU=Post financial transactions directly to general ledger accounts and other accounts, such as bank, customer, vendor, and employee accounts. Posting with a general journal always creates entries on general ledger accounts. This is true even when, for example, you post a journal line to a customer account, because an entry is posted to a general ledger receivables account through a posting group.];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Buchhaltungsrichtlinien, z. B. den zulässigen Buchungszeitraum und die Verarbeitung der Zahlungen. Richten Sie Ihre Standarddimensionen für die Finanzanalyse ein.;
+                                 ENU=Define your general accounting policies, such as the allowed posting period and how payments are processed. Set up your default dimensions for financial analysis.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 118;
                       Image=Setup }
@@ -1235,7 +1450,7 @@
                                  ENU=Cash Flow Setup];
                       ToolTipML=[DEU=Die Konten einrichten, in denen Cashflowzahlen für Verkäufe, Einkäufe und Anlagenbuchungen gespeichert werden.;
                                  ENU=Set up the accounts where cash flow figures for sales, purchase, and fixed-asset transactions are stored.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 846;
                       Image=CashFlowSetup }
       { 96      ;2   ;Action    ;
@@ -1264,49 +1479,50 @@
     { 1900000008;0;Container;
                 ContainerType=RoleCenterArea }
 
-    { 1900724808;1;Group   }
+    { 76  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1442;
+                PartType=Page }
 
-    { 99  ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+    { 99  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page762;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 1902304208;2;Part   ;
+    { 1902304208;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9037;
                 PartType=Page }
 
-    { 123 ;2   ;Part      ;
+    { 123 ;1   ;Part      ;
                 ApplicationArea=#Suite;
                 PagePartID=Page9042;
                 PartType=Page }
 
-    { 1907692008;2;Part   ;
+    { 1907692008;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9153;
                 PartType=Page }
 
-    { 122 ;2   ;Part      ;
+    { 122 ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page6303;
                 PartType=Page }
 
-    { 1900724708;1;Group   }
-
-    { 103 ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+    { 103 ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page760;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 106 ;2   ;Part      ;
-                ApplicationArea=#Advanced;
+    { 106 ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page675;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 9   ;2   ;Part      ;
+    { 9   ;1   ;Part      ;
                 AccessByPermission=TableData 1803=R;
                 ToolTipML=[DEU=Gibt die Ansicht Ihrer Geschäftsunterstützung an.;
                            ENU=Specifies the view of your business assistance];
@@ -1314,18 +1530,19 @@
                 PagePartID=Page1392;
                 PartType=Page }
 
-    { 100 ;2   ;Part      ;
+    { 100 ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page869;
                 PartType=Page }
 
-    { 108 ;2   ;Part      ;
+    { 108 ;1   ;Part      ;
+                AccessByPermission=TableData 477=IMD;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page681;
                 PartType=Page }
 
-    { 1901377608;2;Part   ;
-                ApplicationArea=#Advanced;
+    { 1901377608;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 PartType=System;
                 SystemPartID=MyNotes }
 

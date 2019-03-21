@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Datenmigrationsfehler;
                ENU=Data Migration Error];
   }
@@ -18,7 +19,8 @@
                                                               ENU=Id] }
     { 2   ;   ;Migration Type      ;Text250       ;CaptionML=[DEU=Migrationstyp;
                                                               ENU=Migration Type] }
-    { 3   ;   ;Destination Table ID;Integer       ;CaptionML=[DEU=Zieltabellen-ID;
+    { 3   ;   ;Destination Table ID;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zieltabellen-ID;
                                                               ENU=Destination Table ID] }
     { 4   ;   ;Source Staging Table Record ID;RecordID;
                                                    DataClassification=SystemMetadata;
@@ -99,10 +101,22 @@
     [External]
     PROCEDURE FindEntry@4(MigrationType@1002 : Text[250];DestinationTableId@1001 : Integer;SourceStagingTableRecordId@1000 : RecordID) : Boolean;
     BEGIN
+      FilterOnParameters(MigrationType,DestinationTableId,SourceStagingTableRecordId);
+      EXIT(FINDFIRST);
+    END;
+
+    [External]
+    PROCEDURE ExistsEntry@11(MigrationType@1002 : Text[250];DestinationTableId@1001 : Integer;SourceStagingTableRecordId@1000 : RecordID) : Boolean;
+    BEGIN
+      FilterOnParameters(MigrationType,DestinationTableId,SourceStagingTableRecordId);
+      EXIT(NOT ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE FilterOnParameters@12(MigrationType@1002 : Text[250];DestinationTableId@1001 : Integer;SourceStagingTableRecordId@1000 : RecordID);
+    BEGIN
       SETRANGE("Migration Type",MigrationType);
       SETRANGE("Destination Table ID",DestinationTableId);
       SETRANGE("Source Staging Table Record ID",SourceStagingTableRecordId);
-      EXIT(FINDFIRST);
     END;
 
     [External]
@@ -120,6 +134,17 @@
     [Integration]
     LOCAL PROCEDURE OnAfterErrorInserted@9(MigrationType@1000 : Text;ErrorMessage@1001 : Text);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE GetErrorMessage@10(MigrationType@1000 : Text[250];SourceRecordId@1001 : RecordID;VAR ErrorMessage@1002 : Text[250]);
+    BEGIN
+      SETRANGE("Migration Type",MigrationType);
+      SETRANGE("Source Staging Table Record ID",SourceRecordId);
+      IF FINDFIRST THEN
+        ErrorMessage := "Error Message"
+      ELSE
+        ErrorMessage := '';
     END;
 
     BEGIN

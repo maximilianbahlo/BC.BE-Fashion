@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -374,6 +374,7 @@
                                                                     Description := Item.Description;
                                                                     "Description 2" := Item."Description 2";
                                                                   END;
+                                                                  OnAfterAssignItemValues(Rec,xRec,Item,ServHeader,CurrFieldNo);
                                                                 END ELSE BEGIN
                                                                   Description := '';
                                                                   "Description 2" := '';
@@ -383,7 +384,7 @@
 
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 6   ;   ;Serial No.          ;Code20        ;OnValidate=BEGIN
+    { 6   ;   ;Serial No.          ;Code50        ;OnValidate=BEGIN
                                                                 IF "Serial No." <> xRec."Serial No." THEN
                                                                   IF "Service Item No." <> '' THEN
                                                                     ERROR(
@@ -986,13 +987,8 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;
@@ -2070,7 +2066,8 @@
       DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
-    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    [External]
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
@@ -2179,6 +2176,11 @@
         ServLoanerMgt.LendLoaner(Rec)
       ELSE
         "Loaner No." := '';
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssignItemValues@23(VAR ServiceItemLine@1000 : Record 5901;VAR xServiceItemLine@1001 : Record 5901;Item@1002 : Record 27;ServiceHeader@1003 : Record 5900;CurrFieldNo@1004 : Integer);
+    BEGIN
     END;
 
     BEGIN

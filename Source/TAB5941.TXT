@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -152,7 +152,7 @@
 
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 11  ;   ;Serial No.          ;Code20        ;OnValidate=BEGIN
+    { 11  ;   ;Serial No.          ;Code50        ;OnValidate=BEGIN
                                                                 IF (Type = Type::"Service Item") AND
                                                                    ("No." <> '')
                                                                 THEN BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                 {
                   { 7       ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Warenausgang;
-                                             ENU=New Whse. Shipment];
+                                             ENU=New Warehouse Shipment];
                                   ToolTipML=[DEU=Artikel gemäß einer erweiterten Lagerkonfiguration ausliefern.;
                                              ENU=Ship items according to an advanced warehouse configuration.];
                                   ApplicationArea=#Warehouse;
@@ -53,7 +53,7 @@
                                              ENU=New Transfer Order];
                                   ToolTipML=[DEU=Artikel von einem Lagerort an einen anderen Lagerort verlagern.;
                                              ENU=Move items from one warehouse location to another.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 5740;
                                   RunPageMode=Create }
                 }
@@ -98,7 +98,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
-                                  ApplicationArea=#Advanced;
+                                  ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                   { 19      ;0   ;Action    ;

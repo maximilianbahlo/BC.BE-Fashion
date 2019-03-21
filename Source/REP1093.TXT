@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsrechnung erstellen Projekt;
                ENU=Job Create Sales Invoice];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   JobCalcBatches.BatchError(PostingDate,Text000);
@@ -21,6 +22,7 @@
                    JobCalcBatches.EndCreateInvoice(NoOfInvoices);
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

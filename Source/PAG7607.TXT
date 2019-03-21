@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Basiskalenders im Posten an.;
                            ENU=Specifies the code of the base calendar in the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Base Calendar Code";
                 Visible=FALSE }
 
@@ -35,25 +35,25 @@
                            ENU=Recurring System];
                 ToolTipML=[DEU=Gibt an, ob ein Datum oder ein Tag ein wiederkehrender freier Tag ist. Das Wiederholungsmuster kann entweder "Jährlich" oder "Wöchentlich" sein.;
                            ENU=Specifies whether a date or day is a recurring nonworking day. It can be either Annual Recurring or Weekly Recurring.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Recurring System" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das zu ändernde Datum an, das dem Basiskalender in diesem Posten zugeordnet ist.;
                            ENU=Specifies the date to change associated with the base calendar in this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Date }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wochentag an, der diesem Änderungsposten zugeordnet ist.;
                            ENU=Specifies the day of the week associated with this change entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Day }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Änderung in diesem Posten an.;
                            ENU=Specifies a description of the change in this entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
@@ -61,7 +61,7 @@
                            ENU=Nonworking];
                 ToolTipML=[DEU=Gibt an, dass der Datumsposten bei der Einrichtung des Basiskalenders als freier Tag festgelegt wurde.;
                            ENU=Specifies that the date entry was defined as a nonworking day when the base calendar was set up.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Nonworking }
 
     { 1900000007;0;Container;

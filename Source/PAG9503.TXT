@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Debugger-Überwachungswert (Infobox);
-               ENU=Debugger Watch Value FactBox];
+    CaptionML=[DEU=Debuggerüberwachungswert;
+               ENU=Debugger Watch Value];
     LinksAllowed=No;
     SourceTable=Table2000000103;
     PageType=ListPart;

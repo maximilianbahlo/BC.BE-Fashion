@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00.02,11;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -133,14 +133,10 @@
       CreditMemosTxt@1011 : TextConst 'DEU=Gutschriften;ENU=Credit Memos';
       ReceiptsTxt@1012 : TextConst 'DEU=Wareneingänge;ENU=Receipts';
       JobQuotesTxt@1013 : TextConst 'DEU=Projektangebote;ENU=Job Quotes';
-      PurchaseOrdersTxt@1014 : TextConst 'DEU=Bestellungen;ENU=Purchase Orders';
+      PurchaseOrdersTxt@1014 : TextConst 'DEU=Einkaufsbestellungen;ENU=Purchase Orders';
       ProfileSelectionQst@1018 : TextConst '@@@=Translation should contain comma separators between variants as ENU value does. No other commas should be there.;DEU=Überprüfen des ersten Profils und Verwenden für alle ausgewählten Belege.,Überprüfen des Profils für jeden Beleg.,Verwenden des Standardprofils für alle ausgewählten Belege ohne Bestätigung.;ENU=Confirm the first profile and use it for all selected documents.,Confirm the profile for each document.,Use the default profile for all selected documents without confimation.';
       CustomerProfileSelectionInstrTxt@1016 : TextConst 'DEU="Debitoren auf den ausgewählten Belegen verwenden verschiedene Belegsendeprofile. Wählen Sie eine der folgenden Optionen: ";ENU="Customers on the selected documents use different document sending profiles. Choose one of the following options: "';
       VendorProfileSelectionInstrTxt@1017 : TextConst 'DEU="Kreditoren auf den ausgewählten Belegen verwenden verschiedene Belegsendeprofile. Wählen Sie eine der folgenden Optionen: ";ENU="Vendors on the selected documents use different document sending profiles. Choose one of the following options: "';
-      "+++OPplus+++"@5157802 : Integer;
-      GlobalReportUsage@5157803 : Integer;
-      GlobalAutomatic@5157804 : Boolean;
-      OPPLicInfo@5157805 : Codeunit 5158000;
 
     [External]
     PROCEDURE GetDefaultForCustomer@4(CustomerNo@1000 : Code[20];VAR DocumentSendingProfile@1002 : Record 60);
@@ -254,29 +250,11 @@
       END;
 
       GetDefaultForCustomer(CustNo,DocumentSendingProfile);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      // CHG_001794 -
-      IF (GlobalReportUsage IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),
-                               OPPLicInfo.WhatIsMandateReport]) AND (GlobalReportUsage <> 0)
-      // CHG_001794 +
-      THEN BEGIN
-        // Commit as in other NAV Versions nessesary
-        COMMIT;
-        DocumentSendingProfile.Description := FORMAT(GlobalReportUsage);
-        IF PAGE.RUNMODAL(PAGE::"Select Sending Options OPplus",DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
-          Rec := DocumentSendingProfile;
-          EXIT(TRUE);
-        END;
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF ShowDialog THEN
         EXIT(RunSelectSendingOptionsPage(DocumentSendingProfile.Code,Multiselection));
 
       Rec := DocumentSendingProfile;
       EXIT(TRUE);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     [External]
@@ -291,32 +269,11 @@
       END;
 
       DocumentSendingProfile.GetDefaultForVendor(VendorNo,DocumentSendingProfile);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      // CHG_001794 -
-      IF (GlobalReportUsage IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),
-                               OPPLicInfo.WhatIsMandateReport]) AND (GlobalReportUsage <> 0)
-      // CHG_001794 +
-      THEN BEGIN
-        // Commit as in other NAV Versions nessesary
-        COMMIT;
-        DocumentSendingProfile.Description := FORMAT(GlobalReportUsage);
-        IF PAGE.RUNMODAL(PAGE::"Select Sending Options OPplus",DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
-          // CHG_001787 -
-          // RunSelectSendingOptionsPage(DocumentSendingProfile.Code,Multiselection);
-          // CHG_001787 +
-          Rec := DocumentSendingProfile;
-          EXIT(TRUE);
-        END;
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF ShowDialog THEN
         EXIT(RunSelectSendingOptionsPage(DocumentSendingProfile.Code,Multiselection));
 
       Rec := DocumentSendingProfile;
       EXIT(TRUE);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE RunSelectSendingOptionsPage@32(DocumentSendingProfileCode@1002 : Code[20];OneRelatedPartySelected@1001 : Boolean) : Boolean;
@@ -346,7 +303,12 @@
       ProfileSelectionMethod@1002 : 'ConfirmDefault,ConfirmPerEach,UseDefault';
       SingleCustomerSelected@1005 : Boolean;
       ShowDialog@1010 : Boolean;
+      Handled@1003 : Boolean;
     BEGIN
+      OnBeforeSendCustomerRecords(ReportUsage,RecordVariant,DocName,CustomerNo,DocumentNo,CustomerFieldNo,DocumentFieldNo,Handled);
+      IF Handled THEN
+        EXIT;
+
       SingleCustomerSelected := IsSingleRecordSelected(RecordVariant,CustomerNo,CustomerFieldNo);
 
       IF NOT SingleCustomerSelected THEN
@@ -380,7 +342,12 @@
       ProfileSelectionMethod@1002 : 'ConfirmDefault,ConfirmPerEach,UseDefault';
       SingleVendorSelected@1005 : Boolean;
       ShowDialog@1010 : Boolean;
+      Handled@1003 : Boolean;
     BEGIN
+      OnBeforeSendVendorRecords(ReportUsage,RecordVariant,DocName,VendorNo,DocumentNo,VendorFieldNo,DocumentFieldNo,Handled);
+      IF Handled THEN
+        EXIT;
+
       SingleVendorSelected := IsSingleRecordSelected(RecordVariant,VendorNo,VendorFieldNo);
 
       IF NOT SingleVendorSelected THEN
@@ -405,25 +372,26 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE Send@11(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;DocNo@1003 : Code[20];ToCust@1002 : Code[20];DocName@1001 : Text[150];CustomerFieldNo@1000 : Integer;DocumentNoFieldNo@1006 : Integer);
     BEGIN
       SendToVAN(RecordVariant);
       SendToPrinter(ReportUsage,RecordVariant,CustomerFieldNo);
       TrySendToEMailGroupedMultipleSelection(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo);
       SendToDisk(ReportUsage,RecordVariant,DocNo,DocName,ToCust);
+
+      OnAfterSend(ReportUsage,RecordVariant,DocNo,ToCust,DocName,CustomerFieldNo,DocumentNoFieldNo);
     END;
 
-    [Internal]
     PROCEDURE SendVendor@20(ReportUsage@1006 : Integer;RecordVariant@1005 : Variant;DocNo@1004 : Code[20];ToVendor@1003 : Code[20];DocName@1002 : Text[150];VendorNoFieldNo@1001 : Integer;DocumentNoFieldNo@1000 : Integer);
     BEGIN
       SendToVAN(RecordVariant);
       SendToPrinterVendor(ReportUsage,RecordVariant,VendorNoFieldNo);
       TrySendToEMailGroupedMultipleSelectionVendor(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,VendorNoFieldNo);
       SendToDiskVendor(ReportUsage,RecordVariant,DocNo,DocName,ToVendor);
+
+      OnAfterSendVendor(ReportUsage,RecordVariant,DocNo,ToVendor,DocName,VendorNoFieldNo,DocumentNoFieldNo);
     END;
 
-    [Internal]
     PROCEDURE TrySendToVAN@13(RecordVariant@1004 : Variant);
     BEGIN
       "Electronic Document" := "Electronic Document"::"Through Document Exchange Service";
@@ -432,7 +400,13 @@
 
     [External]
     PROCEDURE TrySendToPrinter@14(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;CustomerFieldNo@1001 : Integer;ShowDialog@1000 : Boolean);
+    VAR
+      Handled@1002 : Boolean;
     BEGIN
+      OnBeforeTrySendToPrinter(ReportUsage,RecordVariant,CustomerFieldNo,ShowDialog,Handled);
+      IF Handled THEN
+        EXIT;
+
       IF ShowDialog THEN
         Printer := Printer::"Yes (Prompt for Settings)"
       ELSE
@@ -452,9 +426,14 @@
       SendToPrinterVendor(ReportUsage,RecordVariant,VendorNoFieldNo);
     END;
 
-    [Internal]
     PROCEDURE TrySendToEMail@15(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;DocumentNoFieldNo@1003 : Integer;DocName@1001 : Text[150];CustomerFieldNo@1002 : Integer;ShowDialog@1000 : Boolean);
+    VAR
+      Handled@1006 : Boolean;
     BEGIN
+      OnBeforeTrySendToEMail(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo,ShowDialog,Handled);
+      IF Handled THEN
+        EXIT;
+
       IF ShowDialog THEN
         "E-Mail" := "E-Mail"::"Yes (Prompt for Settings)"
       ELSE
@@ -482,11 +461,6 @@
           CustomerNoFieldRef.SETFILTER(TempCustomer."No.");
           RecRef.FINDFIRST;
           RecRef.SETTABLE(RecToSend);
-          // CHG_001851 -
-          // gbedv OPP ------------------------------------------------- BEGIN
-          GetNewDocName(ReportUsage,RecordVariant,TempCustomer."No.",DocName);
-          // gbedv OPP ------------------------------------------------- END
-          // CHG_001851 +
           SendToEMail(
             ReportUsage,RecToSend,GetMultipleDocumentsTo(RecRef,DocumentNoFieldNo),
             GetMultipleDocumentsName(DocName,ReportUsage,RecRef),TempCustomer."No.");
@@ -510,18 +484,12 @@
           VendorNoFieldRef.SETFILTER(TempVendor."No.");
           RecRef.FINDFIRST;
           RecRef.SETTABLE(RecToSend);
-          // CHG_001851 -
-          // gbedv OPP ------------------------------------------------- BEGIN
-          GetNewDocName(ReportUsage,RecordVariant,TempVendor."No.",DocName);
-          // gbedv OPP ------------------------------------------------- END
-          // CHG_001851 +
           SendToEmailVendor(
             ReportUsage,RecToSend,GetMultipleDocumentsTo(RecRef,DocumentNoFieldNo),
             GetMultipleDocumentsName(DocName,ReportUsage,RecRef),TempVendor."No.");
         UNTIL TempVendor.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE TrySendToDisk@16(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;DocNo@1003 : Code[20];DocName@1001 : Text[150];ToCust@1000 : Code[20]);
     BEGIN
       Disk := Disk::PDF;
@@ -576,8 +544,6 @@
       ClientZipFileName@1014 : Text[250];
       ServerEmailBodyFilePath@1008 : Text[250];
       SendToEmailAddress@1010 : Text[250];
-      "+++OPplus+++"@5157802 : Integer;
-      PDFFileName@5157806 : Text;
     BEGIN
       IF "E-Mail" = "E-Mail"::No THEN
         EXIT;
@@ -590,24 +556,11 @@
         "E-Mail Attachment"::"Electronic Document":
           BEGIN
             ReportSelections.GetEmailBody(ServerEmailBodyFilePath,ReportUsage,RecordVariant,ToCust,SendToEmailAddress);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 -
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              ReportDistributionManagement.SetGlobalReportUsage(ReportUsage);
-            // gbedv OPP ------------------------------------------------- END
             ReportDistributionManagement.SendXmlEmailAttachment(
               RecordVariant,"E-Mail Format",ServerEmailBodyFilePath,SendToEmailAddress);
           END;
         "E-Mail Attachment"::"PDF & Electronic Document":
           BEGIN
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 -
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              CreateHTMLAndPDF(PDFFileName,RecordVariant,ReportUsage,ZipPath,ReportSelections,ServerEmailBodyFilePath,ToCust,SendToEmailAddress,DocumentMailing,DocNo,DocName,ShowDialog)
-            ELSE BEGIN
-            // gbedv OPP ------------------------------------------------- END
             ElectronicDocumentFormat.SendElectronically(ServerFilePath,ClientFilePath,RecordVariant,"E-Mail Format");
             ReportDistributionManagement.CreateOrAppendZipFile(FileManagement,ServerFilePath,ClientFilePath,ZipPath,ClientZipFileName);
             ReportSelections.SendToZip(ReportUsage,RecordVariant,DocNo,ToCust,FileManagement);
@@ -617,9 +570,6 @@
             DocumentMailing.EmailFile(
               ZipPath,ClientZipFileName,ServerEmailBodyFilePath,DocNo,SendToEmailAddress,DocName,
               NOT ShowDialog,ReportUsage);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            END;
-            // gbedv OPP ------------------------------------------------- END
           END;
       END;
     END;
@@ -638,8 +588,6 @@
       ClientZipFileName@1007 : Text[250];
       ServerEmailBodyFilePath@1006 : Text[250];
       SendToEmailAddress@1005 : Text[250];
-      "+++OPplus+++"@5157805 : Integer;
-      PDFFileName@5157804 : Text;
     BEGIN
       IF "E-Mail" = "E-Mail"::No THEN
         EXIT;
@@ -652,24 +600,11 @@
         "E-Mail Attachment"::"Electronic Document":
           BEGIN
             ReportSelections.GetEmailBodyVendor(ServerEmailBodyFilePath,ReportUsage,RecordVariant,ToVendor,SendToEmailAddress);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 +
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 -
-              ReportDistributionManagement.SetGlobalReportUsage(ReportUsage);
-            // gbedv OPP ------------------------------------------------- END
             ReportDistributionManagement.SendXmlEmailAttachmentVendor(
               RecordVariant,"E-Mail Format",ServerEmailBodyFilePath,SendToEmailAddress);
           END;
         "E-Mail Attachment"::"PDF & Electronic Document":
           BEGIN
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 -
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              CreateHTMLAndPDF(PDFFileName,RecordVariant,ReportUsage,ZipPath,ReportSelections,ServerEmailBodyFilePath,ToVendor,SendToEmailAddress,DocumentMailing,DocNo,DocName,ShowDialog)
-            ELSE BEGIN
-            // gbedv OPP ------------------------------------------------- END
             ElectronicDocumentFormat.SendElectronically(ServerFilePath,ClientFilePath,RecordVariant,"E-Mail Format");
             ReportDistributionManagement.CreateOrAppendZipFile(FileManagement,ServerFilePath,ClientFilePath,ZipPath,ClientZipFileName);
             ReportSelections.SendToZipVendor(ReportUsage,RecordVariant,DocNo,ToVendor,FileManagement);
@@ -679,9 +614,6 @@
             DocumentMailing.EmailFile(
               ZipPath,ClientZipFileName,ServerEmailBodyFilePath,DocNo,SendToEmailAddress,DocName,
               NOT ShowDialog,ReportUsage);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            END;
-            // gbedv OPP ------------------------------------------------- END
           END;
       END;
     END;
@@ -705,41 +637,17 @@
           ReportSelections.SendToDisk(ReportUsage,RecordVariant,DocNo,DocName,ToCust);
         Disk::"Electronic Document":
           BEGIN
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 -
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              SafeHTMLAndOrPDF(RecordVariant,ReportUsage,TRUE,FALSE,GlobalAutomatic)
-            // CHG_001794 -
-            ELSE IF (ReportUsage IN [OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),OPPLicInfo.WhatIsMandateReport]) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              CreatePDF(RecordVariant,ReportUsage,GlobalAutomatic)
-            ELSE BEGIN
-            // gbedv OPP ------------------------------------------------- END
             ElectronicDocumentFormat.SendElectronically(ServerFilePath,ClientFilePath,RecordVariant,"Disk Format");
             ReportDistributionManagement.SaveFileOnClient(ServerFilePath,ClientFilePath);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            END;
-            // gbedv OPP ------------------------------------------------- END
           END;
         Disk::"PDF & Electronic Document":
           BEGIN
-            // gbedv OPP ------------------------------------------------- BEGIN
-            // CHG_001794 -
-            IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN
-            // CHG_001794 +
-              SafeHTMLAndOrPDF(RecordVariant,ReportUsage,TRUE,TRUE,GlobalAutomatic)
-            ELSE BEGIN
-            // gbedv OPP ------------------------------------------------- END
             ElectronicDocumentFormat.SendElectronically(ServerFilePath,ClientFilePath,RecordVariant,"Disk Format");
             ReportDistributionManagement.CreateOrAppendZipFile(FileManagement,ServerFilePath,ClientFilePath,ZipPath,ClientZipFileName);
             ReportSelections.SendToZip(ReportUsage,RecordVariant,DocNo,ToCust,FileManagement);
             FileManagement.CloseZipArchive;
 
             ReportDistributionManagement.SaveFileOnClient(ZipPath,ClientZipFileName);
-            // gbedv OPP ------------------------------------------------- BEGIN
-            END;
-            // gbedv OPP ------------------------------------------------- END
           END;
       END;
     END;
@@ -906,211 +814,51 @@
       DocExchServiceMgt@1002 : Codeunit 1410;
     BEGIN
       IF "Electronic Document" <> "Electronic Document"::No THEN
-        DocExchServiceMgt.CheckServiceEnabled;
+        IF NOT HasThirdPartyDocExchService THEN
+          DocExchServiceMgt.CheckServiceEnabled;
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
+    LOCAL PROCEDURE HasThirdPartyDocExchService@41() ExchServiceEnabled : Boolean;
+    BEGIN
+      OnCheckElectronicSendingEnabled(ExchServiceEnabled);
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterSend@36(ReportUsage@1006 : Integer;RecordVariant@1005 : Variant;DocNo@1004 : Code[20];ToCust@1003 : Code[20];DocName@1002 : Text[150];CustomerFieldNo@1001 : Integer;DocumentNoFieldNo@1000 : Integer);
     BEGIN
     END;
 
-    PROCEDURE SetGlobalReportUsage@5157806(ReportID@5157802 : Integer);
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterSendVendor@38(ReportUsage@1006 : Integer;RecordVariant@1005 : Variant;DocNo@1004 : Code[20];ToVendor@1003 : Code[20];DocName@1002 : Text[150];VendorNoFieldNo@1001 : Integer;DocumentNoFieldNo@1000 : Integer);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      GlobalReportUsage := ReportID;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
-    PROCEDURE SetGlobalAutomatic@5157810(Automatic@5157802 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendCustomerRecords@37(ReportUsage@1006 : Integer;RecordVariant@1005 : Variant;DocName@1004 : Text[150];CustomerNo@1003 : Code[20];DocumentNo@1002 : Code[20];CustomerFieldNo@1001 : Integer;DocumentFieldNo@1000 : Integer;VAR Handled@1007 : Boolean);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      GlobalAutomatic := Automatic;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
-    PROCEDURE SendAdvice@5157803(ReportUsage@5157809 : Integer;RecordVariant@5157808 : Variant;DocNo@5157807 : Code[20];ToCustVend@5157806 : Code[20];DocName@5157805 : Text[150];CustomerFieldNo@5157804 : Integer;DocumentNoFieldNo@5157803 : Integer;AccountType@5157802 : Integer);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendVendorRecords@40(ReportUsage@1006 : Integer;RecordVariant@1005 : Variant;DocName@1004 : Text[150];VendorNo@1003 : Code[20];DocumentNo@1002 : Code[20];VendorFieldNo@1001 : Integer;DocumentFieldNo@1000 : Integer;VAR Handled@1007 : Boolean);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      SendToPrinter(ReportUsage,RecordVariant,CustomerFieldNo);
-      IF AccountType = 1 THEN
-        TrySendToEMailGroupedMultipleSelection(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo)
-      ELSE
-        TrySendToEMailGroupedMultipleSelectionVendor(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo);
-      SendToDisk(ReportUsage,RecordVariant,DocNo,DocName,ToCustVend);
-      // gbedv OPP ------------------------------------------------- END
     END;
 
-    LOCAL PROCEDURE CreateOPplusZIP@5157804(HTMLFile@5157802 : Text;PDFFile@5157803 : Text;DocumentText@5157807 : Text) : Text;
-    VAR
-      FileManagement@5157806 : Codeunit 419;
-      ZIPFile@5157805 : Text;
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTrySendToPrinter@39(ReportUsage@1003 : Integer;RecordVariant@1002 : Variant;CustomerFieldNo@1001 : Integer;ShowDialog@1000 : Boolean;VAR Handled@1004 : Boolean);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      ZIPFile := FileManagement.CreateZipArchiveObject;
-
-      FileManagement.AddFileToZipArchive(HTMLFile,DocumentText + '.HTML');
-      FileManagement.AddFileToZipArchive(PDFFile,DocumentText + '.PDF');
-      FileManagement.CloseZipArchive;
-
-      EXIT(ZIPFile);
-      // gbedv OPP ------------------------------------------------- END
     END;
 
-    LOCAL PROCEDURE CreateHTMLAndPDF@5157805(PDFFileName@5157802 : Text;VAR RecordVariant@5157805 : Variant;VAR ReportUsage@5157806 : Integer;VAR ZipPath@5157810 : Text;VAR ReportSelections@5157813 : Record 77;VAR ServerEmailBodyFilePath@5157814 : Text;VAR ToCust@5157815 : Code[20];VAR SendToEmailAddress@5157816 : Text;VAR DocumentMailing@5157817 : Codeunit 260;VAR DocNo@5157818 : Code[20];VAR DocName@5157819 : Text;VAR ShowDialog@5157820 : Boolean);
-    VAR
-      OPplusPaymentSetup@5157811 : Record 5157892;
-      TierMgt@5157803 : Codeunit 419;
-      ReportDistributionManagement@5157804 : Codeunit 452;
-      ClientFileName@5157808 : Text;
-      ServerFileName@5157807 : Text;
-      ClientZipFileName@5157812 : Text;
-      DocumentText@5157809 : Text;
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTrySendToEMail@42(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;DocumentNoFieldNo@1003 : Integer;DocName@1002 : Text[150];CustomerFieldNo@1001 : Integer;ShowDialog@1000 : Boolean;VAR Handled@1006 : Boolean);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      PDFFileName := TierMgt.ServerTempFileName('PDF');
-      ReportDistributionManagement.SetGlobalReportUsage(ReportUsage);
-      ReportDistributionManagement.CreateHTMLFile(RecordVariant,ReportUsage,ClientFileName,ServerFileName,DocumentText,PDFFileName);
-      ZipPath := CreateOPplusZIP(ServerFileName,PDFFileName,DocumentText);
-      OPplusPaymentSetup.GET;
-      ClientZipFileName := OPplusPaymentSetup."Pmt. Advice File Path" + DocumentText + '.ZIP';
-      FILE.COPY(ZipPath,ClientZipFileName);
-      ReportSelections.GetEmailBody(ServerEmailBodyFilePath,ReportUsage,RecordVariant,ToCust,SendToEmailAddress);
-      DocumentMailing.SetGlobalRec(RecordVariant);
-      DocumentMailing.EmailFile(
-        ZipPath,ClientZipFileName,ServerEmailBodyFilePath,DocNo,SendToEmailAddress,DocName,NOT ShowDialog,ReportUsage);
-      IF FILE.EXISTS(ClientZipFileName) THEN
-        FILE.ERASE(ClientZipFileName);
-      IF FILE.EXISTS(ClientFileName) THEN
-        FILE.ERASE(ClientFileName);
-      // gbedv OPP ------------------------------------------------- END
     END;
 
-    LOCAL PROCEDURE SafeHTMLAndOrPDF@5157808(VAR RecordVariant@5157805 : Variant;VAR ReportUsage@5157806 : Integer;CreateHTML@5157810 : Boolean;CreatePDF@5157813 : Boolean;Automatic@5157808 : Boolean);
-    VAR
-      OPplusPaymentSetup@5157811 : Record 5157892;
-      TierMgt@5157803 : Codeunit 419;
-      ReportDistributionManagement@5157804 : Codeunit 452;
-      ServerHTMLFileName@5157807 : Text;
-      ClientHTMLFileName@5157816 : Text;
-      DocumentText@5157809 : Text;
-      ServerPDFFileName@5157814 : Text;
-      ClientPDFFileName@5157817 : Text;
-      ServerZIPFileName@5157812 : Text;
-      ClientZIPFileName@5157815 : Text;
+    [Integration]
+    LOCAL PROCEDURE OnCheckElectronicSendingEnabled@43(VAR ExchServiceEnabled@1000 : Boolean);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      OPplusPaymentSetup.GET;
-      ServerPDFFileName := TierMgt.ServerTempFileName('PDF');
-
-      ReportDistributionManagement.CreateHTMLFile(RecordVariant,ReportUsage,ClientHTMLFileName,ServerHTMLFileName,DocumentText,ServerPDFFileName);
-
-      ClientHTMLFileName := OPplusPaymentSetup."Pmt. Advice File Path" + DocumentText + '.HTML';
-      ClientPDFFileName := OPplusPaymentSetup."Pmt. Advice File Path" + DocumentText + '.PDF';
-
-      IF CreateHTML AND (NOT CreatePDF) THEN
-        IF Automatic THEN
-         FILE.COPY(ServerHTMLFileName,ClientHTMLFileName)
-        ELSE
-          ReportDistributionManagement.SaveFileOnClient(ServerHTMLFileName,ClientHTMLFileName);
-      IF CreatePDF AND (NOT CreateHTML) THEN
-        IF Automatic THEN
-          FILE.COPY(ServerPDFFileName,ClientPDFFileName)
-        ELSE
-          ReportDistributionManagement.SaveFileOnClient(ServerPDFFileName,ClientPDFFileName);
-
-      IF CreateHTML AND CreatePDF THEN BEGIN
-        ServerZIPFileName := CreateOPplusZIP(ServerHTMLFileName,ServerPDFFileName,DocumentText);
-        ClientZIPFileName := OPplusPaymentSetup."Pmt. Advice File Path" + DocumentText + '.ZIP';
-        IF Automatic THEN
-          FILE.COPY(ServerZIPFileName,ClientZIPFileName)
-        ELSE
-          ReportDistributionManagement.SaveFileOnClient(ServerZIPFileName,ClientZIPFileName);
-      END;
-      // gbedv OPP ------------------------------------------------- END
-    END;
-
-    PROCEDURE SendOPplusDocument@5157814(ReportUsage@5157809 : Integer;RecordVariant@5157808 : Variant;DocNo@5157807 : Code[20];ToCustVend@5157806 : Code[20];DocName@5157805 : Text[150];CustomerFieldNo@5157804 : Integer;DocumentNoFieldNo@5157803 : Integer;AccountType@5157802 : Integer);
-    BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      SendToPrinter(ReportUsage,RecordVariant,CustomerFieldNo);
-      IF AccountType = 1 THEN
-        TrySendToEMailGroupedMultipleSelection(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo)
-      ELSE
-        TrySendToEMailGroupedMultipleSelectionVendor(ReportUsage,RecordVariant,DocumentNoFieldNo,DocName,CustomerFieldNo);
-      SendToDisk(ReportUsage,RecordVariant,DocNo,DocName,ToCustVend);
-      // gbedv OPP ------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE CreatePDF@5157809(VAR RecordVariant@5157805 : Variant;VAR ReportUsage@5157806 : Integer;Automatic@5157808 : Boolean);
-    VAR
-      TierMgt@5157803 : Codeunit 419;
-      ReportDistributionManagement@5157804 : Codeunit 452;
-      DocumentText@5157809 : Text;
-      ServerPDFFileName@5157814 : Text;
-      ClientPDFFileName@5157817 : Text;
-      ViewsandListsSetup@5157802 : Record 5157863;
-      OPplusPaymentSetup@5157807 : Record 5157892;
-    BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      ServerPDFFileName := TierMgt.ServerTempFileName('PDF');
-
-      IF ReportUsage IN [OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1)] THEN BEGIN
-        ReportDistributionManagement.CreateBalAckPDFFile(RecordVariant,ReportUsage,DocumentText,ServerPDFFileName);
-        ViewsandListsSetup.GET;
-        ClientPDFFileName :=  ViewsandListsSetup."Bal. Ack. PDF File Path" + DocumentText + '.PDF';
-      END ELSE IF ReportUsage = OPPLicInfo.WhatIsMandateReport THEN BEGIN
-        ReportDistributionManagement.CreateMandatePDFFile(RecordVariant,ReportUsage,DocumentText,ServerPDFFileName);
-        OPplusPaymentSetup.GET;
-        ClientPDFFileName :=  OPplusPaymentSetup."Pmt. Advice File Path" + DocumentText + '.PDF';
-      END;
-
-      IF Automatic THEN
-        FILE.COPY(ServerPDFFileName,ClientPDFFileName)
-      ELSE
-        ReportDistributionManagement.SaveFileOnClient(ServerPDFFileName,ClientPDFFileName);
-      // gbedv OPP ------------------------------------------------- END
-    END;
-
-    LOCAL PROCEDURE GetNewDocName@5157807(ReportUsage@5157804 : Integer;RecordVariant@5157803 : Variant;ToCust@5157802 : Code[20];VAR NewDocName@5157805 : Text);
-    VAR
-      OPplusTriggerManagement@5157811 : Codeunit 5158001;
-      GenJnlTemplate@5157808 : Code[10];
-      GenJnlBatch@5157807 : Code[10];
-      GenJnlLineNo@5157806 : Integer;
-      PaymentProposal@5157809 : Record 5157895;
-      DocTxt@5157810 : TextConst 'DEU=Avis %1 vom %2;ENU=Advice %1 from %2';
-      ShippingType@5157812 : Integer;
-      GenJnlLine@5157813 : Integer;
-    BEGIN
-      // CHG_001851 -
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (ReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN BEGIN
-        OPplusTriggerManagement.GetPmtPropInfosFromVariant(RecordVariant,GenJnlTemplate,GenJnlBatch,GenJnlLine,ShippingType);
-        PaymentProposal.SETRANGE("Journal Template Name",GenJnlTemplate);
-        PaymentProposal.SETRANGE("Journal Batch Name",GenJnlBatch);
-        PaymentProposal.FINDFIRST;
-        NewDocName := STRSUBSTNO(DocTxt,ToCust,PaymentProposal."Execution Date");
-      END;
-      // gbedv OPP ------------------------------------------------- END
-      // CHG_001851 +
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-
-      Change-ID   Date        Developer   Description
-      ==============================================================================================================================
-      CHG_001787  21.12.2017  gbedv.ast   enu language for vendor advice
-      CHG_001794  02.01.2017  gbedv.ast   check if what is report <> 0
-      CHG_001851  12.02.2018  gbedv.ast   recreate docname if necessary
-    }
     END.
   }
 }

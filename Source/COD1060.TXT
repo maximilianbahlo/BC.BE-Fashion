@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,26 @@
 
     [Integration]
     PROCEDURE SetPaypalAccount@2(Account@1000 : Text[250];Silent@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE SetAlwaysIncludePaypalOnDocuments@12(NewAlwaysIncludeOnDocuments@1000 : Boolean;HideDialogs@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE SetAlwaysIncludeMsPayOnDocuments@13(NewAlwaysIncludeOnDocuments@1001 : Boolean;HideDialogs@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetPaypalSetupOptions@43(VAR Enabled@1001 : Boolean;VAR IncludeInAllDocuments@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE GetMsPayIsEnabled@42(VAR Enabled@1001 : Boolean);
     BEGIN
     END;
 

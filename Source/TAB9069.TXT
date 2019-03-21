@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -45,15 +45,13 @@
                                                    CaptionML=[DEU=Nicht zugeordnete Zahlungen;
                                                               ENU=Non-Applied Payments] }
     { 10  ;   ;Invoiced YTD        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Posting Date=FIELD(YTD Date Filter),
-                                                                                                                      Entry Type=CONST(Initial Entry),
-                                                                                                                      Document Type=FILTER(>Payment)));
+                                                   CalcFormula=Sum("Sales Invoice Entity Aggregate"."Amount Including VAT" WHERE (Document Date=FIELD(YTD Date Filter),
+                                                                                                                                  Status=FILTER(Open|Paid)));
                                                    CaptionML=[DEU=Fakturiert seit Jahresbeginn;
                                                               ENU=Invoiced YTD] }
     { 11  ;   ;Invoiced CM         ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Posting Date=FIELD(CM Date Filter),
-                                                                                                                      Entry Type=CONST(Initial Entry),
-                                                                                                                      Document Type=FILTER(>Payment)));
+                                                   CalcFormula=Sum("Sales Invoice Entity Aggregate"."Amount Including VAT" WHERE (Document Date=FIELD(CM Date Filter),
+                                                                                                                                  Status=FILTER(Open|Paid)));
                                                    CaptionML=[DEU=LM fakturiert;
                                                               ENU=Invoiced CM] }
     { 12  ;   ;Sales Invoices Outstanding;Decimal ;FieldClass=FlowField;
@@ -76,6 +74,8 @@
                                                    CalcFormula=Count("Sales Invoice Header" WHERE (Posting Date=FIELD(YTD Date Filter)));
                                                    CaptionML=[DEU=Anzahl Rechnungen seit Jahresbeginn;
                                                               ENU=No. of Invoices YTD] }
+    { 17  ;   ;Requested DateTime  ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit angefordert;
+                                                              ENU=Requested DateTime] }
   }
   KEYS
   {
@@ -89,14 +89,21 @@
     VAR
       NoOutstandingMsg@1001 : TextConst 'DEU=Keine ausstehenden Rechnungen vorhanden;ENU=There are no outstanding invoices.';
       NoOverdueMsg@1000 : TextConst 'DEU=Keine überfälligen Rechnungen vorhanden;ENU=There are no overdue invoices.';
+      RequestedDateMustBeInAccountingPeriodErr@1003 : TextConst '@@@="%1 = The first date of the current fiscal year, %2 = The last date of the current fiscal year.";DEU=Das Anforderungsdatum muss im laufenden Geschäftsjahr ''%1...%2'' liegen.;ENU=The requested date must be in the current fiscal year ''%1..%2''.';
 
-    [Internal]
     PROCEDURE OnOpenActivitiesPage@1(VAR CurrencyFormatTxt@1004 : Text);
+    BEGIN
+      OnOpenActivitiesPageForRequestedDate(CurrencyFormatTxt,0DT);
+    END;
+
+    PROCEDURE OnOpenActivitiesPageForRequestedDate@9(VAR CurrencyFormatTxt@1004 : Text;RequestedDateTime@1005 : DateTime);
     VAR
       AccountingPeriod@1003 : Record 50;
       GLSetup@1002 : Record 98;
       O365SalesStatistics@1001 : Codeunit 2100;
       RoleCenterNotificationMgt@1000 : Codeunit 1430;
+      ConfPersonalizationMgt@1007 : Codeunit 9170;
+      RequestedDate@1006 : Date;
     BEGIN
       RESET;
       IF NOT GET THEN BEGIN
@@ -104,51 +111,47 @@
         INSERT;
       END;
 
-      IF GUIALLOWED THEN
-        RunWizardIfNoCustomers;
-
       O365SalesStatistics.GetCurrentAccountingPeriod(AccountingPeriod);
 
-      SETFILTER("Due Date Filter",'..%1',WORKDATE);
-      SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
-      SETFILTER("YTD Date Filter",'%1..%2',AccountingPeriod."Starting Date",WORKDATE);
-      SETFILTER("CM Date Filter",'%1..%2',CALCDATE('<CM+1D-1M>',WORKDATE),WORKDATE);
+      IF RequestedDateTime <> 0DT THEN BEGIN
+        RequestedDate := DT2DATE(RequestedDateTime);
+
+        IF (AccountingPeriod.GetFiscalYearStartDate(WORKDATE) > RequestedDate) OR
+           (AccountingPeriod.GetFiscalYearEndDate(WORKDATE) < RequestedDate)
+        THEN
+          ERROR(RequestedDateMustBeInAccountingPeriodErr,
+            AccountingPeriod.GetFiscalYearStartDate(WORKDATE),
+            AccountingPeriod.GetFiscalYearEndDate(WORKDATE));
+      END ELSE
+        RequestedDate := WORKDATE;
+
+      SETFILTER("Due Date Filter",'..%1',RequestedDate);
+      SETFILTER("Overdue Date Filter",'<%1',RequestedDate);
+      SETFILTER("CM Date Filter",'%1..%2',CALCDATE('<CM+1D-1M>',RequestedDate),RequestedDate);
+      SETFILTER("YTD Date Filter",'%1..%2',AccountingPeriod."Starting Date",RequestedDate);
 
       GLSetup.GET;
 
       CurrencyFormatTxt := STRSUBSTNO('%1<precision, 0:0><standard format, 0>',GLSetup.GetCurrencySymbol);
 
-      IF GUIALLOWED THEN
+      IF GUIALLOWED THEN BEGIN
         RoleCenterNotificationMgt.ShowNotifications;
+        ConfPersonalizationMgt.OnRoleCenterOpen;
+      END
     END;
 
-    LOCAL PROCEDURE RunWizardIfNoCustomers@2();
-    VAR
-      Item@1001 : Record 27;
-      O365SalesInitialSetup@1002 : Codeunit 2110;
-      O365FirstInvoiceWizard@1000 : Page 2142;
-    BEGIN
-      IF NOT Item.ISEMPTY THEN
-        EXIT;
-      COMMIT;
-      O365FirstInvoiceWizard.RUNMODAL;
-      IF O365FirstInvoiceWizard.HasCompleted THEN
-        O365SalesInitialSetup.NotifySetupComplete(O365FirstInvoiceWizard.GetInvoiceNo);
-    END;
-
-    [Internal]
     PROCEDURE ShowInvoices@3(OnlyOverdue@1000 : Boolean);
     VAR
-      CustLedgerEntry@1001 : Record 21;
+      SalesInvoiceEntityAggregate@1001 : Record 5475;
       Customer@1003 : Record 18;
       O365SalesStatistics@1002 : Codeunit 2100;
     BEGIN
-      CustLedgerEntry.SETRANGE(Open,TRUE);
+      SalesInvoiceEntityAggregate.SETRANGE(Status,SalesInvoiceEntityAggregate.Status::Open);
       IF OnlyOverdue THEN
-        CustLedgerEntry.SETFILTER("Due Date",'<%1',WORKDATE);
+        SalesInvoiceEntityAggregate.SETFILTER("Due Date",'<%1',WORKDATE);
 
-      IF O365SalesStatistics.GetCustomersFromCustLedgerEntries(CustLedgerEntry,Customer) THEN
-        PAGE.RUN(PAGE::"O365 Outstanding Customer List",Customer)
+      IF O365SalesStatistics.GetCustomersFromSalesInvoiceEntityAggregates(SalesInvoiceEntityAggregate,Customer) THEN
+        PAGE.RUN(PAGE::"BC O365 Customer List",Customer)
       ELSE // no customers
         IF OnlyOverdue THEN
           MESSAGE(NoOverdueMsg)
@@ -156,7 +159,6 @@
           MESSAGE(NoOutstandingMsg);
     END;
 
-    [Internal]
     PROCEDURE ShowMonthlySalesOverview@4();
     VAR
       TempNameValueBuffer@1002 : TEMPORARY Record 823;
@@ -170,14 +172,15 @@
       PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
     END;
 
-    [Internal]
     PROCEDURE ShowYearlySalesOverview@5();
     VAR
       O365SalesStatistics@1000 : Codeunit 2100;
+      O365SalesYearSummaryCard@1001 : Page 2168;
     BEGIN
-      IF O365SalesStatistics.GetRelativeMonthToFY <> 1 THEN
-        PAGE.RUN(PAGE::"O365 Sales Year Summary")
-      ELSE
+      IF O365SalesStatistics.GetRelativeMonthToFY <> 1 THEN BEGIN
+        O365SalesYearSummaryCard.ShowMonthlyDataPart;
+        O365SalesYearSummaryCard.RUN;
+      END ELSE
         ShowMonthlySalesOverview; // the current month is the first month in the FY
     END;
 
@@ -196,11 +199,33 @@
       O365SalesDocument@1000 : Record 2103;
     BEGIN
       O365SalesDocument.SETRANGE(Posted,FALSE);
-      IF FilterToQuotes THEN
-        O365SalesDocument.SETRANGE("Document Type",O365SalesDocument."Document Type"::Quote)
-      ELSE
+      IF FilterToQuotes THEN BEGIN
+        O365SalesDocument.SETRANGE("Document Type",O365SalesDocument."Document Type"::Quote);
+        PAGE.RUN(PAGE::"BC O365 Estimate List",O365SalesDocument);
+      END ELSE BEGIN
         O365SalesDocument.SETRANGE("Document Type",O365SalesDocument."Document Type"::Invoice);
-      PAGE.RUN(PAGE::"O365 Customer Sales Documents",O365SalesDocument);
+        PAGE.RUN(PAGE::"BC O365 Invoice List",O365SalesDocument);
+      END;
+    END;
+
+    PROCEDURE ShowUnpaidInvoices@2();
+    VAR
+      O365SalesDocument@1000 : Record 2103;
+    BEGIN
+      O365SalesDocument.SETRANGE(Posted,TRUE);
+      O365SalesDocument.SETRANGE("Document Type",O365SalesDocument."Document Type"::Invoice);
+      O365SalesDocument.SETFILTER("Outstanding Amount",'>0');
+      O365SalesDocument.SetSortByDueDate;
+      PAGE.RUN(PAGE::"BC O365 Invoice List",O365SalesDocument);
+    END;
+
+    PROCEDURE GetNumberOfUnpaidInvoices@8() Number : Integer;
+    VAR
+      SalesInvoiceEntityAggregate@1000 : Record 5475;
+    BEGIN
+      SalesInvoiceEntityAggregate.SETRANGE(Posted,TRUE);
+      SalesInvoiceEntityAggregate.SETRANGE(Status,SalesInvoiceEntityAggregate.Status::Open);
+      Number := SalesInvoiceEntityAggregate.COUNT;
     END;
 
     BEGIN

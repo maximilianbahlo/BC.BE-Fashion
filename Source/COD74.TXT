@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04,IC;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -18,7 +18,6 @@
             PurchRcptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             PurchRcptLine.SETRANGE("Buy-from Vendor No.",PurchHeader."Buy-from Vendor No.");
             PurchRcptLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
-            PurchRcptLine.SETRANGE("Complete in Invoice",FALSE);   // Fashion
             PurchRcptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
 
             GetReceipts.SETTABLEVIEW(PurchRcptLine);
@@ -37,13 +36,12 @@
       PurchRcptHeader@1003 : Record 120;
       PurchRcptLine@1004 : Record 121;
       GetReceipts@1005 : Page 5709;
-      CreateNoTrackingLines_G@5079201 : Boolean;
-      IsCalledBySingleLine_G@5079200 : Boolean;
 
-    [Internal]
+    [External]
     PROCEDURE CreateInvLines@1(VAR PurchRcptLine2@1000 : Record 121);
     VAR
       TransferLine@1001 : Boolean;
+      PrepmtAmtToDeductRounding@1002 : Decimal;
     BEGIN
       WITH PurchRcptLine2 DO BEGIN
         SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
@@ -53,6 +51,8 @@
           PurchLine.SETRANGE("Document No.",PurchHeader."No.");
           PurchLine."Document Type" := PurchHeader."Document Type";
           PurchLine."Document No." := PurchHeader."No.";
+
+          OnBeforeInsertLines(PurchHeader);
 
           REPEAT
             IF PurchRcptHeader."No." <> "Document No." THEN BEGIN
@@ -74,22 +74,23 @@
                   PurchRcptHeader.TABLECAPTION,PurchRcptHeader."No.");
                 TransferLine := FALSE;
               END;
+              OnBeforeTransferLineToPurchaseDoc(PurchRcptHeader,PurchRcptLine2,PurchHeader,TransferLine);
             END;
             IF TransferLine THEN BEGIN
               PurchRcptLine := PurchRcptLine2;
               PurchRcptLine.TESTFIELD("VAT Bus. Posting Group",PurchHeader."VAT Bus. Posting Group");
-              // Fashion...
-              IF CreateNoTrackingLines_G THEN
-                PurchRcptLine.SetNoTracking_FN(TRUE);
-              // ...Fashion
-
               PurchRcptLine.InsertInvLineFromRcptLine(PurchLine);
+              CalcUpdatePrepmtAmtToDeductRounding(PurchRcptLine,PurchLine,PrepmtAmtToDeductRounding);
               IF Type = Type::"Charge (Item)" THEN
                 GetItemChargeAssgnt(PurchRcptLine2,PurchLine."Qty. to Invoice");
             END;
           UNTIL NEXT = 0;
 
+          OnAfterInsertLines(PurchHeader);
+
           CalcInvoiceDiscount(PurchLine);
+          IF TransferLine THEN
+            AdjustPrepmtAmtToDeductRounding(PurchLine,PrepmtAmtToDeductRounding);
         END;
       END;
     END;
@@ -141,7 +142,7 @@
           REPEAT
             IF ItemChargeAssgntPurch."Qty. to Assign" <> 0 THEN BEGIN
               ItemChargeAssgntPurch2 := ItemChargeAssgntPurch;
-              ItemChargeAssgntPurch2."Qty. to Assign" := QtyFactor * ItemChargeAssgntPurch2."Qty. to Assign";
+              ItemChargeAssgntPurch2."Qty. to Assign" := ROUND(QtyFactor * ItemChargeAssgntPurch2."Qty. to Assign",0.00001);
               PurchLine2.SETRANGE("Receipt No.",PurchRcptLine."Document No.");
               PurchLine2.SETRANGE("Receipt Line No.",PurchRcptLine."Line No.");
               IF PurchLine2.FIND('-') THEN
@@ -204,6 +205,7 @@
       WITH ItemChargeAssgntPurch DO BEGIN
         SETRANGE("Document Type","Document Type");
         SETRANGE("Document No.","Document No.");
+        SETRANGE("Document Line No.","Document Line No.");
         SETRANGE("Applies-to Doc. Type","Applies-to Doc. Type");
         SETRANGE("Applies-to Doc. No.","Applies-to Doc. No.");
         SETRANGE("Applies-to Doc. Line No.","Applies-to Doc. Line No.");
@@ -222,51 +224,46 @@
         PurchCalcDiscount.CalculateInvoiceDiscountOnLine(PurchLine);
     END;
 
-    PROCEDURE "###Fashion###"@5079204();
+    LOCAL PROCEDURE CalcUpdatePrepmtAmtToDeductRounding@3(PurchRcptLine@1005 : Record 121;PurchaseLine@1002 : Record 39;VAR RoundingAmount@1004 : Decimal);
+    VAR
+      PurchOrderLine@1003 : Record 39;
+      Fraction@1001 : Decimal;
+      FractionAmount@1000 : Decimal;
+    BEGIN
+      IF (PurchaseLine."Prepayment %" > 0) AND (PurchaseLine."Prepayment %" < 100) AND
+         (PurchaseLine."Document Type" = PurchaseLine."Document Type"::Invoice)
+      THEN BEGIN
+        PurchOrderLine.GET(PurchOrderLine."Document Type"::Order,PurchRcptLine."Order No.",PurchRcptLine."Order Line No.");
+        Fraction := PurchRcptLine.Quantity / PurchOrderLine.Quantity;
+        FractionAmount := Fraction * PurchOrderLine."Prepmt Amt to Deduct";
+        RoundingAmount += PurchaseLine."Prepmt Amt to Deduct" - FractionAmount;
+      END;
+    END;
+
+    LOCAL PROCEDURE AdjustPrepmtAmtToDeductRounding@19(VAR PurchaseLine@1000 : Record 39;RoundingAmount@1001 : Decimal);
+    BEGIN
+      IF ROUND(RoundingAmount) <> 0 THEN BEGIN
+        PurchaseLine."Prepmt Amt to Deduct" -= ROUND(RoundingAmount);
+        PurchaseLine.MODIFY;
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertLines@15(VAR PurchHeader@1000 : Record 38);
     BEGIN
     END;
 
-    PROCEDURE SetNoTracking_FN@5079203(CreateNoTrackingLines_P@5079200 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertLines@5(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
-      // Fashion...
-      // use for Consignment Invoices
-      CreateNoTrackingLines_G := CreateNoTrackingLines_P;
-      // ...Fashion
     END;
 
-    PROCEDURE RunSelectionOnHeaders_FN@5079202(PurchLine_PT@5079200 : Record 39);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferLineToPurchaseDoc@13(PurchRcptHeader@1000 : Record 120;PurchRcptLine@1001 : Record 121;VAR PurchaseHeader@1002 : Record 38;VAR TransferLine@1003 : Boolean);
     BEGIN
-      // Fashion...
-      PurchHeader.GET(PurchLine_PT."Document Type",PurchLine_PT."Document No.");
-      PurchHeader.TESTFIELD("Document Type",PurchHeader."Document Type"::Invoice);
-      PurchHeader.TESTFIELD(Status,PurchHeader.Status::Open);
-
-      PurchRcptLine.SETCURRENTKEY("Pay-to Vendor No.");
-      PurchRcptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
-      PurchRcptLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
-      PurchRcptLine.SETRANGE("Complete in Invoice",FALSE);
-
-      PurchRcptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
-      // ...Fashion
-    END;
-
-    PROCEDURE SetIsCalledBySingleLine_FN@5079201(IsCalledBySingleLine_P@5079200 : Boolean);
-    BEGIN
-      // Fashion IC
-      IsCalledBySingleLine_G := IsCalledBySingleLine_P;
-    END;
-
-    PROCEDURE GetSinglePurchLine_FN@5079200(VAR PurchLine_PT@5079200 : Record 39);
-    BEGIN
-      // Fashion IC
-      CLEAR(PurchLine_PT);
-      IF PurchLine_PT.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

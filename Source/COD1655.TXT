@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
       OWAParagraphTxt@1001 : TextConst '@@@="%1 = Application Name";DEU=Wählen Sie die Schaltfläche %1 direkt über dem E-Mail-Text.;ENU=Choose the %1 button immediately above the body of the email message.';
       SalesQuoteHdrTxt@1000 : TextConst 'DEU=Erstellen Sie ein Verkaufsangebot.;ENU=Create a sales quote';
       SalesQuoteInst1Txt@1007 : TextConst 'DEU=Wählen Sie auf der App-Leiste "Verkaufsangebot" im Menü "Neu".;ENU=On the app bar, choose Sales Quote from the New menu';
-      SalesQuoteInst2Txt@1014 : TextConst 'DEU=Geben Sie in den Zeilen des Angebots die Artikel ein, die Coho Winery möchte, sowie die jeweilige Menge.;ENU=On the lines of the quote, enter the items that Coho Winery wants and how many of each.';
+      SalesQuoteInst2Txt@1014 : TextConst 'DEU=Geben Sie in den Zeilen des Angebots die Artikel ein, die Adatum Corporation möchte, sowie die jeweilige Menge.;ENU=On the lines of the quote, enter the items that Adatum Corporation wants and how many of each.';
       SalesQuoteFirstItemTxt@1016 : TextConst 'DEU=LONDON Schreibtischstuhl;ENU=London Swivel Chair';
       SalesQuoteFirstItemQtyTxt@1022 : TextConst 'DEU=7;ENU=7';
       SalesQuoteSecondItemTxt@1023 : TextConst 'DEU=ANTWERP Konferenztisch;ENU=Antwerp Conference Table';
@@ -44,7 +44,6 @@
       CloseParenTxt@1009 : TextConst 'DEU=);ENU=)';
       BrandingFolderTxt@1010 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
-    [Internal]
     PROCEDURE GetHTMLSampleMsg@2() HTMLBody : Text;
     VAR
       ItemRec@1001 : Record 27;
@@ -388,7 +387,7 @@
         '  <p class=MsoNormal><span style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;' +
         '  color:#0070C0''>' + OutlookHeaderTxt + '</span></p>' +
         '  <p class=MsoNormal><span style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;' +
-        '  color:#595959''>' + STRSUBSTNO(OutlookParagraphTxt,PRODUCTNAME.FULL) + '<o:p></o:p></span></p>' +
+        '  color:#595959''>' + STRSUBSTNO(OutlookParagraphTxt,PRODUCTNAME.SHORT) + '<o:p></o:p></span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''><o:p>&nbsp;</o:p></span></p>' +
         '  <p class=MsoNormal align=center style=''text-align:center''><span' +
@@ -404,7 +403,7 @@
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif;color:#0070C0''>' + OWAHeaderTxt + '</span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
-        '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''>' + STRSUBSTNO(OWAParagraphTxt,PRODUCTNAME.FULL) + '</span><span' +
+        '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''>' + STRSUBSTNO(OWAParagraphTxt,PRODUCTNAME.SHORT) + '</span><span' +
         '  style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif''> <o:p></o:p></span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif''><o:p>&nbsp;</o:p></span></p>' +

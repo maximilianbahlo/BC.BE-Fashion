@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Projekt - Planzeilen;
                ENU=Job - Planning Lines];
+    ApplicationArea=#Jobs;
     OnPreReport=BEGIN
                   JTFilter := "Job Task".GETFILTERS;
                   JobFilter := "Job Task".GETFILTER("Job No.");
                   JobPlanningDateFilter := "Job Task".GETFILTER("Planning Date Filter");
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

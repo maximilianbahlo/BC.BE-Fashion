@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Versicherung - Vers. Summe;
-               ENU=Insurance - Tot. Value Insured];
+    CaptionML=[DEU=Versicherter Anlagengesamtwert;
+               ENU=Fixed Asset Total Value Insured];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   FAFilter := "Fixed Asset".GETFILTERS;
                   FASetup.GET;
@@ -22,6 +23,7 @@
                   InsCoverageLedgEntry.SETRANGE("Disposed FA",FALSE);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -21,15 +21,7 @@
     OnOpenPage=BEGIN
                  ReservEntry.TESTFIELD("Source Type");
 
-                 SETRANGE(Status,CurrentSubType);
-                 SETRANGE("Item No.",ReservEntry."Item No.");
-                 SETRANGE("Variant Code",ReservEntry."Variant Code");
-                 SETRANGE("Location Code",ReservEntry."Location Code");
-                 SETFILTER("Due Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
-                 IF ReservMgt.IsPositive THEN
-                   SETFILTER("Remaining Qty. (Base)",'>0')
-                 ELSE
-                   SETFILTER("Remaining Qty. (Base)",'<0');
+                 SetFilters;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -50,7 +42,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ReservEntry.LOCKTABLE;
@@ -75,7 +67,7 @@
                                  ENU=&Cancel Reservation];
                       ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text001,FALSE) THEN
@@ -113,31 +105,31 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Wert an, der aus dem entsprechenden Feld im Fertigungsauftragskopf übernommen wird.;
                            ENU=Specifies a value that is copied from the corresponding field on the production order header.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode an, wenn die gefertigten Artikel in einem bestimmten Lagerort gelagert werden sollen.;
                            ENU=Specifies the location code, if the produced items should be stored in a specific location.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der gefertigte Artikel verfügbar sein muss. Das Datum wird aus dem Kopf des Fertigungsauftrags kopiert.;
                            ENU=Specifies the date when the produced item must be available. The date is copied from the header of the production order.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Due Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge für diesen Posten in Basiseinheiten an.;
                            ENU=Specifies the quantity for this entry, in base units of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Quantity (Base)" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels in Basiseinheiten an.;
                            ENU=Specifies the reserved quantity of the item, in base units of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. (Base)";
                 Editable=FALSE }
 
@@ -146,7 +138,7 @@
                            ENU=Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die verfügbar sind.;
                            ENU=Specifies the quantity of the item that is available.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -156,7 +148,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
                            ENU=Specifies the quantity of the item that is reserved for the document type.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -416,6 +408,8 @@
             SetJobPlanningLine(JobPlanningLine,ReservEntry);
           END;
       END;
+
+      OnAfterUpdateReservFrom;
     END;
 
     LOCAL PROCEDURE UpdateReservMgt@13();
@@ -443,6 +437,8 @@
         DATABASE::"Assembly Line":
           ReservMgt.SetAssemblyLine(AssemblyLine);
       END;
+
+      OnAfterUpdateReservMgt;
     END;
 
     LOCAL PROCEDURE ReservedThisLine@2() : Decimal;
@@ -485,6 +481,36 @@
       ReservEngineMgt.InitFilterAndSortingFor(ReservEntry,TRUE);
       AssemblyHeaderReserve.FilterReservFor(ReservEntry,AssemblyHeader);
       CaptionText := AssemblyHeaderReserve.Caption(AssemblyHeader);
+    END;
+
+    LOCAL PROCEDURE SetFilters@6();
+    BEGIN
+      SETRANGE(Status,CurrentSubType);
+      SETRANGE("Item No.",ReservEntry."Item No.");
+      SETRANGE("Variant Code",ReservEntry."Variant Code");
+      SETRANGE("Location Code",ReservEntry."Location Code");
+      SETFILTER("Due Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
+      IF ReservMgt.IsPositive THEN
+        SETFILTER("Remaining Qty. (Base)",'>0')
+      ELSE
+        SETFILTER("Remaining Qty. (Base)",'<0');
+
+      OnAfterSetFilters(Rec,ReservEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilters@10(VAR ProdOrderLine@1000 : Record 5406;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservFrom@5();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservMgt@3();
+    BEGIN
     END;
 
     BEGIN

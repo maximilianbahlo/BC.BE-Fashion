@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Interne Kommiss.-Anf.-Übers.;
-               ENU=Whse. Internal Pick List];
+    CaptionML=[DEU=Logistik - Interne Kommissionierungen;
+               ENU=Warehouse Internal Picks];
+    ApplicationArea=#Warehouse;
     SourceTable=Table7333;
     DataCaptionFields=No.;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Whse. Internal Pick;
     OnFindRecord=BEGIN
                    IF FIND(Which) THEN BEGIN
@@ -157,7 +159,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die interne Kommissionierung ausgeführt wird.;
                            ENU=Specifies the code of the location where the internal pick is being performed.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 19  ;2   ;Field     ;

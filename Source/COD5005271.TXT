@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -131,7 +131,9 @@
           IF PurchLine."Expected Receipt Date" <> 0D THEN
             DeliveryReminderLine."Days overdue" := DateOfTheCurrentDay - PurchLine."Expected Receipt Date";
       END;
+      OnBeforeDeliveryReminderLineInsert(DeliveryReminderLine,PurchLine);
       DeliveryReminderLine.INSERT;
+      OnAfterDeliveryReminderLineInsert(DeliveryReminderLine,PurchLine);
     END;
 
     PROCEDURE HeaderReminderLevelRefresh@1140003(VAR DeliveryReminderHeader@1140000 : Record 5005270);
@@ -289,6 +291,16 @@
       DeliveryReminderLine.INIT;
       DeliveryReminderLine."Line No." := NextLineNo;
       DeliveryReminderLine.INSERT;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeliveryReminderLineInsert@1140011(VAR DeliveryReminderLine@1140000 : Record 5005271;PurchaseLine@1140001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeliveryReminderLineInsert@1140010(VAR DeliveryReminderLine@1140000 : Record 5005271;PurchaseLine@1140001 : Record 39);
+    BEGIN
     END;
 
     BEGIN

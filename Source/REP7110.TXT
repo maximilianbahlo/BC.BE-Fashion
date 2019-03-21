@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
                              ENU=Start Row Ref. No.];
                   ToolTipML=[DEU=Legt fest, dass die Zeilenreferenznummern ausgefüllt werden.;
                              ENU=Specifies that the row reference numbers are filled.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#SalesAnalysis,#PurchaseAnalysis,#InventoryAnalysis;
                   SourceExpr=RowRefNo }
 
     }

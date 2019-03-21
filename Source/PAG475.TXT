@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -74,14 +74,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Steuerzuständigkeitscode für die Abrechnung an.;
                            ENU=Specifies a tax jurisdiction code for the statement.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Tax Jurisdiction Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob nur Posten aus der Tabelle "MwSt.-Posten", die als Verbrauchssteuer markiert sind, summiert werden sollen.;
                            ENU=Specifies whether to use only entries from the VAT Entry table that are marked as Use Tax to be totaled on this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Use Tax";
                 Visible=FALSE }
 
@@ -233,12 +233,18 @@
               Selection::"Open and Closed":
                 VATEntry.SETRANGE(Closed);
             END;
+            OnBeforeOpenPageVATEntryTotaling(VATEntry,Rec);
             PAGE.RUN(PAGE::"VAT Entries",VATEntry);
           END;
         Type::"Row Totaling",
         Type::Description:
           ERROR(Text000,FIELDCAPTION(Type),Type);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOpenPageVATEntryTotaling@2(VAR VATEntry@1000 : Record 254;VAR VATStatementLine@1001 : Record 256);
+    BEGIN
     END;
 
     BEGIN

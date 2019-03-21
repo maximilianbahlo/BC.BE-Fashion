@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -22,22 +22,8 @@
                  ReservEntry.TESTFIELD("Source Type");
                  IF NOT DirectionIsSet THEN
                    ERROR(Text000);
-                 CASE Direction OF
-                   Direction::Outbound:
-                     BEGIN
-                       SETFILTER("Shipment Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
-                       SETRANGE("Transfer-from Code",ReservEntry."Location Code");
-                     END;
-                   Direction::Inbound:
-                     BEGIN
-                       SETFILTER("Receipt Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
-                       SETRANGE("Transfer-to Code",ReservEntry."Location Code");
-                     END;
-                 END;
 
-                 SETRANGE("Item No.",ReservEntry."Item No.");
-                 SETRANGE("Variant Code",ReservEntry."Variant Code");
-                 SETFILTER("Outstanding Qty. (Base)",'>0');
+                 SetFilters;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -58,7 +44,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ReservEntry.LOCKTABLE;
@@ -83,7 +69,7 @@
                                  ENU=&Cancel Reservation];
                       ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text002,FALSE) THEN
@@ -115,43 +101,43 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the code of the location that items are transferred from.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the code of the location that the items are transferred to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Shipment Date" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Artikel der Zeile am Lagerort von "Umlag. nach Lagerort" erwarten.;
                            ENU=Specifies the date that you expect the transfer-to location to receive the items on this line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Receipt Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile in Basiseinheiten an.;
                            ENU=Specifies the quantity on the line expressed in base units of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 SourceExpr="Quantity (Base)" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am Lagerort von "Umlag. nach Lagerort" in Basiseinheiten an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-to location, expressed in base units of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. Inbnd. (Base)" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am Lagerort von "Umlag. von Lagerort" in der Basiseinheit an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-from location, expressed in the base unit of measure.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. Outbnd. (Base)" }
 
     { 17  ;2   ;Field     ;
@@ -159,7 +145,7 @@
                            ENU=Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die verfügbar sind.;
                            ENU=Specifies the quantity of the item that is available.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -169,7 +155,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
                            ENU=Specifies the quantity of the item that is reserved for the document type.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -458,6 +444,8 @@
             SetJobPlanningLine(JobPlanningLine,ReservEntry);
           END;
       END;
+
+      OnAfterUpdateReservFrom;
     END;
 
     LOCAL PROCEDURE UpdateReservMgt@13();
@@ -487,6 +475,8 @@
         DATABASE::"Job Planning Line":
           ReservMgt.SetJobPlanningLine(JobPlanningLine);
       END;
+
+      OnAfterUpdateReservMgt;
     END;
 
     LOCAL PROCEDURE ReservedThisLine@2() : Decimal;
@@ -534,6 +524,43 @@
       AssemblyHeaderReserve.FilterReservFor(ReservEntry,AssemblyHeader);
       CaptionText := AssemblyHeaderReserve.Caption(AssemblyHeader);
       SetInbound(ReservMgt.IsPositive);
+    END;
+
+    LOCAL PROCEDURE SetFilters@10();
+    BEGIN
+      CASE Direction OF
+        Direction::Outbound:
+          BEGIN
+            SETFILTER("Shipment Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
+            SETRANGE("Transfer-from Code",ReservEntry."Location Code");
+          END;
+        Direction::Inbound:
+          BEGIN
+            SETFILTER("Receipt Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
+            SETRANGE("Transfer-to Code",ReservEntry."Location Code");
+          END;
+      END;
+
+      SETRANGE("Item No.",ReservEntry."Item No.");
+      SETRANGE("Variant Code",ReservEntry."Variant Code");
+      SETFILTER("Outstanding Qty. (Base)",'>0');
+
+      OnAfterSetFilters(Rec,ReservEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilters@11(VAR TransferLine@1000 : Record 5741;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservFrom@9();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservMgt@6();
+    BEGIN
     END;
 
     BEGIN

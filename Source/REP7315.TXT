@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Ausgleich berechnen;
-               ENU=Calculate Whse. Adjustment];
+               ENU=Calculate Warehouse Adjustment];
     ProcessingOnly=Yes;
   }
   DATASET
@@ -315,6 +315,8 @@
       CreateReservEntry@1004 : Codeunit 99000830;
       OrderLineNo@1006 : Integer;
     BEGIN
+      OnBeforeFunctionInsertItemJnlLine(ItemNo,VariantCode2,LocationCode2,Quantity2,QuantityBase2,UOM2,EntryType2);
+
       WITH ItemJnlLine DO BEGIN
         IF NextLineNo = 0 THEN BEGIN
           LOCKTABLE;
@@ -425,6 +427,7 @@
             END;
         END;
       END;
+      OnAfterFunctionInsertItemJnlLine(ItemNo,VariantCode2,LocationCode2,Quantity2,QuantityBase2,UOM2,EntryType2,ItemJnlLine);
     END;
 
     [External]
@@ -441,7 +444,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeFunctionInsertItemJnlLine@7(ItemNo@1007 : Code[20];VariantCode2@1006 : Code[10];LocationCode2@1005 : Code[10];Quantity2@1004 : Decimal;QuantityBase2@1003 : Decimal;UOM2@1002 : Code[10];EntryType2@1001 : 'Negative Adjmt.,Positive Adjmt.');
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFunctionInsertItemJnlLine@5(ItemNo@1007 : Code[20];VariantCode2@1006 : Code[10];LocationCode2@1005 : Code[10];Quantity2@1004 : Decimal;QuantityBase2@1003 : Decimal;UOM2@1002 : Code[10];EntryType2@1001 : 'Negative Adjmt.,Positive Adjmt.';VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
 

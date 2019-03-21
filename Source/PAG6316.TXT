@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,12 +24,12 @@
                 ContainerType=ContentArea }
 
     { 2   ;1   ;Field     ;
-                CaptionML=[DEU=Connector ermöglichen Microsoft Dynamics NAV die Kommunikation mit Power BI, PowerApps und Microsoft Flow.;
-                           ENU=Connectors enable Microsoft Dynamics NAV to communicate with Power BI, PowerApps, and Microsoft Flow.];
+                CaptionML=[DEU=Connector ermöglichen Business Central die Kommunikation mit Power BI, PowerApps und Microsoft Flow.;
+                           ENU=Connectors enable Business Central to communicate with Power BI, PowerApps, and Microsoft Flow.];
                 ApplicationArea=#All }
 
     { 6   ;1   ;Field     ;
-                CaptionML=[DEU=Diese Seite enthält die erforderliche Informationen, die Sie zum Herstellen von Verbindungen mit diesen Anwendungen benötigen. Kopieren Sie diese Informationen einfach, und fügen Sie sie in den Connector für Power BI, PowerApp, oder Microsoft Flow ein, wenn Sie dazu aufgefordert werden.;
+                CaptionML=[DEU=Diese Seite enthält die erforderliche Informationen, die Sie zum Herstellen von Verbindungen mit diesen Anwendungen benötigen. Kopieren Sie diese Informationen einfach, und fügen Sie sie in den Connector für Power BI, PowerApps, oder Microsoft Flow ein, wenn Sie dazu aufgefordert werden.;
                            ENU=This page provides the required information you will need to connect to these applications. Simply copy and paste this information into the Power BI, PowerApp, or Microsoft Flow connector when prompted.];
                 ApplicationArea=#All }
 

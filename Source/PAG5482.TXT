@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
     SourceTable=Table232;
     DelayedInsert=Yes;
     PageType=API;
+    ChangeTrackingAllowed=Yes;
     EntitySetName=journals;
     EntityName=journal;
     OnOpenPage=BEGIN
@@ -41,7 +42,8 @@
                            DEU=Id;
                            ENU=Id];
                 ApplicationArea=#All;
-                SourceExpr=Id }
+                SourceExpr=Id;
+                Editable=FALSE }
 
     { 3   ;2   ;Field     ;
                 Name=code;
@@ -67,6 +69,23 @@
                 ApplicationArea=#All;
                 SourceExpr="Last Modified DateTime" }
 
+    { 8   ;2   ;Field     ;
+                Name=balancingAccountId;
+                CaptionML=[@@@={Locked};
+                           DEU=BalancingAccountId;
+                           ENU=BalancingAccountId];
+                ApplicationArea=#All;
+                SourceExpr=BalAccountId }
+
+    { 9   ;2   ;Field     ;
+                Name=balancingAccountNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=BalancingAccountNumber;
+                           ENU=BalancingAccountNumber];
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE }
+
     { 7   ;1   ;Part      ;
                 Name=journalLines;
                 CaptionML=[@@@={Locked};
@@ -84,6 +103,46 @@
   {
     VAR
       GraphMgtJournal@1001 : Codeunit 5482;
+      ThereIsNothingToPostErr@1000 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
+      CannotFindBatchErr@1002 : TextConst '@@@=%1 - the ID of the general journal batch;DEU=Fibu Buch.-Blattname mit ID %1 wurde nicht gefunden.;ENU=The General Journal Batch with ID %1 cannot be found.';
+
+    [ServiceEnabled]
+    [External]
+    PROCEDURE post@4(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      GetBatch(GenJournalBatch);
+      PostBatch(GenJournalBatch);
+      SetActionResponse(ActionContext,Id);
+    END;
+
+    LOCAL PROCEDURE PostBatch@1(VAR GenJournalBatch@1000 : Record 232);
+    VAR
+      GenJournalLine@1001 : Record 81;
+    BEGIN
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      IF NOT GenJournalLine.FINDFIRST THEN
+        ERROR(ThereIsNothingToPostErr);
+
+      CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post",GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE GetBatch@2(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+      GenJournalBatch.SETRANGE(Id,Id);
+      IF NOT GenJournalBatch.FINDFIRST THEN
+        ERROR(STRSUBSTNO(CannotFindBatchErr,Id));
+    END;
+
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";GenJournalBatchId@1000 : GUID);
+    VAR
+      ODataActionManagement@1003 : Codeunit 6711;
+    BEGIN
+      ODataActionManagement.AddKey(FIELDNO(Id),GenJournalBatchId);
+      ODataActionManagement.SetDeleteResponseLocation(ActionContext,PAGE::"Journal Entity");
+    END;
 
     BEGIN
     END.

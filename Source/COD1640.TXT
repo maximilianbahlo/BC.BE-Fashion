@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
       AddinManifestMgt@1026 : Codeunit 1652;
       AppNotInstalledErr@1015 : TextConst '@@@=%1: A GUID identifying the office add-in.;DEU=Die Anwendung %1 wurde nicht wie erwartet installiert. Dies wird möglicherweise durch Probleme mit der Manifest-Datei verursacht, Probleme bei der Verbindung mit dem Exchange PowerShell-Server oder eine Versionsnummer, die nicht mindestens der bereits installierten Anwendung entspricht. Sie können das Manifest lokal herunterladen und dann in das Exchange Administration Center hochladen, um die Ursache zu ermitteln.;ENU=The application %1 did not install as expected. This might be caused by problems with the manifest file, problems connecting to the Exchange PowerShell server, or a version number that is not equal to or higher than the already installed application. You can download the manifest locally and then upload it to the Exchange Administration Center to determine the cause.';
 
-    [Internal]
     PROCEDURE DeployManifest@1026(VAR NewOfficeAddin@1000 : Record 1610);
     VAR
       UserPreference@1001 : Record 1306;
@@ -45,7 +44,7 @@
     [TryFunction]
     LOCAL PROCEDURE RunManifestDeployer@1034(ManifestText@1011 : Text;AppID@1016 : GUID);
     VAR
-      PSObj@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
+      PSObj@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
       Encoding@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.UTF8Encoding";
       ManifestBytes@1000 : DotNet "'mscorlib'.System.Array";
       ProvisionMode@1008 : Text;
@@ -82,7 +81,6 @@
       ExchangePowerShellRunner.SetEndpoint(Endpoint);
     END;
 
-    [Internal]
     PROCEDURE RemoveApp@1001(VAR OfficeAddin@1000 : Record 1610);
     VAR
       AppID@1001 : GUID;
@@ -99,7 +97,6 @@
       ExchangePowerShellRunner.ValidateCredentials;
     END;
 
-    [Internal]
     PROCEDURE InitializeAndValidate@1010();
     BEGIN
       InitializeExchangePSRunner;
@@ -110,8 +107,17 @@
     VAR
       OfficeAddin@1002 : Record 1610;
       InstructionMgt@1004 : Codeunit 1330;
+      LatestAddinVersion@1003 : Text;
     BEGIN
       AddinManifestMgt.GetAddinByHostType(OfficeAddin,HostType);
+      AddinManifestMgt.GetAddinVersion(LatestAddinVersion,OfficeAddin."Manifest Codeunit");
+
+      // Make sure that the version of the add-in in the table is up to date
+      IF OfficeAddin.Version <> LatestAddinVersion THEN BEGIN
+        AddinManifestMgt.CreateDefaultAddins(OfficeAddin);
+        COMMIT;
+        AddinManifestMgt.GetAddinByHostType(OfficeAddin,HostType);
+      END;
 
       CanContinue := TRUE;
       IF UserVersion <> OfficeAddin.Version THEN BEGIN
@@ -119,10 +125,10 @@
         IF OfficeAddin.Breaking THEN
           PAGE.RUNMODAL(PAGE::"Office Update Available Dlg",OfficeAddin)
         ELSE
-          IF InstructionMgt.IsEnabled(InstructionMgt.OfficeUpdateNotificationCode) THEN BEGIN
+          IF InstructionMgt.IsEnabled(InstructionMgt.OfficeUpdateNotificationCode) THEN
             PAGE.RUNMODAL(PAGE::"Office Update Available Dlg",OfficeAddin);
-            CanContinue := NOT OfficeAddin.Breaking;
-          END;
+
+        CanContinue := NOT OfficeAddin.Breaking;
       END;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -19,6 +19,8 @@
             PurchLineReserve@1005 : Codeunit 99000834;
             ShouldRedistributeInvoiceAmount@1003 : Boolean;
           BEGIN
+            OnBeforeRun(Rec);
+
             TESTFIELD("Document Type","Document Type"::Quote);
             ShouldRedistributeInvoiceAmount := PurchCalcDiscByType.ShouldRedistributeInvoiceDiscountAmount(Rec);
 
@@ -58,10 +60,10 @@
             OnAfterInsertAllPurchOrderLines(PurchOrderLine,Rec);
 
             PurchSetup.GET;
-            CASE PurchSetup."Archiving Purchase Quote" OF
-              PurchSetup."Archiving Purchase Quote"::Always :
+            CASE PurchSetup."Archive Quotes" OF
+              PurchSetup."Archive Quotes"::Always:
                 ArchiveManagement.ArchPurchDocumentNoConfirm(Rec);
-              PurchSetup."Archiving Purchase Quote"::Question :
+              PurchSetup."Archive Quotes"::Question:
                 ArchiveManagement.ArchivePurchDocument(Rec);
             END;
 
@@ -78,6 +80,8 @@
             ApprovalsMgmt.CopyApprovalEntryQuoteToOrder(RECORDID,PurchOrderHeader."No.",PurchOrderHeader.RECORDID);
             ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
+            OnBeforeDeletePurchQuote(Rec,PurchOrderHeader);
+
             DELETELINKS;
             DELETE;
 
@@ -85,6 +89,8 @@
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchOrderHeader);
+
+            OnAfterRun(Rec,PurchOrderHeader);
           END;
 
   }
@@ -152,6 +158,21 @@
     PROCEDURE GetPurchOrderHeader@1(VAR PurchHeader@1000 : Record 38);
     BEGIN
       PurchHeader := PurchOrderHeader;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRun@10(VAR PurchaseHeader@1000 : Record 38;PurchOrderHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@6(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchQuote@5(VAR QuotePurchHeader@1000 : Record 38;VAR OrderPurchHeader@1001 : Record 38);
+    BEGIN
     END;
 
     [Integration]

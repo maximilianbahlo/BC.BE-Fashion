@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Lagerplatzinhaltspuffer;
                ENU=Bin Content Buffer];
   }
@@ -64,10 +65,10 @@
                                                    CaptionML=[DEU=Restmenge (Basis);
                                                               ENU=Qty. Outstanding (Base)];
                                                    DecimalPlaces=0:5 }
-    { 6500;   ;Lot No.             ;Code20        ;DataClassification=SystemMetadata;
+    { 6500;   ;Lot No.             ;Code50        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
-    { 6501;   ;Serial No.          ;Code20        ;DataClassification=SystemMetadata;
+    { 6501;   ;Serial No.          ;Code50        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
   }

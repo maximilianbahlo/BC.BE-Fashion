@@ -2,20 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Vorlagenübersicht konfigurieren;
-               ENU=Config. Template List];
+    CaptionML=[DEU=Konfigurationsvorlagen;
+               ENU=Configuration Templates];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table8618;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Config. Template Header;
   }
   CONTROLS
@@ -41,7 +43,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Tabelle an, auf der die Datenvorlage basiert.;
                            ENU=Specifies the ID of the table on which the data template is based.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table ID";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -49,7 +51,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an, auf der die Datenvorlage basiert.;
                            ENU=Specifies the name of the table on which the data template is based.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Name";
                 Visible=FALSE;
                 Editable=FALSE }

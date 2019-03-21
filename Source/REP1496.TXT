@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
                DataItemTable=Table270;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               OnPreDataItem(ExcludeReversedEntries);
+                               OnPreDataItemBankAccount(ExcludeReversedEntries);
 
                                IF EndDate = 0D THEN
                                  ERROR(Text000);
@@ -179,6 +179,7 @@
       EOFCheckLedgEntries@1012 : Boolean;
       ExcludeReversedEntries@1013 : Boolean;
 
+    [External]
     PROCEDURE SetStmt@1(VAR BankAccRecon2@1000 : Record 273);
     BEGIN
       BankAccRecon := BankAccRecon2;
@@ -224,7 +225,7 @@
     END;
 
     [Integration]
-    PROCEDURE OnPreDataItem@5(VAR ExcludeReversedEntries@1000 : Boolean);
+    PROCEDURE OnPreDataItemBankAccount@5(VAR ExcludeReversedEntries@1000 : Boolean);
     BEGIN
       // ExcludeReversedEntries = FALSE by default
     END;

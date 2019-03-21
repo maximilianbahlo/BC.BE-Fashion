@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Kopplungsdatensatzpuffer;
                ENU=Coupling Record Buffer];
   }
@@ -22,19 +23,13 @@
                                                                 IF FindCRMRecordByName("CRM Name") THEN BEGIN
                                                                   IF "Saved CRM ID" <> "CRM ID" THEN
                                                                     CRMIntegrationRecord.AssertRecordIDCanBeCoupled("NAV Record ID","CRM ID");
-                                                                  "CRM Name" := CalcCRMName;
+                                                                  CalcCRMName;
                                                                 END ELSE
                                                                   ERROR(NoSuchCRMRecordErr,"CRM Name",CRMProductName.SHORT);
                                                               END;
 
-                                                   OnLookup=VAR
-                                                              CRMIntegrationRecord@1001 : Record 5331;
-                                                            BEGIN
-                                                              IF LookupCRMTables.Lookup("CRM Table ID","NAV Table ID","Saved CRM ID","CRM ID") THEN BEGIN
-                                                                IF "Saved CRM ID" <> "CRM ID" THEN
-                                                                  CRMIntegrationRecord.AssertRecordIDCanBeCoupled("NAV Record ID","CRM ID");
-                                                                "CRM Name" := CalcCRMName;
-                                                              END;
+                                                   OnLookup=BEGIN
+                                                              LookUpCRMName;
                                                             END;
 
                                                    DataClassification=SystemMetadata;
@@ -67,7 +62,7 @@
                                                    CaptionML=[DEU=NAV-Datensatz-ID;
                                                               ENU=NAV Record ID] }
     { 9   ;   ;CRM ID              ;GUID          ;OnValidate=BEGIN
-                                                                "CRM Name" := CalcCRMName;
+                                                                CalcCRMName;
                                                               END;
 
                                                    DataClassification=SystemMetadata;
@@ -139,11 +134,11 @@
         VALIDATE("Sync Action","Sync Action"::"From Integration Table")
       ELSE
         VALIDATE("Sync Action","Sync Action"::"To Integration Table");
-      IF FindCRMId THEN BEGIN
-        "CRM Name" := CalcCRMName;
-        VALIDATE("Sync Action","Sync Action"::"Do Not Synchronize");
-        "Saved CRM ID" := "CRM ID";
-      END
+      IF FindCRMId THEN
+        IF CalcCRMName THEN BEGIN
+          VALIDATE("Sync Action","Sync Action"::"Do Not Synchronize");
+          "Saved CRM ID" := "CRM ID";
+        END;
     END;
 
     LOCAL PROCEDURE FindCRMId@8() : Boolean;
@@ -179,16 +174,28 @@
       EXIT(Found);
     END;
 
-    LOCAL PROCEDURE CalcCRMName@9() : Text[250];
+    PROCEDURE LookUpCRMName@4();
+    VAR
+      CRMIntegrationRecord@1003 : Record 5331;
+    BEGIN
+      IF LookupCRMTables.Lookup("CRM Table ID","NAV Table ID","Saved CRM ID","CRM ID") THEN BEGIN
+        IF "Saved CRM ID" <> "CRM ID" THEN
+          CRMIntegrationRecord.AssertRecordIDCanBeCoupled("NAV Record ID","CRM ID");
+        CalcCRMName;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCRMName@9() Found : Boolean;
     VAR
       RecordRef@1003 : RecordRef;
-      CRMName@1000 : Text[250];
     BEGIN
       RecordRef.OPEN("CRM Table ID");
-      FindCRMRecRefByPK(RecordRef,"CRM ID");
-      CRMName := NameValue(RecordRef);
+      Found := FindCRMRecRefByPK(RecordRef,"CRM ID");
+      IF Found THEN
+        "CRM Name" := NameValue(RecordRef)
+      ELSE
+        "CRM Name" := '';
       RecordRef.CLOSE;
-      EXIT(CRMName);
     END;
 
     [External]

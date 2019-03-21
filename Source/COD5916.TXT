@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
             MailManagement.SetHideMailDialog(TRUE);
             MailManagement.SetHideSMTPError(FALSE);
             IF NOT MailManagement.Send(TempEmailItem) THEN
-              ERROR(STRSUBSTNO(EmailSendErr,"To Address","Subject Line"));
+              ERROR(EmailSendErr,"To Address","Subject Line");
           END;
 
   }

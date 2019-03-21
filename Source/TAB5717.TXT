@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -87,15 +87,8 @@
 
                                                    CaptionML=[DEU=Barcode ungültig;
                                                               ENU=Discontinue Bar Code] }
-    { 5079200;;Size Run tmp.       ;Code10        ;CaptionML=[DEU=Größengangcode tmp.;
-                                                              ENU=Size Run tmp.];
-                                                   Description=FN }
-    { 5079201;;Size tmp.           ;Code10        ;CaptionML=[DEU=Größe tmp.;
-                                                              ENU=Size tmp.];
-                                                   Description=FN }
-    { 5079202;;Colour tmp.         ;Code35        ;CaptionML=[DEU=Farbcode tmp.;
-                                                              ENU=Colour tmp.];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 9   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
   }
   KEYS
   {
@@ -134,6 +127,7 @@
           ItemVend."Variant Code" := "Variant Code";
           ItemVend."Vendor Item No." := "Cross-Reference No.";
           ItemVend.INSERT;
+          OnAfterCreateItemVendor(Rec,ItemVend);
         END;
       END;
     END;
@@ -142,8 +136,10 @@
     BEGIN
       IF NOT MultipleCrossReferencesExist(ItemCrossReference) THEN
         IF ItemVend.GET(ItemCrossReference."Cross-Reference Type No.",ItemCrossReference."Item No.",ItemCrossReference."Variant Code") THEN
-          IF UPPERCASE(DELCHR(ItemVend."Vendor Item No.",'<',' ')) = ItemCrossReference."Cross-Reference No." THEN
+          IF UPPERCASE(DELCHR(ItemVend."Vendor Item No.",'<',' ')) = ItemCrossReference."Cross-Reference No." THEN BEGIN
+            OnBeforeItemVendorDelete(ItemVend,ItemCrossReference);
             ItemVend.DELETE;
+          END;
     END;
 
     LOCAL PROCEDURE UpdateItemVendorNo@3(ItemCrossReference@1000 : Record 5717;NewCrossRefNo@1002 : Code[20]);
@@ -178,7 +174,7 @@
       EXIT(NOT ItemCrossReference2.ISEMPTY);
     END;
 
-    PROCEDURE GetItemDescription@4(VAR ItemDescription@1006 : Text;ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];UnitOfMeasureCode@1002 : Code[10];CrossRefType@1003 : Option;CrossRefTypeNo@1004 : Code[20]) : Boolean;
+    PROCEDURE GetItemDescription@4(VAR ItemDescription@1006 : Text;VAR ItemDescription2@1007 : Text;ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];UnitOfMeasureCode@1002 : Code[10];CrossRefType@1003 : Option;CrossRefTypeNo@1004 : Code[20]) : Boolean;
     VAR
       ItemCrossReference@1005 : Record 5717;
     BEGIN
@@ -188,9 +184,10 @@
       ItemCrossReference.SETRANGE("Cross-Reference Type",CrossRefType);
       ItemCrossReference.SETRANGE("Cross-Reference Type No.",CrossRefTypeNo);
       IF ItemCrossReference.FINDFIRST THEN BEGIN
-        IF ItemCrossReference.Description = '' THEN
+        IF (ItemCrossReference.Description = '') AND (ItemCrossReference."Description 2" = '') THEN
           EXIT(FALSE);
         ItemDescription := ItemCrossReference.Description;
+        ItemDescription2 := ItemCrossReference."Description 2";
         EXIT(TRUE);
       END;
 
@@ -209,12 +206,17 @@
       EXIT(ItemUnitOfMeasure.FINDFIRST);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateItemVendor@6(VAR ItemCrossReference@1000 : Record 5717;ItemVendor@1001 : Record 99);
     BEGIN
-    {
-      Fashion
+    END;
 
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemVendorDelete@7(ItemVendor@1000 : Record 99;ItemCrossReference@1001 : Record 5717);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

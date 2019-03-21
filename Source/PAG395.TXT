@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,INS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,6 @@
     OnOpenPage=BEGIN
                  SetAccountsVisibility(
                    PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -88,10 +85,6 @@
                            ENU=Specifies a description of the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
 
     { 1904305601;1;Group  ;
                 CaptionML=[DEU=Verkauf;
@@ -215,7 +208,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Konto an, auf das Zeilen- und Rechnungsrabatte gebucht werden, wenn Sie das Feld "Eink.-Rechnungsrabatt zulassen" ausgewählt haben.;
                            ENU=Specifies the account that the line and invoice discount will be posted to when the Subtract Disc. in Purch. Inv. field is check marked.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purch. FA Disc. Account";
                 Importance=Additional;
                 Visible=FALSE }
@@ -256,7 +249,7 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des temporären Sachkontos an, auf das der erwartete Lagerverbrauch gebucht werden soll.;
                            ENU=Specifies the interim G/L account number to which you want the program to post the expected cost of goods sold.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="COGS Account (Interim)";
                 Importance=Additional;
                 Visible=FALSE }
@@ -271,7 +264,7 @@
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das erwartete Lagerregulierungen (positive und negative) gebucht werden sollen.;
                            ENU=Specifies the number of the G/L account to which you want the program to post expected inventory adjustments (positive and negative).];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invt. Accrual Acc. (Interim)";
                 Importance=Additional;
                 Visible=FALSE }
@@ -302,13 +295,6 @@
                            ENU=Usage];
                 GroupType=Group }
 
-    { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig diese Lagerbuchungseinrichtung in Posten verwendet wurde.;
-                           ENU=Specifies how many times this inventory posting setup has been used in Ledger Entries.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries";
-                Importance=Additional }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -333,19 +319,8 @@
       SalesInvDiscVisible@1005 : Boolean;
       PurchLineDiscVisible@1009 : Boolean;
       PurchInvDiscVisible@1008 : Boolean;
-      "+++OPplus+++"@5157804 : Integer;
-      INSEnabled@5157803 : Boolean INDATASET;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,7 @@
                            ENU=Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge der Sachposten, der Artikel und/oder der Ressourcen im gelieferten Verkaufsbeleg an.;
                            ENU=Specifies the total quantity of G/L account entries, items and/or resources in the sales document that were shipped.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=LineQty }
 
@@ -54,7 +54,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der gelieferten Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels shipped from the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalParcels }
 
@@ -63,7 +63,7 @@
                            ENU=Net Weight];
                 ToolTipML=[DEU=Gibt das Gesamtnettogewicht der gelieferten Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total net weight of the items shipped from the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalNetWeight }
 
@@ -72,7 +72,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der gelieferten Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items shipped from the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalGrossWeight }
 
@@ -81,7 +81,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der gelieferten Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items shipped from the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalVolume }
 

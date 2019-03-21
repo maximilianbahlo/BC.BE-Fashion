@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt die ID der gebuchten Zahlungsabstimmung an. ";
                            ENU="Specifies the ID of the posted payment reconciliation. "];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction ID";
                 Visible=FALSE }
 
@@ -78,21 +78,21 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Debitoren- oder Kreditorenposten in Bezug zur Buchung der Zahlung ausgeglichen wurden.;
                            ENU=Specifies which customer or vendor ledger entries were applied in relation to posting the payment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applied Entries";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen über den Debitor oder Kreditor an, für den die Zahlung gebucht wurde.;
                            ENU=Specifies information about the customer or vendor that the posted payment was for.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Related-Party Name";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen über die Transaktion an, wie sie in der Bankauszugszeile erfasst wurden.;
                            ENU=Specifies information about the transaction as recorded on the bank statement line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Transaction Info";
                 Visible=FALSE }
 

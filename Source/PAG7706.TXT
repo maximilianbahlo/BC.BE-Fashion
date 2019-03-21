@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,26 +27,26 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für einen bestimmten Artikel an, der für die automatische Datenerfassung hilfreich ist.;
                            ENU=Specifies a unique code for a particular item in terms that are useful for automatic data capture.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit dem Barcode in der Zeile bestimmt werden soll.;
                            ENU=Specifies the number of the item to be identified by the identifier code on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Item No.";
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#ADCS;
                 SourceExpr="Unit of Measure Code" }
 
     { 1900000007;0;Container;

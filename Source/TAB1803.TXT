@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
                ProductVideoCategory.DELETEALL(TRUE);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Unterstütztes Setup;
                ENU=Assisted Setup];
   }
@@ -76,9 +77,8 @@
       ApprovalWorkflowSetupTxt@1002 : TextConst 'DEU=Genehmigungsworkflows einrichten;ENU=Set up approval workflows';
       SMTPSetupTxt@1004 : TextConst 'DEU=E-Mail einrichten;ENU=Set up email';
       OfficeAddinSetupTxt@1006 : TextConst 'DEU=Ihren Unternehmensposteingang in Outlook einrichten;ENU=Set up your Business Inbox in Outlook';
-      ODataWizardTxt@1013 : TextConst 'DEU=Berichterstellung einrichten;ENU=Set up reporting';
+      ODataWizardTxt@1013 : TextConst 'DEU=Berichtsdaten einrichten;ENU=Set up reporting data';
       DataMigrationTxt@1007 : TextConst 'DEU=Geschäftsdaten migrieren;ENU=Migrate business data';
-      DataMigrationAltTxt@1054 : TextConst 'DEU=Geschäftsdaten (QuickBooks-, Excel-, CSV-Dateien) migrieren;ENU=Migrating business data (QuickBooks, Excel, .csv files)';
       SetupEmailLoggingTxt@1008 : TextConst 'DEU=E-Mail-Protokollierung einrichten;ENU=Set up email logging';
       CustomerAppWorkflowTxt@1010 : TextConst 'DEU=Debitorengenehmigungsworkflow einrichten;ENU=Set up a customer approval workflow';
       ItemAppWorkflowTxt@1009 : TextConst 'DEU=Artikelgenehmigungsworkflow einrichten;ENU=Set up an item approval workflow';
@@ -93,7 +93,7 @@
       ReportingAndForecastingGroupTxt@1048 : TextConst 'DEU=Berichte und Planung optimal nutzen;ENU=Get the most out of reports and forecasting';
       ExtensionsGroupTxt@1050 : TextConst 'DEU=Erweiterungen zum Hinzufügen von Funktionen und Integrationen installieren;ENU=Install extensions to add features and integrations';
       SettingGroupTxt@1056 : TextConst 'DEU=Einstellungen an Ihre Anforderungen anpassen;ENU=Customize settings to fit your needs';
-      GettingStartedGroupTxt@1020 : TextConst 'DEU=Erste Schritte mit Dynamics NAV;ENU=Get started with Dynamics NAV';
+      GettingStartedGroupTxt@1020 : TextConst 'DEU=Erste Schritte mit Dynamics 365;ENU=Get started with Dynamics 365';
       HelpWorkwithextensionsTxt@1021 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=828706";ENU="https://go.microsoft.com/fwlink/?linkid=828706"';
       HelpWorkwithExcelTxt@1022 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=828705";ENU="https://go.microsoft.com/fwlink/?linkid=828705"';
       HelpWorkwithPowerBITxt@1023 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=828704";ENU="https://go.microsoft.com/fwlink/?linkid=828704"';
@@ -123,12 +123,11 @@
       HelpAddacustomerNameTxt@1068 : TextConst 'DEU=Debitor hinzufügen;ENU=Add a customer';
       HelpAddanitemNameTxt@1069 : TextConst 'DEU=Artikel hinzufügen;ENU=Add an item';
       HelpSetupReportingNameTxt@1073 : TextConst 'DEU=Berichterstellung einrichten;ENU=Set up reporting';
-      SetupReportAltTitleTxt@1057 : TextConst 'DEU=Ihre Daten in Excel verwalten;ENU=Manage your data in Excel';
       VideoWorkwithextensionsNameTxt@1078 : TextConst 'DEU=Erweiterungen zum Hinzufügen von Funktionen und Integrationen installieren;ENU=Install extensions to add features and integrations';
       VideoWorkwithExcelNameTxt@1079 : TextConst 'DEU=Mit Excel arbeiten;ENU=Work with Excel';
       VideoWorkwithgeneraljournalsNameTxt@1082 : TextConst 'DEU=Mit Fibu Buch.-Blättern arbeiten;ENU=Work with general journals';
-      VideoIntrotoDynamics365forFinancialsNameTxt@1083 : TextConst 'DEU=Informationen zu Dynamics NAV;ENU=Learn about Dynamics NAV';
-      VideoCortanaIntelligenceforFinancialsNameTxt@1084 : TextConst 'DEU=Cortana mit Dynamics NAV;ENU=Cortana with Dynamics NAV';
+      VideoIntrotoDynamics365forFinancialsNameTxt@1083 : TextConst 'DEU=Informationen zu Dynamics 365;ENU=Learn about Dynamics 365';
+      VideoCortanaIntelligenceforFinancialsNameTxt@1084 : TextConst 'DEU=Cortana mit Dynamics 365;ENU=Cortana with Dynamics 365';
       VideoBankintegrationNameTxt@1085 : TextConst 'DEU=Bankintegration einrichten;ENU=Set up bank integration';
       BankIntegrationAltTitleTxt@1055 : TextConst 'DEU=Mit Ihrer Bank verbinden (Yodlee Envestnet);ENU=Connecting to your bank (Yodlee Envestnet)';
       VideoUrlSetupEmailTxt@1019 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=843243";ENU="https://go.microsoft.com/fwlink/?linkid=843243"';
@@ -154,6 +153,12 @@
       VideoWorkWithPostingGroupsTxt@1074 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=857613";ENU="https://go.microsoft.com/fwlink/?linkid=857613"';
       WorkWithVatTxt@1075 : TextConst 'DEU=Arbeiten mit MwSt.;ENU=Work with VAT';
       VideoWorkWithVatTxt@1076 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=857614";ENU="https://go.microsoft.com/fwlink/?linkid=857614"';
+      IntroductionTxt@1077 : TextConst 'DEU=Einführung;ENU=Introduction';
+      VideoUrlIntroductionTxt@1080 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=867632";ENU="https://go.microsoft.com/fwlink/?linkid=867632"';
+      GettingStartedTxt@1081 : TextConst 'DEU=Erste Schritte;ENU=Getting Started';
+      VideoUrlGettingStartedTxt@1086 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=867634";ENU="https://go.microsoft.com/fwlink/?linkid=867634"';
+      AdditionalReourcesTxt@1087 : TextConst 'DEU=Zusätzliche Ressourcen;ENU=Additional Resources';
+      VideoUrlAdditionalReourcesTxt@1088 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=867635";ENU="https://go.microsoft.com/fwlink/?linkid=867635"';
 
     [External]
     PROCEDURE SetStatus@1(EnteryId@1000 : Integer;ItemStatus@1001 : Option);
@@ -181,7 +186,6 @@
       EXIT(AssistedSetup.Status);
     END;
 
-    [Internal]
     PROCEDURE Initialize@2();
     VAR
       ProductVideoCategory@1009 : Record 1471;
@@ -196,7 +200,7 @@
       GenralLedgerGroupId@1008 : Integer;
       WarehouseGroupId@1015 : Integer;
       GroupId@1011 : Integer;
-      SortingOption@1003 : ',,CompanySetup,AboutFinancials,MigrateBData,SetUpSalesTax,SetUpBankIntegration,AddCustomer,AddItem,CreateSalesInvoice,CreateJob';
+      SortingOption@1003 : ',,CompanySetup,AboutFinancials,MigrateBData,SetUpSalesTax,SetUpBankIntegration,AddCustomer,AddItem,CreateSalesInvoice,CreateJob,Introduction,GettingStarted,AdditionalResources';
       SortingOrder@1000 : Integer;
       InviteExternalAccountantEntryNumber@1012 : Integer;
       EntryNumber@1013 : Integer;
@@ -220,14 +224,11 @@
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"Data Migration Wizard",VideoImportbusinessdataTxt,
         HelpImportbusinessdataTxt,0,PAGE::"Data Migration Wizard",'');
-      AddAssistedSetupVideoCategory(PAGE::"Data Migration Wizard",
-        ProductVideoCategory.Category::"Getting Started with Financials",DataMigrationAltTxt);
       LastId += 1;
 
       AddSetupAssistant(LastId,VideoIntrotoDynamics365forFinancialsNameTxt,SortingOption::AboutFinancials,TRUE,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoIntrotoDynamics365forFinancialsTxt,HelpIntroductiontoFinancialsTxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started with Financials",'');
       LastId += 1;
 
       AddSetupAssistant(PAGE::"Assisted Company Setup Wizard",InitialCompanySetupTxt,SortingOption::CompanySetup,
@@ -235,19 +236,36 @@
       AddSetupAssistantResources(PAGE::"Assisted Company Setup Wizard",'','',0,PAGE::"Assisted Company Setup Wizard",'');
       LastId += 1;
 
+      AddSetupAssistant(LastId,IntroductionTxt,SortingOption::Introduction,TRUE,
+        GroupId,FALSE,"Item Type"::"Setup and Help");
+      AddSetupAssistantResources(LastId,VideoUrlIntroductionTxt,'',0,0,'');
+      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started",'');
+      LastId += 1;
+
+      AddSetupAssistant(LastId,GettingStartedTxt,SortingOption::GettingStarted,TRUE,
+        GroupId,FALSE,"Item Type"::"Setup and Help");
+      AddSetupAssistantResources(LastId,VideoUrlGettingStartedTxt,'',0,0,'');
+      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started",'');
+      LastId += 1;
+
+      AddSetupAssistant(LastId,AdditionalReourcesTxt,SortingOption::AdditionalResources,TRUE,
+        GroupId,FALSE,"Item Type"::"Setup and Help");
+      AddSetupAssistantResources(LastId,VideoUrlAdditionalReourcesTxt,'',0,0,'');
+      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started",'');
+      LastId += 1;
+
       VerifyYodleeIsInstalled(IsYodleeInstalled);
       IF IsYodleeInstalled THEN BEGIN
         AddSetupAssistant(LastId,VideoBankintegrationNameTxt,SortingOption::SetUpBankIntegration,TRUE,GroupId,FALSE,
           "Item Type"::"Setup and Help");
         AddSetupAssistantResources(LastId,VideoBankintegrationTxt,HelpBankintegrationTxt,0,0,'');
-        AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started with Financials",
+        AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started",
           BankIntegrationAltTitleTxt);
       END;
       LastId += 1;
       AddSetupAssistant(LastId,AccessAllFeaturesTxt,SortingOption::AboutFinancials,TRUE,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoAccessAllFeaturesTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Getting Started with Financials",'');
       LastId += 1;
 
       AddSetupAssistant(LastId,HelpAddacustomerNameTxt,SortingOption::AddCustomer,PermissionManager.SoftwareAsAService,GroupId,
@@ -263,7 +281,6 @@
       AddSetupAssistant(LastId,CreateJobTxt,SortingOption::CreateJob,PermissionManager.SoftwareAsAService,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoUrlCreateJobTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Project Management",'');
       LastId += 1;
 
       // Warehouse Management
@@ -274,7 +291,6 @@
 
       AddSetupAssistant(LastId,WorkWithLocAndTransfOrdTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkWithLocAndTransfOrdTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Warehouse Management",'');
       LastId += 1;
 
       AddSetupAssistant(LastId,HelpCreateasalesinvoiceNameTxt,SortingOption::CreateSalesInvoice,PermissionManager.SoftwareAsAService,
@@ -292,7 +308,6 @@
       AddSetupAssistant(
         LastId,VideoWorkwithgeneraljournalsNameTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkwithgeneraljournalsTxt,HelpWorkwithgeneraljournalsTxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Finance & Bookkeeping",'');
       LastId += 1;
       LastId += 1;
       SortingOrder += 1;
@@ -300,7 +315,6 @@
       AddSetupAssistant(
         LastId,YearEndClosingTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoUrlYearEndClosingTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Finance & Bookkeeping",'');
       LastId += 1;
       LastId += 1;
       SortingOrder += 1;
@@ -308,7 +322,6 @@
       AddSetupAssistant(
         LastId,WorkWithPostingGroupsTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkWithPostingGroupsTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Finance & Bookkeeping",'');
       LastId += 1;
       LastId += 1;
       SortingOrder += 1;
@@ -316,7 +329,6 @@
       AddSetupAssistant(
         LastId,WorkWithVatTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkWithVatTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Finance & Bookkeeping",'');
       LastId += 1;
       LastId += 1;
       SortingOrder += 1;
@@ -324,35 +336,30 @@
       // Reporting And Forecasting
       GroupId := ReportingAndForecastingGroupId;
       AddSetupAssistant(GroupId,ReportingAndForecastingGroupTxt,SortingOrder,TRUE,0,TRUE,"Item Type"::Group);
-      AddSetupAssistantResources(GroupId,VideoWorkwithPowerBITxt,'',0,0,'setup06_forecast_240px');
       SortingOrder += 1;
 
       AddSetupAssistant(LastId,VideoCortanaIntelligenceforFinancialsNameTxt,SortingOrder,TRUE,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoCortanaIntelligenceforFinancialsTxt,
         HelpCortanaIntelligenceforFinancialsTxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Reporting & BI",'');
       LastId += 1;
       SortingOrder += 1;
 
       AddSetupAssistant(
         LastId,VideoWorkwithExcelNameTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkwithExcelTxt,HelpWorkwithExcelTxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Reporting & BI",SetupReportAltTitleTxt);
       LastId += 1;
       SortingOrder += 1;
 
       AddSetupAssistant(
         LastId,HelpWorkwithPowerBINameTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkwithPowerBITxt,HelpWorkwithPowerBITxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Reporting & BI",'');
       LastId += 1;
       SortingOrder += 1;
 
       AddSetupAssistant(
         LastId,AnalyzeDataUsingAccSchedulesTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoAnalyzeDataUsingAccSchedulesTxt,'',0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Reporting & BI",'');
       LastId += 1;
       SortingOrder += 1;
 
@@ -377,7 +384,6 @@
       AddSetupAssistant(
         LastId,VideoWorkwithextensionsNameTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(LastId,VideoWorkwithextensionsTxt,HelpWorkwithextensionsTxt,0,0,'');
-      AddAssistedSetupVideoCategory(LastId,ProductVideoCategory.Category::"Services & Extensions",'');
       LastId += 1;
       SortingOrder += 1;
 
@@ -391,7 +397,6 @@
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"Approval Workflow Setup Wizard",VideoUrlSetupApprovalsTxt,'',0,
         PAGE::"Approval Workflow Setup Wizard",'');
-      AddAssistedSetupVideoCategory(PAGE::"Approval Workflow Setup Wizard",ProductVideoCategory.Category::Workflows,'');
       SortingOrder += 1;
 
       AddSetupAssistant(PAGE::"Cust. Approval WF Setup Wizard",CustomerAppWorkflowTxt,SortingOrder,TRUE,
@@ -402,13 +407,11 @@
       AddSetupAssistant(
         PAGE::"Email Setup Wizard",SMTPSetupTxt,SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"Email Setup Wizard",VideoUrlSetupEmailTxt,HelpSetupemailTxt,0,PAGE::"Email Setup Wizard",'');
-      AddAssistedSetupVideoCategory(PAGE::"Email Setup Wizard",ProductVideoCategory.Category::Setup,'');
       SortingOrder += 1;
 
       AddSetupAssistant(PAGE::"Setup Email Logging",SetupEmailLoggingTxt,SortingOrder,TRUE,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"Setup Email Logging",VideoUrlSetupEmailLoggingTxt,'',0,PAGE::"Setup Email Logging",'');
-      AddAssistedSetupVideoCategory(PAGE::"Setup Email Logging",ProductVideoCategory.Category::Setup,'');
       LastId += 1;
       SortingOrder += 1;
 
@@ -416,14 +419,12 @@
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"Exchange Setup Wizard",VideoRunyourbusinesswithOffice365Txt,HelpSetuptheOfficeaddinTxt,
         0,PAGE::"Exchange Setup Wizard",'');
-      AddAssistedSetupVideoCategory(PAGE::"Exchange Setup Wizard",ProductVideoCategory.Category::"Getting Started with Financials",'');
       SortingOrder += 1;
 
       AddSetupAssistant(PAGE::Dimensions,SetupDimensionsTxt,SortingOrder,FALSE,
         GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::Dimensions,VideoUrlSetupDimensionsTxt,'',
         0,PAGE::Dimensions,'');
-      AddAssistedSetupVideoCategory(PAGE::Dimensions,ProductVideoCategory.Category::"Finance & Bookkeeping",'');
       SortingOrder += 1;
 
       // Setup Group
@@ -453,7 +454,6 @@
         SortingOrder,TRUE,GroupId,FALSE,"Item Type"::"Setup and Help");
       AddSetupAssistantResources(PAGE::"CRM Connection Setup Wizard",VideoUrlSetupCRMConnectionTxt,'',0,
         PAGE::"CRM Connection Setup Wizard",'');
-      AddAssistedSetupVideoCategory(PAGE::"CRM Connection Setup Wizard",ProductVideoCategory.Category::Sales,'');
       SortingOrder += 1;
 
       AddSetupAssistant(
@@ -473,6 +473,8 @@
       SortingOrder += 1;
 
       // Update Statuses and Visibilities
+      OnBeforeUpdateAssistedSetupStatus(Rec,SortingOrder,GroupId);
+
       UpdateStatus;
     END;
 
@@ -552,7 +554,7 @@
       AssistedSetup@1001 : Record 1803;
     BEGIN
       IF AssistedSetup.GET(PAGE::"Email Setup Wizard") AND (AssistedSetup.Status <> Status::Completed) THEN
-        IF SMTPMailSetup.GET AND (SMTPMailSetup."SMTP Server" <> '') THEN BEGIN
+        IF SMTPMailSetup.GetSetup THEN BEGIN
           AssistedSetup.Status := Status::Completed;
           AssistedSetup.MODIFY;
         END;
@@ -580,10 +582,10 @@
     LOCAL PROCEDURE UpdateSetUpPageVisibility@10(PageId@1002 : Integer);
     VAR
       AssistedSetup@1000 : Record 1803;
-      ApplicationAreaSetup@1001 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
     BEGIN
       IF AssistedSetup.GET(PageId) THEN BEGIN
-        AssistedSetup.Visible := NOT ApplicationAreaSetup.IsBasicOnlyEnabled;
+        AssistedSetup.Visible := NOT ApplicationAreaMgmtFacade.IsBasicOnlyEnabled;
         AssistedSetup.MODIFY;
       END;
     END;
@@ -728,6 +730,11 @@
 
     [Integration]
     LOCAL PROCEDURE VerifyYodleeIsInstalled@20(VAR IsYodleeInstalled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAssistedSetupStatus@22(VAR AssistedSetup@1000 : Record 1803;SortingOrder@1001 : Integer;GroupID@1002 : Integer);
     BEGIN
     END;
 

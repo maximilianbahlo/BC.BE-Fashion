@@ -2,16 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=E-Mail-Einstellungen;
-               ENU=Email Settings];
+    CaptionML=[DEU=" ";
+               ENU=" "];
+    DeleteAllowed=No;
     SourceTable=Table2118;
     DelayedInsert=Yes;
+    SourceTableView=SORTING(Email)
+                    ORDER(Ascending);
     PageType=ListPart;
     OnAfterGetRecord=BEGIN
                        RecipientTypeValue := RecipientType;
@@ -21,35 +24,11 @@
                   RecipientTypeValue := RecipientTypeValue::CC;
                 END;
 
-    ActionList=ACTIONS
-    {
-      { 5       ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 6       ;1   ;Action    ;
-                      Name=RemoveAddress;
-                      CaptionML=[DEU=Adresse entfernen;
-                                 ENU=Remove Address];
-                      ToolTipML=[DEU=Entfernt die aktuelle Adresse.;
-                                 ENU=Removes the current address.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      Image=Delete;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 DELETE(TRUE);
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
     { 1   ;0   ;Container ;
                 ContainerType=ContentArea }
-
-    { 7   ;1   ;Group     ;
-                GroupType=Group;
-                InstructionalTextML=[DEU=Sie können E-Mail-Adressen hinzufügen, um Ihren Buchhalter oder sich selbst für alle gesendeten Rechnungen und Voranschläge einzubeziehen.;
-                                     ENU=You can add email addresses to include your accountant or yourself for all sent invoices and estimates.] }
 
     { 2   ;1   ;Group     ;
                 Name=Group;
@@ -70,20 +49,44 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=RecipientTypeValue;
                 OnValidate=BEGIN
-                             IF GET(xRec.Code,xRec.RecipientType) THEN BEGIN
-                               RENAME(Email,RecipientTypeValue);
-                               VALIDATE(Email,Email);
-                               MODIFY(TRUE);
-                             END ELSE
-                               VALIDATE(RecipientType,RecipientTypeValue);
+                             VALIDATE(RecipientType,RecipientTypeValue);
                            END;
                             }
+
+    { 40  ;2   ;Field     ;
+                Name=RemoveAddressControl;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=RemoveLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              IF CONFIRM(RemoveConfirmQst) THEN
+                                IF FIND THEN
+                                  DELETE(TRUE);
+                            END;
+
+                ShowCaption=No }
+
+    { 8   ;1   ;Field     ;
+                Name=EditDefaultMessages;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=EditDefaultEmailMessageLbl;
+                Editable=False;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"BC O365 Default Email Messages");
+                            END;
+
+                ShowCaption=No }
 
   }
   CODE
   {
     VAR
       RecipientTypeValue@1000 : 'CC,BCC';
+      EditDefaultEmailMessageLbl@1001 : TextConst 'DEU=Standard-E-Mail-Nachrichten ändern;ENU=Change default email messages';
+      RemoveLbl@1100 : TextConst 'DEU=Löschen;ENU=Remove';
+      RemoveConfirmQst@1101 : TextConst 'DEU=Möchten Sie die Adresse entfernen?;ENU=Do you want to remove the address?';
 
     BEGIN
     END.

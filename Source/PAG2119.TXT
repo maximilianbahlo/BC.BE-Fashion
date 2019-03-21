@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -13,34 +13,48 @@
                ENU=Payment History];
     InsertAllowed=No;
     DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table2105;
     PageType=ListPart;
     SourceTableTemporary=Yes;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
     ShowFilter=No;
+    OnOpenPage=BEGIN
+                 SETRANGE(Type,Type::Payment,Type::Invoice);
+               END;
+
+    OnFindRecord=BEGIN
+                   IF OldO365PaymentHistoryBuffer."Ledger Entry No." <> 0 THEN
+                     Rec := OldO365PaymentHistoryBuffer;
+                   EXIT(FIND(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   IF OldO365PaymentHistoryBuffer."Ledger Entry No." <> 0 THEN
+                     Rec := OldO365PaymentHistoryBuffer;
+                   EXIT(NEXT(Steps));
+                 END;
+
     OnAfterGetRecord=BEGIN
-                       IF Type = Type::Payment THEN
-                         AmountStyleExpr := 'Favorable'
-                       ELSE BEGIN
-                         AmountStyleExpr := 'Strong';
-                         "Payment Method" := '';
-                       END;
+                       OldO365PaymentHistoryBuffer := Rec;
+                       IF Type <> Type::Payment THEN
+                         "Payment Method" := ''; // Affects FIND/NEXT if user sorted on this column
                      END;
 
     ActionList=ACTIONS
     {
       { 6       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 8       ;1   ;Action    ;
+      { 7       ;1   ;Action    ;
                       Name=MarkAsUnpaid;
                       CaptionML=[DEU=Zahlungsregistrierung abbrechen;
                                  ENU=Cancel payment registration];
                       ToolTipML=[DEU=Diese Zahlungsregistrierung abbrechen.;
                                  ENU=Cancel this payment registration.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Cancel;
+                      PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  MarkPaymentAsUnpaid;
@@ -51,11 +65,11 @@
                       Name=Open;
                       ShortCutKey=Return;
                       ApplicationArea=#Basic,#Suite,#Invoicing;
-                      Visible=FALSE;
+                      Visible=False;
                       Image=DocumentEdit;
                       OnAction=BEGIN
-                                 PAGE.RUN(PAGE::"O365 Payment History Card",Rec);
-                                 FillPaymentHistory(SalesInvoiceDocNo,FALSE);
+                                 PAGE.RUNMODAL(PAGE::"O365 Payment History Card",Rec);
+                                 FillPaymentHistory(SalesInvoiceDocNo);
                                END;
                                 }
     }
@@ -73,14 +87,14 @@
                 ToolTipML=[DEU=Gibt die Art des Postens an.;
                            ENU=Specifies the type of the entry.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Type }
+                SourceExpr=Type;
+                Visible=ShowTypeColumn }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den erhaltenen Zahlungsbetrag an.;
                            ENU=Specifies the payment received.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Amount;
-                StyleExpr=AmountStyleExpr }
+                SourceExpr=Amount }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zahlung eingegangen ist.;
@@ -88,9 +102,9 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Date Received" }
 
-    { 7   ;2   ;Field     ;
+    { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
-                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                           ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Payment Method" }
 
@@ -98,20 +112,39 @@
   CODE
   {
     VAR
-      SalesInvoiceDocNo@1000 : Code[20];
-      AmountStyleExpr@1001 : Text;
+      OldO365PaymentHistoryBuffer@1002 : Record 2105;
+      SalesInvoiceDocNo@1001 : Code[20];
+      ARecordHasBeenDeleted@1004 : Boolean;
+      ShowTypeColumn@1003 : Boolean;
 
+    [External]
+    PROCEDURE ShowHistoryFactbox@4(SalesInvoiceDocumentNo@1000 : Code[20]);
+    BEGIN
+      SalesInvoiceDocNo := SalesInvoiceDocumentNo;
+      FillPaymentHistory(SalesInvoiceDocumentNo);
+      ShowTypeColumn := FALSE;
+    END;
+
+    [External]
     PROCEDURE ShowHistory@1(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     BEGIN
       SalesInvoiceDocNo := SalesInvoiceDocumentNo;
-      FillPaymentHistory(SalesInvoiceDocumentNo,FALSE);
+      FillPaymentHistory(SalesInvoiceDocumentNo);
+      ShowTypeColumn := TRUE;
       EXIT(NOT ISEMPTY)
     END;
 
     LOCAL PROCEDURE MarkPaymentAsUnpaid@2();
     BEGIN
-      IF CancelPayment THEN
-        FillPaymentHistory(SalesInvoiceDocNo,FALSE);
+      IF CancelPayment THEN BEGIN
+        FillPaymentHistory(SalesInvoiceDocNo);
+        ARecordHasBeenDeleted := TRUE;
+      END
+    END;
+
+    PROCEDURE RecordDeleted@3() : Boolean;
+    BEGIN
+      EXIT(ARecordHasBeenDeleted);
     END;
 
     BEGIN

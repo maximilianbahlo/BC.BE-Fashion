@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Sales Cycle Stage),
                                   No.=FIELD(Sales Cycle Code),
@@ -107,7 +107,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass für diese Verkaufsprozessstufe Bemerkungen vorhanden sind.;
                            ENU=Specifies that comments exist for this sales cycle stage.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

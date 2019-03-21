@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,10 +40,10 @@
                                                    CaptionML=[DEU=Res. Menge für Kommissionierungen und Lieferungen;
                                                               ENU=Res. Qty. on Picks & Shipmts.];
                                                    DecimalPlaces=0:5 }
-    { 6500;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 6500;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.];
                                                    Editable=No }
-    { 6501;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 6501;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.];
                                                    Editable=No }
     { 6502;   ;Warranty Date       ;Date          ;CaptionML=[DEU=Garantiedatum;
@@ -124,7 +124,7 @@
     END;
 
     [External]
-    PROCEDURE SetTrackingFilter@3(SerialNo@1000 : Code[20];LotNo@1001 : Code[20]);
+    PROCEDURE SetTrackingFilter@3(SerialNo@1000 : Code[50];LotNo@1001 : Code[50]);
     BEGIN
       SETRANGE("Serial No.",SerialNo);
       SETRANGE("Lot No.",LotNo);

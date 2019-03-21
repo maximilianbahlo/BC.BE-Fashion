@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung zu den durchzuführenden Service-, Reparatur- und Wartungsarbeiten an.;
                            ENU=Specifies a comment for the service, repairs or maintenance to be performed on the fixed asset.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 8   ;2   ;Field     ;

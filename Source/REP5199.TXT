@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kontaktklassifizierung aktual.;
                ENU=Update Contact Classification];
+    ApplicationArea=#RelationshipMgmt;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    Date := WORKDATE;
@@ -22,6 +23,7 @@
                     Text002);
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {

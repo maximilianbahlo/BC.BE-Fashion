@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,6 @@
       CLEAR(VATReportLines);
     END;
 
-    [Internal]
     PROCEDURE Export@6(VATReportHeader@1001 : Record 740);
     VAR
       VATReportExport@1000 : Codeunit 743;

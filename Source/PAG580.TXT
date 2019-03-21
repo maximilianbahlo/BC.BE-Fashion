@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Sprachcode an.;
                            ENU=Specifies a language code.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Language ID";
                 LookupPageID=Windows Languages }
 
@@ -33,26 +33,26 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen der Sprache an.;
                            ENU=Specifies the name of the language.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Language Name";
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionscodes an.;
                            ENU=Specifies the name of the dimension code.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionscode an, der nach der Auswahl des Sprach-ID-Codes als Feldname angezeigt werden soll.;
                            ENU=Specifies the name of the dimension code as you want it to appear as a field name after the Language ID code is selected.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Code Caption" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Dimensionsfiltercaption fest.;
                            ENU=Specifies the dimension filter caption.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Filter Caption" }
 
     { 1900000007;0;Container;

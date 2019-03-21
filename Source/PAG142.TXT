@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Geb. Verkaufslieferungen;
                ENU=Posted Sales Shipments];
+    ApplicationArea=#Basic,#Suite;
     SourceTable=Table110;
     SourceTableView=SORTING(Posting Date)
                     ORDER(Descending);
     PageType=List;
+    UsageCategory=History;
     CardPageID=Posted Sales Shipment;
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
@@ -41,7 +43,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Suite;
                       RunObject=Page 396;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -52,7 +54,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Shipment),
                                   No.=FIELD(No.);
@@ -64,7 +66,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -76,7 +78,7 @@
                                  ENU=Certificate of Supply Details];
                       ToolTipML=[DEU=Zeigt die Gelangensbestätigung an, die Sie an den Debitor zur Unterschrift als Eingangsbestätigung senden müssen. Sie müssen eine Gelangensbestätigung ausdrucken, wenn bei der Lieferung eine Kombination aus MwSt.-Geschäftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe verwendet wird, bei denen markiert wurde, dass sie eine Gelangensbestätigung im Fenster "MwSt.-Buchungsmatrix Einr." benötigen.;
                                  ENU=View the certificate of supply that you must send to your customer for signature as confirmation of receipt. You must print a certificate of supply if the shipment uses a combination of VAT business posting group and VAT product posting group that have been marked to require a certificate of supply in the VAT Posting Setup window.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 780;
                       RunPageLink=Document Type=FILTER(Sales Shipment),
                                   Document No.=FIELD(No.);
@@ -87,7 +89,7 @@
                                  ENU=Print Certificate of Supply];
                       ToolTipML=[DEU=Druckt die Gelangensbestätigung aus, die Sie an den Debitor zur Unterschrift als Eingangsbestätigung senden müssen.;
                                  ENU=Print the certificate of supply that you must send to your customer for signature as confirmation of receipt.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=No;
                       Image=PrintReport;
                       OnAction=VAR
@@ -109,7 +111,7 @@
                                  ENU=&Track Package];
                       ToolTipML=[DEU="Öffnet die Nachverfolgungsseite des Zustellers, um das Paket nachzuverfolgen. ";
                                  ENU="Open the shipping agent's tracking page to track the package. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=ItemTracking;
                       OnAction=BEGIN
                                  StartTrackingSite;
@@ -138,7 +140,7 @@
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
@@ -166,7 +168,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
                            ENU=Specifies the number of the customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
 
     { 6   ;2   ;Field     ;
@@ -199,7 +201,7 @@
     { 99  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
                            ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
@@ -283,21 +285,21 @@
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Lieferung an.;
                            ENU=Specifies the currency code of the shipment.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
 
     { 61  ;2   ;Field     ;
@@ -310,7 +312,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie häufig der Beleg gedruckt wurde.;
                            ENU=Specifies how many times the document has been printed.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Printed" }
 
     { 1102601003;2;Field  ;
@@ -325,6 +327,13 @@
                            ENU=Specifies the date that the customer has asked for the order to be delivered.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Delivery Date";
+                Visible=FALSE }
+
+    { 1102601008;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code";
                 Visible=FALSE }
 
     { 1102601010;2;Field  ;
@@ -351,42 +360,9 @@
     { 1102601012;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
                            ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
-
-    { 1102601008;2;Field  ;
-                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
-                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Shipped Not Invoiced" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Quantity in Invoice" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079208;2;Field     ;
-                SourceExpr=Amount }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -405,24 +381,8 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
-      SalesShipmentHeaderExtended_GT@5079200 : Record 5232541;
-
-    PROCEDURE GetSelectedRecords_FN@71002(VAR SalesShipmentHeader_PT@71000 : TEMPORARY Record 110);
-    BEGIN
-      // Fashion BEDAV SF 19.02.16
-      CurrPage.SETSELECTIONFILTER(SalesShipmentHeader_PT);
-    END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      BEDAV SF 19.02.16 GetSelectedRecords
-      BEDAV SF 22.02.16 Felder einblenden
-      BEDAV CLI 08.04.16 Feld "Menge in Rechnung" hinzugefügt
-      beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

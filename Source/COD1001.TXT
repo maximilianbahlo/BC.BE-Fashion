@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -98,7 +98,10 @@
       JobPlanningLineInvoice@1009 : Record 1022;
       EntryType@1010 : 'Usage,Sale';
       JobLedgEntryNo@1004 : Integer;
+      JobLineChecked@1002 : Boolean;
     BEGIN
+      OnBeforePostInvoiceContractLine(SalesHeader,SalesLine);
+
       JobPlanningLine.SETCURRENTKEY("Job Contract Entry No.");
       JobPlanningLine.SETRANGE("Job Contract Entry No.",SalesLine."Job Contract Entry No.");
       JobPlanningLine.FINDFIRST;
@@ -115,9 +118,12 @@
       END;
 
       SalesHeader.TESTFIELD("Bill-to Customer No.",Job."Bill-to Customer No.");
-      JobPlanningLine.CALCFIELDS("Qty. Transferred to Invoice");
-      IF JobPlanningLine.Type <> JobPlanningLine.Type::Text THEN
-        JobPlanningLine.TESTFIELD("Qty. Transferred to Invoice");
+      OnPostInvoiceContractLineBeforeCheckJobLine(SalesHeader,SalesLine,JobPlanningLine,JobLineChecked);
+      IF NOT JobLineChecked THEN BEGIN
+        JobPlanningLine.CALCFIELDS("Qty. Transferred to Invoice");
+        IF JobPlanningLine.Type <> JobPlanningLine.Type::Text THEN
+          JobPlanningLine.TESTFIELD("Qty. Transferred to Invoice");
+      END;
 
       ValidateRelationship(SalesHeader,SalesLine,JobPlanningLine);
 
@@ -163,8 +169,12 @@
       JobPlanningLine.UpdateQtyToInvoice;
       JobPlanningLine.MODIFY;
 
+      OnAfterJobPlanningLineModify(JobPlanningLine);
+
       IF JobPlanningLine.Type <> JobPlanningLine.Type::Text THEN
         PostJobOnSalesLine(JobPlanningLine,SalesHeader,SalesLine,EntryType::Sale);
+
+      OnAfterPostInvoiceContractLine(SalesHeader,SalesLine);
     END;
 
     LOCAL PROCEDURE ValidateRelationship@7(SalesHeader@1006 : Record 36;SalesLine@1000 : Record 37;JobPlanningLine@1005 : Record 1003);
@@ -216,7 +226,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostJobOnSalesLine@21(JobPlanningLine@1000 : Record 1003;SalesHeader@1003 : Record 36;SalesLine@1002 : Record 37;EntryType@1004 : 'Usage,Sale');
+    [External]
+    PROCEDURE PostJobOnSalesLine@21(JobPlanningLine@1000 : Record 1003;SalesHeader@1003 : Record 36;SalesLine@1002 : Record 37;EntryType@1004 : 'Usage,Sale');
     VAR
       JobJnlLine@1001 : Record 210;
     BEGIN
@@ -267,13 +278,18 @@
       JobJnlPostLine.SetGLEntryNo(0);
     END;
 
+    [External]
     PROCEDURE PostJobOnPurchaseLine@12(VAR PurchHeader@1006 : Record 38;VAR PurchInvHeader@1004 : Record 122;VAR PurchCrMemoHdr@1005 : Record 124;PurchLine@1000 : Record 39;Sourcecode@1007 : Code[10]);
     VAR
       JobJnlLine@1003 : Record 210;
       Job@1001 : Record 167;
       JobTask@1002 : Record 1001;
+      IsHandled@1008 : Boolean;
     BEGIN
-      OnBeforePostJobOnPurchaseLine(PurchHeader,PurchInvHeader,PurchCrMemoHdr,PurchLine,JobJnlLine);
+      IsHandled := FALSE;
+      OnBeforePostJobOnPurchaseLine(PurchHeader,PurchInvHeader,PurchCrMemoHdr,PurchLine,JobJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       IF (PurchLine.Type <> PurchLine.Type::Item) AND (PurchLine.Type <> PurchLine.Type::"G/L Account") THEN
         EXIT;
@@ -359,6 +375,7 @@
           PurchaseLine.FIELDCAPTION("Line No."),PurchaseLine."Line No.");
     END;
 
+    [External]
     PROCEDURE PostPurchaseGLAccounts@5(TempInvoicePostBuffer@1000 : TEMPORARY Record 49;GLEntryNo@1001 : Integer);
     BEGIN
       WITH TempPurchaseLineJob DO BEGIN
@@ -375,6 +392,7 @@
             TempJobJournalLine.SETRANGE("Line No.","Line No.");
             TempJobJournalLine.FINDFIRST;
             JobJnlPostLine.SetGLEntryNo(GLEntryNo);
+            OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine(TempJobJournalLine,TempPurchaseLineJob);
             JobJnlPostLine.RunWithCheck(TempJobJournalLine);
           UNTIL NEXT = 0;
           DELETEALL;
@@ -382,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostSalesGLAccounts@8(TempInvoicePostBuffer@1005 : TEMPORARY Record 49;GLEntryNo@1000 : Integer);
     BEGIN
       WITH TempSalesLineJob DO BEGIN
@@ -398,6 +417,7 @@
             TempJobJournalLine.SETRANGE("Line No.","Line No.");
             TempJobJournalLine.FINDFIRST;
             JobJnlPostLine.SetGLEntryNo(GLEntryNo);
+            OnPostSalesGLAccountsOnBeforeJobJnlPostLine(TempJobJournalLine,TempSalesLineJob);
             JobJnlPostLine.RunWithCheck(TempJobJournalLine);
           UNTIL NEXT = 0;
           DELETEALL;
@@ -426,8 +446,38 @@
       EXIT(1);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostInvoiceContractLine@17(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostInvoiceContractLine@16(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
     [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnBeforePostJobOnPurchaseLine@24(VAR PurchHeader@1000 : Record 38;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR PurchLine@1004 : Record 39;VAR JobJnlLine@1005 : Record 210);
+    LOCAL PROCEDURE OnBeforePostJobOnPurchaseLine@24(VAR PurchHeader@1000 : Record 38;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR PurchLine@1004 : Record 39;VAR JobJnlLine@1005 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobPlanningLineModify@6(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostInvoiceContractLineBeforeCheckJobLine@10(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR JobPlanningLine@1002 : Record 1003;VAR JobLineChecked@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine@18(VAR JobJournalLine@1000 : Record 210;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSalesGLAccountsOnBeforeJobJnlPostLine@22(VAR JobJournalLine@1000 : Record 210;SalesLine@1001 : Record 37);
     BEGIN
     END;
 

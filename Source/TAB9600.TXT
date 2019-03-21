@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -69,7 +69,6 @@
     VAR
       ReplaceQst@1000 : TextConst 'DEU=Möchten Sie die bestehende Definition ersetzen?;ENU=Do you want to replace the existing definition?';
 
-    [Internal]
     PROCEDURE LoadSchema@4();
     VAR
       TempBlob@1004 : Record 99008535;
@@ -111,7 +110,6 @@
       MODIFY;
     END;
 
-    [Internal]
     PROCEDURE ExportSchema@6(ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;

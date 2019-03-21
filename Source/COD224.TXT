@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,6 @@
       RunOptionPreviewContext@1006 : 'Apply,Unapply';
       PreviewMode@1005 : Boolean;
 
-    [Internal]
     PROCEDURE Apply@17(EmplLedgEntry@1000 : Record 5222;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date);
     BEGIN
       WITH EmplLedgEntry DO BEGIN
@@ -227,7 +226,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE PostUnApplyEmployee@4(DtldEmplLedgEntry2@1007 : Record 5223;DocNo@1000 : Code[20];PostingDate@1001 : Date);
     VAR
       GLEntry@1013 : Record 17;
@@ -395,7 +393,6 @@
       EXIT(LastTransactionNo);
     END;
 
-    [Internal]
     PROCEDURE PreviewApply@16(EmployeeLedgerEntry@1003 : Record 5222;DocumentNo@1002 : Code[20];ApplicationDate@1001 : Date);
     VAR
       GenJnlPostPreview@1004 : Codeunit 19;
@@ -406,7 +403,6 @@
       GenJnlPostPreview.Preview(EmplEntryApplyPostedEntries,EmployeeLedgerEntry);
     END;
 
-    [Internal]
     PROCEDURE PreviewUnapply@15(DetailedEmployeeLedgEntry@1002 : Record 5223;DocumentNo@1001 : Code[20];ApplicationDate@1000 : Date);
     VAR
       EmployeeLedgerEntry@1004 : Record 5222;

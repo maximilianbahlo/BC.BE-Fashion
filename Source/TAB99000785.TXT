@@ -2,12 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    OnDelete=VAR
+               RoutingQualityMeasure@1000 : Record 99000805;
+               ProdOrderRtngQltyMeas@1001 : Record 5413;
+             BEGIN
+               ProdOrderRtngQltyMeas.SETRANGE("Qlty Measure Code",Code);
+               IF NOT ProdOrderRtngQltyMeas.ISEMPTY THEN
+                 ERROR(CannotDeleteRecProdOrderErr);
+
+               RoutingQualityMeasure.SETRANGE("Qlty Measure Code",Code);
+               IF NOT RoutingQualityMeasure.ISEMPTY THEN
+                 ERROR(CannotDeleteRecActRoutingErr);
+             END;
+
     CaptionML=[DEU=Prüfmaßnahme;
                ENU=Quality Measure];
     LookupPageID=Page99000806;
@@ -30,6 +43,9 @@
   }
   CODE
   {
+    VAR
+      CannotDeleteRecProdOrderErr@1000 : TextConst 'DEU=Sie können die Prüfmaßnahme nicht löschen, da sie in mindestens einem aktiven Fertigungsauftrag verwendet wird.;ENU=You cannot delete the Quality Measure because it is being used on one or more active Production Orders.';
+      CannotDeleteRecActRoutingErr@1001 : TextConst 'DEU=Sie können die Prüfmaßnahme nicht löschen, da sie in mindestens einem aktiven Arbeitsplan verwendet wird.;ENU=You cannot delete the Quality Measure because it is being used on one or more active Routings.';
 
     BEGIN
     END.

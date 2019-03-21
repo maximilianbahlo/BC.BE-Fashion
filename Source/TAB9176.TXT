@@ -1,0 +1,49 @@
+﻿OBJECT Table 9176 Experience Tier Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Erfahrungsstufe einrichten;
+               ENU=Experience Tier Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company Name] }
+    { 40  ;   ;Invoicing           ;Boolean       ;CaptionML=[DEU=Invoicing;
+                                                              ENU=Invoicing] }
+    { 100 ;   ;Basic               ;Boolean       ;CaptionML=[DEU=Basic;
+                                                              ENU=Basic] }
+    { 200 ;   ;Essential           ;Boolean       ;CaptionML=[DEU=Essential;
+                                                              ENU=Essential] }
+    { 225 ;   ;Premium             ;Boolean       ;CaptionML=[DEU=Premium;
+                                                              ENU=Premium] }
+    { 250 ;   ;Preview             ;Boolean       ;CaptionML=[DEU=Vorschau;
+                                                              ENU=Preview] }
+    { 300 ;   ;Advanced            ;Boolean       ;CaptionML=[DEU=Erweitert;
+                                                              ENU=Advanced] }
+    { 400 ;   ;Custom              ;Boolean       ;CaptionML=[DEU=Benutzerdefiniert;
+                                                              ENU=Custom] }
+  }
+  KEYS
+  {
+    {    ;Company Name                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

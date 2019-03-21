@@ -2,20 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=Yes;
-    CaptionML=[DEU=Daten importieren;
-               ENU=Import Data];
+    CaptionML=[DEU=Aus einer Datendatei importieren;
+               ENU=Import from a Data File];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table2000000006;
     PageType=StandardDialog;
+    UsageCategory=Tasks;
     SourceTableTemporary=Yes;
     OnInit=VAR
              PermissionManager@1000 : Codeunit 9002;
@@ -202,7 +203,7 @@
                            ENU=Application Data];
                 ToolTipML=[DEU=Legt fest, dass die Daten, die die Anwendung in der Datenbank definieren, importiert werden. Dies umfasst die Berechtigungen, die Berechtigungssätze, die Profile und die Formatvorlagen.;
                            ENU=Specifies that the data that defines the application in the database is imported. This includes the permissions, permission sets, profiles, and style sheets.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=IncludeApplicationData;
                 Visible=IncludeApplicationDataVisible;
                 Editable=ContainsApplicationData }

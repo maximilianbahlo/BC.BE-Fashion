@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
     OnOpenPage=BEGIN
                  ResetControls;
                  ShowWorksheet := TRUE;
+                 LedgerEntriesDefaultClassification := LedgerEntriesDefaultClassification::"Company Confidential";
+                 TemplatesDefaultClassification := TemplatesDefaultClassification::Normal;
+                 SetupTablesDefaultClassification := SetupTablesDefaultClassification::Normal;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -37,10 +40,6 @@
                          SimilarFieldsStatusStyle := 'UnFavorable'
                        ELSE
                          SimilarFieldsStatusStyle := 'Favorable';
-
-                       LedgerEntriesDefaultClassification := LedgerEntriesDefaultClassification::"Company Confidential";
-                       TemplatesDefaultClassification := TemplatesDefaultClassification::Normal;
-                       SetupTablesDefaultClassification := SetupTablesDefaultClassification::Normal;
                      END;
 
     ActionList=ACTIONS
@@ -227,19 +226,19 @@
                                      ENU=You can export data to an Excel worksheet, add the classifications, and then import the worksheet. For example, this is great for:] }
 
     { 44  ;3   ;Field     ;
-                CaptionML=[DEU=- Massenhinzufügen von Klassifizierungen.;
+                CaptionML=[DEU=- Klassifizierungen stapelweise hinzufügen;
                            ENU=- Adding classifications in bulk.];
                 ApplicationArea=#All;
                 Importance=Additional;
                 MultiLine=Yes }
 
     { 7   ;3   ;Field     ;
-                CaptionML=[DEU=- Weitergabe von Daten an einen Partner, der Daten für Sie klassifiziert.;
+                CaptionML=[DEU=- Daten an einen Partner weitergeben, der Daten für Sie klassifiziert;
                            ENU=- Sharing data with a partner who is classifying data for you.];
                 ApplicationArea=#All }
 
     { 10  ;3   ;Field     ;
-                CaptionML=[DEU=- Die Klassifizierung wird aus einem anderen Unternehmen importiert.;
+                CaptionML=[DEU=- Klassifizierung aus einem anderen Unternehmen importieren;
                            ENU=- Importing the classifications from another company.];
                 ApplicationArea=#All }
 

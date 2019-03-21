@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -32,10 +32,8 @@
       Text015@1018 : TextConst 'DEU=Datumsfilter;ENU=Date Filter';
       Text016@1022 : TextConst 'DEU=Budgetfilter;ENU=Budget Filter';
       Text116@1114 : TextConst 'DEU=Cashflowplanungsfilter;ENU=Cash Flow Forecast Filter';
-      Text017@1034 : TextConst 'DEU=PivotTable_;ENU=Pivot Table_';
       Text018@1017 : TextConst 'DEU=Sachkonto;ENU=G/L Account';
       Text118@1116 : TextConst 'DEU=Cashflowkonto;ENU=Cash Flow Account';
-      Text019@1035 : TextConst 'DEU=Periode;ENU=Period';
       Text020@1021 : TextConst 'DEU=Budgetierter Betrag;ENU=Budgeted Amount';
       Text022@1043 : TextConst 'DEU=Ebene;ENU=Level';
       Text023@1040 : TextConst 'DEU=Analyseansichtsname;ENU=Analysis View Name';
@@ -47,7 +45,6 @@
       Text029@1049 : TextConst 'DEU=Ja;ENU=Yes';
       Text030@1050 : TextConst 'DEU=Nein;ENU=No';
       Text031@1051 : TextConst 'DEU=Daten_;ENU=Data_';
-      Text032@1000 : TextConst 'DEU=In den Filtern sind mehr als %1 Zeilen vorhanden. Excel lässt nur bis zu %1 Zeilen zu.\Sie können entweder die Filter einengen oder einen höheren %2-Wert für die %3 wählen.;ENU=There are more than %1 rows within the filters. Excel only allows up to %1 rows.\You can either narrow the filters or choose a higher %2 value on the %3.';
       TempDimValue2@1042 : TEMPORARY Record 349;
       TempDimValue3@1037 : TEMPORARY Record 349;
       TempGLAcc2@1052 : TEMPORARY Record 15;
@@ -55,46 +52,21 @@
       TempCFAccount2@1136 : TEMPORARY Record 841;
       TempCFAccount3@1137 : TEMPORARY Record 841;
       BusUnit@1056 : Record 220;
+      TempExcelBuffer@1015 : TEMPORARY Record 370;
       FileMgt@1003 : Codeunit 419;
-      TextFileStream@1008 : OutStream;
-      TextFileStreamWriter@1006 : DotNet "'mscorlib'.System.IO.StreamWriter";
-      TextFileEncoding@1005 : DotNet "'mscorlib'.System.Text.Encoding";
-      xlApp@1011 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.ApplicationClass" RUNONCLIENT;
-      xlWorkSheet@1009 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Worksheet" RUNONCLIENT;
-      xlWorkSheet2@1170000000 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Worksheet" RUNONCLIENT;
-      xlWorkSheet3@1170000001 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Worksheet" RUNONCLIENT;
-      ExcelHelper@1170000002 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Excel.ExcelHelper" RUNONCLIENT;
       NoOfColumns@1001 : Integer;
       MaxLevel@1039 : Integer;
       MaxLevelDim@1019 : ARRAY [4] OF Integer;
-      FileName@1013 : Text;
       HasBusinessUnits@1055 : Boolean;
-      AccNoPrefix@1058 : Code[10];
-      Text038@1059 : TextConst 'DEU=Das exportierte Datenergebnis übersteigt ein Systemlimit.\Schränken Sie die Auswahl durch Deaktivieren des Kontrollkästchens ''Spaltennamen anzeigen'' ein.;ENU=The exported data result exceeds a system limit.\Limit the selection by clearing the Show Column Name field.';
       GLAccountSource@1002 : Boolean;
-      ExcelVersion@1004 : Text[30];
+      ServerFileName@1010 : Text;
+      SkipDownload@1016 : Boolean;
 
-    [Internal]
-    PROCEDURE ExportData@3(VAR Rec@1000 : Record 365;Line@1002 : Text[30];Column@1005 : Text[30];Sign@1006 : Boolean;ShowInAddCurr@1008 : Boolean;AmountField@1009 : Option;PeriodType@1010 : Option;ShowName@1011 : Boolean;DateFilter@1013 : Text;AccFilter@1004 : Text;BudgetFilter@1014 : Text;Dim1Filter@1015 : Text;Dim2Filter@1017 : Text;Dim3Filter@1018 : Text;Dim4Filter@1019 : Text;AmountType@1021 : Option;ClosingEntryFilter@1022 : Option;Show@1024 : Option;OtherFilter@1033 : Text);
+    [External]
+    PROCEDURE ExportData@3(VAR Rec@1000 : Record 365;Sign@1006 : Boolean;ShowInAddCurr@1008 : Boolean;AmountField@1009 : Option;ShowName@1011 : Boolean;DateFilter@1013 : Text;AccFilter@1004 : Text;BudgetFilter@1014 : Text;Dim1Filter@1015 : Text;Dim2Filter@1017 : Text;Dim3Filter@1018 : Text;Dim4Filter@1019 : Text;AmountType@1021 : Option;ClosingEntryFilter@1022 : Option;Show@1024 : Option;OtherFilter@1033 : Text);
     VAR
-      AnalysisViewFilter@1028 : Record 364;
-      Currency@1026 : Record 4;
-      GLSetup@1025 : Record 98;
-      ExcelBuffer@1023 : TEMPORARY Record 370;
-      AnalysisView@1001 : Record 363;
-      xlPivotTable@1034 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.PivotTable" RUNONCLIENT;
-      xlPivotCache@1027 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.PivotCache" RUNONCLIENT;
-      xlRange@1016 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Range" RUNONCLIENT;
-      xlPivotField@1007 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.PivotField" RUNONCLIENT;
-      PivotFieldOrientation@1170000000 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.XlPivotFieldOrientation" RUNONCLIENT;
-      PivotFieldFunction@1170000001 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.XlConsolidationFunction" RUNONCLIENT;
-      PivotFieldCalculation@1170000002 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.XlPivotFieldCalculation" RUNONCLIENT;
-      FormatString@1012 : Text[30];
-      NoOfRows@1003 : Integer;
-      RowNoCount@1020 : Integer;
-      xlSheetName@1032 : Text[100];
-      BusUnitFilter@1031 : Code[250];
-      CashFlowFilter@1030 : Code[250];
+      BusUnitFilter@1031 : Text;
+      CashFlowFilter@1030 : Text;
     BEGIN
       GLAccountSource := Rec."Account Source" = Rec."Account Source"::"G/L Account";
 
@@ -105,332 +77,43 @@
 
       SetOtherFilterToCorrectFilter(OtherFilter,BusUnitFilter,CashFlowFilter);
 
-      xlApp := xlApp.ApplicationClass;
       HasBusinessUnits := NOT BusUnit.ISEMPTY;
-      WITH Rec DO BEGIN
-        NoOfRows :=
-          CreateFile(
-            Rec,Sign,ShowInAddCurr,ShowName,AccFilter,Dim1Filter,Dim2Filter,
-            Dim3Filter,Dim4Filter,ClosingEntryFilter,DateFilter,BusUnitFilter,BudgetFilter,AmountType,CashFlowFilter);
 
-        FileName := FileMgt.DownloadTempFile(FileName);
+      ServerFileName := FileMgt.ServerTempFileName('xlsx');
 
-        ExcelHelper.CallOpenText(xlApp,FileName);
-        xlWorkSheet := xlApp.ActiveSheet;
-        xlSheetName := FORMAT(Text031) + "Analysis View Code";
-        xlSheetName := CONVERTSTR(xlSheetName,' -+','___');
-        xlWorkSheet.Name := xlSheetName;
+      CreateFillGeneralInfoSheet(
+        Rec,Sign,AmountType,DateFilter,AccFilter,BudgetFilter,
+        Dim1Filter,Dim2Filter,Dim3Filter,Dim4Filter,ClosingEntryFilter,ShowInAddCurr,CashFlowFilter);
 
-        IF AccNoPrefix <> '' THEN BEGIN
-          ExcelBuffer.VALIDATE("Column No.",NoOfColumns);
-          xlRange := ExcelHelper.FindRange(xlWorkSheet,'A2:' + ExcelBuffer.xlColID + FORMAT(NoOfRows + 1));
-          xlRange.NumberFormat := '@';
-          ExcelHelper.ReplaceInRange(xlRange,AccNoPrefix,'''');
-        END;
+      TempExcelBuffer.CreateBook(ServerFileName,STRSUBSTNO('%1%2',Text002,Rec."Analysis View Code"));
+      TempExcelBuffer.WriteSheet(STRSUBSTNO('%1%2',Text002,Rec."Analysis View Code"),COMPANYNAME,USERID);
 
-        xlWorkSheet3 := ExcelHelper.AddWorksheet(xlApp.ActiveWorkbook);
-        xlWorkSheet3.Name := FORMAT(Text002) + CONVERTSTR("Analysis View Code",' -+','___');
-        ExcelHelper.FindRange(xlWorkSheet3,'A1').Value2 := AnalysisView.TABLECAPTION;
-        ExcelHelper.FindRange(xlWorkSheet3,'B2').Value2 := FIELDCAPTION("Analysis View Code");
-        ExcelHelper.FindRange(xlWorkSheet3,'C2').Value2 := "Analysis View Code";
-        ExcelHelper.FindRange(xlWorkSheet3,'B3').Value2 := FORMAT(Text023);
-        AnalysisView.GET("Analysis View Code");
-        ExcelHelper.FindRange(xlWorkSheet3,'C3').Value2 := AnalysisView.Name;
-        RowNoCount := 3;
-        IF AnalysisView."Account Filter" <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView.FIELDCAPTION("Account Filter");
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := AnalysisView."Account Filter";
-        END;
-        RowNoCount := RowNoCount + 1;
-        ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView.FIELDCAPTION("Date Compression");
-        CASE AnalysisView."Date Compression" OF
-          0:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text003);
-          1:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text004);
-          2:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text005);
-          3:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text006);
-          4:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text007);
-          5:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text008);
-          6:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text009);
-        END;
-        IF AnalysisView."Starting Date" <> 0D THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView.FIELDCAPTION("Starting Date");
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(AnalysisView."Starting Date");
-        END;
-        RowNoCount := RowNoCount + 1;
-        ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView.FIELDCAPTION("Last Date Updated");
-        ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(AnalysisView."Last Date Updated");
-        AnalysisViewFilter.SETFILTER("Analysis View Code","Analysis View Code");
-        IF AnalysisViewFilter.FIND('-') THEN
-          REPEAT
-            RowNoCount := RowNoCount + 1;
-            ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisViewFilter."Dimension Code";
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := AnalysisViewFilter."Dimension Value Filter";
-          UNTIL AnalysisViewFilter.NEXT = 0;
-        RowNoCount := RowNoCount + 1;
-        ExcelHelper.FindRange(xlWorkSheet3,'A' + FORMAT(RowNoCount)).Value2 := FORMAT(Text011);
-        RowNoCount := RowNoCount + 1;
-        ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text012);
-        CASE AmountType OF
-          0:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text013);
-          1:
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text014);
-        END;
-        IF DateFilter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text015);
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := DateFilter;
-        END;
-        IF AccFilter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView.FIELDCAPTION("Account Filter");
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := AccFilter;
-        END;
-        IF BudgetFilter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text016);
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := BudgetFilter;
-        END;
-        IF CashFlowFilter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text116);
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := CashFlowFilter;
-        END;
-        IF Dim1Filter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView."Dimension 1 Code";
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := Dim1Filter;
-        END;
-        IF Dim2Filter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView."Dimension 2 Code";
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := Dim2Filter;
-        END;
-        IF Dim3Filter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView."Dimension 3 Code";
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := Dim3Filter;
-        END;
-        IF Dim4Filter <> '' THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := AnalysisView."Dimension 4 Code";
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := Dim4Filter;
-        END;
-        IF GLAccountSource THEN BEGIN
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text024);
-          CASE ClosingEntryFilter OF
-            0:
-              ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text025);
-            1:
-              ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text026);
-          END;
-          RowNoCount := RowNoCount + 1;
-          ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text027);
-          GLSetup.GET;
-          IF ShowInAddCurr THEN
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := GLSetup."Additional Reporting Currency"
-          ELSE
-            ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := GLSetup."LCY Code";
-        END;
+      CreateDataSheet(
+        Rec,Sign,ShowInAddCurr,ShowName,AccFilter,Dim1Filter,Dim2Filter,
+        Dim3Filter,Dim4Filter,ClosingEntryFilter,DateFilter,BusUnitFilter,BudgetFilter,AmountType,CashFlowFilter);
 
-        RowNoCount := RowNoCount + 1;
-        ExcelHelper.FindRange(xlWorkSheet3,'B' + FORMAT(RowNoCount)).Value2 := FORMAT(Text028);
-        IF Sign THEN
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text029)
-        ELSE
-          ExcelHelper.FindRange(xlWorkSheet3,'C' + FORMAT(RowNoCount)).Value2 := FORMAT(Text030);
+      TempExcelBuffer.SelectOrAddSheet(STRSUBSTNO('%1%2',Text031,Rec."Analysis View Code"));
+      TempExcelBuffer.WriteAllToCurrentSheet(TempExcelBuffer);
 
-        ExcelBuffer.VALIDATE("Column No.",10 + NoOfColumns);
-        xlPivotCache :=
-          xlApp.ActiveWorkbook.PivotCaches.Add(1,STRSUBSTNO('%1!A1:%2%3',
-              xlSheetName,ExcelBuffer.xlColID,NoOfRows + 1));
+      TempExcelBuffer.CloseBook;
 
-        ExcelHelper.CreatePivotTable(xlPivotCache,'','PivotTable1');
-
-        xlWorkSheet2 := xlApp.ActiveSheet;
-        xlPivotTable := xlWorkSheet2.PivotTables('PivotTable1');
-        xlWorkSheet2.Name := FORMAT(Text017) + CONVERTSTR("Analysis View Code",' -+','___');
-
-        IF Line <> '' THEN
-          CASE Line OF
-            Text018, Text118:
-              xlPivotField := xlPivotTable.PivotFields(GetPivotFieldAccountIndexValue(MaxLevel));
-            Text019:
-              CASE PeriodType OF
-                0:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text004));
-                1:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text005));
-                2:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text006));
-                3:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text007));
-                4:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text008));
-                5:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text009));
-              END;
-            BusUnit.TABLECAPTION:
-              xlPivotField := xlPivotTable.PivotFields(BusUnit.TABLECAPTION);
-            AnalysisView."Dimension 1 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 1 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[1]));
-            AnalysisView."Dimension 2 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 2 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[2]));
-            AnalysisView."Dimension 3 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 3 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[3]));
-            AnalysisView."Dimension 4 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 4 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[4]));
-          END;
-
-        xlPivotField.Orientation := PivotFieldOrientation.xlRowField;
-        xlPivotField.Position := 1;
-
-        IF Column <> '' THEN
-          CASE Column OF
-            Text018, Text118:
-              xlPivotField := xlPivotTable.PivotFields(GetPivotFieldAccountIndexValue(MaxLevel));
-            Text019:
-              CASE PeriodType OF
-                0:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text004));
-                1:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text005));
-                2:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text006));
-                3:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text007));
-                4:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text008));
-                5:
-                  xlPivotField := xlPivotTable.PivotFields(FORMAT(Text009));
-              END;
-            BusUnit.TABLECAPTION:
-              xlPivotField := xlPivotTable.PivotFields(BusUnit.TABLECAPTION);
-            AnalysisView."Dimension 1 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 1 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[1]));
-            AnalysisView."Dimension 2 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 2 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[2]));
-            AnalysisView."Dimension 3 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 3 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[3]));
-            AnalysisView."Dimension 4 Code":
-              xlPivotField :=
-                xlPivotTable.PivotFields(AnalysisView."Dimension 4 Code" + ' ' + FORMAT(Text022) + ' ' +
-                  FORMAT(MaxLevelDim[4]));
-          END;
-        xlPivotField.Orientation := PivotFieldOrientation.xlColumnField; // xlColumnField
-        xlPivotField.Position := 1;
-        IF Show = 0 THEN
-          CASE AmountField OF
-            0:
-              xlPivotField := xlPivotTable.PivotFields(FIELDCAPTION(Amount));
-            1:
-              xlPivotField := xlPivotTable.PivotFields(FIELDCAPTION("Debit Amount"));
-            2:
-              xlPivotField := xlPivotTable.PivotFields(FIELDCAPTION("Credit Amount"));
-          END
-        ELSE
-          xlPivotField := xlPivotTable.PivotFields(FORMAT(Text020));
-
-        xlPivotField.Orientation := PivotFieldOrientation.xlDataField;
-        xlPivotField.Position := 1;
-        xlPivotField.Function := PivotFieldFunction.xlSum;
-
-        IF (AmountType = 1) AND (Column = Text019) OR (AmountType = 1) AND (Line = Text019) THEN BEGIN
-          xlPivotField.Calculation := PivotFieldCalculation.xlRunningTotal;
-          CASE PeriodType OF
-            0:
-              xlPivotField.BaseField := FORMAT(Text004);
-            1:
-              xlPivotField.BaseField := FORMAT(Text005);
-            2:
-              xlPivotField.BaseField := FORMAT(Text006);
-            3:
-              xlPivotField.BaseField := FORMAT(Text007);
-            4:
-              xlPivotField.BaseField := FORMAT(Text008);
-            5:
-              xlPivotField.BaseField := FORMAT(Text009);
-          END;
-        END;
-
-        GLSetup.GET;
-        IF ShowInAddCurr AND Currency.GET(GLSetup."Additional Reporting Currency") THEN
-          FormatString := DELCHR(FORMAT(ROUND(1000.01,Currency."Amount Rounding Precision"),0),'<',' ')
-        ELSE
-          FormatString := DELCHR(FORMAT(ROUND(1000.01,GLSetup."Amount Rounding Precision"),0),'<',' ');
-
-        FormatString[1] := '#';
-        FormatString[3] := '#';
-        FormatString[4] := '#';
-        IF STRLEN(FormatString) >= 8 THEN
-          FormatString[8] := '0';
-        xlPivotField.NumberFormat := FormatString; // '#.##0,00';
-
-        xlPivotTable.SmallGrid := FALSE;
-      END;
-
-      xlApp.Visible := TRUE;
+      IF NOT SkipDownload THEN
+        TempExcelBuffer.OpenExcel;
     END;
 
-    LOCAL PROCEDURE CreateFile@1(VAR AnalysisViewEntry@1000 : Record 365;Sign@1009 : Boolean;ShowInAddCurr@1010 : Boolean;ShowName@1018 : Boolean;AccFilter@1020 : Text;Dim1Filter@1025 : Text;Dim2Filter@1024 : Text;Dim3Filter@1023 : Text;Dim4Filter@1022 : Text;ClosingEntryFilter@1033 : Option;DateFilter@1011 : Text;BusUnitFilter@1030 : Text;BudgetFilter@1045 : Text;AmountType@1046 : Option;CFFilter@1146 : Text) : Integer;
+    LOCAL PROCEDURE CreateDataSheet@1(VAR AnalysisViewEntry@1000 : Record 365;Sign@1009 : Boolean;ShowInAddCurr@1010 : Boolean;ShowName@1018 : Boolean;AccFilter@1020 : Text;Dim1Filter@1025 : Text;Dim2Filter@1024 : Text;Dim3Filter@1023 : Text;Dim4Filter@1022 : Text;ClosingEntryFilter@1033 : Option;DateFilter@1011 : Text;BusUnitFilter@1030 : Text;BudgetFilter@1045 : Text;AmountType@1046 : Option;CFFilter@1146 : Text);
     VAR
       AnalysisViewEntry2@1001 : Record 365;
-      AnalysisViewEntry3@1037 : Record 365;
       AnalysisView@1002 : Record 363;
-      AnalysisViewBudgetEntry@1031 : Record 366;
-      AnalysisViewBudgetEntry2@1032 : Record 366;
-      CurrExchRate@1036 : Record 330;
-      GLSetup@1035 : Record 98;
-      Currency@1017 : Record 4;
       BusUnit@1039 : Record 220;
-      TextFile@1003 : File;
-      Column@1019 : Text;
-      Line@1004 : ARRAY [5] OF Text;
-      Line2@1038 : Text;
-      Tab@1005 : Text[1];
       StartDate@1028 : Date;
       EndDate@1013 : Date;
-      MaxDate@1021 : Date;
-      CurrExchDate@1027 : Date;
-      NoOfRows@1008 : Integer;
       WeekNo@1029 : Integer;
       Year@1026 : Integer;
       SignValue@1007 : Integer;
-      i@1012 : Integer;
-      AddRepCurrAmount@1034 : Decimal;
-      NoOfLeadingTabs@1040 : Integer;
+      NoOfLeadingColumns@1040 : Integer;
     BEGIN
-      TextFile.CREATETEMPFILE;
-      FileName := TextFile.NAME + '.txt';
-      TextFile.CLOSE;
-
-      TextFile.CREATE(FileName);
-      TextFile.CREATEOUTSTREAM(TextFileStream);
-      TextFileStreamWriter := TextFileStreamWriter.StreamWriter(TextFileStream,TextFileEncoding.Unicode);
+      TempExcelBuffer.DELETEALL;
 
       AnalysisViewEntry2.COPY(AnalysisViewEntry);
       AnalysisView.GET(AnalysisViewEntry2."Analysis View Code");
@@ -441,57 +124,98 @@
       FindDimLevel(AnalysisView."Dimension 3 Code",Dim3Filter,3);
       FindDimLevel(AnalysisView."Dimension 4 Code",Dim4Filter,4);
 
-      Tab[1] := 9;
       SignValue := 1;
       IF Sign THEN
         SignValue := -1;
 
-      NoOfRows := 0;
-      WITH AnalysisViewEntry2 DO BEGIN
-        FOR i := 0 TO MaxLevel DO BEGIN
-          Line[1] := Line[1] + GetPivotFieldAccountIndexValue(i) + Tab;
-          NoOfColumns := NoOfColumns + 1;
-        END;
-        IF HasBusinessUnits THEN BEGIN
-          Line[1] := Line[1] + BusUnit.TABLECAPTION + Tab;
-          NoOfColumns := NoOfColumns + 1;
-        END;
-        IF AnalysisView."Dimension 1 Code" <> '' THEN
-          FOR i := 0 TO MaxLevelDim[1] DO BEGIN
-            Line[1] := Line[1] + AnalysisView."Dimension 1 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i) + Tab;
-            NoOfColumns := NoOfColumns + 1;
-          END;
-        IF AnalysisView."Dimension 2 Code" <> '' THEN
-          FOR i := 0 TO MaxLevelDim[2] DO BEGIN
-            Line[1] := Line[1] + AnalysisView."Dimension 2 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i) + Tab;
-            NoOfColumns := NoOfColumns + 1;
-          END;
-        IF AnalysisView."Dimension 3 Code" <> '' THEN
-          FOR i := 0 TO MaxLevelDim[3] DO BEGIN
-            Line[1] := Line[1] + AnalysisView."Dimension 3 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i) + Tab;
-            NoOfColumns := NoOfColumns + 1;
-          END;
-        IF AnalysisView."Dimension 4 Code" <> '' THEN
-          FOR i := 0 TO MaxLevelDim[4] DO BEGIN
-            Line[1] := Line[1] + AnalysisView."Dimension 4 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i) + Tab;
-            NoOfColumns := NoOfColumns + 1;
-          END;
+      CreateRowWithColumnsCaptions(AnalysisViewEntry2,AnalysisView);
 
-        Line[1] := Line[1] + Text004 + Tab + Text005 + Tab + Text006 + Tab + Text007 +
-          Tab + Text008 + Tab + Text009 + Tab + FIELDCAPTION(Amount) + Tab +
-          FIELDCAPTION("Debit Amount") + Tab + FIELDCAPTION("Credit Amount") + Tab + Text020;
+      CreateAnalysisViewEntryPart(
+        AnalysisViewEntry2,AnalysisView,StartDate,EndDate,SignValue,ShowInAddCurr,ShowName,
+        ClosingEntryFilter,DateFilter,AmountType,CFFilter);
 
-        TextFileStreamWriter.WriteLine(Line[1]);
+      CreateAnalysisViewBudgetEntryPart(
+        AnalysisView,StartDate,EndDate,SignValue,ShowInAddCurr,ShowName,AccFilter,
+        Dim1Filter,Dim2Filter,Dim3Filter,Dim4Filter,ClosingEntryFilter,DateFilter,
+        BusUnitFilter,BudgetFilter,AmountType);
+
+      NoOfLeadingColumns := 0;
+      IF GLAccountSource THEN BEGIN
+        TempGLAcc2.SETRANGE("Account Type",TempGLAcc2."Account Type"::Posting);
+        IF TempGLAcc2.FIND('-') THEN
+          REPEAT
+            IF NOT TempGLAcc2.MARK THEN BEGIN
+              FillOutGLAcc(TempGLAcc2."No.",ShowName);
+              StartNewRow;
+            END;
+          UNTIL TempGLAcc2.NEXT = 0;
+      END ELSE BEGIN
+        TempCFAccount2.SETRANGE("Account Type",TempCFAccount2."Account Type"::Entry);
+        IF TempCFAccount2.FIND('-') THEN
+          ProcessMarkedTempCFAccountRec(ShowName);
+      END;
+      NoOfLeadingColumns := MaxLevel + 1;
+      IF HasBusinessUnits THEN BEGIN
+        IF BusUnit.FIND('-') THEN
+          REPEAT
+            IF NOT BusUnit.MARK THEN BEGIN
+              FillOutBusUnit(BusUnit.Code,ShowName);
+              StartNewRow;
+            END;
+          UNTIL BusUnit.NEXT = 0;
+        NoOfLeadingColumns := NoOfLeadingColumns + 1;
+        SetStartColumnNo(NoOfLeadingColumns);
+      END;
+
+      IF AnalysisView."Dimension 1 Code" <> '' THEN
+        WriteDimLine(1,Dim1Filter,AnalysisView."Dimension 1 Code",NoOfLeadingColumns,ShowName);
+      NoOfLeadingColumns := NoOfLeadingColumns + MaxLevelDim[1] + 1;
+
+      IF AnalysisView."Dimension 2 Code" <> '' THEN
+        WriteDimLine(2,Dim2Filter,AnalysisView."Dimension 2 Code",NoOfLeadingColumns,ShowName);
+      NoOfLeadingColumns := NoOfLeadingColumns + MaxLevelDim[2] + 1;
+
+      IF AnalysisView."Dimension 3 Code" <> '' THEN
+        WriteDimLine(3,Dim3Filter,AnalysisView."Dimension 3 Code",NoOfLeadingColumns,ShowName);
+      NoOfLeadingColumns := NoOfLeadingColumns + MaxLevelDim[3] + 1;
+
+      IF AnalysisView."Dimension 4 Code" <> '' THEN
+        WriteDimLine(4,Dim4Filter,AnalysisView."Dimension 4 Code",NoOfLeadingColumns,ShowName);
+      NoOfLeadingColumns := NoOfLeadingColumns + MaxLevelDim[4] + 1;
+
+      WeekNo := DATE2DWY(StartDate,2);
+      Year := DATE2DWY(StartDate,3);
+      StartDate := DWY2DATE(1,WeekNo,Year);
+
+      WHILE StartDate <= EndDate DO BEGIN
+        SetStartColumnNo(NoOfLeadingColumns);
+        FillNextCellInRow(FORMAT(CalculatePeriodStart(StartDate,0),0,9));
+        FillNextCellInRow(FORMAT(CalculatePeriodStart(StartDate,1),0,9));
+        FillNextCellInRow(FORMAT(CalculatePeriodStart(StartDate,2),0,9));
+        FillNextCellInRow(FORMAT(CalculatePeriodStart(StartDate,3),0,9));
+        FillNextCellInRow(FORMAT(CalculatePeriodStart(StartDate,4),0,9));
+        StartNewRow;
+
+        StartDate := CALCDATE('<1W>',StartDate);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAnalysisViewEntryPart@28(VAR AnalysisViewEntry@1015 : Record 365;AnalysisView@1014 : Record 363;VAR StartDate@1023 : Date;VAR EndDate@1002 : Date;SignValue@1013 : Integer;ShowInAddCurr@1012 : Boolean;ShowName@1011 : Boolean;ClosingEntryFilter@1005 : Option;DateFilter@1004 : Text;AmountType@1001 : Option;CFFilter@1000 : Text);
+    VAR
+      AnalysisViewEntry2@1024 : Record 365;
+      MaxDate@1021 : Date;
+    BEGIN
+      WITH AnalysisViewEntry DO BEGIN
         StartDate := "Posting Date";
-        AnalysisViewEntry3.SETFILTER("Posting Date",DateFilter);
+        AnalysisViewEntry2.SETFILTER("Posting Date",DateFilter);
         IF (DateFilter <> '') AND (AmountType = 1) THEN BEGIN
-          MaxDate := AnalysisViewEntry3.GETRANGEMAX("Posting Date");
+          MaxDate := AnalysisViewEntry2.GETRANGEMAX("Posting Date");
           SETFILTER("Posting Date",'<=%1',MaxDate);
         END;
         IF CFFilter <> '' THEN
           SETFILTER("Cash Flow Forecast No.",CFFilter);
 
-        IF FIND('-') THEN
+        IF FINDSET THEN
           REPEAT
             IF (ClosingEntryFilter = 0) OR ("Posting Date" = NORMALDATE("Posting Date")) THEN BEGIN
               IF "Posting Date" >= EndDate THEN
@@ -500,63 +224,69 @@
                 IF "Posting Date" <= StartDate THEN
                   StartDate := "Posting Date";
 
-              CLEAR(Line);
-              NoOfRows := NoOfRows + 1;
-              CheckNoOfRows(NoOfRows,AnalysisView);
-
               IF GLAccountSource THEN BEGIN
                 IF TempGLAcc2.GET("Account No.") THEN
                   TempGLAcc2.MARK(TRUE);
-                Line[1] := FillOutGLAcc("Account No.",ShowName);
+                FillOutGLAcc("Account No.",ShowName);
               END ELSE BEGIN
                 IF TempCFAccount2.GET("Account No.") THEN
                   TempCFAccount2.MARK(TRUE);
-                Line[1] := FillOutCFAccount("Account No.",ShowName);
+                FillOutCFAccount("Account No.",ShowName);
               END;
 
               IF HasBusinessUnits THEN
-                Line[1] := Line[1] + FillOutBusUnit("Business Unit Code",ShowName);
+                FillOutBusUnit("Business Unit Code",ShowName);
               IF AnalysisView."Dimension 1 Code" <> '' THEN
-                Line[2] := FillOutDim("Dimension 1 Value Code",AnalysisView."Dimension 1 Code",1,ShowName);
+                FillOutDim("Dimension 1 Value Code",AnalysisView."Dimension 1 Code",1,ShowName);
 
               IF AnalysisView."Dimension 2 Code" <> '' THEN
-                Line[3] := FillOutDim("Dimension 2 Value Code",AnalysisView."Dimension 2 Code",2,ShowName);
+                FillOutDim("Dimension 2 Value Code",AnalysisView."Dimension 2 Code",2,ShowName);
 
               IF AnalysisView."Dimension 3 Code" <> '' THEN
-                Line[4] := FillOutDim("Dimension 3 Value Code",AnalysisView."Dimension 3 Code",3,ShowName);
+                FillOutDim("Dimension 3 Value Code",AnalysisView."Dimension 3 Code",3,ShowName);
 
               IF AnalysisView."Dimension 4 Code" <> '' THEN
-                Line[5] := FillOutDim("Dimension 4 Value Code",AnalysisView."Dimension 4 Code",4,ShowName);
+                FillOutDim("Dimension 4 Value Code",AnalysisView."Dimension 4 Code",4,ShowName);
 
-              IF NOT ShowInAddCurr THEN
-                Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
-                  FORMAT(Amount * SignValue,0,'<Standard Format,1>') + Tab +
-                  FORMAT("Debit Amount" * SignValue,0,'<Standard Format,1>') + Tab +
-                  FORMAT("Credit Amount" * SignValue,0,'<Standard Format,1>')
-              ELSE
-                Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
-                  FORMAT("Add.-Curr. Amount" * SignValue,0,'<Standard Format,1>') + Tab +
-                  FORMAT("Add.-Curr. Debit Amount" * SignValue,0,'<Standard Format,1>') + Tab +
-                  FORMAT("Add.-Curr. Credit Amount" * SignValue,0,'<Standard Format,1>');
-
-              TextFileStreamWriter.WriteLine(Line[1] + Line[2] + Line[3] + Line[4] + Line[5] + Line2);
+              IF NOT ShowInAddCurr THEN BEGIN
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9));
+                FillNextCellInRow(FORMAT(Amount * SignValue,0,'<Standard Format,1>'));
+                FillNextCellInRow(FORMAT("Debit Amount" * SignValue,0,'<Standard Format,1>'));
+                FillNextCellInRow(FORMAT("Credit Amount" * SignValue,0,'<Standard Format,1>'));
+              END ELSE BEGIN
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9));
+                FillNextCellInRow(FORMAT("Add.-Curr. Amount" * SignValue,0,'<Standard Format,1>'));
+                FillNextCellInRow(FORMAT("Add.-Curr. Debit Amount" * SignValue,0,'<Standard Format,1>'));
+                FillNextCellInRow(FORMAT("Add.-Curr. Credit Amount" * SignValue,0,'<Standard Format,1>'));
+              END;
+              StartNewRow;
             END;
           UNTIL NEXT = 0;
       END;
+    END;
 
-      WITH AnalysisViewBudgetEntry2 DO BEGIN
+    LOCAL PROCEDURE CreateAnalysisViewBudgetEntryPart@18(AnalysisView@1001 : Record 363;VAR StartDate@1023 : Date;VAR EndDate@1022 : Date;SignValue@1015 : Integer;ShowInAddCurr@1014 : Boolean;ShowName@1013 : Boolean;AccFilter@1012 : Text;Dim1Filter@1011 : Text;Dim2Filter@1010 : Text;Dim3Filter@1009 : Text;Dim4Filter@1008 : Text;ClosingEntryFilter@1007 : Option;DateFilter@1006 : Text;BusUnitFilter@1005 : Text;BudgetFilter@1004 : Text;AmountType@1003 : Option);
+    VAR
+      Currency@1024 : Record 4;
+      GLSetup@1016 : Record 98;
+      CurrExchRate@1026 : Record 330;
+      AnalysisViewBudgetEntry@1000 : Record 366;
+      MaxDate@1021 : Date;
+      CurrExchDate@1020 : Date;
+      NoOfRows@1019 : Integer;
+      AddRepCurrAmount@1025 : Decimal;
+    BEGIN
+      WITH AnalysisViewBudgetEntry DO BEGIN
         SETFILTER("Analysis View Code",AnalysisView.Code);
         SETFILTER("Posting Date",DateFilter);
         IF (DateFilter <> '') AND (AmountType = 1) THEN BEGIN
@@ -570,7 +300,7 @@
         SETFILTER("Dimension 2 Value Code",Dim2Filter);
         SETFILTER("Dimension 3 Value Code",Dim3Filter);
         SETFILTER("Dimension 4 Value Code",Dim4Filter);
-        IF FIND('-') THEN
+        IF FINDSET THEN
           REPEAT
             IF (ClosingEntryFilter = 1) OR ("Posting Date" = NORMALDATE("Posting Date")) THEN BEGIN
               IF "Posting Date" >= EndDate THEN
@@ -578,41 +308,41 @@
               IF ("Posting Date" <= StartDate) OR (StartDate = 0D) THEN
                 StartDate := "Posting Date";
 
-              CLEAR(Line);
               NoOfRows := NoOfRows + 1;
-              CheckNoOfRows(NoOfRows,AnalysisView);
 
               IF TempGLAcc2.GET("G/L Account No.") THEN
                 TempGLAcc2.MARK(TRUE);
-              Line[1] := FillOutGLAcc("G/L Account No.",ShowName);
+              FillOutGLAcc("G/L Account No.",ShowName);
               IF HasBusinessUnits THEN
-                Line[1] := Line[1] + FillOutBusUnit("Business Unit Code",ShowName);
+                FillOutBusUnit("Business Unit Code",ShowName);
               IF AnalysisView."Dimension 1 Code" <> '' THEN
-                Line[2] := FillOutDim("Dimension 1 Value Code",AnalysisView."Dimension 1 Code",1,ShowName);
+                FillOutDim("Dimension 1 Value Code",AnalysisView."Dimension 1 Code",1,ShowName);
 
               IF AnalysisView."Dimension 2 Code" <> '' THEN
-                Line[3] := FillOutDim("Dimension 2 Value Code",AnalysisView."Dimension 2 Code",2,ShowName);
+                FillOutDim("Dimension 2 Value Code",AnalysisView."Dimension 2 Code",2,ShowName);
 
               IF AnalysisView."Dimension 3 Code" <> '' THEN
-                Line[4] := FillOutDim("Dimension 3 Value Code",AnalysisView."Dimension 3 Code",3,ShowName);
+                FillOutDim("Dimension 3 Value Code",AnalysisView."Dimension 3 Code",3,ShowName);
 
               IF AnalysisView."Dimension 4 Code" <> '' THEN
-                Line[5] := FillOutDim("Dimension 4 Value Code",AnalysisView."Dimension 4 Code",4,ShowName);
+                FillOutDim("Dimension 4 Value Code",AnalysisView."Dimension 4 Code",4,ShowName);
 
               IF NOT ShowInAddCurr THEN BEGIN
-                Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
-                  Tab + Tab + Tab + FORMAT(Amount * SignValue);
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9));
+                FillNextCellInRow('');
+                FillNextCellInRow('');
+                FillNextCellInRow('');
+                FillNextCellInRow(FORMAT(Amount * SignValue,0,'<Standard Format,1>'));
               END ELSE BEGIN
-                IF AnalysisViewBudgetEntry.GETFILTER("Posting Date") = '' THEN
+                IF GETFILTER("Posting Date") = '' THEN
                   CurrExchDate := WORKDATE
                 ELSE
-                  CurrExchDate := AnalysisViewBudgetEntry.GETRANGEMIN("Posting Date");
+                  CurrExchDate := GETRANGEMIN("Posting Date");
                 GLSetup.GET;
                 IF ShowInAddCurr AND Currency.GET(GLSetup."Additional Reporting Currency") THEN
                   AddRepCurrAmount :=
@@ -630,83 +360,21 @@
                         CurrExchRate.ExchangeRate(
                           CurrExchDate,GLSetup."Additional Reporting Currency")) * SignValue,
                       GLSetup."Amount Rounding Precision");
-                Line2 :=
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9) + Tab +
-                  FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9) + Tab +
-                  Tab + Tab + Tab + FORMAT(AddRepCurrAmount);
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),-1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),0),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),1),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),2),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),3),0,9));
+                FillNextCellInRow(FORMAT(CalculatePeriodStart(NORMALDATE("Posting Date"),4),0,9));
+                FillNextCellInRow('');
+                FillNextCellInRow('');
+                FillNextCellInRow('');
+                FillNextCellInRow(FORMAT(AddRepCurrAmount,0,'<Standard Format,1>'));
               END;
-              TextFileStreamWriter.WriteLine(Line[1] + Line[2] + Line[3] + Line[4] + Line[5] + Line2);
+              StartNewRow;
             END;
           UNTIL NEXT = 0;
       END;
-
-      Line2 := '';
-      NoOfLeadingTabs := 0;
-      IF GLAccountSource THEN BEGIN
-        TempGLAcc2.SETRANGE("Account Type",TempGLAcc2."Account Type"::Posting);
-        IF TempGLAcc2.FIND('-') THEN
-          REPEAT
-            IF NOT TempGLAcc2.MARK THEN BEGIN
-              NoOfRows := NoOfRows + 1;
-              Line2 := FillOutGLAcc(TempGLAcc2."No.",ShowName);
-              TextFileStreamWriter.WriteLine(Line2);
-            END;
-          UNTIL TempGLAcc2.NEXT = 0;
-      END ELSE BEGIN
-        TempCFAccount2.SETRANGE("Account Type",TempCFAccount2."Account Type"::Entry);
-        IF TempCFAccount2.FIND('-') THEN
-          ProcessMarkedTempCFAccountRec(NoOfRows,Line2,ShowName,TextFileStreamWriter);
-      END;
-      NoOfLeadingTabs := MaxLevel + 1;
-      IF HasBusinessUnits THEN BEGIN
-        IF BusUnit.FIND('-') THEN
-          REPEAT
-            IF NOT BusUnit.MARK THEN BEGIN
-              NoOfRows := NoOfRows + 1;
-              Line2 := FillOutBusUnit(BusUnit.Code,ShowName);
-              TextFileStreamWriter.WriteLine(GetDuplicateChars(NoOfLeadingTabs,Tab) + Line2);
-            END;
-          UNTIL BusUnit.NEXT = 0;
-        NoOfLeadingTabs := NoOfLeadingTabs + 1;
-      END;
-
-      IF AnalysisView."Dimension 1 Code" <> '' THEN
-        WriteDimLine(Column,Tab,1,Dim1Filter,AnalysisView."Dimension 1 Code",NoOfRows,NoOfLeadingTabs,ShowName);
-      NoOfLeadingTabs := NoOfLeadingTabs + MaxLevelDim[1] + 1;
-
-      IF AnalysisView."Dimension 2 Code" <> '' THEN
-        WriteDimLine(Column,Tab,2,Dim2Filter,AnalysisView."Dimension 2 Code",NoOfRows,NoOfLeadingTabs,ShowName);
-      NoOfLeadingTabs := NoOfLeadingTabs + MaxLevelDim[2] + 1;
-
-      IF AnalysisView."Dimension 3 Code" <> '' THEN
-        WriteDimLine(Column,Tab,3,Dim3Filter,AnalysisView."Dimension 3 Code",NoOfRows,NoOfLeadingTabs,ShowName);
-      NoOfLeadingTabs := NoOfLeadingTabs + MaxLevelDim[3] + 1;
-
-      IF AnalysisView."Dimension 4 Code" <> '' THEN
-        WriteDimLine(Column,Tab,4,Dim4Filter,AnalysisView."Dimension 4 Code",NoOfRows,NoOfLeadingTabs,ShowName);
-      NoOfLeadingTabs := NoOfLeadingTabs + MaxLevelDim[4] + 1;
-
-      WeekNo := DATE2DWY(StartDate,2);
-      Year := DATE2DWY(StartDate,3);
-      StartDate := DWY2DATE(1,WeekNo,Year);
-      Line2 := GetDuplicateChars(NoOfColumns,Tab);
-
-      WHILE StartDate <= EndDate DO BEGIN
-        NoOfRows := NoOfRows + 1;
-        TextFileStreamWriter.WriteLine(
-          Line2 + Tab + FORMAT(StartDate,0,9) + Tab + FORMAT(CalculatePeriodStart(StartDate,1),0,9) + Tab +
-          FORMAT(CalculatePeriodStart(StartDate,2),0,9) + Tab + FORMAT(CalculatePeriodStart(StartDate,3),0,9) + Tab +
-          FORMAT(CalculatePeriodStart(StartDate,4),0,9));
-        StartDate := CALCDATE('<1W>',StartDate);
-      END;
-
-      TextFileStreamWriter.Close;
-      TextFile.CLOSE;
-      EXIT(NoOfRows);
     END;
 
     LOCAL PROCEDURE CalculatePeriodStart@4(PostingDate@1000 : Date;DateCompression@1001 : Integer) : Date;
@@ -745,6 +413,188 @@
           END;
       END;
       EXIT(PostingDate);
+    END;
+
+    LOCAL PROCEDURE CreateFillGeneralInfoSheet@20(VAR AnalysisViewEntry@1000 : Record 365;Sign@1016 : Boolean;AmountType@1004 : Option;DateFilter@1005 : Text;AccFilter@1006 : Text;BudgetFilter@1011 : Text;Dim1Filter@1010 : Text;Dim2Filter@1009 : Text;Dim3Filter@1008 : Text;Dim4Filter@1007 : Text;ClosingEntryFilter@1013 : Option;ShowInAddCurr@1015 : Boolean;CashFlowFilter@1012 : Text);
+    VAR
+      GLSetup@1014 : Record 98;
+      AnalysisView@1001 : Record 363;
+      AnalysisViewFilter@1003 : Record 364;
+      RowNoCount@1002 : Integer;
+    BEGIN
+      TempExcelBuffer.RESET;
+      TempExcelBuffer.DELETEALL;
+
+      WITH AnalysisViewEntry DO BEGIN
+        FillCell(1,1,AnalysisView.TABLECAPTION);
+        FillCell(2,2,FIELDCAPTION("Analysis View Code"));
+        FillCell(2,3,"Analysis View Code");
+        FillCell(3,2,Text023);
+        AnalysisView.GET("Analysis View Code");
+        FillCell(3,3,AnalysisView.Name);
+        RowNoCount := 3;
+        IF AnalysisView."Account Filter" <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView.FIELDCAPTION("Account Filter"));
+          FillCell(RowNoCount,3,AnalysisView."Account Filter");
+        END;
+        RowNoCount := RowNoCount + 1;
+        FillCell(RowNoCount,2,AnalysisView.FIELDCAPTION("Date Compression"));
+        CASE AnalysisView."Date Compression" OF
+          0:
+            FillCell(RowNoCount,3,Text003);
+          1:
+            FillCell(RowNoCount,3,Text004);
+          2:
+            FillCell(RowNoCount,3,Text005);
+          3:
+            FillCell(RowNoCount,3,Text006);
+          4:
+            FillCell(RowNoCount,3,Text007);
+          5:
+            FillCell(RowNoCount,3,Text008);
+          6:
+            FillCell(RowNoCount,3,Text009);
+        END;
+        IF AnalysisView."Starting Date" <> 0D THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView.FIELDCAPTION("Starting Date"));
+          FillCell(RowNoCount,3,FORMAT(AnalysisView."Starting Date"));
+        END;
+        RowNoCount := RowNoCount + 1;
+        FillCell(RowNoCount,2,AnalysisView.FIELDCAPTION("Last Date Updated"));
+        FillCell(RowNoCount,3,FORMAT(AnalysisView."Last Date Updated"));
+        AnalysisViewFilter.SETRANGE("Analysis View Code","Analysis View Code");
+        IF AnalysisViewFilter.FINDSET THEN
+          REPEAT
+            RowNoCount := RowNoCount + 1;
+            FillCell(RowNoCount,2,AnalysisViewFilter."Dimension Code");
+            FillCell(RowNoCount,3,AnalysisViewFilter."Dimension Value Filter");
+          UNTIL AnalysisViewFilter.NEXT = 0;
+        RowNoCount := RowNoCount + 1;
+        FillCell(RowNoCount,1,Text011);
+        RowNoCount := RowNoCount + 1;
+        FillCell(RowNoCount,2,Text012);
+        CASE AmountType OF
+          0:
+            FillCell(RowNoCount,3,Text013);
+          1:
+            FillCell(RowNoCount,3,Text014);
+        END;
+        IF DateFilter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,Text015);
+          FillCell(RowNoCount,3,DateFilter);
+        END;
+        IF AccFilter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView.FIELDCAPTION("Account Filter"));
+          FillCell(RowNoCount,3,AccFilter);
+        END;
+        IF BudgetFilter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,Text016);
+          FillCell(RowNoCount,3,BudgetFilter);
+        END;
+        IF CashFlowFilter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,Text116);
+          FillCell(RowNoCount,3,CashFlowFilter);
+        END;
+        IF Dim1Filter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView."Dimension 1 Code");
+          FillCell(RowNoCount,3,Dim1Filter);
+        END;
+        IF Dim2Filter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView."Dimension 2 Code");
+          FillCell(RowNoCount,3,Dim2Filter);
+        END;
+        IF Dim3Filter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView."Dimension 3 Code");
+          FillCell(RowNoCount,3,Dim3Filter);
+        END;
+        IF Dim4Filter <> '' THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,AnalysisView."Dimension 4 Code");
+          FillCell(RowNoCount,3,Dim4Filter);
+        END;
+        IF GLAccountSource THEN BEGIN
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,Text024);
+          CASE ClosingEntryFilter OF
+            0:
+              FillCell(RowNoCount,3,Text025);
+            1:
+              FillCell(RowNoCount,3,Text026);
+          END;
+          RowNoCount := RowNoCount + 1;
+          FillCell(RowNoCount,2,Text027);
+          GLSetup.GET;
+          IF ShowInAddCurr THEN
+            FillCell(RowNoCount,3,GLSetup."Additional Reporting Currency")
+          ELSE
+            FillCell(RowNoCount,3,GLSetup."LCY Code");
+        END;
+
+        RowNoCount := RowNoCount + 1;
+        FillCell(RowNoCount,2,Text028);
+        IF Sign THEN
+          FillCell(RowNoCount,3,Text029)
+        ELSE
+          FillCell(RowNoCount,3,Text030);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateRowWithColumnsCaptions@10(AnalysisViewEntry@1000 : Record 365;AnalysisView@1001 : Record 363);
+    VAR
+      i@1002 : Integer;
+    BEGIN
+      WITH AnalysisViewEntry DO BEGIN
+        FOR i := 0 TO MaxLevel DO BEGIN
+          NoOfColumns := NoOfColumns + 1;
+          FillCell(1,NoOfColumns,GetPivotFieldAccountIndexValue(i));
+        END;
+        IF HasBusinessUnits THEN BEGIN
+          NoOfColumns := NoOfColumns + 1;
+          FillCell(1,NoOfColumns,BusUnit.TABLECAPTION);
+        END;
+        IF AnalysisView."Dimension 1 Code" <> '' THEN
+          FOR i := 0 TO MaxLevelDim[1] DO BEGIN
+            NoOfColumns := NoOfColumns + 1;
+            FillCell(1,NoOfColumns,AnalysisView."Dimension 1 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i));
+          END;
+        IF AnalysisView."Dimension 2 Code" <> '' THEN
+          FOR i := 0 TO MaxLevelDim[2] DO BEGIN
+            NoOfColumns := NoOfColumns + 1;
+            FillCell(1,NoOfColumns,AnalysisView."Dimension 2 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i));
+          END;
+        IF AnalysisView."Dimension 3 Code" <> '' THEN
+          FOR i := 0 TO MaxLevelDim[3] DO BEGIN
+            NoOfColumns := NoOfColumns + 1;
+            FillCell(1,NoOfColumns,AnalysisView."Dimension 3 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i));
+          END;
+        IF AnalysisView."Dimension 4 Code" <> '' THEN
+          FOR i := 0 TO MaxLevelDim[4] DO BEGIN
+            NoOfColumns := NoOfColumns + 1;
+            FillCell(1,NoOfColumns,AnalysisView."Dimension 4 Code" + ' ' + FORMAT(Text022) + ' ' + FORMAT(i));
+          END;
+
+        FillNextCellInRow(Text004);
+        FillNextCellInRow(Text005);
+        FillNextCellInRow(Text006);
+        FillNextCellInRow(Text007);
+        FillNextCellInRow(Text008);
+        FillNextCellInRow(Text009);
+        FillNextCellInRow(FIELDCAPTION(Amount));
+        FillNextCellInRow(FIELDCAPTION("Debit Amount"));
+        FillNextCellInRow(FIELDCAPTION("Credit Amount"));
+        FillNextCellInRow(Text020);
+      END;
+
+      StartNewRow;
     END;
 
     LOCAL PROCEDURE FindGLAccountParent@7(VAR Account@1002 : Code[20]);
@@ -801,8 +651,10 @@
       Account := TempDimValue3.Code;
     END;
 
-    LOCAL PROCEDURE FillOutDim@9(DimValueCode@1003 : Code[20];DimCode@1004 : Code[20];DimNo@1005 : Integer;ShowName@1006 : Boolean) Line@1000 : Text;
+    LOCAL PROCEDURE FillOutDim@9(DimValueCode@1003 : Code[20];DimCode@1004 : Code[20];DimNo@1005 : Integer;ShowName@1006 : Boolean);
     VAR
+      ParentTempNameValueBuffer@1000 : TEMPORARY Record 823;
+      DimensionValue@1008 : Record 349;
       Indent@1002 : Integer;
       i@1001 : Integer;
       DimValueCode2@1011 : Code[20];
@@ -814,24 +666,34 @@
           TempDimValue2.INIT;
         DimValueCode2 := DimValueCode;
         Indent := TempDimValue2.Indentation;
-        AddAcc(Line,ShowName,TRUE,DimValueCode2,TempDimValue2.Name);
-        IF Indent <> MaxLevelDim[DimNo] THEN
-          FOR i := (Indent + 1) TO MaxLevelDim[DimNo] DO
-            AddAcc(Line,ShowName,TRUE,DimValueCode2,TempDimValue2.Name);
         IF (Indent <> 0) AND (DimValueCode2 <> '') THEN
           FOR i := Indent DOWNTO 1 DO BEGIN
             FindDimParent(DimValueCode2,DimCode);
             TempDimValue2.GET(DimCode,DimValueCode2);
-            AddAcc(Line,ShowName,FALSE,DimValueCode2,TempDimValue2.Name);
+            AddParentToBuffer(ParentTempNameValueBuffer,i,TempDimValue2.Code,TempDimValue2.Name);
           END;
+
+        IF ParentTempNameValueBuffer.FINDSET THEN
+          REPEAT
+            AddAcc(ShowName,ParentTempNameValueBuffer.Name,ParentTempNameValueBuffer.Value);
+          UNTIL ParentTempNameValueBuffer.NEXT = 0;
+
+        IF DimensionValue.GET(DimCode,DimValueCode) THEN;
+
+        IF DimensionValue.Indentation <> MaxLevelDim[DimNo] THEN
+          FOR i := DimensionValue.Indentation + 1 TO MaxLevelDim[DimNo] DO
+            AddAcc(ShowName,DimensionValue.Code,DimensionValue.Name);
+
+        AddAcc(ShowName,DimensionValue.Code,DimensionValue.Name);
       END ELSE
         FOR i := 0 TO MaxLevelDim[DimNo] DO
-          AddAcc(Line,FALSE,TRUE,'','');
-      EXIT(Line)
+          AddAcc(FALSE,'','');
     END;
 
-    LOCAL PROCEDURE FillOutGLAcc@5(GLAccNo@1001 : Code[20];ShowName@1005 : Boolean) Line@1009 : Text;
+    LOCAL PROCEDURE FillOutGLAcc@5(GLAccNo@1001 : Code[20];ShowName@1005 : Boolean);
     VAR
+      GLAccount@1003 : Record 15;
+      ParentTempNameValueBuffer@1002 : TEMPORARY Record 823;
       i@1004 : Integer;
       Indent@1008 : Integer;
       Account@1000 : Code[20];
@@ -839,24 +701,31 @@
       Account := GLAccNo;
       TempGLAcc3.GET(Account);
       TempGLAcc3.MARK(TRUE);
-      AddAcc(Line,ShowName,TRUE,TempGLAcc3."No.",TempGLAcc3.Name);
-
       Indent := TempGLAcc3.Indentation;
-      IF Indent <> MaxLevel THEN
-        FOR i := Indent + 1 TO MaxLevel DO
-          AddAcc(Line,ShowName,TRUE,TempGLAcc3."No.",TempGLAcc3.Name);
-
       IF Indent <> 0 THEN
         FOR i := Indent DOWNTO 1 DO BEGIN
           FindGLAccountParent(Account);
           TempGLAcc3.GET(Account);
-          AddAcc(Line,ShowName,FALSE,TempGLAcc3."No.",TempGLAcc3.Name);
+          AddParentToBuffer(ParentTempNameValueBuffer,i,TempGLAcc3."No.",TempGLAcc3.Name);
         END;
-      EXIT(Line)
+
+      IF ParentTempNameValueBuffer.FINDSET THEN
+        REPEAT
+          AddAcc(ShowName,ParentTempNameValueBuffer.Name,ParentTempNameValueBuffer.Value);
+        UNTIL ParentTempNameValueBuffer.NEXT = 0;
+
+      GLAccount.GET(GLAccNo);
+      IF GLAccount.Indentation <> MaxLevel THEN
+        FOR i := GLAccount.Indentation + 1 TO MaxLevel DO
+          AddAcc(ShowName,GLAccount."No.",GLAccount.Name);
+
+      AddAcc(ShowName,GLAccount."No.",GLAccount.Name);
     END;
 
-    LOCAL PROCEDURE FillOutCFAccount@1008(CFAccNo@1001 : Code[20];ShowName@1005 : Boolean) Line@1009 : Text;
+    LOCAL PROCEDURE FillOutCFAccount@1008(CFAccNo@1001 : Code[20];ShowName@1005 : Boolean);
     VAR
+      CashFlowAccount@1003 : Record 841;
+      ParentTempNameValueBuffer@1006 : TEMPORARY Record 823;
       i@1004 : Integer;
       Indent@1008 : Integer;
       Account@1000 : Code[20];
@@ -864,84 +733,102 @@
       Account := CFAccNo;
       TempCFAccount3.GET(Account);
       TempCFAccount3.MARK(TRUE);
-      AddAcc(Line,ShowName,TRUE,TempCFAccount3."No.",TempCFAccount3.Name);
 
       Indent := TempCFAccount2.Indentation;
-      IF Indent <> MaxLevel THEN
-        FOR i := Indent + 1 TO MaxLevel DO
-          AddAcc(Line,ShowName,TRUE,TempCFAccount3."No.",TempCFAccount3.Name);
-
       IF Indent <> 0 THEN
         FOR i := Indent DOWNTO 1 DO BEGIN
           FindCFAccountParent(Account);
           TempCFAccount3.GET(Account);
-          AddAcc(Line,ShowName,FALSE,TempCFAccount3."No.",TempCFAccount3.Name);
+          AddParentToBuffer(ParentTempNameValueBuffer,i,TempCFAccount3."No.",TempCFAccount3.Name);
         END;
-      EXIT(Line)
+
+      IF ParentTempNameValueBuffer.FINDSET THEN
+        REPEAT
+          AddAcc(ShowName,ParentTempNameValueBuffer.Name,ParentTempNameValueBuffer.Value);
+        UNTIL ParentTempNameValueBuffer.NEXT = 0;
+
+      CashFlowAccount.GET(CFAccNo);
+      IF CashFlowAccount.Indentation <> MaxLevel THEN
+        FOR i := CashFlowAccount.Indentation + 1 TO MaxLevel DO
+          AddAcc(ShowName,CashFlowAccount."No.",CashFlowAccount.Name);
+
+      AddAcc(ShowName,CashFlowAccount."No.",CashFlowAccount.Name);
     END;
 
-    LOCAL PROCEDURE FillOutBusUnit@11(BusUnitCode@1001 : Code[20];ShowName@1005 : Boolean) Line@1009 : Text[1024];
+    LOCAL PROCEDURE FillOutBusUnit@11(BusUnitCode@1001 : Code[20];ShowName@1005 : Boolean);
     BEGIN
       IF BusUnitCode <> '' THEN BEGIN
         BusUnit.GET(BusUnitCode);
         BusUnit.MARK(TRUE);
-        AddAcc(Line,ShowName,TRUE,BusUnit.Code,BusUnit.Name);
+        AddAcc(ShowName,BusUnit.Code,BusUnit.Name);
       END ELSE
-        AddAcc(Line,FALSE,TRUE,'','');
-      EXIT(Line)
+        AddAcc(FALSE,'','');
     END;
 
-    LOCAL PROCEDURE CheckNoOfRows@10(NoOfRows@1000 : Integer;VAR AnalysisView@1001 : Record 363);
+    LOCAL PROCEDURE FillCell@26(RowNo@1001 : Integer;ColumnNo@1002 : Integer;CellValueAsText@1003 : Text);
     BEGIN
-      IF ExcelVersion = '' THEN
-        IF NOT ISNULL(xlApp)THEN
-          ExcelVersion := COPYSTR(xlApp.Version,1,MAXSTRLEN(ExcelVersion));
-
-      IF (ExcelVersion < '12.0') AND (NoOfRows > 65000) THEN
-        ERROR(Text032,65000,AnalysisView.FIELDCAPTION("Date Compression"),AnalysisView.TABLECAPTION);
+      WITH TempExcelBuffer DO BEGIN
+        INIT;
+        VALIDATE("Row No.",RowNo);
+        VALIDATE("Column No.",ColumnNo);
+        "Cell Value as Text" := COPYSTR(CellValueAsText,1,MAXSTRLEN("Cell Value as Text"));
+        INSERT;
+      END;
     END;
 
-    LOCAL PROCEDURE GetDuplicateChars@18(NoOfChars@1000 : Integer;c@1003 : Text[1]) : Text[100];
+    LOCAL PROCEDURE FillNextCellInRow@82(CellValueAsText@1000 : Text);
     VAR
-      t@1001 : Text[100];
-      i@1002 : Integer;
+      RowNo@1001 : Integer;
+      ColumnNo@1002 : Integer;
     BEGIN
-      FOR i := 1 TO NoOfChars DO
-        t := t + c;
-      EXIT(t);
+      WITH TempExcelBuffer DO BEGIN
+        RowNo := "Row No.";
+        ColumnNo := "Column No." + 1;
+        INIT;
+        VALIDATE("Row No.",RowNo);
+        VALIDATE("Column No.",ColumnNo);
+        "Cell Value as Text" := COPYSTR(CellValueAsText,1,MAXSTRLEN("Cell Value as Text"));
+        INSERT;
+      END;
     END;
 
-    LOCAL PROCEDURE AddAcc@14(VAR Line@1005 : Text;ShowName@1002 : Boolean;AppendToLine@1003 : Boolean;Account@1000 : Code[20];AccName@1001 : Text[50]);
+    LOCAL PROCEDURE StartNewRow@32();
     VAR
-      Tab@1007 : Text[1];
-      s@1004 : Text[80];
+      RowNo@1001 : Integer;
     BEGIN
-      Tab[1] := 9;
+      RowNo := TempExcelBuffer."Row No." + 1;
+      TempExcelBuffer.INIT;
+      TempExcelBuffer.VALIDATE("Row No.",RowNo);
+      TempExcelBuffer.VALIDATE("Column No.",0);
+    END;
+
+    LOCAL PROCEDURE SetStartColumnNo@40(ColumntNo@1001 : Integer);
+    BEGIN
+      TempExcelBuffer."Column No." := ColumntNo;
+    END;
+
+    LOCAL PROCEDURE AddAcc@14(ShowName@1002 : Boolean;Account@1000 : Text;AccName@1001 : Text);
+    VAR
+      CellValueAsText@1004 : Text;
+    BEGIN
       IF Account = '' THEN
-        s := ''
+        CellValueAsText := ''
       ELSE
         IF ShowName THEN
-          s := Account + ' ' + AccName
+          CellValueAsText := Account + ' ' + AccName
         ELSE
-          s := AddAccPrefix(Account);
+          CellValueAsText := Account;
 
-      IF STRLEN(Line) + STRLEN(s) + 1 > MAXSTRLEN(Line) THEN
-        ERROR(Text038);
-
-      IF AppendToLine THEN
-        Line := Line + s + Tab
-      ELSE
-        Line := s + Tab + Line;
+      FillNextCellInRow(CellValueAsText);
     END;
 
-    LOCAL PROCEDURE AddAccPrefix@12(Acc@1000 : Code[20]) : Code[30];
+    LOCAL PROCEDURE AddParentToBuffer@12(VAR NameValueBuffer@1000 : Record 823;id@1003 : Integer;AccountNumber@1001 : Text[250];AccountName@1002 : Text[250]);
     BEGIN
-      IF AccNoPrefix = '' THEN
-        AccNoPrefix := '_NAV_'; // Used to ensure that Acc. No. and Dim values are formatted as text.
-
-      IF Acc[1] IN ['0'..'9'] THEN
-        EXIT(AccNoPrefix + Acc);
-      EXIT(Acc);
+      NameValueBuffer.INIT;
+      NameValueBuffer.ID := id;
+      NameValueBuffer.Name := AccountNumber;
+      NameValueBuffer.Value := AccountName;
+      NameValueBuffer.INSERT;
     END;
 
     LOCAL PROCEDURE GetPivotFieldAccountIndexValue@15(Level@1000 : Integer) : Text[250];
@@ -963,7 +850,7 @@
         ERROR(Text001);
     END;
 
-    LOCAL PROCEDURE SetOtherFilterToCorrectFilter@16(DraftFilter@1002 : Text;BusUnitFilter@1001 : Text;CashFlowFilter@1000 : Text);
+    LOCAL PROCEDURE SetOtherFilterToCorrectFilter@16(DraftFilter@1002 : Text;VAR BusUnitFilter@1001 : Text;VAR CashFlowFilter@1000 : Text);
     BEGIN
       IF GLAccountSource THEN
         BusUnitFilter := DraftFilter
@@ -1011,33 +898,40 @@
       END;
     END;
 
-    LOCAL PROCEDURE ProcessMarkedTempCFAccountRec@19(VAR NoOfRows@1000 : Integer;VAR Line2@1001 : Text;ShowName@1002 : Boolean;VAR TextFileStreamWriter@1003 : DotNet "'mscorlib'.System.IO.StreamWriter");
+    LOCAL PROCEDURE ProcessMarkedTempCFAccountRec@19(ShowName@1002 : Boolean);
     BEGIN
       REPEAT
         IF NOT TempCFAccount2.MARK THEN BEGIN
-          NoOfRows := NoOfRows + 1;
-          Line2 := FillOutCFAccount(TempCFAccount2."No.",ShowName);
-          TextFileStreamWriter.WriteLine(Line2);
+          FillOutCFAccount(TempCFAccount2."No.",ShowName);
+          StartNewRow;
         END;
       UNTIL TempCFAccount2.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE WriteDimLine@13(VAR Column@1000 : Text;Tab@1001 : Text[1];DimNo@1008 : Integer;DimFilter@1002 : Text;DimCode@1003 : Code[20];VAR NoOfRows@1004 : Integer;NoOfLeadingTabs@1007 : Integer;ShowName@1006 : Boolean);
-    VAR
-      Line2@1005 : Text;
+    LOCAL PROCEDURE WriteDimLine@13(DimNo@1008 : Integer;DimFilter@1002 : Text;DimCode@1003 : Code[20];NoOfLeadingColumns@1007 : Integer;ShowName@1006 : Boolean);
     BEGIN
-      Column := Column + Tab;
+      SetStartColumnNo(NoOfLeadingColumns);
       TempDimValue2.SETFILTER(Code,DimFilter);
       TempDimValue2.SETFILTER("Dimension Code",DimCode);
       TempDimValue2.SETRANGE("Dimension Value Type",TempDimValue2."Dimension Value Type"::Standard);
       IF TempDimValue2.FIND('-') THEN
         REPEAT
           IF NOT TempDimValue2.MARK THEN BEGIN
-            NoOfRows := NoOfRows + 1;
-            Line2 := FillOutDim(TempDimValue2.Code,DimCode,DimNo,ShowName);
-            TextFileStreamWriter.WriteLine(GetDuplicateChars(NoOfLeadingTabs,Tab) + Line2);
+            FillOutDim(TempDimValue2.Code,DimCode,DimNo,ShowName);
+            StartNewRow;
+            SetStartColumnNo(NoOfLeadingColumns);
           END;
         UNTIL TempDimValue2.NEXT = 0;
+    END;
+
+    PROCEDURE GetServerFileName@22() : Text;
+    BEGIN
+      EXIT(ServerFileName);
+    END;
+
+    PROCEDURE SetSkipDownload@43();
+    BEGIN
+      SkipDownload := TRUE;
     END;
 
     BEGIN

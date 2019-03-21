@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikellagerzeit - Wert;
                ENU=Item Age Composition - Value];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
                   NegPeriodLength@1000 : DateFormula;
                 BEGIN
@@ -21,6 +22,7 @@
                     PeriodStartDate[5 - i] := CALCDATE(NegPeriodLength,PeriodStartDate[6 - i]);
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -260,7 +262,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das Enddatum für den Bericht an. Der Bericht rechnet von diesem Datum aus rückwärts und richtet drei Perioden der Länge ein, die im Feld "Periodenlänge" festgelegt wurde.;
                              ENU=Specifies the end date of the report. The report calculates backwards from this date and sets up three periods of the length specified in the Period Length field.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodStartDate[5];
                   OnValidate=BEGIN
                                IF PeriodStartDate[5] = 0D THEN
@@ -274,7 +276,7 @@
                              ENU=Period Length];
                   ToolTipML=[DEU=Gibt die Länge der drei Perioden im Bericht an.;
                              ENU=Specifies the length of the three periods in the report.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength;
                   OnValidate=BEGIN
                                IF FORMAT(PeriodLength) = '' THEN

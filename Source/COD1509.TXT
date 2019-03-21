@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -73,7 +73,7 @@
 
       FilterToActiveNotificationEntries(NotificationEntry);
 
-      NotificationSetup.GetNotificationSetup(NotificationType);
+      NotificationSetup.GetNotificationSetupForUser(NotificationType,NotificationEntry."Recipient User ID");
 
       CASE NotificationSetup."Notification Method" OF
         NotificationSetup."Notification Method"::Email:
@@ -193,7 +193,6 @@
       Body := DocumentName + ' ' + ActionText;
     END;
 
-    [Internal]
     PROCEDURE GetHTMLBodyText@11(VAR NotificationEntry@1001 : Record 1511;VAR BodyTextOut@1003 : Text) : Boolean;
     VAR
       ReportLayoutSelection@1000 : Record 9651;

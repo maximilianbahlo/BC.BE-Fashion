@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
              END;
 
     OnDelete=VAR
+               Item@1001 : Record 27;
                ServiceLine2@1000 : Record 5902;
              BEGIN
                TestStatusOpen;
@@ -62,7 +63,7 @@
 
                ReserveServLine.DeleteLine(Rec);
                IF (Type = Type::Item) AND Item.GET("No.") THEN
-                 NonstockItemMgt.DelNonStockFSM(Rec);
+                 CatalogItemMgt.DelNonStockFSM(Rec);
 
                IF (Type <> Type::" ") AND
                   (("Contract No." <> '') OR
@@ -148,9 +149,10 @@
                                                    OptionString=[ ,Item,Resource,Cost,G/L Account] }
     { 6   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account"
-                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Type=CONST(Inventory))
-                                                                 ELSE IF (Type=CONST(Resource)) Resource
-                                                                 ELSE IF (Type=CONST(Cost)) "Service Cost";
+                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Type=FILTER(Inventory|Non-Inventory),
+                                                                                                        Blocked=CONST(No))
+                                                                                                        ELSE IF (Type=CONST(Resource)) Resource
+                                                                                                        ELSE IF (Type=CONST(Cost)) "Service Cost";
                                                    OnValidate=BEGIN
                                                                 CheckIfCanBeModified;
 
@@ -243,11 +245,19 @@
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 7   ;   ;Location Code       ;Code10        ;TableRelation=Location;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                Item@1000 : Record 27;
+                                                              BEGIN
                                                                 TestStatusOpen;
                                                                 UpdateWithWarehouseShip;
                                                                 GetServHeader;
                                                                 IF Type = Type::Item THEN BEGIN
+                                                                  // Location code in allowed only for inventoriable items
+                                                                  IF "Location Code" <> '' THEN BEGIN
+                                                                    GetItem(Item);
+                                                                    Item.TESTFIELD(Type,Item.Type::Inventory);
+                                                                  END;
+
                                                                   IF Quantity <> 0 THEN
                                                                     WhseValidateSourceLine.ServiceLineVerifyChange(Rec,xRec);
                                                                   IF "Location Code" <> xRec."Location Code" THEN BEGIN
@@ -275,6 +285,7 @@
     { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
                                                               ENU=Unit of Measure] }
     { 15  ;   ;Quantity            ;Decimal       ;OnValidate=VAR
+                                                                Item@1001 : Record 27;
                                                                 ItemLedgEntry@1000 : Record 32;
                                                               BEGIN
                                                                 GetServHeader;
@@ -325,7 +336,7 @@
                                                                   UpdateReservation(FIELDNO(Quantity));
                                                                   UpdateWithWarehouseShip;
                                                                   IF ("Quantity (Base)" * xRec."Quantity (Base)" <= 0) AND ("No." <> '') THEN BEGIN
-                                                                    GetItem;
+                                                                    GetItem(Item);
                                                                     IF (Item."Costing Method" = Item."Costing Method"::Standard) AND NOT IsShipment THEN
                                                                       GetUnitCost;
                                                                   END;
@@ -454,14 +465,16 @@
                                                    AutoFormatType=2;
                                                    AutoFormatExpr="Currency Code";
                                                    CaptionClass=GetCaptionClass(FIELDNO("Unit Price")) }
-    { 23  ;   ;Unit Cost (LCY)     ;Decimal       ;OnValidate=BEGIN
+    { 23  ;   ;Unit Cost (LCY)     ;Decimal       ;OnValidate=VAR
+                                                                Item@1000 : Record 27;
+                                                              BEGIN
                                                                 GetServHeader;
                                                                 Currency.Initialize("Currency Code");
                                                                 IF "Unit Cost (LCY)" <> xRec."Unit Cost (LCY)" THEN
                                                                   IF (CurrFieldNo = FIELDNO("Unit Cost (LCY)")) AND
                                                                      (Type = Type::Item) AND ("No." <> '') AND ("Quantity (Base)" <> 0)
                                                                   THEN BEGIN
-                                                                    GetItem;
+                                                                    GetItem(Item);
                                                                     IF (Item."Costing Method" = Item."Costing Method"::Standard) AND NOT IsShipment THEN BEGIN
                                                                       IF "Document Type" IN ["Document Type"::"Credit Memo"] THEN
                                                                         ERROR(
@@ -527,14 +540,7 @@
                                                                 GetServHeader;
                                                                 TESTFIELD(Quantity);
                                                                 IF "Line Discount Amount" <> xRec."Line Discount Amount" THEN
-                                                                  IF ROUND(CalcChargeableQty * "Unit Price",Currency."Amount Rounding Precision") <> 0 THEN
-                                                                    "Line Discount %" :=
-                                                                      ROUND(
-                                                                        "Line Discount Amount" /
-                                                                        ROUND(CalcChargeableQty * "Unit Price",
-                                                                          Currency."Amount Rounding Precision") * 100,0.00001)
-                                                                  ELSE
-                                                                    "Line Discount %" := 0;
+                                                                  UpdateLineDiscPct;
                                                                 "Inv. Discount Amount" := 0;
                                                                 "Inv. Disc. Amount to Invoice" := 0;
                                                                 VALIDATE("Line Discount %");
@@ -991,7 +997,7 @@
                                                                   "VAT Calculation Type"::"Full VAT":
                                                                     TESTFIELD(Type,Type::Cost);
                                                                 END;
-
+                                                                GetServHeader;
                                                                 IF ServHeader."Prices Including VAT" AND (Type IN [Type::Item,Type::Resource]) THEN
                                                                   "Unit Price" :=
                                                                     ROUND(
@@ -1024,7 +1030,9 @@
                                                               ENU=Reserved Quantity];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 96  ;   ;Reserve             ;Option        ;OnValidate=BEGIN
+    { 96  ;   ;Reserve             ;Option        ;OnValidate=VAR
+                                                                Item@1000 : Record 27;
+                                                              BEGIN
                                                                 IF Reserve <> Reserve::Never THEN BEGIN
                                                                   TESTFIELD(Type,Type::Item);
                                                                   TESTFIELD("No.");
@@ -1034,7 +1042,7 @@
                                                                   TESTFIELD("Reserved Qty. (Base)",0);
 
                                                                 IF xRec.Reserve = Reserve::Always THEN BEGIN
-                                                                  GetItem;
+                                                                  GetItem(Item);
                                                                   IF Item.Reserve = Item.Reserve::Always THEN
                                                                     TESTFIELD(Reserve,Reserve::Always);
                                                                 END;
@@ -1088,6 +1096,15 @@
     { 106 ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
+    { 145 ;   ;Pmt. Discount Amount;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD(Quantity);
+                                                                UpdateAmounts;
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontobetrag;
+                                                              ENU=Pmt. Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    OnValidate=BEGIN
                                                                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
@@ -1204,6 +1221,7 @@
                                                    AutoFormatExpr="Currency Code" }
     { 5402;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
                                                    OnValidate=VAR
+                                                                Item@1001 : Record 27;
                                                                 ItemVariant@1000 : Record 5401;
                                                               BEGIN
                                                                 IF "Variant Code" <> '' THEN
@@ -1229,7 +1247,7 @@
 
                                                                 IF "Variant Code" = '' THEN BEGIN
                                                                   IF Type = Type::Item THEN BEGIN
-                                                                    Item.GET("No.");
+                                                                    GetItem(Item);
                                                                     Description := Item.Description;
                                                                     "Description 2" := Item."Description 2";
                                                                     GetItemTranslation;
@@ -1315,6 +1333,7 @@
                                                                  ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
                                                                  ELSE "Unit of Measure";
                                                    OnValidate=VAR
+                                                                Item@1002 : Record 27;
                                                                 UnitOfMeasure@1003 : Record 204;
                                                                 UnitOfMeasureTranslation@1000 : Record 5402;
                                                                 ResUnitofMeasure@1001 : Record 205;
@@ -1343,7 +1362,7 @@
                                                                     BEGIN
                                                                       IF Quantity <> 0 THEN
                                                                         WhseValidateSourceLine.ServiceLineVerifyChange(Rec,xRec);
-                                                                      GetItem;
+                                                                      GetItem(Item);
                                                                       GetUnitCost;
                                                                       UpdateUnitPrice(FIELDNO("Unit of Measure Code"));
                                                                       "Gross Weight" := Item."Gross Weight" * "Qty. per Unit of Measure";
@@ -1465,12 +1484,12 @@
     { 5709;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
                                                    CaptionML=[DEU=Artikelkategoriencode;
                                                               ENU=Item Category Code] }
-    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalogartikel;
-                                                              ENU=Nonstock];
+    { 5710;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalog;
+                                                              ENU=Catalog];
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
@@ -1653,7 +1672,7 @@
 
                                                    CaptionML=[DEU=Serviceartikelzeilennr.;
                                                               ENU=Service Item Line No.] }
-    { 5905;   ;Service Item Serial No.;Code20     ;OnValidate=BEGIN
+    { 5905;   ;Service Item Serial No.;Code50     ;OnValidate=BEGIN
                                                                 IF "Service Item Serial No." <> '' THEN BEGIN
                                                                   ServItemLine.RESET;
                                                                   ServItemLine.SETRANGE("Document Type","Document Type");
@@ -2102,7 +2121,7 @@
                                                                   UpdateUnitPrice(FIELDNO("Return Reason Code"));
 
                                                                 IF ReturnReason.GET("Return Reason Code") THEN BEGIN
-                                                                  IF ReturnReason."Default Location Code" <> '' THEN
+                                                                  IF (ReturnReason."Default Location Code" <> '') AND (NOT IsNonInventoriableItem) THEN
                                                                     VALIDATE("Location Code",ReturnReason."Default Location Code");
                                                                   IF ReturnReason."Inventory Value Zero" THEN BEGIN
                                                                     VALIDATE("Unit Cost (LCY)",0);
@@ -2186,7 +2205,7 @@
       Text009@1009 : TextConst 'DEU=Sie haben das Feld %1 geändert.\Möchten Sie fortfahren?;ENU=You have changed the value of the field %1.\Do you want to continue ?';
       Text010@1010 : TextConst 'DEU=%1 kann nicht weniger als %2 sein.;ENU=%1 cannot be less than %2.';
       Text011@1011 : TextConst 'DEU=Wenn Sie einen %1 ersetzen, muss die Menge 1 sein.;ENU=When replacing a %1 the quantity must be 1.';
-      Text012@1087 : TextConst 'DEU=Automatische Reservierung nicht möglich.\Möchten Sie die Artikel manuell reservieren?;ENU=Automatic reservation is not possible.\Do you want to reserve items manually?';
+      ManualReserveQst@1087 : TextConst 'DEU=Automatische Reservierung nicht möglich.\Möchten Sie die Artikel manuell reservieren?;ENU=Automatic reservation is not possible.\Do you want to reserve items manually?';
       Text013@1013 : TextConst 'DEU=" muss 0 sein, wenn %1 %2 ist.";ENU=" must be 0 when %1 is %2."';
       Text015@1015 : TextConst 'DEU=Sie haben bereits %1 %2 als Ersatz gewählt.;ENU=You have already selected %1 %2 for replacement.';
       Text016@1083 : TextConst 'DEU=Sie können nicht mehr als %1 Einheiten liefern.;ENU=You cannot ship more than %1 units.';
@@ -2198,7 +2217,6 @@
       ServHeader@1026 : Record 5900;
       ServItem@1028 : Record 5940;
       ServItemLine@1030 : Record 5901;
-      Item@1033 : Record 27;
       Resource@1089 : Record 156;
       Location@1017 : Record 14;
       FaultReasonCode@1037 : Record 5917;
@@ -2209,7 +2227,7 @@
       DimMgt@1058 : Codeunit 408;
       SalesTaxCalculate@1061 : Codeunit 398;
       UOMMgt@1062 : Codeunit 5402;
-      NonstockItemMgt@1064 : Codeunit 5703;
+      CatalogItemMgt@1064 : Codeunit 5703;
       ReserveServLine@1066 : Codeunit 99000842;
       WhseValidateSourceLine@1056 : Codeunit 5777;
       Select@1069 : Integer;
@@ -2251,6 +2269,7 @@
       Text053@1020 : TextConst 'DEU=Sie können die Serviceposition nicht ändern, da mindestens ein Serviceposten für diese Position vorhanden ist.;ENU=You cannot modify the service line because one or more service entries exist for this line.';
       IsCustCrLimitChecked@1049 : Boolean;
       LocationChangedMsg@1055 : TextConst '@@@="%1 = Item No., %2 = Item serial No., %3 = Location code";DEU=Der Artikel %1 mit der Seriennummer %2 wird für den Ort %3 gespeichert. Das Feld "Lagerortcode" in der Servicezeile wird aktualisiert.;ENU=Item %1 with serial number %2 is stored on location %3. The Location Code field on the service line will be updated.';
+      LineDiscountPctErr@1022 : TextConst 'DEU=Der Wert im "Zeilenrabatt %" muss zwischen 0 und 100 liegen.;ENU=The value in the Line Discount % field must be between 0 and 100.';
 
     LOCAL PROCEDURE CheckItemAvailable@3(CalledByFieldNo@1000 : Integer);
     VAR
@@ -2338,6 +2357,7 @@
 
     LOCAL PROCEDURE ReplaceServItem@8() : Boolean;
     VAR
+      Item@1003 : Record 27;
       ServItemReplacement@1000 : Page 5985;
       SerialNo@1001 : Code[20];
       VariantCode@1002 : Code[10];
@@ -2350,6 +2370,7 @@
       IF ServItemReplacement.RUNMODAL = ACTION::OK THEN BEGIN
         SerialNo := ServItemReplacement.ReturnSerialNo;
         VariantCode := ServItemReplacement.ReturnVariantCode;
+        GetItem(Item);
         IF SerialNo = '' THEN
           CheckItemTrackingCode(Item)
         ELSE
@@ -2409,6 +2430,8 @@
     END;
 
     LOCAL PROCEDURE ErrorIfAlreadySelectedSI@107(ServItemLineNo@1000 : Integer);
+    VAR
+      Item@1001 : Record 27;
     BEGIN
       IF "Document Type" <> "Document Type"::Order THEN
         EXIT;
@@ -2480,7 +2503,6 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE UpdateAmounts@13();
     VAR
       CustCheckCrLimit@1000 : Codeunit 312;
@@ -2512,11 +2534,10 @@
       UpdateRemainingCostsAndAmounts;
     END;
 
-    LOCAL PROCEDURE GetItem@12();
+    LOCAL PROCEDURE GetItem@12(VAR Item@1000 : Record 27);
     BEGIN
       TESTFIELD("No.");
-      IF "No." <> Item."No." THEN
-        Item.GET("No.");
+      Item.GET("No.");
     END;
 
     LOCAL PROCEDURE GetDate@22() : Date;
@@ -2579,7 +2600,7 @@
       "Location Code" := '';
       IF Type = Type::Resource THEN
         "Location Code" := ServOrderMgt.FindResLocationCode("No.",ServHeader."Order Date");
-      IF "Location Code" = '' THEN
+      IF ("Location Code" = '') AND (NOT IsNonInventoriableItem) THEN
         "Location Code" := ServHeader."Location Code";
       IF Type = Type::Item THEN BEGIN
         IF (xRec."No." <> "No.") AND (Quantity <> 0) THEN
@@ -2602,7 +2623,6 @@
       OnAfterAssignHeaderValues(Rec,ServHeader);
     END;
 
-    [Internal]
     PROCEDURE UpdateUnitPrice@19(CalledByFieldNo@1000 : Integer);
     VAR
       SalesPriceCalcMgt@1001 : Codeunit 7000;
@@ -2663,6 +2683,7 @@
     [External]
     PROCEDURE AutoReserve@39();
     VAR
+      ServiceMgtSetup@1003 : Record 5911;
       ReservMgt@1002 : Codeunit 99000845;
       QtyToReserve@1000 : Decimal;
       QtyToReserveBase@1001 : Decimal;
@@ -2676,9 +2697,10 @@
         ReservMgt.SetServLine(Rec);
         ReservMgt.AutoReserve(FullAutoReservation,'',"Order Date",QtyToReserve,QtyToReserveBase);
         FIND;
-        IF NOT FullAutoReservation THEN BEGIN
+        ServiceMgtSetup.GET;
+        IF (NOT FullAutoReservation) AND (NOT ServiceMgtSetup."Skip Manual Reservation") THEN BEGIN
           COMMIT;
-          IF CONFIRM(Text012,TRUE) THEN BEGIN
+          IF CONFIRM(ManualReserveQst,TRUE) THEN BEGIN
             ShowReservation;
             FIND;
           END;
@@ -2729,7 +2751,7 @@
     BEGIN
       TESTFIELD(Type,Type::Item);
       TESTFIELD("No.",'');
-      IF PAGE.RUNMODAL(PAGE::"Nonstock Item List",NonstockItem) = ACTION::LookupOK THEN BEGIN
+      IF PAGE.RUNMODAL(PAGE::"Catalog Item List",NonstockItem) = ACTION::LookupOK THEN BEGIN
         NonstockItem.TESTFIELD("Item Template Code");
         ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Item);
         ConfigTemplateHeader.SETRANGE(Code,NonstockItem."Item Template Code");
@@ -2740,7 +2762,7 @@
         TestConfigTemplateLineField(NonstockItem."Item Template Code",ItemTemplate.FIELDNO("Inventory Posting Group"));
 
         "No." := NonstockItem."Entry No.";
-        NonstockItemMgt.NonStockFSM(Rec);
+        CatalogItemMgt.NonStockFSM(Rec);
         VALIDATE("No.","No.");
         VALIDATE("Unit Price",NonstockItem."Unit Price");
       END;
@@ -2761,6 +2783,11 @@
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    PROCEDURE CalcLineAmount@163() : Decimal;
+    BEGIN
+      EXIT("Line Amount" - "Inv. Discount Amount");
     END;
 
     LOCAL PROCEDURE CopyFromCost@94();
@@ -2828,10 +2855,13 @@
     END;
 
     LOCAL PROCEDURE CopyFromItem@93();
+    VAR
+      Item@1000 : Record 27;
     BEGIN
-      GetItem;
+      GetItem(Item);
       Item.TESTFIELD(Blocked,FALSE);
-      Item.TESTFIELD("Inventory Posting Group");
+      IF Item.IsInventoriableType THEN
+        Item.TESTFIELD("Inventory Posting Group");
       Item.TESTFIELD("Gen. Prod. Posting Group");
       Description := Item.Description;
       "Description 2" := Item."Description 2";
@@ -2845,7 +2875,6 @@
       "Tax Group Code" := Item."Tax Group Code";
       "Posting Group" := Item."Inventory Posting Group";
       "Item Category Code" := Item."Item Category Code";
-      "Product Group Code" := Item."Product Group Code";
       "Variant Code" := '';
       Nonstock := Item."Created From Nonstock Item";
       "Unit of Measure Code" := Item."Sales Unit of Measure";
@@ -2871,7 +2900,7 @@
         "Warranty Disc. %" := 0;
       END;
 
-      OnAfterAssignItemValues(Rec,Item);
+      OnAfterAssignItemValues(Rec,Item,xRec,CurrFieldNo);
     END;
 
     LOCAL PROCEDURE CopyFromServItem@96();
@@ -2955,7 +2984,6 @@
       OnAfterAssignResourceValues(Rec,Res);
     END;
 
-    [Internal]
     PROCEDURE ShowItemSub@30();
     VAR
       ItemSubstMgt@1000 : Codeunit 5701;
@@ -3091,10 +3119,12 @@
 
     [External]
     PROCEDURE GetUnitCost@5808();
+    VAR
+      Item@1000 : Record 27;
     BEGIN
       TESTFIELD(Type,Type::Item);
       TESTFIELD("No.");
-      GetItem;
+      GetItem(Item);
       "Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code");
       IF GetSKU THEN
         VALIDATE("Unit Cost (LCY)",SKU."Unit Cost" * "Qty. per Unit of Measure")
@@ -3143,14 +3173,14 @@
         "Shipped Not Invoiced (LCY)" := 0;
       END ELSE BEGIN
         GetServHeader;
-        AmountInclVAT := "Line Amount" - "Inv. Discount Amount";
+        AmountInclVAT := CalcLineAmount;
         IF NOT ServHeader."Prices Including VAT" THEN
           IF "VAT Calculation Type" = "VAT Calculation Type"::"Sales Tax" THEN
             AmountInclVAT := AmountInclVAT +
               ROUND(
                 SalesTaxCalculate.CalculateTax(
                   "Tax Area Code","Tax Group Code","Tax Liable",ServHeader."Posting Date",
-                  "Line Amount" - "Inv. Discount Amount","Quantity (Base)",ServHeader."Currency Factor"),
+                  CalcLineAmount,"Quantity (Base)",ServHeader."Currency Factor"),
                 Currency."Amount Rounding Precision")
           ELSE
             AmountInclVAT :=
@@ -3267,7 +3297,8 @@
         Resource.GET("No.");
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@34(FieldNumber@1000 : Integer) : Text[80];
+    [External]
+    PROCEDURE GetCaptionClass@34(FieldNumber@1000 : Integer) : Text[80];
     BEGIN
       IF NOT ServHeader.GET("Document Type","Document No.") THEN BEGIN
         ServHeader."No." := '';
@@ -3344,12 +3375,11 @@
             "VAT Calculation Type"::"Reverse Charge VAT":
               BEGIN
                 Amount :=
-                  (TotalLineAmount - TotalInvDiscAmount + "Line Amount" - "Inv. Discount Amount") / (1 + "VAT %" / 100) -
+                  (TotalLineAmount - TotalInvDiscAmount + CalcLineAmount) / (1 + "VAT %" / 100) -
                   TotalAmount;
                 "VAT Base Amount" :=
                   ROUND(
-                    Amount * (1 - ServHeader."VAT Base Discount %" / 100),
-                    Currency."Amount Rounding Precision");
+                    Amount * (1 - ServHeader."VAT Base Discount %" / 100),Currency."Amount Rounding Precision");
                 "Amount Including VAT" :=
                   ROUND(TotalAmount + Amount +
                     (TotalAmount + Amount) * (1 - ServHeader."VAT Base Discount %" / 100) * "VAT %" / 100 -
@@ -3383,16 +3413,16 @@
           CASE "VAT Calculation Type" OF
             "VAT Calculation Type"::"Normal VAT",
             "VAT Calculation Type"::"Reverse Charge VAT":
-              VALIDATE(Amount,ROUND("Line Amount" - "Inv. Discount Amount",Currency."Amount Rounding Precision"));
+              VALIDATE(Amount,ROUND(CalcLineAmount,Currency."Amount Rounding Precision"));
             "VAT Calculation Type"::"Full VAT":
               BEGIN
                 Amount := 0;
                 "VAT Base Amount" := 0;
-                "Amount Including VAT" := "Line Amount" - "Inv. Discount Amount";
+                "Amount Including VAT" := CalcLineAmount;
               END;
             "VAT Calculation Type"::"Sales Tax":
               BEGIN
-                Amount := ROUND("Line Amount" - "Inv. Discount Amount",Currency."Amount Rounding Precision");
+                Amount := ROUND(CalcLineAmount,Currency."Amount Rounding Precision");
                 "VAT Base Amount" := Amount;
                 "Amount Including VAT" :=
                   TotalAmount + Amount +
@@ -3579,6 +3609,8 @@
           VATAmountLine."Calculated VAT Amount" := VATAmountLine."Calculated VAT Amount" + TotalVATAmount;
           VATAmountLine.MODIFY;
         END;
+
+      OnAfterCalcVATAmountLines(ServHeader,ServiceLine,VATAmountLine,QtyType);
     END;
 
     LOCAL PROCEDURE GetAbsMin@56(QTyToHandle@1000 : Decimal;QtyHandled@1001 : Decimal) : Decimal;
@@ -3606,10 +3638,8 @@
     BEGIN
       IF QtyType = QtyType::Shipping THEN
         EXIT;
-      IF ServHeader."Currency Code" = '' THEN
-        Currency.InitRoundingPrecision
-      ELSE
-        Currency.GET(ServHeader."Currency Code");
+
+      Currency.Initialize(ServHeader."Currency Code");
 
       TempVATAmountLineRemainder.DELETEALL;
 
@@ -3665,22 +3695,16 @@
 
               IF QtyType = QtyType::General THEN
                 IF ServHeader."Prices Including VAT" THEN BEGIN
-                  IF (VATAmountLine."Line Amount" - VATAmountLine."Invoice Discount Amount" = 0) OR
-                     ("Line Amount" = 0)
-                  THEN BEGIN
+                  IF (VATAmountLine.CalcLineAmount = 0) OR ("Line Amount" = 0) THEN BEGIN
                     VATAmount := 0;
                     NewAmountIncludingVAT := 0;
                   END ELSE BEGIN
                     VATAmount :=
                       TempVATAmountLineRemainder."VAT Amount" +
-                      VATAmountLine."VAT Amount" *
-                      ("Line Amount" - "Inv. Discount Amount") /
-                      (VATAmountLine."Line Amount" - VATAmountLine."Invoice Discount Amount");
+                      VATAmountLine."VAT Amount" * CalcLineAmount / VATAmountLine.CalcLineAmount;
                     NewAmountIncludingVAT :=
                       TempVATAmountLineRemainder."Amount Including VAT" +
-                      VATAmountLine."Amount Including VAT" *
-                      ("Line Amount" - "Inv. Discount Amount") /
-                      (VATAmountLine."Line Amount" - VATAmountLine."Invoice Discount Amount");
+                      VATAmountLine."Amount Including VAT" * CalcLineAmount / VATAmountLine.CalcLineAmount;
                   END;
                   NewAmount :=
                     ROUND(NewAmountIncludingVAT,Currency."Amount Rounding Precision") -
@@ -3691,11 +3715,11 @@
                       Currency."Amount Rounding Precision");
                 END ELSE BEGIN
                   IF "VAT Calculation Type" = "VAT Calculation Type"::"Full VAT" THEN BEGIN
-                    VATAmount := "Line Amount" - "Inv. Discount Amount";
+                    VATAmount := CalcLineAmount;
                     NewAmount := 0;
                     NewVATBaseAmount := 0;
                   END ELSE BEGIN
-                    NewAmount := "Line Amount" - "Inv. Discount Amount";
+                    NewAmount := CalcLineAmount;
                     NewVATBaseAmount :=
                       ROUND(
                         NewAmount * (1 - ServHeader."VAT Base Discount %" / 100),
@@ -3710,13 +3734,12 @@
                   NewAmountIncludingVAT := NewAmount + ROUND(VATAmount,Currency."Amount Rounding Precision");
                 END
               ELSE BEGIN
-                IF (VATAmountLine."Line Amount" - VATAmountLine."Invoice Discount Amount") = 0 THEN
+                IF VATAmountLine.CalcLineAmount = 0 THEN
                   VATDifference := 0
                 ELSE
                   VATDifference :=
                     TempVATAmountLineRemainder."VAT Difference" +
-                    VATAmountLine."VAT Difference" * (LineAmountToInvoice - InvDiscAmount) /
-                    (VATAmountLine."Line Amount" - VATAmountLine."Invoice Discount Amount");
+                    VATAmountLine."VAT Difference" * (LineAmountToInvoice - InvDiscAmount) / VATAmountLine.CalcLineAmount;
                 IF LineAmountToInvoice = 0 THEN
                   "VAT Difference" := 0
                 ELSE
@@ -3743,6 +3766,8 @@
         SETRANGE("Qty. to Invoice");
         SETRANGE("Qty. to Ship");
       END;
+
+      OnAfterUpdateVATOnLines(ServHeader,ServiceLine,VATAmountLine,QtyType);
     END;
 
     LOCAL PROCEDURE CalcUnitCost@5809(ItemLedgEntry@1000 : Record 32) : Decimal;
@@ -4472,6 +4497,18 @@
       DELETE;
     END;
 
+    PROCEDURE IsNonInventoriableItem@112() : Boolean;
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      IF Type <> Type::Item THEN
+        EXIT(FALSE);
+      IF "No." = '' THEN
+        EXIT(FALSE);
+      GetItem(Item);
+      EXIT(Item.IsNonInventoriableType);
+    END;
+
     LOCAL PROCEDURE UpdateDimSetupFromDimSetID@85(VAR TableID@1001 : ARRAY [10] OF Integer;VAR No@1004 : ARRAY [10] OF Code[20];InheritFromDimSetID@1000 : Integer);
     VAR
       TempDimSetEntry@1002 : TEMPORARY Record 480;
@@ -4531,6 +4568,21 @@
       END;
     END;
 
+    LOCAL PROCEDURE UpdateLineDiscPct@97();
+    VAR
+      LineDiscountPct@1000 : Decimal;
+    BEGIN
+      IF ROUND(CalcChargeableQty * "Unit Price",Currency."Amount Rounding Precision") <> 0 THEN BEGIN
+        LineDiscountPct := ROUND(
+            "Line Discount Amount" / ROUND(CalcChargeableQty * "Unit Price",Currency."Amount Rounding Precision") * 100,
+            0.00001);
+        IF NOT (LineDiscountPct IN [0..100]) THEN
+          ERROR(LineDiscountPctErr);
+        "Line Discount %" := LineDiscountPct;
+      END ELSE
+        "Line Discount %" := 0;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterAssignHeaderValues@134(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900);
     BEGIN
@@ -4552,7 +4604,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAssignItemValues@136(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27);
+    LOCAL PROCEDURE OnAfterAssignItemValues@136(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27;xServiceLine@1002 : Record 5902;FieldNo@1003 : Integer);
     BEGIN
     END;
 
@@ -4577,6 +4629,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateVATOnLines@104(VAR ServHeader@1003 : Record 5900;VAR ServiceLine@1002 : Record 5902;VAR VATAmountLine@1001 : Record 290;QtyType@1000 : 'General,Invoicing,Shipping');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcVATAmountLines@100(VAR ServHeader@1002 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR VATAmountLine@1000 : Record 290;QtyType@1003 : 'General,Invoicing,Shipping,Consuming');
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInitOutstandingAmount@132(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900;Currency@1002 : Record 4);
     BEGIN
     END;
@@ -4597,7 +4659,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@17(VAR ServiceLine@1000 : Record 5902;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@17(VAR ServiceLine@1000 : Record 5902;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

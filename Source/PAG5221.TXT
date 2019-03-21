@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       Image=ViewComments;
                       OnAction=VAR
                                  HRConfidentialCommentLine@1000 : Record 5219;
@@ -52,19 +52,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zum Definieren der Art vertraulicher Zuordnungen an.;
                            ENU=Specifies a code to define the type of confidential information.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr="Confidential Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der vertraulichen Zuordnungen an.;
                            ENU=Specifies a description of the confidential information.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#BasicHR;
                 SourceExpr=Description }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Bemerkung dem Posten zugeordnet ist.;
                            ENU=Specifies if a comment is associated with the entry.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
     { 1900000007;0;Container;

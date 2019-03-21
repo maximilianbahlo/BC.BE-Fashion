@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Änd.-Protokoll Einr. (Feld);
                ENU=Change Log Setup (Field)];
   }

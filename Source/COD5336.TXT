@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -80,12 +80,14 @@
         REPEAT
           AnyFieldWasModified :=
             AnyFieldWasModified OR
-            TransferField("Source Field No.","Destination Field No.","Constant Value","Validate Destination Field");
+            TransferField(
+              "Source Field No.","Destination Field No.","Constant Value",
+              "Not Null","Validate Destination Field");
         UNTIL NEXT = 0;
       END;
     END;
 
-    LOCAL PROCEDURE TransferField@11(SourceFieldNo@1004 : Integer;DestinationFieldNo@1005 : Integer;ConstantValue@1003 : Text;ValidateDestinationField@1007 : Boolean) : Boolean;
+    LOCAL PROCEDURE TransferField@11(SourceFieldNo@1004 : Integer;DestinationFieldNo@1005 : Integer;ConstantValue@1003 : Text;SkipNullValue@1000 : Boolean;ValidateDestinationField@1007 : Boolean) : Boolean;
     VAR
       SourceFieldRef@1001 : FieldRef;
       DestinationFieldRef@1002 : FieldRef;
@@ -99,12 +101,12 @@
         IF FORMAT(SourceFieldRef.CLASS,0,9) = 'FlowField' THEN
           SourceFieldRef.CALCFIELD;
         IF (NOT ParameterOnlyModified) OR IsFieldModified(SourceFieldRef,DestinationFieldRef) THEN
-          EXIT(TransferFieldData(SourceFieldRef,DestinationFieldRef,ValidateDestinationField));
+          EXIT(TransferFieldData(SourceFieldRef,DestinationFieldRef,ValidateDestinationField,SkipNullValue));
       END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE TransferFieldData@6(VAR SourceFieldRef@1000 : FieldRef;VAR DestinationFieldRef@1001 : FieldRef;ValidateDestinationField@1002 : Boolean) : Boolean;
+    LOCAL PROCEDURE TransferFieldData@6(VAR SourceFieldRef@1000 : FieldRef;VAR DestinationFieldRef@1001 : FieldRef;ValidateDestinationField@1002 : Boolean;SkipNullGUID@1004 : Boolean) : Boolean;
     VAR
       NewValue@1005 : Variant;
       IsValueFound@1006 : Boolean;
@@ -112,11 +114,15 @@
     BEGIN
       // OnTransferFieldData is an event for handling an exceptional mapping that is not implemented by integration records
       OnTransferFieldData(SourceFieldRef,DestinationFieldRef,NewValue,IsValueFound,NeedsConversion);
-      IF IsValueFound THEN BEGIN
-        IF NOT NeedsConversion THEN
+      IF NOT IsValueFound THEN
+        NewValue := SourceFieldRef.VALUE
+      ELSE
+        IF NOT NeedsConversion THEN BEGIN
+          IF SkipNullGUID AND NewValue.ISGUID THEN
+            IF ISNULLGUID(NewValue) THEN
+              EXIT(FALSE);
           EXIT(SetDestinationValue(DestinationFieldRef,NewValue,ValidateDestinationField));
-      END ELSE
-        NewValue := SourceFieldRef.VALUE;
+        END;
 
       IF NOT NeedsConversion AND
          (SourceFieldRef.TYPE = DestinationFieldRef.TYPE) AND (DestinationFieldRef.LENGTH >= SourceFieldRef.LENGTH)
@@ -139,7 +145,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnTransferFieldData@10(SourceFieldRef@1002 : FieldRef;DestinationFieldRef@1001 : FieldRef;VAR NewValue@1000 : Variant;VAR IsValueFound@1004 : Boolean;VAR NeedsConversion@1003 : Boolean);
     BEGIN
     END;

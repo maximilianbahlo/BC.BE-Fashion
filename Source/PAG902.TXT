@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.05;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Montageaufträge;
                ENU=Assembly Orders];
+    ApplicationArea=#Assembly;
     SourceTable=Table900;
     SourceTableView=WHERE(Document Type=FILTER(Order));
     DataCaptionFields=No.;
     PageType=List;
+    UsageCategory=Lists;
     CardPageID=Assembly Order;
     ActionList=ACTIONS
     {
@@ -137,7 +139,7 @@
                                  ENU=Variant];
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
-                      ApplicationArea=#Assembly;
+                      ApplicationArea=#Planning;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromAsmHeader(Rec,ItemAvailFormsMgt.ByVariant);
@@ -177,7 +179,8 @@
                       RunObject=Page 916;
                       RunPageOnRec=Yes;
                       Promoted=Yes;
-                      Image=Statistics }
+                      Image=Statistics;
+                      PromotedCategory=Process }
       { 5       ;2   ;Action    ;
                       Name=Dimensions;
                       AccessByPermission=TableData 348=R;
@@ -186,7 +189,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -208,7 +211,7 @@
                                  ENU=Co&mments];
                       ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
                                  ENU=View or add comments for the record.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Comments;
                       RunObject=Page 907;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   Document No.=FIELD(No.),
@@ -353,29 +356,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
                            ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
                 ApplicationArea=#Assembly;
                 SourceExpr=Quantity }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
@@ -392,7 +377,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Assembly;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code" }
 
     { 30  ;2   ;Field     ;
@@ -429,9 +414,6 @@
       ItemAvailFormsMgt@1000 : Codeunit 353;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

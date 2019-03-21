@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                  ENU=Source &Document Line];
                       ToolTipML=[DEU="Zeigt die Zeile für einen freigegebenen Herkunftsbeleg an, dem die Lageraktivität zugeordnet ist. ";
                                  ENU="View the line on a released source document that the warehouse activity is for. "];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Warehouse;
                       Image=SourceDocLine;
                       OnAction=VAR
                                  WMSMgt@1000 : Codeunit 7302;
@@ -101,7 +101,7 @@
                                  ENU=Reserve];
                       ToolTipML=[DEU=Artikel für die ausgewählte Position reservieren.;
                                  ENU=Reserve items for the selected line.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
@@ -128,14 +128,14 @@
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Editable=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts der Wareneingangszeile an, die mit dieser Zuordnungsmöglichkeit verbunden ist.;
                            ENU=Specifies the code of the location on the warehouse receipt line related to this cross-dock opportunity.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 41  ;2   ;Field     ;
@@ -215,14 +215,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einheitencode der Herkunftsbelegzeile an, die den zugeordneten Artikel benötigt.;
                            ENU=Specifies the unit of measure code on the source document line that needs the cross-dock opportunity item.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="To-Src. Unit of Measure Code";
                 Visible=TRUE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Basiseinheiten in der Herkunftsbelegzeile an, die die zugeordneten Artikel benötigt.;
                            ENU=Specifies the quantity of base units of measure, on the source document line, that needs the cross-dock opportunity items.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="To-Src. Qty. per Unit of Meas.";
                 Visible=FALSE }
 
@@ -236,7 +236,7 @@
                 Name=Unit of Measure Code2;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
@@ -244,20 +244,20 @@
                 Name=Qty. per Unit of Measure2;
                 ToolTipML=[DEU=Gibt die Anzahl der Basismaßeinheiten an, in denen der Wareneingang des Artikels erfolgte.;
                            ENU=Specifies the number of base units of measure in which the item has been received.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Einheiten des Artikels in der Zeile an, die für die Herkunftsbelegzeile reserviert wurden.;
                            ENU=Specifies the number of units of the item on the line reserved for the source document line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity" }
 
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Einheiten des Artikels in der Zeile an, die für die entsprechende Herkunftsbelegzeile reserviert wurden.;
                            ENU=Specifies the number of units of the item on the line reserved for the related source document line.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Qty. (Base)";
                 Visible=FALSE }
 
@@ -357,12 +357,12 @@
                 MultiLine=Yes }
 
     { 43  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 51  ;4   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Warehouse;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -444,7 +444,7 @@
       QtyToCrossDock := QtyToBeCrossDockedBase;
     END;
 
-    LOCAL PROCEDURE QtytoCrossDockOnAfterValidate@19074167();
+    LOCAL PROCEDURE QtytoCrossDockOnAfterValidate@7982();
     BEGIN
       CurrPage.UPDATE;
     END;

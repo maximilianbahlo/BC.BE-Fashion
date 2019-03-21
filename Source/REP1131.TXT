@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kostenzuteilung;
-               ENU=Cost Allocation];
+    CaptionML=[DEU=Kosten zuordnen;
+               ENU=Allocate Costs];
+    ApplicationArea=#CostAccounting;
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
                    InitializeRequest(1,99,WORKDATE,'','');
                  END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -329,7 +331,6 @@
                   ToolTipML=[DEU=Gibt den Variantencode an, sofern dieser zu einer Zuordnung zugewiesen wurde. Lassen Sie das Feld leer, wenn Sie keine Variante verwenden.;
                              ENU=Specifies the variant code if you have assigned it to an allocation. Leave it blank if you do not use variant.];
                   ApplicationArea=#CostAccounting;
-                  BlankZero=Yes;
                   SourceExpr=AllocVariant }
 
       { 7   ;2   ;Field     ;
@@ -340,7 +341,6 @@
                   ToolTipML=[DEU=Gibt den Namen des Budgets an.;
                              ENU=Specifies the name of the budget.];
                   ApplicationArea=#CostAccounting;
-                  BlankZero=Yes;
                   SourceExpr=CostBudgetName.Name;
                   TableRelation="Cost Budget Name" }
 

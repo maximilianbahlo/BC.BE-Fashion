@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,7 @@
     SourceTable=Table5477;
     DelayedInsert=Yes;
     PageType=API;
+    ChangeTrackingAllowed=Yes;
     EntitySetName=purchaseInvoices;
     EntityName=purchaseInvoice;
     OnAfterGetRecord=VAR
@@ -84,6 +85,7 @@
                            ENU=id];
                 ApplicationArea=#All;
                 SourceExpr=Id;
+                Editable=FALSE;
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO(Id));
                            END;
@@ -215,30 +217,6 @@
                            END;
                             }
 
-    { 9   ;2   ;Field     ;
-                Name=paymentTerms;
-                CaptionML=[@@@={Locked};
-                           DEU=paymentTerms;
-                           ENU=paymentTerms];
-                ApplicationArea=#All;
-                SourceExpr="Payment Terms Code";
-                OnValidate=BEGIN
-                             RegisterFieldSet(FIELDNO("Payment Terms Code"));
-                           END;
-                            }
-
-    { 10  ;2   ;Field     ;
-                Name=shipmentMethod;
-                CaptionML=[@@@={Locked};
-                           DEU=shipmentMethod;
-                           ENU=shipmentMethod];
-                ApplicationArea=#All;
-                SourceExpr="Shipment Method Code";
-                OnValidate=BEGIN
-                             RegisterFieldSet(FIELDNO("Shipment Method Code"));
-                           END;
-                            }
-
     { 22  ;2   ;Field     ;
                 Name=pricesIncludeTax;
                 CaptionML=[@@@={Locked};
@@ -261,6 +239,18 @@
                 PagePartID=Page5528;
                 EntitySetName=purchaseInvoiceLines;
                 EntityName=purchaseInvoiceLine;
+                PartType=Page }
+
+    { 9   ;2   ;Part      ;
+                Name=pdfDocument;
+                CaptionML=[@@@={Locked};
+                           DEU=PDF Document;
+                           ENU=PDF Document];
+                ApplicationArea=#All;
+                SubPageLink=Document Id=FIELD(Id);
+                PagePartID=Page5529;
+                EntitySetName=pdfDocument;
+                EntityName=pdfDocument;
                 PartType=Page }
 
     { 12  ;2   ;Field     ;
@@ -348,6 +338,8 @@
       CannotChangeIDErr@1010 : TextConst '@@@={Locked};DEU=The id cannot be changed.;ENU=The id cannot be changed.';
       VendorNotProvidedErr@1009 : TextConst '@@@={Locked};DEU=A vendorNumber or a vendorID must be provided.;ENU=A vendorNumber or a vendorID must be provided.';
       CouldNotFindVendorErr@1008 : TextConst '@@@={Locked};DEU=The vendor cannot be found.;ENU=The vendor cannot be found.';
+      DraftInvoiceActionErr@1011 : TextConst '@@@={Locked};DEU=The action can be applied to a draft invoice only.;ENU=The action can be applied to a draft invoice only.';
+      CannotFindInvoiceErr@1007 : TextConst '@@@={Locked};DEU=The invoice cannot be found.;ENU=The invoice cannot be found.';
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -414,6 +406,49 @@
 
       IF xRec."Buy-from County" <> "Buy-from County" THEN
         RegisterFieldSet(FIELDNO("Buy-from County"));
+    END;
+
+    LOCAL PROCEDURE GetDraftInvoice@36(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      IF Posted THEN
+        ERROR(DraftInvoiceActionErr);
+
+      PurchaseHeader.SETRANGE(Id,Id);
+      IF NOT PurchaseHeader.FINDFIRST THEN
+        ERROR(CannotFindInvoiceErr);
+    END;
+
+    LOCAL PROCEDURE PostInvoice@20(VAR PurchaseHeader@1001 : Record 38;VAR PurchInvHeader@1000 : Record 122);
+    VAR
+      LinesInstructionMgt@1005 : Codeunit 1320;
+      PreAssignedNo@1006 : Code[20];
+    BEGIN
+      LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(PurchaseHeader);
+      PreAssignedNo := PurchaseHeader."No.";
+      PurchaseHeader.SendToPosting(CODEUNIT::"Purch.-Post");
+      PurchInvHeader.SETCURRENTKEY("Pre-Assigned No.");
+      PurchInvHeader.SETRANGE("Pre-Assigned No.",PreAssignedNo);
+      PurchInvHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";InvoiceId@1000 : GUID);
+    VAR
+      ODataActionManagement@1003 : Codeunit 6711;
+    BEGIN
+      ODataActionManagement.AddKey(FIELDNO(Id),InvoiceId);
+      ODataActionManagement.SetDeleteResponseLocation(ActionContext,PAGE::"Purchase Invoice Entity");
+    END;
+
+    [ServiceEnabled]
+    [External]
+    PROCEDURE Post@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchInvHeader@1002 : Record 122;
+    BEGIN
+      GetDraftInvoice(PurchaseHeader);
+      PostInvoice(PurchaseHeader,PurchInvHeader);
+      SetActionResponse(ActionContext,PurchInvHeader.Id);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
     { 2   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
     { 3   ;   ;Exchange Service URI;Text250       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Exchange Service URI;
+                                                   CaptionML=[DEU=URI Exchange-Dienst;
                                                               ENU=Exchange Service URI] }
     { 4   ;   ;Exchange Account Password Key;GUID ;TableRelation="Service Password".Key;
                                                    CaptionML=[DEU=Kennwortschlüssel Exchange-Konto;

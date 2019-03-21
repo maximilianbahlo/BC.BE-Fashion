@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Inventurliste;
-               ENU=Phys. Inventory List];
+               ENU=Physical Inventory List];
+    ApplicationArea=#Warehouse;
     OnPreReport=BEGIN
                   ItemJnlLineFilter := "Item Journal Line".GETFILTERS;
                   ItemJnlBatchFilter := "Item Journal Batch".GETFILTERS;
@@ -22,6 +23,7 @@
                   END;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -227,7 +229,7 @@
                              ENU=Show Qty. (Calculated)];
                   ToolTipML=[DEU=Gibt an, ob der Bericht die berechnete Mengen der Artikel anzeigen soll.;
                              ENU=Specifies if you want the report to show the calculated quantity of the items.];
-                  ApplicationArea=#Advanced;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowQtyCalculated }
 
       { 4   ;2   ;Field     ;
@@ -351,7 +353,7 @@
         UNTIL WhseEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreateReservEntry@3(ItemJournalLine@1000 : Record 83;Qty@1004 : Decimal;SerialNo@1005 : Code[20];LotNo@1006 : Code[20];ItemTracking@1007 : 'None,Lot No.,Lot and Serial No.,Serial No.');
+    LOCAL PROCEDURE CreateReservEntry@3(ItemJournalLine@1000 : Record 83;Qty@1004 : Decimal;SerialNo@1005 : Code[50];LotNo@1006 : Code[50];ItemTracking@1007 : 'None,Lot No.,Lot and Serial No.,Serial No.');
     VAR
       FoundRec@1001 : Boolean;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,26 +23,7 @@
     OnOpenPage=BEGIN
                  ReservEntry.TESTFIELD("Source Type");
 
-                 SETRANGE(Status,CurrentSubType);
-                 SETRANGE(Type,Type::Item);
-                 SETRANGE("No.",ReservEntry."Item No.");
-                 SETRANGE("Variant Code",ReservEntry."Variant Code");
-                 SETRANGE("Location Code",ReservEntry."Location Code");
-
-                 SETFILTER("Planning Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
-
-                 CASE CurrentSubType OF
-                   0,1,2,4:
-                     IF ReservMgt.IsPositive THEN
-                       SETFILTER("Quantity (Base)",'<0')
-                     ELSE
-                       SETFILTER("Quantity (Base)",'>0');
-                   3,5:
-                     IF NOT ReservMgt.IsPositive THEN
-                       SETFILTER("Quantity (Base)",'<0')
-                     ELSE
-                       SETFILTER("Quantity (Base)",'>0');
-                 END;
+                 SetFilters;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -63,7 +44,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert mindestens eine Einheit des Artikels in der Projektplanungszeile, entweder aus dem Lagerbestand oder aus der eingehenden Lieferung.;
                                  ENU=Reserve one or more units of the item on the job planning line, either from inventory or from incoming supply.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Reservation;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ReservEntry.LOCKTABLE;
@@ -88,7 +69,7 @@
                                  ENU=&Cancel Reservation];
                       ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Reservation;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text001,FALSE) THEN
@@ -164,7 +145,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die für die Projektplanungszeile reserviert ist.;
                            ENU=Specifies the quantity of the item that is reserved for the job planning line.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Reservation;
                 SourceExpr="Reserved Quantity";
                 Editable=FALSE }
 
@@ -173,7 +154,7 @@
                            ENU=Available Quantity];
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile für die Reservierung verfügbar sind.;
                            ENU=Specifies how many units of the item on the line are available for reservation.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -184,7 +165,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels auf dem Beleg an, die derzeit reserviert ist.;
                            ENU=Specifies the quantity of the item on the document that is currently reserved.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Reservation;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -438,6 +419,8 @@
             SetJobPlanningLine(JobPlanningLine,ReservEntry);
           END;
       END;
+
+      OnAfterUpdateReservFrom;
     END;
 
     LOCAL PROCEDURE UpdateReservMgt@7();
@@ -465,6 +448,8 @@
         DATABASE::"Assembly Header":
           ReservMgt.SetAssemblyHeader(AssemblyHeader);
       END;
+
+      OnAfterUpdateReservMgt;
     END;
 
     LOCAL PROCEDURE ReservedThisLine@5() : Decimal;
@@ -506,6 +491,47 @@
       ReservEngineMgt.InitFilterAndSortingFor(ReservEntry,TRUE);
       AssemblyHeaderReserve.FilterReservFor(ReservEntry,AssemblyHeader);
       CaptionText := AssemblyHeaderReserve.Caption(AssemblyHeader);
+    END;
+
+    LOCAL PROCEDURE SetFilters@19();
+    BEGIN
+      SETRANGE(Status,CurrentSubType);
+      SETRANGE(Type,Type::Item);
+      SETRANGE("No.",ReservEntry."Item No.");
+      SETRANGE("Variant Code",ReservEntry."Variant Code");
+      SETRANGE("Location Code",ReservEntry."Location Code");
+
+      SETFILTER("Planning Date",ReservMgt.GetAvailabilityFilter(ReservEntry."Shipment Date"));
+
+      CASE CurrentSubType OF
+        0,1,2,4:
+          IF ReservMgt.IsPositive THEN
+            SETFILTER("Quantity (Base)",'<0')
+          ELSE
+            SETFILTER("Quantity (Base)",'>0');
+        3,5:
+          IF NOT ReservMgt.IsPositive THEN
+            SETFILTER("Quantity (Base)",'<0')
+          ELSE
+            SETFILTER("Quantity (Base)",'>0');
+      END;
+
+      OnAfterSetFilters(Rec,ReservEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilters@20(VAR JobPlanningLine@1000 : Record 1003;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservFrom@18();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterUpdateReservMgt@4();
+    BEGIN
     END;
 
     BEGIN

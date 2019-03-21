@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -331,7 +331,8 @@
       EXIT(1);
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@7(BudgetDimType@1000 : Integer) : Text[250];
+    [External]
+    PROCEDURE GetCaptionClass@7(BudgetDimType@1000 : Integer) : Text[250];
     BEGIN
       IF (ItemBudgetName."Analysis Area" <> "Analysis Area") OR
          (ItemBudgetName.Name <> "Budget Name")

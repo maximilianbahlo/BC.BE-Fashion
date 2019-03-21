@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -297,7 +297,6 @@
       UNTIL FormulaAnalysisLine.NEXT = 0;
     END;
 
-    [Internal]
     PROCEDURE LookupTotalingRange@3(VAR Text@1000 : Text) : Boolean;
     VAR
       InventorySetup@1007 : Record 313;
@@ -352,7 +351,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE LookupDimTotalingRange@4(VAR Text@1000 : Text;GroupDimCode@1003 : Code[20]) : Boolean;
     VAR
       DimVal@1002 : Record 349;
@@ -369,7 +367,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetCaptionClass@12(DimNo@1000 : Integer) : Text[250];
+    [External]
+    PROCEDURE GetCaptionClass@12(DimNo@1000 : Integer) : Text[250];
     BEGIN
       GetItemAnalysisView;
 

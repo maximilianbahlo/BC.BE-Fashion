@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Faces@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       LastAnalysisType@1006 : 'Tags,Faces,Color';
 
+    [External]
     PROCEDURE SetJson@2(JSONMgt@1000 : Codeunit 5459;AnalysisType@1001 : 'Tags,Faces,Color');
     BEGIN
       Tags := Tags.JArray;
@@ -38,7 +39,8 @@
 
       IF NOT JSONManagement.GetArrayPropertyValueFromJObjectByName(Result,'tags',Tags) THEN
         IF NOT JSONManagement.GetArrayPropertyValueFromJObjectByName(Result,'Predictions',Tags) THEN
-          Tags := Tags.JArray;
+          IF NOT JSONManagement.GetArrayPropertyValueFromJObjectByName(Result,'predictions',Tags) THEN
+            Tags := Tags.JArray;
 
       IF NOT JSONManagement.GetObjectPropertyValueFromJObjectByName(Result,'faces',Faces) THEN
         Faces := Faces.JObject;
@@ -68,7 +70,8 @@
       JSONManagement.InitializeCollectionFromJArray(Tags);
       IF JSONManagement.GetJObjectFromCollectionByIndex(Tag,Number - 1) THEN BEGIN
         IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'name',Name) THEN
-          JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'Tag',Name);
+          IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'Tag',Name) THEN
+            JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'tagName',Name);
         EXIT(Name)
       END;
     END;
@@ -84,7 +87,8 @@
       IF JSONManagement.GetJObjectFromCollectionByIndex(Tag,Number - 1) THEN BEGIN
         IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'confidence',ConfidenceText) THEN
           IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'Probability',ConfidenceText) THEN
-            ConfidenceText := '0';
+            IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(Tag,'probability',ConfidenceText) THEN
+              ConfidenceText := '0';
         EVALUATE(Confidence,ConfidenceText);
         EXIT(Confidence)
       END;

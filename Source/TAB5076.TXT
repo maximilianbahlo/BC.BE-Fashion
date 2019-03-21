@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -58,21 +58,21 @@
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 2   ;   ;Description         ;Text50        ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION(Description),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO(Description),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Campaign No.        ;Code20        ;TableRelation=Campaign;
                                                    OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Campaign No."),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Campaign No."),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Kampagnennr.;
                                                               ENU=Campaign No.] }
     { 4   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Salesperson Code"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Salesperson Code"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Verkäufercode;
@@ -91,7 +91,7 @@
                                                                     Text000 + ErrorText,
                                                                     FIELDCAPTION("Correspondence Type (Default)"),"Correspondence Type (Default)",TABLECAPTION,"No.");
                                                                 IF "Correspondence Type (Default)" <> "Correspondence Type (Default)"::" " THEN
-                                                                  UpdateSegLines(FIELDCAPTION("Correspondence Type (Default)"),CurrFieldNo <> 0);
+                                                                  UpdateSegLinesByFieldNo(FIELDNO("Correspondence Type (Default)"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Korrespondenzart (Standard);
@@ -101,13 +101,13 @@
                                                    OptionString=[ ,Hard Copy,Email,Fax] }
     { 6   ;   ;Interaction Template Code;Code10   ;TableRelation="Interaction Template";
                                                    OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Interaction Template Code"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Interaction Template Code"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Aktivitätenvorlagencode;
                                                               ENU=Interaction Template Code] }
     { 7   ;   ;Unit Cost (LCY)     ;Decimal       ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Unit Cost (LCY)"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Unit Cost (LCY)"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Einstandspreis (MW);
@@ -115,7 +115,7 @@
                                                    MinValue=0;
                                                    AutoFormatType=1 }
     { 8   ;   ;Unit Duration (Min.);Decimal       ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Unit Duration (Min.)"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Unit Duration (Min.)"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Vorgabedauer (Min.);
@@ -126,28 +126,26 @@
                                                    CalcFormula=Lookup("Segment Interaction Language"."Attachment No." WHERE (Segment No.=FIELD(No.),
                                                                                                                              Segment Line No.=CONST(0),
                                                                                                                              Language Code=FIELD("Language Code (Default)")));
-                                                   OnValidate=VAR
-                                                                Attachment@1000 : Record 5062;
-                                                              BEGIN
-                                                                UpdateSegLines(Attachment.TABLECAPTION,CurrFieldNo <> 0);
+                                                   OnValidate=BEGIN
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Attachment No."),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Dateianhangsnr.;
                                                               ENU=Attachment No.] }
     { 10  ;   ;Date                ;Date          ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION(Date),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO(Date),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Datum;
                                                               ENU=Date] }
     { 11  ;   ;Campaign Target     ;Boolean       ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Campaign Target"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Campaign Target"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Kampagnenziel;
                                                               ENU=Campaign Target] }
     { 12  ;   ;Information Flow    ;Option        ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Information Flow"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Information Flow"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Informationsfluss;
@@ -157,7 +155,7 @@
                                                    OptionString=[ ,Outbound,Inbound];
                                                    BlankZero=Yes }
     { 13  ;   ;Initiated By        ;Option        ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Initiated By"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Initiated By"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Veranlasst durch;
@@ -171,7 +169,7 @@
                                                               ENU=No. Series];
                                                    Editable=No }
     { 15  ;   ;Campaign Response   ;Boolean       ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Campaign Response"),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Campaign Response"),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Kampagnenreaktion;
@@ -247,7 +245,7 @@
                                                               ENU=No. of Criteria Actions];
                                                    Editable=No }
     { 22  ;   ;Send Word Docs. as Attmt.;Boolean  ;OnValidate=BEGIN
-                                                                UpdateSegLines(FIELDCAPTION("Send Word Docs. as Attmt."),CurrFieldNo <> 0);
+                                                                UpdateSegLinesByFieldNo(FIELDNO("Send Word Docs. as Attmt."),CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Word-Dokumente als Anh. senden;
@@ -385,82 +383,83 @@
       "Ignore Contact Corres. Type" := InteractionTemplate."Ignore Contact Corres. Type";
     END;
 
-    LOCAL PROCEDURE UpdateSegLines@15(ChangedFieldName@1000 : Text[100];AskQuestion@1001 : Boolean);
+    LOCAL PROCEDURE UpdateSegLinesByFieldNo@19(ChangedFieldNo@1000 : Integer;AskQuestion@1001 : Boolean);
     VAR
-      Attachment@1003 : Record 5062;
+      Field@1005 : Record 2000000041;
       Question@1002 : Text[260];
     BEGIN
-      IF SegLinesExist(ChangedFieldName) THEN BEGIN
-        IF AskQuestion THEN BEGIN
-          IF ChangedFieldName = FIELDCAPTION("Interaction Template Code") THEN
-            Question := STRSUBSTNO(Text012,ChangedFieldName,"Interaction Template Code")
-          ELSE
-            Question := STRSUBSTNO(Text002,ChangedFieldName,"Interaction Template Code");
-          IF NOT CONFIRM(Question,TRUE) THEN BEGIN
-            IF ChangedFieldName = FIELDCAPTION("Interaction Template Code") THEN BEGIN
-              SegLine.SETRANGE("Segment No.","No.");
-              IF SegLine.FIND('-') THEN BEGIN
-                REPEAT
-                  IF SegLine.AttachmentInherited THEN
-                    ERROR(Text003,FIELDCAPTION("Interaction Template Code"));
-                UNTIL SegLine.NEXT = 0;
-              END
-            END;
-            UpdateSegHeader("Interaction Template Code",
-              ChangedFieldName = FIELDCAPTION("Interaction Template Code"));
-            EXIT;
-          END;
-        END;
+      Field.GET(DATABASE::"Segment Header",ChangedFieldNo);
 
-        IF ChangedFieldName = FIELDCAPTION("Interaction Template Code") THEN
-          UpdateSegHeader("Interaction Template Code",TRUE);
-
-        SegLine.LOCKTABLE;
-        SegLine.RESET;
-        SegLine.SETRANGE("Segment No.","No.");
-        IF ChangedFieldName <> FIELDCAPTION("Interaction Template Code") THEN
-          SegLine.SETRANGE("Interaction Template Code","Interaction Template Code");
-
-        IF SegLine.FIND('-') THEN
-          REPEAT
-            CASE ChangedFieldName OF
-              FIELDCAPTION(Description):
-                SegLine.VALIDATE(Description,Description);
-              FIELDCAPTION("Campaign No."):
-                SegLine.VALIDATE("Campaign No.","Campaign No.");
-              FIELDCAPTION("Salesperson Code"):
-                SegLine.VALIDATE("Salesperson Code","Salesperson Code");
-              FIELDCAPTION("Correspondence Type (Default)"):
-                SegLine.VALIDATE("Correspondence Type","Correspondence Type (Default)");
-              FIELDCAPTION("Interaction Template Code"):
-                SegLine.VALIDATE("Interaction Template Code","Interaction Template Code");
-              FIELDCAPTION("Unit Cost (LCY)"):
-                SegLine.VALIDATE("Cost (LCY)","Unit Cost (LCY)");
-              FIELDCAPTION("Unit Duration (Min.)"):
-                SegLine.VALIDATE("Duration (Min.)","Unit Duration (Min.)");
-              FIELDCAPTION(Date):
-                SegLine.VALIDATE(Date,Date);
-              FIELDCAPTION("Campaign Target"):
-                SegLine.VALIDATE("Campaign Target","Campaign Target");
-              FIELDCAPTION("Information Flow"):
-                SegLine.VALIDATE("Information Flow","Information Flow");
-              FIELDCAPTION("Initiated By"):
-                SegLine.VALIDATE("Initiated By","Initiated By");
-              FIELDCAPTION("Campaign Response"):
-                SegLine.VALIDATE("Campaign Response","Campaign Response");
-              FIELDCAPTION("Interaction Group Code"):
-                SegLine.VALIDATE("Interaction Group Code","Interaction Group Code");
-              FIELDCAPTION("Send Word Docs. as Attmt."):
-                SegLine.VALIDATE("Send Word Doc. As Attmt.","Send Word Docs. as Attmt.");
-              Attachment.TABLECAPTION:
-                SegLine.VALIDATE("Attachment No.","Attachment No.");
-            END;
-            SegLine.MODIFY(TRUE);
-          UNTIL SegLine.NEXT = 0;
-      END ELSE
+      IF NOT SegLinesExist(Field."Field Caption") THEN BEGIN
         IF "No." <> '' THEN
           UpdateSegHeader("Interaction Template Code",
-            ChangedFieldName = FIELDCAPTION("Interaction Template Code"));
+            ChangedFieldNo = FIELDNO("Interaction Template Code"));
+        EXIT;
+      END;
+
+      IF AskQuestion THEN BEGIN
+        IF ChangedFieldNo = FIELDNO("Interaction Template Code") THEN
+          Question := STRSUBSTNO(Text012,Field."Field Caption","Interaction Template Code")
+        ELSE
+          Question := STRSUBSTNO(Text002,Field."Field Caption","Interaction Template Code");
+        IF NOT CONFIRM(Question,TRUE) THEN BEGIN
+          IF ChangedFieldNo = FIELDNO("Interaction Template Code") THEN BEGIN
+            SegLine.SETRANGE("Segment No.","No.");
+            IF SegLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF SegLine.AttachmentInherited THEN
+                  ERROR(Text003,FIELDCAPTION("Interaction Template Code"));
+              UNTIL SegLine.NEXT = 0;
+            END
+          END;
+          UpdateSegHeader("Interaction Template Code",
+            ChangedFieldNo = FIELDNO("Interaction Template Code"));
+          EXIT;
+        END;
+      END;
+
+      IF ChangedFieldNo = FIELDNO("Interaction Template Code") THEN
+        UpdateSegHeader("Interaction Template Code",TRUE);
+
+      SegLine.LOCKTABLE;
+      SegLine.RESET;
+      SegLine.SETRANGE("Segment No.","No.");
+      IF ChangedFieldNo <> FIELDNO("Interaction Template Code") THEN
+        SegLine.SETRANGE("Interaction Template Code","Interaction Template Code");
+
+      IF SegLine.FIND('-') THEN
+        CASE ChangedFieldNo OF
+          FIELDNO(Description):
+            SegLine.MODIFYALL(Description,Description);
+          FIELDNO("Campaign No."):
+            SegLine.MODIFYALL("Campaign No.","Campaign No.");
+          FIELDNO("Salesperson Code"):
+            SegLine.MODIFYALL("Salesperson Code","Salesperson Code");
+          FIELDNO("Correspondence Type (Default)"):
+            SegLine.MODIFYALL("Correspondence Type","Correspondence Type (Default)");
+          FIELDNO("Interaction Template Code"):
+            SegLine.MODIFYALL("Interaction Template Code","Interaction Template Code");
+          FIELDNO("Unit Cost (LCY)"):
+            SegLine.MODIFYALL("Cost (LCY)","Unit Cost (LCY)");
+          FIELDNO("Unit Duration (Min.)"):
+            SegLine.MODIFYALL("Duration (Min.)","Unit Duration (Min.)");
+          FIELDNO(Date):
+            SegLine.MODIFYALL(Date,Date);
+          FIELDNO("Campaign Target"):
+            SegLine.MODIFYALL("Campaign Target","Campaign Target");
+          FIELDNO("Information Flow"):
+            SegLine.MODIFYALL("Information Flow","Information Flow");
+          FIELDNO("Initiated By"):
+            SegLine.MODIFYALL("Initiated By","Initiated By");
+          FIELDNO("Campaign Response"):
+            SegLine.MODIFYALL("Campaign Response","Campaign Response");
+          FIELDNO("Interaction Group Code"):
+            SegLine.MODIFYALL("Interaction Group Code","Interaction Group Code");
+          FIELDNO("Send Word Docs. as Attmt."):
+            SegLine.MODIFYALL("Send Word Doc. As Attmt.","Send Word Docs. as Attmt.");
+          FIELDNO("Attachment No."):
+            SegLine.MODIFYALL("Attachment No.","Attachment No.");
+        END;
     END;
 
     [External]
@@ -677,7 +676,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE MaintainAttachment@13();
     BEGIN
       IF "Interaction Template Code" = '' THEN
@@ -691,7 +689,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE CreateAttachment@12();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -707,7 +704,6 @@
       SegInteractLanguage.CreateAttachment;
     END;
 
-    [Internal]
     PROCEDURE OpenAttachment@6();
     VAR
       SegInteractLanguage@1001 : Record 5104;
@@ -717,7 +713,6 @@
           SegInteractLanguage.OpenAttachment;
     END;
 
-    [Internal]
     PROCEDURE ImportAttachment@10();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -734,7 +729,6 @@
       SegInteractLanguage.ImportAttachment;
     END;
 
-    [Internal]
     PROCEDURE ExportAttachment@9();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -744,7 +738,6 @@
           SegInteractLanguage.ExportAttachment;
     END;
 
-    [Internal]
     PROCEDURE RemoveAttachment@8(Prompt@1000 : Boolean);
     VAR
       SegInteractLanguage@1001 : Record 5104;

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Anlagenspiegel;
-               ENU=Fixed Asset - Book Value 02];
+               ENU=Fixed Asset Book Value 02];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   FAGenReport.ValidateDates(StartingDate,EndingDate);
                   DeprBook.GET(DeprBookCode);
@@ -29,6 +30,7 @@
                   Period2 := Period2::"Net Change";
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {

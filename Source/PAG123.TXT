@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -26,14 +26,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
                            ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
@@ -58,7 +58,7 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
                            ENU=Specifies the date when the related document was created.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
@@ -95,28 +95,28 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und einem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
                            ENU=Specifies the difference between the calculated VAT amount and a VAT amount that you have entered manually.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Difference";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, aus dem der MwSt.-Betrag berechnet wird, wenn Sie in einer zusätzlichen Berichtswährung buchen.;
                            ENU=Specifies the amount that the VAT amount is calculated from if you post in an additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional-Currency Base";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des MwSt.-Postens an. Der Betrag wird in der Berichtswährung angezeigt.;
                            ENU=Specifies the amount of the VAT entry. The amount is in the additional reporting currency.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional-Currency Amount";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt in Berichtswährung die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
                            ENU=Specifies, in the additional reporting currency, the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add.-Curr. VAT Difference";
                 Visible=FALSE }
 
@@ -135,14 +135,14 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die USt-IdNr. des Debitors oder Kreditors an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the VAT registration number of the customer or vendor that the entry is linked to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Registration No.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to/Order Address Code";
                 Visible=FALSE }
 
@@ -155,7 +155,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
                            ENU=Specifies if the transaction is related to trade with a third party within the EU.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="EU 3-Party Trade" }
 
     { 26  ;2   ;Field     ;
@@ -179,28 +179,28 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
                            ENU=Specifies if the entry has been part of a reverse transaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Reversed;
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an. Wenn das Feld eine Nummer angibt, kann der Posten nicht wieder storniert werden.;
                            ENU=Specifies the number of the correcting entry. If the field Specifies a number, the entry cannot be reversed again.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reversed by Entry No.";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
                            ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reversed Entry No.";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob dieser MwSt.-Posten in den regelmäßigen MwSt.-Erklärungen als Dienstleistung angegeben werden soll.;
                            ENU=Specifies if this VAT entry is to be reported as a service in the periodic VAT reports.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="EU Service";
                 Visible=FALSE }
 

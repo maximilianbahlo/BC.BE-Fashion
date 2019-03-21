@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW113.00,NAVDACH13.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Herkunftscode Einrichtung;
                ENU=Source Code Setup];
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table242;
     PageType=Card;
+    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -119,7 +121,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der Posten zugeordnet ist, die im Cashflowvorschlag gebucht werden.;
                            ENU=Specifies the source code assigned to entries that are posted from the cash flow worksheet.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Cash Flow Worksheet" }
 
     { 17  ;2   ;Field     ;
@@ -165,13 +167,13 @@
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit Posten verknüpft ist, die aus einer Mahnung gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted from a Reminder.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr=Reminder }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit Posten verknüpft ist, die aus einer Zinsrechnung gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted from a Finance Charge Memo.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Suite;
                 SourceExpr="Finance Charge Memo" }
 
     { 24  ;2   ;Field     ;
@@ -221,7 +223,7 @@
                 SourceExpr="Compress Vend. Ledger" }
 
     { 1140002;2;Field     ;
-                ToolTipML=[DEU=Gibt den Quellcode an, der mit Posten verknüpft ist, die aus einem Lieferbenachrichtigungskopf gebucht werden.;
+                ToolTipML=[DEU=Gibt den Quellcode an, der mit Posten verknüpft ist, die aus einem Lieferanmahnungskopf gebucht werden.;
                            ENU=Specifies the source code linked to entries that are posted from a Delivery Reminder Header.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Delivery Reminder" }
@@ -262,7 +264,7 @@
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Herkunftscode an, der in Buch.-Blättern zur Artikelumlage verwendet werden soll.;
                            ENU=Specifies the source code to use in item reclassification journals.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Reclass. Journal" }
 
     { 51  ;2   ;Field     ;
@@ -452,14 +454,14 @@
                 SourceExpr="Whse. Item Journal" }
 
     { 97  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für das Logistik Umlag. Buch.-Blatt an.;
-                           ENU=Specifies the code for the Whse. Reclassification Journal.];
+                ToolTipML=[DEU=Gibt den Code für Logistik Umlagerungs Buch.-Blatt an.;
+                           ENU=Specifies the code for the Warehouse Reclassification Journal.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Reclassification Journal" }
 
     { 115 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für das Logistik Inventur Buch.-Blatt an.;
-                           ENU=Specifies the code for the Whse. Phys. Invt. Journal.];
+                ToolTipML=[DEU=Gibt den Code für Logistik Inventur Buch.-Blatt an.;
+                           ENU=Specifies the code for the Warehouse Physical Inventory Journal.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Phys. Invt. Journal" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -34,12 +34,12 @@
       SetFromRefNo@1015 : Integer;
       SetFromVariantCode@1016 : Code[10];
       SetFromLocationCode@1017 : Code[10];
-      SetFromSerialNo@1019 : Code[20];
-      SetFromLotNo@1020 : Code[20];
+      SetFromSerialNo@1019 : Code[50];
+      SetFromLotNo@1020 : Code[50];
       SetFromQtyPerUOM@1021 : Decimal;
 
     [External]
-    PROCEDURE CreateReservation@2(VAR ReqLine@1000 : Record 246;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
+    PROCEDURE CreateReservation@2(VAR ReqLine@1000 : Record 246;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -184,7 +184,10 @@
           NewReqLine.FIELDERROR("Location Code",Text004)
         ELSE
           HasError := TRUE;
-      VerifyBininReqLine(NewReqLine,OldReqLine,HasError);
+
+      VerifyBinInReqLine(NewReqLine,OldReqLine,HasError);
+
+      OnVerifyChangeOnBeforeHasError(NewReqLine,OldReqLine,HasError,ShowError);
 
       IF HasError THEN
         IF (NewReqLine."No." <> OldReqLine."No.") OR
@@ -201,8 +204,7 @@
           ReservMgt.AutoTrack(NewReqLine."Quantity (Base)");
         END;
 
-      IF HasError OR (NewReqLine."Due Date" <> OldReqLine."Due Date")
-      THEN BEGIN
+      IF HasError OR (NewReqLine."Due Date" <> OldReqLine."Due Date") THEN BEGIN
         AssignForPlanning(NewReqLine);
         IF (NewReqLine."No." <> OldReqLine."No.") OR
            (NewReqLine."Variant Code" <> OldReqLine."Variant Code") OR
@@ -545,7 +547,7 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
-    LOCAL PROCEDURE VerifyBininReqLine@17(VAR NewReqLine@1001 : Record 246;VAR OldReqLine@1000 : Record 246;VAR HasError@1002 : Boolean);
+    LOCAL PROCEDURE VerifyBinInReqLine@17(VAR NewReqLine@1001 : Record 246;VAR OldReqLine@1000 : Record 246;VAR HasError@1002 : Boolean);
     BEGIN
       IF (NewReqLine.Type = NewReqLine.Type::Item) AND (OldReqLine.Type = OldReqLine.Type::Item) THEN
         IF (NewReqLine."Bin Code" <> OldReqLine."Bin Code") AND
@@ -560,6 +562,11 @@
 
       IF NewReqLine."Line No." <> OldReqLine."Line No." THEN
         HasError := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@37(NewReqLine@1000 : Record 246;OldReqLine@1001 : Record 246;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

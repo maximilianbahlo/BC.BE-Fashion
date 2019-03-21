@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -51,8 +51,8 @@
     { 4   ;2   ;Field     ;
                 Name=vendorNumber;
                 CaptionML=[@@@={Locked};
-                           DEU=Vendor Number;
-                           ENU=Vendor Number];
+                           DEU=VendorNumber;
+                           ENU=VendorNumber];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
@@ -67,8 +67,8 @@
     { 6   ;2   ;Field     ;
                 Name=currencyCode;
                 CaptionML=[@@@={Locked};
-                           DEU=Currency Code;
-                           ENU=Currency Code];
+                           DEU=CurrencyCode;
+                           ENU=CurrencyCode];
                 ApplicationArea=#All;
                 SourceExpr="Currency Code" }
 
@@ -91,40 +91,40 @@
     { 8   ;2   ;Field     ;
                 Name=period1Amount;
                 CaptionML=[@@@={Locked};
-                           DEU=Period 1;
-                           ENU=Period 1];
+                           DEU=Period1;
+                           ENU=Period1];
                 ApplicationArea=#All;
                 SourceExpr="Period 1" }
 
     { 9   ;2   ;Field     ;
                 Name=period2Amount;
                 CaptionML=[@@@={Locked};
-                           DEU=Period 2;
-                           ENU=Period 2];
+                           DEU=Period2;
+                           ENU=Period2];
                 ApplicationArea=#All;
                 SourceExpr="Period 2" }
 
     { 10  ;2   ;Field     ;
                 Name=period3Amount;
                 CaptionML=[@@@={Locked};
-                           DEU=Period 3;
-                           ENU=Period 3];
+                           DEU=Period3;
+                           ENU=Period3];
                 ApplicationArea=#All;
                 SourceExpr="Period 3" }
 
     { 13  ;2   ;Field     ;
                 Name=agedAsOfDate;
                 CaptionML=[@@@={Locked};
-                           DEU=Period Start Date;
-                           ENU=Period Start Date];
+                           DEU=PeriodStartDate;
+                           ENU=PeriodStartDate];
                 ApplicationArea=#All;
                 SourceExpr="Period Start Date" }
 
     { 14  ;2   ;Field     ;
                 Name=periodLengthFilter;
                 CaptionML=[@@@={Locked};
-                           DEU=Period Length;
-                           ENU=Period Length];
+                           DEU=PeriodLength;
+                           ENU=PeriodLength];
                 ApplicationArea=#All;
                 SourceExpr="Period Length" }
 

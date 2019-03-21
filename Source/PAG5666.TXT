@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,FA;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
@@ -17,8 +17,16 @@
     PageType=ListPart;
     RefreshOnActivate=Yes;
     OnAfterGetRecord=BEGIN
-                       UpdateBookValue;
+                       BookValue := GetBookValue;
                      END;
+
+    OnNewRecord=BEGIN
+                  BookValue := 0;
+                END;
+
+    OnInsertRecord=BEGIN
+                     BookValue := GetBookValue;
+                   END;
 
     ActionList=ACTIONS
     {
@@ -193,30 +201,17 @@
                 SourceExpr="Disposal Date" > 0D;
                 Editable=FALSE }
 
-    { 5483220;2;Field     ;
-                CaptionML=[DEU=Verschrottet;
-                           ENU=Scrapped];
-                SourceExpr="Scrapped at Date" > 0D;
-                Editable=FALSE }
-
-    { 5483221;2;Field     ;
-                SourceExpr=Quantity;
-                Editable=FALSE }
-
     { 2   ;2   ;Field     ;
+                Name=BookValue;
+                CaptionML=[DEU=Buchwert;
+                           ENU=Book Value];
                 ToolTipML=[DEU=Gibt den Buchwert der Anlage als FlowField an.;
                            ENU=Specifies the book value for the fixed asset as a FlowField.];
                 ApplicationArea=#FixedAssets;
-                SourceExpr="Book Value";
-                OnDrillDown=VAR
-                              FALedgEntry@1000 : Record 5601;
-                            BEGIN
-                              IF "Disposal Date" > 0D THEN
-                                ShowBookValueAfterDisposal
-                              ELSE BEGIN
-                                SetBookValueFiltersOnFALedgerEntry(FALedgEntry);
-                                PAGE.RUN(0,FALedgEntry);
-                              END;
+                SourceExpr=BookValue;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              DrillDownOnBookValue;
                             END;
                              }
 
@@ -364,6 +359,7 @@
       DepreciationCalc@1004 : Codeunit 5616;
       ChangeExchangeRate@1005 : Page 511;
       AddCurrCodeIsFound@1006 : Boolean;
+      BookValue@1007 : Decimal;
 
     LOCAL PROCEDURE GetAddCurrCode@1() : Code[10];
     BEGIN
@@ -409,16 +405,15 @@
       PAGE.RUN(PAGE::"Main Asset Statistics",FADeprBook);
     END;
 
+    LOCAL PROCEDURE GetBookValue@8() : Decimal;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      IF "Disposal Date" > 0D THEN
+        EXIT(0);
+      CALCFIELDS("Book Value");
+      EXIT("Book Value");
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

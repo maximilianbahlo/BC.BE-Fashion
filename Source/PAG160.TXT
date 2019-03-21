@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -22,66 +22,24 @@
                  AllowVATDifference :=
                    SalesSetup."Allow VAT Difference" AND
                    NOT ("Document Type" IN ["Document Type"::Quote,"Document Type"::"Blanket Order"]);
-                 CurrPage.EDITABLE :=
-                   AllowVATDifference OR AllowInvDisc;
+                 OnOpenPageOnBeforeSetEditable(AllowInvDisc,AllowVATDifference);
+                 CurrPage.EDITABLE := AllowVATDifference OR AllowInvDisc;
                  SetVATSpecification;
                END;
 
-    OnAfterGetRecord=VAR
-                       SalesLine@1000 : Record 37;
-                       TempSalesLine@1001 : TEMPORARY Record 37;
-                     BEGIN
+    OnAfterGetRecord=BEGIN
                        CurrPage.CAPTION(STRSUBSTNO(Text000,"Document Type"));
                        IF PrevNo = "No." THEN BEGIN
                          GetVATSpecification;
                          EXIT;
                        END;
+
                        PrevNo := "No.";
                        FILTERGROUP(2);
                        SETRANGE("No.",PrevNo);
                        FILTERGROUP(0);
-                       CLEAR(SalesLine);
-                       CLEAR(TotalSalesLine);
-                       CLEAR(TotalSalesLineLCY);
-                       CLEAR(SalesPost);
 
-                       SalesPost.GetSalesLines(Rec,TempSalesLine,0);
-                       CLEAR(SalesPost);
-                       SalesPost.SumSalesLinesTemp(
-                         Rec,TempSalesLine,0,TotalSalesLine,TotalSalesLineLCY,
-                         VATAmount,VATAmountText,ProfitLCY,ProfitPct,TotalAdjCostLCY);
-
-                       AdjProfitLCY := TotalSalesLineLCY.Amount - TotalAdjCostLCY;
-                       IF TotalSalesLineLCY.Amount <> 0 THEN
-                         AdjProfitPct := ROUND(AdjProfitLCY / TotalSalesLineLCY.Amount * 100,0.1);
-
-                       IF "Prices Including VAT" THEN BEGIN
-                         TotalAmount2 := TotalSalesLine.Amount;
-                         TotalAmount1 := TotalAmount2 + VATAmount;
-                         TotalSalesLine."Line Amount" := TotalAmount1 + TotalSalesLine."Inv. Discount Amount";
-                       END ELSE BEGIN
-                         TotalAmount1 := TotalSalesLine.Amount;
-                         TotalAmount2 := TotalSalesLine."Amount Including VAT";
-                       END;
-
-                       IF Cust.GET("Bill-to Customer No.") THEN
-                         Cust.CALCFIELDS("Balance (LCY)")
-                       ELSE
-                         CLEAR(Cust);
-                       IF Cust."Credit Limit (LCY)" = 0 THEN
-                         CreditLimitLCYExpendedPct := 0
-                       ELSE
-                         IF Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" < 0 THEN
-                           CreditLimitLCYExpendedPct := 0
-                         ELSE
-                           IF Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" > 1 THEN
-                             CreditLimitLCYExpendedPct := 10000
-                           ELSE
-                             CreditLimitLCYExpendedPct := ROUND(Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" * 10000,1);
-
-                       SalesLine.CalcVATAmountLines(0,Rec,TempSalesLine,TempVATAmountLine);
-                       TempVATAmountLine.MODIFYALL(Modified,FALSE);
-                       SetVATSpecification;
+                       CalculateTotals;
                      END;
 
     OnQueryClosePage=BEGIN
@@ -233,7 +191,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine."Units per Parcel";
                 Editable=FALSE }
@@ -253,7 +211,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine."Gross Weight";
                 Editable=FALSE }
@@ -263,7 +221,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the sales document.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalSalesLine."Unit Volume";
                 Editable=FALSE }
@@ -507,6 +465,67 @@
         ERROR(
           Text005,
           CustInvDisc.TABLECAPTION,FIELDCAPTION("Invoice Disc. Code"),"Invoice Disc. Code");
+    END;
+
+    LOCAL PROCEDURE CalculateTotals@6();
+    VAR
+      SalesLine@1001 : Record 37;
+      TempSalesLine@1000 : TEMPORARY Record 37;
+    BEGIN
+      CLEAR(SalesLine);
+      CLEAR(TotalSalesLine);
+      CLEAR(TotalSalesLineLCY);
+      CLEAR(SalesPost);
+
+      SalesPost.GetSalesLines(Rec,TempSalesLine,0);
+      CLEAR(SalesPost);
+      SalesPost.SumSalesLinesTemp(
+        Rec,TempSalesLine,0,TotalSalesLine,TotalSalesLineLCY,
+        VATAmount,VATAmountText,ProfitLCY,ProfitPct,TotalAdjCostLCY);
+
+      AdjProfitLCY := TotalSalesLineLCY.Amount - TotalAdjCostLCY;
+      IF TotalSalesLineLCY.Amount <> 0 THEN
+        AdjProfitPct := ROUND(AdjProfitLCY / TotalSalesLineLCY.Amount * 100,0.1);
+
+      IF "Prices Including VAT" THEN BEGIN
+        TotalAmount2 := TotalSalesLine.Amount;
+        TotalAmount1 := TotalAmount2 + VATAmount;
+        TotalSalesLine."Line Amount" := TotalAmount1 + TotalSalesLine."Inv. Discount Amount";
+      END ELSE BEGIN
+        TotalAmount1 := TotalSalesLine.Amount;
+        TotalAmount2 := TotalSalesLine."Amount Including VAT";
+      END;
+
+      IF Cust.GET("Bill-to Customer No.") THEN
+        Cust.CALCFIELDS("Balance (LCY)")
+      ELSE
+        CLEAR(Cust);
+      IF Cust."Credit Limit (LCY)" = 0 THEN
+        CreditLimitLCYExpendedPct := 0
+      ELSE
+        IF Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" < 0 THEN
+          CreditLimitLCYExpendedPct := 0
+        ELSE
+          IF Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" > 1 THEN
+            CreditLimitLCYExpendedPct := 10000
+          ELSE
+            CreditLimitLCYExpendedPct := ROUND(Cust."Balance (LCY)" / Cust."Credit Limit (LCY)" * 10000,1);
+
+      SalesLine.CalcVATAmountLines(0,Rec,TempSalesLine,TempVATAmountLine);
+      TempVATAmountLine.MODIFYALL(Modified,FALSE);
+      SetVATSpecification;
+
+      OnAfterCalculateTotals(Rec,TotalSalesLine,TotalSalesLineLCY,TempVATAmountLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateTotals@13(VAR SalesHeader@1000 : Record 36;VAR TotalSalesLine@1002 : Record 37;VAR TotalSalesLineLCY@1001 : Record 37;VAR TempVATAmountLine@1003 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenPageOnBeforeSetEditable@7(VAR AllowInvDisc@1000 : Boolean;VAR AllowVATDifference@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=13.11.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW113.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Projektdaten ändern;
-               ENU=Change Job Dates];
+    CaptionML=[DEU=Projektplanungszeilen-Datumsangaben ändern;
+               ENU=Change Job Planning Line Dates];
+    ApplicationArea=#Jobs;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   ScheduleLine := FALSE;
@@ -43,6 +44,7 @@
                     ERROR(Text002);
                 END;
 
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -105,8 +107,6 @@
                   ToolTipML=[DEU=Gibt mithilfe einer Datumsformel an, wie die Datumsangaben für die kopierten Posten geändert werden sollen.;
                              ENU=Specifies how the dates on the entries that are copied will be changed by using a date formula.];
                   ApplicationArea=#Jobs;
-                  DateFormula=Yes;
-                  BlankZero=Yes;
                   SourceExpr=PeriodLength;
                   OnValidate=BEGIN
                                FixedDate := 0D;
@@ -175,8 +175,6 @@
                   ToolTipML=[DEU=Gibt mithilfe einer Datumsformel an, wie die Datumsangaben für die kopierten Posten geändert werden sollen.;
                              ENU=Specifies how the dates on the entries that are copied will be changed by using a date formula.];
                   ApplicationArea=#Jobs;
-                  DateFormula=Yes;
-                  BlankZero=Yes;
                   SourceExpr=PeriodLength2;
                   OnValidate=BEGIN
                                FixedDate2 := 0D;

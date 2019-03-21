@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
             LatestModifiedOn@1004 : ARRAY [2] OF DateTime;
           BEGIN
             ConnectionName := InitConnection;
+            IF NOT CRMConnectionSetup.TryReadSystemUsers THEN
+              ERROR(GETLASTERRORTEXT);
 
             IF "Int. Table UID Field Type" = Field.Type::Option THEN
               SynchOption(Rec)
@@ -48,6 +50,7 @@
       TypeHelper@1010 : Codeunit 10;
       SupportedSourceType@1002 : ',RecordID,GUID';
       NoMappingErr@1003 : TextConst '@@@="%1=Table Caption";DEU=Für %1 ist keine Zuordnung festgelegt.;ENU=No mapping is set for %1.';
+      OutOfMapFilter@1008 : Boolean;
 
     LOCAL PROCEDURE InitConnection@21() ConnectionName : Text;
     VAR
@@ -55,7 +58,7 @@
     BEGIN
       CRMConnectionSetup.GET;
       IF NOT CRMConnectionSetup."Is Enabled" THEN
-        ERROR(STRSUBSTNO(ConnectionNotEnabledErr,CRMProductName.FULL));
+        ERROR(ConnectionNotEnabledErr,CRMProductName.FULL);
 
       ConnectionName := FORMAT(CREATEGUID);
 
@@ -100,8 +103,10 @@
       CRMRecordRef.OPEN(IntegrationTableMapping."Integration Table ID");
       IntegrationTableMapping.SetIntRecordRefFilter(CRMRecordRef);
       // Exclude modifications by background job
-      ModifyByFieldRef := CRMRecordRef.FIELD(GetModifyByFieldNo(IntegrationTableMapping."Integration Table ID"));
-      ModifyByFieldRef.SETFILTER('<>%1',IntegrationUserId);
+      IF NOT IntegrationTableMapping."Delete After Synchronization" THEN BEGIN
+        ModifyByFieldRef := CRMRecordRef.FIELD(GetModifyByFieldNo(IntegrationTableMapping."Integration Table ID"));
+        ModifyByFieldRef.SETFILTER('<>%1',IntegrationUserId);
+      END;
       CacheTable(CRMRecordRef,TempSourceRecordRef);
       CRMRecordRef.CLOSE;
     END;
@@ -116,7 +121,12 @@
       SourceRecordRef.CLOSE;
     END;
 
-    LOCAL PROCEDURE GetSourceRecordRef@15(IntegrationTableMapping@1004 : Record 5335;SourceID@1000 : Variant;VAR RecordRef@1001 : RecordRef);
+    PROCEDURE GetOutOfMapFilter@29() : Boolean;
+    BEGIN
+      EXIT(OutOfMapFilter);
+    END;
+
+    LOCAL PROCEDURE GetSourceRecordRef@15(IntegrationTableMapping@1004 : Record 5335;SourceID@1000 : Variant;VAR RecordRef@1001 : RecordRef) : Boolean;
     VAR
       RecordID@1003 : RecordID;
       CRMID@1002 : GUID;
@@ -131,6 +141,7 @@
               ERROR(SourceRecordIsNotInMappingErr,IntegrationTableMapping.TABLECAPTION,IntegrationTableMapping.Name);
             IF NOT RecordRef.GET(RecordID) THEN
               ERROR(RecordNotFoundErr,RecordRef.CAPTION,FORMAT(RecordID,0,1));
+            EXIT(IntegrationTableMapping.FindFilteredRec(RecordRef,OutOfMapFilter));
           END;
         SupportedSourceType::GUID:
           BEGIN
@@ -139,6 +150,7 @@
               ERROR(CannotDetermineSourceOriginErr,SourceID);
             IF NOT IntegrationTableMapping.GetRecordRef(CRMID,RecordRef) THEN
               ERROR(RecordNotFoundErr,IntegrationTableMapping.GetExtendedIntegrationTableCaption,CRMID);
+            EXIT(IntegrationTableMapping.FindFilteredRec(RecordRef,OutOfMapFilter));
           END;
         ELSE
           ERROR(CannotDetermineSourceOriginErr,SourceID);
@@ -213,7 +225,6 @@
       END;
     END;
 
-    [Internal]
     PROCEDURE SynchOption@8(IntegrationTableMapping@1003 : Record 5335);
     VAR
       CRMOptionMapping@1007 : Record 5334;
@@ -261,22 +272,21 @@
         END;
     END;
 
-    [Internal]
     PROCEDURE SynchRecord@1(IntegrationTableMapping@1002 : Record 5335;SourceID@1000 : Variant;ForceModify@1003 : Boolean;IgnoreSynchOnlyCoupledRecords@1011 : Boolean) JobID : GUID;
     VAR
       IntegrationTableSynch@1010 : Codeunit 5335;
       FromRecordRef@1008 : RecordRef;
       ToRecordRef@1009 : RecordRef;
     BEGIN
-      GetSourceRecordRef(IntegrationTableMapping,SourceID,FromRecordRef);
-      JobID := IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,FromRecordRef.NUMBER);
-      IF NOT ISNULLGUID(JobID) THEN BEGIN
-        IntegrationTableSynch.Synchronize(FromRecordRef,ToRecordRef,ForceModify,IgnoreSynchOnlyCoupledRecords);
-        IntegrationTableSynch.EndIntegrationSynchJob;
+      IF GetSourceRecordRef(IntegrationTableMapping,SourceID,FromRecordRef) THEN BEGIN // sets the global OutOfMapFilter
+        JobID := IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,FromRecordRef.NUMBER);
+        IF NOT ISNULLGUID(JobID) THEN BEGIN
+          IntegrationTableSynch.Synchronize(FromRecordRef,ToRecordRef,ForceModify,IgnoreSynchOnlyCoupledRecords);
+          IntegrationTableSynch.EndIntegrationSynchJob;
+        END;
       END;
     END;
 
-    [Internal]
     PROCEDURE SynchRecordsToIntegrationTable@6(RecordsToSynchRecordRef@1002 : RecordRef;IgnoreChanges@1001 : Boolean;IgnoreSynchOnlyCoupledRecords@1000 : Boolean) JobID : GUID;
     VAR
       IntegrationTableMapping@1003 : Record 5335;
@@ -284,9 +294,9 @@
       IntegrationRecordRef@1008 : RecordRef;
     BEGIN
       IF NOT IntegrationTableMapping.FindMappingForTable(RecordsToSynchRecordRef.NUMBER) THEN
-        ERROR(STRSUBSTNO(NoMappingErr,RecordsToSynchRecordRef.NAME));
+        ERROR(NoMappingErr,RecordsToSynchRecordRef.NAME);
 
-      IF NOT RecordsToSynchRecordRef.FINDSET THEN
+      IF NOT RecordsToSynchRecordRef.FINDLAST THEN
         ERROR(SynchronizeEmptySetErr);
 
       JobID :=
@@ -295,7 +305,7 @@
       IF NOT ISNULLGUID(JobID) THEN BEGIN
         REPEAT
           IntegrationTableSynch.Synchronize(RecordsToSynchRecordRef,IntegrationRecordRef,IgnoreChanges,IgnoreSynchOnlyCoupledRecords)
-        UNTIL RecordsToSynchRecordRef.NEXT = 0;
+        UNTIL RecordsToSynchRecordRef.NEXT(-1) = 0;
         IntegrationTableSynch.EndIntegrationSynchJob;
       END;
     END;
@@ -509,7 +519,6 @@
     END;
 
     [Integration]
-    [External]
     LOCAL PROCEDURE OnQueryPostFilterIgnoreRecord@2(SourceRecordRef@1001 : RecordRef;VAR IgnoreRecord@1002 : Boolean);
     BEGIN
     END;
@@ -535,6 +544,24 @@
       CRMFullSynchReviewLine@1003 : Record 5373;
     BEGIN
       CRMFullSynchReviewLine.OnBeforeModifyJobQueueEntry(Rec);
+    END;
+
+    [EventSubscriber(Table,5338,OnCanBeRemoved)]
+    LOCAL PROCEDURE OnSynchJobEntryCanBeRemoved@30(IntegrationSynchJob@1000 : Record 5338;VAR AllowRemoval@1002 : Boolean);
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+    BEGIN
+      WITH CRMIntegrationRecord DO BEGIN
+        SETRANGE(Skipped,TRUE);
+        SETRANGE("Last Synch. Job ID",IntegrationSynchJob.ID);
+        IF NOT ISEMPTY THEN
+          AllowRemoval := FALSE
+        ELSE BEGIN
+          SETRANGE("Last Synch. Job ID");
+          SETRANGE("Last Synch. CRM Job ID",IntegrationSynchJob.ID);
+          AllowRemoval := ISEMPTY;
+        END;
+      END;
     END;
 
     BEGIN

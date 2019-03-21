@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.03,WHS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode an, auf den die Buch.-Blattzeile angewendet wird.;
                            ENU=Specifies the code of the location to which the journal line applies.];
-                ApplicationArea=#Warehouse;
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 10  ;2   ;Field     ;
@@ -72,30 +72,6 @@
                            ENU=Specifies the number of the item on the journal line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Item Category Code" }
-
-    { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Variant Code" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232655;2;Field     ;
-                SourceExpr=EAN }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten in der Ausgleichserfassung (positiv oder negativ) oder in der Umlagerung an.;
@@ -149,6 +125,12 @@
                 SourceExpr="User ID";
                 Visible=FALSE }
 
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code" }
+
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels in dieser Buch.-Blattzeile entsprechen.;
                            ENU=Specifies the number of base units of measure in the unit of measure specified for the item on the journal line.];
@@ -179,9 +161,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -20,8 +20,11 @@
       ResponseTempBlob@1003 : Record 99008535;
       HttpWebRequestMgt@1002 : Codeunit 1297;
       NoSyncCurrencyExchangeRatesSetupErr@1000 : TextConst 'DEU=Keine aktiven Datensätze für die Konfiguration der Währungswechselkurssynchronisierung vorhanden.;ENU=There are no active Currency Exchange Rate Sync. Setup records.';
-      InternalErr@1004 : TextConst 'DEU=Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.;ENU=The service is temporarily unavailable. Please try again later.';
-      YahooInternalErrorTok@1001 : TextConst '@@@={Locked};DEU=No definition found for Table;ENU=No definition found for Table';
+      MissingExchRateNotificationNameTxt@1001 : TextConst 'DEU=Fehlende Wechselkurse;ENU=Missing Exchange Rates';
+      MissingExchRateNotificationDescriptionTxt@1004 : TextConst 'DEU=Warnung zur Eingabe neuer Wechselkurse anzeigen, wenn eine neue Währung erstellt wird.;ENU=Show warning to enter exchange rates when a new currency is created.';
+      NotificationActionDisableTxt@1007 : TextConst 'DEU=Nicht mehr anzeigen;ENU=Don''t show me again';
+      NotificationActionOpenPageTxt@1006 : TextConst 'DEU=Jetzt ausführen;ENU=Do it now';
+      NotificationMessageMsg@1005 : TextConst '@@@=Currency Code;DEU=Die Wechselkurse für %1 müssen konfiguriert werden.;ENU=Exchange rates for %1 need to be configured.';
 
     LOCAL PROCEDURE SyncCurrencyExchangeRates@2();
     VAR
@@ -32,12 +35,10 @@
       CurrExchRateUpdateSetup.SETRANGE(Enabled,TRUE);
       IF NOT CurrExchRateUpdateSetup.FINDFIRST THEN
         ERROR(NoSyncCurrencyExchangeRatesSetupErr);
-
       GetCurrencyExchangeData(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
       UpdateCurrencyExchangeRates(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
     END;
 
-    [Internal]
     PROCEDURE UpdateCurrencyExchangeRates@6(CurrExchRateUpdateSetup@1003 : Record 1650;CurrencyExchRatesDataInStream@1000 : InStream;SourceName@1004 : Text);
     VAR
       DataExch@1002 : Record 1220;
@@ -46,12 +47,22 @@
       DataExchDef.GET(CurrExchRateUpdateSetup."Data Exch. Def Code");
       CreateDataExchange(DataExch,DataExchDef,CurrencyExchRatesDataInStream,COPYSTR(SourceName,1,250));
       DataExchDef.ProcessDataExchange(DataExch);
+      DataExch.DELETE(TRUE);
     END;
 
     LOCAL PROCEDURE GetCurrencyExchangeData@15(VAR CurrExchRateUpdateSetup@1001 : Record 1650;VAR ResponseInStream@1000 : InStream;VAR SourceName@1003 : Text);
     VAR
       ServiceUrl@1002 : Text;
+      Handled@1004 : Boolean;
     BEGIN
+      CLEAR(ResponseTempBlob);
+      ResponseTempBlob.INIT;
+      ResponseTempBlob.Blob.CREATEINSTREAM(ResponseInStream);
+
+      OnBeforeGetCurrencyExchangeData(CurrExchRateUpdateSetup,ResponseInStream,SourceName,Handled);
+      IF Handled THEN
+        EXIT;
+
       ExecuteWebServiceRequest(CurrExchRateUpdateSetup,ResponseInStream);
       CurrExchRateUpdateSetup.GetWebServiceURL(ServiceUrl);
       SourceName := ServiceUrl;
@@ -85,12 +96,9 @@
       ResponseHeaders@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection";
       URL@1002 : Text;
     BEGIN
-      CLEAR(ResponseTempBlob);
-      ResponseTempBlob.INIT;
-      ResponseTempBlob.Blob.CREATEINSTREAM(ResponseInStream);
-
       CurrExchRateUpdateSetup.GetWebServiceURL(URL);
       HttpWebRequestMgt.Initialize(URL);
+      HttpWebRequestMgt.SetReturnType('application/xml,text/xml');
 
       IF NOT GUIALLOWED THEN
         HttpWebRequestMgt.DisableUI;
@@ -101,7 +109,7 @@
         ShowHttpError(CurrExchRateUpdateSetup,URL);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE GenerateTempDataFromService@5(VAR TempCurrencyExchangeRate@1000 : TEMPORARY Record 330;CurrExchRateUpdateSetup@1003 : Record 1650);
     VAR
       DataExch@1005 : Record 1220;
@@ -141,13 +149,78 @@
 
       XMLDOMMgt.LoadXMLNodeFromInStream(ResponseInputStream,XmlNode);
 
-      ErrorText := XMLDOMMgt.FindNodeText(XmlNode,'description');
-      IF STRPOS(ErrorText,YahooInternalErrorTok) <> 0 THEN
-        ErrorText := InternalErr
-      ELSE
-        ErrorText := WebException.Message;
+      ErrorText := WebException.Message;
 
       ERROR(ErrorText);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetCurrencyExchangeData@3(VAR CurrExchRateUpdateSetup@1002 : Record 1650;VAR ResponseInStream@1001 : InStream;VAR SourceName@1000 : Text;VAR Handled@1003 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE OpenCurrencyExchangeRatesPageFromNotification@4(Notification@1000 : Notification);
+    VAR
+      CurrencyExchangeRate@1001 : Record 330;
+      CurrencyCode@1002 : Code[10];
+    BEGIN
+      CurrencyCode := Notification.GETDATA('Currency Code');
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      PAGE.RUNMODAL(PAGE::"Currency Exchange Rates",CurrencyExchangeRate);
+    END;
+
+    PROCEDURE DisableMissingExchangeRatesNotification@7(Notification@1000 : Notification);
+    VAR
+      MyNotifications@1001 : Record 1518;
+    BEGIN
+      IF NOT MyNotifications.Disable(Notification.ID) THEN
+        MyNotifications.InsertDefault(
+          Notification.ID,
+          MissingExchRateNotificationNameTxt,
+          MissingExchRateNotificationDescriptionTxt,
+          FALSE);
+    END;
+
+    [External]
+    PROCEDURE ShowMissingExchangeRatesNotification@9(CurrencyCode@1002 : Code[10]);
+    VAR
+      MyNotifications@1000 : Record 1518;
+      Notification@1001 : Notification;
+    BEGIN
+      IF NOT MyNotifications.IsEnabled(GetMissingExchangeRatesNotificationID) THEN
+        EXIT;
+      Notification.ID := GetMissingExchangeRatesNotificationID;
+      Notification.MESSAGE := STRSUBSTNO(NotificationMessageMsg,CurrencyCode);
+      Notification.SETDATA('Currency Code',CurrencyCode);
+      Notification.ADDACTION(NotificationActionOpenPageTxt,1281,'OpenCurrencyExchangeRatesPageFromNotification');
+      Notification.ADDACTION(NotificationActionDisableTxt,1281,'DisableMissingExchangeRatesNotification');
+      Notification.SEND;
+    END;
+
+    [External]
+    PROCEDURE ExchangeRatesForCurrencyExist@11(Date@1001 : Date;CurrencyCode@1000 : Code[10]) : Boolean;
+    VAR
+      CurrencyExchangeRate@1002 : Record 330;
+    BEGIN
+      IF Date = 0D THEN
+        Date := WORKDATE;
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      CurrencyExchangeRate.SETRANGE("Starting Date",0D,Date);
+      EXIT(CurrencyExchangeRate.FINDLAST);
+    END;
+
+    [External]
+    PROCEDURE OpenExchangeRatesPage@19(CurrencyCode@1000 : Code[10]);
+    VAR
+      CurrencyExchangeRate@1001 : Record 330;
+    BEGIN
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      PAGE.RUNMODAL(PAGE::"Currency Exchange Rates",CurrencyExchangeRate);
+    END;
+
+    PROCEDURE GetMissingExchangeRatesNotificationID@24() : GUID;
+    BEGIN
+      EXIT('911e69ab-73a1-4e08-931b-cf21f0d118f2');
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                  ENU=Indent IC Dimension Values];
                       ToolTipML=[DEU=Einrücken der Namen aller Dimensionen zwischen "Von-Summe" und "Bis-Summe"-Dimensionswerten. Außerdem wird ein Summenintervall für jeden "Bis-Summe" Dimensionswert eingefügt.;
                                  ENU=Indent the names of all dimension values between each set of Begin-Total and End-Total dimension values. It will also enter a totaling interval for each End-Total dimension value.];
-                      ApplicationArea=#Intercompany;
+                      ApplicationArea=#Dimensions;
                       RunObject=Codeunit 429;
                       Promoted=Yes;
                       Image=Indent;
@@ -52,7 +52,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Dimensionswert an.;
                            ENU=Specifies the code for the dimension value.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Code;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -60,7 +60,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionscodes an.;
                            ENU=Specifies the name of the dimension code.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -68,19 +68,19 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswert an.;
                            ENU=Specifies the dimension value.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Dimension Value Type" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
                            ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr=Blocked }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welcher Intercompanydimensionswert dem Dimensionswert in der Zeile entspricht.;
                            ENU=Specifies which intercompany dimension value corresponds to the dimension value on the line.];
-                ApplicationArea=#Intercompany;
+                ApplicationArea=#Dimensions;
                 SourceExpr="Map-to Dimension Value Code" }
 
     { 1900000007;0;Container;

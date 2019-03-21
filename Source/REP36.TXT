@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Jahresbilanz;
                ENU=Fiscal Year Balance];
+    ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   GLFilter := "G/L Account".GETFILTERS;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -179,9 +181,6 @@
                SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1004;1   ;Column  ;STRSUBSTNO_Text015_Indent_;
-               OptionCaptionML=[DEU=Keine,0,1,2,3,4,5;
-                                ENU=None,0,1,2,3,4,5];
-               OptionString=None,0,1,2,3,4,5;
                SourceExpr=STRSUBSTNO(Text015,SELECTSTR(Indent + 1,IndentTxt)) }
 
     { 8   ;1   ;Column  ;G_L_Account__TABLECAPTION__________GLFilter;
@@ -585,7 +584,7 @@
 
       IF FORMAT(Indent) > MaxIndent THEN BEGIN
         IF Indent <> Indent::None THEN
-          ERROR(STRSUBSTNO(Text014,SELECTSTR(Indent + 1,IndentTxt),MaxIndent));
+          ERROR(Text014,SELECTSTR(Indent + 1,IndentTxt),MaxIndent);
       END;
     END;
 

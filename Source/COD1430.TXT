@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       PaidWarningNotificationIdTxt@1011 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
       PaidSuspendedNotificationIdTxt@1009 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
       SandboxNotificationIdTxt@1015 : TextConst '@@@={Locked};DEU=d82835d9-a005-451a-972b-0d6532de2071;ENU=d82835d9-a005-451a-972b-0d6532de2071';
+      ChangeToPremiumExpNotificationIdTxt@1029 : TextConst '@@@={Locked};DEU=58982418-e1d1-4879-bda2-6033ca151b83;ENU=58982418-e1d1-4879-bda2-6033ca151b83';
       TrialNotificationDaysSinceStartTxt@1014 : TextConst '@@@={Locked};DEU=1;ENU=1';
       EvaluationNotificationLinkTxt@1007 : TextConst 'DEU=Test starten ...;ENU=Start trial...';
       TrialNotificationLinkTxt@1003 : TextConst 'DEU=Abonnement erwerben ...;ENU=Buy subscription...';
@@ -32,12 +33,16 @@
       TrialSuspendedNotificationMsg@1019 : TextConst '@@@="%1=Count of days until block of access";DEU=Ihr Testzeitraum ist abgelaufen. Schließen Sie innerhalb von %1 Tagen ein Abonnement ab, um Ihre Unternehmensdaten zu behalten.;ENU=Your trial period has expired. Subscribe within %1 days and keep your company data.';
       PaidWarningNotificationMsg@1004 : TextConst '@@@="%1=Count of days until block of access";DEU=Ihr Abonnement läuft in %1 Tagen ab. Erneuern Sie es, um Ihre Daten zu erhalten.;ENU=Your subscription expires in %1 days. Renew soon to keep your work.';
       PaidSuspendedNotificationMsg@1017 : TextConst '@@@="%1=Count of days until data deletion";DEU=Ihr Abonnement ist abgelaufen. Ohne Verlängerung werden wir Ihre Daten in %1 Tagen löschen.;ENU=Your subscription has expired. Unless you renew, we will delete your data in %1 days.';
-      ChooseCompanyMsg@1002 : TextConst 'DEU=Wählen Sie ein Unternehmen, das kein Bewertungsunternehmen ist, um Ihren Test zu starten.;ENU=Choose a non-evaluation company to start your trial.';
-      SignOutToStartTrialMsg@1010 : TextConst '@@@=%1 - product name;DEU=Danke, dass Sie sich für %1 interessieren.\\Melden Sie sich zum Einstieg erneut an.;ENU=We''re glad you''ve chosen to explore %1!\\To get going, sign in again.';
+      ChooseCompanyMsg@1002 : TextConst 'DEU=Wählen Sie ein Unternehmen, das keine Testfirma ist, um Ihren Test zu starten.;ENU=Choose a non-evaluation company to start your trial.';
       SandboxNotificationMsg@1006 : TextConst 'DEU=Dies ist eine Sandkastenumgebung (Vorschau), die ausschließlich Test-, Demo- oder Entwicklungszwecken dient.;ENU=This is a sandbox environment (preview) for test, demo, or development purposes only.';
       SandboxNotificationNameTok@1016 : TextConst 'DEU=Benutzer über Sandkastenumgebung (Vorschau) benachrichtigen.;ENU=Notify user of sandbox environment (preview).';
       DontShowThisAgainMsg@1018 : TextConst 'DEU=Dies nicht mehr anzeigen.;ENU=Don''t show this again.';
       SandboxNotificationDescTok@1021 : TextConst 'DEU=Zeigt eine Benachrichtigung für Benutzer an, wenn diese in einer Sandkastenumgebung (Vorschau) arbeiten.;ENU=Show a notification informing the user that they are working in a sandbox environment (preview).';
+      ChangeToPremiumExpNotificationMsg@1036 : TextConst 'DEU=Dieses Rollencenter enthält Funktionen, die aufgrund Ihrer Erfahrungseinstellung oder des zugewiesenen Plans möglicherweise nicht sichtbar sind. Weitere Informationen finden Sie unter "Anpassen der Business Central-Erfahrung";ENU=This Role Center contains functionality that may not be visible because of your experience setting or assigned plan. For more information, see Changing Which Features are Displayed';
+      ChangeToPremiumExpURLTxt@1039 : TextConst '@@@=Locked;DEU="https://go.microsoft.com/fwlink/?linkid=873395";ENU="https://go.microsoft.com/fwlink/?linkid=873395"';
+      ChangeToPremiumExpNotificationDescTok@1028 : TextConst 'DEU=Eine Benachrichtigung anzeigen, um dem Benutzer vorzuschlagen, zur Premium-Erfahrung zu wechseln.;ENU=Show a notification suggesting the user to change to Premium experience.';
+      ChangeToPremiumExpNotificationNameTok@1046 : TextConst 'DEU=Schlägt vor, die Einstellung Erfahrung zu ändern.;ENU=Suggest to change the Experience setting.';
+      NoAccessToCompanyErr@1010 : TextConst '@@@="%1 = Company name";DEU=Testunternehmen %1 kann nicht gestartet werden, da Sie keinen Zugriff auf das Unternehmen haben.;ENU=Cannot start trial company %1 because you do not have access to the company.';
 
     LOCAL PROCEDURE CreateAndSendEvaluationNotification@10();
     VAR
@@ -120,11 +125,27 @@
       SandboxNotification.SEND;
     END;
 
+    LOCAL PROCEDURE CreateAndSendChangeToPremiumExpNotification@52();
+    VAR
+      ChangeToPremiumExpNotification@1001 : Notification;
+    BEGIN
+      ChangeToPremiumExpNotification.ID := GetChangeToPremiumExpNotificationId;
+      ChangeToPremiumExpNotification.MESSAGE := ChangeToPremiumExpNotificationMsg;
+      ChangeToPremiumExpNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+      ChangeToPremiumExpNotification.ADDACTION(
+        ChangeToPremiumExpURLTxt,CODEUNIT::"Role Center Notification Mgt.",'ChangeToPremiumExpURL');
+      ChangeToPremiumExpNotification.ADDACTION(
+        DontShowThisAgainMsg,CODEUNIT::"Role Center Notification Mgt.",'DisableChangeToPremiumExpNotification');
+      ChangeToPremiumExpNotification.SEND;
+    END;
+
+    [External]
     PROCEDURE HideEvaluationNotificationAfterStartingTrial@13();
     VAR
+      TenantLicenseState@1000 : Codeunit 2300;
       EvaluationNotification@1001 : Notification;
     BEGIN
-      IF NOT IsTrialMode THEN
+      IF NOT TenantLicenseState.IsTrialMode THEN
         EXIT;
       IF NOT AreNotificationsSupported THEN
         EXIT;
@@ -180,6 +201,14 @@
       EXIT(SandboxNotificationId);
     END;
 
+    PROCEDURE GetChangeToPremiumExpNotificationId@76() : GUID;
+    VAR
+      ChangeToPremiumExpNotificationId@1000 : GUID;
+    BEGIN
+      EVALUATE(ChangeToPremiumExpNotificationId,ChangeToPremiumExpNotificationIdTxt);
+      EXIT(ChangeToPremiumExpNotificationId);
+    END;
+
     LOCAL PROCEDURE AreNotificationsSupported@22() : Boolean;
     VAR
       PermissionManager@1001 : Codeunit 9002;
@@ -226,11 +255,16 @@
     LOCAL PROCEDURE IsEvaluationNotificationEnabled@24() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
+      ClientTypeManagement@1001 : Codeunit 4;
+      TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
-      IF NOT IsEvaluationMode THEN
+      IF NOT TenantLicenseState.IsEvaluationMode THEN
         EXIT(FALSE);
 
       IF NOT AreNotificationsSupported THEN
+        EXIT(FALSE);
+
+      IF ClientTypeManagement.IsDeviceClientType THEN
         EXIT(FALSE);
 
       RoleCenterNotifications.Initialize;
@@ -246,11 +280,16 @@
     LOCAL PROCEDURE IsTrialNotificationEnabled@12() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
+      ClientTypeManagement@1001 : Codeunit 4;
+      TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
-      IF NOT IsTrialMode THEN
+      IF NOT TenantLicenseState.IsTrialMode THEN
         EXIT(FALSE);
 
       IF NOT AreNotificationsSupported THEN
+        EXIT(FALSE);
+
+      IF ClientTypeManagement.IsDeviceClientType THEN
         EXIT(FALSE);
 
       IF RoleCenterNotifications.IsFirstLogon THEN
@@ -265,11 +304,16 @@
     LOCAL PROCEDURE IsTrialSuspendedNotificationEnabled@65() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
+      ClientTypeManagement@1001 : Codeunit 4;
+      TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
-      IF NOT IsTrialSuspendedMode THEN
+      IF NOT TenantLicenseState.IsTrialSuspendedMode THEN
         EXIT(FALSE);
 
       IF NOT AreNotificationsSupported THEN
+        EXIT(FALSE);
+
+      IF ClientTypeManagement.IsDeviceClientType THEN
         EXIT(FALSE);
 
       IF RoleCenterNotifications.IsFirstLogon THEN
@@ -281,8 +325,9 @@
     LOCAL PROCEDURE IsPaidWarningNotificationEnabled@35() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
+      TenantLicenseState@1001 : Codeunit 2300;
     BEGIN
-      IF NOT IsPaidWarningMode THEN
+      IF NOT TenantLicenseState.IsPaidWarningMode THEN
         EXIT(FALSE);
 
       IF NOT AreNotificationsSupported THEN
@@ -297,8 +342,9 @@
     LOCAL PROCEDURE IsPaidSuspendedNotificationEnabled@33() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
+      TenantLicenseState@1001 : Codeunit 2300;
     BEGIN
-      IF NOT IsPaidSuspendedMode THEN
+      IF NOT TenantLicenseState.IsPaidSuspendedMode THEN
         EXIT(FALSE);
 
       IF NOT AreNotificationsSupported THEN
@@ -310,6 +356,7 @@
       EXIT(IsBuyNotificationEnabled);
     END;
 
+    [External]
     PROCEDURE ShowNotifications@34() : Boolean;
     VAR
       DataMigrationMgt@1006 : Codeunit 1798;
@@ -321,6 +368,8 @@
       ResultPaidSuspended@1004 : Boolean;
       ResultSandbox@1002 : Boolean;
     BEGIN
+      OnBeforeShowNotifications;
+
       ResultEvaluation := ShowEvaluationNotification;
       ResultTrial := ShowTrialNotification;
       ResultTrialSuspended := ShowTrialSuspendedNotification;
@@ -339,6 +388,7 @@
         ResultSandbox);
     END;
 
+    [External]
     PROCEDURE ShowEvaluationNotification@7() : Boolean;
     VAR
       Company@1000 : Record 2000000006;
@@ -354,6 +404,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowTrialNotification@18() : Boolean;
     BEGIN
       IF NOT IsTrialNotificationEnabled THEN
@@ -363,6 +414,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowTrialSuspendedNotification@67() : Boolean;
     BEGIN
       IF NOT IsTrialSuspendedNotificationEnabled THEN
@@ -372,6 +424,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowPaidWarningNotification@40() : Boolean;
     BEGIN
       IF NOT IsPaidWarningNotificationEnabled THEN
@@ -381,6 +434,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowPaidSuspendedNotification@39() : Boolean;
     BEGIN
       IF NOT IsPaidSuspendedNotificationEnabled THEN
@@ -390,6 +444,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowSandboxNotification@16() : Boolean;
     VAR
       MyNotifications@1000 : Record 1518;
@@ -404,133 +459,89 @@
       EXIT(TRUE);
     END;
 
+    [External]
+    PROCEDURE ShowChangeToPremiumExpNotification@56() : Boolean;
+    VAR
+      MyNotifications@1000 : Record 1518;
+      ApplicationAreaMgmtFacade@1002 : Codeunit 9179;
+    BEGIN
+      IF ApplicationAreaMgmtFacade.IsPremiumExperienceEnabled THEN
+        EXIT(FALSE);
+
+      IF NOT MyNotifications.IsEnabled(GetChangeToPremiumExpNotificationId) THEN
+        EXIT(FALSE);
+
+      CreateAndSendChangeToPremiumExpNotification;
+      EXIT(TRUE);
+    END;
+
+    [External]
     PROCEDURE EvaluationNotificationAction@4(EvaluationNotification@1000 : Notification);
     BEGIN
       StartTrial;
     END;
 
+    [External]
     PROCEDURE TrialNotificationAction@2(TrialNotification@1001 : Notification);
     BEGIN
       BuySubscription;
     END;
 
+    [External]
     PROCEDURE TrialSuspendedNotificationAction@38(TrialSuspendedNotification@1001 : Notification);
     BEGIN
       BuySubscription;
     END;
 
+    [External]
     PROCEDURE PaidWarningNotificationAction@45(PaidWarningNotification@1001 : Notification);
     BEGIN
       BuySubscription;
     END;
 
+    [External]
     PROCEDURE PaidSuspendedNotificationAction@42(PaidSuspendedNotification@1001 : Notification);
     BEGIN
       BuySubscription;
     END;
 
-    LOCAL PROCEDURE IsEvaluationMode@6() : Boolean;
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-      CurrentState@1001 : Option;
-      PreviousState@1002 : Option;
-    BEGIN
-      GetLicenseState(CurrentState,PreviousState);
-      EXIT(CurrentState = TenantLicenseState.State::Evaluation);
-    END;
-
-    LOCAL PROCEDURE IsTrialMode@3() : Boolean;
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-      CurrentState@1002 : Option;
-      PreviousState@1001 : Option;
-    BEGIN
-      GetLicenseState(CurrentState,PreviousState);
-      EXIT(CurrentState = TenantLicenseState.State::Trial);
-    END;
-
-    LOCAL PROCEDURE IsTrialSuspendedMode@60() : Boolean;
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-      CurrentState@1002 : Option;
-      PreviousState@1001 : Option;
-    BEGIN
-      GetLicenseState(CurrentState,PreviousState);
-      EXIT((CurrentState = TenantLicenseState.State::Suspended) AND (PreviousState = TenantLicenseState.State::Trial));
-    END;
-
-    LOCAL PROCEDURE IsPaidWarningMode@48() : Boolean;
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-      CurrentState@1002 : Option;
-      PreviousState@1001 : Option;
-    BEGIN
-      GetLicenseState(CurrentState,PreviousState);
-      EXIT((CurrentState = TenantLicenseState.State::Warning) AND (PreviousState = TenantLicenseState.State::Paid));
-    END;
-
-    LOCAL PROCEDURE IsPaidSuspendedMode@47() : Boolean;
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-      CurrentState@1002 : Option;
-      PreviousState@1001 : Option;
-    BEGIN
-      GetLicenseState(CurrentState,PreviousState);
-      EXIT((CurrentState = TenantLicenseState.State::Suspended) AND (PreviousState = TenantLicenseState.State::Paid));
-    END;
-
-    LOCAL PROCEDURE GetLicenseState@5(VAR CurrentState@1001 : Option;VAR PreviousState@1002 : Option);
-    VAR
-      TenantLicenseState@1000 : Record 2000000189;
-    BEGIN
-      PreviousState := TenantLicenseState.State::Evaluation;
-      IF TenantLicenseState.FIND('+') THEN BEGIN
-        CurrentState := TenantLicenseState.State;
-        IF (CurrentState = TenantLicenseState.State::Warning) OR (CurrentState = TenantLicenseState.State::Suspended) THEN BEGIN
-          WHILE TenantLicenseState.NEXT(-1) <> 0 DO BEGIN
-            PreviousState := TenantLicenseState.State;
-            IF (PreviousState = TenantLicenseState.State::Trial) OR (PreviousState = TenantLicenseState.State::Paid) THEN
-              EXIT;
-          END;
-          PreviousState := TenantLicenseState.State::Paid;
-        END;
-      END ELSE
-        CurrentState := TenantLicenseState.State::Evaluation;
-    END;
-
+    [External]
     PROCEDURE GetLicenseRemainingDays@11() : Integer;
     VAR
-      TenantLicenseState@1000 : Record 2000000189;
       DateFilterCalc@1002 : Codeunit 358;
+      TenantLicenseState@1007 : Codeunit 2300;
       Now@1001 : DateTime;
+      EndDate@1006 : DateTime;
       TimeDuration@1003 : Decimal;
       MillisecondsPerDay@1005 : BigInteger;
       RemainingDays@1004 : Integer;
     BEGIN
       Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
-      IF TenantLicenseState.FINDLAST THEN
-        IF TenantLicenseState."End Date" > Now THEN BEGIN
-          TimeDuration := TenantLicenseState."End Date" - Now;
-          MillisecondsPerDay := 86400000;
-          RemainingDays := ROUND(TimeDuration / MillisecondsPerDay,1,'=');
-          EXIT(RemainingDays);
-        END;
+      TenantLicenseState.GetEndDate(EndDate);
+      IF EndDate > Now THEN BEGIN
+        TimeDuration := EndDate - Now;
+        MillisecondsPerDay := 86400000;
+        RemainingDays := ROUND(TimeDuration / MillisecondsPerDay,1,'=');
+        EXIT(RemainingDays);
+      END;
       EXIT(0);
     END;
 
     LOCAL PROCEDURE GetLicenseFullyUsedDays@37() : Integer;
     VAR
-      TenantLicenseState@1000 : Record 2000000189;
+      TenantLicenseState@1000 : Codeunit 2300;
       DateFilterCalc@1002 : Codeunit 358;
+      StartDate@1006 : DateTime;
       Now@1001 : DateTime;
       TimeDuration@1003 : Decimal;
       MillisecondsPerDay@1005 : BigInteger;
       FullyUsedDays@1004 : Integer;
     BEGIN
       Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
-      IF TenantLicenseState.FINDLAST THEN
-        IF Now > TenantLicenseState."Start Date" THEN BEGIN
-          TimeDuration := Now - TenantLicenseState."Start Date";
+      TenantLicenseState.GetStartDate(StartDate);
+      IF StartDate <> 0DT THEN
+        IF Now > StartDate THEN BEGIN
+          TimeDuration := Now - StartDate;
           MillisecondsPerDay := 86400000;
           FullyUsedDays := ROUND(TimeDuration / MillisecondsPerDay,1,'<');
           EXIT(FullyUsedDays);
@@ -538,6 +549,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetTrialTotalDays@9() : Integer;
     VAR
       TenantLicenseState@1002 : Record 2000000189;
@@ -558,7 +570,8 @@
 
     LOCAL PROCEDURE StartTrial@43();
     VAR
-      UserPersonalization@1001 : Record 2000000073;
+      AssistedCompanySetup@1001 : Codeunit 1800;
+      SessionSetting@1004 : SessionSettings;
       NewCompany@1000 : Text[30];
     BEGIN
       IF NOT GetMyCompany(NewCompany) THEN BEGIN
@@ -567,17 +580,17 @@
         EXIT;
       END;
 
+      IF NOT AssistedCompanySetup.HasCurrentUserAccessToCompany(NewCompany) THEN
+        ERROR(NoAccessToCompanyErr,NewCompany);
+
       ClickEvaluationNotification;
       COMMIT;
 
-      UserPersonalization.GET(USERSECURITYID);
-      // The wizard is started by OnBeforeValidate, it could raise an error if terms & conditions are not accepted
-      UserPersonalization.VALIDATE(Company,NewCompany);
-      UserPersonalization.MODIFY(TRUE);
-
       DisableEvaluationNotification;
 
-      MESSAGE(STRSUBSTNO(SignOutToStartTrialMsg,PRODUCTNAME.MARKETING));
+      SessionSetting.INIT;
+      SessionSetting.COMPANY(NewCompany);
+      SessionSetting.REQUESTSESSIONUPDATE(TRUE)
     END;
 
     LOCAL PROCEDURE BuySubscription@44();
@@ -643,6 +656,15 @@
         MyNotifications.InsertDefault(GetSandboxNotificationId,SandboxNotificationNameTok,SandboxNotificationDescTok,FALSE);
     END;
 
+    PROCEDURE DisableChangeToPremiumExpNotification@66(Notification@1000 : Notification);
+    VAR
+      MyNotifications@1001 : Record 1518;
+    BEGIN
+      IF NOT MyNotifications.Disable(GetChangeToPremiumExpNotificationId) THEN
+        MyNotifications.InsertDefault(
+          GetChangeToPremiumExpNotificationId,ChangeToPremiumExpNotificationNameTok,ChangeToPremiumExpNotificationDescTok,FALSE);
+    END;
+
     PROCEDURE CompanyNotSelectedMessage@14() : Text;
     BEGIN
       EXIT('');
@@ -676,6 +698,16 @@
     PROCEDURE SandboxNotificationMessage@15() : Text;
     BEGIN
       EXIT(SandboxNotificationMsg);
+    END;
+
+    PROCEDURE ChangeToPremiumExpNotificationMessage@49() : Text;
+    BEGIN
+      EXIT(ChangeToPremiumExpNotificationMsg);
+    END;
+
+    PROCEDURE ChangeToPremiumExpURL@59(Notification@1000 : Notification);
+    BEGIN
+      HYPERLINK(ChangeToPremiumExpURLTxt);
     END;
 
     LOCAL PROCEDURE GetMyCompany@62(VAR MyCompany@1000 : Text[30]) : Boolean;
@@ -715,6 +747,14 @@
     BEGIN
       IF AreSandboxNotificationsSupported THEN
         MyNotifications.InsertDefault(GetSandboxNotificationId,SandboxNotificationNameTok,SandboxNotificationDescTok,TRUE);
+      IF AreNotificationsSupported THEN
+        MyNotifications.InsertDefault(
+          GetChangeToPremiumExpNotificationId,ChangeToPremiumExpNotificationNameTok,ChangeToPremiumExpNotificationDescTok,TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowNotifications@50();
+    BEGIN
     END;
 
     BEGIN
