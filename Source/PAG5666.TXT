@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,12 @@
     DataCaptionFields=FA No.,Depreciation Book Code;
     PageType=ListPart;
     RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 // gbedv FA -------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv FA -------------------------------------------------- END
+               END;
+
     OnAfterGetRecord=BEGIN
                        BookValue := GetBookValue;
                      END;
@@ -201,6 +207,22 @@
                 SourceExpr="Disposal Date" > 0D;
                 Editable=FALSE }
 
+    { 5483220;2;Field     ;
+                CaptionML=[DEU=Verschrottet;
+                           ENU=Scrapped];
+                ApplicationArea=#All;
+                SourceExpr="OPP Scrapped at Date" > 0D;
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled;
+                Editable=FALSE }
+
+    { 5483221;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Quantity";
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled;
+                Editable=FALSE }
+
     { 2   ;2   ;Field     ;
                 Name=BookValue;
                 CaptionML=[DEU=Buchwert;
@@ -360,6 +382,7 @@
       ChangeExchangeRate@1005 : Page 511;
       AddCurrCodeIsFound@1006 : Boolean;
       BookValue@1007 : Decimal;
+      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     LOCAL PROCEDURE GetAddCurrCode@1() : Code[10];
     BEGIN
@@ -413,7 +436,21 @@
       EXIT("Book Value");
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR FADepreciationBook@5157802 : Record 5612);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

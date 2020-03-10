@@ -1,0 +1,238 @@
+﻿OBJECT Page 5157916 OPP Bundesbank Report Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,AZV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Meldesatz AWV;
+               ENU=Bundesbank Report Card];
+    InsertAllowed=No;
+    SourceTable=Table5157903;
+    OnInit=BEGIN
+             TransitCustomerCountryCodeEnable := TRUE;
+             DueDateTransitEnable := TRUE;
+             UnitPriceEnable := TRUE;
+             ChapterNoSoldGoodsEnable := TRUE;
+             ItemNameSoldGoodsEnable := TRUE;
+             AddInformationTransitEnable := TRUE;
+             CountryOfInvestmentEnable := TRUE;
+           END;
+
+    OnAfterGetRecord=VAR
+                       PmtProposal@5157802 : Record 5157895;
+                     BEGIN
+                       IF NOT PmtProposal.GET("Gen. Journal Template","Gen. Journal Batch") THEN
+                         PmtProposal.INIT;
+                       CurrPage.EDITABLE := PmtProposal.Status < PmtProposal.Status::"Payment Done";
+                       ControlMgt;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157808;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157815;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird der Zahlungsbetrag des Meldesatzes angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Amount" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird der Zahlungswährungscode für den Meldesatz angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Currency Code" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=DEU=Hier tragen Sie zu meldende Handelsart ein. Die Vorbelegung erfolgt aufgrund der Einstellung in der DTAZV Einrichtung.;
+                ApplicationArea=#All;
+                SourceExpr="Trading Type";
+                OnValidate=BEGIN
+                             TradingTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 5157841;2;Field     ;
+                ToolTipML=DEU=Hier tragen Sie zu meldende Leistungsnummer ein. Die Vorbelegung erfolgt aufgrund der Einstellung in der DTAZV Einrichtung.;
+                ApplicationArea=#All;
+                SourceExpr="Service No." }
+
+    { 5157809;2;Field     ;
+                ToolTipML=DEU=Hier tragen Sie zu meldende Leistungsbeschreibung ein. Die Vorbelegung erfolgt anhand der Leistungsnummer und kann überschrieben werden.;
+                ApplicationArea=#All;
+                SourceExpr="Service Description" }
+
+    { 5157833;2;Field     ;
+                ToolTipML=DEU=Hier können Sie das Anlageland für den Kapitalverkehr eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Country of Investment";
+                Enabled=CountryOfInvestmentEnable }
+
+    { 5157817;2;Field     ;
+                ToolTipML=DEU=Der Meldebetrag wird mit dem Zahlungsbetrag vorbelegt. Der Wert kann von Ihnen verändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Reported Amount" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Ausgleich-mit Belegnr. angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 5157839;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die externe Belegnummer angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="External Document No." }
+
+    { 5157810;1;Group     ;
+                CaptionML=[DEU=Transithandel;
+                           ENU=Transit Trade] }
+
+    { 5157827;2;Field     ;
+                ToolTipML=DEU="Kennzeichnung Transithandelsware unverkauft auf Lager im Ausland Dieses Feld ist mit Nein (=leer) vorbelegt.";
+                ApplicationArea=#All;
+                SourceExpr="Goods Stored Abroad" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Warenbezeichnung der eingekauften Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Itemname Goods" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Kapitel-Nummer des Warenverzeichnisses für die eingekaufte Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Chapter No. Goods" }
+
+    { 5157847;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird das Einkaufsland des Meldesatzes angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 5157803;2;Field     ;
+                Name=Reported Amount2;
+                ToolTipML=DEU=Der Meldebetrag wird mit dem Zahlungsbetrag vorbelegt. Der Wert kann von Ihnen verändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Reported Amount" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU="Kennzeichnung gebrochenes Transitgeschäft. Dieses Feld ist mit Nein (=leer) vorbelegt.";
+                ApplicationArea=#All;
+                SourceExpr="Broken Transit";
+                OnValidate=BEGIN
+                             BrokenTransitOnAfterValidate;
+                           END;
+                            }
+
+    { 5157835;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Warenbezeichnung der verkauften Transithandelsware eines eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Itemname Sold Goods";
+                Enabled=ItemNameSoldGoodsEnable }
+
+    { 5157837;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Kapitel-Nummer des Warenverzeichnisses für die verkaufte Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Chapter No. Sold Goods";
+                Enabled=ChapterNoSoldGoodsEnable }
+
+    { 5157829;2;Field     ;
+                ToolTipML=DEU=Hier können Sie das Fälligkeitsdatum für die verkaufte Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Due Date Transit";
+                Enabled=DueDateTransitEnable }
+
+    { 5157851;2;Field     ;
+                ToolTipML=DEU=Hier können Sie den Verkaufspreis der verkauften Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Unit Price";
+                Enabled=UnitPriceEnable }
+
+    { 5157807;2;Field     ;
+                ToolTipML=DEU=Hier können Sie das Käuferland der verkauften Transithandelsware eintragen.;
+                ApplicationArea=#All;
+                SourceExpr="Transit Customer Country Code";
+                Enabled=TransitCustomerCountryCodeEnable }
+
+    { 5157831;2;Field     ;
+                ToolTipML=DEU=Hier können Sie Ergänzungsangaben im Falle eines gebrochenen Transitgeschäftes eingeben.;
+                ApplicationArea=#All;
+                SourceExpr="Add. Information Transit";
+                Enabled=AddInformationTransitEnable }
+
+    { 5157806;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157805;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157804;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CountryOfInvestmentEnable@5157802 : Boolean INDATASET;
+      AddInformationTransitEnable@5157806 : Boolean INDATASET;
+      ItemNameSoldGoodsEnable@5157804 : Boolean INDATASET;
+      ChapterNoSoldGoodsEnable@5157805 : Boolean INDATASET;
+      UnitPriceEnable@5157808 : Boolean INDATASET;
+      DueDateTransitEnable@5157807 : Boolean INDATASET;
+      TransitCustomerCountryCodeEnable@5157803 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ControlMgt@5157802();
+    BEGIN
+      IF "Trading Type" = "Trading Type"::Capital THEN
+        CountryOfInvestmentEnable := TRUE
+      ELSE BEGIN
+        CountryOfInvestmentEnable := FALSE;
+        "Country of Investment" := '';
+      END;
+
+      AddInformationTransitEnable := "Broken Transit";
+
+      ItemNameSoldGoodsEnable := NOT "Broken Transit";
+      ChapterNoSoldGoodsEnable := NOT "Broken Transit";
+      UnitPriceEnable := NOT "Broken Transit";
+      DueDateTransitEnable := NOT "Broken Transit";
+      TransitCustomerCountryCodeEnable := NOT "Broken Transit";
+    END;
+
+    LOCAL PROCEDURE TradingTypeOnAfterValidate@5157807();
+    BEGIN
+      ControlMgt;
+    END;
+
+    LOCAL PROCEDURE BrokenTransitOnAfterValidate@5157808();
+    BEGIN
+      ControlMgt;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

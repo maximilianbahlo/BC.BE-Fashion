@@ -1,0 +1,111 @@
+﻿OBJECT Report 5157819 OPP Delete Pmt. Imp. Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Importjournale löschen;
+               ENU=Delete Pmt. Import Registers];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table5157808;
+               OnPreDataItem=BEGIN
+                               IF NOT CONFIRM(Text000,FALSE) THEN
+                                 CurrReport.BREAK;
+
+                               Window.OPEN(
+                                 Text001 +
+                                 Text002 +
+                                 Text003);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  GenJnlLineFound@5157802 : Boolean;
+                                BEGIN
+                                  Window.UPDATE(1,"No.");
+
+                                  CALCFIELDS("No. of Entries","No. of posted Entries");
+                                  IF "No. of posted Entries" <> 0 THEN
+                                    IF "No. of Entries" <> "No. of posted Entries" THEN
+                                      CurrReport.SKIP;
+
+                                  // Check if Import-Line is in Gen. Journal Line
+                                  WITH PmtImportLine DO BEGIN
+                                    GenJnlLine.SETCURRENTKEY("OPP Pmt. Import Entry No.");
+                                    SETCURRENTKEY("Import Register No.");
+                                    SETRANGE("Import Register No.","No.");
+                                    SETRANGE(Posted,FALSE);
+                                    IF FINDSET THEN BEGIN
+                                      REPEAT
+                                        GenJnlLine.SETRANGE("OPP Pmt. Import Entry No.","Entry No.");
+                                        IF GenJnlLine.FINDFIRST THEN
+                                          GenJnlLineFound := TRUE;
+                                      UNTIL (NEXT = 0) OR (GenJnlLineFound);
+                                    END;
+                                    IF NOT GenJnlLineFound THEN
+                                      DELETEALL;
+                                  END;
+
+                                  IF NOT GenJnlLineFound THEN BEGIN
+                                    DELETE;
+                                    NoOfDeleted := NoOfDeleted + 1;
+                                    Window.UPDATE(2,NoOfDeleted);
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No.,Port Code,Import Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5157805 : TextConst 'DEU=Möchten Sie Zlg. Importjournale löschen?;ENU=Do you want to delete Pmt. Import Registers?';
+      Text001@5157804 : TextConst 'DEU=Zlg. Importjournale löschen...\\;ENU=Deleting Pmt. Import Registers...\\';
+      Text002@5157803 : TextConst 'DEU=Nr.                          #1######\;ENU=No.                       #1######\';
+      Text003@5157802 : TextConst 'DEU=Anz. gel. Zlg. Importjournale #2######;ENU=No. of del. Pmt. Import Registers #3######';
+      Window@5157807 : Dialog;
+      NoOfDeleted@5157806 : Integer;
+      PmtImportLine@5157808 : Record 5157809;
+      GenJnlLine@5157810 : Record 81;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   14.12.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

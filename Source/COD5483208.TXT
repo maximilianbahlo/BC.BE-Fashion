@@ -1,0 +1,766 @@
+﻿OBJECT Codeunit 5483208 OPP Installment Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.05.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00.01,INS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPInstallmentTools@5157803 : Codeunit 5483207;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"OPP Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustomerInstallmentTemplate@5157803(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    VAR
+      InstallmentTemplate@5157805 : Record 5483208;
+      InstallmentTemplateNotFoundErr@5157806 : TextConst 'DEU=Die Ratenzahlungsvorlage %1 konnte nicht gefunden werden.;ENU=The Installment Template %1 could not be found.';
+    BEGIN
+      IF Rec."OPP Installment Template" <> '' THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+        InstallmentTemplate.SETRANGE(Code,Rec."OPP Installment Template");
+        IF InstallmentTemplate.FINDFIRST THEN BEGIN
+          Rec."OPP Installment Template" := InstallmentTemplate.Code;
+          Rec."OPP Installment Template Type" := InstallmentTemplate.Type;
+        END ELSE
+          ERROR(InstallmentTemplateNotFoundErr,Rec."OPP Installment Template");
+      END;
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"OPP Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendorInstallmentTemplate@5157804(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    VAR
+      InstallmentTemplateNotFoundErr@5157805 : TextConst 'DEU=Die Ratenzahlungsvorlage %1 konnte nicht gefunden werden.;ENU=The Installment Template %1 could not be found.';
+      InstallmentTemplate@5157806 : Record 5483208;
+    BEGIN
+      IF Rec."OPP Installment Template" <> '' THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Vendor);
+        InstallmentTemplate.SETRANGE(Code,Rec."OPP Installment Template");
+        IF InstallmentTemplate.FINDFIRST THEN BEGIN
+          Rec."OPP Installment Template" := InstallmentTemplate.Code;
+          Rec."OPP Installment Template Type" := InstallmentTemplate.Type;
+        END ELSE
+          ERROR(InstallmentTemplateNotFoundErr,Rec."OPP Installment Template");
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Bill-to Customer No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateSalesHeaderBilltoCustomerNo@5157802(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;CurrFieldNo@5157804 : Integer);
+    VAR
+      Cust@5157805 : Record 18;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      IF Rec."Bill-to Customer No." = '' THEN
+        EXIT;
+      Cust.GET(Rec."Bill-to Customer No.");
+      Rec."OPP Installment Template" := Cust."OPP Installment Template";
+      Rec."OPP Installment Template Type" := Cust."OPP Installment Template Type";
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Pay-to Vendor No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePurchHeaderPaytoVendorNo@5157806(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157804 : Integer);
+    VAR
+      Vend@5157805 : Record 23;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      IF Rec."Pay-to Vendor No." = '' THEN
+        EXIT;
+      Vend.GET(Rec."Pay-to Vendor No.");
+      Rec."OPP Installment Template" := Vend."OPP Installment Template";
+      Rec."OPP Installment Template Type" := Vend."OPP Installment Template Type";
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,"OPP ReverseInstallment",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionReverseInstCustEntry@5157814(VAR Rec@5157802 : Record 21);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckUnapplyCustomer(Rec);
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,"OPP ReverseInstallment",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionReverseInstVendEntry@5157816(VAR Rec@5157802 : Record 25);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckUnapplyVendor(Rec);
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,"OPP ToggleShowInstEntries",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionToggleCustEntry@5157815(VAR Rec@5157802 : Record 21);
+    BEGIN
+      IF Rec.GETFILTER("OPP Installment Show Control") <> '' THEN
+        Rec.SETRANGE("OPP Installment Show Control")
+      ELSE
+        Rec.SETRANGE("OPP Installment Show Control",FALSE);
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,"OPP ToggleShowInstEntries",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionToggleVendEntry@5157818(VAR Rec@5157802 : Record 25);
+    BEGIN
+      IF Rec.GETFILTER("OPP Installment Show Control") <> '' THEN
+        Rec.SETRANGE("OPP Installment Show Control")
+      ELSE
+        Rec.SETRANGE("OPP Installment Show Control",FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,414,OnAfterReleaseSalesDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReleaseSalesDoc@5157980(VAR SalesHeader@5157802 : Record 36);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.GetTemplateSales(SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,415,OnAfterReleasePurchaseDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReleasePurchDoc@5157981(VAR PurchaseHeader@5157802 : Record 38);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.GetTemplatePurch(PurchaseHeader);
+    END;
+
+    [EventSubscriber(Codeunit,414,OnAfterReopenSalesDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReopenSalesDoc@5157982(VAR SalesHeader@5157802 : Record 36);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.DeleteTemplateSales(SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,415,OnAfterReopenPurchaseDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReopenPurchDoc@5157983(VAR PurchaseHeader@5157802 : Record 38);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.DeleteTemplatePurch(PurchaseHeader);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostCustomerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostCustomerEntryFromSalesHeader@5157849(VAR GenJnlLine@5157802 : Record 81;VAR SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.SetGenJnlLineValuesSales(SalesHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostVendorEntryFromPurchHeader@5157850(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.SetGenJnlLineValuesPurch(PurchHeader,GenJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157845();
+    BEGIN
+      OPPInstallmentTools.CreateRoleINS;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Payment Method Code",Skip,Skip)]
+    LOCAL PROCEDURE CheckBalAccOnValidatePmtMethod_Sales@5157805(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;CurrFieldNo@5157805 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckBalAccOnValidate_Sales(Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"OPP Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE CheckBalAccOnValidateInsTemplate_Sales@5157807(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckBalAccOnValidate_Sales(Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Payment Method Code",Skip,Skip)]
+    LOCAL PROCEDURE CheckBalAccOnValidatePmtMethod_Purch@5157809(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157805 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckBalAccOnValidate_Purch(Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"OPP Installment Template",Skip,Skip)]
+    LOCAL PROCEDURE CheckBalAccOnValidateInsTemplate_Purch@5157808(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.CheckBalAccOnValidate_Purch(Rec);
+    END;
+
+    [EventSubscriber(Table,21,OnAfterCopyCustLedgerEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyCustEntryFromGenJnl@5157830(VAR CustLedgerEntry@5157802 : Record 21;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.UpdateCLEntry(CustLedgerEntry,GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,25,OnAfterCopyVendLedgerEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyVendEntryFromGenJnl@5157829(VAR VendorLedgerEntry@5157802 : Record 25;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInstallmentTools.UpdateVLEntry(VendorLedgerEntry,GenJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,103,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify@5157810(VAR CustLedgEntry@5157802 : Record 21;FromCustLedgEntry@5157803 : Record 21);
+    BEGIN
+      CustLedgEntry."OPP Installment Show Control" := FromCustLedgEntry."OPP Installment Show Control";
+      CustLedgEntry."OPP Installment Reversal" := FromCustLedgEntry."OPP Installment Reversal";
+    END;
+
+    [EventSubscriber(Codeunit,113,OnBeforeVendLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeVendLedgEntryModify@5157824(VAR VendLedgEntry@5157802 : Record 25;FromVendLedgEntry@5157803 : Record 25);
+    BEGIN
+      VendLedgEntry."OPP Installment Show Control" := FromVendLedgEntry."OPP Installment Show Control";
+      VendLedgEntry."OPP Installment Reversal" := FromVendLedgEntry."OPP Installment Reversal";
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnGetFurtherLicenseInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFurtherLicenseInfoINS@5157838(VAR Sender@5157803 : Codeunit 5158000;VAR G5157980Licensed@5157804 : Boolean;VAR G5157980Active@5157805 : Boolean);
+    BEGIN
+      Sender.GetFurtherLicenseInfo(5483207,G5157980Licensed,G5157980Active);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostCommitSalesDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCommitSalesDoc@5157811(VAR SalesHeader@5157802 : Record 36;VAR GenJnlPostLine@5157803 : Codeunit 12;PreviewMode@5157804 : Boolean;ModifyHeader@5157805 : Boolean);
+    VAR
+      InstallmentPlan@5157806 : Record 5483210;
+      InstSetup@5157807 : Record 5483207;
+      SalesSetup@5157808 : Record 311;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      InstSetup.GET;
+      InstallmentPlan.SETRANGE("Source Table",36);
+      InstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+      InstallmentPlan.SETRANGE(Posted,FALSE);
+      IF InstallmentPlan.FINDFIRST THEN BEGIN
+        IF (InstSetup."Document No. Prefix" <> '') OR (InstSetup."Document No. Suffix" <> '') THEN BEGIN
+          IF SalesHeader."Posting No." <> '' THEN
+            OPPInstallmentTools.CheckLengthDocNo(0,SalesHeader."Posting No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '')
+          ELSE
+            OPPInstallmentTools.CheckLengthDocNo(0,SalesHeader."No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+          SalesSetup.GET;
+          IF (SalesSetup."Ext. Doc. No. Mandatory" OR (SalesHeader."External Document No." <> '')) THEN
+            OPPInstallmentTools.CheckLengthDocNo(1,SalesHeader."External Document No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+        END;
+      END ELSE BEGIN
+        IF SalesHeader."OPP Installment Template" <> '' THEN BEGIN
+          IF (InstSetup."Document No. Prefix" <> '') OR (InstSetup."Document No. Suffix" <> '') THEN BEGIN
+            IF SalesHeader."Posting No." <> '' THEN
+              OPPInstallmentTools.CheckLengthDocNo(0,SalesHeader."Posting No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '')
+            ELSE
+              OPPInstallmentTools.CheckLengthDocNo(0,SalesHeader."No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+            SalesSetup.GET;
+            IF (SalesSetup."Ext. Doc. No. Mandatory" OR (SalesHeader."External Document No." <> '')) THEN
+              OPPInstallmentTools.CheckLengthDocNo(1,SalesHeader."External Document No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostCommitPurchaseDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCommitPurchDoc@5157812(VAR PurchaseHeader@5157802 : Record 38;VAR GenJnlPostLine@5157803 : Codeunit 12;PreviewMode@5157804 : Boolean;ModifyHeader@5157805 : Boolean);
+    VAR
+      InstallmentPlan@5157806 : Record 5483210;
+      InstSetup@5157807 : Record 5483207;
+      PurchSetup@5157808 : Record 312;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      InstSetup.GET;
+      InstallmentPlan.SETRANGE("Source Table",38);
+      InstallmentPlan.SETRANGE("Document No.",PurchaseHeader."No.");
+      InstallmentPlan.SETRANGE(Posted,FALSE);
+      IF InstallmentPlan.FINDFIRST THEN BEGIN
+        IF (InstSetup."Document No. Prefix" <> '') OR (InstSetup."Document No. Suffix" <> '') THEN BEGIN
+          IF PurchaseHeader."Posting No." <> '' THEN
+            OPPInstallmentTools.CheckLengthDocNo(0,PurchaseHeader."Posting No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '')
+          ELSE
+            OPPInstallmentTools.CheckLengthDocNo(0,PurchaseHeader."No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+          PurchSetup.GET;
+          IF (PurchSetup."Ext. Doc. No. Mandatory" OR (PurchaseHeader."Vendor Invoice No." <> '')) THEN
+            OPPInstallmentTools.CheckLengthDocNo(1,PurchaseHeader."Vendor Invoice No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+        END;
+      END ELSE BEGIN
+        IF PurchaseHeader."OPP Installment Template" <> '' THEN BEGIN
+          IF (InstSetup."Document No. Prefix" <> '') OR (InstSetup."Document No. Suffix" <> '') THEN BEGIN
+            IF PurchaseHeader."Posting No." <> '' THEN
+              OPPInstallmentTools.CheckLengthDocNo(0,PurchaseHeader."Posting No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '')
+            ELSE
+              OPPInstallmentTools.CheckLengthDocNo(0,PurchaseHeader."No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+            PurchSetup.GET;
+            IF (PurchSetup."Ext. Doc. No. Mandatory" OR (PurchaseHeader."Vendor Invoice No." <> '')) THEN
+              OPPInstallmentTools.CheckLengthDocNo(1,PurchaseHeader."Vendor Invoice No.",FALSE,InstSetup."Document No. Prefix" <> '',InstSetup."Document No. Suffix" <> '');
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,5483207,OnOpenPageEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInstallmentSetupOpen@5157834(VAR Rec@5157802 : Record 5483207);
+    VAR
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
+    BEGIN
+      IF NOT OPPLicInfo.IsINSLicensed THEN
+        EXIT;
+
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,4);
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@5157891();
+    VAR
+      MyNotifications@5157802 : Record 1518;
+      NotifNameINS@5157808 : TextConst 'DEU=OPplus Ratenzahlung Einrichtung;ENU=OPplus Installment Setup';
+      DescrNotifINS@5157807 : TextConst 'DEU=Einrichtung des Moduls OPplus Ratenzahlung;ENU=Setup of Module OPplus Installment';
+    BEGIN
+      MyNotifications.InsertDefault('69d695a3-63fe-4c86-ac5a-a3e6b29afc9e',NotifNameINS,DescrNotifINS,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnShowListEmptyNotification,"",Skip,Skip)]
+    LOCAL PROCEDURE OnShowListEmptyNotification@5157836(RecordVariant@5157802 : Variant;VAR RecRef@5157803 : RecordRef;SetupOption@5157804 : Integer;VAR Handled@5157807 : Boolean);
+    VAR
+      MyNotif@5157806 : Record 1518;
+      Notification@5157805 : Notification;
+      ListEmptyMsg@5157814 : TextConst 'DEU=Offenbar ist keine Einrichtung vorhanden. Möchten Sie die Einrichtung durchführen?;ENU=It looks like the setup is empty. Would you like to setup the company?';
+      ButtonYesPleaseTxt@5157811 : TextConst 'DEU=Ja, bitte;ENU=Yes, please';
+    BEGIN
+      IF SetupOption <> 4 THEN
+        EXIT;
+
+      IF MyNotif.IsEnabledForRecord('69d695a3-63fe-4c86-ac5a-a3e6b29afc9e',RecRef) THEN BEGIN
+        IF RecRef.FINDFIRST THEN
+          EXIT;
+        Notification.ID('69d695a3-63fe-4c86-ac5a-a3e6b29afc9e');
+        Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+        Notification.MESSAGE := ListEmptyMsg;
+        Notification.ADDACTION(ButtonYesPleaseTxt,CODEUNIT::"OPP Installment Tools",'OpenSetupDataWizardIns');
+        Notification.SEND;
+      END;
+
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Page,25,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenCustEntryPage@5157813(VAR Sender@5157802 : Page 25;VAR CustLedgEntry@5157803 : Record 21;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF OPPInsEnabled THEN BEGIN
+        InstallmentSetup.GET;
+        IF InstallmentSetup."Only Show Installment Entries" THEN
+          CustLedgEntry.SETRANGE("OPP Installment Show Control",FALSE);
+        CustLedgEntry.SETRANGE("OPP Installment Reversal",FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Page,29,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenVendEntryPage@5157817(VAR Sender@5157802 : Page 29;VAR VendLedgEntry@5157803 : Record 25;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF OPPInsEnabled THEN BEGIN
+        InstallmentSetup.GET;
+        IF InstallmentSetup."Only Show Installment Entries" THEN
+          VendLedgEntry.SETRANGE("OPP Installment Show Control",FALSE);
+        VendLedgEntry.SETRANGE("OPP Installment Reversal",FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Page,110,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenCustPostingGroupPage@5157819(VAR Sender@5157802 : Page 110;VAR CustomerPostingGroup@5157803 : Record 92;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,111,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenVendPostingGroupPage@5157820(VAR Sender@5157802 : Page 111;VAR VendorPostingGroup@5157803 : Record 93;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,132,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPostedSalesInvoicePage@5157822(VAR Sender@5157802 : Page 132;VAR SalesInvHeader@5157803 : Record 112;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,138,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPostedPurchInvoicePage@5157823(VAR Sender@5157802 : Page 138;VAR PurchInvHeader@5157803 : Record 122;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,314,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenGenPostingSetupPage@5157825(VAR Sender@5157802 : Page 314;VAR GenPostingSetup@5157803 : Record 252;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,395,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenGenPostingSetupCardPage@5157826(VAR Sender@5157802 : Page 395;VAR GenPostingSetup@5157803 : Record 252;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157874,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPPCustEntryPage@5157831(VAR Sender@5157802 : Page 5157874;VAR CustLedgEntry@5157803 : Record 21;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF OPPInsEnabled THEN BEGIN
+        InstallmentSetup.GET;
+        IF InstallmentSetup."Only Show Installment Entries" THEN
+          CustLedgEntry.SETRANGE("OPP Installment Show Control",FALSE);
+        CustLedgEntry.SETRANGE("OPP Installment Reversal",FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Page,5157876,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPPVendEntryPage@5157828(VAR Sender@5157802 : Page 5157876;VAR VendLedgEntry@5157803 : Record 25;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF OPPInsEnabled THEN BEGIN
+        InstallmentSetup.GET;
+        IF InstallmentSetup."Only Show Installment Entries" THEN
+          VendLedgEntry.SETRANGE("OPP Installment Show Control",FALSE);
+        VendLedgEntry.SETRANGE("OPP Installment Reversal",FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Page,5157970,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenCustCardPage@5157835(VAR Sender@5157802 : Page 5157970;VAR Customer@5157803 : Record 18;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157971,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenVendCardPage@5157833(VAR Sender@5157802 : Page 5157971;VAR Vendor@5157803 : Record 23;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157975,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenSalesInfomationPage@5157839(VAR Sender@5157802 : Page 5157975;VAR SalesHeader@5157803 : Record 36;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF NOT (SalesHeader."Document Type" IN
+             [SalesHeader."Document Type"::Order,
+              SalesHeader."Document Type"::Invoice,
+              SalesHeader."Document Type"::"Credit Memo"])
+      THEN
+        OPPInsEnabled := FALSE;
+    END;
+
+    [EventSubscriber(Page,5157976,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPurchInformationPage@5157837(VAR Sender@5157802 : Page 5157976;VAR PurchaseHeader@5157803 : Record 38;VAR OPPInsEnabled@5157804 : Boolean);
+    VAR
+      InstallmentSetup@5157805 : Record 5483207;
+    BEGIN
+      OPPInsEnabled := FALSE;
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      OPPInsEnabled := TRUE;
+      IF NOT (PurchaseHeader."Document Type" IN
+             [PurchaseHeader."Document Type"::Order,
+              PurchaseHeader."Document Type"::Invoice,
+              PurchaseHeader."Document Type"::"Credit Memo"])
+      THEN
+        OPPInsEnabled := FALSE;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdateEditablePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateEditablePageImpExp@5157889(VAR Sender@5157802 : Report 5158000;VAR direction@5157809 : 'Import,Export';VAR Companies@5157808 : 'Alle,Aktuell,Mandantenbezogen';VAR DelPrevSettings@5157807 : ' ,All,Set,From File';VAR SR_INS@5157804 : Boolean;VAR SR_INS_Editable@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsINSLicensed THEN
+        EXIT;
+      IF direction = direction::Export THEN BEGIN
+        IF OPPLicInfo.IsINS THEN BEGIN
+          SR_INS := TRUE;
+          SR_INS_Editable := TRUE;
+        END ELSE BEGIN
+          SR_INS := FALSE;
+          SR_INS_Editable := FALSE;
+        END;
+      END ELSE BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicInfo.IsINSLicensed AND ((NOT OPPLicInfo.IsINS) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_INS := TRUE;
+            SR_INS_Editable := TRUE;
+          END ELSE BEGIN
+            SR_INS := FALSE;
+            SR_INS_Editable := FALSE;
+          END;
+        END ELSE BEGIN
+          IF OPPLicInfo.IsINSLicensed THEN BEGIN
+            SR_INS := TRUE;
+            SR_INS_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdatePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePageImpExp@5157888(VAR Sender@5157802 : Report 5158000;VAR direction@5157809 : 'Import,Export';VAR Companies@5157808 : 'Alle,Aktuell,Mandantenbezogen';VAR DelPrevSettings@5157807 : ' ,All,Set,From File';VAR SR_INS@5157804 : Boolean;VAR SR_INS_Editable@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsINSLicensed THEN
+        EXIT;
+      IF direction = direction::Import THEN BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicInfo.IsINSLicensed AND (NOT OPPLicInfo.IsINS) THEN BEGIN
+            SR_INS := TRUE;
+            SR_INS_Editable := TRUE;
+          END ELSE BEGIN
+            SR_INS := FALSE;
+            SR_INS_Editable := FALSE;
+          END;
+        END ELSE BEGIN
+          IF OPPLicInfo.IsINSLicensed THEN BEGIN
+            SR_INS := TRUE;
+            SR_INS_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterImpExpValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterImpExpValuesImpExp@5157887(VAR Sender@5157802 : Report 5158000;VAR CompanyName@5157803 : Text[30];VAR InLine@5157804 : Text[1024];VAR SR_INS@5157808 : Boolean;VAR SR_INS_Editable@5157807 : Boolean;VAR direction@5157806 : 'Import,Export';VAR DelPrevSettings@5157805 : ' ,All,Set,From File');
+    BEGIN
+      IF NOT OPPLicInfo.IsINSLicensed THEN
+        EXIT;
+      IF SR_INS OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicInfo.IsINS) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            Sender.ImpEx(5483207,CompanyName,InLine);
+        END ELSE
+          Sender.ImpEx(5483207,CompanyName,InLine);
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdatePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterDeleteSetupImpExp@5157890(VAR Sender@5157802 : Report 5158000;VAR DelPrevSettings@5157803 : ' ,All,Set,From File';VAR SR_INS@5157805 : Boolean);
+    VAR
+      InstallmentSetup@5157804 : Record 5483207;
+    BEGIN
+      IF NOT OPPLicInfo.IsINSLicensed THEN
+        EXIT;
+      IF DelPrevSettings = DelPrevSettings::All THEN BEGIN
+        IF OPPLicInfo.IsINSLicensed THEN
+          InstallmentSetup.DELETEALL;
+      END ELSE IF DelPrevSettings = DelPrevSettings::Set THEN BEGIN
+        IF SR_INS THEN
+          InstallmentSetup.DELETEALL;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterPostCustomerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterPostCustomerEntry@5157827(VAR GenJnlLine@5157802 : Record 81;VAR SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37;CommitIsSuppressed@5157806 : Boolean;VAR GenJnlPostLine@5157807 : Codeunit 12);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      OPPInstallmentTools.PostSalesPaymentPlan(SalesHeader,TotalSalesLine,GenJnlLine."Document No.",GenJnlLine."External Document No.",GenJnlLine."Source Code",GenJnlPostLine);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterPostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterPostVendorEntry@5157821(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39;CommitIsSupressed@5157806 : Boolean;VAR GenJnlPostLine@5157807 : Codeunit 12);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      OPPInstallmentTools.PostPurchPaymentPlan(PurchHeader,TotalPurchLine,GenJnlLine."Document No.",GenJnlLine."External Document No.",GenJnlLine."Source Code",GenJnlPostLine);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5157832(VAR DocumentEntry@5157802 : TEMPORARY Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    VAR
+      CustLedgEntry@5157805 : Record 21;
+      VendorLedgerEntry@5157806 : Record 25;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      DocumentEntry.SETRANGE("Table ID",DATABASE::"Cust. Ledger Entry");
+      IF DocumentEntry.FINDFIRST THEN BEGIN
+        IF DocumentEntry."No. of Records" > 1 THEN BEGIN
+          CustLedgEntry.RESET;
+          CustLedgEntry.SETCURRENTKEY("Document No.");
+          CustLedgEntry.SETFILTER("Document No.",DocNoFilter);
+          CustLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
+          CustLedgEntry.SETRANGE("OPP Installment Entry",TRUE);
+          IF CustLedgEntry.FINDFIRST THEN BEGIN
+            DocumentEntry."No. of Records" := 1;
+            DocumentEntry.MODIFY;
+          END;
+        END;
+      END;
+
+      DocumentEntry.SETRANGE("Table ID",DATABASE::"Vendor Ledger Entry");
+      IF DocumentEntry.FINDFIRST THEN BEGIN
+        IF DocumentEntry."No. of Records" > 1 THEN BEGIN
+          VendorLedgerEntry.RESET;
+          VendorLedgerEntry.SETCURRENTKEY("Document No.");
+          VendorLedgerEntry.SETFILTER("Document No.",DocNoFilter);
+          VendorLedgerEntry.SETFILTER("Posting Date",PostingDateFilter);
+          VendorLedgerEntry.SETRANGE("OPP Installment Entry",TRUE);
+          IF VendorLedgerEntry.FINDFIRST THEN BEGIN
+            DocumentEntry."No. of Records" := 1;
+            DocumentEntry.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,344,OnAfterFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeNavigateFinishFindRecords@5157840(VAR DocumentEntry@5157802 : Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    VAR
+      CustLedgEntry@5157806 : Record 21;
+      VendorLedgerEntry@5157805 : Record 25;
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      DocumentEntry.SETRANGE("Table ID",DATABASE::"Cust. Ledger Entry");
+      IF DocumentEntry.FINDFIRST THEN BEGIN
+        CustLedgEntry.RESET;
+        CustLedgEntry.SETCURRENTKEY("Document No.");
+        CustLedgEntry.SETFILTER("Document No.",DocNoFilter);
+        CustLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
+        CustLedgEntry.SETRANGE("OPP Installment Entry",TRUE);
+        IF CustLedgEntry.FINDFIRST THEN BEGIN
+          CustLedgEntry.SETRANGE("OPP Installment Entry");
+          DocumentEntry."No. of Records" := CustLedgEntry.COUNT;
+          DocumentEntry.MODIFY;
+        END;
+      END;
+
+      DocumentEntry.SETRANGE("Table ID",DATABASE::"Vendor Ledger Entry");
+      IF DocumentEntry.FINDFIRST THEN BEGIN
+        VendorLedgerEntry.RESET;
+        VendorLedgerEntry.SETCURRENTKEY("Document No.");
+        VendorLedgerEntry.SETFILTER("Document No.",DocNoFilter);
+        VendorLedgerEntry.SETFILTER("Posting Date",PostingDateFilter);
+        VendorLedgerEntry.SETRANGE("OPP Installment Entry",TRUE);
+        IF VendorLedgerEntry.FINDFIRST THEN BEGIN
+          VendorLedgerEntry.SETRANGE("OPP Installment Entry");
+          DocumentEntry."No. of Records" := VendorLedgerEntry.COUNT;
+          DocumentEntry.MODIFY;
+        END;
+      END;
+
+      DocumentEntry.RESET;
+    END;
+
+    [EventSubscriber(Codeunit,226,OnBeforePostUnapplyCustLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostUnapplyCustLedgEntry@5157841(VAR GenJournalLine@5157802 : Record 81;CustLedgerEntry@5157803 : Record 21;DetailedCustLedgEntry@5157804 : Record 379);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      OPPInstallmentTools.CheckUnapplyCustEntry(CustLedgerEntry."Entry No.");
+    END;
+
+    [EventSubscriber(Codeunit,227,OnBeforePostUnapplyVendLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostUnapplyVendLedgEntry@5157842(VAR GenJournalLine@5157802 : Record 81;VendorLedgerEntry@5157803 : Record 25;DetailedVendorLedgEntry@5157804 : Record 380);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+
+      OPPInstallmentTools.CheckUnapplyVendEntry(VendorLedgerEntry."Entry No.");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+
+      BC 14 CU 01 OnBeforeNavigateFinishFindRecords linked from former OPplus publisher to corresponding new publisher OnAfterFindRecords in base app
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,164 @@
+﻿OBJECT Page 5157839 OPP Pmt. Transactions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungstransaktionen;
+               ENU=Pmt. Transactions];
+    SourceTable=Table5157819;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Hier wird die entsprechende lfd. Nr. angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die entsprechende Transaktionsnummer angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Transaction No." }
+
+    { 5157806;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige Art angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5157807;2;Field     ;
+                ToolTipML=DEU=Hier wird der jeweilige Zahlungsformcode angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige Debitorennummer angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Customer No." }
+
+    { 5157809;2;Field     ;
+                ToolTipML=DEU=Hier jeweilige Zahlbetrag angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157810;2;Field     ;
+                ToolTipML=DEU=Hier wird der Betrag in Mandantenwährung angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Amount (LCY)" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=DEU=Hier wird der jeweilige Währungscode angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=Hier wird der jeweilige Währungsfaktor angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Currency Factor" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=Hier wird das jeweilige Datum angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Date / Time" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige Referenz angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Your Reference" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige Auftragsnr. angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Order No." }
+
+    { 5157816;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige externe Belegnummer angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="External Document No." }
+
+    { 5157817;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige externe Belegnummer2 angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="External Document No. 2" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige externe Belegnummer3 angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="External Document No. 3" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU=Hier wird die jeweilige Zuständigkeitseinheit angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Responsibility Center" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=DEU=Hier wird die Anzahl der Meldungen angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="No. of Log Entries" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=Hier wird der jeweilige zugeordnete Betrag (aus dem OP-Ausgleich) angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Assigned Amount" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=Hier wird der jeweilige zugeordnete Betrag (aus dem OP-Ausgleich) in Mandantenwährung angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Assigned Amount (LCY)" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Hier wird der Zahlungsprovider angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Service Provider" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=DEU=Hier wird die lfd. Nummer des Zlg.Importpostens angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Entry No." }
+
+    { 5157827;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157826;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157825;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.10.12   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

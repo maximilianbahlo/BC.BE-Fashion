@@ -1,0 +1,792 @@
+﻿OBJECT Page 5157926 OPP Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_SMALLBUSINESS""}";
+               DEU=OPplus Rollencenter;
+               ENU=OPplus Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 5157830 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157845 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsimport;
+                                 ENU=Payment Import];
+                      Image=Capacities }
+      { 5157901 ;2   ;Action    ;
+                      CaptionML=[DEU=Offene Zlg. Importjournale;
+                                 ENU=Open Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157818;
+                      Image=BankAccountStatement }
+      { 5157819 ;2   ;Action    ;
+                      CaptionML=[DEU=Alle Zlg. Importjournale;
+                                 ENU=All Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157835;
+                      Image=Journal }
+      { 5157828 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Zahlungseingang;
+                                 ENU=Ext. Cash Receipt Journal];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157811;
+                      Image=CashReceiptJournal }
+      { 5157895 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import via CSV Port;
+                                 ENU=Pmt. Import via CSV Port];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 5157805;
+                      Image=Import }
+      { 5157844 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import via MT 940;
+                                 ENU=Pmt. Import via MT940];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157810;
+                      Image=Import }
+      { 5157846 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import via CAMT;
+                                 ENU=Pmt. Import via CAMT];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157817;
+                      Image=Import }
+      { 5157847 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import via CAMT54;
+                                 ENU=Pmt. Import via CAMT54];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157830;
+                      Image=Import }
+      { 5157837 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import in Fibu Buch.-Blatt;
+                                 ENU=Pmt. Import to Gen. Jnl. Line];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157803;
+                      Image=Import }
+      { 5157826 ;2   ;Action    ;
+                      CaptionML=[DEU=CSV Ports;
+                                 ENU=CSV Ports];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157816;
+                      Image=ImportChartOfAccounts }
+      { 5157843 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsexport;
+                                 ENU=Payment Export] }
+      { 5157836 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsvorschlag Vorlagen;
+                                 ENU=Payment Proposal Template];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157909;
+                      Image=Journal }
+      { 87      ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsvorschläge;
+                                 ENU=Payment Proposals];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157893;
+                      Image=Payment }
+      { 5157833 ;2   ;Action    ;
+                      CaptionML=[DEU=Daueraufträge;
+                                 ENU=Standing Orders];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157938;
+                      Image=Payment }
+      { 5157850 ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditor Zahlungsvorschlag erstellen;
+                                 ENU=Vendor Create Pmt. Proposal];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157892;
+                      Image=ApplyEntries }
+      { 5157851 ;2   ;Action    ;
+                      CaptionML=[DEU=Debitor Zahlungsvorschlag erstellen;
+                                 ENU=Customer Create Pmt. Proposal];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157895;
+                      Image=ApplyEntries }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter Zahlungsvorschlag erstellen;
+                                 ENU=Empl. Create Pmt. Suggestion];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157914;
+                      Image=ApplyEntries }
+      { 5157834 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Zahlungseingang;
+                                 ENU=Ext. Cash Receipt Journal];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157898;
+                      Image=PaymentJournal }
+      { 5157842 ;2   ;Action    ;
+                      CaptionML=[DEU=Import europäische BIC;
+                                 ENU=Import European BIC];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157913;
+                      Image=Import }
+      { 5157815 ;2   ;Action    ;
+                      CaptionML=[DEU=Import Bankleitzahlen DE;
+                                 ENU=Imp. Bank Branch Codes DE];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157899;
+                      Image=Import }
+      { 5157937 ;2   ;Action    ;
+                      CaptionML=[DEU=AWV Meldesätze;
+                                 ENU=AWV Entry List];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157922;
+                      Image=ExciseApplyToLine }
+      { 5157858 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Berichte;
+                                 ENU=Reports] }
+      { 5157931 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import Journal;
+                                 ENU=Pmt. Import Register];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157832;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157849 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsavis;
+                                 ENU=Payment Advice];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157893;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157848 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsliste;
+                                 ENU=Payment List];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157894;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157941 ;2   ;Action    ;
+                      CaptionML=[DEU=SEPA Lastschriftsmandate;
+                                 ENU=SEPA DD Mandate];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157898;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5157856 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung Import / Export;
+                                 ENU=Setup Import / Export];
+                      Image=Setup }
+      { 5157930 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsimport;
+                                 ENU=Pmt. Import];
+                      Image=Setup }
+      { 54      ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsimport Einrichtung;
+                                 ENU=Payment Import Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157802;
+                      Image=Setup }
+      { 5157840 ;3   ;Action    ;
+                      CaptionML=[DEU=Erw. Einrichtung;
+                                 ENU=Extended Features Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157947;
+                      Image=Setup }
+      { 5157873 ;3   ;Action    ;
+                      CaptionML=[DEU=Erw. Vorlagen Einrichtung;
+                                 ENU=Extended Templates Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157948;
+                      Image=Setup }
+      { 5157835 ;3   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importschnittstellen;
+                                 ENU=Pmt. Import Interfaces];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157823;
+                      Image=Setup }
+      { 5157934 ;3   ;Action    ;
+                      CaptionML=[DEU=Registrierte Zlg. Schnittstellen;
+                                 ENU=Registered Pmt. Interfaces];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157841;
+                      Image=Setup }
+      { 5157839 ;3   ;Action    ;
+                      CaptionML=[DEU=GV Code Kontierungsregeln;
+                                 ENU=BC Code Accounting Rules];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157832;
+                      Image=Setup }
+      { 5157838 ;3   ;Action    ;
+                      CaptionML=[DEU=Kontierungsregeln;
+                                 ENU=Accounting Rules];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157821;
+                      Image=Setup }
+      { 5157871 ;3   ;Action    ;
+                      CaptionML=[DEU=Kontierungshinweistexte;
+                                 ENU=Accounting Hint Texts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157822;
+                      Image=Setup }
+      { 5157852 ;3   ;Action    ;
+                      CaptionML=[DEU=Importierte Deb./Kred. Bankkonten;
+                                 ENU=Imported C/V Bank Account List];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157952;
+                      Image=Setup }
+      { 5157829 ;3   ;Action    ;
+                      CaptionML=[DEU=Zlg.-Import-Verzeichnisübersicht;
+                                 ENU=Pmt. Import Directory List];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157837;
+                      Image=Setup }
+      { 5157807 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsprovider;
+                                 ENU=Pmt. Provider];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157962;
+                      Image=Setup }
+      { 5157933 ;3   ;Action    ;
+                      CaptionML=[DEU=Lastschrift Fehlercodes;
+                                 ENU=Direct Debit Error Codes];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157990;
+                      Image=Setup }
+      { 5157932 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsexport;
+                                 ENU=Pmt. Export];
+                      Image=Setup }
+      { 5157825 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsexport Einrichtung;
+                                 ENU=Payment Export Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157892;
+                      Image=Setup }
+      { 5157853 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsformen;
+                                 ENU=Payment Methods];
+                      ApplicationArea=#All;
+                      RunObject=Page 427;
+                      Image=Setup }
+      { 5157857 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsarten;
+                                 ENU=Payment Types];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157902;
+                      Image=Setup }
+      { 5157862 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsbuchungsmatrix;
+                                 ENU=Payment Posting Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157903;
+                      Image=Setup }
+      { 5157863 ;3   ;Action    ;
+                      CaptionML=[DEU=Benutzer Zahlungsfreigabe;
+                                 ENU=Payment Release Users];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157955;
+                      Image=Setup }
+      { 5157872 ;3   ;Action    ;
+                      CaptionML=[DEU=Kontoeinstellungen Zahlungsexport;
+                                 ENU=Account Settings Pmt. Exp.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157954;
+                      Image=Setup }
+      { 5157935 ;3   ;Action    ;
+                      CaptionML=[DEU=Bankkonto Mandate;
+                                 ENU=Bank Account Mandates];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157981;
+                      Image=Setup }
+      { 5157936 ;3   ;Action    ;
+                      CaptionML=[DEU=BIC / SWIFT Codes;
+                                 ENU=Bank Identifier Codes];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157906;
+                      Image=Setup }
+      { 5157938 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsschemata Auftraggeberbank;
+                                 ENU=Pmt. Schemas Orderer Bank];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157912;
+                      Image=Setup }
+      { 5157939 ;3   ;Action    ;
+                      CaptionML=[DEU=Zahlungsschemata Transaktionen;
+                                 ENU=Pmt. Transaction Schemas];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157932;
+                      Image=Setup }
+      { 5157940 ;3   ;Action    ;
+                      CaptionML=[DEU=TARGET Kalender;
+                                 ENU=Target Calendar];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157984;
+                      Image=Setup }
+      { 5157923 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Weitere Einrichtungen;
+                                 ENU=Other Setups];
+                      Image=Setup }
+      { 5157887 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkonten - Offene Posten Einrichtung;
+                                 ENU=G/L Open Entries Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157859;
+                      Image=Setup }
+      { 5157925 ;2   ;Action    ;
+                      CaptionML=[DEU=Postenanzeige und Druck Einrichtung;
+                                 ENU=Extended Lists and Reports Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157880;
+                      Image=Setup }
+      { 5157924 ;2   ;Action    ;
+                      CaptionML=[DEU=Bilanz und Umsatzsteuer Einrichtung;
+                                 ENU=Trial Balance and VAT Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157882;
+                      Image=Setup }
+      { 5157927 ;2   ;Action    ;
+                      CaptionML=[DEU=OPplus Anlagen Einrichtung;
+                                 ENU=OPplus FA Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483225;
+                      Image=Setup }
+      { 5157926 ;2   ;Action    ;
+                      CaptionML=[DEU=Ratenzahlung Einrichtung;
+                                 ENU=Installment Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483207;
+                      Image=Setup }
+      { 5157928 ;2   ;Action    ;
+                      CaptionML=[DEU=Mehrstufiges Skonto Einrichtung;
+                                 ENU=Multiple Pmt. Discount Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483217;
+                      Image=Setup }
+      { 5157929 ;2   ;Action    ;
+                      CaptionML=[DEU=Treasury Einrichtung;
+                                 ENU=Treasury Setup];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483238;
+                      Image=Setup }
+      { 5157868 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 5157864 ;2   ;Action    ;
+                      CaptionML=[DEU=Journale;
+                                 ENU=Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 116;
+                      Image=GLRegisters }
+      { 5157867 ;2   ;Action    ;
+                      CaptionML=[DEU=Navi&gieren;
+                                 ENU=Navi&gate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#All;
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5157866 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal Archiv;
+                                 ENU=Pmt. Import Register Archive];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157992;
+                      Image=History }
+      { 5157869 ;2   ;Action    ;
+                      CaptionML=[DEU=Reg. Zahlungsvorschläge;
+                                 ENU=Reg. Payment Proposals];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157894;
+                      Image=History }
+      { 5157855 ;0   ;ActionContainer;
+                      ToolTipML=[DEU=Verwaltet Ihr Unternehmen. Zeigt KPIs, Rohbilanzen und bevorzugte Debitoren an.;
+                                 ENU=Manage your business. See KPIs, trial balance, and favorite customers.];
+                      ActionContainerType=HomeItems }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 22 }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 27 }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 371 }
+      { 5157805 ;1   ;Action    ;
+                      CaptionML=[DEU=Debitor Bankkonten;
+                                 ENU=Customer Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157825 }
+      { 5157806 ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditor Bankkonten;
+                                 ENU=Vendor Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157826;
+                      Image=BankAccountStatement }
+      { 5157824 ;1   ;Action    ;
+                      CaptionML=[DEU=Alle Zlg. Importjournale;
+                                 ENU=All Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157835;
+                      Image=Journal }
+      { 5157865 ;1   ;Action    ;
+                      CaptionML=[DEU=Offene Zlg. Importjournale;
+                                 ENU=Open Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157818;
+                      Image=BankAccountStatement }
+      { 5157827 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsvorschläge;
+                                 ENU=Pmt. Proposals];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157893;
+                      Image=Journal }
+      { 5157854 ;    ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 5157821 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsimport;
+                                 ENU=Payment Import];
+                      Image=Bank }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Alle Zlg. Importjournale;
+                                 ENU=All Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157835;
+                      Image=Journal }
+      { 5157870 ;2   ;Action    ;
+                      CaptionML=[DEU=Offene Zlg. Importjournale;
+                                 ENU=Open Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157818;
+                      Image=BankAccountStatement }
+      { 5157860 ;2   ;Action    ;
+                      CaptionML=[DEU=CSV Ports;
+                                 ENU=CSV Ports];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157816;
+                      Image=Journal }
+      { 1000000011;2 ;Action    ;
+                      CaptionML=[DEU=Lastschrift Nachverfolgungen;
+                                 ENU=DD Follow Ups];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157991;
+                      Image=Journal }
+      { 5157817 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungsexport;
+                                 ENU=Payment Export];
+                      Image=Payables }
+      { 5157823 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsvorschlag Vorlagen;
+                                 ENU=Payment Proposal Template];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157909;
+                      Image=Journal }
+      { 5157832 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsvorschläge;
+                                 ENU=Payment Proposals];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157893;
+                      Image=ApplyEntries }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Daueraufträge;
+                                 ENU=Standing Orders];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157938;
+                      Image=Journal }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Reg. Zahlungsvorschläge;
+                                 ENU=Reg. Payment Proposals];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157894;
+                      Image=Journal }
+      { 5157841 ;2   ;Action    ;
+                      CaptionML=[DEU=BIC / SWIFT Codes;
+                                 ENU=Bank Identifier Codes];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157906;
+                      Image=Journal }
+      { 5157874 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verbände;
+                                 ENU=Associations];
+                      Image=CostAccounting }
+      { 5157876 ;2   ;Action    ;
+                      CaptionML=[DEU=Verbände;
+                                 ENU=Associations];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157842 }
+      { 5157875 ;2   ;Action    ;
+                      CaptionML=[DEU=Debitoren / Kreditoren Verbünde;
+                                 ENU=Customer / Vendor Links];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157844 }
+      { 5157877 ;2   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 5157880 ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 27;
+                      Image=Vendor }
+      { 5157879 ;1   ;ActionGroup;
+                      CaptionML=[DEU=OP-geführte Sachkonten;
+                                 ENU=G/L Open Entries];
+                      Image=Ledger }
+      { 5157878 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkonten;
+                                 ENU=G/L Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 18 }
+      { 5157881 ;2   ;Action    ;
+                      CaptionML=[DEU=Offene Sachposten;
+                                 ENU=Open G/L Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157860 }
+      { 5157883 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Postenanzeige und Druck;
+                                 ENU=Views and Lists];
+                      Image=History }
+      { 5157886 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Debitoren;
+                                 ENU=Ext. Customers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157873 }
+      { 5157816 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Kreditoren;
+                                 ENU=Ext. Vendors];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157875 }
+      { 5157882 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Sachposten;
+                                 ENU=Ext. G/L Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157872 }
+      { 5157884 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Debitorenposten;
+                                 ENU=Ext. Customer Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157874 }
+      { 5157885 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Kreditorenposten;
+                                 ENU=Ext. Vendor Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157876 }
+      { 5157889 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erw. Analyse;
+                                 ENU=Trial Balance and VAT];
+                      Image=AnalysisView }
+      { 5157888 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Kontenschemata;
+                                 ENU=Ext. Account Schedule Names];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157885 }
+      { 5157890 ;2   ;Action    ;
+                      CaptionML=[DEU=Erw. Sachkonten;
+                                 ENU=Ext. G/L Account];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157886 }
+      { 5157891 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontengruppen;
+                                 ENU=G/L Account Groups];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157888 }
+      { 5157892 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachposten Kontennachweis;
+                                 ENU=G/L Entries Accounting Proof];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157889 }
+      { 5157894 ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt. Posten Kontennachweis;
+                                 ENU=VAT Entries Accounting Proof];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157883 }
+      { 5157893 ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung Vorlagen;
+                                 ENU=VAT Statement Templates];
+                      ApplicationArea=#All;
+                      RunObject=Page 318 }
+      { 5157897 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erw. Anlagenbuchhaltung;
+                                 ENU=Ext. Fixed Asset];
+                      Image=FixedAssets }
+      { 5157896 ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      ApplicationArea=#All;
+                      RunObject=Page 5601 }
+      { 5157899 ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagenvorlagen;
+                                 ENU=FA Templates];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483222 }
+      { 5157898 ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagenjournale;
+                                 ENU=FA Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 5627 }
+      { 5157900 ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagenposten;
+                                 ENU=FA Ledger Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5604 }
+      { 5157809 ;1   ;ActionGroup;
+                      CaptionML=[DEU=OPplus Allgemein;
+                                 ENU=OPplus General];
+                      Image=Statistics }
+      { 1000000009;2 ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 1000000008;2 ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
+                      ApplicationArea=#All;
+                      RunObject=Page 27;
+                      Image=Vendor }
+      { 1000000007;2 ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 371;
+                      Image=BankAccount }
+      { 1000000006;2 ;Action    ;
+                      CaptionML=[DEU=Debitor Bankkonten;
+                                 ENU=Customer Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157825;
+                      Image=BankAccount }
+      { 1000000005;2 ;Action    ;
+                      CaptionML=[DEU=Kreditor Bankkonten;
+                                 ENU=Vendor Bank Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157826;
+                      Image=BankAccount }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Importierte Deb./Kred. Bankkonten;
+                                 ENU=Imported C/V Bank Account List];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157952;
+                      Image=BankAccount }
+      { 5157812 ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      ApplicationArea=#All;
+                      RunObject=Page 5;
+                      Image=Currencies }
+      { 1000000010;2 ;Action    ;
+                      CaptionML=[DEU=Starte Objekt;
+                                 ENU=Object Run];
+                      ApplicationArea=#All;
+                      RunObject=Page 5158001;
+                      Image=Report }
+      { 5157909 ;2   ;Action    ;
+                      CaptionML=[DEU=Journale;
+                                 ENU=Registers];
+                      ApplicationArea=#All;
+                      RunObject=Page 116;
+                      Image=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 5157861;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=Zahlungsimport;
+                           ENU=Payment Import];
+                ApplicationArea=#All;
+                PagePartID=Page5157943;
+                PartType=Page }
+
+    { 5157859;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=Zahlungsexport;
+                           ENU=Payment Export];
+                ApplicationArea=#All;
+                PagePartID=Page5157944;
+                PartType=Page }
+
+    { 5157804;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=OPplus Verwendung;
+                           ENU=OPplus Usage];
+                ApplicationArea=#All;
+                PagePartID=Page5157928;
+                PartType=Page }
+
+    { 5157831;1;Part      ;
+                CaptionML=[DEU=OPplus Allgemein;
+                           ENU=OPplus General];
+                ApplicationArea=#All;
+                PagePartID=Page5157927;
+                PartType=Page }
+
+    { 5157814;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=Zahlungsimport Informationen;
+                           ENU=Payment Import Information];
+                ApplicationArea=#All;
+                PagePartID=Page5157945;
+                PartType=Page }
+
+    { 5157810;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=Zahlungsexport Informationen;
+                           ENU=Payment Export Information];
+                ApplicationArea=#All;
+                PagePartID=Page5157946;
+                PartType=Page }
+
+    { 5157820;1;Part      ;
+                AccessByPermission=TableData 5157925=I;
+                CaptionML=[DEU=Bankkonto Informationen;
+                           ENU=Bank Account Information];
+                ApplicationArea=#All;
+                PagePartID=Page5157931;
+                PartType=Page }
+
+    { 5157808;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CurrPage."Help And Setup List".ShowFeatured;
+    }
+    END.
+  }
+}
+

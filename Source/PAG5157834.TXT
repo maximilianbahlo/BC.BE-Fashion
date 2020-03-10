@@ -1,0 +1,390 @@
+﻿OBJECT Page 5157834 OPP Statement Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Auszugsinformationen;
+               ENU=Statement Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157809;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       IF Reference = Text012 THEN
+                         Reference := '';
+                       IF "Bank Reference" = Text012 THEN
+                         "Bank Reference" := '';
+                       IF Infotext = Text012 THEN
+                         Infotext := '';
+                       CheckStatement;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CheckStatement;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157811;1;Field     ;
+                ToolTipML=[DEU=Der Wert wird vom System eingetragen und kann nicht geändert werden.;
+                           ENU=The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157804;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Der Auftraggeber der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The orderer of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Orderer;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule(Orderer);
+                             END;
+                              }
+
+    { 5157805;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Die Bank des Auftraggebers der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The bank of the orderer of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer 2";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Orderer 2");
+                             END;
+                              }
+
+    { 5157803;1;Field     ;
+                AssistEdit=No;
+                ToolTipML=[DEU=Der Betrag der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The amount of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157810;1;Field     ;
+                AssistEdit=No;
+                ToolTipML=[DEU=Dieses Feld zeigt das Währungskürzel der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The currency ID of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Currency-ID" }
+
+    { 5157806;1;Field     ;
+                AssistEdit=No;
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Orderer" }
+
+    { 5157807;1;Field     ;
+                AssistEdit=No;
+                ToolTipML=[DEU=Das Konto des Auftraggebers der angezeigten Zahlungsimportzeile. angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The account of the orderer of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Account Orderer" }
+
+    { 5157808;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Der Buchungstext der angezeigten Zahlungsimportzeile. Wichtig: Dieser Wert wird von dem Geldinstitut in der Datei geliefert und darf vom Verständnis her nicht mit Kontierungsangaben verwechselt werden, welche die Anwendung bei der Weiterverarbeitung berücksichtigt. Das Feld kann nicht geändert werden.;
+                           ENU=The posting text of the shown pmt. import line. Important: This value is provided in the file by the bank institute and may not be confused with the accounting details which are used for posting during further processing. The later is assigned in the Interface table. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Description";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Posting Description");
+                             END;
+                              }
+
+    { 5157809;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Der Geschäftsvorfall-Code (GVC) der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Nutzen Sie die Einrichtung der GV-Codes um eine Vorkontierung der Zahlung vorzunehmen. Das Feld kann nicht geändert werden.;
+                           ENU=The business case code (BCC) of the shown payment import line. This field cannot be changed. Use the BC Code Setup in order to perform initial account assignment.];
+                ApplicationArea=#All;
+                SourceExpr="Business Case Code";
+                OnDrillDown=VAR
+                              BCAccountingRule@5157804 : Record 5157811;
+                              PmtImportLine@5157803 : Record 5157809;
+                              BCAccountingRules@5157802 : Page 5157832;
+                            BEGIN
+                              BCAccountingRule.RESET;
+                              BCAccountingRule.SETCURRENTKEY(Catchword,"Import to Account No.","Field No.");
+                              BCAccountingRule.SETRANGE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+                              BCAccountingRule.SETRANGE(Catchword,"Business Case Code");
+                              IF BCAccountingRule.FINDFIRST THEN;
+                              BCAccountingRule.SETRANGE(Catchword);
+                              BCAccountingRules.SETTABLEVIEW(BCAccountingRule);
+                              BCAccountingRules.RUNMODAL;
+                              CLEAR(BCAccountingRules);
+                            END;
+
+                OnAssistEdit=VAR
+                               BCAccountingRule@5157804 : Record 5157811;
+                               BCAccountingRule2@5157805 : Record 5157811;
+                               PmtImportLine@5157803 : Record 5157809;
+                               BCAccountingRules@5157802 : Page 5157832;
+                               PmtImpSetup@5157806 : Record 5157802;
+                             BEGIN
+                               BCAccountingRule.RESET;
+                               BCAccountingRule.SETCURRENTKEY(Catchword,"Import to Account No.","Field No.");
+                               BCAccountingRule.SETRANGE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+                               BCAccountingRule.SETRANGE(Catchword,"Business Case Code");
+                               IF "Business Case Code" <> '' THEN BEGIN
+                                 IF BCAccountingRule.ISEMPTY THEN BEGIN
+                                   IF NOT CONFIRM(AddRuleQst,TRUE,"Business Case Code") THEN
+                                     EXIT;
+                                   BCAccountingRule.INIT;
+                                   BCAccountingRule."Field No." := PmtImportLine.FIELDNO("Business Case Code");
+                                   BCAccountingRule2.RESET;
+                                   IF BCAccountingRule2.FINDLAST THEN
+                                     BCAccountingRule."No." := BCAccountingRule2."No." + 1;
+                                   BCAccountingRule.Catchword := "Business Case Code";
+                                   BCAccountingRule."Document Type" := BCAccountingRule."Document Type"::Payment;
+                                   BCAccountingRule."Account Type" := BCAccountingRule."Account Type"::Customer;
+                                   IF PmtImpSetup.GET THEN
+                                     IF PmtImpSetup."Default G/L Acc. for BC Code" <> '' THEN BEGIN
+                                       BCAccountingRule."Account Type" := BCAccountingRule."Account Type"::"G/L Account";
+                                       BCAccountingRule.VALIDATE("Account No.",PmtImpSetup."Default G/L Acc. for BC Code");
+                                     END;
+                                   BCAccountingRule.INSERT;
+                                   COMMIT;
+                                 END;
+                               END;
+                               BCAccountingRule.SETRANGE(Catchword);
+                               BCAccountingRules.SETTABLEVIEW(BCAccountingRule);
+                               BCAccountingRules.RUNMODAL;
+                               CLEAR(BCAccountingRules);
+                             END;
+                              }
+
+    { 5157819;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Referenz der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=The reference of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule(Reference);
+                             END;
+                              }
+
+    { 5157818;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Bankreferenz der angezeigten Zahlungszeile für ggf. fällige Rückfragen beim ausführenden Institut. Das Feld kann nicht geändert werden.;
+                           ENU=The bank reference of the shown pmt. import line for due queries at the executing institute. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Reference";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Bank Reference");
+                             END;
+                              }
+
+    { 5157817;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Freitext zur angezeigten Zahlungszeile, bezieht sich im Regelfall auf Auftraggeber oder Verwendungszweck. Das Feld kann nicht geändert werden.;
+                           ENU=The info text of the shown pmt. import line. Typically refers to the orderer or to the purpose. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Infotext;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule(Infotext);
+                             END;
+                              }
+
+    { 5157820;1;Field     ;
+                Name=StatementNo;
+                ToolTipML=[DEU=Auszugsnummer der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=Statement number of the showon payment line. This field cannot be changed];
+                ApplicationArea=#All;
+                SourceExpr="Statement No.";
+                Enabled=FALSE }
+
+    { 5157821;1;Field     ;
+                Name=StartBalance;
+                CaptionML=[DEU=Saldo letzter Auszug;
+                           ENU=Balance Last Statement];
+                ApplicationArea=#All;
+                SourceExpr=PmtImportRegister."Balance Last Statement";
+                Enabled=FALSE }
+
+    { 5157812;1;Field     ;
+                CaptionML=[DEU=Banksaldo im Buch.- Blatt;
+                           ENU=Balance Bankaccount];
+                ApplicationArea=#All;
+                SourceExpr=BankBalance }
+
+    { 5157813;1;Field     ;
+                CaptionML=[DEU=Differenz;
+                           ENU=Difference];
+                ApplicationArea=#All;
+                SourceExpr=PmtImportRegister."Statement Ending Balance" - PmtImportRegister."Balance Last Statement"-BankBalance }
+
+    { 5157822;1;Field     ;
+                Name=EndingBalance;
+                CaptionML=[DEU=Auszug Schluss-Saldo;
+                           ENU=Statement Ending Balance];
+                ApplicationArea=#All;
+                SourceExpr=PmtImportRegister."Statement Ending Balance";
+                Enabled=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Text012@5157803 : TextConst 'DEU=NONREF;ENU=NONREF';
+      PmtImportRegister@5157807 : Record 5157808;
+      RegisteredPmtInterface@5157808 : Record 5158000;
+      GenJnlLine_1@5157809 : Record 81;
+      BankBalance@5157802 : Decimal;
+      AddRuleQst@5157804 : TextConst 'DEU=Wollen Sie eine Kontierungsregel für %1 anlegen?;ENU=Do you want to add an accounting rule for %1?';
+
+    LOCAL PROCEDURE ShowRule@5157803();
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    LOCAL PROCEDURE AddRule@5157802(Value@5157804 : Text);
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRule2@5157805 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      IF Value <> '' THEN BEGIN
+        AccountingRule.SETRANGE(Catchword,COPYSTR(Value,1,MAXSTRLEN(AccountingRule.Catchword)));
+        IF AccountingRule.ISEMPTY THEN BEGIN
+          IF NOT CONFIRM(AddRuleQst,TRUE,Value) THEN
+            EXIT;
+          AccountingRule.INIT;
+          AccountingRule2.RESET;
+          IF AccountingRule2.FINDLAST THEN
+            AccountingRule."No." := AccountingRule2."No." + 1;
+          AccountingRule.Catchword := COPYSTR(Value,1,MAXSTRLEN(AccountingRule.Catchword));
+          AccountingRule.INSERT;
+          COMMIT;
+        END;
+      END;
+      AccountingRule.SETRANGE(Catchword);
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    LOCAL PROCEDURE CheckStatement@5157804();
+    VAR
+      GenJnlLine@5157802 : Record 81;
+    BEGIN
+      CLEAR(PmtImportRegister);
+      CLEAR(BankBalance);
+      IF "Entry No." <> 0 THEN BEGIN
+        GenJnlLine_1.SETRANGE("OPP Pmt. Import Entry No.","Entry No.");
+        IF GenJnlLine_1.FINDFIRST THEN;
+      END;
+      IF GenJnlLine_1."OPP Pmt. Import Entry No." = 0 THEN BEGIN
+        GenJnlLine_1.RESET;
+        CLEAR(RegisteredPmtInterface);
+      END ELSE BEGIN
+        RegisteredPmtInterface.SETRANGE("Goes to Company",COMPANYNAME);
+        RegisteredPmtInterface.SETRANGE(Code,"Pmt. Import Interface Code");
+        RegisteredPmtInterface.SETRANGE("Import to Account No.","Import in Acc. No.");
+        RegisteredPmtInterface.SETRANGE("Interface Account No.","Bank Account-ID");
+        IF NOT RegisteredPmtInterface.FINDFIRST THEN
+          RegisteredPmtInterface.INIT;
+        IF RegisteredPmtInterface."Treat as Bank Statement" THEN BEGIN
+          PmtImportRegister.GET("Import Register No.");
+          IF (PmtImportRegister."Statement Ending Balance" <> 0) OR (PmtImportRegister."Balance Last Statement" <> 0) THEN
+            IF RegisteredPmtInterface."Import to Account Type" =
+               RegisteredPmtInterface."Import to Account Type"::"Bank Account" THEN BEGIN
+              GenJnlLine.SETRANGE("Journal Template Name",GenJnlLine_1."Journal Template Name");
+              GenJnlLine.SETRANGE("Journal Batch Name",GenJnlLine_1."Journal Batch Name");
+              GenJnlLine.SETRANGE("Account Type",GenJnlLine."Account Type"::"Bank Account");
+              GenJnlLine.SETRANGE("Account No.",RegisteredPmtInterface."Import to Account No.");
+              IF GenJnlLine.FINDSET THEN
+                REPEAT
+                  IF RegisteredPmtInterface."Interface Currency-ID" = '' THEN
+                    BankBalance := BankBalance + GenJnlLine."Amount (LCY)"
+                  ELSE
+                    BankBalance := BankBalance + GenJnlLine.Amount;
+                UNTIL GenJnlLine.NEXT = 0;
+              GenJnlLine.SETRANGE("Account Type");
+              GenJnlLine.SETRANGE("Account No.");
+              GenJnlLine.SETRANGE("Bal. Account Type",GenJnlLine."Bal. Account Type"::"Bank Account");
+              GenJnlLine.SETRANGE("Bal. Account No.",RegisteredPmtInterface."Import to Account No.");
+              IF GenJnlLine.FINDSET THEN
+                REPEAT
+                  IF RegisteredPmtInterface."Interface Currency-ID" = '' THEN
+                    BankBalance := BankBalance - GenJnlLine."Amount (LCY)"
+                  ELSE
+                    BankBalance := BankBalance - GenJnlLine.Amount;
+                UNTIL GenJnlLine.NEXT = 0;
+            END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

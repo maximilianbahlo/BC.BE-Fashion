@@ -1,0 +1,190 @@
+﻿OBJECT Page 5157825 OPP Ext. Cust. Bank Acc. List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Erw. Debitor Bankkonten;
+               ENU=Ext. Customer Bank Accounts];
+    ApplicationArea=#All;
+    SourceTable=Table287;
+    DataCaptionFields=Customer No.;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=Customer Bank Account Card;
+    ActionList=ACTIONS
+    {
+      { 5157806 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157807 ;1   ;Action    ;
+                      CaptionML=[DEU=Für Import &sperren;
+                                 ENU=&Blocked for Import];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Lock;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPPmtImpTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 OPPPmtImpTools.BlockBankAccount("Bank Branch No.","Bank Account No.","SWIFT Code",IBAN,TRUE);
+                               END;
+                                }
+      { 5157805 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157828 ;1   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
+                                 ENU=Insert or modify the application fields for OPplus.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      CaptionML=[DEU=Übersicht &gesperrte;
+                                 ENU=List Bloc&ked Accounts];
+                      ApplicationArea=#All;
+                      Image=List;
+                      OnAction=VAR
+                                 OPPPmtImpTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 OPPPmtImpTools.ShowBlockedBankAccounts;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157809;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157808;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Customer No." }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch No.";
+                Visible=false }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No.";
+                Visible=false }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Phone No." }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Contact }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code" }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=IBAN }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Language Code";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie einen Wert aus der Tabelle Zahlungsart eintragen, welcher für dieses Bankkonto standardmäßig gültig sein soll. Um sich die zur Verfügung stehenden Werte anzeigen zu lassen, klicken Sie bitte auf den Lookup-Button rechts im Feld.;
+                           ENU=In this field, you can enter a value from the Payment Type table which will be used as default value for this bank account. To see the available values, click the lookup button to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Payment Type Code" }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Geben Sie hier ggf. einen abweichenden Kontoinhaber ein. Ist das Feld leer wird als Kontoinhaber der Inhalt des Feldes Name der Debitorenkarte von der Anwendung benutzt.;
+                           ENU=This field is used to enter an alternative account owner, if applicable. If you leave this field empty, the content of the Name field of the Customer Card will be used instead.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Owner" }
+
+    { 5157825;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157824;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157823;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

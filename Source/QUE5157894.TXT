@@ -1,0 +1,91 @@
+﻿OBJECT Query 5157894 OPP G/L Entry by Source No.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachposten nach Herkunftsnr.;
+               ENU=G/L Entry by Source No.];
+  }
+  ELEMENTS
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table17 }
+
+    { 5157803;1;Filter  ;G_L_Account_No_Filter;
+               DataSource=G/L Account No. }
+
+    { 5157804;1;Filter  ;Posting_Date_Filter ;
+               DataSource=Posting Date }
+
+    { 5157805;1;Filter  ;Business_Unit_Code_Filter;
+               DataSource=Business Unit Code }
+
+    { 5157806;1;Filter  ;Global_Dimension_1_Code_Filter;
+               DataSource=Global Dimension 1 Code }
+
+    { 5157807;1;Filter  ;Global_Dimension_2_Code_Filter;
+               DataSource=Global Dimension 2 Code }
+
+    { 5157808;1;Column  ;                    ;
+               DataSource=Source Type }
+
+    { 5157809;1;Column  ;                    ;
+               DataSource=Source No. }
+
+    { 5157816;1;Column  ;                    ;
+               DataSource=G/L Account No. }
+
+    { 5157810;1;Column  ;                    ;
+               DataSource=Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5157811;1;Column  ;                    ;
+               DataSource=Additional-Currency Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5157812;1;Column  ;                    ;
+               DataSource=Debit Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5157813;1;Column  ;                    ;
+               DataSource=Add.-Currency Debit Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5157814;1;Column  ;                    ;
+               DataSource=Credit Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5157815;1;Column  ;                    ;
+               DataSource=Add.-Currency Credit Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  25.04.17   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

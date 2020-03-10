@@ -1,0 +1,186 @@
+﻿OBJECT Page 5157992 OPP Pmt. Imp. Register Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zlg. Importjournal Archiv;
+               ENU=Pmt. Import Register Archive];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157823;
+    PageType=List;
+    UsageCategory=History;
+    ActionList=ACTIONS
+    {
+      { 5157844 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157841 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157840 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Archivierte Zlg. Import Journale löschen;
+                                 ENU=Delete Archived Pmt. Import Registers];
+                      ApplicationArea=#All;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImportRegister@5157802 : Record 5157823;
+                                 DeletePmtImportRegister@5157803 : Report 5157820;
+                               BEGIN
+                                 IF GETFILTERS = '' THEN
+                                   PmtImportRegister.SETRANGE("No.","No.")
+                                 ELSE
+                                   PmtImportRegister.COPYFILTERS(Rec);
+                                 DeletePmtImportRegister.SETTABLEVIEW(PmtImportRegister);
+                                 DeletePmtImportRegister.RUNMODAL;
+                                 CLEAR(DeletePmtImportRegister);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist für später reserviert.;
+                           ENU=This field is reserved for later use.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird das Dateiformat angezeigt.;
+                           ENU=This field shows the file format.];
+                ApplicationArea=#All;
+                SourceExpr="Port Code" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Dateiname angezeigt;
+                           ENU=This field shows the file name.];
+                ApplicationArea=#All;
+                SourceExpr=Filename }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie erkennen, wieviele Zeilen mit dem Importjournal importiert worden sind.;
+                           ENU=This field indicates the number of lines imported with the import register.];
+                ApplicationArea=#All;
+                SourceExpr="No. of Entries" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie erkennen, wie hoch der Betrag in dem Importjournal war.;
+                           ENU=This field indicates the amount which has been imported with the import register.];
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Dieses Datum zeigt an, wann der Import stattgefunden hat.;
+                           ENU=This field shows the date on which the import has been performed.];
+                ApplicationArea=#All;
+                SourceExpr="Import Date" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt an, wann der Import stattgefunden hat.;
+                           ENU=This field shows the time at which the import has been performed.];
+                ApplicationArea=#All;
+                SourceExpr="Import Time" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Benutzer angezeigt, der den Import durchgeführt hat.;
+                           ENU=This field shows the user who has been performed the import.];
+                ApplicationArea=#All;
+                SourceExpr="User ID" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Hier wird die verwendete Nummernserie angezeigt.;
+                           ENU=This field shows the used number series.];
+                ApplicationArea=#All;
+                SourceExpr="No. Series" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, in welche Kontonr. der Import stattgefunden hat.;
+                           ENU=This field shows the number of the account which has been used for the import.];
+                ApplicationArea=#All;
+                SourceExpr="Import in Acc. No." }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Auszugsnr. angezeigt.;
+                           ENU=This field shows the statement number.];
+                ApplicationArea=#All;
+                SourceExpr="Statement No." }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Schluss-Saldo des Auszugs angezeigt.;
+                           ENU=This field shows the ending balance of the statement.];
+                ApplicationArea=#All;
+                SourceExpr="Statement Ending Balance" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird das Datum des Auszugs dargestellt.;
+                           ENU=This field shows the statement date.];
+                ApplicationArea=#All;
+                SourceExpr="Statement Date" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Saldo des letzten Auszugs dargestellt.;
+                           ENU=This field shows the balance of the last statement.];
+                ApplicationArea=#All;
+                SourceExpr="Balance Last Statement" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Währung des Bankkontos angezeigt.;
+                           ENU=This field shows the currency of the bank account.];
+                ApplicationArea=#All;
+                SourceExpr="Currency Code" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld markiert, handelte es sich um Vormerkposten.;
+                           ENU=If this field contains a check mark, it indicates that it is an interim entry.];
+                ApplicationArea=#All;
+                SourceExpr=Interim }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Hier wird angezeigt, aus welchem Mandanten der Import gestartet wurde.;
+                           ENU=This field shows from which company the import has been started.];
+                ApplicationArea=#All;
+                SourceExpr="Data from Company" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Auszugsnr. der Datei angezeigt.;
+                           ENU=This field shows the statement number of the file.];
+                ApplicationArea=#All;
+                SourceExpr="Actual Statement No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

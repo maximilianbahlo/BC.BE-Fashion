@@ -1,0 +1,356 @@
+﻿OBJECT Page 5157806 OPP Descriptions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verwendungszwecke;
+               ENU=Reasons for Transfer];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157809;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 Purp05Visible := TRUE;
+                 Purp06Visible := TRUE;
+                 Purp07Visible := TRUE;
+                 Purp08Visible := TRUE;
+                 Purp09Visible := TRUE;
+                 Purp10Visible := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Reference = Text012 THEN
+                         Reference := '';
+                       IF "Bank Reference" = Text012 THEN
+                         "Bank Reference" := '';
+                       IF Infotext = Text012 THEN
+                         Infotext := '';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=01;
+                           ENU=01];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 1");
+                             END;
+                              }
+
+    { 5157804;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=02;
+                           ENU=02];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 2");
+                             END;
+                              }
+
+    { 5157805;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=03;
+                           ENU=03];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 3";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 3");
+                             END;
+                              }
+
+    { 5157806;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=04;
+                           ENU=04];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 4";
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 4");
+                             END;
+                              }
+
+    { 5157807;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=05;
+                           ENU=05];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 5";
+                Visible=Purp05Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 5");
+                             END;
+                              }
+
+    { 5157808;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=06;
+                           ENU=06];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 6";
+                Visible=Purp06Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 6");
+                             END;
+                              }
+
+    { 5157809;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=07;
+                           ENU=07];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 7";
+                Visible=Purp07Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 7");
+                             END;
+                              }
+
+    { 5157810;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=08;
+                           ENU=08];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 8";
+                Visible=Purp08Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 8");
+                             END;
+                              }
+
+    { 5157811;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=09;
+                           ENU=09];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 9";
+                Visible=Purp09Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 9");
+                             END;
+                              }
+
+    { 5157812;1;Field     ;
+                DrillDown=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 10";
+                Visible=Purp10Visible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Reason Row 10");
+                             END;
+                              }
+
+    { 5157819;1;Field     ;
+                CaptionML=[DEU=21;
+                           ENU=21];
+                ToolTipML=[DEU=Referenz der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=The reference of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                Visible=ReferenceVisible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule(Reference);
+                             END;
+                              }
+
+    { 5157818;1;Field     ;
+                CaptionML=[DEU=22;
+                           ENU=22];
+                ToolTipML=[DEU=Bankreferenz der angezeigten Zahlungszeile für ggf. fällige Rückfragen beim ausführenden Institut. Das Feld kann nicht geändert werden.;
+                           ENU=The bank reference of the shown pmt. import line for due queries at the executing institute. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Reference";
+                Visible=BankRefVisible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule("Bank Reference");
+                             END;
+                              }
+
+    { 5157817;1;Field     ;
+                CaptionML=[DEU=23;
+                           ENU=23];
+                ToolTipML=[DEU=Freitext zur angezeigten Zahlungszeile, bezieht sich im Regelfall auf Auftraggeber oder Verwendungszweck. Das Feld kann nicht geändert werden.;
+                           ENU=The info text of the shown pmt. import line. Typically refers to the orderer or to the purpose. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Infotext;
+                Visible=InfotextVisible;
+                OnDrillDown=BEGIN
+                              ShowRule;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AddRule(Infotext);
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      Purp05Visible@5157806 : Boolean INDATASET;
+      Purp06Visible@5157807 : Boolean INDATASET;
+      Purp07Visible@5157808 : Boolean INDATASET;
+      Purp08Visible@5157809 : Boolean INDATASET;
+      Purp09Visible@5157810 : Boolean INDATASET;
+      Purp10Visible@5157811 : Boolean INDATASET;
+      Text012@5157803 : TextConst 'DEU=NONREF;ENU=NONREF';
+      ReferenceVisible@5157816 : Boolean INDATASET;
+      BankRefVisible@5157817 : Boolean INDATASET;
+      InfoTextVisible@5157818 : Boolean INDATASET;
+      AddRuleQst@5157822 : TextConst 'DEU=Wollen Sie eine Kontierungsregel für %1 anlegen?;ENU=Do you want to add an accounting rule for %1?';
+
+    LOCAL PROCEDURE ShowRule@5157803();
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    LOCAL PROCEDURE AddRule@5157804(Value@5157804 : Text);
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRule2@5157805 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      IF Value <> '' THEN BEGIN
+        AccountingRule.SETRANGE(Catchword,COPYSTR(Value,1,MAXSTRLEN(AccountingRule.Catchword)));
+        IF AccountingRule.ISEMPTY THEN BEGIN
+          IF NOT CONFIRM(AddRuleQst,TRUE,Value) THEN
+            EXIT;
+          AccountingRule.INIT;
+          AccountingRule2.RESET;
+          IF AccountingRule2.FINDLAST THEN
+            AccountingRule."No." := AccountingRule2."No." + 1;
+          AccountingRule.Catchword := COPYSTR(Value,1,MAXSTRLEN(AccountingRule.Catchword));
+          AccountingRule.INSERT;
+          COMMIT;
+        END;
+      END;
+      AccountingRule.SETRANGE(Catchword);
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

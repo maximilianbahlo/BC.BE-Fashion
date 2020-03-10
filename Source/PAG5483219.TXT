@@ -1,0 +1,128 @@
+﻿OBJECT Page 5483219 OPP Mult. Pmt. Disc. Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,MP;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Mehrstufiges Skonto Factbox;
+               ENU=Mult. Pmt. Disc. Factbox];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5483213;
+    SourceTableView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157808;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157817;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Code" }
+
+    { 5157812;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Date" }
+
+    { 5157821;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Value Date Calculation" }
+
+    { 5157818;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Value Date" }
+
+    { 5157813;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Due Date" }
+
+    { 5157814;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount %" }
+
+    { 5157815;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date" }
+
+    { 5157804;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Original Pmt. Disc. Possible" }
+
+    { 5157819;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date 2" }
+
+    { 5157822;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount % 2" }
+
+    { 5157828;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Possible 2" }
+
+    { 5157820;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date 3" }
+
+    { 5157823;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount % 3" }
+
+    { 5157829;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Possible 3" }
+
+    { 5157824;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date 4" }
+
+    { 5157826;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount % 4" }
+
+    { 5157830;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Possible 4" }
+
+    { 5157825;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date 5" }
+
+    { 5157827;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount % 5" }
+
+    { 5157831;1;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Possible 5" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      MP   01.06.16   Multiple Pmt. Discount
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

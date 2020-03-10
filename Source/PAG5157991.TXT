@@ -1,0 +1,161 @@
+﻿OBJECT Page 5157991 OPP Direct Debit Follow Ups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lastschrift Nachverfolgungen;
+               ENU=Direct Debit Follow Ups];
+    ApplicationArea=#All;
+    SourceTable=Table5157822;
+    PageType=List;
+    UsageCategory=Tasks;
+    ActionList=ACTIONS
+    {
+      { 5157820 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157817 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 5157821 ;1   ;Action    ;
+                      CaptionML=[DEU=Lastschrift Nachverfolgungsbrief;
+                                 ENU=Direct Debit Follow Up Letter];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157831;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird von der Anwendung intern genutzt.;
+                           ENU=This field is used internally by the system.];
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie Kontoart eintragen.;
+                           ENU=In this field, you can specify the account type.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Hier wird die jeweilige Debitorennummer der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the respective customer number of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Hier das Buchungsdatum der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the posting date of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Hier wird die jeweilige Belegnr. der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the respective document number of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Lfd. Nr. der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the entry number of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Entry No." }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Mandatsreferenz der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the mandate ID of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Hier wird der SEPA Fehler Code der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the SEPA error code of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr="Sepa Error Code" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Hier wird die jeweilige Beschreibung des Fehlercodes der Zlg. Importzeile angezeigt, aus der die Nachverfolgungszeile gebildet wurde.;
+                           ENU=This field shows the description of the respective error code of the Pmt. Import Line which was used to create the follow up line.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Hier kann eingetragen werden, wer diese Zeile entsprechend erledigt hat.;
+                           ENU=This field is used to enter the user who has completed the line.];
+                ApplicationArea=#All;
+                SourceExpr="Done By" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier kann der Anwender eine manuelle Notiz erfassen.;
+                           ENU=Here you can enter a manual note.];
+                ApplicationArea=#All;
+                SourceExpr=Note }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch das Datum eingetragen, wenn das Feld "Erledigt durch" gefüllt wurde.;
+                           ENU=This field is automatically filled with the date on which the "Done By" field has been filled.];
+                ApplicationArea=#All;
+                SourceExpr="Done At" }
+
+    { 5157816;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157815;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157814;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   25.03.14   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

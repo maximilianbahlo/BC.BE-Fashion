@@ -1,0 +1,156 @@
+﻿OBJECT Table 5157852 OPP Detailed Gen. Ledg. Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=G/L Account No.;
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Detaillierte Sachposten;
+               ENU=Detailed Gen. Ledg. Entry];
+    LookupPageID=Page5157852;
+    DrillDownPageID=Page5157852;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Gen. Ledger Entry No.;Integer      ;TableRelation="G/L Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachposten Lfd. Nr.;
+                                                              ENU=Gen. Ledger Entry No.] }
+    { 3   ;   ;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=,Urspr. Posten,Ausgleich;
+                                                                    ENU=,Initial Entry,Application];
+                                                   OptionString=,Initial Entry,Application }
+    { 4   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1 }
+    { 9   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachkontonr.;
+                                                              ENU=G/L Account No.] }
+    { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID] }
+    { 12  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 13  ;   ;Transaction No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 14  ;   ;Journal Batch Name  ;Code10        ;TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name] }
+    { 15  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 16  ;   ;Debit Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 17  ;   ;Credit Amount       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 21  ;   ;Initial Entry Global Dim. 1;Code20 ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 1;
+                                                              ENU=Initial Entry Global Dim. 1] }
+    { 22  ;   ;Initial Entry Global Dim. 2;Code20 ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 2;
+                                                              ENU=Initial Entry Global Dim. 2] }
+    { 35  ;   ;Initial Document Type;Option       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Belegart;
+                                                              ENU=Initial Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 36  ;   ;Applied Ledger Entry No.;Integer   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgegl. Lfd. Nr.;
+                                                              ENU=Applied Ledger Entry No.] }
+    { 37  ;   ;Unapplied           ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich aufgehoben;
+                                                              ENU=Unapplied] }
+    { 38  ;   ;Unapplied by Entry No.;Integer     ;TableRelation="OPP Detailed Gen. Ledg. Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich aufgehoben von Lfd. Nr.;
+                                                              ENU=Unapplied by Entry No.] }
+    { 42  ;   ;Application No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsnr.;
+                                                              ENU=Application No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Gen. Ledger Entry No.,Posting Date       }
+    {    ;Gen. Ledger Entry No.,Entry Type,Posting Date;
+                                                   SumIndexFields=Amount,Debit Amount,Credit Amount;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;G/L Account No.,Posting Date,Entry Type ;SumIndexFields=Amount,Debit Amount,Credit Amount }
+    {    ;G/L Account No.,Initial Document Type,Document Type;
+                                                   SumIndexFields=Amount;
+                                                   SIFTLevelsToMaintain= }
+    {    ;Document No.,Document Type,Posting Date  }
+    {    ;Applied Ledger Entry No.,Entry Type      }
+    {    ;Transaction No.,G/L Account No.,Entry Type }
+    {    ;Application No.,G/L Account No.,Entry Type }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

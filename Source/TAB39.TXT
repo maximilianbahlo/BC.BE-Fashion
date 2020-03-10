@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04;
+    Version List=NAVW114.04,NAVDACH14.04,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -2686,6 +2686,12 @@
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Bestellzeilennr. (Alt);
                                                               ENU=Order Line No. (Old)] }
+    { 5483220;;OPP FA Error Entry No.;Integer     ;TableRelation="FA Ledger Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenstornoposten Lfd. Nr.;
+                                                              ENU=FA Error Entry No.];
+                                                   BlankZero=Yes;
+                                                   Description=FA }
     { 99000750;;Routing No.        ;Code20        ;TableRelation="Routing Header";
                                                    CaptionML=[DEU=Arbeitsplannr.;
                                                               ENU=Routing No.] }
@@ -6275,6 +6281,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

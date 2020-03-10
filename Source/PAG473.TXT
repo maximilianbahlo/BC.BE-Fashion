@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,9 @@
     PageType=Card;
     OnOpenPage=BEGIN
                  SetAccountsVisibility(UnrealizedVATVisible,AdjustForPmtDiscVisible);
+                 // gbedv TAX ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -193,6 +196,26 @@
                            ENU=Usage];
                 GroupType=Group }
 
+    { 5157803;1;Group     ;
+                CaptionML=[DEU=OPplus;
+                           ENU=OPplus];
+                Visible=OPplusTAXEnabled;
+                Enabled=OPplusTAXEnabled }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe beim Buchen der Erwerbssteuer gebucht werden soll.;
+                           ENU=Specifies the general ledger account number to which to post purchase VAT for the particular combination of business group and product group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="OPP Income Date VAT Post. Grp.";
+                Visible=OPplusTAXEnabled;
+                Enabled=OPplusTAXEnabled }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Shift Post.Type Sal/Prch.";
+                Visible=OPplusTAXEnabled;
+                Enabled=OPplusTAXEnabled }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -215,8 +238,28 @@
       CopyVATPostingSetup@1000 : Report 85;
       UnrealizedVATVisible@1003 : Boolean;
       AdjustForPmtDiscVisible@1002 : Boolean;
+      OPplusTAXEnabled@5157803 : Boolean INDATASET;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }
