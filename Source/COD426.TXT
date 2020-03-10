@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       CurrExchRate@1000 : Record 330;
       AccTypeOrBalAccTypeIsIncorrectErr@1002 : TextConst '@@@="%1 = Customer or Vendor";DEU=Der Wert im Feld ''Kontoart'' oder im Feld ''Gegenkontoart'' ist falsch.\\ Der Wert muss %1 sein.;ENU=The value in either the Account Type field or the Bal. Account Type field is wrong.\\ The value must be %1.';
       RefAccountType@1001 : 'Customer,Vendor';
+      SuppressCommit@1003 : Boolean;
 
     [External]
     PROCEDURE PmtTolCust@10(VAR CustLedgEntry@1000 : Record 21) : Boolean;
@@ -573,7 +574,8 @@
                   ApplyingAmount := "Remaining Amount";
               UNTIL NEXT = 0;
 
-            COMMIT;
+            IF NOT SuppressCommit THEN
+              COMMIT;
           END;
         END;
       END ELSE
@@ -762,7 +764,8 @@
                   ApplyingAmount := "Remaining Amount";
               UNTIL NEXT = 0;
 
-            COMMIT;
+            IF NOT SuppressCommit THEN
+              COMMIT;
           END;
         END;
       END ELSE
@@ -861,6 +864,9 @@
         RemainingAmountTest := FALSE;
         EXIT(TRUE);
       END;
+      IF SuppressCommit THEN
+        EXIT(TRUE);
+
       PmtDiscTolWarning.SetValues(PostingDate,No,DocNo,CurrencyCode,Amount,AppliedAmount,PmtDiscAmount);
       PmtDiscTolWarning.SetAccountName(GetAccountName(AccountType,No));
       PmtDiscTolWarning.LOOKUPMODE(TRUE);
@@ -880,6 +886,9 @@
       PmtTolWarning@1008 : Page 591;
       ActionType@1007 : Integer;
     BEGIN
+      IF SuppressCommit THEN
+        EXIT(TRUE);
+
       PmtTolWarning.SetValues(PostingDate,No,DocNo,CurrencyCode,Amount,AppliedAmount,0);
       PmtTolWarning.SetAccountName(GetAccountName(AccountType,No));
       PmtTolWarning.LOOKUPMODE(TRUE);
@@ -967,7 +976,8 @@
           Number := Number - 1;
         UNTIL AppliedCustLedgEntry.NEXT = 0;
 
-      COMMIT;
+      IF NOT SuppressCommit THEN
+        COMMIT;
     END;
 
     LOCAL PROCEDURE PutVendPmtTolAmount@7(VendLedgEntry@1000 : Record 25;Amount@1009 : Decimal;AppliedAmount@1008 : Decimal;VendEntryApplID@1001 : Code[50]);
@@ -1051,7 +1061,8 @@
           Number := Number - 1;
         UNTIL AppliedVendLedgEntry.NEXT = 0;
 
-      COMMIT;
+      IF NOT SuppressCommit THEN
+        COMMIT;
     END;
 
     LOCAL PROCEDURE DelCustPmtTolAcc@1(CustledgEntry@1004 : Record 21;CustEntryApplID@1000 : Code[50]);
@@ -1068,7 +1079,8 @@
           AppliedCustLedgEntry."Accepted Payment Tolerance" := 0;
           AppliedCustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
           AppliedCustLedgEntry.MODIFY;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
 
@@ -1084,7 +1096,8 @@
             AppliedCustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
             AppliedCustLedgEntry.MODIFY;
           UNTIL AppliedCustLedgEntry.NEXT = 0;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
     END;
@@ -1103,7 +1116,8 @@
           AppliedVendLedgEntry."Accepted Payment Tolerance" := 0;
           AppliedVendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
           AppliedVendLedgEntry.MODIFY;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
 
@@ -1116,7 +1130,8 @@
         IF NOT AppliedVendLedgEntry.ISEMPTY THEN BEGIN
           AppliedVendLedgEntry.MODIFYALL("Accepted Payment Tolerance",0);
           AppliedVendLedgEntry.MODIFYALL("Accepted Pmt. Disc. Tolerance",FALSE);
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
     END;
@@ -1247,6 +1262,7 @@
         END;
         IF ABS(CustLedgEntry.Amount) < ABS(CustLedgEntry."Max. Payment Tolerance") THEN
           CustLedgEntry."Max. Payment Tolerance" := CustLedgEntry.Amount;
+        OnCalcTolCustLedgEntryOnBeforeModify(CustLedgEntry);
         CustLedgEntry.MODIFY;
       UNTIL CustLedgEntry.NEXT = 0;
     END;
@@ -1328,6 +1344,7 @@
         END;
         IF ABS(VendLedgEntry.Amount) < ABS(VendLedgEntry."Max. Payment Tolerance") THEN
           VendLedgEntry."Max. Payment Tolerance" := VendLedgEntry.Amount;
+        OnCalcTolVendLedgEntryOnBeforeModify(VendLedgEntry);
         VendLedgEntry.MODIFY;
       UNTIL VendLedgEntry.NEXT = 0;
     END;
@@ -1375,7 +1392,8 @@
             AppliedCustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
             AppliedCustLedgEntry.MODIFY;
           UNTIL AppliedCustLedgEntry.NEXT = 0;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END ELSE
         IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Vendor THEN BEGIN
@@ -1390,7 +1408,8 @@
               AppliedVendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
               AppliedVendLedgEntry.MODIFY;
             UNTIL AppliedVendLedgEntry.NEXT = 0;
-            COMMIT;
+            IF NOT SuppressCommit THEN
+              COMMIT;
           END;
         END;
     END;
@@ -1422,7 +1441,8 @@
           AppliedCustLedgEntry."Accepted Payment Tolerance" := 0;
           AppliedCustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
           AppliedCustLedgEntry.MODIFY;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
     END;
@@ -1447,7 +1467,8 @@
           AppliedVendLedgEntry."Accepted Payment Tolerance" := 0;
           AppliedVendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
           AppliedVendLedgEntry.MODIFY;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
         END;
       END;
     END;
@@ -1670,7 +1691,8 @@
             TempAppliedCustLedgEntry."Remaining Pmt. Disc. Possible";
         END;
         AppliedCustLedgEntry.MODIFY;
-        COMMIT;
+        IF NOT SuppressCommit THEN
+          COMMIT;
       END;
     END;
 
@@ -1702,7 +1724,8 @@
           AppliedVendLedgEntry."Max. Payment Tolerance" := TempAppliedVendLedgEntry."Max. Payment Tolerance";
         END;
         AppliedVendLedgEntry.MODIFY;
-        COMMIT;
+        IF NOT SuppressCommit THEN
+          COMMIT;
       END;
     END;
 
@@ -1803,7 +1826,13 @@
       PaymentTolerancePct@1007 : Decimal;
       PaymentAmount@1009 : Decimal;
       AmountRoundingPrecision@1008 : Decimal;
+      IsHandled@1012 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcMaxPmtTolerance(DocumentType,CurrencyCode,Amount,AmountLCY,Sign,MaxPaymentTolerance,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF CurrencyCode = '' THEN BEGIN
         GLSetup.GET;
         MaxPaymentToleranceAmount := GLSetup."Max. Payment Tolerance Amount";
@@ -1835,6 +1864,8 @@
 
       IF ABS(MaxPaymentTolerance) > ABS(Amount) THEN
         MaxPaymentTolerance := Amount;
+
+      OnAfterCalcMaxPmtTolerance(DocumentType,CurrencyCode,Amount,AmountLCY,Sign,MaxPaymentTolerance);
     END;
 
     [External]
@@ -1987,7 +2018,8 @@
                 "Accepted Pmt. Disc. Tolerance" := FALSE;
                 "Amount to Apply" := "Remaining Amount";
                 MODIFY;
-                COMMIT;
+                IF NOT SuppressCommit THEN
+                  COMMIT;
                 IF NewCustLedgEntry."Currency Code" <> "Currency Code" THEN
                   "Remaining Pmt. Disc. Possible" :=
                     CurrExchRate.ExchangeAmount(
@@ -2035,7 +2067,8 @@
                 "Accepted Pmt. Disc. Tolerance" := FALSE;
                 "Amount to Apply" := "Remaining Amount";
                 MODIFY;
-                COMMIT;
+                IF NOT SuppressCommit THEN
+                  COMMIT;
                 IF NewVendLedgEntry."Currency Code" <> "Currency Code" THEN
                   "Remaining Pmt. Disc. Possible" :=
                     CurrExchRate.ExchangeAmount(
@@ -2053,6 +2086,11 @@
       END;
 
       EXIT(TRUE);
+    END;
+
+    PROCEDURE SetSuppressCommit@99(NewSuppressCommit@1000 : Boolean);
+    BEGIN
+      SuppressCommit := NewSuppressCommit;
     END;
 
     LOCAL PROCEDURE IsCustBlockPmtToleranceInGenJnlLine@52(VAR GenJnlLine@1000 : Record 81) : Boolean;
@@ -2127,12 +2165,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcMaxPmtTolerance@47(DocumentType@1005 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';CurrencyCode@1004 : Code[10];Amount@1003 : Decimal;AmountLCY@1002 : Decimal;Sign@1001 : Decimal;VAR MaxPaymentTolerance@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcMaxPmtTolerance@66(DocumentType@1005 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';CurrencyCode@1004 : Code[10];Amount@1003 : Decimal;AmountLCY@1002 : Decimal;Sign@1001 : Decimal;VAR MaxPaymentTolerance@1000 : Decimal;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcRemainingPmtDisc@53(VAR NewCVLedgEntryBuf@1003 : Record 382;VAR OldCVLedgEntryBuf@1002 : Record 382;VAR OldCVLedgEntryBuf2@1001 : Record 382;GLSetup@1000 : Record 98;VAR Handled@1004 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckCalcPmtDisc@63(NewCVLedgEntryBuf@1004 : Record 382;OldCVLedgEntryBuf2@1003 : Record 382;ApplnRoundingPrecision@1001 : Decimal;CheckFilter@1002 : Boolean;CheckAmount@1005 : Boolean;VAR Handled@1000 : Boolean;VAR Result@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcTolCustLedgEntryOnBeforeModify@69(VAR CustLedgerEntry@1000 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcTolVendLedgEntryOnBeforeModify@71(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
     END;
 

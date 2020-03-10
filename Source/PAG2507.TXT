@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -183,7 +183,9 @@
       ScheduledOperationMajorProgressMsg@1001 : TextConst 'DEU=Die Erweiterungsbereitstellung wurde für die nächste Hauptversion geplant. Überprüfen Sie die Statusseite auf Updates.;ENU=Extension deployment has been scheduled for the next major version. Please check the status page for updates.';
       ScheduledOperationMinorProgressMsg@1005 : TextConst 'DEU=Die Erweiterungsbereitstellung wurde für die nächste Nebenversion geplant. Überprüfen Sie die Statusseite auf Updates.;ENU=Extension deployment has been scheduled for the next minor version. Please check the status page for updates.';
       DisclaimerLbl@1009 : TextConst 'DEU=Haftungsausschluss;ENU=Disclaimer';
-      DisclaimerMsg@1012 : TextConst 'DEU=Für diese Lizenzierung ist der Ersteller dieser benutzerdefinierten Erweiterung verantwortlich. Die benutzerdefinierte Erweiterung unterliegt gegebenenfalls den Geschäftsbedingungen, Datenschutzrichtlinien, dem Support und der Abrechnung des Herstellers und begründet keine Haftung oder Verpflichtung seitens Microsoft.;ENU=The creator of this customized extension is responsible for its licensing. The customized extension is subject to the terms and conditions, privacy policy, support and billing offered by the creator, as applicable, and does not create any liability or obligation for Microsoft.';
+      DisclaimerMsg@1012 : TextConst
+        'DEU=Der Ersteller dieser benutzerdefinierten Erweiterung ist für die Lizenzierung verantwortlich. Die benutzerdefinierte Erweiterung unterliegt im anwendbaren Rahmen den Geschäftsbedingungen, der Datenschutzrichtlinie, der Unterstützung und der Preisgestaltung des Erstellers. Microsoft übernimmt hierfür keinerlei Haftung oder Verantwortung.\\Der Veröffentlicher dieser benutzerdefinierten Erweiterung muss die Kompatibilität mit neuen Versionen von Dynamics 365 Business Central gewährleisten. Eine Erweiterung, die mit einer neuen Version nicht innerhalb von 90 Tagen der Veröffentlichung der neuen Version kompatibel ist, wird entfernt und ihr Tenant aktualisiert.',
+        'ENU=The creator of this customized extension is responsible for its licensing. The customized extension is subject to the terms and conditions, privacy policy, support and billing offered by the creator, as applicable, and does not create any liability or obligation for Microsoft.\\The publisher of the customized extension must maintain compatibility with new releases of Dynamics 365 Business Central. An extension that is not compatible with a new release within 90 days of the release will be removed and the tenant upgraded.';
       Accepted@1011 : Boolean;
 
     BEGIN

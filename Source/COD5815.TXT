@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,16 +16,20 @@
     OnRun=VAR
             UpdateItemAnalysisView@1000 : Codeunit 7150;
             IsHandled@1001 : Boolean;
+            SkipTypeCheck@1002 : Boolean;
           BEGIN
             IsHandled := FALSE;
-            OnBeforeOnRun(Rec,IsHandled);
+            SkipTypeCheck := FALSE;
+            OnBeforeOnRun(Rec,IsHandled,SkipTypeCheck);
             IF IsHandled THEN
               EXIT;
 
-            SETRANGE(Type,Type::Item);
-            SETFILTER(Quantity,'<>0');
-            IF NOT FIND('-') THEN
-              ERROR(Text006);
+            IF NOT SkipTypeCheck THEN BEGIN
+              SETRANGE(Type,Type::Item);
+              SETFILTER(Quantity,'<>0');
+              IF NOT FIND('-') THEN
+                ERROR(Text006);
+            END;
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -55,6 +59,7 @@
       InvtAdjmt@1008 : Codeunit 5895;
       ResJnlPostLine@1004 : Codeunit 212;
       AsmPost@1022 : Codeunit 900;
+      UOMMgt@1013 : Codeunit 5402;
       ATOWindow@1023 : Dialog;
       HideDialog@1005 : Boolean;
       Text003@1006 : TextConst 'DEU=Zeilen werden geprüft ...;ENU=Checking lines...';
@@ -155,6 +160,8 @@
           "Qty. Invoiced (Base)" := "Quantity (Base)";
           "Qty. Shipped Not Invoiced" := 0;
           Correction := TRUE;
+
+          OnBeforeSalesShptLineModify(SalesShptLine);
           MODIFY;
           OnAfterSalesShptLineModify(SalesShptLine);
 
@@ -177,23 +184,33 @@
     LOCAL PROCEDURE CheckSalesShptLine@3(SalesShptLine@1001 : Record 111);
     VAR
       TempItemLedgEntry@1015 : TEMPORARY Record 32;
+      IsHandled@1000 : Boolean;
+      SkipTestFields@1002 : Boolean;
+      SkipUndoPosting@1003 : Boolean;
+      SkipUndoInitPostATO@1004 : Boolean;
     BEGIN
-      OnBeforeCheckSalesShptLine(SalesShptLine);
+      IsHandled := FALSE;
+      OnBeforeCheckSalesShptLine(SalesShptLine,IsHandled,SkipTestFields,SkipUndoPosting,SkipUndoInitPostATO);
+      IF IsHandled THEN
+        EXIT;
 
       WITH SalesShptLine DO BEGIN
-        TESTFIELD(Type,Type::Item);
-        IF Correction THEN
-          ERROR(AlreadyReversedErr);
-        IF "Qty. Shipped Not Invoiced" <> Quantity THEN
-          ERROR(Text005);
-        TESTFIELD("Drop Shipment",FALSE);
-
-        UndoPostingMgt.TestSalesShptLine(SalesShptLine);
-        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Sales Shipment Line",
-          "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
-        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-
-        UndoInitPostATO(SalesShptLine);
+        IF NOT SkipTestFields THEN BEGIN
+          TESTFIELD(Type,Type::Item);
+          IF Correction THEN
+            ERROR(AlreadyReversedErr);
+          IF "Qty. Shipped Not Invoiced" <> Quantity THEN
+            ERROR(Text005);
+          TESTFIELD("Drop Shipment",FALSE);
+        END;
+        IF NOT SkipUndoPosting THEN BEGIN
+          UndoPostingMgt.TestSalesShptLine(SalesShptLine);
+          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Sales Shipment Line",
+            "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
+          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
+        END;
+        IF NOT SkipUndoInitPostATO THEN
+          UndoInitPostATO(SalesShptLine);
       END;
     END;
 
@@ -207,8 +224,15 @@
       TempApplyToEntryList@1005 : TEMPORARY Record 32;
       ItemLedgEntryNotInvoiced@1011 : Record 32;
       LineSpacing@1008 : Integer;
+      ItemLedgEntryNo@1012 : Integer;
       RemQtyBase@1010 : Decimal;
+      IsHandled@1009 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLine(SalesShptLine,DocLineNo,ItemLedgEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(ItemLedgEntryNo);
+
       WITH SalesShptLine DO BEGIN
         SalesShptLine2.SETRANGE("Document No.","Document No.");
         SalesShptLine2."Document No." := "Document No.";
@@ -331,9 +355,11 @@
           ELSE
             BlanketOrderSalesLine."Quantity Shipped" :=
               BlanketOrderSalesLine."Quantity Shipped" -
-              ROUND("Qty. per Unit of Measure" / BlanketOrderSalesLine."Qty. per Unit of Measure" * Quantity,0.00001);
+              ROUND(
+                "Qty. per Unit of Measure" / BlanketOrderSalesLine."Qty. per Unit of Measure" * Quantity,UOMMgt.QtyRndPrecision);
 
           BlanketOrderSalesLine."Qty. Shipped (Base)" := BlanketOrderSalesLine."Qty. Shipped (Base)" - "Quantity (Base)";
+          OnBeforeBlanketOrderInitOutstanding(BlanketOrderSalesLine,SalesShptLine);
           BlanketOrderSalesLine.InitOutstanding;
           BlanketOrderSalesLine.MODIFY;
 
@@ -476,7 +502,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckSalesShptLine@14(VAR SalesShipmentLine@1000 : Record 111);
+    LOCAL PROCEDURE OnBeforeBlanketOrderInitOutstanding@22(VAR BlanketOrderSalesLine@1000 : Record 37;SalesShipmentLine@1001 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSalesShptLine@14(VAR SalesShipmentLine@1000 : Record 111;VAR IsHandled@1001 : Boolean;VAR SkipTestFields@1002 : Boolean;VAR SkipUndoPosting@1003 : Boolean;VAR SkipUndoInitPostATO@1004 : Boolean);
     BEGIN
     END;
 
@@ -486,12 +517,22 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeOnRun@19(VAR SalesShipmentLine@1001 : Record 111;VAR IsHandled@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeOnRun@19(VAR SalesShipmentLine@1001 : Record 111;VAR IsHandled@1000 : Boolean;VAR SkipTypeCheck@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeNewSalesShptLineInsert@20(VAR NewSalesShipmentLine@1000 : Record 111;OldSalesShipmentLine@1001 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@23(VAR SalesShipmentLine@1000 : Record 111;DocLineNo@1001 : Integer;VAR ItemLedgEntryNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesShptLineModify@24(VAR SalesShptLine@1000 : Record 111);
     BEGIN
     END;
 

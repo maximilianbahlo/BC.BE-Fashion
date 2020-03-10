@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                        CurrPage.Fields.PAGE.SetFieldListVisbility(PageHasSourceTable);
 
                        CurrPage.Extensions.PAGE.FilterForExtAffectingPage("Page ID","Source Table No.");
-                       CurrPage.Extensions.PAGE.SetExtensionListVisbility(NOT PageIsReport);
+                       CurrPage.Extensions.PAGE.SetExtensionListVisbility(NOT PageIsReportRequest AND NOT PageIsReportViewer AND NOT PageIsSystem);
 
                        CurrPage.Filters.PAGE.UpdatePage("Current Form ID");
                        CurrPage.Filters.PAGE.SetFilterListVisbility(PageHasSourceTable);
@@ -53,12 +53,12 @@
                 SourceExpr=PageInfo }
 
     { 12  ;1   ;Group     ;
-                Visible=PageIsReport;
+                Visible=PageIsReportRequest;
                 GroupType=Group }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Seite einem Bericht zugehörig ist.;
-                           ENU=Specifies that the page is a related to a report.];
+                           ENU=Specifies that the page is related to a report.];
                 ApplicationArea=#All;
                 SourceExpr=PageIsReportTextLbl }
 
@@ -86,7 +86,7 @@
                 SourceExpr=QueryInfo }
 
     { 10  ;1   ;Group     ;
-                Visible=NOT PageIsReport AND NOT PageIsRoleCenter AND NOT IsViewQueryPage;
+                Visible=NOT PageIsSystem AND NOT PageIsReportRequest AND NOT PageIsReportViewer AND NOT PageIsRoleCenter AND NOT IsViewQueryPage;
                 GroupType=Group }
 
     { 6   ;2   ;Field     ;
@@ -97,8 +97,28 @@
                 ApplicationArea=#All;
                 SourceExpr=TableInfo }
 
+    { 27  ;1   ;Group     ;
+                Visible=PageIsReportViewer;
+                GroupType=Group }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Seite einem Bericht zugehörig ist.;
+                           ENU=Specifies that the page is related to a report.];
+                ApplicationArea=#All;
+                SourceExpr=PageIsReportViewerTextLbl }
+
+    { 29  ;1   ;Group     ;
+                Visible=PageIsSystem;
+                GroupType=Group }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Seite eine Systemseite ist.;
+                           ENU=Specifies that the page is a system page.];
+                ApplicationArea=#All;
+                SourceExpr=PageIsSystemTextLbl }
+
     { 11  ;1   ;Group     ;
-                Visible=NOT PageIsReport AND NOT PageIsRoleCenter AND NOT IsViewTablePage AND PageHasSourceTable AND NOT PageSourceTableIsTemporary AND NOT IsViewQueryPage;
+                Visible=NOT PageIsSystem AND NOT PageIsReportRequest AND NOT PageIsReportViewer AND NOT PageIsRoleCenter AND NOT IsViewTablePage AND PageHasSourceTable AND NOT PageSourceTableIsTemporary AND NOT IsViewQueryPage;
                 GroupType=Group }
 
     { 9   ;2   ;Field     ;
@@ -115,7 +135,7 @@
                              }
 
     { 7   ;1   ;Group     ;
-                Visible=NOT PageIsReport AND NOT PageIsRoleCenter AND NOT PageIsSystemPart AND NOT IsViewQueryPage AND PageHasSourceTable AND PageSourceTableIsTemporary;
+                Visible=NOT PageIsSystem AND NOT PageIsReportRequest AND NOT PageIsReportViewer AND NOT PageIsRoleCenter AND NOT PageIsSystemPart AND NOT IsViewQueryPage AND PageHasSourceTable AND PageSourceTableIsTemporary;
                 GroupType=Group }
 
     { 4   ;2   ;Field     ;
@@ -253,13 +273,17 @@
       PageSourceTableIsTemporary@1009 : Boolean;
       SourceTableIsTemporaryLbl@1010 : TextConst 'DEU=Die Quelltabelle dieser Seite ist temporär.;ENU=The source table of this page is temporary.';
       PageIsSystemPart@1011 : Boolean;
-      PageIsReport@1015 : Boolean;
-      PageIsReportTextLbl@1016 : TextConst 'DEU=Diese Seite ist eine Berichtsseite an.;ENU=This page is a Report page.';
+      PageIsReportRequest@1015 : Boolean;
+      PageIsReportTextLbl@1016 : TextConst 'DEU=Dies ist eine Berichtsanforderungsseite.;ENU=This is a report request page.';
+      PageIsReportViewer@1027 : Boolean;
+      PageIsReportViewerTextLbl@1028 : TextConst 'DEU=Dies ist eine Berichtsanzeigeseite.;ENU=This is a report viewer page.';
       PageIsRoleCenter@1017 : Boolean;
-      PageIsRoleCenterTextLbl@1018 : TextConst 'DEU=Dies ist eine Rollencenter-Seite.;ENU=This is a Role Center page.';
+      PageIsRoleCenterTextLbl@1018 : TextConst 'DEU=Dies ist eine Rollencenterseite.;ENU=This is a role center page.';
       IsViewTablePage@1019 : Boolean;
       ViewTablePageLbl@1022 : TextConst 'DEU=Seite "Tabelle anzeigen".;ENU=View Table page.';
       IsViewQueryPage@1023 : Boolean;
+      PageIsSystem@1029 : Boolean;
+      PageIsSystemTextLbl@1030 : TextConst 'DEU=Dies ist eine Systemseite.;ENU=This is a system page.';
 
     LOCAL PROCEDURE SetInitialVisibilities@3();
     BEGIN
@@ -271,8 +295,10 @@
       PageSourceTableIsTemporary := FALSE;
 
       PageIsSystemPart := FALSE;
-      PageIsReport := FALSE;
+      PageIsReportRequest := FALSE;
+      PageIsReportViewer := FALSE;
       PageIsRoleCenter := FALSE;
+      PageIsSystem := FALSE;
       IsViewTablePage := FALSE;
       IsViewQueryPage := FALSE;
     END;
@@ -296,7 +322,14 @@
       IF PageMetadata.FINDFIRST THEN
         PageSourceTableIsTemporary := PageMetadata.SourceTableTemporary;
 
-      PageInfo := STRSUBSTNO('%1 (%2, %3)',"Page Name","Page ID","Page Type");
+      IF "Page ID" = 0 THEN
+        IF "Page Name" = '' THEN
+          PageInfo := STRSUBSTNO('(%1)',"Page Type")
+        ELSE
+          PageInfo := STRSUBSTNO('%1 (%2)',"Page Name","Page Type")
+      ELSE
+        PageInfo := STRSUBSTNO('%1 (%2, %3)',"Page Name","Page ID","Page Type");
+
       IF "Page Name" = ViewTablePageLbl THEN BEGIN
         IsViewTablePage := TRUE;
         PageInfo := STRSUBSTNO('%1 (%2)',"Page Name","Page Type");
@@ -315,18 +348,16 @@
           ViewFullTableURL := STRSUBSTNO('%1&table=%2',BaseUrlTxt,"Source Table No.");
       END;
 
-      IF "Current Form ID" = '00000000-0000-0000-0000-000000000001' THEN
-        PageIsRoleCenter := TRUE
-      ELSE
-        PageIsRoleCenter := FALSE;
+      PageIsRoleCenter := ("Current Form ID" = '00000000-0000-0000-0000-000000000001');
 
-      IF "Current Form ID" = '00000000-0000-0000-0000-000000000002' THEN
-        PageIsReport := TRUE
-      ELSE
-        PageIsReport := FALSE;
+      PageIsReportRequest := ("Current Form ID" = '00000000-0000-0000-0000-000000000002');
 
       PageIsSystemPart := ("Current Form ID" = '00000000-0000-0000-0000-000000000003') OR
         ("Current Form ID" = '00000000-0000-0000-0000-000000000004');
+
+      PageIsReportViewer := ("Current Form ID" = '00000000-0000-0000-0000-000000000005');
+
+      PageIsSystem := ("Current Form ID" = '00000000-0000-0000-0000-000000000006');
     END;
 
     BEGIN

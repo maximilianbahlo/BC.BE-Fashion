@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -438,12 +438,15 @@
               EXIT(0);
 
             IF StartingDate = FinishingDate THEN
-              TotTime := CalendarMgmt.CalcTimeDelta(FinishingTime,StartingTime)
+              TotTime := CalendarMgmt.CalcTimeDelta(FinishingTime,
+                  GetStartingTime(StartingTime,ServHour."Starting Time"))
             ELSE
               CASE TempDate OF
                 StartingDate:
                   IF ServHour."Ending Time" > StartingTime THEN
-                    TotTime := TotTime + CalendarMgmt.CalcTimeDelta(ServHour."Ending Time",StartingTime);
+                    TotTime := TotTime +
+                      CalendarMgmt.CalcTimeDelta(ServHour."Ending Time",
+                        GetStartingTime(StartingTime,ServHour."Starting Time"));
                 FinishingDate:
                   IF FinishingTime > ServHour."Starting Time" THEN
                     TotTime := TotTime + CalendarMgmt.CalcTimeDelta(FinishingTime,ServHour."Starting Time");
@@ -570,6 +573,13 @@
     PROCEDURE InServiceContract@13(VAR ServInvLine@1000 : Record 5902) : Boolean;
     BEGIN
       EXIT(ServInvLine."Contract No." <> '');
+    END;
+
+    LOCAL PROCEDURE GetStartingTime@19(StartingTime@1001 : Time;StartingServiceTime@1000 : Time) : Time;
+    BEGIN
+      IF StartingTime < StartingServiceTime THEN
+        EXIT(StartingServiceTime);
+      EXIT(StartingTime);
     END;
 
     [External]

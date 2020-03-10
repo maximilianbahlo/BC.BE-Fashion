@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -228,6 +228,8 @@
                                      ENU=How often must your company pay taxes?] }
 
     { 30  ;4   ;Field     ;
+                OptionCaptionML=[DEU=Monatlich,Vierteljährlich,Buchhaltungsperiode,Jährlich;
+                                 ENU=Monthly,Quarterly,Accounting Period,Yearly];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TaxablePeriod;
                 ShowCaption=No }

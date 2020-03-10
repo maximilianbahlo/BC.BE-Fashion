@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -121,6 +121,9 @@
         WhseWkshLine."Whse. Document No." := "No.";
         WhseWkshLine."Whse. Document Line No." := "Line No.";
       END;
+
+      OnFromWhseInternalPickLineOnAfterTransferFields(WhseWkshLine,WhseWkshTemplateName,WhseWkshName,WhseInternalPickLine);
+
       IF CreateWhseWkshLine(WhseWkshLine) THEN
         EXIT(TRUE);
     END;
@@ -362,6 +365,9 @@
         WhseWkshLine."Whse. Document No." := "No.";
         WhseWkshLine."Whse. Document Line No." := "Line No.";
       END;
+
+      OnFromWhseInternalPutawayLineOnAfterTransferFields(WhseWkshLine,WhseWkshTemplateName,WhseWkshName,WhseInternalPutawayLine);
+
       IF CreateWhseWkshLine(WhseWkshLine) THEN
         EXIT(TRUE);
     END;
@@ -403,9 +409,16 @@
     END;
 
     LOCAL PROCEDURE AdjustQtyToHandle@14(VAR WhseWkshLine@1000 : Record 7326);
+    VAR
+      TypeHelper@1002 : Codeunit 10;
+      AvailQtyToPick@1001 : Decimal;
     BEGIN
-      WITH WhseWkshLine DO
-        CalcReservedNotFromILEQty(CalcAvailableQtyBase,"Qty. to Handle","Qty. to Handle (Base)");
+      WITH WhseWkshLine DO BEGIN
+        AvailQtyToPick := AvailableQtyToPickExcludingQCBins;
+        "Qty. to Handle" := TypeHelper.Minimum(AvailQtyToPick,"Qty. Outstanding");
+        "Qty. to Handle (Base)" := CalcBaseQty("Qty. to Handle");
+        CalcReservedNotFromILEQty(AvailQtyToPick,"Qty. to Handle","Qty. to Handle (Base)");
+      END;
     END;
 
     [Integration]
@@ -425,6 +438,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreateWhseWkshLineOnBeforeInsert@15(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFromWhseInternalPickLineOnAfterTransferFields@1001(VAR WhseWorksheetLine@1003 : Record 7326;WhseWkshTemplateName@1002 : Code[10];WhseWkshName@1001 : Code[10];WhseInternalPickLine@1000 : Record 7334);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFromWhseInternalPutawayLineOnAfterTransferFields@1000(VAR WhseWorksheetLine@1000 : Record 7326;WhseWkshTemplateName@1003 : Code[10];WhseWkshName@1002 : Code[10];WhseInternalPutAwayLine@1001 : Record 7332);
     BEGIN
     END;
 

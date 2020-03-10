@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -356,8 +356,7 @@
   }
   KEYS
   {
-    {    ;Job No.,Job Task No.                    ;SumIndexFields=Recognized Sales Amount,Recognized Costs Amount,Recognized Sales G/L Amount,Recognized Costs G/L Amount;
-                                                   Clustered=Yes }
+    {    ;Job No.,Job Task No.                    ;Clustered=Yes }
     {    ;Job Task No.                             }
   }
   FIELDGROUPS

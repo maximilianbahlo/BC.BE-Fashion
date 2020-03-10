@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.04,NOT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -196,14 +196,6 @@
                 SourceExpr="Job Queue Category Code";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Error Notification sent";
-                Editable=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Success Notification sent";
-                Editable=false }
-
   }
   CODE
   {
@@ -216,9 +208,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
     END.
   }
 }

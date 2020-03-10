@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -39,6 +39,13 @@
     BEGIN
       // To fill TempGenJnlLine from the source identified by filters set on FromGenJnlLine
       TempGenJnlLine := FromGenJnlLine;
+
+      OnAfterCreateTempJnlLines(FromGenJnlLine,TempGenJnlLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateTempJnlLines@1(VAR FromGenJnlLine@1001 : Record 81;VAR TempGenJnlLine@1000 : TEMPORARY Record 81);
+    BEGIN
     END;
 
     BEGIN

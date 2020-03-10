@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -162,12 +162,15 @@
                 Editable=False;
                 OnAssistEdit=VAR
                                AllProfileTable@1000 : Record 2000000178;
+                               ConfPersonalizationMgt@1001 : Codeunit 9170;
                              BEGIN
                                IF PAGE.RUNMODAL(PAGE::"Available Profiles",AllProfileTable) = ACTION::LookupOK THEN BEGIN
                                  YourProfileID := AllProfileTable."Profile ID";
                                  "Default Profile ID" := AllProfileTable."Profile ID";
                                  "Default Profile App ID" := AllProfileTable."App ID";
                                  "Default Profile Scope" := AllProfileTable.Scope;
+                                 IF "Default Profile ID" <> xRec."Default Profile ID" THEN
+                                   ConfPersonalizationMgt.ChangePersonalizationForUserGroupMembers(Code,xRec."Default Profile ID",YourProfileID);
                                END
                              END;
                               }

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -79,14 +79,6 @@
                       Promoted=Yes;
                       Image=ValueLedger;
                       PromotedCategory=Category4 }
-      { 5079211 ;2   ;Action    ;
-                      ShortCutKey=Ctrl+F6;
-                      CaptionML=[DEU=&VK Wertposten;
-                                 ENU=&Sales Value Entries];
-                      RunObject=Page 5232589;
-                      RunPageView=SORTING(Item Ledger Entry No.,Adjustment,Posting Date);
-                      RunPageLink=Item Ledger Entry No.=FIELD(Entry No.);
-                      Image=ValueLedger }
       { 30      ;1   ;ActionGroup;
                       CaptionML=[DEU=A&usgleich;
                                  ENU=&Application];
@@ -127,20 +119,6 @@
                                  CLEAR(Worksheet);
                                  Worksheet.SetRecordToShow(Rec);
                                  Worksheet.RUN;
-                               END;
-                                }
-      { 5079212 ;2   ;Action    ;
-                      Name=CostTracing;
-                      CaptionML=[DEU=Kos&tenverfolgung;
-                                 ENU=Cost &Tracing];
-                      Promoted=Yes;
-                      Image=Trace;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ItemCostTracing@1000000000 : Page 5407749;
-                               BEGIN
-                                 ItemCostTracing.Initialize(Rec);
-                                 ItemCostTracing.RUNMODAL;
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -224,12 +202,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
-    { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
-                           ENU=Specifies a description of the entry.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Description }
-
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -237,35 +209,11 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079210;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the code for the location that the entry is linked to.];
-                ApplicationArea=#Location;
-                SourceExpr="Location Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Order Season" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Brand }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Main Waregroup" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Item Category Code" }
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
@@ -320,6 +268,12 @@
                               ItemTrackingManagement.LookupLotSerialNoInfo("Item No.","Variant Code",1,"Lot No.");
                             END;
                              }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the code for the location that the entry is linked to.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Artikelposten an.;
@@ -415,9 +369,6 @@
                 SourceExpr="Cost Amount (Non-Invtbl.)(ACY)";
                 Visible=FALSE }
 
-    { 5079209;2;Field     ;
-                SourceExpr="Sales Stock Value" }
-
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten komplett fakturiert wurde oder ob weitere gebuchte Rechnungen erwartet werden. Nur vollständig fakturierte Posten können neu bewertet werden.;
                            ENU=Specifies if the entry has been fully invoiced or if more posted invoices are expected. Only completely invoiced entries can be revalued.];
@@ -436,18 +387,6 @@
                            ENU=Specifies if your vendor ships the items directly to your customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Drop Shipment";
-                Visible=FALSE }
-
-    { 5079208;2;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Artikel in der Zeile direkt an den Debitor geliefert wurden.;
-                           ENU=Specifies whether the items on the line have been shipped directly to the customer.];
-                SourceExpr="Is IC Sale";
-                Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Artikel in der Zeile direkt an den Debitor geliefert wurden.;
-                           ENU=Specifies whether the items on the line have been shipped directly to the customer.];
-                SourceExpr="Is Innercompany Posting";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
@@ -629,10 +568,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 22.04.15 Felder ein /ausblenden, Anzeige VK Wertposten
-    }
     END.
   }
 }

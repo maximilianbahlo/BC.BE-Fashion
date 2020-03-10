@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -125,6 +125,7 @@
       Location@1012 : Record 14;
       InternalMovementHeader@1013 : Record 7346;
       InternalMovementLine@1014 : Record 7347;
+      UOMMgt@1015 : Codeunit 5402;
       QtyToEmptyBase@1001 : Decimal;
       ReportInitialized@1002 : Boolean;
       Text001@1003 : TextConst 'DEU=Der Bericht muss initialisiert werden.;ENU=Report must be initialized.';
@@ -428,7 +429,7 @@
       IF QtyPerUOM = 0 THEN
         EXIT(0);
 
-      EXIT(ROUND(QtyBase / QtyPerUOM,0.00001));
+      EXIT(ROUND(QtyBase / QtyPerUOM,UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE GetQtyToEmptyBase@47(LotNo@1001 : Code[50];SerialNo@1002 : Code[50]) : Decimal;

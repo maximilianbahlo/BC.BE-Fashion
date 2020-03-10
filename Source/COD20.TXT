@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -145,14 +145,15 @@
     [External]
     PROCEDURE PreventCommit@4();
     VAR
-      GLEntry@1000 : Record 17;
+      SalesInvoiceHeader@1000 : Record 112;
     BEGIN
       IF CommitPrevented THEN
         EXIT;
 
+      // Mark any table as inconsistent as long as it is not made consistent later in the transaction
+      SalesInvoiceHeader.INIT;
+      SalesInvoiceHeader.CONSISTENT(FALSE);
       CommitPrevented := TRUE;
-      GLEntry.INIT;
-      GLEntry.CONSISTENT(FALSE);
     END;
 
     [EventSubscriber(Table,17,OnAfterInsertEvent)]

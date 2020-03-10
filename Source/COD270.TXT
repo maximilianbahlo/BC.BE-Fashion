@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -144,9 +144,9 @@
       IF NOT JnlSelected THEN
         ERROR('');
 
-      ResJnlBatch.FILTERGROUP(2);
-      ResJnlBatch.SETRANGE("Journal Template Name",ResJnlTemplate.Name);
       ResJnlBatch.FILTERGROUP(0);
+      ResJnlBatch.SETRANGE("Journal Template Name",ResJnlTemplate.Name);
+      ResJnlBatch.FILTERGROUP(2);
     END;
 
     LOCAL PROCEDURE CheckTemplateName@3(CurrentJnlTemplateName@1000 : Code[10];VAR CurrentJnlBatchName@1001 : Code[10]);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
     Permissions=TableData 21=m,
                 TableData 379=m;
     OnRun=BEGIN
+            OnBeforeOnRun(Rec,CustLedgEntry,DtldCustLedgEntry);
+
             CustLedgEntry := Rec;
             CustLedgEntry.LOCKTABLE;
             CustLedgEntry.FIND;
@@ -76,6 +78,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCustLedgEntryModify@1(VAR CustLedgEntry@1000 : Record 21;FromCustLedgEntry@1001 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@3(VAR CustLedgerEntryRec@1000 : Record 21;VAR CustLedgerEntry@1001 : Record 21;VAR DetailedCustLedgEntry@1002 : Record 379);
     BEGIN
     END;
 

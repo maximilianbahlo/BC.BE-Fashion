@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -38,6 +38,13 @@
     BEGIN
       // To fill ToDirectDebitCollectionEntry from the source identified by filters set on FromDirectDebitCollectionEntry
       ToDirectDebitCollectionEntry := FromDirectDebitCollectionEntry;
+
+      OnAfterCreateTempCollectionEntries(FromDirectDebitCollectionEntry,ToDirectDebitCollectionEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateTempCollectionEntries@2(VAR FromDirectDebitCollectionEntry@1001 : Record 1208;VAR ToDirectDebitCollectionEntry@1000 : Record 1208);
+    BEGIN
     END;
 
     BEGIN

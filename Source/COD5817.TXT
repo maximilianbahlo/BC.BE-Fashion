@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -324,6 +324,7 @@
     LOCAL PROCEDURE TestWarehouseReceiptLine@6(UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       WarehouseReceiptLine@1006 : Record 7317;
+      WhseManagement@1007 : Codeunit 5775;
       IsHandled@1005 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -332,7 +333,7 @@
         EXIT;
 
       WITH WarehouseReceiptLine DO BEGIN
-        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
+        WhseManagement.SetSourceFilterForWhseRcptLine(WarehouseReceiptLine,SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text005,UndoLineNo);
       END;
@@ -570,18 +571,12 @@
         OnBeforePostItemJnlLine(ItemJnlLine,TempApplyToItemLedgEntry);
         PostItemJnlLine(ItemJnlLine);
 
-        IF ItemJnlLine."Job No." <> '' THEN BEGIN
-          CLEAR(ItemJnlPostLine);
-          FindItemReceiptApplication(ItemApplicationEntry,TempApplyToItemLedgEntry."Entry No.");
-          ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToItemLedgEntry."Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
-
-          FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
-          ItemJnlPostLine.UndoValuePostingWithJob(ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
-        END;
+        UndoValuePostingFromJob(ItemJnlLine,ItemApplicationEntry,TempApplyToItemLedgEntry);
 
         TempItemEntryRelation."Item Entry No." := ItemJnlLine."Item Shpt. Entry No.";
         TempItemEntryRelation."Serial No." := ItemJnlLine."Serial No.";
         TempItemEntryRelation."Lot No." := ItemJnlLine."Lot No.";
+        OnPostItemJnlLineAppliedToListOnBeforeTempItemEntryRelationInsert(TempItemEntryRelation,ItemJnlLine);
         TempItemEntryRelation.INSERT;
         TempItemLedgEntry := TempApplyToItemLedgEntry;
         TempItemLedgEntry.INSERT;
@@ -613,6 +608,24 @@
              TempItemLedgEntry,SourceType,0,DocumentNo,'',0,LineNo,BaseQty)
         THEN
           ERROR(Text013,LineNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE UndoValuePostingFromJob@57(ItemJnlLine@1000 : Record 83;ItemApplicationEntry@1001 : Record 339;VAR TempApplyToItemLedgEntry@1002 : TEMPORARY Record 32);
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeUndoValuePostingFromJob(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF ItemJnlLine."Job No." <> '' THEN BEGIN
+        CLEAR(ItemJnlPostLine);
+        FindItemReceiptApplication(ItemApplicationEntry,TempApplyToItemLedgEntry."Entry No.");
+        ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToItemLedgEntry."Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
+        FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
+        ItemJnlPostLine.UndoValuePostingWithJob(ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
       END;
     END;
 
@@ -676,6 +689,7 @@
             BEGIN
               "Return Qty. Received" := "Return Qty. Received" - UndoQty;
               "Return Qty. Received (Base)" := "Return Qty. Received (Base)" - UndoQtyBase;
+              OnUpdateSalesLineOnBeforeInitOustanding(SalesLine,UndoQty,UndoQtyBase);
               InitOutstanding;
               IF SalesSetup."Default Quantity to Ship" = SalesSetup."Default Quantity to Ship"::Blank THEN
                 "Qty. to Ship" := 0
@@ -687,6 +701,7 @@
             BEGIN
               "Quantity Shipped" := "Quantity Shipped" - UndoQty;
               "Qty. Shipped (Base)" := "Qty. Shipped (Base)" - UndoQtyBase;
+              OnUpdateSalesLineOnBeforeInitOustanding(SalesLine,UndoQty,UndoQtyBase);
               InitOutstanding;
               IF SalesSetup."Default Quantity to Ship" = SalesSetup."Default Quantity to Ship"::Blank THEN
                 "Qty. to Ship" := 0
@@ -814,30 +829,45 @@
     [External]
     PROCEDURE PostItemJnlLine@40(VAR ItemJnlLine@1000 : Record 83);
     VAR
-      Job@1002 : Record 167;
       ItemJnlLine2@1003 : Record 83;
       PostJobConsumptionBeforePurch@1004 : Boolean;
     BEGIN
       CLEAR(ItemJnlLine2);
       ItemJnlLine2 := ItemJnlLine;
-      IF ItemJnlLine2."Job No." <> '' THEN BEGIN
-        ItemJnlLine2."Entry Type" := ItemJnlLine2."Entry Type"::"Negative Adjmt.";
-        Job.GET(ItemJnlLine2."Job No.");
-        ItemJnlLine2."Source No." := Job."Bill-to Customer No.";
-        ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
-        ItemJnlLine2."Discount Amount" := 0;
-        PostJobConsumptionBeforePurch := ItemJnlLine2.IsPurchaseReturn;
-        IF PostJobConsumptionBeforePurch THEN BEGIN
-          ItemJnlPostLine.RUN(ItemJnlLine2);
-          SetItemJnlLineAppliesToEntry(ItemJnlLine,ItemJnlLine2."Item Shpt. Entry No.");
-        END;
-      END;
+
+      IF ItemJnlLine2."Job No." <> '' THEN
+        PostJobConsumptionBeforePurch := PostItemJnlLineForJob(ItemJnlLine,ItemJnlLine2);
+
       ItemJnlPostLine.RUN(ItemJnlLine);
+
       IF ItemJnlLine2."Job No." <> '' THEN
         IF NOT PostJobConsumptionBeforePurch THEN BEGIN
           SetItemJnlLineAppliesToEntry(ItemJnlLine2,ItemJnlLine."Item Shpt. Entry No.");
           ItemJnlPostLine.RUN(ItemJnlLine2);
         END;
+    END;
+
+    LOCAL PROCEDURE PostItemJnlLineForJob@61(VAR ItemJnlLine@1002 : Record 83;VAR ItemJnlLine2@1000 : Record 83) : Boolean;
+    VAR
+      Job@1001 : Record 167;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLineForJob(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ItemJnlLine2."Entry Type" := ItemJnlLine2."Entry Type"::"Negative Adjmt.";
+      Job.GET(ItemJnlLine2."Job No.");
+      ItemJnlLine2."Source No." := Job."Bill-to Customer No.";
+      ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
+      ItemJnlLine2."Discount Amount" := 0;
+      IF ItemJnlLine2.IsPurchaseReturn THEN BEGIN
+        ItemJnlPostLine.RUN(ItemJnlLine2);
+        SetItemJnlLineAppliesToEntry(ItemJnlLine,ItemJnlLine2."Item Shpt. Entry No.");
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE SetItemJnlLineAppliesToEntry@38(VAR ItemJnlLine@1000 : Record 83;AppliesToEntry@1002 : Integer);
@@ -894,7 +924,13 @@
     VAR
       ItemApplnEntry@1001 : Record 339;
       ItemLedgEntry@1000 : Record 32;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeReapplyJobConsumption(ItemRcptEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       // Purchase receipt and job consumption are reapplied with with fixed cost application
       FindItemReceiptApplication(ItemApplnEntry,ItemRcptEntryNo);
       ItemJnlPostLine.UnApply(ItemApplnEntry);
@@ -936,6 +972,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostItemJnlLine@39(VAR ItemJournalLine@1000 : Record 83;TempApplyToItemLedgEntry@1001 : TEMPORARY Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLineForJob@63(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReapplyJobConsumption@58(ItemRcptEntryNo@1000 : Integer;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -986,6 +1032,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTestWhseWorksheetLine@54(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUndoValuePostingFromJob@59(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemJnlLineAppliedToListOnBeforeTempItemEntryRelationInsert@56(VAR TempItemEntryRelation@1000 : TEMPORARY Record 6507;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateSalesLineOnBeforeInitOustanding@50(VAR SalesLine@1000 : Record 37;VAR UndoQty@1001 : Decimal;VAR UndoQtyBase@1002 : Decimal);
     BEGIN
     END;
 

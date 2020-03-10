@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -97,7 +97,13 @@
     LOCAL PROCEDURE CheckCombination@2(CalledByFieldNo@1000 : Integer);
     VAR
       BinType@1001 : Record 7303;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckCombination(Rec,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE CalledByFieldNo OF
         0:
           BEGIN
@@ -162,6 +168,11 @@
           END ELSE
             ERROR(Text003,BinType.TABLECAPTION);
         UNTIL BinType.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckCombination@1(VAR BinType@1000 : Record 7303;CalledByFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

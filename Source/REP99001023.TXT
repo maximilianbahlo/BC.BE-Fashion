@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -188,6 +188,7 @@
       InvtProfileOffsetting@1021 : Codeunit 99000854;
       ReservMgt@1022 : Codeunit 99000845;
       GetPlanningParameters@1023 : Codeunit 99000855;
+      UOMMgt@1003 : Codeunit 5402;
       Window@1024 : Dialog;
       NextEntryNo@1025 : Integer;
       CurrTemplateName@1026 : Code[10];
@@ -276,10 +277,10 @@
 
         ReqLine."Original Quantity" := ReqLine.Quantity;
         ReqLine."Quantity (Base)" += Quantity;
-        ReqLine.Quantity := ROUND(ReqLine."Quantity (Base)" / ReqLine."Qty. per Unit of Measure",0.00001);
+        ReqLine.Quantity := ROUND(ReqLine."Quantity (Base)" / ReqLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         ReqLine."Remaining Quantity" := ReqLine.Quantity - ReqLine."Finished Quantity";
         ReqLine."Remaining Qty. (Base)" :=
-          ROUND(ReqLine."Remaining Quantity" / ReqLine."Qty. per Unit of Measure",0.00001);
+          ROUND(ReqLine."Remaining Quantity" / ReqLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         IF InsertNew THEN
           Type := Type::New;
         IF "New Date" <> 0D THEN BEGIN

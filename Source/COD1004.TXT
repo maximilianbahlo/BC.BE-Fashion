@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -458,7 +458,13 @@
       JobTask@1010 : Record 1001;
       UOMMgt@1007 : Codeunit 5402;
       Factor@1009 : Decimal;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeFromPurchaseLineToJnlLine(PurchHeader,PurchInvHeader,PurchCrMemoHeader,PurchLine,SourceCode,JobJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PurchLine DO BEGIN
         JobJnlLine.DontCheckStdCost;
         JobJnlLine.VALIDATE("Job No.","Job No.");
@@ -696,6 +702,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFromPlanningSalesLineToJnlLine@21(VAR JobPlanningLine@1000 : Record 1003;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;VAR JobJnlLine@1004 : Record 210;VAR EntryType@1005 : 'Usage,Sale');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFromPurchaseLineToJnlLine@22(PurchHeader@1005 : Record 38;PurchInvHeader@1004 : Record 122;PurchCrMemoHeader@1003 : Record 124;PurchLine@1002 : Record 39;SourceCode@1001 : Code[10];VAR JobJnlLine@1000 : Record 210;VAR IsHandled@1006 : Boolean);
     BEGIN
     END;
 

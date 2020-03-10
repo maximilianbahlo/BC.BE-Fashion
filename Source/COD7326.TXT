@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       HasExpiredItems@1002 : Boolean;
       SourceSet@1000 : Boolean;
       ExpiredItemsForPickMsg@1001 : TextConst 'DEU=\\Einige Artikel wurden aufgrund ihres Ablaufdatums nicht in die Kommissionierung eingeschlossen.;ENU=\\Some items were not included in the pick due to their expiration date.';
+      CalledFromMovementWksh@1004 : Boolean;
 
     [External]
     PROCEDURE CreateEntrySummaryFEFO@5(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];UseExpDates@1231 : Boolean);
@@ -34,12 +35,15 @@
       SummarizeInventoryFEFO(Location,ItemNo,VariantCode,UseExpDates);
       IF UseExpDates THEN
         SummarizeAdjustmentBinFEFO(Location,ItemNo,VariantCode);
+
+      OnAfterCreateEntrySummaryFEFO(TempGlobalEntrySummary);
     END;
 
     LOCAL PROCEDURE SummarizeInventoryFEFO@17(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];HasExpirationDate@1210 : Boolean);
     VAR
       ItemLedgEntry@1003 : Record 32;
       IsHandled@1004 : Boolean;
+      NonReservedQtyLotSN@1005 : Decimal;
     BEGIN
       IsHandled := FALSE;
       OnBeforeSummarizeInventoryFEFO(Location,ItemNo,VariantCode,HasExpirationDate,IsHandled);
@@ -63,13 +67,50 @@
 
         FINDSET;
         REPEAT
-          IF NOT IsItemTrackingBlocked("Item No.","Variant Code","Lot No.","Serial No.") THEN BEGIN
-            CALCFIELDS("Reserved Quantity");
-            IF "Remaining Quantity" - ("Reserved Quantity" - CalcReservedToSource("Entry No.")) > 0 THEN
-              IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN
-                InsertEntrySummaryFEFO("Lot No.","Serial No.","Expiration Date");
+          NonReservedQtyLotSN := 0;
+          SETRANGE("Lot No.","Lot No.");
+          SETRANGE("Serial No.","Serial No.");
+          FINDSET;
+          IF NOT IsItemTrackingBlocked("Item No.","Variant Code","Lot No.","Serial No.") THEN
+            REPEAT
+              CALCFIELDS("Reserved Quantity");
+              NonReservedQtyLotSN += "Remaining Quantity" - ("Reserved Quantity" - CalcReservedToSource("Entry No."));
+            UNTIL NEXT = 0;
+
+          IF NonReservedQtyLotSN - CalcNonRegisteredQtyOutstanding(
+               "Item No.","Variant Code","Location Code","Lot No.","Serial No.",HasExpirationDate) > 0
+          THEN BEGIN
+            OnSummarizeInventoryFEFOOnBeforeInsertEntrySummaryFEFO(TempGlobalEntrySummary,ItemLedgEntry);
+            InsertEntrySummaryFEFO("Lot No.","Serial No.","Expiration Date");
           END;
+
+          SETRANGE("Lot No.");
+          SETRANGE("Serial No.");
         UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNonRegisteredQtyOutstanding@100(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];LotNo@1003 : Code[50];SerialNo@1004 : Code[50];HasExpirationDate@1006 : Boolean) : Decimal;
+    VAR
+      WarehouseActivityLine@1005 : Record 5767;
+    BEGIN
+      WITH WarehouseActivityLine DO BEGIN
+        IF CalledFromMovementWksh THEN
+          SETRANGE("Activity Type","Activity Type"::Movement)
+        ELSE
+          SETRANGE("Activity Type","Activity Type"::Pick);
+        SETRANGE("Action Type","Action Type"::Take);
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Variant Code",VariantCode);
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Lot No.",LotNo);
+        SETRANGE("Serial No.",SerialNo);
+        IF HasExpirationDate THEN
+          SETFILTER("Expiration Date",'<>%1',0D)
+        ELSE
+          SETRANGE("Expiration Date",0D);
+        CALCSUMS("Qty. Outstanding (Base)");
+        EXIT("Qty. Outstanding (Base)");
       END;
     END;
 
@@ -105,6 +146,7 @@
                   IF NOT EntriesExist THEN
                     ExpirationDate := 0D;
 
+                  OnSummarizeAdjustmentBinFEFOOnBeforeInsertEntrySummaryFEFO(TempGlobalEntrySummary,WhseEntry);
                   InsertEntrySummaryFEFO("Lot No.","Serial No.",ExpirationDate);
                 END;
           UNTIL NEXT = 0;
@@ -120,7 +162,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[50];SerialNo@1001 : Code[50];ExpirationDate@1003 : Date);
+    [External]
+    PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[50];SerialNo@1001 : Code[50];ExpirationDate@1003 : Date);
     BEGIN
       WITH TempGlobalEntrySummary DO
         IF (NOT StrictExpirationPosting) OR (ExpirationDate >= WORKDATE) THEN BEGIN
@@ -136,7 +179,8 @@
           HasExpiredItems := TRUE;
     END;
 
-    LOCAL PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[50];SerialNo@1001 : Code[50]) : Boolean;
+    [External]
+    PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[50];SerialNo@1001 : Code[50]) : Boolean;
     BEGIN
       WITH TempGlobalEntrySummary DO BEGIN
         SetTrackingFilter(SerialNo,LotNo);
@@ -204,10 +248,17 @@
     VAR
       CreatePick@1005 : Codeunit 7312;
     BEGIN
+      OnBeforeSetSource(SourceType2,SourceSubType2,SourceNo2,SourceLineNo2,SourceSubLineNo2);
+
       SourceReservationEntry.RESET;
       CreatePick.SetFiltersOnReservEntry(
         SourceReservationEntry,SourceType2,SourceSubType2,SourceNo2,SourceLineNo2,SourceSubLineNo2);
       SourceSet := TRUE;
+    END;
+
+    PROCEDURE SetCalledFromMovementWksh@16(NewCalledFromMovementWksh@1000 : Boolean);
+    BEGIN
+      CalledFromMovementWksh := NewCalledFromMovementWksh;
     END;
 
     LOCAL PROCEDURE CalcReservedToSource@18(ILENo@1000 : Integer) Result : Decimal;
@@ -269,6 +320,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateEntrySummaryFEFO@8(VAR TempEntrySummary@1000 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeFindFirstEntrySummaryFEFO@9(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;VAR IsFound@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
@@ -279,12 +335,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSetSource@11(SourceType2@1004 : Integer;SourceSubType2@1003 : Integer;SourceNo2@1002 : Code[20];SourceLineNo2@1001 : Integer;SourceSubLineNo2@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeSummarizeInventoryFEFO@1(Location@1003 : Record 14;ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];HasExpirationDate@1000 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnEntrySummaryFEFOExistsOnAfterSetFilters@14(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSummarizeAdjustmentBinFEFOOnBeforeInsertEntrySummaryFEFO@2(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;WarehouseEntry@1001 : Record 7312);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSummarizeInventoryFEFOOnBeforeInsertEntrySummaryFEFO@3(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;ItemLedgerEntry@1001 : Record 32);
     BEGIN
     END;
 

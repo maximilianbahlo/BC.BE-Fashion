@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.05.19;
-    Time=13:50:43;
-    Version List=NAVW114.00,FN11.00;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -124,7 +124,7 @@
         AssemblyLine."Position 2" := BOMComponent."Position 2";
         AssemblyLine."Position 3" := BOMComponent."Position 3";
         IF "Location Code" <> '' THEN
-          IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
+          IF AssemblyLine.IsInventoriableItem THEN
             AssemblyLine.VALIDATE("Location Code","Location Code");
 
         OnAfterTransferBOMComponent(AssemblyLine,BOMComponent);
@@ -259,7 +259,7 @@
       UpdateDimension@1016 : Boolean;
       DueDateBeforeWorkDate@1019 : Boolean;
       NewLineDueDate@1020 : Date;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1021 : Boolean;
     BEGIN
       OnBeforeUpdateAssemblyLines(AsmHeader,OldAsmHeader,FieldNum,ReplaceLinesFromBOM,CurrFieldNo,CurrentFieldNum);
 
@@ -279,18 +279,16 @@
       IF ReplaceLinesFromBOM THEN BEGIN
         TempAssemblyLine.DELETEALL;
         IF NOT ((AsmHeader."Quantity (Base)" = 0) OR (AsmHeader."Item No." = '')) THEN BEGIN  // condition to replace asm lines
-          // beterna CLI 15.05.19... aus zukünftigem Release
           IsHandled := FALSE;
           OnBeforeReplaceAssemblyLines(AsmHeader,TempAssemblyLine,IsHandled);
           IF NOT IsHandled THEN BEGIN
-          // ...beterna CLI 15.05.19
             SetLinkToBOM(AsmHeader,BOMComponent);
             IF BOMComponent.FINDSET THEN
               REPEAT
                 InsertAsmLine(AsmHeader,TempAssemblyLine,TRUE);
                 AddBOMLine2(AsmHeader,TempAssemblyLine,TRUE,BOMComponent,FALSE,AsmHeader."Qty. per Unit of Measure");
               UNTIL BOMComponent.NEXT <= 0;
-          END;  // beterna CLI 15.05.19
+          END;
         END;
       END ELSE
         IF NoOfLinesFound = 0 THEN
@@ -425,10 +423,9 @@
         IF IsStatusCheckSuspended THEN
           AssemblyLine.SuspendStatusCheck(TRUE);
 
-        IF UpdateLocation THEN BEGIN
-          IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
+        IF UpdateLocation THEN
+          IF AssemblyLine.IsInventoriableItem THEN
             AssemblyLine.VALIDATE("Location Code","Location Code");
-        END;
 
         IF UpdateDueDate THEN BEGIN
           AssemblyLine.SetTestReservationDateConflict(CurrFieldNo <> 0);
@@ -498,7 +495,7 @@
     END;
 
     [External]
-    PROCEDURE ShowAvailability@37(ShowPageEvenIfEnoughComponentsAvailable@1004 : Boolean;VAR TmpAssemblyHeader@1000 : Record 900;VAR TempAssemblyLine@1001 : TEMPORARY Record 901) Rollback : Boolean;
+    PROCEDURE ShowAvailability@37(ShowPageEvenIfEnoughComponentsAvailable@1004 : Boolean;VAR TempAssemblyHeader@1000 : TEMPORARY Record 900;VAR TempAssemblyLine@1001 : TEMPORARY Record 901) Rollback : Boolean;
     VAR
       Item@1003 : Record 27;
       TempAssemblyLine2@1012 : TEMPORARY Record 901;
@@ -513,7 +510,13 @@
       EarliestAvailableDateX@1008 : Date;
       QtyAvailToMake@1007 : Decimal;
       QtyAvailTooLow@1006 : Boolean;
+      IsHandled@1016 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeShowAvailability(TempAssemblyHeader,TempAssemblyLine,ShowPageEvenIfEnoughComponentsAvailable,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       AssemblySetup.GET;
       IF NOT GUIALLOWED OR
          TempAssemblyLine.ISEMPTY OR
@@ -521,17 +524,17 @@
          NOT GetWarningMode
       THEN
         EXIT(FALSE);
-      TmpAssemblyHeader.TESTFIELD("Item No.");
-      Item.GET(TmpAssemblyHeader."Item No.");
 
-      ItemCheckAvail.AsmOrderCalculate(TmpAssemblyHeader,Inventory,
+      TempAssemblyHeader.TESTFIELD("Item No.");
+      Item.GET(TempAssemblyHeader."Item No.");
+
+      ItemCheckAvail.AsmOrderCalculate(TempAssemblyHeader,Inventory,
         GrossRequirement,ReservedRequirement,ScheduledReceipts,ReservedReceipts);
-      TempAssemblyLine2.COPY(TempAssemblyLine,TRUE);
-      AvailToPromise(TmpAssemblyHeader,TempAssemblyLine2,QtyAvailToMake,EarliestAvailableDateX);
-      QtyAvailTooLow := QtyAvailToMake < TmpAssemblyHeader."Remaining Quantity";
-
+      CopyInventoriableItemAsmLines(TempAssemblyLine2,TempAssemblyLine);
+      AvailToPromise(TempAssemblyHeader,TempAssemblyLine2,QtyAvailToMake,EarliestAvailableDateX);
+      QtyAvailTooLow := QtyAvailToMake < TempAssemblyHeader."Remaining Quantity";
       IF ShowPageEvenIfEnoughComponentsAvailable OR QtyAvailTooLow THEN BEGIN
-        AssemblyAvailability.SetData(TmpAssemblyHeader,TempAssemblyLine);
+        AssemblyAvailability.SetData(TempAssemblyHeader,TempAssemblyLine2);
         AssemblyAvailability.SetHeaderInventoryData(
           Inventory,GrossRequirement,ReservedRequirement,ScheduledReceipts,ReservedReceipts,
           EarliestAvailableDateX,QtyAvailToMake,QtyAvailTooLow);
@@ -685,6 +688,17 @@
       END;
     END;
 
+    LOCAL PROCEDURE CopyInventoriableItemAsmLines@16(VAR TempToAssemblyLine@1000 : TEMPORARY Record 901;VAR TempFromAssemblyLine@1001 : TEMPORARY Record 901);
+    BEGIN
+      IF TempFromAssemblyLine.FINDSET THEN
+        REPEAT
+          IF TempFromAssemblyLine.IsInventoriableItem THEN BEGIN
+            TempToAssemblyLine := TempFromAssemblyLine;
+            TempToAssemblyLine.INSERT;
+          END;
+        UNTIL TempFromAssemblyLine.NEXT = 0;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterTransferBOMComponent@23(VAR AssemblyLine@1000 : Record 901;BOMComponent@1001 : Record 90);
     BEGIN
@@ -696,18 +710,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeShowAvailability@19(VAR TempAssemblyHeader@1000 : TEMPORARY Record 900;VAR TempAssemblyLine@1001 : TEMPORARY Record 901;ShowPageEvenIfEnoughComponentsAvailable@1003 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdateAssemblyLines@15(VAR AsmHeader@1005 : Record 900;OldAsmHeader@1004 : Record 900;FieldNum@1003 : Integer;ReplaceLinesFromBOM@1002 : Boolean;CurrFieldNo@1001 : Integer;CurrentFieldNum@1000 : Integer);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 26.03.15 new fkt. SetLinkToProductionBOM, AddProductionBOMLine2, Montagezeilen nicht von T90 sondern von Fertigungsstückliste
-      beterna CLI 09.05.19 Code-Isolierung: - FN-Code in COD5079418 ausgelagert,
-                                            - Event "OnReplaceAsmLinesFromBOM_FN" hinzugefügt
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Event "OnReplaceAsmLinesFromBOM_FN" vom 09.05.19 durch Standard-Event "OnBeforeReplaceAssemblyLines" aus zukünftigem Release ersetzt
-    }
     END.
   }
 }

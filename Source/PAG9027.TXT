@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -305,7 +305,7 @@
                       RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
                       Image=Balance }
       { 119     ;1   ;Action    ;
-                      CaptionML=[DEU=Eingehende Dokumente;
+                      CaptionML=[DEU=Eingehende Belege;
                                  ENU=Incoming Documents];
                       ToolTipML=[DEU=Eingehende Belege verarbeiten, z. B. Kreditorenrechnungen in PDF- oder Bilddateien umwandeln, die Sie manuell oder automatisch in Datensätze umwandeln können, z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
                                  ENU=Handle incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically convert to document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];
@@ -729,6 +729,17 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 859;
                       Promoted=Yes;
+                      PromotedCategory=Process }
+      { 130     ;2   ;Action    ;
+                      Name=BankAccountReconciliations;
+                      CaptionML=[DEU=Bankkontoabstimmungen;
+                                 ENU=Bank Account Reconciliations];
+                      ToolTipML=[DEU=Stimmen Sie Bankkonten in Ihrem System mit Bankauszügen ab, die Sie von Ihrer Bank erhalten haben.;
+                                 ENU=Reconcile bank accounts in your system with bank statements received from your bank.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 388;
+                      Promoted=Yes;
+                      Image=BankAccountRec;
                       PromotedCategory=Process }
       { 84      ;1   ;ActionGroup;
                       CaptionML=[DEU=Kostenrechnung;

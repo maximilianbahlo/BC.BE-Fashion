@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -35,6 +35,10 @@
       JobQueueEntryFinishedTxt@1012 : TextConst '@@@={LOCKED};DEU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Finished,  Result = %4";ENU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Finished,  Result = %4"';
       UndoSalesShipmentCategoryTxt@1016 : TextConst '@@@={LOCKED};DEU=AL UndoSalesShipmentNoOfLines;ENU=AL UndoSalesShipmentNoOfLines';
       UndoSalesShipmentNoOfLinesTxt@1014 : TextConst '@@@={LOCKED};DEU="UndoNoOfLines = %1";ENU="UndoNoOfLines = %1"';
+      EmailLoggingTelemetryCategoryTxt@1019 : TextConst '@@@={Locked};DEU=AL Email Logging;ENU=AL Email Logging';
+      UserSettingUpEmailLoggingTxt@1018 : TextConst '@@@={Locked};DEU=User is attempting to set up email logging via %1 page.;ENU=User is attempting to set up email logging via %1 page.';
+      UserCompletedSettingUpEmailLoggingTxt@1017 : TextConst '@@@={Locked};DEU=User completed the setting up of email logging via %1 page.;ENU=User completed the setting up of email logging via %1 page.';
+      UserCreatingInteractionLogEntryBasedOnEmailTxt@1015 : TextConst '@@@={Locked};DEU=User created an interaction log entry from an email message.;ENU=User created an interaction log entry from an email message.';
 
     [EventSubscriber(Codeunit,40,OnAfterCompanyOpen,"",Skip,Skip)]
     LOCAL PROCEDURE ScheduleMasterdataTelemetryAfterCompanyOpen@1();
@@ -266,6 +270,54 @@
       PermissionManager@1000 : Codeunit 9002;
     BEGIN
       EXIT(PermissionManager.SoftwareAsAService);
+    END;
+
+    [EventSubscriber(Page,1811,OnOpenPageEvent)]
+    LOCAL PROCEDURE LogTelemetryOnOpenSetupEmailLoggingPage@22();
+    VAR
+      SetupEmailLogging@1000 : Page 1811;
+    BEGIN
+      SENDTRACETAG(
+        '000089V',EmailLoggingTelemetryCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserSettingUpEmailLoggingTxt,SetupEmailLogging.CAPTION),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Page,1811,OnAfterAssistedSetupEmailLoggingCompleted)]
+    LOCAL PROCEDURE LogTelemetryOnAfterAssistedSetupEmailLoggingCompleted@21();
+    VAR
+      SetupEmailLogging@1000 : Page 1811;
+    BEGIN
+      SENDTRACETAG(
+        '000089W',EmailLoggingTelemetryCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserCompletedSettingUpEmailLoggingTxt,SetupEmailLogging.CAPTION),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Page,5094,OnAfterMarketingSetupEmailLoggingUsed)]
+    LOCAL PROCEDURE LogTelemetryOnAfterMarketingSetupEmailLoggingUsed@19();
+    VAR
+      MarketingSetup@1000 : Page 5094;
+    BEGIN
+      SENDTRACETAG(
+        '000089X',EmailLoggingTelemetryCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserSettingUpEmailLoggingTxt,MarketingSetup.CAPTION),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Page,5094,OnAfterMarketingSetupEmailLoggingCompleted)]
+    LOCAL PROCEDURE LogTelemetryOnAfterMarketingSetupEmailLoggingCompleted@15();
+    VAR
+      MarketingSetup@1000 : Page 5094;
+    BEGIN
+      SENDTRACETAG(
+        '000089Y',EmailLoggingTelemetryCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserCompletedSettingUpEmailLoggingTxt,MarketingSetup.CAPTION),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Codeunit,5064,OnAfterInsertInteractionLogEntry)]
+    LOCAL PROCEDURE LogTelemetryOnAfterInsertInteractionLogEntry@8();
+    BEGIN
+      SENDTRACETAG(
+        '000089Z',EmailLoggingTelemetryCategoryTxt,VERBOSITY::Normal,
+        UserCreatingInteractionLogEntryBasedOnEmailTxt,DATACLASSIFICATION::SystemMetadata)
     END;
 
     BEGIN

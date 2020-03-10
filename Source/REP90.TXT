@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -303,7 +303,6 @@
       Text024@1022 : TextConst 'DEU=Es ist kein %1 für die Konsolidierung vorhanden.;ENU=There is no %1 to consolidate.';
       Text028@1025 : TextConst 'DEU=Sie müssen in dem konsolidierten Mandanten ein neues Geschäftsjahr einrichten.;ENU=You must create a new fiscal year in the consolidated company.';
       Text030@1027 : TextConst 'DEU=Bei der Verwendung von Ultimodaten müssen Start- und Enddatum gleich sein.;ENU=When using closing dates, the starting and ending dates must be the same.';
-      Text031@1028 : TextConst 'DEU=Das %1 %2 der %3 %4 ist nicht das %1 des Geschäftsjahres des Mandanten %5.;ENU=The %1 %2 of %3 %4, is not the %1 of the fiscal year of company %5.';
       SelectedDim@1034 : Record 369;
       Dim@1036 : Record 348;
       DimVal@1037 : Record 349;
@@ -405,23 +404,23 @@
       AccountingPeriod.RESET;
       AccountingPeriod.SETRANGE(Closed,FALSE);
       AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-      AccountingPeriod.FIND('-');
+      IF AccountingPeriod.FIND('-') THEN BEGIN
+        FiscalYearStartDate := AccountingPeriod."Starting Date";
+        IF AccountingPeriod.FIND('>') THEN
+          FiscalYearEndDate := CALCDATE('<-1D>',AccountingPeriod."Starting Date")
+        ELSE
+          ERROR(Text028);
 
-      FiscalYearStartDate := AccountingPeriod."Starting Date";
-      IF AccountingPeriod.FIND('>') THEN
-        FiscalYearEndDate := CALCDATE('<-1D>',AccountingPeriod."Starting Date")
-      ELSE
-        ERROR(Text028);
+        ConsolPeriodInclInFiscalYear := (StartDate >= FiscalYearStartDate) AND (EndDate <= FiscalYearEndDate);
 
-      ConsolPeriodInclInFiscalYear := (StartDate >= FiscalYearStartDate) AND (EndDate <= FiscalYearEndDate);
-
-      IF NOT ConsolPeriodInclInFiscalYear THEN
-        IF NOT ConfirmManagement.ConfirmProcess(
-             STRSUBSTNO(
-               ConsPeriodCompanyQst,StartDate,EndDate,FiscalYearStartDate,
-               FiscalYearEndDate,COMPANYNAME),TRUE)
-        THEN
-          CurrReport.BREAK;
+        IF NOT ConsolPeriodInclInFiscalYear THEN
+          IF NOT ConfirmManagement.ConfirmProcess(
+               STRSUBSTNO(
+                 ConsPeriodCompanyQst,StartDate,EndDate,FiscalYearStartDate,
+                 FiscalYearEndDate,COMPANYNAME),TRUE)
+          THEN
+            CurrReport.BREAK;
+      END;
     END;
 
     LOCAL PROCEDURE CheckDatesToBusUnitDates@13(StartDate@1000 : Date;EndDate@1001 : Date;BusUnit@1002 : Record 220) : Boolean;
@@ -443,8 +442,6 @@
     END;
 
     LOCAL PROCEDURE CheckBusUnitsDatesToFiscalYear@8(VAR BusUnit@1000 : Record 220);
-    VAR
-      AccountingPeriod@1001 : Record 50;
     BEGIN
       WITH BusUnit DO
         IF ("Starting Date" <> 0D) OR ("Ending Date" <> 0D) THEN BEGIN
@@ -454,30 +451,6 @@
             ERROR(
               Text032,FIELDCAPTION("Starting Date"),
               FIELDCAPTION("Ending Date"),"Company Name");
-
-          AccountingPeriod.RESET;
-          AccountingPeriod.CHANGECOMPANY("Company Name");
-          IF NOT AccountingPeriod.GET("Starting Date") THEN
-            ERROR(
-              Text031,
-              FIELDCAPTION("Starting Date"),"Starting Date",TABLECAPTION,Code,"Company Name");
-
-          IF NOT AccountingPeriod."New Fiscal Year" THEN
-            ERROR(
-              Text031,
-              FIELDCAPTION("Starting Date"),"Starting Date",TABLECAPTION,Code,"Company Name")
-            ;
-
-          IF NOT AccountingPeriod.GET("Ending Date" + 1) THEN
-            ERROR(
-              Text031,
-              FIELDCAPTION("Ending Date"),"Ending Date",TABLECAPTION,Code,"Company Name");
-
-          IF NOT AccountingPeriod."New Fiscal Year" THEN
-            ERROR(
-              Text031,
-              FIELDCAPTION("Ending Date"),"Ending Date",TABLECAPTION,Code,"Company Name")
-            ;
         END;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -43,8 +43,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Bestellung,Kreditorremisse,Kreditorremisse - Gebuchte Einträge;
-                                 ENU=Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries];
+                OptionCaptionML=[DEU=Bestellung,Kreditorenüberweisung,Kreditorenüberweisung - Gebuchte Einträge,Gebuchte Rücklieferung;
+                                 ENU=Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries,Posted Return Shipment];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Usage2;
                 OnValidate=BEGIN
@@ -55,6 +55,8 @@
                                  Usage := Usage::"V.Remittance";
                                Usage2::"Vendor Remittance - Posted Entries":
                                  Usage := Usage::"P.V.Remit.";
+                               Usage2::"Posted Return Shipment":
+                                 Usage := Usage::"P.Ret.Shpt.";
                              END;
                            END;
                             }
@@ -159,7 +161,7 @@
   CODE
   {
     VAR
-      Usage2@1001 : 'Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries';
+      Usage2@1001 : 'Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries,Posted Return Shipment';
       CouldNotFindCustomReportLayoutErr@1000 : TextConst '@@@=%1 Description of custom report layout;DEU=In der Beschreibung ist kein benutzerdefiniertes Berichtslayout mit %1 vorhanden.;ENU=There is no custom report layout with %1 in the description.';
 
     LOCAL PROCEDURE MapTableUsageValueToPageValue@1();
@@ -173,6 +175,8 @@
           Usage2 := Usage2::"Vendor Remittance";
         CustomReportSelection.Usage::"P.V.Remit.":
           Usage2 := Usage2::"Vendor Remittance - Posted Entries";
+        CustomReportSelection.Usage::"P.Ret.Shpt.":
+          Usage2 := Usage2::"Posted Return Shipment";
       END;
     END;
 

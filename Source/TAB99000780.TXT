@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -22,8 +22,8 @@
                                                               ENU=Description] }
     { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=" ,100/Stunde,Minuten,Stunden,Tage";
-                                                                    ENU=" ,100/Hour,Minutes,Hours,Days"];
+                                                   OptionCaptionML=[DEU=Millisekunden,100/Stunde,Minuten,Stunden,Tage;
+                                                                    ENU=Milliseconds,100/Hour,Minutes,Hours,Days];
                                                    OptionString=[ ,100/Hour,Minutes,Hours,Days] }
   }
   KEYS

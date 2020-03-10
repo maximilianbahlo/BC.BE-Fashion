@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -66,6 +66,13 @@
       HumanResCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT HumanResCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,HumanResCommentLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR HumanResourceCommentLineRec@1000 : Record 5208;VAR HumanResourceCommentLineFilter@1001 : Record 5208);
+    BEGIN
     END;
 
     BEGIN

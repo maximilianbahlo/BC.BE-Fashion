@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDE14.00;
+    Version List=NAVW114.01,NAVDE14.01;
   }
   PROPERTIES
   {
@@ -147,7 +147,8 @@
     BEGIN
       IF (Status = Status::Open) AND ("Due Date" <> 0D) AND
          (("Due Date" < WORKDATE) OR
-          ("Due Date" >= WORKDATE) AND ("Due Date" <= WORKDATE + VATReportSetup."Period Reminder Time"))
+          VATReportSetup.IsPeriodReminderCalculation AND
+          ("Due Date" >= WORKDATE) AND ("Due Date" <= CALCDATE(VATReportSetup."Period Reminder Calculation",WORKDATE)))
       THEN
         WarningStyleExpr := 'Unfavorable'
       ELSE

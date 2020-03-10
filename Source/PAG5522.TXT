@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -699,6 +699,7 @@
       MfgUserTempl@1015 : Record 5525;
       OrderPlanningMgt@1002 : Codeunit 5522;
       ItemAvailFormsMgt@1003 : Codeunit 353;
+      UOMMgt@1020 : Codeunit 5402;
       DemandOrderFilter@1007 : 'All Demands,Production Demand,Sales Demand,Service Demand,Job Demand,Assembly Demand';
       Text001@1008 : TextConst 'DEU=Verkauf;ENU=Sales';
       Text002@1009 : TextConst 'DEU=Produktion;ENU=Production';
@@ -932,6 +933,8 @@
             END;
           END;
       END;
+
+      OnAfterShowDemandOrder(Rec);
     END;
 
     LOCAL PROCEDURE CalcItemAvail@16();
@@ -952,7 +955,7 @@
       QtyOnOtherLocation := OrderPlanningMgt.AvailQtyOnOtherLocations(Rec); // Base Unit
       IF "Qty. per Unit of Measure" = 0 THEN
         "Qty. per Unit of Measure" := 1;
-      QtyOnOtherLocation := ROUND(QtyOnOtherLocation / "Qty. per Unit of Measure",0.00001);
+      QtyOnOtherLocation := ROUND(QtyOnOtherLocation / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
       EXIT(QtyOnOtherLocation);
     END;
@@ -967,7 +970,7 @@
       QtyATP := OrderPlanningMgt.CalcATPQty("No.","Variant Code","Location Code","Demand Date"); // Base Unit
       IF "Qty. per Unit of Measure" = 0 THEN
         "Qty. per Unit of Measure" := 1;
-      QtyATP := ROUND(QtyATP / "Qty. per Unit of Measure",0.00001);
+      QtyATP := ROUND(QtyATP / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
       EXIT(QtyATP);
     END;
@@ -1069,6 +1072,8 @@
             END;
         END;
 
+      OnAfterStatusTextOnFormat(Rec,Text);
+
       StatusHideValue := "Demand Line No." <> 0;
     END;
 
@@ -1087,6 +1092,8 @@
           DATABASE::"Assembly Line":
             Text := Text005;
         END;
+
+      OnAfterDemandTypeTextOnFormat(Rec,Text);
 
       DemandTypeHideValue := "Demand Line No." <> 0;
       DemandTypeEmphasize := Level = 0;
@@ -1158,6 +1165,21 @@
     LOCAL PROCEDURE ReserveOnFormat@26();
     BEGIN
       ReserveEditable := Level <> 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShowDemandOrder@1(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterStatusTextOnFormat@4(VAR RequisitionLine@1000 : Record 246;VAR Text@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDemandTypeTextOnFormat@10(VAR RequisitionLine@1000 : Record 246;VAR Text@1001 : Text);
+    BEGIN
     END;
 
     BEGIN

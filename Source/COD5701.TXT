@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.06;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       AvailToPromise@1012 : Codeunit 5790;
       ItemCheckAvail@1005 : Codeunit 311;
       DimMgt@1009 : Codeunit 408;
+      UOMMgt@1024 : Codeunit 5402;
       SaveDropShip@1013 : Boolean;
       SetupDataIsPresent@1014 : Boolean;
       GrossReq@1015 : Decimal;
@@ -108,9 +109,7 @@
           TempSalesLine.CreateDim(
             DimMgt.TypeToTableID3(TempSalesLine.Type),TempSalesLine."No.",
             DATABASE::Job,TempSalesLine."Job No.",
-            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center"
-            ,DATABASE::Location,TempSalesLine."Location Code"  // Fashion beterna USC 27.12.17
-            );
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
 
           OnItemSubstGetOnAfterSubstSalesLineItem(TempSalesLine);
 
@@ -161,6 +160,7 @@
             TempItemSubstitution."Quantity Avail. on Shpt. Date" := 0;
             TempItemSubstitution.Inventory := 0;
           END;
+          OnCalcCustPriceOnBeforeTempItemSubstitutionInsert(TempItemSubstitution,ItemSubstitution);
           TempItemSubstitution.INSERT;
         UNTIL ItemSubstitution.NEXT = 0;
     END;
@@ -171,7 +171,7 @@
     BEGIN
       TempItemSubstitution.RESET;
       TempItemSubstitution.DELETEALL;
-      AssemblyHeader.GET(AssemblyLine.Type,AssemblyLine."Document No.");
+      AssemblyHeader.GET(AssemblyLine."Document Type",AssemblyLine."Document No.");
       IF ItemSubstitution.FIND('-') THEN
         REPEAT
           TempItemSubstitution."No." := ItemSubstitution."No.";
@@ -427,7 +427,8 @@
           THEN
             VALIDATE("Unit of Measure Code",ProdOrderComp."Unit of Measure Code")
           ELSE
-            SaveQty := ROUND(ProdOrderComp."Quantity per" * ProdOrderComp."Qty. per Unit of Measure",0.00001);
+            SaveQty :=
+              ROUND(ProdOrderComp."Quantity per" * ProdOrderComp."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         END;
         VALIDATE("Quantity per",SaveQty);
       END;
@@ -661,10 +662,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCalcCustPriceOnBeforeTempItemSubstitutionInsert@20(VAR TempItemSubstitution@1000 : TEMPORARY Record 5715;ItemSubstitution@1001 : Record 5715);
     BEGIN
-    {
-      Fashion
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

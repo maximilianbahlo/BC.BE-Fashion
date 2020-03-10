@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -243,6 +243,7 @@
       ConfigTemplateManagement.CreateConfigTemplateAndLines(NewTemplateCode,'',DATABASE::Vendor,FieldRefArray);
       ConfigTemplateHeader.GET(NewTemplateCode);
       DimensionsTemplate.CreateTemplatesFromExistingMasterRecord(Vendor."No.",NewTemplateCode,DATABASE::Vendor);
+      OnCreateConfigTemplateFromExistingVendorOnBeforeInitTempRec(Vendor,TempMiniVendorTemplate,ConfigTemplateHeader);
       InitializeTempRecordFromConfigTemplate(TempMiniVendorTemplate,ConfigTemplateHeader);
     END;
 
@@ -337,6 +338,8 @@
 
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Vendor."No.",DATABASE::Vendor);
       Vendor.FIND;
+
+      OnAfterInsertVendorFromTemplate(Vendor,ConfigTemplateHeader);
     END;
 
     [External]
@@ -376,6 +379,16 @@
 
     [Integration]
     PROCEDURE OnAfterCreateFieldRefArray@10(VAR FieldRefArray@1000 : ARRAY [23] OF FieldRef;RecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertVendorFromTemplate@11(VAR Vendor@1000 : Record 23;ConfigTemplateHeader@1001 : Record 8618);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateConfigTemplateFromExistingVendorOnBeforeInitTempRec@13(Vendor@1000 : Record 23;VAR TempMiniVendorTemplate@1001 : TEMPORARY Record 1303;VAR ConfigTemplateHeader@1002 : Record 8618);
     BEGIN
     END;
 

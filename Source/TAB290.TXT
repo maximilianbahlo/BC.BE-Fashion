@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -414,9 +414,11 @@
     END;
 
     [External]
-    PROCEDURE CalcLineAmount@156() : Decimal;
+    PROCEDURE CalcLineAmount@156() LineAmount : Decimal;
     BEGIN
-      EXIT("Line Amount" - "Invoice Discount Amount");
+      LineAmount := "Line Amount" - "Invoice Discount Amount";
+
+      OnAfterCalcLineAmount(Rec,LineAmount);
     END;
 
     [External]
@@ -556,6 +558,7 @@
                         SalesTaxCalculate.ReverseCalculateTax(
                           TaxAreaCode,"Tax Group Code",TaxLiable,PostingDate,"Amount Including VAT",Quantity,CurrencyFactor),
                         Currency."Amount Rounding Precision");
+                  OnAfterSalesTaxCalculateReverseCalculateTax(Rec,Currency);
                   "VAT Amount" := "VAT Difference" + "Amount Including VAT" - "VAT Base";
                   IF "VAT Base" = 0 THEN
                     "VAT %" := 0
@@ -603,6 +606,7 @@
                     "VAT Amount" :=
                       SalesTaxCalculate.CalculateTax(
                         TaxAreaCode,"Tax Group Code",TaxLiable,PostingDate,"VAT Base",Quantity,CurrencyFactor);
+                  OnAfterSalesTaxCalculateCalculateTax(Rec,Currency);
                   IF "VAT Base" = 0 THEN
                     "VAT %" := 0
                   ELSE
@@ -754,6 +758,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcLineAmount@38(VAR VATAmountLine@1000 : Record 290;VAR LineAmount@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopyFromPurchInvLine@15(VAR VATAmountLine@1000 : Record 290;PurchInvLine@1001 : Record 123);
     BEGIN
     END;
@@ -780,6 +789,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCopyFromServCrMemoLine@35(VAR VATAmountLine@1000 : Record 290;ServiceCrMemoLine@1001 : Record 5995);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesTaxCalculateCalculateTax@37(VAR VATAmountLine@1000 : Record 290;Currency@1001 : Record 4);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesTaxCalculateReverseCalculateTax@39(VAR VATAmountLine@1000 : Record 290;Currency@1001 : Record 4);
     BEGIN
     END;
 

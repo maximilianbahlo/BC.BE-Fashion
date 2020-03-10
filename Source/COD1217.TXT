@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
       IncomingDocumentAttachment@1008 : Record 133;
       GLN@1004 : Text;
       VatRegNo@1005 : Text;
+      VatRegNoFound@1009 : Boolean;
     BEGIN
       // for OCRed invoices, we don't check the buyer's information
       DataExch.GET(EntryNo);
@@ -115,11 +116,14 @@
           SETRANGE("Field ID",CompanyInformation.FIELDNO("VAT Registration No."));
           SETFILTER(Value,STRSUBSTNO('<>%1',''''''));
 
-          IF FINDLAST THEN
-            IF (ExtractVatRegNo(Value,'') <> ExtractVatRegNo(CompanyInformation."VAT Registration No.",''))
-            THEN
+          IF FINDSET THEN BEGIN
+            REPEAT
+              VatRegNoFound := ExtractVatRegNo(Value,'') = ExtractVatRegNo(CompanyInformation."VAT Registration No.",'');
+            UNTIL (NEXT = 0) OR VatRegNoFound;
+            IF NOT VatRegNoFound THEN
               LogErrorMessage(EntryNo,CompanyInformation,CompanyInformation.FIELDNO("VAT Registration No."),
                 STRSUBSTNO(InvalidCompanyInfoVATRegNoErr,VatRegNo));
+          END;
         END;
       END;
     END;

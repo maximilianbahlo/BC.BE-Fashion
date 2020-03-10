@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -30,13 +30,9 @@
                  IsSaaS := PermissionManager.SoftwareAsAService;
                END;
 
-    OnAfterGetRecord=VAR
-                       WorkflowStep@1000 : Record 1502;
-                       WorkflowMgt@1001 : Codeunit 1501;
-                     BEGIN
+    OnAfterGetRecord=BEGIN
                        RefreshTempWorkflowBuffer;
                        ExportEnabled := NOT ISEMPTY;
-                       OnCondition := '';
 
                        IF "Workflow Code" = '' THEN BEGIN
                          DescriptionStyle := 'Strong';
@@ -47,12 +43,6 @@
                          // Enable/disable external links
                          CALCFIELDS("External Client ID");
                          ExternalLinkEnabled := NOT ISNULLGUID("External Client ID");
-
-                         // Create the on condition display
-                         WorkflowStep.SETRANGE("Workflow Code","Workflow Code");
-                         WorkflowStep.SETRANGE("Entry Point",TRUE);
-                         IF WorkflowStep.FINDFIRST THEN
-                           OnCondition := WorkflowMgt.BuildConditionDisplay(WorkflowStep);
                        END
                      END;
 
@@ -318,7 +308,8 @@
                 ToolTipML=[DEU=Gibt die Bedingung an, die das Workflowereignis moderiert, das Sie im Feld "Beschreibung" angegeben haben.;
                            ENU=Specifies the condition that moderates the workflow event that you specified in the Event Description field.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=OnCondition }
+                SourceExpr='';
+                Visible=FALSE }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflowtyp an (z. B. "Verwaltung" oder "Finanzen").;
@@ -367,7 +358,6 @@
       WorkflowBufferInitialized@1004 : Boolean;
       ExternalLinkEnabled@1005 : Boolean;
       IsSaaS@1008 : Boolean;
-      OnCondition@1006 : Text;
 
     LOCAL PROCEDURE RefreshTempWorkflowBuffer@1();
     VAR

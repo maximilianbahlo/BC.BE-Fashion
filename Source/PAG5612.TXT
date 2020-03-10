@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -13,12 +13,6 @@
     SourceTable=Table5606;
     PageType=Card;
     RefreshOnActivate=Yes;
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -57,7 +51,7 @@
                       Name=Appreciation;
                       CaptionML=[DEU=&Zuschreibung;
                                  ENU=Appr&eciation];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Abschreibungen zutreffen.;
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Zuschreibungen zutreffen.;
                                  ENU=View or edit the FA allocations that apply to appreciations.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5623;
@@ -119,17 +113,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST(Loss);
                       Image=Allocate }
-      { 5483220 ;1   ;Action    ;
-                      Name=OPP FAPostingSetup;
-                      CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
-                                 ENU=FA Posting Setup];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483228;
-                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
-                      RunPageLink=FA Posting Group=FIELD(Code);
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -166,7 +149,7 @@
                 SourceExpr="Write-Down Account" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Abschreibungstransaktionen für Anlagen in dieser Buchungsgruppe an.;
+                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Zuschreibungstransaktionen für Anlagen in dieser Buchungsgruppe an.;
                            ENU=Specifies the general ledger account number to post appreciation transactions for fixed assets to in this posting group.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Appreciation Account" }
@@ -236,12 +219,6 @@
                            ENU=Specifies the general ledger account number to post any losses to when you dispose of fixed assets in this posting group.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
-
-    { 5483221;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Losses Acc. on Scrapping";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
 
     { 1907531001;1;Group  ;
                 CaptionML=[DEU=Gegenkonto;
@@ -362,21 +339,6 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)" }
-
-    { 5483222;2;Group     ;
-                CaptionML=[DEU=Kto. Buchwert b. Verschr.;
-                           ENU=Book Value Acc. on Disposal];
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled;
-                GroupType=Group }
-
-    { 5483223;3;Field     ;
-                CaptionML=[DEU=Verlustkonto;
-                           ENU=Loss Account];
-                ApplicationArea=#All;
-                SourceExpr="OPP Bk. Val. Acc. Scrap (Loss)";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
 
     { 1905646001;1;Group  ;
                 CaptionML=[DEU=Verteilung;
@@ -499,23 +461,8 @@
     VAR
       Text19064976@19028229 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
       Text19080001@19069732 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
-      OPPFAEnabled@5483220 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FAPostingGroup@5157802 : Record 5606);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

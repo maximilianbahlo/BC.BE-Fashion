@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -489,9 +489,8 @@
     { 33  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 34  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Code20 -> Code35 }
+    { 34  ;   ;Vendor Item No.     ;Code20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 47  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
@@ -913,6 +912,8 @@
       ServItemComponent.RESET;
       ServItemComponent.SETRANGE("Parent Service Item No.","No.");
       ServItemComponent.DELETEALL;
+
+      OnAfterDeleteServItemComponents(Rec);
     END;
 
     LOCAL PROCEDURE ServItemLinesExistErr@7(ChangedFieldName@1000 : Text[100]);
@@ -985,6 +986,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssignItemValues@9(VAR ServiceItem@1000 : Record 5940;VAR xServiceItem@1001 : Record 5940;Item@1002 : Record 27;CurrFieldNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteServItemComponents@12(VAR ServiceItem@1000 : Record 5940);
     BEGIN
     END;
 

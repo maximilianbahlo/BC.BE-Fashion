@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       GlobalProgressDialogEnabled@1023 : Boolean;
       InternalErr@1001 : TextConst 'DEU=Der Remoteservice hat folgende Fehlermeldung zurückgegeben:\\;ENU=The remote service has returned the following error message:\\';
       NoCookieForYouErr@1040 : TextConst 'DEU=Die Webanforderung weist keine Cookies auf.;ENU=The web request has no cookies.';
+      TimeoutErr@1000 : TextConst 'DEU=Zeitüberschreitung am Server beim Warten auf die Anforderung.;ENU=The server timed out waiting for the request.';
 
     [Internal]
     PROCEDURE InvokeJSONRequest@66(RequestJson@1002 : Text;VAR ResponseJson@1001 : Text;VAR HttpError@1009 : Text) Result : Boolean;
@@ -589,29 +590,49 @@
       JSONMgt@1002 : Codeunit 5459;
       HttpWebResponse@1005 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
       Convert@1007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      WebExceptionStatus@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebExceptionStatus";
       ResponseInputStream@1003 : InStream;
       ErrorDescription@1006 : Text;
+      StatusCode@1008 : Text;
+      StatusCodeString@1009 : Text;
+      WebExceptionResponse@1011 : Boolean;
     BEGIN
-      IF ISNULL(WebException.Response) THEN
+      IF ISNULL(WebException) THEN
         EXIT;
-      HttpWebResponse := WebException.Response;
 
-      JSONMgt.SetJsonWebResponseError(
-        ResponseJson,
-        FORMAT(Convert.ToInt32(HttpWebResponse.StatusCode)),
-        HttpWebResponse.StatusCode.ToString,
-        HttpWebResponse.StatusDescription);
+      CASE TRUE OF
+        WebException.Status.Equals(WebExceptionStatus.Timeout):
+          BEGIN
+            StatusCode := '408';
+            StatusCodeString := 'Request Timeout';
+            ErrorDescription := TimeoutErr;
+          END;
+        NOT ISNULL(WebException.Response):
+          BEGIN
+            WebExceptionResponse := TRUE;
+            HttpWebResponse := WebException.Response;
+            StatusCode := FORMAT(Convert.ToInt32(HttpWebResponse.StatusCode));
+            StatusCodeString := HttpWebResponse.StatusCode.ToString;
+            ErrorDescription := HttpWebResponse.StatusDescription;
+          END;
+        ELSE
+          EXIT;
+      END;
+
+      JSONMgt.SetJsonWebResponseError(ResponseJson,StatusCode,StatusCodeString,ErrorDescription);
 
       // Try to get more details
-      ResponseInputStream := HttpWebResponse.GetResponseStream;
-      IF SetJSONContent(ResponseJson,ResponseInputStream) THEN
-        IF JSONMgt.InitializeFromString(ResponseJson) THEN BEGIN
-          ErrorDescription := JSONMgt.GetValue('Content.error_description');
-          IF ErrorDescription <> '' THEN BEGIN
-            JSONMgt.SetValue('Error.description',ErrorDescription);
-            ResponseJson := JSONMgt.WriteObjectToString;
+      IF WebExceptionResponse THEN BEGIN
+        ResponseInputStream := HttpWebResponse.GetResponseStream;
+        IF SetJSONContent(ResponseJson,ResponseInputStream) THEN
+          IF JSONMgt.InitializeFromString(ResponseJson) THEN BEGIN
+            ErrorDescription := JSONMgt.GetValue('Content.error_description');
+            IF ErrorDescription <> '' THEN BEGIN
+              JSONMgt.SetValue('Error.description',ErrorDescription);
+              ResponseJson := JSONMgt.WriteObjectToString;
+            END;
           END;
-        END;
+      END;
     END;
 
     [Integration]

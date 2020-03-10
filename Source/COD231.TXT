@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -91,6 +91,7 @@
           FILTERGROUP(2);
           SETRANGE("Journal Template Name","Journal Template Name");
           SETRANGE("Journal Batch Name","Journal Batch Name");
+          OnGenJnlLineSetFilter(GenJnlLine);
           FILTERGROUP(0);
           "Line No." := 1;
         END;
@@ -122,6 +123,11 @@
       GenJournalLine.COPY(RecVar);
       PreviewMode := TRUE;
       Result := GenJnlPost.RUN(GenJournalLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGenJnlLineSetFilter@5(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
     END;
 
     BEGIN

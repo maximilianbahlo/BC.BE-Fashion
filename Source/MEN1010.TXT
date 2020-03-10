@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -795,7 +795,7 @@
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 ParentNodeID=[{C87075E0-8655-4172-A582-517A26D81202}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{A4CE3FA9-D036-46EE-9C67-EAED7B525716}];
+                                                                NextNodeID=[{DBCE1EA0-4640-44D4-99A8-64E8EDD6323B}];
                                                                 FirstChild=[{2A773400-5B7E-4CCF-A23B-A13E2CEECCF6}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{C87D13F9-FA59-4079-814A-E8B93BC8BA77}] ;Name=Customer Detailed Aging;
@@ -2176,8 +2176,8 @@
                                                                 NextNodeID=[{391252A2-FEAE-4E27-A8DC-110873D5C948}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{391252A2-FEAE-4E27-A8DC-110873D5C948}] ;Name=Standard Purchase Codes;
-                                                                CaptionML=[DEU=Standardeinkaufscodes;
-                                                                           ENU=Standard Purchase Codes];
+                                                                CaptionML=[DEU=Wiederkehrende Einkaufszeilen;
+                                                                           ENU=Recurring Purchase Lines];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Page;
@@ -3700,8 +3700,8 @@
                                                                 NextNodeID=[{377E85CA-3152-4578-9747-9D89F03BDF9F}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{A667BB31-82CE-4567-B788-C59C3BDAA804}] ;Name=Standard Purchase Codes;
-                                                                CaptionML=[DEU=Standardeinkaufscodes;
-                                                                           ENU=Standard Purchase Codes];
+                                                                CaptionML=[DEU=Wiederkehrende Einkaufszeilen;
+                                                                           ENU=Recurring Purchase Lines];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 RunObjectType=Page;
@@ -10338,7 +10338,7 @@
     { MenuItem       ;[{8906C373-F88B-4294-B4F9-233544047E1E}] ;Name=Manufacturing Setup;
                                                                 CaptionML=[DEU=Produktion Einrichtung;
                                                                            ENU=Manufacturing Setup];
-                                                                ApplicationArea=#Manufacturing;
+                                                                ApplicationArea=#Manufacturing,#Planning;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=99000768;
@@ -10568,8 +10568,8 @@
                                                                 NextNodeID=[{5F395BD4-05BA-47BD-9DED-97AB06F4F6D6}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{5F395BD4-05BA-47BD-9DED-97AB06F4F6D6}] ;Name=Standard Sales Codes;
-                                                                CaptionML=[DEU=Standardverkaufscodes;
-                                                                           ENU=Standard Sales Codes];
+                                                                CaptionML=[DEU=Wiederkehrende Verkaufszeilen;
+                                                                           ENU=Recurring Sales Lines];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
                                                                 RunObjectType=Page;
@@ -10853,8 +10853,8 @@
                                                                 NextNodeID=[{254C2A79-B163-4542-B2CD-FC28C652C50A}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{F21E428F-48CA-4ED2-8D29-897BFFABFB25}] ;Name=Standard Sales Codes;
-                                                                CaptionML=[DEU=Standardverkaufscodes;
-                                                                           ENU=Standard Sales Codes];
+                                                                CaptionML=[DEU=Wiederkehrende Verkaufszeilen;
+                                                                           ENU=Recurring Sales Lines];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Page;
@@ -14925,7 +14925,7 @@
                                                                 ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{FF75CA56-F533-4E8C-BE71-B3D516101D85}];
-                                                                DepartmentCategory=Lists }
+                                                                DepartmentCategory=Administration }
     { MenuItem       ;[{BF23403F-3C92-4EFC-9DA7-B77F5CD01F8E}] ;Name=ADCS Users;
                                                                 CaptionML=[DEU=MDE-Benutzer;
                                                                            ENU=ADCS Users];
@@ -15687,7 +15687,7 @@
                                                                 NextNodeID=[{70EB9970-5CFE-4662-BC60-4F1A9D987552}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{36F644B0-F90F-4AE9-B18E-C3FF52BE75F3}] ;Name=Incoming Documents;
-                                                                CaptionML=[DEU=Eingehende Dokumente;
+                                                                CaptionML=[DEU=Eingehende Belege;
                                                                            ENU=Incoming Documents];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17624,7 +17624,8 @@
                                                                 ParentNodeID=[{0DD141CC-3311-4CB7-BE8C-9E20E331DF60}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{2F8BD980-1A1C-4E79-B9A5-1E3DC4FFB7F0}];
-                                                                FirstChild=[{A9D890F4-42EB-438B-920B-7EFC1BC78029}] }
+                                                                FirstChild=[{A9D890F4-42EB-438B-920B-7EFC1BC78029}];
+                                                                IsDepartmentPage=No }
     { MenuItem       ;[{A9D890F4-42EB-438B-920B-7EFC1BC78029}] ;Name=Assembly Quotes;
                                                                 CaptionML=[DEU=Montageangebote;
                                                                            ENU=Assembly Quotes];
@@ -17670,6 +17671,26 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{DA9FC21D-9978-4C68-A9E1-8A4C5824B03D}];
                                                                 DepartmentCategory=History }
+    { MenuItem       ;[{CD38F5F0-B77E-4DC5-BF44-1BBC6D13FB29}] ;Name=Customer Statement;
+                                                                CaptionML=[DEU=Kontoauszug;
+                                                                           ENU=Customer Statement];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=153;
+                                                                ParentNodeID=[{DBCE1EA0-4640-44D4-99A8-64E8EDD6323B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Documents }
+    { MenuGroup      ;[{DBCE1EA0-4640-44D4-99A8-64E8EDD6323B}] ;Name=Documents;
+                                                                CaptionML=[DEU=Belege;
+                                                                           ENU=Documents];
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                ParentNodeID=[{C87075E0-8655-4172-A582-517A26D81202}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A4CE3FA9-D036-46EE-9C67-EAED7B525716}];
+                                                                FirstChild=[{CD38F5F0-B77E-4DC5-BF44-1BBC6D13FB29}];
+                                                                IsDepartmentPage=No }
   }
 }
 

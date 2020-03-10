@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -279,6 +279,7 @@
           ItemAttributeValueMapping."No." := Item."No.";
           ItemAttributeValueMapping."Item Attribute ID" := TempItemAttributeValueToInsert."Attribute ID";
           ItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
+          OnBeforeItemAttributeValueMappingInsert(ItemAttributeValueMapping,TempItemAttributeValueToInsert);
           IF ItemAttributeValueMapping.INSERT(TRUE) THEN;
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
     END;
@@ -384,6 +385,7 @@
           ItemAttributeValueMapping."Item Attribute Value ID" := TempItemAttributeValueToInsert.ID;
           IF ItemAttributeValueMapping.INSERT(TRUE) THEN BEGIN
             TempInsertedItemAttributeValueMapping.TRANSFERFIELDS(ItemAttributeValueMapping);
+            OnBeforeBufferedItemAttributeValueMappingInsert(ItemAttributeValueMapping,TempInsertedItemAttributeValueMapping);
             TempInsertedItemAttributeValueMapping.INSERT;
           END;
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
@@ -420,6 +422,16 @@
       ItemAttributeValue.RESET;
       ItemAttributeValue.SETFILTER(Value,'@' + Text);
       EXIT(ItemAttributeValue.FINDSET);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemAttributeValueMappingInsert@5(VAR ItemAttributeValueMapping@1000 : Record 7505;VAR TempItemAttributeValue@1001 : TEMPORARY Record 7501);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBufferedItemAttributeValueMappingInsert@15(VAR ItemAttributeValueMapping@1000 : Record 7505;VAR TempItemAttributeValueMapping@1001 : TEMPORARY Record 7505);
+    BEGIN
     END;
 
     BEGIN

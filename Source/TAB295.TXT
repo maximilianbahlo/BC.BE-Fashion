@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -12,11 +12,8 @@
     OnInsert=BEGIN
                SalesSetup.GET;
                IF "No." = '' THEN BEGIN
-                 SalesSetup.TESTFIELD("Reminder Nos.");
-                 SalesSetup.TESTFIELD("Issued Reminder Nos.");
-                 NoSeriesMgt.InitSeries(
-                   SalesSetup."Reminder Nos.",xRec."No. Series","Posting Date",
-                   "No.","No. Series");
+                 TestNoSeries;
+                 NoSeriesMgt.InitSeries(GetNoSeriesCode,xRec."No. Series","Posting Date","No.","No. Series");
                END;
                "Posting Description" := STRSUBSTNO(Text000,"No.");
                IF ("No. Series" <> '') AND
@@ -25,10 +22,12 @@
                  "Issuing No. Series" := "No. Series"
                ELSE
                  NoSeriesMgt.SetDefaultSeries("Issuing No. Series",SalesSetup."Issued Reminder Nos.");
+
                IF "Posting Date" = 0D THEN
                  "Posting Date" := WORKDATE;
                "Document Date" := WORKDATE;
                "Due Date" := WORKDATE;
+
                IF GETFILTER("Customer No.") <> '' THEN
                  IF GETRANGEMIN("Customer No.") = GETRANGEMAX("Customer No.") THEN
                    VALIDATE("Customer No.",GETRANGEMIN("Customer No."));
@@ -65,8 +64,7 @@
   {
     { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
                                                                 IF "No." <> xRec."No." THEN BEGIN
-                                                                  SalesSetup.GET;
-                                                                  NoSeriesMgt.TestManual(SalesSetup."Reminder Nos.");
+                                                                  NoSeriesMgt.TestManual(GetNoSeriesCode);
                                                                   "No. Series" := '';
                                                                 END;
                                                                 "Posting Description" := STRSUBSTNO(Text000,"No.");
@@ -334,10 +332,8 @@
     { 38  ;   ;Issuing No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Issuing No. Series" <> '' THEN BEGIN
-                                                                  SalesSetup.GET;
-                                                                  SalesSetup.TESTFIELD("Reminder Nos.");
-                                                                  SalesSetup.TESTFIELD("Issued Reminder Nos.");
-                                                                  NoSeriesMgt.TestSeries(SalesSetup."Issued Reminder Nos.","Issuing No. Series");
+                                                                  TestNoSeries;
+                                                                  NoSeriesMgt.TestSeries(GetIssuingNoSeriesCode,"Issuing No. Series");
                                                                 END;
                                                                 TESTFIELD("Issuing No.",'');
                                                               END;
@@ -345,10 +341,8 @@
                                                    OnLookup=BEGIN
                                                               WITH ReminderHeader DO BEGIN
                                                                 ReminderHeader := Rec;
-                                                                SalesSetup.GET;
-                                                                SalesSetup.TESTFIELD("Reminder Nos.");
-                                                                SalesSetup.TESTFIELD("Issued Reminder Nos.");
-                                                                IF NoSeriesMgt.LookupSeries(SalesSetup."Issued Reminder Nos.","Issuing No. Series") THEN
+                                                                TestNoSeries;
+                                                                IF NoSeriesMgt.LookupSeries(GetIssuingNoSeriesCode,"Issuing No. Series") THEN
                                                                   VALIDATE("Issuing No. Series");
                                                                 Rec := ReminderHeader;
                                                               END;
@@ -393,10 +387,6 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5157840;;OPP Salesperson Code;Code20        ;TableRelation=Salesperson/Purchaser;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -439,24 +429,70 @@
       NextLineNo@1026 : Integer;
       LineSpacing@1027 : Integer;
       ReminderTotal@1028 : Decimal;
+      SelectNoSeriesAllowed@1021 : Boolean;
 
     [External]
     PROCEDURE AssistEdit@9(OldReminderHeader@1000 : Record 295) : Boolean;
     BEGIN
       WITH ReminderHeader DO BEGIN
         ReminderHeader := Rec;
-        SalesSetup.GET;
-        SalesSetup.TESTFIELD("Reminder Nos.");
-        SalesSetup.TESTFIELD("Issued Reminder Nos.");
+        TestNoSeries;
         IF NoSeriesMgt.SelectSeries(SalesSetup."Reminder Nos.",OldReminderHeader."No. Series","No. Series") THEN BEGIN
-          SalesSetup.GET;
-          SalesSetup.TESTFIELD("Reminder Nos.");
-          SalesSetup.TESTFIELD("Issued Reminder Nos.");
+          TestNoSeries;
           NoSeriesMgt.SetSeries("No.");
           Rec := ReminderHeader;
           EXIT(TRUE);
         END;
       END;
+    END;
+
+    [External]
+    PROCEDURE TestNoSeries@26();
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeTestNoSeries(Rec,IsHandled);
+      IF NOT IsHandled THEN BEGIN
+        SalesSetup.TESTFIELD("Reminder Nos.");
+        SalesSetup.TESTFIELD("Issued Reminder Nos.");
+      END;
+
+      OnAfterTestNoSeries(Rec);
+    END;
+
+    [External]
+    PROCEDURE GetNoSeriesCode@25() : Code[20];
+    VAR
+      NoSeriesCode@1000 : Code[20];
+      IsHandled@1001 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeGetNoSeriesCode(Rec,SalesSetup,NoSeriesCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      NoSeriesCode := SalesSetup."Reminder Nos.";
+
+      OnAfterGetNoSeriesCode(Rec,SalesSetup,NoSeriesCode);
+      EXIT(NoSeriesMgt.GetNoSeriesWithCheck(NoSeriesCode,SelectNoSeriesAllowed,"No. Series"));
+    END;
+
+    LOCAL PROCEDURE GetIssuingNoSeriesCode@24() IssuingNos : Code[20];
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeGetIssuingNoSeriesCode(Rec,SalesSetup,IssuingNos,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IssuingNos := SalesSetup."Issued Reminder Nos.";
+
+      OnAfterGetIssuingNoSeriesCode(Rec,IssuingNos);
     END;
 
     LOCAL PROCEDURE Undo@6() : Boolean;
@@ -889,6 +925,12 @@
     END;
 
     [External]
+    PROCEDURE SetAllowSelectNoSeries@100();
+    BEGIN
+      SelectNoSeriesAllowed := TRUE;
+    END;
+
+    [External]
     PROCEDURE SetCustomerFromFilter@186();
     BEGIN
       IF GetFilterCustNo <> '' THEN
@@ -901,12 +943,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetNoSeriesCode@30(VAR ReminderHeader@1002 : Record 295;SalesSetup@1001 : Record 311;NoSeriesCode@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetIssuingNoSeriesCode@32(VAR ReminderHeader@1000 : Record 295;IssuingNos@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInsertLines@15(VAR ReminderHeader@1000 : Record 295);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTestNoSeries@28(VAR ReminderHeader@1000 : Record 295);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateLines@20(VAR ReminderHeader@1000 : Record 295);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetNoSeriesCode@29(VAR ReminderHeader@1000 : Record 295;SalesSetup@1003 : Record 311;NoSeriesCode@1002 : Code[20];IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetIssuingNoSeriesCode@31(VAR ReminderHeader@1000 : Record 295;SalesSetup@1001 : Record 311;VAR IssuingNos@1002 : Code[20];VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
@@ -935,17 +1002,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestNoSeries@27(VAR ReminderHeader@1000 : Record 295;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -59,6 +59,8 @@
       OnAfterPostAndBeforeSend(SalesHeader);
       COMMIT;
       SendDocumentReport(SalesHeader);
+
+      OnAfterPostAndSend(SalesHeader);
     END;
 
     LOCAL PROCEDURE SendDocumentReport@3(VAR SalesHeader@1000 : Record 36);
@@ -132,6 +134,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterConfirmPost@6(SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostAndSend@8(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

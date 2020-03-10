@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -158,6 +158,8 @@
           ServiceLine2.UpdateVATOnLines(0,ServHeader,ServiceLine2,TempVATAmountLine);
         END;
       END;
+
+      OnAfterCalcServDiscount(ServHeader);
     END;
 
     LOCAL PROCEDURE CustInvDiscRecExists@2(InvDiscCode@1000 : Code[20]) : Boolean;
@@ -220,6 +222,11 @@
         ServiceLine1.SETRANGE("No.",CustPostingGr."Service Charge Acc.");
         EXIT(ServiceLine1.FINDLAST);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcServDiscount@5(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
     END;
 
     [Integration]

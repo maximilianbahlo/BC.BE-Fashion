@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -104,11 +104,11 @@
                                                               ENU=Overdue Date Filter] }
     { 22  ;   ;New Incoming Documents;Integer     ;FieldClass=FlowField;
                                                    CalcFormula=Count("Incoming Document" WHERE (Status=CONST(New)));
-                                                   CaptionML=[DEU=Neue eingehende Dokumente;
+                                                   CaptionML=[DEU=Neue eingehende Belege;
                                                               ENU=New Incoming Documents] }
     { 23  ;   ;Approved Incoming Documents;Integer;FieldClass=FlowField;
                                                    CalcFormula=Count("Incoming Document" WHERE (Status=CONST(Released)));
-                                                   CaptionML=[DEU=Genehmigte eingehende Dokumente;
+                                                   CaptionML=[DEU=Genehmigte eingehende Belege;
                                                               ENU=Approved Incoming Documents] }
     { 24  ;   ;OCR Pending         ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Incoming Document" WHERE (OCR Status=FILTER(Ready|Sent|Awaiting Verification)));

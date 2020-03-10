@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -503,6 +503,7 @@
       TempSupplyReservEntry."Reservation Status" := TempSupplyReservEntry."Reservation Status"::Surplus;
       TempSupplyReservEntry."Expected Receipt Date" := 0D;
       TempSupplyReservEntry."Shipment Date" := 0D;
+      OnBeforeTempSupplyReservEntryInsert(TempSupplyReservEntry,ItemLedgEntry);
       TempSupplyReservEntry.INSERT;
     END;
 
@@ -641,6 +642,11 @@
         AvailabilityDate := ReservEntry."Expected Receipt Date";
 
       ReservMgt.AutoReserveOneLine(1,QtyToReserve,QtyToReserveBase,'',AvailabilityDate);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempSupplyReservEntryInsert@2(VAR ReservationEntry@1000 : Record 337;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
     END;
 
     BEGIN

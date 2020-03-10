@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -1220,6 +1220,7 @@
     [External]
     PROCEDURE SetSelectionFilter@2();
     BEGIN
+      OnBeforeSetSelectionFilter(SelectionFilter);
       CASE SelectionFilter OF
         SelectionFilter::"All Service Lines":
           SETRANGE("Service Item Line No.");
@@ -1374,6 +1375,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@1(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetSelectionFilter@9(VAR SelectionFilter@1000 : 'All Service Lines,Lines per Selected Service Item,Lines Not Item Related');
     BEGIN
     END;
 

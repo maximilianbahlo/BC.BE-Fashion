@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -185,6 +185,8 @@
       JobTask@1002 : Record 1001;
       Txt@1001 : Text[500];
     BEGIN
+      OnBeforeValidateRelationship(SalesHeader,SalesLine,JobPlanningLine);
+
       JobTask.GET(JobPlanningLine."Job No.",JobPlanningLine."Job Task No.");
       Txt := STRSUBSTNO(Text000,
           JobTask.TABLECAPTION,JobTask.FIELDCAPTION("Job No."),JobTask."Job No.",
@@ -482,6 +484,11 @@
 
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnBeforePostJobOnPurchaseLine@24(VAR PurchHeader@1000 : Record 38;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR PurchLine@1004 : Record 39;VAR JobJnlLine@1005 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateRelationship@26(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR JobPlanningLine@1002 : Record 1003);
     BEGIN
     END;
 

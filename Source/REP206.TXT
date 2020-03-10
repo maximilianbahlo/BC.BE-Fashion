@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.01,NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -1175,7 +1175,7 @@
         UNTIL (ValueEntry.NEXT = 0) OR (TotalQuantity = 0);
     END;
 
-    PROCEDURE GenerateBufferFromShipment@8(SalesInvoiceLine@1000 : Record 113);
+    LOCAL PROCEDURE GenerateBufferFromShipment@8(SalesInvoiceLine@1000 : Record 113);
     VAR
       SalesInvoiceHeader@1001 : Record 112;
       SalesInvoiceLine2@1002 : Record 113;
@@ -1234,7 +1234,7 @@
         UNTIL (SalesShipmentLine.NEXT = 0) OR (TotalQuantity = 0);
     END;
 
-    PROCEDURE CorrectShipment@7(VAR SalesShipmentLine@1001 : Record 111);
+    LOCAL PROCEDURE CorrectShipment@7(VAR SalesShipmentLine@1001 : Record 111);
     VAR
       SalesInvoiceLine@1000 : Record 113;
     BEGIN
@@ -1247,7 +1247,7 @@
         UNTIL SalesInvoiceLine.NEXT = 0;
     END;
 
-    PROCEDURE AddBufferEntry@3(SalesInvoiceLine@1001 : Record 113;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
+    LOCAL PROCEDURE AddBufferEntry@3(SalesInvoiceLine@1001 : Record 113;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
     BEGIN
       SalesShipmentBuffer.SETRANGE("Document No.",SalesInvoiceLine."Document No.");
       SalesShipmentBuffer.SETRANGE("Line No.",SalesInvoiceLine."Line No.");
@@ -1313,7 +1313,7 @@
       ShowShippingAddr := FormatAddr.SalesInvShipTo(ShipToAddr,CustAddr,SalesInvoiceHeader);
     END;
 
-    PROCEDURE CollectAsmInformation@9();
+    LOCAL PROCEDURE CollectAsmInformation@9();
     VAR
       ValueEntry@1000 : Record 5802;
       ItemLedgerEntry@1001 : Record 32;
@@ -1348,7 +1348,7 @@
       UNTIL ValueEntry.NEXT = 0;
     END;
 
-    PROCEDURE TreatAsmLineBuffer@10(PostedAsmLine@1000 : Record 911);
+    LOCAL PROCEDURE TreatAsmLineBuffer@10(PostedAsmLine@1000 : Record 911);
     BEGIN
       CLEAR(TempPostedAsmLine);
       TempPostedAsmLine.SETRANGE(Type,PostedAsmLine.Type);
@@ -1366,7 +1366,7 @@
       END;
     END;
 
-    PROCEDURE GetUOMText@12(UOMCode@1000 : Code[10]) : Text[10];
+    LOCAL PROCEDURE GetUOMText@12(UOMCode@1000 : Code[10]) : Text[50];
     VAR
       UnitOfMeasure@1001 : Record 204;
     BEGIN
@@ -9198,7 +9198,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
         <Height>24.23947cm</Height>
         <Style />
       </Body>
-      <Width>18.18399cm</Width>
+      <Width>19cm</Width>
       <Page>
         <PageHeader>
           <Height>10.27577cm</Height>
@@ -10438,7 +10438,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
                   <Height>14mm</Height>
-                  <Width>60mm</Width>
+                  <Width>40mm</Width>
                   <Visibility>
                     <Hidden>=iif(IsNothing(Fields!CompanyInfo3Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
                   </Visibility>
@@ -10448,7 +10448,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>48</ZIndex>
               <Style />
             </Rectangle>
@@ -10460,7 +10460,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
                   <Height>14mm</Height>
-                  <Width>60mm</Width>
+                  <Width>40mm</Width>
                   <Visibility>
                     <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value)= TRUE,TRUE,FALSE)</Hidden>
                   </Visibility>
@@ -10469,9 +10469,9 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                 </Image>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Left>6cm</Left>
+              <Left>7.5cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>49</ZIndex>
               <Style />
             </Rectangle>
@@ -10510,7 +10510,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                   <MIMEType>image/bmp</MIMEType>
                   <Sizing>FitProportional</Sizing>
                   <Height>14mm</Height>
-                  <Width>60mm</Width>
+                  <Width>40mm</Width>
                   <Visibility>
                     <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
                   </Visibility>
@@ -10519,9 +10519,9 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                 </Image>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Left>12cm</Left>
+              <Left>15cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>51</ZIndex>
               <Style />
             </Rectangle>

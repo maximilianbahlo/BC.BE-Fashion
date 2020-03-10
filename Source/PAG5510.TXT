@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -54,10 +54,6 @@
                        QuantityHideValue := FALSE;
                        DescriptionIndent := 0;
                        ShowShortcutDimCode(ShortcutDimCode);
-                       // Fashion...
-                       IF NOT Item_GT.GET("Item No.") THEN
-                         Item_GT.INIT;
-                       // ...Fashion
                        DescriptionOnFormat;
                        QuantityOnFormat;
                        SetupTimeOnFormat;
@@ -399,18 +395,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour;
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run";
-                Editable=FALSE }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Editable=FALSE }
-
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
                            ENU=Specifies a description of the item on the journal line.];
@@ -581,21 +565,6 @@
                 SourceExpr="External Document No.";
                 Visible=FALSE }
 
-    { 5079210;1;Group      }
-
-    { 5079211;2;Group     ;
-                GroupType=FixedLayout }
-
-    { 5079212;3;Group     ;
-                CaptionML=[DEU=Artikelbeschreibung:;
-                           ENU=Item Description:] }
-
-    { 5079213;4;Field     ;
-                SourceExpr=Item_GT.Description;
-                Editable=FALSE;
-                Style=Strong;
-                StyleExpr=TRUE }
-
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
@@ -621,6 +590,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -635,6 +606,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -649,6 +622,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -663,6 +638,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -677,6 +654,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -691,6 +670,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -799,6 +780,7 @@
       TempItemJrnlLine@1002 : TEMPORARY Record 83;
       CostCalcMgt@1021 : Codeunit 5836;
       ReportPrint@1001 : Codeunit 228;
+      UOMMgt@1027 : Codeunit 5402;
       PostingDate@1008 : Date;
       xPostingDate@1007 : Date;
       ProdOrderLineNo@1006 : Integer;
@@ -811,7 +793,6 @@
       ActualScrapQty@1020 : Decimal;
       ActualConsumpQty@1016 : Decimal;
       FlushingFilter@1003 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward,All Methods';
-      Item_GT@5079215 : Record 27;
       DescriptionIndent@19057867 : Integer INDATASET;
       QuantityHideValue@19060207 : Boolean INDATASET;
       SetupTimeHideValue@19037416 : Boolean INDATASET;
@@ -887,7 +868,7 @@
               IF Item."Rounding Precision" > 0 THEN
                 ActualConsumpQty := ROUND(ActualConsumpQty,Item."Rounding Precision",'>')
               ELSE
-                ActualConsumpQty := ROUND(ActualConsumpQty,0.00001);
+                ActualConsumpQty := ROUND(ActualConsumpQty,UOMMgt.QtyRndPrecision);
             END;
           "Entry Type"::Output:
             BEGIN
@@ -898,9 +879,9 @@
                 CostCalcMgt.CalcActTimeAndQtyBase(
                   ProdOrderLine,"Operation No.",ActualRunTime,ActualSetupTime,ActualOutputQty,ActualScrapQty);
                 ActualSetupTime :=
-                  ROUND(ActualSetupTime / "Qty. per Cap. Unit of Measure",0.00001);
+                  ROUND(ActualSetupTime / "Qty. per Cap. Unit of Measure",UOMMgt.TimeRndPrecision);
                 ActualRunTime :=
-                  ROUND(ActualRunTime / "Qty. per Cap. Unit of Measure",0.00001);
+                  ROUND(ActualRunTime / "Qty. per Cap. Unit of Measure",UOMMgt.TimeRndPrecision);
 
                 ActualOutputQty := ActualOutputQty / "Qty. per Unit of Measure";
                 ActualScrapQty := ActualScrapQty / "Qty. per Unit of Measure";
@@ -908,8 +889,8 @@
                   ActualOutputQty := ROUND(ActualOutputQty,Item."Rounding Precision",'>');
                   ActualScrapQty := ROUND(ActualScrapQty,Item."Rounding Precision",'>');
                 END ELSE BEGIN
-                  ActualOutputQty := ROUND(ActualOutputQty,0.00001);
-                  ActualScrapQty := ROUND(ActualScrapQty,0.00001);
+                  ActualOutputQty := ROUND(ActualOutputQty,UOMMgt.QtyRndPrecision);
+                  ActualScrapQty := ROUND(ActualScrapQty,UOMMgt.QtyRndPrecision);
                 END;
               END;
             END;
@@ -993,6 +974,7 @@
       IF ProdOrderLineNo <> 0 THEN
         SETRANGE("Order Line No.",ProdOrderLineNo);
       SetFlushingFilter;
+      OnAfterSetFilterGroup(Rec);
       FILTERGROUP(0);
     END;
 
@@ -1134,10 +1116,17 @@
       CLEAR(DimMgt);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilterGroup@10(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
-    {
-      Fashion
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@11(VAR ItemJournalLine@1000 : Record 83;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

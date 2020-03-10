@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -127,6 +127,7 @@
             VALIDATE("Applies-to Doc. No.",TempPaymentRegistrationBuffer."Document No.");
           END;
           VALIDATE("External Document No.",TempPaymentRegistrationBuffer."External Document No.");
+          OnBeforeGenJournalLineInsert(GenJournalLine,TempPaymentRegistrationBuffer);
           INSERT(TRUE);
         END;
       UNTIL TempPaymentRegistrationBuffer.NEXT = 0;
@@ -659,6 +660,11 @@
 
     [Integration]
     PROCEDURE OnAfterPostPaymentRegistration@22(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGenJournalLineInsert@24(VAR GenJournalLine@1000 : Record 81;PaymentRegistrationBuffer@1001 : Record 981);
     BEGIN
     END;
 

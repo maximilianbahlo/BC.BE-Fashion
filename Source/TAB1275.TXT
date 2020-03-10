@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     Permissions=TableData 1261=rimd;
     OnInsert=BEGIN
                TESTFIELD("Primary Key",'');
+               LogTelemetryWhenServiceCreated;
              END;
 
     OnDelete=BEGIN
@@ -68,10 +69,13 @@
                                                                 IF Enabled THEN BEGIN
                                                                   CheckConnection;
                                                                   ScheduleJobQueueEntries;
+                                                                  LogTelemetryWhenServiceEnabled;
                                                                   IF CONFIRM(JobQEntriesCreatedQst) THEN
                                                                     ShowJobQueueEntry;
-                                                                END ELSE
+                                                                END ELSE BEGIN
                                                                   CancelJobQueueEntries;
+                                                                  LogTelemetryWhenServiceDisabled;
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Aktiviert;
@@ -91,6 +95,10 @@
     VAR
       JobQEntriesCreatedQst@1003 : TextConst 'DEU=Ein Aufgabenwarteschlangeposten für den Austausch von Belegen wurde erstellt.\\Möchten Sie das Fenster "Aufgabenwarteschlangenposten" öffnen?;ENU=A job queue entry for exchanging documents has been created.\\Do you want to open the Job Queue Entries window?';
       DocExchServiceMgt@1002 : Codeunit 1410;
+      DocExchServiceCreatedTxt@1005 : TextConst '@@@={Locked};DEU=The user started setting up document exchange service.;ENU=The user started setting up document exchange service.';
+      DocExchServiceEnabledTxt@1004 : TextConst '@@@={Locked};DEU=The user enabled document exchange service.;ENU=The user enabled document exchange service.';
+      DocExchServiceDisabledTxt@1001 : TextConst '@@@={Locked};DEU=The user disabled document exchange service.;ENU=The user disabled document exchange service.';
+      TelemetryCategoryTok@1000 : TextConst '@@@={Locked};DEU=AL Document Exchange Service;ENU=AL Document Exchange Service';
 
     [External]
     PROCEDURE SavePassword@1(VAR PasswordKey@1001 : GUID;PasswordText@1000 : Text);
@@ -191,6 +199,23 @@
         CODEUNIT::"Doc. Exch. Serv. - Recv. Docs.");
       IF JobQueueEntry.FINDFIRST THEN
         PAGE.RUN(PAGE::"Job Queue Entries",JobQueueEntry);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceEnabled@19();
+    BEGIN
+      SENDTRACETAG('00008A9',TelemetryCategoryTok,VERBOSITY::Normal,DocExchServiceEnabledTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('00008AA',TelemetryCategoryTok,VERBOSITY::Normal,"Service URL",DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceDisabled@18();
+    BEGIN
+      SENDTRACETAG('00008AB',TelemetryCategoryTok,VERBOSITY::Normal,DocExchServiceDisabledTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('00008AC',TelemetryCategoryTok,VERBOSITY::Normal,"Service URL",DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceCreated@17();
+    BEGIN
+      SENDTRACETAG('00008AD',TelemetryCategoryTok,VERBOSITY::Normal,DocExchServiceCreatedTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -140,8 +140,16 @@
         Ship := "Document Type" = "Document Type"::Order;
         Invoice := TRUE;
       END;
+
+      OnRunPreviewOnAfterSetPostingFlags(SalesHeader);
+
       SalesPost.SetPreviewMode(TRUE);
       Result := SalesPost.RUN(SalesHeader);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunPreviewOnAfterSetPostingFlags@8(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     [Integration]

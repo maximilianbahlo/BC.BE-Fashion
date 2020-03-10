@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -42,7 +42,9 @@
       REPEAT
         IF NOT FindMatchingJobPlanningLine(JobPlanningLine,JobLedgerEntry) THEN
           IF EmptyLineType THEN BEGIN
-            Confirmed := CONFIRM(ConfirmUsageWithBlankLineTypeQst,FALSE);
+            OnMatchUsageUnspecifiedOnBeforeConfirm(JobPlanningLine,JobLedgerEntry,Confirmed);
+            IF NOT Confirmed THEN
+              Confirmed := CONFIRM(ConfirmUsageWithBlankLineTypeQst,FALSE);
             IF NOT Confirmed THEN
               ERROR('');
             RemainingQtyToMatch := 0;
@@ -59,6 +61,7 @@
           MatchedLineAmount := (JobLedgerEntry."Line Amount" / JobLedgerEntry."Quantity (Base)") * MatchedQty;
 
           OnBeforeJobPlanningLineUse(JobPlanningLine,JobLedgerEntry);
+          JobPlanningLine.SetUsagePostingDateAndCurrencyFactor(JobLedgerEntry."Posting Date",JobLedgerEntry."Currency Factor");
           JobPlanningLine.Use(CalcQtyFromBaseQty(MatchedQty,JobPlanningLine."Qty. per Unit of Measure"),
             MatchedTotalCost,MatchedLineAmount);
           RemainingQtyToMatch -= MatchedQty;
@@ -85,6 +88,7 @@
       JobPlanningLine.VALIDATE(Quantity,CalcQtyFromBaseQty(TotalQtyBase,JobPlanningLine."Qty. per Unit of Measure"));
       JobPlanningLine.VALIDATE("Serial No.",JobLedgerEntry."Serial No.");
       JobPlanningLine.VALIDATE("Lot No.",JobLedgerEntry."Lot No.");
+      JobPlanningLine.SetUsagePostingDateAndCurrencyFactor(JobLedgerEntry."Posting Date",JobLedgerEntry."Currency Factor");
       JobPlanningLine.Use(CalcQtyFromBaseQty(JobLedgerEntry."Quantity (Base)",JobPlanningLine."Qty. per Unit of Measure"),
         JobLedgerEntry."Total Cost",JobLedgerEntry."Line Amount");
       JobUsageLink.Create(JobPlanningLine,JobLedgerEntry);
@@ -223,6 +227,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeJobPlanningLineUse@6(VAR JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMatchUsageUnspecifiedOnBeforeConfirm@7(JobPlanningLine@1001 : Record 1003;JobLedgerEntry@1000 : Record 169;VAR Confirmed@1002 : Boolean);
     BEGIN
     END;
 

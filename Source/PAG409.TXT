@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -153,6 +153,14 @@
                            ENU=Specifies if your SMTP mail server setup requires a secure connection that uses a cryptography or security protocol, such as secure socket layers (SSL). Clear the check box if you do not want to enable this security setting.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Secure Connection" }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Absender Ersetzung zulassen;
+                           ENU=Allow Sender Substitution];
+                ToolTipML=[DEU=Gibt an, dass der SMTP-Server Änderungen des Absendernamens und der E-Mail-Adresse zulässt.;
+                           ENU=Specifies that the SMTP server allows you to change sender name and email.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Sender Substitution" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

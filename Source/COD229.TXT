@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -372,6 +372,8 @@
     LOCAL PROCEDURE GetSalesDocTypeUsage@23(SalesHeader@1000 : Record 36) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1002 : Integer;
+      IsHandled@1003 : Boolean;
     BEGIN
       CASE SalesHeader."Document Type" OF
         SalesHeader."Document Type"::Quote:
@@ -386,14 +388,21 @@
           EXIT(ReportSelections.Usage::"S.Invoice Draft");
         SalesHeader."Document Type"::"Credit Memo":
           EXIT(ReportSelections.Usage::"S.Cr.Memo");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetSalesDocTypeUsageElseCase(SalesHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
     LOCAL PROCEDURE GetPurchDocTypeUsage@13(PurchHeader@1000 : Record 38) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE PurchHeader."Document Type" OF
         PurchHeader."Document Type"::Quote:
@@ -404,28 +413,42 @@
           EXIT(ReportSelections.Usage::"P.Order");
         PurchHeader."Document Type"::"Return Order":
           EXIT(ReportSelections.Usage::"P.Return");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetPurchDocTypeUsageElseCase(PurchHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
     LOCAL PROCEDURE GetServContractTypeUsage@21(ServiceContractHeader@1000 : Record 5965) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE ServiceContractHeader."Contract Type" OF
         ServiceContractHeader."Contract Type"::Quote:
           EXIT(ReportSelections.Usage::"SM.Contract Quote");
         ServiceContractHeader."Contract Type"::Contract:
           EXIT(ReportSelections.Usage::"SM.Contract");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetServContractTypeUsageElseCase(ServiceContractHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
     LOCAL PROCEDURE GetServHeaderDocTypeUsage@22(ServiceHeader@1000 : Record 5900) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE ServiceHeader."Document Type" OF
         ServiceHeader."Document Type"::Quote:
@@ -436,22 +459,34 @@
           EXIT(ReportSelections.Usage::"SM.Invoice");
         ServiceHeader."Document Type"::"Credit Memo":
           EXIT(ReportSelections.Usage::"SM.Credit Memo");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetServHeaderDocTypeUsageElseCase(ServiceHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
     LOCAL PROCEDURE GetAsmHeaderDocTypeUsage@18(AsmHeader@1000 : Record 900) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE AsmHeader."Document Type" OF
         AsmHeader."Document Type"::Quote,
         AsmHeader."Document Type"::"Blanket Order",
         AsmHeader."Document Type"::Order:
           EXIT(ReportSelections.Usage::"Asm.Order");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetAsmHeaderTypeUsageElseCase(AsmHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
@@ -474,6 +509,8 @@
     LOCAL PROCEDURE GetSalesArchDocTypeUsage@29(SalesHeaderArchive@1000 : Record 5107) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE SalesHeaderArchive."Document Type" OF
         SalesHeaderArchive."Document Type"::Quote:
@@ -484,14 +521,21 @@
           EXIT(ReportSelections.Usage::"S.Arch.Return");
         SalesHeaderArchive."Document Type"::"Blanket Order":
           EXIT(ReportSelections.Usage::"S.Arch.Blanket");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetSalesArchDocTypeUsageElseCase(SalesHeaderArchive,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END
     END;
 
     LOCAL PROCEDURE GetPurchArchDocTypeUsage@35(PurchHeaderArchive@1000 : Record 5109) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE PurchHeaderArchive."Document Type" OF
         PurchHeaderArchive."Document Type"::Quote:
@@ -502,8 +546,13 @@
           EXIT(ReportSelections.Usage::"P.Arch.Return");
         PurchHeaderArchive."Document Type"::"Blanket Order":
           EXIT(ReportSelections.Usage::"P.Arch.Blanket");
-        ELSE
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetPurchArchDocTypeUsageElseCase(PurchHeaderArchive,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
           ERROR('');
+        END;
       END;
     END;
 
@@ -645,6 +694,41 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePrintProformaSalesInvoice@45(VAR SalesHeader@1000 : Record 36;ReportUsage@1002 : Integer;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetAsmHeaderTypeUsageElseCase@51(AssemblyHeader@1002 : Record 900;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchDocTypeUsageElseCase@32(PurchaseHeader@1000 : Record 38;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSalesDocTypeUsageElseCase@39(SalesHeader@1000 : Record 36;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetServHeaderDocTypeUsageElseCase@41(ServiceHeader@1000 : Record 5900;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetServContractTypeUsageElseCase@44(ServiceContractHeader@1000 : Record 5965;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSalesArchDocTypeUsageElseCase@52(SalesHeaderArchive@1002 : Record 5107;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchArchDocTypeUsageElseCase@53(PurchaseHeaderArchive@1002 : Record 5109;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 

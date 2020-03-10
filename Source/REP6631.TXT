@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -10163,7 +10163,7 @@ Cstr(Fields!EmailCaption.Value)
           <FontSize>8pt</FontSize>
         </Style>
       </Body>
-      <Width>18.12105cm</Width>
+      <Width>19cm</Width>
       <Page>
         <PageHeader>
           <Height>10.88946cm</Height>
@@ -11579,7 +11579,7 @@ Cstr(Fields!EmailCaption.Value)
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>46</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo3Picture.Value) = TRUE, true, false)</Hidden>
@@ -11595,9 +11595,9 @@ Cstr(Fields!EmailCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>6cm</Left>
+              <Left>7.5cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>47</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo1Picture.Value) = TRUE, true, false)</Hidden>
@@ -11613,9 +11613,9 @@ Cstr(Fields!EmailCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>12cm</Left>
+              <Left>15cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>48</ZIndex>
               <Visibility>
                 <Hidden>=iif(ISNOTHING(Fields!CompanyInfo2Picture.Value) = TRUE, true, false)</Hidden>

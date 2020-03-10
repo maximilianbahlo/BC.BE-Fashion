@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTable=Table5992;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,In Rechnung stellen,Drucken/Senden;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Rechnung,Drucken/Senden;
                                 ENU=New,Process,Report,Invoice,Print/Send];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;

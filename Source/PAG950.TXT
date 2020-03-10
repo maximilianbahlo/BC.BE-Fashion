@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -107,6 +107,20 @@
                       PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowLineDetails(FALSE);
+                               END;
+                                }
+      { 41      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      OnAction=VAR
+                                 DimMgt@1000 : Codeunit 408;
+                               BEGIN
+                                 "Dimension Set ID" := DimMgt.EditDimensionSet("Dimension Set ID",DimensionCaptionTok);
                                END;
                                 }
       { 38      ;1   ;ActionGroup;
@@ -586,6 +600,7 @@
       Text009@1018 : TextConst 'DEU=Möchten Sie Zeilen aus dem vorherigen Arbeitszeitnachweis (%1) kopieren?;ENU=Do you want to copy lines from the previous time sheet (%1)?';
       Text010@1019 : TextConst 'DEU=Möchten Sie Zeilen auf der Grundlage der Projektplanung (%1) erstellen?;ENU=Do you want to create lines from job planning (%1)?';
       AllowEdit@1011 : Boolean;
+      DimensionCaptionTok@1012 : TextConst 'DEU=Dimensionen;ENU=Dimensions';
 
     [External]
     PROCEDURE SetColumns@11();

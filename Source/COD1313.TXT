@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -13,19 +13,13 @@
                 TableData 124=rm;
     OnRun=VAR
             PurchaseHeader@1001 : Record 38;
-            CopyDocMgt@1000 : Codeunit 6620;
             ItemJnlPostLine@1002 : Codeunit 22;
             RedoApplications@1003 : Boolean;
           BEGIN
             RedoApplications := UnapplyCostApplication(ItemJnlPostLine,"No.");
-
-            CLEAR(PurchaseHeader);
-            PurchaseHeader."No." := '';
-            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::"Credit Memo";
-            PurchaseHeader.INSERT(TRUE);
-            CopyDocMgt.SetPropertiesForCreditMemoCorrection;
-            CopyDocMgt.CopyPurchaseDocForInvoiceCancelling("No.",PurchaseHeader);
+            CreateCopyDocument(Rec,PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",FALSE);
             PurchaseHeader."Vendor Cr. Memo No." := PurchaseHeader."No.";
+            OnAfterCreateCorrectivePurchCrMemo(Rec,PurchaseHeader,CancellingOnly);
 
             CODEUNIT.RUN(CODEUNIT::"Purch.-Post",PurchaseHeader);
             SetTrackInfoForCancellation(Rec);
@@ -68,6 +62,7 @@
       InvoiceIsBasedOnOrderCancelErr@1034 : TextConst 'DEU=Sie können diese gebuchte Einkaufsrechnung nicht stornieren, da die Rechnung auf einer Bestellung basiert.;ENU=You cannot cancel this posted purchase invoice because the invoice is based on a purchase order.';
       LineTypeNotAllowedCorrectErr@1012 : TextConst '@@@="%1 = Item no. %2 = Item description %3 = Item type.";DEU=Sie können diese gebuchte Einkaufsrechnung nicht korrigieren, da die Einkaufsrechnungszeile für %1 %2 den Typ %3 aufweist, der auf einer vereinfachten Einkaufsrechnung nicht zulässig ist.;ENU=You cannot correct this posted purchase invoice because the purchase invoice line for %1 %2 is of type %3, which is not allowed on a simplified purchase invoice.';
       LineTypeNotAllowedCancelErr@1036 : TextConst '@@@="%1 = Item no. %2 = Item description %3 = Item type.";DEU=Sie können diese gebuchte Einkaufsrechnung nicht stornieren, da die Einkaufsrechnungszeile für %1 %2 den Typ %3 aufweist, der auf einer vereinfachten Einkaufsrechnung nicht zulässig ist.;ENU=You cannot cancel this posted purchase invoice because the purchase invoice line for %1 %2 is of type %3, which is not allowed on a simplified purchase invoice.';
+      PurchasesPayablesSetup@1046 : Record 312;
       CancellingOnly@1014 : Boolean;
       InvalidDimCodeCorrectErr@1037 : TextConst '@@@="%1 = Table caption %2 = Account number %3 = Item no. %4 = Item description.";DEU=Sie können diese gebuchte Einkaufsrechnung nicht korrigieren, da die Dimensionsregeleinrichtung für das Konto "%1" %2 verhindert, dass %3 %4 storniert wird.;ENU=You cannot correct this posted purchase invoice because the dimension rule setup for account ''%1'' %2 prevents %3 %4 from being canceled.';
       InvalidDimCodeCancelErr@1038 : TextConst '@@@="%1 = Table caption %2 = Account number %3 = Item no. %4 = Item description.";DEU=Sie können diese gebuchte Einkaufsrechnung nicht stornieren, da die Dimensionsregeleinrichtung für das Konto "%1" %2 verhindert, dass %3 %4 storniert wird.;ENU=You cannot cancel this posted purchase invoice because the dimension rule setup for account ''%1'' %2 prevents %3 %4 from being canceled.';
@@ -129,6 +124,7 @@
       PurchaseHeader."Document Type" := DocumentType;
       PurchaseHeader."No." := '';
       PurchaseHeader.SetAllowSelectNoSeries;
+      OnBeforePurchaseHeaderInsert(PurchaseHeader,PurchInvHeader);
       PurchaseHeader.INSERT(TRUE);
 
       CASE DocumentType OF
@@ -214,6 +210,8 @@
       TestIfAnyFreeNumberSeries(PurchInvHeader);
       TestExternalDocument(PurchInvHeader);
       TestInventoryPostingClosed(PurchInvHeader);
+
+      OnAfterTestCorrectInvoiceIsAllowed(PurchInvHeader,Cancelling);
     END;
 
     LOCAL PROCEDURE ShowInvoiceAppliedNotification@42(PurchInvHeader@1000 : Record 122);
@@ -425,6 +423,8 @@
     VAR
       GenPostingSetup@1001 : Record 252;
     BEGIN
+      PurchasesPayablesSetup.GetRecordOnce;
+
       WITH GenPostingSetup DO BEGIN
         GET(PurchInvLine."Gen. Bus. Posting Group",PurchInvLine."Gen. Prod. Posting Group");
         TESTFIELD("Purch. Account");
@@ -433,8 +433,10 @@
         TestGLAccount("Purch. Credit Memo Account",PurchInvLine);
         TESTFIELD("Direct Cost Applied Account");
         TestGLAccount("Direct Cost Applied Account",PurchInvLine);
-        TESTFIELD("Purch. Line Disc. Account");
-        TestGLAccount("Purch. Line Disc. Account",PurchInvLine);
+        IF PurchasesPayablesSetup."Discount Posting" <> PurchasesPayablesSetup."Discount Posting"::"No Discounts" THEN BEGIN
+          TESTFIELD("Purch. Line Disc. Account");
+          TestGLAccount("Purch. Line Disc. Account",PurchInvLine);
+        END;
       END;
     END;
 
@@ -674,6 +676,21 @@
           ErrorType::DimErr:
             ERROR(InvalidDimCodeCorrectErr,AccountCaption,AccountNo,No,Name);
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateCorrectivePurchCrMemo@34(PurchInvHeader@1000 : Record 122;VAR PurchaseHeader@1001 : Record 38;VAR CancellingOnly@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestCorrectInvoiceIsAllowed@33(VAR PurchInvHeader@1000 : Record 122;Cancelling@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchaseHeaderInsert@17(VAR PurchaseHeader@1000 : Record 38;PurchInvHeader@1001 : Record 122);
+    BEGIN
     END;
 
     BEGIN

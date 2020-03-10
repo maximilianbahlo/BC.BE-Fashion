@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -38,8 +38,10 @@
                            EXIT(FALSE);
                      END;
 
-    OnAfterGetCurrRecord=BEGIN
-                           GetWebServiceURL(WebServiceURL);
+    OnAfterGetCurrRecord=VAR
+                           ServiceURL@1000 : Text;
+                         BEGIN
+                           WebServiceURL := GetWebServiceURL(ServiceURL);
                            IF WebServiceURL <> '' THEN
                              GenerateXMLStructure;
 
@@ -213,10 +215,13 @@
     END;
 
     LOCAL PROCEDURE GenerateXMLStructure@1();
+    VAR
+      ServiceURL@1000 : Text;
     BEGIN
       TempXMLBuffer.RESET;
       TempXMLBuffer.DELETEALL;
-      IF GetXMLStructure(TempXMLBuffer,WebServiceURL) THEN BEGIN
+      GetWebServiceURL(ServiceURL);
+      IF GetXMLStructure(TempXMLBuffer,ServiceURL) THEN BEGIN
         TempXMLBuffer.RESET;
         CurrPage.SimpleDataExchSetup.PAGE.SetXMLDefinition(TempXMLBuffer);
       END ELSE

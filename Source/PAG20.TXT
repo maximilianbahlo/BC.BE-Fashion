@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -226,7 +226,7 @@
                       Name=DocsWithoutIC;
                       CaptionML=[DEU=Gebuchte Belege ohne eingehenden Beleg;
                                  ENU=Posted Documents without Incoming Document];
-                      ToolTipML=[DEU=Zeigen Sie gebuchte Einkaufs- und Verkaufsbelege unter dem Sachkonto an, die nicht über entsprechende Eingangsbelege verfügen.;
+                      ToolTipML=[DEU=Zeigen Sie gebuchte Einkaufs- und Verkaufsbelege unter dem Sachkonto an, die nicht über entsprechende eingehende Belege verfügen.;
                                  ENU=View posted purchase and sales documents under the G/L account that do not have related incoming document records.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Documents;

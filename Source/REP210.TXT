@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN7.00;
+    Version List=NAVW114.01,NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
 
                                   IF NOT IsReportInPreviewMode THEN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last Parameter "FALSE" added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
                                 END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -157,6 +157,15 @@
 
     { 15  ;3   ;Column  ;CustAddr_6_         ;
                SourceExpr=CustAddr[6] }
+
+    { 1140010;3;Column  ;CompanyInfo2Picture ;
+               SourceExpr=CompanyInfo2.Picture }
+
+    { 1140008;3;Column  ;CompanyInfoPicture  ;
+               SourceExpr=CompanyInfo3.Picture }
+
+    { 1140007;3;Column  ;CompanyInfo1Picture ;
+               SourceExpr=CompanyInfo1.Picture }
 
     { 17  ;3   ;Column  ;CompanyInfo__Fax_No__;
                SourceExpr=CompanyInfo."Fax No." }
@@ -1200,6 +1209,15 @@
         <Field Name="CustAddr_6_">
           <DataField>CustAddr_6_</DataField>
         </Field>
+        <Field Name="CompanyInfo2Picture">
+          <DataField>CompanyInfo2Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfoPicture">
+          <DataField>CompanyInfoPicture</DataField>
+        </Field>
+        <Field Name="CompanyInfo1Picture">
+          <DataField>CompanyInfo1Picture</DataField>
+        </Field>
         <Field Name="CompanyInfo__Fax_No__">
           <DataField>CompanyInfo__Fax_No__</DataField>
         </Field>
@@ -1840,12 +1858,12 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>7.13411in</Width>
+                  <Width>18.12064cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>9.43511in</Height>
+                  <Height>23.96518cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1855,18 +1873,18 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.11811in</Width>
+                                    <Width>0.3cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.11811in</Width>
+                                    <Width>0.3cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.11811in</Width>
+                                    <Width>0.3cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.12498in</Height>
+                                    <Height>0.31745cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2002,7 +2020,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                   </TablixMember>
                                 </TablixMembers>
                               </TablixRowHierarchy>
-                              <Height>0.31746cm</Height>
+                              <Height>0.31745cm</Height>
                               <Width>0.9cm</Width>
                               <Style />
                             </Tablix>
@@ -2037,15 +2055,15 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.25984in</Width>
+                                    <Width>3.19999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>5.87426in</Width>
+                                    <Width>14.92062cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2141,8 +2159,8 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Height>0.423cm</Height>
-                              <Width>18.12063cm</Width>
+                              <Height>0.42301cm</Height>
+                              <Width>18.12061cm</Width>
                               <ZIndex>2</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!DimensionLoop1_Number.Value &gt; 0,False,True)</Hidden>
@@ -2154,36 +2172,36 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.86614in</Width>
+                                    <Width>2.2cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.3937in</Width>
+                                    <Width>1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.37795in</Width>
+                                    <Width>3.49999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.62992in</Width>
+                                    <Width>1.6cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.55118in</Width>
+                                    <Width>1.4cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.82677in</Width>
+                                    <Width>2.1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.51181in</Width>
+                                    <Width>1.3cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.83719in</Width>
+                                    <Width>2.12646cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2440,7 +2458,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.33307in</Height>
+                                    <Height>0.846cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2705,7 +2723,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2962,7 +2980,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3085,7 +3103,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3326,7 +3344,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3396,7 +3414,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3653,7 +3671,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3862,7 +3880,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4069,7 +4087,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4277,7 +4295,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4534,7 +4552,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4742,7 +4760,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4948,7 +4966,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5156,7 +5174,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5413,7 +5431,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5620,7 +5638,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5827,7 +5845,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6084,7 +6102,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6288,7 +6306,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6493,7 +6511,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6944,8 +6962,8 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                 </Filter>
                               </Filters>
                               <Top>0.47619cm</Top>
-                              <Height>9.306cm</Height>
-                              <Width>17.82646cm</Width>
+                              <Height>9.30623cm</Height>
+                              <Width>17.82643cm</Width>
                               <ZIndex>3</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!Sales_Line___No__Caption.Value = "",True,False)</Hidden>
@@ -6957,30 +6975,30 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.82677in</Width>
+                                    <Width>2.1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.86614in</Width>
+                                    <Width>2.2cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.02362in</Width>
+                                    <Width>2.59999cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -7130,7 +7148,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.49961in</Height>
+                                    <Height>1.26901cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -7364,7 +7382,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -7565,7 +7583,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -7775,7 +7793,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -7976,7 +7994,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8261,8 +8279,8 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                 </Filter>
                               </Filters>
                               <Top>9.84127cm</Top>
-                              <Height>3.384cm</Height>
-                              <Width>17.3cm</Width>
+                              <Height>3.38407cm</Height>
+                              <Width>17.29997cm</Width>
                               <ZIndex>4</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!VAT_Amount_SpecificationCaption.Value = "",True,False)</Hidden>
@@ -8274,21 +8292,21 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.82677in</Width>
+                                    <Width>2.1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.82677in</Width>
+                                    <Width>2.1cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.99213in</Width>
+                                    <Width>2.52001cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.99213in</Width>
+                                    <Width>2.52001cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8405,7 +8423,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8443,7 +8461,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8480,7 +8498,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8597,7 +8615,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8722,7 +8740,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8839,7 +8857,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -8960,7 +8978,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9076,7 +9094,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9193,7 +9211,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9398,8 +9416,8 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                 </Filter>
                               </Filters>
                               <Top>13.28042cm</Top>
-                              <Height>4.23cm</Height>
-                              <Width>9.24cm</Width>
+                              <Height>4.23012cm</Height>
+                              <Width>9.24001cm</Width>
                               <ZIndex>5</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!VATAmountLine__VAT_Identifier__Control150Caption.Value = "",True,False)</Hidden>
@@ -9411,15 +9429,15 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.73228in</Width>
+                                    <Width>4.39999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>4.13386in</Width>
+                                    <Width>10.5cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9480,7 +9498,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9542,7 +9560,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9604,7 +9622,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9699,7 +9717,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                 </Filter>
                               </Filters>
                               <Top>17.56614cm</Top>
-                              <Height>1.692cm</Height>
+                              <Height>1.69205cm</Height>
                               <Width>14.9cm</Width>
                               <ZIndex>6</ZIndex>
                               <Visibility>
@@ -9712,15 +9730,15 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.29921in</Width>
+                                    <Width>3.29999cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.29921in</Width>
+                                    <Width>3.29999cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9757,7 +9775,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9819,7 +9837,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9880,7 +9898,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9915,7 +9933,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9950,7 +9968,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -9985,7 +10003,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10020,7 +10038,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10055,7 +10073,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10090,7 +10108,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10125,7 +10143,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.16654in</Height>
+                                    <Height>0.42301cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -10209,8 +10227,8 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                                 </Filter>
                               </Filters>
                               <Top>19.31217cm</Top>
-                              <Height>4.653cm</Height>
-                              <Width>6.6cm</Width>
+                              <Height>4.65313cm</Height>
+                              <Width>6.59999cm</Width>
                               <ZIndex>7</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!Ship_to_AddressCaption.Value = "",True,False)</Hidden>
@@ -10253,18 +10271,19 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
             <PageBreak>
               <BreakLocation>End</BreakLocation>
             </PageBreak>
-            <Height>23.96517cm</Height>
-            <Width>18.12063cm</Width>
+            <Top>0in</Top>
+            <Height>23.96518cm</Height>
+            <Width>18.12064cm</Width>
             <Style />
           </Tablix>
         </ReportItems>
-        <Height>23.96517cm</Height>
+        <Height>23.96518cm</Height>
         <Style />
       </Body>
-      <Width>18.12063cm</Width>
+      <Width>19cm</Width>
       <Page>
         <PageHeader>
-          <Height>8.96237cm</Height>
+          <Height>10.62729cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -10283,7 +10302,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.53936cm</Top>
+              <Top>10.20428cm</Top>
               <Left>11.55cm</Left>
               <Height>0.42301cm</Height>
               <Width>3.57cm</Width>
@@ -10306,7 +10325,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.69337cm</Top>
+              <Top>9.35829cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>3.57cm</Width>
@@ -10330,7 +10349,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.11636cm</Top>
+              <Top>9.78128cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>3.57cm</Width>
@@ -10354,7 +10373,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.84736cm</Top>
+              <Top>8.51228cm</Top>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
               <ZIndex>3</ZIndex>
@@ -10377,7 +10396,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.00136cm</Top>
+              <Top>7.66628cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10401,7 +10420,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.57837cm</Top>
+              <Top>7.24329cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10425,7 +10444,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.15537cm</Top>
+              <Top>6.82029cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10449,7 +10468,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.73236cm</Top>
+              <Top>6.39728cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10473,7 +10492,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.30937cm</Top>
+              <Top>5.97429cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10497,7 +10516,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.88637cm</Top>
+              <Top>5.55129cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10523,7 +10542,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>8.53936cm</Top>
+              <Top>10.20428cm</Top>
               <Left>15.54cm</Left>
               <Height>0.42301cm</Height>
               <Width>1.68cm</Width>
@@ -10547,7 +10566,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.46336cm</Top>
+              <Top>5.12828cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -10571,7 +10590,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.04036cm</Top>
+              <Top>4.70528cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -10595,7 +10614,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.30937cm</Top>
+              <Top>5.97429cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>13</ZIndex>
@@ -10618,7 +10637,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.88637cm</Top>
+              <Top>5.55129cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>14</ZIndex>
@@ -10641,7 +10660,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.53936cm</Top>
+              <Top>10.20428cm</Top>
               <Left>3.36cm</Left>
               <Height>0.42301cm</Height>
               <Width>6.3cm</Width>
@@ -10665,7 +10684,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.53936cm</Top>
+              <Top>10.20428cm</Top>
               <Height>0.42301cm</Height>
               <Width>3.15cm</Width>
               <ZIndex>16</ZIndex>
@@ -10690,7 +10709,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>7.69337cm</Top>
+              <Top>9.35829cm</Top>
               <Left>15.54cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10714,7 +10733,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.11636cm</Top>
+              <Top>9.78128cm</Top>
               <Left>3.36cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -10738,7 +10757,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.11636cm</Top>
+              <Top>9.78128cm</Top>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
               <ZIndex>19</ZIndex>
@@ -10764,7 +10783,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>8.11636cm</Top>
+              <Top>9.78128cm</Top>
               <Left>15.54cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10788,7 +10807,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.69337cm</Top>
+              <Top>9.35829cm</Top>
               <Left>3.36cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10812,7 +10831,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.69337cm</Top>
+              <Top>9.35829cm</Top>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
               <ZIndex>22</ZIndex>
@@ -10837,7 +10856,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.84736cm</Top>
+              <Top>8.51228cm</Top>
               <Left>3.36cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -10861,7 +10880,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.00136cm</Top>
+              <Top>7.66628cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10885,7 +10904,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.57837cm</Top>
+              <Top>7.24329cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10909,7 +10928,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.15537cm</Top>
+              <Top>6.82029cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10933,7 +10952,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.73236cm</Top>
+              <Top>6.39728cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10957,7 +10976,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.30937cm</Top>
+              <Top>5.97429cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -10981,7 +11000,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.46336cm</Top>
+              <Top>5.12828cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>29</ZIndex>
@@ -11004,7 +11023,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.88637cm</Top>
+              <Top>5.55129cm</Top>
               <Left>13.86cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -11028,7 +11047,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.04036cm</Top>
+              <Top>4.70528cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>31</ZIndex>
@@ -11051,7 +11070,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.61737cm</Top>
+              <Top>4.28229cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -11075,7 +11094,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.61737cm</Top>
+              <Top>4.28229cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>33</ZIndex>
@@ -11098,7 +11117,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.19437cm</Top>
+              <Top>3.85929cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -11122,7 +11141,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.19437cm</Top>
+              <Top>3.85929cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>35</ZIndex>
@@ -11145,7 +11164,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.77136cm</Top>
+              <Top>3.43628cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -11169,7 +11188,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.77136cm</Top>
+              <Top>3.43628cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>37</ZIndex>
@@ -11193,7 +11212,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.34837cm</Top>
+              <Top>3.01329cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -11217,7 +11236,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.34837cm</Top>
+              <Top>3.01329cm</Top>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
               <ZIndex>39</ZIndex>
@@ -11240,7 +11259,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0.07937cm</Top>
+              <Top>1.74429cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -11267,7 +11286,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.84736cm</Top>
+              <Top>8.51228cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>4.41cm</Width>
@@ -11293,7 +11312,7 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.50237cm</Top>
+              <Top>2.16729cm</Top>
               <Left>11.55cm</Left>
               <Height>0.423cm</Height>
               <Width>1.68cm</Width>
@@ -11302,6 +11321,51 @@ Fields!Formatted_Sales_Header_Prices_Including_VAT.Value, 3)</Hidden>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
+            <Image Name="CompanyInfoLogo3">
+              <Source>Database</Source>
+              <Value>=Convert.ToBase64String(First(Fields!CompanyInfoPicture.Value, "DataSet_Result"))</Value>
+              <MIMEType>image/bmp</MIMEType>
+              <Sizing>FitProportional</Sizing>
+              <Left>0cm</Left>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>43</ZIndex>
+              <Visibility>
+                <Hidden>=iif(ISNOTHING(First(Fields!CompanyInfoPicture.Value, "DataSet_Result")) = TRUE,true,false)</Hidden>
+              </Visibility>
+              <DataElementOutput>NoOutput</DataElementOutput>
+              <Style />
+            </Image>
+            <Image Name="CompanyInfoLogo1">
+              <Source>Database</Source>
+              <Value>=Convert.ToBase64String(First(Fields!CompanyInfo1Picture.Value, "DataSet_Result"))</Value>
+              <MIMEType>image/bmp</MIMEType>
+              <Sizing>FitProportional</Sizing>
+              <Left>7.5cm</Left>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>44</ZIndex>
+              <Visibility>
+                <Hidden>=iif(ISNOTHING(First(Fields!CompanyInfo1Picture.Value, "DataSet_Result")) = TRUE,true,false)</Hidden>
+              </Visibility>
+              <DataElementOutput>NoOutput</DataElementOutput>
+              <Style />
+            </Image>
+            <Image Name="CompanyInfoLogo2">
+              <Source>Database</Source>
+              <Value>=Convert.ToBase64String(First(Fields!CompanyInfo2Picture.Value, "DataSet_Result"))</Value>
+              <MIMEType>image/bmp</MIMEType>
+              <Sizing>FitProportional</Sizing>
+              <Left>15cm</Left>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>45</ZIndex>
+              <Visibility>
+                <Hidden>=iif(ISNOTHING(First(Fields!CompanyInfo2Picture.Value, "DataSet_Result"))= TRUE,true,false)</Hidden>
+              </Visibility>
+              <DataElementOutput>NoOutput</DataElementOutput>
+              <Style />
+            </Image>
           </ReportItems>
           <Style />
         </PageHeader>

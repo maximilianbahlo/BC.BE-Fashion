@@ -2,29 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.00,INV;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     TableNo=5875;
-    OnRun=VAR
-            PhysInventoryManagement_LT@5079200 : Record 5407531;
-          BEGIN
+    OnRun=BEGIN
             PhysInvtOrderHeader.COPY(Rec);
             Code;
             Rec := PhysInvtOrderHeader;
-            // Fashion...
-            IF "Created by Phys. Inv. Mgt." THEN BEGIN
-              PhysInventoryManagement_LT.RESET;
-              PhysInventoryManagement_LT.SETRANGE("Document No.","No.");
-              IF PhysInventoryManagement_LT.FINDFIRST THEN BEGIN
-                 PhysInventoryManagement_LT."Phys. Inventory Checked" := TRUE;
-                PhysInventoryManagement_LT.MODIFY;
-              END;
-            END;
-            // ...Fashion
           END;
 
   }
@@ -154,6 +142,7 @@
                         IF PhysInvtRecordLine."Quantity (Base)" <> 0 THEN
                           UpdateBufferRecordedQty(
                             PhysInvtRecordLine."Serial No.",PhysInvtRecordLine."Lot No.",PhysInvtRecordLine."Quantity (Base)");
+                        OnCodeOnAfterUpdateFromPhysInvtRecordLine(TempPhysInvtTrackingBuffer,PhysInvtRecordLine);
                       UNTIL PhysInvtRecordLine.NEXT = 0;
                   UNTIL PhysInvtOrderLine2.NEXT = 0;
 
@@ -217,6 +206,7 @@
           IF PhysInvtRecordLine."Quantity (Base)" <> 0 THEN
             UpdateBufferRecordedQty(
               PhysInvtRecordLine."Serial No.",PhysInvtRecordLine."Lot No.",PhysInvtRecordLine."Quantity (Base)");
+          OnCreateTrackingBufferLinesFromPhysInvtRecordLine(TempPhysInvtTrackingBuffer,PhysInvtRecordLine);
         UNTIL PhysInvtRecordLine.NEXT = 0;
 
       ExpPhysInvtTracking.RESET;
@@ -226,6 +216,7 @@
         REPEAT
           UpdateBufferExpectedQty(
             ExpPhysInvtTracking."Serial No.",ExpPhysInvtTracking."Lot No.",ExpPhysInvtTracking."Quantity (Base)");
+          OnCreateTrackingBufferLinesFromExpPhysInvtTracking(TempPhysInvtTrackingBuffer,ExpPhysInvtTracking);
         UNTIL ExpPhysInvtTracking.NEXT = 0;
 
       TempPhysInvtTrackingBuffer.RESET;
@@ -297,6 +288,7 @@
               ReservEntry."Shipment Date" := PhysInvtOrderHeader."Posting Date";
               PhysInvtOrderLine."Neg. Qty. (Base)" -= ReservEntry.Quantity;
             END;
+            OnCreateReservEntriesOnBeforeInsert(ReservEntry,TempPhysInvtTrackingBuffer,PhysInvtOrderHeader,PhysInvtOrderLine);
             ReservEntry.INSERT;
             NextEntryNo := NextEntryNo + 1;
           END;
@@ -327,6 +319,7 @@
         IF FIND('-') THEN
           REPEAT
             UpdateBufferExpectedQty("Serial No.","Lot No.",Quantity);
+            OnUpdateBufferFromItemLedgerEntriesOnAfterUpdateExpectedQty(TempPhysInvtTrackingBuffer,ItemLedgEntry);
           UNTIL NEXT = 0;
       END;
     END;
@@ -361,11 +354,32 @@
         END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnAfterUpdateFromPhysInvtRecordLine@4(VAR PhysInvtTracking@1000 : Record 5885;PhysInvtRecordLine@1001 : Record 5878);
     BEGIN
-    {
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (COD5005355) ⁿbernommen
-                                             - FN-Code aus alter COD5005355 Fkt. Code in TAB5876 ausgelagert
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateReservEntriesOnBeforeInsert@3(VAR ReservationEntry@1000 : Record 337;PhysInvtTracking@1001 : Record 5885;PhysInvtOrderHeader@1002 : Record 5875;PhysInvtOrderLine@1003 : Record 5876);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTrackingBufferLinesFromPhysInvtRecordLine@5(VAR TempPhysInvtTracking@1000 : TEMPORARY Record 5885;PhysInvtRecordLine@1001 : Record 5878);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTrackingBufferLinesFromExpPhysInvtTracking@7(VAR TempPhysInvtTracking@1000 : TEMPORARY Record 5885;ExpPhysInvtTracking@1001 : Record 5886);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateBufferFromItemLedgerEntriesOnAfterUpdateExpectedQty@2(VAR PhysInvtTracking@1000 : Record 5885;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

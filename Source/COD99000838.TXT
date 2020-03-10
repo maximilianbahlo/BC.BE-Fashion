@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -262,6 +262,8 @@
     VAR
       OldReservEntry@1004 : Record 337;
     BEGIN
+      OnBeforeTransferPOCompToPOComp(OldProdOrderComp,NewProdOrderComp);
+
       IF NOT FindReservEntry(OldProdOrderComp,OldReservEntry) THEN
         EXIT;
 
@@ -278,16 +280,28 @@
 
     [External]
     PROCEDURE TransferPOCompToItemJnlLine@3(VAR OldProdOrderComp@1000 : Record 5407;VAR NewItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal);
+    BEGIN
+      TransferPOCompToItemJnlLineCheckILE(OldProdOrderComp,NewItemJnlLine,TransferQty,FALSE);
+    END;
+
+    [External]
+    PROCEDURE TransferPOCompToItemJnlLineCheckILE@25(VAR OldProdOrderComp@1002 : Record 5407;VAR NewItemJnlLine@1001 : Record 83;TransferQty@1000 : Decimal;CheckApplFromItemEntry@1003 : Boolean);
     VAR
-      OldReservEntry@1003 : Record 337;
-      ItemTrackingFilterIsSet@1006 : Boolean;
-      EndLoop@1005 : Boolean;
-      TrackedQty@1004 : Decimal;
-      UnTrackedQty@1008 : Decimal;
-      xTransferQty@1007 : Decimal;
+      OldReservEntry@1010 : Record 337;
+      OppositeReservationEntry@1009 : Record 337;
+      ItemTrackingFilterIsSet@1008 : Boolean;
+      EndLoop@1007 : Boolean;
+      TrackedQty@1006 : Decimal;
+      UnTrackedQty@1005 : Decimal;
+      xTransferQty@1004 : Decimal;
     BEGIN
       IF NOT FindReservEntry(OldProdOrderComp,OldReservEntry) THEN
         EXIT;
+
+      IF CheckApplFromItemEntry THEN
+        IF OppositeReservationEntry.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) THEN
+          IF OppositeReservationEntry."Source Type" <> DATABASE::"Item Ledger Entry" THEN
+            EXIT;
 
       // Store initial values
       OldReservEntry.CALCSUMS("Quantity (Base)");
@@ -374,6 +388,7 @@
         IF DeleteItemTracking THEN
           ReservMgt.SetItemTrackingHandling(1); // Allow Deletion
         ReservMgt.DeleteReservEntries(TRUE,0);
+        OnDeleteLineOnAfterDeleteReservEntries(ProdOrderComp);
         CALCFIELDS("Reserved Qty. (Base)");
         AssignForPlanning(ProdOrderComp);
       END;
@@ -414,6 +429,8 @@
         ItemTrackingLines.SetInbound(ProdOrderComp.IsInbound);
         ItemTrackingLines.RUNMODAL;
       END;
+
+      OnAfterCallItemTracking(ProdOrderComp);
     END;
 
     [External]
@@ -499,6 +516,21 @@
         TransLine."Variant Code",TransLine."Transfer-to Code",TransLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(ProdOrderComp,TransLine.Description,TransLine."Receipt Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCallItemTracking@22(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferPOCompToPOComp@11(VAR OldProdOrderComp@1001 : Record 5407;VAR NewProdOrderComp@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteLineOnAfterDeleteReservEntries@23(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
     END;
 
     [Integration]

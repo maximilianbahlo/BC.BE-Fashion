@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -40,6 +40,8 @@
           GetReport(PurchHeader,0);
 
         COMMIT;
+        OnAfterPostPrepmtInvoiceYN(PurchHeader);
+
         PurchHeader2 := PurchHeader;
       END;
     END;
@@ -61,6 +63,8 @@
           GetReport(PurchHeader,1);
 
         COMMIT;
+        OnAfterPostPrepmtCrMemoYN(PurchHeader);
+
         PurchHeader2 := PurchHeader;
       END;
     END;
@@ -118,6 +122,16 @@
     PROCEDURE SetDocumentType@9(NewPrepmtDocumentType@1000 : Option);
     BEGIN
       PrepmtDocumentType := NewPrepmtDocumentType;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostPrepmtInvoiceYN@6(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostPrepmtCrMemoYN@10(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
     END;
 
     [EventSubscriber(Codeunit,19,OnRunPreview)]

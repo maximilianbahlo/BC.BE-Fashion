@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -351,6 +351,7 @@
       IF DoModify OR DelayedInsert THEN
         ApplyTemplate(ConfigPackageTable,RecRef);
 
+      OnModifyRecordDataFieldsOnBeforeFindConfigPackageField(ConfigPackageField,ConfigPackageRecord,RecRef,DoModify,DelayedInsert);
       IF ConfigPackageField.FINDSET THEN
         REPEAT
           ValidationFieldID := ConfigPackageField."Field ID";
@@ -571,6 +572,9 @@
           DataInPackageData :=
             ValidateFieldRelationAgainstPackageData(
               ConfigPackageData,ValidatedConfigPackageTable,RelationTableNo,RelationFieldNo);
+
+        OnAfterValidatePackageDataRelation(
+          ConfigPackageData,ConfigPackageField,ValidatedConfigPackageTable,RelationTableNo,RelationFieldNo,DataInPackageData);
 
         IF NOT DataInPackageData THEN BEGIN
           ErrorText := ValidateFieldRelationAgainstCompanyData(ConfigPackageData);
@@ -1649,18 +1653,22 @@
     VAR
       TempConfigPackageTable@1001 : TEMPORARY Record 8613;
       Field@1002 : Record 2000000041;
+      IsHandled@1003 : Boolean;
     BEGIN
       TempConfigPackageTable.DELETEALL;
       IF ConfigPackageTable.FINDSET THEN
         REPEAT
           SetFieldFilter(Field,ConfigPackageTable."Table ID",0);
           Field.SETFILTER(RelationTableNo,'<>%1&<>%2&..%3',0,ConfigPackageTable."Table ID",99000999);
-          IF Field.FINDSET THEN
-            REPEAT
-              TempConfigPackageTable."Package Code" := ConfigPackageTable."Package Code";
-              TempConfigPackageTable."Table ID" := Field.RelationTableNo;
-              IF TempConfigPackageTable.INSERT THEN;
-            UNTIL Field.NEXT = 0;
+          IsHandled := FALSE;
+          OnBeforeGetFieldRelationTableNo(ConfigPackageTable,Field,TempConfigPackageTable,IsHandled);
+          IF NOT IsHandled THEN
+            IF Field.FINDSET THEN
+              REPEAT
+                TempConfigPackageTable."Package Code" := ConfigPackageTable."Package Code";
+                TempConfigPackageTable."Table ID" := Field.RelationTableNo;
+                IF TempConfigPackageTable.INSERT THEN;
+              UNTIL Field.NEXT = 0;
         UNTIL ConfigPackageTable.NEXT = 0;
 
       ConfigPackageTable.RESET;
@@ -2136,6 +2144,21 @@
       TableRelationsMetadata.SETRANGE("Table ID",TableID);
       TableRelationsMetadata.SETRANGE("Field No.",FieldID);
       EXIT(TableRelationsMetadata.COUNT > 1);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidatePackageDataRelation@95(ConfigPackageData@1000 : Record 8615;ConfigPackageField@1001 : Record 8616;VAR ConfigPackageTable@1002 : Record 8613;VAR RelationTableNo@1005 : Integer;VAR RelationFieldNo@1004 : Integer;VAR DataInPackageData@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetFieldRelationTableNo@69(ConfigPackageTable@1000 : Record 8613;VAR Field@1001 : Record 2000000041;VAR TempConfigPackageTable@1002 : TEMPORARY Record 8613;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnModifyRecordDataFieldsOnBeforeFindConfigPackageField@96(VAR ConfigPackageField@1000 : Record 8616;ConfigPackageRecord@1001 : Record 8614;RecRef@1002 : RecordRef;DoModify@1003 : Boolean;DelayedInsert@1004 : Boolean);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -446,6 +446,9 @@
       Item."Gen. Prod. Posting Group" := DummyItemTemplate."Gen. Prod. Posting Group";
       Item."Tax Group Code" := DummyItemTemplate."Tax Group Code";
       Item."VAT Prod. Posting Group" := DummyItemTemplate."VAT Prod. Posting Group";
+      Item."Item Disc. Group" := DummyItemTemplate."Item Disc. Group";
+
+      OnBeforeCreateNewItem(Item,DummyItemTemplate,NonstockItem);
 
       Item."No." := ItemNo;
       Item.Description := NonstockItem.Description;
@@ -464,8 +467,14 @@
       Item."Manufacturer Code" := NonstockItem."Manufacturer Code";
       Item."Item Category Code" := DummyItemTemplate."Item Category Code";
       Item."Created From Nonstock Item" := TRUE;
-      OnBeforeCreateNewItem(Item,DummyItemTemplate,NonstockItem);
       Item.INSERT;
+
+      OnAfterCreateNewItem(Item);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateNewItem@17(VAR Item@1000 : Record 27);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -109,11 +109,12 @@
       EmployeeAbsence@1002 : Record 5207;
       HumanResUnitOfMeasure@1003 : Record 5220;
       BlockedErr@1004 : TextConst 'DEU=Die Fehlzeit kann nicht erfasst werden, weil der Mitarbeiter aus Datenschutzgründen gesperrt ist.;ENU=You cannot register absence because the employee is blocked due to privacy.';
+      UOMMgt@1005 : Codeunit 5402;
 
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CheckBaseUOM@1();

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -63,42 +63,9 @@
       WhseRqst.FILTERGROUP(2);
       WhseRqst.SETRANGE(Type,WhseRqst.Type::Inbound);
       WhseRqst.SETRANGE("Location Code",WhseReceiptHeader."Location Code");
-      // Fashion : WhseRqst.FILTERGROUP(0);
+      WhseRqst.FILTERGROUP(0);
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
-
-      // Fashion...
-      // BEDAV FD 15.03.16...
-      CASE WhseReceiptHeader."Destination Type" OF
-        WhseReceiptHeader."Destination Type"::Vendor:  // WE aus Bestellungen/Avisen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Vendor);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-        WhseReceiptHeader."Destination Type"::Customer:  // WE aus VK-Reklamationen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-        WhseReceiptHeader."Destination Type"::Location:  // WE aus Umlagerungen
-          BEGIN
-            WhseReceiptHeader.TESTFIELD("Destination No.");
-            WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Location);
-            WhseRqst.SETRANGE("Destination No.",WhseReceiptHeader."Destination No.");
-          END;
-      END;
-      // ...BEDAV FD 15.03.16
-
-      IF WhseReceiptHeader."Currency Code" <> '' THEN BEGIN
-        WhseRqst.SETRANGE("Currency Code",WhseReceiptHeader."Currency Code");
-      END ELSE BEGIN
-        WhseRqst.SETFILTER("Currency Code",'=%1','');
-      END;
-
-      WhseRqst.FILTERGROUP(0);
-      // ...Fashion
 
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
@@ -222,6 +189,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireReceiveRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForPurchaseOrder(WhseRqst,PurchHeader);
     END;
 
     LOCAL PROCEDURE FindWarehouseRequestForSalesReturnOrder@9(VAR WhseRqst@1000 : Record 5765;SalesHeader@1001 : Record 36);
@@ -235,6 +204,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireReceiveRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForSalesReturnOrder(WhseRqst,SalesHeader);
     END;
 
     LOCAL PROCEDURE FindWarehouseRequestForInbndTransferOrder@12(VAR WhseRqst@1000 : Record 5765;TransHeader@1001 : Record 5740);
@@ -248,6 +219,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireReceiveRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForInbndTransferOrder(WhseRqst,TransHeader);
     END;
 
     LOCAL PROCEDURE OpenWarehouseReceiptPage@14();
@@ -265,34 +238,19 @@
         OpenWarehouseReceiptPage;
     END;
 
-    PROCEDURE "---FN---"@5079200();
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForPurchaseOrder@22(VAR WarehouseRequest@1000 : Record 5765;PurchaseHeader@1001 : Record 38);
     BEGIN
     END;
 
-    PROCEDURE CreateFromAdvice@5079202(AdviceHeader_PT@1000 : Record 5079418);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForSalesReturnOrder@23(VAR WarehouseRequest@1000 : Record 5765;SalesHeader@1001 : Record 36);
     BEGIN
-      ShowDialog(CreateFromAdviceHideDialog(AdviceHeader_PT));
     END;
 
-    PROCEDURE CreateFromAdviceHideDialog@5079201(AdviceHeader_PT@1000 : Record 5079418) : Boolean;
-    VAR
-      WhseRqst_LT@1001 : Record 5765;
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForInbndTransferOrder@24(VAR WarehouseRequest@1000 : Record 5765;TransferHeader@1001 : Record 5740);
     BEGIN
-      FindWarehouseRequestForAdvice(WhseRqst_LT,AdviceHeader_PT);
-      EXIT(CreateWhseReceiptHeaderFromWhseRequest(WhseRqst_LT));
-    END;
-
-    LOCAL PROCEDURE FindWarehouseRequestForAdvice@5079203(VAR WhseRqst_PT@1000 : Record 5765;AdviceHeader_PT@1001 : Record 5079418);
-    BEGIN
-      WITH AdviceHeader_PT DO BEGIN
-        TESTFIELD(Status,Status::Created);
-        WhseRqst_PT.SETRANGE(Type,WhseRqst_PT.Type::Inbound);
-        WhseRqst_PT.SETRANGE("Source Type",DATABASE::"Advice Line");
-        WhseRqst_PT.SETRANGE("Source Subtype",0);
-        WhseRqst_PT.SETRANGE("Source No.","No.");
-        WhseRqst_PT.SETRANGE("Document Status",WhseRqst_PT."Document Status"::Released);
-        GetRequireReceiveRqst(WhseRqst_PT);
-      END;
     END;
 
     [Integration]
@@ -321,11 +279,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV FD 17.12.15 Errichtung Wareneingang aus Avis
-      BEDAV FD 15.03.16 Herkunftsbelege anhand "Destination Type" und "Destination No." holen
-    }
     END.
   }
 }

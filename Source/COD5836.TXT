@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
   CODE
   {
     VAR
+      UOMMgt@1000 : Codeunit 5402;
       ExpOvhdCost@1001 : Decimal;
 
     [External]
@@ -397,6 +398,7 @@
           ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",
           ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
         SETRANGE("Operation No.",ProdOrderRtngLine."Operation No.");
+        OnCalcActOutputQtyBaseOnAfterSetFilters(CapLedgEntry,ProdOrderLine,ProdOrderRtngLine);
         CALCSUMS("Output Quantity");
         EXIT("Output Quantity");
       END;
@@ -449,6 +451,8 @@
     VAR
       CompQtyBasePerMfgQtyBase@1002 : Decimal;
     BEGIN
+      OnBeforeCalcActNeededQtyBase(OutputQtyBase,ProdOrderComp);
+
       CompQtyBasePerMfgQtyBase := ProdOrderComp."Quantity (Base)" / ProdOrderLine."Qty. per Unit of Measure";
       EXIT(CalcQtyAdjdForBOMScrap(OutputQtyBase * CompQtyBasePerMfgQtyBase,ProdOrderComp."Scrap %"));
     END;
@@ -513,18 +517,18 @@
               CalcQtyAdjdForRoutingScrap(
                 ROUND(
                   RunTimePer * MfgItemQtyBase * CalendarMgt.QtyperTimeUnitofMeasure(WorkCenterNo,RunTimeUOMCode),
-                  0.00001),
+                  UOMMgt.TimeRndPrecision),
                 ScrapFactorPctAccum,
                 ROUND(
                   RunTimePer * FixedScrapQtyAccum * CalendarMgt.QtyperTimeUnitofMeasure(WorkCenterNo,RunTimeUOMCode),
-                  0.00001));
+                  UOMMgt.TimeRndPrecision));
             IF CostInclSetup THEN
               CostTime :=
                 CostTime +
                 ROUND(
                   ConcurrentCapacities *
                   SetupTime * CalendarMgt.QtyperTimeUnitofMeasure(WorkCenterNo,SetupTimeUOMCode),
-                  0.00001);
+                  UOMMgt.TimeRndPrecision);
           END;
         UnitCostCalculation::Unit:
           CostTime := CalcQtyAdjdForRoutingScrap(MfgItemQtyBase,ScrapFactorPctAccum,FixedScrapQtyAccum);
@@ -705,7 +709,7 @@
               QtyShippedNotInvcdBase := "Qty. Shipped Not Invoiced"
             ELSE
               QtyShippedNotInvcdBase :=
-                ROUND("Qty. Shipped Not Invoiced" * "Qty. per Unit of Measure",0.00001);
+                ROUND("Qty. Shipped Not Invoiced" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
             AdjCostLCY := CalcSalesShptLineCostLCY(SalesShptLine,QtyType);
 
@@ -766,7 +770,7 @@
               RtrnQtyRcvdNotInvcdBase := "Return Qty. Rcd. Not Invd."
             ELSE
               RtrnQtyRcvdNotInvcdBase :=
-                ROUND("Return Qty. Rcd. Not Invd." * "Qty. per Unit of Measure",0.00001);
+                ROUND("Return Qty. Rcd. Not Invd." * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
             AdjCostLCY := CalcReturnRcptLineCostLCY(ReturnRcptLine,QtyType);
 
@@ -1156,7 +1160,7 @@
               QtyShippedNotInvcdBase := "Qty. Shipped Not Invoiced"
             ELSE
               QtyShippedNotInvcdBase :=
-                ROUND("Qty. Shipped Not Invoiced" * "Qty. per Unit of Measure",0.00001);
+                ROUND("Qty. Shipped Not Invoiced" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
             AdjCostLCY := CalcServShptLineCostLCY(ServShptLine,QtyType);
 
@@ -1247,6 +1251,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcActNeededQtyBase@53(VAR OutputQtyBase@1000 : Decimal;ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcProdOrderActTimeUsed@54(ProductionOrder@1000 : Record 5405;VAR CapacityLedgerEntry@1001 : Record 5832);
     BEGIN
     END;
@@ -1263,6 +1272,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCalcProdOrderLineExpCostOnExpOperCostCalculated@47(VAR ExpOperCost@1000 : Decimal;ProdOrderRtngLine@1001 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcActOutputQtyBaseOnAfterSetFilters@52(VAR CapacityLedgerEntry@1000 : Record 5832;ProdOrderLine@1001 : Record 5406;ProdOrderRoutingLine@1002 : Record 5409);
     BEGIN
     END;
 

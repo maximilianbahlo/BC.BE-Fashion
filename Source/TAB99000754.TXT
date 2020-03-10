@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -78,13 +78,13 @@
     { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Name;
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 3   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+    { 3   ;   ;Name                ;Text100       ;OnValidate=BEGIN
                                                                 "Search Name" := Name;
                                                               END;
 
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 4   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 4   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 5   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
@@ -581,7 +581,14 @@
 
     [External]
     PROCEDURE AssistEdit@2(OldWorkCenter@1000 : Record 99000754) : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeAssistEdit(Rec,OldWorkCenter,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WorkCenter DO BEGIN
         WorkCenter := Rec;
         MfgSetup.GET;
@@ -637,6 +644,11 @@
         FlushingMethod::Backward:
           EXIT("Open Shop Floor Bin Code");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAssistEdit@4(VAR WorkCenter@1000 : Record 99000754;OldWorkCenter@1001 : Record 99000754;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     [Integration]

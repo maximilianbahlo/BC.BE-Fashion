@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.05.19;
-    Time=15:29:48;
-    Version List=NAVW114.00,FN7.02,IC;
+    Date=22.05.19;
+    Time=12:00:00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
       CopyICOutboxTransaction.SETRANGE("Line Action",
         CopyICOutboxTransaction."Line Action"::"Send to IC Partner");
       UpdateICStatus(CopyICOutboxTransaction);
+      OnRunOutboxTransactionsOnBeforeSend(CopyICOutboxTransaction);
       SendToExternalPartner(CopyICOutboxTransaction);
       SendToInternalPartner(CopyICOutboxTransaction);
       CopyICOutboxTransaction.SETRANGE("Line Action",
@@ -182,7 +183,7 @@
         ICOutboxTrans.SETFILTER("IC Partner Code",ICPartnerFilter);
     END;
 
-    PROCEDURE SendToInternalPartner@2(VAR ICOutboxTrans@1000 : Record 414);
+    LOCAL PROCEDURE SendToInternalPartner@2(VAR ICOutboxTrans@1000 : Record 414);
     VAR
       Company@1002 : Record 2000000006;
       ICPartner@1001 : Record 413;
@@ -280,11 +281,12 @@
       EmailItem.MODIFY(TRUE);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnRunOutboxTransactionsOnBeforeSend@10(VAR ICOutboxTransaction@1000 : Record 414);
     BEGIN
-    {
-      Fashion IC
-      beterna CLI 13.05.19 Funktion "SendToInternalPartner" auf global gesetzt
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

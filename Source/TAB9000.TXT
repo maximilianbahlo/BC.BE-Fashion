@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -20,10 +20,15 @@
 
     OnDelete=VAR
                UserGroupMember@1000 : Record 9001;
+               UserGroupPlan@1001 : Record 9007;
              BEGIN
                UserGroupMember.SETRANGE("User Group Code",Code);
                IF NOT UserGroupMember.ISEMPTY THEN
                  ERROR(HasMembersErr);
+
+               UserGroupPlan.SETRANGE("User Group Code",Code);
+               IF NOT UserGroupPlan.ISEMPTY THEN
+                 ERROR(PartOfPlansErr);
              END;
 
     OnRename=BEGIN
@@ -90,6 +95,7 @@
     VAR
       HasMembersErr@1002 : TextConst 'DEU=Sie können diese Benutzergruppe nicht löschen, da sie über Mitglieder verfügt.;ENU=You cannot delete this user group because it has members.';
       NewUsersCannotLoginQst@1000 : TextConst 'DEU=Sie haben keine Benutzergruppe angegeben, die neuen Benutzern automatisch zugewiesen wird. Wenn Benutzer keiner Benutzergruppe zugewiesen sind, können sie sich nicht anmelden. \\Möchten Sie fortfahren?;ENU=You have not specified a user group that will be assigned automatically to new users. If users are not assigned a user group, they cannot sign in. \\Do you want to continue?';
+      PartOfPlansErr@1001 : TextConst 'DEU=Sie können diese Benutzergruppe nicht löschen, da sie mindestens einem Plan angehört.;ENU=You cannot delete this user group because it is part of one or more plans.';
 
     [External]
     PROCEDURE IsUserMember@14(VAR User@1001 : Record 2000000120;SelectedCompany@1000 : Text[30]) : Boolean;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -49,6 +49,12 @@
     LOCAL PROCEDURE PurchaseHeaderChangedPricesIncludingVAT@11(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       GlobalPurchaseHeader := PurchaseHeader;
+    END;
+
+    [EventSubscriber(Table,38,OnValidatePurchaseHeaderPayToVendorNo,"",Skip,Skip)]
+    LOCAL PROCEDURE UpdatePurchLineFieldsCaptionOnValidatePurchaseHeaderPayToVendorNo@1(VAR Sender@1000 : Record 38;Vendor@1001 : Record 23);
+    BEGIN
+      GlobalPurchaseHeader := Sender;
     END;
 
     BEGIN

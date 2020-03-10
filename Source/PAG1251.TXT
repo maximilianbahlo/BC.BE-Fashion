@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                             }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gegenkonto in der Finanzbuchhaltung oder auf Bankkonten an, für das Zahlungen oder Eingangsbelegdatensätze mit dieser Text-zu-Konto-Zuordnung erstellt werden.;
+                ToolTipML=[DEU=Gibt das Gegenkonto in der Finanzbuchhaltung oder auf Bankkonten an, für das Zahlungen oder Datensätze für eingehende Belege mit dieser Text-zu-Konto-Zuordnung erstellt werden.;
                            ENU=Specifies the balancing account in the general ledger or on bank accounts that payments or incoming document records with this text-to-account mapping are created for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Source No.";

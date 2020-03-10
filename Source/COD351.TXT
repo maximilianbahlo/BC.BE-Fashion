@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -61,6 +61,30 @@
       IF (Rec."Document Type" = Rec."Document Type"::"Credit Memo") OR
          (Rec."Document Type" = Rec."Document Type"::"Return Order")
       THEN
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Return";
+
+      IF (Rec."Document Type" = Rec."Document Type"::Invoice) OR
+         (Rec."Document Type" = Rec."Document Type"::Order)
+      THEN
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Purchase";
+    END;
+
+    [EventSubscriber(Table,5900,OnBeforeInsertEvent)]
+    PROCEDURE DefaultServiceDocuments@1(VAR Rec@1000 : Record 5900;RunTrigger@1001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      IF (Rec."Transaction Type" <> '') OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT IntrastatSetup.READPERMISSION THEN
+        EXIT;
+
+      IF NOT IntrastatSetup.GET THEN
+        EXIT;
+
+      IF Rec."Document Type" = Rec."Document Type"::"Credit Memo" THEN
         Rec."Transaction Type" := IntrastatSetup."Default Trans. - Return";
 
       IF (Rec."Document Type" = Rec."Document Type"::Invoice) OR

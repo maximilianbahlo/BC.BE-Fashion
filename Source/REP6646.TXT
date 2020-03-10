@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -842,12 +842,12 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>7.0311in</Width>
+                  <Width>17.85899cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>3.49693in</Height>
+                  <Height>8.8822cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -857,10 +857,10 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>3.27095in</Width>
+                                    <Width>8.30821cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>3.76015in</Width>
+                                    <Width>9.55078cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -1592,15 +1592,15 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>0.03125in</Width>
+                                    <Width>0.07938cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.03125in</Width>
+                                    <Width>0.07938cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -1725,21 +1725,21 @@ Cstr(Fields!EmailCaption.Value)
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.35376in</Width>
+                                    <Width>3.43855cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>3.22854in</Width>
+                                    <Width>8.20049cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.35377in</Width>
+                                    <Width>3.43858cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.09504in</Width>
+                                    <Width>2.7814cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -1868,7 +1868,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.06944in</Height>
+                                    <Height>0.17638cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2023,7 +2023,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.06944in</Height>
+                                    <Height>0.17638cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2063,7 +2063,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2171,7 +2171,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2291,7 +2291,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2416,7 +2416,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2541,7 +2541,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2611,7 +2611,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2775,7 +2775,7 @@ Cstr(Fields!EmailCaption.Value)
                               <Top>0pt</Top>
                               <Left>0pt</Left>
                               <Height>2.82222cm</Height>
-                              <Width>17.85899cm</Width>
+                              <Width>17.85902cm</Width>
                               <ZIndex>2</ZIndex>
                               <Style />
                             </Tablix>
@@ -2791,7 +2791,7 @@ Cstr(Fields!EmailCaption.Value)
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -2851,7 +2851,7 @@ Cstr(Fields!EmailCaption.Value)
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.13889in</Height>
+                                    <Height>0.35278cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3009,7 +3009,7 @@ Cstr(Fields!EmailCaption.Value)
         <Height>8.8822cm</Height>
         <Style />
       </Body>
-      <Width>17.91111cm</Width>
+      <Width>19cm</Width>
       <Page>
         <PageHeader>
           <Height>9.53559cm</Height>
@@ -4003,7 +4003,7 @@ Cstr(Fields!EmailCaption.Value)
               <Left>12.71417cm</Left>
               <Height>11pt</Height>
               <Width>2.64278cm</Width>
-              <ZIndex>37</ZIndex>
+              <ZIndex>36</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4031,7 +4031,7 @@ Cstr(Fields!EmailCaption.Value)
               <Left>15.42751cm</Left>
               <Height>11pt</Height>
               <Width>2.43149cm</Width>
-              <ZIndex>38</ZIndex>
+              <ZIndex>37</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4057,64 +4057,11 @@ Cstr(Fields!EmailCaption.Value)
               <Top>198.50003pt</Top>
               <Height>11pt</Height>
               <Width>2.59085cm</Width>
-              <ZIndex>39</ZIndex>
+              <ZIndex>38</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Image Name="ImageLeft">
-              <Source>Database</Source>
-              <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Height>14mm</Height>
-              <Width>60mm</Width>
-              <ZIndex>40</ZIndex>
-              <Visibility>
-                <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value) =TRUE,TRUE,FALSE)</Hidden>
-              </Visibility>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-            <Image Name="Image2">
-              <Source>Database</Source>
-              <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Left>6cm</Left>
-              <Height>14mm</Height>
-              <Width>60mm</Width>
-              <ZIndex>41</ZIndex>
-              <Visibility>
-                <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value)=TRUE,TRUE,FALSE)</Hidden>
-              </Visibility>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
-            <Image Name="Image3">
-              <Source>Database</Source>
-              <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
-              <MIMEType>image/bmp</MIMEType>
-              <Sizing>FitProportional</Sizing>
-              <Left>12cm</Left>
-              <Height>14mm</Height>
-              <Width>60mm</Width>
-              <ZIndex>42</ZIndex>
-              <Visibility>
-                <Hidden>=iif(IsNothing(Fields!CompanyInfo3Picture.Value)=TRUE,TRUE,FALSE)</Hidden>
-              </Visibility>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-              </Style>
-            </Image>
             <Textbox Name="HomePage1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -4138,7 +4085,7 @@ Cstr(Fields!EmailCaption.Value)
               <Left>15.42751cm</Left>
               <Height>11pt</Height>
               <Width>2.43149cm</Width>
-              <ZIndex>43</ZIndex>
+              <ZIndex>39</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4164,7 +4111,7 @@ Cstr(Fields!EmailCaption.Value)
               <Left>12.71417cm</Left>
               <Height>11pt</Height>
               <Width>2.64278cm</Width>
-              <ZIndex>44</ZIndex>
+              <ZIndex>40</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4190,7 +4137,7 @@ Cstr(Fields!EmailCaption.Value)
               <Left>12.71417cm</Left>
               <Height>11pt</Height>
               <Width>2.64278cm</Width>
-              <ZIndex>45</ZIndex>
+              <ZIndex>41</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
@@ -4218,11 +4165,79 @@ Cstr(Fields!EmailCaption.Value)
               <Left>15.42751cm</Left>
               <Height>11pt</Height>
               <Width>2.43149cm</Width>
-              <ZIndex>46</ZIndex>
+              <ZIndex>42</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
+            <Rectangle Name="Rectangle2">
+              <ReportItems>
+                <Image Name="CompanyInfoPicture1">
+                  <Source>Database</Source>
+                  <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
+                  <MIMEType>image/bmp</MIMEType>
+                  <Sizing>FitProportional</Sizing>
+                  <Height>14mm</Height>
+                  <Width>40mm</Width>
+                  <Visibility>
+                    <Hidden>=iif(IsNothing(Fields!CompanyInfo3Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Image>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>43</ZIndex>
+              <Style />
+            </Rectangle>
+            <Rectangle Name="Rectangle3">
+              <ReportItems>
+                <Image Name="CompanyInfo1Picture1">
+                  <Source>Database</Source>
+                  <Value>=Convert.ToBase64String(Fields!CompanyInfo1Picture.Value)</Value>
+                  <MIMEType>image/bmp</MIMEType>
+                  <Sizing>FitProportional</Sizing>
+                  <Height>14mm</Height>
+                  <Width>40mm</Width>
+                  <Visibility>
+                    <Hidden>=iif(IsNothing(Fields!CompanyInfo1Picture.Value)= TRUE,TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Image>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Left>7.5cm</Left>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>44</ZIndex>
+              <Style />
+            </Rectangle>
+            <Rectangle Name="Rectangle4">
+              <ReportItems>
+                <Image Name="CompanyInfo2Picture1">
+                  <Source>Database</Source>
+                  <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
+                  <MIMEType>image/bmp</MIMEType>
+                  <Sizing>FitProportional</Sizing>
+                  <Height>14mm</Height>
+                  <Width>40mm</Width>
+                  <Visibility>
+                    <Hidden>=iif(IsNothing(Fields!CompanyInfo2Picture.Value) = TRUE,TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Image>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Left>15cm</Left>
+              <Height>14mm</Height>
+              <Width>40mm</Width>
+              <ZIndex>45</ZIndex>
+              <Style />
+            </Rectangle>
           </ReportItems>
           <Style />
         </PageHeader>

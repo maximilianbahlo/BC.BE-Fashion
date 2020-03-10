@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -46,11 +46,13 @@
                                  ServiceLine@1011 : Record 5902;
                                  PageManagement@1000 : Codeunit 700;
                                  RecRef@1001 : RecordRef;
+                                 IsHandled@1003 : Boolean;
                                BEGIN
                                  IF FORMAT("Record ID") = '' THEN
                                    EXIT;
                                  IF NOT RecRef.GET("Record ID") THEN
                                    ERROR(Text0002);
+
                                  CASE "Table ID" OF
                                    DATABASE::"Sales Header",
                                    DATABASE::"Purchase Header",
@@ -79,8 +81,12 @@
                                        ServiceHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
                                        PageManagement.PageRunModal(ServiceHeader);
                                      END;
-                                   ELSE
-                                     MESSAGE(Text0001);
+                                   ELSE BEGIN
+                                     IsHandled := FALSE;
+                                     OnAfterShow(Rec,IsHandled);
+                                     IF NOT IsHandled THEN
+                                       MESSAGE(Text0001);
+                                   END;
                                  END;
                                END;
                                 }
@@ -172,6 +178,11 @@
     VAR
       Text0001@1000 : TextConst 'DEU=Suchen Sie nach den Seiten, um diesen Posten anzuzeigen.;ENU=Search for the pages to see this entry.';
       Text0002@1001 : TextConst 'DEU=Der zugehörige Posten wurde gebucht oder gelöscht.;ENU=The related entry has been posted or deleted.';
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShow@1(VATRateChangeLogEntry@1000 : Record 552;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

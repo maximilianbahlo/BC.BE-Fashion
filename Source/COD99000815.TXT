@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -225,15 +225,18 @@
     END;
 
     LOCAL PROCEDURE UpdateDate@1(VAR FilterReservEntry@1000 : Record 337;Date@1001 : Date);
+    VAR
+      ForceModifyShipmentDate@1002 : Boolean;
     BEGIN
       FilterReservEntry.SETRANGE("Reservation Status");
       IF NOT FilterReservEntry.FIND('-') THEN
         EXIT;
 
       REPEAT
+        OnUpdateDateFilterReservEntryLoop(FilterReservEntry,ForceModifyShipmentDate,Date);
         IF FilterReservEntry."Quantity (Base)" < 0 THEN
-          IF ((FilterReservEntry."Expected Receipt Date" <> 0D) AND
-              (Date < FilterReservEntry."Expected Receipt Date"))
+          IF (FilterReservEntry."Expected Receipt Date" <> 0D) AND
+             (Date < FilterReservEntry."Expected Receipt Date") AND NOT ForceModifyShipmentDate
           THEN
             IF (FilterReservEntry.Binding <> FilterReservEntry.Binding::"Order-to-Order") AND
                FilterReservEntry.TrackingExists
@@ -361,6 +364,11 @@
       WITH ReservationEntry DO
         ProdOrderComponent.GET("Source Subtype","Source ID","Source Prod. Order Line","Source Ref. No.");
       EXIT(ProdOrderComponent."Supplied-by Line No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateDateFilterReservEntryLoop@19(VAR ReservationEntry@1000 : Record 337;VAR ForceModifyShipmentDate@1001 : Boolean;Date@1002 : Date);
+    BEGIN
     END;
 
     BEGIN

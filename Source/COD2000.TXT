@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -454,6 +454,7 @@
       MachineLearningKeyVaultMgmt@1004 : Codeunit 2004;
     BEGIN
       MachineLearningKeyVaultMgmt.GetMachineLearningCredentials(ForecastSecretNameTxt,ApiUri,ApiKey,LimitType,Limit);
+      ApiUri += '/execute?api-version=2.0&details=true';
     END;
 
     BEGIN

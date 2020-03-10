@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Produktion Einrichtung;
                ENU=Manufacturing Setup];
-    ApplicationArea=#Manufacturing;
+    ApplicationArea=#Manufacturing,#Planning;
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table99000765;
@@ -95,7 +95,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nummernseriencode an, der bei der Zuordnung von Nummern zu einem geplanten Fertigungsauftrag verwendet werden soll.;
                            ENU=Specifies the number series code to use when assigning numbers to a planned production order.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Manufacturing,#Planning;
                 SourceExpr="Planned Order Nos." }
 
     { 21  ;2   ;Field     ;
@@ -153,7 +153,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Zeitraum an, der der Vorlaufzeit aller Artikel hinzugefügt wird, für die kein anderer Wert im Feld "Sicherh.-Zuschl. Beschaff.-Zt." angegeben ist.;
                            ENU=Specifies a time period that is added to the lead time of all items that do not have another value specified in the Safety Lead Time field.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Manufacturing,#Planning;
                 SourceExpr="Default Safety Lead Time" }
 
     { 41  ;2   ;Field     ;
@@ -171,7 +171,7 @@
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, von dem die Komponenten eines Fertigungsauftrags entnommen werden sollen.;
                            ENU=Specifies the inventory location from where the production order components are to be taken.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Manufacturing,#Planning;
                 SourceExpr="Components at Location" }
 
     { 4   ;2   ;Field     ;

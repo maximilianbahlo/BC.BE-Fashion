@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -136,43 +136,6 @@
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Ersatzauftrag erstellen;
-                                 ENU=Create Substitute Order];
-                      Description=FN;
-                      OnAction=VAR
-                                 SalesHeader_LT@5079201 : Record 36;
-                                 SalesLine_LT@5079200 : Record 37;
-                                 SubstitureOrderMgt_LC@5079202 : Codeunit 5079393;
-                               BEGIN
-                                 // Fashion...
-                                 SalesLine_LT.RESET;
-                                 GetSelectionFilter_FN(SalesLine_LT);
-                                 SalesHeader_LT.GET("Document Type","Document No.");
-                                 CLEAR(SubstitureOrderMgt_LC);
-                                 SubstitureOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT,SalesLine_LT);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=CalculateLines;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
-                               END;
-                                }
-      { 5079213 ;2   ;Action    ;
-                      CaptionML=[DEU=Reklamationsgründe ändern;
-                                 ENU=Change Return Reason];
-                      OnAction=BEGIN
-                                 ChangeReturnReasonOnPush; //BEDAV SF 04.05.15
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -413,6 +376,7 @@
                 Visible=FALSE;
                 OnValidate=BEGIN
                              NoOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
@@ -441,12 +405,9 @@
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
-                Visible=FALSE }
-
-    { 5079202;2;Field     ;
-                SourceExpr="EAN-Code";
+                Visible=FALSE;
                 OnValidate=BEGIN
-                             EANCodeNoOnAfterValidate;  // Fashion
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -462,7 +423,11 @@
                            ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
@@ -484,38 +449,11 @@
                 ShowMandatory=NOT IsCommentLine;
                 QuickEntry=FALSE }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Lot Code";
-                Visible=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Lot Quantity";
-                Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Lot Quantity (Base)";
-                Visible=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079211;2;Field     ;
-                SourceExpr=Size }
-
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
                            ENU=Specifies the code explaining why the item was returned.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Reason Code" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Return Reason Description" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
@@ -523,8 +461,8 @@
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=LocationCodeVisible;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              LocationCodeOnAfterValidate;
                              DeltaUpdateTotals;
@@ -557,18 +495,14 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
                              DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
 
     { 26  ;2   ;Field     ;
                 Name=Reserved Quantity;
@@ -621,8 +555,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -635,8 +569,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -648,8 +582,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -909,6 +843,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -925,6 +861,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -941,6 +879,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -957,6 +897,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -973,6 +915,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -989,6 +933,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -1213,17 +1159,8 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@409();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
          (xRec."No." <> '')
       THEN
@@ -1304,71 +1241,8 @@
     LOCAL PROCEDURE DeltaUpdateTotals@8();
     BEGIN
       DocumentTotals.SalesDeltaUpdateTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
-    END;
-
-    PROCEDURE "####Fashion#####"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE GetSelectionFilter_FN@5079200(VAR SalesLine_PT@5079210 : Record 37);
-    BEGIN
-      // Fashion...
-      CLEAR(SalesLine_PT);
-      CurrPage.SETSELECTIONFILTER(SalesLine_PT);
-      // ...Fashion
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079202();
-    BEGIN
-      // Fashion...
       CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    LOCAL PROCEDURE EANCodeNoOnAfterValidate@66003();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
-    BEGIN
-      InsertExtendedText(FALSE);
-
-      // Fashion
-      // PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ...PROV
-
-      IF (Type = Type::"Charge (Item)") AND ("EAN-Code" <> xRec."EAN-Code") AND
-         (xRec."EAN-Code" <> '')
-      THEN
-        CurrPage.SAVERECORD;
-
-
-      IF (Reserve = Reserve::Always) AND
-         ("Outstanding Qty. (Base)" <> 0) AND
-         ("EAN-Code" <> xRec."EAN-Code")
-      THEN BEGIN
-        CurrPage.SAVERECORD;
-        AutoReserve;
-        CurrPage.UPDATE(FALSE);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE ChangeReturnReasonOnPush@5079203();
-    VAR
-      SalesLine_LT@66000 : Record 37;
-    BEGIN
-      //BEDAV SF 04.05.15...
-      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
-      IF SalesLine_LT.FINDSET THEN BEGIN
-        ChangeReturnReason_FN(SalesLine_LT);
-      END;
-      //...BEDAV SF 04.05.15
+      SendLineInvoiceDiscountResetNotification;
     END;
 
     LOCAL PROCEDURE ReverseReservedQtySign@7() : Decimal;
@@ -1383,7 +1257,7 @@
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
@@ -1434,6 +1308,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@27(VAR SalesLine@1000 : Record 37;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@14(VAR SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
@@ -1444,11 +1323,6 @@
     END;
 
     BEGIN
-    {
-      Fashion PROV
-      BEDAV SF 04.05.15 Rekl.Gründe im Stapel ändern
-      BEDAV LT 11.08.15 "Return Reason description"
-    }
     END.
   }
 }

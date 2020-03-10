@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -221,14 +221,14 @@
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
+                Visible=DimVisible1 }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
+                Visible=DimVisible2 }
 
     { 11  ;2   ;Field     ;
                 Name=ShortcutDimCode3;
@@ -294,7 +294,7 @@
   CODE
   {
     VAR
-      ShortcutDimCode@1008 : Code[20];
+      ShortcutDimCode@1008 : ARRAY [8] OF Code[20];
       DimVisible1@1007 : Boolean;
       DimVisible2@1006 : Boolean;
       DimVisible3@1005 : Boolean;

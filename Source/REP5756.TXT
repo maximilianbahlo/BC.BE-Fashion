@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -93,28 +93,22 @@
                                       IF FIND('-') THEN
                                         REPEAT
                                           SETRANGE("Serial No.","Serial No.");
-
                                           CALCSUMS("Remaining Quantity");
-
                                           IF "Remaining Quantity" < 0 THEN
                                             ERROR(
                                               STRSUBSTNO(Text005,BuildErrorText) +
                                               STRSUBSTNO(Text009,ItemsWithNegativeInventory.OBJECTID));
-
                                           IF "Remaining Quantity" > 0 THEN
                                             CreateWhseJnlLine;
                                           FIND('+');
                                           SETRANGE("Serial No.");
                                         UNTIL NEXT = 0;
-
                                       FIND('+');
                                       SETRANGE("Lot No.");
                                     UNTIL NEXT = 0;
-
                                   FIND('+');
                                   SETRANGE("Unit of Measure Code")
                                 UNTIL NEXT = 0;
-
                               FIND('+');
                               SETRANGE("Variant Code");
                             UNTIL NEXT = 0;
@@ -243,6 +237,7 @@
       Bin@1003 : Record 7354;
       ItemsWithNegativeInventory@1010 : Report 5757;
       WMSMgt@1019 : Codeunit 7302;
+      UOMMgt@1014 : Codeunit 5402;
       Window@1013 : Dialog;
       LocCode@1000 : Code[10];
       Text001@1042 : TextConst 'DEU=Geben Sie einen Lagerortcode ein.;ENU=Enter a location code.';
@@ -320,9 +315,9 @@
         TempWhseJnlLine."Location Code" := "Location Code";
         TempWhseJnlLine."Registering Date" := TODAY;
         TempWhseJnlLine."Item No." := "Item No.";
-        TempWhseJnlLine.Quantity := ROUND("Remaining Quantity" / "Qty. per Unit of Measure",0.00001);
+        TempWhseJnlLine.Quantity := ROUND("Remaining Quantity" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         TempWhseJnlLine."Qty. (Base)" := "Remaining Quantity";
-        TempWhseJnlLine."Qty. (Absolute)" := ROUND(ABS("Remaining Quantity") / "Qty. per Unit of Measure",0.00001);
+        TempWhseJnlLine."Qty. (Absolute)" := ROUND(ABS("Remaining Quantity") / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         TempWhseJnlLine."Qty. (Absolute, Base)" := ABS("Remaining Quantity");
         TempWhseJnlLine."User ID" := USERID;
         TempWhseJnlLine."Variant Code" := "Variant Code";
@@ -338,11 +333,9 @@
         TempWhseJnlLine."Bin Code" := AdjBinCode;
         TempWhseJnlLine."To Bin Code" := AdjBinCode;
         GetItemUnitOfMeasure("Item No.","Unit of Measure Code");
-        TempWhseJnlLine.Cubage :=
-          TempWhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Cubage;
-        TempWhseJnlLine.Weight :=
-          TempWhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Weight;
-
+        TempWhseJnlLine.Cubage := TempWhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Cubage;
+        TempWhseJnlLine.Weight := TempWhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Weight;
+        OnCreateWhseJnlLineOnBeforeCheck(TempWhseJnlLine,ItemLedgEntry);
         WMSMgt.CheckWhseJnlLine(TempWhseJnlLine,0,0,FALSE);
         TempWhseJnlLine.INSERT;
       END;
@@ -399,6 +392,11 @@
     PROCEDURE SetHideValidationDialog@7380(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseJnlLineOnBeforeCheck@1(VAR WarehouseJournalLine@1000 : Record 7311;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
     END;
 
     BEGIN

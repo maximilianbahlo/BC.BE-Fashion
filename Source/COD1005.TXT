@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
       JobPlanningLine."Lot No." := '';
       JobPlanningLine."Line No." := NextLineNo;
       JobPlanningLine.InitJobPlanningLine;
+      OnBeforeJobPlanningLineInsert(JobPlanningLine);
       JobPlanningLine.INSERT(TRUE);
       EXIT(TRUE);
     END;
@@ -80,11 +81,10 @@
     VAR
       JobPostLine@1002 : Codeunit 1001;
     BEGIN
-      OnBeforeTransferToPlanningLine(JobLedgEntry);
-
       JobLedgEntry.LOCKTABLE;
       IF JobLedgEntry.FIND('-') THEN
         REPEAT
+          OnBeforeTransferToPlanningLine(JobLedgEntry);
           JobLedgEntry.TESTFIELD("Job No.");
           JobLedgEntry.TESTFIELD("Job Task No.");
           JobLedgEntry.TESTFIELD("Entry Type",JobLedgEntry."Entry Type"::Usage);
@@ -461,6 +461,11 @@
           CurrencyCode := GLSetup."LCY Code";
       END;
       EXIT(SELECTSTR(Type + 1,Text009) + ' (' + CurrencyCode + ')');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPlanningLineInsert@16(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -675,7 +675,7 @@
     [External]
     PROCEDURE GetLicenseRemainingDays@11() : Integer;
     VAR
-      DateFilterCalc@1002 : Codeunit 358;
+      DotNet_DateTimeOffset@1002 : Codeunit 3006;
       TenantLicenseState@1007 : Codeunit 2300;
       Now@1001 : DateTime;
       EndDate@1006 : DateTime;
@@ -683,7 +683,7 @@
       MillisecondsPerDay@1005 : BigInteger;
       RemainingDays@1004 : Integer;
     BEGIN
-      Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+      Now := DotNet_DateTimeOffset.ConvertToUtcDateTime(CURRENTDATETIME);
       TenantLicenseState.GetEndDate(EndDate);
       IF EndDate > Now THEN BEGIN
         TimeDuration := EndDate - Now;
@@ -697,14 +697,14 @@
     LOCAL PROCEDURE GetLicenseFullyUsedDays@37() : Integer;
     VAR
       TenantLicenseState@1000 : Codeunit 2300;
-      DateFilterCalc@1002 : Codeunit 358;
+      DotNet_DateTimeOffset@1002 : Codeunit 3006;
       StartDate@1006 : DateTime;
       Now@1001 : DateTime;
       TimeDuration@1003 : Decimal;
       MillisecondsPerDay@1005 : BigInteger;
       FullyUsedDays@1004 : Integer;
     BEGIN
-      Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+      Now := DotNet_DateTimeOffset.ConvertToUtcDateTime(CURRENTDATETIME);
       TenantLicenseState.GetStartDate(StartDate);
       IF StartDate <> 0DT THEN
         IF Now > StartDate THEN BEGIN

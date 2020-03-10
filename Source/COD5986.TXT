@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Currency@1004 : Record 4;
       SalesSetup@1000 : Record 311;
       DimBufMgt@1008 : Codeunit 411;
+      UOMMgt@1010 : Codeunit 5402;
       FALineNo@1001 : Integer;
       RoundingLineNo@1003 : Integer;
       Text016@1007 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
@@ -137,6 +138,9 @@
               GenPostingSetup.GetSalesAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
       END;
       InvPostingBuffer[1].UpdateVATBase(TotalVATBase,TotalVATBaseACY);
+
+      OnAfterFillInvoicePostBuffer(InvPostingBuffer[1],ServiceLine,InvPostingBuffer[2],SuppressCommit);
+
       UpdInvPostingBuffer(InvPostingBuffer,ServiceLine);
     END;
 
@@ -312,9 +316,9 @@
 
       WITH ServiceLine DO BEGIN
         IncrAmount(ServiceLine,TotalServiceLine,ServiceHeader."Prices Including VAT");
-        Increment(TotalServiceLine."Net Weight",ROUND(ServLineQty * "Net Weight",0.00001));
-        Increment(TotalServiceLine."Gross Weight",ROUND(ServLineQty * "Gross Weight",0.00001));
-        Increment(TotalServiceLine."Unit Volume",ROUND(ServLineQty * "Unit Volume",0.00001));
+        Increment(TotalServiceLine."Net Weight",ROUND(ServLineQty * "Net Weight",UOMMgt.WeightRndPrecision));
+        Increment(TotalServiceLine."Gross Weight",ROUND(ServLineQty * "Gross Weight",UOMMgt.WeightRndPrecision));
+        Increment(TotalServiceLine."Unit Volume",ROUND(ServLineQty * "Unit Volume",UOMMgt.CubageRndPrecision));
         Increment(TotalServiceLine.Quantity,ServLineQty);
         IF "Units per Parcel" > 0 THEN
           Increment(
@@ -739,6 +743,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDivideAmount@7(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;QtyType@1004 : 'General,Invoicing,Shipping';ServLineQty@1003 : Decimal;VAR TempVATAmountLine@1005 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1002 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillInvoicePostBuffer@26(VAR InvoicePostBuffer@1000 : Record 49;ServiceLine@1001 : Record 5902;VAR TempInvoicePostBuffer@1002 : TEMPORARY Record 49;SuppressCommit@1003 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -123,7 +123,6 @@
       TypeHelper@1002 : Codeunit 10;
       TargetRecordRef@1004 : RecordRef;
       DocTypeFieldRef@1006 : FieldRef;
-      NoFieldRef@1007 : FieldRef;
     BEGIN
       IF SalesOrderEntityBuffer.ISTEMPORARY OR (NOT GraphMgtGeneralTools.IsApiEnabled) THEN
         EXIT;
@@ -133,13 +132,14 @@
       DocTypeFieldRef := TargetRecordRef.FIELD(SalesHeader.FIELDNO("Document Type"));
       DocTypeFieldRef.VALUE(SalesHeader."Document Type"::Order);
 
-      NoFieldRef := TargetRecordRef.FIELD(SalesHeader.FIELDNO("No."));
-
       TypeHelper.TransferFieldsWithValidate(TempFieldBuffer,SalesOrderEntityBuffer,TargetRecordRef);
 
-      TargetRecordRef.INSERT(TRUE);
+      TargetRecordRef.SETTABLE(SalesHeader);
+      SalesHeader.CopySellToAddressToBillToAddress;
+      SalesHeader.SetDefaultPaymentServices;
+      SalesHeader.INSERT(TRUE);
 
-      SalesOrderEntityBuffer."No." := NoFieldRef.VALUE;
+      SalesOrderEntityBuffer."No." := SalesHeader."No.";
       SalesOrderEntityBuffer.FIND;
     END;
 
@@ -162,10 +162,15 @@
 
       TypeHelper.TransferFieldsWithValidate(TempFieldBuffer,SalesOrderEntityBuffer,TargetRecordRef);
 
+      TargetRecordRef.SETTABLE(SalesHeader);
+      SalesHeader.CopySellToAddressToBillToAddress;
+
       IF Exists THEN
-        TargetRecordRef.MODIFY(TRUE)
-      ELSE
-        TargetRecordRef.INSERT(TRUE);
+        SalesHeader.MODIFY(TRUE)
+      ELSE BEGIN
+        SalesHeader.SetDefaultPaymentServices;
+        SalesHeader.INSERT(TRUE);
+      END;
     END;
 
     [External]

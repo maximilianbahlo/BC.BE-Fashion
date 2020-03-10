@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -109,6 +109,7 @@
           ReservEntry.TESTFIELD("Location Code",PhysInvtOrderLine."Location Code");
           ReservEntry."New Serial No." := ReservEntry."Serial No.";
           ReservEntry."New Lot No." := ReservEntry."Lot No.";
+          OnTransferResEntryToItemJnlLineOnBeforeTransfer(ReservEntry,PhysInvtOrderLine);
 
           Qty :=
             CreateReservEntry.TransferReservEntry(
@@ -122,6 +123,11 @@
               ReservEntry,
               Qty);
         UNTIL (ReservEntry.NEXT = 0) OR (Qty = 0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferResEntryToItemJnlLineOnBeforeTransfer@1(VAR ReservationEntry@1000 : Record 337;PhysInvtOrderLine@1001 : Record 5876);
+    BEGIN
     END;
 
     BEGIN

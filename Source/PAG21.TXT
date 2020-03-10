@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -116,28 +116,6 @@
                       CaptionML=[DEU=D&ebitor;
                                  ENU=&Customer];
                       Image=Customer }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 84      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -1244,8 +1222,33 @@
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Category8;
-                      OnAction=BEGIN
-                                 RunReport(REPORT::"Standard Statement","No.");
+                      OnAction=VAR
+                                 ReportSelections@1002 : Record 77;
+                                 Customer@1003 : Record 18;
+                                 CustomLayoutReporting@1000 : Codeunit 8800;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.OPEN(DATABASE::Customer);
+                                 CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
+                                 CustomLayoutReporting.SetIgnoreRequestParameters(TRUE);
+                                 CustomLayoutReporting.ProcessReportForData(ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),
+                                   DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+                               END;
+                                }
+      { 194     ;1   ;Action    ;
+                      Name=BackgroundStatement;
+                      CaptionML=[DEU=Geplante Aufstellungen;
+                                 ENU=Scheduled Statements];
+                      ToolTipML=[DEU=Planen Sie Debitorenaufstellungen in der Aufgabenwarteschlange.;
+                                 ENU=Schedule Customer Statements in the Job Queue.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Category8;
+                      OnAction=VAR
+                                 CustomLayoutReporting@1170 : Codeunit 8800;
+                               BEGIN
+                                 CustomLayoutReporting.RunReportInBackground;
                                END;
                                 }
     }
@@ -1287,7 +1290,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach einem bestimmten Debitor verwenden können.;
                            ENU=Specifies an alternate name that you can use to search for a customer.];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr="Search Name";
                 Importance=Additional;
                 Visible=FALSE }
@@ -1452,6 +1455,16 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address 2" }
 
+    { 91  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code";
+                OnValidate=BEGIN
+                             IsCountyVisible := FormatAddress.UseCounty("Country/Region Code");
+                           END;
+                            }
+
     { 169 ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Debitors an.;
                            ENU=Specifies the customer's city.];
@@ -1474,16 +1487,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Importance=Promoted }
-
-    { 91  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
-                           ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Country/Region Code";
-                OnValidate=BEGIN
-                             IsCountyVisible := FormatAddress.UseCounty("Country/Region Code");
-                           END;
-                            }
 
     { 125 ;3   ;Field     ;
                 Name=ShowMap;
@@ -2291,6 +2294,7 @@
       CanCancelApprovalForFlow@1047 : Boolean;
       IsSaaS@1048 : Boolean;
       IsCountyVisible@1049 : Boolean;
+      StatementFileNameTxt@1052 : TextConst '@@@=Shortened form of ''Customer Statement'';DEU=Auszug;ENU=Statement';
 
     LOCAL PROCEDURE GetTotalSales@6() : Decimal;
     BEGIN
@@ -2436,16 +2440,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

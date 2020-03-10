@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -156,7 +156,7 @@
                 Image=Cash }
 
     { 2   ;1   ;Group     ;
-                CaptionML=[DEU=Eingehende Dokumente;
+                CaptionML=[DEU=Eingehende Belege;
                            ENU=Incoming Documents];
                 GroupType=CueGroup;
                 ActionList=ACTIONS

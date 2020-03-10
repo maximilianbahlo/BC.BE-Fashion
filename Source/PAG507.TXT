@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -625,7 +625,7 @@
                                ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",WORKDATE);
                                IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
                                  VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
-                                 CurrPage.UPDATE;
+                                 SaveInvoiceDiscountAmount;
                                END;
                                CLEAR(ChangeExchangeRate);
                              END;
@@ -889,13 +889,13 @@
                 GroupType=Group }
 
     { 23  ;3   ;Field     ;
-                Name=BilltoOptions;
+                Name=BillToOptions;
                 CaptionML=[DEU=Rech. an;
                            ENU=Bill-to];
                 ToolTipML=[DEU=Gibt den Debitor an, an den Sie die Verkaufsrechnung senden. Standard (Debitor). Identisch mit dem Debitor auf der Verkaufsrechnung. Anderer Debitor: In den Feldern unten festgelegter Debitor.;
                            ENU=Specifies the customer that the sales invoice will be sent to. Default (Customer): The same as the customer on the sales invoice. Another Customer: Any customer that you specify in the fields below.];
-                OptionCaptionML=[DEU=Standard (Debitor),Anderer Debitor;
-                                 ENU=Default (Customer),Another Customer];
+                OptionCaptionML=[DEU=Standard (Debitor),Anderer Debitor,Benutzerdefinierte Adresse;
+                                 ENU=Default (Customer),Another Customer,Custom Address];
                 ApplicationArea=#Suite;
                 SourceExpr=BillToOptions;
                 OnValidate=BEGIN
@@ -909,7 +909,7 @@
                             }
 
     { 43  ;3   ;Group     ;
-                Visible=BillToOptions = BillToOptions::"Another Customer";
+                Visible=NOT (BillToOptions = BillToOptions::"Default (Customer)");
                 GroupType=Group }
 
     { 18  ;4   ;Field     ;
@@ -920,6 +920,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Name";
                 Importance=Promoted;
+                Enabled=BillToOptions = BillToOptions::"Another Customer";
+                Editable=BillToOptions = BillToOptions::"Another Customer";
                 OnValidate=VAR
                              ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
                            BEGIN
@@ -940,8 +942,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Address";
                 Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                 QuickEntry=FALSE }
 
     { 22  ;4   ;Field     ;
@@ -952,8 +954,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Address 2";
                 Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                 QuickEntry=FALSE }
 
     { 89  ;4   ;Field     ;
@@ -964,8 +966,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Post Code";
                 Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                 QuickEntry=FALSE }
 
     { 24  ;4   ;Field     ;
@@ -976,8 +978,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to City";
                 Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                 QuickEntry=FALSE }
 
     { 127 ;4   ;Field     ;
@@ -988,8 +990,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Contact No.";
                 Importance=Additional;
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.") }
 
     { 26  ;4   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -998,8 +1000,8 @@
                            ENU=Specifies the name of the contact person at the billing address];
                 ApplicationArea=#Suite;
                 SourceExpr="Bill-to Contact";
-                Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Enabled=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
+                Editable=(BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.") }
 
     { 1907468901;1;Group  ;
                 CaptionML=[DEU=Außenhandel;
@@ -1133,12 +1135,21 @@
       ShowWorkflowStatus@1002 : Boolean;
       CanCancelApprovalForRecord@1003 : Boolean;
       ShipToOptions@1011 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';
-      BillToOptions@1004 : 'Default (Customer),Another Customer';
+      BillToOptions@1004 : 'Default (Customer),Another Customer,Custom Address';
       EmptyShipToCodeErr@1012 : TextConst 'DEU=Das Feld "Code" darf nur leer sein, wenn Sie im Feld "Lief. an" die Option "Benutzerdefinierte Adresse" auswählen.;ENU=The Code field can only be empty if you select Custom Address in the Ship-to field.';
 
     LOCAL PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
       CurrPage.SalesLines.PAGE.ApproveCalcInvDisc;
+    END;
+
+    LOCAL PROCEDURE SaveInvoiceDiscountAmount@14();
+    VAR
+      DocumentTotals@1000 : Codeunit 57;
+    BEGIN
+      CurrPage.SAVERECORD;
+      DocumentTotals.SalesRedistributeInvoiceDiscountAmountsOnDocument(Rec);
+      CurrPage.UPDATE(FALSE);
     END;
 
     LOCAL PROCEDURE SalespersonCodeOnAfterValidate@19011896();

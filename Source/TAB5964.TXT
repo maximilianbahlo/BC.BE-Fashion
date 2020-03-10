@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -393,8 +393,15 @@
 
                                                    CaptionML=[DEU=Gutschriftsdatum;
                                                               ENU=Credit Memo Date] }
-    { 20  ;   ;Contract Expiration Date;Date      ;OnValidate=BEGIN
+    { 20  ;   ;Contract Expiration Date;Date      ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
                                                                 TestStatusOpen;
+
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateContractExpirationDate(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
 
                                                                 TESTFIELD(Credited,FALSE);
 
@@ -470,8 +477,16 @@
                                                               ENU=Line Value];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1 }
-    { 23  ;   ;Line Discount %     ;Decimal       ;OnValidate=BEGIN
+    { 23  ;   ;Line Discount %     ;Decimal       ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
                                                                 TestStatusOpen;
+
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateLineDiscountPercent(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 Currency.InitRoundingPrecision;
                                                                 "Line Value" := ROUND("Line Value",Currency."Amount Rounding Precision");
                                                                 "Line Amount" :=
@@ -564,9 +579,7 @@
   }
   KEYS
   {
-    {    ;Contract Type,Contract No.,Line No.     ;SumIndexFields=Line Amount,Profit;
-                                                   MaintainSIFTIndex=No;
-                                                   Clustered=Yes }
+    {    ;Contract Type,Contract No.,Line No.     ;Clustered=Yes }
     {    ;Contract No.,Line No.,Contract Type      }
     {    ;Service Item No.,Contract Status         }
     {    ;Contract Type,Contract No.,Credited,New Line;
@@ -645,6 +658,8 @@
       TESTFIELD("Service Item No.");
       IF "Service Item No." <> ServItem."No." THEN
         ServItem.GET("Service Item No.");
+
+      OnAfterGetServiceItem(Rec,ServItem);
     END;
 
     [External]
@@ -714,6 +729,8 @@
         EXIT;
       GetServContractHeader;
       ServContractHeader.TESTFIELD("Change Status",ServContractHeader."Change Status"::Open);
+
+      OnAfterTestStatusOpen(Rec,CurrFieldNo);
     END;
 
     [External]
@@ -854,7 +871,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetServiceItem@18(ServiceContractLine@1000 : Record 5964;VAR ServiceItem@1001 : Record 5940);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSetupNewLine@10(VAR ServiceContractLine@1000 : Record 5964;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestStatusOpen@17(ServiceContractLine@1000 : Record 5964;CurrentFieldNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateContractExpirationDate@15(VAR ServiceContractLine@1000 : Record 5964;VAR xServiceContractLine@1001 : Record 5964;CurrentFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateLineDiscountPercent@13(VAR ServiceContractLine@1000 : Record 5964;VAR xServiceContractLine@1001 : Record 5964;CurrentFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

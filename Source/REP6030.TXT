@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -72,9 +72,13 @@
                                Counter2 := 0;
                                CounterBreak := ROUND(CounterTotal / 100,1,'>');
                                Currency.InitRoundingPrecision;
+
+                               OnAfterServiceContractHeaderOnPreDataItem("Service Contract Header",PostingDate,InvoiceToDate);
                              END;
 
                OnAfterGetRecord=BEGIN
+                                  OnBeforeServiceContractHeaderOnAfterGetRecord("Service Contract Header");
+
                                   Counter1 := Counter1 + 1;
                                   Counter2 := Counter2 + 1;
                                   IF Counter2 >= CounterBreak THEN BEGIN
@@ -120,6 +124,8 @@
                                         ResultDescription := '';
                                   END;
                                   ServContractMgt.FinishCodeunit;
+
+                                  OnAfterServiceContractHeaderOnAfterGetRecord("Service Contract Header",InvoiceNo);
                                 END;
 
                OnPostDataItem=BEGIN
@@ -130,6 +136,8 @@
                                     ELSE
                                       MESSAGE(Text011,NoOfInvoices);
                                 END;
+
+                                OnAfterServiceContractHeaderOnPostDataItem;
                               END;
 
                ReqFilterFields=Bill-to Customer No.,Contract No. }
@@ -246,6 +254,26 @@
     PROCEDURE SetHideDialog@3(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServiceContractHeaderOnPreDataItem@4(VAR ServiceContractHeader@1000 : Record 5965;PostingDate@1001 : Date;InvoiceToDate@1002 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServiceContractHeaderOnAfterGetRecord@6(VAR ServiceContractHeader@1000 : Record 5965;InvoiceNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServiceContractHeaderOnPostDataItem@7();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceContractHeaderOnAfterGetRecord@5(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
     END;
 
     BEGIN

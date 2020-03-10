@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,7 +21,15 @@
       NoSeries@1002 : Record 308;
       SalesNoSeriesSetup@1001 : Page 1401;
       DocNoSeries@1004 : Code[20];
+      IsHandled@1005 : Boolean;
+      IsVisible@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeSalesDocumentNoIsVisible(DocType,DocNo,IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       IF DocNo <> '' THEN
         EXIT(FALSE);
 
@@ -42,7 +50,15 @@
       NoSeries@1002 : Record 308;
       PurchaseNoSeriesSetup@1001 : Page 1402;
       DocNoSeries@1004 : Code[20];
+      IsHandled@1006 : Boolean;
+      IsVisible@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforePurchaseDocumentNoIsVisible(DocType,DocNo,IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       IF DocNo <> '' THEN
         EXIT(FALSE);
 
@@ -61,7 +77,15 @@
     PROCEDURE TransferOrderNoIsVisible@24() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeTransferOrderNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineTransferOrderSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -70,7 +94,15 @@
     PROCEDURE CustomerNoIsVisible@4() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeCustomerNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineCustomerSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -79,7 +111,15 @@
     PROCEDURE VendorNoIsVisible@21() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeVendorNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineVendorSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -88,7 +128,15 @@
     PROCEDURE ItemNoIsVisible@22() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeItemNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineItemSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -97,7 +145,15 @@
     PROCEDURE FixedAssetNoIsVisible@8() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeFixedAssetNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineFixedAssetSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -106,7 +162,15 @@
     PROCEDURE EmployeeNoIsVisible@18() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeEmployeeNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineEmployeeSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -115,7 +179,15 @@
     PROCEDURE BankAccountNoIsVisible@23() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeBankAccountNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineBankAccountSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -124,7 +196,15 @@
     PROCEDURE ResourceNoIsVisible@26() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeResourceNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineResourceSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -133,7 +213,15 @@
     PROCEDURE JobNoIsVisible@27() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeJobNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineJobSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -142,7 +230,15 @@
     PROCEDURE ContactNoIsVisible@28() : Boolean;
     VAR
       NoSeriesCode@1004 : Code[20];
+      IsHandled@1001 : Boolean;
+      IsVisible@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVisible := FALSE;
+      OnBeforeContactNoIsVisible(IsVisible,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsVisible);
+
       NoSeriesCode := DetermineContactSeriesNo;
       EXIT(ForceShowNoSeriesForDocNo(NoSeriesCode));
     END;
@@ -436,6 +532,66 @@
           CheckNumberSeries(RecRef,NoSeriesCode,FieldNo);
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesDocumentNoIsVisible@33(DocType@1001 : Option;DocNo@1000 : Code[20];VAR IsVisible@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchaseDocumentNoIsVisible@36(DocType@1001 : Option;DocNo@1000 : Code[20];VAR IsVisible@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferOrderNoIsVisible@35(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCustomerNoIsVisible@41(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVendorNoIsVisible@43(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemNoIsVisible@45(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFixedAssetNoIsVisible@48(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEmployeeNoIsVisible@50(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBankAccountNoIsVisible@52(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeResourceNoIsVisible@54(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobNoIsVisible@56(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeContactNoIsVisible@60(VAR IsVisible@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -347,6 +347,8 @@
     VAR
       GLAcc@1003 : Record 15;
     BEGIN
+      OnBeforeCheckGLAcc(GLEntry);
+
       GLAcc.GET(GLEntry."G/L Account No.");
       CheckPostingDate(GLEntry."Posting Date",GLEntry.TABLECAPTION,GLEntry."Entry No.");
       GLAcc.TESTFIELD(Blocked,FALSE);
@@ -1393,6 +1395,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckEntries@46(ReversalEntry@1000 : Record 179;TableID@1001 : Integer;VAR SkipCheck@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckGLAcc@78(VAR GLEntry@1000 : Record 17);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -57,7 +57,7 @@
       AllowRecordUsageTxt@1036 : TextConst 'DEU=Entfernt eine Datensatzeinschränkung.;ENU=Remove record restriction.';
       RestrictUsageDetailsTxt@1037 : TextConst '@@@=The restriction was imposed by the PIW workflow, Purchase Invoice Workflow.;DEU=Die Einschränkung wurde vom Workflow %1, %2 auferlegt.;ENU=The restriction was imposed by the %1 workflow, %2.';
       MarkReadyForOCRTxt@1031 : TextConst 'DEU=Kennzeichnen Sie den eingehenden Beleg als "Bereit für OCR".;ENU=Mark the incoming document ready for OCR.';
-      SendToOCRTxt@1040 : TextConst 'DEU=Sendet das eingehende Dokument an OCR.;ENU=Send the incoming document to OCR.';
+      SendToOCRTxt@1040 : TextConst 'DEU=Sendet den eingehenden Beleg an OCR.;ENU=Send the incoming document to OCR.';
       ReceiveFromOCRTxt@1042 : TextConst 'DEU=Eingehenden Beleg von OCR empfangen.;ENU=Receive the incoming document from OCR.';
       CreateDocFromIncomingDocTxt@1045 : TextConst 'DEU=Erstellt einen Einkaufsbeleg aus einem eingehenden Beleg.;ENU=Create a purchase document from an incoming document.';
       CreateReleasedDocFromIncomingDocTxt@1047 : TextConst 'DEU=Erstellt einen freigegebenen Einkaufsbeleg aus einem eingehenden Beleg.;ENU=Create a released purchase document from an incoming document.';
@@ -334,7 +334,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnExecuteWorkflowResponse@47(VAR ResponseExecuted@1000 : Boolean;Variant@1002 : Variant;xVariant@1003 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504);
+    LOCAL PROCEDURE OnExecuteWorkflowResponse@47(VAR ResponseExecuted@1000 : Boolean;VAR Variant@1002 : Variant;xVariant@1003 : Variant;ResponseWorkflowStepInstance@1001 : Record 1504);
     BEGIN
     END;
 

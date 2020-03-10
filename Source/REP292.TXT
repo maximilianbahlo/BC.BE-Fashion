@@ -2,25 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.04;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Verkaufsbeleg kopieren;
                ENU=Copy Sales Document];
     ProcessingOnly=Yes;
-    OnPreReport=VAR
-                  Text001_L@5079200 : TextConst;
-                BEGIN
+    OnPreReport=BEGIN
                   SalesSetup.GET;
                   CopyDocMgt.SetProperties(
                     IncludeHeader,RecalculateLines,FALSE,FALSE,FALSE,SalesSetup."Exact Cost Reversing Mandatory",FALSE);
-
-                  CopyDocMgt.SetCopyOnlyHeader_FN(CopyOnlyHeader_G);  // Fashion
-
                   CopyDocMgt.SetArchDocVal(DocNoOccurrence,DocVersionNo);
+
+                  OnPreReportOnBeforeCopySalesDoc(CopyDocMgt);
+
                   CopyDocMgt.CopySalesDoc(DocType,DocNo,SalesHeader);
                 END;
 
@@ -81,6 +79,12 @@
                    OnAfterOpenPage;
                  END;
 
+      OnQueryClosePage=BEGIN
+                         IF CloseAction = ACTION::OK THEN
+                           IF DocNo = '' THEN
+                             ERROR(DocNoNotSerErr)
+                       END;
+
     }
     CONTROLS
     {
@@ -122,7 +126,8 @@
                   OnLookup=BEGIN
                              LookupDocNo;
                            END;
-                            }
+
+                  ShowMandatory=TRUE }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.-Häufigkeit;
@@ -188,25 +193,6 @@
                   OnValidate=BEGIN
                                IF (DocType = DocType::"Posted Shipment") OR (DocType = DocType::"Posted Return Receipt") THEN
                                  RecalculateLines := TRUE;
-
-                               // Fashion beterna BL 16.05.2017 (#916) ...
-                               IF NOT RecalculateLines AND NOT IncludeHeader THEN BEGIN
-                                 IncludeHeader := TRUE;
-                               END;
-                               // ...Fashion beterna BL 16.05.2017
-                             END;
-                              }
-
-      { 5079200;2;Field     ;
-                  Name=OnlyDocHeader;
-                  CaptionML=[DEU=Nur Belegkopf;
-                             ENU=Only Document Header];
-                  SourceExpr=CopyOnlyHeader_G;
-                  OnValidate=BEGIN
-                               // Fashion...
-                               IF CopyOnlyHeader_G THEN
-                                 IncludeHeader := TRUE;
-                               // ...Fashion
                              END;
                               }
 
@@ -237,7 +223,7 @@
       Text003@1004 : TextConst 'DEU=Angebot,Rahmenauftrag,Auftrag,Rechnung,Reklamation,Gutschrift,Geb. Lieferung,Geb. Rechnung,Geb. Rücksendung,Geb. Gutschrift;ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
       DocNoOccurrence@1031 : Integer;
       DocVersionNo@1032 : Integer;
-      CopyOnlyHeader_G@1119402000 : Boolean;
+      DocNoNotSerErr@1005 : TextConst 'DEU=Wählen Sie zum Fortfahren eine Belegnummer aus, oder wählen Sie "Abbrechen", um die Seite zu schließen.;ENU=Select a document number to continue, or choose Cancel to close the page.';
 
     [External]
     PROCEDURE SetSalesHeader@2(VAR NewSalesHeader@1000 : Record 36);
@@ -326,11 +312,7 @@
 
       OnBeforeValidateIncludeHeader(IncludeHeader);
       ValidateIncludeHeader;
-
-      // Fashion...
-      IF CopyOnlyHeader_G THEN
-        IncludeHeader := TRUE;
-      // ...Fashion
+      OnAfterValidateIncludeHeader(IncludeHeader,RecalculateLines);
     END;
 
     LOCAL PROCEDURE LookupDocNo@3();
@@ -476,14 +458,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterValidateIncludeHeader@14(VAR IncludeHeader@1000 : Boolean;VAR RecalculateLines@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeValidateIncludeHeader@1016(VAR DoIncludeHeader@1000 : Boolean);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnPreReportOnBeforeCopySalesDoc@7(VAR CopyDocumentMgt@1000 : Codeunit 6620);
     BEGIN
-    {
-      beterna BL 16.05.2017 : IncludeHeader und RecalculateLines dürfen nicht beide "Nein" sein (#916) -> Anp. in Request Page
-    }
+    END;
+
+    BEGIN
     END.
   }
   RDLDATA

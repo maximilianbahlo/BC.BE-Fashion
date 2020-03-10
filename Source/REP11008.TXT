@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVDE10.00;
+    Version List=NAVDE14.01;
   }
   PROPERTIES
   {
@@ -143,7 +143,7 @@
         PADSTR(VATReportHeader."VAT Registration No.",11) +
         GetReportType(VATReportLine,VATReportHeader) +
         GetReportPeriod(VATReportHeader) +
-        PADSTR(VATReportLine."VAT Registration No.",14) +
+        PADSTR(GetVATRegNo(VATReportLine),14) +
         FormatBaseForExport(VATReportLine,12) +
         GetTurnoverType(VATReportLine) +
         GetNotice(VATReportHeader) +
@@ -314,6 +314,19 @@
         SETRANGE("Line Type","Line Type"::Cancellation);
         EXIT(COUNT);
       END;
+    END;
+
+    LOCAL PROCEDURE GetVATRegNo@1140023(VATReportLine@1140000 : Record 741) : Text[14];
+    VAR
+      CountryRegion@1140001 : Record 9;
+      VATRegNo@1140002 : Text;
+    BEGIN
+      VATRegNo := VATReportLine."VAT Registration No.";
+      CountryRegion.GET(VATReportLine."Country/Region Code");
+      IF COPYSTR(VATRegNo,1,STRLEN(CountryRegion."EU Country/Region Code")) = CountryRegion."EU Country/Region Code" THEN
+        VATRegNo := COPYSTR(VATRegNo,STRLEN(CountryRegion."EU Country/Region Code") + 1);
+      EXIT(
+        COPYSTR(FORMAT(CountryRegion."EU Country/Region Code",2) + VATRegNo,1,14));
     END;
 
     PROCEDURE FormatDate@1140002(Date@1140000 : Date) : Text[8];

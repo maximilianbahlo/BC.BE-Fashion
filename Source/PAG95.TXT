@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -251,16 +251,6 @@
                                  ShowNonstockItems;
                                END;
                                 }
-      { 5079300 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
-                               END;
-                                }
       { 43      ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -430,6 +420,7 @@
                 OnValidate=BEGIN
                              CrossReferenceNoOnAfterValidat;
                              NoOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
@@ -439,6 +430,18 @@
                            OnCrossReferenceNoOnLookup(Rec);
                          END;
                           }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             VariantCodeOnAfterValidate;
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass ein Ersatzartikel für den Artikel in der Verkaufszeile verfügbar ist.;
@@ -459,7 +462,11 @@
                            ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
@@ -480,38 +487,16 @@
 
                 ShowMandatory=NOT IsCommentLine }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Planning;
-                SourceExpr="Variant Code";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             VariantCodeOnAfterValidate
-                           END;
-                            }
-
-    { 5079203;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
                            ENU=Specifies the inventory location from which the items sold should be picked and where the inventory decrease is registered.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              LocationCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -521,8 +506,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
                            END;
@@ -534,8 +519,8 @@
                            ENU=Specifies how many units of the sales line quantity that you want to supply by assembly.];
                 ApplicationArea=#Assembly;
                 SourceExpr="Qty. to Assemble to Order";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 StyleExpr=ItemChargeStyleExpression;
                 OnValidate=BEGIN
                              CurrPage.SAVERECORD;
@@ -589,8 +574,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -603,15 +588,12 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
                             }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Suggested Retail Price" }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
@@ -619,8 +601,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -671,6 +653,7 @@
                 Editable=FALSE;
                 OnValidate=BEGIN
                              UpdatePage;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -680,9 +663,6 @@
                 ApplicationArea=#ItemCharges;
                 SourceExpr="Allow Item Charge Assignment";
                 Visible=FALSE }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Shipment Date" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikelzuschlags/-abschlags an, die einer Zeile zugeordnet werden.;
@@ -775,7 +755,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible3;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                             ValidateShortcutDimension(3);
                            END;
                             }
 
@@ -789,7 +769,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible4;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                             ValidateShortcutDimension(4);
                            END;
                             }
 
@@ -803,7 +783,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible5;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                             ValidateShortcutDimension(5);
                            END;
                             }
 
@@ -817,7 +797,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible6;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                             ValidateShortcutDimension(6);
                            END;
                             }
 
@@ -831,7 +811,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible7;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                             ValidateShortcutDimension(7);
                            END;
                             }
 
@@ -845,7 +825,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible8;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                             ValidateShortcutDimension(8);
                            END;
                             }
 
@@ -1062,22 +1042,6 @@
       SalesPriceCalcMgt.GetSalesLineLineDisc(SalesHeader,Rec);
     END;
 
-    PROCEDURE MatrixOpenPrefacing_FN@5079200();
-    VAR
-      MatrixLine_LT@5079200 : Record 5079331;
-      SalesLineMatrix_LP@5079201 : Page 5079331;
-    BEGIN
-      // Fashion...
-      TESTFIELD(Type,Type::Item);
-      TESTFIELD("No.");
-      MatrixLine_LT.CreateLines(Rec,TRUE);
-      COMMIT;
-      SalesLineMatrix_LP.DefPrefacing(Rec,TRUE);
-      SalesLineMatrix_LP.RUNMODAL;
-      CLEAR(SalesLineMatrix_LP);
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE ShowLineComments@11();
     BEGIN
       ShowLineComments;
@@ -1141,7 +1105,7 @@
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
@@ -1169,6 +1133,8 @@
     LOCAL PROCEDURE DeltaUpdateTotals@28();
     BEGIN
       DocumentTotals.SalesDeltaUpdateTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      CurrPage.SAVERECORD;
+      SendLineInvoiceDiscountResetNotification;
     END;
 
     LOCAL PROCEDURE UpdateTypeText@24();
@@ -1205,6 +1171,21 @@
       CLEAR(DimMgt);
     END;
 
+    LOCAL PROCEDURE ValidateShortcutDimension@7(DimIndex@1000 : Integer);
+    VAR
+      AssembleToOrderLink@1001 : Record 904;
+    BEGIN
+      ValidateShortcutDimCode(DimIndex,ShortcutDimCode[DimIndex]);
+      AssembleToOrderLink.UpdateAsmDimFromSalesLine(Rec);
+
+      OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,DimIndex);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@27(VAR SalesLine@1000 : Record 37;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@18(VAR SalesLine@1000 : Record 37);
     BEGIN
@@ -1216,21 +1197,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 23.04.15 Felder ein/aus
-      BEDAV BL 18.03.2016 Empf. VK Preis eingeblendet
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      MPS  01.12.06   Mixed Purchase/Sale
-                      - New Field:
-                        Gen. Posting Type
-      -----------------------------------------------------
-    }
     END.
   }
 }

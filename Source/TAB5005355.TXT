@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.03;
   }
   PROPERTIES
   {
     ObsoleteState=Pending;
     ObsoleteReason=Merged to W1;
-    CaptionML=[DEU=Geb. Inventurauftragszeile;
+    CaptionML=[DEU=Position des gebuchten physischen Bestandsauftrags;
                ENU=Posted Phys. Invt. Order Line];
   }
   FIELDS

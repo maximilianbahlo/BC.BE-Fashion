@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -44,8 +44,7 @@
                DataItemTable=Table7303;
                DataItemTableFilter=Receive=CONST(No),
                                    Ship=CONST(No),
-                                   Pick=CONST(No),
-                                   Put Away=CONST(No);
+                                   Pick=CONST(No);
                DataItemLink=Code=Warehouse_Entry."Bin Type Code";
                DataItemLinkType=Exclude Row If No Match }
 

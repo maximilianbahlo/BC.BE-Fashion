@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -55,7 +55,15 @@
     VAR
       SegCriteriaLine@1007 : Record 5097;
       NextLineNo@1008 : Integer;
+      IsHandled@1009 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertCriteriaAction(
+        SegmentNo,CalledFromReportNo,AllowExistingContacts,ExpandContact,AllowCompanyWithPersons,IgnoreExclusion,EntireCompanies,
+        IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SegCriteriaLine.LOCKTABLE;
       SegCriteriaLine.SETRANGE("Segment No.",SegmentNo);
       IF SegCriteriaLine.FINDLAST THEN
@@ -186,6 +194,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSegCriteriaFilter@7(TableNo@1001 : Integer;View@1000 : Text[250];VAR Filters@1002 : Text[250]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertCriteriaAction@8(SegmentNo@1006 : Code[20];CalledFromReportNo@1005 : Integer;AllowExistingContacts@1004 : Boolean;ExpandContact@1003 : Boolean;AllowCompanyWithPersons@1002 : Boolean;IgnoreExclusion@1001 : Boolean;EntireCompanies@1000 : Boolean;VAR IsHandled@1007 : Boolean);
     BEGIN
     END;
 

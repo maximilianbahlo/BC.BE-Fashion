@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -30,7 +30,13 @@
       UserSetupManagement@1001 : Codeunit 5700;
       TableID@1002 : ARRAY [10] OF Integer;
       No@1003 : ARRAY [10] OF Code[20];
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeRunCheck(ResJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       GLSetup.GET;
       WITH ResJnlLine DO BEGIN
         IF EmptyLine THEN
@@ -79,6 +85,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterRunCheck@2(VAR ResJournalLine@1000 : Record 207);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunCheck@3(VAR ResJournalLine@1000 : Record 207;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

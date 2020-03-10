@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,8 @@
             NextLineNo@1004 : Integer;
             LineSpacing@1005 : Integer;
             BaseQtyToPost@1006 : Decimal;
+            SkipRecord@1008 : Boolean;
+            IsLastOperation@1009 : Boolean;
           BEGIN
             IF ("Order Type" <> "Order Type"::Production) OR ("Order No." = '') THEN
               EXIT;
@@ -87,7 +89,9 @@
                     CostCalcMgt.CalcActOutputQtyBase(ProdOrderLine,ProdOrderRtngLine);
                   OnAfterCalcBaseQtyToPost(ProdOrderRtngLine,BaseQtyToPost);
                   IF BaseQtyToPost > 0 THEN BEGIN
-                    OnBeforeInsertOutputJnlLineWithRtngLine(Rec,ProdOrderLine);
+                    SkipRecord := FALSE;
+                    IsLastOperation := ProdOrderRtngLine."Next Operation No." = '';
+                    OnBeforeInsertOutputJnlLineWithRtngLine(Rec,ProdOrderLine,SkipRecord,IsLastOperation,ProdOrderRtngLine);
                     InsertOutputJnlLine(
                       Rec,NextLineNo,LineSpacing,
                       ProdOrderLine."Line No.",
@@ -99,8 +103,8 @@
                       ProdOrderRtngLine."Operation No.",
                       ProdOrderLine."Unit of Measure Code",
                       BaseQtyToPost / ProdOrderLine."Qty. per Unit of Measure",
-                      (ProdOrderRtngLine."Next Operation No." = ''));
-                    IF ProdOrderRtngLine."Next Operation No." = '' THEN
+                      IsLastOperation);
+                    IF IsLastOperation THEN
                       ItemTrackingMgt.CopyItemTracking(ProdOrderLine.RowID1,LastItemJnlLine.RowID1,FALSE);
                   END;
                 UNTIL ProdOrderRtngLine.NEXT = 0;
@@ -190,7 +194,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertOutputJnlLineWithRtngLine@1(ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406);
+    LOCAL PROCEDURE OnBeforeInsertOutputJnlLineWithRtngLine@1(ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406;VAR SkipRecord@1002 : Boolean;VAR IsLastOperation@1003 : Boolean;ProdOrderRoutingLine@1004 : Record 5409);
     BEGIN
     END;
 

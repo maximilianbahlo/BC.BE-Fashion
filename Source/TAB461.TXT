@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -130,21 +130,10 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 5079200;;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079201;;Source Document Line No.;Integer   ;CaptionML=[DEU=Herkunftsbelegzeilennr.;
-                                                              ENU=Source Document Line No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079202;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;G/L Account No.,Job No.,Tax Area Code,Tax Liable,Tax Group Code,Invoice Rounding,Adjustment,Line No.,Dimension Set ID;
-                                                   SumIndexFields=Amount,Amount Incl. VAT;
                                                    Clustered=Yes }
     {    ;Adjustment                               }
   }
@@ -352,11 +341,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 new fields 5079200..5079202
-    }
     END.
   }
 }

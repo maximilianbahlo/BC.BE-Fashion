@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -66,6 +66,13 @@
       UserPlan.SETRANGE("User Security ID",UserSecurityID);
       IF NOT UserPlan.FINDSET THEN BEGIN
         UserGroupsAdded := FALSE;
+        EXIT;
+      END;
+
+      // If intelligent cloud is enabled, then assign the intelligent cloud user group
+      IF IsIntelligentCloud THEN BEGIN
+        AddUserToUserGroup(UserSecurityID,IntelligentCloudTok,Company);
+        UserGroupsAdded := TRUE;
         EXIT;
       END;
 
@@ -188,20 +195,16 @@
     END;
 
     [External]
-    PROCEDURE UpdateUserAccessForSaaS@16(UserSID@1000 : GUID);
+    PROCEDURE UpdateUserAccessForSaaS@16(UserSID@1000 : GUID) UserGroupsAdded : Boolean;
     BEGIN
       IF NOT AllowUpdateUserAccessForSaaS(UserSID) THEN
         EXIT;
 
-      // Only remove SUPER if other permissions are granted (to avoid user lockout)
       IF AddUserToDefaultUserGroups(UserSID) THEN BEGIN
         AssignDefaultRoleCenterToUser(UserSID);
-        RemoveSUPERPermissionSetFromUserIfMoreSupersExist(UserSID);
+        UserGroupsAdded := TRUE;
         StoreUserFirstLogin(UserSID);
       END;
-
-      IF IsIntelligentCloud AND NOT IsSuper(UserSID) THEN
-        RemoveExistingPermissionsAndAddIntelligentCloud(UserSID,COMPANYNAME);
     END;
 
     LOCAL PROCEDURE AllowUpdateUserAccessForSaaS@15(UserSID@1000 : GUID) : Boolean;
@@ -224,14 +227,16 @@
       // Don't demote users which don't come from Office365 (have no plans assigned)
       // Note: all users who come from O365, if they don't have a plan, they don't get a license (hence, no SUPER role)
       UserPlan.SETRANGE("User Security ID",User."User Security ID");
-      IF NOT UserPlan.FINDFIRST THEN
+      IF NOT UserPlan.FINDSET THEN
         EXIT(FALSE);
 
-      // Don't demote users then have a invalid plan likely comming from 1.5
-      IF NOT Plan.GET(UserPlan."Plan ID") THEN
-        EXIT(FALSE);
-      IF Plan."Role Center ID" = 0 THEN
-        EXIT(FALSE);
+      // Don't demote users that have an invalid plan(likely comming from 1.5)
+      REPEAT
+        IF NOT Plan.GET(UserPlan."Plan ID") THEN
+          EXIT(FALSE);
+        IF Plan."Role Center ID" = 0 THEN
+          EXIT(FALSE);
+      UNTIL UserPlan.NEXT = 0;
 
       EXIT(TRUE);
     END;
@@ -350,7 +355,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE RemoveSUPERPermissionSetFromUserIfMoreSupersExist@2(UserSID@1000 : GUID);
+    PROCEDURE RemoveSUPERPermissionSetFromUserIfMoreSupersExist@2(UserSID@1000 : GUID);
     BEGIN
       IF IsUserAdmin(UserSID) THEN
         EXIT;

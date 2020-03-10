@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -65,28 +65,6 @@
                       CaptionML=[DEU=A&nfrage;
                                  ENU=&Quote];
                       Image=Quote }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -939,7 +917,7 @@
                                  ENU=Default (Company Address),Location,Customer Address,Custom Address];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ShipToOptions;
-                Visible=ShowShippingOptionsWithLocation;
+                HideValue=NOT ShowShippingOptionsWithLocation AND (ShipToOptions = ShipToOptions::Location);
                 OnValidate=BEGIN
                              ValidateShippingOption;
                            END;
@@ -955,7 +933,7 @@
                                  ENU=Default (Company Address),,Customer Address,Custom Address];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ShipToOptions;
-                Visible=NOT ShowShippingOptionsWithLocation;
+                Visible=FALSE;
                 HideValue=ShowShippingOptionsWithLocation AND (ShipToOptions = ShipToOptions::Location);
                 OnValidate=BEGIN
                              ValidateShippingOption
@@ -1077,8 +1055,8 @@
                            ENU=Pay-to];
                 ToolTipML=[DEU=Gibt den Kreditor an, an den der Einkaufsbeleg gezahlt wird. Standard (Kreditor): Identisch mit den Kreditor auf dem Einkaufsbeleg. Anderer Kreditor: Kreditoren, die Sie in den Feldern unten angeben.;
                            ENU=Specifies the vendor that the purchase document will be paid to. Default (Vendor): The same as the vendor on the purchase document. Another Vendor: Any vendor that you specify in the fields below.];
-                OptionCaptionML=[DEU=Standard (Kreditor),Anderer Kreditor;
-                                 ENU=Default (Vendor),Another Vendor];
+                OptionCaptionML=[DEU=Standard (Kreditor),Anderer Kreditor,Benutzerdefinierte Adresse;
+                                 ENU=Default (Vendor),Another Vendor,Custom Address];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=PayToOptions;
                 OnValidate=BEGIN
@@ -1088,7 +1066,7 @@
                             }
 
     { 67  ;3   ;Group     ;
-                Visible=PayToOptions = PayToOptions::"Another Vendor";
+                Visible=NOT (PayToOptions = PayToOptions::"Default (Vendor)");
                 GroupType=Group }
 
     { 22  ;4   ;Field     ;
@@ -1098,6 +1076,9 @@
                            ENU=Specifies the name of the vendor that you received the invoice from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Name";
+                Importance=Promoted;
+                Enabled=PayToOptions = PayToOptions::"Another Vendor";
+                Editable=PayToOptions = PayToOptions::"Another Vendor";
                 OnValidate=BEGIN
                              IF GETFILTER("Pay-to Vendor No.") = xRec."Pay-to Vendor No." THEN
                                IF "Pay-to Vendor No." <> xRec."Pay-to Vendor No." THEN
@@ -1115,8 +1096,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Address";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 QuickEntry=FALSE }
 
     { 26  ;4   ;Field     ;
@@ -1127,8 +1108,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Address 2";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 QuickEntry=FALSE }
 
     { 84  ;4   ;Group     ;
@@ -1143,8 +1124,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to County";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 QuickEntry=FALSE }
 
     { 82  ;4   ;Field     ;
@@ -1155,8 +1136,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Post Code";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 QuickEntry=FALSE }
 
     { 28  ;4   ;Field     ;
@@ -1167,8 +1148,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to City";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 QuickEntry=FALSE }
 
     { 83  ;4   ;Field     ;
@@ -1177,8 +1158,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Country/Region Code";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
                 OnValidate=BEGIN
                              IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
                            END;
@@ -1193,8 +1174,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Pay-to Contact No.";
                 Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.") }
 
     { 30  ;4   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -1203,9 +1184,8 @@
                            ENU=Specifies the contact person at the vendor that you received the invoice from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to Contact";
-                Importance=Additional;
-                Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Enabled=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.");
+                Editable=(PayToOptions = PayToOptions::"Custom Address") OR ("Buy-from Vendor No." <> "Pay-to Vendor No.") }
 
     { 1907468901;1;Group  ;
                 CaptionML=[DEU=Außenhandel;
@@ -1342,7 +1322,7 @@
       FormatAddress@1020 : Codeunit 365;
       ChangeExchangeRate@1001 : Page 511;
       ShipToOptions@1014 : 'Default (Company Address),Location,Custom Address';
-      PayToOptions@1013 : 'Default (Vendor),Another Vendor';
+      PayToOptions@1013 : 'Default (Vendor),Another Vendor,Custom Address';
       HasIncomingDocument@1008 : Boolean;
       DocNoVisible@1000 : Boolean;
       OpenApprovalEntriesExistForCurrUser@1012 : Boolean;
@@ -1434,23 +1414,24 @@
         ELSE
           ShipToOptions := ShipToOptions::"Custom Address";
 
-      IF "Pay-to Vendor No." = "Buy-from Vendor No." THEN
-        PayToOptions := PayToOptions::"Default (Vendor)"
-      ELSE
-        PayToOptions := PayToOptions::"Another Vendor";
+      CASE TRUE OF
+        ("Pay-to Vendor No." = "Buy-from Vendor No.") AND BuyFromAddressEqualsPayToAddress:
+          PayToOptions := PayToOptions::"Default (Vendor)";
+        ("Pay-to Vendor No." = "Buy-from Vendor No.") AND (NOT BuyFromAddressEqualsPayToAddress):
+          PayToOptions := PayToOptions::"Custom Address";
+        "Pay-to Vendor No." <> "Buy-from Vendor No.":
+          PayToOptions := PayToOptions::"Another Vendor";
+      END;
+
+      OnAfterCalculateCurrentShippingAndPayToOption(ShipToOptions,PayToOptions,Rec);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateCurrentShippingAndPayToOption@4(VAR ShipToOptions@1001 : 'Default (Company Address),Location,Custom Address';VAR PayToOptions@1000 : 'Default (Vendor),Another Vendor,Custom Address';PurchaseHeader@1002 : Record 38);
+    BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

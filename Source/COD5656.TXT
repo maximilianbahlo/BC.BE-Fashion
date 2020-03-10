@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -125,9 +125,9 @@
       IF NOT JnlSelected THEN
         ERROR('');
 
-      InsuranceJnlBatch.FILTERGROUP(2);
-      InsuranceJnlBatch.SETRANGE("Journal Template Name",InsuranceJnlTemplate.Name);
       InsuranceJnlBatch.FILTERGROUP(0);
+      InsuranceJnlBatch.SETRANGE("Journal Template Name",InsuranceJnlTemplate.Name);
+      InsuranceJnlBatch.FILTERGROUP(2);
     END;
 
     [External]

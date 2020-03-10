@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       END ELSE
         TempItemLedgEntry.INSERT;
 
+      OnAfterAddTempRecordToSet(TempItemLedgEntry,TempItemLedgEntry2,SignFactor);
       TempItemLedgEntry.RESET;
     END;
 
@@ -137,10 +138,12 @@
       ReservEntry.SetSourceFilter2(BatchName,ProdOrderLine);
       IF ReservEntry.FINDSET THEN
         REPEAT
-          IF ReservEntry.TrackingExists THEN
+          IF ReservEntry.TrackingExists THEN BEGIN
             FillTrackingSpecBuffer(TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,
               ProdOrderLine,RefNo,Description,ReservEntry."Item No.",ReservEntry."Lot No.",
               ReservEntry."Serial No.",ReservEntry."Quantity (Base)",ReservEntry.Correction);
+            OnAfterFillTrackingSpecBufferFromReservEntry(TempTrackingSpecBuffer,ReservEntry);
+          END;
         UNTIL ReservEntry.NEXT = 0;
     END;
 
@@ -154,10 +157,12 @@
       TrackingSpec.SetSourceFilter2(BatchName,ProdOrderLine);
       IF TrackingSpec.FINDSET THEN
         REPEAT
-          IF TrackingSpec.TrackingExists THEN
+          IF TrackingSpec.TrackingExists THEN BEGIN
             FillTrackingSpecBuffer(TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,
               ProdOrderLine,RefNo,Description,TrackingSpec."Item No.",TrackingSpec."Lot No.",
               TrackingSpec."Serial No.",TrackingSpec."Quantity (Base)",TrackingSpec.Correction);
+            OnAfterFillTrackingSpecBufferFromTrackingEntries(TempTrackingSpecBuffer,TrackingSpec);
+          END;
         UNTIL TrackingSpec.NEXT = 0;
     END;
 
@@ -295,6 +300,7 @@
             ItemLedgEntry.GET(ValueEntry."Item Ledger Entry No.");
             TempItemLedgEntry := ItemLedgEntry;
             TempItemLedgEntry.Quantity := ValueEntry."Invoiced Quantity";
+            OnRetrieveEntriesFromPostedInvOnBeforeAddTempRecordToSet(TempItemLedgEntry,ValueEntry);
             IF TempItemLedgEntry.Quantity <> 0 THEN
               AddTempRecordToSet(TempItemLedgEntry,SignFactor);
           END;
@@ -658,12 +664,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAddTempRecordToSet@6(VAR TempItemLedgerEntry@1000 : TEMPORARY Record 32;VAR TempItemLedgerEntry2@1001 : TEMPORARY Record 32;SignFactor@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFillTrackingSpecBufferFromItemLedgEntry@3(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR TempItemLedgerEntry@1001 : TEMPORARY Record 32);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFillTrackingSpecBufferFromReservEntry@5(VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillTrackingSpecBufferFromTrackingEntries@7(VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnRetrieveDocumentItemTracking@1(VAR TempTrackingSpecBuffer@1001 : TEMPORARY Record 336;SourceID@1000 : Code[20];VAR Found@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRetrieveEntriesFromPostedInvOnBeforeAddTempRecordToSet@4(VAR TempItemLedgerEntry@1000 : TEMPORARY Record 32;ValueEntry@1001 : Record 5802);
     BEGIN
     END;
 

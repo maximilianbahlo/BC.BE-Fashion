@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
         IF NOT AutoCreation THEN
           ERROR(Text000);
 
-      OnAfterCreateInventoryPutaway(WhseRequest,LineCreated);
+      OnAfterCreateInventoryPutaway(WhseRequest,LineCreated,WhseActivHeader);
     END;
 
     LOCAL PROCEDURE GetWhseRequest@1(VAR WhseRequest@1000 : Record 5765) : Boolean;
@@ -164,6 +164,8 @@
         WhseActivHeader."External Document No.2" := VendorDocNo;
         GetLocation("Location Code");
       END;
+
+      OnAfterUpdateWhseActivHeader(WhseActivHeader,WhseRequest);
     END;
 
     LOCAL PROCEDURE CreatePutAwayLinesFromPurchase@7(PurchHeader@1000 : Record 38);
@@ -171,6 +173,7 @@
       PurchLine@1001 : Record 39;
       NewWhseActivLine@1005 : Record 5767;
       ItemTrackingMgt@1009 : Codeunit 6500;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH PurchLine DO BEGIN
         IF NOT SetFilterPurchLine(PurchLine,PurchHeader) THEN BEGIN
@@ -182,51 +185,54 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
-            IF "Document Type" = "Document Type"::Order THEN
-              RemQtyToPutAway := "Qty. to Receive"
-            ELSE
-              RemQtyToPutAway := -"Return Qty. to Ship";
-
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("No.",SNRequired,LNRequired,FALSE);
-            IF SNRequired OR LNRequired THEN
-              ReservationFound :=
-                FindReservationEntry(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",SNRequired,LNRequired);
-
-            REPEAT
-              NewWhseActivLine.INIT;
-              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-              NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
-              NewWhseActivLine."Location Code" := "Location Code";
-              IF "Bin Code" = '' THEN
-                NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
-              ELSE
-                NewWhseActivLine."Bin Code" := "Bin Code";
-              IF NOT Location."Bin Mandatory" THEN
-                NewWhseActivLine."Shelf No." := GetShelfNo("No.");
-              NewWhseActivLine."Item No." := "No.";
-              NewWhseActivLine."Variant Code" := "Variant Code";
-              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              NewWhseActivLine.Description := Description;
-              NewWhseActivLine."Description 2" := "Description 2";
-              NewWhseActivLine."Due Date" := "Expected Receipt Date";
+          IsHandled := FALSE;
+          OnBeforeCreatePutAwayLinesFromPurchaseLoop(WhseActivHeader,PurchHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
               IF "Document Type" = "Document Type"::Order THEN
-                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Order"
+                RemQtyToPutAway := "Qty. to Receive"
               ELSE
-                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Return Order";
-              OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
-              IF NOT ReservationFound AND SNRequired THEN
-                REPEAT
-                  NewWhseActivLine."Line No." := NextLineNo;
-                  InsertWhseActivLine(NewWhseActivLine,1);
-                UNTIL RemQtyToPutAway <= 0
-              ELSE
-                InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
-            UNTIL RemQtyToPutAway <= 0;
-          END;
+                RemQtyToPutAway := -"Return Qty. to Ship";
+
+              ItemTrackingMgt.CheckWhseItemTrkgSetup("No.",SNRequired,LNRequired,FALSE);
+              IF SNRequired OR LNRequired THEN
+                ReservationFound :=
+                  FindReservationEntry(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",SNRequired,LNRequired);
+
+              REPEAT
+                NewWhseActivLine.INIT;
+                NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+                NewWhseActivLine."No." := WhseActivHeader."No.";
+                NewWhseActivLine."Line No." := NextLineNo;
+                NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
+                NewWhseActivLine."Location Code" := "Location Code";
+                IF "Bin Code" = '' THEN
+                  NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
+                ELSE
+                  NewWhseActivLine."Bin Code" := "Bin Code";
+                IF NOT Location."Bin Mandatory" THEN
+                  NewWhseActivLine."Shelf No." := GetShelfNo("No.");
+                NewWhseActivLine."Item No." := "No.";
+                NewWhseActivLine."Variant Code" := "Variant Code";
+                NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+                NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                NewWhseActivLine.Description := Description;
+                NewWhseActivLine."Description 2" := "Description 2";
+                NewWhseActivLine."Due Date" := "Expected Receipt Date";
+                IF "Document Type" = "Document Type"::Order THEN
+                  NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Order"
+                ELSE
+                  NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Return Order";
+                OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
+                IF NOT ReservationFound AND SNRequired THEN
+                  REPEAT
+                    NewWhseActivLine."Line No." := NextLineNo;
+                    InsertWhseActivLine(NewWhseActivLine,1);
+                  UNTIL RemQtyToPutAway <= 0
+                ELSE
+                  InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
+              UNTIL RemQtyToPutAway <= 0;
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -256,6 +262,7 @@
       SalesLine@1006 : Record 37;
       NewWhseActivLine@1003 : Record 5767;
       ItemTrackingMgt@1011 : Codeunit 6500;
+      IsHandled@1001 : Boolean;
     BEGIN
       WITH SalesLine DO BEGIN
         IF NOT SetFilterSalesLine(SalesLine,SalesHeader) THEN BEGIN
@@ -267,51 +274,54 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
-            IF "Document Type" = "Document Type"::Order THEN
-              RemQtyToPutAway := -"Qty. to Ship"
-            ELSE
-              RemQtyToPutAway := "Return Qty. to Receive";
-
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("No.",SNRequired,LNRequired,FALSE);
-            IF SNRequired OR LNRequired THEN
-              ReservationFound :=
-                FindReservationEntry(DATABASE::"Sales Line","Document Type","Document No.","Line No.",SNRequired,LNRequired);
-
-            REPEAT
-              NewWhseActivLine.INIT;
-              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-              NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
-              NewWhseActivLine."Location Code" := "Location Code";
-              IF "Bin Code" = '' THEN
-                NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
-              ELSE
-                NewWhseActivLine."Bin Code" := "Bin Code";
-              IF NOT Location."Bin Mandatory" THEN
-                NewWhseActivLine."Shelf No." := GetShelfNo("No.");
-              NewWhseActivLine."Item No." := "No.";
-              NewWhseActivLine."Variant Code" := "Variant Code";
-              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              NewWhseActivLine.Description := Description;
-              NewWhseActivLine."Description 2" := "Description 2";
-              NewWhseActivLine."Due Date" := "Planned Shipment Date";
+          IsHandled := FALSE;
+          OnBeforeCreatePutAwayLinesFromSalesLoop(WhseActivHeader,SalesHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
               IF "Document Type" = "Document Type"::Order THEN
-                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Order"
+                RemQtyToPutAway := -"Qty. to Ship"
               ELSE
-                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
-              OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
-              IF NOT ReservationFound AND SNRequired THEN
-                REPEAT
-                  NewWhseActivLine."Line No." := NextLineNo;
-                  InsertWhseActivLine(NewWhseActivLine,1);
-                UNTIL RemQtyToPutAway <= 0
-              ELSE
-                InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
-            UNTIL RemQtyToPutAway <= 0;
-          END;
+                RemQtyToPutAway := "Return Qty. to Receive";
+
+              ItemTrackingMgt.CheckWhseItemTrkgSetup("No.",SNRequired,LNRequired,FALSE);
+              IF SNRequired OR LNRequired THEN
+                ReservationFound :=
+                  FindReservationEntry(DATABASE::"Sales Line","Document Type","Document No.","Line No.",SNRequired,LNRequired);
+
+              REPEAT
+                NewWhseActivLine.INIT;
+                NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+                NewWhseActivLine."No." := WhseActivHeader."No.";
+                NewWhseActivLine."Line No." := NextLineNo;
+                NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
+                NewWhseActivLine."Location Code" := "Location Code";
+                IF "Bin Code" = '' THEN
+                  NewWhseActivLine."Bin Code" := GetDefaultBinCode("No.","Variant Code","Location Code")
+                ELSE
+                  NewWhseActivLine."Bin Code" := "Bin Code";
+                IF NOT Location."Bin Mandatory" THEN
+                  NewWhseActivLine."Shelf No." := GetShelfNo("No.");
+                NewWhseActivLine."Item No." := "No.";
+                NewWhseActivLine."Variant Code" := "Variant Code";
+                NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+                NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                NewWhseActivLine.Description := Description;
+                NewWhseActivLine."Description 2" := "Description 2";
+                NewWhseActivLine."Due Date" := "Planned Shipment Date";
+                IF "Document Type" = "Document Type"::Order THEN
+                  NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Order"
+                ELSE
+                  NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
+                OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
+                IF NOT ReservationFound AND SNRequired THEN
+                  REPEAT
+                    NewWhseActivLine."Line No." := NextLineNo;
+                    InsertWhseActivLine(NewWhseActivLine,1);
+                  UNTIL RemQtyToPutAway <= 0
+                ELSE
+                  InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
+              UNTIL RemQtyToPutAway <= 0;
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -341,6 +351,7 @@
       TransferLine@1006 : Record 5741;
       NewWhseActivLine@1003 : Record 5767;
       ItemTrackingMgt@1011 : Codeunit 6500;
+      IsHandled@1001 : Boolean;
     BEGIN
       WITH TransferLine DO BEGIN
         IF NOT SetFilterTransferLine(TransferLine,TransferHeader) THEN BEGIN
@@ -352,45 +363,48 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",1,"Document No.","Line No.",0,0) THEN BEGIN
-            RemQtyToPutAway := "Qty. to Receive";
+          IsHandled := FALSE;
+          OnBeforeCreatePutAwayLinesFromTransferLoop(WhseActivHeader,TransferHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",1,"Document No.","Line No.",0,0) THEN BEGIN
+              RemQtyToPutAway := "Qty. to Receive";
 
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
-            IF SNRequired OR LNRequired THEN
-              ReservationFound :=
-                FindReservationEntry(DATABASE::"Transfer Line",1,"Document No.","Line No.",SNRequired,LNRequired);
+              ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
+              IF SNRequired OR LNRequired THEN
+                ReservationFound :=
+                  FindReservationEntry(DATABASE::"Transfer Line",1,"Document No.","Line No.",SNRequired,LNRequired);
 
-            REPEAT
-              NewWhseActivLine.INIT;
-              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-              NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine.SetSource(DATABASE::"Transfer Line",1,"Document No.","Line No.",0);
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Inbound Transfer";
-              NewWhseActivLine."Location Code" := "Transfer-to Code";
-              IF "Transfer-To Bin Code" = '' THEN
-                NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Transfer-to Code")
-              ELSE
-                NewWhseActivLine."Bin Code" := "Transfer-To Bin Code";
-              IF NOT Location."Bin Mandatory" THEN
-                NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
-              NewWhseActivLine."Item No." := "Item No.";
-              NewWhseActivLine."Variant Code" := "Variant Code";
-              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              NewWhseActivLine.Description := Description;
-              NewWhseActivLine."Description 2" := "Description 2";
-              NewWhseActivLine."Due Date" := "Receipt Date";
-              OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
-              IF NOT ReservationFound AND SNRequired THEN
-                REPEAT
-                  NewWhseActivLine."Line No." := NextLineNo;
-                  InsertWhseActivLine(NewWhseActivLine,1);
-                UNTIL RemQtyToPutAway <= 0
-              ELSE
-                InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
-            UNTIL RemQtyToPutAway <= 0;
-          END;
+              REPEAT
+                NewWhseActivLine.INIT;
+                NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+                NewWhseActivLine."No." := WhseActivHeader."No.";
+                NewWhseActivLine."Line No." := NextLineNo;
+                NewWhseActivLine.SetSource(DATABASE::"Transfer Line",1,"Document No.","Line No.",0);
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Inbound Transfer";
+                NewWhseActivLine."Location Code" := "Transfer-to Code";
+                IF "Transfer-To Bin Code" = '' THEN
+                  NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Transfer-to Code")
+                ELSE
+                  NewWhseActivLine."Bin Code" := "Transfer-To Bin Code";
+                IF NOT Location."Bin Mandatory" THEN
+                  NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
+                NewWhseActivLine."Item No." := "Item No.";
+                NewWhseActivLine."Variant Code" := "Variant Code";
+                NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+                NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                NewWhseActivLine.Description := Description;
+                NewWhseActivLine."Description 2" := "Description 2";
+                NewWhseActivLine."Due Date" := "Receipt Date";
+                OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
+                IF NOT ReservationFound AND SNRequired THEN
+                  REPEAT
+                    NewWhseActivLine."Line No." := NextLineNo;
+                    InsertWhseActivLine(NewWhseActivLine,1);
+                  UNTIL RemQtyToPutAway <= 0
+                ELSE
+                  InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
+              UNTIL RemQtyToPutAway <= 0;
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -414,6 +428,7 @@
       ProdOrderLine@1001 : Record 5406;
       NewWhseActivLine@1005 : Record 5767;
       ItemTrackingMgt@1009 : Codeunit 6500;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH ProdOrderLine DO BEGIN
         IF NOT SetFilterProdOrderLine(ProdOrderLine,ProdOrder) THEN BEGIN
@@ -425,45 +440,48 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0,0) THEN BEGIN
-            RemQtyToPutAway := "Remaining Quantity";
+          IsHandled := FALSE;
+          OnBeforeCreatePutAwayLinesFromProdLoop(WhseActivHeader,ProdOrder,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0,0) THEN BEGIN
+              RemQtyToPutAway := "Remaining Quantity";
 
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
-            IF SNRequired OR LNRequired THEN
-              ReservationFound :=
-                FindReservationEntry(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",SNRequired,LNRequired);
+              ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
+              IF SNRequired OR LNRequired THEN
+                ReservationFound :=
+                  FindReservationEntry(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",SNRequired,LNRequired);
 
-            REPEAT
-              NewWhseActivLine.INIT;
-              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-              NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine."Line No." := NextLineNo;
-              NewWhseActivLine.SetSource(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0);
-              NewWhseActivLine."Location Code" := "Location Code";
-              IF "Bin Code" = '' THEN
-                NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Location Code")
-              ELSE
-                NewWhseActivLine."Bin Code" := "Bin Code";
-              IF NOT Location."Bin Mandatory" THEN
-                NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
-              NewWhseActivLine."Item No." := "Item No.";
-              NewWhseActivLine."Variant Code" := "Variant Code";
-              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              NewWhseActivLine.Description := Description;
-              NewWhseActivLine."Description 2" := "Description 2";
-              NewWhseActivLine."Due Date" := "Due Date";
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Output";
-              OnBeforeNewWhseActivLineInsertFromProd(NewWhseActivLine,ProdOrderLine);
-              IF NOT ReservationFound AND SNRequired THEN
-                REPEAT
-                  NewWhseActivLine."Line No." := NextLineNo;
-                  InsertWhseActivLine(NewWhseActivLine,1);
-                UNTIL RemQtyToPutAway <= 0
-              ELSE
-                InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
-            UNTIL RemQtyToPutAway <= 0;
-          END;
+              REPEAT
+                NewWhseActivLine.INIT;
+                NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+                NewWhseActivLine."No." := WhseActivHeader."No.";
+                NewWhseActivLine."Line No." := NextLineNo;
+                NewWhseActivLine.SetSource(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0);
+                NewWhseActivLine."Location Code" := "Location Code";
+                IF "Bin Code" = '' THEN
+                  NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Location Code")
+                ELSE
+                  NewWhseActivLine."Bin Code" := "Bin Code";
+                IF NOT Location."Bin Mandatory" THEN
+                  NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
+                NewWhseActivLine."Item No." := "Item No.";
+                NewWhseActivLine."Variant Code" := "Variant Code";
+                NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+                NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                NewWhseActivLine.Description := Description;
+                NewWhseActivLine."Description 2" := "Description 2";
+                NewWhseActivLine."Due Date" := "Due Date";
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Output";
+                OnBeforeNewWhseActivLineInsertFromProd(NewWhseActivLine,ProdOrderLine);
+                IF NOT ReservationFound AND SNRequired THEN
+                  REPEAT
+                    NewWhseActivLine."Line No." := NextLineNo;
+                    InsertWhseActivLine(NewWhseActivLine,1);
+                  UNTIL RemQtyToPutAway <= 0
+                ELSE
+                  InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
+              UNTIL RemQtyToPutAway <= 0;
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -487,6 +505,7 @@
       ProdOrderComp@1001 : Record 5407;
       NewWhseActivLine@1003 : Record 5767;
       ItemTrackingMgt@1002 : Codeunit 6500;
+      IsHandled@1004 : Boolean;
     BEGIN
       WITH ProdOrderComp DO BEGIN
         IF NOT SetFilterProdCompLine(ProdOrderComp,ProdOrder) THEN BEGIN
@@ -498,46 +517,50 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT
-             NewWhseActivLine.ActivityExists(
-               DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
-          THEN BEGIN
-            RemQtyToPutAway := -"Remaining Quantity";
+          IsHandled := FALSE;
+          OnBeforeCreatePutAwayLinesFromCompLoop(WhseActivHeader,ProdOrder,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT
+               NewWhseActivLine.ActivityExists(
+                 DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
+            THEN BEGIN
+              RemQtyToPutAway := -"Remaining Quantity";
 
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
-            IF SNRequired OR LNRequired THEN
-              ReservationFound :=
-                FindReservationEntry(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Line No.",SNRequired,LNRequired);
+              ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
+              IF SNRequired OR LNRequired THEN
+                ReservationFound :=
+                  FindReservationEntry(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Line No.",SNRequired,LNRequired);
 
-            REPEAT
-              NewWhseActivLine.INIT;
-              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-              NewWhseActivLine."No." := WhseActivHeader."No.";
-              NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
-              NewWhseActivLine."Location Code" := "Location Code";
-              NewWhseActivLine."Item No." := "Item No.";
-              NewWhseActivLine."Variant Code" := "Variant Code";
-              IF "Bin Code" = '' THEN
-                NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Location Code")
-              ELSE
-                NewWhseActivLine."Bin Code" := "Bin Code";
-              IF NOT Location."Bin Mandatory" THEN
-                NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
-              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-              NewWhseActivLine.Description := Description;
-              NewWhseActivLine."Due Date" := "Due Date";
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Consumption";
-              OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
-              IF NOT ReservationFound AND SNRequired THEN
-                REPEAT
-                  NewWhseActivLine."Line No." := NextLineNo;
-                  InsertWhseActivLine(NewWhseActivLine,1);
-                UNTIL RemQtyToPutAway <= 0
-              ELSE
-                InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
-            UNTIL RemQtyToPutAway <= 0;
-          END;
+              REPEAT
+                NewWhseActivLine.INIT;
+                NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+                NewWhseActivLine."No." := WhseActivHeader."No.";
+                NewWhseActivLine.SetSource(
+                  DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
+                NewWhseActivLine."Location Code" := "Location Code";
+                NewWhseActivLine."Item No." := "Item No.";
+                NewWhseActivLine."Variant Code" := "Variant Code";
+                IF "Bin Code" = '' THEN
+                  NewWhseActivLine."Bin Code" := GetDefaultBinCode("Item No.","Variant Code","Location Code")
+                ELSE
+                  NewWhseActivLine."Bin Code" := "Bin Code";
+                IF NOT Location."Bin Mandatory" THEN
+                  NewWhseActivLine."Shelf No." := GetShelfNo("Item No.");
+                NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+                NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                NewWhseActivLine.Description := Description;
+                NewWhseActivLine."Due Date" := "Due Date";
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Consumption";
+                OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
+                IF NOT ReservationFound AND SNRequired THEN
+                  REPEAT
+                    NewWhseActivLine."Line No." := NextLineNo;
+                    InsertWhseActivLine(NewWhseActivLine,1);
+                  UNTIL RemQtyToPutAway <= 0
+                ELSE
+                  InsertWhseActivLine(NewWhseActivLine,RemQtyToPutAway);
+              UNTIL RemQtyToPutAway <= 0;
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -735,15 +758,27 @@
         WhseActivHeader.MODIFY;
         WhseActivHeaderNew := WhseActivHeader;
       END;
+
+      OnAfterAutoCreatePutAway(WhseRequest,LineCreated,WhseActivHeaderNew);
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateInventoryPutaway@37(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterAutoCreatePutAway@40(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean;VAR WarehouseActivityHeader@1002 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInventoryPutaway@37(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean;VAR WarehouseActivityHeader@1002 : Record 5766);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertWhseActivLine@26(VAR WarehouseActivityLine@1000 : Record 5767;SNRequired@1001 : Boolean;LNRequired@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWhseActivHeader@39(VAR WarehouseActivityHeader@1000 : Record 5766;VAR WarehouseRequest@1001 : Record 5765);
     BEGIN
     END;
 
@@ -799,6 +834,31 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertWhseActivLine@36(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromCompLoop@1003(VAR WarehouseActivityHeader@1002 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromProdLoop@1000(VAR WarehouseActivityHeader@1000 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromPurchaseLoop@1008(VAR WarehouseActivityHeader@1000 : Record 5766;PurchaseHeader@1001 : Record 38;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromSalesLoop@1006(VAR WarehouseActivityHeader@1002 : Record 5766;SalesHeader@1001 : Record 36;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromTransferLoop@1001(VAR WarehouseActivityHeader@1002 : Record 5766;TransferHeader@1001 : Record 5740;VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 

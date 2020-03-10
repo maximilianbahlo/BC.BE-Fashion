@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -63,7 +63,6 @@
   KEYS
   {
     {    ;Job No.,Job Task No.,Job Planning Line No.,Document Type,Document No.,Line No.;
-                                                   SumIndexFields=Quantity Transferred,Invoiced Amount (LCY),Invoiced Cost Amount (LCY);
                                                    Clustered=Yes }
   }
   FIELDGROUPS

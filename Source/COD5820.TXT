@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
                   EXIT;
 
             TESTFIELD(Closed,ReOpen);
+
+            OnRunOnBeforeCheck(Rec,ReOpen);
+
             IF NOT ReOpen THEN BEGIN
               TESTFIELD("Ending Date");
               CheckCostIsAdjusted("Ending Date");
@@ -175,6 +178,11 @@
     PROCEDURE SetHideDialog@6(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunOnBeforeCheck@1(InventoryPeriod@1000 : Record 5814;Reopen@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

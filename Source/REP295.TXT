@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -305,10 +305,19 @@
       NotAllInvoicesCreatedMsg@1014 : TextConst 'DEU=Nicht alle Rechnungen wurden erstellt. %1 Rechnungen wurden nicht erstellt.;ENU=Not all the invoices were created. A total of %1 invoices were not created.';
 
     LOCAL PROCEDURE FinalizeSalesInvHeader@2();
+    VAR
+      HasError@1000 : Boolean;
     BEGIN
+      HasError := FALSE;
+      OnBeforeFinalizeSalesInvHeader(SalesHeader,HasAmount,HasError);
+      IF HasError THEN
+        NoOfSalesInvErrors += 1;
+
       WITH SalesHeader DO BEGIN
-        IF NOT HasAmount THEN BEGIN
+        IF (NOT HasAmount) OR HasError THEN BEGIN
+          OnFinalizeSalesInvHeaderOnBeforeDelete(SalesHeader);
           DELETE(TRUE);
+          OnFinalizeSalesInvHeaderOnAfterDelete(SalesHeader);
           EXIT;
         END;
         OnFinalizeSalesInvHeader(SalesHeader);
@@ -334,8 +343,9 @@
         INIT;
         "Document Type" := "Document Type"::Invoice;
         "No." := '';
+        OnBeforeSalesInvHeaderInsert(SalesHeader,SalesOrderHeader);
         INSERT(TRUE);
-        VALIDATE("Sell-to Customer No.",SalesOrderHeader."Bill-to Customer No.");
+        VALIDATE("Sell-to Customer No.",SalesOrderHeader."Sell-to Customer No." );
         IF "Bill-to Customer No." <> "Sell-to Customer No." THEN
           VALIDATE("Bill-to Customer No.",SalesOrderHeader."Bill-to Customer No.");
         VALIDATE("Posting Date",PostingDateReq);
@@ -375,6 +385,7 @@
     LOCAL PROCEDURE ShouldFinalizeSalesInvHeader@12(SalesOrderHeader@1000 : Record 36;SalesHeader@1001 : Record 36) Finalize : Boolean;
     BEGIN
       Finalize :=
+        (SalesOrderHeader."Sell-to Customer No." <> SalesHeader."Sell-to Customer No.") OR
         (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") OR
         (SalesOrderHeader."Currency Code" <> SalesHeader."Currency Code") OR
         (SalesOrderHeader."EU 3-Party Trade" <> SalesHeader."EU 3-Party Trade") OR
@@ -394,6 +405,11 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizeSalesInvHeader@15(VAR SalesHeader@1000 : Record 36;VAR HasAmount@1001 : Boolean;VAR HasError@1002 : Boolean);
+    BEGIN
+    END;
+
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnBeforePreReport@4();
     BEGIN
@@ -405,12 +421,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSalesInvHeaderInsert@14(VAR SalesHeader@1000 : Record 36;SalesOrderHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeSalesInvHeaderModify@13(VAR SalesHeader@1000 : Record 36;SalesOrderHeader@1001 : Record 36);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnFinalizeSalesInvHeader@6(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinalizeSalesInvHeaderOnAfterDelete@19(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinalizeSalesInvHeaderOnBeforeDelete@18(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

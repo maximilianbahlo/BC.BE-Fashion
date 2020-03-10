@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -51,6 +51,8 @@
 
             IF First OR (ServiceLine."Location Code" <> OldLocationCode) OR (WhseType <> OldWhseType) THEN
               CreateWhseRqst(ServiceHeader,ServiceLine,WhseType);
+
+            OnAfterCreateWhseRqst(ServiceHeader,ServiceLine,WhseType);
 
             First := FALSE;
             OldLocationCode := ServiceLine."Location Code";
@@ -149,6 +151,11 @@
         SETRANGE("Source No.",ServiceHeader."No.");
         SETRANGE("Document Status",Status);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseRqst@12(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;WhseType@1002 : Option);
+    BEGIN
     END;
 
     [Integration]

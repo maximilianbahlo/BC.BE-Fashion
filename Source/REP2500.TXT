@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -187,13 +187,13 @@
                OnAfterGetRecord=BEGIN
                                   CASE Type OF
                                     Type::Purchase:
-                                      IF "Bill-to/Pay-to No." <> Vendor."No." THEN
+                                      IF ("Bill-to/Pay-to No." <> Vendor."No.") OR (Type <> PrevType) THEN
                                         IF Vendor.GET("Bill-to/Pay-to No.") THEN
                                           SellToBuyFromName := Vendor.Name
                                         ELSE
                                           SellToBuyFromName := '';
                                     Type::Sale:
-                                      IF "Bill-to/Pay-to No." <> Customer."No." THEN
+                                      IF ("Bill-to/Pay-to No." <> Customer."No.") OR (Type <> PrevType) THEN
                                         IF Customer.GET("Bill-to/Pay-to No.") THEN
                                           SellToBuyFromName := Customer.Name
                                         ELSE
@@ -201,6 +201,8 @@
                                     ELSE
                                       SellToBuyFromName := '';
                                   END;
+
+                                  PrevType := Type;
                                 END;
                                  }
 
@@ -325,6 +327,7 @@
       Vendor@1042 : Record 23;
       SellToBuyFromName@1043 : Text;
       VATEntryFilter@1045 : Text;
+      PrevType@1002 : Option;
       UseAmtsInAddCurr@1049 : Boolean;
       Text000Lbl@1050 : TextConst '@@@=All amounts are in GBP;DEU=Alle Beträge sind in %1.;ENU=All amounts are in %1.';
       Text001Lbl@1051 : TextConst '@@@=Total for posting date 12122012;DEU=Summe für %1 %2.;ENU=Total for %1 %2.';

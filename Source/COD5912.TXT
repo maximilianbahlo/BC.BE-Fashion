@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -161,20 +161,11 @@
           IF "Line Discount Type" = "Line Discount Type"::"Contract Disc." THEN
             ServLedgEntry."Contract Disc. Amount" := AmountToLCY(ServHeader,"Line Discount Amount");
 
-          IF ServHeader."Prices Including VAT" THEN BEGIN
-            ServLedgEntry."Unit Price" := UnitAmountToLCY(ServHeader,"Unit Price" / (1 + "VAT %" / 100));
-            ServLedgEntry."Discount Amount" := AmountToLCY(ServHeader,"Line Discount Amount" / (1 + "VAT %" / 100));
-            ServLedgEntry."Amount (LCY)" := AmountToLCY(ServHeader,(LineAmount - "Line Discount Amount") / (1 + "VAT %" / 100));
-          END ELSE BEGIN
-            ServLedgEntry."Unit Price" := UnitAmountToLCY(ServHeader,"Unit Price");
-            ServLedgEntry."Discount Amount" := AmountToLCY(ServHeader,"Line Discount Amount");
-            ServLedgEntry."Amount (LCY)" := AmountToLCY(ServHeader,LineAmount - "Line Discount Amount");
-          END;
-          ServLedgEntry.Amount := AmountToFCY(ServHeader,ServLedgEntry."Amount (LCY)");
+          CalcAmounts(ServLedgEntry,ServHeader,TempServLine,1);
         END;
         IF "Qty. to Consume" <> 0 THEN
           ServLedgEntry."Discount Amount" := 0;
-        OnBeforeServLedgerEntryInsert(ServLedgEntry,TempServLine);
+        OnBeforeServLedgerEntryInsert(ServLedgEntry,TempServLine,ServItemLine,ServHeader);
         ServLedgEntry.INSERT;
         NextEntryNo := NextEntryNo + 1;
         NextServLedgerEntryNo := NextEntryNo;
@@ -372,7 +363,7 @@
         IF ApplyToServLedgEntry.GET(ServLine."Appl.-to Service Entry") THEN
           "Contract Disc. Amount" := ApplyToServLedgEntry."Contract Disc. Amount";
 
-        OnBeforeServLedgerEntrySaleInsert(ServLedgEntry,ServLine);
+        OnBeforeServLedgerEntrySaleInsert(ServLedgEntry,ServLine,ServItemLine,ServHeader);
         INSERT;
         NextServLedgerEntryNo += 1;
         PassedNextEntryNo := NextServLedgerEntryNo;
@@ -481,7 +472,7 @@
                 ServHeader."Posting Date",ServHeader."Currency Code",
                 "Amount (LCY)",ServHeader."Currency Factor"));
         END;
-
+        OnInsertServLedgEntryCrMemoOnBeforeServLedgEntryInsert(ServLedgEntry,ServHeader,ServLine);
         INSERT;
         NextServLedgerEntryNo += 1;
         PassedNextEntryNo := NextServLedgerEntryNo;
@@ -549,16 +540,7 @@
           IF "Line Discount Type" = "Line Discount Type"::"Contract Disc." THEN
             ServLedgEntry."Contract Disc. Amount" := AmountToLCY(ServHeader,"Line Discount Amount");
 
-          IF ServHeader."Prices Including VAT" THEN BEGIN
-            ServLedgEntry."Unit Price" := UnitAmountToLCY(ServHeader,"Unit Price" / (1 + "VAT %" / 100));
-            ServLedgEntry."Discount Amount" := -AmountToLCY(ServHeader,"Line Discount Amount" / (1 + "VAT %" / 100));
-            ServLedgEntry."Amount (LCY)" := AmountToLCY(ServHeader,(LineAmount - "Line Discount Amount") / (1 + "VAT %" / 100));
-          END ELSE BEGIN
-            ServLedgEntry."Unit Price" := UnitAmountToLCY(ServHeader,"Unit Price");
-            ServLedgEntry."Discount Amount" := -AmountToLCY(ServHeader,"Line Discount Amount");
-            ServLedgEntry."Amount (LCY)" := AmountToLCY(ServHeader,LineAmount - "Line Discount Amount");
-          END;
-          ServLedgEntry.Amount := AmountToFCY(ServHeader,ServLedgEntry."Amount (LCY)");
+          CalcAmounts(ServLedgEntry,ServHeader,ServLine,-1);
         END;
 
         IF "Qty. to Consume" <> 0 THEN
@@ -567,6 +549,7 @@
         ServLedgEntry."Cost Amount" := -ServLedgEntry."Cost Amount";
         ServLedgEntry."Unit Cost" := -ServLedgEntry."Unit Cost";
         ServLedgEntry."Unit Price" := -ServLedgEntry."Unit Price";
+        OnInsertServLedgerEntryCrMUsageOnBeforeServLedgEntryInsert(ServLedgEntry,ServHeader,ServLine);
         ServLedgEntry.INSERT;
         NextEntryNo := NextEntryNo + 1;
         NextServLedgerEntryNo := NextEntryNo;
@@ -920,6 +903,8 @@
                 IF ApplyToServLedgEntry.GET(ServLine."Appl.-to Service Entry") THEN
                   "Posting Date" := ApplyToServLedgEntry."Posting Date";
               "Applies-to Entry No." := ServLine."Appl.-to Service Entry";
+
+              OnCreateCreditEntryOnBeforeServLedgEntryInsert(ServLedgEntry,ServHeader,ServLine);
               INSERT;
 
               NextServLedgerEntryNo += 1;
@@ -1023,18 +1008,61 @@
       EXIT(ROUND(LineDiscountAmt / (1 + VATPct / 100),AmountRoundingPrecision));
     END;
 
+    LOCAL PROCEDURE CalcAmounts@30(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceHeader@1003 : Record 5900;ServiceLine@1002 : Record 5902;Sign@1001 : Integer);
+    VAR
+      LineAmount@1004 : Decimal;
+    BEGIN
+      LineAmount := ServiceLedgerEntry."Charged Qty." * ServiceLine."Unit Price";
+      IF ServiceHeader."Prices Including VAT" THEN BEGIN
+        ServiceLedgerEntry."Unit Price" :=
+          UnitAmountToLCY(
+            ServiceHeader,ServiceLine."Unit Price" / (1 + ServiceLine."VAT %" / 100));
+        ServiceLedgerEntry."Discount Amount" :=
+          AmountToLCY(
+            ServiceHeader,ServiceLine."Line Discount Amount" / (1 + ServiceLine."VAT %" / 100));
+        ServiceLedgerEntry."Amount (LCY)" :=
+          AmountToLCY(
+            ServiceHeader,
+            (LineAmount - ServiceLine."Line Discount Amount") / (1 + ServiceLine."VAT %" / 100));
+      END ELSE BEGIN
+        ServiceLedgerEntry."Unit Price" :=
+          UnitAmountToLCY(ServiceHeader,ServiceLine."Unit Price");
+        ServiceLedgerEntry."Discount Amount" :=
+          AmountToLCY(ServiceHeader,ServiceLine."Line Discount Amount");
+        ServiceLedgerEntry."Amount (LCY)" :=
+          AmountToLCY(ServiceHeader,LineAmount - ServiceLine."Line Discount Amount");
+      END;
+      ServiceLedgerEntry."Discount Amount" := Sign * ServiceLedgerEntry."Discount Amount";
+      ServiceLedgerEntry.Amount := AmountToFCY(ServiceHeader,ServiceLedgerEntry."Amount (LCY)");
+    END;
+
     [Integration]
-    LOCAL PROCEDURE OnBeforeServLedgerEntryInsert@21(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1001 : Record 5902);
+    LOCAL PROCEDURE OnBeforeServLedgerEntryInsert@21(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1001 : Record 5902;ServiceItemLine@1002 : Record 5901;ServiceHeader@1003 : Record 5900);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeServLedgerEntrySaleInsert@16(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1002 : Record 5902);
+    LOCAL PROCEDURE OnBeforeServLedgerEntrySaleInsert@16(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1002 : Record 5902;ServiceItemLine@1001 : Record 5901;ServiceHeader@1003 : Record 5900);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeWarrantyLedgerEntryInsert@22(VAR WarrantyLedgerEntry@1000 : Record 5908;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertServLedgEntryCrMemoOnBeforeServLedgEntryInsert@23(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceHeader@1001 : Record 5900;ServiceLine@1002 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertServLedgerEntryCrMUsageOnBeforeServLedgEntryInsert@29(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceHeader@1001 : Record 5900;ServiceLine@1002 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateCreditEntryOnBeforeServLedgEntryInsert@33(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceHeader@1001 : Record 5900;ServiceLine@1002 : Record 5902);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -319,6 +319,7 @@
       Text001@1005 : TextConst 'DEU=muss größer als %1 sein;ENU=must be greater than %1';
       Text002@1006 : TextConst 'DEU=darf nicht größer als %1 Einheiten sein;ENU=must not be greater than %1 units';
       Text003@1007 : TextConst 'DEU=Sie können eine %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+      UOMMgt@1013 : Codeunit 5402;
       LastLineNo@1012 : Integer;
       HideValidationDialog@1008 : Boolean;
       Text004@1009 : TextConst 'DEU="%1 = %2 ist weniger als %3 = %4.\Möchten Sie die %5 wirklich löschen?";ENU="%1 = %2 is less than the %3 = %4.\Do you really want to delete the %5?"';
@@ -353,7 +354,7 @@
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [External]
@@ -568,8 +569,10 @@
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       TempWhseWorksheetLine@1001 : TEMPORARY Record 7326;
-      WhseItemTrackingForm@1000 : Page 6550;
+      WhseItemTrackingLines@1000 : Page 6550;
     BEGIN
+      OnBeforeOpenItemTrackingLines(Rec);
+
       TESTFIELD("Item No.");
       TESTFIELD("Qty. (Base)");
       TempWhseWorksheetLine.InitLineWithItem(
@@ -577,8 +580,10 @@
         "Location Code","Item No.","Variant Code",
         "Qty. (Base)","Qty. (Base)" - "Qty. Put Away (Base)" - "Put-away Qty. (Base)","Qty. per Unit of Measure");
 
-      WhseItemTrackingForm.SetSource(TempWhseWorksheetLine,DATABASE::"Whse. Internal Put-away Line");
-      WhseItemTrackingForm.RUNMODAL;
+      OnOpenItemTrackingLinesOnBeforeSetSource(Rec,TempWhseWorksheetLine);
+      WhseItemTrackingLines.SetSource(TempWhseWorksheetLine,DATABASE::"Whse. Internal Put-away Line");
+      WhseItemTrackingLines.RUNMODAL;
+      CLEAR(WhseItemTrackingLines);
     END;
 
     LOCAL PROCEDURE GetNextLineNo@16() : Integer;
@@ -715,6 +720,16 @@
         IF AvailQtyBase < "Qty. (Base)" THEN
           FIELDERROR("Qty. (Base)",STRSUBSTNO(Text002,AvailQtyBase));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOpenItemTrackingLines@5(VAR WhseInternalPutAwayLine@1000 : Record 7332);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenItemTrackingLinesOnBeforeSetSource@21(VAR WhseInternalPutAwayLine@1000 : Record 7332;WhseWorksheetLine@1001 : Record 7326);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -275,8 +275,13 @@
                              CurrentSchedNameOnAfterValidate;
                            END;
 
-                OnLookup=BEGIN
-                           EXIT(AccSchedManagement.LookupName(CurrentSchedName,Text));
+                OnLookup=VAR
+                           Result@1001 : Boolean;
+                         BEGIN
+                           Result := AccSchedManagement.LookupName(CurrentSchedName,Text);
+                           CurrentSchedName := Text;
+                           CurrentSchedNameOnAfterValidate;
+                           EXIT(Result);
                          END;
                           }
 
@@ -294,8 +299,13 @@
                              CurrentColumnNameOnAfterValidate;
                            END;
 
-                OnLookup=BEGIN
-                           EXIT(AccSchedManagement.LookupColumnName(CurrentColumnName,Text));
+                OnLookup=VAR
+                           Result@1001 : Boolean;
+                         BEGIN
+                           Result := AccSchedManagement.LookupColumnName(CurrentColumnName,Text);
+                           CurrentColumnName := Text;
+                           CurrentColumnNameOnAfterValidate;
+                           EXIT(Result);
                          END;
                           }
 
@@ -990,15 +1000,16 @@
     BEGIN
       CurrPage.SAVERECORD;
       AccSchedManagement.SetName(CurrentSchedName,Rec);
-      IF AccSchedName.GET(CurrentSchedName) THEN
+      IF AccSchedName.GET(CurrentSchedName) THEN BEGIN
         IF (AccSchedName."Default Column Layout" <> '') AND
            (CurrentColumnName <> AccSchedName."Default Column Layout")
         THEN BEGIN
           CurrentColumnName := AccSchedName."Default Column Layout";
-          AccSchedManagement.CopyColumnsToTemp(CurrentColumnName,TempColumnLayout);
-          AccSchedManagement.SetColumnName(CurrentColumnName,TempColumnLayout);
-        END;
-      AccSchedManagement.CheckAnalysisView(CurrentSchedName,CurrentColumnName,TRUE);
+          CurrentColumnNameOnAfterValidate;
+        END ELSE
+          AccSchedManagement.CheckAnalysisView(CurrentSchedName,CurrentColumnName,TRUE);
+      END ELSE
+        AccSchedManagement.CheckAnalysisView(CurrentSchedName,CurrentColumnName,TRUE);
 
       IF AccSchedName."Analysis View Name" <> AnalysisView.Code THEN BEGIN
         PrevAnalysisView := AnalysisView;

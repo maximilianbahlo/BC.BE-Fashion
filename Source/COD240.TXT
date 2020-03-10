@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.01;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -32,11 +32,10 @@
       OpenFromBatch@1012 : Boolean;
 
     [External]
-    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order,FashionSales';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
+    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
     VAR
       ItemJnlTemplate@1002 : Record 82;
     BEGIN
-      // Fashion: Zusätzlicher OptionsWert für FormTemplate (Verkauf=8) wegen Verkaufs-Buchblatt
       JnlSelected := TRUE;
 
       ItemJnlTemplate.RESET;
@@ -64,11 +63,7 @@
                   Text005 + FORMAT(ItemJnlTemplate.Type,MAXSTRLEN(ItemJnlTemplate.Name) - STRLEN(Text005));
                 ItemJnlTemplate.Description := Text006 + STRSUBSTNO(Text000,ItemJnlTemplate.Type);
               END;
-            // Fashion... Fehler, wenn Buchblattvorlage mit gleichem Namen aber ohne PageID existiert
-            IF NOT ItemJnlTemplate.INSERT THEN
-              ItemJnlTemplate.MODIFY;
-            // statt: ItemJnlTemplate.INSERT;
-            // ...Fashion
+            ItemJnlTemplate.INSERT;
             COMMIT;
           END;
         1:
@@ -170,9 +165,9 @@
       IF NOT JnlSelected THEN
         ERROR('');
 
-      ItemJnlBatch.FILTERGROUP(2);
-      ItemJnlBatch.SETRANGE("Journal Template Name",ItemJnlTemplate.Name);
       ItemJnlBatch.FILTERGROUP(0);
+      ItemJnlBatch.SETRANGE("Journal Template Name",ItemJnlTemplate.Name);
+      ItemJnlBatch.FILTERGROUP(2);
     END;
 
     [External]
@@ -287,7 +282,7 @@
     END;
 
     [External]
-    PROCEDURE GetCapacity@9(CapType@1002 : 'Work Center,Machine Center';CapNo@1001 : Code[20];VAR CapDescription@1000 : Text[50]);
+    PROCEDURE GetCapacity@9(CapType@1002 : 'Work Center,Machine Center';CapNo@1001 : Code[20];VAR CapDescription@1000 : Text[100]);
     VAR
       WorkCenter@1004 : Record 99000754;
       MachineCenter@1003 : Record 99000758;
@@ -319,11 +314,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-        Anp. in Fkt. "TemplateSelection"
-        Fehler, wenn Buchblattvorlage mit geichem Namen aber ohne PageID existiert
-    }
     END.
   }
 }

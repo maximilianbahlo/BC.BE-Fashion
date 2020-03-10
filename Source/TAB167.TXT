@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -122,10 +122,18 @@
     { 4   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
     { 5   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateBillToCustomerNo(Rec,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF ("Bill-to Customer No." = '') OR ("Bill-to Customer No." <> xRec."Bill-to Customer No.") THEN
                                                                   IF JobLedgEntryExist OR JobPlanningLineExist THEN
                                                                     ERROR(AssociatedEntriesExistErr,FIELDCAPTION("Bill-to Customer No."),TABLECAPTION);
+
                                                                 UpdateCust;
                                                               END;
 
@@ -629,6 +637,8 @@
     { 1036;   ;Project Manager     ;Code50        ;TableRelation="User Setup";
                                                    CaptionML=[DEU=Projektleiter;
                                                               ENU=Project Manager] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=Id;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -830,6 +840,8 @@
     [External]
     PROCEDURE TestBlocked@6();
     BEGIN
+      OnBeforeTestBlocked(Rec);
+
       IF Blocked = Blocked::" " THEN
         EXIT;
       ERROR(TestBlockedErr,TABLECAPTION,"No.",Blocked);
@@ -870,7 +882,13 @@
     LOCAL PROCEDURE ChangeJobCompletionStatus@7();
     VAR
       JobCalcWIP@1001 : Codeunit 1000;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeChangeJobCompletionStatus(Rec,xRec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Complete THEN BEGIN
         VALIDATE("Ending Date",CalcEndingDate);
         MESSAGE(EndingDateChangedMsg,FIELDCAPTION("Ending Date"),"Ending Date");
@@ -880,7 +898,7 @@
         MESSAGE(ReverseCompletionEntriesMsg,GetReportCaption(REPORT::"Job Post WIP to G/L"));
       END;
 
-      OnAfterChangeJobCompletionStatus(Rec,xRec)
+      OnAfterChangeJobCompletionStatus(Rec,xRec);
     END;
 
     [External]
@@ -973,7 +991,13 @@
     VAR
       CustDefaultDimension@1001 : Record 352;
       JobDefaultDimension@1002 : Record 352;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopyDefaultDimensionsFromCustomer(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       JobDefaultDimension.SETRANGE("Table ID",DATABASE::Job);
       JobDefaultDimension.SETRANGE("No.","No.");
       IF JobDefaultDimension.FINDSET THEN
@@ -1054,7 +1078,13 @@
     LOCAL PROCEDURE UpdateJobTaskDimension@22(FieldNumber@1001 : Integer;ShortcutDimCode@1000 : Code[20]);
     VAR
       JobTask@1002 : Record 1001;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateJobTaskDimension(Rec,FieldNumber,ShortcutDimCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF GUIALLOWED THEN
         IF NOT CONFIRM(UpdateJobTaskDimQst,FALSE) THEN
           EXIT;
@@ -1229,6 +1259,32 @@
         EndingDate := "Ending Date";
     END;
 
+    [External]
+    PROCEDURE UpdateReferencedIds@61();
+    VAR
+      TimeSheetLine@1001 : Record 951;
+      TimeSheetDetail@1002 : Record 952;
+      GraphMgtGeneralTools@1000 : Codeunit 5465;
+    BEGIN
+      IF ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT GraphMgtGeneralTools.IsApiEnabled THEN
+        EXIT;
+
+      TimeSheetLine.SETCURRENTKEY(Type,"Job No.");
+      TimeSheetLine.SETRANGE(Type,TimeSheetLine.Type::Job);
+      TimeSheetLine.SETRANGE("Job No.","No.");
+      IF NOT TimeSheetLine.ISEMPTY THEN
+        TimeSheetLine.MODIFYALL("Job Id",Id);
+
+      TimeSheetDetail.SETCURRENTKEY(Type,"Job No.");
+      TimeSheetDetail.SETRANGE(Type,TimeSheetLine.Type::Job);
+      TimeSheetDetail.SETRANGE("Job No.","No.");
+      IF NOT TimeSheetDetail.ISEMPTY THEN
+        TimeSheetDetail.MODIFYALL("Job Id",Id);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateBillToCust@1001(VAR Job@1000 : Record 167);
     BEGIN
@@ -1236,6 +1292,31 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterChangeJobCompletionStatus@1002(VAR Job@1000 : Record 167;VAR xJob@1001 : Record 167);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeChangeJobCompletionStatus@40(VAR Job@1000 : Record 167;VAR xJob@1001 : Record 167;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyDefaultDimensionsFromCustomer@36(VAR Job@1000 : Record 167;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestBlocked@42(VAR Job@1000 : Record 167);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateJobTaskDimension@38(VAR Job@1000 : Record 167;FieldNumber@1001 : Integer;ShortcutDimCode@1002 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateBillToCustomerNo@39(VAR Job@1000 : Record 167;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

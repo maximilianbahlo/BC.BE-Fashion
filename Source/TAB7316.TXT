@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.05.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.01,EDI,IC,WHS;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,21 +24,8 @@
                "Posting Date" := WORKDATE;
              END;
 
-    OnDelete=VAR
-               INDESADVHeader_LT@5079200 : Record 5079481;
-             BEGIN
+    OnDelete=BEGIN
                DeleteRelatedLines(TRUE);
-
-               // Fashion BEDAV CZ 09.03.16 ...
-               IF "Source Type" = DATABASE::"IN DESADV Header" THEN BEGIN //BEDAV BL 27.05.2016 //statt: IF "Created from IN DESADV" THEN BEGIN
-                 IF INDESADVHeader_LT.GET("Source No.") THEN BEGIN //BEDAV BL 27.05.2016 statt: GET("IN DESADV No.")
-                   INDESADVHeader_LT."Document created" := FALSE;
-                   INDESADVHeader_LT."Document No." := '';
-                   INDESADVHeader_LT."Document Creation Date" := 0D;
-                   INDESADVHeader_LT.MODIFY;
-                 END;
-               END;
-               // ...Fashion BEDAV CZ 09.03.16
              END;
 
     OnRename=BEGIN
@@ -92,11 +79,6 @@
                                                                   SETRANGE("Location Code","Location Code");
                                                                   FILTERGROUP := 0;
                                                                 END;
-
-                                                                // Fashion...
-                                                                IF Location."Advice Default Target Location" <> '' THEN
-                                                                  "Create Advice" := TRUE;
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Lagerortcode;
@@ -139,11 +121,7 @@
                                                                 IF "Zone Code" <> xRec."Zone Code" THEN BEGIN
                                                                   IF "Zone Code" <> '' THEN BEGIN
                                                                     GetLocation("Location Code");
-
-                                                                    // Fashion WHS...
-                                                                    // Location.TESTFIELD("Directed Put-away and Pick");
-                                                                    // ...Fashion WHS
-
+                                                                    Location.TESTFIELD("Directed Put-away and Pick");
                                                                   END;
                                                                   "Bin Code" := '';
                                                                   MessageIfRcptLinesExist(FIELDCAPTION("Zone Code"));
@@ -166,18 +144,10 @@
                                                                       FIELDCAPTION("Bin Code"),
                                                                       "Location Code",
                                                                       "Bin Code",0);
-
-                                                                    // Fashion WHS...
-                                                                    // IF Location."Directed Put-away and Pick" THEN BEGIN
-                                                                    // ...Fashion WHS
-
+                                                                    IF Location."Directed Put-away and Pick" THEN BEGIN
                                                                       Bin.GET("Location Code","Bin Code");
                                                                       "Zone Code" := Bin."Zone Code";
-
-                                                                    // Fashion WHS...
-                                                                    // END;
-                                                                    // ...Fashion WHS
-
+                                                                    END;
                                                                   END;
                                                                   MessageIfRcptLinesExist(FIELDCAPTION("Bin Code"));
                                                                 END;
@@ -277,246 +247,11 @@
 
                                                    CaptionML=[DEU=Lieferungsnr.-Serie;
                                                               ENU=Receiving No. Series] }
-    { 5079291;;Vendor No.          ;Code20        ;TableRelation=Vendor;
-                                                   OnValidate=VAR
-                                                                Vendor_LT@5079200 : Record 23;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                CheckIfLinesExists_FN(Rec);
-
-                                                                CALCFIELDS(Name);
-
-                                                                IF Vendor_LT.GET("Vendor No.") THEN
-                                                                  "Currency Code" := Vendor_LT."Currency Code"
-                                                                ELSE
-                                                                  "Currency Code" := '';
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kreditorennr.;
-                                                              ENU=Vendor No.];
-                                                   Description=FN }
-    { 5079292;;Name                ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
-                                                   CaptionML=[DEU=Name;
-                                                              ENU=Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079293;;Shipping Agent Code ;Code20        ;TableRelation="Shipping Agent";
-                                                   CaptionML=[DEU=Zusteller;
-                                                              ENU=Shipping Agent Code];
-                                                   Description=FN }
-    { 5079294;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   OnValidate=BEGIN
-                                                                CheckIfLinesExists_FN(Rec);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN }
-    { 5079296;;Vendor Invoice No.  ;Code35        ;CaptionML=[DEU=Kred.-Rechnungsnr.;
-                                                              ENU=Vendor Invoice No.];
-                                                   Description=FN, beterna USC 13.03.2018 Code20 => Code35 }
-    { 5079297;;Finish Advice       ;Boolean       ;CaptionML=[DEU=Avis abschließen;
-                                                              ENU=Finish Advice];
-                                                   Description=FN }
-    { 5079298;;Transport Reference ;Text30        ;CaptionML=[DEU=Transportreferenz;
-                                                              ENU=Transport Reference];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079299;;Est. Time of Departure ETD;Date    ;CaptionML=[DEU=voraussichtliche Abfahrtsdatum (ETD);
-                                                              ENU=Est. Time of Departure ETD];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079300;;Port of Departure   ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Ladehafen;
-                                                              ENU=Port of Departure];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079301;;Port of Arrival     ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Löschhafen;
-                                                              ENU=Port of Arrival];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079302;;Estimated Time of Arrival ETA;Date ;CaptionML=[DEU=voraussichtliche Ankunftsdatum (ETA);
-                                                              ENU=Estimated Time of Arrival ETA];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079303;;Bill of Lading No.  ;Code20        ;CaptionML=[DEU=Frachtbriefnr.;
-                                                              ENU=Bill of Lading No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079304;;Container No.       ;Code20        ;CaptionML=[DEU=Containernr.;
-                                                              ENU=Information Container No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079305;;No. of Boxes        ;Decimal       ;CaptionML=[DEU=Kartonanzahl;
-                                                              ENU=No. of Boxes];
-                                                   DecimalPlaces=0:2;
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079306;;Type of shipment    ;Option        ;CaptionML=[DEU=Art der Sendung;
-                                                              ENU=Type of shipment];
-                                                   OptionCaptionML=[DEU=" ,Paket,Palette";
-                                                                    ENU=" ,Package,Palette"];
-                                                   OptionString=[ ,Package,Palette];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079307;;Unit Volume         ;Decimal       ;CaptionML=[DEU=Volumen (mⁿ);
-                                                              ENU=Unit Volume (mⁿ)];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079308;;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht (kg);
-                                                              ENU=Weight (kg)];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079309;;Customs Registration No.;Text30    ;CaptionML=[DEU=Zollregistrierungsnummer;
-                                                              ENU=Customs Registration No.];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079310;;Container Type      ;Option        ;CaptionML=DEU=Containertyp;
-                                                   OptionCaptionML=[DEU=" ,20ft Container,40ft Container,40ft High Cube,LCL";
-                                                                    ENU=" ,20ft Container,40ft Container,40ft High Cube,LCL"];
-                                                   OptionString=[ ,20ft Container,40ft Container,40ft High Cube,LCL];
-                                                   Description=FN BEDAV SF 09.03.16 Advice }
-    { 5079311;;Transport Method    ;Code10        ;TableRelation="Transport Method";
-                                                   CaptionML=[DEU=Transportart;
-                                                              ENU=Transport Methode];
-                                                   Description=FN BEDAV FD 15.03.16 Advice }
-    { 5079312;;Destination Type    ;Option        ;OnValidate=BEGIN
-                                                                // Fashion BEDAV FD 15.03.16...
-                                                                IF "Destination Type" <> xRec."Destination Type" THEN
-                                                                  VALIDATE("Destination No.",'');
-                                                                // ...Fashion BEDAV FD 15.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Für Art;
-                                                              ENU=Destination Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Lagerort";
-                                                                    ENU=" ,Customer,Vendor,Location"];
-                                                   OptionString=[ ,Customer,Vendor,Location];
-                                                   Description=FN BEDAV FD 15.03.16 }
-    { 5079313;;Destination No.     ;Code20        ;TableRelation=IF (Destination Type=CONST(Customer)) Customer.No.
-                                                                 ELSE IF (Destination Type=CONST(Vendor)) Vendor.No.
-                                                                 ELSE IF (Destination Type=CONST(Location)) Location.Code;
-                                                   OnValidate=VAR
-                                                                Vendor_LT@5079200 : Record 23;
-                                                                Customer_LT@5079201 : Record 18;
-                                                                Location_LT@5079202 : Record 14;
-                                                              BEGIN
-                                                                // Fashion BEDAV FD 15.03.16...
-                                                                IF "Destination No." <> xRec."Destination No." THEN BEGIN
-                                                                  CheckIfLinesExists_FN(Rec);
-
-                                                                  "Currency Code" := '';
-                                                                  "Destination Name" := '';
-
-                                                                  CASE "Destination Type" OF
-                                                                    "Destination Type"::Vendor:
-                                                                      BEGIN
-                                                                        IF Vendor_LT.GET("Destination No.") THEN BEGIN
-                                                                          "Currency Code" := Vendor_LT."Currency Code";
-                                                                          "Vendor No." := Vendor_LT."No."; //old FN
-                                                                          "Destination Name" := Vendor_LT.Name;
-                                                                        END;
-                                                                      END;
-                                                                    "Destination Type"::Customer:
-                                                                      BEGIN
-                                                                        IF Customer_LT.GET("Destination No.") THEN BEGIN
-                                                                          "Currency Code" := Customer_LT."Currency Code";
-                                                                          "Destination Name" := Customer_LT.Name;
-                                                                        END;
-                                                                      END;
-                                                                    "Destination Type"::Location:
-                                                                      BEGIN
-                                                                        IF Location_LT.GET("Destination No.") THEN
-                                                                          WhseRcptHeader."Destination Name" := Location_LT.Name;
-                                                                      END;
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion BEDAV FD 15.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Für Nr.;
-                                                              ENU=Destination No.];
-                                                   Description=FN BEDAV FD 15.03.16 }
-    { 5079314;;Destination Name    ;Text50        ;CaptionML=[DEU=Für Name;
-                                                              ENU=Destination Name];
-                                                   Description=FN BEDAV FD 15.03.16;
-                                                   Editable=No }
-    { 5079315;;Transport Methode Desc.;Text50     ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Transport Method".Description WHERE (Code=FIELD(Transport Method)));
-                                                   CaptionML=[DEU=Transportart Beschreibung;
-                                                              ENU=Transport Method Description];
-                                                   Description=FN BEDAV LT 16.03.16 Advice;
-                                                   Editable=No }
-    { 5079442;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line"."Qty. Outstanding" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079443;;Total Amount        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line".Amount WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag;
-                                                              ENU=Total Amount];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079444;;Total Amount (LCY)  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line"."Amount (LCY)" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag (MW);
-                                                              ENU=Total Amount (LCY)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079445;;Total Quantity To Receive;Decimal  ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line"."Qty. to Receive" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge Menge akt. Lief.;
-                                                              ENU=Total Quantity To Receive];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079446;;Total Amount  To Receive;Decimal   ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line"."Amount Qty. to Receive" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag  Menge akt. Lief.;
-                                                              ENU=Total Amount  To Receive];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079447;;Total Amount (LCY)  To Receive;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Receipt Line"."Amount (LCY) Qty. to Receive" WHERE (No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtbetrag (MW)  Menge akt. Lief.;
-                                                              ENU=Total Amount (LCY)  To Receive];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079448;;Expected Receipt Date;Date         ;CaptionML=[DEU=Erwartetes Wareneingangsdatum;
-                                                              ENU=Expected Receipt Date];
-                                                   Description=FN }
-    { 5079449;;Create Advice       ;Boolean       ;CaptionML=[DEU=Errichte Avis;
-                                                              ENU=Create Advice];
-                                                   Description=FN }
-    { 5079450;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5232600;;Created from IC Inbox Trans.;Boolean;
-                                                   CaptionML=[DEU=Errichtet aus IC-Eingangstransaktion;
-                                                              ENU=Created from IC Inbox Trans.];
-                                                   Description=FN IC }
-    { 5232601;;Shipment No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
-                                                              ENU=Shipment No.];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5407700;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
-                                                   Description=BEDAV BL 27.05.2016 }
-    { 5407701;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=BEDAV BL 27.05.2016 }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
     {    ;Location Code                            }
-    {    ;Shipment No.                             }
   }
   FIELDGROUPS
   {
@@ -556,6 +291,8 @@
           EXIT(TRUE);
         END;
       END;
+
+      OnAfterAssistEdit(OldWhseRcptHeader);
     END;
 
     [External]
@@ -763,14 +500,13 @@
     PROCEDURE ErrorIfUserIsNotWhseEmployee@12();
     VAR
       WhseEmployee@1000 : Record 7301;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19... aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeErrorIfUserIsNotWhseEmployee("Location Code",IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 15.05.19
+
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETRANGE("User ID",USERID);
         IF WhseEmployee.ISEMPTY THEN
@@ -778,21 +514,9 @@
       END;
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssistEdit@9(VAR WarehouseReceiptHeader@1000 : Record 7316);
     BEGIN
-    END;
-
-    PROCEDURE CheckIfLinesExists_FN@5079200(WhsRecHeader_PT@5079200 : Record 7316);
-    VAR
-      WhsRecLine_LT@5079201 : Record 7317;
-      Text001_L@5079202 : TextConst 'DEU=Änderung nicht möglich, da bereits Zeilen existieren!;ENU=Modify not allowed, lines existing!';
-    BEGIN
-      // Fashion...
-      WhsRecLine_LT.RESET;
-      WhsRecLine_LT.SETRANGE("No.",WhsRecHeader_PT."No.");
-      IF NOT WhsRecLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-      // ...Fashion
     END;
 
     [Integration]
@@ -806,24 +530,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Shipment No.  => IC
-
-      Fashion EDI, IC, WHS
-
-      BEDAV CZ 09.03.16 Status auf IN DESADV Kopf zurücksetzen, falls Beleg gelöscht wird
-      BEDAV SF 09.03.16 new fields 5079298..5079309 Avise
-      BEDAV FD 15.03.16 - new fields 5079310..5079311 Advice
-                        - Field 5079298 Boats Name renamed to Transport Reference (Name of Ship, Flight No., etc.)
-                        - Field 5079309 Tariff Number renamed to Customs Registration No.
-                        - new fields 5079312..5079314 für Vendor No. unabhängige Verarbeitungen (Umlagerung, VK-Reklamation)
-      Fashion CLI 06.04.16 Prüfung Lagermitarbeiter
-      BEDAV BL 27.05.2016 : Source Felder 5407700 - 5407701, alte EDI Felder 5079440 (Created From IN DESADV), 5079441 (IN DESADV No.), 5232661 (Send as RECADV) gelöscht
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    }
     END.
   }
 }

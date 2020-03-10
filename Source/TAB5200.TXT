@@ -2,19 +2,32 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     DataCaptionFields=No.,First Name,Middle Name,Last Name;
-    OnInsert=BEGIN
+    OnInsert=VAR
+               ResourcesSetup@1000 : Record 314;
+               Resource@1001 : Record 156;
+             BEGIN
                "Last Modified Date Time" := CURRENTDATETIME;
+               HumanResSetup.GET;
                IF "No." = '' THEN BEGIN
-                 HumanResSetup.GET;
                  HumanResSetup.TESTFIELD("Employee Nos.");
                  NoSeriesMgt.InitSeries(HumanResSetup."Employee Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+               IF HumanResSetup."Automatically Create Resource" THEN BEGIN
+                 ResourcesSetup.GET;
+                 Resource.INIT;
+                 IF NoSeriesMgt.ManualNoAllowed(ResourcesSetup."Resource Nos.") THEN BEGIN
+                   Resource."No." := "No.";
+                   Resource.INSERT(TRUE);
+                 END ELSE
+                   Resource.INSERT(TRUE);
+                 "Resource No." := Resource."No.";
                END;
 
                DimMgt.UpdateDefaultDim(
@@ -470,6 +483,8 @@
     [External]
     PROCEDURE CheckBlockedEmployeeOnJnls@8(IsPosting@1000 : Boolean);
     BEGIN
+      IF IsOnBeforeCheckBlockedEmployeeHandled(IsPosting) THEN
+        EXIT;
       IF "Privacy Blocked" THEN BEGIN
         IF IsPosting THEN
           ERROR(BlockedEmplForJnrlPostingErr,"No.");
@@ -490,6 +505,16 @@
       Employee.SETRANGE("Resource No.",ResourceNo);
       IF Employee.FINDFIRST THEN
         ERROR(EmployeeLinkedToResourceErr,Employee."No.");
+    END;
+
+    LOCAL PROCEDURE IsOnBeforeCheckBlockedEmployeeHandled@9(IsPosting@1000 : Boolean) IsHandled : Boolean;
+    BEGIN
+      OnBeforeCheckBlockedEmployee(Rec,IsPosting,IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBlockedEmployee@11(Employee@1000 : Record 5200;IsPosting@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

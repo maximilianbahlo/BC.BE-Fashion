@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -294,11 +294,19 @@
       GenJnlLine.VALIDATE(Amount,-DirectDebitCollectionEntry."Transfer Amount");
       GenJnlLine."Applies-to Doc. Type" := CustLedgEntry."Document Type";
       GenJnlLine.VALIDATE("Applies-to Doc. No.",CustLedgEntry."Document No.");
+
+      OnAfterCreateJnlLine(GenJnlLine,DirectDebitCollectionEntry);
+
       IF CreateJnlOnly THEN
         GenJnlLine.INSERT(TRUE)
       ELSE
         GenJnlPostLine.RunWithCheck(GenJnlLine);
       EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateJnlLine@5(VAR GenJournalLine@1000 : Record 81;DirectDebitCollectionEntry@1001 : Record 1208);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -379,10 +379,8 @@
             CalcScrapQty := 0;
             IF ProdOrderRtngLine2.FIND('-') THEN
               REPEAT
-                ScrapFactorThis :=
-                  ProdOrderRtngLine2."Scrap Factor % (Accumulated)";
-                ScrapQtyThis :=
-                  ProdOrderRtngLine2."Fixed Scrap Qty. (Accum.)";
+                ScrapFactorThis := ProdOrderRtngLine2."Scrap Factor % (Accumulated)";
+                ScrapQtyThis := ProdOrderRtngLine2."Fixed Scrap Qty. (Accum.)";
                 IF CalcScrapFactor < ScrapFactorThis THEN
                   CalcScrapFactor := ScrapFactorThis;
                 IF CalcScrapQty < ScrapQtyThis THEN
@@ -396,10 +394,9 @@
                   (1 + CalcScrapFactor) *
                   (1 + ProdOrderRtngLine."Scrap Factor %" / 100),0.00001) - 1;
           END ELSE
-            CalcScrapFactor :=
-              ROUND(1 + ProdOrderRtngLine."Scrap Factor %" / 100,0.00001) - 1;
-          CalcScrapQty := CalcScrapQty +
-            ProdOrderRtngLine."Fixed Scrap Quantity";
+            CalcScrapFactor := ROUND(1 + ProdOrderRtngLine."Scrap Factor %" / 100,0.00001) - 1;
+          CalcScrapQty := CalcScrapQty + ProdOrderRtngLine."Fixed Scrap Quantity";
+          OnCalculateOnAfterCalcScrapQtyAndFactor(ProdOrderRtngLine,CalcScrapQty,CalcScrapFactor);
           ProdOrderRtngLine."Fixed Scrap Qty. (Accum.)" := CalcScrapQty;
           ProdOrderRtngLine."Scrap Factor % (Accumulated)" := CalcScrapFactor;
           ProdOrderRtngLine.MODIFY;
@@ -587,6 +584,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateComponentsBin@18(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR SkipUpdate@1001 : Boolean;VAR ErrorOccured@1002 : Boolean;VAR AutoUpdateCompBinCode@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateOnAfterCalcScrapQtyAndFactor@19(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR ScrapQty@1001 : Decimal;VAR ScrapFactor@1002 : Decimal);
     BEGIN
     END;
 

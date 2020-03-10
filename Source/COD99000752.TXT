@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Text005@1005 : TextConst 'DEU=Es sind nicht alle Arbeitsgänge im Arbeitsplan %1 vorwärts berechnet. Prüfen Sie %2.;ENU=Not all routing lines are sequenced forward on routing %1. Check %2.';
       Text006@1006 : TextConst 'DEU=Vorhergehende Arbeitsgänge für %1 können nicht gefunden werden.;ENU=Previous operations for %1 cannot be found.';
       Text007@1007 : TextConst 'DEU=Nachfolgende Arbeitsgänge für %1 können nicht gefunden werden.;ENU=Next operations for %1 cannot be found.';
+      UOMMgt@1010 : Codeunit 5402;
       ErrList@1008 : Text[50];
       Text008@1009 : TextConst 'DEU=Für den Arbeitsgang ''%1'' wurde keine Arbeitsplatzgruppe oder kein Arbeitsplatz definiert.;ENU=Operation %1 does not have a work center or a machine center defined.';
 
@@ -311,7 +312,7 @@
               REPEAT
                 ScrapFactorThis :=
                   RtngLine2."Scrap Factor % (Accumulated)";
-                ScrapQtyThis := ROUND(RtngLine2."Fixed Scrap Qty. (Accum.)",0.00001);
+                ScrapQtyThis := ROUND(RtngLine2."Fixed Scrap Qty. (Accum.)",UOMMgt.QtyRndPrecision);
                 IF CalcScrapFactor < ScrapFactorThis THEN
                   CalcScrapFactor := ScrapFactorThis;
                 IF CalcScrapQty < ScrapQtyThis THEN
@@ -328,6 +329,7 @@
             CalcScrapFactor :=
               ROUND(1 + RtngLine."Scrap Factor %" / 100,0.00001) - 1;
           CalcScrapQty := CalcScrapQty * (1 + RtngLine."Scrap Factor %" / 100) + RtngLine."Fixed Scrap Quantity";
+          OnCalculateOnAfterCalcScrapQtyAndFactor(RtngLine,CalcScrapQty,CalcScrapFactor);
           RtngLine."Fixed Scrap Qty. (Accum.)" := CalcScrapQty;
           RtngLine."Scrap Factor % (Accumulated)" := CalcScrapFactor;
           RtngLine.MODIFY;
@@ -437,6 +439,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFindRoutingLines@13(VAR RoutingHeader@1000 : Record 99000763;VersionCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateOnAfterCalcScrapQtyAndFactor@14(VAR RoutingLine@1000 : Record 99000764;VAR ScrapQty@1001 : Decimal;VAR ScrapFactor@1002 : Decimal);
     BEGIN
     END;
 

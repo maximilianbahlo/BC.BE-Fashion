@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -485,28 +485,6 @@
                                                                 NextNodeID=[{90AB7627-BDEB-4FFF-90D6-50D286CC2573}];
                                                                 DepartmentCategory=Lists }
     {                ;[{4B39FF20-275F-439E-968A-D8D588ADE11F}] ;NextNodeID=[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] }
-    { MenuItem       ;[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] ;Name=Delivery Reminder - Test;
-                                                                CaptionML=[DEU=Lieferanmahnung - Test;
-                                                                           ENU=Delivery Reminder - Test];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005272;
-                                                                ParentNodeID=[{245E742D-A53E-4F2E-97BC-31763A464428}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{404E62A3-BD1E-4CEA-A90D-D9D6A91F2229}];
-                                                                DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{06F5FE90-74F5-49B3-8781-AC53F6A867F9}] ;Name=Issued Delivery Reminder;
-                                                                CaptionML=[DEU=Lieferanmahnung;
-                                                                           ENU=Delivery Reminder];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005273;
-                                                                ParentNodeID=[{245E742D-A53E-4F2E-97BC-31763A464428}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{9D55AE1F-2FDF-498A-A28E-1AD88C786725}];
-                                                                DepartmentCategory=Reports and Analysis }
     {                ;[{E75275F0-0770-442C-81E5-DA4205BCAC21}] ;NextNodeID=[{06F5FE90-74F5-49B3-8781-AC53F6A867F9}] }
     { MenuItem       ;[{363D07D4-34BD-4D96-87D5-1CF91E83DA64}] ;Name=Phys. Invt. Order Diff. List;
                                                                 CaptionML=[DEU=Inventur Auftrag Diff. Liste;
@@ -528,7 +506,7 @@
                                                                 RunObjectID=5005355;
                                                                 ParentNodeID=[{E0AA5D47-8A99-4F51-AB33-2749A3791A59}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                NextNodeID=[{E41B48EA-D037-4008-9544-AF3ED85C527B}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{D4CAA2E8-E13F-46EF-AA67-3BE253D93E15}] ;Name=Posted Phys. Invt. Order Diff.;
                                                                 CaptionML=[DEU=Geb. Inventur Auftr. Differenz;
@@ -701,7 +679,6 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{BA6DAAA8-7369-4653-B604-6A31684DDBB5}] ;NextNodeID=[{B54FCFC6-42CB-45B2-8F33-59FED17EBFBA}] }
     {                ;[{33F72295-4D37-46DE-8813-4A9BCDCA3EAE}] ;NextNodeID=[{8F7CD37C-15EE-4A52-ADFB-131DAA05C4C9}] }
-    {                ;[{7BC138AC-F8D0-41DC-AAA8-31B292DF07D1}] ;NextNodeID=[{80A69CC6-D7A7-4B15-85EC-8091046E7003}] }
     {                ;[{D9FC4F42-7C16-42E9-9B2B-C54560F35B05}] ;NextNodeID=[{6A3C6CBF-8353-43A0-ADD1-4E5E1B2DB1BF}] }
     {                ;[{1D0B6CCD-63F6-46B9-9FD2-9C1EE61739FB}] ;NextNodeID=[{48C336CB-1561-4EA4-B6A8-7C7FC67C80CD}] }
     {                ;[{D49CFADF-21E3-4DBD-B7C1-1F0995256D57}] ;NextNodeID=[{0EFD1761-879C-42E7-858A-10172B968190}] }
@@ -745,6 +722,159 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{F17F96B7-D5DF-4C82-B90E-D172A36E4942}];
                                                                 DepartmentCategory=Tasks }
+    { MenuItem       ;[{FDFADFA2-FB26-401E-84D4-EE60B34FC91D}] ;Name=Companies;
+                                                                CaptionML=[DEU=Mandanten;
+                                                                           ENU=Companies];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=357;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{70EB9970-5CFE-4662-BC60-4F1A9D987552}] ;Name=Users;
+                                                                CaptionML=[DEU=Benutzer;
+                                                                           ENU=Users];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9800;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{069632DA-ABF7-4C96-800F-8CAED965B781}] ;Name=User Groups;
+                                                                CaptionML=[DEU=Benutzergruppen;
+                                                                           ENU=User Groups];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9830;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{B75099DB-5AA2-495A-B91A-EBF833978C3C}] ;Name=Permission Sets;
+                                                                CaptionML=[DEU=Berechtigungssätze;
+                                                                           ENU=Permission Sets];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9802;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{FF75CA56-F533-4E8C-BE71-B3D516101D85}] ;Name=Effective Permissions;
+                                                                CaptionML=[DEU=Effektive Berechtigungen;
+                                                                           ENU=Effective Permissions];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9852;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{D19A9558-096F-479B-A824-F0E9F076B6E8}] ;Name=Event Recorder;
+                                                                CaptionML=[DEU=Ereignisaufzeichnung;
+                                                                           ENU=Event Recorder];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9845;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{9D421E54-688E-48E4-8876-0B3BAA758ED8}] ;Name=Devices;
+                                                                CaptionML=[DEU=Geräte;
+                                                                           ENU=Devices];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9813;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{8BC08AB1-70F5-419E-8E0F-2E93457B9C61}] ;Name=Get the Mobile Device App (Tablet and Phone activatation code);
+                                                                CaptionML=[DEU=Aktivierungscode für Mobilgeräte und Apps für Tablets und Smartphones herunterladen;
+                                                                           ENU=Get the mobile device activation code and app for tablets and smartphones];
+                                                                ApplicationArea=#All;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1308;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{AAAC2FE2-E376-45F8-9BD4-6608324DBDD8}] ;Name=Control Add-ins;
+                                                                CaptionML=[DEU=Steuerelement-Add-Ins;
+                                                                           ENU=Control Add-ins];
+                                                                ApplicationArea=#Advanced;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9820;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{7D6561AD-B77E-441E-BAE9-B645DA8DB8C3}] ;Name=Change Password;
+                                                                CaptionML=[DEU=Kennwort ändern;
+                                                                           ENU=Change Password];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9809;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{A5339620-831B-4C45-8A54-A1191F1C9AC3}] ;Name=Import from a Data File;
+                                                                CaptionML=[DEU=Aus einer Datendatei importieren;
+                                                                           ENU=Import from a Data File];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9900;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{FDE09CB3-6C41-4949-83FB-92ED15DE18D5}] ;Name=Export to a Data File;
+                                                                CaptionML=[DEU=In eine Datendatei exportieren;
+                                                                           ENU=Export to a Data File];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9901;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{2957D39E-35C5-475F-AF52-D851B97F5D1A}] ;Name=Field Encryption Setup;
+                                                                AccessByPermission=System 5420=X;
+                                                                CaptionML=[DEU=Datenverschlüsselungsverwaltung;
+                                                                           ENU=Data Encryption Management];
+                                                                ApplicationArea=#Advanced;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=9905;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{6C152B6F-B672-421C-BE50-83E98C8A2301}] ;Name=Account Schedule KPI Web Servi;
+                                                                CaptionML=[DEU=Setup von Kontenschema-KPI-Webdienst;
+                                                                           ENU=Account Schedule KPI Web Service Setup];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=195;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{7234476B-98CB-47D4-BABA-CA8ED3D7CD56}] ;Name=Acc. Sched. KPI Web Service;
+                                                                CaptionML=[DEU=Kontenplan-KPI-Webdienst;
+                                                                           ENU=Account Schedule KPI Web Service];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=197;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{B19CE46E-0C45-4F7F-AC4A-2BEA1EC995FC}] ;Name=Sandbox Environment;
+                                                                CaptionML=[DEU=Sandkastenumgebung;
+                                                                           ENU=Sandbox Environment];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1881;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6231A832-E9F0-4198-AF94-08C83629D5E1}] ;Name=Sandbox Environment;
+                                                                CaptionML=[DEU=Container-Sandkastenumgebung;
+                                                                           ENU=Container Sandbox Environment];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1920;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{294FF636-6EC7-4BDE-B3AA-B5C8AF2315A3}] ;Name=Forward Links;
+                                                                CaptionML=[DEU=Weiterleitungsverknüpfungen;
+                                                                           ENU=Forward Links];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1431;
+                                                                Visible=Yes;
+                                                                NextNodeID=[{80A69CC6-D7A7-4B15-85EC-8091046E7003}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{E41B48EA-D037-4008-9544-AF3ED85C527B}] ;Name=Phys. Inventory Orders;
+                                                                AccessByPermission=TableData 5875=IM;
+                                                                CaptionML=[DEU=Inventuraufträge;
+                                                                           ENU=Physical Inventory Orders];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5876;
+                                                                Visible=Yes;
+                                                                DepartmentCategory=Documents }
   }
 }
 

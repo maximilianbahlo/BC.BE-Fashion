@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Erledigte Rahmenbest. löschen;
-               ENU=Delete Invd Blnkt Purch Orders];
+    AccessByPermission=TableData 38=RD;
+    CaptionML=[DEU=Erledigte Rahmenbestellungen löschen;
+               ENU=Delete Invoiced Blanket Purchase Orders];
+    ApplicationArea=#Suite;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -47,6 +50,7 @@
                                           IF NOT PurchLine2.FINDFIRST THEN BEGIN
                                             ArchiveManagement.AutoArchivePurchDocument("Purchase Header");
 
+                                            OnBeforeDeletePurchLines(PurchLine);
                                             PurchLine.DELETEALL;
 
                                             PurchCommentLine.SETRANGE("Document Type","Document Type");
@@ -93,6 +97,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeletePurchaseHeader@1(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeletePurchLines@2(VAR PurchaseLine@1000 : Record 39);
     BEGIN
     END;
 

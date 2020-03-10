@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.05;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
             AssemblyHeader@1007 : Record 900;
             WhseJnlRegisterLine@1000 : Codeunit 7301;
           BEGIN
-            OnBeforeOnRun(AssemblyHeader);
+            OnBeforeOnRun(Rec,SuppressCommit);
 
             // Replace posting date if called from batch posting
             ValidatePostingDate(Rec);
@@ -33,12 +33,13 @@
             InitPost(AssemblyHeader);
             Post(AssemblyHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine,FALSE);
             FinalizePost(AssemblyHeader);
-            COMMIT;
+            IF NOT SuppressCommit THEN
+              COMMIT;
 
             Window.CLOSE;
             Rec := AssemblyHeader;
 
-            OnAfterOnRun(AssemblyHeader);
+            OnAfterOnRun(AssemblyHeader,SuppressCommit);
           END;
 
   }
@@ -53,6 +54,7 @@
       ItemJnlPostLine@1022 : Codeunit 22;
       ResJnlPostLine@1018 : Codeunit 212;
       UndoPostingMgt@1026 : Codeunit 5817;
+      UOMMgt@1017 : Codeunit 5402;
       Window@1015 : Dialog;
       PostingDate@1016 : Date;
       SourceCode@1000 : Code[10];
@@ -71,6 +73,7 @@
       ShowProgress@1021 : Boolean;
       Text010@1024 : TextConst 'DEU=%1 wird rückgängig gemacht...;ENU=Undoing %1';
       Text011@1025 : TextConst '@@@="%1=Posted Assembly Order No. field value,%2=Assembly Header Document No field value";DEU=Der gebuchte Montageauftrag ''%1'' kann nicht wiederhergestellt werden, da die Zeilenanzahl im Montageauftrag ''%2'' geändert wurde.;ENU=Posted assembly order %1 cannot be restored because the number of lines in assembly order %2 has changed.';
+      SuppressCommit@1023 : Boolean;
 
     LOCAL PROCEDURE InitPost@17(VAR AssemblyHeader@1000 : Record 900);
     VAR
@@ -78,7 +81,7 @@
       NoSeriesMgt@1001 : Codeunit 396;
       GenJnlPostPreview@1003 : Codeunit 19;
     BEGIN
-      OnBeforeInitPost(AssemblyHeader);
+      OnBeforeInitPost(AssemblyHeader,SuppressCommit);
 
       WITH AssemblyHeader DO BEGIN
         TESTFIELD("Document Type");
@@ -95,10 +98,9 @@
           IF "Document Type" = "Document Type"::Order THEN BEGIN
             TESTFIELD("Posting No. Series");
             "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
-            IF NOT GenJnlPostPreview.IsActive THEN BEGIN
-              MODIFY;
-              // Fashion: COMMIT;
-            END;
+            MODIFY;
+            IF NOT GenJnlPostPreview.IsActive AND NOT SuppressCommit THEN
+              COMMIT;
           END;
 
         IF Status = Status::Open THEN BEGIN
@@ -107,7 +109,8 @@
           Status := Status::Open;
           IF NOT GenJnlPostPreview.IsActive THEN BEGIN
             MODIFY;
-            // Fashion: COMMIT;
+            IF NOT SuppressCommit THEN
+              COMMIT;
           END;
           Status := Status::Released;
         END;
@@ -115,7 +118,7 @@
         GetSourceCode(IsAsmToOrder);
       END;
 
-      OnAfterInitPost(AssemblyHeader);
+      OnAfterInitPost(AssemblyHeader,SuppressCommit);
     END;
 
     LOCAL PROCEDURE Post@18(VAR AssemblyHeader@1000 : Record 900;VAR ItemJnlPostLine@1001 : Codeunit 22;VAR ResJnlPostLine@1002 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301;NeedUpdateUnitCost@1005 : Boolean);
@@ -150,6 +153,7 @@
               "Document Type",AssemblyCommentLine."Document Type"::"Posted Assembly",
               "No.",PostedAssemblyHeader."No.");
             RecordLinkManagement.CopyLinks(AssemblyHeader,PostedAssemblyHeader);
+            OnPostOnAfterCopyComments(AssemblyHeader,PostedAssemblyHeader);
           END;
         END;
 
@@ -348,6 +352,12 @@
         UNTIL AssemblyCommentLine.NEXT = 0;
     END;
 
+    [External]
+    PROCEDURE SetSuppressCommit@78(NewSuppressCommit@1000 : Boolean);
+    BEGIN
+      SuppressCommit := NewSuppressCommit;
+    END;
+
     LOCAL PROCEDURE SortLines@14(VAR AssemblyLine@1000 : Record 901);
     VAR
       GLSetup@1001 : Record 98;
@@ -373,16 +383,16 @@
     LOCAL PROCEDURE GetLineQtys@3(VAR LineQty@1000 : Decimal;VAR LineQtyBase@1001 : Decimal;AssemblyLine@1003 : Record 901);
     BEGIN
       WITH AssemblyLine DO BEGIN
-        LineQty := ROUND("Quantity to Consume",0.00001);
-        LineQtyBase := ROUND("Quantity to Consume (Base)",0.00001);
+        LineQty := ROUND("Quantity to Consume",UOMMgt.QtyRndPrecision);
+        LineQtyBase := ROUND("Quantity to Consume (Base)",UOMMgt.QtyRndPrecision);
       END;
     END;
 
     LOCAL PROCEDURE GetHeaderQtys@8(VAR HeaderQty@1000 : Decimal;VAR HeaderQtyBase@1001 : Decimal;AssemblyHeader@1002 : Record 900);
     BEGIN
       WITH AssemblyHeader DO BEGIN
-        HeaderQty := ROUND("Quantity to Assemble",0.00001);
-        HeaderQtyBase := ROUND("Quantity to Assemble (Base)",0.00001);
+        HeaderQty := ROUND("Quantity to Assemble",UOMMgt.QtyRndPrecision);
+        HeaderQtyBase := ROUND("Quantity to Assemble (Base)",UOMMgt.QtyRndPrecision);
       END;
     END;
 
@@ -528,10 +538,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","No.");
-        //STATT:ItemJnlLine."Item No." := "No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -539,10 +546,7 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine.Quantity := QtyToConsume;
         ItemJnlLine."Quantity (Base)" := QtyToConsumeBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT: ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -591,10 +595,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","Item No.");
-        //STATT: ItemJnlLine."Item No." := "Item No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "Item No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -604,10 +605,7 @@
         ItemJnlLine."Invoiced Quantity" := QtyToOutput;
         ItemJnlLine."Quantity (Base)" := QtyToOutputBase;
         ItemJnlLine."Invoiced Qty. (Base)" := QtyToOutputBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT:ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -665,12 +663,14 @@
           TempItemLedgEntry.INSERT;
 
           IF ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::"Assembly Consumption" THEN BEGIN
-            ItemJnlLine.Quantity := ROUND(TempItemLedgEntry.Quantity * TempItemLedgEntry."Qty. per Unit of Measure",0.00001);
+            ItemJnlLine.Quantity :=
+              ROUND(TempItemLedgEntry.Quantity * TempItemLedgEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
             ItemJnlLine."Quantity (Base)" := TempItemLedgEntry.Quantity;
 
             ItemJnlLine."Applies-from Entry" := TempItemLedgEntry."Entry No.";
           END ELSE BEGIN
-            ItemJnlLine.Quantity := -ROUND(TempItemLedgEntry.Quantity * TempItemLedgEntry."Qty. per Unit of Measure",0.00001);
+            ItemJnlLine.Quantity :=
+              -ROUND(TempItemLedgEntry.Quantity * TempItemLedgEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
             ItemJnlLine."Quantity (Base)" := -TempItemLedgEntry.Quantity;
 
             IF (ItemJnlLine."Order Type" = ItemJnlLine."Order Type"::Assembly) AND
@@ -801,6 +801,7 @@
             "Item No.","Unit of Measure Code",WhseJnlLine."Qty. (Absolute)",
             WhseJnlLine.Cubage,WhseJnlLine.Weight);
       END;
+      OnAfterCreateWhseJnlLineFromItemJnlLine(WhseJnlLine,ItemJnlLine);
       WMSManagement.CheckWhseJnlLine(WhseJnlLine,0,0,FALSE);
     END;
 
@@ -937,7 +938,8 @@
       UndoPost(PostedAsmHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
       UndoFinalizePost(PostedAsmHeader,RecreateAsmOrder);
 
-      COMMIT;
+      IF NOT SuppressCommit THEN
+        COMMIT;
 
       Window.CLOSE;
     END;
@@ -977,7 +979,7 @@
       UndoPostHeader(PostedAsmHeader,ItemJnlPostLine,WhseJnlRegisterLine);
       UndoPostLines(PostedAsmHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
 
-      OnAfterUndoPost(PostedAsmHeader);
+      OnAfterUndoPost(PostedAsmHeader,SuppressCommit);
     END;
 
     LOCAL PROCEDURE UndoPostLines@31(PostedAsmHeader@1001 : Record 910;VAR ItemJnlPostLine@1007 : Codeunit 22;VAR ResJnlPostLine@1006 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301);
@@ -1138,7 +1140,7 @@
         "No." := PostedAsmHeader."Order No.";
 
         "Assembled Quantity (Base)" := SumItemQtyPosted("No.",0);
-        "Assembled Quantity" := ROUND("Assembled Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+        "Assembled Quantity" := ROUND("Assembled Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         Quantity := PostedAsmHeader.Quantity + "Assembled Quantity";
         "Quantity (Base)" := PostedAsmHeader."Quantity (Base)" + "Assembled Quantity (Base)";
         InitRemainingQty;
@@ -1171,7 +1173,7 @@
               ELSE
                 "Consumed Quantity (Base)" := SumCapQtyPosted("Document No.","Line No.");
 
-              "Consumed Quantity" := ROUND("Consumed Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+              "Consumed Quantity" := ROUND("Consumed Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
               Quantity := PostedAsmLine.Quantity + "Consumed Quantity";
               "Quantity (Base)" := PostedAsmLine."Quantity (Base)" + "Consumed Quantity (Base)";
               "Cost Amount" := CalcCostAmount(Quantity,"Unit Cost");
@@ -1463,17 +1465,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseJnlLineFromItemJnlLine@75(VAR WarehouseJournalLine@1000 : Record 7311;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFinalizePost@54(VAR AssemblyHeader@1000 : Record 900);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInitPost@64(VAR AssemblyHeader@1000 : Record 900);
+    LOCAL PROCEDURE OnAfterInitPost@64(VAR AssemblyHeader@1000 : Record 900;SuppressCommit@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterOnRun@51(VAR AssemblyHeader@1000 : Record 900);
+    LOCAL PROCEDURE OnAfterOnRun@51(VAR AssemblyHeader@1000 : Record 900;SuppressCommit@1001 : Boolean);
     BEGIN
     END;
 
@@ -1503,7 +1510,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUndoPost@74(VAR PostedAssemblyHeader@1000 : Record 910);
+    LOCAL PROCEDURE OnAfterUndoPost@74(VAR PostedAssemblyHeader@1000 : Record 910;SuppressCommit@1001 : Boolean);
     BEGIN
     END;
 
@@ -1518,12 +1525,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInitPost@63(VAR AssemblyHeader@1000 : Record 900);
+    LOCAL PROCEDURE OnBeforeInitPost@63(VAR AssemblyHeader@1000 : Record 900;SuppressCommit@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeOnRun@50(VAR AssemblyHeader@1000 : Record 900);
+    LOCAL PROCEDURE OnBeforeOnRun@50(VAR AssemblyHeader@1000 : Record 900;SuppressCommit@1001 : Boolean);
     BEGIN
     END;
 
@@ -1553,6 +1560,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnPostOnAfterCopyComments@76(AssemblyHeader@1000 : Record 900;PostedAssemblyHeader@1001 : Record 910);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnUndoPostHeaderOnAfterTransferFields@77(VAR AssemblyHeader@1000 : Record 900;PostedAssemblyHeader@1001 : Record 910);
     BEGIN
     END;
@@ -1563,11 +1575,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Validate ItemNo, VariantCode
-      BEDAV SF 26.03.15 Commit raus , Rollback!
-    }
     END.
   }
 }

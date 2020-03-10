@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -51,7 +51,6 @@
       LastEntryNo@1031 : Integer;
       Text007@1032 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
       GLRegisterNo@1015 : Integer;
-      OPPLicInfo@5483222 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertFA@14(VAR FALedgEntry3@1000 : Record 5601);
@@ -67,6 +66,8 @@
       NextEntryNo := NextEntryNo + 1;
 
       FALedgEntry := FALedgEntry3;
+      OnBeforeInsertFA(FALedgEntry);
+
       DeprBook.GET(FALedgEntry."Depreciation Book Code");
       FA.GET(FALedgEntry."FA No.");
       DeprBookCode := FALedgEntry."Depreciation Book Code";
@@ -441,12 +442,7 @@
           FALedgEntry3.Amount := -FALedgEntry3.Amount;
           FALedgEntry3."Debit Amount" := -FALedgEntry3."Debit Amount";
           FALedgEntry3."Credit Amount" := -FALedgEntry3."Credit Amount";
-          // gbedv FA -------------------------------------------------- BEGIN
-          IF OPPLicInfo.IsFA THEN
-            FALedgEntry3.Quantity := -FALedgEntry3.Quantity
-          ELSE
-            FALedgEntry3.Quantity := 0;
-          // gbedv FA -------------------------------------------------- END
+          FALedgEntry3.Quantity := 0;
           FALedgEntry3."User ID" := USERID;
           FALedgEntry3."Source Code" := SourceCodeSetup.Reversal;
           FALedgEntry3."Transaction No." := TransactionNo;
@@ -492,12 +488,7 @@
         MaintenanceLedgEntry3.Amount := -MaintenanceLedgEntry3.Amount;
         MaintenanceLedgEntry3."Debit Amount" := -MaintenanceLedgEntry3."Debit Amount";
         MaintenanceLedgEntry3."Credit Amount" := -MaintenanceLedgEntry3."Credit Amount";
-        // gbedv FA -------------------------------------------------- BEGIN
-        IF OPPLicInfo.IsFA THEN
-          MaintenanceLedgEntry3.Quantity := -MaintenanceLedgEntry3.Quantity
-        ELSE
-          MaintenanceLedgEntry3.Quantity := 0;
-        // gbedv FA -------------------------------------------------- END
+        MaintenanceLedgEntry3.Quantity := 0;
         MaintenanceLedgEntry3."User ID" := USERID;
         MaintenanceLedgEntry3."Source Code" := SourceCodeSetup.Reversal;
         MaintenanceLedgEntry3."Transaction No." := TransactionNo;
@@ -629,6 +620,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFA@29(VAR FALedgerEntry@1000 : Record 5601);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertRegister@27(VAR FALedgerEntry@1000 : Record 5601;VAR FALedgerEntry2@1001 : Record 5601);
     BEGIN
     END;
@@ -639,15 +635,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

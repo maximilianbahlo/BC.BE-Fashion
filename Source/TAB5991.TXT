@@ -230,11 +230,10 @@
                                                               ENU=Catalog] }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5817;   ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
                                                               ENU=Correction] }
     { 5901;   ;Appl.-to Warranty Entry;Integer    ;CaptionML=[DEU=Zielgarantieposten;
@@ -627,9 +626,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

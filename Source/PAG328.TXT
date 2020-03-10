@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -86,15 +86,15 @@
 
     { 2   ;2   ;Field     ;
                 Name=Default Transaction Type;
-                ToolTipML=[DEU=Gibt den standardmäßigen Transaktionstyp für Verkäufe und Einkäufe in Intrastat-Berichten an.;
-                           ENU=Specifies the default transaction type in Intrastat reports for sales and purchases.];
+                ToolTipML=[DEU=Gibt den Standardtransaktionstyp für reguläre Verkaufslieferungen, Servicelieferungen und Einkaufslieferungen an.;
+                           ENU=Specifies the default transaction type for regular sales shipments, service shipments, and purchase receipts.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Trans. - Purchase" }
 
     { 3   ;2   ;Field     ;
                 Name=Default Trans. Type - Returns;
-                ToolTipML=[DEU=Gibt den standardmäßigen Transaktionstyp für Einkaufsreklamationen und Verkäufe in Intrastat-Berichten an.;
-                           ENU=Specifies the default transaction type in Intrastat reports for purchase returns and sales.];
+                ToolTipML=[DEU=Gibt den Standardtransaktionstyp für Verkaufsrücklieferungen, Servicerücklieferungen und Einkaufsrücklieferungen an.;
+                           ENU=Specifies the default transaction type for sales returns, service returns, and purchase returns];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Trans. - Return" }
 

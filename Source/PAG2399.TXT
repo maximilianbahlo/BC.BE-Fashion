@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -241,8 +241,16 @@
       O365SetupEmail@1002 : Codeunit 2135;
       GraphMail@1001 : Codeunit 405;
     BEGIN
-      SmtpMailVisible := (O365SetupEmail.SMTPEmailIsSetUp AND (NOT GraphMail.IsEnabled)) OR (NOT GraphMail.HasConfiguration);
-      GraphMailVisible := NOT SmtpMailVisible;
+      GraphMailVisible := FALSE;
+      IF GraphMail.HasConfiguration THEN
+        IF GraphMail.IsEnabled THEN
+          GraphMailVisible := TRUE
+        ELSE
+          IF NOT O365SetupEmail.SMTPEmailIsSetUp THEN
+            IF GraphMail.UserHasLicense THEN
+              GraphMailVisible := TRUE;
+
+      SmtpMailVisible := NOT GraphMailVisible;
     END;
 
     LOCAL PROCEDURE SetLanguageVisibility@37();

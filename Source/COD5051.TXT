@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -25,121 +25,126 @@
       InterTemplateSalesInvoicesNotSpecifiedErr@1007 : TextConst 'DEU=Im Fenster "Aktivitätenvorlage Einrichtung" muss im Inforegister "Verkauf" das Feld "Rechnungen" ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
 
     [Internal]
-    PROCEDURE LogSegment@3(SegHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
+    PROCEDURE LogSegment@3(SegmentHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
     VAR
-      SegLine@1003 : Record 5077;
-      LoggedSeg@1006 : Record 5075;
+      SegmentLine@1003 : Record 5077;
+      LoggedSegment@1006 : Record 5075;
       InteractLogEntry@1007 : Record 5065;
       Attachment@1009 : Record 5062;
       InteractTemplate@1017 : Record 5064;
-      DeliverySorterTemp@1010 : TEMPORARY Record 5074;
+      TempDeliverySorter@1010 : TEMPORARY Record 5074;
       AttachmentManagement@1011 : Codeunit 5052;
       SegmentNo@1012 : Code[20];
       CampaignNo@1016 : Code[20];
       NextInteractLogEntryNo@1015 : Integer;
     BEGIN
-      LoggedSeg.LOCKTABLE;
-      LoggedSeg.SETCURRENTKEY("Segment No.");
-      LoggedSeg.SETRANGE("Segment No.",SegHeader."No.");
-      IF NOT LoggedSeg.ISEMPTY THEN
-        ERROR(Text000,LoggedSeg.TABLECAPTION,SegHeader."No.");
+      LoggedSegment.LOCKTABLE;
+      LoggedSegment.SETCURRENTKEY("Segment No.");
+      LoggedSegment.SETRANGE("Segment No.",SegmentHeader."No.");
+      IF NOT LoggedSegment.ISEMPTY THEN
+        ERROR(Text000,LoggedSegment.TABLECAPTION,SegmentHeader."No.");
 
-      SegHeader.TESTFIELD(Description);
+      SegmentHeader.TESTFIELD(Description);
 
-      LoggedSeg.RESET;
-      LoggedSeg.INIT;
-      LoggedSeg."Entry No." := GetNextLoggedSegmentEntryNo;
-      LoggedSeg."Segment No." := SegHeader."No.";
-      LoggedSeg.Description := SegHeader.Description;
-      LoggedSeg."Creation Date" := TODAY;
-      LoggedSeg."User ID" := USERID;
-      LoggedSeg.INSERT;
+      LoggedSegment.RESET;
+      LoggedSegment.INIT;
+      LoggedSegment."Entry No." := GetNextLoggedSegmentEntryNo;
+      LoggedSegment."Segment No." := SegmentHeader."No.";
+      LoggedSegment.Description := SegmentHeader.Description;
+      LoggedSegment."Creation Date" := TODAY;
+      LoggedSegment."User ID" := USERID;
+      LoggedSegment.INSERT;
 
-      SegLine.LOCKTABLE;
-      SegLine.SETCURRENTKEY("Segment No.","Campaign No.",Date);
-      SegLine.SETRANGE("Segment No.",SegHeader."No.");
-      SegLine.SETFILTER("Campaign No.",'<>%1','');
-      SegLine.SETFILTER("Contact No.",'<>%1','');
-      IF SegLine.FINDSET THEN
+      SegmentLine.LOCKTABLE;
+      SegmentLine.SETCURRENTKEY("Segment No.","Campaign No.",Date);
+      SegmentLine.SETRANGE("Segment No.",SegmentHeader."No.");
+      SegmentLine.SETFILTER("Campaign No.",'<>%1','');
+      SegmentLine.SETFILTER("Contact No.",'<>%1','');
+      IF SegmentLine.FINDSET THEN
         REPEAT
-          SegLine."Campaign Entry No." := GetCampaignEntryNo(SegLine,LoggedSeg."Entry No.");
-          SegLine.MODIFY;
-        UNTIL SegLine.NEXT = 0;
+          SegmentLine."Campaign Entry No." := GetCampaignEntryNo(SegmentLine,LoggedSegment."Entry No.");
+          SegmentLine.MODIFY;
+        UNTIL SegmentLine.NEXT = 0;
 
-      SegLine.RESET;
-      SegLine.SETRANGE("Segment No.",SegHeader."No.");
-      SegLine.SETFILTER("Contact No.",'<>%1','');
+      SegmentLine.RESET;
+      SegmentLine.SETRANGE("Segment No.",SegmentHeader."No.");
+      SegmentLine.SETFILTER("Contact No.",'<>%1','');
 
-      IF SegLine.FINDSET THEN BEGIN
-        IF InteractTemplate.GET(SegHeader."Interaction Template Code") THEN;
+      IF SegmentLine.FINDSET THEN BEGIN
+        IF InteractTemplate.GET(SegmentHeader."Interaction Template Code") THEN;
         NextInteractLogEntryNo := GetNextInteractionLogEntryNo;
         REPEAT
-          TestFields(SegLine);
+          TestFields(SegmentLine);
           InteractLogEntry.INIT;
           InteractLogEntry."Entry No." := NextInteractLogEntryNo;
-          InteractLogEntry."Logged Segment Entry No." := LoggedSeg."Entry No.";
-          InteractLogEntry.CopyFromSegment(SegLine);
-          IF Deliver AND ((SegLine."Correspondence Type" <> 0) OR (InteractTemplate."Correspondence Type (Default)" <> 0)) THEN BEGIN
+          InteractLogEntry."Logged Segment Entry No." := LoggedSegment."Entry No.";
+          InteractLogEntry.CopyFromSegment(SegmentLine);
+          IF Deliver AND
+             ((SegmentLine."Correspondence Type" <> 0) OR (InteractTemplate."Correspondence Type (Default)" <> 0))
+          THEN BEGIN
             InteractLogEntry."Delivery Status" := InteractLogEntry."Delivery Status"::"In Progress";
-            SegLine.TESTFIELD("Attachment No.");
-            DeliverySorterTemp."No." := InteractLogEntry."Entry No.";
-            DeliverySorterTemp."Attachment No." := InteractLogEntry."Attachment No.";
-            DeliverySorterTemp."Correspondence Type" := InteractLogEntry."Correspondence Type";
-            DeliverySorterTemp.Subject := InteractLogEntry.Subject;
-            DeliverySorterTemp."Send Word Docs. as Attmt." := InteractLogEntry."Send Word Docs. as Attmt.";
-            DeliverySorterTemp."Language Code" := SegLine."Language Code";
-            DeliverySorterTemp.INSERT;
+            SegmentLine.TESTFIELD("Attachment No.");
+            TempDeliverySorter."No." := InteractLogEntry."Entry No.";
+            TempDeliverySorter."Attachment No." := InteractLogEntry."Attachment No.";
+            TempDeliverySorter."Correspondence Type" := InteractLogEntry."Correspondence Type";
+            TempDeliverySorter.Subject := InteractLogEntry.Subject;
+            TempDeliverySorter."Send Word Docs. as Attmt." := InteractLogEntry."Send Word Docs. as Attmt.";
+            TempDeliverySorter."Language Code" := SegmentLine."Language Code";
+            OnBeforeDeliverySorterInsert(TempDeliverySorter,SegmentLine);
+            TempDeliverySorter.INSERT;
           END;
           InteractLogEntry.INSERT;
           Attachment.LOCKTABLE;
-          IF Attachment.GET(SegLine."Attachment No.") AND (NOT Attachment."Read Only") THEN BEGIN
+          IF Attachment.GET(SegmentLine."Attachment No.") AND (NOT Attachment."Read Only") THEN BEGIN
             Attachment."Read Only" := TRUE;
             Attachment.MODIFY(TRUE);
           END;
           NextInteractLogEntryNo += 1;
-        UNTIL SegLine.NEXT = 0;
+        UNTIL SegmentLine.NEXT = 0;
       END ELSE
-        ERROR(Text001,SegHeader."No.");
+        ERROR(Text001,SegmentHeader."No.");
 
-      SegmentNo := SegHeader."No.";
-      CampaignNo := SegHeader."Campaign No.";
-      SegHeader.DELETE(TRUE);
+      OnLogSegmentOnAfterCreateInteractionLogEntries(SegmentHeader,LoggedSegment);
+
+      SegmentNo := SegmentHeader."No.";
+      CampaignNo := SegmentHeader."Campaign No.";
+      SegmentHeader.DELETE(TRUE);
 
       IF Followup THEN BEGIN
-        CLEAR(SegHeader);
-        SegHeader."Campaign No." := CampaignNo;
-        SegHeader.Description := COPYSTR(STRSUBSTNO(Text002,SegmentNo),1,50);
-        SegHeader.INSERT(TRUE);
-        SegHeader.ReuseLogged(LoggedSeg."Entry No.");
+        CLEAR(SegmentHeader);
+        SegmentHeader."Campaign No." := CampaignNo;
+        SegmentHeader.Description := COPYSTR(STRSUBSTNO(Text002,SegmentNo),1,50);
+        SegmentHeader.INSERT(TRUE);
+        SegmentHeader.ReuseLogged(LoggedSegment."Entry No.");
       END;
 
       IF Deliver THEN
-        AttachmentManagement.Send(DeliverySorterTemp);
+        AttachmentManagement.Send(TempDeliverySorter);
     END;
 
     [External]
-    PROCEDURE LogInteraction@4(SegLine@1000 : Record 5077;VAR AttachmentTemp@1001 : Record 5062;VAR InterLogEntryCommentLineTmp@1010 : Record 5123;Deliver@1002 : Boolean;Postponed@1012 : Boolean) NextInteractLogEntryNo : Integer;
+    PROCEDURE LogInteraction@4(SegmentLine@1000 : Record 5077;VAR AttachmentTemp@1001 : Record 5062;VAR InterLogEntryCommentLineTmp@1010 : Record 5123;Deliver@1002 : Boolean;Postponed@1012 : Boolean) NextInteractLogEntryNo : Integer;
     VAR
       InteractLogEntry@1004 : Record 5065;
       Attachment@1005 : Record 5062;
       MarketingSetup@1014 : Record 5079;
-      DeliverySorterTemp@1006 : TEMPORARY Record 5074;
+      TempDeliverySorter@1006 : TEMPORARY Record 5074;
       InterLogEntryCommentLine@1011 : Record 5123;
       AttachmentManagement@1007 : Codeunit 5052;
       FileMgt@1009 : Codeunit 419;
       FileName@1015 : Text;
     BEGIN
       IF NOT Postponed THEN
-        TestFields(SegLine);
-      IF (SegLine."Campaign No." <> '') AND (NOT Postponed) THEN
-        SegLine."Campaign Entry No." := GetCampaignEntryNo(SegLine,0);
+        TestFields(SegmentLine);
+      IF (SegmentLine."Campaign No." <> '') AND (NOT Postponed) THEN
+        SegmentLine."Campaign Entry No." := GetCampaignEntryNo(SegmentLine,0);
 
       IF AttachmentTemp."Attachment File".HASVALUE THEN BEGIN
         WITH Attachment DO BEGIN
           LOCKTABLE;
-          IF (SegLine."Line No." <> 0) AND GET(SegLine."Attachment No.") THEN BEGIN
+          IF (SegmentLine."Line No." <> 0) AND GET(SegmentLine."Attachment No.") THEN BEGIN
             RemoveAttachment(FALSE);
-            AttachmentTemp."No." := SegLine."Attachment No.";
+            AttachmentTemp."No." := SegmentLine."Attachment No.";
           END;
 
           COPY(AttachmentTemp);
@@ -157,20 +162,20 @@
               AttachmentTemp.ExportAttachmentToServerFile(FileName);
             END;
           END;
-        SegLine."Attachment No." := Attachment."No.";
+        SegmentLine."Attachment No." := Attachment."No.";
       END;
 
-      IF SegLine."Line No." = 0 THEN BEGIN
+      IF SegmentLine."Line No." = 0 THEN BEGIN
         NextInteractLogEntryNo := GetNextInteractionLogEntryNo;
 
         InteractLogEntry.INIT;
         InteractLogEntry."Entry No." := NextInteractLogEntryNo;
-        InteractLogEntry.CopyFromSegment(SegLine);
+        InteractLogEntry.CopyFromSegment(SegmentLine);
         InteractLogEntry.Postponed := Postponed;
         InteractLogEntry.INSERT
       END ELSE BEGIN
-        InteractLogEntry.GET(SegLine."Line No.");
-        InteractLogEntry.CopyFromSegment(SegLine);
+        InteractLogEntry.GET(SegmentLine."Line No.");
+        InteractLogEntry.CopyFromSegment(SegmentLine);
         InteractLogEntry.Postponed := Postponed;
         InteractLogEntry.MODIFY;
         InterLogEntryCommentLine.SETRANGE("Entry No.",InteractLogEntry."Entry No.");
@@ -185,16 +190,16 @@
           InterLogEntryCommentLine.INSERT;
         UNTIL InterLogEntryCommentLineTmp.NEXT = 0;
 
-      IF Deliver AND (SegLine."Correspondence Type" <> 0) AND (NOT Postponed) THEN BEGIN
+      IF Deliver AND (SegmentLine."Correspondence Type" <> 0) AND (NOT Postponed) THEN BEGIN
         InteractLogEntry."Delivery Status" := InteractLogEntry."Delivery Status"::"In Progress";
-        DeliverySorterTemp."No." := InteractLogEntry."Entry No.";
-        DeliverySorterTemp."Attachment No." := Attachment."No.";
-        DeliverySorterTemp."Correspondence Type" := InteractLogEntry."Correspondence Type";
-        DeliverySorterTemp.Subject := InteractLogEntry.Subject;
-        DeliverySorterTemp."Send Word Docs. as Attmt." := FALSE;
-        DeliverySorterTemp."Language Code" := SegLine."Language Code";
-        DeliverySorterTemp.INSERT;
-        AttachmentManagement.Send(DeliverySorterTemp);
+        TempDeliverySorter."No." := InteractLogEntry."Entry No.";
+        TempDeliverySorter."Attachment No." := Attachment."No.";
+        TempDeliverySorter."Correspondence Type" := InteractLogEntry."Correspondence Type";
+        TempDeliverySorter.Subject := InteractLogEntry.Subject;
+        TempDeliverySorter."Send Word Docs. as Attmt." := FALSE;
+        TempDeliverySorter."Language Code" := SegmentLine."Language Code";
+        TempDeliverySorter.INSERT;
+        AttachmentManagement.Send(TempDeliverySorter);
       END;
     END;
 
@@ -202,7 +207,7 @@
     PROCEDURE LogDocument@2(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];DocNoOccurrence@1015 : Integer;VersionNo@1016 : Integer;AccountTableNo@1002 : Integer;AccountNo@1003 : Code[20];SalespersonCode@1004 : Code[20];CampaignNo@1018 : Code[20];Description@1005 : Text[100];OpportunityNo@1019 : Code[20]);
     VAR
       InteractTmpl@1006 : Record 5064;
-      SegLine@1007 : TEMPORARY Record 5077;
+      TempSegmentLine@1007 : TEMPORARY Record 5077;
       ContBusRel@1008 : Record 5054;
       Attachment@1009 : Record 5062;
       Cont@1010 : Record 5050;
@@ -247,24 +252,24 @@
           END;
       END;
 
-      SegLine.INIT;
-      SegLine."Document Type" := DocumentType;
-      SegLine."Document No." := DocumentNo;
-      SegLine."Doc. No. Occurrence" := DocNoOccurrence;
-      SegLine."Version No." := VersionNo;
-      SegLine.VALIDATE("Contact No.",ContNo);
-      SegLine.Date := TODAY;
-      SegLine."Time of Interaction" := TIME;
-      SegLine.Description := Description;
-      SegLine."Salesperson Code" := SalespersonCode;
-      SegLine."Opportunity No." := OpportunityNo;
-      SegLine.INSERT;
-      SegLine.VALIDATE("Interaction Template Code",InteractTmplCode);
+      TempSegmentLine.INIT;
+      TempSegmentLine."Document Type" := DocumentType;
+      TempSegmentLine."Document No." := DocumentNo;
+      TempSegmentLine."Doc. No. Occurrence" := DocNoOccurrence;
+      TempSegmentLine."Version No." := VersionNo;
+      TempSegmentLine.VALIDATE("Contact No.",ContNo);
+      TempSegmentLine.Date := TODAY;
+      TempSegmentLine."Time of Interaction" := TIME;
+      TempSegmentLine.Description := Description;
+      TempSegmentLine."Salesperson Code" := SalespersonCode;
+      TempSegmentLine."Opportunity No." := OpportunityNo;
+      TempSegmentLine.INSERT;
+      TempSegmentLine.VALIDATE("Interaction Template Code",InteractTmplCode);
       IF CampaignNo <> '' THEN
-        SegLine."Campaign No." := CampaignNo;
-      SegLine.MODIFY;
+        TempSegmentLine."Campaign No." := CampaignNo;
+      TempSegmentLine.MODIFY;
 
-      LogInteraction(SegLine,Attachment,InterLogEntryCommentLine,FALSE,FALSE);
+      LogInteraction(TempSegmentLine,Attachment,InterLogEntryCommentLine,FALSE,FALSE);
     END;
 
     [External]
@@ -325,10 +330,13 @@
           25:
             InteractTmplCode := InteractionTmplSetup."Service Quote";
         END;
+
+      OnAfterFindInteractTmplCode(DocumentType,InteractionTmplSetup,InteractTmplCode);
+
       EXIT(InteractTmplCode);
     END;
 
-    LOCAL PROCEDURE TestFields@5(VAR SegLine@1000 : Record 5077);
+    LOCAL PROCEDURE TestFields@5(VAR SegmentLine@1000 : Record 5077);
     VAR
       Cont@1001 : Record 5050;
       Salesperson@1002 : Record 13;
@@ -336,7 +344,7 @@
       InteractTmpl@1004 : Record 5064;
       ContAltAddr@1005 : Record 5051;
     BEGIN
-      WITH SegLine DO BEGIN
+      WITH SegmentLine DO BEGIN
         TESTFIELD(Date);
         TESTFIELD("Contact No.");
         Cont.GET("Contact No.");
@@ -371,17 +379,17 @@
       END;
     END;
 
-    LOCAL PROCEDURE CopyFieldsToCampaignEntry@11(VAR CampaignEntry@1000 : Record 5072;VAR SegLine@1001 : Record 5077);
+    LOCAL PROCEDURE CopyFieldsToCampaignEntry@11(VAR CampaignEntry@1000 : Record 5072;VAR SegmentLine@1001 : Record 5077);
     VAR
-      SegHeader@1002 : Record 5076;
+      SegmentHeader@1002 : Record 5076;
     BEGIN
-      CampaignEntry.CopyFromSegment(SegLine);
-      IF SegLine."Segment No." <> '' THEN BEGIN
-        SegHeader.GET(SegLine."Segment No.");
-        CampaignEntry.Description := SegHeader.Description;
+      CampaignEntry.CopyFromSegment(SegmentLine);
+      IF SegmentLine."Segment No." <> '' THEN BEGIN
+        SegmentHeader.GET(SegmentLine."Segment No.");
+        CampaignEntry.Description := SegmentHeader.Description;
       END ELSE BEGIN
         CampaignEntry.Description :=
-          COPYSTR(FindInteractTmplSetupCaption(SegLine."Document Type"),1,MAXSTRLEN(CampaignEntry.Description));
+          COPYSTR(FindInteractTmplSetupCaption(SegmentLine."Document Type"),1,MAXSTRLEN(CampaignEntry.Description));
         IF CampaignEntry.Description = '' THEN
           CampaignEntry.Description := Text004;
       END;
@@ -442,6 +450,8 @@
         25:
           InteractTmplSetupCaption := InteractionTmplSetup.FIELDCAPTION("Service Quote");
       END;
+
+      OnAfterFindInteractTmplSetupCaption(DocumentType,InteractionTmplSetup,InteractTmplSetupCaption);
       EXIT(InteractTmplSetupCaption);
     END;
 
@@ -562,6 +572,26 @@
       CopyFieldsToCampaignEntry(CampaignEntry,SegmentLine);
       CampaignEntry.INSERT;
       EXIT(CampaignEntry."Entry No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindInteractTmplCode@19(DocumentType@1000 : Integer;InteractionTemplateSetup@1001 : Record 5122;VAR InteractionTemplateCode@1002 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindInteractTmplSetupCaption@16(DocumentType@1002 : Integer;InteractionTemplateSetup@1001 : Record 5122;VAR InteractionTemplateCaption@1000 : Text[80]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeliverySorterInsert@8(VAR TempDeliverySorter@1000 : TEMPORARY Record 5074;SegmentLine@1001 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogSegmentOnAfterCreateInteractionLogEntries@1(VAR SegmentHeader@1000 : Record 5076;VAR LoggedSegment@1001 : Record 5075);
+    BEGIN
     END;
 
     BEGIN

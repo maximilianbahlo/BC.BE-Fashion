@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                       Image=Dimensions }
       { 15      ;3   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
-                      CaptionML=[DEU=Zuor&dnung für aktuellen Datensatz;
+                      CaptionML=[DEU=&Dimensionszuordnung für ausgewählten Datensatz;
                                  ENU=&Dimensions-Single];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Blattzeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
@@ -53,7 +53,7 @@
                       Image=Dimensions }
       { 18      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
-                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                      CaptionML=[DEU=Di&mensionszuordnung für ausgewählte Datensätze;
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];

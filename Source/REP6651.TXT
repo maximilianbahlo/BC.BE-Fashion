@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Erledigte Verk.-Rekl. löschen;
-               ENU=Delete Invd Sales Ret. Orders];
+    AccessByPermission=TableData 36=RD;
+    CaptionML=[DEU=Erledigte Verkaufsreklamationen löschen;
+               ENU=Delete Invoiced Sales Return Orders];
+    ApplicationArea=#SalesReturnOrder;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -117,6 +117,7 @@
         WhseRqst."Destination Type" := WhseRqst."Destination Type"::Item;
         WhseRqst."Destination No." := AssemblyHeader."Item No.";
         WhseRqst."Completely Handled" := AssemblyCompletelyHandled(AssemblyHeader,AssemblyLine."Location Code");
+        OnBeforeWhseRequestInsert(WhseRqst,AssemblyLine,AssemblyHeader);
         IF NOT WhseRqst.INSERT THEN
           WhseRqst.MODIFY;
       END;
@@ -222,6 +223,11 @@
         IF NOT WhseRqst.ISEMPTY THEN
           WhseRqst.DELETEALL(TRUE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseRequestInsert@12(VAR WarehouseRequest@1000 : Record 5765;AssemblyLine@1001 : Record 901;AssemblyHeader@1002 : Record 900);
+    BEGIN
     END;
 
     BEGIN

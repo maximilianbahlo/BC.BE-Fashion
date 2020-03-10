@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN8.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -58,9 +58,6 @@
         CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
 
         IF GLReg.GET("Line No.") THEN BEGIN
-
-          COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
-
           IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
             CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
             REPORT.RUN(GenJnlTemplate."Cust. Receipt Report ID",FALSE,FALSE,CustLedgEntry);
@@ -91,6 +88,7 @@
           FILTERGROUP(2);
           SETRANGE("Journal Template Name","Journal Template Name");
           SETRANGE("Journal Batch Name","Journal Batch Name");
+          OnGenJnlLineSetFilter(GenJnlLine);
           FILTERGROUP(0);
           "Line No." := 1;
         END;
@@ -107,11 +105,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnGenJnlLineSetFilter@4(VAR GenJournalLine@1000 : Record 81);
     BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

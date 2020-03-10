@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,12 +35,10 @@
                       ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
                                  ENU=Open the card for the selected record.];
                       ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 30;
+                      RunPageLink=No.=FIELD(Item No.);
                       Image=ViewDetails;
-                      RunPageMode=View;
-                      OnAction=BEGIN
-                                 Item.OpenItemDetailsPage_FN(Item);  // Fashion
-                               END;
-                                }
+                      RunPageMode=View }
     }
   }
   CONTROLS

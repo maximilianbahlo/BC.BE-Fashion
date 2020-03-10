@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -74,7 +74,10 @@
         IF LastDirectCost <> 0 THEN
           "Last Direct Cost" := LastDirectCost;
 
-        VALIDATE("Price/Profit Calculation");
+        IsHandled := FALSE;
+        OnUpdateUnitCostOnBeforeValidatePriceProfitCalculation(Item,IsHandled);
+        IF NOT IsHandled THEN
+          VALIDATE("Price/Profit Calculation");
 
         IF CheckItem.GET("No.") THEN
           IF CalledByFieldNo <> 0 THEN
@@ -82,6 +85,7 @@
           ELSE
             MODIFY;
 
+        OnUpdateUnitCostOnBeforeUpdateSKU(Item,UpdateSKU);
         IF UpdateSKU THEN
           FindUpdateUnitCostSKU(Item,LocationCode,VariantCode,FilterSKU,LastDirectCost);
       END;
@@ -106,6 +110,7 @@
         Item."Rolled-up Mfg. Ovhd Cost" := "Rolled-up Mfg. Ovhd Cost";
         Item."Rolled-up Cap. Overhead Cost" := "Rolled-up Cap. Overhead Cost";
         Item."Last Unit Cost Calc. Date" := "Last Unit Cost Calc. Date";
+        OnUpdateStdCostSharesOnAfterCopyCosts(Item,FromItem);
         Item.MODIFY;
       END;
     END;
@@ -490,7 +495,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnUpdateUnitCostOnBeforeUpdateSKU@23(VAR Item@1000 : Record 27;VAR UpdateSKU@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateUnitCostOnBeforeValidatePriceProfitCalculation@19(VAR Item@1000 : Record 27;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnUpdateUnitCostSKUOnBeforeMatchSKU@16(VAR StockkeepingUnit@1000 : Record 5700;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateStdCostSharesOnAfterCopyCosts@25(VAR Item@1000 : Record 27;FromItem@1001 : Record 27);
     BEGIN
     END;
 

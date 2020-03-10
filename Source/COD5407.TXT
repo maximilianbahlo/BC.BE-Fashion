@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
       WhseProdRelease@1016 : Codeunit 5774;
       WhseOutputProdRelease@1008 : Codeunit 7325;
       InvtAdjmt@1020 : Codeunit 5895;
+      UOMMgt@1007 : Codeunit 5402;
       NewStatus@1028 : 'Quote,Planned,Firm Planned,Released,Finished';
       NewPostingDate@1027 : Date;
       NewUpdateUnitCost@1026 : Boolean;
@@ -418,14 +419,18 @@
     VAR
       FromProdOrderCapNeed@1002 : Record 5410;
       ToProdOrderCapNeed@1001 : Record 5410;
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH FromProdOrderCapNeed DO BEGIN
         SETRANGE(Status,FromProdOrder.Status);
         SETRANGE("Prod. Order No.",FromProdOrder."No.");
         SETRANGE("Requested Only",FALSE);
-        IF NewStatus = NewStatus::Finished THEN
-          DELETEALL
-        ELSE BEGIN
+        IF NewStatus = NewStatus::Finished THEN BEGIN
+          IsHandled := FALSE;
+          OnTransProdOrderCapNeedOnBeforeDeleteAll(ToProdOrder,FromProdOrderCapNeed,IsHandled);
+          IF NOT IsHandled THEN
+            DELETEALL;
+        END ELSE BEGIN
           LOCKTABLE;
           IF FINDSET THEN BEGIN
             REPEAT
@@ -462,6 +467,7 @@
       ActualOutputAndScrapQty@1012 : Decimal;
       ActualOutputAndScrapQtyBase@1011 : Decimal;
       PutawayQtyBaseToCalc@1014 : Decimal;
+      IsLastOperation@1005 : Boolean;
     BEGIN
       IF NewStatus < NewStatus::Released THEN
         EXIT;
@@ -488,6 +494,8 @@
           ProdOrderRtngLine.LOCKTABLE;
           IF ProdOrderRtngLine.FIND('-') THEN BEGIN
             // First found operation
+            IsLastOperation := ProdOrderRtngLine."Next Operation No." = '';
+            OnFlushProdOrderOnAfterFindProdOrderRtngLine(ProdOrderRtngLine,IsLastOperation);
             IF ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Backward THEN BEGIN
               ActualOutputAndScrapQtyBase :=
                 CostCalcMgt.CalcActOperOutputAndScrap(ProdOrderLine,ProdOrderRtngLine);
@@ -495,15 +503,14 @@
               PutawayQtyBaseToCalc := ActualOutputAndScrapQtyBase - CostCalcMgt.CalcActQtyBase(ProdOrderLine,ProdOrderRtngLine);
             END;
 
-            IF (ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Forward) OR
-               (ProdOrderRtngLine."Next Operation No." = '')
-            THEN BEGIN
+            IF (ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Forward) OR IsLastOperation THEN BEGIN
               OutputQty := ProdOrderLine."Remaining Quantity";
               OutputQtyBase := ProdOrderLine."Remaining Qty. (Base)";
             END ELSE
-              IF ProdOrderRtngLine."Next Operation No." <> '' THEN BEGIN // Not Last Operation
+              IF NOT IsLastOperation THEN BEGIN // Not Last Operation
                 OutputQty := ActualOutputAndScrapQty;
                 OutputQtyBase := ActualOutputAndScrapQtyBase;
+                PutawayQtyBaseToCalc := 0;
               END;
 
             REPEAT
@@ -513,17 +520,16 @@
               SetTimeAndQuantityOmItemJnlLine(ItemJnlLine,ProdOrderRtngLine,OutputQtyBase,OutputQty,PutawayQtyBaseToCalc);
               ItemJnlLine."Source Code" := SourceCodeSetup.Flushing;
               IF NOT (ItemJnlLine.TimeIsEmpty AND (ItemJnlLine."Output Quantity" = 0)) THEN BEGIN
-                DimMgt.UpdateGlobalDimFromDimSetID(ItemJnlLine."Dimension Set ID",ItemJnlLine."Shortcut Dimension 1 Code",
-                  ItemJnlLine."Shortcut Dimension 2 Code");
-                IF ProdOrderRtngLine."Next Operation No." = '' THEN
+                DimMgt.UpdateGlobalDimFromDimSetID(
+                  ItemJnlLine."Dimension Set ID",ItemJnlLine."Shortcut Dimension 1 Code",ItemJnlLine."Shortcut Dimension 2 Code");
+                OnAfterUpdateGlobalDim(ItemJnlLine,ProdOrderRtngLine,ProdOrderLine);
+                IF IsLastOperation THEN
                   ReserveProdOrderLine.TransferPOLineToItemJnlLine(ProdOrderLine,ItemJnlLine,ItemJnlLine."Output Quantity (Base)");
                 OnBeforePostFlushItemJnlLine(ItemJnlLine);
                 ItemJnlPostLine.RunWithCheck(ItemJnlLine);
               END;
 
-              IF (ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Backward) AND
-                 (ProdOrderRtngLine."Next Operation No." = '')
-              THEN BEGIN
+              IF (ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Backward) AND IsLastOperation THEN BEGIN
                 OutputQty += ActualOutputAndScrapQty;
                 OutputQtyBase += ActualOutputAndScrapQtyBase;
                 PutawayQtyBaseToCalc := 0;
@@ -808,7 +814,7 @@
             CalendarMgt.QtyperTimeUnitofMeasure(
               ProdOrderRtngLine."Work Center No.",
               ProdOrderRtngLine."Setup Time Unit of Meas. Code"),
-            0.00001));
+            UOMMgt.TimeRndPrecision));
         ItemJnlLine.VALIDATE(
           "Run Time",
           CostCalculationManagement.CalcCostTime(
@@ -832,6 +838,7 @@
       RecordLink.DELETEALL;
 
       RecordLink.SETRANGE("Record ID",ToProdOrder.RECORDID);
+      RecordLink.SETRANGE(Type,RecordLink.Type::Note);
       IF RecordLink.FINDSET(TRUE) THEN
         REPEAT
           RecordLink.VALIDATE(
@@ -872,6 +879,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateGlobalDim@39(VAR ItemJournalLine@1000 : Record 83;ProdOrderRoutingLine@1001 : Record 5409;ProdOrderLine@1002 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeChangeStatusOnProdOrder@34(VAR ProductionOrder@1000 : Record 5405;NewStatus@1001 : 'Quote,Planned,Firm Planned,Released,Finished');
     BEGIN
     END;
@@ -908,6 +920,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCopyFromProdOrderCapacityNeed@30(VAR ToProdOrderCapacityNeed@1000 : Record 5410;FromProdOrderCapacityNeed@1001 : Record 5410);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFlushProdOrderOnAfterFindProdOrderRtngLine@42(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR IsLastOperation@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransProdOrderCapNeedOnBeforeDeleteAll@37(VAR ProdOrder@1000 : Record 5405;VAR ProdOrderCapacityNeed@1001 : Record 5410;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

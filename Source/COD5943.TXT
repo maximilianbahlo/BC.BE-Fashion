@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -70,6 +70,8 @@
         "Change Status" := "Change Status"::Locked;
         MODIFY;
       END;
+
+      OnAfterLockServContract(ServContractHeader);
     END;
 
     [External]
@@ -84,6 +86,8 @@
         "Change Status" := "Change Status"::Open;
         MODIFY;
       END;
+
+      OnAfterOpenServContract(ServContractHeader);
     END;
 
     [Integration]
@@ -93,6 +97,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnErrorIfServContractLinesHaveZeroAmount@4(ServiceContractHeader@1000 : Record 5965;ServiceContractLine@1001 : Record 5964;VAR RaiseError@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLockServContract@5(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterOpenServContract@9(VAR ServiceContractHeader@1000 : Record 5965);
     BEGIN
     END;
 

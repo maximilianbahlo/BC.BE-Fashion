@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -373,7 +373,7 @@
                            DEU=Balance;
                            ENU=Balance];
                 ApplicationArea=#All;
-                SourceExpr="Balance (LCY)";
+                SourceExpr=BalanceLCY;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
@@ -391,7 +391,7 @@
                            DEU=totalSalesExcludingTax;
                            ENU=totalSalesExcludingTax];
                 ApplicationArea=#All;
-                SourceExpr="Sales (LCY)";
+                SourceExpr=SalesLCY;
                 Editable=FALSE }
 
     { 7   ;2   ;Field     ;
@@ -450,6 +450,8 @@
       NotProvidedCustomerNameErr@1029 : TextConst '@@@={Locked};DEU=A "displayName" must be provided.;ENU=A "displayName" must be provided.';
       BlankCustomerNameErr@1028 : TextConst '@@@={Locked};DEU=The blank "displayName" is not allowed.;ENU=The blank "displayName" is not allowed.';
       PostalAddressSet@1030 : Boolean;
+      BalanceLCY@1502 : Decimal;
+      SalesLCY@1503 : Decimal;
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -464,7 +466,8 @@
       OverdueAmount := "Balance Due (LCY)";
       SETRANGE("Date Filter",0D,WORKDATE);
       CALCFIELDS("Sales (LCY)","Balance (LCY)");
-
+      SalesLCY := "Sales (LCY)";
+      BalanceLCY := "Balance (LCY)";
       TaxAreaDisplayName := TaxAreaBuffer.GetTaxAreaDisplayName("Tax Area ID");
     END;
 
@@ -474,8 +477,8 @@
       CLEAR(TaxAreaDisplayName);
       CLEAR(PostalAddressJSON);
       CLEAR(OverdueAmount);
-      CLEAR("Balance (LCY)");
-      CLEAR("Sales (LCY)");
+      CLEAR(BalanceLCY);
+      CLEAR(SalesLCY);
       CLEAR(PostalAddressSet);
       TempFieldSet.DELETEALL;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -120,16 +120,6 @@
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -335,6 +325,7 @@
                 OnValidate=BEGIN
                              CrossReferenceNoOnAfterValidat;
                              NoOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
@@ -350,7 +341,11 @@
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
@@ -380,22 +375,13 @@
                            END;
                             }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem Sie die Artikel empfangen möchten.;
                            ENU=Specifies a code for the location where you want to receive the items.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber) }
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des in der Zeile angegebenen Artikels an.;
@@ -403,8 +389,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -436,8 +422,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Direct Unit Cost";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -472,8 +458,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -485,8 +471,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -600,6 +586,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -614,6 +602,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -628,6 +618,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -642,6 +634,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -656,6 +650,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -670,6 +666,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -887,6 +885,8 @@
     LOCAL PROCEDURE DeltaUpdateTotals@1();
     BEGIN
       DocumentTotals.PurchaseDeltaUpdateTotals(Rec,xRec,TotalPurchaseLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      CurrPage.SAVERECORD;
+      SendLineInvoiceDiscountResetNotification;
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@4();
@@ -894,7 +894,7 @@
       IsCommentLine := Type = Type::" ";
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT PurchasesPayablesSetup."Calc. Inv. Discount";
     END;
 
@@ -936,6 +936,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@27(VAR PurchaseLine@1000 : Record 39;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@7(VAR PurchaseLine@1000 : Record 39);
     BEGIN
     END;
@@ -946,9 +951,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

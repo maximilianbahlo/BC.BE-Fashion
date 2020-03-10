@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -51,116 +51,61 @@
       Text014@1023 : TextConst 'DEU=Fert.-Stücklistenkopf Nr. %1, verwendet von Artikel %2, weist Ebenen über 50 in der Stücklistenstruktur auf.;ENU=Production BOM Header No. %1 used by Item %2 has BOM levels that exceed 50.';
       Text015@1024 : TextConst 'DEU=Es ist kein Platz zum Einfügen einer weiteren Zeile in die Arbeitsmappe vorhanden.;ENU=There is no more space to insert another line in the worksheet.';
 
-    LOCAL PROCEDURE TransferRouting@3();
+    LOCAL PROCEDURE TransferRouting@3(VAR ReqLine@1004 : Record 246);
     VAR
-      RtngHeader@1003 : Record 99000763;
-      RtngLine@1000 : Record 99000764;
-      PlanningRtngLine@1001 : Record 99000830;
-      MachCenter@1002 : Record 99000758;
+      RoutingHeader@1003 : Record 99000763;
+      RoutingLine@1000 : Record 99000764;
+      PlanningRoutingLine@1001 : Record 99000830;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTransferRouting(ReqLine,PlanningResiliency,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF ReqLine."Routing No." = '' THEN
         EXIT;
 
-      RtngHeader.GET(ReqLine."Routing No.");
-      RtngLine.SETRANGE("Routing No.",ReqLine."Routing No.");
-      RtngLine.SETRANGE("Version Code",ReqLine."Routing Version Code");
-      IF RtngLine.FIND('-') THEN
+      RoutingHeader.GET(ReqLine."Routing No.");
+      RoutingLine.SETRANGE("Routing No.",ReqLine."Routing No.");
+      RoutingLine.SETRANGE("Version Code",ReqLine."Routing Version Code");
+      IF RoutingLine.FIND('-') THEN
         REPEAT
-          IF PlanningResiliency AND PlanningRtngLine.Recalculate THEN
+          IF PlanningResiliency AND PlanningRoutingLine.Recalculate THEN
             TempPlanningErrorLog.SetError(
-              STRSUBSTNO(Text011,PlanningRtngLine.TABLECAPTION),
-              DATABASE::"Routing Header",RtngHeader.GETPOSITION);
-          PlanningRtngLine.TESTFIELD(Recalculate,FALSE);
-
-          PlanningRtngLine."Worksheet Template Name" := ReqLine."Worksheet Template Name";
-          PlanningRtngLine."Worksheet Batch Name" := ReqLine."Journal Batch Name";
-          PlanningRtngLine."Worksheet Line No." := ReqLine."Line No.";
-          PlanningRtngLine."Operation No." := RtngLine."Operation No.";
-          PlanningRtngLine."Next Operation No." := RtngLine."Next Operation No.";
-          PlanningRtngLine."Previous Operation No." := RtngLine."Previous Operation No.";
-          PlanningRtngLine.Type := RtngLine.Type;
-          PlanningRtngLine."No." := RtngLine."No.";
-          IF PlanningResiliency AND (RtngLine."No." = '') THEN BEGIN
-            RtngHeader.GET(RtngLine."Routing No.");
-            TempPlanningErrorLog.SetError(
-              STRSUBSTNO(
-                Text010,
-                RtngLine.FIELDCAPTION("Operation No."),RtngLine."Operation No.",
-                RtngHeader.TABLECAPTION,RtngHeader."No.",
-                RtngLine.FIELDCAPTION("No.")),
-              DATABASE::"Routing Header",RtngHeader.GETPOSITION);
-          END;
-          RtngLine.TESTFIELD("No.");
-
-          IF PlanningResiliency AND (RtngLine."Work Center No." = '') THEN BEGIN
-            MachCenter.GET(RtngLine."No.");
-            TempPlanningErrorLog.SetError(
-              STRSUBSTNO(
-                Text012,
-                MachCenter.FIELDCAPTION("Work Center No."),
-                MachCenter.TABLECAPTION,
-                MachCenter."No."),
-              DATABASE::"Machine Center",MachCenter.GETPOSITION);
-          END;
-          RtngLine.TESTFIELD("Work Center No.");
-
-          PlanningRtngLine."Work Center No." := RtngLine."Work Center No.";
-          PlanningRtngLine."Work Center Group Code" := RtngLine."Work Center Group Code";
-          PlanningRtngLine.Description := RtngLine.Description;
-          PlanningRtngLine."Setup Time" := RtngLine."Setup Time";
-          PlanningRtngLine."Run Time" := RtngLine."Run Time";
-          PlanningRtngLine."Wait Time" := RtngLine."Wait Time";
-          PlanningRtngLine."Move Time" := RtngLine."Move Time";
-          PlanningRtngLine."Fixed Scrap Quantity" := RtngLine."Fixed Scrap Quantity";
-          PlanningRtngLine."Lot Size" := RtngLine."Lot Size";
-          PlanningRtngLine."Scrap Factor %" := RtngLine."Scrap Factor %";
-          PlanningRtngLine."Setup Time Unit of Meas. Code" := RtngLine."Setup Time Unit of Meas. Code";
-          PlanningRtngLine."Run Time Unit of Meas. Code" := RtngLine."Run Time Unit of Meas. Code";
-          PlanningRtngLine."Wait Time Unit of Meas. Code" := RtngLine."Wait Time Unit of Meas. Code";
-          PlanningRtngLine."Move Time Unit of Meas. Code" := RtngLine."Move Time Unit of Meas. Code";
-          PlanningRtngLine."Minimum Process Time" := RtngLine."Minimum Process Time";
-          PlanningRtngLine."Maximum Process Time" := RtngLine."Maximum Process Time";
-          PlanningRtngLine."Concurrent Capacities" := RtngLine."Concurrent Capacities";
-          IF PlanningRtngLine."Concurrent Capacities" = 0 THEN
-            PlanningRtngLine."Concurrent Capacities" := 1;
-
-          PlanningRtngLine."Send-Ahead Quantity" := RtngLine."Send-Ahead Quantity";
-          PlanningRtngLine."Routing Link Code" := RtngLine."Routing Link Code";
-          PlanningRtngLine."Standard Task Code" := RtngLine."Standard Task Code";
-          PlanningRtngLine."Unit Cost per" := RtngLine."Unit Cost per";
-          CostCalcMgt.RoutingCostPerUnit(
-            PlanningRtngLine.Type,
-            PlanningRtngLine."No.",
-            PlanningRtngLine."Direct Unit Cost",
-            PlanningRtngLine."Indirect Cost %",
-            PlanningRtngLine."Overhead Rate",
-            PlanningRtngLine."Unit Cost per",
-            PlanningRtngLine."Unit Cost Calculation");
-          PlanningRtngLine.VALIDATE("Direct Unit Cost");
-          PlanningRtngLine."Sequence No.(Forward)" := RtngLine."Sequence No. (Forward)";
-          PlanningRtngLine."Sequence No.(Backward)" := RtngLine."Sequence No. (Backward)";
-          PlanningRtngLine."Fixed Scrap Qty. (Accum.)" := RtngLine."Fixed Scrap Qty. (Accum.)";
-          PlanningRtngLine."Scrap Factor % (Accumulated)" := RtngLine."Scrap Factor % (Accumulated)";
-          PlanningRtngLine."Output Quantity" := ReqLine.Quantity;
-          PlanningRtngLine."Starting Date" := ReqLine."Starting Date";
-          PlanningRtngLine."Starting Time" := ReqLine."Starting Time";
-          PlanningRtngLine."Ending Date" := ReqLine."Ending Date";
-          PlanningRtngLine."Ending Time" := ReqLine."Ending Time";
-          PlanningRtngLine."Input Quantity" := ReqLine.Quantity;
-          PlanningRtngLine.UpdateDatetime;
-          OnAfterTransferRtngLine(ReqLine,RtngLine,PlanningRtngLine);
-          PlanningRtngLine.INSERT;
-        UNTIL RtngLine.NEXT = 0;
+              STRSUBSTNO(Text011,PlanningRoutingLine.TABLECAPTION),
+              DATABASE::"Routing Header",RoutingHeader.GETPOSITION);
+          PlanningRoutingLine.TESTFIELD(Recalculate,FALSE);
+          CheckRoutingLine(RoutingHeader,RoutingLine);
+          TransferRoutingLine(PlanningRoutingLine,ReqLine,RoutingLine);
+        UNTIL RoutingLine.NEXT = 0;
 
       OnAfterTransferRouting(ReqLine);
+    END;
+
+    LOCAL PROCEDURE TransferRoutingLine@26(VAR PlanningRoutingLine@1000 : Record 99000830;ReqLine@1001 : Record 246;RoutingLine@1002 : Record 99000764);
+    BEGIN
+      WITH PlanningRoutingLine DO BEGIN
+        TransferFromReqLine(ReqLine);
+        TransferFromRoutingLine(RoutingLine);
+
+        CostCalcMgt.RoutingCostPerUnit(
+          Type,"No.","Direct Unit Cost","Indirect Cost %","Overhead Rate","Unit Cost per","Unit Cost Calculation");
+        VALIDATE("Direct Unit Cost");
+
+        UpdateDatetime;
+        OnAfterTransferRtngLine(ReqLine,RoutingLine,PlanningRoutingLine);
+        INSERT;
+      END;
     END;
 
     LOCAL PROCEDURE TransferBOM@4(ProdBOMNo@1000 : Code[20];Level@1001 : Integer;LineQtyPerUOM@1002 : Decimal;ItemQtyPerUOM@1010 : Decimal);
     VAR
       BOMHeader@1003 : Record 99000771;
       CompSKU@1004 : Record 5700;
-      Item2@1006 : Record 27;
       ReqQty@1007 : Decimal;
+      IsHandled@1005 : Boolean;
+      UpdateCondition@1006 : Boolean;
     BEGIN
       IF ReqLine."Production BOM No." = '' THEN
         EXIT;
@@ -200,109 +145,69 @@
       OnTransferBOMOnAfterProdBOMLineSetFilters(ProdBOMLine[Level],ReqLine);
       IF ProdBOMLine[Level].FIND('-') THEN
         REPEAT
-          IF ProdBOMLine[Level]."Routing Link Code" <> '' THEN BEGIN
-            PlanningRtngLine2.SETRANGE("Worksheet Template Name",ReqLine."Worksheet Template Name");
-            PlanningRtngLine2.SETRANGE("Worksheet Batch Name",ReqLine."Journal Batch Name");
-            PlanningRtngLine2.SETRANGE("Worksheet Line No.",ReqLine."Line No.");
-            PlanningRtngLine2.SETRANGE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
-            PlanningRtngLine2.FINDFIRST;
-            ReqQty :=
-              ProdBOMLine[Level].Quantity *
-              (1 + ProdBOMLine[Level]."Scrap %" / 100) *
-              (1 + PlanningRtngLine2."Scrap Factor % (Accumulated)") *
-              (1 + ReqLine."Scrap %" / 100) *
-              LineQtyPerUOM /
-              ItemQtyPerUOM +
-              PlanningRtngLine2."Fixed Scrap Qty. (Accum.)";
-          END ELSE
-            ReqQty :=
-              ProdBOMLine[Level].Quantity *
-              (1 + ProdBOMLine[Level]."Scrap %" / 100) *
-              (1 + ReqLine."Scrap %" / 100) *
-              LineQtyPerUOM /
-              ItemQtyPerUOM;
-          CASE ProdBOMLine[Level].Type OF
-            ProdBOMLine[Level].Type::Item:
-              BEGIN
-                IF ReqQty <> 0 THEN BEGIN
-                  IF NOT IsPlannedComp(PlanningComponent,ReqLine,ProdBOMLine[Level]) THEN BEGIN
-                    NextPlanningCompLineNo := NextPlanningCompLineNo + 10000;
+          IsHandled := FALSE;
+          OnTransferBOMOnBeforeTransferPlanningComponent(ReqLine,ProdBOMLine[Level],Blocked,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            IF ProdBOMLine[Level]."Routing Link Code" <> '' THEN BEGIN
+              PlanningRtngLine2.SETRANGE("Worksheet Template Name",ReqLine."Worksheet Template Name");
+              PlanningRtngLine2.SETRANGE("Worksheet Batch Name",ReqLine."Journal Batch Name");
+              PlanningRtngLine2.SETRANGE("Worksheet Line No.",ReqLine."Line No.");
+              PlanningRtngLine2.SETRANGE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
+              PlanningRtngLine2.FINDFIRST;
+              ReqQty :=
+                ProdBOMLine[Level].Quantity *
+                (1 + ProdBOMLine[Level]."Scrap %" / 100) *
+                (1 + PlanningRtngLine2."Scrap Factor % (Accumulated)") *
+                (1 + ReqLine."Scrap %" / 100) *
+                LineQtyPerUOM /
+                ItemQtyPerUOM +
+                PlanningRtngLine2."Fixed Scrap Qty. (Accum.)";
+            END ELSE
+              ReqQty :=
+                ProdBOMLine[Level].Quantity *
+                (1 + ProdBOMLine[Level]."Scrap %" / 100) *
+                (1 + ReqLine."Scrap %" / 100) *
+                LineQtyPerUOM /
+                ItemQtyPerUOM;
+            CASE ProdBOMLine[Level].Type OF
+              ProdBOMLine[Level].Type::Item:
+                BEGIN
+                  IsHandled := FALSE;
+                  UpdateCondition := ReqQty <> 0;
+                  OnTransferBOMOnBeforeUpdatePlanningComp(ProdBOMLine[Level],UpdateCondition,IsHandled);
+                  IF NOT IsHandled THEN
+                    IF UpdateCondition THEN BEGIN
+                      IF NOT IsPlannedComp(PlanningComponent,ReqLine,ProdBOMLine[Level]) THEN BEGIN
+                        NextPlanningCompLineNo := NextPlanningCompLineNo + 10000;
+                        CreatePlanningComponentFromProdBOM(
+                          PlanningComponent,ReqLine,ProdBOMLine[Level],CompSKU,LineQtyPerUOM,ItemQtyPerUOM);
+                      END ELSE BEGIN
+                        PlanningComponent.RESET;
+                        PlanningComponent.BlockDynamicTracking(Blocked);
+                        PlanningComponent.VALIDATE(
+                          "Quantity per",
+                          PlanningComponent."Quantity per" + ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM);
+                        PlanningComponent.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
+                        OnBeforeModifyPlanningComponent(ReqLine,ProdBOMLine[Level],PlanningComponent,LineQtyPerUOM,ItemQtyPerUOM);
+                        PlanningComponent.MODIFY;
+                      END;
 
-                    PlanningComponent.RESET;
-                    PlanningComponent.INIT;
-                    PlanningComponent.BlockDynamicTracking(Blocked);
-                    PlanningComponent."Worksheet Template Name" := ReqLine."Worksheet Template Name";
-                    PlanningComponent."Worksheet Batch Name" := ReqLine."Journal Batch Name";
-                    PlanningComponent."Worksheet Line No." := ReqLine."Line No.";
-                    PlanningComponent."Line No." := NextPlanningCompLineNo;
-                    PlanningComponent.VALIDATE("Item No.",ProdBOMLine[Level]."No.");
-                    PlanningComponent."Variant Code" := ProdBOMLine[Level]."Variant Code";
-                    PlanningComponent."Location Code" := SKU."Components at Location";
-                    PlanningComponent.Description := ProdBOMLine[Level].Description;
-                    PlanningComponent."Planning Line Origin" := ReqLine."Planning Line Origin";
-                    PlanningComponent.VALIDATE("Unit of Measure Code",ProdBOMLine[Level]."Unit of Measure Code");
-                    PlanningComponent."Quantity per" := ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM;
-                    PlanningComponent.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
-                    OnTransferBOMOnBeforeGetDefaultBin(PlanningComponent,ProdBOMLine[Level]);
-                    PlanningComponent.GetDefaultBin;
-                    PlanningComponent.Length := ProdBOMLine[Level].Length;
-                    PlanningComponent.Width := ProdBOMLine[Level].Width;
-                    PlanningComponent.Weight := ProdBOMLine[Level].Weight;
-                    PlanningComponent.Depth := ProdBOMLine[Level].Depth;
-                    PlanningComponent.Quantity := ProdBOMLine[Level].Quantity;
-                    PlanningComponent.Position := ProdBOMLine[Level].Position;
-                    PlanningComponent."Position 2" := ProdBOMLine[Level]."Position 2";
-                    PlanningComponent."Position 3" := ProdBOMLine[Level]."Position 3";
-                    PlanningComponent."Lead-Time Offset" := ProdBOMLine[Level]."Lead-Time Offset";
-                    PlanningComponent.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
-                    PlanningComponent.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
-
-                    GetPlanningParameters.AtSKU(
-                      CompSKU,
-                      PlanningComponent."Item No.",
-                      PlanningComponent."Variant Code",
-                      PlanningComponent."Location Code");
-                    IF Item2.GET(PlanningComponent."Item No.") THEN
-                      PlanningComponent.Critical := Item2.Critical;
-
-                    PlanningComponent."Flushing Method" := CompSKU."Flushing Method";
-                    IF (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order") AND
-                       (CompSKU."Manufacturing Policy" = CompSKU."Manufacturing Policy"::"Make-to-Order") AND
-                       (CompSKU."Replenishment System" = CompSKU."Replenishment System"::"Prod. Order")
-                    THEN
-                      PlanningComponent."Planning Level Code" := ReqLine."Planning Level" + 1;
-
-                    PlanningComponent."Ref. Order Type" := ReqLine."Ref. Order Type";
-                    PlanningComponent."Ref. Order Status" := ReqLine."Ref. Order Status";
-                    PlanningComponent."Ref. Order No." := ReqLine."Ref. Order No.";
-                    OnBeforeInsertPlanningComponent(ReqLine,ProdBOMLine[Level],PlanningComponent);
-                    PlanningComponent.INSERT;
-                  END ELSE BEGIN
-                    PlanningComponent.RESET;
-                    PlanningComponent.BlockDynamicTracking(Blocked);
-                    PlanningComponent.VALIDATE(
-                      "Quantity per",
-                      PlanningComponent."Quantity per" + ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM);
-                    PlanningComponent.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
-                    OnBeforeModifyPlanningComponent(ReqLine,ProdBOMLine[Level],PlanningComponent);
-                    PlanningComponent.MODIFY;
-                  END;
-
-                  // A temporary list of Planning Components handled is sustained:
-                  TempPlanningComponent := PlanningComponent;
-                  IF NOT TempPlanningComponent.INSERT THEN
-                    TempPlanningComponent.MODIFY;
+                      // A temporary list of Planning Components handled is sustained:
+                      TempPlanningComponent := PlanningComponent;
+                      IF NOT TempPlanningComponent.INSERT THEN
+                        TempPlanningComponent.MODIFY;
+                    END;
                 END;
-              END;
-            ProdBOMLine[Level].Type::"Production BOM":
-              BEGIN
-                TransferBOM(ProdBOMLine[Level]."No.",Level + 1,ReqQty,1);
-                ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
-                ProdBOMLine[Level].SETRANGE(
-                  "Version Code",VersionMgt.GetBOMVersion(ProdBOMNo,ReqLine."Starting Date",TRUE));
-                ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ReqLine."Starting Date");
-                ProdBOMLine[Level].SETFILTER("Ending Date",'%1|%2..',0D,ReqLine."Starting Date");
-              END;
+              ProdBOMLine[Level].Type::"Production BOM":
+                BEGIN
+                  TransferBOM(ProdBOMLine[Level]."No.",Level + 1,ReqQty,1);
+                  ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
+                  ProdBOMLine[Level].SETRANGE(
+                    "Version Code",VersionMgt.GetBOMVersion(ProdBOMNo,ReqLine."Starting Date",TRUE));
+                  ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ReqLine."Starting Date");
+                  ProdBOMLine[Level].SETFILTER("Ending Date",'%1|%2..',0D,ReqLine."Starting Date");
+                END;
+            END;
           END;
         UNTIL ProdBOMLine[Level].NEXT = 0;
     END;
@@ -345,66 +250,65 @@
           ReqQty := Quantity * AsmBOMComp[Level]."Quantity per";
           CASE AsmBOMComp[Level].Type OF
             AsmBOMComp[Level].Type::Item:
-              BEGIN
-                IF ReqQty <> 0 THEN BEGIN
-                  IF NOT IsPlannedAsmComp(PlanningComponent,ReqLine,AsmBOMComp[Level]) THEN BEGIN
-                    NextPlanningCompLineNo := NextPlanningCompLineNo + 10000;
+              IF ReqQty <> 0 THEN BEGIN
+                IF NOT IsPlannedAsmComp(PlanningComponent,ReqLine,AsmBOMComp[Level]) THEN BEGIN
+                  NextPlanningCompLineNo := NextPlanningCompLineNo + 10000;
 
-                    PlanningComponent.RESET;
-                    PlanningComponent.INIT;
-                    PlanningComponent.BlockDynamicTracking(Blocked);
-                    PlanningComponent."Worksheet Template Name" := ReqLine."Worksheet Template Name";
-                    PlanningComponent."Worksheet Batch Name" := ReqLine."Journal Batch Name";
-                    PlanningComponent."Worksheet Line No." := ReqLine."Line No.";
-                    PlanningComponent."Line No." := NextPlanningCompLineNo;
-                    PlanningComponent.VALIDATE("Item No.",AsmBOMComp[Level]."No.");
-                    PlanningComponent."Variant Code" := AsmBOMComp[Level]."Variant Code";
+                  PlanningComponent.RESET;
+                  PlanningComponent.INIT;
+                  PlanningComponent.BlockDynamicTracking(Blocked);
+                  PlanningComponent."Worksheet Template Name" := ReqLine."Worksheet Template Name";
+                  PlanningComponent."Worksheet Batch Name" := ReqLine."Journal Batch Name";
+                  PlanningComponent."Worksheet Line No." := ReqLine."Line No.";
+                  PlanningComponent."Line No." := NextPlanningCompLineNo;
+                  PlanningComponent.VALIDATE("Item No.",AsmBOMComp[Level]."No.");
+                  PlanningComponent."Variant Code" := AsmBOMComp[Level]."Variant Code";
+                  IF IsInventoryItem(AsmBOMComp[Level]."No.") THEN
                     PlanningComponent."Location Code" := SKU."Components at Location";
-                    PlanningComponent.Description := COPYSTR(AsmBOMComp[Level].Description,1,MAXSTRLEN(PlanningComponent.Description));
-                    PlanningComponent."Planning Line Origin" := ReqLine."Planning Line Origin";
-                    PlanningComponent.VALIDATE("Unit of Measure Code",AsmBOMComp[Level]."Unit of Measure Code");
-                    PlanningComponent."Quantity per" := Quantity * AsmBOMComp[Level]."Quantity per";
-                    PlanningComponent.GetDefaultBin;
-                    PlanningComponent.Quantity := AsmBOMComp[Level]."Quantity per";
-                    PlanningComponent.Position := AsmBOMComp[Level].Position;
-                    PlanningComponent."Position 2" := AsmBOMComp[Level]."Position 2";
-                    PlanningComponent."Position 3" := AsmBOMComp[Level]."Position 3";
-                    PlanningComponent."Lead-Time Offset" := AsmBOMComp[Level]."Lead-Time Offset";
-                    PlanningComponent.VALIDATE("Routing Link Code");
-                    PlanningComponent.VALIDATE("Scrap %",0);
-                    PlanningComponent.VALIDATE("Calculation Formula",PlanningComponent."Calculation Formula"::" ");
+                  PlanningComponent.Description := COPYSTR(AsmBOMComp[Level].Description,1,MAXSTRLEN(PlanningComponent.Description));
+                  PlanningComponent."Planning Line Origin" := ReqLine."Planning Line Origin";
+                  PlanningComponent.VALIDATE("Unit of Measure Code",AsmBOMComp[Level]."Unit of Measure Code");
+                  PlanningComponent."Quantity per" := Quantity * AsmBOMComp[Level]."Quantity per";
+                  PlanningComponent.GetDefaultBin;
+                  PlanningComponent.Quantity := AsmBOMComp[Level]."Quantity per";
+                  PlanningComponent.Position := AsmBOMComp[Level].Position;
+                  PlanningComponent."Position 2" := AsmBOMComp[Level]."Position 2";
+                  PlanningComponent."Position 3" := AsmBOMComp[Level]."Position 3";
+                  PlanningComponent."Lead-Time Offset" := AsmBOMComp[Level]."Lead-Time Offset";
+                  PlanningComponent.VALIDATE("Routing Link Code");
+                  PlanningComponent.VALIDATE("Scrap %",0);
+                  PlanningComponent.VALIDATE("Calculation Formula",PlanningComponent."Calculation Formula"::" ");
 
-                    GetPlanningParameters.AtSKU(
-                      CompSKU,
-                      PlanningComponent."Item No.",
-                      PlanningComponent."Variant Code",
-                      PlanningComponent."Location Code");
-                    IF Item2.GET(PlanningComponent."Item No.") THEN
-                      PlanningComponent.Critical := Item2.Critical;
+                  GetPlanningParameters.AtSKU(
+                    CompSKU,
+                    PlanningComponent."Item No.",
+                    PlanningComponent."Variant Code",
+                    PlanningComponent."Location Code");
+                  IF Item2.GET(PlanningComponent."Item No.") THEN
+                    PlanningComponent.Critical := Item2.Critical;
 
-                    PlanningComponent."Flushing Method" := CompSKU."Flushing Method";
-                    PlanningComponent."Ref. Order Type" := ReqLine."Ref. Order Type";
-                    PlanningComponent."Ref. Order Status" := ReqLine."Ref. Order Status";
-                    PlanningComponent."Ref. Order No." := ReqLine."Ref. Order No.";
-                    OnBeforeInsertAsmPlanningComponent(ReqLine,AsmBOMComp[Level],PlanningComponent);
-                    PlanningComponent.INSERT;
-                  END ELSE BEGIN
-                    PlanningComponent.RESET;
-                    PlanningComponent.BlockDynamicTracking(Blocked);
-                    PlanningComponent.VALIDATE(
-                      "Quantity per",
-                      PlanningComponent."Quantity per" +
-                      Quantity *
-                      AsmBOMComp[Level]."Quantity per");
-                    PlanningComponent.VALIDATE("Routing Link Code",'');
-                    PlanningComponent.MODIFY;
-                  END;
-
-                  // A temporary list of Planning Components handled is sustained:
-                  TempPlanningComponent := PlanningComponent;
-                  IF NOT TempPlanningComponent.INSERT THEN
-                    TempPlanningComponent.MODIFY;
+                  PlanningComponent."Flushing Method" := CompSKU."Flushing Method";
+                  PlanningComponent."Ref. Order Type" := ReqLine."Ref. Order Type";
+                  PlanningComponent."Ref. Order Status" := ReqLine."Ref. Order Status";
+                  PlanningComponent."Ref. Order No." := ReqLine."Ref. Order No.";
+                  OnBeforeInsertAsmPlanningComponent(ReqLine,AsmBOMComp[Level],PlanningComponent);
+                  PlanningComponent.INSERT;
+                END ELSE BEGIN
+                  PlanningComponent.RESET;
+                  PlanningComponent.BlockDynamicTracking(Blocked);
+                  PlanningComponent.VALIDATE(
+                    "Quantity per",
+                    PlanningComponent."Quantity per" +
+                    Quantity *
+                    AsmBOMComp[Level]."Quantity per");
+                  PlanningComponent.VALIDATE("Routing Link Code",'');
+                  PlanningComponent.MODIFY;
                 END;
+
+                // A temporary list of Planning Components handled is sustained:
+                TempPlanningComponent := PlanningComponent;
+                IF NOT TempPlanningComponent.INSERT THEN
+                  TempPlanningComponent.MODIFY;
               END;
           END;
         UNTIL AsmBOMComp[Level].NEXT = 0;
@@ -469,7 +373,7 @@
       PlanningRtngLine.SETRANGE("Worksheet Line No.",PlanningRtngLine."Worksheet Line No.");
 
       REPEAT
-        IF CalcStartEndDate THEN BEGIN
+        IF CalcStartEndDate THEN
           IF ((Direction = Direction::Forward) AND (PlanningRtngLine."Previous Operation No." <> '')) OR
              ((Direction = Direction::Backward) AND (PlanningRtngLine."Next Operation No." <> ''))
           THEN BEGIN
@@ -478,7 +382,6 @@
             PlanningRtngLine."Ending Time" := 235959T;
             PlanningRtngLine."Ending Date" := CalendarMgt.GetMaxDate;
           END;
-        END;
         CLEAR(CalcPlanningRtngLine);
         IF PlanningResiliency THEN
           CalcPlanningRtngLine.SetResiliencyOn(
@@ -573,7 +476,13 @@
     VAR
       PlanningRtngLine@1005 : Record 99000830;
       ProdOrderCapNeed@1006 : Record 5410;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalculate(ReqLine2,Direction,CalcRouting,CalcComponents,PlanningLevel,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ReqLine := ReqLine2;
       IF ReqLine."Action Message" <> ReqLine."Action Message"::Cancel THEN
         ReqLine.TESTFIELD(Quantity);
@@ -594,7 +503,7 @@
         ProdOrderCapNeed.SETRANGE("Worksheet Batch Name",ReqLine."Journal Batch Name");
         ProdOrderCapNeed.SETRANGE("Worksheet Line No.",ReqLine."Line No.");
         ProdOrderCapNeed.DELETEALL;
-        TransferRouting;
+        TransferRouting(ReqLine);
       END;
 
       IF CalcComponents THEN BEGIN
@@ -612,25 +521,19 @@
            ((ReqLine."Replenishment System" = ReqLine."Replenishment System"::"Prod. Order") AND (ReqLine."Production BOM No." <> ''))
         THEN BEGIN
           Item.GET(ReqLine."No.");
-          GetPlanningParameters.AtSKU(
-            SKU,
-            ReqLine."No.",
-            ReqLine."Variant Code",
-            ReqLine."Location Code");
+          GetPlanningParameters.AtSKU(SKU,ReqLine."No.",ReqLine."Variant Code",ReqLine."Location Code");
 
           IF ReqLine."Replenishment System" = ReqLine."Replenishment System"::Assembly THEN
-            TransferAsmBOM(
-              Item."No.",
-              1,
-              ReqLine."Qty. per Unit of Measure")
-          ELSE
-            TransferBOM(
-              ReqLine."Production BOM No.",
-              1,
-              ReqLine."Qty. per Unit of Measure",
-              UOMMgt.GetQtyPerUnitOfMeasure(
-                Item,
-                VersionMgt.GetBOMUnitOfMeasure(ReqLine."Production BOM No.",ReqLine."Production BOM Version Code")));
+            TransferAsmBOM(Item."No.",1,ReqLine."Qty. per Unit of Measure")
+          ELSE BEGIN
+            IsHandled := FALSE;
+            OnCalculateOnBeforeTransferBOM(ReqLine,SKU,PlanningResiliency,IsHandled);
+            IF NOT IsHandled THEN
+              TransferBOM(
+                ReqLine."Production BOM No.",1,ReqLine."Qty. per Unit of Measure",
+                UOMMgt.GetQtyPerUnitOfMeasure(
+                  Item,VersionMgt.GetBOMUnitOfMeasure(ReqLine."Production BOM No.",ReqLine."Production BOM Version Code")));
+          END;
         END;
       END;
       Recalculate(ReqLine,Direction);
@@ -639,6 +542,60 @@
          (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order")
       THEN
         CheckMultiLevelStructure(ReqLine,CalcRouting,CalcComponents,PlanningLevel);
+    END;
+
+    LOCAL PROCEDURE CreatePlanningComponentFromProdBOM@24(VAR PlanningComponent@1000 : Record 99000829;ReqLine@1006 : Record 246;ProdBOMLine@1001 : Record 99000772;CompSKU@1005 : Record 5700;LineQtyPerUOM@1002 : Decimal;ItemQtyPerUOM@1003 : Decimal);
+    VAR
+      Item2@1004 : Record 27;
+    BEGIN
+      WITH PlanningComponent DO BEGIN
+        RESET;
+        INIT;
+        BlockDynamicTracking(Blocked);
+        "Worksheet Template Name" := ReqLine."Worksheet Template Name";
+        "Worksheet Batch Name" := ReqLine."Journal Batch Name";
+        "Worksheet Line No." := ReqLine."Line No.";
+        "Line No." := NextPlanningCompLineNo;
+        VALIDATE("Item No.",ProdBOMLine."No.");
+        "Variant Code" := ProdBOMLine."Variant Code";
+        IF IsInventoryItem(ProdBOMLine."No.") THEN
+          "Location Code" := SKU."Components at Location";
+        Description := ProdBOMLine.Description;
+        "Planning Line Origin" := ReqLine."Planning Line Origin";
+        VALIDATE("Unit of Measure Code",ProdBOMLine."Unit of Measure Code");
+        "Quantity per" := ProdBOMLine."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM;
+        VALIDATE("Routing Link Code",ProdBOMLine."Routing Link Code");
+        OnTransferBOMOnBeforeGetDefaultBin(PlanningComponent,ProdBOMLine);
+        GetDefaultBin;
+        Length := ProdBOMLine.Length;
+        Width := ProdBOMLine.Width;
+        Weight := ProdBOMLine.Weight;
+        Depth := ProdBOMLine.Depth;
+        Quantity := ProdBOMLine.Quantity;
+        Position := ProdBOMLine.Position;
+        "Position 2" := ProdBOMLine."Position 2";
+        "Position 3" := ProdBOMLine."Position 3";
+        "Lead-Time Offset" := ProdBOMLine."Lead-Time Offset";
+        VALIDATE("Scrap %",ProdBOMLine."Scrap %");
+        VALIDATE("Calculation Formula",ProdBOMLine."Calculation Formula");
+
+        GetPlanningParameters.AtSKU(CompSKU,"Item No.","Variant Code","Location Code");
+        IF Item2.GET("Item No.") THEN
+          Critical := Item2.Critical;
+
+        "Flushing Method" := CompSKU."Flushing Method";
+        IF (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order") AND
+           (CompSKU."Manufacturing Policy" = CompSKU."Manufacturing Policy"::"Make-to-Order") AND
+           (CompSKU."Replenishment System" = CompSKU."Replenishment System"::"Prod. Order")
+        THEN
+          "Planning Level Code" := ReqLine."Planning Level" + 1;
+
+        "Ref. Order Type" := ReqLine."Ref. Order Type";
+        "Ref. Order Status" := ReqLine."Ref. Order Status";
+        "Ref. Order No." := ReqLine."Ref. Order No.";
+        OnBeforeInsertPlanningComponent(ReqLine,ProdBOMLine,PlanningComponent);
+        INSERT;
+      END;
     END;
 
     [External]
@@ -675,7 +632,37 @@
       ReqLine2 := ReqLine;
     END;
 
-    LOCAL PROCEDURE CheckMultiLevelStructure@1(ReqLine2@1000 : Record 246;CalcRouting@1001 : Boolean;CalcComponents@1002 : Boolean;PlanningLevel@1003 : Integer);
+    LOCAL PROCEDURE CheckRoutingLine@29(RoutingHeader@1000 : Record 99000763;RoutingLine@1001 : Record 99000764);
+    VAR
+      MachineCenter@1003 : Record 99000758;
+    BEGIN
+      IF PlanningResiliency AND (RoutingLine."No." = '') THEN BEGIN
+        RoutingHeader.GET(RoutingLine."Routing No.");
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(
+            Text010,
+            RoutingLine.FIELDCAPTION("Operation No."),RoutingLine."Operation No.",
+            RoutingHeader.TABLECAPTION,RoutingHeader."No.",
+            RoutingLine.FIELDCAPTION("No.")),
+          DATABASE::"Routing Header",RoutingHeader.GETPOSITION);
+      END;
+      RoutingLine.TESTFIELD("No.");
+
+      IF PlanningResiliency AND (RoutingLine."Work Center No." = '') THEN BEGIN
+        MachineCenter.GET(RoutingLine."No.");
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(
+            Text012,
+            MachineCenter.FIELDCAPTION("Work Center No."),
+            MachineCenter.TABLECAPTION,
+            MachineCenter."No."),
+          DATABASE::"Machine Center",MachineCenter.GETPOSITION);
+      END;
+      RoutingLine.TESTFIELD("Work Center No.");
+    END;
+
+    [External]
+    PROCEDURE CheckMultiLevelStructure@1(ReqLine2@1000 : Record 246;CalcRouting@1001 : Boolean;CalcComponents@1002 : Boolean;PlanningLevel@1003 : Integer);
     VAR
       ReqLine3@1004 : Record 246;
       Item3@1005 : Record 27;
@@ -768,7 +755,7 @@
           ReqLine3.Quantity :=
             ROUND(
               ReqLine3."Quantity (Base)" /
-              ReqLine3."Qty. per Unit of Measure",0.00001);
+              ReqLine3."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
           ReqLine3."Net Quantity (Base)" :=
             (ReqLine3.Quantity -
              ReqLine3."Original Quantity") *
@@ -863,22 +850,33 @@
         SETRANGE("Item No.",ProdBOMLine."No.");
         IF FIND('-') THEN
           REPEAT
-            IF ("Variant Code" = ProdBOMLine."Variant Code") AND
-               ("Routing Link Code" = ProdBOMLine."Routing Link Code") AND
-               (Position = ProdBOMLine.Position) AND
-               ("Position 2" = ProdBOMLine."Position 2") AND
-               ("Position 3" = ProdBOMLine."Position 3") AND
-               (Length = ProdBOMLine.Length) AND
-               (Width = ProdBOMLine.Width) AND
-               (Weight = ProdBOMLine.Weight) AND
-               (Depth = ProdBOMLine.Depth) AND
-               ("Unit of Measure Code" = ProdBOMLine."Unit of Measure Code")
-            THEN
+            IF IsPlannedCompFound(PlanningComp,ProdBOMLine) THEN
               EXIT(TRUE);
           UNTIL NEXT = 0;
 
         PlanningComp := PlanningComp2;
         EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsPlannedCompFound@27(PlanningComp@1001 : Record 99000829;ProdBOMLine@1002 : Record 99000772) : Boolean;
+    VAR
+      IsFound@1000 : Boolean;
+    BEGIN
+      WITH PlanningComp DO BEGIN
+        IsFound :=
+          ("Variant Code" = ProdBOMLine."Variant Code") AND
+          ("Routing Link Code" = ProdBOMLine."Routing Link Code") AND
+          (Position = ProdBOMLine.Position) AND
+          ("Position 2" = ProdBOMLine."Position 2") AND
+          ("Position 3" = ProdBOMLine."Position 3") AND
+          (Length = ProdBOMLine.Length) AND
+          (Width = ProdBOMLine.Width) AND
+          (Weight = ProdBOMLine.Weight) AND
+          (Depth = ProdBOMLine.Depth) AND
+          ("Unit of Measure Code" = ProdBOMLine."Unit of Measure Code");
+        OnAfterIsPlannedCompFound(PlanningComp,ProdBOMLine,IsFound);
+        EXIT(IsFound);
       END;
     END;
 
@@ -897,17 +895,28 @@
         SETRANGE("Item No.",AsmBOMComp."No.");
         IF FIND('-') THEN
           REPEAT
-            IF ("Variant Code" = AsmBOMComp."Variant Code") AND
-               (Position = AsmBOMComp.Position) AND
-               ("Position 2" = AsmBOMComp."Position 2") AND
-               ("Position 3" = AsmBOMComp."Position 3") AND
-               ("Unit of Measure Code" = AsmBOMComp."Unit of Measure Code")
-            THEN
+            IF IsPlannedAsmCompFound(PlanningComp,AsmBOMComp) THEN
               EXIT(TRUE);
           UNTIL NEXT = 0;
 
         PlanningComp := PlanningComp2;
         EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsPlannedAsmCompFound@31(PlanningComp@1001 : Record 99000829;AsmBOMComp@1002 : Record 90) : Boolean;
+    VAR
+      IsFound@1000 : Boolean;
+    BEGIN
+      WITH PlanningComp DO BEGIN
+        IsFound :=
+          ("Variant Code" = AsmBOMComp."Variant Code") AND
+          (Position = AsmBOMComp.Position) AND
+          ("Position 2" = AsmBOMComp."Position 2") AND
+          ("Position 3" = AsmBOMComp."Position 3") AND
+          ("Unit of Measure Code" = AsmBOMComp."Unit of Measure Code");
+        OnAfterIsPlannedAsmCompFound(PlanningComp,AsmBOMComp,IsFound);
+        EXIT(IsFound);
       END;
     END;
 
@@ -927,8 +936,26 @@
       EXIT(TempPlanningErrorLog.GetError(PlanningErrorLog));
     END;
 
+    LOCAL PROCEDURE IsInventoryItem@21(ItemNo@1000 : Code[20]) : Boolean;
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      Item.GET(ItemNo);
+      EXIT(Item.IsInventoriableType);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterInsertPlanningLine@19(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsPlannedCompFound@28(PlanningComp@1000 : Record 99000829;ProdBOMLine@1001 : Record 99000772;VAR IsFound@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsPlannedAsmCompFound@32(PlanningComp@1002 : Record 99000829;AsmBOMComp@1001 : Record 90;VAR IsFound@1000 : Boolean);
     BEGIN
     END;
 
@@ -953,12 +980,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalculate@20(VAR ReqLine2@1004 : Record 246;Direction@1003 : 'Forward,Backward';CalcRouting@1002 : Boolean;CalcComponents@1001 : Boolean;PlanningLevel@1000 : Integer;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertPlanningComponent@50(VAR ReqLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;VAR PlanningComponent@1002 : Record 99000829);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeModifyPlanningComponent@51(VAR ReqLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;VAR PlanningComponent@1002 : Record 99000829);
+    LOCAL PROCEDURE OnBeforeModifyPlanningComponent@51(VAR ReqLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;VAR PlanningComponent@1002 : Record 99000829;LineQtyPerUOM@1003 : Decimal;ItemQtyPerUOM@1004 : Decimal);
     BEGIN
     END;
 
@@ -968,7 +1000,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeTransferRouting@23(VAR RequisitionLine@1000 : Record 246;PlanningResilency@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateOnBeforeTransferBOM@34(VAR RequisitionLine@1000 : Record 246;VAR StockkeepingUnit@1001 : Record 5700;PlanningResilency@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCheckMultiLevelStructureOnBeforeInsertPlanningLine@54(VAR ReqLine@1000 : Record 246;VAR PlanningComponent@1001 : Record 99000829);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnBeforeTransferPlanningComponent@22(VAR RequisitionLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;Blocked@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnBeforeUpdatePlanningComp@25(VAR ProductionBOMLine@1000 : Record 99000772;VAR UpdateCondition@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

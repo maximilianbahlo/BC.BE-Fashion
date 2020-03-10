@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -50,18 +50,20 @@
     [External]
     PROCEDURE SetUpNewLine@1();
     VAR
-      RtngComment@1000 : Record 99000775;
+      RoutingCommentLine@1000 : Record 99000775;
     BEGIN
-      RtngComment.SETRANGE("Routing No.","Routing No.");
-      RtngComment.SETRANGE("Version Code","Version Code");
-      RtngComment.SETRANGE("Operation No.","Operation No.");
-      RtngComment.SETRANGE(Date,WORKDATE);
-      IF NOT RtngComment.FINDFIRST THEN
+      RoutingCommentLine.SETRANGE("Routing No.","Routing No.");
+      RoutingCommentLine.SETRANGE("Version Code","Version Code");
+      RoutingCommentLine.SETRANGE("Operation No.","Operation No.");
+      RoutingCommentLine.SETRANGE(Date,WORKDATE);
+      IF NOT RoutingCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,RoutingCommentLine);
     END;
 
     [External]
-    PROCEDURE Caption@2() : Text[100];
+    PROCEDURE Caption@2() : Text;
     VAR
       RtngHeader@1000 : Record 99000763;
     BEGIN
@@ -76,6 +78,11 @@
       EXIT(
         STRSUBSTNO('%1 %2 %3',
           "Routing No.",RtngHeader.Description,"Operation No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR RoutingCommentLineRec@1000 : Record 99000775;VAR RoutingCommentLineFilter@1001 : Record 99000775);
+    BEGIN
     END;
 
     BEGIN

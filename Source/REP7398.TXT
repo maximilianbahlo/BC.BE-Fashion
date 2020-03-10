@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -97,6 +97,8 @@
                                     NewWhseEntry."Lot No." := "Lot No.";
                                     NewWhseEntry."Warranty Date" := "Warranty Date";
                                     NewWhseEntry."Expiration Date" := "Expiration Date";
+
+                                    OnAfterGetWarehouseEntryOnAfterInitNewWhseEntry(NewWhseEntry,"Warehouse Entry");
 
                                     Window.UPDATE(1,NewWhseEntry."Registering Date");
                                     Window.UPDATE(2,DateComprReg."No. of New Records");
@@ -437,6 +439,7 @@
                     LocalWhseEntry2."Warranty Date" := 0D;
                     LocalWhseEntry2."Expiration Date" := 0D;
                   END;
+                  OnUpdateITWhseEntriesOnBeforeLocalWhseEntry2Modify(LocalWhseEntry2,RetainSerialNo,SNRequired,RetainLotNo,LNRequired);
                   LocalWhseEntry2.MODIFY;
                 UNTIL LocalWhseEntry2.NEXT = 0;
 
@@ -450,6 +453,7 @@
                 WhseEntry2."Serial No." := '';
               IF NOT RetainLotNo THEN
                 WhseEntry2."Lot No." := '';
+              OnUpdateITWhseEntriesOnAfterSetWhseEntry2(WhseEntry2,RetainSerialNo,SNRequired,RetainLotNo,LNRequired);
             END;
           UNTIL NEXT = 0;
       END;
@@ -487,7 +491,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetWarehouseEntryOnAfterInitNewWhseEntry@14(VAR NewWarehouseEntry@1000 : Record 7312;OldWarehouseEntry@1001 : Record 7312);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertNewEntry@5(VAR WarehouseEntry@1000 : Record 7312);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateITWhseEntriesOnAfterSetWhseEntry2@13(VAR WarehouseEntry@1004 : Record 7312;RetainSerialNo@1003 : Boolean;SNRequired@1002 : Boolean;RetainLotNo@1001 : Boolean;LNRequired@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateITWhseEntriesOnBeforeLocalWhseEntry2Modify@12(VAR WarehouseEntry@1000 : Record 7312;RetainSerialNo@1001 : Boolean;SNRequired@1002 : Boolean;RetainLotNo@1003 : Boolean;LNRequired@1004 : Boolean);
     BEGIN
     END;
 

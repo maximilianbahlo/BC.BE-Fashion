@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -615,7 +615,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>10.05354in</Width>
+                  <Width>25.53599cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -712,43 +712,43 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.70104in</Width>
+                  <Width>1.78064cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.88321in</Width>
+                  <Width>2.24335cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.72573in</Width>
+                  <Width>1.84335cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.91735in</Width>
+                  <Width>2.33007cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.00307in</Width>
+                  <Width>3.55643cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.62817in</Width>
+                  <Width>0.58698cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.88394in</Width>
+                  <Width>2.24521cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.65937in</Width>
+                  <Width>1.6748cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.68406in</Width>
+                  <Width>1.73751cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.52782in</Width>
+                  <Width>1.34066cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.923in</Width>
+                  <Width>2.34442cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.88674in</Width>
+                  <Width>2.25232cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6196in</Width>
+                  <Width>1.57378cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -1769,14 +1769,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="textbox116">
+                        <Textbox Name="Textbox8">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!QuantityBaseCaption.Value</Value>
+                                  <Value EvaluationMode="Auto" />
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Segoe UI</FontFamily>
@@ -1790,12 +1790,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>textbox116</rd:DefaultName>
-                          <ZIndex>58</ZIndex>
-                          <Visibility>
-                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value,False,True)</Hidden>
-                          </Visibility>
-                          <DataElementOutput>NoOutput</DataElementOutput>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Top</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
@@ -1866,64 +1861,46 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="textbox15">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontStyle>Normal</FontStyle>
-                                    <FontFamily>Segoe UI</FontFamily>
-                                    <FontSize>8pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox15</rd:DefaultName>
-                          <ZIndex>55</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox16">
+                        <Textbox Name="textbox117">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto">=Fields!QuantityBaseCaption.Value</Value>
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
-                                    <Format>=Fields!QtyCalculated_ItemJnlLinFormat.Value</Format>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>textbox16</rd:DefaultName>
-                          <ZIndex>54</ZIndex>
+                          <rd:DefaultName>textbox116</rd:DefaultName>
+                          <ZIndex>58</ZIndex>
+                          <Visibility>
+                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value, False, True)</Hidden>
+                          </Visibility>
+                          <DataElementOutput>NoOutput</DataElementOutput>
                           <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Top</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
                             <PaddingRight>5pt</PaddingRight>
                           </Style>
                         </Textbox>
+                        <ColSpan>2</ColSpan>
                       </CellContents>
                     </TablixCell>
+                    <TablixCell />
                     <TablixCell>
                       <CellContents>
                         <Textbox Name="textbox17">
@@ -2511,14 +2488,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="textbox40">
+                        <Textbox Name="Textbox10">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!QuantityBaseCaption.Value</Value>
+                                  <Value EvaluationMode="Auto" />
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Segoe UI</FontFamily>
@@ -2532,11 +2509,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <ZIndex>34</ZIndex>
-                          <Visibility>
-                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value,False,True)</Hidden>
-                          </Visibility>
-                          <DataElementOutput>NoOutput</DataElementOutput>
+                          <rd:DefaultName>Textbox10</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Top</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
@@ -2607,64 +2580,45 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="textbox109">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontStyle>Normal</FontStyle>
-                                    <FontFamily>Segoe UI</FontFamily>
-                                    <FontSize>8pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox109</rd:DefaultName>
-                          <ZIndex>31</ZIndex>
-                          <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox110">
+                        <Textbox Name="textbox64">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto">=Fields!QuantityBaseCaption.Value</Value>
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
-                                    <Format>=Fields!QtyCalculated_ItemJnlLinFormat.Value</Format>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>textbox110</rd:DefaultName>
-                          <ZIndex>30</ZIndex>
+                          <ZIndex>34</ZIndex>
+                          <Visibility>
+                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value, False, True)</Hidden>
+                          </Visibility>
+                          <DataElementOutput>NoOutput</DataElementOutput>
                           <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Top</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
                             <PaddingRight>5pt</PaddingRight>
                           </Style>
                         </Textbox>
+                        <ColSpan>2</ColSpan>
                       </CellContents>
                     </TablixCell>
+                    <TablixCell />
                     <TablixCell>
                       <CellContents>
                         <Textbox Name="textbox111">
@@ -2855,7 +2809,7 @@
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Segoe UI</FontFamily>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2867,17 +2821,26 @@
                           <rd:DefaultName>textbox48</rd:DefaultName>
                           <ZIndex>7</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
                             <VerticalAlign>Top</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
                             <PaddingRight>5pt</PaddingRight>
                           </Style>
                         </Textbox>
+                        <ColSpan>6</ColSpan>
                       </CellContents>
                     </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="textbox124">
+                        <Textbox Name="textbox125">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
@@ -2892,125 +2855,22 @@
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Left</TextAlign>
+                                <TextAlign>Right</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>textbox124</rd:DefaultName>
                           <ZIndex>6</ZIndex>
                           <Visibility>
-                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value,False,True)</Hidden>
+                            <Hidden>=IIF(Fields!ShowQtyCalculated.Value, False, True)</Hidden>
                           </Visibility>
                           <DataElementOutput>NoOutput</DataElementOutput>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
                             <VerticalAlign>Top</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                        <ColSpan>2</ColSpan>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell />
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox49">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox49</rd:DefaultName>
-                          <ZIndex>5</ZIndex>
-                          <Style>
-                            <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox50">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox50</rd:DefaultName>
-                          <ZIndex>4</ZIndex>
-                          <Style>
-                            <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox51">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox51</rd:DefaultName>
-                          <ZIndex>3</ZIndex>
-                          <Style>
-                            <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
-                            <PaddingRight>5pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="textbox52">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>textbox52</rd:DefaultName>
-                          <ZIndex>2</ZIndex>
-                          <Style>
-                            <BackgroundColor>=iif(RowNumber(Nothing) mod 2, "LightGrey", "White")</BackgroundColor>
-                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>5pt</PaddingLeft>
                             <PaddingRight>5pt</PaddingRight>
                           </Style>
@@ -3685,7 +3545,7 @@
             <Top>0.66121cm</Top>
             <Left>0.02646cm</Left>
             <Height>3.175cm</Height>
-            <Width>25.50947cm</Width>
+            <Width>25.50953cm</Width>
             <ZIndex>1</ZIndex>
             <Style />
           </Tablix>

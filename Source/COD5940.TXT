@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       InvoiceFromDate@1004 : Date;
       InvoiceToDate@1005 : Date;
     BEGIN
+      OnBeforeCreateInvoice(ServiceContractHeader);
       ServiceContractHeader.TESTFIELD("Change Status",ServiceContractHeader."Change Status"::Locked);
       GetNextInvoicePeriod(ServiceContractHeader,InvoiceFromDate,InvoiceToDate);
       CreateInvoiceSetPostingDate(ServiceContractHeader,InvoiceFromDate,InvoiceToDate,PostingDate);
@@ -303,6 +304,7 @@
                 UpdateServLedgEntryAmount(ServLedgEntry,ServHeader2);
                 ServLedgEntry."Entry No." := NextEntry;
                 CalcInvAmounts(InvAmount,ServContractLine,LineInvFrom,InvTo);
+                OnCreateServiceLedgerEntryOnBeforeServLedgEntryInsert(ServLedgEntry,ServContractHeader,ServContractLine);
                 ServLedgEntry.INSERT;
 
                 LastEntry := ServLedgEntry."Entry No.";
@@ -426,6 +428,7 @@
       ServHeader2."Dimension Set ID" := ServContract2."Dimension Set ID";
       ServHeader2.VALIDATE("Location Code",
         UserMgt.GetLocation(2,Cust."Location Code",ServContract2."Responsibility Center"));
+      OnBeforeServHeaderModify(ServHeader2,ServContract2);
       ServHeader2.MODIFY;
       RecordLinkManagement.CopyLinks(ServContract2,ServHeader2);
 
@@ -614,6 +617,7 @@
                 TransferExtendedText.InsertServExtText(ServLine);
               IF TransferExtendedText.MakeUpdate THEN;
               ServLine."No." := '';
+              OnBeforeLastServLineModify(ServLine);
               ServLine.MODIFY;
             END;
           END;
@@ -718,6 +722,7 @@
       ServHeader2."Dimension Set ID" := ServContract."Dimension Set ID";
       ServHeader2.VALIDATE("Location Code",
         UserMgt.GetLocation(2,Cust."Location Code",ServContract."Responsibility Center"));
+      OnBeforeServHeaderModify(ServHeader2,ServContract);
       ServHeader2.MODIFY;
 
       CLEAR(ServDocReg);
@@ -726,6 +731,8 @@
         ServContract."Contract No.",
         ServDocReg."Destination Document Type"::"Credit Memo",
         ServHeader2."No.");
+
+      OnAfterCreateOrGetCreditHeader(ServHeader2,ServContract);
     END;
 
     LOCAL PROCEDURE CreateCreditLine@16(CreditNo@1000 : Code[20];AccountNo@1001 : Code[20];CreditAmount@1002 : Decimal;PeriodStarts@1003 : Date;PeriodEnds@1004 : Date;LineDescription@1005 : Text[100];ServItemNo@1010 : Code[20];ServContract@1009 : Record 5965;CreditCost@1011 : Decimal;CreditUnitPrice@1012 : Decimal;DiscAmount@1013 : Decimal;ApplyDiscAmt@1014 : Boolean;ServLedgEntryNo@1015 : Integer);
@@ -789,7 +796,7 @@
         DimMgt.TypeToTableID5(ServLine2.Type),ServLine2."No.",
         DATABASE::Job,ServLine2."Job No.",
         DATABASE::"Responsibility Center",ServLine2."Responsibility Center");
-      OnBeforeServLineInsert(ServLine2,ServHeader2);
+      OnBeforeServLineInsert(ServLine2,ServHeader2,ServContract);
       ServLine2.INSERT;
     END;
 
@@ -809,6 +816,7 @@
       WDate@1016 : Date;
       LineDescription@1007 : Text[100];
     BEGIN
+      OnBeforeCreateContractLineCreditMemo(FromContractLine,Deleting);
       CreditMemoNo := '';
       WITH FromContractLine DO BEGIN
         ServContractHeader.GET("Contract Type","Contract No.");
@@ -860,6 +868,7 @@
             IF FirstPrepaidPostingDate <> 0D THEN
               LastIncomePostingDate := FirstPrepaidPostingDate - 1;
             WDate := "Contract Expiration Date";
+            OnCreateContractLineCreditMemoOnBeforeCalcCreditAmount(WDate,ServContractHeader,FromContractLine);
             CreditAmount :=
               ROUND(
                 CalcContractLineAmount("Line Amount",
@@ -888,6 +897,8 @@
           MODIFY;
         END;
       END;
+
+      OnAfterCreateContractLineCreditMemo(FromContractLine,CreditMemoNo);
     END;
 
     [External]
@@ -1092,6 +1103,7 @@
       LinePeriodEnds@1006 : Date;
       ContractLineIncluded@1007 : Boolean;
     BEGIN
+      OnBeforeCalcContractAmount(ServContractHeader,PeriodStarts,PeriodEnds);
       Currency.InitRoundingPrecision;
       AmountCalculated := 0;
 
@@ -1298,6 +1310,8 @@
     BEGIN
       ServiceRegister."To Entry No." := NextEntry - 1;
       ServiceRegister.INSERT;
+
+      OnAfterFinishCodeunit(ServiceRegister);
     END;
 
     [External]
@@ -1730,7 +1744,12 @@
     LOCAL PROCEDURE ServLedgEntryToServiceLine@38(VAR TotalServLine@1002 : Record 5902;VAR TotalServLineLCY@1001 : Record 5902;ServHeader@1011 : Record 5900;ServiceLedgerEntry@1006 : Record 5907;ContractNo@1009 : Code[20];InvFrom@1008 : Date;InvTo@1007 : Date);
     VAR
       StdText@1000 : Record 7;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeServLedgEntryToServiceLine(TotalServLine,TotalServLineLCY,ServHeader,ServLedgEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ServLineNo := ServLineNo + 10000;
       WITH ServLine DO BEGIN
         RESET;
@@ -1787,6 +1806,7 @@
         "Shortcut Dimension 2 Code" := ServiceLedgerEntry."Global Dimension 2 Code";
         "Dimension Set ID" := ServiceLedgerEntry."Dimension Set ID";
 
+        OnServLedgEntryToServiceLineOnBeforeServLineInsert(ServLine,TotalServLine,TotalServLineLCY,ServHeader,ServLedgEntry);
         INSERT;
         CreateDim(
           DimMgt.TypeToTableID5(Type),"No.",
@@ -2114,6 +2134,7 @@
         UpdateServLedgEntryAmount(ServLedgEntry,ServHeader);
         ServLedgEntry."Posting Date" := DueDate;
         ServLedgEntry.Prepaid := TRUE;
+        OnInsertMultipleServLedgEntriesOnBeforeServLedgEntryInsert(ServLedgEntry,ServContractHeader,ServContractLine);
         ServLedgEntry.INSERT;
         NextEntry += 1;
         DueDate := CALCDATE('<1M>',DueDate);
@@ -2158,7 +2179,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeServLineInsert@50(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900);
+    LOCAL PROCEDURE OnBeforeLastServLineModify@67(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServHeaderModify@66(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLineInsert@50(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900;ServiceContractHeader@1002 : Record 5965);
     BEGIN
     END;
 
@@ -2174,6 +2205,61 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreateHeadingServLineOnBeforeServLineInsert@57(VAR ServiceLine@1000 : Record 5902;ServiceContractHeader@1001 : Record 5965;ServiceHeader@1002 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateContractLineCreditMemo@68(VAR ServiceContractLine@1000 : Record 5964;Deleting@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateInvoice@70(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcContractAmount@72(VAR ServiceContractHeader@1000 : Record 5965;PeriodStarts@1002 : Date;PeriodEnds@1001 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateServiceLedgerEntryOnBeforeServLedgEntryInsert@71(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceContractHeader@1001 : Record 5965;ServiceContractLine@1002 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertMultipleServLedgEntriesOnBeforeServLedgEntryInsert@77(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceContractHeader@1001 : Record 5965;ServiceContractLine@1002 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateContractLineCreditMemoOnBeforeCalcCreditAmount@74(VAR WDate@1002 : Date;ServiceContractHeader@1000 : Record 5965;ServiceContractLine@1001 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateContractLineCreditMemo@78(VAR ServiceContractLine@1000 : Record 5964;ServiceCreditMemoNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinishCodeunit@81(ServiceRegister@1000 : Record 5934);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLedgEntryToServiceLine@83(VAR TotalServiceLine@1003 : Record 5902;VAR TotalServiceLineLCY@1002 : Record 5902;ServiceHeader@1001 : Record 5900;ServiceLedgerEntry@1000 : Record 5907;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnServLedgEntryToServiceLineOnBeforeServLineInsert@89(VAR ServiceLine@1004 : Record 5902;TotalServiceLine@1003 : Record 5902;TotalServiceLineLCY@1002 : Record 5902;ServiceHeader@1001 : Record 5900;ServiceLedgerEntry@1000 : Record 5907);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateOrGetCreditHeader@93(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965);
     BEGIN
     END;
 

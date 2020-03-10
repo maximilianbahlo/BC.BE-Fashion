@@ -2,19 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
-            SalesOrder@1002 : Page 5079400;
+            SalesOrder@1002 : Page 42;
             OpenPage@1001 : Boolean;
           BEGIN
-            // Fashion Variable SalesOrder geändert auf Page Fashion Sales Order
             IF IsOnRunHandled(Rec) THEN
               EXIT;
 
@@ -42,8 +41,7 @@
             IF OpenPage THEN BEGIN
               CLEAR(SalesOrder);
               SalesOrder.CheckNotificationsOnce;
-              SalesHeader2.SETRECFILTER;
-              SalesOrder.SETTABLEVIEW(SalesHeader2);
+              SalesOrder.SETRECORD(SalesHeader2);
               SalesOrder.RUN;
             END;
           END;
@@ -75,9 +73,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -155,6 +155,7 @@
       MaxNearness@1004 : Integer;
       Nearness@1005 : Integer;
       MatchLineNo@1006 : Integer;
+      IsHandled@1003 : Boolean;
     BEGIN
       Description := RecordMatchMgt.Trim(Description);
       TextToAccMapping.SETFILTER("Mapping Text",'%1','@' + Description);
@@ -166,6 +167,11 @@
       IF TextToAccMapping.FINDSET THEN
         REPEAT
           IF Description = RecordMatchMgt.Trim(TextToAccMapping."Mapping Text") THEN
+            EXIT(TRUE);
+
+          IsHandled := FALSE;
+          OnGetAccountMappingOnBeforeCalculateStringNearness(TextToAccMapping,Description,IsHandled);
+          IF IsHandled THEN
             EXIT(TRUE);
 
           Nearness := RecordMatchMgt.CalculateStringNearness(' ' + RecordMatchMgt.Trim(TextToAccMapping."Mapping Text") + ' ',
@@ -418,6 +424,11 @@
     PROCEDURE GetNormalizingFactor@1063() : Integer;
     BEGIN
       EXIT(NormalizingFactor);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetAccountMappingOnBeforeCalculateStringNearness@16(VAR TextToAccMapping@1001 : Record 1251;Description@1000 : Text;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

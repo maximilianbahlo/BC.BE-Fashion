@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -147,6 +147,7 @@
               IF WhsePickRequest."Completely Picked" AND (NOT "Completely Picked") THEN
                 WhsePickRequest."Completely Picked" := FALSE;
               WhsePickRequest."Location Code" := "Location Code";
+              OnBeforeCreateWhsePickRequest(WhsePickRqst,ProdOrderComp,ProdOrder);
               IF NOT WhsePickRequest.INSERT THEN
                 WhsePickRequest.MODIFY;
             END;
@@ -173,6 +174,7 @@
                   WarehouseRequest."Destination Type" := WarehouseRequest."Destination Type"::"Sales Order";
               END;
               WarehouseRequest."Destination No." := ProdOrder."Source No.";
+              OnBeforeWarehouseRequestUpdate(WarehouseRequest,ProdOrderComp);
               IF NOT WarehouseRequest.INSERT THEN
                 WarehouseRequest.MODIFY;
             END;
@@ -224,6 +226,8 @@
             DeleteWhseRqst(ProdOrderComp,FALSE);
         END;
       END;
+
+      OnAfterDeleteLine(ProdOrderComp);
     END;
 
     LOCAL PROCEDURE DeleteWhsePickRqst@5(ProdOrderComp@1000 : Record 5407;DeleteAllWhsePickRqst@1003 : Boolean);
@@ -333,6 +337,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterDeleteLine@17(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRelease@15(VAR ProductionOrder@1000 : Record 5405);
     BEGIN
     END;
@@ -349,6 +358,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeReleaseWhseProdOrder@14(VAR ProdOrder@1000 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWarehouseRequestUpdate@16(VAR WarehouseRequest@1000 : Record 5765;ProdOrderComponent@1001 : Record 5407);
     BEGIN
     END;
 

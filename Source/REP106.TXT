@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -24,13 +24,13 @@
   }
   DATASET
   {
-    { 6836;    ;DataItem;                    ;
-               DataItemTable=Table18;
-               PrintOnlyIfDetail=Yes;
-               ReqFilterFields=No.,Customer Posting Group,Currency Filter,Payment Terms Code }
+    { 5000;    ;DataItem;Header              ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1)) }
 
     { 3   ;1   ;Column  ;STRSUBSTNO_Text000_FORMAT_EndDate_;
-               SourceExpr=STRSUBSTNO(Text000,FORMAT(EndDate)) }
+               SourceExpr=STRSUBSTNO(Text000Lbl,FORMAT(EndDate)) }
 
     { 6   ;1   ;Column  ;COMPANYNAME         ;
                SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
@@ -40,21 +40,6 @@
 
     { 37  ;1   ;Column  ;CustFilter          ;
                SourceExpr=CustFilter }
-
-    { 15  ;1   ;Column  ;Customer_No_        ;
-               SourceExpr="No." }
-
-    { 16  ;1   ;Column  ;Customer_Name       ;
-               SourceExpr=Name }
-
-    { 18  ;1   ;Column  ;Customer_Phone_No_  ;
-               SourceExpr="Phone No." }
-
-    { 5   ;1   ;Column  ;CustomerContact     ;
-               SourceExpr=Contact }
-
-    { 7   ;1   ;Column  ;EMail               ;
-               SourceExpr="E-Mail" }
 
     { 1   ;1   ;Column  ;Customer_Detailed_AgingCaption;
                SourceExpr=Customer_Detailed_AgingCaptionLbl }
@@ -87,9 +72,46 @@
                SourceExpr="Cust. Ledger Entry".FIELDCAPTION("Remaining Amt. (LCY)") }
 
     { 17  ;1   ;Column  ;Customer_Phone_No_Caption;
-               SourceExpr=FIELDCAPTION("Phone No.") }
+               SourceExpr=Customer.FIELDCAPTION("Phone No.") }
 
-    { 8503;1   ;DataItem;                    ;
+    { 6836;1   ;DataItem;                    ;
+               DataItemTable=Table18;
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               CustomersWithLedgerEntriesList := CustomersWithLedgerEntriesList.List;
+
+                               IF OnlyOpen THEN
+                                 NumCustLedgEntriesperCust.SETFILTER(OpenValue,'TRUE');
+
+                               IF NumCustLedgEntriesperCust.OPEN THEN
+                                 WHILE NumCustLedgEntriesperCust.READ DO
+                                   IF NOT CustomersWithLedgerEntriesList.Contains(NumCustLedgEntriesperCust.Customer_No) THEN
+                                     CustomersWithLedgerEntriesList.Add(NumCustLedgEntriesperCust.Customer_No);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF NOT CustomersWithLedgerEntriesList.Contains("No.") THEN
+                                    CurrReport.SKIP;
+                                END;
+
+               ReqFilterFields=No.,Customer Posting Group,Currency Filter,Payment Terms Code }
+
+    { 15  ;2   ;Column  ;Customer_No_        ;
+               SourceExpr="No." }
+
+    { 16  ;2   ;Column  ;Customer_Name       ;
+               SourceExpr=Name }
+
+    { 18  ;2   ;Column  ;Customer_Phone_No_  ;
+               SourceExpr="Phone No." }
+
+    { 5   ;2   ;Column  ;CustomerContact     ;
+               SourceExpr=Contact }
+
+    { 7   ;2   ;Column  ;EMail               ;
+               SourceExpr="E-Mail" }
+
+    { 8503;2   ;DataItem;                    ;
                DataItemTable=Table21;
                DataItemTableView=SORTING(Customer No.,Posting Date,Currency Code);
                OnPreDataItem=BEGIN
@@ -99,6 +121,8 @@
                                END ELSE
                                  SETRANGE("Due Date",0D,EndDate);
                                Counter := 0;
+                               SETRANGE("Date Filter",0D,EndDate);
+                               SETAUTOCALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -111,11 +135,9 @@
                                     IF DATE2DMY(EndDate,1) < DATE2DMY("Due Date",1) THEN
                                       OverDueMonths := OverDueMonths - 1;
                                   END;
-                                  SETRANGE("Date Filter",0D,EndDate);
-                                  CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
                                   IF "Remaining Amount" = 0 THEN
                                     CurrReport.SKIP;
-                                  CurrencyTotalBuffer.UpdateTotal(
+                                  TempCurrencyTotalBuffer.UpdateTotal(
                                     "Currency Code","Remaining Amount","Remaining Amt. (LCY)",Counter);
                                 END;
 
@@ -125,100 +147,100 @@
                             Currency Code=FIELD(Currency Filter),
                             Date Filter=FIELD(Date Filter) }
 
-    { 23  ;2   ;Column  ;Cust_Ledger_Entry_Posting_Date_;
+    { 23  ;3   ;Column  ;Cust_Ledger_Entry_Posting_Date_;
                SourceExpr=FORMAT("Posting Date") }
 
-    { 24  ;2   ;Column  ;Cust_Ledger_Entry_Document_No_;
+    { 24  ;3   ;Column  ;Cust_Ledger_Entry_Document_No_;
                SourceExpr="Document No." }
 
-    { 25  ;2   ;Column  ;Cust_Ledger_Entry_Description;
+    { 25  ;3   ;Column  ;Cust_Ledger_Entry_Description;
                SourceExpr=Description }
 
-    { 26  ;2   ;Column  ;Cust_Ledger_Entry_Due_Date_;
+    { 26  ;3   ;Column  ;Cust_Ledger_Entry_Due_Date_;
                SourceExpr=FORMAT("Due Date") }
 
-    { 27  ;2   ;Column  ;OverDueMonths       ;
+    { 27  ;3   ;Column  ;OverDueMonths       ;
                SourceExpr=OverDueMonths;
                AutoFormatType=1;
                AutoFormatExpr="Currency Code" }
 
-    { 28  ;2   ;Column  ;Cust_Ledger_Entry_Remaining_Amount_;
+    { 28  ;3   ;Column  ;Cust_Ledger_Entry_Remaining_Amount_;
                SourceExpr="Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr="Currency Code" }
 
-    { 19  ;2   ;Column  ;Cust_Ledger_Entry_Currency_Code_;
+    { 19  ;3   ;Column  ;Cust_Ledger_Entry_Currency_Code_;
                SourceExpr="Currency Code" }
 
-    { 31  ;2   ;Column  ;Cust_Ledger_Entry_Remaining_Amt_LCY_;
+    { 31  ;3   ;Column  ;Cust_Ledger_Entry_Remaining_Amt_LCY_;
                SourceExpr="Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 5444;1   ;DataItem;                    ;
+    { 5444;2   ;DataItem;                    ;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN
-                                    OK := CurrencyTotalBuffer.FIND('-')
+                                    OK := TempCurrencyTotalBuffer.FIND('-')
                                   ELSE
-                                    OK := CurrencyTotalBuffer.NEXT <> 0;
+                                    OK := TempCurrencyTotalBuffer.NEXT <> 0;
                                   IF NOT OK THEN
                                     CurrReport.BREAK;
-                                  CurrencyTotalBuffer2.UpdateTotal(
-                                    CurrencyTotalBuffer."Currency Code",
-                                    CurrencyTotalBuffer."Total Amount",
-                                    CurrencyTotalBuffer."Total Amount (LCY)",Counter1);
+                                  TempCurrencyTotalBuffer2.UpdateTotal(
+                                    TempCurrencyTotalBuffer."Currency Code",
+                                    TempCurrencyTotalBuffer."Total Amount",
+                                    TempCurrencyTotalBuffer."Total Amount (LCY)",Counter1);
                                 END;
 
                OnPostDataItem=BEGIN
-                                CurrencyTotalBuffer.DELETEALL;
+                                TempCurrencyTotalBuffer.DELETEALL;
                               END;
                                }
 
-    { 34  ;2   ;Column  ;CurrencyTotalBuffer_Total_Amount_;
-               SourceExpr=CurrencyTotalBuffer."Total Amount";
+    { 34  ;3   ;Column  ;TempCurrencyTotalBuffer_Total_Amount_;
+               SourceExpr=TempCurrencyTotalBuffer."Total Amount";
                AutoFormatType=1;
-               AutoFormatExpr=CurrencyTotalBuffer."Currency Code" }
+               AutoFormatExpr=TempCurrencyTotalBuffer."Currency Code" }
 
-    { 35  ;2   ;Column  ;CurrencyTotalBuffer_Currency_Code_;
-               SourceExpr=CurrencyTotalBuffer."Currency Code" }
+    { 35  ;3   ;Column  ;TempCurrencyTotalBuffer_Currency_Code_;
+               SourceExpr=TempCurrencyTotalBuffer."Currency Code" }
 
-    { 29  ;2   ;Column  ;CurrencyTotalBuffer_Total_Amount_LCY_;
-               SourceExpr=CurrencyTotalBuffer."Total Amount (LCY)";
+    { 29  ;3   ;Column  ;TempCurrencyTotalBuffer_Total_Amount_LCY_;
+               SourceExpr=TempCurrencyTotalBuffer."Total Amount (LCY)";
                AutoFormatType=1 }
 
-    { 4152;    ;DataItem;Integer2            ;
+    { 4152;1   ;DataItem;Integer2            ;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN
-                                    OK := CurrencyTotalBuffer2.FIND('-')
+                                    OK := TempCurrencyTotalBuffer2.FIND('-')
                                   ELSE
-                                    OK := CurrencyTotalBuffer2.NEXT <> 0;
+                                    OK := TempCurrencyTotalBuffer2.NEXT <> 0;
                                   IF NOT OK THEN
                                     CurrReport.BREAK;
                                 END;
 
                OnPostDataItem=BEGIN
-                                CurrencyTotalBuffer2.DELETEALL;
+                                TempCurrencyTotalBuffer2.DELETEALL;
                               END;
                                }
 
-    { 38  ;1   ;Column  ;CurrencyTotalBuffer2_Currency_Code_;
-               SourceExpr=CurrencyTotalBuffer2."Currency Code" }
+    { 38  ;2   ;Column  ;TempCurrencyTotalBuffer2_Currency_Code_;
+               SourceExpr=TempCurrencyTotalBuffer2."Currency Code" }
 
-    { 39  ;1   ;Column  ;CurrencyTotalBuffer2_Total_Amount_;
-               SourceExpr=CurrencyTotalBuffer2."Total Amount";
+    { 39  ;2   ;Column  ;TempCurrencyTotalBuffer2_Total_Amount_;
+               SourceExpr=TempCurrencyTotalBuffer2."Total Amount";
                AutoFormatType=1;
-               AutoFormatExpr=CurrencyTotalBuffer."Currency Code" }
+               AutoFormatExpr=TempCurrencyTotalBuffer."Currency Code" }
 
-    { 36  ;1   ;Column  ;CurrencyTotalBuffer2_Total_Amount_LCY_;
-               SourceExpr=CurrencyTotalBuffer2."Total Amount (LCY)";
+    { 36  ;2   ;Column  ;TempCurrencyTotalBuffer2_Total_Amount_LCY_;
+               SourceExpr=TempCurrencyTotalBuffer2."Total Amount (LCY)";
                AutoFormatType=1 }
 
-    { 21  ;1   ;Column  ;TotalCaption        ;
+    { 21  ;2   ;Column  ;TotalCaption        ;
                SourceExpr=TotalCaptionLbl }
 
   }
@@ -271,9 +293,11 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Per %1;ENU=As of %1';
-      CurrencyTotalBuffer@1001 : TEMPORARY Record 332;
-      CurrencyTotalBuffer2@1002 : TEMPORARY Record 332;
+      Text000Lbl@1000 : TextConst '@@@=%1 is the as of date;DEU=Per %1;ENU=As of %1';
+      TempCurrencyTotalBuffer@1001 : TEMPORARY Record 332;
+      TempCurrencyTotalBuffer2@1002 : TEMPORARY Record 332;
+      NumCustLedgEntriesperCust@1020 : Query 1312;
+      CustomersWithLedgerEntriesList@1021 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
       EndDate@1003 : Date;
       CustFilter@1004 : Text;
       OverDueMonths@1005 : Integer;
@@ -410,35 +434,35 @@
         <Field Name="Cust_Ledger_Entry_Remaining_Amt_LCY_Format">
           <DataField>Cust_Ledger_Entry_Remaining_Amt_LCY_Format</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer_Total_Amount_">
-          <DataField>CurrencyTotalBuffer_Total_Amount_</DataField>
+        <Field Name="TempCurrencyTotalBuffer_Total_Amount_">
+          <DataField>TempCurrencyTotalBuffer_Total_Amount_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer_Total_Amount_Format">
-          <DataField>CurrencyTotalBuffer_Total_Amount_Format</DataField>
+        <Field Name="TempCurrencyTotalBuffer_Total_Amount_Format">
+          <DataField>TempCurrencyTotalBuffer_Total_Amount_Format</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer_Currency_Code_">
-          <DataField>CurrencyTotalBuffer_Currency_Code_</DataField>
+        <Field Name="TempCurrencyTotalBuffer_Currency_Code_">
+          <DataField>TempCurrencyTotalBuffer_Currency_Code_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer_Total_Amount_LCY_">
-          <DataField>CurrencyTotalBuffer_Total_Amount_LCY_</DataField>
+        <Field Name="TempCurrencyTotalBuffer_Total_Amount_LCY_">
+          <DataField>TempCurrencyTotalBuffer_Total_Amount_LCY_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer_Total_Amount_LCY_Format">
-          <DataField>CurrencyTotalBuffer_Total_Amount_LCY_Format</DataField>
+        <Field Name="TempCurrencyTotalBuffer_Total_Amount_LCY_Format">
+          <DataField>TempCurrencyTotalBuffer_Total_Amount_LCY_Format</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer2_Currency_Code_">
-          <DataField>CurrencyTotalBuffer2_Currency_Code_</DataField>
+        <Field Name="TempCurrencyTotalBuffer2_Currency_Code_">
+          <DataField>TempCurrencyTotalBuffer2_Currency_Code_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer2_Total_Amount_">
-          <DataField>CurrencyTotalBuffer2_Total_Amount_</DataField>
+        <Field Name="TempCurrencyTotalBuffer2_Total_Amount_">
+          <DataField>TempCurrencyTotalBuffer2_Total_Amount_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer2_Total_Amount_Format">
-          <DataField>CurrencyTotalBuffer2_Total_Amount_Format</DataField>
+        <Field Name="TempCurrencyTotalBuffer2_Total_Amount_Format">
+          <DataField>TempCurrencyTotalBuffer2_Total_Amount_Format</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer2_Total_Amount_LCY_">
-          <DataField>CurrencyTotalBuffer2_Total_Amount_LCY_</DataField>
+        <Field Name="TempCurrencyTotalBuffer2_Total_Amount_LCY_">
+          <DataField>TempCurrencyTotalBuffer2_Total_Amount_LCY_</DataField>
         </Field>
-        <Field Name="CurrencyTotalBuffer2_Total_Amount_LCY_Format">
-          <DataField>CurrencyTotalBuffer2_Total_Amount_LCY_Format</DataField>
+        <Field Name="TempCurrencyTotalBuffer2_Total_Amount_LCY_Format">
+          <DataField>TempCurrencyTotalBuffer2_Total_Amount_LCY_Format</DataField>
         </Field>
         <Field Name="TotalCaption">
           <DataField>TotalCaption</DataField>
@@ -2285,7 +2309,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer_Currency_Code_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer_Currency_Code_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2314,12 +2338,12 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer_Total_Amount_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer_Total_Amount_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!CurrencyTotalBuffer_Total_Amount_Format.Value</Format>
+                                    <Format>=Fields!TempCurrencyTotalBuffer_Total_Amount_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2344,12 +2368,12 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer_Total_Amount_LCY_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer_Total_Amount_LCY_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!CurrencyTotalBuffer_Total_Amount_LCY_Format.Value</Format>
+                                    <Format>=Fields!TempCurrencyTotalBuffer_Total_Amount_LCY_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2631,11 +2655,11 @@
                     <TablixMember>
                       <Group Name="Group1">
                         <GroupExpressions>
-                          <GroupExpression>=Fields!CurrencyTotalBuffer_Currency_Code_.Value</GroupExpression>
+                          <GroupExpression>=Fields!TempCurrencyTotalBuffer_Currency_Code_.Value</GroupExpression>
                         </GroupExpressions>
                         <Filters>
                           <Filter>
-                            <FilterExpression>=Fields!CurrencyTotalBuffer_Total_Amount_.Value</FilterExpression>
+                            <FilterExpression>=Fields!TempCurrencyTotalBuffer_Total_Amount_.Value</FilterExpression>
                             <Operator>Equal</Operator>
                             <FilterValues>
                               <FilterValue>=nothing</FilterValue>
@@ -2645,7 +2669,7 @@
                       </Group>
                       <SortExpressions>
                         <SortExpression>
-                          <Value>=Fields!CurrencyTotalBuffer_Currency_Code_.Value</Value>
+                          <Value>=Fields!TempCurrencyTotalBuffer_Currency_Code_.Value</Value>
                         </SortExpression>
                       </SortExpressions>
                       <TablixMembers>
@@ -2681,11 +2705,11 @@
                     <TablixMember>
                       <Group Name="Group2">
                         <GroupExpressions>
-                          <GroupExpression>=Fields!CurrencyTotalBuffer_Currency_Code_.Value</GroupExpression>
+                          <GroupExpression>=Fields!TempCurrencyTotalBuffer_Currency_Code_.Value</GroupExpression>
                         </GroupExpressions>
                         <Filters>
                           <Filter>
-                            <FilterExpression>=Fields!CurrencyTotalBuffer_Total_Amount_.Value</FilterExpression>
+                            <FilterExpression>=Fields!TempCurrencyTotalBuffer_Total_Amount_.Value</FilterExpression>
                             <Operator>NotEqual</Operator>
                             <FilterValues>
                               <FilterValue>=nothing</FilterValue>
@@ -2695,7 +2719,7 @@
                       </Group>
                       <SortExpressions>
                         <SortExpression>
-                          <Value>=Fields!CurrencyTotalBuffer_Currency_Code_.Value</Value>
+                          <Value>=Fields!TempCurrencyTotalBuffer_Currency_Code_.Value</Value>
                         </SortExpression>
                       </SortExpressions>
                     </TablixMember>
@@ -2928,7 +2952,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer2_Currency_Code_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer2_Currency_Code_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2960,12 +2984,12 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer2_Total_Amount_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer2_Total_Amount_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!CurrencyTotalBuffer2_Total_Amount_Format.Value</Format>
+                                    <Format>=Fields!TempCurrencyTotalBuffer2_Total_Amount_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2993,12 +3017,12 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CurrencyTotalBuffer2_Total_Amount_LCY_.Value</Value>
+                                  <Value>=Fields!TempCurrencyTotalBuffer2_Total_Amount_LCY_.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!CurrencyTotalBuffer2_Total_Amount_LCY_Format.Value</Format>
+                                    <Format>=Fields!TempCurrencyTotalBuffer2_Total_Amount_LCY_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -3108,12 +3132,12 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=SUM(Fields!CurrencyTotalBuffer2_Total_Amount_LCY_.Value)</Value>
+                                  <Value>=SUM(Fields!TempCurrencyTotalBuffer2_Total_Amount_LCY_.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe</FontFamily>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=First(Fields!CurrencyTotalBuffer2_Total_Amount_LCY_Format.Value)</Format>
+                                    <Format>=First(Fields!TempCurrencyTotalBuffer2_Total_Amount_LCY_Format.Value)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>

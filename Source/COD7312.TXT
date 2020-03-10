@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.19;
-    Time=09:41:26;
-    Version List=NAVW114.00,FN11.02;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       WhseMgt@1030 : Codeunit 5775;
       WhseAvailMgt@1053 : Codeunit 7314;
       ItemTrackingMgt@1017 : Codeunit 6500;
+      UOMMgt@1054 : Codeunit 5402;
       WhseSource@1005 : 'Pick Worksheet,Shipment,Movement Worksheet,Internal Pick,Production,Assembly';
       SortPick@1011 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';
       WhseDocType@1024 : 'Put-away,Pick,Movement';
@@ -139,9 +140,11 @@
                 TempWhseItemTrackingLine."Qty. to Handle (Base)" := RemQtyToPickBase;
                 TempWhseItemTrackingLine.MODIFY;
               END;
-              NewQtyToHandle := ROUND(RemQtyToPick / RemQtyToPickBase * TempWhseItemTrackingLine."Qty. to Handle (Base)",0.00001);
+              NewQtyToHandle :=
+                ROUND(RemQtyToPick / RemQtyToPickBase * TempWhseItemTrackingLine."Qty. to Handle (Base)",UOMMgt.QtyRndPrecision);
               IF TempWhseItemTrackingLine."Qty. to Handle" <> NewQtyToHandle THEN BEGIN
                 TempWhseItemTrackingLine."Qty. to Handle" := NewQtyToHandle;
+                OnBeforeTempWhseItemTrackingLineModify(TempWhseItemTrackingLine);
                 TempWhseItemTrackingLine.MODIFY;
               END;
 
@@ -189,6 +192,7 @@
       QtytoPick@1016 : Decimal;
       QtytoPickBase@1000000001 : Decimal;
       QtyAvailableBase@1008 : Decimal;
+      IsHandled@1009 : Boolean;
     BEGIN
       GetLocation(LocationCode);
       IF Location."Bin Mandatory" THEN BEGIN
@@ -206,6 +210,13 @@
           END;
           EXIT;
         END;
+
+        IsHandled := FALSE;
+        OnCreateTempLine2OnBeforeDirectedPutAwayAndPick(
+          LocationCode,ItemNo,VariantCode,UnitofMeasureCode,FromBinCode,ToBinCode,QtyPerUnitofMeasure,
+          TotalQtytoPick,TotalQtytoPickBase,TempWhseItemTrackingLine,WhseSource,IsHandled);
+        IF IsHandled THEN
+          EXIT;
 
         IF (WhseSource = WhseSource::"Movement Worksheet") AND (FromBinCode <> '') THEN BEGIN
           InsertTempActivityLineFromMovWkshLine(
@@ -386,6 +397,8 @@
       QtytoPick@1009 : Decimal;
       BinCodeFilterText@1003 : Text[250];
       IsSetCurrentKeyHandled@1016 : Boolean;
+      IsHandled@1017 : Boolean;
+      EndLoop@1018 : Boolean;
     BEGIN
       IsSetCurrentKeyHandled := FALSE;
       OnBeforeFindBWPickBin(FromBinContent,IsSetCurrentKeyHandled);
@@ -417,33 +430,41 @@
           SETRANGE("Lot No. Filter",TempWhseItemTrackingLine."Lot No.");
           SETRANGE("Serial No. Filter",TempWhseItemTrackingLine."Serial No.");
         END;
-        IF FIND('-') THEN
-          REPEAT
-            QtyAvailableBase :=
-              CalcQtyAvailToPick(0) -
-              CalcPickQtyAssigned(LocationCode,ItemNo,VariantCode,'',"Bin Code",TempWhseItemTrackingLine);
+        IsHandled := FALSE;
+        OnFindBWPickBinOnBeforeFindFromBinContent(FromBinContent,SourceType,TotalQtyPickedBase,IsHandled);
+        IF NOT IsHandled THEN
+          IF FINDSET THEN
+            REPEAT
+              QtyAvailableBase :=
+                CalcQtyAvailToPick(0) -
+                CalcPickQtyAssigned(LocationCode,ItemNo,VariantCode,'',"Bin Code",TempWhseItemTrackingLine);
 
-            OnCalcAvailQtyOnFindBWPickBin(
-              ItemNo,VariantCode,SNRequired,LNRequired,WhseItemTrkgExists,
-              TempWhseItemTrackingLine."Serial No.",TempWhseItemTrackingLine."Lot No.","Location Code","Bin Code",
-              SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,TotalQtyToPickBase,QtyAvailableBase);
+              OnCalcAvailQtyOnFindBWPickBin(
+                ItemNo,VariantCode,SNRequired,LNRequired,WhseItemTrkgExists,
+                TempWhseItemTrackingLine."Serial No.",TempWhseItemTrackingLine."Lot No.","Location Code","Bin Code",
+                SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,TotalQtyToPickBase,QtyAvailableBase);
 
-            IF QtyAvailableBase > 0 THEN BEGIN
-              IF SNRequired THEN
-                QtyAvailableBase := 1;
+              IF QtyAvailableBase > 0 THEN BEGIN
+                IF SNRequired THEN
+                  QtyAvailableBase := 1;
 
-              UpdateQuantitiesToPick(
-                QtyAvailableBase,
-                QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,
-                QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,
-                TotalQtyToPick,TotalQtyToPickBase);
+                UpdateQuantitiesToPick(
+                  QtyAvailableBase,
+                  QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,
+                  QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,
+                  TotalQtyToPick,TotalQtyToPickBase);
 
-              CreateTempActivityLine(
-                LocationCode,"Bin Code",UnitofMeasureCode,QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,1,0);
-              CreateTempActivityLine(
-                LocationCode,ToBinCode,UnitofMeasureCode,QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,2,0);
-            END;
-          UNTIL (NEXT = 0) OR (TotalQtyToPickBase = 0);
+                CreateTempActivityLine(
+                  LocationCode,"Bin Code",UnitofMeasureCode,QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,1,0);
+                CreateTempActivityLine(
+                  LocationCode,ToBinCode,UnitofMeasureCode,QtyPerUnitofMeasure,QtytoPick,QtyToPickBase,2,0);
+              END;
+              EndLoop := FALSE;
+              IsHandled := FALSE;
+              OnFindBWPickBinOnBeforeEndLoop(FromBinContent,TotalQtyToPickBase,EndLoop,IsHandled);
+              IF NOT IsHandled THEN
+                EndLoop := (NEXT = 0) OR (TotalQtyToPickBase = 0);
+            UNTIL EndLoop;
       END;
     END;
 
@@ -451,7 +472,8 @@
     BEGIN
       // Directed put-away and pick
       OnBeforeCalcPickBin(
-        TempWhseActivLine,TotalQtytoPick,TotalQtytoPickBase,TempWhseItemTrackingLine,CrossDock,WhseItemTrkgExists);
+        TempWhseActivLine,TotalQtytoPick,TotalQtytoPickBase,TempWhseItemTrackingLine,CrossDock,WhseItemTrkgExists,WhseSource,
+        LocationCode,ItemNo,VariantCode,UnitofMeasureCode,ToBinCode,QtyPerUnitofMeasure);
 
       IF TotalQtytoPickBase > 0 THEN BEGIN
         ItemTrackingMgt.CheckWhseItemTrkgSetup(ItemNo,SNRequired,LNRequired,FALSE);
@@ -669,7 +691,7 @@
 
         IF TotalAvailQtyToPickBase < TotalQtytoPickBase THEN BEGIN
           TotalQtytoPickBase := TotalAvailQtyToPickBase;
-          TotalQtytoPick := ROUND(TotalQtytoPickBase / ToQtyPerUOM,0.00001);
+          TotalQtytoPick := ROUND(TotalQtytoPickBase / ToQtyPerUOM,UOMMgt.QtyRndPrecision);
         END;
       END;
 
@@ -770,7 +792,7 @@
         IF TotalAvailQtyToPickBase < TotalQtytoPickBase THEN BEGIN
           TotalQtytoPickBase := TotalAvailQtyToPickBase;
           ItemUOM.GET(ItemNo,UnitofMeasureCode);
-          TotalQtytoPick := ROUND(TotalQtytoPickBase / ItemUOM."Qty. per Unit of Measure",0.00001);
+          TotalQtytoPick := ROUND(TotalQtytoPickBase / ItemUOM."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         END;
       END;
 
@@ -1049,7 +1071,7 @@
         IF FromQtyToPickBase = ToQtyToPickBase THEN
           QtyToBreakBulk := ToQtyToPick
         ELSE
-          QtyToBreakBulk := ROUND(FromQtyToPick * FromQtyPerUOM / ToQtyPerUOM,0.00001);
+          QtyToBreakBulk := ROUND(FromQtyToPick * FromQtyPerUOM / ToQtyPerUOM,UOMMgt.QtyRndPrecision);
         CreateTempActivityLine(
           LocationCode,FromBinCode,ToUOMCode,ToQtyPerUOM,QtyToBreakBulk,FromQtyToPickBase,2,BreakbulkNo2);
       END;
@@ -1271,6 +1293,8 @@
 
       IF Location."Bin Mandatory" THEN
         CreateWhseDocPlaceLine(WhseActivLine.Quantity,WhseActivLine."Qty. (Base)",LineNo);
+
+      OnAfterCreateWhseDocLine(WhseActivLine);
     END;
 
     LOCAL PROCEDURE CreateWhseDocTakeLine@25(VAR WhseActivLine@1000 : Record 5767;VAR LineNo@1002 : Integer);
@@ -1328,6 +1352,7 @@
               WhseActivLine2.Cubage := 0;
               WhseActivLine2.Weight := 0;
             END;
+            OnCreateWhseDocTakeLineOnBeforeWhseActivLineInsert(WhseActivLine2,WhseActivHeader,TempWhseActivLine);
             WhseActivLine2.INSERT;
             OnAfterWhseActivLineInsert(WhseActivLine2);
 
@@ -1397,7 +1422,7 @@
       TempWhseActivLine.SETRANGE("Variant Code",TempWhseActivLine2."Variant Code");
       TempWhseActivLine.SETRANGE("Breakbulk No.",0);
       TempWhseActivLine.SetTrackingFilter(TempWhseActivLine2."Serial No.",TempWhseActivLine2."Lot No.");
-      OnCreateWhseDocPlaceLineOnAfterSetFilters(TempWhseActivLine,TempWhseActivLine2);
+      OnCreateWhseDocPlaceLineOnAfterSetFilters(TempWhseActivLine,TempWhseActivLine2,LineNo);
       IF TempWhseActivLine.FIND('-') THEN
         REPEAT
           LineNo := LineNo + 10000;
@@ -1406,7 +1431,7 @@
 
           WITH WhseActivLine DO
             IF (PickQty * "Qty. per Unit of Measure") <> PickQtyBase THEN
-              PickQty := ROUND(PickQtyBase / "Qty. per Unit of Measure",0.00001);
+              PickQty := ROUND(PickQtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
           PickQtyBase := PickQtyBase - WhseActivLine."Qty. (Base)";
           PickQty := PickQty - WhseActivLine.Quantity;
@@ -1433,8 +1458,6 @@
                 IF TempWhseActivLine."Qty. (Base)" >= PickQtyBase THEN BEGIN
                   WhseActivLine.Quantity := WhseActivLine.Quantity + PickQty;
                   WhseActivLine."Qty. (Base)" := WhseActivLine."Qty. (Base)" + PickQtyBase;
-                  TempWhseActivLine.VALIDATE(Quantity,TempWhseActivLine.Quantity - PickQty);
-                  TempWhseActivLine.MODIFY;
                   PickQty := 0;
                   PickQtyBase := 0;
                 END ELSE BEGIN
@@ -1625,6 +1648,7 @@
             SETRANGE("Serial No.",SerialNo)
           ELSE
             SETFILTER("Serial No.",'%1|%2',SerialNo,'');
+        OnCalcQtyAssignedToPickOnAfterSetFilters(WhseActivLine);
         CALCSUMS("Qty. Outstanding (Base)");
 
         EXIT("Qty. Outstanding (Base)" + CalcBreakbulkOutstdQty(WhseActivLine,LNRequired,SNRequired));
@@ -1720,7 +1744,8 @@
       CLEAR(TempWhseActivLine);
       LastWhseItemTrkgLineNo := 0;
 
-      OnAfterSetValues(AssignedID,SortPick,MaxNoOfSourceDoc,MaxNoOfLines,PerBin,PerZone,DoNotFillQtytoHandle,BreakbulkFilter);
+      OnAfterSetValues(
+        AssignedID,SortPick,MaxNoOfSourceDoc,MaxNoOfLines,PerBin,PerZone,DoNotFillQtytoHandle,BreakbulkFilter,WhseSource);
     END;
 
     [External]
@@ -1863,7 +1888,7 @@
         UNTIL TempTotalWhseItemTrackingLine.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreateTempItemTrkgLines@51(ItemNo@1005 : Code[20];VariantCode@1004 : Code[10];TotalQtytoPickBase@1002 : Decimal;HasExpiryDate@1220 : Boolean);
+    LOCAL PROCEDURE CreateTempItemTrkgLines@51(ItemNo@1005 : Code[20];VariantCode@1004 : Code[10];TotalQtyToPickBase@1002 : Decimal;HasExpiryDate@1220 : Boolean);
     VAR
       EntrySummary@1007 : Record 338;
       DummyEntrySummary2@1200 : Record 338;
@@ -1874,17 +1899,24 @@
       QtyTracked@1000 : Decimal;
       FromBinContentQty@1102 : Decimal;
       QtyCanBePicked@1003 : Decimal;
+      IsHandled@1010 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateTempItemTrkgLines(Location,ItemNo,VariantCode,TotalQtyToPickBase,HasExpiryDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT HasExpiryDate THEN
-        IF TotalQtytoPickBase <= 0 THEN
+        IF TotalQtyToPickBase <= 0 THEN
           EXIT;
 
       WhseItemTrackingFEFO.SetSource(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo);
+      WhseItemTrackingFEFO.SetCalledFromMovementWksh(CalledFromMoveWksh);
       WhseItemTrackingFEFO.CreateEntrySummaryFEFO(Location,ItemNo,VariantCode,HasExpiryDate);
 
-      RemQtyToPickBase := TotalQtytoPickBase;
+      RemQtyToPickBase := TotalQtyToPickBase;
       IF HasExpiryDate THEN
-        TransferRemQtyToPickBase := TotalQtytoPickBase;
+        TransferRemQtyToPickBase := TotalQtyToPickBase;
       IF WhseItemTrackingFEFO.FindFirstEntrySummaryFEFO(EntrySummary) THEN BEGIN
         ReqFEFOPick := TRUE;
         REPEAT
@@ -2063,7 +2095,7 @@
           QtyResvdNotOnILE += CalcQtyResvdNotOnILE(ReservEntry."Entry No.",ReservEntry.Positive);
         UNTIL ReservEntry.NEXT = 0;
         QtyBaseResvdNotOnILE := QtyResvdNotOnILE;
-        QtyResvdNotOnILE := ROUND(QtyResvdNotOnILE / QtyPerUnitOfMeasure,0.00001);
+        QtyResvdNotOnILE := ROUND(QtyResvdNotOnILE / QtyPerUnitOfMeasure,UOMMgt.QtyRndPrecision);
 
         WhseManagement.GetOutboundDocLineQtyOtsdg(SourceType,SourceSubType,
           SourceNo,SourceLineNo,SourceSubLineNo,SrcDocQtyToBeFilledByInvt,SrcDocQtyBaseToBeFilledByInvt);
@@ -2078,7 +2110,7 @@
         IF QuantityBase <= SrcDocQtyBaseToBeFilledByInvt THEN
           IF (QuantityBase > QtyBaseAvailToPick) AND (QtyBaseAvailToPick >= 0) THEN BEGIN
             QuantityBase := QtyBaseAvailToPick;
-            Quantity := ROUND(QtyBaseAvailToPick / QtyPerUnitOfMeasure,0.00001);
+            Quantity := ROUND(QtyBaseAvailToPick / QtyPerUnitOfMeasure,UOMMgt.QtyRndPrecision);
           END;
 
         ReservedForItemLedgEntry := QuantityBase <> 0;
@@ -2098,6 +2130,7 @@
     VAR
       WhseActivLine@1020 : Record 5767;
       TempWhseItemTrackingLine2@1100 : TEMPORARY Record 6550;
+      TempTrackingSpecification@1006 : TEMPORARY Record 336;
       TotalAvailQtyBase@1004 : Decimal;
       QtyInWhse@1008 : Decimal;
       QtyOnPickBins@1007 : Decimal;
@@ -2117,7 +2150,15 @@
       ReservedQtyOnInventory@1030 : Decimal;
       ResetWhseItemTrkgExists@1101 : Boolean;
       BinTypeFilter@1028 : Text[1024];
+      IsHandled@1032 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcTotalAvailQtyToPick(
+        LocationCode,ItemNo,VariantCode,LotNo,SerialNo,SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,
+        NeededQtyBase,RespectLocationBins,CalledFromMoveWksh,CalledFromWksh,TempWhseActivLine,IsHandled,TotalAvailQtyBase);
+      IF IsHandled THEN
+        EXIT(TotalAvailQtyBase);
+
       // Directed put-away and pick
       GetLocation(LocationCode);
 
@@ -2133,6 +2174,10 @@
       CalcQtyOnPickAndReceiveBins(
         QtyOnReceiveBins,QtyOnPickBins,
         ItemNo,LocationCode,VariantCode,LNRequired,LotNo,SNRequired,SerialNo,RespectLocationBins);
+
+      OnAfterCalcQtyOnPickAndReceiveBins(
+        SourceType,LocationCode,ItemNo,VariantCode,LotNo,SerialNo,CalledFromPickWksh,CalledFromMoveWksh,CalledFromWksh,
+        QtyInWhse,QtyOnPickBins,QtyOnPutAwayBins,QtyOnOutboundBins,QtyOnReceiveBins,QtyOnDedicatedBins,QtyBlocked);
 
       IF CalledFromMoveWksh THEN BEGIN
         BinTypeFilter := GetBinTypeFilter(4); // put-away only
@@ -2189,9 +2234,11 @@
         QtyOnReceiveBins - ABS(ReservedQtyOnInventory);
 
       IF (SubTotal < 0) OR CalledFromPickWksh OR CalledFromMoveWksh THEN BEGIN
+        TempTrackingSpecification."Lot No." := LotNo;
+        TempTrackingSpecification."Serial No." := SerialNo;
         QtyReservedOnPickShip :=
-          WhseAvailMgt.CalcReservQtyOnPicksShips(
-            LocationCode,ItemNo,VariantCode,TempWhseActivLine);
+          WhseAvailMgt.CalcReservQtyOnPicksShipsWithItemTracking(
+            TempWhseActivLine,TempTrackingSpecification,LocationCode,ItemNo,VariantCode);
 
         LineReservedQty :=
           WhseAvailMgt.CalcLineReservedQtyOnInvt(
@@ -2605,7 +2652,7 @@
             TransferFromMovWkshLine(WhseWkshLine);
         END;
 
-        OnCreateTempActivityLine_FN(TempWhseActivLine);  // beterna USC 07.09.2017 (#978)
+        OnCreateTempActivityLineOnAfterTransferFrom(TempWhseActivLine);
 
         IF (WhseSource = WhseSource::Shipment) AND WhseShptLine."Assemble to Order" THEN
           WhseSource2 := WhseSource::Assembly
@@ -2740,7 +2787,7 @@
           END;
         0..ToQtyPerUOM:
           BEGIN
-            FromQtyToPick := ROUND(ToQtyToPickBase / FromQtyPerUOM,0.00001);
+            FromQtyToPick := ROUND(ToQtyToPickBase / FromQtyPerUOM,UOMMgt.QtyRndPrecision);
             FromQtyToPickBase := ToQtyToPickBase;
           END;
         ELSE
@@ -2748,7 +2795,7 @@
           FromQtyToPickBase := FromQtyToPick * FromQtyPerUOM;
           IF FromQtyToPickBase > QtyAvailableBase THEN BEGIN
             FromQtyToPickBase := ToQtyToPickBase;
-            FromQtyToPick := ROUND(FromQtyToPickBase / FromQtyPerUOM,0.00001);
+            FromQtyToPick := ROUND(FromQtyToPickBase / FromQtyPerUOM,UOMMgt.QtyRndPrecision);
           END;
       END;
     END;
@@ -2759,11 +2806,11 @@
       IF ToQtyToPickBase > TotalQtyToPickBase THEN
         ToQtyToPickBase := TotalQtyToPickBase;
 
-      ToQtyToPick := ROUND(ToQtyToPickBase / ToQtyPerUOM,0.00001);
+      ToQtyToPick := ROUND(ToQtyToPickBase / ToQtyPerUOM,UOMMgt.QtyRndPrecision);
       IF ToQtyToPick > TotalQtyToPick THEN
         ToQtyToPick := TotalQtyToPick;
       IF (ToQtyToPick <> TotalQtyToPick) AND (ToQtyToPickBase = TotalQtyToPickBase) THEN
-        IF ABS(1 - ToQtyToPick / TotalQtyToPick) <= 0.00001 THEN
+        IF ABS(1 - ToQtyToPick / TotalQtyToPick) <= UOMMgt.QtyRndPrecision THEN
           ToQtyToPick := TotalQtyToPick;
     END;
 
@@ -3112,6 +3159,7 @@
     VAR
       WhseEntry2@1001 : Record 7312;
       WarehouseShipmentHeader@1003 : Record 7320;
+      CurrWhseDocQty@1002 : Decimal;
     BEGIN
       WhseEntry.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
       IF NOT WhseEntry.FINDSET THEN
@@ -3140,16 +3188,18 @@
             SETRANGE("Source Document",WhseEntry."Source Document");
 
             CALCSUMS("Qty. (Base)");
-            Result += "Qty. (Base)";
+            CurrWhseDocQty := "Qty. (Base)";
             SETRANGE("Entry Type","Entry Type"::"Positive Adjmt.");
             SETFILTER(
               "Reference Document",'%1|%2',"Reference Document"::"Posted Shipment","Reference Document"::"Posted Rtrn. Shipment");
             CALCSUMS("Qty. (Base)");
-            Result -= "Qty. (Base)";
+            CurrWhseDocQty -= "Qty. (Base)";
 
-            IF "Qty. (Base)" > 0 THEN
+            IF CurrWhseDocQty > 0 THEN
               IF NOT WarehouseShipmentHeader.GET(WhseEntry."Whse. Document No.") THEN
-                Result -= "Qty. (Base)";
+                CurrWhseDocQty := 0;
+
+            Result += CurrWhseDocQty;
 
             TRANSFERFIELDS(WhseEntry);
           END
@@ -3343,6 +3393,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcQtyOnPickAndReceiveBins@134(SourceType@1000 : Integer;LocationCode@1012 : Code[10];ItemNo@1011 : Code[20];VariantCode@1010 : Code[10];LotNo@1009 : Code[50];SerialNo@1008 : Code[50];CalledFromPickWksh@1001 : Boolean;CalledFromMoveWksh@1002 : Boolean;CalledFromWksh@1003 : Boolean;VAR QtyInWhse@1004 : Decimal;VAR QtyOnPickBins@1005 : Decimal;VAR QtyOnPutAwayBins@1006 : Decimal;VAR QtyOnOutboundBins@1007 : Decimal;VAR QtyOnReceiveBins@1013 : Decimal;VAR QtyOnDedicatedBins@1014 : Decimal;VAR QtyBlocked@1015 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCalcReservedQtyOnInventory@89(ItemNo@1006 : Code[20];LocationCode@1005 : Code[10];VariantCode@1004 : Code[10];LotNo@1003 : Code[50];LNRequired@1002 : Boolean;SerialNo@1001 : Code[50];SNRequired@1000 : Boolean;VAR ReservedQty@1007 : Decimal);
     BEGIN
     END;
@@ -3368,12 +3423,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseDocLine@132(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFindWhseActivLine@133(VAR FirstWhseDocNo@1001 : Code[20];VAR LastWhseDocNo@1000 : Code[20]);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetValues@85(VAR AssignedID@1009 : Code[50];VAR SortPick@1007 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';VAR MaxNoOfSourceDoc@1005 : Integer;VAR MaxNoOfLines@1004 : Integer;VAR PerBin@1006 : Boolean;VAR PerZone@1003 : Boolean;VAR DoNotFillQtytoHandle@1002 : Boolean;VAR BreakbulkFilter@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterSetValues@85(VAR AssignedID@1009 : Code[50];VAR SortPick@1007 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';VAR MaxNoOfSourceDoc@1005 : Integer;VAR MaxNoOfLines@1004 : Integer;VAR PerBin@1006 : Boolean;VAR PerZone@1003 : Boolean;VAR DoNotFillQtytoHandle@1002 : Boolean;VAR BreakbulkFilter@1001 : Boolean;VAR WhseSource@1000 : 'Pick Worksheet,Shipment,Movement Worksheet,Internal Pick,Production,Assembly');
     BEGIN
     END;
 
@@ -3413,7 +3473,12 @@
     END;
 
     [Integration(TRUE)]
-    LOCAL PROCEDURE OnBeforeCalcPickBin@94(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;VAR TotalQtytoPick@1001 : Decimal;VAR TotalQtytoPickBase@1002 : Decimal;VAR TempWhseItemTrackingLine@1004 : TEMPORARY Record 6550;CrossDock@1003 : Boolean;WhseTrackingExists@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeCalcPickBin@94(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;VAR TotalQtytoPick@1001 : Decimal;VAR TotalQtytoPickBase@1002 : Decimal;VAR TempWhseItemTrackingLine@1004 : TEMPORARY Record 6550;CrossDock@1003 : Boolean;WhseTrackingExists@1005 : Boolean;WhseSource@1012 : 'Pick Worksheet,Shipment,Movement Worksheet,Internal Pick,Production,Assembly';LocationCode@1011 : Code[10];ItemNo@1010 : Code[20];VariantCode@1009 : Code[10];UnitofMeasureCode@1008 : Code[10];ToBinCode@1007 : Code[20];QtyPerUnitofMeasure@1006 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcTotalAvailQtyToPick@142(LocationCode@1011 : Code[10];ItemNo@1010 : Code[20];VariantCode@1009 : Code[10];LotNo@1008 : Code[50];SerialNo@1007 : Code[50];SourceType@1006 : Integer;SourceSubType@1005 : Option;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;NeededQtyBase@1001 : Decimal;RespectLocationBins@1000 : Boolean;CalledFromMoveWksh@1012 : Boolean;CalledFromWksh@1013 : Boolean;VAR TempWhseActivLine@1014 : TEMPORARY Record 5767;VAR IsHandled@1015 : Boolean;VAR TotalAvailQtyBase@1016 : Decimal);
     BEGIN
     END;
 
@@ -3424,6 +3489,11 @@
 
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnBeforeCreateNewWhseDoc@113(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;OldNo@1008 : Code[20];OldSourceNo@1007 : Code[20];OldLocationCode@1006 : Code[10];VAR FirstWhseDocNo@1005 : Code[20];VAR LastWhseDocNo@1004 : Code[20];VAR NoOfSourceDoc@1003 : Integer;VAR NoOfLines@1002 : Integer;VAR WhseDocCreated@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateTempItemTrkgLines@139(Location@1000 : Record 14;ItemNo@1004 : Code[20];VariantCode@1003 : Code[10];VAR TotalQtytoPickBase@1002 : Decimal;HasExpiryDate@1001 : Boolean;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 
@@ -3458,6 +3528,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseItemTrackingLineModify@138(VAR TempWhseItemTrackingLine@1000 : TEMPORARY Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeWhseActivHeaderInsert@123(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
@@ -3484,6 +3559,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnCalcAvailQtyOnFindSmallerUOMBin@119(Broken@1016 : Boolean;ItemNo@1015 : Code[20];VariantCode@1014 : Code[10];SNRequired@1013 : Boolean;LNRequired@1012 : Boolean;WhseItemTrkgExists@1011 : Boolean;SerialNo@1010 : Code[50];LotNo@1009 : Code[50];LocationCode@1008 : Code[10];BinCode@1007 : Code[20];SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;TotalQtyToPickBase@1001 : Decimal;VAR QtyAvailableBase@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcQtyAssignedToPickOnAfterSetFilters@141(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTempActivityLineOnAfterTransferFrom@137(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTempLine2OnBeforeDirectedPutAwayAndPick@140(LocationCode@1009 : Code[10];ItemNo@1008 : Code[20];VariantCode@1007 : Code[10];UnitofMeasureCode@1006 : Code[10];FromBinCode@1005 : Code[20];ToBinCode@1004 : Code[20];QtyPerUnitofMeasure@1003 : Decimal;VAR TotalQtytoPick@1002 : Decimal;VAR TotalQtytoPickBase@1000 : Decimal;VAR TempWhseItemTrackingLine@1001 : TEMPORARY Record 6550;WhseSource@1011 : 'Pick Worksheet,Shipment,Movement Worksheet,Internal Pick,Production,Assembly';IsHandled@1010 : Boolean);
     BEGIN
     END;
 
@@ -3523,23 +3613,26 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCreateWhseDocPlaceLineOnAfterSetFilters@95(VAR TempWarehouseActivityLine@1001 : TEMPORARY Record 5767;WarehouseActivityLine@1000 : Record 5767);
+    LOCAL PROCEDURE OnCreateWhseDocPlaceLineOnAfterSetFilters@95(VAR TempWarehouseActivityLine@1001 : TEMPORARY Record 5767;WarehouseActivityLine@1000 : Record 5767;LineNo@1002 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079201(VAR TempWarehouseActivityLine@5079200 : TEMPORARY Record 5767);
+    LOCAL PROCEDURE OnFindBWPickBinOnBeforeEndLoop@136(VAR FromBinContent@1000 : Record 7302;VAR TotalQtyToPickBase@1001 : Decimal;VAR EndLoop@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindBWPickBinOnBeforeFindFromBinContent@128(VAR FromBinContent@1000 : Record 7302;SourceType@1001 : Integer;VAR TotalQtyToPickBase@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocTakeLineOnBeforeWhseActivLineInsert@135(VAR WarehouseActivityLine@1000 : Record 5767;WarehouseActivityHeader@1001 : Record 5766;TempWarehouseActivityLine@1002 : TEMPORARY Record 5767);
     BEGIN
     END;
 
     BEGIN
-    {
-      BE.Fashion
-      beterna USC 07.09.2017 (#978) Zone und FN-Attribute in Lageraktivität ergänzt
-      beterna MTH 31.05.18 Setzen Variable in Fkt. OnCreateTempActivityLine_FN auf VAR
-      beterna CLI 25.04.19 Code-Isolierung: Fkt. OnCreateTempActivityLine_FN als Publisher-Funktion angelegt, Code in COD5079413 ausgelagert
-      beterna CLI 26.04.19 VAR-Parameter TempWarehouseActivityLine in Fkt. OnCreateTempActivityLine_FN auf temporär gesetzt
-    }
     END.
   }
 }

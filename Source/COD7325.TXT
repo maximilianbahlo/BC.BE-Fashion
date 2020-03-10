@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
       EXIT(WhseRqstCreated);
     END;
 
-    LOCAL PROCEDURE CreateWhseRqst@3(VAR ProdOrderLine@1000 : Record 5406;VAR ProdHeader@1001 : Record 5405);
+    LOCAL PROCEDURE CreateWhseRqst@3(VAR ProdOrderLine@1000 : Record 5406;VAR ProdOrder@1001 : Record 5405);
     VAR
       ProdOrderLine2@1002 : Record 5406;
     BEGIN
@@ -66,19 +66,22 @@
       WhseRqst."Source Document" := WhseRqst."Source Document"::"Prod. Output";
       WhseRqst."Document Status" := WhseRqst."Document Status"::Released;
       WhseRqst."Completely Handled" :=
-        ProdOrderCompletelyHandled(ProdHeader,ProdOrderLine."Location Code");
-      CASE ProdHeader."Source Type" OF
-        ProdHeader."Source Type"::Item:
+        ProdOrderCompletelyHandled(ProdOrder,ProdOrderLine."Location Code");
+      CASE ProdOrder."Source Type" OF
+        ProdOrder."Source Type"::Item:
           WhseRqst."Destination Type" := WhseRqst."Destination Type"::Item;
-        ProdHeader."Source Type"::Family:
+        ProdOrder."Source Type"::Family:
           WhseRqst."Destination Type" := WhseRqst."Destination Type"::Family;
-        ProdHeader."Source Type"::"Sales Header":
+        ProdOrder."Source Type"::"Sales Header":
           WhseRqst."Destination Type" := WhseRqst."Destination Type"::"Sales Order";
       END;
+      OnBeforeWhseRequestInsert(WhseRqst,ProdOrderLine,ProdOrder);
       IF NOT WhseRqst.INSERT THEN
         WhseRqst.MODIFY;
 
       WhseRqstCreated := TRUE;
+
+      OnAfterCreateWhseRqst(ProdOrder,ProdOrderLine,WhseRqst);
     END;
 
     [External]
@@ -109,6 +112,8 @@
         IF NOT KeepWhseRqst THEN
           DeleteWhseRqst(ProdOrderLine,FALSE);
       END;
+
+      OnAfterDeleteLine(ProdOrderLine,KeepWhseRqst);
     END;
 
     LOCAL PROCEDURE DeleteWhseRqst@10(ProdOrderLine@1000 : Record 5406;DeleteAllWhseRqst@1003 : Boolean);
@@ -193,6 +198,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCheckWhseRqstProdOrderLine@5(ProdOrderLine@1000 : Record 5406;WhseRequest@1001 : Record 5765;VAR WhseRequestCreated@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseRqst@1001(VAR ProductionOrder@1000 : Record 5405;VAR ProdOrderLine@1001 : Record 5406;VAR WarehouseRequest@1002 : Record 5765);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteLine@1000(ProdOrderLine@1000 : Record 5406;KeepWhseRqst@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseRequestInsert@7(VAR WarehouseRequest@1000 : Record 5765;ProdOrderLine@1001 : Record 5406;ProductionOrder@1002 : Record 5405);
     BEGIN
     END;
 

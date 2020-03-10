@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     Permissions=TableData 52=rimd,
-                TableData 53=rimd;
+                TableData 54=rimd;
     OnRun=BEGIN
             RunCustomProcessing;
           END;
@@ -24,9 +24,11 @@
       ProcessingCodeunitID@1008 : Integer;
       BatchID@1010 : GUID;
       ProcessingCodeunitNotSetErr@1000 : TextConst 'DEU=Es wurde keine verarbeitende Codeunit ausgewählt.;ENU=A processing codeunit has not been selected.';
-      BatchCompletedMsg@1002 : TextConst 'DEU=Alle Belege wurden gebucht.;ENU=All the documents were posted.';
-      BatchCompletedWithErrorsMsg@1003 : TextConst 'DEU=Mindestens einer der Belege konnte nicht gebucht werden.;ENU=One or more of the documents could not be posted.';
+      BatchCompletedMsg@1002 : TextConst 'DEU=Alle Belege wurden verarbeitet.;ENU=All the documents were processed.';
+      BatchCompletedWithErrorsMsg@1003 : TextConst 'DEU=Mindestens einer der Belege konnte nicht verarbeitet werden.;ENU=One or more of the documents could not be processed.';
       IsCustomProcessingHandled@1004 : Boolean;
+      IsHandled@1006 : Boolean;
+      KeepParameters@1009 : Boolean;
 
     [External]
     PROCEDURE BatchProcess@2(VAR RecRef@1000 : RecordRef);
@@ -39,6 +41,8 @@
     BEGIN
       IF ProcessingCodeunitID = 0 THEN
         ERROR(ProcessingCodeunitNotSetErr);
+
+      OnBeforeBatchProcess(RecRef);
 
       WITH RecRef DO BEGIN
         IF ISEMPTY THEN
@@ -69,13 +73,16 @@
 
         ResetBatchID;
 
-        IF GUIALLOWED THEN BEGIN
-          Window.CLOSE;
-          IF CounterPosted <> CounterTotal THEN
-            MESSAGE(BatchCompletedWithErrorsMsg)
-          ELSE
-            MESSAGE(BatchCompletedMsg);
-        END;
+        IsHandled := FALSE;
+        OnBatchProcessOnBeforeShowMessage(CounterPosted,CounterTotal,IsHandled);
+        IF NOT IsHandled THEN
+          IF GUIALLOWED THEN BEGIN
+            Window.CLOSE;
+            IF CounterPosted <> CounterTotal THEN
+              MESSAGE(BatchCompletedWithErrorsMsg)
+            ELSE
+              MESSAGE(BatchCompletedMsg);
+          END;
       END;
 
       OnAfterBatchProcess(RecRef,CounterPosted);
@@ -96,7 +103,8 @@
       WITH RecRef DO BEGIN
         FINDSET;
         REPEAT
-          InsertBatchParameterMapEntry(RecRef);
+          DeleteLostParameters(RECORDID);
+          InsertBatchProcessingSessionMapEntry(RecRef);
         UNTIL NEXT = 0;
       END;
     END;
@@ -107,17 +115,19 @@
       TempErrorMessageResult.COPY(TempErrorMessage,TRUE);
     END;
 
-    LOCAL PROCEDURE InsertBatchParameterMapEntry@20(RecRef@1000 : RecordRef);
+    LOCAL PROCEDURE InsertBatchProcessingSessionMapEntry@20(RecRef@1000 : RecordRef);
     VAR
-      BatchProcessingParameterMap@1002 : Record 53;
+      BatchProcessingSessionMap@1002 : Record 54;
     BEGIN
       IF ISNULLGUID(BatchID) THEN
         EXIT;
 
-      BatchProcessingParameterMap.INIT;
-      BatchProcessingParameterMap."Record ID" := RecRef.RECORDID;
-      BatchProcessingParameterMap."Batch ID" := BatchID;
-      BatchProcessingParameterMap.INSERT;
+      BatchProcessingSessionMap.INIT;
+      BatchProcessingSessionMap."Record ID" := RecRef.RECORDID;
+      BatchProcessingSessionMap."Batch ID" := BatchID;
+      BatchProcessingSessionMap."User ID" := USERSECURITYID;
+      BatchProcessingSessionMap."Session ID" := SESSIONID;
+      BatchProcessingSessionMap.INSERT;
     END;
 
     LOCAL PROCEDURE InvokeProcessing@28(VAR RecRef@1001 : RecordRef) : Boolean;
@@ -141,6 +151,8 @@
         ErrorMessageMgt.PushContext(RecRef.RECORDID,0,'');
         Result := CODEUNIT.RUN(ProcessingCodeunitID,RecVar);
       END;
+      IF BatchProcessingMgt.GetIsCustomProcessingHandled THEN
+        KeepParameters := BatchProcessingMgt.GetKeepParameters;
       IF NOT Result THEN
         LogError(RecVar,ErrorMessageHandler);
 
@@ -152,9 +164,11 @@
     LOCAL PROCEDURE RunCustomProcessing@7();
     VAR
       Handled@1000 : Boolean;
+      KeepParametersLocal@1001 : Boolean;
     BEGIN
-      OnCustomProcessing(RecRefCustomerProcessing,Handled);
+      OnCustomProcessing(RecRefCustomerProcessing,Handled,KeepParametersLocal);
       IsCustomProcessingHandled := Handled;
+      KeepParameters := KeepParametersLocal;
     END;
 
     LOCAL PROCEDURE InitBatchID@4();
@@ -185,18 +199,39 @@
     [External]
     PROCEDURE ResetBatchID@30();
     VAR
-      BatchProcessingParameter@1000 : Record 52;
-      BatchProcessingParameterMap@1001 : Record 53;
+      BatchProcessingParameter@1001 : Record 52;
+      BatchProcessingSessionMap@1000 : Record 54;
     BEGIN
-      BatchProcessingParameter.SETRANGE("Batch ID",BatchID);
-      BatchProcessingParameter.DELETEALL;
+      IF NOT KeepParameters THEN BEGIN
+        BatchProcessingParameter.SETRANGE("Batch ID",BatchID);
+        BatchProcessingParameter.DELETEALL;
 
-      BatchProcessingParameterMap.SETRANGE("Batch ID",BatchID);
-      BatchProcessingParameterMap.DELETEALL;
+        BatchProcessingSessionMap.SETRANGE("Batch ID",BatchID);
+        BatchProcessingSessionMap.DELETEALL;
+      END;
 
       CLEAR(BatchID);
 
       COMMIT;
+    END;
+
+    LOCAL PROCEDURE DeleteLostParameters@5(RecordID@1002 : RecordID);
+    VAR
+      BatchProcessingSessionMap@1000 : Record 54;
+      BatchProcessingParameter@1001 : Record 52;
+    BEGIN
+      BatchProcessingSessionMap.SETRANGE("Record ID",RecordID);
+      BatchProcessingSessionMap.SETRANGE("User ID",USERSECURITYID);
+      BatchProcessingSessionMap.SETRANGE("Session ID",SESSIONID);
+      BatchProcessingSessionMap.SETFILTER("Batch ID",'<>%1',BatchID);
+      IF BatchProcessingSessionMap.FINDSET THEN BEGIN
+        REPEAT
+          BatchProcessingParameter.SETRANGE("Batch ID",BatchProcessingSessionMap."Batch ID");
+          IF NOT BatchProcessingParameter.ISEMPTY THEN
+            BatchProcessingParameter.DELETEALL;
+        UNTIL BatchProcessingSessionMap.NEXT = 0;
+        BatchProcessingSessionMap.DELETEALL;
+      END;
     END;
 
     [External]
@@ -217,13 +252,16 @@
     PROCEDURE GetParameterText@34(RecordID@1000 : RecordID;ParameterId@1001 : Integer;VAR ParameterValue@1003 : Text[250]) : Boolean;
     VAR
       BatchProcessingParameter@1002 : Record 52;
-      BatchProcessingParameterMap@1004 : Record 53;
+      BatchProcessingSessionMap@1004 : Record 54;
     BEGIN
-      BatchProcessingParameterMap.SETRANGE("Record ID",RecordID);
-      IF NOT BatchProcessingParameterMap.FINDFIRST THEN
+      BatchProcessingSessionMap.SETRANGE("Record ID",RecordID);
+      BatchProcessingSessionMap.SETRANGE("User ID",USERSECURITYID);
+      BatchProcessingSessionMap.SETRANGE("Session ID",SESSIONID);
+
+      IF NOT BatchProcessingSessionMap.FINDFIRST THEN
         EXIT(FALSE);
 
-      IF NOT BatchProcessingParameter.GET(BatchProcessingParameterMap."Batch ID",ParameterId) THEN
+      IF NOT BatchProcessingParameter.GET(BatchProcessingSessionMap."Batch ID",ParameterId) THEN
         EXIT(FALSE);
 
       ParameterValue := BatchProcessingParameter."Parameter Value";
@@ -285,9 +323,29 @@
     END;
 
     [External]
+    PROCEDURE GetKeepParameters@23() : Boolean;
+    BEGIN
+      EXIT(KeepParameters);
+    END;
+
+    [External]
     PROCEDURE GetRecRefForCustomProcessing@31(VAR RecRef@1000 : RecordRef);
     BEGIN
       RecRef := RecRefCustomerProcessing;
+    END;
+
+    PROCEDURE GetBatchFromSession@13(SourceRecordID@1001 : RecordID;SourceSessionID@1002 : Integer);
+    VAR
+      BatchProcessingSessionMap@1000 : Record 54;
+    BEGIN
+      BatchProcessingSessionMap.SETRANGE("Record ID",SourceRecordID);
+      BatchProcessingSessionMap.SETRANGE("Session ID",SourceSessionID);
+      BatchProcessingSessionMap.SETRANGE("User ID",USERSECURITYID);
+      IF BatchProcessingSessionMap.FINDFIRST THEN BEGIN
+        BatchProcessingSessionMap."Session ID" := SESSIONID;
+        BatchProcessingSessionMap.MODIFY;
+      END;
+      BatchID := BatchProcessingSessionMap."Batch ID";
     END;
 
     [External]
@@ -308,6 +366,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeBatchProcess@11(VAR RecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeBatchProcessing@15(VAR RecRef@1000 : RecordRef;VAR BatchConfirm@1001 : Option);
     BEGIN
     END;
@@ -323,7 +386,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCustomProcessing@17(VAR RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean);
+    LOCAL PROCEDURE OnCustomProcessing@17(VAR RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean;VAR KeepParameters@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBatchProcessOnBeforeShowMessage@19(CounterPosted@1000 : Integer;CounterTotal@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

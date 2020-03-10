@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -283,7 +283,10 @@
       FieldRef@1004 : FieldRef;
       FieldRef2@1003 : FieldRef;
       NumberOfPrimaryKeyFields@1002 : Integer;
+      IsHandled@1010 : Boolean;
     BEGIN
+      OnBeforeRenameUser(OldUserName,NewUserName);
+
       Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
       Field.SETRANGE(RelationTableNo,DATABASE::User);
       Field.SETRANGE(RelationFieldNo,User.FIELDNO("User Name"));
@@ -292,30 +295,36 @@
         REPEAT
           Company.FINDSET;
           REPEAT
-            RecRef.OPEN(Field.TableNo,FALSE,Company.Name);
-            IF RecRef.READPERMISSION THEN BEGIN
-              FieldRef := RecRef.FIELD(Field."No.");
-              FieldRef.SETRANGE(COPYSTR(OldUserName,1,Field.Len));
-              IF RecRef.FINDSET(TRUE) THEN
-                REPEAT
-                  IF IsPrimaryKeyField(Field.TableNo,Field."No.",NumberOfPrimaryKeyFields) THEN
-                    RenameRecord(RecRef,Field.TableNo,NumberOfPrimaryKeyFields,NewUserName,Company.Name)
-                  ELSE BEGIN
-                    FieldRef2 := RecRef.FIELD(Field."No.");
-                    FieldRef2.VALUE := COPYSTR(NewUserName,1,Field.Len);
-                    RecRef.MODIFY;
-                  END;
-                UNTIL RecRef.NEXT = 0;
-            END ELSE BEGIN
-              TableInformation.SETFILTER("Company Name",'%1|%2','',Company.Name);
-              TableInformation.SETRANGE("Table No.",Field.TableNo);
-              TableInformation.FINDFIRST;
-              IF TableInformation."No. of Records" > 0 THEN
-                ERROR(Text003);
+            IsHandled := FALSE;
+            OnRenameUserOnBeforeProcessField(Field.TableNo,Field."No.",OldUserName,NewUserName,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              RecRef.OPEN(Field.TableNo,FALSE,Company.Name);
+              IF RecRef.READPERMISSION THEN BEGIN
+                FieldRef := RecRef.FIELD(Field."No.");
+                FieldRef.SETRANGE(COPYSTR(OldUserName,1,Field.Len));
+                IF RecRef.FINDSET(TRUE) THEN
+                  REPEAT
+                    IF IsPrimaryKeyField(Field.TableNo,Field."No.",NumberOfPrimaryKeyFields) THEN
+                      RenameRecord(RecRef,Field.TableNo,NumberOfPrimaryKeyFields,NewUserName,Company.Name)
+                    ELSE BEGIN
+                      FieldRef2 := RecRef.FIELD(Field."No.");
+                      FieldRef2.VALUE := COPYSTR(NewUserName,1,Field.Len);
+                      RecRef.MODIFY;
+                    END;
+                  UNTIL RecRef.NEXT = 0;
+              END ELSE BEGIN
+                TableInformation.SETFILTER("Company Name",'%1|%2','',Company.Name);
+                TableInformation.SETRANGE("Table No.",Field.TableNo);
+                TableInformation.FINDFIRST;
+                IF TableInformation."No. of Records" > 0 THEN
+                  ERROR(Text003);
+              END;
+              RecRef.CLOSE;
             END;
-            RecRef.CLOSE;
           UNTIL Company.NEXT = 0;
         UNTIL Field.NEXT = 0;
+
+      OnAfterRenameUser(OldUserName,NewUserName);
     END;
 
     [EventSubscriber(Table,2000000120,OnAfterValidateEvent,"Application ID")]
@@ -330,13 +339,13 @@
           Rec."License Type" := Rec."License Type"::"External User";
     END;
 
-    [EventSubscriber(Table,2000000120,OnAfterModifyEvent)]
+    [EventSubscriber(Table,2000000120,OnAfterModifyEvent,"",DEFAULT,Skip)]
     LOCAL PROCEDURE ValidateLicenseTypeOnAfterModifyUser@9(VAR Rec@1000 : Record 2000000120;VAR xRec@1001 : Record 2000000120;RunTrigger@1002 : Boolean);
     BEGIN
       ValidateLicenseTypeOnSaaS(Rec);
     END;
 
-    [EventSubscriber(Table,2000000120,OnAfterInsertEvent)]
+    [EventSubscriber(Table,2000000120,OnAfterInsertEvent,"",DEFAULT,Skip)]
     LOCAL PROCEDURE ValidateLicenseTypeOnAfterInsertUser@15(VAR Rec@1000 : Record 2000000120;RunTrigger@1001 : Boolean);
     BEGIN
       ValidateLicenseTypeOnSaaS(Rec);
@@ -355,6 +364,21 @@
     [Integration]
     [External]
     PROCEDURE OnAfterRenameRecord@1(VAR RecRef@1004 : RecordRef;TableNo@1003 : Integer;NumberOfPrimaryKeyFields@1002 : Integer;UserName@1001 : Code[50];Company@1000 : Text[30]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRenameUser@12(OldUserName@1001 : Code[50];NewUserName@1000 : Code[50]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRenameUser@10(OldUserName@1001 : Code[50];NewUserName@1000 : Code[50]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRenameUserOnBeforeProcessField@11(TableID@1000 : Integer;FieldID@1001 : Integer;OldUserName@1003 : Code[50];NewUserName@1002 : Code[50];VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

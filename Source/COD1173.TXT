@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -804,6 +804,97 @@
       DeleteAttachedDocuments(RecRef);
     END;
 
+    [EventSubscriber(Table,18,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameCustomer@44(VAR Rec@1000 : Record 18;VAR xRec@1001 : Record 18;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Customer record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,23,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameVendor@49(VAR Rec@1000 : Record 23;VAR xRec@1001 : Record 23;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Vendor record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,27,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameItem@36(VAR Rec@1000 : Record 27;VAR xRec@1001 : Record 27;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Item record is renamed [When item no. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,5200,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameEmployee@53(VAR Rec@1000 : Record 5200;VAR xRec@1001 : Record 5200;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Employee record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,5600,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameFixedAsset@54(VAR Rec@1000 : Record 5600;VAR xRec@1001 : Record 5600;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Fixed Asset record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,156,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameResource@55(VAR Rec@1000 : Record 156;VAR xRec@1001 : Record 156;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Resource record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
+    [EventSubscriber(Table,167,OnAfterRenameEvent)]
+    LOCAL PROCEDURE MoveAttachedDocumentsOnAfterRenameJob@52(VAR Rec@1000 : Record 167;VAR xRec@1001 : Record 167;RunTrigger@1002 : Boolean);
+    VAR
+      MoveFromRecRef@1003 : RecordRef;
+      MoveToRecRef@1004 : RecordRef;
+    BEGIN
+      // Moves attached docs when an Job record is renamed [When No. is changed] from old to new rec
+      MoveFromRecRef.GETTABLE(xRec);
+      MoveToRecRef.GETTABLE(Rec);
+
+      MoveAttachmentsWithinSameRecordType(MoveFromRecRef,MoveToRecRef);
+    END;
+
     [External]
     PROCEDURE IsDuplicateFile@3(TableID@1000 : Integer;DocumentNo@1001 : Code[20];RecDocType@1005 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';RecLineNo@1006 : Integer;FileName@1002 : Text;FileExtension@1003 : Text) : Boolean;
     VAR
@@ -1015,6 +1106,59 @@
 
           IF ToDocumentAttachmentLines.INSERT(TRUE) THEN;
         UNTIL FromDocumentAttachmentLines.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE MoveAttachmentsWithinSameRecordType@50(VAR MoveFromRecRef@1000 : RecordRef;VAR MoveToRecRef@1001 : RecordRef);
+    VAR
+      DocumentAttachmentFound@1006 : Record 1173;
+      DocumentAttachmentToCreate@1007 : Record 1173;
+      MoveFromFieldRef@1002 : FieldRef;
+      MoveToFieldRef@1003 : FieldRef;
+      MoveFromRecNo@1004 : Code[20];
+      MoveToRecNo@1005 : Code[20];
+    BEGIN
+      // Moves attachments from one record to another for same type
+      IF MoveFromRecRef.NUMBER <> MoveToRecRef.NUMBER THEN
+        EXIT;
+      IF MoveFromRecRef.ISTEMPORARY OR MoveToRecRef.ISTEMPORARY THEN
+        EXIT;
+
+      DocumentAttachmentFound.SETRANGE("Table ID",MoveFromRecRef.NUMBER);
+      CASE MoveFromRecRef.NUMBER OF
+        DATABASE::Customer,
+        DATABASE::Vendor,
+        DATABASE::Job,
+        DATABASE::Employee,
+        DATABASE::"Fixed Asset",
+        DATABASE::Resource,
+        DATABASE::Item:
+          BEGIN
+            MoveFromFieldRef := MoveFromRecRef.FIELD(1);
+            MoveFromRecNo := MoveFromFieldRef.VALUE;
+            MoveToFieldRef := MoveToRecRef.FIELD(1);
+            MoveToRecNo := MoveToFieldRef.VALUE;
+            DocumentAttachmentFound.SETRANGE("No.",MoveFromRecNo);
+          END;
+      END;
+
+      // Find any attached docs to be moved
+      IF DocumentAttachmentFound.ISEMPTY THEN
+        EXIT;
+
+      // Create a copy of all found attachments with new number [MoveToRecNo]
+      // Need to do this because MODIFY does not support renaming keys for a record.
+      IF DocumentAttachmentFound.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(DocumentAttachmentToCreate);
+          DocumentAttachmentToCreate.INIT;
+          DocumentAttachmentToCreate.TRANSFERFIELDS(DocumentAttachmentFound);
+          DocumentAttachmentToCreate.VALIDATE("No.",MoveToRecNo);
+          DocumentAttachmentToCreate.INSERT(TRUE);
+        UNTIL DocumentAttachmentFound.NEXT = 0;
+      END;
+
+      // Delete orphan attachments
+      DocumentAttachmentFound.DELETEALL(TRUE);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.05.19;
-    Time=11:00:22;
-    Version List=NAVW114.00,FN12.00,BC,EDI,FK,IC,KONSI,WHS;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
             ICGenJnlLineNo@1032 : Integer;
             LineCount@1035 : Integer;
           BEGIN
-            OnBeforePostSalesDoc(Rec,SuppressCommit,PreviewMode);
+            OnBeforePostSalesDoc(Rec,SuppressCommit,PreviewMode,HideProgressWindow);
 
             ValidatePostingAndDocumentDate(Rec);
 
@@ -99,7 +99,8 @@
               REPEAT
                 ItemJnlRollRndg := FALSE;
                 LineCount := LineCount + 1;
-                Window.UPDATE(2,LineCount);
+                IF NOT HideProgressWindow THEN
+                  Window.UPDATE(2,LineCount);
 
                 PostSalesLine(
                   SalesHeader,TempSalesLineGlobal,EverythingInvoiced,TempInvoicePostBuffer,TempVATAmountLine,TempVATAmountLineRemainder,
@@ -118,7 +119,7 @@
 
             OnAfterPostSalesLines(
               SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,WhseShip,WhseReceive,SalesLinesProcessed,
-              SuppressCommit);
+              SuppressCommit,EverythingInvoiced);
 
             IF NOT SalesHeader.IsCreditDocType THEN BEGIN
               ReverseAmount(TotalSalesLine);
@@ -150,7 +151,8 @@
             END;
 
             OnAfterPostSalesDoc(
-              Rec,GenJnlPostLine,SalesShptHeader."No.",ReturnRcptHeader."No.",SalesInvHeader."No.",SalesCrMemoHeader."No.",SuppressCommit);
+              Rec,GenJnlPostLine,SalesShptHeader."No.",ReturnRcptHeader."No.",
+              SalesInvHeader."No.",SalesCrMemoHeader."No.",SuppressCommit,InvtPickPutaway);
             OnAfterPostSalesDocDropShipment(PurchRcptHeader."No.",SuppressCommit);
           END;
 
@@ -239,6 +241,7 @@
       ServItemMgt@1055 : Codeunit 5920;
       AsmPost@1067 : Codeunit 900;
       DeferralUtilities@1048 : Codeunit 1720;
+      UOMMgt@1025 : Codeunit 5402;
       Window@1097 : Dialog;
       UseDate@1099 : Date;
       GenJnlLineDocNo@1101 : Code[20];
@@ -298,6 +301,7 @@
       InvPickExistsErr@1069 : TextConst 'DEU=Eine oder mehrere zugehörige Lagerkommissionierungen müssen vor der Buchung der Lieferung registriert werden.;ENU=One or more related inventory picks must be registered before you can post the shipment.';
       InvPutAwayExistsErr@1065 : TextConst 'DEU=Eine oder mehrere zugehörige Lagereinlagerungen müssen vor der Buchung des Wareneingangs registriert werden.;ENU=One or more related inventory put-aways must be registered before you can post the receipt.';
       CheckSalesHeaderMsg@1071 : TextConst 'DEU=Überprüfen Sie die Felder des Verkaufsbelegs.;ENU=Check sales document fields.';
+      HideProgressWindow@1026 : Boolean;
 
     [External]
     PROCEDURE CopyToTempLines@180(SalesHeader@1000 : Record 36;VAR TempSalesLine@1002 : TEMPORARY Record 37);
@@ -409,6 +413,8 @@
         "Shipping No." := SalesHeaderCopy."Shipping No.";
         "Return Receipt No." := SalesHeaderCopy."Return Receipt No.";
       END;
+
+      OnAfterRestoreSalesHeader(SalesHeader,SalesHeaderCopy);
     END;
 
     LOCAL PROCEDURE CheckAndUpdate@153(VAR SalesHeader@1000 : Record 36);
@@ -430,7 +436,8 @@
             ErrorMessageMgt.GetHelpCodeForAllowedPostingDate);
 
         SetPostingFlags(SalesHeader);
-        InitProgressWindow(SalesHeader);
+        IF NOT HideProgressWindow THEN
+          InitProgressWindow(SalesHeader);
 
         InvtPickPutaway := "Posting from Whse. Ref." <> 0;
         "Posting from Whse. Ref." := 0;
@@ -502,8 +509,8 @@
           ArchiveUnpostedOrder(SalesHeader);
 
         CheckICPartnerBlocked(SalesHeader);
-        // Fashion: SendICDocument(SalesHeader,ModifyHeader);
-        // Fashion: UpdateHandledICInboxTransaction(SalesHeader);
+        SendICDocument(SalesHeader,ModifyHeader);
+        UpdateHandledICInboxTransaction(SalesHeader);
 
         LockTables(SalesHeader);
 
@@ -549,6 +556,8 @@
         IF "Qty. to Invoice" + "Quantity Invoiced" <> Quantity THEN
           EverythingInvoiced := FALSE;
 
+        OnPostSalesLineOnAfterSetEverythingInvoiced(SalesLine,EverythingInvoiced);
+
         IF Quantity <> 0 THEN
           DivideAmount(SalesHeader,SalesLine,1,"Qty. to Invoice",TempVATAmountLine,TempVATAmountLineRemainder);
 
@@ -563,7 +572,11 @@
         RemQtyToBeInvoiced := "Qty. to Invoice";
         RemQtyToBeInvoicedBase := "Qty. to Invoice (Base)";
 
+        OnPostSalesLineOnBeforePostItemTrackingLine(SalesHeader,SalesLine,WhseShip,WhseReceive,InvtPickPutaway);
+
         PostItemTrackingLine(SalesHeader,SalesLine,TempItemLedgEntryNotInvoiced,HasATOShippedNotInvoiced);
+
+        OnPostSalesLineOnAfterPostItemTrackingLine(SalesHeader,SalesLine,WhseShip,WhseReceive,InvtPickPutaway);
 
         CASE Type OF
           Type::"G/L Account":
@@ -589,7 +602,8 @@
             TESTFIELD("Job No.",'');
 
         IsHandled := FALSE;
-        OnPostSalesLineOnBeforeInsertShipmentLine(SalesHeader,SalesLine,IsHandled);
+        OnPostSalesLineOnBeforeInsertShipmentLine(
+          SalesHeader,SalesLine,IsHandled,SalesLineACY,GenJnlLineDocType,GenJnlLineDocNo,GenJnlLineExtDocNo);
         IF NOT IsHandled THEN
           IF (SalesShptHeader."No." <> '') AND ("Shipment No." = '') AND
              NOT RoundingLineInserted AND NOT "Prepayment Line"
@@ -648,15 +662,19 @@
     END;
 
     LOCAL PROCEDURE PostGLAndCustomer@164(VAR SalesHeader@1000 : Record 36;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR CustLedgEntry@1002 : Record 21);
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
-      OnBeforePostGLAndCustomer(SalesHeader,TempInvoicePostBuffer,CustLedgEntry,SuppressCommit,PreviewMode);
+      OnBeforePostGLAndCustomer(SalesHeader,TempInvoicePostBuffer,CustLedgEntry,SuppressCommit,PreviewMode,GenJnlPostLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH SalesHeader DO BEGIN
         // Post sales and VAT to G/L entries from posting buffer
         PostInvoicePostBuffer(SalesHeader,TempInvoicePostBuffer);
 
         // Post customer entry
-        IF GUIALLOWED THEN
+        IF GUIALLOWED AND NOT HideProgressWindow THEN
           Window.UPDATE(4,1);
         PostCustomerEntry(
           SalesHeader,TotalSalesLine,TotalSalesLineLCY,GenJnlLineDocType,GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode);
@@ -665,7 +683,7 @@
 
         // Balancing account
         IF "Bal. Account No." <> '' THEN BEGIN
-          IF GUIALLOWED THEN
+          IF GUIALLOWED AND NOT HideProgressWindow THEN
             Window.UPDATE(5,1);
           PostBalancingEntry(
             SalesHeader,TotalSalesLine,TotalSalesLineLCY,GenJnlLineDocType,GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode);
@@ -810,15 +828,19 @@
       CurrExchRate@1015 : Record 330;
       PostWhseJnlLine@1011 : Boolean;
       InvDiscAmountPerShippedQty@1016 : Decimal;
+      IsHandled@1014 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLine(
+        SalesHeader,SalesLine,QtyToBeShipped,QtyToBeShippedBase,QtyToBeInvoiced,QtyToBeInvoicedBase,
+        ItemLedgShptEntryNo,ItemChargeNo,TrackingSpecification,IsATO,SuppressCommit,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT ItemJnlRollRndg THEN BEGIN
         RemAmt := 0;
         RemDiscAmt := 0;
       END;
-
-      OnBeforePostItemJnlLine(
-        SalesHeader,SalesLine,QtyToBeShipped,QtyToBeShippedBase,QtyToBeInvoiced,QtyToBeInvoicedBase,
-        ItemLedgShptEntryNo,ItemChargeNo,TrackingSpecification,IsATO,SuppressCommit);
 
       WITH ItemJnlLine DO BEGIN
         INIT;
@@ -834,35 +856,7 @@
         "Invoiced Quantity" := -QtyToBeInvoiced;
         "Invoiced Qty. (Base)" := -QtyToBeInvoicedBase;
 
-        IF QtyToBeShipped = 0 THEN
-          IF SalesLine.IsCreditDocType THEN
-            CopyDocumentFields(
-              "Document Type"::"Sales Credit Memo",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
-          ELSE
-            CopyDocumentFields(
-              "Document Type"::"Sales Invoice",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
-        ELSE BEGIN
-          IF SalesLine.IsCreditDocType THEN
-            CopyDocumentFields(
-              "Document Type"::"Sales Return Receipt",
-              ReturnRcptHeader."No.",ReturnRcptHeader."External Document No.",SrcCode,ReturnRcptHeader."No. Series")
-          ELSE
-            CopyDocumentFields(
-              "Document Type"::"Sales Shipment",SalesShptHeader."No.",SalesShptHeader."External Document No.",SrcCode,
-              SalesShptHeader."No. Series");
-          IF QtyToBeInvoiced <> 0 THEN BEGIN
-            IF "Document No." = '' THEN
-              IF SalesLine."Document Type" = SalesLine."Document Type"::"Credit Memo" THEN
-                CopyDocumentFields(
-                  "Document Type"::"Sales Credit Memo",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
-              ELSE
-                CopyDocumentFields(
-                  "Document Type"::"Sales Invoice",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series");
-            "Posting No. Series" := SalesHeader."Posting No. Series";
-          END;
-        END;
-
-        OnPostItemJnlLineOnAfterCopyDocumentFields(ItemJnlLine,SalesLine,TempWhseRcptHeader,TempWhseShptHeader);
+        PostItemJnlLineCopyDocumentFields(ItemJnlLine,SalesHeader,SalesLine,QtyToBeShipped,QtyToBeInvoiced);
 
         IF QtyToBeInvoiced <> 0 THEN
           "Invoice No." := GenJnlLineDocNo;
@@ -934,8 +928,45 @@
           IF (SalesLine.Type = SalesLine.Type::Item) AND SalesHeader.Invoice THEN
             PostItemJnlLineItemCharges(SalesHeader,SalesLine,OriginalItemJnlLine,"Item Shpt. Entry No.");
         END;
+
+        OnAfterPostItemJnlLine(ItemJnlLine,SalesLine,SalesHeader,ItemJnlPostLine);
+
         EXIT("Item Shpt. Entry No.");
       END;
+    END;
+
+    LOCAL PROCEDURE PostItemJnlLineCopyDocumentFields@322(VAR ItemJnlLine@1000 : Record 83;SalesHeader@1001 : Record 36;SalesLine@1002 : Record 37;QtyToBeShipped@1003 : Decimal;QtyToBeInvoiced@1004 : Decimal);
+    BEGIN
+      WITH ItemJnlLine DO
+        IF QtyToBeShipped = 0 THEN
+          IF SalesLine.IsCreditDocType THEN
+            CopyDocumentFields(
+              "Document Type"::"Sales Credit Memo",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
+          ELSE
+            CopyDocumentFields(
+              "Document Type"::"Sales Invoice",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
+        ELSE BEGIN
+          IF SalesLine.IsCreditDocType THEN
+            CopyDocumentFields(
+              "Document Type"::"Sales Return Receipt",
+              ReturnRcptHeader."No.",ReturnRcptHeader."External Document No.",SrcCode,ReturnRcptHeader."No. Series")
+          ELSE
+            CopyDocumentFields(
+              "Document Type"::"Sales Shipment",SalesShptHeader."No.",SalesShptHeader."External Document No.",SrcCode,
+              SalesShptHeader."No. Series");
+          IF QtyToBeInvoiced <> 0 THEN BEGIN
+            IF "Document No." = '' THEN
+              IF SalesLine."Document Type" = SalesLine."Document Type"::"Credit Memo" THEN
+                CopyDocumentFields(
+                  "Document Type"::"Sales Credit Memo",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series")
+              ELSE
+                CopyDocumentFields(
+                  "Document Type"::"Sales Invoice",GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series");
+            "Posting No. Series" := SalesHeader."Posting No. Series";
+          END;
+        END;
+
+      OnPostItemJnlLineOnAfterCopyDocumentFields(ItemJnlLine,SalesLine,TempWhseRcptHeader,TempWhseShptHeader);
     END;
 
     LOCAL PROCEDURE PostItemJnlLineItemCharges@165(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;VAR OriginalItemJnlLine@1003 : Record 83;ItemShptEntryNo@1004 : Integer);
@@ -1026,10 +1057,18 @@
             SalesLine.TESTFIELD("Appl.-from Item Entry");
         END;
       END;
+
+      OnAfterPostItemJnlLineBeforePost(ItemJnlLine,SalesLine);
     END;
 
-    LOCAL PROCEDURE ShouldPostWhseJnlLine@73(SalesLine@1000 : Record 37) : Boolean;
+    LOCAL PROCEDURE ShouldPostWhseJnlLine@73(SalesLine@1000 : Record 37) Result : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      OnBeforeShouldPostWhseJnlLine(SalesLine,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       WITH SalesLine DO BEGIN
         GetLocation("Location Code");
         IF (("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
@@ -1053,12 +1092,17 @@
       SignFactor@1006 : Integer;
       TotalChargeAmt2@1008 : Decimal;
       TotalChargeAmtLCY2@1011 : Decimal;
+      IsHandled@1014 : Boolean;
     BEGIN
       OnBeforePostItemChargePerOrder(SalesHeader,SalesLine,ItemJnlLine2,ItemChargeSalesLine,SuppressCommit);
 
-      WITH TempItemChargeAssgntSales DO BEGIN
+      IsHandled := FALSE;
+      OnPostItemChargePerOrderOnBeforeTestJobNo(SalesLine,IsHandled);
+      IF NOT IsHandled THEN
         SalesLine.TESTFIELD("Job No.",'');
-        SalesLine.TESTFIELD("Allow Item Charge Assignment",TRUE);
+      SalesLine.TESTFIELD("Allow Item Charge Assignment",TRUE);
+
+      WITH TempItemChargeAssgntSales DO BEGIN
         ItemJnlLine2."Document No." := GenJnlLineDocNo;
         ItemJnlLine2."External Document No." := GenJnlLineExtDocNo;
         ItemJnlLine2."Item Charge No." := "Item Charge No.";
@@ -1183,12 +1227,17 @@
       TempItemLedgEntry@1010 : TEMPORARY Record 32;
       ItemTrackingMgt@1009 : Codeunit 6500;
       DistributeCharge@1011 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
       IF NOT SalesShptLine.GET(
            TempItemChargeAssgntSales."Applies-to Doc. No.",TempItemChargeAssgntSales."Applies-to Doc. Line No.")
       THEN
         ERROR(ShipmentLinesDeletedErr);
-      SalesShptLine.TESTFIELD("Job No.",'');
+
+      IsHandled := FALSE;
+      OnPostItemChargePerShptOnBeforeTestJobNo(SalesShptLine,IsHandled);
+      IF NOT IsHandled THEN
+        SalesShptLine.TESTFIELD("Job No.",'');
 
       IF SalesShptLine."Item Shpt. Entry No." <> 0 THEN
         DistributeCharge :=
@@ -1285,6 +1334,7 @@
       ItemEntryRelation@1004 : Record 6507;
       PurchOrderHeader@1007 : Record 38;
       PurchOrderLine@1006 : Record 39;
+      IsHandled@1009 : Boolean;
     BEGIN
       PurchOrderHeader.GET(
         PurchOrderHeader."Document Type"::Order,SalesLine."Purchase Order No.");
@@ -1293,9 +1343,11 @@
 
       InitAssocItemJnlLine(ItemJnlLine,PurchOrderHeader,PurchOrderLine,SalesHeader,QtyToBeShipped,QtyToBeShippedBase);
 
-      IF PurchOrderLine."Job No." = '' THEN BEGIN
+      IsHandled := FALSE;
+      OnPostAssocItemJnlLineOnBeforePost(ItemJnlLine,PurchOrderLine,IsHandled);
+      IF (PurchOrderLine."Job No." = '') OR IsHandled THEN BEGIN
         TransferReservFromPurchLine(PurchOrderLine,ItemJnlLine,SalesLine,QtyToBeShippedBase);
-        OnBeforePostAssocItemJnlLine(ItemJnlLine,PurchOrderLine,SuppressCommit);
+        OnBeforePostAssocItemJnlLine(ItemJnlLine,PurchOrderLine,SuppressCommit,SalesLine);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
 
         // Handle Item Tracking
@@ -1319,6 +1371,8 @@
 
     LOCAL PROCEDURE InitAssocItemJnlLine@279(VAR ItemJnlLine@1000 : Record 83;PurchOrderHeader@1001 : Record 38;PurchOrderLine@1003 : Record 39;SalesHeader@1002 : Record 36;QtyToBeShipped@1004 : Decimal;QtyToBeShippedBase@1005 : Decimal);
     BEGIN
+      OnBeforeInitAssocItemJnlLine(ItemJnlLine,PurchOrderHeader,PurchOrderLine,SalesHeader);
+
       WITH ItemJnlLine DO BEGIN
         INIT;
         "Entry Type" := "Entry Type"::Purchase;
@@ -1360,9 +1414,6 @@
         SalesHeaderCopy := SalesHeader;
         SavedStatus := Status;
         GetOpenLinkedATOs(TempAsmHeader);
-        // Fashion IC...
-        ReleaseSalesDocument.SetIsCalledByICUpdate_FN(TRUE);
-        // ...Fashion IC
         OnBeforeReleaseSalesDoc(SalesHeader);
         LinesWereModified := ReleaseSalesDocument.ReleaseSalesHeader(SalesHeader,PreviewMode);
         IF LinesWereModified THEN
@@ -1382,61 +1433,125 @@
 
     LOCAL PROCEDURE TestSalesLine@147(SalesHeader@1001 : Record 36;SalesLine@1000 : Record 37);
     VAR
-      FA@1003 : Record 5600;
-      DeprBook@1004 : Record 5611;
       DummyTrackingSpecification@1002 : Record 336;
+      IsHandled@1005 : Boolean;
     BEGIN
-      OnBeforeTestSalesLine(SalesHeader,SalesLine,SuppressCommit);
+      IsHandled := FALSE;
+      OnBeforeTestSalesLine(SalesHeader,SalesLine,SuppressCommit,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
-      WITH SalesHeader DO BEGIN
-        IF SalesLine.Type = SalesLine.Type::Item THEN
+      WITH SalesLine DO BEGIN
+        CASE Type OF
+          Type::Item:
+            DummyTrackingSpecification.CheckItemTrackingQuantity(
+              DATABASE::"Sales Line","Document Type","Document No.","Line No.",
+              "Qty. to Ship (Base)","Qty. to Invoice (Base)",SalesHeader.Ship,SalesHeader.Invoice);
+          Type::"Charge (Item)":
+            TestSalesLineItemCharge(SalesLine);
+          Type::"Fixed Asset":
+            TestSalesLineFixedAsset(SalesLine)
+          ELSE
+            TestSalesLineOthers(SalesLine);
+        END;
+        TestSalesLineJob(SalesLine);
+
+        IF Type = Type::Item THEN
           DummyTrackingSpecification.CheckItemTrackingQuantity(
-            DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",
-            SalesLine."Qty. to Ship (Base)",SalesLine."Qty. to Invoice (Base)",Ship,Invoice);
+            DATABASE::"Sales Line","Document Type","Document No.","Line No.",
+            "Qty. to Ship (Base)","Qty. to Invoice (Base)",SalesHeader.Ship,SalesHeader.Invoice);
 
         CASE "Document Type" OF
           "Document Type"::Order:
-            SalesLine.TESTFIELD("Return Qty. to Receive",0);
+            TESTFIELD("Return Qty. to Receive",0);
           "Document Type"::Invoice:
             BEGIN
-              IF SalesLine."Shipment No." = '' THEN
-                SalesLine.TESTFIELD("Qty. to Ship",SalesLine.Quantity);
-              SalesLine.TESTFIELD("Return Qty. to Receive",0);
-              SalesLine.TESTFIELD("Qty. to Invoice",SalesLine.Quantity);
+              IF "Shipment No." = '' THEN
+                TESTFIELD("Qty. to Ship",Quantity);
+              TESTFIELD("Return Qty. to Receive",0);
+              TESTFIELD("Qty. to Invoice",Quantity);
             END;
           "Document Type"::"Return Order":
-            SalesLine.TESTFIELD("Qty. to Ship",0);
+            TESTFIELD("Qty. to Ship",0);
           "Document Type"::"Credit Memo":
             BEGIN
-              IF SalesLine."Return Receipt No." = '' THEN
-                SalesLine.TESTFIELD("Return Qty. to Receive",SalesLine.Quantity);
-              SalesLine.TESTFIELD("Qty. to Ship",0);
-              SalesLine.TESTFIELD("Qty. to Invoice",SalesLine.Quantity);
+              IF "Return Receipt No." = '' THEN
+                TESTFIELD("Return Qty. to Receive",Quantity);
+              TESTFIELD("Qty. to Ship",0);
+              TESTFIELD("Qty. to Invoice",Quantity);
             END;
         END;
-        IF SalesLine.Type = SalesLine.Type::"Charge (Item)" THEN BEGIN
-          SalesLine.TESTFIELD(Amount);
-          SalesLine.TESTFIELD("Job No.",'');
-          SalesLine.TESTFIELD("Job Contract Entry No.",0);
-        END;
-        IF SalesLine.Type = SalesLine.Type::"Fixed Asset" THEN BEGIN
-          SalesLine.TESTFIELD("Job No.",'');
-          SalesLine.TESTFIELD("Depreciation Book Code");
-          DeprBook.GET(SalesLine."Depreciation Book Code");
-          DeprBook.TESTFIELD("G/L Integration - Disposal",TRUE);
-          FA.GET(SalesLine."No.");
-          FA.TESTFIELD("Budgeted Asset",FALSE);
-        END ELSE BEGIN
-          SalesLine.TESTFIELD("Depreciation Book Code",'');
-          SalesLine.TESTFIELD("Depr. until FA Posting Date",FALSE);
-          SalesLine.TESTFIELD("FA Posting Date",0D);
-          SalesLine.TESTFIELD("Duplicate in Depreciation Book",'');
-          SalesLine.TESTFIELD("Use Duplication List",FALSE);
-        END;
-        IF NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) THEN
-          SalesLine.TESTFIELD("Job No.",'');
 
         OnAfterTestSalesLine(SalesHeader,SalesLine,WhseShip,WhseReceive,SuppressCommit);
+      END;
+    END;
+
+    LOCAL PROCEDURE TestSalesLineItemCharge@312(SalesLine@1000 : Record 37);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestSalesLineItemCharge(SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO BEGIN
+        TESTFIELD(Amount);
+        TESTFIELD("Job No.",'');
+        TESTFIELD("Job Contract Entry No.",0);
+      END;
+    END;
+
+    LOCAL PROCEDURE TestSalesLineFixedAsset@314(SalesLine@1000 : Record 37);
+    VAR
+      FixedAsset@1001 : Record 5600;
+      DeprBook@1002 : Record 5611;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestSalesLineFixedAsset(SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO BEGIN
+        TESTFIELD("Job No.",'');
+        TESTFIELD("Depreciation Book Code");
+        DeprBook.GET("Depreciation Book Code");
+        DeprBook.TESTFIELD("G/L Integration - Disposal",TRUE);
+        FixedAsset.GET("No.");
+        FixedAsset.TESTFIELD("Budgeted Asset",FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE TestSalesLineJob@311(SalesLine@1002 : Record 37);
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestSalesLineJob(SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO
+        IF NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) THEN
+          TESTFIELD("Job No.",'');
+    END;
+
+    LOCAL PROCEDURE TestSalesLineOthers@315(SalesLine@1000 : Record 37);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestSalesLineOthers(SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO BEGIN
+        TESTFIELD("Depreciation Book Code",'');
+        TESTFIELD("Depr. until FA Posting Date",FALSE);
+        TESTFIELD("FA Posting Date",0D);
+        TESTFIELD("Duplicate in Depreciation Book",'');
+        TESTFIELD("Use Duplication List",FALSE);
       END;
     END;
 
@@ -1464,18 +1579,23 @@
     LOCAL PROCEDURE UpdatePostingNos@154(VAR SalesHeader@1000 : Record 36) ModifyHeader : Boolean;
     VAR
       NoSeriesMgt@1001 : Codeunit 396;
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeUpdatePostingNos(SalesHeader,NoSeriesMgt,SuppressCommit,ModifyHeader);
       WITH SalesHeader DO BEGIN
-        IF Ship AND ("Shipping No." = '') THEN
-          IF ("Document Type" = "Document Type"::Order) OR
-             (("Document Type" = "Document Type"::Invoice) AND SalesSetup."Shipment on Invoice")
-          THEN
-            IF NOT PreviewMode THEN BEGIN
-              TESTFIELD("Shipping No. Series");
-              "Shipping No." := NoSeriesMgt.GetNextNo("Shipping No. Series","Posting Date",TRUE);
-              ModifyHeader := TRUE;
-            END ELSE
-              "Shipping No." := PostingPreviewNoTok;
+        IsHandled := FALSE;
+        OnBeforeUpdateShippingNo(SalesHeader,WhseShip,WhseReceive,InvtPickPutaway,PreviewMode,ModifyHeader,IsHandled);
+        IF NOT IsHandled THEN
+          IF Ship AND ("Shipping No." = '') THEN
+            IF ("Document Type" = "Document Type"::Order) OR
+               (("Document Type" = "Document Type"::Invoice) AND SalesSetup."Shipment on Invoice")
+            THEN
+              IF NOT PreviewMode THEN BEGIN
+                TESTFIELD("Shipping No. Series");
+                "Shipping No." := NoSeriesMgt.GetNextNo("Shipping No. Series","Posting Date",TRUE);
+                ModifyHeader := TRUE;
+              END ELSE
+                "Shipping No." := PostingPreviewNoTok;
 
         IF Receive AND ("Return Receipt No." = '') THEN
           IF ("Document Type" = "Document Type"::"Return Order") OR
@@ -1488,21 +1608,24 @@
             END ELSE
               "Return Receipt No." := PostingPreviewNoTok;
 
-        IF Invoice AND ("Posting No." = '') THEN BEGIN
-          IF ("No. Series" <> '') OR
-             ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])
-          THEN
-            TESTFIELD("Posting No. Series");
-          IF ("No. Series" <> "Posting No. Series") OR
-             ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])
-          THEN BEGIN
-            IF NOT PreviewMode THEN BEGIN
-              "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
-              ModifyHeader := TRUE;
-            END ELSE
-              "Posting No." := PostingPreviewNoTok;
+        IsHandled := FALSE;
+        OnBeforeUpdatePostingNo(SalesHeader,PreviewMode,ModifyHeader,IsHandled);
+        IF NOT IsHandled THEN
+          IF Invoice AND ("Posting No." = '') THEN BEGIN
+            IF ("No. Series" <> '') OR
+               ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])
+            THEN
+              TESTFIELD("Posting No. Series");
+            IF ("No. Series" <> "Posting No. Series") OR
+               ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])
+            THEN BEGIN
+              IF NOT PreviewMode THEN BEGIN
+                "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
+                ModifyHeader := TRUE;
+              END ELSE
+                "Posting No." := PostingPreviewNoTok;
+            END;
           END;
-        END;
       END;
 
       OnAfterUpdatePostingNos(SalesHeader,NoSeriesMgt,SuppressCommit);
@@ -1535,7 +1658,9 @@
         PurchOrderLine.InitOutstanding;
         PurchOrderLine.ClearQtyIfBlank;
         PurchOrderLine.InitQtyToReceive;
+        OnUpdateAssocOrderOnBeforeModifyPurchLine(PurchOrderLine,TempDropShptPostBuffer);
         PurchOrderLine.MODIFY;
+        OnUpdateAssocOrderOnAfterModifyPurchLine(PurchOrderLine,TempDropShptPostBuffer);
       UNTIL TempDropShptPostBuffer.NEXT = 0;
       TempDropShptPostBuffer.DELETEALL;
     END;
@@ -1543,7 +1668,13 @@
     LOCAL PROCEDURE UpdateAssocLines@5(VAR SalesOrderLine@1000 : Record 37);
     VAR
       PurchOrderLine@1001 : Record 39;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateAssocLines(SalesOrderLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PurchOrderLine.GET(
         PurchOrderLine."Document Type"::Order,
         SalesOrderLine."Purchase Order No.",SalesOrderLine."Purch. Order Line No.");
@@ -1607,6 +1738,8 @@
             UpdateBlanketOrderLine(TempSalesLine,SalesHeader.Ship,SalesHeader.Receive,SalesHeader.Invoice);
           UNTIL NEXT = 0;
       END;
+
+      OnAfterUpdateAfterPosting(SalesHeader,TempSalesLine);
     END;
 
     LOCAL PROCEDURE UpdateLastPostingNos@167(VAR SalesHeader@1000 : Record 36);
@@ -1629,6 +1762,8 @@
 
     LOCAL PROCEDURE UpdateSalesLineBeforePost@137(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
+      OnBeforeUpdateSalesLineBeforePost(SalesLine,SalesHeader,WhseShip,WhseReceive,RoundingLineInserted,SuppressCommit);
+
       WITH SalesLine DO BEGIN
         IF NOT (SalesHeader.Ship OR RoundingLineInserted) THEN BEGIN
           "Qty. to Ship" := 0;
@@ -1674,9 +1809,11 @@
             GetUnitCost;
         END;
       END;
+
+      OnAfterUpdateSalesLineBeforePost(SalesLine,SalesHeader,WhseShip,WhseReceive,SuppressCommit);
     END;
 
-    LOCAL PROCEDURE UpdateWhseDocuments@163();
+    LOCAL PROCEDURE UpdateWhseDocuments@163(SalesHeader@1000 : Record 36);
     BEGIN
       IF WhseReceive THEN BEGIN
         WhsePostRcpt.PostUpdateWhseDocuments(WhseRcptHeader);
@@ -1686,6 +1823,8 @@
         WhsePostShpt.PostUpdateWhseDocuments(WhseShptHeader);
         TempWhseShptHeader.DELETE;
       END;
+
+      OnAfterUpdateWhseDocuments(SalesHeader,WhseShip,WhseReceive,WhseShptHeader,WhseRcptHeader);
     END;
 
     LOCAL PROCEDURE DeleteAfterPosting@159(VAR SalesHeader@1000 : Record 36);
@@ -1739,10 +1878,10 @@
       GenJnlPostPreview@1006 : Codeunit 19;
       ICInboxOutboxMgt@1003 : Codeunit 427;
       WhseSalesRelease@1004 : Codeunit 5771;
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
       ArchiveManagement@1007 : Codeunit 5063;
+      IsHandled@1008 : Boolean;
     BEGIN
-      OnBeforeFinalizePosting(SalesHeader,TempSalesLineGlobal,EverythingInvoiced,SuppressCommit);
+      OnBeforeFinalizePosting(SalesHeader,TempSalesLineGlobal,EverythingInvoiced,SuppressCommit,GenJnlPostLine);
 
       WITH SalesHeader DO BEGIN
         IF ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"]) AND
@@ -1752,7 +1891,7 @@
           InsertTrackingSpecification(SalesHeader);
           PostUpdateOrderLine(SalesHeader);
           UpdateAssocOrder(TempDropShptPostBuffer);
-          UpdateWhseDocuments;
+          UpdateWhseDocuments(SalesHeader);
           WhseSalesRelease.Release(SalesHeader);
           UpdateItemChargeAssgnt;
         END ELSE BEGIN
@@ -1792,7 +1931,7 @@
           END;
           UpdateAfterPosting(SalesHeader);
           UpdateEmailParameters(SalesHeader);
-          UpdateWhseDocuments;
+          UpdateWhseDocuments(SalesHeader);
           ArchiveManagement.AutoArchiveSalesDocument(SalesHeader);
           ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
           IF NOT PreviewMode THEN
@@ -1813,26 +1952,14 @@
 
         Window.CLOSE;
 
-        // Fashion IC...
-        {statt:
-        IF Invoice AND ("Bill-to IC Partner Code" <> '') THEN
-          IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN
-            ICInboxOutboxMgt.CreateOutboxSalesInvTrans(SalesInvHeader)
-          ELSE
-            ICInboxOutboxMgt.CreateOutboxSalesCrMemoTrans(SalesCrMemoHeader);
-        }
-        IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
-          IF Ship AND NOT WhseShip THEN
-            ICPostingMgt_LC.CreateSalesShpmtTrans(SalesShptHeader);
-          IF Invoice THEN
-            ICPostingMgt_LC.CreateSalesInvoiceTrans(SalesInvHeader);
-        END;
-
-        IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
-          IF Invoice THEN
-            ICPostingMgt_LC.CreateSalesCrMemoTrans(SalesCrMemoHeader);
-        END;
-        // ...Fashion IC
+        IsHandled := FALSE;
+        OnFinalizePostingOnBeforeCreateOutboxSalesTrans(SalesHeader,IsHandled);
+        IF NOT IsHandled THEN
+          IF Invoice AND ("Bill-to IC Partner Code" <> '') THEN
+            IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN
+              ICInboxOutboxMgt.CreateOutboxSalesInvTrans(SalesInvHeader)
+            ELSE
+              ICInboxOutboxMgt.CreateOutboxSalesCrMemoTrans(SalesCrMemoHeader);
 
         OnAfterFinalizePosting(
           SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,
@@ -1905,6 +2032,10 @@
       DeferralUtilities.AdjustTotalAmountForDeferralsNoBase(
         SalesLine."Deferral Code",AmtToDefer,AmtToDeferACY,TotalAmount,TotalAmountACY);
 
+      OnBeforeInvoicePostingBufferSetAmounts(
+        SalesLine,TempInvoicePostBuffer,InvoicePostBuffer,
+        TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,TotalVATBase,TotalVATBaseACY);
+
       InvoicePostBuffer.SetAmounts(
         TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,SalesLine."VAT Difference",TotalVATBase,TotalVATBaseACY);
 
@@ -1917,11 +2048,15 @@
           SalesAccount := GenPostingSetup.GetSalesCrMemoAccount
         ELSE
           SalesAccount := GenPostingSetup.GetSalesAccount;
+
       InvoicePostBuffer.SetAccount(SalesAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
       InvoicePostBuffer.UpdateVATBase(TotalVATBase,TotalVATBaseACY);
       InvoicePostBuffer."Deferral Code" := SalesLine."Deferral Code";
       OnAfterFillInvoicePostBuffer(InvoicePostBuffer,SalesLine,TempInvoicePostBuffer,SuppressCommit);
       UpdateInvoicePostBuffer(TempInvoicePostBuffer,InvoicePostBuffer,FALSE);
+
+      OnFillInvoicePostingBufferOnAfterUpdateInvoicePostBuffer(SalesHeader,SalesLine,InvoicePostBuffer,TempInvoicePostBuffer);
+
       IF SalesLine."Deferral Code" <> '' THEN BEGIN
         OnBeforeFillDeferralPostingBuffer(
           SalesLine,InvoicePostBuffer,TempInvoicePostBuffer,UseDate,InvDefLineNo,DeferralLineNo,SuppressCommit);
@@ -2095,9 +2230,9 @@
 
       WITH SalesLine DO BEGIN
         IncrAmount(SalesHeader,SalesLine,TotalSalesLine);
-        Increment(TotalSalesLine."Net Weight",ROUND(SalesLineQty * "Net Weight",0.00001));
-        Increment(TotalSalesLine."Gross Weight",ROUND(SalesLineQty * "Gross Weight",0.00001));
-        Increment(TotalSalesLine."Unit Volume",ROUND(SalesLineQty * "Unit Volume",0.00001));
+        Increment(TotalSalesLine."Net Weight",ROUND(SalesLineQty * "Net Weight",UOMMgt.WeightRndPrecision));
+        Increment(TotalSalesLine."Gross Weight",ROUND(SalesLineQty * "Gross Weight",UOMMgt.WeightRndPrecision));
+        Increment(TotalSalesLine."Unit Volume",ROUND(SalesLineQty * "Unit Volume",UOMMgt.CubageRndPrecision));
         Increment(TotalSalesLine.Quantity,SalesLineQty);
         IF "Units per Parcel" > 0 THEN
           Increment(
@@ -2170,7 +2305,8 @@
       OnAfterRoundAmount(SalesHeader,SalesLine,SalesLineQty);
     END;
 
-    LOCAL PROCEDURE ReverseAmount@10(VAR SalesLine@1000 : Record 37);
+    [External]
+    PROCEDURE ReverseAmount@10(VAR SalesLine@1000 : Record 37);
     BEGIN
       WITH SalesLine DO BEGIN
         "Qty. to Ship" := -"Qty. to Ship";
@@ -2204,7 +2340,7 @@
           Currency."Amount Rounding Precision");
 
       OnBeforeInvoiceRoundingAmount(
-        SalesHeader,TotalSalesLine."Amount Including VAT",UseTempData,InvoiceRoundingAmount,SuppressCommit);
+        SalesHeader,TotalSalesLine."Amount Including VAT",UseTempData,InvoiceRoundingAmount,SuppressCommit,TotalSalesLine);
       IF InvoiceRoundingAmount <> 0 THEN BEGIN
         CustPostingGr.GET(SalesHeader."Customer Posting Group");
         WITH SalesLine DO BEGIN
@@ -2335,6 +2471,7 @@
       SalesLineQty@1004 : Decimal;
       AdjCostLCY@1007 : Decimal;
       BiggestLineNo@1005 : Integer;
+      IsHandled@1013 : Boolean;
     BEGIN
       TotalAdjCostLCY := 0;
       TempVATAmountLineRemainder.DELETEALL;
@@ -2345,7 +2482,7 @@
         GetCurrency("Currency Code");
         OldSalesLine.SETRANGE("Document Type","Document Type");
         OldSalesLine.SETRANGE("Document No.","No.");
-        OnSumSalesLines2SetFilter(OldSalesLine,SalesHeader);
+        OnSumSalesLines2SetFilter(OldSalesLine,SalesHeader,InsertSalesLine);
         RoundingLineInserted := FALSE;
         IF OldSalesLine.FINDSET THEN
           REPEAT
@@ -2364,7 +2501,10 @@
                     SalesLineQty := SalesLine."Qty. to Ship";
                 END;
             END;
-            DivideAmount(SalesHeader,SalesLine,QtyType,SalesLineQty,TempVATAmountLine,TempVATAmountLineRemainder);
+            IsHandled := FALSE;
+            OnSumSalesLines2OnBeforeDivideAmount(OldSalesLine,IsHandled);
+            IF NOT IsHandled THEN
+              DivideAmount(SalesHeader,SalesLine,QtyType,SalesLineQty,TempVATAmountLine,TempVATAmountLineRemainder);
             SalesLine.Quantity := SalesLineQty;
             IF SalesLineQty <> 0 THEN BEGIN
               IF (SalesLine.Amount <> 0) AND NOT RoundingLineInserted THEN
@@ -2434,7 +2574,13 @@
       xBlanketOrderSalesLine@1007 : Record 37;
       ModifyLine@1004 : Boolean;
       Sign@1005 : Decimal;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateBlanketOrderLine(SalesLine,Ship,Receive,Invoice,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF (SalesLine."Blanket Order No." <> '') AND (SalesLine."Blanket Order Line No." <> 0) AND
          ((Ship AND (SalesLine."Qty. to Ship" <> 0)) OR
           (Receive AND (SalesLine."Return Qty. to Receive" <> 0)) OR
@@ -2467,8 +2613,8 @@
                 Sign *
                 ROUND(
                   (SalesLine."Qty. per Unit of Measure" /
-                   BlanketOrderSalesLine."Qty. per Unit of Measure") *
-                  SalesLine."Qty. to Ship",0.00001);
+                   BlanketOrderSalesLine."Qty. per Unit of Measure") * SalesLine."Qty. to Ship",
+                  UOMMgt.QtyRndPrecision);
             BlanketOrderSalesLine."Qty. Shipped (Base)" += Sign * SalesLine."Qty. to Ship (Base)";
             ModifyLine := TRUE;
 
@@ -2484,8 +2630,8 @@
                 Sign *
                 ROUND(
                   (SalesLine."Qty. per Unit of Measure" /
-                   BlanketOrderSalesLine."Qty. per Unit of Measure") *
-                  SalesLine."Return Qty. to Receive",0.00001);
+                   BlanketOrderSalesLine."Qty. per Unit of Measure") * SalesLine."Return Qty. to Receive",
+                  UOMMgt.QtyRndPrecision);
             BlanketOrderSalesLine."Qty. Shipped (Base)" += Sign * SalesLine."Return Qty. to Receive (Base)";
             ModifyLine := TRUE;
           END;
@@ -2499,8 +2645,8 @@
                 Sign *
                 ROUND(
                   (SalesLine."Qty. per Unit of Measure" /
-                   BlanketOrderSalesLine."Qty. per Unit of Measure") *
-                  SalesLine."Qty. to Invoice",0.00001);
+                   BlanketOrderSalesLine."Qty. per Unit of Measure") * SalesLine."Qty. to Invoice",
+                  UOMMgt.QtyRndPrecision);
             BlanketOrderSalesLine."Qty. Invoiced (Base)" += Sign * SalesLine."Qty. to Invoice (Base)";
             ModifyLine := TRUE;
           END;
@@ -2508,27 +2654,26 @@
           IF ModifyLine THEN BEGIN
             OnUpdateBlanketOrderLineOnBeforeInitOutstanding(BlanketOrderSalesLine,SalesLine);
             BlanketOrderSalesLine.InitOutstanding;
-            IF (BlanketOrderSalesLine.Quantity * BlanketOrderSalesLine."Quantity Shipped" < 0) OR
-               (ABS(BlanketOrderSalesLine.Quantity) < ABS(BlanketOrderSalesLine."Quantity Shipped"))
-            THEN
-              BlanketOrderSalesLine.FIELDERROR(
-                "Quantity Shipped",STRSUBSTNO(
-                  BlanketOrderQuantityGreaterThanErr,
-                  BlanketOrderSalesLine.FIELDCAPTION(Quantity)));
 
-            IF (BlanketOrderSalesLine."Quantity (Base)" * BlanketOrderSalesLine."Qty. Shipped (Base)" < 0) OR
-               (ABS(BlanketOrderSalesLine."Quantity (Base)") < ABS(BlanketOrderSalesLine."Qty. Shipped (Base)"))
-            THEN
-              BlanketOrderSalesLine.FIELDERROR(
-                "Qty. Shipped (Base)",
-                STRSUBSTNO(
-                  BlanketOrderQuantityGreaterThanErr,
-                  BlanketOrderSalesLine.FIELDCAPTION("Quantity (Base)")));
-
-            BlanketOrderSalesLine.CALCFIELDS("Reserved Qty. (Base)");
-            IF ABS(BlanketOrderSalesLine."Outstanding Qty. (Base)") < ABS(BlanketOrderSalesLine."Reserved Qty. (Base)") THEN
-              BlanketOrderSalesLine.FIELDERROR(
-                "Reserved Qty. (Base)",BlanketOrderQuantityReducedErr);
+            IsHandled := FALSE;
+            OnUpdateBlanketOrderLineOnBeforeCheck(BlanketOrderSalesLine,SalesLine,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              IF (BlanketOrderSalesLine.Quantity * BlanketOrderSalesLine."Quantity Shipped" < 0) OR
+                 (ABS(BlanketOrderSalesLine.Quantity) < ABS(BlanketOrderSalesLine."Quantity Shipped"))
+              THEN
+                BlanketOrderSalesLine.FIELDERROR(
+                  "Quantity Shipped",STRSUBSTNO(BlanketOrderQuantityGreaterThanErr,BlanketOrderSalesLine.FIELDCAPTION(Quantity)));
+              IF (BlanketOrderSalesLine."Quantity (Base)" * BlanketOrderSalesLine."Qty. Shipped (Base)" < 0) OR
+                 (ABS(BlanketOrderSalesLine."Quantity (Base)") < ABS(BlanketOrderSalesLine."Qty. Shipped (Base)"))
+              THEN
+                BlanketOrderSalesLine.FIELDERROR(
+                  "Qty. Shipped (Base)",
+                  STRSUBSTNO(BlanketOrderQuantityGreaterThanErr,BlanketOrderSalesLine.FIELDCAPTION("Quantity (Base)")));
+              BlanketOrderSalesLine.CALCFIELDS("Reserved Qty. (Base)");
+              IF ABS(BlanketOrderSalesLine."Outstanding Qty. (Base)") < ABS(BlanketOrderSalesLine."Reserved Qty. (Base)") THEN
+                BlanketOrderSalesLine.FIELDERROR(
+                  "Reserved Qty. (Base)",BlanketOrderQuantityReducedErr);
+            END;
 
             BlanketOrderSalesLine."Qty. to Invoice" :=
               BlanketOrderSalesLine.Quantity - BlanketOrderSalesLine."Quantity Invoiced";
@@ -2539,9 +2684,10 @@
             BlanketOrderSalesLine."Qty. to Ship (Base)" :=
               BlanketOrderSalesLine."Quantity (Base)" - BlanketOrderSalesLine."Qty. Shipped (Base)";
 
+            OnBeforeBlanketOrderSalesLineModify(BlanketOrderSalesLine,SalesLine);
             BlanketOrderSalesLine.MODIFY;
+            OnAfterUpdateBlanketOrderLine(BlanketOrderSalesLine,SalesLine,Ship,Receive,Invoice);
           END;
-          OnAfterUpdateBlanketOrderLine(BlanketOrderSalesLine,SalesLine,Ship,Receive,Invoice);
         END;
     END;
 
@@ -2599,35 +2745,29 @@
                 TempItemChargeAssgntSales."Applies-to Doc. Type",
                 TempItemChargeAssgntSales."Applies-to Doc. No.",
                 TempItemChargeAssgntSales."Applies-to Doc. Line No.");
-              IF ((SalesOrderLine."Document Type" = SalesOrderLine."Document Type"::Order) AND
-                  (SalesOrderInvLine2."Shipment No." = "Shipment No.")) OR
-                 ((SalesOrderLine."Document Type" = SalesOrderLine."Document Type"::"Return Order") AND
-                  (SalesOrderInvLine2."Return Receipt No." = "Return Receipt No."))
-              THEN BEGIN
-                IF SalesOrderLine."Document Type" = SalesOrderLine."Document Type"::Order THEN BEGIN
-                  IF NOT
-                     SalesShptLine.GET(SalesOrderInvLine2."Shipment No.",SalesOrderInvLine2."Shipment Line No.")
-                  THEN
-                    ERROR(ShipmentLinesDeletedErr);
-                  SalesOrderLine2.GET(
-                    SalesOrderLine2."Document Type"::Order,
-                    SalesShptLine."Order No.",SalesShptLine."Order Line No.");
-                END ELSE BEGIN
-                  IF NOT
-                     ReturnRcptLine.GET(SalesOrderInvLine2."Return Receipt No.",SalesOrderInvLine2."Return Receipt Line No.")
-                  THEN
-                    ERROR(ReturnReceiptLinesDeletedErr);
-                  SalesOrderLine2.GET(
-                    SalesOrderLine2."Document Type"::"Return Order",
-                    ReturnRcptLine."Return Order No.",ReturnRcptLine."Return Order Line No.");
-                END;
-                UpdateSalesChargeAssgntLines(
-                  SalesOrderLine,
-                  SalesOrderLine2."Document Type",
-                  SalesOrderLine2."Document No.",
-                  SalesOrderLine2."Line No.",
-                  TempItemChargeAssgntSales."Qty. to Assign");
+              IF SalesOrderLine."Document Type" = SalesOrderLine."Document Type"::Order THEN BEGIN
+                IF NOT
+                   SalesShptLine.GET(SalesOrderInvLine2."Shipment No.",SalesOrderInvLine2."Shipment Line No.")
+                THEN
+                  ERROR(ShipmentLinesDeletedErr);
+                SalesOrderLine2.GET(
+                  SalesOrderLine2."Document Type"::Order,
+                  SalesShptLine."Order No.",SalesShptLine."Order Line No.");
+              END ELSE BEGIN
+                IF NOT
+                   ReturnRcptLine.GET(SalesOrderInvLine2."Return Receipt No.",SalesOrderInvLine2."Return Receipt Line No.")
+                THEN
+                  ERROR(ReturnReceiptLinesDeletedErr);
+                SalesOrderLine2.GET(
+                  SalesOrderLine2."Document Type"::"Return Order",
+                  ReturnRcptLine."Return Order No.",ReturnRcptLine."Return Order Line No.");
               END;
+              UpdateSalesChargeAssgntLines(
+                SalesOrderLine,
+                SalesOrderLine2."Document Type",
+                SalesOrderLine2."Document No.",
+                SalesOrderLine2."Line No.",
+                TempItemChargeAssgntSales."Qty. to Assign");
             END ELSE
               UpdateSalesChargeAssgntLines(
                 SalesOrderLine,
@@ -2751,6 +2891,7 @@
         SETFILTER("Qty. to Invoice",'<>0');
         IF FINDSET THEN
           REPEAT
+            OnCopyAndCheckItemChargeOnBeforeLoop(TempSalesLine,SalesHeader);
             TESTFIELD("Job No.",'');
             TESTFIELD("Job Contract Entry No.",0);
             IF ("Qty. to Ship" + "Return Qty. to Receive" <> 0) AND
@@ -2994,7 +3135,14 @@
     LOCAL PROCEDURE WhseHandlingRequired@7307(SalesLine@1001 : Record 37) : Boolean;
     VAR
       WhseSetup@1000 : Record 5769;
+      IsHandled@1002 : Boolean;
+      Required@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeWhseHandlingRequired(SalesLine,Required,IsHandled);
+      IF IsHandled THEN
+        EXIT(Required);
+
       IF (SalesLine.Type = SalesLine.Type::Item) AND (NOT SalesLine."Drop Shipment") THEN BEGIN
         IF SalesLine."Location Code" = '' THEN BEGIN
           WhseSetup.GET;
@@ -3253,11 +3401,12 @@
             SalesLineToPost.Amount / QuantityBase,GLSetup."Unit-Amount Rounding Precision");
         UpdateSalesLineDimSetIDFromAppliedEntry(SalesLineToPost,SalesLine);
         SalesLineToPost."Line No." := "Document Line No.";
+
+        OnPostItemChargeOnBeforePostItemJnlLine(SalesLineToPost,SalesLine,QtyToAssign);
+
         PostItemJnlLine(
-          SalesHeader,SalesLineToPost,
-          0,0,-QuantityBase,-QuantityBase,
-          SalesLineToPost."Appl.-to Item Entry",
-          "Item Charge No.",DummyTrackingSpecification,FALSE);
+          SalesHeader,SalesLineToPost,0,0,-QuantityBase,-QuantityBase,
+          SalesLineToPost."Appl.-to Item Entry","Item Charge No.",DummyTrackingSpecification,FALSE);
       END;
     END;
 
@@ -3404,7 +3553,13 @@
       VATDifference@1015 : Decimal;
       TempLineFound@1010 : Boolean;
       PrepmtAmtToDeduct@1016 : Decimal;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreatePrepaymentLines(SalesHeader,TempPrepmtSalesLine,CompleteFunctionality,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       GetGLSetup;
       WITH TempSalesLine DO BEGIN
         FillTempLines(SalesHeader,TempSalesLineGlobal);
@@ -3868,7 +4023,14 @@
     END;
 
     LOCAL PROCEDURE PostJobContractLine@54(SalesHeader@1001 : Record 36;SalesLine@1000 : Record 37);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostJobContractLine(SalesHeader,SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF SalesLine."Job Contract Entry No." = 0 THEN
         EXIT;
       IF (SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice) AND
@@ -4077,7 +4239,13 @@
     VAR
       SalesLine@1002 : Record 37;
       ArchiveManagement@1000 : Codeunit 5063;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeArchiveUnpostedOrder(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesSetup.GET;
       IF NOT (SalesHeader."Document Type" IN [SalesHeader."Document Type"::Order,SalesHeader."Document Type"::"Return Order"]) THEN
         EXIT;
@@ -4266,6 +4434,8 @@
             SalesCrMemoHeader.MODIFY;
           END;
       END;
+
+      OnAfterUpdateSalesHeader(CustLedgerEntry,SalesInvHeader,SalesCrMemoHeader,GenJnlLineDocType);
     END;
 
     LOCAL PROCEDURE MakeSalesLineToShip@273(VAR SalesLineToShip@1000 : Record 37;SalesLineInvoiced@1001 : Record 37);
@@ -4291,8 +4461,13 @@
     VAR
       CustLedgEntry@1002 : Record 21;
       GenJnlLine@1001 : Record 81;
+      EntryFound@1000 : Boolean;
     BEGIN
-      FindCustLedgEntry(DocType,DocNo,CustLedgEntry);
+      EntryFound := FALSE;
+      OnPostBalancingEntryOnBeforeFindCustLedgEntry(
+        SalesHeader,TotalSalesLine2,DocType,DocNo,ExtDocNo,CustLedgEntry,EntryFound);
+      IF NOT EntryFound THEN
+        FindCustLedgEntry(DocType,DocNo,CustLedgEntry);
 
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -4462,7 +4637,7 @@
           QtyToBeInvoicedBase := ItemLedgEntryNotInvoiced.Quantity - ItemLedgEntryNotInvoiced."Invoiced Quantity";
           IF ABS(QtyToBeInvoicedBase) > ABS(RemQtyToBeInvoicedBase) THEN
             QtyToBeInvoicedBase := RemQtyToBeInvoicedBase - SalesLine."Qty. to Ship (Base)";
-          QtyToBeInvoiced := ROUND(QtyToBeInvoicedBase / SalesShptLine."Qty. per Unit of Measure",0.00001);
+          QtyToBeInvoiced := ROUND(QtyToBeInvoicedBase / SalesShptLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         END ELSE BEGIN
           QtyToBeInvoiced := RemQtyToBeInvoiced - SalesLine."Qty. to Ship";
           QtyToBeInvoicedBase := RemQtyToBeInvoicedBase - SalesLine."Qty. to Ship (Base)";
@@ -4610,11 +4785,13 @@
       Window@1003 : Dialog;
     BEGIN
       IF SalesLine.AsmToOrderExists(AsmHeader) THEN BEGIN
-        Window.OPEN(AssemblyCheckProgressMsg);
-        Window.UPDATE(1,
-          STRSUBSTNO('%1 %2 %3 %4',
-            SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
-        Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        IF NOT HideProgressWindow THEN BEGIN
+          Window.OPEN(AssemblyCheckProgressMsg);
+          Window.UPDATE(1,
+            STRSUBSTNO('%1 %2 %3 %4',
+              SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
+          Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        END;
 
         SalesLine.CheckAsmToOrder(AsmHeader);
         IF NOT HasQtyToAsm(SalesLine,AsmHeader) THEN
@@ -4648,11 +4825,13 @@
       Window@1003 : Dialog;
     BEGIN
       IF SalesLine.AsmToOrderExists(AsmHeader) THEN BEGIN
-        Window.OPEN(AssemblyPostProgressMsg);
-        Window.UPDATE(1,
-          STRSUBSTNO('%1 %2 %3 %4',
-            SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
-        Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        IF NOT HideProgressWindow THEN BEGIN
+          Window.OPEN(AssemblyPostProgressMsg);
+          Window.UPDATE(1,
+            STRSUBSTNO('%1 %2 %3 %4',
+              SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
+          Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        END;
 
         SalesLine.CheckAsmToOrder(AsmHeader);
         IF NOT HasQtyToAsm(SalesLine,AsmHeader) THEN
@@ -4673,6 +4852,8 @@
 
         PostedATOLink."Assembled Quantity" := AsmHeader."Quantity to Assemble";
         PostedATOLink."Assembled Quantity (Base)" := AsmHeader."Quantity to Assemble (Base)";
+
+        OnPostATOOnBeforePostedATOLinkInsert(PostedATOLink);
         PostedATOLink.INSERT;
 
         TempPostedATOLink := PostedATOLink;
@@ -4691,11 +4872,13 @@
       Window@1001 : Dialog;
     BEGIN
       IF SalesLine.AsmToOrderExists(AsmHeader) THEN BEGIN
-        Window.OPEN(AssemblyFinalizeProgressMsg);
-        Window.UPDATE(1,
-          STRSUBSTNO('%1 %2 %3 %4',
-            SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
-        Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        IF NOT HideProgressWindow THEN BEGIN
+          Window.OPEN(AssemblyFinalizeProgressMsg);
+          Window.UPDATE(1,
+            STRSUBSTNO('%1 %2 %3 %4',
+              SalesLine."Document Type",SalesLine."Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."));
+          Window.UPDATE(2,STRSUBSTNO('%1 %2',AsmHeader."Document Type",AsmHeader."No."));
+        END;
 
         SalesLine.CheckAsmToOrder(AsmHeader);
         AsmHeader.TESTFIELD("Remaining Quantity (Base)",0);
@@ -4984,12 +5167,17 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertPostedHeaders@139(SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE InsertPostedHeaders@139(VAR SalesHeader@1000 : Record 36);
     VAR
       SalesShptLine@1001 : Record 111;
       PurchRcptLine@1003 : Record 121;
       GenJnlLine@1002 : Record 81;
+      PostingPreviewEventHandler@1004 : Codeunit 20;
+      IsHandled@1005 : Boolean;
     BEGIN
+      OnBeforeInsertPostedHeaders(SalesHeader,TempWhseShptHeader,TempWhseRcptHeader);
+      IF PreviewMode THEN
+        PostingPreviewEventHandler.PreventCommit;
       WITH SalesHeader DO BEGIN
         // Insert shipment header
         IF Ship THEN BEGIN
@@ -5021,23 +5209,26 @@
           THEN
             InsertReturnReceiptHeader(SalesHeader,ReturnRcptHeader);
 
-        // Insert invoice header or credit memo header
-        IF Invoice THEN
-          IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
-            InsertInvoiceHeader(SalesHeader,SalesInvHeader);
-            GenJnlLineDocType := GenJnlLine."Document Type"::Invoice;
-            GenJnlLineDocNo := SalesInvHeader."No.";
-            GenJnlLineExtDocNo := SalesInvHeader."External Document No.";
-          END ELSE BEGIN // Credit Memo
-            InsertCrMemoHeader(SalesHeader,SalesCrMemoHeader);
-            GenJnlLineDocType := GenJnlLine."Document Type"::"Credit Memo";
-            GenJnlLineDocNo := SalesCrMemoHeader."No.";
-            GenJnlLineExtDocNo := SalesCrMemoHeader."External Document No.";
-          END;
+        IsHandled := FALSE;
+        OnInsertPostedHeadersOnBeforeInsertInvoiceHeader(SalesHeader,IsHandled);
+        IF NOT IsHandled THEN
+          // Insert invoice header or credit memo header
+          IF Invoice THEN
+            IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
+              InsertInvoiceHeader(SalesHeader,SalesInvHeader);
+              GenJnlLineDocType := GenJnlLine."Document Type"::Invoice;
+              GenJnlLineDocNo := SalesInvHeader."No.";
+              GenJnlLineExtDocNo := SalesInvHeader."External Document No.";
+            END ELSE BEGIN // Credit Memo
+              InsertCrMemoHeader(SalesHeader,SalesCrMemoHeader);
+              GenJnlLineDocType := GenJnlLine."Document Type"::"Credit Memo";
+              GenJnlLineDocNo := SalesCrMemoHeader."No.";
+              GenJnlLineExtDocNo := SalesCrMemoHeader."External Document No.";
+            END;
       END;
     END;
 
-    LOCAL PROCEDURE InsertShipmentHeader@110(SalesHeader@1000 : Record 36;VAR SalesShptHeader@1001 : Record 110);
+    LOCAL PROCEDURE InsertShipmentHeader@110(VAR SalesHeader@1000 : Record 36;VAR SalesShptHeader@1001 : Record 110);
     VAR
       SalesCommentLine@1002 : Record 44;
       RecordLinkManagement@1003 : Codeunit 447;
@@ -5070,18 +5261,18 @@
         END;
         IF WhseShip THEN BEGIN
           WhseShptHeader.GET(TempWhseShptHeader."No.");
-          WhsePostShpt.CreatePostedShptHeader(
-            PostedWhseShptHeader,WhseShptHeader,"Shipping No.","Posting Date");
+          OnBeforeCreatePostedWhseShptHeader(PostedWhseShptHeader,WhseShptHeader,SalesHeader);
+          WhsePostShpt.CreatePostedShptHeader(PostedWhseShptHeader,WhseShptHeader,"Shipping No.","Posting Date");
         END;
         IF WhseReceive THEN BEGIN
           WhseRcptHeader.GET(TempWhseRcptHeader."No.");
-          WhsePostRcpt.CreatePostedRcptHeader(
-            PostedWhseRcptHeader,WhseRcptHeader,"Shipping No.","Posting Date");
+          OnBeforeCreatePostedWhseRcptHeader(PostedWhseRcptHeader,WhseRcptHeader,SalesHeader);
+          WhsePostRcpt.CreatePostedRcptHeader(PostedWhseRcptHeader,WhseRcptHeader,"Shipping No.","Posting Date");
         END;
       END;
     END;
 
-    LOCAL PROCEDURE InsertReturnReceiptHeader@113(SalesHeader@1000 : Record 36;VAR ReturnRcptHeader@1001 : Record 6660);
+    LOCAL PROCEDURE InsertReturnReceiptHeader@113(VAR SalesHeader@1000 : Record 36;VAR ReturnRcptHeader@1001 : Record 6660);
     VAR
       SalesCommentLine@1002 : Record 44;
       RecordLinkManagement@1003 : Codeunit 447;
@@ -5119,16 +5310,18 @@
 
         IF WhseReceive THEN BEGIN
           WhseRcptHeader.GET(TempWhseRcptHeader."No.");
+          OnBeforeCreatePostedWhseRcptHeader(PostedWhseRcptHeader,WhseRcptHeader,SalesHeader);
           WhsePostRcpt.CreatePostedRcptHeader(PostedWhseRcptHeader,WhseRcptHeader,"Return Receipt No.","Posting Date");
         END;
         IF WhseShip THEN BEGIN
           WhseShptHeader.GET(TempWhseShptHeader."No.");
+          OnBeforeCreatePostedWhseShptHeader(PostedWhseShptHeader,WhseShptHeader,SalesHeader);
           WhsePostShpt.CreatePostedShptHeader(PostedWhseShptHeader,WhseShptHeader,"Return Receipt No.","Posting Date");
         END;
       END;
     END;
 
-    LOCAL PROCEDURE InsertInvoiceHeader@116(SalesHeader@1000 : Record 36;VAR SalesInvHeader@1001 : Record 112);
+    LOCAL PROCEDURE InsertInvoiceHeader@116(VAR SalesHeader@1000 : Record 36;VAR SalesInvHeader@1001 : Record 112);
     VAR
       SalesCommentLine@1002 : Record 44;
       RecordLinkManagement@1003 : Codeunit 447;
@@ -5152,7 +5345,7 @@
           SalesInvHeader."Pre-Assigned No. Series" := "No. Series";
           SalesInvHeader."Pre-Assigned No." := "No.";
         END;
-        IF GUIALLOWED THEN
+        IF GUIALLOWED AND NOT HideProgressWindow THEN
           Window.UPDATE(1,STRSUBSTNO(InvoiceNoMsg,"Document Type","No.",SalesInvHeader."No."));
         SalesInvHeader."Source Code" := SrcCode;
         SalesInvHeader."User ID" := USERID;
@@ -5175,7 +5368,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertCrMemoHeader@118(SalesHeader@1000 : Record 36;VAR SalesCrMemoHeader@1001 : Record 114);
+    LOCAL PROCEDURE InsertCrMemoHeader@118(VAR SalesHeader@1000 : Record 36;VAR SalesCrMemoHeader@1001 : Record 114);
     VAR
       SalesCommentLine@1002 : Record 44;
       RecordLinkManagement@1003 : Codeunit 447;
@@ -5191,13 +5384,15 @@
           SalesCrMemoHeader."Pre-Assigned No. Series" := '';
           SalesCrMemoHeader."Return Order No. Series" := "No. Series";
           SalesCrMemoHeader."Return Order No." := "No.";
-          Window.UPDATE(1,STRSUBSTNO(CreditMemoNoMsg,"Document Type","No.",SalesCrMemoHeader."No."));
+          IF GUIALLOWED AND NOT HideProgressWindow THEN
+            Window.UPDATE(1,STRSUBSTNO(CreditMemoNoMsg,"Document Type","No.",SalesCrMemoHeader."No."));
         END ELSE BEGIN
           SalesCrMemoHeader."Pre-Assigned No. Series" := "No. Series";
           SalesCrMemoHeader."Pre-Assigned No." := "No.";
           IF "Posting No." <> '' THEN BEGIN
             SalesCrMemoHeader."No." := "Posting No.";
-            Window.UPDATE(1,STRSUBSTNO(CreditMemoNoMsg,"Document Type","No.",SalesCrMemoHeader."No."));
+            IF GUIALLOWED AND NOT HideProgressWindow THEN
+              Window.UPDATE(1,STRSUBSTNO(CreditMemoNoMsg,"Document Type","No.",SalesCrMemoHeader."No."));
           END;
         END;
         SalesCrMemoHeader."Source Code" := SrcCode;
@@ -5217,7 +5412,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertPurchRcptHeader@274(PurchaseHeader@1000 : Record 38;SalesHeader@1002 : Record 36;VAR PurchRcptHeader@1001 : Record 120);
+    LOCAL PROCEDURE InsertPurchRcptHeader@274(VAR PurchaseHeader@1000 : Record 38;VAR SalesHeader@1002 : Record 36;VAR PurchRcptHeader@1001 : Record 120);
     BEGIN
       WITH PurchRcptHeader DO BEGIN
         INIT;
@@ -5294,7 +5489,7 @@
         SalesShptLine."Item Charge Base Amount" :=
           ROUND(CostBaseAmount / SalesLine.Quantity * SalesShptLine.Quantity);
       END;
-      OnBeforeSalesShptLineInsert(SalesShptLine,SalesShptHeader,SalesLine,PostedWhseShptLine,SuppressCommit); // beterna SKe 06.05.2019 FN Parameter: PostedWhseShptLine
+      OnBeforeSalesShptLineInsert(SalesShptLine,SalesShptHeader,SalesLine,SuppressCommit,PostedWhseShptLine);
       SalesShptLine.INSERT(TRUE);
       OnAfterSalesShptLineInsert(SalesShptLine,SalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,SalesInvHeader);
 
@@ -5324,6 +5519,7 @@
       WhseShptLine@1006 : Record 7321;
       WhseRcptLine@1005 : Record 7317;
     BEGIN
+      OnBeforeInsertReturnReceiptLine(SalesLine,ReturnRcptLine,RemQtyToBeInvoiced,RemQtyToBeInvoicedBase);
       ReturnRcptLine.InitFromSalesLine(ReturnRcptHeader,xSalesLine);
       ReturnRcptLine."Quantity Invoiced" := RemQtyToBeInvoiced;
       ReturnRcptLine."Qty. Invoiced (Base)" := RemQtyToBeInvoicedBase;
@@ -5367,11 +5563,6 @@
       ICPartner@1001 : Record 413;
     BEGIN
       WITH SalesHeader DO BEGIN
-        // Fashion IC...
-        IF ("Sell-to IC Partner Code" <> '') AND ("Document Type" = "Document Type"::Order) THEN
-          TESTFIELD("IC Source No.");
-        // ...Fashion IC
-
         IF "Sell-to IC Partner Code" <> '' THEN
           IF ICPartner.GET("Sell-to IC Partner Code") THEN
             ICPartner.TESTFIELD(Blocked,FALSE);
@@ -5384,7 +5575,13 @@
     LOCAL PROCEDURE SendICDocument@109(VAR SalesHeader@1000 : Record 36;VAR ModifyHeader@1001 : Boolean);
     VAR
       ICInboxOutboxMgt@1002 : Codeunit 427;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSendICDocument(SalesHeader,ModifyHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH SalesHeader DO
         IF "Send IC Document" AND ("IC Status" = "IC Status"::New) AND ("IC Direction" = "IC Direction"::Outgoing) AND
            ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])
@@ -5399,7 +5596,13 @@
     VAR
       HandledICInboxTrans@1001 : Record 420;
       Customer@1002 : Record 18;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateHandledICInboxTransaction(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH SalesHeader DO
         IF "IC Direction" = "IC Direction"::Incoming THEN BEGIN
           HandledICInboxTrans.SETRANGE("Document No.","External Document No.");
@@ -5418,6 +5621,7 @@
     VAR
       SalesInvHeader@1007 : Record 112;
       SalesCrMemoHeader@1006 : Record 114;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH SalesHeader DO
         CASE "Document Type" OF
@@ -5455,8 +5659,12 @@
               SalesCrMemoHeader.SETRECFILTER;
               PostedSalesDocumentVariant := SalesCrMemoHeader;
             END;
-          ELSE
-            ERROR(NotSupportedDocumentTypeErr,"Document Type");
+          ELSE BEGIN
+            IsHandled := FALSE;
+            OnGetPostedDocumentRecordElseCase(SalesHeader,PostedSalesDocumentVariant,IsHandled);
+            IF NOT IsHandled THEN
+              ERROR(NotSupportedDocumentTypeErr,"Document Type");
+          END;
         END;
     END;
 
@@ -5468,6 +5676,7 @@
       SalesShipmentHeader@1002 : Record 110;
       OfficeManagement@1003 : Codeunit 1630;
       ConfirmManagement@1004 : Codeunit 27;
+      IsHandled@1005 : Boolean;
     BEGIN
       WITH SalesHeader DO
         CASE "Document Type" OF
@@ -5516,8 +5725,12 @@
               SalesCrMemoHeader.SETRECFILTER;
               SalesCrMemoHeader.SendProfile(DocumentSendingProfile);
             END;
-          ELSE
-            ERROR(NotSupportedDocumentTypeErr,"Document Type");
+          ELSE BEGIN
+            IsHandled := FALSE;
+            OnSendPostedDocumentRecordElseCase(SalesHeader,DocumentSendingProfile,IsHandled);
+            IF NOT IsHandled THEN
+              ERROR(NotSupportedDocumentTypeErr,"Document Type");
+          END;
         END;
     END;
 
@@ -5685,6 +5898,8 @@
       PurchOrderLine@1005 : Record 39;
       RecordLinkManagement@1003 : Codeunit 447;
     BEGIN
+      OnBeforePostDropOrderShipment(SalesHeader,TempDropShptPostBuffer);
+
       ArchivePurchaseOrders(TempDropShptPostBuffer);
       WITH SalesHeader DO
         IF TempDropShptPostBuffer.FINDSET THEN BEGIN
@@ -5718,11 +5933,13 @@
       LineCount@1002 : Integer;
       GLEntryNo@1001 : Integer;
     BEGIN
+      OnBeforePostInvoicePostBuffer(SalesHeader,TempInvoicePostBuffer,TotalSalesLine,TotalSalesLineLCY);
+
       LineCount := 0;
       IF TempInvoicePostBuffer.FIND('+') THEN
         REPEAT
           LineCount := LineCount + 1;
-          IF GUIALLOWED THEN
+          IF GUIALLOWED AND NOT HideProgressWindow THEN
             Window.UPDATE(3,LineCount);
 
           GLEntryNo := PostInvoicePostBufferLine(SalesHeader,TempInvoicePostBuffer);
@@ -5832,6 +6049,7 @@
             END;
         END;
         ReturnRcptLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
+        OnPostItemTrackingForReceiptOnAfterSetFilters(ReturnRcptLine,SalesHeader,SalesLine);
         IF ReturnRcptLine.FIND('-') THEN BEGIN
           ItemJnlRollRndg := TRUE;
           REPEAT
@@ -5872,7 +6090,13 @@
               ReturnRcptLine."Qty. Invoiced (Base)" + QtyToBeInvoicedBase;
             ReturnRcptLine."Return Qty. Rcd. Not Invd." :=
               ReturnRcptLine.Quantity - ReturnRcptLine."Quantity Invoiced";
+
+            OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify(SalesHeader,ReturnRcptLine);
             ReturnRcptLine.MODIFY;
+
+            OnBeforePostItemTrackingReturnRcpt(
+              SalesInvHeader,SalesShptLine,TempTrackingSpecification,TrackingSpecificationExists,
+              SalesCrMemoHeader,ReturnRcptLine,SalesLine,QtyToBeInvoiced,QtyToBeInvoicedBase);
 
             IF PostItemTrackingForReceiptCondition(SalesLine,ReturnRcptLine) THEN
               PostItemJnlLine(
@@ -5977,6 +6201,10 @@
             UpdateInvoicedQtyOnShipmentLine(SalesShptLine,QtyToBeInvoiced,QtyToBeInvoicedBase);
             OnInvoiceSalesShptLine(SalesShptLine,SalesInvHeader."No.",SalesLine."Line No.",-QtyToBeInvoiced,SuppressCommit);
 
+            OnBeforePostItemTrackingForShipment(
+              SalesInvHeader,SalesShptLine,TempTrackingSpecification,TrackingSpecificationExists,SalesLine,
+              QtyToBeInvoiced,QtyToBeInvoicedBase);
+
             IF PostItemTrackingForShipmentCondition(SalesLine,SalesShptLine) THEN
               PostItemJnlLine(
                 SalesHeader,SalesLine,0,0,QtyToBeInvoiced,QtyToBeInvoicedBase,
@@ -6049,6 +6277,9 @@
             END;
 
             UpdateBlanketOrderLine(TempSalesLine,SalesHeader.Ship,SalesHeader.Receive,SalesHeader.Invoice);
+
+            OnPostUpdateOrderLineOnBeforeInitOutstanding(SalesHeader,TempSalesLine);
+
             InitOutstanding;
             CheckATOLink(TempSalesLine);
             IF WhseHandlingRequired(TempSalesLine) OR
@@ -6259,7 +6490,8 @@
       CLEAR(WhseJnlPostLine);
     END;
 
-    LOCAL PROCEDURE SetPostingFlags@138(VAR SalesHeader@1000 : Record 36);
+    [External]
+    PROCEDURE SetPostingFlags@138(VAR SalesHeader@1000 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
@@ -6350,12 +6582,12 @@
     END;
 
     [Integration(TRUE)]
-    LOCAL PROCEDURE OnBeforePostSalesDoc@133(VAR SalesHeader@1000 : Record 36;CommitIsSuppressed@1001 : Boolean;PreviewMode@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforePostSalesDoc@133(VAR SalesHeader@1000 : Record 36;CommitIsSuppressed@1001 : Boolean;PreviewMode@1002 : Boolean;VAR HideProgressWindow@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostCommitSalesDoc@134(VAR SalesHeader@1000 : Record 36;VAR GenJnlPostLine@1003 : Codeunit 12;PreviewMode@1001 : Boolean;ModifyHeader@1002 : Boolean;CommitIsSuppressed@1004 : Boolean;VAR TempSalesLineGlobal@1005 : TEMPORARY Record 37);
+    LOCAL PROCEDURE OnBeforePostCommitSalesDoc@134(VAR SalesHeader@1000 : Record 36;VAR GenJnlPostLine@1003 : Codeunit 12;PreviewMode@1001 : Boolean;VAR ModifyHeader@1002 : Boolean;VAR CommitIsSuppressed@1004 : Boolean;VAR TempSalesLineGlobal@1005 : TEMPORARY Record 37);
     BEGIN
     END;
 
@@ -6430,7 +6662,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostSalesDoc@135(VAR SalesHeader@1001 : Record 36;VAR GenJnlPostLine@1000 : Codeunit 12;SalesShptHdrNo@1002 : Code[20];RetRcpHdrNo@1003 : Code[20];SalesInvHdrNo@1004 : Code[20];SalesCrMemoHdrNo@1005 : Code[20];CommitIsSuppressed@1006 : Boolean);
+    LOCAL PROCEDURE OnAfterPostSalesDoc@135(VAR SalesHeader@1001 : Record 36;VAR GenJnlPostLine@1000 : Codeunit 12;SalesShptHdrNo@1002 : Code[20];RetRcpHdrNo@1003 : Code[20];SalesInvHdrNo@1004 : Code[20];SalesCrMemoHdrNo@1005 : Code[20];CommitIsSuppressed@1006 : Boolean;InvtPickPutaway@1007 : Boolean);
     BEGIN
     END;
 
@@ -6454,8 +6686,13 @@
     BEGIN
     END;
 
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterPostItemJnlLine@491(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36;VAR ItemJnlPostLine@1003 : Codeunit 22);
+    BEGIN
+    END;
+
     [Integration]
-    LOCAL PROCEDURE OnAfterPostSalesLines@221(VAR SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;WhseShip@1005 : Boolean;WhseReceive@1006 : Boolean;VAR SalesLinesProcessed@1007 : Boolean;CommitIsSuppressed@1008 : Boolean);
+    LOCAL PROCEDURE OnAfterPostSalesLines@221(VAR SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;WhseShip@1005 : Boolean;WhseReceive@1006 : Boolean;VAR SalesLinesProcessed@1007 : Boolean;CommitIsSuppressed@1008 : Boolean;EverythingInvoiced@1009 : Boolean);
     BEGIN
     END;
 
@@ -6539,8 +6776,58 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterRestoreSalesHeader@309(VAR SalesHeader@1000 : Record 36;SalesHeaderCopy@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateAfterPosting@305(VAR SalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : TEMPORARY Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateSalesHeader@304(VAR CustLedgerEntry@1000 : Record 21;VAR SalesInvoiceHeader@1001 : Record 112;VAR SalesCrMemoHeader@1002 : Record 114;GenJnlLineDocType@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateSalesLineBeforePost@297(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean;CommitIsSuppressed@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeArchiveUnpostedOrder@489(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePostedWhseRcptHeader@294(VAR PostedWhseReceiptHeader@1000 : Record 7318;WarehouseReceiptHeader@1001 : Record 7316;SalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePrepaymentLines@323(SalesHeader@1000 : Record 36;VAR TempPrepmtSalesLine@1001 : TEMPORARY Record 37;CompleteFunctionality@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBlanketOrderSalesLineModify@296(VAR BlanketOrderSalesLine@1000 : Record 37;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePostedWhseShptHeader@291(VAR PostedWhseShipmentHeader@1000 : Record 7322;WarehouseShipmentHeader@1001 : Record 7320;SalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
     [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnBeforeFinalizePosting@228(VAR SalesHeader@1000 : Record 36;VAR TempSalesLineGlobal@1001 : TEMPORARY Record 37;VAR EverythingInvoiced@1002 : Boolean;SuppressCommit@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeFinalizePosting@228(VAR SalesHeader@1000 : Record 36;VAR TempSalesLineGlobal@1001 : TEMPORARY Record 37;VAR EverythingInvoiced@1002 : Boolean;SuppressCommit@1003 : Boolean;VAR GenJnlPostLine@1004 : Codeunit 12);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitAssocItemJnlLine@389(VAR ItemJournalLine@1000 : Record 83;PurchaseHeader@1001 : Record 38;PurchaseLine@1002 : Record 39;SalesHeader@1003 : Record 36);
     BEGIN
     END;
 
@@ -6550,12 +6837,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPostedHeaders@298(VAR SalesHeader@1000 : Record 36;VAR TempWarehouseShipmentHeader@1002 : TEMPORARY Record 7320;VAR TempWarehouseReceiptHeader@1001 : TEMPORARY Record 7316);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertReturnReceiptHeader@237(SalesHeader@1000 : Record 36;VAR ReturnReceiptHeader@1001 : Record 6660;VAR Handled@1002 : Boolean;CommitIsSuppressed@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInvoiceRoundingAmount@211(SalesHeader@1000 : Record 36;TotalAmountIncludingVAT@1001 : Decimal;UseTempData@1002 : Boolean;VAR InvoiceRoundingAmount@1003 : Decimal;CommitIsSuppressed@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforeInvoiceRoundingAmount@211(SalesHeader@1000 : Record 36;TotalAmountIncludingVAT@1001 : Decimal;UseTempData@1002 : Boolean;VAR InvoiceRoundingAmount@1003 : Decimal;CommitIsSuppressed@1004 : Boolean;VAR TotalSalesLine@1005 : Record 37);
     BEGIN
     END;
 
@@ -6580,9 +6872,8 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;PostedWhseShptLine@5079200 : Record 7323;CommitIsSuppressed@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;CommitIsSuppressed@1003 : Boolean;PostedWhseShipmentLine@1004 : Record 7323);
     BEGIN
-      // beterna SKe 06.05.2019 FN Parameter: PostedWhseShptLine
     END;
 
     [Integration]
@@ -6641,17 +6932,37 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostAssocItemJnlLine@238(VAR ItemJournalLine@1000 : Record 83;PurchaseLine@1001 : Record 39;CommitIsSuppressed@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforePostInvoicePostBuffer@409(SalesHeader@1000 : Record 36;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR TotalSalesLine@1002 : Record 37;VAR TotalSalesLineLCY@1003 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJobContractLine@391(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostAssocItemJnlLine@238(VAR ItemJournalLine@1000 : Record 83;VAR PurchaseLine@1001 : Record 39;CommitIsSuppressed@1002 : Boolean;VAR SalesLine@1003 : Record 37);
     BEGIN
     END;
 
     [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OnBeforePostItemJnlLine@243(SalesHeader@1009 : Record 36;VAR SalesLine@1008 : Record 37;VAR QtyToBeShipped@1007 : Decimal;VAR QtyToBeShippedBase@1006 : Decimal;VAR QtyToBeInvoiced@1005 : Decimal;VAR QtyToBeInvoicedBase@1004 : Decimal;VAR ItemLedgShptEntryNo@1003 : Integer;VAR ItemChargeNo@1002 : Code[20];VAR TrackingSpecification@1001 : Record 336;VAR IsATO@1000 : Boolean;CommitIsSuppressed@1010 : Boolean);
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@243(SalesHeader@1009 : Record 36;VAR SalesLine@1008 : Record 37;VAR QtyToBeShipped@1007 : Decimal;VAR QtyToBeShippedBase@1006 : Decimal;VAR QtyToBeInvoiced@1005 : Decimal;VAR QtyToBeInvoicedBase@1004 : Decimal;VAR ItemLedgShptEntryNo@1003 : Integer;VAR ItemChargeNo@1002 : Code[20];VAR TrackingSpecification@1001 : Record 336;VAR IsATO@1000 : Boolean;CommitIsSuppressed@1010 : Boolean;VAR IsHandled@1011 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostItemChargePerOrder@242(VAR SalesHeader@1003 : Record 36;VAR SalesLine@1002 : Record 37;VAR ItemJnlLine2@1001 : Record 83;VAR ItemChargeSalesLine@1000 : Record 37;CommitIsSuppressed@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdatePostingNos@338(VAR SalesHeader@1000 : Record 36;VAR NoSeriesMgt@1001 : Codeunit 396;CommitIsSuppressed@1002 : Boolean;VAR ModifyHeader@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostItemJnlLineBeforePost@303(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37);
     BEGIN
     END;
 
@@ -6716,12 +7027,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWhseDocuments@302(SalesHeader@1000 : Record 36;WhseShip@1001 : Boolean;WhseReceive@1002 : Boolean;WhseShptHeader@1003 : Record 7320;WhseRcptHeader@1004 : Record 7316);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterReleaseSalesDoc@269(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeDivideAmount@252(SalesHeader@1005 : Record 36;VAR SalesLine@1004 : Record 37;QtyType@1003 : 'General,Invoicing,Shipping';SalesLineQty@1002 : Decimal;VAR TempVATAmountLine@1001 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1000 : TEMPORARY Record 290);
+    LOCAL PROCEDURE OnAfterValidatePostingAndDocumentDate@290(VAR SalesHeader@1000 : Record 36;CommitIsSuppressed@1001 : Boolean;PreviewMode@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDivideAmount@252(SalesHeader@1005 : Record 36;VAR SalesLine@1004 : Record 37;QtyType@1003 : 'General,Invoicing,Shipping';VAR SalesLineQty@1002 : Decimal;VAR TempVATAmountLine@1001 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1000 : TEMPORARY Record 290);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInvoicePostingBufferSetAmounts@328(SalesLine@1000 : Record 37;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR InvoicePostBuffer@1002 : Record 49;VAR TotalVAT@1010 : Decimal;VAR TotalVATACY@1009 : Decimal;VAR TotalAmount@1008 : Decimal;VAR TotalAmountACY@1007 : Decimal;VAR TotalVATBase@1004 : Decimal;VAR TotalVATBaseACY@1003 : Decimal);
     BEGIN
     END;
 
@@ -6731,7 +7057,22 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostGLAndCustomer@202(VAR SalesHeader@1000 : Record 36;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR CustLedgerEntry@1002 : Record 21;CommitIsSuppressed@1003 : Boolean;PreviewMode@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforePostDropOrderShipment@327(VAR SalesHeader@1000 : Record 36;VAR TempDropShptPostBuffer@1001 : TEMPORARY Record 223);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostGLAndCustomer@202(VAR SalesHeader@1000 : Record 36;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR CustLedgerEntry@1002 : Record 21;CommitIsSuppressed@1003 : Boolean;PreviewMode@1004 : Boolean;VAR GenJnlPostLine@1005 : Codeunit 12;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemTrackingReturnRcpt@339(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesShipmentLine@1001 : Record 111;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336;VAR TrackingSpecificationExists@1003 : Boolean;VAR SalesCrMemoHeader@1004 : Record 114;VAR ReturnReceiptLine@1005 : Record 6661;SalesLine@1006 : Record 37;QtyToBeInvoiced@1007 : Decimal;QtyToBeInvoicedBase@1008 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemTrackingForShipment@336(VAR SalesInvoiceHeader@1008 : Record 112;VAR SalesShipmentLine@1007 : Record 111;VAR TempTrackingSpecification@1006 : TEMPORARY Record 336;VAR TrackingSpecificationExists@1005 : Boolean;SalesLine@1002 : Record 37;QtyToBeInvoiced@1001 : Decimal;QtyToBeInvoicedBase@1000 : Decimal);
     BEGIN
     END;
 
@@ -6756,7 +7097,37 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeTestSalesLine@130(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CommitIsSuppressed@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeSendICDocument@331(VAR SalesHeader@1000 : Record 36;VAR ModifyHeader@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesLine@130(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CommitIsSuppressed@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesLineFixedAsset@320(SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesLineItemCharge@319(SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesLineJob@313(SalesLine@1000 : Record 37;VAR SkipTestJobNo@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestSalesLineOthers@316(SalesLine@1000 : Record 37;VAR SkipTestJobNo@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempDeferralLineInsert@306(VAR TempDeferralLine@1000 : TEMPORARY Record 1702;DeferralLine@1001 : Record 1702;SalesLine@1002 : Record 37;VAR DeferralCount@1003 : Integer;VAR TotalDeferralCount@1004 : Integer);
     BEGIN
     END;
 
@@ -6776,7 +7147,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAssocLines@289(VAR SalesOrderLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateBlanketOrderLine@333(SalesLine@1003 : Record 37;Ship@1002 : Boolean;Receive@1001 : Boolean;Invoice@1000 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateHandledICInboxTransaction@335(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdatePostingNo@342(VAR SalesHeader@1000 : Record 36;PreviewMode@1001 : Boolean;VAR ModifyHeader@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdatePrepmtSalesLineWithRounding@268(VAR PrepmtSalesLine@1004 : Record 37;TotalRoundingAmount@1003 : ARRAY [2] OF Decimal;TotalPrepmtAmount@1002 : ARRAY [2] OF Decimal;FinalInvoice@1001 : Boolean;PricesInclVATRoundingAmount@1000 : ARRAY [2] OF Decimal;VAR TotalSalesLine@1005 : Record 37;VAR TotalSalesLineLCY@1006 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateSalesLineBeforePost@295(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean;RoundingLineInserted@1004 : Boolean;CommitIsSuppressed@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateShippingNo@299(VAR SalesHeader@1000 : Record 36;WhseShip@1001 : Boolean;WhseReceive@1002 : Boolean;InvtPickPutaway@1003 : Boolean;PreviewMode@1004 : Boolean;VAR ModifyHeader@1005 : Boolean;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseHandlingRequired@332(SalesLine@1000 : Record 37;VAR Required@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
@@ -6794,12 +7200,8 @@
 
       WITH ResJnlLine DO BEGIN
         INIT;
-        "Posting Date" := SalesHeader."Posting Date";
-        "Document Date" := SalesHeader."Document Date";
-        "Reason Code" := SalesHeader."Reason Code";
-
+        CopyFromSalesHeader(SalesHeader);
         CopyDocumentFields(GenJnlLineDocNo,GenJnlLineExtDocNo,SrcCode,SalesHeader."Posting No. Series");
-
         CopyFromSalesLine(SalesLine);
 
         ResJnlPostLine.RunWithCheck(ResJnlLine);
@@ -6840,6 +7242,8 @@
 
       IF ModifyHeader THEN
         SalesHeader.MODIFY;
+
+      OnAfterValidatePostingAndDocumentDate(SalesHeader,SuppressCommit,PreviewMode);
     END;
 
     LOCAL PROCEDURE UpdateSalesLineDimSetIDFromAppliedEntry@62(VAR SalesLineToPost@1000 : Record 37;SalesLine@1001 : Record 37);
@@ -6920,6 +7324,8 @@
                 TotalAmount := TotalAmount + TempDeferralLine.Amount;
                 TotalAmountLCY := TotalAmountLCY + TempDeferralLine."Amount (LCY)";
               END;
+
+              OnBeforeTempDeferralLineInsert(TempDeferralLine,DeferralLine,SalesLine,DeferralCount,TotalDeferralCount);
               TempDeferralLine.INSERT;
             UNTIL NEXT = 0;
           END;
@@ -6974,51 +7380,6 @@
       IF AmountRoundingPrecision < GLSetup."Amount Rounding Precision" THEN
         EXIT(GLSetup."Amount Rounding Precision");
       EXIT(AmountRoundingPrecision);
-    END;
-
-    LOCAL PROCEDURE CreateNewTransferDim_FN@5079211(VAR ItemJournalLine_PT@5079210 : Record 83;ForNewLocation_P@5079211 : Boolean;Type1@5079207 : Integer;No1@5079206 : Code[20];Type2@5079205 : Integer;No2@5079204 : Code[20];Type3@5079203 : Integer;No3@5079202 : Code[20];Type4@5079201 : Integer;No4@5079200 : Code[20]);
-    VAR
-      TableID@5079209 : ARRAY [10] OF Integer;
-      No@5079208 : ARRAY [10] OF Code[20];
-      DimMgt@5079212 : Codeunit 408;
-    BEGIN
-      // Fashion...
-      IF NOT (ItemJournalLine_PT."Entry Type" IN[ItemJournalLine_PT."Entry Type"::Transfer,ItemJournalLine_PT."Entry Type"::"Positive Adjmt.",ItemJournalLine_PT."Entry Type"::"Negative Adjmt."]) THEN
-        EXIT;
-
-      IF ForNewLocation_P THEN BEGIN
-        ItemJournalLine_PT."New Shortcut Dimension 1 Code" := '';
-        ItemJournalLine_PT."New Shortcut Dimension 2 Code" := '';
-        ItemJournalLine_PT."New Dimension Set ID" := 0;
-      END ELSE BEGIN
-        ItemJournalLine_PT."Shortcut Dimension 1 Code" := '';
-        ItemJournalLine_PT."Shortcut Dimension 2 Code" := '';
-        ItemJournalLine_PT."Dimension Set ID" := 0;
-      END;
-
-      TableID[1] := Type1;
-      No[1] := No1;
-      TableID[2] := Type2;
-      No[2] := No2;
-      TableID[3] := Type3;
-      No[3] := No3;
-
-      // Für DIM vom Lagerort
-      TableID[4] := Type4;
-      No[4] := No4;
-
-      IF ForNewLocation_P THEN BEGIN
-        ItemJournalLine_PT."New Dimension Set ID" :=
-          DimMgt.GetDefaultDimID(
-            TableID,No,ItemJournalLine_PT."Source Code",
-            ItemJournalLine_PT."New Shortcut Dimension 1 Code",ItemJournalLine_PT."New Shortcut Dimension 2 Code",0,0);
-      END ELSE BEGIN
-        ItemJournalLine_PT."Dimension Set ID" :=
-          DimMgt.GetDefaultDimID(
-            TableID,No,ItemJournalLine_PT."Source Code",
-            ItemJournalLine_PT."Shortcut Dimension 1 Code",ItemJournalLine_PT."Shortcut Dimension 2 Code",0,0);
-      END;
-      // ...Fashion
     END;
 
     LOCAL PROCEDURE UpdateEmailParameters@197(SalesHeader@1000 : Record 36);
@@ -7089,6 +7450,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReturnReceiptLine@345(SalesLine@1000 : Record 37;ReturnRcptLine@1001 : Record 6661;VAR RemQtyToBeInvoiced@1002 : Decimal;VAR RemQtyToBeInvoicedBase@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostItemTrackingForReceiptCondition@288(SalesLine@1000 : Record 37;ReturnRcptLine@1002 : Record 6661;VAR Condition@1001 : Boolean);
     BEGIN
     END;
@@ -7099,7 +7465,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeShouldPostWhseJnlLine@344(SalesLine@1000 : Record 37;VAR Result@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCalcInvDiscountSetFilter@233(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAndCheckItemChargeOnBeforeLoop@394(VAR TempSalesLine@1000 : TEMPORARY Record 37;SalesHeader@1001 : Record 36);
     BEGIN
     END;
 
@@ -7109,12 +7485,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSumSalesLines2SetFilter@235(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE OnInsertPostedHeadersOnBeforeInsertInvoiceHeader@343(SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSumSalesLines2OnBeforeDivideAmount@326(VAR OldSalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSumSalesLines2SetFilter@235(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36;InsertSalesLine@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnPostSalesLineOnAfterTestUpdatedSalesLine@247(VAR SalesLine@1000 : Record 37;VAR EverythingInvoiced@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostUpdateOrderLineOnBeforeInitOutstanding@307(VAR SalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : TEMPORARY Record 37);
     BEGIN
     END;
 
@@ -7139,6 +7530,31 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnFillInvoicePostingBufferOnAfterUpdateInvoicePostBuffer@300(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;VAR InvoicePostBuffer@1002 : Record 49;VAR TempInvoicePostBuffer@1003 : TEMPORARY Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinalizePostingOnBeforeCreateOutboxSalesTrans@346(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostAssocItemJnlLineOnBeforePost@321(VAR ItemJournalLine@1000 : Record 83;PurchOrderLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostATOOnBeforePostedATOLinkInsert@340(VAR PostedATOLink@1000 : Record 914);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostBalancingEntryOnBeforeFindCustLedgEntry@308(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;DocType@1004 : Option;DocNo@1003 : Code[20];ExtDocNo@1002 : Code[35];VAR CustLedgerEntry@1005 : Record 21;VAR EntryFound@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineOnAfterCopyDocumentFields@34(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37;WarehouseReceiptHeader@1002 : Record 7316;WarehouseShipmentHeader@1003 : Record 7320);
     BEGIN
     END;
@@ -7149,7 +7565,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnPostItemChargeOnBeforePostItemJnlLine@490(VAR SalesLineToPost@1000 : Record 37;VAR SalesLine@1001 : Record 37;QtyToAssign@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostItemChargePerOrderOnAfterCopyToItemJnlLine@266(VAR ItemJournalLine@1000 : Record 83;VAR SalesLine@1001 : Record 37;GeneralLedgerSetup@1002 : Record 98;QtyToInvoice@1003 : Decimal;VAR TempItemChargeAssignmentSales@1004 : TEMPORARY Record 5809);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemChargePerOrderOnBeforeTestJobNo@317(SalesLine@1000 : Record 37;VAR SkipTestJobNo@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemChargePerShptOnBeforeTestJobNo@318(SalesShipmentLine@1000 : Record 111;VAR SkipTestJobNo@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemTrackingForReceiptOnAfterSetFilters@494(VAR ReturnReceiptLine@1000 : Record 6661;SalesHeader@1002 : Record 36;SalesLine@1001 : Record 37);
     BEGIN
     END;
 
@@ -7169,12 +7605,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostSalesLineOnBeforeInsertShipmentLine@352(SalesHeader@1002 : Record 36;SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnPostSalesLineOnBeforeInsertShipmentLine@352(SalesHeader@1002 : Record 36;SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean;SalesLineACY@1003 : Record 37;DocType@1004 : Option;DocNo@1005 : Code[20];ExtDocNo@1006 : Code[35]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSalesLineOnAfterSetEverythingInvoiced@390(SalesLine@1000 : Record 37;VAR EverythingInvoiced@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnPostSalesLineOnBeforeTestJobNo@350(SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSalesLineOnAfterPostItemTrackingLine@301(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean;InvtPickPutaway@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSalesLineOnBeforePostItemTrackingLine@337(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean;InvtPickPutaway@1004 : Boolean);
     BEGIN
     END;
 
@@ -7189,67 +7640,41 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnGetPostedDocumentRecordElseCase@325(SalesHeader@1000 : Record 36;VAR PostedSalesDocumentVariant@1001 : Variant;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify@341(SalesHeader@1000 : Record 36;VAR ReturnRcptLine@1008 : Record 6661);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSendPostedDocumentRecordElseCase@324(SalesHeader@1000 : Record 36;VAR DocumentSendingProfile@1001 : Record 60;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateAssocOrderOnAfterModifyPurchLine@330(VAR PurchOrderLine@1000 : Record 39;VAR TempDropShptPostBuffer@1001 : TEMPORARY Record 223);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateAssocOrderOnBeforeModifyPurchLine@329(VAR PurchOrderLine@1000 : Record 39;VAR TempDropShptPostBuffer@1001 : TEMPORARY Record 223);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeCheck@310(VAR BlanketOrderSalesLine@1001 : Record 37;SalesLine@1000 : Record 37;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeInitOutstanding@284(VAR BlanketOrderSalesLine@1000 : Record 37;SalesLine@1001 : Record 37);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.09.14   OPplus Modules
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-      Fashion EDI, IC, PROV, WHS
-      Fashion Valuation Price fⁿr VK-Lagerwertposten
-      BEDAV LT 19.01.15 Fkt. PostItemJnlLineTransfer_FN -->abweichende Preisgruppe bei Lagerorten beachten
-      BEDAV SF 28.03.15 VK Lieferung geb. WA-Nr, geb. WA-Zeilenr. füllen, bei Rücksendung Gutschrift erstellen
-      BEDAV bc SF 17.04.15
-      BEDAV LT 09.07.15 VK Lieferung geb. WA-Nr, geb. WA-Zeilenr. füllen,
-      BEDAV USC 22.07.15 keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484)
-      BEDAV FD 03.08.15 Bruttorabatt in Abhängigkeit von fakturierter Menge übertragen
-      BEDAV CLI 05.08.15 Fkt. PostItemJnlLineTransfer_FN Kostenstelle/Kostenträger von Lagerort beachten
-      BEDAV BC SF 11.09.15 Webshop Rechnungsrequest
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV HW 29.10.15 Anp. PostItemJnlLineTransfer_FN, Anp. PostNegPosAdjustment_FN, neue Fkt. CreateNewTransferDim_FN (ID 534)
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV SF 18.02.16 Filter auf Salesline raus
-      BEDAV SF 22.02.16 new fkt. CalcAmountSalesShptLine_FN
-      BEDAV FL 23.02.16 Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment --> Prüfung ob es RG / CR Zeilen ohne zugehörige geb. Lieferung / reb. Rücklieferung gibt
-      BEDAV TK 25.02.2016 Performance
-      BEDAV SF 16.03.16 + 17.03.16 Vorauszahlung
-      BEDAV CZ 20.04.16 Erstellung OUT DESADV bei Buchung VK-Lieferung
-      BEDAV BL 25.04.2016 OUT DESADV Erstellung aus Ret. Rec. entfernt (alter Quellcode)
-      BEDAV BL 20.05.2016 OUT INVOIC Erstellung bei Buchung VK-Rechnung/VK-Gutschrift
-      BEDAV CZ 23.05.16 alter Quellcode zur Erstellung OUT DESADV entfernt
-      BEDAV USC 29.12.16 Liefernr. in Rechnung (#801)
-      BEDAV USC 19.01.17 In Fkt. PostItemJnlLineTransfer_FN Parameter im Aufruf von PostNegPosAdjustment_FN korrigiert (erst Abgang, dann Zugangsbuchung)
-      BEDAV TJ 13.02.17 Anp. Fkt. PostItemJnlLineTransfer_FN --> Innercompany
-      beterna USC 20.04.17 Ergänzen von "Gen. Bus. Posting Group" in den Fkt. "PostItemJnlLineTransfer_FN" und "PostNegPosAdjustment_FN" (#899)
-      beterna SFI 15.12.17 SalesShptHeaderTemp_GTT statt der LTT
-      beterna USC 09.01.18 #1076 Quellcode von "// Fashion BEDAV SF 22.02.16 Amount für Lieferung merken" aus PostSalesLine in TestUpdatedSalesLine verschoben, war ein Mergefehler
-      beterna MTH 08.03.17 - Löschen der Provisionszeilen als Event von T37
-                           - Erstellen der Provisionsposten als Event
-      beterna CLI 11.10.18 - Semikolon in Funktion FinalizePosting ergänzt
-      beterna CLI 12.10.18 - #1219 fehlerhafte Textkonstanten korrigiert
-      beterna CLI 30.11.18 Upgrade auf BC 130 CU1
-                        - Code aus Fkt. "PostItemJnlLine" in Fkt "PostItemJnlLineBeforePost" ausgelagert
-                        - Code aus Fkt. "PostAssocItemJnlLine" in Fkt "InitAssocItemJnlLine" ausgelagert
-                        - Code aus Fkt. "PostDropOrderShipment" in Fkt "InsertPurchRcptHeader" ausgelagert
-                        - Code aus Fkt. "PostDropOrderShipment" in Fkt "InsertPurchRcptLine" ausgelagert
-                        - Code aus Fkt. "PostItemTracking" in Fkt "PostItemTrackingForReceipt" ausgelagert
-                        - Code aus Fkt. "PostItemTracking" in Fkt "PostItemTrackingForShipment" ausgelagert
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-      beterna SKe 15.04.2019 - Code ausgelagert.
-      beterna SKe 16.04.2019 - SalesShptHeaderTemp_GTT-Entwicklung entfernt.
-      beterna SKe 24.04.2019 - Bereinigung PostItemJnlLine().
-      beterna CLI 21.05.2019 - Merge auf BC140RTM:
-                        - Fkt. aus OnPostItemJnlLineOnAfterCopyDocumentFields entfernt
-                        - Fkt. aus OnCopyToTempLinesOnAfterSetFilters entfernt
-    }
     END.
   }
 }

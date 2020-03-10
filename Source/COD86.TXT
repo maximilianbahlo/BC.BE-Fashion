@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -36,11 +36,13 @@
 
             ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
 
+            CheckForBlockedLines;
+
             CheckInProgressOpportunities(Rec);
 
             CreateSalesHeader(Rec,Cust."Prepayment %");
 
-            TransferQuoteToSalesOrderLines(SalesQuoteLine,Rec,SalesOrderLine,SalesOrderHeader,Cust);
+            TransferQuoteToOrderLines(SalesQuoteLine,Rec,SalesOrderLine,SalesOrderHeader,Cust);
             OnAfterInsertAllSalesOrderLines(SalesOrderLine,Rec);
 
             SalesSetup.GET;
@@ -104,6 +106,7 @@
         SalesOrderHeader."No." := '';
         SalesOrderHeader."Quote No." := "No.";
         SalesOrderLine.LOCKTABLE;
+        OnBeforeInsertSalesOrderHeader(SalesOrderHeader,SalesHeader);
         SalesOrderHeader.INSERT(TRUE);
 
         SalesOrderHeader."Order Date" := "Order Date";
@@ -117,7 +120,7 @@
         SalesOrderHeader."Prepayment %" := PrepmtPercent;
         IF SalesOrderHeader."Posting Date" = 0D THEN
           SalesOrderHeader."Posting Date" := WORKDATE;
-        OnBeforeInsertSalesOrderHeader(SalesOrderHeader,SalesHeader);
+        OnBeforeModifySalesOrderHeader(SalesOrderHeader,SalesHeader);
         SalesOrderHeader.MODIFY;
       END;
     END;
@@ -232,48 +235,45 @@
           END;
     END;
 
-    LOCAL PROCEDURE TransferQuoteToSalesOrderLines@5(VAR QuoteSalesLine@1000 : Record 37;VAR QuoteSalesHeader@1001 : Record 36;VAR OrderSalesLine@1004 : Record 37;VAR OrderSalesHeader@1005 : Record 36;Customer@1002 : Record 18);
+    LOCAL PROCEDURE TransferQuoteToOrderLines@5(VAR SalesQuoteLine@1000 : Record 37;VAR SalesQuoteHeader@1001 : Record 36;VAR SalesOrderLine@1004 : Record 37;VAR SalesOrderHeader@1005 : Record 36;Customer@1002 : Record 18);
     VAR
       ATOLink@1003 : Record 904;
-      Resource@1008 : Record 156;
       PrepmtMgt@1007 : Codeunit 441;
       SalesLineReserve@1006 : Codeunit 99000832;
+      IsHandled@1008 : Boolean;
     BEGIN
-      QuoteSalesLine.RESET;
-      QuoteSalesLine.SETRANGE("Document Type",QuoteSalesHeader."Document Type");
-      QuoteSalesLine.SETRANGE("Document No.",QuoteSalesHeader."No.");
-      IF QuoteSalesLine.FINDSET THEN
+      SalesQuoteLine.RESET;
+      SalesQuoteLine.SETRANGE("Document Type",SalesQuoteHeader."Document Type");
+      SalesQuoteLine.SETRANGE("Document No.",SalesQuoteHeader."No.");
+      OnTransferQuoteToOrderLinesOnAfterSetFilters(SalesQuoteLine,SalesQuoteHeader);
+      IF SalesQuoteLine.FINDSET THEN
         REPEAT
-          IF QuoteSalesLine.Type = QuoteSalesLine.Type::Resource THEN
-            IF QuoteSalesLine."No." <> '' THEN
-              IF Resource.GET(QuoteSalesLine."No.") THEN BEGIN
-                Resource.CheckResourcePrivacyBlocked(FALSE);
-                Resource.TESTFIELD(Blocked,FALSE);
-              END;
-          OrderSalesLine := QuoteSalesLine;
-          OrderSalesLine."Document Type" := OrderSalesHeader."Document Type";
-          OrderSalesLine."Document No." := OrderSalesHeader."No.";
-          OrderSalesLine."Shortcut Dimension 1 Code" := QuoteSalesLine."Shortcut Dimension 1 Code";
-          OrderSalesLine."Shortcut Dimension 2 Code" := QuoteSalesLine."Shortcut Dimension 2 Code";
-          OrderSalesLine."Dimension Set ID" := QuoteSalesLine."Dimension Set ID";
-          IF Customer."Prepayment %" <> 0 THEN
-            OrderSalesLine."Prepayment %" := Customer."Prepayment %";
-          PrepmtMgt.SetSalesPrepaymentPct(OrderSalesLine,OrderSalesHeader."Posting Date");
-          OrderSalesLine.VALIDATE("Prepayment %");
-          IF OrderSalesLine."No." <> '' THEN
-            OrderSalesLine.DefaultDeferralCode;
-          OnBeforeInsertSalesOrderLine(OrderSalesLine,OrderSalesHeader,QuoteSalesLine,QuoteSalesHeader);
-          OrderSalesLine.INSERT;
-          OnAfterInsertSalesOrderLine(OrderSalesLine,OrderSalesHeader,QuoteSalesLine,QuoteSalesHeader);
-          ATOLink.MakeAsmOrderLinkedToSalesOrderLine(QuoteSalesLine,OrderSalesLine);
-          SalesLineReserve.TransferSaleLineToSalesLine(
-            QuoteSalesLine,OrderSalesLine,QuoteSalesLine."Outstanding Qty. (Base)");
-          SalesLineReserve.VerifyQuantity(OrderSalesLine,QuoteSalesLine);
-
-          IF OrderSalesLine.Reserve = OrderSalesLine.Reserve::Always THEN
-            OrderSalesLine.AutoReserve;
-
-        UNTIL QuoteSalesLine.NEXT = 0;
+          IsHandled := FALSE;
+          OnBeforeTransferQuoteLineToOrderLineLoop(SalesQuoteLine,SalesQuoteHeader,SalesOrderHeader,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            SalesOrderLine := SalesQuoteLine;
+            SalesOrderLine."Document Type" := SalesOrderHeader."Document Type";
+            SalesOrderLine."Document No." := SalesOrderHeader."No.";
+            SalesOrderLine."Shortcut Dimension 1 Code" := SalesQuoteLine."Shortcut Dimension 1 Code";
+            SalesOrderLine."Shortcut Dimension 2 Code" := SalesQuoteLine."Shortcut Dimension 2 Code";
+            SalesOrderLine."Dimension Set ID" := SalesQuoteLine."Dimension Set ID";
+            IF Customer."Prepayment %" <> 0 THEN
+              SalesOrderLine."Prepayment %" := Customer."Prepayment %";
+            PrepmtMgt.SetSalesPrepaymentPct(SalesOrderLine,SalesOrderHeader."Posting Date");
+            SalesOrderLine.VALIDATE("Prepayment %");
+            IF SalesOrderLine."No." <> '' THEN
+              SalesOrderLine.DefaultDeferralCode;
+            OnBeforeInsertSalesOrderLine(SalesOrderLine,SalesOrderHeader,SalesQuoteLine,SalesQuoteHeader);
+            SalesOrderLine.INSERT;
+            OnAfterInsertSalesOrderLine(SalesOrderLine,SalesOrderHeader,SalesQuoteLine,SalesQuoteHeader);
+            ATOLink.MakeAsmOrderLinkedToSalesOrderLine(SalesQuoteLine,SalesOrderLine);
+            SalesLineReserve.TransferSaleLineToSalesLine(
+              SalesQuoteLine,SalesOrderLine,SalesQuoteLine."Outstanding Qty. (Base)");
+            SalesLineReserve.VerifyQuantity(SalesOrderLine,SalesQuoteLine);
+            IF SalesOrderLine.Reserve = SalesOrderLine.Reserve::Always THEN
+              SalesOrderLine.AutoReserve;
+          END;
+        UNTIL SalesQuoteLine.NEXT = 0;
     END;
 
     [Integration]
@@ -288,6 +288,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertSalesOrderHeader@7(VAR SalesOrderHeader@1000 : Record 36;SalesQuoteHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifySalesOrderHeader@18(VAR SalesOrderHeader@1001 : Record 36;SalesQuoteHeader@1000 : Record 36);
     BEGIN
     END;
 
@@ -313,6 +318,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeOnRun@12(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferQuoteLineToOrderLineLoop@16(VAR SalesQuoteLine@1000 : Record 37;VAR SalesQuoteHeader@1001 : Record 36;VAR SalesOrderHeader@1002 : Record 36;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferQuoteToOrderLinesOnAfterSetFilters@17(VAR SalesQuoteLine@1000 : Record 37;VAR SalesQuoteHeader@1001 : Record 36);
     BEGIN
     END;
 

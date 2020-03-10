@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -100,6 +100,8 @@
         NumberArr[3] := "Campaign No.";
         TableIDArr[4] := DATABASE::"Responsibility Center";
         NumberArr[4] := "Responsibility Center";
+        OnCheckDimValuePostingOnAfterCreateDimTableIDs(PurchHeader,TableIDArr,NumberArr);
+
         DimMgt.SetSourceCode(DATABASE::"Purchase Header");
         ContextErrorMessage := STRSUBSTNO(InvalidDimensionsErr,"Document Type","No.");
         ErrorMessageMgt.PushContext(RECORDID,0,ContextErrorMessage);
@@ -122,6 +124,8 @@
         NumberArr[2] := "Job No.";
         TableIDArr[3] := DATABASE::"Work Center";
         NumberArr[3] := "Work Center No.";
+        OnCheckDimValuePostingOnAfterCreateDimTableIDs(PurchLine,TableIDArr,NumberArr);
+
         DimMgt.SetSourceCode(DATABASE::"Purchase Line");
         ContextErrorMessage := STRSUBSTNO(LineInvalidDimensionsErr,"Document Type","Document No.","Line No.");
         ErrorMessageMgt.PushContext(RECORDID,0,ContextErrorMessage);
@@ -237,6 +241,8 @@
         NumberArr[3] := "Campaign No.";
         TableIDArr[4] := DATABASE::"Responsibility Center";
         NumberArr[4] := "Responsibility Center";
+        OnCheckDimValuePostingOnAfterCreateDimTableIDs(SalesHeader,TableIDArr,NumberArr);
+
         DimMgt.SetSourceCode(DATABASE::"Sales Header");
         ContextErrorMessage := STRSUBSTNO(InvalidDimensionsErr,"Document Type","No.");
         ErrorMessageMgt.PushContext(RECORDID,0,ContextErrorMessage);
@@ -258,6 +264,8 @@
         TableIDArr[2] := DATABASE::Job;
         NumberArr[2] := "Job No.";
         DimMgt.SetSourceCode(DATABASE::"Sales Line");
+        OnCheckDimValuePostingOnAfterCreateDimTableIDs(SalesLine,TableIDArr,NumberArr);
+
         ContextErrorMessage := STRSUBSTNO(LineInvalidDimensionsErr,"Document Type","Document No.","Line No.");
         ErrorMessageMgt.PushContext(RECORDID,0,ContextErrorMessage);
         IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,"Dimension Set ID") THEN
@@ -433,6 +441,11 @@
         PageManagement.PageRun(ErrorMessage."Context Record ID");
         IsHandled := TRUE;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckDimValuePostingOnAfterCreateDimTableIDs@4(RecordVariant@1000 : Variant;VAR TableIDArr@1002 : ARRAY [10] OF Integer;VAR NumberArr@1001 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

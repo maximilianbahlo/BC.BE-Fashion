@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -54,6 +54,13 @@
       InteractionCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT InteractionCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,InteractionCommentLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR InterLogEntryCommentLineRec@1000 : Record 5123;VAR InterLogEntryCommentLineFilter@1001 : Record 5123);
+    BEGIN
     END;
 
     BEGIN

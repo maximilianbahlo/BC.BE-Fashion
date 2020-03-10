@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -31,6 +31,8 @@
       GetNewDocumentsMsg@1016 : TextConst 'DEU=Empfangene OCR-Belege herunterladen.;ENU=Get received OCR documents.';
       GetDocumentMsg@1017 : TextConst 'DEU=OCR-Beleg empfangen.;ENU=Receive OCR document.';
       UploadFileFailedMsg@1014 : TextConst '@@@="%1 = Response from OCR service, this will probably be an XML string";DEU=Das Dokument konnte nicht hochgeladen werden. Dienstfehler: %1;ENU=The document failed to upload. Service Error: %1';
+      UploadFileFailedTelemetryMsg@1030 : TextConst '@@@={Locked};DEU=The document failed to upload. Service Error: %1;ENU=The document failed to upload. Service Error: %1';
+      UploadFileFailedWithNoResponseMsg@1031 : TextConst '@@@={Locked};DEU=The document failed to upload. The OCR service returned no response.;ENU=The document failed to upload. The OCR service returned no response.';
       UploadTotalSuccessMsg@1011 : TextConst '@@@="%1 = Number of documents to be uploaded";DEU=OCR-Dienst benachrichtigen, dass %1 Dokumente zum Hochladen verfügbar sind.;ENU=Notify OCR service that %1 documents are ready for upload.';
       NewDocumentsTotalMsg@1020 : TextConst '@@@="%1 = Number of documents downloaded (e.g. 5)";DEU=%1 Dokumente heruntergeladen;ENU=Downloaded %1 documents';
       ImportSuccessMsg@1007 : TextConst 'DEU=Der Beleg wurde erfolgreich empfangen.;ENU=The document was successfully received.';
@@ -46,6 +48,35 @@
       MethodPutTok@1037 : TextConst '@@@={Locked};DEU=PUT;ENU=PUT';
       MethodPostTok@1039 : TextConst '@@@={Locked};DEU=POST;ENU=POST';
       MethodDeleteTok@1040 : TextConst '@@@={Locked};DEU=DELETE;ENU=DELETE';
+      OCRServiceUserSuccessfullyUploadedDocumentTxt@1026 : TextConst '@@@={Locked};DEU=A document was successfully uploaded to OCR service.;ENU=A document was successfully uploaded to OCR service.';
+      OCRServiceUserFailedToUploadDocumentTxt@1027 : TextConst '@@@={Locked};DEU=A document upload to OCR Service failed.;ENU=A document upload to OCR Service failed.';
+      OCRServiceUserSuccessfullyUploadedLearningDocumentTxt@1029 : TextConst '@@@={Locked};DEU=A learning document was successfully uploaded to OCR service.;ENU=A learning document was successfully uploaded to OCR service.';
+      OCRServiceUserFailedToUploadLearningDocumentTxt@1028 : TextConst '@@@={Locked};DEU=A learning document upload to OCR Service failed.;ENU=A learning document upload to OCR Service failed.';
+      OCRServiceUserSuccessfullyDownloadedDocumentTxt@1033 : TextConst '@@@={Locked};DEU=A document was successfully downloaded from OCR service.;ENU=A document was successfully downloaded from OCR service.';
+      OCRServiceUserFailedToDownloadDocumentTxt@1032 : TextConst '@@@={Locked};DEU=A document download from OCR service failed.;ENU=A document download from OCR service failed.';
+      OCRServiceUserCreatedGenJnlLineOutOfOCRedDocumentTxt@1034 : TextConst '@@@={Locked};DEU=A general journal line was successfully created out of an OCRed incoming document.;ENU=A general journal line was successfully created out of an OCRed incoming document.';
+      OCRServiceUserCreatedInvoiceOutOfOCRedDocumentTxt@1035 : TextConst '@@@={Locked};DEU=An invoice was successfully created out of an OCRed incoming document.;ENU=An invoice was successfully created out of an OCRed incoming document.';
+      ConnectionFailedTxt@1036 : TextConst '@@@={Locked};DEU=Connection to OCR service failed.;ENU=Connection to OCR service failed.';
+      ConnectionSucceedTxt@1043 : TextConst '@@@={Locked};DEU=Successfully connected to OCR service.;ENU=Successfully connected to OCR service.';
+      GettingCurrentCustomerFailedTxt@1044 : TextConst '@@@={Locked};DEU=Getting current customer from OCR service failed.;ENU=Getting current customer from OCR service failed.';
+      GettingCurrentUserFailedTxt@1045 : TextConst '@@@={Locked};DEU=Getting current user from OCR service failed.;ENU=Getting current user from OCR service failed.';
+      GettingUserConfigurationFailedTxt@1046 : TextConst '@@@={Locked};DEU=Getting user configuration from OCR service failed.;ENU=Getting user configuration from OCR service failed.';
+      InitializingUploadFailedTxt@1047 : TextConst '@@@={Locked};DEU=Initializing upload to OCR service failed.;ENU=Initializing upload to OCR service failed.';
+      NoFileContentTxt@1048 : TextConst '@@@={Locked};DEU=The file is empty.;ENU=The file is empty.';
+      GettingDocumentsForUserFailedTxt@1049 : TextConst '@@@={Locked};DEU=Getting documents for the user from OCR service failed.;ENU=Getting documents for the user from OCR service failed.';
+      GettingDocumentsForCustomerFailedTxt@1057 : TextConst '@@@={Locked};DEU=Getting documents for the customer from OCR service failed.;ENU=Getting documents for the customer from OCR service failed.';
+      GettingBatchDocumentsFailedTxt@1050 : TextConst '@@@={Locked};DEU=Getting batch documents from OCR service failed.;ENU=Getting batch documents from OCR service failed.';
+      GettingBatchesFailedTxt@1051 : TextConst '@@@={Locked};DEU=Getting batches from OCR service failed.;ENU=Getting batches from OCR service failed.';
+      RegisteringDownloadFailedTxt@1055 : TextConst '@@@={Locked};DEU=Registering download to OCR service failed.;ENU=Registering download to OCR service failed.';
+      RegisteringDownloadSucceedTxt@1056 : TextConst '@@@={Locked};DEU=Registering download to OCR service succeed.;ENU=Registering download to OCR service succeed.';
+      InsertingIncomingDocumentTxt@1052 : TextConst '@@@={Locked};DEU=Inserting incoming document.;ENU=Inserting incoming document.';
+      UpdatingIncomingDocumentTxt@1053 : TextConst '@@@={Locked};DEU=Updating incoming document.;ENU=Updating incoming document.';
+      InvalidDocumentIdTxt@1058 : TextConst '@@@={Locked};DEU=Invalid document ID was received from OCR service.;ENU=Invalid document ID was received from OCR service.';
+      DocumentsDownloadedTxt@1059 : TextConst '@@@={Locked};DEU=Documents were successfully downloaded from OCR service. Document count: %1.;ENU=Documents were successfully downloaded from OCR service. Document count: %1.';
+      DocumentNotUploadedTxt@1060 : TextConst '@@@={Locked};DEU=The document is not uploaded.;ENU=The document is not uploaded.';
+      CannotFindAttachmentTxt@1062 : TextConst '@@@={Locked};DEU=Cannot find attachment.;ENU=Cannot find attachment.';
+      UploadFileSucceedTxt@1063 : TextConst '@@@={Locked};DEU=The document failed to upload. Service Error: %1;ENU=The document failed to upload. Service Error: %1';
+      TelemetryCategoryTok@1025 : TextConst '@@@={Locked};DEU=AL OCR Service;ENU=AL OCR Service';
 
     [External]
     PROCEDURE SetURLsToDefaultRSO@2(VAR OCRServiceSetup@1000 : Record 1270);
@@ -101,14 +132,22 @@
     VAR
       AuthenticationSucceeded@1000 : Boolean;
     BEGIN
-      IF NOT TryAuthenticate(AuthenticationSucceeded) THEN
+      IF NOT TryAuthenticate(AuthenticationSucceeded) THEN BEGIN
+        SENDTRACETAG('00008K8',TelemetryCategoryTok,VERBOSITY::Warning,ConnectionFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
+      END;
 
-      IF NOT AuthenticationSucceeded THEN
-        LogActivityFailed(OCRServiceSetup.RECORDID,AuthenticateMsg,ConnectionFailedErr)
-      ELSE
-        LogActivitySucceeded(OCRServiceSetup.RECORDID,AuthenticateMsg,'');
+      IF NOT AuthenticationSucceeded THEN BEGIN
+        SENDTRACETAG('00008K9',TelemetryCategoryTok,VERBOSITY::Warning,ConnectionFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        LogActivityFailed(OCRServiceSetup.RECORDID,AuthenticateMsg,ConnectionFailedErr); // throws error
+      END;
 
+      SENDTRACETAG('00008KA',TelemetryCategoryTok,VERBOSITY::Normal,ConnectionSucceedTxt,
+        DATACLASSIFICATION::SystemMetadata);
+
+      LogActivitySucceeded(OCRServiceSetup.RECORDID,AuthenticateMsg,'');
       EXIT(TRUE);
     END;
 
@@ -155,8 +194,11 @@
       XMLNode@1010 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       ResponseStr@1000 : InStream;
     BEGIN
-      IF NOT RsoGetRequest('accounts/rest/currentcustomer',ResponseStr) THEN
+      IF NOT RsoGetRequest('accounts/rest/currentcustomer',ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KB',TelemetryCategoryTok,VERBOSITY::Warning,GettingCurrentCustomerFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         ERROR(GETLASTERRORTEXT);
+      END;
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
       IF XMLDOMManagement.FindNode(XMLRootNode,'Id',XMLNode) THEN
         OCRServiceSetup."Customer ID" := COPYSTR(XMLNode.InnerText,1,MAXSTRLEN(OCRServiceSetup."Customer ID"));
@@ -164,7 +206,9 @@
         OCRServiceSetup."Customer Name" := COPYSTR(XMLNode.InnerText,1,MAXSTRLEN(OCRServiceSetup."Customer Name"));
       IF XMLDOMManagement.FindNode(XMLRootNode,'ActivationStatus',XMLNode) THEN
         OCRServiceSetup."Customer Status" := COPYSTR(XMLNode.InnerText,1,MAXSTRLEN(OCRServiceSetup."Customer Status"));
-      RsoGetRequest('users/rest/currentuser',ResponseStr);
+      IF NOT RsoGetRequest('users/rest/currentuser',ResponseStr) THEN
+        SENDTRACETAG('00008KC',TelemetryCategoryTok,VERBOSITY::Warning,GettingCurrentUserFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
 
       IF XMLDOMManagement.FindNode(XMLRootNode,'OrganizationId',XMLNode) THEN
@@ -185,7 +229,9 @@
       GetOcrServiceSetup(FALSE);
       OCRServiceSetup.TESTFIELD("Organization ID");
 
-      RsoGetRequest(STRSUBSTNO('accounts/rest/customers/%1/userconfiguration',OCRServiceSetup."Organization ID"),ResponseStr);
+      IF NOT RsoGetRequest(STRSUBSTNO('accounts/rest/customers/%1/userconfiguration',OCRServiceSetup."Organization ID"),ResponseStr) THEN
+        SENDTRACETAG('00008KD',TelemetryCategoryTok,VERBOSITY::Warning,GettingUserConfigurationFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
 
       OCRServiceDocumentTemplate.LOCKTABLE;
@@ -329,17 +375,29 @@
       ResponseStr@1001 : InStream;
       ResponseText@1002 : Text;
     BEGIN
-      IF NumberOfUploads < 1 THEN
+      IF NumberOfUploads < 1 THEN BEGIN
+        SENDTRACETAG('00008L9',TelemetryCategoryTok,VERBOSITY::Warning,InitializingUploadFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
+      END;
 
       // Initialize upload
-      RsoGetRequest(STRSUBSTNO('files/rest/requestupload?targetCount=%1',NumberOfUploads),ResponseStr);
+      IF NOT RsoGetRequest(STRSUBSTNO('files/rest/requestupload?targetCount=%1',NumberOfUploads),ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KE',TelemetryCategoryTok,VERBOSITY::Warning,InitializingUploadFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        LogActivityFailed(OCRServiceSetup.RECORDID,InitiateUploadMsg,'');
+        EXIT(FALSE);
+      END;
       ResponseStr.READTEXT(ResponseText);
       IF ResponseText = '' THEN BEGIN
+        SENDTRACETAG('00008KF',TelemetryCategoryTok,VERBOSITY::Warning,InitializingUploadFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         LogActivityFailed(OCRServiceSetup.RECORDID,InitiateUploadMsg,'');
         EXIT(FALSE);
       END;
 
+      SENDTRACETAG('00008KG',TelemetryCategoryTok,VERBOSITY::Normal,STRSUBSTNO(UploadTotalSuccessMsg,NumberOfUploads),
+        DATACLASSIFICATION::SystemMetadata);
       LogActivitySucceeded(OCRServiceSetup.RECORDID,InitiateUploadMsg,STRSUBSTNO(UploadTotalSuccessMsg,NumberOfUploads));
       EXIT(TRUE);
     END;
@@ -355,7 +413,14 @@
           'files/rest/image2?filename=%1&customerid=&batchexternalid=%2&buyerid=&documenttype=%3&sortingmethod=OneDocumentPerFile',
           URLEncode(FileName),ExternalReference,Template);
       HttpRequestURL := STRSUBSTNO('%1/%2',OCRServiceSetup."Service URL",APIPart);
-      EXIT(UploadFile(TempBlob,HttpRequestURL,'*/*','application/octet-stream',LoggingRecordId));
+      IF UploadFile(TempBlob,HttpRequestURL,'*/*','application/octet-stream',LoggingRecordId) THEN BEGIN
+        SENDTRACETAG('000089H',TelemetryCategoryTok,VERBOSITY::Normal,
+          OCRServiceUserSuccessfullyUploadedDocumentTxt,DATACLASSIFICATION::SystemMetadata);
+        EXIT(TRUE)
+      END;
+      SENDTRACETAG('000089I',TelemetryCategoryTok,VERBOSITY::Normal,
+        OCRServiceUserFailedToUploadDocumentTxt,DATACLASSIFICATION::SystemMetadata);
+      EXIT(FALSE);
     END;
 
     [Internal]
@@ -367,7 +432,14 @@
       GetOcrServiceSetup(TRUE);
       APIPart := STRSUBSTNO('documents/rest/%1/learningdocument',DocumentId);
       HttpRequestURL := STRSUBSTNO('%1/%2',OCRServiceSetup."Service URL",APIPart);
-      EXIT(UploadFile(TempBlob,HttpRequestURL,'','',LoggingRecordId));
+      IF UploadFile(TempBlob,HttpRequestURL,'','',LoggingRecordId) THEN BEGIN
+        SENDTRACETAG('000089J',TelemetryCategoryTok,VERBOSITY::Normal,
+          OCRServiceUserSuccessfullyUploadedLearningDocumentTxt,DATACLASSIFICATION::SystemMetadata);
+        EXIT(TRUE)
+      END;
+      SENDTRACETAG('000089K',TelemetryCategoryTok,VERBOSITY::Normal,
+        OCRServiceUserFailedToUploadLearningDocumentTxt,DATACLASSIFICATION::SystemMetadata);
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE UploadFile@39(VAR TempBlob@1001 : Record 99008535;HttpRequestURL@1002 : Text;HttpRequestReturnType@1003 : Text;HttpRequestContentType@1004 : Text;LoggingRecordId@1000 : RecordID) : Boolean;
@@ -379,8 +451,11 @@
       ResponseStr@1006 : InStream;
       ResponseText@1005 : Text;
     BEGIN
-      IF NOT TempBlob.Blob.HASVALUE THEN
+      IF NOT TempBlob.Blob.HASVALUE THEN BEGIN
+        SENDTRACETAG('00008KH',TelemetryCategoryTok,VERBOSITY::Error,NoFileContentTxt,
+          DATACLASSIFICATION::SystemMetadata);
         LogActivityFailed(LoggingRecordId,UploadFileMsg,NoFileContentErr); // throws error
+      END;
 
       GetOcrServiceSetup(TRUE);
 
@@ -399,6 +474,8 @@
 
       IF NOT HttpWebRequestMgt.GetResponse(ResponseStr,HttpStatusCode,ResponseHeaders) THEN BEGIN
         IF HttpWebRequestMgt.ProcessFaultXMLResponse('','/ServiceError/Message','','') THEN;
+        SENDTRACETAG('000089L',TelemetryCategoryTok,VERBOSITY::Error,
+          UploadFileFailedWithNoResponseMsg,DATACLASSIFICATION::SystemMetadata);
         LogActivityFailed(LoggingRecordId,UploadFileMsg,'');
         EXIT(FALSE); // in case error text is empty
       END;
@@ -406,20 +483,27 @@
       ResponseStr.READTEXT(ResponseText);
 
       IF ResponseText = '<BoolValue xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Value>true</Value></BoolValue>' THEN BEGIN
+        SENDTRACETAG('00008KI',TelemetryCategoryTok,VERBOSITY::Normal,UploadFileSucceedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         LogActivitySucceeded(LoggingRecordId,UploadFileMsg,'');
         IF GUIALLOWED AND (NOT OfficeMgt.IsAvailable) THEN
           MESSAGE(UploadSuccessMsg);
         EXIT(TRUE);
       END;
 
-      LogActivityFailed(LoggingRecordId,UploadFileMsg,STRSUBSTNO(UploadFileFailedMsg,ResponseText));
+      SENDTRACETAG('000089M',TelemetryCategoryTok,VERBOSITY::Error,
+        STRSUBSTNO(UploadFileFailedTelemetryMsg,ResponseText),DATACLASSIFICATION::SystemMetadata);
+      LogActivityFailed(LoggingRecordId,UploadFileMsg,STRSUBSTNO(UploadFileFailedMsg,ResponseText)); // throws error
     END;
 
     [Internal]
     PROCEDURE UploadAttachment@21(VAR TempBlob@1008 : Record 99008535;FileName@1010 : Text;ExternalReference@1014 : Text[50];Template@1000 : Code[20];RelatedRecordId@1001 : RecordID) : Boolean;
     BEGIN
-      IF NOT TempBlob.Blob.HASVALUE THEN
+      IF NOT TempBlob.Blob.HASVALUE THEN BEGIN
+        SENDTRACETAG('00008LA',TelemetryCategoryTok,VERBOSITY::Error,NoFileContentTxt,
+          DATACLASSIFICATION::SystemMetadata);
         ERROR(NoFileContentErr);
+      END;
 
       IF NOT StartUpload(1) THEN
         EXIT(FALSE);
@@ -581,7 +665,12 @@
     [Internal]
     PROCEDURE GetDocumentList@15(VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
-      EXIT(RsoGetRequest('currentuser/documents?pageIndex=0&pageSize=1000',ResponseStr));
+      IF NOT RsoGetRequest('currentuser/documents?pageIndex=0&pageSize=1000',ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KJ',TelemetryCategoryTok,VERBOSITY::Warning,GettingDocumentsForUserFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
     END;
 
     [Internal]
@@ -599,7 +688,9 @@
     BEGIN
       GetOcrServiceSetup(TRUE);
 
-      RsoGetRequest(STRSUBSTNO('documents/rest/customers/%1/outputdocuments',OCRServiceSetup."Customer ID"),ResponseStr);
+      IF NOT RsoGetRequest(STRSUBSTNO('documents/rest/customers/%1/outputdocuments',OCRServiceSetup."Customer ID"),ResponseStr) THEN
+        SENDTRACETAG('00008KK',TelemetryCategoryTok,VERBOSITY::Warning,GettingDocumentsForCustomerFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
 
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
 
@@ -610,17 +701,25 @@
           FOREACH ChildNode IN XMLNode.SelectNodes('DocumentId') DO BEGIN
             DocId := ChildNode.InnerText;
 
-            IF NOT TypeHelper.IsMatch(DocId,'^[a-zA-Z0-9\-\{\}]*$') THEN
+            IF NOT TypeHelper.IsMatch(DocId,'^[a-zA-Z0-9\-\{\}]*$') THEN BEGIN
+              SENDTRACETAG('00008LB',TelemetryCategoryTok,VERBOSITY::Warning,InvalidDocumentIdTxt,
+                DATACLASSIFICATION::SystemMetadata);
               ERROR(NotValidDocIDErr,DocId);
+            END;
 
             DocCount += DownloadDocument(ExternalBatchId,DocId);
 
             IF DocCount > GetMaxDocDownloadCount THEN BEGIN
+              SENDTRACETAG('00008KL',TelemetryCategoryTok,VERBOSITY::Normal,STRSUBSTNO(DocumentsDownloadedTxt,DocCount),
+                DATACLASSIFICATION::SystemMetadata);
               LogActivitySucceeded(OCRServiceSetup.RECORDID,GetNewDocumentsMsg,STRSUBSTNO(NewDocumentsTotalMsg,DocCount));
               EXIT(DocCount);
             END;
           END;
       END;
+
+      SENDTRACETAG('00008KM',TelemetryCategoryTok,VERBOSITY::Normal,STRSUBSTNO(DocumentsDownloadedTxt,DocCount),
+        DATACLASSIFICATION::SystemMetadata);
 
       LogActivitySucceeded(OCRServiceSetup.RECORDID,GetNewDocumentsMsg,STRSUBSTNO(NewDocumentsTotalMsg,DocCount));
 
@@ -688,8 +787,11 @@
       IncomingDocument@1000 : Record 130;
       Status@1001 : Integer;
     BEGIN
-      IF IncomingDocumentAttachment."External Document Reference" = '' THEN
+      IF IncomingDocumentAttachment."External Document Reference" = '' THEN BEGIN
+        SENDTRACETAG('00008LC',TelemetryCategoryTok,VERBOSITY::Warning,DocumentNotUploadedTxt,
+          DATACLASSIFICATION::SystemMetadata);
         ERROR(NotUploadedErr);
+      END;
 
       IF GetDocuments(IncomingDocumentAttachment."External Document Reference") > 0 THEN
         Status := IncomingDocument."OCR Status"::Success
@@ -714,7 +816,7 @@
       EXIT(Status);
     END;
 
-    LOCAL PROCEDURE GetBatchDocuments@42(VAR XMLRootNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";BatchFilter@1001 : Text);
+    LOCAL PROCEDURE GetBatchDocuments@42(VAR XMLRootNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";BatchFilter@1001 : Text) : Boolean;
     VAR
       XMLDOMManagement@1007 : Codeunit 6224;
       ResponseStr@1005 : InStream;
@@ -727,11 +829,16 @@
       Path := STRSUBSTNO(
           'documents/rest/customers/%1/batches/%2/documents?pageIndex=%3&pageSize=%4',OCRServiceSetup."Customer ID",
           BatchFilter,CurrentPage,PageSize);
-      RsoGetRequest(Path,ResponseStr);
+      IF NOT RsoGetRequest(Path,ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KN',TelemetryCategoryTok,VERBOSITY::Warning,GettingBatchDocumentsFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
+      EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE GetBatchesApi@79(VAR XMLRootNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";ExternalBatchFilter@1001 : Text);
+    LOCAL PROCEDURE GetBatchesApi@79(VAR XMLRootNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";ExternalBatchFilter@1001 : Text) : Boolean;
     VAR
       XMLDOMManagement@1007 : Codeunit 6224;
       ResponseStr@1005 : InStream;
@@ -750,11 +857,17 @@
             'documents/rest/customers/%1/batches?pageIndex=%2&pageSize=%3&excludeProcessed=1',OCRServiceSetup."Customer ID",
             CurrentPage,PageSize);
 
-      RsoGetRequest(Path,ResponseStr);
+      IF NOT RsoGetRequest(Path,ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KO',TelemetryCategoryTok,VERBOSITY::Warning,GettingBatchesFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
       XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode);
+      EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE GetBatches@48(VAR TempIncomingDocumentAttachment@1011 : TEMPORARY Record 133;ExternalBatchFilter@1001 : Text);
+    LOCAL PROCEDURE GetBatches@48(VAR TempIncomingDocumentAttachment@1011 : TEMPORARY Record 133;ExternalBatchFilter@1001 : Text) : Boolean;
     VAR
       IncomingDocument@1010 : Record 130;
       XMLDOMManagement@1007 : Codeunit 6224;
@@ -764,8 +877,14 @@
       TotalPages@1002 : Integer;
     BEGIN
       REPEAT
-        GetBatchesApi(XMLRootNode,ExternalBatchFilter);
-        EVALUATE(TotalPages,XMLDOMManagement.FindNodeText(XMLRootNode,'//PageCount'));
+        IF NOT GetBatchesApi(XMLRootNode,ExternalBatchFilter) THEN
+          EXIT(FALSE);
+
+        IF NOT EVALUATE(TotalPages,XMLDOMManagement.FindNodeText(XMLRootNode,'//PageCount')) THEN BEGIN
+          SENDTRACETAG('00008LD',TelemetryCategoryTok,VERBOSITY::Warning,GettingBatchesFailedTxt,
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT(FALSE);
+        END;
 
         XMLDOMManagement.FindNode(XMLRootNode,'//Batches',XMLRootNode);
         FindDocumentFromList(XMLRootNode,TempIncomingDocumentAttachment);
@@ -778,6 +897,8 @@
           IncomingDocument.GET(TempIncomingDocumentAttachment."Incoming Document Entry No.");
           SendIncomingDocumentToOCR.SetStatusToFailed(IncomingDocument);
         UNTIL TempIncomingDocumentAttachment.NEXT = 0;
+
+      EXIT(TRUE);
     END;
 
     [Internal]
@@ -790,10 +911,14 @@
     BEGIN
       GetOcrServiceSetup(TRUE);
 
-      GetBatchesApi(XMLRootNode,ExternalBatchFilter);
+      IF NOT GetBatchesApi(XMLRootNode,ExternalBatchFilter) THEN
+        EXIT('');
+
       BatchID := XMLDOMManagement.FindNodeText(XMLRootNode,'/PagedBatches/Batches/Batch/Id');
 
-      GetBatchDocuments(XMLRootNode,BatchID);
+      IF NOT GetBatchDocuments(XMLRootNode,BatchID) THEN
+        EXIT('');
+
       DocumentID := XMLDOMManagement.FindNodeText(XMLRootNode,'/PagedDocuments/Documents/Document/Id');
 
       EXIT(DocumentID);
@@ -811,8 +936,14 @@
       AttachmentName@1001 : Text[250];
       ContentType@1008 : Text[50];
     BEGIN
-      RsoGetRequest(STRSUBSTNO('documents/rest/%1',DocId),ResponseStr);
+      IF NOT RsoGetRequest(STRSUBSTNO('documents/rest/%1',DocId),ResponseStr) THEN BEGIN
+        SENDTRACETAG('00008KP',TelemetryCategoryTok,VERBOSITY::Warning,OCRServiceUserFailedToDownloadDocumentTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(0);
+      END;
       IF NOT XMLDOMManagement.LoadXMLNodeFromInStream(ResponseStr,XMLRootNode) THEN BEGIN
+        SENDTRACETAG('000089N',TelemetryCategoryTok,VERBOSITY::Warning,
+          OCRServiceUserFailedToDownloadDocumentTxt,DATACLASSIFICATION::SystemMetadata);
         LogActivityFailed(OCRServiceSetup.RECORDID,GetDocumentMsg,'');
         EXIT(0);
       END;
@@ -820,16 +951,25 @@
       IF ExternalBatchId <> '' THEN
         IncomingDocumentAttachment.SETRANGE("External Document Reference",ExternalBatchId);
       IF (ExternalBatchId <> '') AND IncomingDocumentAttachment.FINDFIRST THEN BEGIN
+        SENDTRACETAG('00008KQ',TelemetryCategoryTok,VERBOSITY::Normal,UpdatingIncomingDocumentTxt,
+          DATACLASSIFICATION::SystemMetadata);
         IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.");
         AttachmentName := IncomingDocumentAttachment.Name;
       END ELSE BEGIN  // New Incoming Document
+        SENDTRACETAG('00008KR',TelemetryCategoryTok,VERBOSITY::Normal,InsertingIncomingDocumentTxt,
+          DATACLASSIFICATION::SystemMetadata);
         AttachmentName := COPYSTR(XMLDOMManagement.FindNodeText(XMLRootNode,'OriginalFilename'),1,MAXSTRLEN(AttachmentName));
         IncomingDocument.INIT;
         IncomingDocument.CreateIncomingDocument(AttachmentName,'');
         IncomingDocumentAttachment.SETRANGE("External Document Reference");
-        IF RsoGetRequestBinary(STRSUBSTNO('documents/rest/file/%1/image',DocId),ImageInStr,ContentType) THEN
-          IncomingDocument.AddAttachmentFromStream(
-            IncomingDocumentAttachment,AttachmentName,GetExtensionFromContentType(AttachmentName,ContentType),ImageInStr);
+        IF NOT RsoGetRequestBinary(STRSUBSTNO('documents/rest/file/%1/image',DocId),ImageInStr,ContentType) THEN BEGIN
+          SENDTRACETAG('00008KS',TelemetryCategoryTok,VERBOSITY::Warning,OCRServiceUserFailedToDownloadDocumentTxt,
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT(0);
+        END;
+
+        IncomingDocument.AddAttachmentFromStream(
+          IncomingDocumentAttachment,AttachmentName,GetExtensionFromContentType(AttachmentName,ContentType),ImageInStr);
       END;
       IncomingDocument.CheckNotCreated;
       IncomingDocumentAttachment.SETRANGE("External Document Reference");
@@ -843,11 +983,21 @@
       SendIncomingDocumentToOCR.SetStatusToReceived(IncomingDocument);
 
       UpdateIncomingDocWithOCRData(IncomingDocument,XMLRootNode);
+      SENDTRACETAG('000089O',TelemetryCategoryTok,VERBOSITY::Normal,
+        OCRServiceUserSuccessfullyDownloadedDocumentTxt,DATACLASSIFICATION::SystemMetadata);
       LogActivitySucceeded(IncomingDocument.RECORDID,GetDocumentMsg,STRSUBSTNO(DocumentDownloadedTxt,DocId));
 
-      RsoPutRequest(
-        STRSUBSTNO('documents/rest/%1/downloaded',DocId),
-        '<UploadDataCollection xmlns:i="http://www.w3.org/2001/XMLSchema-instance" />',ResponseStr);
+      IF NOT RsoPutRequest(
+           STRSUBSTNO('documents/rest/%1/downloaded',DocId),
+           '<UploadDataCollection xmlns:i="http://www.w3.org/2001/XMLSchema-instance" />',ResponseStr)
+      THEN BEGIN
+        SENDTRACETAG('00008KU',TelemetryCategoryTok,VERBOSITY::Warning,RegisteringDownloadFailedTxt,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(0);
+      END;
+
+      SENDTRACETAG('00008KV',TelemetryCategoryTok,VERBOSITY::Normal,RegisteringDownloadSucceedTxt,
+        DATACLASSIFICATION::SystemMetadata);
       LogActivitySucceeded(IncomingDocument.RECORDID,GetDocumentConfirmMsg,STRSUBSTNO(DocumentDownloadedTxt,DocId));
       EXIT(1);
     END;
@@ -866,8 +1016,12 @@
         IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Entry No.");
         IncomingDocumentAttachment.SETRANGE("Generated from OCR",TRUE);
         IncomingDocumentAttachment.SETRANGE(Default,TRUE);
-        IF NOT IncomingDocumentAttachment.FINDFIRST THEN
+        IF NOT IncomingDocumentAttachment.FINDFIRST THEN BEGIN
+          SENDTRACETAG('00008KT',TelemetryCategoryTok,VERBOSITY::Warning,CannotFindAttachmentTxt,
+            DATACLASSIFICATION::SystemMetadata);
           EXIT;
+        END;
+
         IncomingDocumentAttachment.ExtractHeaderFields(XMLRootNode,IncomingDocument);
         GET("Entry No.");
 
@@ -875,6 +1029,8 @@
            'true'
         THEN
           "Document Type" := "Document Type"::"Purchase Credit Memo";
+
+        "OCR Track ID" := COPYSTR(XMLDOMManagement.FindNodeText(XMLRootNode,'TrackId'),1,MAXSTRLEN("OCR Track ID"));
 
         IF NOT ISNULLGUID("Vendor Id") THEN BEGIN
           Vendor.SETRANGE(Id,"Vendor Id");
@@ -1111,6 +1267,22 @@
       IF STRPOS(ContentType,'application/pdf') <> 0 THEN
         EXIT('pdf');
       EXIT(FileManagement.GetExtension(AttachmentName));
+    END;
+
+    [EventSubscriber(Table,130,OnAfterCreateGenJnlLineFromIncomingDocSuccess)]
+    LOCAL PROCEDURE LogTelemetryOnAfterCreateGenJnlLineFromIncomingDocSuccess@55(VAR IncomingDocument@1000 : Record 130);
+    BEGIN
+      IF IncomingDocument."OCR Status" = IncomingDocument."OCR Status"::Success THEN
+        SENDTRACETAG('000089P',TelemetryCategoryTok,VERBOSITY::Normal,
+          OCRServiceUserCreatedGenJnlLineOutOfOCRedDocumentTxt,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Codeunit,132,OnAfterCreateDocFromIncomingDocSuccess)]
+    LOCAL PROCEDURE LogTelemetryOnAfterCreateDocFromIncomingDocSuccess@53(VAR IncomingDocument@1000 : Record 130);
+    BEGIN
+      IF IncomingDocument."OCR Status" = IncomingDocument."OCR Status"::Success THEN
+        SENDTRACETAG('000089Q',TelemetryCategoryTok,VERBOSITY::Normal,
+          OCRServiceUserCreatedInvoiceOutOfOCRedDocumentTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -49,11 +49,8 @@
 
     OnNewRecord=BEGIN
                   InitType;
+                  SetDefaultType;
 
-                  // Default to Item for the first line and to previous line type for the others
-                  IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
-                    IF xRec."Document No." = '' THEN
-                      Type := Type::Item;
                   CLEAR(ShortcutDimCode);
                   UpdateTypeText;
                 END;
@@ -574,6 +571,7 @@
                 Visible=FALSE;
                 OnValidate=BEGIN
                              NoOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
@@ -612,6 +610,7 @@
                 Visible=FALSE;
                 OnValidate=BEGIN
                              VariantCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -641,7 +640,11 @@
                            ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
@@ -690,10 +693,11 @@
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=LocationCodeVisible;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              LocationCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=LocationCodeMandatory;
@@ -723,8 +727,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
                              DeltaUpdateTotals;
@@ -800,8 +804,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -814,8 +818,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -827,8 +831,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -897,7 +901,11 @@
                            ENU=Specifies the total calculated invoice discount amount for the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Discount Amount";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den tatsächlichen Rechnungsrabattbetrag an, der in der nächsten Rechnung für die Zeile gebucht wird.;
@@ -1209,7 +1217,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible3;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                             ValidateShortcutDimension(3);
                            END;
                             }
 
@@ -1223,7 +1231,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible4;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                             ValidateShortcutDimension(4);
                            END;
                             }
 
@@ -1237,7 +1245,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible5;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                             ValidateShortcutDimension(5);
                            END;
                             }
 
@@ -1251,7 +1259,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible6;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                             ValidateShortcutDimension(6);
                            END;
                             }
 
@@ -1265,7 +1273,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible7;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                             ValidateShortcutDimension(7);
                            END;
                             }
 
@@ -1279,7 +1287,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible8;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                             ValidateShortcutDimension(8);
                            END;
                             }
 
@@ -1715,6 +1723,8 @@
     LOCAL PROCEDURE DeltaUpdateTotals@2();
     BEGIN
       DocumentTotals.SalesDeltaUpdateTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      CurrPage.SAVERECORD;
+      SendLineInvoiceDiscountResetNotification;
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@18();
@@ -1723,7 +1733,7 @@
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
@@ -1763,13 +1773,45 @@
       CLEAR(DimMgt);
     END;
 
-    [Integration]
+    LOCAL PROCEDURE SetDefaultType@31();
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetDefaultType(Rec,xRec,IsHandled);
+      IF NOT IsHandled THEN // Set default type Item
+        IF ApplicationAreaMgmtFacade.IsFoundationEnabled THEN
+          IF xRec."Document No." = '' THEN
+            Type := Type::Item;
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimension@8(DimIndex@1001 : Integer);
+    VAR
+      AssembleToOrderLink@1000 : Record 904;
+    BEGIN
+      ValidateShortcutDimCode(DimIndex,ShortcutDimCode[DimIndex]);
+      AssembleToOrderLink.UpdateAsmDimFromSalesLine(Rec);
+
+      OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,DimIndex);
+    END;
+
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnAfterQuantityOnAfterValidate@23(VAR SalesLine@1000 : Record 37;xSalesLine@1001 : Record 37);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@27(VAR SalesLine@1000 : Record 37;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@25(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetDefaultType@38(VAR SalesLine@1000 : Record 37;VAR xSalesLine@1001 : Record 37;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

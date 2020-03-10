@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -31,7 +31,8 @@
             IF NOT PrinterSelection.GET(USERID,0) THEN
               IF PrinterSelection.GET('',0) THEN;
       PrinterName := PrinterSelection."Printer Name";
-      OnAfterGetPrinterName(ReportID,PrinterName)
+
+      OnAfterGetPrinterName(ReportID,PrinterName,PrinterSelection);
     END;
 
     [EventSubscriber(Codeunit,2000000005,GetPaperTrayForReport)]
@@ -82,11 +83,11 @@
     [EventSubscriber(Codeunit,2000000005,SubstituteReport)]
     LOCAL PROCEDURE SubstituteReport@11(ReportId@1000 : Integer;RunMode@1001 : 'Normal,ParametersOnly,Execute,Print,SaveAs,RunModal';RequestPageXml@1002 : Text;RecordRef@1003 : RecordRef;VAR NewReportId@1004 : Integer);
     BEGIN
-      OnAfterSubstituteReport(ReportId,NewReportId);
+      OnAfterSubstituteReport(ReportId,RunMode,RequestPageXml,RecordRef,NewReportId);
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetPrinterName@6(ReportID@1000 : Integer;VAR PrinterName@1001 : Text[250]);
+    LOCAL PROCEDURE OnAfterGetPrinterName@6(ReportID@1000 : Integer;VAR PrinterName@1001 : Text[250];PrinterSelection@1002 : Record 78);
     BEGIN
     END;
 
@@ -101,7 +102,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSubstituteReport@14(ReportId@1000 : Integer;VAR NewReportId@1001 : Integer);
+    LOCAL PROCEDURE OnAfterSubstituteReport@14(ReportId@1000 : Integer;RunMode@1003 : 'Normal,ParametersOnly,Execute,Print,SaveAs,RunModal';RequestPageXml@1002 : Text;RecordRef@1004 : RecordRef;VAR NewReportId@1001 : Integer);
     BEGIN
     END;
 

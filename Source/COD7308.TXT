@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       TempWhseWkshLine@1017 : TEMPORARY Record 7326;
       ItemUnitOfMeasure@1009 : Record 5404;
       Location@1003 : Record 14;
+      UOMMgt@1005 : Codeunit 5402;
       WhseWkshTemplateName@1016 : Code[10];
       WhseWkshName@1015 : Code[10];
       LocationCode@1018 : Code[10];
@@ -174,12 +175,11 @@
       TempWhseWkshLine."Qty. per Unit of Measure" := ToBinContent."Qty. per Unit of Measure";
       TempWhseWkshLine."Item No." := ToBinContent."Item No.";
       TempWhseWkshLine.VALIDATE("Variant Code",ToBinContent."Variant Code");
-      TempWhseWkshLine.VALIDATE(Quantity,ROUND(MovementQtyBase / ToBinContent."Qty. per Unit of Measure",0.00001));
+      TempWhseWkshLine.VALIDATE(Quantity,ROUND(MovementQtyBase / ToBinContent."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
 
       TempWhseWkshLine."Qty. (Base)" := MovementQtyBase;
       TempWhseWkshLine."Qty. Outstanding (Base)" := MovementQtyBase;
       TempWhseWkshLine."Qty. to Handle (Base)" := MovementQtyBase;
-      TempWhseWkshLine."Qty. Handled (Base)" := MovementQtyBase;
 
       TempWhseWkshLine."Whse. Document Type" := TempWhseWkshLine."Whse. Document Type"::"Whse. Mov.-Worksheet";
       TempWhseWkshLine."Whse. Document No." := WhseWkshName;
@@ -279,7 +279,14 @@
       LNRequired@1001 : Boolean;
       SNRequired@1002 : Boolean;
       EntriesExist@1005 : Boolean;
+      IsHandled@1006 : Boolean;
+      Result@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePickAccordingToFEFO(Location,ItemNo,VariantCode,IsHandled,Result);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF NOT Location."Pick According to FEFO" THEN
         EXIT(FALSE);
 
@@ -294,6 +301,11 @@
         EXIT(TRUE);
 
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePickAccordingToFEFO@5(Location@1000 : Record 14;ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];VAR Result@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     BEGIN

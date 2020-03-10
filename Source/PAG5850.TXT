@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -209,8 +209,11 @@
       FromReturnRcptLine@1004 : Record 6661;
       SalesDocType@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
     BEGIN
+      OnBeforeCopyLineToDoc(CopyDocMgt);
+
       ToSalesHeader.TESTFIELD(Status,ToSalesHeader.Status::Open);
       LinesNotCopied := 0;
+
       CASE CurrentMenuType OF
         0:
           BEGIN
@@ -258,6 +261,12 @@
       SetSubMenu(NewMenuType,TRUE);
       OldMenuType := NewMenuType;
       CurrentMenuType := NewMenuType;
+    END;
+
+    [External]
+    PROCEDURE GetCurrentMenuType@8() : Integer;
+    BEGIN
+      EXIT(CurrentMenuType);
     END;
 
     LOCAL PROCEDURE SetSubMenu@2(MenuType@1000 : Integer;Visible@1001 : Boolean);
@@ -362,6 +371,11 @@
       SalesCrMemoHeader.SETRANGE("Sell-to Customer No.","No.");
       SalesCrMemoHeader.SETRANGE("Prepayment Credit Memo",TRUE);
       EXIT(SalesCrMemoHeader.COUNT);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyLineToDoc@7(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    BEGIN
     END;
 
     BEGIN

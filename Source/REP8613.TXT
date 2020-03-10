@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -83,6 +83,9 @@
                                       ItemJnlLine."Posting Date" := PostingDate;
                                     END;
 
+                                    IF (ItemJnlLine."Document No." = '') AND (DocumentNo <> '') THEN
+                                      ItemJnlLine.VALIDATE("Document No.",DocumentNo);
+
                                     IF NOT ItemJnlLine.INSERT(TRUE) THEN
                                       ItemJnlLine.MODIFY(TRUE);
                                   END;
@@ -121,6 +124,15 @@
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=EntryTypes }
 
+      { 1   ;2   ;Field     ;
+                  Name=DocumentNo;
+                  CaptionML=[DEU=Belegnr.;
+                             ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Standardbelegnummer der Buch.-Blattzeile an.;
+                             ENU=Specifies the default document number of the journal line.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=DocumentNo }
+
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
@@ -148,7 +160,7 @@
                              ENU=Specifies the journal template that the item journal is based on.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=JournalTemplate;
-                  TableRelation="Gen. Journal Batch".Name;
+                  TableRelation="Item Journal Template".Name;
                   OnValidate=BEGIN
                                CheckJournalTemplate;
                              END;
@@ -236,6 +248,7 @@
       ItemJnlBatch@1006 : Record 233;
       LastItemJnlLine@1012 : Record 83;
       ItemJnlLine@1011 : Record 83;
+      UOMMgt@1010 : Codeunit 5402;
       EntryTypes@1000 : 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.';
       PostingDate@1001 : Date;
       DocumentDate@1002 : Date;
@@ -247,6 +260,7 @@
       Text002@1017 : TextConst 'DEU=Der Artikel Buch.-Blattname ist leer.;ENU=Item Journal Batch name is blank.';
       Text004@1005 : TextConst 'DEU=Die Artikel Buch.-Blattzeilen wurden erfolgreich erstellt.;ENU=Item Journal lines are successfully created.';
       PostingDateIsEmptyErr@1009 : TextConst 'DEU=Das Buchungsdatum ist leer.;ENU=The Posting Date is empty.';
+      DocumentNo@1020 : Code[20];
 
     LOCAL PROCEDURE GetStandardJournalLine@3() : Boolean;
     VAR
@@ -295,7 +309,8 @@
       ELSE
         ItemJnlLine."Invoiced Quantity" := ItemJnlLine.Quantity;
       ItemJnlLine.TESTFIELD("Qty. per Unit of Measure");
-      ItemJnlLine."Invoiced Qty. (Base)" := ROUND(ItemJnlLine."Invoiced Quantity" * ItemJnlLine."Qty. per Unit of Measure",0.00001);
+      ItemJnlLine."Invoiced Qty. (Base)" :=
+        ROUND(ItemJnlLine."Invoiced Quantity" * ItemJnlLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
       ItemJnlLine.INSERT(TRUE);
 
@@ -316,6 +331,12 @@
       JournalTemplate := JournalTemplateFrom;
       BatchName := BatchNameFrom;
       TemplateCode := TemplateCodeFrom;
+    END;
+
+    [External]
+    PROCEDURE SetDefaultDocumentNo@5(NewDocumentNo@1000 : Code[20]);
+    BEGIN
+      DocumentNo := NewDocumentNo;
     END;
 
     LOCAL PROCEDURE CheckPostingDate@24();

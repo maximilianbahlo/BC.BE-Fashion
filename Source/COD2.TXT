@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
+    Version List=NAVW114.03,NAVDACH14.03,NAVDE14.03;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
             Window@1002 : Dialog;
           BEGIN
             Window.OPEN(Text000);
+
+            OnBeforeOnRun;
 
             InitSetupTables;
             AddOnIntegrMgt.InitMfgSetup;
@@ -908,6 +910,11 @@
 
       IF ExperienceTier <> ExperienceTierSetup.FIELDCAPTION(Custom) THEN
         ApplicationAreaMgmtFacade.RefreshExperienceTierCurrentCompany;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@2();
+    BEGIN
     END;
 
     [Integration]

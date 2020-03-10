@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -37,10 +37,6 @@
                            ENU=Specifies the name of the record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
-
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Balance before Posting" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Bewegung auf dem Bankkonto fest, die erfolgt, wenn Sie das Buch.-Blatt buchen.;
@@ -129,9 +125,7 @@
       "No." := GLAcc."No.";
       Name := GLAcc.Name;
       "Balance after Posting" := GLAcc."Balance at Date";
-      // gbedv EA -------------------------------------------------- BEGIN
-      "OPP Balance before Posting" := GLAcc."Balance at Date";
-      // gbedv EA -------------------------------------------------- END
+      OnBeforeGLAccNetChangeInsert(Rec);
       INSERT;
     END;
 
@@ -151,16 +145,12 @@
       Rec := OldGLAccountNetChange;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGLAccNetChangeInsert@3(VAR GLAccountNetChange@1000 : Record 269);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.07.15   - new Fields added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

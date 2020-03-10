@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -1052,6 +1052,8 @@
               SETRANGE("Item Ledger Entry Type Filter","Item Ledger Entry Type Filter"::Sale);
               SETRANGE("Item Charge No. Filter",DimCodeBuf.Code);
             END;
+          ELSE
+            OnSetFiltersElseCase(ItemBuffer,DimCodeBuf);
         END;
         IF GETFILTER("Item Ledger Entry Type Filter") = '' THEN
           SETFILTER(
@@ -1154,7 +1156,7 @@
         SetFilters(ItemBuffer,1);
       ItemBuffer.SETRANGE("Item Ledger Entry Type Filter");
 
-      COPYValueEntryFILTERS(ValueEntry);
+      CopyValueEntryFilters(ValueEntry);
       IF ValueEntry.FINDSET THEN
         REPEAT
           CASE ValueEntry."Document Type" OF
@@ -1250,7 +1252,7 @@
       NameIndent := Indentation;
     END;
 
-    LOCAL PROCEDURE COPYValueEntryFILTERS@1(VAR ValueEntry@1000 : Record 5802);
+    LOCAL PROCEDURE CopyValueEntryFilters@1(VAR ValueEntry@1000 : Record 5802);
     BEGIN
       ValueEntry.SETFILTER("Item No.",ItemFilter);
       ValueEntry.SETFILTER("Variant Code",VariantFilter);
@@ -1282,6 +1284,11 @@
     LOCAL PROCEDURE FormatStr@8() : Text;
     BEGIN
       EXIT(RoundingFactorFormatString);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetFiltersElseCase@2(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR DimensionCodeBuffer@1001 : Record 367);
+    BEGIN
     END;
 
     BEGIN

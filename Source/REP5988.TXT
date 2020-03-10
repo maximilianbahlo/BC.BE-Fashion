@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -142,6 +142,8 @@
                                     ServItemLine.SETRANGE("Document No.",ServHeader."No.");
                                     ServItemLine.SETRANGE("Contract No.","Contract No.");
                                     ServItemLine.SETRANGE("Contract Line No.","Line No.");
+                                    OnBeforeFindServiceItemLine(
+                                      ServItemLine,"Service Contract Header","Service Contract Line",ServHeader);
                                     IF ServItemLine.FINDFIRST THEN
                                       CurrReport.SKIP;
                                   END;
@@ -252,6 +254,11 @@
     BEGIN
       StartDate := LocalStartDate;
       EndDate := LocalEndDate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindServiceItemLine@2(VAR ServiceItemLine@1001 : Record 5901;ServiceContractHeader@1000 : Record 5965;ServiceContractLine@1002 : Record 5964;ServiceHeader@1003 : Record 5900);
+    BEGIN
     END;
 
     BEGIN

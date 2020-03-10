@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -352,7 +352,7 @@
     PROCEDURE SetLastDateTimeModified@37();
     VAR
       Item@1001 : Record 27;
-      DateFilterCalc@1000 : Codeunit 358;
+      DotNet_DateTimeOffset@1000 : Codeunit 3006;
       CombinedDateTime@1002 : DateTime;
     BEGIN
       Item.SETRANGE("Last DateTime Modified",0DT);
@@ -361,7 +361,7 @@
 
       REPEAT
         CombinedDateTime := CREATEDATETIME(Item."Last Date Modified",Item."Last Time Modified");
-        Item."Last DateTime Modified" := DateFilterCalc.ConvertToUtcDateTime(CombinedDateTime);
+        Item."Last DateTime Modified" := DotNet_DateTimeOffset.ConvertToUtcDateTime(CombinedDateTime);
         Item.MODIFY;
       UNTIL Item.NEXT = 0;
     END;

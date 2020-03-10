@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -438,7 +438,6 @@
     VAR
       DeferralHeader@1005 : Record 1701;
       DeferralTemplate@1003 : Record 1700;
-      DeferralDescription@1000 : Text[100];
     BEGIN
       IF DeferralCode = '' THEN
         // If the user cleared the deferral code, we should remove the saved schedule...
@@ -450,15 +449,12 @@
         IF LineNo <> 0 THEN
           IF DeferralTemplate.GET(DeferralCode) THEN BEGIN
             ValidateDeferralTemplate(DeferralTemplate);
-            IF GenJnlBatchName <> '' THEN
-              DeferralDescription := GenJnlBatchName + '-' + COPYSTR(Description,1,30)
-            ELSE
-              DeferralDescription := DocumentNo + '-' + COPYSTR(Description,1,30);
 
             CreateDeferralSchedule(DeferralCode,DeferralDocType,
               GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo,Amount,
               DeferralTemplate."Calc. Method",PostingDate,DeferralTemplate."No. of Periods",
-              TRUE,DeferralDescription,AdjustStartDate,CurrencyCode);
+              TRUE,GetDeferralDescription(GenJnlBatchName,DocumentNo,Description),
+              AdjustStartDate,CurrencyCode);
           END;
     END;
 
@@ -567,7 +563,6 @@
       DeferralHeader@1005 : Record 1701;
       DeferralLine@1004 : Record 1702;
       DeferralTemplate@1003 : Record 1700;
-      DeferralDescription@1000 : Text[100];
     BEGIN
       DeferralHeader.INIT;
       DeferralLine.INIT;
@@ -578,14 +573,11 @@
         IF LineNo <> 0 THEN
           IF DeferralTemplate.GET(DeferralCode) THEN BEGIN
             ValidateDeferralTemplate(DeferralTemplate);
-            IF GenJnlBatchName <> '' THEN
-              DeferralDescription := GenJnlBatchName + '-' + COPYSTR(Description,1,30)
-            ELSE
-              DeferralDescription := DocumentNo + '-' + COPYSTR(Description,1,30);
+
             CreateDeferralSchedule(DeferralCode,DeferralDocType,
               GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo,Amount,
               DeferralTemplate."Calc. Method",PostingDate,DeferralTemplate."No. of Periods",
-              TRUE,DeferralDescription,TRUE,CurrencyCode);
+              TRUE,GetDeferralDescription(GenJnlBatchName,DocumentNo,Description),TRUE,CurrencyCode);
           END;
     END;
 
@@ -608,7 +600,6 @@
       DeferralTemplate@1007 : Record 1700;
       DeferralHeader@1008 : Record 1701;
       DeferralSchedule@1012 : Page 1702;
-      DeferralDescription@1009 : Text[100];
       Changed@1013 : Boolean;
     BEGIN
       IF DeferralCode = '' THEN
@@ -621,14 +612,10 @@
             Changed := DeferralSchedule.GetParameter;
             CLEAR(DeferralSchedule);
           END ELSE BEGIN
-            IF GenJnlBatchName <> '' THEN
-              DeferralDescription := GenJnlBatchName + '-' + COPYSTR(Description,1,30)
-            ELSE
-              DeferralDescription := DocumentNo + '-' + COPYSTR(Description,1,30);
             CreateDeferralSchedule(DeferralCode,DeferralDocType,
               GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo,Amount,
-              DeferralTemplate."Calc. Method",PostingDate,DeferralTemplate."No. of Periods",TRUE,DeferralDescription,TRUE,
-              CurrencyCode);
+              DeferralTemplate."Calc. Method",PostingDate,DeferralTemplate."No. of Periods",TRUE,
+              GetDeferralDescription(GenJnlBatchName,DocumentNo,Description),TRUE,CurrencyCode);
             COMMIT;
             IF DeferralHeader.GET(DeferralDocType,GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo) THEN BEGIN
               DeferralSchedule.SetParameter(DeferralDocType,GenJnlTemplateName,GenJnlBatchName,DocumentType,DocumentNo,LineNo);
@@ -878,6 +865,13 @@
       AccountingPeriod.SETFILTER("Starting Date",'<=%1',PostingDate);
       AccountingPeriod.FINDLAST;
       EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    LOCAL PROCEDURE GetDeferralDescription@35(GenJnlBatchName@1002 : Code[10];DocumentNo@1001 : Code[20];Description@1000 : Text[100]) : Text[100];
+    BEGIN
+      IF GenJnlBatchName <> '' THEN
+        EXIT(COPYSTR(STRSUBSTNO('%1-%2',GenJnlBatchName,Description),1,100));
+      EXIT(COPYSTR(STRSUBSTNO('%1-%2',DocumentNo,Description),1,100));
     END;
 
     [Integration]

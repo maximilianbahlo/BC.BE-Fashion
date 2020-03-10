@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -22,6 +22,8 @@
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
                  SETFILTER("User ID Filter",USERID);
+
+                 CalculateCueFieldValues;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -142,7 +144,7 @@
                 ToolTipML=[DEU=Gibt die Anzahl gelieferter und nicht fakturierter Verkaufsaufträge an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of shipped and not invoiced sales orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="SOs Shipped Not Invoiced";
+                SourceExpr=SOShippedNotInvoicedCount;
                 DrillDownPageID=Sales Order List;
                 OnDrillDown=BEGIN
                               ShowSalesOrdersShippedNotInvoiced;
@@ -219,11 +221,11 @@
   {
     VAR
       UserTaskManagement@1910 : Codeunit 1174;
+      SOShippedNotInvoicedCount@1000 : Integer;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
     BEGIN
-      IF FIELDACTIVE("SOs Shipped Not Invoiced") THEN
-        "SOs Shipped Not Invoiced" := CountSalesOrdersShippedNotInvoiced;
+      SOShippedNotInvoicedCount := CountSalesOrdersShippedNotInvoiced;
     END;
 
     BEGIN

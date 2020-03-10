@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -71,28 +71,6 @@
                       CaptionML=[DEU=D&ebitor;
                                  ENU=&Customer];
                       Image=Customer }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -112,7 +90,7 @@
       { 84      ;3   ;Action    ;
                       Name=DimensionsSingle;
                       ShortCutKey=Shift+Ctrl+D;
-                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                      CaptionML=[DEU=Dimensionszuordnung für ausgewählten Datensatz;
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
@@ -126,7 +104,7 @@
       { 42      ;3   ;Action    ;
                       Name=DimensionsMultiple;
                       AccessByPermission=TableData 348=R;
-                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                      CaptionML=[DEU=Di&mensionszuordnung für ausgewählte Datensätze;
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
@@ -1041,6 +1019,20 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 153;
                       Image=Report }
+      { 194     ;3   ;Action    ;
+                      Name=BackgroundStatement;
+                      CaptionML=[DEU=Geplante Aufstellungen;
+                                 ENU=Scheduled Statements];
+                      ToolTipML=[DEU=Planen Sie Debitorenaufstellungen in der Aufgabenwarteschlange.;
+                                 ENU=Schedule Customer Statements in the Job Queue.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Report;
+                      OnAction=VAR
+                                 CustomLayoutReporting@1170 : Codeunit 8800;
+                               BEGIN
+                                 CustomLayoutReporting.RunReportInBackground;
+                               END;
+                                }
       { 89      ;3   ;Action    ;
                       Name=ReportCustomerBalanceToDate;
                       CaptionML=[DEU=Debitorenposten per;
@@ -1621,16 +1613,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

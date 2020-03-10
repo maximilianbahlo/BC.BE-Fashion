@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -371,7 +371,7 @@
 
         OnBeforePostCustomerEntry(GenJnlLine,ServiceHeader);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
-        OnAfterPostCustomerEntry(GenJnlLine,ServiceHeader);
+        OnAfterPostCustomerEntry(GenJnlLine,ServiceHeader,GenJnlPostLine);
       END;
     END;
 
@@ -412,7 +412,7 @@
 
         OnBeforePostBalancingEntry(GenJnlLine,ServiceHeader);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
-        OnAfterPostBalancingEntry(GenJnlLine,ServiceHeader);
+        OnAfterPostBalancingEntry(GenJnlLine,ServiceHeader,GenJnlPostLine);
       END;
     END;
 
@@ -598,7 +598,14 @@
       JobJnlPostLine@1008 : Codeunit 1012;
       CurrencyFactor@1001 : Decimal;
       UnitPriceLCY@1003 : Decimal;
+      IsHandled@1002 : Boolean;
+      Result@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostJobJnlLine(ServHeader,ServLine,QtyToBeConsumed,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       WITH ServLine DO BEGIN
         IF ("Job No." = '') OR (QtyToBeConsumed = 0) THEN
           EXIT(FALSE);
@@ -695,12 +702,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostCustomerEntry@30(VAR GenJournalLine@1000 : Record 81;ServiceHeader@1001 : Record 5900);
+    LOCAL PROCEDURE OnAfterPostCustomerEntry@30(VAR GenJournalLine@1000 : Record 81;VAR ServiceHeader@1001 : Record 5900;VAR GenJnlPostLine@1002 : Codeunit 12);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostBalancingEntry@35(VAR GenJournalLine@1000 : Record 81;VAR ServiceHeader@1001 : Record 5900);
+    LOCAL PROCEDURE OnAfterPostBalancingEntry@35(VAR GenJournalLine@1000 : Record 81;VAR ServiceHeader@1001 : Record 5900;VAR GenJnlPostLine@1002 : Codeunit 12);
     BEGIN
     END;
 
@@ -731,6 +738,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83;ServiceShipmentHeader@1001 : Record 5990;ServiceLine@1002 : Record 5902;GenJnlLineDocNo@1003 : Code[20];QtyToBeShipped@1004 : Decimal;QtyToBeShippedBase@1005 : Decimal;QtyToBeInvoiced@1006 : Decimal;QtyToBeInvoicedBase@1007 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJobJnlLine@31(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;QtyToBeConsumed@1002 : Decimal;VAR Result@1003 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

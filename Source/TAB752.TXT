@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
     VAR
       LastItemJnlLine@1007 : Record 83;
       ItemJnlLine@1006 : Record 83;
+      UOMMgt@1005 : Codeunit 5402;
       Window@1003 : Dialog;
       WindowUpdateDateTime@1002 : DateTime;
       NoOfJournalsToBeCreated@1001 : Integer;
@@ -114,7 +115,8 @@
       ELSE
         ItemJnlLine."Invoiced Quantity" := ItemJnlLine.Quantity;
       ItemJnlLine.TESTFIELD("Qty. per Unit of Measure");
-      ItemJnlLine."Invoiced Qty. (Base)" := ROUND(ItemJnlLine."Invoiced Quantity" * ItemJnlLine."Qty. per Unit of Measure",0.00001);
+      ItemJnlLine."Invoiced Qty. (Base)" :=
+        ROUND(ItemJnlLine."Invoiced Quantity" * ItemJnlLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
       ItemJnlLine."Dimension Set ID" := StdItemJnlLine."Dimension Set ID";
       ItemJnlLine.INSERT(TRUE);

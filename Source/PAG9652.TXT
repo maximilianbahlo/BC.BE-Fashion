@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -225,12 +225,14 @@
         ReportLayoutSelection := Rec;
         ReportLayoutSelection."Report Name" := '';
         ReportLayoutSelection."Company Name" := SelectedCompany;
+        OnUpdateRecOnBeforeModify(ReportLayoutSelection,Rec,SelectedCompany);
         ReportLayoutSelection.MODIFY;
       END ELSE BEGIN
         CLEAR(ReportLayoutSelection);
         ReportLayoutSelection := Rec;
         ReportLayoutSelection."Report Name" := '';
         ReportLayoutSelection."Company Name" := SelectedCompany;
+        OnUpdateRecOnBeforeInsert(ReportLayoutSelection,Rec,SelectedCompany);
         ReportLayoutSelection.INSERT(TRUE);
       END;
     END;
@@ -247,6 +249,7 @@
       "Custom Report Layout Code" := ReportLayoutSelection."Custom Report Layout Code";
       CALCFIELDS("Report Layout Description");
       CustomLayoutDescription := "Report Layout Description";
+      OnGetRecOnBeforeModify(Rec,SelectedCompany);
       MODIFY;
     END;
 
@@ -310,6 +313,21 @@
         UNTIL ReportMetadata.NEXT = 0;
       IF FINDFIRST THEN;
       IsInitialized := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetRecOnBeforeModify@7(VAR ReportLayoutSelection@1000 : Record 9651;SelectedCompany@1001 : Text[30]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateRecOnBeforeInsert@6(VAR ToReportLayoutSelection@1000 : Record 9651;FromReportLayoutSelection@1003 : Record 9651;SelectedCompany@1001 : Text[30]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateRecOnBeforeModify@4(VAR ToReportLayoutSelection@1000 : Record 9651;FromReportLayoutSelection@1003 : Record 9651;SelectedCompany@1001 : Text[30]);
+    BEGIN
     END;
 
     BEGIN

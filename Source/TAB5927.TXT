@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -202,6 +202,7 @@
     PROCEDURE ReturnStatusCode@2(RepairStatus2@1000 : Record 5927) : Code[10];
     VAR
       RepairStatus@1001 : Record 5927;
+      IsHandled@1002 : Boolean;
     BEGIN
       CASE TRUE OF
         RepairStatus2.Initial:
@@ -222,13 +223,22 @@
           RepairStatus.SETRANGE("Waiting for Customer",TRUE);
         RepairStatus2."Quote Finished":
           RepairStatus.SETRANGE("Quote Finished",TRUE);
-        ELSE
-          EXIT('');
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnReturnStatusCodeElseCase(RepairStatus2,RepairStatus,IsHandled);
+          IF NOT IsHandled THEN
+            EXIT('');
+        END;
       END;
       IF RepairStatus.FINDFIRST THEN
         EXIT(RepairStatus.Code);
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReturnStatusCodeElseCase@1(RepairStatus2@1000 : Record 5927;VAR RepairStatus@1001 : Record 5927;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

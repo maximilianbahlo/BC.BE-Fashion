@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                                                               ENU=Ongoing Sales Invoices] }
     { 5   ;   ;My Incoming Documents;Integer      ;FieldClass=FlowField;
                                                    CalcFormula=Count("Incoming Document");
-                                                   CaptionML=[DEU=Meine eingehenden Dokumente;
+                                                   CaptionML=[DEU=Meine eingehenden Belege;
                                                               ENU=My Incoming Documents] }
     { 20  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;

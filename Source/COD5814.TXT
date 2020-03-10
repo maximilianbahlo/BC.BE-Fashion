@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN12.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -14,20 +14,19 @@
                 TableData 6651=imd;
     OnRun=VAR
             IsHandled@1000 : Boolean;
+            SkipTypeCheck@1001 : Boolean;
           BEGIN
             IsHandled := FALSE;
-            OnBeforeOnRun(Rec,IsHandled);
+            SkipTypeCheck := FALSE;
+            OnBeforeOnRun(Rec,IsHandled,SkipTypeCheck);
             IF IsHandled THEN
               EXIT;
 
-            SETRANGE(Type,Type::Item);
-            // Fashion...
-            IF NOT FIND('-') THEN
-              EXIT;
-            // statt:
-            // IF NOT FIND('-') THEN
-              // ERROR(Text005);
-            // ...Fashion
+            IF NOT SkipTypeCheck THEN BEGIN
+              SETRANGE(Type,Type::Item);
+              IF NOT FIND('-') THEN
+                ERROR(Text005);
+            END;
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -76,7 +75,6 @@
       ItemShptEntryNo@1000 : Integer;
       DocLineNo@1002 : Integer;
       PostedWhseShptLineFound@1004 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
     BEGIN
       WITH ReturnShptLine DO BEGIN
         CLEAR(ItemJnlPostLine);
@@ -110,15 +108,7 @@
               "Return Order No.",
               "Return Order Line No.");
 
-          // Fashion...
-          CASE TRUE OF
-            Type = Type::Item : ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
-            Type = Type::"G/L Account" : ItemShptEntryNo := 0;
-            ELSE
-              FIELDERROR(Type,Text001_L);
-          END;
-          // statt: ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
-          // ...Fashion
+          ItemShptEntryNo := PostItemJnlLine(ReturnShptLine,DocLineNo);
 
           InsertNewReturnShptLine(ReturnShptLine,ItemShptEntryNo,DocLineNo);
           OnAfterInsertNewReturnShptLine(ReturnShptLine,PostedWhseShptLine,PostedWhseShptLineFound,DocLineNo);
@@ -135,6 +125,7 @@
           "Return Qty. Shipped Not Invd." := 0;
           Correction := TRUE;
 
+          OnBeforeReturnShptLineModify(ReturnShptLine);
           MODIFY;
           OnAfterReturnShptLineModify(ReturnShptLine);
 
@@ -152,7 +143,6 @@
         END;
 
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
-
       END;
 
       OnAfterCode(ReturnShptLine);
@@ -161,11 +151,15 @@
     LOCAL PROCEDURE CheckReturnShptLine@2(ReturnShptLine@1000 : Record 6651);
     VAR
       TempItemLedgEntry@1015 : TEMPORARY Record 32;
+      IsHandled@1001 : Boolean;
     BEGIN
-      OnBeforeCheckReturnShptLine(ReturnShptLine);
+      IsHandled := FALSE;
+      OnBeforeCheckReturnShptLine(ReturnShptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH ReturnShptLine DO BEGIN
-        // TESTFIELD(Type,Type::Item);   // Fashion
+        TESTFIELD(Type,Type::Item);
         IF Correction THEN
           ERROR(AlreadyReversedErr);
         IF "Return Qty. Shipped Not Invd." <> Quantity THEN
@@ -173,13 +167,9 @@
         TESTFIELD("Prod. Order No.",'');
 
         UndoPostingMgt.TestReturnShptLine(ReturnShptLine);
-
-        IF Type = Type::Item THEN BEGIN   // Fashion
-          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
-            "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
-          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-        END;   // Fashion
-
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Return Shipment Line",
+          "Document No.","Line No.","Quantity (Base)","Item Shpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
       END;
     END;
 
@@ -192,7 +182,14 @@
       SourceCodeSetup@1001 : Record 242;
       TempApplyToEntryList@1006 : TEMPORARY Record 32;
       LineSpacing@1003 : Integer;
+      ItemLedgEntryNo@1010 : Integer;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLine(ReturnShptLine,DocLineNo,ItemLedgEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(ItemLedgEntryNo);
+
       WITH ReturnShptLine DO BEGIN
         ReturnShptLine2.SETRANGE("Document No.","Document No.");
         ReturnShptLine2."Document No." := "Document No.";
@@ -238,46 +235,6 @@
         ItemJnlLine.Quantity := "Quantity (Base)";
         ItemJnlLine."Quantity (Base)" := "Quantity (Base)";
         ItemJnlLine."Document Date" := ReturnShptHeader."Document Date";
-
-        // Fashion...
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        //ItemJnlLine."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Campaign No." := "Campaign No.";
-        ItemJnlLine."Label Type" := "Label Type";
-        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
-        ItemJnlLine."Vendor No." := "Buy-from Vendor No.";
-        ItemJnlLine."Source Document No." := "Document No.";
-        ItemJnlLine."Source Purchaser Code" := "Purchaser Code";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-        // BEDAV TK 29.10.2015 Ticket 537
-        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Group";
-        ItemJnlLine."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
-        // Ende
-        // ...Fashion
 
         OnAfterCopyItemJnlLineFromReturnShpt(ItemJnlLine,ReturnShptHeader,ReturnShptLine);
 
@@ -386,7 +343,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckReturnShptLine@8(VAR ReturnShptLine@1000 : Record 6651);
+    LOCAL PROCEDURE OnBeforeCheckReturnShptLine@8(VAR ReturnShptLine@1000 : Record 6651;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -396,17 +353,21 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeOnRun@13(VAR ReturnShipmentLine@1000 : Record 6651;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeOnRun@13(VAR ReturnShipmentLine@1000 : Record 6651;VAR IsHandled@1001 : Boolean;VAR SkipTypeCheck@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@17(VAR ReturnShipmentLine@1000 : Record 6651;DocLineNo@1001 : Integer;VAR ItemLedgEntryNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReturnShptLineModify@18(VAR ReturnShptLine@1000 : Record 6651);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV TK 29.10.2015 Ticket 537 Buchungsgruppen übertragen
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    }
     END.
   }
 }

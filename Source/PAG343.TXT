@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -439,6 +439,8 @@
       CustCreditAmountLCY :=
         "Balance (LCY)" + "Shipped Not Invoiced (LCY)" + "Serv Shipped Not Invoiced(LCY)" - RcdNotInvdRetOrdersLCY +
         OrderAmountTotalLCY - GetInvoicedPrepmtAmountLCY;
+
+      OnAfterCalcCreditLimitLCY(Rec,CustCreditAmountLCY);
     END;
 
     LOCAL PROCEDURE CalcOverdueBalanceLCY@7();
@@ -524,6 +526,11 @@
       CurrPage.CreditLimitDetails.PAGE.SetShippedRetRcdNotIndLCY(ShippedRetRcdNotIndLCY);
       CurrPage.CreditLimitDetails.PAGE.SetOrderAmountThisOrderLCY(OrderAmountThisOrderLCY);
       CurrPage.CreditLimitDetails.PAGE.SetCustCreditAmountLCY(CustCreditAmountLCY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcCreditLimitLCY@27(VAR Customer@1000 : Record 18;VAR CustCreditAmountLCY@1001 : Decimal);
+    BEGIN
     END;
 
     BEGIN

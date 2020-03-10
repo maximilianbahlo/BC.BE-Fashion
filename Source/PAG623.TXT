@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -44,10 +44,6 @@
                                  IF NOT ConfirmManagement.ConfirmProcess(Text011,TRUE) THEN
                                    EXIT;
 
-                                 // gbedv EA -------------------------------------------------- BEGIN
-                                 IF OPPLicInfo.IsBasics THEN
-                                   OPPPmtImportSetupInfo.SetUnapplySpecificPayment(UnapplySpecificPayment);
-                                 // gbedv EA -------------------------------------------------- END
                                  CustEntryApplyPostedEntries.PostUnApplyCustomer(DtldCustLedgEntry2,DocNo,PostingDate);
                                  PostingDate := 0D;
                                  DocNo := '';
@@ -73,10 +69,7 @@
                                BEGIN
                                  IF ISEMPTY THEN
                                    ERROR(Text010);
-                                 // gbedv EA -------------------------------------------------- BEGIN
-                                 IF OPPLicInfo.IsBasics THEN
-                                   OPPPmtImportSetupInfo.SetUnapplySpecificPayment(UnapplySpecificPayment);
-                                 // gbedv EA -------------------------------------------------- END
+
                                  CustEntryApplyPostedEntries.PreviewUnapply(DtldCustLedgEntry2,DocNo,PostingDate);
                                END;
                                 }
@@ -270,9 +263,6 @@
       Text009@1008 : TextConst 'DEU=Der Ausgleich für diese Posten wurde erfolgreich aufgehoben.;ENU=The entries were successfully unapplied.';
       Text010@1003 : TextConst 'DEU=Es ist kein Ausgleich zum Aufheben vorhanden.;ENU=There is nothing to unapply.';
       Text011@1006 : TextConst 'DEU=Zum Aufheben des Ausgleichs für diese Posten werden Korrekturposten gebucht.\Möchten Sie den Ausgleich der Posten aufheben?;ENU=To unapply these entries, correcting entries will be posted.\Do you want to unapply the entries?';
-      UnapplySpecificPayment@5157802 : Boolean;
-      OPPLicInfo@5157804 : Codeunit 5158000;
-      OPPPmtImportSetupInfo@5157805 : Codeunit 5157832;
 
     [External]
     PROCEDURE SetDtldCustLedgEntry@4(EntryNo@1001 : Integer);
@@ -296,11 +286,7 @@
         DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
       END;
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
-      // gbedv EA -------------------------------------------------- BEGIN
-      DtldCustLedgEntry.SETRANGE("OPP Unapply this Block");
-      IF UnapplySpecificPayment THEN
-        DtldCustLedgEntry.SETRANGE("OPP Unapply this Block",UnapplySpecificPayment);
-      // gbedv EA -------------------------------------------------- END
+      OnInsertEntriesOnAfterSetFilters(DtldCustLedgEntry,DtldCustLedgEntry2);
       DELETEALL;
       IF DtldCustLedgEntry.FINDSET THEN
         REPEAT
@@ -339,24 +325,12 @@
     BEGIN
     END;
 
-    PROCEDURE SetUnapplySpecificPayment@5157803(NewSpecificPayment@5157802 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnInsertEntriesOnAfterSetFilters@3(VAR DetailedCustLedgEntry@1000 : Record 379;DetailedCustLedgEntry2@1001 : Record 379);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      UnapplySpecificPayment := NewSpecificPayment;
-      // gbedv EA -------------------------------------------------- END
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   14.01.15   Extended Application
-                      - New Function
-      -----------------------------------------------------
-    }
     END.
   }
 }

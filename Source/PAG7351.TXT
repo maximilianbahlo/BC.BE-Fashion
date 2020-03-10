@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -451,7 +451,7 @@
                            ENU=Specifies how many item units are available to be moved from the From bin, taking into account other warehouse movements for the item.];
                 ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
-                SourceExpr=ROUND(CheckAvailQtytoMove / ItemUOM."Qty. per Unit of Measure",0.00001);
+                SourceExpr=ROUND(CheckAvailQtytoMove / ItemUOM."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                 Editable=FALSE }
 
     { 22  ;1   ;Group      }
@@ -498,6 +498,7 @@
   {
     VAR
       ItemUOM@1007 : Record 5404;
+      UOMMgt@1008 : Codeunit 5402;
       CurrentWkshTemplateName@1005 : Code[10];
       CurrentWkshName@1006 : Code[10];
       CurrentLocationCode@1003 : Code[10];

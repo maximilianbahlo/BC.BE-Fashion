@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -81,8 +81,7 @@
 
                                  CLEAR(Image);
                                  Image.IMPORTFILE(FileName,ClientFileName);
-                                 IF NOT INSERT(TRUE) THEN
-                                   MODIFY(TRUE);
+                                 MODIFY(TRUE);
 
                                  IF FileManagement.DeleteServerFile(FileName) THEN;
                                END;
@@ -179,8 +178,8 @@
 
       CLEAR(Image);
       Image.IMPORTSTREAM(Instream,PictureName);
-      IF NOT INSERT(TRUE) THEN
-        MODIFY(TRUE);
+      IF NOT MODIFY(TRUE) THEN
+        INSERT(TRUE);
 
       File.CLOSE;
       IF ERASE(PictureFilePath) THEN;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -129,7 +129,7 @@
 
                                                                 IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN
                                                                   UpdateServDocRegister(TRUE);
-                                                                Clearfields;
+                                                                ClearFields;
 
                                                                 "Currency Code" := ServiceLine."Currency Code";
                                                                 VALIDATE("Service Item Line No.",ServiceLine."Service Item Line No.");
@@ -162,7 +162,7 @@
                                                                 CheckItemAvailable(FIELDNO("No."));
                                                                 TestStatusOpen;
 
-                                                                Clearfields;
+                                                                ClearFields;
 
                                                                 UpdateReservation(FIELDNO("No."));
 
@@ -391,8 +391,15 @@
                                                                     Text001,
                                                                     MaxQtyToInvoiceBase);
                                                                 "VAT Difference" := 0;
-                                                                CalcInvDiscToInvoice;
-                                                                UpdateAmounts;
+
+                                                                IF (xRec."Qty. to Consume" <> "Qty. to Consume") OR
+                                                                   (xRec."Qty. to Consume (Base)" <> "Qty. to Consume (Base)")
+                                                                THEN
+                                                                  VALIDATE("Line Discount %")
+                                                                ELSE BEGIN
+                                                                  CalcInvDiscToInvoice;
+                                                                  UpdateAmounts
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Zu fakturieren;
@@ -1250,6 +1257,7 @@
                                                                     GetItem(Item);
                                                                     Description := Item.Description;
                                                                     "Description 2" := Item."Description 2";
+                                                                    OnValidateVariantCodeOnAssignItem(Rec,Item);
                                                                     GetItemTranslation;
                                                                   END;
                                                                   EXIT;
@@ -1258,6 +1266,7 @@
                                                                 ItemVariant.GET("No.","Variant Code");
                                                                 Description := ItemVariant.Description;
                                                                 "Description 2" := ItemVariant."Description 2";
+                                                                OnValidateVariantCodeOnAssignItemVariant(Rec,ItemVariant);
 
                                                                 GetServHeader;
                                                                 IF ServHeader."Language Code" <> '' THEN
@@ -1368,7 +1377,7 @@
                                                                       "Gross Weight" := Item."Gross Weight" * "Qty. per Unit of Measure";
                                                                       "Net Weight" := Item."Net Weight" * "Qty. per Unit of Measure";
                                                                       "Unit Volume" := Item."Unit Volume" * "Qty. per Unit of Measure";
-                                                                      "Units per Parcel" := ROUND(Item."Units per Parcel" / "Qty. per Unit of Measure",0.00001);
+                                                                      "Units per Parcel" := ROUND(Item."Units per Parcel" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                                       IF "Qty. per Unit of Measure" > xRec."Qty. per Unit of Measure" THEN
                                                                         InitItemAppl(FALSE);
                                                                     END;
@@ -1489,11 +1498,10 @@
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5750;   ;Whse. Outstanding Qty. (Base);Decimal;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE (Source Type=CONST(5902),
@@ -2169,8 +2177,7 @@
   }
   KEYS
   {
-    {    ;Document Type,Document No.,Line No.     ;SumIndexFields=Amount,Amount Including VAT,Outstanding Amount,Shipped Not Invoiced,Outstanding Amount (LCY),Shipped Not Invoiced (LCY),Line Amount;
-                                                   Clustered=Yes }
+    {    ;Document Type,Document No.,Line No.     ;Clustered=Yes }
     {    ;Type,No.,Order Date                      }
     {    ;Service Item No.,Type,Posting Date       }
     {    ;Document Type,Bill-to Customer No.,Currency Code,Document No.;
@@ -2264,7 +2271,7 @@
       Text047@1100 : TextConst 'DEU=%1 kann nur festgelegt werden, wenn %2 festgelegt ist.;ENU=%1 can only be set when %2 is set.';
       Text048@1101 : TextConst 'DEU=%1 kann nicht geändert werden, wenn %2 festgelegt ist.;ENU=%1 cannot be changed when %2 is set.';
       Text049@1103 : TextConst '@@@=Example: Inventory put-away is required for Line 50000.;DEU="%1 ist notwendig für %2 = %3.";ENU="%1 is required for %2 = %3."';
-      Text050@1104 : TextConst 'DEU=\Die eingegebenen Informationen werden in Logistikaktivitäten möglicherweise nicht berücksichtigt.;ENU=\The entered information may be disregarded by warehouse operations.';
+      WhseRequirementMsg@1104 : TextConst '@@@="%1=Document";DEU=%1 ist für diese Zeile erforderlich. Die eingegebenen Informationen werden in Lageraktivitäten möglicherweise nicht berücksichtigt.;ENU=%1 is required for this line. The entered information may be disregarded by warehouse activities.';
       StatusCheckSuspended@1106 : Boolean;
       Text051@1107 : TextConst 'DEU=Sie können keine Artikelzeile hinzufügen.;ENU=You cannot add an item line.';
       Text052@1108 : TextConst 'DEU=Sie können das Feld %1 nicht ändern, weil für diese Zeile mindestens ein Serviceposten vorhanden ist.;ENU=You cannot change the %1 field because one or more service entries exist for this line.';
@@ -2396,10 +2403,11 @@
             "Spare Part Action" := "Spare Part Action"::Permanent;
         END;
         "Copy Components From" := ServItemReplacement.ReturnCopyComponentsFrom;
+        OnReplaceServItemOnCopyFromReplacementItem(Rec);
         EXIT(TRUE);
       END;
       ReserveServLine.DeleteLine(Rec);
-      Clearfields;
+      ClearFields;
       VALIDATE("No.",'');
       EXIT(FALSE);
     END;
@@ -2503,6 +2511,8 @@
           "Line Discount Type" := i;
           "Line Discount %" := Discounts[i];
         END;
+
+      OnAfterCalculateDiscount(Rec);
     END;
 
     [Internal]
@@ -2605,6 +2615,9 @@
         "Location Code" := ServOrderMgt.FindResLocationCode("No.",ServHeader."Order Date");
       IF ("Location Code" = '') AND (NOT IsNonInventoriableItem) THEN
         "Location Code" := ServHeader."Location Code";
+
+      OnInitHeaderDefaultsOnAfterAssignLocationCode(Rec);
+
       IF Type = Type::Item THEN BEGIN
         IF (xRec."No." <> "No.") AND (Quantity <> 0) THEN
           WhseValidateSourceLine.ServiceLineVerifyChange(Rec,xRec);
@@ -2713,7 +2726,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE Clearfields@6();
+    LOCAL PROCEDURE ClearFields@6();
     VAR
       TempServLine@1000 : TEMPORARY Record 5902;
     BEGIN
@@ -2745,6 +2758,8 @@
       "Time Sheet Date" := TempServLine."Time Sheet Date";
       IF "No." <> xRec."No." THEN
         VALIDATE("Job Planning Line No.",0);
+
+      OnAfterClearFields(Rec,xRec,TempServLine,CurrFieldNo);
     END;
 
     [External]
@@ -2787,13 +2802,15 @@
     LOCAL PROCEDURE CalcBaseQty@11(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [External]
-    PROCEDURE CalcLineAmount@163() : Decimal;
+    PROCEDURE CalcLineAmount@163() LineAmount : Decimal;
     BEGIN
-      EXIT("Line Amount" - "Inv. Discount Amount");
+      LineAmount := "Line Amount" - "Inv. Discount Amount";
+
+      OnAfterCalcLineAmount(Rec,LineAmount);
     END;
 
     LOCAL PROCEDURE CopyFromCost@94();
@@ -2955,7 +2972,7 @@
         END;
       END;
 
-      OnAfterAssignServItemValues(Rec,ServItem,ServItemComponent);
+      OnAfterAssignServItemValues(Rec,ServItem,ServItemComponent,HideReplacementDialog);
     END;
 
     LOCAL PROCEDURE CopyFromResource@98();
@@ -3108,6 +3125,7 @@
       IF ItemTranslation.GET("No.","Variant Code",ServHeader."Language Code") THEN BEGIN
         Description := ItemTranslation.Description;
         "Description 2" := ItemTranslation."Description 2";
+        OnAfterGetItemTranslation(Rec,ServHeader,ItemTranslation);
       END;
     END;
 
@@ -3137,6 +3155,8 @@
         VALIDATE("Unit Cost (LCY)",SKU."Unit Cost" * "Qty. per Unit of Measure")
       ELSE
         VALIDATE("Unit Cost (LCY)",Item."Unit Cost" * "Qty. per Unit of Measure");
+
+      OnAfterGetUnitCost(Rec,Item);
     END;
 
     [External]
@@ -3148,6 +3168,7 @@
       ResCost.Code := "No.";
       ResCost."Work Type Code" := "Work Type Code";
       CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+      OnAfterResourseFindCost(Rec,ResCost);
       VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost" * "Qty. per Unit of Measure");
     END;
 
@@ -3947,7 +3968,7 @@
           ShippedQtyNotReturned := ItemLedgEntry."Shipped Qty. Not Returned"
         ELSE
           ShippedQtyNotReturned :=
-            ROUND(ItemLedgEntry."Shipped Qty. Not Returned" / "Qty. per Unit of Measure",0.00001);
+            ROUND(ItemLedgEntry."Shipped Qty. Not Returned" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         ERROR(
           Text039,
           -ShippedQtyNotReturned,ItemLedgEntry.TABLECAPTION,ItemLedgEntry."Entry No.");
@@ -4325,7 +4346,7 @@
 
       CASE ShowDialog OF
         ShowDialog::Message:
-          MESSAGE(STRSUBSTNO(Text049,DialogText,FIELDCAPTION("Line No."),"Line No.") + Text050);
+          MESSAGE(WhseRequirementMsg,DialogText);
         ShowDialog::Error:
           ERROR(Text049,DialogText,FIELDCAPTION("Line No."),"Line No.");
       END;
@@ -4346,9 +4367,14 @@
     BEGIN
       IF StatusCheckSuspended THEN
         EXIT;
+
       ServHeader.GET("Document Type","Document No.");
+      OnBeforeTestStatusOpen(Rec,ServHeader);
+
       IF (Type = Type::Item) OR (xRec.Type = Type::Item) THEN
         ServHeader.TESTFIELD("Release Status",ServHeader."Release Status"::Open);
+
+      OnAfterTestStatusOpen(Rec,ServHeader);
     END;
 
     [External]
@@ -4628,7 +4654,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAssignServItemValues@99(VAR ServiceLine@1003 : Record 5902;ServiceItem@1001 : Record 5940;ServiceItemComp@1000 : Record 5941);
+    LOCAL PROCEDURE OnAfterAssignServItemValues@99(VAR ServiceLine@1003 : Record 5902;ServiceItem@1001 : Record 5940;ServiceItemComp@1000 : Record 5941;HideReplacementDialog@1002 : Boolean);
     BEGIN
     END;
 
@@ -4638,7 +4664,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcLineAmount@114(VAR ServiceLine@1000 : Record 5902;VAR LineAmount@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateDiscount@111(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearFields@105(VAR ServiceLine@1000 : Record 5902;xServiceLine@1002 : Record 5902;TempServiceLine@1001 : TEMPORARY Record 5902;CallingFieldNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetUnitCost@106(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFilterLinesWithItemToPlan@217(VAR ServiceLine@1000 : Record 5902;VAR Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResourseFindCost@108(VAR ServiceLine@1000 : Record 5902;ResourceCost@1001 : Record 202);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestStatusOpen@115(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900);
     BEGIN
     END;
 
@@ -4688,6 +4744,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeTestStatusOpen@214(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdateUnitPrice@127(VAR ServiceLine@1003 : Record 5902;xServiceLine@1002 : Record 5902;CalledByFieldNo@1001 : Integer;CurrFieldNo@1000 : Integer);
     BEGIN
     END;
@@ -4697,10 +4758,32 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetItemTranslation@109(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900;ItemTranslation@1002 : Record 30);
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitHeaderDefaultsOnAfterAssignLocationCode@113(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReplaceServItemOnCopyFromReplacementItem@110(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateVariantCodeOnAssignItem@116(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateVariantCodeOnAssignItemVariant@117(VAR ServiceLine@1000 : Record 5902;ItemVariant@1001 : Record 5401);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

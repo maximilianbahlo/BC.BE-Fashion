@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       ReservEngineMgt@1005 : Codeunit 99000831;
       ReservMgt@1006 : Codeunit 99000845;
       ItemTrackingMgt@1023 : Codeunit 6500;
+      UOMMgt@1020 : Codeunit 5402;
       SetFromType@1008 : ' ,Sales,Requisition Line,Purchase,Item Journal,BOM Journal,Item Ledger Entry,Service,Job';
       SetFromSubtype@1009 : Integer;
       SetFromID@1010 : Code[20];
@@ -408,7 +409,7 @@
         TempInvoicingSpecification."Qty. to Invoice (Base)" :=
           ReservEntry."Qty. to Invoice (Base)";
         TempInvoicingSpecification."Qty. to Invoice" :=
-          ROUND(ReservEntry."Qty. to Invoice (Base)" / ReservEntry."Qty. per Unit of Measure",0.00001);
+          ROUND(ReservEntry."Qty. to Invoice (Base)" / ReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         TempInvoicingSpecification."Buffer Status" := TempInvoicingSpecification."Buffer Status"::MODIFY;
         TempInvoicingSpecification.INSERT;
         ReservEntry.DELETE;

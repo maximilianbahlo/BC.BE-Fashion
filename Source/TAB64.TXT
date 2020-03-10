@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -358,28 +358,32 @@
     LOCAL PROCEDURE MergeRecords@3(DuplicateRecID@1003 : RecordID;CurrentRecID@1004 : RecordID;IdFieldId@1005 : Integer);
     VAR
       IntegrationRecord@1001 : ARRAY [2] OF Record 5151;
+      IntegrationManagement@1007 : Codeunit 5150;
       RecordRef@1002 : ARRAY [2] OF RecordRef;
       KeyValue@1000 : ARRAY [16] OF Variant;
       KeyFieldCount@1006 : Integer;
     BEGIN
       RecordRef[2].GET(CurrentRecID);
-      IntegrationRecord[2].FindByRecordId(RecordRef[2].RECORDID);
       RecordRef[1].GET(DuplicateRecID);
-      IF IntegrationRecord[1].FindByRecordId(RecordRef[1].RECORDID) THEN
-        IntegrationRecord[1].DELETE;
+      IF IntegrationManagement.IsIntegrationActivated THEN BEGIN
+        IntegrationRecord[2].FindByRecordId(RecordRef[2].RECORDID);
+        IF IntegrationRecord[1].FindByRecordId(RecordRef[1].RECORDID) THEN
+          IntegrationRecord[1].DELETE;
+      END;
 
       OverrideSelectedFields(RecordRef[2],RecordRef[1],FALSE);
 
       RecordRef[2].DELETE;
       RestoreIntegrationRecordDeletion(IntegrationRecord[2]."Integration ID",RecordRef[2].RECORDID,IntegrationRecord[2]);
       KeyFieldCount := GetKeyValues(RecordRef[2],KeyValue);
-      IF RenameRecord(RecordRef[1],KeyFieldCount,KeyValue) THEN BEGIN
+      IF NOT RenameRecord(RecordRef[1],KeyFieldCount,KeyValue) THEN
+        ERROR(RenameErr,RecordRef[1].RECORDID,RecordRef[2].RECORDID);
+      IF IntegrationManagement.IsIntegrationActivated THEN BEGIN
         UpdateIDs(
           RecordRef[1].NUMBER,IdFieldId,IntegrationRecord[1]."Integration ID",IntegrationRecord[2]."Integration ID");
         IntegrationRecord[1]."Deleted On" := CURRENTDATETIME;
         IntegrationRecord[1].INSERT(TRUE);
-      END ELSE
-        ERROR(RenameErr,RecordRef[1].RECORDID,RecordRef[2].RECORDID);
+      END;
     END;
 
     LOCAL PROCEDURE OverrideSelectedFields@17(FromRecRef@1000 : RecordRef;VAR ToRecRef@1001 : RecordRef;PickedFieldsOnly@1004 : Boolean) : Boolean;
@@ -520,8 +524,13 @@
     END;
 
     LOCAL PROCEDURE RestoreIntegrationRecordDeletion@45(IntegrationID@1002 : GUID;RecID@1000 : RecordID;VAR IntegrationRecord@1001 : Record 5151);
+    VAR
+      IntegrationManagement@1003 : Codeunit 5150;
     BEGIN
-      IntegrationRecord.GET(IntegrationID);
+      IF NOT IntegrationManagement.IsIntegrationActivated THEN
+        EXIT;
+
+      IntegrationRecord.FindByIntegrationId(IntegrationID);
       IntegrationRecord."Record ID" := RecID;
       CLEAR(IntegrationRecord."Deleted On");
       IntegrationRecord.MODIFY(TRUE);
@@ -530,11 +539,16 @@
     LOCAL PROCEDURE UpdateIDs@18(TableNo@1000 : Integer;IdFieldNo@1001 : Integer;OldID@1002 : GUID;NewID@1003 : GUID);
     VAR
       TableRelationsMetadata@1004 : Record 2000000141;
+      IntegrationManagement@1007 : Codeunit 5150;
       RecRef@1005 : RecordRef;
       FieldRef@1006 : FieldRef;
     BEGIN
       IF IdFieldNo = 0 THEN
         EXIT;
+
+      IF NOT IntegrationManagement.IsIntegrationActivated THEN
+        EXIT;
+
       TableRelationsMetadata.SETRANGE("Related Table ID",TableNo);
       TableRelationsMetadata.SETRANGE("Related Field No.",IdFieldNo);
       IF TableRelationsMetadata.FINDSET THEN

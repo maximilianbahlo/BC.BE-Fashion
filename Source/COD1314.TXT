@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -130,6 +130,7 @@
 
       PurchaseHeader.InitRecord;
       PurchaseHeader.VALIDATE("Buy-from Vendor No.",Vendor."No.");
+      OnCreatePurchaseHeaderOnBeforeInsert(PurchaseHeader,SalesHeader,Vendor);
       PurchaseHeader.INSERT(TRUE);
     END;
 
@@ -137,6 +138,7 @@
     VAR
       PurchaseLine@1000 : Record 39;
       PurchaseLineNo@1003 : Integer;
+      IsHandled@1004 : Boolean;
     BEGIN
       PurchaseLineNo := 0;
       IF SalesLine.FIND('-') THEN
@@ -154,8 +156,12 @@
               PurchaseLine.Type := PurchaseLine.Type::" ";
             SalesLine.Type::Item:
               PurchaseLine.Type := PurchaseLine.Type::Item;
-            ELSE
-              ERROR(TypeNotSupportedErr,FORMAT(SalesLine.Type));
+            ELSE BEGIN
+              IsHandled := FALSE;
+              OnCopySalesLinesToPurchaseLinesOnLineTypeValidate(PurchaseLine,SalesLine,IsHandled);
+              IF NOT IsHandled THEN
+                ERROR(TypeNotSupportedErr,FORMAT(SalesLine.Type));
+            END
           END;
 
           PurchaseLine.VALIDATE("No.",SalesLine."No.");
@@ -168,6 +174,7 @@
             PurchaseLine.VALIDATE("Unit of Measure Code",SalesLine."Unit of Measure Code");
           END;
 
+          OnCopySalesLinesToPurchaseLinesOnBeforeInsert(PurchaseLine,SalesLine);
           PurchaseLine.INSERT(TRUE);
         UNTIL SalesLine.NEXT = 0;
     END;
@@ -221,6 +228,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreatePurchaseInvoice@4(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesLinesToPurchaseLinesOnBeforeInsert@13(VAR PurchaseLine@1001 : Record 39;SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesLinesToPurchaseLinesOnLineTypeValidate@11(VAR PurchaseLine@1001 : Record 39;SalesLine@1000 : Record 37;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePurchaseHeaderOnBeforeInsert@8(VAR PurchaseHeader@1002 : Record 38;SalesHeader@1001 : Record 36;Vendor@1000 : Record 23);
     BEGIN
     END;
 

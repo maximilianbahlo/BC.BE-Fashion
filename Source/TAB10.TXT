@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02,FK;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,16 +19,7 @@
 
     OnDelete=VAR
                ShipmentTermsTranslation@1000 : Record 463;
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
-
                WITH ShipmentTermsTranslation DO BEGIN
                  SETRANGE("Shipment Method",Code);
                  DELETEALL
@@ -55,9 +46,6 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079200;;Calculate Freight   ;Boolean       ;CaptionML=[DEU=Fracht berechnen;
-                                                              ENU=Calculate Freight];
-                                                   Description=FN FK BEDAV SF 26.02.16 }
   }
   KEYS
   {
@@ -84,12 +72,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FK
-
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-      BEDAV SF 26.02.16 new field 5079200
-    }
     END.
   }
 }

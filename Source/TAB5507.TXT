@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -214,8 +214,7 @@
     { 5752;   ;Completely Shipped  ;Boolean       ;DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Komplettlieferung (Ausgang);
                                                               ENU=Completely Shipped] }
-    { 5790;   ;Requested Delivery Date;Date       ;AccessByPermission=TableData 99000880=R;
-                                                   DataClassification=CustomerContent;
+    { 5790;   ;Requested Delivery Date;Date       ;DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Gewünschtes Lieferdatum;
                                                               ENU=Requested Delivery Date] }
     { 8000;   ;Id                  ;GUID          ;DataClassification=SystemMetadata;

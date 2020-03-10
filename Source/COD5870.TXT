@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ItemFilter@1008 : Record 27;
       TempItem@1016 : TEMPORARY Record 27;
       AvailableToPromise@1000 : Codeunit 5790;
+      UOMMgt@1007 : Codeunit 5402;
       Window@1012 : Dialog;
       WindowUpdateDateTime@1013 : DateTime;
       LocationSpecific@1009 : Boolean;
@@ -235,10 +236,10 @@
                 EntryNo,BOMComp,ParentBOMBuffer.Indentation + 1,
                 ROUND(
                   ParentBOMBuffer."Qty. per Top Item" *
-                  UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),0.00001),
+                  UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),UOMMgt.QtyRndPrecision),
                 ROUND(
                   ParentBOMBuffer."Scrap Qty. per Top Item" *
-                  UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),0.00001),
+                  UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),UOMMgt.QtyRndPrecision),
                 CalcCompDueDate(ParentBOMBuffer."Needed by Date",ParentItem,"Lead-Time Offset"),
                 ParentBOMBuffer."Location Code");
               IF Type = Type::Item THEN
@@ -272,6 +273,7 @@
         SETRANGE("Version Code",VersionMgt.GetBOMVersion(ParentItem."Production BOM No.",WORKDATE,TRUE));
         SETFILTER("Starting Date",'%1|..%2',0D,ParentBOMBuffer."Needed by Date");
         SETFILTER("Ending Date",'%1|%2..',0D,ParentBOMBuffer."Needed by Date");
+        SETFILTER("Quantity per",'>%1',0);
         IF FINDSET THEN BEGIN
           IF ParentItem."Replenishment System" <> ParentItem."Replenishment System"::"Prod. Order" THEN
             EXIT(TRUE);
@@ -289,10 +291,10 @@
                       EntryNo,ProdBOMLine,ParentBOMBuffer.Indentation + 1,
                       ROUND(
                         ParentBOMBuffer."Qty. per Top Item" *
-                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),0.00001),
+                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),UOMMgt.QtyRndPrecision),
                       ROUND(
                         ParentBOMBuffer."Scrap Qty. per Top Item" *
-                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),0.00001),
+                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code"),UOMMgt.QtyRndPrecision),
                       ParentBOMBuffer."Scrap %",
                       CalcCompDueDate(ParentBOMBuffer."Needed by Date",ParentItem,"Lead-Time Offset"),
                       ParentBOMBuffer."Location Code",
@@ -308,8 +310,10 @@
                   END;
                 Type::"Production BOM":
                   BEGIN
+                    OnBeforeTransferFromProdBOM(BOMBuffer,ProdBOMLine,ParentItem,ParentBOMBuffer,EntryNo,TreeType);
+
                     BOMBuffer := ParentBOMBuffer;
-                    BOMBuffer."Qty. per Top Item" := ROUND(BOMBuffer."Qty. per Top Item" * "Quantity per",0.00001);
+                    BOMBuffer."Qty. per Top Item" := ROUND(BOMBuffer."Qty. per Top Item" * "Quantity per",UOMMgt.QtyRndPrecision);
                     IF ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." THEN
                       BOMBuffer."Qty. per Parent" := ParentBOMBuffer."Qty. per Parent" * "Quantity per"
                     ELSE
@@ -520,7 +524,7 @@
               InitItemAvailDates(BOMBuffer);
               SubOptimalQty := TraverseTree(BOMBuffer,AvailToUse::QtyOnItemAvail);
               TempMemoizedResult.DELETEALL;
-              OptimalQty := BinarySearchOptimal(BOMBuffer,0.00001,SubOptimalQty);
+              OptimalQty := BinarySearchOptimal(BOMBuffer,UOMMgt.QtyRndPrecision,SubOptimalQty);
               MarkBottlenecks(BOMBuffer,OptimalQty);
               CalcAvailability(BOMBuffer,OptimalQty,FALSE);
               IF ShowTotalAvailability THEN
@@ -601,6 +605,7 @@
               ParentBOMBuffer.AddCapOvhdCost("Single-Level Cap. Ovhd Cost","Rolled-up Capacity Ovhd. Cost");
               ParentBOMBuffer.AddMfgOvhdCost("Single-Level Mfg. Ovhd Cost","Rolled-up Mfg. Ovhd Cost");
               ParentBOMBuffer.AddScrapCost("Single-Level Scrap Cost","Rolled-up Scrap Cost");
+              OnTraverseCostTreeOnAfterAddCost(ParentBOMBuffer,BOMBuffer);
             END ELSE BEGIN
               ParentBOMBuffer.AddMaterialCost(
                 "Single-Level Material Cost" +
@@ -637,15 +642,16 @@
             Type::Resource:
               GetResCosts;
           END;
+          RoundCosts(1 / LotSize);
         END ELSE
-          IF HasBomStructure("No.") THEN
-            CalcOvhdCost
-          ELSE
+          IF HasBomStructure("No.") THEN BEGIN
+            CalcOvhdCost;
+            RoundCosts(1 / LotSize);
+          END ELSE
             IF Type = Type::Item THEN BEGIN
+              RoundCosts(1 / LotSize);
               GetItemCosts;
-              LotSize := 1;
             END;
-        RoundCosts(1 / LotSize);
 
         CalcUnitCost;
         MODIFY;
@@ -662,11 +668,11 @@
         TempMemoizedResult.DELETEALL;
         EXIT(InputHigh);
       END;
-      IF InputHigh - InputLow = 0.00001 THEN BEGIN
+      IF InputHigh - InputLow = UOMMgt.QtyRndPrecision THEN BEGIN
         TempMemoizedResult.DELETEALL;
         EXIT(InputLow);
       END;
-      InputMid := ROUND((InputLow + InputHigh) / 2,0.00001);
+      InputMid := ROUND((InputLow + InputHigh) / 2,UOMMgt.QtyRndPrecision);
       IF NOT CalcAvailability(BOMBuffer,InputMid,TRUE) THEN
         EXIT(BinarySearchOptimal(BOMBuffer,InputLow,InputMid));
       EXIT(BinarySearchOptimal(BOMBuffer,InputMid,InputHigh));
@@ -697,7 +703,7 @@
             IF LocationSpecific THEN
               TempItemAvailByDate.SETRANGE("Location Code","Location Code");
             TempItemAvailByDate.FINDFIRST;
-            ExpectedQty := ROUND("Qty. per Parent" * Input,0.00001);
+            ExpectedQty := ROUND("Qty. per Parent" * Input,UOMMgt.QtyRndPrecision);
             AvailQty := TempItemAvailByDate."Updated Available Qty";
             IF AvailQty < ExpectedQty THEN BEGIN
               IF "Is Leaf" THEN BEGIN
@@ -838,7 +844,7 @@
     LOCAL PROCEDURE MarkBottlenecks@22(VAR BOMBuffer@1005 : Record 5870;Input@1003 : Decimal);
     BEGIN
       MarkBottleneck := TRUE;
-      CalcAvailability(BOMBuffer,Input + 0.00001,TRUE);
+      CalcAvailability(BOMBuffer,Input + UOMMgt.QtyRndPrecision,TRUE);
       MarkBottleneck := FALSE;
     END;
 
@@ -981,6 +987,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFilterBOMBuffer@43(VAR ParentItem@1003 : Record 27;VAR BOMBuffer@1002 : Record 5870;DemandDate@1001 : Date;TreeType@1000 : Option;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferFromProdBOM@46(VAR BOMBuffer@1001 : Record 5870;ProdBOMLine@1000 : Record 99000772;VAR ParentItem@1002 : Record 27;VAR ParentBOMBuffer@1003 : Record 5870;VAR EntryNo@1004 : Integer;TreeType@1005 : ' ,Availability,Cost');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTraverseCostTreeOnAfterAddCost@47(VAR ParentBOMBuffer@1000 : Record 5870;VAR BOMBuffer@1001 : Record 5870);
     BEGIN
     END;
 

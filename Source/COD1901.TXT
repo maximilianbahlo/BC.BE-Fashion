@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
+    Version List=NAVW114.01,NAVDACH14.01,NAVDE14.01;
   }
   PROPERTIES
   {
@@ -369,10 +369,7 @@
     VAR
       ReportSelections@1003 : Record 77;
     BEGIN
-      IF ReportSelections.GET(ReportUsage,Sequence) THEN BEGIN
-        ReportSelections."Report ID" := ReportID;
-        ReportSelections.MODIFY;
-      END ELSE BEGIN
+      IF NOT ReportSelections.GET(ReportUsage,Sequence) THEN BEGIN
         ReportSelections.INIT;
         ReportSelections.Usage := ReportUsage;
         ReportSelections.Sequence := Sequence;
@@ -386,10 +383,7 @@
     VAR
       ReportSelectionWhse@1003 : Record 7355;
     BEGIN
-      IF ReportSelectionWhse.GET(ReportUsage,Sequence) THEN BEGIN
-        ReportSelectionWhse."Report ID" := ReportID;
-        ReportSelectionWhse.MODIFY;
-      END ELSE BEGIN
+      IF NOT ReportSelectionWhse.GET(ReportUsage,Sequence) THEN BEGIN
         ReportSelectionWhse.INIT;
         ReportSelectionWhse.Usage := ReportUsage;
         ReportSelectionWhse.Sequence := Sequence;

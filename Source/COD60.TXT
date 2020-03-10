@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
         SalesHeader.FIND; // To ensure we have the latest - otherwise update fails.
 
       IsHandled := FALSE;
-      OnBeforeCalcSalesDiscount(SalesHeader,IsHandled);
+      OnBeforeCalcSalesDiscount(SalesHeader,IsHandled,SalesLine2,UpdateHeader);
       IF IsHandled THEN
         EXIT;
 
@@ -125,6 +125,9 @@
             SalesLine2.VALIDATE("No.",CustPostingGr.GetServiceChargeAccount);
             SalesLine2.Description := Text000;
             SalesLine2.VALIDATE(Quantity,1);
+
+            OnAfterValidateSalesLine2Quantity(SalesHeader,SalesLine2,CustInvDisc);
+
             IF SalesLine2."Document Type" IN
                [SalesLine2."Document Type"::"Return Order",SalesLine2."Document Type"::"Credit Memo"]
             THEN
@@ -139,6 +142,7 @@
                   Currency."Unit-Amount Rounding Precision"))
             ELSE
               SalesLine2.VALIDATE("Unit Price",CustInvDisc."Service Charge");
+            OnBeforeServiceChargeSalesLineInsert(SalesLine2,SalesHeader);
             SalesLine2.INSERT;
           END;
           SalesLine2.CalcVATAmountLines(0,SalesHeader,SalesLine2,TempVATAmountLine);
@@ -249,7 +253,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCalcSalesDiscount@4(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCalcSalesDiscount@4(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean;VAR SalesLine@1002 : Record 37;VAR UpdateHeader@1003 : Boolean);
     BEGIN
     END;
 
@@ -260,6 +264,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCustInvDiscRecExists@9(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateSalesLine2Quantity@7(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CustInvoiceDisc@1002 : Record 19);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceChargeSalesLineInsert@10(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
     BEGIN
     END;
 

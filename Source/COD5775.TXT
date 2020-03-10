@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Der Herkunftsbeleg wurde nicht angegeben.;ENU=The Source Document is not defined.';
+      UOMMgt@1001 : Codeunit 5402;
 
     [External]
     PROCEDURE GetSourceDocument@2(SourceType@1001 : Integer;SourceSubtype@1002 : Integer) : Integer;
@@ -75,12 +76,6 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
-
-        // Fashion...
-        DATABASE::"Advice Line":
-          EXIT(SourceDocument::"Outb. Transfer");
-        // ...Fashion
-
       END;
       ERROR(Text000);
     END;
@@ -154,13 +149,17 @@
               0: // Direction = Outbound
                 BEGIN
                   QtyOutstanding :=
-                    ROUND(TransferLine."Whse Outbnd. Otsdg. Qty (Base)" / (QtyOutstanding / QtyBaseOutstanding),0.00001);
+                    ROUND(
+                      TransferLine."Whse Outbnd. Otsdg. Qty (Base)" / (QtyOutstanding / QtyBaseOutstanding),
+                      UOMMgt.QtyRndPrecision);
                   QtyBaseOutstanding := TransferLine."Whse Outbnd. Otsdg. Qty (Base)";
                 END;
               1: // Direction = Inbound
                 BEGIN
                   QtyOutstanding :=
-                    ROUND(TransferLine."Whse. Inbnd. Otsdg. Qty (Base)" / (QtyOutstanding / QtyBaseOutstanding),0.00001);
+                    ROUND(
+                      TransferLine."Whse. Inbnd. Otsdg. Qty (Base)" / (QtyOutstanding / QtyBaseOutstanding),
+                      UOMMgt.QtyRndPrecision);
                   QtyBaseOutstanding := TransferLine."Whse. Inbnd. Otsdg. Qty (Base)";
                 END;
             END;
@@ -192,6 +191,21 @@
 
       OnAfterGetSrcDocLineQtyOutstanding(
         SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,QtyOutstanding,QtyBaseOutstanding);
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilterForWhseRcptLine@5(VAR WarehouseReceiptLine@1000 : Record 7317;SourceType@1004 : Integer;SourceSubType@1003 : Option;SourceNo@1002 : Code[20];SourceLineNo@1001 : Integer;SetKey@1005 : Boolean);
+    BEGIN
+      WITH WarehouseReceiptLine DO BEGIN
+        IF SetKey THEN
+          SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+        SETRANGE("Source Type",SourceType);
+        IF SourceSubType >= 0 THEN
+          SETRANGE("Source Subtype",SourceSubType);
+        SETRANGE("Source No.",SourceNo);
+        IF SourceLineNo >= 0 THEN
+          SETRANGE("Source Line No.",SourceLineNo);
+      END;
     END;
 
     [Integration]

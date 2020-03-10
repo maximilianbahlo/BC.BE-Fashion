@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -48,14 +48,19 @@
                                                    Editable=No }
     { 59  ;   ;Restore Connection  ;Boolean       ;CaptionML=[DEU=Verbindung wiederherstellen;
                                                               ENU=Restore Connection] }
-    { 60  ;   ;Is Enabled          ;Boolean       ;OnValidate=BEGIN
+    { 60  ;   ;Is Enabled          ;Boolean       ;OnValidate=VAR
+                                                                CRMIntegrationTelemetry@1000 : Codeunit 5333;
+                                                                CRMSetupDefaults@1001 : Codeunit 5334;
+                                                              BEGIN
                                                                 EnableCRMConnection;
                                                                 UpdateIsEnabledState;
                                                                 RefreshDataFromCRM;
                                                                 IF "Is Enabled" THEN BEGIN
                                                                   TestIntegrationUserRequirements;
+                                                                  CRMSetupDefaults.ResetSalesOrderMappingConfiguration(Rec);
                                                                   SetUseNewestUI
-                                                                END;
+                                                                END ELSE
+                                                                  CRMIntegrationTelemetry.LogTelemetryWhenConnectionDisabled;
                                                               END;
 
                                                    CaptionML=[DEU=Ist aktiviert;
@@ -863,7 +868,6 @@
     PROCEDURE RefreshDataFromCRM@31();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
-      CRMSetupDefaults@1002 : Codeunit 5334;
       ConnectionName@1001 : Text;
     BEGIN
       IF "Is Enabled" THEN BEGIN
@@ -877,7 +881,6 @@
         "Is CRM Solution Installed" := CRMIntegrationManagement.IsCRMSolutionInstalled;
         RefreshFromCRMConnectionInformation;
         IF TryRefreshCRMSettings THEN;
-        CRMSetupDefaults.ResetSalesOrderMappingConfiguration(Rec);
 
         IF ConnectionName <> '' THEN
           TempCRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
@@ -1083,6 +1086,7 @@
       IntegrationTableMapping@1000 : Record 5335;
       JobQueueEntry@1001 : Record 472;
       NewStatus@1002 : Option;
+      JobQueueEntryCodeunitFilter@1003 : Text;
     BEGIN
       IF "Is Enabled" THEN
         NewStatus := JobQueueEntry.Status::Ready
@@ -1098,6 +1102,16 @@
               JobQueueEntry.SetStatus(NewStatus);
             UNTIL JobQueueEntry.NEXT = 0;
         UNTIL IntegrationTableMapping.NEXT = 0;
+      JobQueueEntryCodeunitFilter := STRSUBSTNO('%1|%2|%3|%4|%5',CODEUNIT::"Auto Create Sales Orders",
+          CODEUNIT::"Auto Process Sales Quotes",CODEUNIT::"CRM Notes Synch Job",
+          CODEUNIT::"CRM Order Status Update Job",CODEUNIT::"CRM Statistics Job");
+      JobQueueEntry.RESET;
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      JobQueueEntry.SETFILTER("Object ID to Run",JobQueueEntryCodeunitFilter);
+      IF JobQueueEntry.FINDSET THEN
+        REPEAT
+          JobQueueEntry.SetStatus(NewStatus);
+        UNTIL JobQueueEntry.NEXT = 0;
     END;
 
     [External]

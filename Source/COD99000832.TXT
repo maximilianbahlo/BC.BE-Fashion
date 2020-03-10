@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       ReservEngineMgt@1006 : Codeunit 99000831;
       ReservMgt@1007 : Codeunit 99000845;
       ItemTrackingMgt@1021 : Codeunit 6500;
+      UOMMgt@1017 : Codeunit 5402;
       Blocked@1008 : Boolean;
       SetFromType@1009 : ' ,Sales,Requisition Line,Purchase,Item Journal,BOM Journal,Item Ledger Entry,Service,Job';
       SetFromSubtype@1010 : Integer;
@@ -380,6 +381,8 @@
     [External]
     PROCEDURE DeleteLine@3(VAR SalesLine@1000 : Record 37);
     BEGIN
+      OnBeforeDeleteLine(SalesLine);
+
       WITH SalesLine DO BEGIN
         ReservMgt.SetSalesLine(SalesLine);
         IF DeleteItemTracking THEN
@@ -490,7 +493,7 @@
         TempInvoicingSpecification."Qty. to Invoice (Base)" :=
           ReservEntry."Qty. to Invoice (Base)";
         TempInvoicingSpecification."Qty. to Invoice" :=
-          ROUND(ReservEntry."Qty. to Invoice (Base)" / ReservEntry."Qty. per Unit of Measure",0.00001);
+          ROUND(ReservEntry."Qty. to Invoice (Base)" / ReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         TempInvoicingSpecification."Buffer Status" := TempInvoicingSpecification."Buffer Status"::MODIFY;
         TempInvoicingSpecification.INSERT;
         ReservEntry.DELETE;
@@ -501,23 +504,15 @@
 
     [External]
     PROCEDURE DeleteInvoiceSpecFromHeader@14(VAR SalesHeader@1002 : Record 36);
-    VAR
-      TrackingSpecification@1001 : Record 336;
     BEGIN
-      TrackingSpecification.SetSourceFilter(
-        DATABASE::"Sales Line",SalesHeader."Document Type",SalesHeader."No.",-1,FALSE);
-      TrackingSpecification.SetSourceFilter2('',0);
-      TrackingSpecification.DELETEALL;
+      ItemTrackingMgt.DeleteInvoiceSpecFromHeader(
+        DATABASE::"Sales Line",SalesHeader."Document Type",SalesHeader."No.");
     END;
 
     LOCAL PROCEDURE DeleteInvoiceSpecFromLine@19(SalesLine@1002 : Record 37);
-    VAR
-      TrackingSpecification@1001 : Record 336;
     BEGIN
-      TrackingSpecification.SetSourceFilter(
-        DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
-      TrackingSpecification.SetSourceFilter2('',0);
-      TrackingSpecification.DELETEALL;
+      ItemTrackingMgt.DeleteInvoiceSpecFromLine(
+        DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
     END;
 
     [External]
@@ -677,6 +672,8 @@
     END;
 
     LOCAL PROCEDURE TestSalesLineModification@43(OldSalesLine@1001 : Record 37;NewSalesLine@1000 : Record 37;ThrowError@1002 : Boolean) HasError : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
       IF (NewSalesLine."Shipment Date" = 0D) AND (OldSalesLine."Shipment Date" <> 0D) THEN BEGIN
         IF ThrowError THEN
@@ -684,11 +681,13 @@
         HasError := TRUE;
       END;
 
-      IF NewSalesLine."Job No." <> '' THEN BEGIN
-        IF ThrowError THEN
-          NewSalesLine.FIELDERROR("Job No.",ValueNotEmptyErr);
-        HasError := TRUE;
-      END;
+      OnTestSalesLineModificationOnBeforeTestJobNo(NewSalesLine,IsHandled);
+      IF NOT IsHandled THEN
+        IF NewSalesLine."Job No." <> '' THEN BEGIN
+          IF ThrowError THEN
+            NewSalesLine.FIELDERROR("Job No.",ValueNotEmptyErr);
+          HasError := TRUE;
+        END;
 
       IF NewSalesLine."Purchase Order No." <> '' THEN BEGIN
         IF ThrowError THEN
@@ -791,6 +790,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterReservQuantity@38(SalesLine@1002 : Record 37;VAR QtyToReserve@1001 : Decimal;VAR QtyToReserveBase@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteLine@41(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTestSalesLineModificationOnBeforeTestJobNo@40(SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

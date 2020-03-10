@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -20,7 +20,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=darf nicht %1 Zeichen überschreiten.;ENU=cannot exceed %1 characters.';
       Text001@1001 : TextConst 'DEU=Buch.-Blattname       #1##########\\;ENU=Journal Batch Name    #1##########\\';
       Text002@1002 : TextConst 'DEU=Zeilen prüfen         #2######\;ENU=Checking lines        #2######\';
       Text003@1003 : TextConst 'DEU=Zeilen buchen         #3###### @4@@@@@@@@@@@@@\;ENU=Posting lines         #3###### @4@@@@@@@@@@@@@\';
@@ -70,12 +69,6 @@
 
         JobJnlTemplate.GET("Journal Template Name");
         JobJnlBatch.GET("Journal Template Name","Journal Batch Name");
-        IF STRLEN(INCSTR(JobJnlBatch.Name)) > MAXSTRLEN(JobJnlBatch.Name) THEN
-          JobJnlBatch.FIELDERROR(
-            Name,
-            STRSUBSTNO(
-              Text000,
-              MAXSTRLEN(JobJnlBatch.Name)));
 
         IF JobJnlTemplate.Recurring THEN BEGIN
           SETRANGE("Posting Date",0D,WORKDATE);
@@ -241,6 +234,8 @@
     END;
 
     LOCAL PROCEDURE UpdateAndDeleteLines@7();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
       OnBeforeUpdateAndDeleteLines(JobJnlLine);
 
@@ -269,28 +264,31 @@
             JobJnlLine2.SETFILTER("No.",'<>%1','');
             IF JobJnlLine2.FIND THEN; // Remember the last line
             JobJnlLine3.COPY(JobJnlLine);
-            JobJnlLine3.DELETEALL;
-            JobJnlLine3.RESET;
-            JobJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
-            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF JobJnlTemplate."Increment Batch Name" THEN
-              IF NOT JobJnlLine3.FINDLAST THEN
-                IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-                  JobJnlBatch.DELETE;
-                  JobJnlBatch.Name := INCSTR("Journal Batch Name");
-                  IF JobJnlBatch.INSERT THEN;
-                  "Journal Batch Name" := JobJnlBatch.Name;
-                END;
-
-            JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FINDLAST THEN BEGIN
-              JobJnlLine3.INIT;
-              JobJnlLine3."Journal Template Name" := "Journal Template Name";
-              JobJnlLine3."Journal Batch Name" := "Journal Batch Name";
-              JobJnlLine3."Line No." := 10000;
-              JobJnlLine3.INSERT;
-              JobJnlLine3.SetUpNewLine(JobJnlLine2);
-              JobJnlLine3.MODIFY;
+            IsHandled := FALSE;
+            OnBeforeDeleteNonRecJnlLines(JobJnlLine3,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              JobJnlLine3.DELETEALL;
+              JobJnlLine3.RESET;
+              JobJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
+              JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
+              IF JobJnlTemplate."Increment Batch Name" THEN
+                IF NOT JobJnlLine3.FINDLAST THEN
+                  IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                    JobJnlBatch.DELETE;
+                    JobJnlBatch.Name := INCSTR("Journal Batch Name");
+                    IF JobJnlBatch.INSERT THEN;
+                    "Journal Batch Name" := JobJnlBatch.Name;
+                  END;
+              JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
+              IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FINDLAST THEN BEGIN
+                JobJnlLine3.INIT;
+                JobJnlLine3."Journal Template Name" := "Journal Template Name";
+                JobJnlLine3."Journal Batch Name" := "Journal Batch Name";
+                JobJnlLine3."Line No." := 10000;
+                JobJnlLine3.INSERT;
+                JobJnlLine3.SetUpNewLine(JobJnlLine2);
+                JobJnlLine3.MODIFY;
+              END;
             END;
           END;
 
@@ -321,6 +319,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeJobJnlPostLine@5(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteNonRecJnlLines@9(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

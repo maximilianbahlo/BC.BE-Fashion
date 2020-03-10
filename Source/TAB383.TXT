@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -186,24 +186,6 @@
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
                                                    Editable=No }
-    { 5157802;;OPP VAT Entry Global Dim. 1;Code20 ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=MwSt. Global Dim. 1;
-                                                              ENU=VAT Entry Global Dim. 1];
-                                                   Description=DC }
-    { 5157803;;OPP VAT Entry Global Dim. 2;Code20 ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=MwSt. Global Dim. 2;
-                                                              ENU=VAT Entry Global Dim. 2];
-                                                   Description=DC }
-    { 5157804;;OPP VAT Entry No.   ;Integer       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
-                                                              ENU=VAT Entry No.];
-                                                   Description=DC }
-    { 5157805;;OPP Dimension Set ID;Integer       ;TableRelation="Dimension Set Entry";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
-                                                   Description=DC;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -232,14 +214,13 @@
   }
   CODE
   {
-    VAR
-      OPPLicInfo@5157803 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertDtldCVLedgEntry@53(VAR DtldCVLedgEntryBuf@1000 : Record 383;VAR CVLedgEntryBuf@1001 : Record 382;InsertZeroAmout@1004 : Boolean);
     VAR
       NewDtldCVLedgEntryBuf@1002 : Record 383;
       NextDtldBufferEntryNo@1003 : Integer;
+      IsHandled@1005 : Boolean;
     BEGIN
       IF (DtldCVLedgEntryBuf.Amount = 0) AND
          (DtldCVLedgEntryBuf."Amount (LCY)" = 0) AND
@@ -285,15 +266,11 @@
       DtldCVLedgEntryBuf.SETRANGE(
         "Tax Jurisdiction Code",NewDtldCVLedgEntryBuf."Tax Jurisdiction Code");
 
-      // gbedv DC -------------------------------------------------- BEGIN
-      IF OPPLicInfo.GetPostAtOnce THEN BEGIN
-        NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
-        NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
-        DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
-        DtldCVLedgEntryBuf.INSERT;
-        OPPLicInfo.SetPostAtOnce(FALSE);
-      END ELSE
-      // gbedv DC -------------------------------------------------- END
+      IsHandled := FALSE;
+      OnBeforeCreateDtldCVLedgEntryBuf(DtldCVLedgEntryBuf,NewDtldCVLedgEntryBuf,NextDtldBufferEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF DtldCVLedgEntryBuf.FINDFIRST THEN BEGIN
         DtldCVLedgEntryBuf.Amount := DtldCVLedgEntryBuf.Amount + NewDtldCVLedgEntryBuf.Amount;
         DtldCVLedgEntryBuf."Amount (LCY)" :=
@@ -337,6 +314,7 @@
       "Tax Liable" := VATEntry."Tax Liable";
       "Tax Group Code" := VATEntry."Tax Group Code";
       "Use Tax" := VATEntry."Use Tax";
+      OnAfterCopyPostingGroupsFromVATEntry(Rec,VATEntry);
     END;
 
     [External]
@@ -367,6 +345,7 @@
       "Document Type" := GenJnlLine."Document Type";
       "Document No." := GenJnlLine."Document No.";
       "User ID" := USERID;
+      OnAfterInitFromGenJnlLine(Rec,GenJnlLine);
     END;
 
     [External]
@@ -422,7 +401,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostingGroupsFromVATEntry@29(VAR DetailedCVLedgEntryBuffer@1000 : Record 383;VATEntry@1001 : Record 254);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromGenJnlLine@39(VAR DetailedCVLedgEntryBuffer@1000 : Record 383;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertDtldCVLedgEntry@4(VAR DetailedCVLedgEntryBuffer@1000 : Record 383;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateDtldCVLedgEntryBuf@9(VAR DtldCVLedgEntryBuf@1001 : Record 383;VAR NewDtldCVLedgEntryBuf@1003 : Record 383;VAR NextDtldBufferEntryNo@1002 : Integer;VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 
@@ -437,15 +431,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      DC   15.10.13   Dimension Correction
-      -----------------------------------------------------
-    }
     END.
   }
 }

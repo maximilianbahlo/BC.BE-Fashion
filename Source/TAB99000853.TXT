@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -188,6 +188,7 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Tab99000853, TransferNachBedVerursPosten: Ungültige Herkunftsart: %1.;ENU=Tab99000853, TransferToTrackingEntry: Illegal Source Type: %1.';
+      UOMMgt@1001 : Codeunit 5402;
 
     [External]
     PROCEDURE TransferFromItemLedgerEntry@1(VAR ItemLedgerEntry@1000 : Record 32;VAR TrackingReservEntry@1004 : Record 337);
@@ -979,7 +980,7 @@
         TrkgReservEntry."Quantity (Base)" := -"Untracked Quantity";
 
       TrkgReservEntry.Quantity :=
-        ROUND(TrkgReservEntry."Quantity (Base)" / TrkgReservEntry."Qty. per Unit of Measure",0.00001);
+        ROUND(TrkgReservEntry."Quantity (Base)" / TrkgReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       TrkgReservEntry.Positive := TrkgReservEntry."Quantity (Base)" > 0;
 
       IF TrkgReservEntry."Reservation Status" <> TrkgReservEntry."Reservation Status"::Surplus THEN

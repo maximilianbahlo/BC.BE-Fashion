@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -169,6 +169,10 @@
                                                    OptionCaptionML=[DEU=" ,Bereit,Gesendet,Fehler,Erfolgreich,Wartet auf Verifizierung";
                                                                     ENU=" ,Ready,Sent,Error,Success,Awaiting Verification"];
                                                    OptionString=[ ,Ready,Sent,Error,Success,Awaiting Verification];
+                                                   Editable=No }
+    { 33  ;   ;OCR Track ID        ;Text20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=OCR-Nachverfolgungs-ID;
+                                                              ENU=OCR Track ID];
                                                    Editable=No }
     { 38  ;   ;OCR Service Doc. Template Code;Code20;
                                                    TableRelation="OCR Service Document Template";
@@ -1446,7 +1450,7 @@
           END;
       END;
       RecordFound := FALSE;
-      OnAfterFindPostedRecord(RelatedRecord,RecordFound);
+      OnAfterFindPostedRecord(RelatedRecord,RecordFound,Rec);
       EXIT(RecordFound);
     END;
 
@@ -1499,7 +1503,7 @@
           END;
       END;
       RecordFound := FALSE;
-      OnAfterFindUnpostedRecord(RelatedRecord,RecordFound);
+      OnAfterFindUnpostedRecord(RelatedRecord,RecordFound,Rec);
       EXIT(RecordFound);
     END;
 
@@ -1891,12 +1895,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterFindPostedRecord@104(VAR RelatedRecord@1001 : Variant;VAR RecordFound@1000 : Boolean);
+    LOCAL PROCEDURE OnAfterFindPostedRecord@104(VAR RelatedRecord@1001 : Variant;VAR RecordFound@1000 : Boolean;VAR IncomingDocument@1002 : Record 130);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterFindUnpostedRecord@102(VAR RelatedRecord@1000 : Variant;VAR RecordFound@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterFindUnpostedRecord@102(VAR RelatedRecord@1000 : Variant;VAR RecordFound@1001 : Boolean;VAR IncomingDocument@1002 : Record 130);
     BEGIN
     END;
 

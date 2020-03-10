@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,8 @@
     [External]
     PROCEDURE Dial@1(PhoneNumber@1001 : Text[80]) : Boolean;
     BEGIN
+      OnBeforeDial(PhoneNumber);
+
       HYPERLINK(STRSUBSTNO('tel:%1',PhoneNumber));
       EXIT(TRUE);
     END;
@@ -60,6 +62,8 @@
             ERROR(Text001);
         END;
       END;
+
+      OnDialContCustVendBankOnBeforemakePhoneCall(Contact);
 
       // Call Make Phone Call Wizard
       TempSegmentLine.MakePhoneCallFromContact(Contact,Task,TableNo,PhoneNo,ContAltAddrCode);
@@ -149,6 +153,23 @@
           END;
         END;
       END;
+
+      OnAfterCreateCommMethod(Contact,TempCommunicationMethod,ContactNo,ContAltAddr);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateCommMethod@7(Contact@1000 : Record 5050;VAR TempCommunicationMethod@1001 : TEMPORARY Record 5100;ContactNo@1002 : Code[20];ContactAltAddress@1003 : Record 5051);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDial@9(VAR PhoneNumber@1000 : Text[80]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDialContCustVendBankOnBeforemakePhoneCall@6(VAR Contact@1000 : Record 5050);
+    BEGIN
     END;
 
     BEGIN

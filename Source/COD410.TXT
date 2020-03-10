@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.05.19;
-    Time=12:25:06;
-    Version List=NAVW114.00,FN10.03;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -85,13 +85,8 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       AnalysisView2@1002 : Record 363;
-      IsHandled_L@5079201 : Boolean;
     BEGIN
-      // beterna CLI 09.05.19...
-      OnBeforeUpdateAll_FN(IsHandled_L);
-      IF IsHandled_L THEN
-        EXIT;
-      // ...beterna CLI 09.05.19
+      OnBeforeUpdateAll(Which,DirectlyFromPosting,AnalysisView2);
 
       AnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
@@ -644,7 +639,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeUpdateAll_FN@5079200(VAR IsHandled@5079200 : Boolean);
+    LOCAL PROCEDURE OnBeforeUpdateAll@26(Which@1001 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1000 : Boolean;VAR AnalysisView@1002 : Record 363);
     BEGIN
     END;
 
@@ -659,9 +654,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 09.05.19 Code-Isolierung: Event "OnBeforeUpdateAll_FN" angelegt, FN-Code ausgelagert
-    }
     END.
   }
 }

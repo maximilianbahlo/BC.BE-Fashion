@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -20,7 +20,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=kann nicht %1 Zeichen überschreiten;ENU=cannot exceed %1 characters';
       Text001@1001 : TextConst 'DEU=Buch.-Blattname       #1##########\\;ENU=Journal Batch Name    #1##########\\';
       Text002@1002 : TextConst 'DEU=Zeilen prüfen         #2######\;ENU=Checking lines        #2######\';
       Text003@1003 : TextConst 'DEU=Zeilen buchen         #3###### @4@@@@@@@@@@@@@;ENU=Posting lines         #3###### @4@@@@@@@@@@@@@';
@@ -46,12 +45,6 @@
 
         FAReclassJnlTempl.GET("Journal Template Name");
         FAReclassJnlBatch.GET("Journal Template Name","Journal Batch Name");
-        IF STRLEN(INCSTR(FAReclassJnlBatch.Name)) > MAXSTRLEN(FAReclassJnlBatch.Name) THEN
-          FAReclassJnlBatch.FIELDERROR(
-            Name,
-            STRSUBSTNO(
-              Text000,
-              MAXSTRLEN(FAReclassJnlBatch.Name)));
 
         IF NOT FIND('=><') THEN BEGIN
           "Line No." := 0;

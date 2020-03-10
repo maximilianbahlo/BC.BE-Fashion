@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -144,6 +144,8 @@
       SalesLine@1002 : Record 37;
       Result@1001 : Decimal;
     BEGIN
+      IF CustNo = '' THEN
+        EXIT;
       SetFilterForUnpostedLines(SalesLine,CustNo,SalesLine."Document Type"::Invoice,TRUE);
       SalesLine.CALCSUMS("Outstanding Amount (LCY)");
       Result := SalesLine."Outstanding Amount (LCY)";
@@ -179,6 +181,8 @@
       OutstandingAmount@1007 : Decimal;
       OldDocumentNo@1008 : Code[20];
     BEGIN
+      IF CustNo = '' THEN
+        EXIT;
       RecCount := 0;
       Result := 0;
 
@@ -377,7 +381,7 @@
     END;
 
     [External]
-    PROCEDURE CalculateShipToBillToOptions@13(VAR ShipToOptions@1002 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';VAR BillToOptions@1001 : 'Default (Customer),Another Customer';SalesHeader@1000 : Record 36);
+    PROCEDURE CalculateShipToBillToOptions@13(VAR ShipToOptions@1002 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';VAR BillToOptions@1001 : 'Default (Customer),Another Customer,Custom Address';SalesHeader@1000 : Record 36);
     VAR
       ShipToNameEqualsSellToName@1003 : Boolean;
     BEGIN
@@ -395,15 +399,26 @@
             ShipToOptions := ShipToOptions::"Alternate Shipping Address";
         END;
 
-        IF "Bill-to Customer No." = "Sell-to Customer No." THEN
-          BillToOptions := BillToOptions::"Default (Customer)"
-        ELSE
-          BillToOptions := BillToOptions::"Another Customer";
+        CASE TRUE OF
+          ("Bill-to Customer No." = "Sell-to Customer No.") AND BillToAddressEqualsSellToAddress:
+            BillToOptions := BillToOptions::"Default (Customer)";
+          ("Bill-to Customer No." = "Sell-to Customer No.") AND (NOT BillToAddressEqualsSellToAddress):
+            BillToOptions := BillToOptions::"Custom Address";
+          "Bill-to Customer No." <> "Sell-to Customer No.":
+            BillToOptions := BillToOptions::"Another Customer";
+        END;
       END;
+
+      OnAfterCalculateShipToBillToOptions(ShipToOptions,BillToOptions,SalesHeader);
     END;
 
     [Integration]
     LOCAL PROCEDURE SkipSettingFilter@18(VAR SkipSetFilter@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateShipToBillToOptions@21(VAR ShipToOptions@1002 : 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';VAR BillToOptions@1001 : 'Default (Customer),Another Customer,Custom Address';SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

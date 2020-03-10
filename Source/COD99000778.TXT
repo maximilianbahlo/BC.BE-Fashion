@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -850,6 +850,7 @@
       TempOrderTrackingEntry."Starting Date" := 0D;
       TempOrderTrackingEntry."Ending Date" := 0D;
 
+      OnBeforeTempOrderTrackingEntryInsert(TempOrderTrackingEntry,ToItemLedgEntry,FromItemLedgEntry);
       TempOrderTrackingEntry.INSERT;
       EntryNo := EntryNo + 1;
     END;
@@ -951,6 +952,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertTrackingEntry@17(VAR OrderTrackingEntry@1000 : Record 99000799;VAR DateWarning@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempOrderTrackingEntryInsert@31(VAR TempOrderTrackingEntry@1000 : TEMPORARY Record 99000799;ToItemLedgerEntry@1001 : Record 32;FromItemLedgerEntry@1002 : Record 32);
     BEGIN
     END;
 

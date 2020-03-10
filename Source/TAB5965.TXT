@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -1673,6 +1673,8 @@
           EXIT(TRUE);
         END;
       END;
+
+      OnAfterAssistEdit(OldServContract);
     END;
 
     [External]
@@ -2178,6 +2180,11 @@
             IF NOT IsTransaction THEN
               ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE));
           END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssistEdit@21(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
           ItemApplnEntry.SETRANGE("Inbound Item Entry No.","Entry No.");
           ItemApplnEntry.SETFILTER("Outbound Item Entry No.",'<>%1',0);
           ItemApplnEntry.SETRANGE("Cost Application",TRUE);
+          OnFindAppliedEntryOnAfterSetFilters(ItemApplnEntry,ItemLedgEntry);
           IF ItemApplnEntry.FIND('-') THEN
             REPEAT
               InsertTempEntry(ItemApplnEntry."Outbound Item Entry No.",ItemApplnEntry.Quantity);
@@ -44,6 +45,7 @@
           ItemApplnEntry.SETRANGE("Outbound Item Entry No.","Entry No.");
           ItemApplnEntry.SETRANGE("Item Ledger Entry No.","Entry No.");
           ItemApplnEntry.SETRANGE("Cost Application",TRUE);
+          OnFindAppliedEntryOnAfterSetFilters(ItemApplnEntry,ItemLedgEntry);
           IF ItemApplnEntry.FIND('-') THEN
             REPEAT
               InsertTempEntry(ItemApplnEntry."Inbound Item Entry No.",-ItemApplnEntry.Quantity);
@@ -54,8 +56,15 @@
     LOCAL PROCEDURE InsertTempEntry@1(EntryNo@1000 : Integer;AppliedQty@1001 : Decimal);
     VAR
       ItemLedgEntry@1002 : Record 32;
+      IsHandled@1003 : Boolean;
     BEGIN
       ItemLedgEntry.GET(EntryNo);
+
+      IsHandled := FALSE;
+      OnBeforeInsertTempEntry(ItemLedgEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF AppliedQty * ItemLedgEntry.Quantity < 0 THEN
         EXIT;
 
@@ -68,6 +77,16 @@
         TempItemEntry.Quantity := TempItemEntry.Quantity + AppliedQty;
         TempItemEntry.MODIFY;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTempEntry@4(ItemLedgerEntry@1000 : Record 32;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindAppliedEntryOnAfterSetFilters@3(VAR ItemApplicationEntry@1000 : Record 339;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
     END;
 
     BEGIN

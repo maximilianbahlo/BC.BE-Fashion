@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -507,8 +507,13 @@
       TextMapperMatched := FALSE;
       IF TextToAccMapping.FINDSET THEN
         REPEAT
-          Nearness := RecordMatchMgt.CalculateStringNearness(RecordMatchMgt.Trim(TextToAccMapping."Mapping Text"),
-              BankAccReconciliationLine."Transaction Text",STRLEN(TextToAccMapping."Mapping Text"),GetNormalizingFactor);
+          Nearness := 0;
+          OnFindTextMappingsOnBeforeCalculateStringNearness(BankAccReconciliationLine,TextToAccMapping,Nearness);
+          IF Nearness = 0 THEN
+            Nearness :=
+              RecordMatchMgt.CalculateStringNearness(
+                RecordMatchMgt.Trim(TextToAccMapping."Mapping Text"),
+                BankAccReconciliationLine."Transaction Text",STRLEN(TextToAccMapping."Mapping Text"),GetNormalizingFactor);
 
           CASE TextToAccMapping."Bal. Source Type" OF
             TextToAccMapping."Bal. Source Type"::"G/L Account":
@@ -1452,6 +1457,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnDocumentMatchingForBankLedgerEntryOnBeforeMatch@66(SearchText@1000 : Text;TempLedgerEntryMatchingBuffer@1001 : TEMPORARY Record 1248;VAR BankPmtApplRule@1002 : Record 1252);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindTextMappingsOnBeforeCalculateStringNearness@69(VAR BankAccReconciliationLine@1000 : Record 274;VAR TextToAccountMapping@1001 : Record 1251;VAR Nearness@1002 : Integer);
     BEGIN
     END;
 

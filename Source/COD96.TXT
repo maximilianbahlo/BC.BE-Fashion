@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,7 +16,6 @@
             ApprovalsMgmt@1000 : Codeunit 1535;
             ArchiveManagement@1001 : Codeunit 5063;
             RecordLinkManagement@1004 : Codeunit 447;
-            PurchLineReserve@1005 : Codeunit 99000834;
             ShouldRedistributeInvoiceAmount@1003 : Boolean;
             IsHandled@1008 : Boolean;
           BEGIN
@@ -32,32 +31,11 @@
 
             ValidatePurchaserOnPurchHeader(Rec,TRUE,FALSE);
 
+            CheckForBlockedLines;
+
             CreatePurchHeader(Rec,Vend."Prepayment %");
 
-            PurchQuoteLine.SETRANGE("Document Type","Document Type");
-            PurchQuoteLine.SETRANGE("Document No.","No.");
-            IF PurchQuoteLine.FINDSET THEN
-              REPEAT
-                PurchOrderLine := PurchQuoteLine;
-                PurchOrderLine."Document Type" := PurchOrderHeader."Document Type";
-                PurchOrderLine."Document No." := PurchOrderHeader."No.";
-                PurchLineReserve.TransferPurchLineToPurchLine(
-                  PurchQuoteLine,PurchOrderLine,PurchQuoteLine."Outstanding Qty. (Base)");
-                PurchOrderLine."Shortcut Dimension 1 Code" := PurchQuoteLine."Shortcut Dimension 1 Code";
-                PurchOrderLine."Shortcut Dimension 2 Code" := PurchQuoteLine."Shortcut Dimension 2 Code";
-                PurchOrderLine."Dimension Set ID" := PurchQuoteLine."Dimension Set ID";
-                IF Vend."Prepayment %" <> 0 THEN
-                  PurchOrderLine."Prepayment %" := Vend."Prepayment %";
-                PrepmtMgt.SetPurchPrepaymentPct(PurchOrderLine,PurchOrderHeader."Posting Date");
-                PurchOrderLine.VALIDATE("Prepayment %");
-                PurchOrderLine.DefaultDeferralCode;
-                OnBeforeInsertPurchOrderLine(PurchOrderLine,PurchOrderHeader,PurchQuoteLine,Rec);
-                PurchOrderLine.INSERT;
-                OnAfterInsertPurchOrderLine(PurchQuoteLine,PurchOrderLine);
-
-                PurchLineReserve.VerifyQuantity(PurchOrderLine,PurchQuoteLine);
-              UNTIL PurchQuoteLine.NEXT = 0;
-
+            TransferQuoteToOrderLines(PurchQuoteLine,Rec,PurchOrderLine,PurchOrderHeader,Vend);
             OnAfterInsertAllPurchOrderLines(PurchOrderLine,Rec);
 
             PurchSetup.GET;
@@ -107,6 +85,8 @@
 
     LOCAL PROCEDURE CreatePurchHeader@2(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
     BEGIN
+      OnBeforeCreatePurchHeader(PurchHeader);
+
       WITH PurchHeader DO BEGIN
         PurchOrderHeader := PurchHeader;
         PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
@@ -162,6 +142,39 @@
       PurchHeader := PurchOrderHeader;
     END;
 
+    LOCAL PROCEDURE TransferQuoteToOrderLines@11(VAR PurchQuoteLine@1000 : Record 39;VAR PurchQuoteHeader@1003 : Record 38;VAR PurchOrderLine@1001 : Record 39;VAR PurchOrderHeader@1002 : Record 38;Vend@1004 : Record 23);
+    VAR
+      PurchLineReserve@1005 : Codeunit 99000834;
+      IsHandled@1006 : Boolean;
+    BEGIN
+      PurchQuoteLine.SETRANGE("Document Type",PurchQuoteHeader."Document Type");
+      PurchQuoteLine.SETRANGE("Document No.",PurchQuoteHeader."No.");
+      IF PurchQuoteLine.FINDSET THEN
+        REPEAT
+          IsHandled := FALSE;
+          OnBeforeTransferQuoteLineToOrderLineLoop(PurchQuoteLine,PurchQuoteHeader,PurchOrderHeader,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            PurchOrderLine := PurchQuoteLine;
+            PurchOrderLine."Document Type" := PurchOrderHeader."Document Type";
+            PurchOrderLine."Document No." := PurchOrderHeader."No.";
+            PurchLineReserve.TransferPurchLineToPurchLine(
+              PurchQuoteLine,PurchOrderLine,PurchQuoteLine."Outstanding Qty. (Base)");
+            PurchOrderLine."Shortcut Dimension 1 Code" := PurchQuoteLine."Shortcut Dimension 1 Code";
+            PurchOrderLine."Shortcut Dimension 2 Code" := PurchQuoteLine."Shortcut Dimension 2 Code";
+            PurchOrderLine."Dimension Set ID" := PurchQuoteLine."Dimension Set ID";
+            IF Vend."Prepayment %" <> 0 THEN
+              PurchOrderLine."Prepayment %" := Vend."Prepayment %";
+            PrepmtMgt.SetPurchPrepaymentPct(PurchOrderLine,PurchOrderHeader."Posting Date");
+            PurchOrderLine.VALIDATE("Prepayment %");
+            PurchOrderLine.DefaultDeferralCode;
+            OnBeforeInsertPurchOrderLine(PurchOrderLine,PurchOrderHeader,PurchQuoteLine,PurchQuoteHeader);
+            PurchOrderLine.INSERT;
+            OnAfterInsertPurchOrderLine(PurchQuoteLine,PurchOrderLine);
+            PurchLineReserve.VerifyQuantity(PurchOrderLine,PurchQuoteLine);
+          END;
+        UNTIL PurchQuoteLine.NEXT = 0;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterRun@10(VAR PurchaseHeader@1000 : Record 38;PurchOrderHeader@1001 : Record 38);
     BEGIN
@@ -169,6 +182,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRun@6(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePurchHeader@12(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
@@ -194,6 +212,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertAllPurchOrderLines@4(VAR PurchOrderLine@1001 : Record 39;PurchQuoteHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferQuoteLineToOrderLineLoop@16(VAR PurchQuoteLine@1007 : Record 39;VAR PurchQuoteHeader@1006 : Record 38;VAR PurchOrderHeader@1004 : Record 38;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

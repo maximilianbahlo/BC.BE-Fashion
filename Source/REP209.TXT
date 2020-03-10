@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
                                     IF "Qty. per Unit of Measure" = 0 THEN
                                       "Qty. per Unit of Measure" := 1;
                                     VALIDATE("Qty. to Ship",
-                                      ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",0.00001));
+                                      ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
                                     MODIFY;
                                     OnAfterSalesLineModify("Sales Line");
                                   END;
@@ -346,6 +346,7 @@
       TempSalesLines@1000000005 : Record 37;
       ReservEngineMgt@1003 : Codeunit 99000831;
       ReserveSalesLine@1004 : Codeunit 99000832;
+      UOMMgt@1005 : Codeunit 5402;
       OldDocumentNo@1000000000 : Code[20];
       OldDocumentType@1000000001 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
       ShowSalesLineGrHeader2@1000000003 : Boolean;

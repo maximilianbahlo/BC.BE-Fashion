@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
                OnPostDataItem=BEGIN
                                 ProgressWindow.CLOSE;
                                 SetNewNameToNewCompanyInfo;
+                                SetRecurringJobsOnHold;
                                 MESSAGE(CopySuccessMsg,Name);
                               END;
                                }
@@ -42,7 +43,7 @@
                                 BEGIN
                                   ExperienceTierSetup := "Experience Tier Setup";
                                   ExperienceTierSetup."Company Name" := NewCompanyName;
-                                  ExperienceTierSetup.INSERT;
+                                  IF ExperienceTierSetup.INSERT THEN ;
                                   ApplicationAreaMgmt.SetExperienceTierOtherCompany(ExperienceTierSetup,NewCompanyName);
                                 END;
 
@@ -57,20 +58,21 @@
                                   ReportLayoutSelection := "Report Layout Selection";
                                   ReportLayoutSelection."Report ID" := "Report ID";
                                   ReportLayoutSelection."Company Name" := NewCompanyName;
-                                  ReportLayoutSelection.INSERT;
+                                  IF ReportLayoutSelection.INSERT THEN;
                                 END;
 
                DataItemLink=Company Name=FIELD(Name) }
 
     { 4   ;1   ;DataItem;                    ;
                DataItemTable=Table9650;
+               DataItemTableView=SORTING(Report ID,Company Name,Type);
                OnAfterGetRecord=VAR
                                   CustomReportLayout@1000 : Record 9650;
                                 BEGIN
                                   CustomReportLayout := "Custom Report Layout";
                                   CustomReportLayout.Code := '';
                                   CustomReportLayout."Company Name" := NewCompanyName;
-                                  CustomReportLayout.INSERT(TRUE);
+                                  IF CustomReportLayout.INSERT(TRUE) THEN;
                                 END;
 
                DataItemLink=Company Name=FIELD(Name) }
@@ -138,6 +140,28 @@
           CompanyInformation.Name := NewCompanyName;
           CompanyInformation.MODIFY(TRUE);
         END;
+
+      OnAfterSetNewNameToNewCompanyInfo(NewCompanyName);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetNewNameToNewCompanyInfo@11(NewCompanyName@1000 : Text[30]);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetRecurringJobsOnHold@1();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      JobQueueEntry.CHANGECOMPANY(NewCompanyName);
+
+      JobQueueEntry.SETRANGE("Recurring Job",TRUE);
+      JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
+      IF JobQueueEntry.FINDSET(TRUE) THEN
+        REPEAT
+          JobQueueEntry.Status := JobQueueEntry.Status::"On Hold";
+          JobQueueEntry.MODIFY;
+        UNTIL JobQueueEntry.NEXT = 0;
     END;
 
     BEGIN

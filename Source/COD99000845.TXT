@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -78,6 +78,7 @@
       JobPlanningLineReserve@1068 : Codeunit 1032;
       GetPlanningParameters@1043 : Codeunit 99000855;
       CreatePick@1058 : Codeunit 7312;
+      UOMMgt@1078 : Codeunit 5402;
       Positive@1044 : Boolean;
       CurrentBindingIsSet@1045 : Boolean;
       HandleItemTracking@1060 : Boolean;
@@ -661,7 +662,9 @@
             UpdateItemTrackingLineStats(ReservSummEntry,AvailabilityDate);
         END;
       END;
-      IF NOT ReservSummEntry.GET(CurrentEntryNo) THEN;
+      IF NOT ReservSummEntry.GET(CurrentEntryNo) THEN
+        IF ReservSummEntry.ISEMPTY THEN
+          CLEAR(ReservSummEntry);
     END;
 
     LOCAL PROCEDURE UpdateItemLedgEntryStats@69(VAR ReservEntrySummary@1001 : Record 338;AvailabilityDate@1000 : Date;i@1002 : Integer;VAR CalcSumValue@1003 : Decimal;HandleItemTracking2@1004 : Boolean);
@@ -1038,9 +1041,9 @@
               IF CalcReservEntry.HasSamePointer(ReservEntry) THEN
                 ReservEntrySummary."Current Reserved Quantity" += ReservEntry."Quantity (Base)";
             UNTIL ReservEntry.NEXT = 0;
-
           ReservEntrySummary."Total Available Quantity" :=
             ReservEntrySummary."Total Quantity" - ReservEntrySummary."Total Reserved Quantity";
+          OnUpdateItemTrackingLineStatsOnBeforeReservEntrySummaryInsert(ReservEntrySummary,ReservEntry);
           ReservEntrySummary.INSERT;
           ReservEntry.SETRANGE("Source Type");
           ReservEntry.SETRANGE("Source Subtype");
@@ -1258,7 +1261,7 @@
                 QtyThisLine := 0
               END ELSE BEGIN
                 QtyThisLineBase := TotalAvailQty + QtyOnOutBound;
-                QtyThisLine := ROUND(QtyThisLineBase,0.00001);
+                QtyThisLine := ROUND(QtyThisLineBase,UOMMgt.QtyRndPrecision);
               END;
 
             OnAfterCalcReservation(CalcReservEntry,CalcItemLedgEntry,ReservSummEntryNo,QtyThisLine,QtyThisLineBase);
@@ -1692,7 +1695,7 @@
           QtyThisLineBase := RemainingQtyToReserveBase;
         END ELSE BEGIN
           QtyThisLineBase := QtyThisLineBase - ReservQty;
-          QtyThisLine := ROUND(RemainingQtyToReserve / RemainingQtyToReserveBase * QtyThisLineBase,0.00001);
+          QtyThisLine := ROUND(RemainingQtyToReserve / RemainingQtyToReserveBase * QtyThisLineBase,UOMMgt.QtyRndPrecision);
         END;
         CopySign(RemainingQtyToReserveBase,QtyThisLineBase);
         CopySign(RemainingQtyToReserve,QtyThisLine);
@@ -2313,7 +2316,7 @@
         101:
           BEGIN // Transfer, Outbound
             CalcTransLine.RESET;
-            CalcTransLine.SETCURRENTKEY("Transfer-from Code");
+            CalcTransLine.SETCURRENTKEY("Transfer-from Code","Shipment Date","Item No.","Variant Code");
             CalcTransLine.SETRANGE("Item No.",CalcReservEntry."Item No.");
             CalcTransLine.SETRANGE("Variant Code",CalcReservEntry."Variant Code");
             CalcTransLine.SETRANGE("Transfer-from Code",CalcReservEntry."Location Code");
@@ -2326,7 +2329,7 @@
         102:
           BEGIN // Transfer, Inbound
             CalcTransLine.RESET;
-            CalcTransLine.SETCURRENTKEY("Transfer-to Code");
+            CalcTransLine.SETCURRENTKEY("Transfer-to Code","Receipt Date","Item No.","Variant Code");
             CalcTransLine.SETRANGE("Item No.",CalcReservEntry."Item No.");
             CalcTransLine.SETRANGE("Variant Code",CalcReservEntry."Variant Code");
             CalcTransLine.SETRANGE("Transfer-to Code",CalcReservEntry."Location Code");
@@ -3879,12 +3882,12 @@
     LOCAL PROCEDURE CalcCurrLineReservQtyOnPicksShips@118(ReservationEntry@1002 : Record 337) : Decimal;
     VAR
       ReservEntry@1000 : Record 337;
-      WhseActivLine@1001 : Record 5767;
+      TempWhseActivLine@1001 : TEMPORARY Record 5767;
       WhseAvailMgt@1004 : Codeunit 7314;
       PickQty@1003 : Decimal;
     BEGIN
       WITH ReservEntry DO BEGIN
-        PickQty := WhseAvailMgt.CalcRegisteredAndOutstandingPickQty(ReservationEntry,WhseActivLine);
+        PickQty := WhseAvailMgt.CalcRegisteredAndOutstandingPickQty(ReservationEntry,TempWhseActivLine);
 
         SetSourceFilter(
           ReservationEntry."Source Type",ReservationEntry."Source Subtype",
@@ -4220,6 +4223,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnUpdateItemLedgEntryStatsUpdateTotals@141(CalcReservEntry@1000 : Record 337;VAR CalcItemLedgEntry@1001 : Record 32;TotalAvailQty@1002 : Decimal;QtyOnOutBound@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateItemTrackingLineStatsOnBeforeReservEntrySummaryInsert@157(VAR ReservEntrySummary@1000 : Record 338;ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 

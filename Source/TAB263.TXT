@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -54,7 +54,6 @@
                                                               ENU=Date] }
     { 6   ;   ;Tariff No.          ;Code20        ;TableRelation="Tariff Number";
                                                    OnValidate=BEGIN
-                                                                TESTFIELD("Item No.",'');
                                                                 GetItemDescription;
                                                               END;
 
@@ -200,8 +199,6 @@
   KEYS
   {
     {    ;Journal Template Name,Journal Batch Name,Line No.;
-                                                   SumIndexFields=Statistical Value;
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Source Type,Source Entry No.             }
     {    ;Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method,Area,Entry/Exit Point,Transaction Specification,Country/Region of Origin Code }

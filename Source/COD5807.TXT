@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       ByWeightTok@1004 : TextConst 'DEU=Nach Gewichtung;ENU=By Weight';
       ByVolumeTok@1005 : TextConst 'DEU=Nach Volumen;ENU=By Volume';
       ItemChargesNotAssignedErr@1006 : TextConst 'DEU=Es wurden keine Artikelzu-/-abschläge zugewiesen.;ENU=No item charges were assigned.';
+      UOMMgt@1000 : Codeunit 5402;
 
     [External]
     PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[100];VAR NextLineNo@1006 : Integer);
@@ -64,7 +65,7 @@
         ItemChargeAssgntSales."Amount to Assign" := AmountToAssign;
         ItemChargeAssgntSales.VALIDATE("Qty. to Assign",QtyToAssign);
       END;
-      OnBeforeInsertItemChargeAssgntWithAssignValues(ItemChargeAssgntSales);
+      OnBeforeInsertItemChargeAssgntWithAssignValues(ItemChargeAssgntSales,FromItemChargeAssgntSales);
       ItemChargeAssgntSales.INSERT;
     END;
 
@@ -233,7 +234,13 @@
       SalesHeader@1003 : Record 36;
       ItemChargeAssgntSales@1007 : Record 5809;
       ItemChargesAssigned@1002 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeAssignItemCharges(SalesLine,TotalQtyToAssign,TotalAmtToAssign,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
       IF NOT Currency.GET(SalesHeader."Currency Code") THEN
         Currency.InitRoundingPrecision;
@@ -305,7 +312,8 @@
             TempItemChargeAssgntSales."Document No.",
             TempItemChargeAssgntSales."Document Line No.",
             TempItemChargeAssgntSales."Line No.");
-          ItemChargeAssignmentSales."Qty. to Assign" := ROUND(TotalQtyToAssign / RemainingNumOfLines,0.00001);
+          ItemChargeAssignmentSales."Qty. to Assign" :=
+            ROUND(TotalQtyToAssign / RemainingNumOfLines,UOMMgt.QtyRndPrecision);
           ItemChargeAssignmentSales."Amount to Assign" :=
             ROUND(
               ItemChargeAssignmentSales."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
@@ -401,7 +409,7 @@
             ItemChargeAssignmentSales."Qty. to Assign" :=
               ROUND(
                 TempItemChargeAssgntSales."Applies-to Doc. Line Amount" / TotalAppliesToDocLineAmount * TotalQtyToAssign,
-                0.00001);
+                UOMMgt.QtyRndPrecision);
             ItemChargeAssignmentSales."Amount to Assign" :=
               ROUND(
                 ItemChargeAssignmentSales."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign,
@@ -486,7 +494,8 @@
         ItemChargeAssignmentSales2."Document No.",
         ItemChargeAssignmentSales2."Document Line No.",
         ItemChargeAssignmentSales2."Line No.");
-      ItemChargeAssignmentSales."Qty. to Assign" := ROUND(ItemChargeAssignmentSales2."Qty. to Assign",0.00001);
+      ItemChargeAssignmentSales."Qty. to Assign" :=
+        ROUND(ItemChargeAssignmentSales2."Qty. to Assign",UOMMgt.QtyRndPrecision);
       ItemChargeAssignmentSales."Amount to Assign" :=
         ItemChargeAssignmentSales."Qty. to Assign" * ItemChargeAssignmentSales."Unit Cost" + AmountRemaining;
       AmountRemaining := ItemChargeAssignmentSales."Amount to Assign" -
@@ -653,12 +662,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeAssignItemCharges@29(VAR SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateDocChargeAssgn@13(VAR LastItemChargeAssgntSales@1000 : Record 5809;VAR FromSalesLine@1001 : Record 37);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertItemChargeAssgntWithAssignValues@7(VAR ItemChargeAssgntSales@1000 : Record 5809);
+    LOCAL PROCEDURE OnBeforeInsertItemChargeAssgntWithAssignValues@7(VAR ItemChargeAssgntSales@1000 : Record 5809;FromItemChargeAssgntSales@1001 : Record 5809);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -517,7 +517,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreateProdOrder@10(VAR SalesPlanningLine@1000 : Record 99000800;NewStatus@1002 : 'Simulated,Planned,Firm Planned,Released,Finished';NewOrderType@1001 : 'ItemOrder,ProjectOrder';VAR ShowCreateOrderForm@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreateProdOrder@10(VAR SalesPlanningLine@1000 : Record 99000800;VAR NewStatus@1002 : 'Simulated,Planned,Firm Planned,Released,Finished';VAR NewOrderType@1001 : 'ItemOrder,ProjectOrder';VAR ShowCreateOrderForm@1003 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
     Version List=;
   }
@@ -34,7 +34,7 @@
                                                               ENU=User Id] }
     { 9   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit letzte Änderung;
                                                               ENU=Last Modified Date Time] }
-    { 10  ;   ;Client State        ;Text250       ;CaptionML=[DEU=Client-Zustand;
+    { 10  ;   ;Client State        ;Text2048      ;CaptionML=[DEU=Client-Zustand;
                                                               ENU=Client State] }
     { 11  ;   ;Expiration Date Time;DateTime      ;CaptionML=[DEU=Ablaufdatum/-uhrzeit;
                                                               ENU=Expiration Date Time] }

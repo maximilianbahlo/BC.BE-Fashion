@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -185,9 +185,13 @@
     LOCAL PROCEDURE SetDocumentTypeAndNumber@2(SourceRecRef@1000 : RecordRef);
     VAR
       RecRef@1002 : RecordRef;
+      IsHandled@1001 : Boolean;
     BEGIN
       GetTargetRecRef(SourceRecRef,RecRef);
-      NotificationManagement.GetDocumentTypeAndNumber(RecRef,DocumentType,DocumentNo);
+      IsHandled := FALSE;
+      OnBeforeGetDocumentTypeAndNumber("Notification Entry",RecRef,DocumentType,DocumentNo,IsHandled);
+      IF NOT IsHandled THEN
+        NotificationManagement.GetDocumentTypeAndNumber(RecRef,DocumentType,DocumentNo);
       DocumentName := DocumentType + ' ' + DocumentNo;
     END;
 
@@ -298,7 +302,7 @@
             Field2Value := FORMAT(FieldRef.VALUE);
           END;
         ELSE
-          OnSetReportFieldPlaceholders(RecRef,Field1Label,Field1Value,Field2Label,Field2Value);
+          OnSetReportFieldPlaceholders(RecRef,Field1Label,Field1Value,Field2Label,Field2Value,Field3Label,Field3Value);
       END;
 
       CASE "Notification Entry".Type OF
@@ -323,6 +327,8 @@
         DocumentURL := PageManagement.GetRTCUrl(RecRef,"Notification Entry"."Link Target Page")
       ELSE
         DocumentURL := PageManagement.GetWebUrl(RecRef,"Notification Entry"."Link Target Page");
+
+      OnAfterSetReportFieldPlaceholders("Notification Entry",DocumentURL);
     END;
 
     LOCAL PROCEDURE SetReportLinePlaceholders@11();
@@ -476,7 +482,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSetReportFieldPlaceholders@9(RecRef@1000 : RecordRef;VAR Field1Label@1005 : Text;VAR Field1Value@1004 : Text;VAR Field2Label@1003 : Text;VAR Field2Value@1002 : Text);
+    LOCAL PROCEDURE OnAfterSetReportFieldPlaceholders@16(VAR NotificationEntry@1000 : Record 1511;VAR DocumentURL@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDocumentTypeAndNumber@14(VAR NotificationEntry@1000 : Record 1511;VAR RecRef@1001 : RecordRef;VAR DocumentType@1003 : Text;VAR DocumentNo@1002 : Text;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetReportFieldPlaceholders@9(RecRef@1000 : RecordRef;VAR Field1Label@1005 : Text;VAR Field1Value@1004 : Text;VAR Field2Label@1003 : Text;VAR Field2Value@1002 : Text;VAR Field3Label@1006 : Text;VAR Field3Value@1001 : Text);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -96,6 +96,8 @@
       InsertPostedWhseRcptLine(PostedWhseRcptLine);
       DeleteWhsePutAwayRequest(PostedWhseRcptLine);
       DeleteWhseItemEntryRelationRcpt(PostedWhseRcptLine);
+
+      OnAfterUndoPostedWhseRcptLine(PostedWhseRcptLine);
     END;
 
     [External]
@@ -105,6 +107,8 @@
       InsertPostedWhseShptLine(PostedWhseShptLine);
       DeleteWhsePickRequest(PostedWhseShptLine);
       DeleteWhseItemEntryRelationShpt(PostedWhseShptLine);
+
+      OnAfterUndoPostedWhseShptLine(PostedWhseShptLine);
     END;
 
     [External]
@@ -138,6 +142,7 @@
         END;
         SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         SETRANGE("Posted Source No.",UndoID);
+        OnFindPostedWhseRcptLineOnAfterSetFilters(PostedWhseRcptLine);
         IF FINDFIRST THEN BEGIN
           IF COUNT > 1 THEN
             ERROR(Text000,TABLECAPTION); // Assert: only one posted line.
@@ -166,6 +171,7 @@
         END;
         SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         SETRANGE("Posted Source No.",UndoID);
+        OnFindPostedWhseShptLineOnAfterSetFilters(PostedWhseShptLine);
         IF FINDFIRST THEN BEGIN
           PostedWhseShptLine2.COPYFILTERS(PostedWhseShptLine);
           PostedWhseShptLine2.SETFILTER("No.",'<>%1',"No.");
@@ -208,6 +214,7 @@
         NewPostedWhseRcptLine."Qty. Put Away" := -"Qty. Put Away";
         NewPostedWhseRcptLine."Qty. Put Away (Base)" := -"Qty. Put Away (Base)";
         NewPostedWhseRcptLine.Status := NewPostedWhseRcptLine.Status::"Completely Put Away";
+        OnBeforePostedWhseRcptLineInsert(NewPostedWhseRcptLine,OldPostedWhseRcptLine);
         NewPostedWhseRcptLine.INSERT;
 
         Status := Status::"Completely Put Away";
@@ -239,6 +246,7 @@
         NewPostedWhseShptLine."Line No." := "Line No." + LineSpacing;
         NewPostedWhseShptLine.Quantity := -Quantity;
         NewPostedWhseShptLine."Qty. (Base)" := -"Qty. (Base)";
+        OnBeforePostedWhseShptLineInsert(NewPostedWhseShptLine,OldPostedWhseShptLine);
         NewPostedWhseShptLine.INSERT;
       END;
     END;
@@ -288,9 +296,10 @@
     VAR
       WhseRcptHeader@1001 : Record 7316;
       WhseRcptLine@1000 : Record 7317;
+      WhseManagement@1003 : Codeunit 5775;
     BEGIN
       WITH PostedWhseRcptLine DO BEGIN
-        WhseRcptLine.SetSourceFilter("Source Type","Source Subtype","Source No.","Source Line No.",TRUE);
+        WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine,"Source Type","Source Subtype","Source No.","Source Line No.",TRUE);
         IF WhseRcptLine.FINDFIRST THEN BEGIN
           WhseRcptLine.VALIDATE("Qty. Outstanding",WhseRcptLine."Qty. Outstanding" + Quantity);
           WhseRcptLine.VALIDATE("Qty. Received",WhseRcptLine."Qty. Received" - Quantity);
@@ -370,6 +379,8 @@
         END;
         UpdateWhseRequest("Source Type","Source Subtype","Source No.","Location Code");
       END;
+
+      OnAfterUpdateWhseRequestRcpt(PostedWhseRcptLine);
     END;
 
     LOCAL PROCEDURE UpdateWhseRequestShpt@8(VAR PostedWhseShptLine@1002 : Record 7323);
@@ -394,6 +405,8 @@
         END;
         UpdateWhseRequest("Source Type","Source Subtype","Source No.","Location Code");
       END;
+
+      OnAfterUpdateWhseRequestShpt(PostedWhseShptLine);
     END;
 
     LOCAL PROCEDURE UpdateWhseRequest@26(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];LocationCode@1000 : Code[10]);
@@ -426,7 +439,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUndoPostedWhseRcptLine@25(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUndoPostedWhseShptLine@27(VAR PostedWhseShipmentLine@1000 : Record 7323);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWhseRequestRcpt@1001(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWhseRequestShpt@1000(VAR PostedWhseShipmentLine@1000 : Record 7323);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostTempWhseJnlLine@19(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedWhseRcptLineInsert@31(VAR NewPostedWhseReceiptLine@1000 : Record 7319;OldPostedWhseReceiptLine@1001 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedWhseShptLineInsert@29(VAR NewPostedWhseShipmentLine@1000 : Record 7323;OldPostedWhseShipmentLine@1001 : Record 7323);
     BEGIN
     END;
 
@@ -442,6 +485,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeWhseShptLineModify@23(VAR WarehouseShipmentLine@1000 : Record 7321;VAR PostedWhseShipmentLine@1001 : Record 7323);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindPostedWhseRcptLineOnAfterSetFilters@28(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindPostedWhseShptLineOnAfterSetFilters@30(VAR PostedWhseShipmentLine@1000 : Record 7323);
     BEGIN
     END;
 

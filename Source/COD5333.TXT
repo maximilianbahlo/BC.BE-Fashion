@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,8 @@
       CRMIntegrationManagement@1003 : Codeunit 5330;
       IntegrationTableStatsTxt@1005 : TextConst '@@@={Locked};DEU={"TableID": "%1", "IntTableID": "%2", "Direction": "%3", "SyncCoupledOnly": "%4", "SyncJobsTotal": "%5", "TotalRecords": "%6", "IntegrationRecords": "%7", "CoupledRecords": "%8", "CoupledErrors": "%9"};ENU={"TableID": "%1", "IntTableID": "%2", "Direction": "%3", "SyncCoupledOnly": "%4", "SyncJobsTotal": "%5", "TotalRecords": "%6", "IntegrationRecords": "%7", "CoupledRecords": "%8", "CoupledErrors": "%9"}';
       NoPermissionTxt@1006 : TextConst '@@@={Locked};DEU={"READPERMISSION": "No"};ENU={"READPERMISSION": "No"}';
+      UserOpenedSetupPageTxt@1007 : TextConst '@@@={Locked};DEU=User is attempting to set up the connection via %1 page.;ENU=User is attempting to set up the connection via %1 page.';
+      UserDisabledConnectionTxt@1008 : TextConst '@@@={Locked};DEU=User disabled the connection to %1.;ENU=User disabled the connection to %1.';
 
     LOCAL PROCEDURE GetEnabledConnectionTelemetryData@64(CRMConnectionSetup@1000 : Record 5330) : Text;
     BEGIN
@@ -164,6 +166,35 @@
     BEGIN
       IF CodeUnitMetadata.GET(CODEUNIT::"CRM Integration Telemetry") THEN
         TelemetryManagement.ScheduleCalEventsForTelemetryAsync(CodeUnitMetadata.RECORDID,CODEUNIT::"Create Telemetry Cal. Events",10);
+    END;
+
+    PROCEDURE LogTelemetryWhenConnectionDisabled@5();
+    VAR
+      CRMProductName@1000 : Codeunit 5344;
+    BEGIN
+      SENDTRACETAG(
+        '00008A0',CRMConnectionCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserDisabledConnectionTxt,CRMProductName.SHORT),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Page,5330,OnOpenPageEvent)]
+    LOCAL PROCEDURE LogTelemetryOnAfterOpenCRMConnectionSetup@3(VAR Rec@1000 : Record 5330);
+    VAR
+      CRMConnectionSetup@1001 : Page 5330;
+    BEGIN
+      SENDTRACETAG(
+        '00008A1',CRMConnectionCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserOpenedSetupPageTxt,CRMConnectionSetup.CAPTION),DATACLASSIFICATION::SystemMetadata)
+    END;
+
+    [EventSubscriber(Page,1817,OnOpenPageEvent)]
+    LOCAL PROCEDURE LogTelemetryOnAfterOpenCRMConnectionSetupWizard@12(VAR Rec@1000 : Record 5330);
+    VAR
+      CRMConnectionSetupWizard@1001 : Page 1817;
+    BEGIN
+      SENDTRACETAG(
+        '00008A2',CRMConnectionCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UserOpenedSetupPageTxt,CRMConnectionSetupWizard.CAPTION),DATACLASSIFICATION::SystemMetadata)
     END;
 
     BEGIN

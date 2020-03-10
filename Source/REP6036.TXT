@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -181,11 +181,9 @@
       ServItemLine@1008 : Record 5901;
       Cust@1010 : Record 18;
       ServItem@1021 : Record 5940;
-      RepairStatus@1022 : Record 5927;
       Salesperson@1913 : Record 13;
       ContrServOrdersTest@1005 : Report 5988;
       ServOrderCreated@1011 : Integer;
-      RecordNo@1012 : Integer;
       StartDate@1014 : Date;
       EndDate@1015 : Date;
       CreateServOrders@1016 : 'Create Service Order,Print Only';
@@ -194,79 +192,98 @@
       Text005@1009 : TextConst 'DEU=Für den Vertrag mit der Nr. %1 kann kein Serviceauftrag erstellt werden, weil Debitor Nr. %2 über keinen %3 verfügt.;ENU=A service order cannot be created for contract no. %1 because customer no. %2 does not have a %3.';
 
     LOCAL PROCEDURE CreateOrAddToServOrder@2();
+    VAR
+      NextLineNo@1000 : Integer;
     BEGIN
-      CLEAR(ServHeader);
+      ServHeader.RESET;
       ServHeader.SETCURRENTKEY("Contract No.",Status,"Posting Date");
       ServHeader.SETRANGE("Document Type",ServHeader."Document Type"::Order);
       ServHeader.SETRANGE("Contract No.","Service Contract Header"."Contract No.");
       ServHeader.SETRANGE(Status,ServHeader.Status::Pending);
       ServHeader.SETFILTER("Order Date",'>=%1',"Service Contract Line"."Next Planned Service Date");
       IF NOT ServHeader.FINDFIRST THEN BEGIN
-        CLEAR(ServHeader);
-        ServHeader.INIT;
-        ServHeader."Document Type" := ServHeader."Document Type"::Order;
-        ServHeader.INSERT(TRUE);
-        ServHeader.SetHideValidationDialog(TRUE);
-        ServHeader."Contract No." := "Service Contract Header"."Contract No.";
-        ServHeader.VALIDATE("Order Date","Service Contract Line"."Next Planned Service Date");
-        ServHeader.VALIDATE("Customer No.","Service Contract Header"."Customer No.");
-        ServHeader.VALIDATE("Bill-to Customer No.","Service Contract Header"."Bill-to Customer No.");
-        ServHeader."Default Response Time (Hours)" := "Service Contract Header"."Response Time (Hours)";
-        ServHeader.VALIDATE("Ship-to Code","Service Contract Header"."Ship-to Code");
-        ServHeader."Service Order Type" := "Service Contract Header"."Service Order Type";
-        ServHeader.VALIDATE("Currency Code","Service Contract Header"."Currency Code");
-        SetSalespersonCode("Service Contract Header"."Salesperson Code",ServHeader."Salesperson Code");
-        ServHeader."Max. Labor Unit Price" := "Service Contract Header"."Max. Labor Unit Price";
-        ServHeader."Your Reference" := "Service Contract Header"."Your Reference";
-        ServHeader."Service Zone Code" := "Service Contract Header"."Service Zone Code";
-        ServHeader."Shortcut Dimension 1 Code" := "Service Contract Header"."Shortcut Dimension 1 Code";
-        ServHeader."Shortcut Dimension 2 Code" := "Service Contract Header"."Shortcut Dimension 2 Code";
-        ServHeader.VALIDATE("Service Order Type","Service Contract Header"."Service Order Type");
-        ServHeader."Dimension Set ID" := "Service Contract Header"."Dimension Set ID";
-        ServHeader.MODIFY(TRUE);
-
+        CreateServiceHeader(ServHeader,"Service Contract Header");
         ServOrderCreated := ServOrderCreated + 1;
       END;
 
-      RecordNo := 0;
-      CLEAR(ServItemLine);
+      NextLineNo := 0;
+      ServItemLine.RESET;
       ServItemLine.SETRANGE("Document Type",ServHeader."Document Type");
       ServItemLine.SETRANGE("Document No.",ServHeader."No.");
       IF ServItemLine.FINDLAST THEN
-        RecordNo := ServItemLine."Line No."
+        NextLineNo := ServItemLine."Line No."
       ELSE
-        RecordNo := 0;
-      CLEAR(ServItemLine);
+        NextLineNo := 0;
+
+      ServItemLine.RESET;
       ServItemLine.SETCURRENTKEY("Document Type","Document No.","Service Item No.");
       ServItemLine.SETRANGE("Document Type",ServHeader."Document Type");
       ServItemLine.SETRANGE("Document No.",ServHeader."No.");
       ServItemLine.SETRANGE("Contract No.","Service Contract Line"."Contract No.");
       ServItemLine.SETRANGE("Contract Line No.","Service Contract Line"."Line No.");
-      IF NOT ServItemLine.FINDFIRST THEN BEGIN
-        RecordNo := RecordNo + 10000;
-        ServItemLine.INIT;
-        ServItemLine.SetHideDialogBox(TRUE);
-        ServItemLine."Document No." := ServHeader."No.";
-        ServItemLine."Document Type" := ServHeader."Document Type";
+      IF NOT ServItemLine.FINDFIRST THEN
+        CreateServiceItemLine(ServHeader,"Service Contract Line",NextLineNo);
+    END;
+
+    LOCAL PROCEDURE CreateServiceHeader@5(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+      CLEAR(ServiceHeader);
+      WITH ServiceHeader DO BEGIN
+        INIT;
+        "Document Type" := "Document Type"::Order;
+        INSERT(TRUE);
+        SetHideValidationDialog(TRUE);
+        "Contract No." := ServiceContractHeader."Contract No.";
+        VALIDATE("Order Date","Service Contract Line"."Next Planned Service Date");
+        VALIDATE("Customer No.",ServiceContractHeader."Customer No.");
+        VALIDATE("Bill-to Customer No.",ServiceContractHeader."Bill-to Customer No.");
+        "Default Response Time (Hours)" := ServiceContractHeader."Response Time (Hours)";
+        VALIDATE("Ship-to Code",ServiceContractHeader."Ship-to Code");
+        "Service Order Type" := ServiceContractHeader."Service Order Type";
+        VALIDATE("Currency Code",ServiceContractHeader."Currency Code");
+        SetSalespersonCode(ServiceContractHeader."Salesperson Code","Salesperson Code");
+        "Max. Labor Unit Price" := ServiceContractHeader."Max. Labor Unit Price";
+        "Your Reference" := ServiceContractHeader."Your Reference";
+        "Service Zone Code" := ServiceContractHeader."Service Zone Code";
+        "Shortcut Dimension 1 Code" := ServiceContractHeader."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := ServiceContractHeader."Shortcut Dimension 2 Code";
+        VALIDATE("Service Order Type",ServiceContractHeader."Service Order Type");
+        "Dimension Set ID" := ServiceContractHeader."Dimension Set ID";
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateServiceItemLine@9(ServiceHeader@1000 : Record 5900;ServiceContractLine@1001 : Record 5964;VAR NextLineNo@1003 : Integer);
+    VAR
+      RepairStatus@1002 : Record 5927;
+    BEGIN
+      WITH ServItemLine DO BEGIN
+        INIT;
+        SetHideDialogBox(TRUE);
+        "Document No." := ServiceHeader."No.";
+        "Document Type" := ServiceHeader."Document Type";
         RepairStatus.RESET;
         RepairStatus.Initial := TRUE;
-        ServItemLine."Repair Status Code" := RepairStatus.ReturnStatusCode(RepairStatus);
-        ServItemLine."Line No." := RecordNo;
+        "Repair Status Code" := RepairStatus.ReturnStatusCode(RepairStatus);
+        NextLineNo := NextLineNo + 10000;
+        "Line No." := NextLineNo;
         IF "Service Contract Line"."Service Item No." <> '' THEN BEGIN
           ServItem.GET("Service Contract Line"."Service Item No.");
-          ServItemLine.VALIDATE("Service Item No.",ServItem."No.");
-          ServItemLine."Location of Service Item" := ServItem."Location of Service Item";
-          ServItemLine.Priority := ServItem.Priority;
+          VALIDATE("Service Item No.",ServItem."No.");
+          "Location of Service Item" := ServItem."Location of Service Item";
+          Priority := ServItem.Priority;
         END ELSE
-          ServItemLine.Description := "Service Contract Line".Description;
-        ServItemLine."Serial No." := "Service Contract Line"."Serial No.";
-        ServItemLine."Item No." := "Service Contract Line"."Item No.";
-        ServItemLine."Variant Code" := "Service Contract Line"."Variant Code";
-        ServItemLine."Contract No." := "Service Contract Line"."Contract No.";
-        ServItemLine."Contract Line No." := "Service Contract Line"."Line No.";
-        ServItemLine.UpdateResponseTimeHours;
-        ServItemLine.INSERT(TRUE);
+          Description := "Service Contract Line".Description;
+        "Serial No." := "Service Contract Line"."Serial No.";
+        "Item No." := "Service Contract Line"."Item No.";
+        "Variant Code" := "Service Contract Line"."Variant Code";
+        "Contract No." := "Service Contract Line"."Contract No.";
+        "Contract Line No." := "Service Contract Line"."Line No.";
+        UpdateResponseTimeHours;
+        INSERT(TRUE);
       END;
+
+      OnAfterInsertServItemLine(ServItemLine,ServiceContractLine);
     END;
 
     [External]
@@ -303,6 +320,11 @@
             SalesPersonCodeToAssign := ''
           ELSE
             SalesPersonCodeToAssign := SalesPersonCodeToCheck;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertServItemLine@6(VAR ServiceItemLine@1000 : Record 5901;ServiceContractLine@1001 : Record 5964);
+    BEGIN
     END;
 
     BEGIN

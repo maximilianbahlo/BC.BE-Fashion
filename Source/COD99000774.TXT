@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       ProdOrderCapNeed2@1016 : Record 5410;
       CalendarEntry@1017 : Record 99000757;
       CalendarMgt@1018 : Codeunit 99000755;
+      UOMMgt@1037 : Codeunit 5402;
       NextCapNeedLineNo@1020 : Integer;
       ProdStartingTime@1021 : Time;
       ProdEndingTime@1022 : Time;
@@ -1004,6 +1005,7 @@
       TotalQtyPerOperation@1008 : Decimal;
       TotalCapacityPerOperation@1004 : Decimal;
       ConCurrCapacity@1009 : Decimal;
+      IsHandled@1010 : Boolean;
     BEGIN
       MfgSetup.GET;
 
@@ -1054,10 +1056,14 @@
       ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderRoutingLine."Prod. Order No.");
       ProdOrderLine.SETRANGE("Routing Reference No.",ProdOrderRoutingLine."Routing Reference No.");
       ProdOrderLine.SETRANGE("Routing No.",ProdOrderRoutingLine."Routing No.");
+      OnCalculateRoutingLineOnAfterProdOrderLineSetFilters(ProdOrderLine,ProdOrder,ProdOrderRoutingLine);
       IF ProdOrderLine.FIND('-') THEN BEGIN
         ExpectedOperOutput := 0;
         REPEAT
-          ExpectedOperOutput := ExpectedOperOutput + ProdOrderLine."Quantity (Base)";
+          IsHandled := FALSE;
+          OnCalculateRoutingLineOnBeforeCalcExpectedOperOutput(ProdOrderLine,ExpectedOperOutput,IsHandled);
+          IF NOT IsHandled THEN
+            ExpectedOperOutput := ExpectedOperOutput + ProdOrderLine."Quantity (Base)";
           TotalScrap := TotalScrap + ProdOrderLine."Scrap %";
         UNTIL ProdOrderLine.NEXT = 0;
         ActualOperOutput := CostCalcMgt.CalcActOutputQtyBase(ProdOrderLine,ProdOrderRoutingLine);
@@ -1083,13 +1089,15 @@
       END ELSE
         TotalQtyPerOperation := MaxLotSize;
 
+      OnBeforeCalcExpectedCost(ProdOrderRoutingLine,MaxLotSize,TotalQtyPerOperation,ActualOperOutput);
+
       TotalCapacityPerOperation :=
         ROUND(
           TotalQtyPerOperation *
           ProdOrderRoutingLine.RunTimePer *
           CalendarMgt.QtyperTimeUnitofMeasure(
             ProdOrderRoutingLine."Work Center No.",ProdOrderRoutingLine."Run Time Unit of Meas. Code"),
-          0.00001);
+          UOMMgt.QtyRndPrecision);
       IF MfgSetup."Cost Incl. Setup" THEN BEGIN
         ConCurrCapacity := ProdOrderRoutingLine."Concurrent Capacities";
         IF ConCurrCapacity = 0 THEN
@@ -1100,7 +1108,7 @@
             ConCurrCapacity * ProdOrderRoutingLine."Setup Time" *
             CalendarMgt.QtyperTimeUnitofMeasure(
               ProdOrderRoutingLine."Work Center No.",ProdOrderRoutingLine."Setup Time Unit of Meas. Code"),
-            0.00001);
+            UOMMgt.QtyRndPrecision);
       END;
       CalcExpectedCost(ProdOrderRoutingLine,TotalQtyPerOperation,TotalCapacityPerOperation);
 
@@ -1768,7 +1776,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcExpectedCost@36(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR MaxLotSize@1001 : Decimal;VAR TotalQtyPerOperation@1002 : Decimal;VAR ActualOperOutput@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeScheduleRoutingLine@33(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateRoutingLineOnAfterProdOrderLineSetFilters@35(VAR ProdOrderLine@1000 : Record 5406;ProductionOrder@1001 : Record 5405;ProdOrderRoutingLine@1002 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateRoutingLineOnBeforeCalcExpectedOperOutput@38(VAR ProdOrderLine@1000 : Record 5406;VAR ExpectedOperOutput@1001 : Decimal;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -121,6 +121,7 @@
     PROCEDURE SetupGraph@4(ShowSetup@1000 : Boolean) : Boolean;
     VAR
       GraphMailSetup@1001 : Record 407;
+      IsSetupSuccessful@1002 : Boolean;
     BEGIN
       IF ShowSetup THEN BEGIN
         IF PAGE.RUNMODAL(PAGE::"Graph Mail Setup") = ACTION::LookupOK THEN;
@@ -128,8 +129,9 @@
         IF NOT GraphMailSetup.GET THEN
           GraphMailSetup.INSERT;
 
-        GraphMailSetup.Initialize;
-        GraphMailSetup.VALIDATE(Enabled,TRUE);
+        IsSetupSuccessful := GraphMailSetup.Initialize(TRUE);
+
+        GraphMailSetup.VALIDATE(Enabled,IsSetupSuccessful);
         GraphMailSetup.MODIFY(TRUE);
       END;
 
@@ -268,6 +270,17 @@
         EXIT(Resource <> '');
 
       EXIT(FALSE);
+    END;
+
+    PROCEDURE UserHasLicense@18() : Boolean;
+    VAR
+      TempGraphMailSetup@1000 : TEMPORARY Record 407;
+    BEGIN
+      IF NOT HasConfiguration THEN
+        EXIT(FALSE);
+
+      TempGraphMailSetup.INSERT;
+      EXIT(TempGraphMailSetup.Initialize(FALSE));
     END;
 
     LOCAL PROCEDURE GetEmailAsJsonObject@9(VAR EmailJsonObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Name@1001 : Text;Address@1002 : Text);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -117,9 +117,9 @@
                     Quantity,
                     ROUND(
                       "Quantity (Base)" * FromBOMComp."Quantity per" *
-                      UOMMgt.GetQtyPerUnitOfMeasure(Item,ToPurchLine."Unit of Measure Code") /
-                      ToPurchLine."Qty. per Unit of Measure",
-                      0.00001));
+                      UOMMgt.GetQtyPerUnitOfMeasure(
+                        Item,ToPurchLine."Unit of Measure Code") / ToPurchLine."Qty. per Unit of Measure",
+                      UOMMgt.QtyRndPrecision));
                 END;
               FromBOMComp.Type::Resource:
                 ToPurchLine.Type := 3; // Resource

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -50,18 +50,20 @@
     [External]
     PROCEDURE SetUpNewLine@1();
     VAR
-      ProdBOMComment@1000 : Record 99000776;
+      ProductionBOMCommentLine@1000 : Record 99000776;
     BEGIN
-      ProdBOMComment.SETRANGE("Production BOM No.","Production BOM No.");
-      ProdBOMComment.SETRANGE("Version Code","Version Code");
-      ProdBOMComment.SETRANGE("BOM Line No.","BOM Line No.");
-      ProdBOMComment.SETRANGE(Date,WORKDATE);
-      IF NOT ProdBOMComment.FINDFIRST THEN
+      ProductionBOMCommentLine.SETRANGE("Production BOM No.","Production BOM No.");
+      ProductionBOMCommentLine.SETRANGE("Version Code","Version Code");
+      ProductionBOMCommentLine.SETRANGE("BOM Line No.","BOM Line No.");
+      ProductionBOMCommentLine.SETRANGE(Date,WORKDATE);
+      IF NOT ProductionBOMCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,ProductionBOMCommentLine);
     END;
 
     [External]
-    PROCEDURE Caption@2() : Text[100];
+    PROCEDURE Caption@2() : Text;
     VAR
       ProdBOMHeader@1000 : Record 99000771;
     BEGIN
@@ -74,6 +76,11 @@
       EXIT(
         STRSUBSTNO('%1 %2 %3',
           "Production BOM No.",ProdBOMHeader.Description,"BOM Line No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR ProductionBOMCommentLineRec@1000 : Record 99000776;VAR ProductionBOMCommentLineFilter@1001 : Record 99000776);
+    BEGIN
     END;
 
     BEGIN

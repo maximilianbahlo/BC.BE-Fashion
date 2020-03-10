@@ -2,17 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     TableNo=2000000137;
     OnRun=VAR
+            CalendarEvent@1004 : Record 2160;
             TelemetryManagement@1000 : Codeunit 1350;
             CalendarEventMangement@1001 : Codeunit 2160;
           BEGIN
+            IF NOT CalendarEvent.WRITEPERMISSION THEN
+              EXIT;
+
             IF NOT TelemetryManagement.DoesTelemetryCalendarEventExist(TODAY + 1,Name,ID) THEN
               CalendarEventMangement.CreateCalendarEventForCodeunit(TODAY + 1,Name,ID);
 

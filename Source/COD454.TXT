@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -45,9 +45,9 @@
   CODE
   {
     VAR
-      ErrorText1@1002 : TextConst 'DEU=Fehler beim Verarbeiten von ''%1''.;ENU=Error when processing ''%1''.';
-      ErrorText2@1000 : TextConst 'DEU=Fehlermeldung:;ENU=Error message:';
-      Text001@1001 : TextConst '@@@="%1 = job description, e.g. ''Post Sales Order 1234''";DEU=''%1'' wurde erfolgreich beendet.;ENU=''%1'' finished successfully.';
+      ErrorWhenProcessingTxt@1002 : TextConst '@@@="%1 = Job queue entry description";DEU=Fehler beim Verarbeiten von ''%1''.;ENU=Error when processing ''%1''.';
+      ErrorMessageLabelTxt@1000 : TextConst 'DEU=Fehlermeldung:;ENU=Error message:';
+      JobQueueFinishedTxt@1001 : TextConst '@@@="%1 = job description, e.g. ''Post Sales Order 1234''";DEU=''%1'' wurde erfolgreich beendet.;ENU=''%1'' finished successfully.';
 
     [External]
     PROCEDURE SetJobQueueEntryStatusToOnHold@1(ModifyOnlyWhenReadOnlyNotification@1001 : Notification);
@@ -95,9 +95,9 @@
         lf[1] := c1;
 
         IF Status = Status::Error THEN
-          s := STRSUBSTNO(ErrorText1,Description) + lf + ErrorText2 + ' ' + GetErrorMessage
+          s := STRSUBSTNO(ErrorWhenProcessingTxt,Description) + lf + ErrorMessageLabelTxt + ' ' + GetErrorMessage
         ELSE
-          s := STRSUBSTNO(Text001,Description);
+          s := STRSUBSTNO(JobQueueFinishedTxt,Description);
 
         TypeHelper.WriteRecordLinkNote(RecordLink,s);
       END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -70,10 +70,12 @@
       CalAbsenceMgt@1009 : Codeunit 99000759;
       PeriodDate@1010 : Date;
       CalAbsEntryExists@1012 : Boolean;
+      IsHandled@1011 : Boolean;
     BEGIN
       WorkCenter.GET(WorkCenterNo);
-
       WorkCenter.TESTFIELD("Shop Calendar Code");
+
+      OnBeforeCalculateSchedule(WorkCenter,StartingDate);
 
       CalendarEntry.LOCKTABLE;
       CalendarEntry.SETRANGE("Capacity Type",CapacityType);
@@ -89,36 +91,41 @@
       PeriodDate := StartingDate;
       WHILE PeriodDate <= EndingDate DO BEGIN
         ShopCalendar.SETRANGE(Day,DATE2DWY(PeriodDate,1) - 1);
+        OnCalculateScheduleOnSetShopCalendarFilters(ShopCalendar,PeriodDate);
         IF ShopCalendar.FIND('-') THEN
           REPEAT
-            ShopCalendar.TESTFIELD("Starting Time");
-            ShopCalendar.TESTFIELD("Ending Time");
-            ShopCalendar.TESTFIELD("Work Shift Code");
+            IsHandled := FALSE;
+            OnCalculateScheduleOnBeforeProcessShopCalendar(ShopCalendar,PeriodDate,StartingDate,EndingDate,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              ShopCalendar.TESTFIELD("Starting Time");
+              ShopCalendar.TESTFIELD("Ending Time");
+              ShopCalendar.TESTFIELD("Work Shift Code");
 
-            CalendarEntry.INIT;
-            CalendarEntry."Capacity Type" := CapacityType;
-            CalendarEntry."Work Shift Code" := ShopCalendar."Work Shift Code";
-            CalendarEntry.Date := PeriodDate;
-            CalendarEntry."Starting Time" := 0T;
-            CalendarEntry."Ending Time" := 0T;
-            CalendarEntry.VALIDATE("No.",No);
+              CalendarEntry.INIT;
+              CalendarEntry."Capacity Type" := CapacityType;
+              CalendarEntry."Work Shift Code" := ShopCalendar."Work Shift Code";
+              CalendarEntry.Date := PeriodDate;
+              CalendarEntry."Starting Time" := 0T;
+              CalendarEntry."Ending Time" := 0T;
+              CalendarEntry.VALIDATE("No.",No);
 
-            IF NOT ShopCalHoliday(
-                 WorkCenter."Shop Calendar Code",
-                 CalendarEntry.Date,
-                 ShopCalendar."Starting Time",
-                 ShopCalendar."Ending Time")
-            THEN BEGIN
-              InsertCalendarEntry(CalendarEntry,ShopCalendar."Starting Time",ShopCalendar."Ending Time");
-            END ELSE
-              IF ShopCalendarHoliday."Starting Time" <= ShopCalendar."Starting Time" THEN BEGIN
-                IF ShopCalendarHoliday."Ending Time" < ShopCalendar."Ending Time" THEN
-                  InsertCalendarEntry(CalendarEntry,ShopCalendarHoliday."Ending Time",ShopCalendar."Ending Time");
-              END ELSE BEGIN
-                InsertCalendarEntry(CalendarEntry,ShopCalendar."Starting Time",ShopCalendarHoliday."Starting Time");
-                IF ShopCalendarHoliday."Ending Time" < ShopCalendar."Ending Time" THEN
-                  InsertCalendarEntry(CalendarEntry,ShopCalendarHoliday."Ending Time",ShopCalendar."Ending Time");
-              END;
+              IF NOT ShopCalHoliday(
+                   WorkCenter."Shop Calendar Code",
+                   CalendarEntry.Date,
+                   ShopCalendar."Starting Time",
+                   ShopCalendar."Ending Time")
+              THEN BEGIN
+                InsertCalendarEntry(CalendarEntry,ShopCalendar."Starting Time",ShopCalendar."Ending Time");
+              END ELSE
+                IF ShopCalendarHoliday."Starting Time" <= ShopCalendar."Starting Time" THEN BEGIN
+                  IF ShopCalendarHoliday."Ending Time" < ShopCalendar."Ending Time" THEN
+                    InsertCalendarEntry(CalendarEntry,ShopCalendarHoliday."Ending Time",ShopCalendar."Ending Time");
+                END ELSE BEGIN
+                  InsertCalendarEntry(CalendarEntry,ShopCalendar."Starting Time",ShopCalendarHoliday."Starting Time");
+                  IF ShopCalendarHoliday."Ending Time" < ShopCalendar."Ending Time" THEN
+                    InsertCalendarEntry(CalendarEntry,ShopCalendarHoliday."Ending Time",ShopCalendar."Ending Time");
+                END;
+            END;
           UNTIL ShopCalendar.NEXT = 0;
         CalAbsentEntry.SETRANGE(Updated,FALSE);
         IF PeriodDate = StartingDate THEN
@@ -155,6 +162,21 @@
     PROCEDURE GetMaxDate@7() : Date;
     BEGIN
       EXIT(30129999D);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalculateSchedule@8(VAR WorkCenter@1000 : Record 99000754;StartingDate@1001 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateScheduleOnBeforeProcessShopCalendar@12(VAR ShopCalendarWorkingDays@1000 : Record 99000752;PeriodDate@1001 : Date;StartingDate@1002 : Date;EndingDate@1003 : Date;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateScheduleOnSetShopCalendarFilters@9(VAR ShopCalendarWorkingDays@1000 : Record 99000752;PeriodDate@1001 : Date);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -631,6 +631,8 @@
             END;
         END;
       END;
+
+      OnAfterSetItemRowFilters(ItemStatisticsBuf,AnalysisLine);
     END;
 
     [External]
@@ -687,6 +689,8 @@
               AccountingPeriodMgt.FindEndOfFiscalYear(FiscalStartDate2));
         END;
       END;
+
+      OnAfterSetItemColumnFilters(ItemStatisticsBuf,AnalysisColumn);
     END;
 
     LOCAL PROCEDURE EvaluateExpression@10(IsAnalysisLineExpression@1000 : Boolean;Expression@1001 : Text[250];AnalysisLine@1002 : Record 7114;AnalysisColumn@1003 : Record 7118) : Decimal;
@@ -1370,6 +1374,8 @@
         END ELSE
           ValueEntry.SETCURRENTKEY("Item No.","Posting Date");
       END;
+
+      OnAfterFilterValueEntry(ItemStatisticsBuf,ValueEntry);
     END;
 
     LOCAL PROCEDURE FilterItemLedgEntry@57(VAR ItemStatisticsBuf@1001 : Record 5821;VAR ItemLedgEntry@1000 : Record 32);
@@ -1411,6 +1417,8 @@
         END ELSE
           ItemLedgEntry.SETCURRENTKEY("Item No.","Entry Type","Variant Code","Drop Shipment","Location Code","Posting Date");
       END;
+
+      OnAfterFilterItemLedgEntry(ItemStatisticsBuf,ItemLedgEntry);
     END;
 
     LOCAL PROCEDURE FilterItemBudgetEntry@68(VAR ItemStatisticsBuf@1000 : Record 5821;VAR ItemBudgetEntry@1001 : Record 7134);
@@ -1449,6 +1457,8 @@
         END ELSE
           ItemBudgetEntry.SETCURRENTKEY("Analysis Area","Budget Name","Item No.");
       END;
+
+      OnAfterFilterItemBudgetEntry(ItemStatisticsBuf,ItemBudgetEntry);
     END;
 
     LOCAL PROCEDURE FilterItemAnalyViewEntry@75(VAR ItemStatisticsBuf@1000 : Record 5821;VAR ItemAnalysisViewEntry@1001 : Record 7154);
@@ -1498,6 +1508,8 @@
         FILTERGROUP := 0;
         ItemAnalysisViewEntry.FILTERGROUP := 0;
       END;
+
+      OnAfterFilterItemAnalysisViewEntry(ItemStatisticsBuf,ItemAnalysisViewEntry);
     END;
 
     LOCAL PROCEDURE FilterItemAnalyViewBudgEntry@73(VAR ItemStatisticsBuf@1000 : Record 5821;VAR ItemAnalysisViewBudgEntry@1001 : Record 7156);
@@ -1539,6 +1551,8 @@
         FILTERGROUP := 0;
         ItemAnalysisViewBudgEntry.FILTERGROUP := 0;
       END;
+
+      OnAfterFilterItemAnalysisViewBudgetEntry(ItemStatisticsBuf,ItemAnalysisViewBudgEntry);
     END;
 
     LOCAL PROCEDURE SetGroupDimFilter@64(VAR ItemStatisticsBuf@1004 : Record 5821;GroupDimCode@1000 : Code[20];DimValueFilter@1001 : Text[250]);
@@ -1765,6 +1779,41 @@
 
       AnalysisFieldValue.SETRANGE("Row Ref. No.");
       AnalysisFieldValue.SETRANGE("Column No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterItemAnalysisViewEntry@67(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR ItemAnalysisViewEntry@1001 : Record 7154);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterItemAnalysisViewBudgetEntry@77(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR ItemAnalysisViewBudgEntry@1001 : Record 7156);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterItemLedgEntry@59(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterItemBudgetEntry@66(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR ItemBudgetEntry@1001 : Record 7134);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterValueEntry@30(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR ValueEntry@1001 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetItemColumnFilters@24(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR AnalysisColumn@1001 : Record 7118);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetItemRowFilters@35(VAR ItemStatisticsBuffer@1000 : Record 5821;VAR AnalysisLine@1001 : Record 7114);
+    BEGIN
     END;
 
     BEGIN

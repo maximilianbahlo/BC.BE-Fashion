@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
     LOCAL PROCEDURE Code@1();
     VAR
       HideDialog@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
       WITH JobJnlLine DO BEGIN
         JobJnlTemplate.GET("Journal Template Name");
@@ -52,7 +53,10 @@
 
         IF JobReg.GET("Line No.") THEN BEGIN
           JobReg.SETRECFILTER;
-          REPORT.RUN(JobJnlTemplate."Posting Report ID",FALSE,FALSE,JobReg);
+          IsHandled := FALSE;
+          OnBeforePrintJobReg(JobReg,IsHandled);
+          IF NOT IsHandled THEN
+            REPORT.RUN(JobJnlTemplate."Posting Report ID",FALSE,FALSE,JobReg);
         END;
 
         IF "Line No." = 0 THEN
@@ -79,6 +83,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR JobJournalLine@1000 : Record 210;VAR HideDialog@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintJobReg@3(VAR JobRegister@1000 : Record 241;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

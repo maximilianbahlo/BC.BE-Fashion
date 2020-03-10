@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -14,7 +14,6 @@
             TempSalesLine@1002 : TEMPORARY Record 37;
             SalesCommentLine@1011 : Record 44;
             ATOLink@1000 : Record 904;
-            Resource@1007 : Record 156;
             PrepmtMgt@1004 : Codeunit 441;
             RecordLinkManagement@1009 : Codeunit 447;
             SalesCalcDiscountByType@1003 : Codeunit 56;
@@ -33,6 +32,8 @@
 
             ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
 
+            CheckForBlockedLines;
+
             IF QtyToShipIsZero THEN
               ERROR(Text002);
 
@@ -48,12 +49,6 @@
             IF BlanketOrderSalesLine.FINDSET THEN BEGIN
               TempSalesLine.DELETEALL;
               REPEAT
-                IF BlanketOrderSalesLine.Type = BlanketOrderSalesLine.Type::Resource THEN
-                  IF BlanketOrderSalesLine."No." <> '' THEN
-                    IF Resource.GET(BlanketOrderSalesLine."No.") THEN BEGIN
-                      Resource.CheckResourcePrivacyBlocked(FALSE);
-                      Resource.TESTFIELD(Blocked,FALSE);
-                    END;
                 IF (BlanketOrderSalesLine.Type = BlanketOrderSalesLine.Type::" ") OR (BlanketOrderSalesLine."Qty. to Ship" <> 0) THEN BEGIN
                   SalesLine.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
                   SalesLine.SETRANGE("Blanket Order No.",BlanketOrderSalesLine."Document No.");
@@ -192,6 +187,7 @@
       SalesSetup@1009 : Record 311;
       CustCheckCreditLimit@1010 : Codeunit 312;
       ItemCheckAvail@1011 : Codeunit 311;
+      UOMMgt@1007 : Codeunit 5402;
       HideValidationDialog@1014 : Boolean;
       QuantityOnOrders@1015 : Decimal;
       Text002@1002 : TextConst 'DEU=Es gibt nichts zu erstellen.;ENU=There is nothing to create.';
@@ -236,18 +232,20 @@
       END;
     END;
 
-    LOCAL PROCEDURE ResetQuantityFields@1(VAR TempSalesLine@1000 : Record 37);
+    LOCAL PROCEDURE ResetQuantityFields@1(VAR SalesLine@1000 : Record 37);
     BEGIN
-      TempSalesLine.Quantity := 0;
-      TempSalesLine."Quantity (Base)" := 0;
-      TempSalesLine."Qty. Shipped Not Invoiced" := 0;
-      TempSalesLine."Quantity Shipped" := 0;
-      TempSalesLine."Quantity Invoiced" := 0;
-      TempSalesLine."Qty. Shipped Not Invd. (Base)" := 0;
-      TempSalesLine."Qty. Shipped (Base)" := 0;
-      TempSalesLine."Qty. Invoiced (Base)" := 0;
-      TempSalesLine."Outstanding Quantity" := 0;
-      TempSalesLine."Outstanding Qty. (Base)" := 0;
+      SalesLine.Quantity := 0;
+      SalesLine."Quantity (Base)" := 0;
+      SalesLine."Qty. Shipped Not Invoiced" := 0;
+      SalesLine."Quantity Shipped" := 0;
+      SalesLine."Quantity Invoiced" := 0;
+      SalesLine."Qty. Shipped Not Invd. (Base)" := 0;
+      SalesLine."Qty. Shipped (Base)" := 0;
+      SalesLine."Qty. Invoiced (Base)" := 0;
+      SalesLine."Outstanding Quantity" := 0;
+      SalesLine."Outstanding Qty. (Base)" := 0;
+
+      OnAfterResetQuantityFields(SalesLine);
     END;
 
     [External]
@@ -298,7 +296,7 @@
               SalesLine := BlanketOrderSalesLine;
               ResetQuantityFields(SalesLine);
               SalesLine.Quantity := "Qty. to Ship";
-              SalesLine."Quantity (Base)" := ROUND(SalesLine.Quantity * SalesLine."Qty. per Unit of Measure",0.00001);
+              SalesLine."Quantity (Base)" := ROUND(SalesLine.Quantity * SalesLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
               SalesLine."Qty. to Ship" := SalesLine.Quantity;
               SalesLine."Qty. to Ship (Base)" := SalesLine."Quantity (Base)";
               SalesLine.InitOutstanding;
@@ -330,6 +328,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterRun@13(VAR SalesHeader@1000 : Record 36;VAR SalesOrderHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResetQuantityFields@17(VAR SalesLine@1000 : Record 37);
     BEGIN
     END;
 

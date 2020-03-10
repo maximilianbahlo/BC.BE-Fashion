@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -68,6 +68,8 @@
                                     LineNo := LineNo + 10000;
 
                                     GenJnlLine.VALIDATE("Document Type",DocumentTypes);
+                                    IF (GenJnlLine."Document No." = '') AND (DocumentNo <> '') THEN
+                                      GenJnlLine.VALIDATE("Document No.",DocumentNo);
                                     GenJnlLine.VALIDATE("Account Type",GenJnlLine."Account Type"::"G/L Account");
                                     GenJnlLine.VALIDATE("Account No.","No.");
                                     GenJnlLine.VALIDATE("Bal. Account No.",GenJnlBatch."Bal. Account No.");
@@ -113,6 +115,15 @@
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=DocumentTypes }
 
+      { 1   ;2   ;Field     ;
+                  Name=DocumentNo;
+                  CaptionML=[DEU=Belegnr.;
+                             ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Standardbelegnummer der Buch.-Blattzeile an.;
+                             ENU=Specifies the default document number of the journal line.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=DocumentNo }
+
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
@@ -132,7 +143,7 @@
                              ENU=Specifies the name of journal to which the lines will be added.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=JournalTemplate;
-                  TableRelation="Gen. Journal Batch".Name;
+                  TableRelation="Gen. Journal Template".Name;
                   OnValidate=BEGIN
                                CheckJournalTemplate;
                              END;
@@ -231,6 +242,7 @@
       JournalTemplate@1012 : Text[10];
       Text004@1016 : TextConst 'DEU=Die Fibu Buch.-Blattzeilen wurden erfolgreich erstellt.;ENU=General journal lines are successfully created.';
       PostingDateIsEmptyErr@1010 : TextConst 'DEU=Das Buchungsdatum ist leer.;ENU=The posting date is empty.';
+      DocumentNo@1011 : Code[20];
 
     LOCAL PROCEDURE GetStandardJournalLine@3() : Boolean;
     VAR
@@ -304,6 +316,12 @@
       JournalTemplate := JournalTemplateFrom;
       BatchName := BatchNameFrom;
       TemplateCode := StandardTemplateCodeFrom;
+    END;
+
+    [External]
+    PROCEDURE SetDefaultDocumentNo@4(NewDocumentNo@1000 : Code[20]);
+    BEGIN
+      DocumentNo := NewDocumentNo;
     END;
 
     LOCAL PROCEDURE CheckPostingDate@24();

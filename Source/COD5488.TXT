@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -223,6 +223,8 @@
     VAR
       Customer@1005 : Record 18;
       Vendor@1007 : Record 23;
+      CustLedgerEntry@1004 : Record 21;
+      VendorLedgerEntry@1010 : Record 25;
       DummyGuid@1000 : GUID;
       PeriodLengthFilter@1002 : Text[10];
       PeriodStartDate@1003 : Date;
@@ -232,8 +234,16 @@
           BEGIN
             IF Customer.FINDSET THEN
               REPEAT
+                CustLedgerEntry.RESET;
+                CustLedgerEntry.SETRANGE("Customer No.",Customer."No.");
+                CustLedgerEntry.SETRANGE(Open,TRUE);
+
                 AgedReportEntity.INIT;
-                GetAgedAmounts(AgedReportEntity,Customer);
+                IF CustLedgerEntry.COUNT > 0 THEN
+                  GetAgedAmounts(AgedReportEntity,Customer)
+                ELSE
+                  SetPeriodLengthAndStartDateOnAgedRep(AgedReportEntity);
+
                 AgedReportEntity.AccountId := Customer.Id;
                 AgedReportEntity."No." := Customer."No.";
                 AgedReportEntity.Name := Customer.Name;
@@ -248,8 +258,15 @@
           BEGIN
             IF Vendor.FINDSET THEN
               REPEAT
+                VendorLedgerEntry.RESET;
+                VendorLedgerEntry.SETRANGE("Vendor No.",Vendor."No.");
+                VendorLedgerEntry.SETRANGE(Open,TRUE);
                 AgedReportEntity.INIT;
-                GetAgedAmounts(AgedReportEntity,Vendor);
+                IF VendorLedgerEntry.COUNT > 0 THEN
+                  GetAgedAmounts(AgedReportEntity,Vendor)
+                ELSE
+                  SetPeriodLengthAndStartDateOnAgedRep(AgedReportEntity);
+
                 AgedReportEntity.AccountId := Vendor.Id;
                 AgedReportEntity."No." := Vendor."No.";
                 AgedReportEntity.Name := Vendor.Name;
@@ -282,6 +299,30 @@
       AgedReportEntity.INSERT;
     END;
 
+    LOCAL PROCEDURE SetPeriodLengthAndStartDateOnAgedRep@9(VAR AgedReportEntity@1000 : Record 5499);
+    VAR
+      PeriodStartFilter@1001 : Text;
+      PeriodLengthFilter@1003 : Text[10];
+      FilterPeriodStart@1004 : Date;
+      PeriodLength@1005 : DateFormula;
+    BEGIN
+      PeriodStartFilter := FORMAT(AgedReportEntity.GETFILTER("Period Start Date"));
+      PeriodLengthFilter := FORMAT(AgedReportEntity.GETFILTER("Period Length"));
+
+      IF PeriodStartFilter = '' THEN
+        AgedReportEntity."Period Start Date" := TODAY
+      ELSE BEGIN
+        EVALUATE(FilterPeriodStart,PeriodStartFilter);
+        AgedReportEntity."Period Start Date" := FilterPeriodStart;
+      END;
+
+      IF PeriodLengthFilter = '' THEN
+        EVALUATE(PeriodLengthFilter,'<30D>');
+
+      EVALUATE(PeriodLength,'<->' + FORMAT(PeriodLengthFilter));
+      AgedReportEntity."Period Length" := DELCHR(FORMAT(PeriodLengthFilter),'<>','<>');
+    END;
+
     LOCAL PROCEDURE GetAgedAmounts@61(VAR AgedReportEntity@1016 : Record 5499;CurrentAccount@1000 : Variant);
     VAR
       Customer@1005 : Record 18;
@@ -312,7 +353,7 @@
       END;
 
       IF PeriodLengthFilter = '' THEN
-        EVALUATE(PeriodLengthFilter,'<3M>');
+        EVALUATE(PeriodLengthFilter,'<30D>');
 
       EVALUATE(PeriodLength,'<->' + FORMAT(PeriodLengthFilter));
       AgedReportEntity."Period Length" := DELCHR(FORMAT(PeriodLengthFilter),'<>','<>');

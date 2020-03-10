@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
                       Image=Dimensions }
       { 18      ;3   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
-                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                      CaptionML=[DEU=Dimensionszuordnung für ausgewählten Datensatz;
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
                                  ENU=View or edit the single set of dimensions that are set up for the selected record.];
@@ -85,7 +85,7 @@
                       PromotedCategory=Category4 }
       { 27      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
-                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                      CaptionML=[DEU=Di&mensionszuordnung für ausgewählte Datensätze;
                                  ENU=Dimensions-&Multiple];
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
@@ -180,34 +180,6 @@
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=PDM;
-                                 ENU=PDM];
-                      Description=FN }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Kalender;
-                                 ENU=Calendar];
-                      Description=FN;
-                      RunObject=Page 5079447;
-                      Promoted=Yes;
-                      Image=Calendar;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter Aufgaben;
-                                 ENU=Employees To-Do List];
-                      Description=FN;
-                      RunObject=Page 5079439;
-                      Promoted=Yes;
-                      Image=Task;
-                      PromotedCategory=Category4 }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
-                                 ENU=Model Status Matrix];
-                      Description=FN;
-                      RunObject=Page 5138690;
-                      Promoted=Yes;
-                      Image=Status;
-                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;

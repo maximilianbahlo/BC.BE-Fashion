@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -33,6 +33,10 @@
       UpgradeTagMgt.RegisterUpgradeTag(GetItemCategoryOnItemAPIUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetInvoicingSetJobQueueEntriesOnHoldTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetMoveCurrencyISOCodeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetVATRepSetupPeriodRemCalcUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetReportSelectionForGLVATReconciliationTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetVerifyIntegrationIDsUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetAddingIDToJobsUpgradeTag,TempUpgradeTags);
     END;
 
     [EventSubscriber(Codeunit,9999,OnGetPerDatabaseUpgradeTags)]
@@ -43,6 +47,7 @@
       UpgradeTagMgt.RegisterUpgradeTag(GetNewISVPlansUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetWorkflowWebhookWebServicesUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetExcelTemplateWebServicesUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetAddDeviceISVEmbUpgradeTag,TempUpgradeTags);
     END;
 
     [External]
@@ -139,6 +144,33 @@
     PROCEDURE GetMoveCurrencyISOCodeTag@17() : Code[250];
     BEGIN
       EXIT('MS-267101-MoveCurrencyISOCode-20190209');
+    END;
+
+    [External]
+    PROCEDURE GetVATRepSetupPeriodRemCalcUpgradeTag@19() : Code[250];
+    BEGIN
+      EXIT('MS-306583-VATReportSetup-20190402');
+    END;
+
+    [External]
+    PROCEDURE GetReportSelectionForGLVATReconciliationTag@1140001() : Code[250];
+    BEGIN
+      EXIT('MS-306584-GLVATReconciliation-20190403');
+    END;
+
+    PROCEDURE GetAddingIDToJobsUpgradeTag@20() : Code[250];
+    BEGIN
+      EXIT('MS-310839-GETAddingIDToJobs-20190506');
+    END;
+
+    PROCEDURE GetAddDeviceISVEmbUpgradeTag@22() : Code[250];
+    BEGIN
+      EXIT('MS-312516-AddDeviceISVEmbPlan-20190601');
+    END;
+
+    PROCEDURE GetVerifyIntegrationIDsUpgradeTag@18() : Code[250];
+    BEGIN
+      EXIT('MS-316383-VerifyIntegrationIDsAndTable-20190627');
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -360,9 +360,21 @@
     VAR
       GLAccount@1000 : Record 15;
       SelectionFilterManagement@1001 : Codeunit 46;
+      TotalingStr@1003 : Text[250];
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetTotaling(Rec,TotalingStr,IsHandled);
+      IF IsHandled THEN
+        EXIT(TotalingStr);
+
       GLAccount.SETRANGE("Account Subcategory Entry No.","Entry No.");
       EXIT(COPYSTR(SelectionFilterManagement.GetSelectionFilterForGLAccount(GLAccount),1,250));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetTotaling@20(GLAccountCategory@1000 : Record 570;VAR TotallingStr@1001 : Text[250];VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -229,7 +229,7 @@
       { 7   ;3   ;Field     ;
                   CaptionML=[DEU=Zuschreibung;
                              ENU=Appreciation];
-                  ToolTipML=[DEU=Legt fest, ob Abschreibungen von der Stapelverarbeitung einbezogen werden.;
+                  ToolTipML=[DEU=Legt fest, ob Zuschreibungen von der Stapelverarbeitung einbezogen werden.;
                              ENU=Specifies if appreciations are included by the batch job.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=IndexChoices[4] }

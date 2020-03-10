@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -109,6 +109,8 @@
     LOCAL PROCEDURE CalcCubage@7300();
     BEGIN
       Cubage := Length * Width * Height;
+
+      OnAfterCalcCubage(Rec);
     END;
 
     [External]
@@ -116,7 +118,10 @@
     BEGIN
       IF Item."No." <> "Item No." THEN
         Item.GET("Item No.");
+
       Weight := "Qty. per Unit of Measure" * Item."Net Weight";
+
+      OnAfterCalcWeight(Rec);
     END;
 
     LOCAL PROCEDURE TestNoOpenEntriesExist@1();
@@ -310,6 +315,16 @@
         ERROR(
           CannotModifyUnitOfMeasureErr,TABLECAPTION,xRec.Code,"Item No.",
           AssemblyLine.TABLECAPTION,AssemblyLine.FIELDCAPTION("Remaining Quantity"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcCubage@8(VAR ItemUnitOfMeasure@1000 : Record 5404);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcWeight@15(VAR ItemUnitOfMeasure@1000 : Record 5404);
+    BEGIN
     END;
 
     BEGIN

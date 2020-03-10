@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
 
                                                    CaptionML=[DEU=Benutzerdefinierter Berichtslayout-Code;
                                                               ENU=Custom Report Layout Code] }
-    { 7   ;   ;Report Layout Description;Text80   ;FieldClass=FlowField;
+    { 7   ;   ;Report Layout Description;Text250  ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Custom Report Layout".Description WHERE (Code=FIELD(Custom Report Layout Code)));
                                                    CaptionML=[DEU=Beschreibung des Berichtslayouts;
                                                               ENU=Report Layout Description] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -35,9 +35,10 @@
                                  VendorList.SETTABLEVIEW(Rec);
                                  VendorList.SETRECORD(Rec);
                                  VendorList.LOOKUPMODE := TRUE;
-                                 IF VendorList.RUNMODAL = ACTION::LookupOK THEN
+                                 IF VendorList.RUNMODAL = ACTION::LookupOK THEN BEGIN
                                    VendorList.GETRECORD(Rec);
-                                 CurrPage.CLOSE;
+                                   CurrPage.CLOSE;
+                                 END;
                                END;
                                 }
     }
@@ -61,6 +62,18 @@
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Responsibility Center" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmäßig geliefert werden müssen.;
+                           ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code" }
+
     { 5   ;2   ;Field     ;
                 ApplicationArea=#All;
                 SourceExpr=Address }
@@ -75,6 +88,13 @@
                 ApplicationArea=#All;
                 SourceExpr="Post Code" }
 
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer an.;
                            ENU=Specifies the phone number.];
@@ -82,8 +102,141 @@
                 SourceExpr="Phone No." }
 
     { 7   ;2   ;Field     ;
-                ApplicationArea=#All;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Contact }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Kreditors an.;
+                           ENU=Specifies the vendor's fax number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanypartnercode des Kreditors an.;
+                           ENU=Specifies the vendor's intercompany partner code.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.;
+                           ENU=Specifies which purchaser is assigned to the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purchaser Code" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Markttyp des Kreditors an, um Geschäftstransaktionen für den Kreditor mit dem entsprechenden Konto in der Finanzbuchhaltung zu verknüpfen.;
+                           ENU=Specifies the vendor's market type to link business transactions made for the vendor with the appropriate account in the general ledger.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Posting Group";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors an, um Transaktionen für diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's trade type to link transactions made for this vendor with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die betreffenden Zinsen bei Zahlungsverzug an.;
+                           ENU=Specifies the code for the involved finance charges in case of late payment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Fin. Charge Terms Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode an, der standardmäßig eingefügt wird, wenn Sie Einkaufsbelege oder Buch.-Blattzeilen für den Kreditor erstellen.;
+                           ENU=Specifies the currency code that is inserted by default when you create purchase documents or journal lines for the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Kreditor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a vendor that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Blocked;
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Privacy Blocked";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Kreditorenkarte zuletzt geändert wurde.;
+                           ENU=Specifies when the vendor card was last modified.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Zahlungen von Posten für diesen Kreditor ausgeglichen werden.;
+                           ENU=Specifies how to apply payments to entries for this vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Application Method";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                Name=Location Code2;
+                ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmäßig geliefert werden müssen.;
+                           ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
+                           ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Lead Time Calculation";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen anpassbaren Kalender zur Lieferungsplanung an, der die Arbeitstage und die Feiertage des Kreditors enthält.;
+                           ENU=Specifies a customizable calendar for delivery planning that holds the vendor's working days and holidays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Base Calendar Code";
+                Visible=FALSE }
 
   }
   CODE

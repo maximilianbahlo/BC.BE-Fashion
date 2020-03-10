@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,8 @@
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
+                 SetDimensionsVisibility;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
@@ -30,8 +32,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-
-                 SetDimensionsVisibility;
                END;
 
     OnAfterGetRecord=BEGIN

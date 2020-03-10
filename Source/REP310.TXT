@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -175,7 +175,7 @@
     VAR
       FormatAddr@1007 : Codeunit 365;
       LabelFormat@1000 : '36 x 70 mm (3 columns),37 x 70 mm (3 columns),36 x 105 mm (2 columns),37 x 105 mm (2 columns)';
-      VendAddr@1001 : ARRAY [3,8] OF Text[50];
+      VendAddr@1001 : ARRAY [3,8] OF Text[100];
       NoOfRecords@1002 : Integer;
       RecordNo@1003 : Integer;
       NoOfColumns@1004 : Integer;

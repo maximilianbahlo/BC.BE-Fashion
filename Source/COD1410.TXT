@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -51,6 +51,9 @@
       InvalidHeaderResponseMsg@1029 : TextConst 'DEU=Der Belegaustauschdienst hat keine Beleg-ID zurückgegeben.;ENU=The document exchange service did not return a document identifier.';
       CannotResendErr@1031 : TextConst 'DEU=Sie können diesen elektronischen Beleg nicht senden, da er bereits zugestellt wurde oder ausgeführt wird.;ENU=You cannot send this electronic document because it is already delivered or in progress.';
       MalformedGuidErr@1032 : TextConst 'DEU=Der Belegaustauschdienst hat keine gültige Beleg-ID zurückgegeben.;ENU=The document exchange service did not return a valid document identifier.';
+      DocExchServiceDocumentSuccessfullySentTxt@1036 : TextConst '@@@={Locked};DEU=The user successfully sent a document via the exchange service.;ENU=The user successfully sent a document via the exchange service.';
+      DocExchServiceDocumentSuccessfullyReceivedTxt@1035 : TextConst '@@@={Locked};DEU=The user successfully received a document via the exchange service.;ENU=The user successfully received a document via the exchange service.';
+      TelemetryCategoryTok@1034 : TextConst '@@@={Locked};DEU=AL Document Exchange Service;ENU=AL Document Exchange Service';
 
     [External]
     PROCEDURE SetURLsToDefault@2(VAR DocExchServiceSetup@1000 : Record 1275);
@@ -103,6 +106,8 @@
 
       DocExchLinks.UpdateDocumentRecord(DocRecRef,GLBLastUsedGUID,'');
 
+      LogTelemetryDocumentSent;
+
       IF GUIALLOWED THEN
         MESSAGE(DocSendSuccessMsg);
 
@@ -124,6 +129,8 @@
 
       PutDocument(FileName,DocIdentifier,DocRecRef);
       DispatchDocument(DocIdentifier,DocRecRef);
+
+      LogTelemetryDocumentSent;
 
       IF GUIALLOWED THEN
         MESSAGE(DocSendSuccessMsg);
@@ -300,6 +307,7 @@
         COMMIT;
 
         IncomingDocument.FIND;
+        LogTelemetryDocumentReceived;
         OnAfterIncomingDocReceivedFromDocExch(IncomingDocument);
       END;
     END;
@@ -805,6 +813,28 @@
           IF ShowFailure THEN
             ERROR(MissingCredentialsErr,TABLECAPTION);
       EXIT(TRUE)
+    END;
+
+    LOCAL PROCEDURE LogTelemetryDocumentSent@52();
+    VAR
+      DocExchServiceSetup@1000 : Record 1275;
+    BEGIN
+      DocExchServiceSetup.GET;
+      SENDTRACETAG('000089R',TelemetryCategoryTok,VERBOSITY::Normal,
+        DocExchServiceDocumentSuccessfullySentTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000089S',TelemetryCategoryTok,VERBOSITY::Normal,
+        DocExchServiceSetup."Service URL",DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryDocumentReceived@57();
+    VAR
+      DocExchServiceSetup@1000 : Record 1275;
+    BEGIN
+      DocExchServiceSetup.GET;
+      SENDTRACETAG('000089T',TelemetryCategoryTok,VERBOSITY::Normal,
+        DocExchServiceDocumentSuccessfullyReceivedTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000089U',TelemetryCategoryTok,VERBOSITY::Normal,
+        DocExchServiceSetup."Service URL",DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

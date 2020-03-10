@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                  IF NOT InviteExternalAccountant.VerifySMTPIsEnabledAndSetup THEN
                    ERROR(SMTPMustBeSetupErrorErr);
 
-                 IF NOT InviteExternalAccountant.InvokeIsExternalAccountantLicenseAvailable(ErrorMessage) THEN BEGIN
+                 IF NOT InviteExternalAccountant.InvokeIsExternalAccountantLicenseAvailable(ErrorMessage,TargetLicense) THEN BEGIN
                    OnInvitationNoExternalAccountantLicenseFail;
                    ERROR(NoExternalAccountantLicenseAvailableErr);
                  END;
@@ -89,7 +89,7 @@
                                    IF (NewUserEmailAddress <> '') AND (NewFirstName <> '') AND (NewLastName <> '') AND (NewUserWelcomeEmail <> '') THEN BEGIN
                                      IF InviteExternalAccountant.InvokeEmailAddressIsAADAccount(NewUserEmailAddress,ErrorMessage) THEN BEGIN
                                        Invite;
-                                       OnInvitationEnd(WasInvitationSuccessful,InvitationResult,InviteProgress);
+                                       OnInvitationEnd(WasInvitationSuccessful,InvitationResult,TargetLicense);
                                        NextStep(FALSE);
                                      END ELSE
                                        ERROR(ErrorMessage);
@@ -296,6 +296,7 @@
       AccountantHubPRODTxt@1003 : TextConst '@@@={Locked};DEU=https://accountants.dynamics.com;ENU=https://accountants.dynamics.com';
       AccountantHubPPETxt@1006 : TextConst '@@@={Locked};DEU=https://accountants.dynamics-tie.com;ENU=https://accountants.dynamics-tie.com';
       UrlPageModeFilterTxt@1017 : TextConst '@@@="%1=Link to client.  %2 =client name.  {Locked}";DEU="/?page=21&mode=Edit&filter=Customer.''Client Link'' IS ''''''%1'''''' AND Customer.Name IS ''''''%2''''''";ENU="/?page=21&mode=Edit&filter=Customer.''Client Link'' IS ''''''%1'''''' AND Customer.Name IS ''''''%2''''''"';
+      TargetLicense@1061 : Text;
 
     LOCAL PROCEDURE EnableControls@1();
     BEGIN
@@ -379,7 +380,7 @@
         EXIT;
       END;
 
-      IF NOT InviteExternalAccountant.InvokeUserAssignLicenseRequest(GuestGraphUser,ErrorMessage) THEN BEGIN
+      IF NOT InviteExternalAccountant.InvokeUserAssignLicenseRequest(GuestGraphUser,TargetLicense,ErrorMessage) THEN BEGIN
         InvitationResult := FailureTxt;
         InviteProgress := STRSUBSTNO(InvitationErrorTxt,LicenseAssignmentTxt,ErrorMessage);
         ProgressWindow.CLOSE;

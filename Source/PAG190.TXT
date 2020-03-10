@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Eingehende Dokumente;
+    CaptionML=[DEU=Eingehende Belege;
                ENU=Incoming Documents];
     ApplicationArea=#Basic,#Suite;
     SourceTable=Table130;
@@ -24,9 +24,11 @@
                                 ENU=New,Process,Report,Release,Status,Show];
     OnOpenPage=BEGIN
                  IsDataExchTypeEditable := TRUE;
-                 HasCamera := CameraProvider.IsAvailable;
-                 IF HasCamera THEN
-                   CameraProvider := CameraProvider.Create;
+                 IF GUIALLOWED THEN BEGIN
+                   HasCamera := CameraProvider.IsAvailable;
+                   IF HasCamera THEN
+                     CameraProvider := CameraProvider.Create;
+                 END;
                  EnableReceiveFromOCR := WaitingToReceiveFromOCR;
                  UpdateOCRSetupVisibility;
 
@@ -62,7 +64,7 @@
                       Name=CreateFromCamera;
                       CaptionML=[DEU=Von Kamera erstellen;
                                  ENU=Create from Camera];
-                      ToolTipML=[DEU=Erstellen Sie einen neuen Eingangsbelegdatensatz, indem Sie ein Bild aufnehmen.;
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Datensatz für einen eingehenden Beleg, indem Sie ein Bild aufnehmen.;
                                  ENU=Create a new incoming document record by taking a picture.];
                       ApplicationArea=#All;
                       Promoted=Yes;
@@ -84,7 +86,7 @@
                       Name=CreateFromAttachment;
                       CaptionML=[DEU=Aus Datei erstellen;
                                  ENU=Create from File];
-                      ToolTipML=[DEU=Erstellen Sie einen neuen Eingangsbelegdatensatz durch Auswählen der Datei, auf der er basiert. Die ausgewählte Datei wird angefügt.;
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Datensatz für einen eingehenden Beleg durch Auswählen der Datei, auf der er basiert. Die ausgewählte Datei wird angefügt.;
                                  ENU=Create a new incoming document record by first selecting the file it will be based on. The selected file will be attached.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -212,7 +214,7 @@
                       Name=AttachFile;
                       CaptionML=[DEU=Datei anhängen;
                                  ENU=Attach File];
-                      ToolTipML=[DEU=Ordnen Sie eine Datei einem Eingangsbeleg zu.;
+                      ToolTipML=[DEU=Ordnen Sie eine Datei einem eingehenden Beleg zu.;
                                  ENU=Attach a file to the incoming document record.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Attach;
@@ -365,7 +367,7 @@
                                END;
                                 }
       { 57      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Eingehende Dokumente;
+                      CaptionML=[DEU=Eingehende Belege;
                                  ENU=Incoming Documents] }
       { 58      ;2   ;Action    ;
                       Name=OpenDocument;
@@ -644,7 +646,7 @@
                 ExtendedDatatype=URL;
                 CaptionML=[DEU=Link zum Dokument;
                            ENU=Link to Document];
-                ToolTipML=[DEU=Gibt den Speicherort der Datei an, die den Eingangsbeleg darstellt.;
+                ToolTipML=[DEU=Gibt den Speicherort der Datei an, die den eingehenden Beleg darstellt.;
                            ENU=Specifies the location of the file that represents the incoming document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=URL;
@@ -656,7 +658,7 @@
                             }
 
     { 140 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Datenaustauschtyp an, der verwendet wird, um den Eingangsbeleg zu verarbeiten, wenn es ein elektronischer Beleg ist.;
+                ToolTipML=[DEU=Gibt den Datenaustauschtyp an, der verwendet wird, um den eingehenden Beleg zu verarbeiten, wenn es ein elektronischer Beleg ist.;
                            ENU=Specifies the data exchange type that is used to process the incoming document when it is an electronic document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Exchange Type";
@@ -679,7 +681,7 @@
                              }
 
     { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Status des Eingangsbeleg-Datensatzes an, wenn er am OCR-Vorgang beteiligt ist.;
+                ToolTipML=[DEU=Gibt den Status des Datensatzes des eingehenden Belegs an, wenn er am OCR-Vorgang beteiligt ist.;
                            ENU=Specifies the status of the incoming document record when it takes part in the OCR process.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="OCR Status";
@@ -691,6 +693,13 @@
                                 HYPERLINK(OCRServiceMgt.GetStatusHyperLink(Rec));
                             END;
                              }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Prozessphase der Titel-ID in Bezug auf den OCR-Dienst an.;
+                           ENU=Specifies the process stage of the track ID in relation to the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="OCR Track ID";
+                Editable=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
@@ -742,7 +751,7 @@
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Belegs oder des Buch.-Blatts an, mit dem der Eingangsbeleg verbunden werden kann.;
+                ToolTipML=[DEU=Gibt die Art des Belegs oder des Buch.-Blatts an, mit dem der eingehende Beleg verbunden werden kann.;
                            ENU=Specifies the type of document or journal that the incoming document can be connected to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Type" }
@@ -809,7 +818,7 @@
   {
     VAR
       IncomingDocumentsSetup@1001 : Record 131;
-      AutomaticProcessingQst@1005 : TextConst 'DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Dokumente wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
+      AutomaticProcessingQst@1005 : TextConst 'DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Belege wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
       ClientTypeManagement@1015 : Codeunit 4030;
       CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1003 : Boolean;

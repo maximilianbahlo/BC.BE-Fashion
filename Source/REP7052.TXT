@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -71,7 +71,9 @@
                                Window.OPEN(Text001);
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  SkipRecord@1000 : Boolean;
+                                BEGIN
                                   IF Item."No." <> "Item No." THEN BEGIN
                                     Item.GET("Item No.");
                                     Window.UPDATE(1,"Item No.");
@@ -81,6 +83,11 @@
 
                                   IF (ToSalesCode = '') AND (ToSalesType <> ToSalesType::"All Customers") THEN
                                     ERROR(Text002,"Sales Type");
+
+                                  SkipRecord := FALSE;
+                                  OnSalesPriceOnAfterGetRecordOnAfterCheck("Sales Price",Item,SkipRecord);
+                                  IF SkipRecord THEN
+                                    CurrReport.SKIP;
 
                                   CLEAR(SalesPriceWksh);
 
@@ -176,7 +183,7 @@
                                   SalesPriceWksh."Allow Line Disc." := "Allow Line Disc.";
                                   SalesPriceWksh.CalcCurrentPrice(PriceAlreadyExists);
 
-                                  OnBeforeModifyOrInsertSalesPriceWksh(SalesPriceWksh);
+                                  OnBeforeModifyOrInsertSalesPriceWksh(SalesPriceWksh,"Sales Price");
 
                                   IF PriceAlreadyExists OR CreateNewPrices THEN BEGIN
                                     SalesPriceWksh2 := SalesPriceWksh;
@@ -477,7 +484,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeModifyOrInsertSalesPriceWksh@2(VAR SalesPriceWorksheet@1000 : Record 7023);
+    LOCAL PROCEDURE OnBeforeModifyOrInsertSalesPriceWksh@2(VAR SalesPriceWorksheet@1000 : Record 7023;VAR SalesPrice@1001 : Record 7002);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSalesPriceOnAfterGetRecordOnAfterCheck@4(SalesPrice@1000 : Record 7002;Item@1001 : Record 27;VAR SkipRecord@1002 : Boolean);
     BEGIN
     END;
 

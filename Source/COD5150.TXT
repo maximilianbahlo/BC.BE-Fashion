@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -698,6 +698,7 @@
       DummySalesCrMemoEntityBuffer@1028 : Record 5507;
       DummyIncomingDocumentAttachment@1029 : Record 133;
       DummyTimeSheetDetail@1030 : Record 952;
+      DummyJob@1032 : Record 167;
       GraphMgtGeneralTools@1003 : Codeunit 5465;
       GraphMgtSalesHeader@1013 : Codeunit 5474;
     BEGIN
@@ -784,6 +785,9 @@
             DATABASE::"Time Sheet Detail",DummyTimeSheetDetail.FIELDNO(Id));
         DATABASE::"Sales Invoice Line",DATABASE::"Purch. Inv. Line",DATABASE::"Vendor Bank Account":
           Handled := TRUE;
+        DATABASE::Job:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::Job,DummyJob.FIELDNO(Id));
         ELSE
           OnGetPredefinedIdValue(Id,RecRef,Handled)
       END;
@@ -818,6 +822,7 @@
       DummySalesCrMemoEntityBuffer@1028 : Record 5507;
       DummyIncomingDocumentAttachment@1029 : Record 133;
       DummyTimeSheetDetail@1030 : Record 952;
+      DummyJob@1032 : Record 167;
       GraphMgtGeneralTools@1003 : Codeunit 5465;
       GraphMgtSalesHeader@1013 : Codeunit 5474;
     BEGIN
@@ -907,6 +912,9 @@
             DATABASE::"Time Sheet Detail",DummyTimeSheetDetail.FIELDNO(Id));
         DATABASE::"Sales Invoice Line",DATABASE::"Purch. Inv. Line",DATABASE::"Vendor Bank Account":
           Handled := TRUE;
+        DATABASE::Job:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::Job,DummyJob.FIELDNO(Id));
         ELSE
           OnUpdateReferencedIdField(RecRef,Id,Handled);
       END;

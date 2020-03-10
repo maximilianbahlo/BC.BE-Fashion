@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
 
     OnAfterGetRecord=BEGIN
                        UpdatePriceDescription;
+                       UnitOfMeasure := COPYSTR("Unit of Measure",1,MAXSTRLEN(UnitOfMeasure));
                        O365SalesInvoiceMgmt.ConstructCurrencyFormatString(Rec,CurrencyFormat);
                        CALCFIELDS("Posting Date");
                        LineQuantity := Quantity;
@@ -179,6 +180,14 @@
                            END;
                             }
 
+    { 8   ;2   ;Field     ;
+                Width=5;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit of Measure";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE }
+
     { 7   ;2   ;Field     ;
                 Width=5;
                 CaptionML=[DEU=Preis pro;
@@ -186,15 +195,20 @@
                 ToolTipML=[DEU=Gibt den Verkaufseinheitencode für dieses Produkts oder diesen Service an.;
                            ENU=Specifies the sales unit of measure for this product or service.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Unit of Measure";
+                SourceExpr=UnitOfMeasure;
+                TableRelation="Unit of Measure";
                 Enabled=DescriptionSelected;
                 LookupPageID=O365 Units of Measure List;
                 OnValidate=BEGIN
-                             IF "Unit of Measure" = '' THEN
-                               "Unit of Measure" := xRec."Unit of Measure";
-                             IF "Unit of Measure" = xRec."Unit of Measure" THEN
+                             IF UnitOfMeasure = '' THEN
+                               UnitOfMeasure := COPYSTR(xRec."Unit of Measure",1,MAXSTRLEN(UnitOfMeasure));
+
+                             IF UnitOfMeasure = xRec."Unit of Measure" THEN
                                EXIT;
+
+                             "Unit of Measure" := UnitOfMeasure;
                              O365SalesInvoiceMgmt.ValidateItemUnitOfMeasure(Rec);
+                             UnitOfMeasure := COPYSTR("Unit of Measure",1,MAXSTRLEN(UnitOfMeasure));
                            END;
                             }
 
@@ -267,6 +281,7 @@
       InvoiceDiscountNotification@1019 : Notification;
       CurrencyFormat@1001 : Text;
       VATProductPostingGroupDescription@1027 : Text[100];
+      UnitOfMeasure@1011 : Text[10];
       VATAmount@1002 : Decimal;
       LineQuantity@1003 : Decimal;
       HasShownInvoiceDiscountNotification@1000 : Boolean;

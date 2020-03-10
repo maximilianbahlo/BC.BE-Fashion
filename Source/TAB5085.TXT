@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -29,12 +29,12 @@
     { 4   ;   ;No. of Matching Strings;Integer    ;CaptionML=[DEU=Anzahl Übereinstimmungen;
                                                               ENU=No. of Matching Strings];
                                                    Editable=No }
-    { 5   ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 5   ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
                                                    Editable=No }
-    { 6   ;   ;Duplicate Contact Name;Text50      ;FieldClass=FlowField;
+    { 6   ;   ;Duplicate Contact Name;Text100     ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Duplicate Contact No.)));
                                                    CaptionML=[DEU=Kontaktdublettenname;
                                                               ENU=Duplicate Contact Name];

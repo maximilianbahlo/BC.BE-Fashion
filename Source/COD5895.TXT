@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -107,6 +107,7 @@
           MakeAssemblyAdjmt(TempInventoryAdjmtEntryOrder,TempAvgCostAdjmtEntryPoint);
         IF WIPToAdjustExist(TempInventoryAdjmtEntryOrder) THEN
           MakeWIPAdjmt(TempInventoryAdjmtEntryOrder,TempAvgCostAdjmtEntryPoint);
+        OnMakeMultiLevelAdjmtOnAfterMakeAdjmt(TempAvgCostAdjmtEntryPoint,FilterItem,RndgResidualBuf,IsOnlineAdjmt,PostToGL);
         IsFirstTime := FALSE;
       END;
 
@@ -318,7 +319,7 @@
         CalcOutbndCost(OutbndCostElementBuf,AdjustedCostElementBuf,OutbndItemLedgEntry,Recursion);
 
         // Adjust shipment
-        SETCURRENTKEY("Item Ledger Entry No.","Document No.","Document Line No.");
+        SETCURRENTKEY("Item Ledger Entry No.");
         SETRANGE("Item Ledger Entry No.",OutbndItemLedgEntryNo);
         FINDSET;
         REPEAT
@@ -494,7 +495,7 @@
       IF HasNewCost(NewAdjustedCost,NewAdjustedCostACY) THEN BEGIN
         GetOrigValueEntry(OrigValueEntry,OutbndValueEntry,EntryType);
         InitAdjmtJnlLine(
-          ItemJnlLine,OrigValueEntry,OrigValueEntry."Entry Type",OrigValueEntry."Variance Type");
+          ItemJnlLine,OrigValueEntry,OrigValueEntry."Entry Type",OrigValueEntry."Variance Type",OrigValueEntry."Invoiced Quantity");
         PostItemJnlLine(ItemJnlLine,OrigValueEntry,NewAdjustedCost,NewAdjustedCostACY);
         UpdateAvgCostAdjmtEntryPoint(OrigValueEntry);
       END;
@@ -1114,13 +1115,8 @@
                 IF AvgCostExceptionBuf.INSERT THEN;
               END;
 
-            IF NOT (IsAvgCostCalcTypeItem AND
-                    ("Item Ledger Entry Type" = "Item Ledger Entry Type"::Transfer) AND
-                    ("Entry Type" <> "Entry Type"::Revaluation))
-            THEN BEGIN
-              ExcludedValueEntry := ValueEntry;
-              ExcludedValueEntry.INSERT;
-            END;
+            ExcludedValueEntry := ValueEntry;
+            ExcludedValueEntry.INSERT;
           UNTIL NEXT = 0;
           FetchOpenItemEntriesToExclude(AvgCostAdjmtEntryPoint,ExcludedValueEntry,TempOpenItemLedgEntry,CalendarPeriod);
         END;
@@ -1681,12 +1677,16 @@
               TempAvgCostAdjmtEntryPoint,OrigValueEntry."Item No.",OrigValueEntry."Variant Code",OrigValueEntry."Location Code");
             IF OrigValueEntry."Expected Cost" THEN BEGIN
               IF HasNewCost("Cost Amount (Expected)","Cost Amount (Expected) (ACY)") THEN BEGIN
-                InitAdjmtJnlLine(ItemJnlLine,OrigValueEntry,"Entry Type","Variance Type");
+                InitAdjmtJnlLine(ItemJnlLine,OrigValueEntry,"Entry Type","Variance Type",OrigValueEntry."Invoiced Quantity");
                 PostItemJnlLine(ItemJnlLine,OrigValueEntry,"Cost Amount (Expected)","Cost Amount (Expected) (ACY)");
-              END;
+              END
             END ELSE
               IF HasNewCost("Cost Amount (Actual)","Cost Amount (Actual) (ACY)") THEN BEGIN
-                InitAdjmtJnlLine(ItemJnlLine,OrigValueEntry,"Entry Type","Variance Type");
+                IF HasNewCost("Cost Amount (Expected)","Cost Amount (Expected) (ACY)") THEN BEGIN
+                  InitAdjmtJnlLine(ItemJnlLine,OrigValueEntry,"Entry Type","Variance Type",0);
+                  PostItemJnlLine(ItemJnlLine,OrigValueEntry,"Cost Amount (Expected)","Cost Amount (Expected) (ACY)");
+                END;
+                InitAdjmtJnlLine(ItemJnlLine,OrigValueEntry,"Entry Type","Variance Type",OrigValueEntry."Invoiced Quantity");
                 PostItemJnlLine(ItemJnlLine,OrigValueEntry,"Cost Amount (Actual)","Cost Amount (Actual) (ACY)");
               END;
           UNTIL NEXT = 0;
@@ -1695,7 +1695,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InitAdjmtJnlLine@33(VAR ItemJnlLine@1003 : Record 83;OrigValueEntry@1000 : Record 5802;EntryType@1001 : Option;VarianceType@1002 : Option);
+    LOCAL PROCEDURE InitAdjmtJnlLine@33(VAR ItemJnlLine@1003 : Record 83;OrigValueEntry@1000 : Record 5802;EntryType@1001 : Option;VarianceType@1002 : Option;InvoicedQty@1004 : Decimal);
     BEGIN
       WITH OrigValueEntry DO BEGIN
         ItemJnlLine."Value Entry Type" := EntryType;
@@ -1710,7 +1710,7 @@
         ItemJnlLine."Document Date" := "Document Date";
         ItemJnlLine."External Document No." := "External Document No.";
         ItemJnlLine."Quantity (Base)" := "Valued Quantity";
-        ItemJnlLine."Invoiced Qty. (Base)" := "Invoiced Quantity";
+        ItemJnlLine."Invoiced Qty. (Base)" := InvoicedQty;
         IF "Item Ledger Entry Type" = "Item Ledger Entry Type"::Output THEN
           ItemJnlLine."Output Quantity (Base)" := ItemJnlLine."Quantity (Base)";
         ItemJnlLine."Item Charge No." := "Item Charge No.";
@@ -2454,6 +2454,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineCopyFromValueEntry@84(VAR ItemJournalLine@1000 : Record 83;ValueEntry@1001 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMakeMultiLevelAdjmtOnAfterMakeAdjmt@96(VAR TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804;VAR FilterItem@1001 : Record 27;VAR RndgResidualBuf@1002 : Record 5810;IsOnlineAdjmt@1003 : Boolean;PostToGL@1004 : Boolean);
     BEGIN
     END;
 

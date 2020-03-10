@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -22,6 +22,8 @@
     OnRun=VAR
             DummyServLine@1000 : TEMPORARY Record 5902;
           BEGIN
+            OnBeforeRun(Rec);
+
             PostWithLines(Rec,DummyServLine,Ship,Consume,Invoice);
           END;
 
@@ -188,6 +190,8 @@
 
     LOCAL PROCEDURE Initialize@7(VAR PassedServiceHeader@1000 : Record 5900;VAR PassedServiceLine@1004 : Record 5902;VAR PassedShip@1001 : Boolean;VAR PassedConsume@1002 : Boolean;VAR PassedInvoice@1003 : Boolean);
     BEGIN
+      OnBeforeInitialize(PassedServiceHeader,PassedServiceLine,PassedShip,PassedConsume,PassedInvoice,PreviewMode);
+
       SetPostingOptions(PassedShip,PassedConsume,PassedInvoice);
       TestMandatoryFields(PassedServiceHeader,PassedServiceLine);
       ServDocumentsMgt.Initialize(PassedServiceHeader,PassedServiceLine);
@@ -201,6 +205,8 @@
          Invoice AND (PassedServiceHeader."Document Type" = PassedServiceHeader."Document Type"::Order)
       THEN
         ServDocumentsMgt.CheckAdjustedLines;
+
+      OnAfterInitialize(PassedServiceHeader,PassedServiceLine);
     END;
 
     LOCAL PROCEDURE Finalize@8(VAR PassedServiceHeader@1000 : Record 5900);
@@ -367,6 +373,7 @@
       WITH ServiceHeader DO BEGIN
         TestDeleteHeader(ServiceHeader,ServiceShptHeader,ServiceInvHeader,ServiceCrMemoHeader);
         IF ServiceShptHeader."No." <> '' THEN BEGIN
+          OnBeforeServiceShptHeaderInsert(ServiceShptHeader,ServiceHeader);
           ServiceShptHeader.INSERT;
           ServiceShptLine.INIT;
           ServiceShptLine."Document No." := ServiceShptHeader."No.";
@@ -376,6 +383,7 @@
         END;
 
         IF ServiceInvHeader."No." <> '' THEN BEGIN
+          OnBeforeServiceInvHeaderInsert(ServiceInvHeader,ServiceHeader);
           ServiceInvHeader.INSERT;
           ServiceInvLine.INIT;
           ServiceInvLine."Document No." := ServiceInvHeader."No.";
@@ -385,6 +393,7 @@
         END;
 
         IF ServiceCrMemoHeader."No." <> '' THEN BEGIN
+          OnBeforeServiceCrMemoHeaderInsert(ServiceCrMemoHeader,ServiceHeader);
           ServiceCrMemoHeader.INSERT;
           ServiceCrMemoLine.INIT;
           ServiceCrMemoLine."Document No." := ServiceCrMemoHeader."No.";
@@ -533,6 +542,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitialize@23(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostServiceDoc@13(VAR ServiceHeader@1000 : Record 5900;ServShipmentNo@1001 : Code[20];ServInvoiceNo@1002 : Code[20];ServCrMemoNo@1003 : Code[20]);
     BEGIN
     END;
@@ -543,7 +557,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeInitialize@17(VAR PassedServiceHeader@1004 : Record 5900;VAR PassedServiceLine@1003 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean;PreviewMode@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostWithLines@1(VAR PassedServHeader@1004 : Record 5900;VAR PassedServLine@1003 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@22(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceShptHeaderInsert@24(VAR ServiceShipmentHeader@1000 : Record 5990;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceInvHeaderInsert@25(VAR ServiceInvoiceHeader@1000 : Record 5992;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceCrMemoHeaderInsert@26(VAR ServiceCrMemoHeader@1000 : Record 5994;ServiceHeader@1001 : Record 5900);
     BEGIN
     END;
 

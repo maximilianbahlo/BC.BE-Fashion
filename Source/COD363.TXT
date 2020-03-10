@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -279,7 +279,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInitDeleteHeader@5(SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;VAR SalesInvoiceHeaderPrepmt@1005 : Record 112;VAR SalesCrMemoHeaderPrepmt@1006 : Record 114);
+    LOCAL PROCEDURE OnAfterInitDeleteHeader@5(VAR SalesHeader@1000 : Record 36;VAR SalesShipmentHeader@1001 : Record 110;VAR SalesInvoiceHeader@1002 : Record 112;VAR SalesCrMemoHeader@1003 : Record 114;VAR ReturnReceiptHeader@1004 : Record 6660;VAR SalesInvoiceHeaderPrepmt@1005 : Record 112;VAR SalesCrMemoHeaderPrepmt@1006 : Record 114);
     BEGIN
     END;
 

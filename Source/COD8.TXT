@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -407,94 +407,98 @@
       Result@1015 : Decimal;
     BEGIN
       Result := 0;
-      IF AccSchedLine.Totaling <> '' THEN
-        IF AccSchedCellValue.GET(AccSchedLine."Line No.",ColumnLayout."Line No.") THEN BEGIN
-          Result := AccSchedCellValue.Value;
-          DivisionError := DivisionError OR AccSchedCellValue."Has Error";
-          PeriodError := PeriodError OR AccSchedCellValue."Period Error";
-        END ELSE BEGIN
-          IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::Formula THEN
+      IF AccSchedLine.Totaling = '' THEN
+        EXIT(Result);
+
+      IF AccSchedCellValue.GET(AccSchedLine."Line No.",ColumnLayout."Line No.") THEN BEGIN
+        Result := AccSchedCellValue.Value;
+        DivisionError := DivisionError OR AccSchedCellValue."Has Error";
+        PeriodError := PeriodError OR AccSchedCellValue."Period Error";
+      END ELSE BEGIN
+        IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::Formula THEN
+          Result :=
+            EvaluateExpression(
+              FALSE,ColumnLayout.Formula,AccSchedLine,ColumnLayout,CalcAddCurr)
+        ELSE
+          IF AccSchedLine."Totaling Type" IN
+             [AccSchedLine."Totaling Type"::Formula,AccSchedLine."Totaling Type"::"Set Base For Percent"]
+          THEN
             Result :=
               EvaluateExpression(
-                FALSE,ColumnLayout.Formula,AccSchedLine,ColumnLayout,CalcAddCurr)
+                TRUE,AccSchedLine.Totaling,AccSchedLine,ColumnLayout,CalcAddCurr)
           ELSE
-            IF AccSchedLine."Totaling Type" IN
-               [AccSchedLine."Totaling Type"::Formula,AccSchedLine."Totaling Type"::"Set Base For Percent"]
-            THEN
-              Result :=
-                EvaluateExpression(
-                  TRUE,AccSchedLine.Totaling,AccSchedLine,ColumnLayout,CalcAddCurr)
-            ELSE
-              IF (StartDate = 0D) OR (EndDate = 0D) OR (EndDate = DMY2DATE(31,12,9999)) THEN BEGIN
-                Result := 0;
-                PeriodError := TRUE;
-              END ELSE
-                CASE AccSchedLine."Totaling Type" OF
-                  AccSchedLine."Totaling Type"::"Posting Accounts",
-                  AccSchedLine."Totaling Type"::"Total Accounts":
-                    BEGIN
-                      AccSchedLine.COPYFILTERS(AccountScheduleLine);
-                      SetGLAccRowFilters(GLAcc,AccSchedLine);
-                      SetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
-                      IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Posting Accounts") AND
-                         (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(GLAcc.Totaling)) AND (STRPOS(AccSchedLine.Totaling,'*') = 0)
-                      THEN BEGIN
-                        GLAcc."Account Type" := GLAcc."Account Type"::Total;
-                        GLAcc.Totaling := AccSchedLine.Totaling;
-                        Result := Result + CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
-                      END ELSE
-                        IF GLAcc.FIND('-') THEN
-                          REPEAT
-                            Result := Result + CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
-                          UNTIL GLAcc.NEXT = 0;
-                    END;
-                  AccSchedLine."Totaling Type"::"Cost Type",
-                  AccSchedLine."Totaling Type"::"Cost Type Total":
-                    BEGIN
-                      AccSchedLine.COPYFILTERS(AccountScheduleLine);
-                      SetCostTypeRowFilters(CostType,AccSchedLine,ColumnLayout);
-                      SetCostTypeColumnFilters(CostType,AccSchedLine,ColumnLayout);
-                      IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Cost Type") AND
-                         (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(GLAcc.Totaling)) AND (STRPOS(AccSchedLine.Totaling,'*') = 0)
-                      THEN BEGIN
-                        CostType.Type := CostType.Type::Total;
-                        CostType.Totaling := AccSchedLine.Totaling;
-                        Result := Result + CalcCostType(CostType,AccSchedLine,ColumnLayout,CalcAddCurr);
-                      END ELSE
-                        IF CostType.FIND('-') THEN
-                          REPEAT
-                            Result := Result + CalcCostType(CostType,AccSchedLine,ColumnLayout,CalcAddCurr);
-                          UNTIL CostType.NEXT = 0;
-                    END;
-                  AccSchedLine."Totaling Type"::"Cash Flow Entry Accounts",
-                  AccSchedLine."Totaling Type"::"Cash Flow Total Accounts":
-                    BEGIN
-                      AccSchedLine.COPYFILTERS(AccountScheduleLine);
-                      SetCFAccRowFilter(CFAccount,AccSchedLine);
-                      SetCFAccColumnFilter(CFAccount,AccSchedLine,ColumnLayout);
-                      IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Cash Flow Entry Accounts") AND
-                         (STRLEN(AccSchedLine.Totaling) <= 30)
-                      THEN BEGIN
-                        CFAccount."Account Type" := CFAccount."Account Type"::Total;
-                        CFAccount.Totaling := AccSchedLine.Totaling;
-                        Result := Result + CalcCFAccount(CFAccount,AccSchedLine,ColumnLayout);
-                      END ELSE
-                        IF CFAccount.FIND('-') THEN
-                          REPEAT
-                            Result := Result + CalcCFAccount(CFAccount,AccSchedLine,ColumnLayout);
-                          UNTIL CFAccount.NEXT = 0;
-                    END;
-                END;
+            IF (StartDate = 0D) OR (EndDate = 0D) OR (EndDate = DMY2DATE(31,12,9999)) THEN BEGIN
+              Result := 0;
+              PeriodError := TRUE;
+            END ELSE
+              CASE AccSchedLine."Totaling Type" OF
+                AccSchedLine."Totaling Type"::"Posting Accounts",
+                AccSchedLine."Totaling Type"::"Total Accounts":
+                  BEGIN
+                    AccSchedLine.COPYFILTERS(AccountScheduleLine);
+                    SetGLAccRowFilters(GLAcc,AccSchedLine);
+                    SetGLAccColumnFilters(GLAcc,AccSchedLine,ColumnLayout);
+                    IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Posting Accounts") AND
+                       (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(GLAcc.Totaling)) AND (STRPOS(AccSchedLine.Totaling,'*') = 0)
+                    THEN BEGIN
+                      GLAcc."Account Type" := GLAcc."Account Type"::Total;
+                      GLAcc.Totaling := AccSchedLine.Totaling;
+                      Result := Result + CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+                    END ELSE
+                      IF GLAcc.FIND('-') THEN
+                        REPEAT
+                          Result := Result + CalcGLAcc(GLAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+                        UNTIL GLAcc.NEXT = 0;
+                  END;
+                AccSchedLine."Totaling Type"::"Cost Type",
+                AccSchedLine."Totaling Type"::"Cost Type Total":
+                  BEGIN
+                    AccSchedLine.COPYFILTERS(AccountScheduleLine);
+                    SetCostTypeRowFilters(CostType,AccSchedLine,ColumnLayout);
+                    SetCostTypeColumnFilters(CostType,AccSchedLine,ColumnLayout);
+                    IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Cost Type") AND
+                       (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(GLAcc.Totaling)) AND (STRPOS(AccSchedLine.Totaling,'*') = 0)
+                    THEN BEGIN
+                      CostType.Type := CostType.Type::Total;
+                      CostType.Totaling := AccSchedLine.Totaling;
+                      Result := Result + CalcCostType(CostType,AccSchedLine,ColumnLayout,CalcAddCurr);
+                    END ELSE
+                      IF CostType.FIND('-') THEN
+                        REPEAT
+                          Result := Result + CalcCostType(CostType,AccSchedLine,ColumnLayout,CalcAddCurr);
+                        UNTIL CostType.NEXT = 0;
+                  END;
+                AccSchedLine."Totaling Type"::"Cash Flow Entry Accounts",
+                AccSchedLine."Totaling Type"::"Cash Flow Total Accounts":
+                  BEGIN
+                    AccSchedLine.COPYFILTERS(AccountScheduleLine);
+                    SetCFAccRowFilter(CFAccount,AccSchedLine);
+                    SetCFAccColumnFilter(CFAccount,AccSchedLine,ColumnLayout);
+                    IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Cash Flow Entry Accounts") AND
+                       (STRLEN(AccSchedLine.Totaling) <= 30)
+                    THEN BEGIN
+                      CFAccount."Account Type" := CFAccount."Account Type"::Total;
+                      CFAccount.Totaling := AccSchedLine.Totaling;
+                      Result := Result + CalcCFAccount(CFAccount,AccSchedLine,ColumnLayout);
+                    END ELSE
+                      IF CFAccount.FIND('-') THEN
+                        REPEAT
+                          Result := Result + CalcCFAccount(CFAccount,AccSchedLine,ColumnLayout);
+                        UNTIL CFAccount.NEXT = 0;
+                  END;
+              END;
 
-          OnAfterCalcCellValue(AccSchedLine,ColumnLayout,Result);
+        OnAfterCalcCellValue(AccSchedLine,ColumnLayout,Result);
 
-          AccSchedCellValue."Row No." := AccSchedLine."Line No.";
-          AccSchedCellValue."Column No." := ColumnLayout."Line No.";
-          AccSchedCellValue.Value := Result;
-          AccSchedCellValue."Has Error" := DivisionError;
-          AccSchedCellValue."Period Error" := PeriodError;
-          AccSchedCellValue.INSERT;
-        END;
+        AccSchedCellValue."Row No." := AccSchedLine."Line No.";
+        AccSchedCellValue."Column No." := ColumnLayout."Line No.";
+        AccSchedCellValue.Value := Result;
+        AccSchedCellValue."Has Error" := DivisionError;
+        AccSchedCellValue."Period Error" := PeriodError;
+        AccSchedCellValue.INSERT;
+      END;
+
+      OnCalcCellValueOnBeforeExit(AccSchedLine,ColumnLayout,CalcAddCurr,StartDate,EndDate,Result);
       EXIT(Result);
     END;
 
@@ -1876,6 +1880,8 @@
           EXIT;
         END;
 
+        OnBeforeDrillDownOnAccounts(AccScheduleLine,TempColumnLayout,PeriodLength,StartDate,EndDate);
+
         IF Totaling = '' THEN
           EXIT;
 
@@ -1910,7 +1916,13 @@
       GLAccAnalysisView@1005 : Record 376;
       CostType@1004 : Record 1103;
       ChartOfAccsAnalysisView@1002 : Page 569;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeDrillDownOnGLAccount(TempColumnLayout,AccScheduleLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH AccScheduleLine DO
         IF "Totaling Type" IN ["Totaling Type"::"Cost Type","Totaling Type"::"Cost Type Total"] THEN BEGIN
           SetCostTypeRowFilters(CostType,AccScheduleLine,TempColumnLayout);
@@ -2161,6 +2173,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDrillDownFromOverviewPage@61(VAR TempColumnLayout@1002 : TEMPORARY Record 334;VAR AccScheduleLine@1001 : Record 85;PeriodLength@1000 : Option;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDrillDownOnAccounts@78(VAR AccScheduleLine@1000 : Record 85;VAR TempColumnLayout@1001 : TEMPORARY Record 334;PeriodLength@1002 : Option;StartDate@1003 : Date;EndDate@1004 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDrillDownOnGLAccount@77(VAR TempColumnLayout@1000 : TEMPORARY Record 334;VAR AccScheduleLine@1001 : Record 85;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcCellValueOnBeforeExit@76(VAR AccScheduleLine@1000 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1002 : Boolean;StartDate@1003 : Date;EndDate@1004 : Date;VAR Result@1005 : Decimal);
     BEGIN
     END;
 

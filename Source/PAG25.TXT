@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS,MP;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,9 +31,6 @@
 
                  IF GETFILTERS <> '' THEN
                    IF FINDFIRST THEN;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -145,65 +142,6 @@
                       Image=View;
                       PromotedCategory=Category5;
                       Scope=Repeater }
-      { 5157802 ;2   ;Separator  }
-      { 5157805 ;2   ;Action    ;
-                      Name=OPP Installment;
-                      CaptionML=[DEU=Ratenzahlung;
-                                 ENU=Installment];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483211;
-                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
-                                  WHERE(Source Table=CONST(21));
-                      RunPageLink=Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Entry Entry No.=FIELD(Entry No.);
-                      Visible=OPPInsEnabled;
-                      Enabled=OPPInsEnabled;
-                      Image=Allocate }
-      { 5157810 ;2   ;Action    ;
-                      Name=OPP ToggleShowInstEntries;
-                      CaptionML=[DEU=Alle Ratenzahlungsposten ein-/ausblenden;
-                                 ENU=Show/Don't Show All Installment Entries];
-                      ApplicationArea=#All;
-                      Visible=OPPInsEnabled;
-                      Enabled=OPPInsEnabled;
-                      Image=AddWatch }
-      { 5157811 ;2   ;Action    ;
-                      Name=OPP ReverseInstallment;
-                      CaptionML=[DEU=Ratenzahlung stornieren;
-                                 ENU=Reverse Installment];
-                      ApplicationArea=#All;
-                      Visible=OPPInsEnabled;
-                      Enabled=OPPInsEnabled;
-                      Image=ShowMatrix }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP ShowBankDoc;
-                      CaptionML=[DEU=Bankbeleg &zeigen;
-                                 ENU=Bank Statement];
-                      ApplicationArea=#All;
-                      Image=BankAccountStatement }
-      { 5157804 ;2   ;Action    ;
-                      Name=OPP SinglePmtBankAccount;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Image=BankAccount }
-      { 5157813 ;2   ;Action    ;
-                      Name=OPP MPDiscEntry;
-                      CaptionML=[DEU=Mehrstufiges Skonto;
-                                 ENU=Multiple Pmt. Discount];
-                      ApplicationArea=#All;
-                      Visible=OPPMPEnabled;
-                      Enabled=OPPMPEnabled;
-                      Image=Discount;
-                      OnAction=VAR
-                                 OPPMPDiscTools@5157802 : Codeunit 5483209;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 OPPMPDiscTools.GetMPDiscEntryFromCustEntry(Rec);
-                                 // gbedv MP -------------------------------------------------- END
-                               END;
-                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;ActionGroup;
@@ -251,20 +189,6 @@
                                  CustEntryApplyPostedEntries.UnApplyCustLedgEntry("Entry No.");
                                END;
                                 }
-      { 5157809 ;2   ;Action    ;
-                      Name=OPP UnapplyDedicatedPaymentEntries;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Einzelnen Ausgleich für &Zahlung aufheben;
-                                 ENU=Unapply &Dedicated Payment Entries];
-                      ApplicationArea=#All;
-                      Image=UnApply;
-                      OnAction=VAR
-                                 ExtUnApplyTools@5157803 : Codeunit 5157831;
-                               BEGIN
-                                 ExtUnApplyTools.UnApplyCustLedgEntry("Entry No.");
-                               END;
-                                }
-      { 65      ;2   ;Separator  }
       { 66      ;2   ;Action    ;
                       Name=ReverseTransaction;
                       Ellipsis=Yes;
@@ -635,23 +559,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="On Hold" }
 
-    { 5157806;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157808;2;Field     ;
-                ToolTipML=DEU=In diesem Feld wird die Mandatsreferenz angezeigt, wenn diese beim Buchen mitgegeben wurde. Alternativ kann sie auch nachträglich im Editiermodus im Posten nachgetragen werden.;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
-                Visible=FALSE }
-
-    { 5157807;2;Field     ;
-                ToolTipML=DEU=Dieses Feld gibt an, ob es sich bei dem jeweiligen Beleg um eine Rücküberweisung handelt.;
-                ApplicationArea=#All;
-                SourceExpr="OPP Payback";
-                Editable=FALSE }
-
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
@@ -742,11 +649,6 @@
                 Visible=FALSE;
                 Editable=FALSE }
 
-    { 5157812;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Entry";
-                Enabled=[OPPInsEnabled ] }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -794,8 +696,6 @@
       AmountVisible@1004 : Boolean;
       DebitCreditVisible@1005 : Boolean;
       CustNameVisible@1007 : Boolean;
-      OPPMPEnabled@5157802 : Boolean INDATASET;
-      OPPInsEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE SetControlVisibility@8();
     VAR
@@ -809,28 +709,7 @@
       CustNameVisible := SalesSetup."Copy Customer Name to Entries";
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR CustLedgEntry@5157802 : Record 21);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Menuitem
-
-      PMT  01.11.08   OPplus Payment
-                      - New Menuitem
-                      - New Field added
-      INS  24.11.16   OPplus Installments
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-    }
     END.
   }
 }

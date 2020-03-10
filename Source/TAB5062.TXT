@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -160,6 +160,7 @@
     PROCEDURE RunAttachment@26(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;IsVisible@1004 : Boolean;Handler@1006 : Boolean);
     VAR
       WordManagement@1003 : Codeunit 5054;
+      WordApplicationHandler@1007 : Codeunit 5068;
       FileName@1005 : Text;
     BEGIN
       IF IsHTML THEN BEGIN
@@ -170,6 +171,7 @@
       IF "Storage Type" = "Storage Type"::Embedded THEN
         CALCFIELDS("Attachment File");
 
+      WordManagement.Activate(WordApplicationHandler,5062);
       IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         ProcessWebAttachment(WordCaption + '.' + "File Extension")
       ELSE
@@ -190,6 +192,7 @@
               IF CONFIRM(Text016,TRUE) THEN
                 DeleteFile(FileName);
           END;
+      WordManagement.Deactivate(5062);
     END;
 
     LOCAL PROCEDURE PreviewHTMLContent@30(SegmentLine@1000 : Record 5077);

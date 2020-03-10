@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -85,6 +85,7 @@
           FirstLevelEntries."Serial No." := ItemLedgEntry."Serial No.";
           FirstLevelEntries."Lot No." := ItemLedgEntry."Lot No.";
           FirstLevelEntries."Item Ledger Entry No." := ItemLedgEntry."Entry No.";
+          OnFirstLevelOnBeforeInsertFirstLevelEntry(FirstLevelEntries,ItemLedgEntry);
           FirstLevelEntries.INSERT;
         UNTIL ItemLedgEntry.NEXT = 0;
 
@@ -130,7 +131,10 @@
 
             IF SearchCriteria = SearchCriteria::Item THEN
               ItemLedgEntry2.SETRANGE("Item No.",ItemLedgEntry."Item No.");
+
             TransferData(ItemLedgEntry2,TempTrackEntry);
+            OnFirstLevelOnAfterTransferData(TempTrackEntry);
+
             IF InsertRecord(TempTrackEntry,0) THEN BEGIN
               FindComponents(ItemLedgEntry2,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry2."Entry No.");
               NextLevel(TempTrackEntry,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry2."Entry No.");
@@ -188,6 +192,7 @@
             IF TrackNo <> 0 THEN
               IF ItemLedgEntry.GET(TrackNo) THEN BEGIN
                 TransferData(ItemLedgEntry,TempTrackEntry);
+                OnNextLevelOnAfterTransferData(TempTrackEntry,TempTrackEntry2);
                 IF InsertRecord(TempTrackEntry,ParentID) THEN BEGIN
                   FindComponents(ItemLedgEntry,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry."Entry No.");
                   NextLevel(TempTrackEntry,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry."Entry No.");
@@ -198,10 +203,16 @@
       CurrentLevel -= 1;
     END;
 
-    LOCAL PROCEDURE FindComponents@2(VAR ItemLedgEntry2@1000 : Record 32;VAR TempTrackEntry@1002 : Record 6520;Direction@1003 : 'Forward,Backward';ShowComponents@1004 : 'No,Item-tracked only,All';ParentID@1005 : Integer);
+    LOCAL PROCEDURE FindComponents@2(VAR ItemLedgEntry2@1000 : Record 32;VAR TempItemTracingBuffer@1002 : TEMPORARY Record 6520;Direction@1003 : 'Forward,Backward';ShowComponents@1004 : 'No,Item-tracked only,All';ParentID@1005 : Integer);
     VAR
       ItemLedgEntry@1001 : Record 32;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindComponents(ItemLedgEntry2,TempItemTracingBuffer,Direction,ShowComponents,ParentID,CurrentLevel,TempLineNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemLedgEntry2 DO BEGIN
         IF (("Order Type" <> "Order Type"::Production) AND ("Order Type" <> "Order Type"::Assembly)) OR ("Order No." = '') THEN
           EXIT;
@@ -229,9 +240,10 @@
                 REPEAT
                   IF (ShowComponents = ShowComponents::All) OR ItemLedgEntry.TrackingExists THEN BEGIN
                     CurrentLevel += 1;
-                    TransferData(ItemLedgEntry,TempTrackEntry);
-                    IF InsertRecord(TempTrackEntry,ParentID) THEN
-                      NextLevel(TempTrackEntry,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry."Entry No.");
+                    TransferData(ItemLedgEntry,TempItemTracingBuffer);
+                    OnFindComponentsOnAfterTransferData(TempItemTracingBuffer,ItemLedgEntry2,ItemLedgEntry);
+                    IF InsertRecord(TempItemTracingBuffer,ParentID) THEN
+                      NextLevel(TempItemTracingBuffer,TempItemTracingBuffer,Direction,ShowComponents,ItemLedgEntry."Entry No.");
                     CurrentLevel -= 1;
                   END;
                 UNTIL ItemLedgEntry.NEXT = 0;
@@ -246,13 +258,15 @@
               ItemLedgEntry."Entry Type"::"Assembly Consumption");
             ItemLedgEntry.SETRANGE(Positive,FALSE);
           END;
+          OnFindComponentsOnAfterSetFilters(ItemLedgEntry,ItemLedgEntry2);
           CurrentLevel += 1;
           IF ItemLedgEntry.FIND('-') THEN
             REPEAT
               IF (ShowComponents = ShowComponents::All) OR ItemLedgEntry.TrackingExists THEN BEGIN
-                TransferData(ItemLedgEntry,TempTrackEntry);
-                IF InsertRecord(TempTrackEntry,ParentID) THEN
-                  NextLevel(TempTrackEntry,TempTrackEntry,Direction,ShowComponents,ItemLedgEntry."Entry No.");
+                TransferData(ItemLedgEntry,TempItemTracingBuffer);
+                OnFindComponentsOnAfterTransferData(TempItemTracingBuffer,ItemLedgEntry2,ItemLedgEntry);
+                IF InsertRecord(TempItemTracingBuffer,ParentID) THEN
+                  NextLevel(TempItemTracingBuffer,TempItemTracingBuffer,Direction,ShowComponents,ItemLedgEntry."Entry No.");
               END;
             UNTIL ItemLedgEntry.NEXT = 0;
           CurrentLevel -= 1;
@@ -649,11 +663,17 @@
       ProductionOrder@1000000001 : Record 5405;
       PostedAssemblyHeader@1006 : Record 910;
       RecRef@1000000007 : RecordRef;
+      IsHandled@1007 : Boolean;
     BEGIN
       IF FORMAT(RecID) = '' THEN
         EXIT;
 
       RecRef := RecID.GETRECORD;
+
+      IsHandled := FALSE;
+      OnBeforeShowDocument(RecRef,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       CASE RecID.TABLENO OF
         DATABASE::"Item Ledger Entry":
@@ -918,6 +938,41 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferData@18(VAR ItemLedgerEntry@1000 : Record 32;VAR TempItemTracingBuffer@1001 : TEMPORARY Record 6520);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindComponents@23(VAR ItemLedgEntry2@1004 : Record 32;VAR TempItemTracingBuffer@1003 : TEMPORARY Record 6520;Direction@1002 : 'Forward,Backward';ShowComponents@1001 : 'No,Item-tracked only,All';ParentID@1000 : Integer;CurrentLevel@1005 : Integer;TempLineNo@1006 : Integer;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowDocument@24(RecRef@1000 : RecordRef;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindComponentsOnAfterSetFilters@19(VAR ItemLedgerEntry@1000 : Record 32;VAR ItemLedgerEntry2@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindComponentsOnAfterTransferData@20(VAR TempItemTracingBuffer@1000 : TEMPORARY Record 6520;VAR ItemLedgerEntry2@1001 : Record 32;ItemLedgerEntry@1002 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFirstLevelOnAfterTransferData@26(VAR TempItemTracingBuffer@1000 : TEMPORARY Record 6520);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFirstLevelOnBeforeInsertFirstLevelEntry@22(VAR ItemTracingBuffer@1000 : Record 6520;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnNextLevelOnAfterTransferData@21(VAR TempItemTracingBuffer@1000 : TEMPORARY Record 6520;VAR TempItemTracingBuffer2@1001 : TEMPORARY Record 6520);
     BEGIN
     END;
 

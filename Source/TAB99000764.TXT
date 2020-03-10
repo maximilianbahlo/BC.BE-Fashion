@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -305,19 +305,26 @@
     [External]
     PROCEDURE TestStatus@6();
     VAR
-      RtngHeader@1000 : Record 99000763;
-      RtngVersion@1001 : Record 99000786;
+      RoutingHeader@1000 : Record 99000763;
+      RoutingVersion@1001 : Record 99000786;
+      IsHandled@1002 : Boolean;
     BEGIN
       IF ISTEMPORARY THEN
         EXIT;
+
+      IsHandled := FALSE;
+      OnBeforeTestStatus(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF "Version Code" = '' THEN BEGIN
-        RtngHeader.GET("Routing No.");
-        IF RtngHeader.Status = RtngHeader.Status::Certified THEN
-          RtngHeader.FIELDERROR(Status);
+        RoutingHeader.GET("Routing No.");
+        IF RoutingHeader.Status = RoutingHeader.Status::Certified THEN
+          RoutingHeader.FIELDERROR(Status);
       END ELSE BEGIN
-        RtngVersion.GET("Routing No.","Version Code");
-        IF RtngVersion.Status = RtngVersion.Status::Certified THEN
-          RtngVersion.FIELDERROR(Status);
+        RoutingVersion.GET("Routing No.","Version Code");
+        IF RoutingVersion.Status = RoutingVersion.Status::Certified THEN
+          RoutingVersion.FIELDERROR(Status);
       END;
     END;
 
@@ -342,6 +349,8 @@
       RtngComment.SETRANGE("Version Code","Version Code");
       RtngComment.SETRANGE("Operation No.","Operation No.");
       RtngComment.DELETEALL;
+
+      OnAfterDeleteRelations(Rec);
     END;
 
     LOCAL PROCEDURE WorkCenterTransferFields@2();
@@ -415,12 +424,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterDeleteRelations@8(RoutingLine@1000 : Record 99000764);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterWorkCenterTransferFields@15(VAR RoutingLine@1000 : Record 99000764;WorkCenter@1001 : Record 99000754);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterMachineCtrTransferFields@16(VAR RoutingLine@1000 : Record 99000764;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestStatus@7(VAR RoutingLine@1000 : Record 99000764;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

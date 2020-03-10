@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 5900=RD;
     CaptionML=[DEU=Fakturierte Serviceaufträge löschen;
                ENU=Delete Invoiced Service Orders];
+    ApplicationArea=#Service;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -85,6 +88,8 @@
 
                                           ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
+                                          OnBeforeDeleteServiceHeader("Service Header");
+
                                           DELETE;
                                           COMMIT;
                                         END;
@@ -125,6 +130,11 @@
       ReserveServiceLine@1006 : Codeunit 99000842;
       ServAllocMgt@1013 : Codeunit 5930;
       Window@1004 : Dialog;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteServiceHeader@1(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
 
     BEGIN
     END.

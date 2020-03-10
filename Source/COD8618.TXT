@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -39,13 +39,8 @@
       StringBld@1014 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.StringBuilder";
       id@1013 : BigInteger;
       HideDialog@1005 : Boolean;
-      CommentVmlShapeXmlTxt@1012 : TextConst
-        '@@@={Locked}',
-        'DEU="<v:shape id=""%1"" type=""#_x0000_t202"" style=''position:absolute;  margin-left:59.25pt;margin-top:1.5pt;width:96pt;height:55.5pt;z-index:1;  visibility:hidden'' fillcolor=""#ffffe1"" o:insetmode=""auto""><v:fill color2=""#ffffe1""/><v:shadow color=""black"" obscured=""t""/><v:path o:connecttype=""none""/><v:textbox style=''mso-direction-alt:auto''><div style=''text-align:left''/></v:textbox><x:ClientData ObjectType=""Note""><x:MoveWithCells/><x:SizeWithCells/><x:Anchor>%2</x:Anchor><x:AutoFill>False</x:AutoFill><x:Row>%3</x:Row><x:Column>%4</x:Column></x:ClientData></v:shape>"',
-        'ENU="<v:shape id=""%1"" type=""#_x0000_t202"" style=''position:absolute;  margin-left:59.25pt;margin-top:1.5pt;width:96pt;height:55.5pt;z-index:1;  visibility:hidden'' fillcolor=""#ffffe1"" o:insetmode=""auto""><v:fill color2=""#ffffe1""/><v:shadow color=""black"" obscured=""t""/><v:path o:connecttype=""none""/><v:textbox style=''mso-direction-alt:auto''><div style=''text-align:left''/></v:textbox><x:ClientData ObjectType=""Note""><x:MoveWithCells/><x:SizeWithCells/><x:Anchor>%2</x:Anchor><x:AutoFill>False</x:AutoFill><x:Row>%3</x:Row><x:Column>%4</x:Column></x:ClientData></v:shape>"';
       VmlDrawingXmlTxt@1015 : TextConst '@@@={Locked};DEU="<xml xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:o=""urn:schemas-microsoft-com:office:office"" xmlns:x=""urn:schemas-microsoft-com:office:excel""><o:shapelayout v:ext=""edit""><o:idmap v:ext=""edit"" data=""1""/></o:shapelayout><v:shapetype id=""_x0000_t202"" coordsize=""21600,21600"" o:spt=""202""  path=""m,l,21600r21600,l21600,xe""><v:stroke joinstyle=""miter""/><v:path gradientshapeok=""t"" o:connecttype=""rect""/></v:shapetype>";ENU="<xml xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:o=""urn:schemas-microsoft-com:office:office"" xmlns:x=""urn:schemas-microsoft-com:office:excel""><o:shapelayout v:ext=""edit""><o:idmap v:ext=""edit"" data=""1""/></o:shapelayout><v:shapetype id=""_x0000_t202"" coordsize=""21600,21600"" o:spt=""202""  path=""m,l,21600r21600,l21600,xe""><v:stroke joinstyle=""miter""/><v:path gradientshapeok=""t"" o:connecttype=""rect""/></v:shapetype>"';
       EndXmlTokenTxt@1017 : TextConst '@@@={Locked};DEU=</xml>;ENU=</xml>';
-      VmlShapeAnchorTxt@1018 : TextConst '@@@={Locked};DEU=%1,15,%2,10,%3,31,8,9;ENU=%1,15,%2,10,%3,31,8,9';
       FileExtensionFilterTok@1008 : TextConst 'DEU=Excel-Dateien (*.xlsx)|*.xlsx|Alle Dateien (*.*)|*.*;ENU=Excel Files (*.xlsx)|*.xlsx|All Files (*.*)|*.*';
       ExcelFileNameTok@1009 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=*%1.xlsx;ENU=*%1.xlsx';
       ExcelFileExtensionTok@1010 : TextConst 'DEU=.xlsx;ENU=.xlsx';
@@ -124,8 +119,9 @@
     BEGIN
       OnBeforeExportExcel(ConfigPackageTable);
 
+      CLEAR(ExportFromWksht); // Obsolete parameter
       TempSchemaFileName := CreateSchemaFile(ConfigPackageTable,RootElementName);
-      TempSetupDataFileName := BuildDataSetForPackageTable(ExportFromWksht,ConfigPackageTable);
+      TempSetupDataFileName := BuildDataSetForPackageTable(ConfigPackageTable);
 
       CreateBook(TempBlob);
       WrkShtHelper := WrkShtHelper.WorksheetHelper(WrkbkWriter.FirstWorksheet.Worksheet);
@@ -167,7 +163,7 @@
 
           OpenXMLManagement.AddAndInitializeCommentsPart(WrkShtWriter,VmlDrawingPart);
           AddPackageAndTableInformation(ConfigPackageTable,SingleXMLCells);
-          AddAndInitializeTableDefinitionPart(ConfigPackageTable,ExportFromWksht,DataTableCounter,TableDefinitionPart,SkipData);
+          AddAndInitializeTableDefinitionPart(ConfigPackageTable,DataTableCounter,TableDefinitionPart,SkipData);
           IF NOT SkipData THEN
             OpenXMLManagement.CopyDataToExcelTable(WrkShtWriter,DataTable);
 
@@ -525,13 +521,12 @@
       EXIT(TempSchemaFileName);
     END;
 
-    LOCAL PROCEDURE CreateXMLPackage@4(TempSetupDataFileName@1000 : Text;ExportFromWksht@1001 : Boolean;VAR ConfigPackageTable@1002 : Record 8613) : Text;
+    LOCAL PROCEDURE CreateXMLPackage@4(TempSetupDataFileName@1000 : Text;VAR ConfigPackageTable@1002 : Record 8613) : Text;
     BEGIN
       CLEAR(ConfigXMLExchange);
       ConfigXMLExchange.SetExcelMode(TRUE);
       ConfigXMLExchange.SetCalledFromCode(TRUE);
       ConfigXMLExchange.SetPrefixMode(TRUE);
-      ConfigXMLExchange.SetExportFromWksht(ExportFromWksht);
       ConfigXMLExchange.ExportPackageXML(ConfigPackageTable,TempSetupDataFileName);
       ConfigXMLExchange.SetExcelMode(FALSE);
       EXIT(TempSetupDataFileName);
@@ -580,33 +575,13 @@
               FieldRef := RecRef.FIELD(ConfigPackageField."Field ID");
               OpenXMLManagement.SetCellComment(
                 WrkShtWriter,OpenXMLManagement.GetXLColumnID(ColumnID) + '3',ConfigValidateMgt.AddComment(FieldRef));
-              CreateCommentVmlShapeXml(ColumnID,3);
+              StringBld.Append(OpenXMLManagement.CreateCommentVmlShapeXml(ColumnID,3));
             END;
           END;
           ColumnID += 1;
         UNTIL ConfigPackageField.NEXT = 0;
       END;
       RecRef.CLOSE;
-    END;
-
-    LOCAL PROCEDURE CreateCommentVmlShapeXml@23(ColId@1000 : Integer;RowId@1001 : Integer);
-    VAR
-      Guid@1002 : GUID;
-      Anchor@1003 : Text;
-      CommentShape@1004 : Text;
-    BEGIN
-      Guid := CREATEGUID;
-
-      Anchor := CreateCommentVmlAnchor(ColId,RowId);
-
-      CommentShape := STRSUBSTNO(CommentVmlShapeXmlTxt,Guid,Anchor,RowId - 1,ColId - 1);
-
-      StringBld.Append(CommentShape);
-    END;
-
-    LOCAL PROCEDURE CreateCommentVmlAnchor@39(ColId@1000 : Integer;RowId@1001 : Integer) : Text;
-    BEGIN
-      EXIT(STRSUBSTNO(VmlShapeAnchorTxt,ColId,RowId - 2,ColId + 2));
     END;
 
     LOCAL PROCEDURE AddPackageAndTableInformation@28(VAR ConfigPackageTable@1002 : Record 8613;VAR SingleXMLCells@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells");
@@ -640,17 +615,17 @@
       WrkShtWriter.SetCellValueText(1,'C',FORMAT(ConfigPackageTable."Table ID"),WrkShtWriter.DefaultCellDecorator);
     END;
 
-    LOCAL PROCEDURE BuildDataSetForPackageTable@12(ExportFromWksht@1001 : Boolean;VAR ConfigPackageTable@1002 : Record 8613) : Text;
+    LOCAL PROCEDURE BuildDataSetForPackageTable@12(VAR ConfigPackageTable@1002 : Record 8613) : Text;
     VAR
       TempSetupDataFileName@1000 : Text;
     BEGIN
-      TempSetupDataFileName := CreateXMLPackage(FileMgt.ServerTempFileName(''),ExportFromWksht,ConfigPackageTable);
+      TempSetupDataFileName := CreateXMLPackage(FileMgt.ServerTempFileName(''),ConfigPackageTable);
       DataSet := DataSet.DataSet;
       DataSet.ReadXml(TempSetupDataFileName);
       EXIT(TempSetupDataFileName);
     END;
 
-    LOCAL PROCEDURE AddAndInitializeTableDefinitionPart@26(VAR ConfigPackageTable@1003 : Record 8613;ExportFromWksht@1004 : Boolean;DataTableCounter@1005 : Integer;VAR TableDefinitionPart@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.TableDefinitionPart";SkipData@1000 : Boolean);
+    LOCAL PROCEDURE AddAndInitializeTableDefinitionPart@26(VAR ConfigPackageTable@1003 : Record 8613;DataTableCounter@1005 : Integer;VAR TableDefinitionPart@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.TableDefinitionPart";SkipData@1000 : Boolean);
     VAR
       ConfigPackageField@1002 : Record 8616;
       TableColumns@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumns";
@@ -664,8 +639,6 @@
       ConfigPackageField.SETRANGE("Package Code",ConfigPackageTable."Package Code");
       ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
       ConfigPackageField.SETRANGE("Include Field",TRUE);
-      IF NOT ExportFromWksht THEN
-        ConfigPackageField.SETRANGE(Dimension,FALSE);
 
       DataTable := DataSet.Tables.Item(DataTableCounter);
 

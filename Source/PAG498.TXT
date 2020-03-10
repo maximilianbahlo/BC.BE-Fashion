@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -407,6 +407,7 @@
       ReserveTransLine@1037 : Codeunit 99000836;
       JobPlanningLineReserve@1058 : Codeunit 1032;
       CreateReservEntry@1038 : Codeunit 99000830;
+      UOMMgt@1020 : Codeunit 5402;
       AvailableSalesLines@1073 : Page 499;
       AvailablePurchLines@1072 : Page 501;
       AvailableItemLedgEntries@1071 : Page 504;
@@ -861,11 +862,11 @@
           REPEAT
             QtyReservedBase += ReservedThisLine(Rec);
           UNTIL NEXT = 0;
-        QtyReservedIT := ROUND(QtyReservedBase / QtyPerUOM,0.00001);
-        IF ABS(QtyReserved - QtyReservedIT) > 0.00001 THEN
+        QtyReservedIT := ROUND(QtyReservedBase / QtyPerUOM,UOMMgt.QtyRndPrecision);
+        IF ABS(QtyReserved - QtyReservedIT) > UOMMgt.QtyRndPrecision THEN
           QtyReserved := QtyReservedIT;
         QtyToReserveBase := ItemTrackingQtyToReserveBase;
-        IF ABS(ItemTrackingQtyToReserve - QtyToReserve) > 0.00001 THEN
+        IF ABS(ItemTrackingQtyToReserve - QtyToReserve) > UOMMgt.QtyRndPrecision THEN
           QtyToReserve := ItemTrackingQtyToReserve;
         Rec := EntrySummary;
       END;
@@ -1831,10 +1832,12 @@
         IF PAGE.RUNMODAL(PAGE::"Item Tracking List",TempReservEntry) = ACTION::LookupOK THEN BEGIN
           ReservEntry."Serial No." := TempReservEntry."Serial No.";
           ReservEntry."Lot No." := TempReservEntry."Lot No.";
+          OnGetSerialLotNoOnAfterSetTrackingFields(ReservEntry,TempReservEntry);
           CaptionText += STRSUBSTNO(Text007,ReservEntry."Serial No.",ReservEntry."Lot No.");
           SignFactor := CreateReservEntry.SignFactor(TempReservEntry);
           ItemTrackingQtyToReserveBase := TempReservEntry."Quantity (Base)" * SignFactor;
-          ItemTrackingQtyToReserve := ROUND(ItemTrackingQtyToReserveBase / TempReservEntry."Qty. per Unit of Measure",0.00001);
+          ItemTrackingQtyToReserve :=
+            ROUND(ItemTrackingQtyToReserveBase / TempReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
           HandleItemTracking := TRUE;
         END ELSE
           ERROR(Text008);
@@ -2117,6 +2120,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnFilterReservEntryOnAfterFilterSource@38(VAR ReservationEntry@1000 : Record 337;FromEntrySummary@1001 : Record 338;ReservEntry@1002 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSerialLotNoOnAfterSetTrackingFields@53(VAR ReservationEntry@1000 : Record 337;TempReservationEntry@1001 : TEMPORARY Record 337);
     BEGIN
     END;
 

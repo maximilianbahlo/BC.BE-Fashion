@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -30,6 +30,8 @@
             CALCFIELDS("Amount Including VAT","Invoice Discount Amount","Work Description");
 
             ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
+
+            CheckForBlockedLines;
 
             SalesInvoiceHeader := Rec;
 
@@ -98,21 +100,14 @@
     VAR
       SalesQuoteLine@1000 : Record 37;
       SalesInvoiceLine@1004 : Record 37;
-      Resource@1001 : Record 156;
     BEGIN
       WITH SalesQuoteHeader DO BEGIN
         SalesQuoteLine.RESET;
         SalesQuoteLine.SETRANGE("Document Type","Document Type");
         SalesQuoteLine.SETRANGE("Document No.","No.");
-
+        OnAfterSetSalesQuoteLineFilter(SalesQuoteLine);
         IF SalesQuoteLine.FINDSET THEN
           REPEAT
-            IF SalesQuoteLine.Type = SalesQuoteLine.Type::Resource THEN
-              IF SalesQuoteLine."No." <> '' THEN
-                IF Resource.GET(SalesQuoteLine."No.") THEN BEGIN
-                  Resource.CheckResourcePrivacyBlocked(FALSE);
-                  Resource.TESTFIELD(Blocked,FALSE);
-                END;
             SalesInvoiceLine := SalesQuoteLine;
             SalesInvoiceLine."Document Type" := SalesInvoiceHeader."Document Type";
             SalesInvoiceLine."Document No." := SalesInvoiceHeader."No.";
@@ -126,6 +121,7 @@
 
         MoveLineCommentsToSalesInvoice(SalesInvoiceHeader,SalesQuoteHeader);
 
+        OnBeforeDeleteSalesQuoteLines(SalesQuoteLine);
         SalesQuoteLine.DELETEALL;
       END;
     END;
@@ -183,6 +179,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesQuoteLineFilter@14(VAR SalesQuoteLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeOnRun@12(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
@@ -194,6 +195,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeletionOfQuote@6(VAR SalesHeader@1000 : Record 36;VAR SalesInvoiceHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteSalesQuoteLines@13(VAR SalesQuoteLine@1000 : Record 37);
     BEGIN
     END;
 

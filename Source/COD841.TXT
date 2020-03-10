@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -493,19 +493,31 @@
     LOCAL PROCEDURE CreateCashFlowAccount@28(SourceType@1000 : Option;LiquidFundsGLAccountFilter@1003 : Code[250]);
     VAR
       CashFlowAccount@1001 : Record 841;
-      DummyCashFlowAccount@1002 : Record 841;
     BEGIN
-      DummyCashFlowAccount."Source Type" := SourceType;
-
-      CashFlowAccount.INIT;
-      CashFlowAccount.VALIDATE("No.",FORMAT(DummyCashFlowAccount."Source Type",20));
-      CashFlowAccount.VALIDATE(Name,FORMAT(DummyCashFlowAccount."Source Type"));
-      CashFlowAccount.VALIDATE("Source Type",DummyCashFlowAccount."Source Type");
-      IF SourceType = DummyCashFlowAccount."Source Type"::"Liquid Funds" THEN BEGIN
+      InitCashFlowAccount(CashFlowAccount,SourceType);
+      IF SourceType = CashFlowAccount."Source Type"::"Liquid Funds" THEN BEGIN
         CashFlowAccount."G/L Integration" := CashFlowAccount."G/L Integration"::Balance;
         CashFlowAccount."G/L Account Filter" := LiquidFundsGLAccountFilter;
       END;
       CashFlowAccount.INSERT;
+    END;
+
+    LOCAL PROCEDURE GetNoFromSourceType@52(SourceType@1001 : Option) : Text;
+    VAR
+      CashFlowAccount@1000 : Record 841;
+    BEGIN
+      CashFlowAccount."Source Type" := SourceType;
+      EXIT(COPYSTR(STRSUBSTNO('%1-%2',SourceType,FORMAT(CashFlowAccount."Source Type")),1,MAXSTRLEN(CashFlowAccount."No.")));
+    END;
+
+    LOCAL PROCEDURE InitCashFlowAccount@48(VAR CashFlowAccount@1000 : Record 841;SourceType@1001 : Option);
+    BEGIN
+      WITH CashFlowAccount DO BEGIN
+        INIT;
+        VALIDATE("Source Type",SourceType);
+        VALIDATE("No.",GetNoFromSourceType(SourceType));
+        VALIDATE(Name,FORMAT("Source Type",MAXSTRLEN(Name)));
+      END;
     END;
 
     LOCAL PROCEDURE CreateCashFlowForecast@16();
@@ -551,15 +563,16 @@
     BEGIN
       CashFlowSetup.INIT;
       CashFlowSetup.VALIDATE("Cash Flow Forecast No. Series",CashFlowNoSeriesCode);
-      CashFlowSetup.VALIDATE("Receivables CF Account No.",FORMAT(CashFlowAccount."Source Type"::Receivables,20));
-      CashFlowSetup.VALIDATE("Payables CF Account No.",FORMAT(CashFlowAccount."Source Type"::Payables,20));
-      CashFlowSetup.VALIDATE("Sales Order CF Account No.",FORMAT(CashFlowAccount."Source Type"::"Sales Orders",20));
-      CashFlowSetup.VALIDATE("Service CF Account No.",FORMAT(CashFlowAccount."Source Type"::"Service Orders",20));
-      CashFlowSetup.VALIDATE("Purch. Order CF Account No.",FORMAT(CashFlowAccount."Source Type"::"Purchase Orders",20));
-      CashFlowSetup.VALIDATE("FA Budget CF Account No.",FORMAT(CashFlowAccount."Source Type"::"Fixed Assets Budget",20));
-      CashFlowSetup.VALIDATE("FA Disposal CF Account No.",FORMAT(CashFlowAccount."Source Type"::"Fixed Assets Disposal",20));
-      CashFlowSetup.VALIDATE("Job CF Account No.",FORMAT(CashFlowAccount."Source Type"::Job,20));
-      CashFlowSetup.VALIDATE("Tax CF Account No.",FORMAT(CashFlowAccount."Source Type"::Tax,20));
+      CashFlowSetup.VALIDATE("Receivables CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::Receivables));
+      CashFlowSetup.VALIDATE("Payables CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::Payables));
+      CashFlowSetup.VALIDATE("Sales Order CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::"Sales Orders"));
+      CashFlowSetup.VALIDATE("Service CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::"Service Orders"));
+      CashFlowSetup.VALIDATE("Purch. Order CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::"Purchase Orders"));
+      CashFlowSetup.VALIDATE("FA Budget CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::"Fixed Assets Budget"));
+      CashFlowSetup.VALIDATE(
+        "FA Disposal CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::"Fixed Assets Disposal"));
+      CashFlowSetup.VALIDATE("Job CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::Job));
+      CashFlowSetup.VALIDATE("Tax CF Account No.",GetNoFromSourceType(CashFlowAccount."Source Type"::Tax));
       CashFlowSetup.INSERT;
     END;
 
@@ -721,8 +734,15 @@
       ProfitLCY@1004 : Decimal;
       ProfitPct@1003 : Decimal;
       TotalAdjCostLCY@1002 : Decimal;
+      IsHandled@1010 : Boolean;
     BEGIN
-      SalesPost.SumSalesLines(SalesHeader,QtyType::Invoicing,NewSalesLine,NewSalesLineLCY,
+      IsHandled := FALSE;
+      OnBeforeGetTaxAmountFromSalesOrder(SalesHeader,VATAmount,IsHandled);
+      IF IsHandled THEN
+        EXIT(VATAmount);
+
+      SalesPost.SumSalesLines(
+        SalesHeader,QtyType::Invoicing,NewSalesLine,NewSalesLineLCY,
         VATAmount,VATAmountText,ProfitLCY,ProfitPct,TotalAdjCostLCY);
       EXIT(-1 * VATAmount);
     END;
@@ -736,9 +756,15 @@
       QtyType@1003 : 'General,Invoicing,Shipping';
       VATAmount@1002 : Decimal;
       VATAmountText@1001 : Text[30];
+      IsHandled@1007 : Boolean;
     BEGIN
-      PurchPost.SumPurchLines(PurchaseHeader,QtyType::Invoicing,NewPurchLine,NewPurchLineLCY,
-        VATAmount,VATAmountText);
+      IsHandled := FALSE;
+      OnBeforeGetTaxAmountFromPurchaseOrder(PurchaseHeader,VATAmount,IsHandled);
+      IF IsHandled THEN
+        EXIT(VATAmount);
+
+      PurchPost.SumPurchLines(
+        PurchaseHeader,QtyType::Invoicing,NewPurchLine,NewPurchLineLCY,VATAmount,VATAmountText);
       EXIT(VATAmount);
     END;
 
@@ -754,6 +780,16 @@
     BEGIN
       PurchaseHeader.CALCFIELDS("Amount Including VAT");
       EXIT(PurchaseHeader."Amount Including VAT");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetTaxAmountFromPurchaseOrder@49(PurchaseHeader@1000 : Record 38;VAR VATAmount@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetTaxAmountFromSalesOrder@47(SalesHeader@1000 : Record 36;VAR VATAmount@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     [Integration]

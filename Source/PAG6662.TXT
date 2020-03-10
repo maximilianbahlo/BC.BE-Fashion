@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -132,13 +132,15 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl der Hauptadresse des Debitors an.;
                            ENU=Specifies the postal code of the customer's main address.];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Sell-to Post Code" }
+                SourceExpr="Sell-to Post Code";
+                Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode der Hauptadresse des Debitors an.;
                            ENU=Specifies the country/region code of the customer's main address.];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Sell-to Country/Region Code" }
+                SourceExpr="Sell-to Country/Region Code";
+                Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Hauptadresse des Debitors an.;
@@ -298,15 +300,6 @@
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
 
-    { 5079201;2;Field     ;
-                SourceExpr="External Document No." }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -328,9 +321,6 @@
       ReturnRcptHeader@1000 : Record 6660;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -152,17 +152,20 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnApproveApprovalRequest@68(VAR ApprovalEntry@1000 : Record 454);
+    [External]
+    PROCEDURE OnApproveApprovalRequest@68(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnRejectApprovalRequest@76(VAR ApprovalEntry@1000 : Record 454);
+    [External]
+    PROCEDURE OnRejectApprovalRequest@76(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnDelegateApprovalRequest@78(VAR ApprovalEntry@1000 : Record 454);
+    [External]
+    PROCEDURE OnDelegateApprovalRequest@78(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
@@ -180,6 +183,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPopulateApprovalEntryArgument@111(VAR RecRef@1000 : RecordRef;VAR ApprovalEntryArgument@1001 : Record 454;WorkflowStepInstance@1002 : Record 1504);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSubstituteUserIdForApprovalEntry@136(ApprovalEntry@1000 : Record 454;VAR Substitute@1001 : Code[50]);
     BEGIN
     END;
 
@@ -296,7 +304,7 @@
         ERROR(ApproveOnlyOpenRequestsErr);
 
       IF ApprovalEntry."Approver ID" <> USERID THEN
-        CheckUserAsApprovalAdministrator;
+        CheckUserAsApprovalAdministrator(ApprovalEntry);
 
       ApprovalEntry.VALIDATE(Status,ApprovalEntry.Status::Approved);
       ApprovalEntry.MODIFY(TRUE);
@@ -309,7 +317,7 @@
         ERROR(RejectOnlyOpenRequestsErr);
 
       IF ApprovalEntry."Approver ID" <> USERID THEN
-        CheckUserAsApprovalAdministrator;
+        CheckUserAsApprovalAdministrator(ApprovalEntry);
 
       OnRejectApprovalRequest(ApprovalEntry);
       ApprovalEntry.GET(ApprovalEntry."Entry No.");
@@ -333,9 +341,19 @@
     VAR
       UserSetup@1001 : Record 91;
       ApprovalAdminUserSetup@1002 : Record 91;
+      Substitute@1003 : Code[50];
     BEGIN
       IF NOT UserSetup.GET(ApprovalEntry."Approver ID") THEN
         ERROR(ApproverUserIdNotInSetupErr,ApprovalEntry."Sender ID");
+
+      Substitute := '';
+      OnSubstituteUserIdForApprovalEntry(ApprovalEntry,Substitute);
+      IF Substitute <> '' THEN BEGIN
+        ApprovalEntry."Approver ID" := Substitute;
+        ApprovalEntry.MODIFY(TRUE);
+        OnDelegateApprovalRequest(ApprovalEntry);
+        EXIT;
+      END;
 
       IF UserSetup.Substitute = '' THEN
         IF UserSetup."Approver ID" = '' THEN BEGIN
@@ -644,7 +662,7 @@
       WITH WorkflowUserGroupMember DO BEGIN
         SETCURRENTKEY("Workflow User Group Code","Sequence No.");
         SETRANGE("Workflow User Group Code",WorkflowStepArgument."Workflow User Group Code");
-
+        OnBeforeFindWorkflowUserGroupMember(WorkflowUserGroupMember,WorkflowStepArgument);
         IF NOT FINDSET THEN
           ERROR(NoWFUserGroupMembersErr);
 
@@ -1170,6 +1188,8 @@
       IF NOT PurchaseHeader.PurchLinesExist THEN
         ERROR(NothingToApproveErr);
 
+      OnAfterCheckPurchaseApprovalPossible(PurchaseHeader);
+
       EXIT(TRUE);
     END;
 
@@ -1342,6 +1362,7 @@
         PostedApprovalEntry."Document No." := PostedDocNo;
         PostedApprovalEntry."Posted Record ID" := PostedRecordID;
         PostedApprovalEntry."Entry No." := 0;
+        OnBeforePostedApprovalEntryInsert(PostedApprovalEntry,ApprovalEntry);
         PostedApprovalEntry.INSERT(TRUE);
       UNTIL ApprovalEntry.NEXT = 0;
 
@@ -1844,10 +1865,16 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckUserAsApprovalAdministrator@116();
+    LOCAL PROCEDURE CheckUserAsApprovalAdministrator@116(ApprovalEntry@1002 : Record 454);
     VAR
       UserSetup@1000 : Record 91;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckUserAsApprovalAdministrator(ApprovalEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       UserSetup.GET(USERID);
       UserSetup.TESTFIELD("Approval Administrator");
     END;
@@ -1890,6 +1917,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCheckPurchaseApprovalPossible@128(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCreateApprReqForApprTypeWorkflowUserGroup@120(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
     BEGIN
     END;
@@ -1910,7 +1942,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckUserAsApprovalAdministrator@129(ApprovalEntry@1000 : Record 454;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeApprovalEntryInsert@125(VAR ApprovalEntry@1000 : Record 454;ApprovalEntryArgument@1001 : Record 454);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindWorkflowUserGroupMember@134(VAR WorkflowUserGroupMember@1000 : Record 1541;WorkflowStepArgument@1001 : Record 1523);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedApprovalEntryInsert@139(VAR PostedApprovalEntry@1000 : Record 456;ApprovalEntry@1001 : Record 454);
     BEGIN
     END;
 

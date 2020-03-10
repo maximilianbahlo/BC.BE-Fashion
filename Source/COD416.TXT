@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -92,7 +92,11 @@
     [External]
     PROCEDURE PerformManualRelease@1(VAR ServHeader@1000 : Record 5900);
     BEGIN
+      OnBeforePerformManualRelease(ServHeader);
+
       CODEUNIT.RUN(CODEUNIT::"Release Service Document",ServHeader);
+
+      OnAfterPerformManualRelease(ServHeader);
     END;
 
     [External]
@@ -123,6 +127,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCodeOnAfterCheck@8(ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPerformManualRelease@11(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePerformManualRelease@9(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 

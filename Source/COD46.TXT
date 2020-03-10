@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -78,7 +78,7 @@
     [External]
     PROCEDURE AddQuotes@11(inString@1000 : Text[1024]) : Text;
     BEGIN
-      IF DELCHR(inString,'=',' &|()*') = inString THEN
+      IF DELCHR(inString,'=',' &|()*@<>=.') = inString THEN
         EXIT(inString);
       EXIT('''' + inString + '''');
     END;

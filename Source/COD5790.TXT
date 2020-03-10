@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
     [External]
     PROCEDURE QtyAvailabletoPromise@1(VAR Item@1000 : Record 27;VAR GrossRequirement@1001 : Decimal;VAR ScheduledReceipt@1002 : Decimal;AvailabilityDate@1003 : Date;PeriodType@1004 : 'Day,Week,Month,Quarter,Year';LookaheadDateFormula@1005 : DateFormula) AvailableToPromise : Decimal;
     BEGIN
-      OnBeforeQtyAvailableToPromise(Item);
+      OnBeforeQtyAvailableToPromise(Item,AvailabilityDate);
 
       ScheduledReceipt := CalcScheduledReceipt(Item);
       GrossRequirement := CalcGrossRequirement(Item);
@@ -66,6 +66,8 @@
     PROCEDURE CalcGrossRequirement@4(VAR Item@1000 : Record 27) GrossRequirement : Decimal;
     BEGIN
       CalcAllItemFields(Item);
+      OnBeforeCalcGrossRequirement(Item);
+
       WITH Item DO BEGIN
         GrossRequirement :=
           "Scheduled Need (Qty.)" +
@@ -108,6 +110,8 @@
     PROCEDURE CalcScheduledReceipt@8(VAR Item@1000 : Record 27) ScheduledReceipt : Decimal;
     BEGIN
       CalcAllItemFields(Item);
+      OnBeforeCalcScheduledReceipt(Item);
+
       WITH Item DO BEGIN
         ScheduledReceipt :=
           "Scheduled Receipt (Qty.)" +
@@ -482,6 +486,12 @@
       PrevItemFilters := Item.GETFILTERS;
     END;
 
+    [External]
+    PROCEDURE ResetItemNo@37();
+    BEGIN
+      PrevItemNo := '';
+    END;
+
     LOCAL PROCEDURE UpdateSchedRcptAvail@14(VAR AvailabilityAtDate@1000 : Record 390;VAR Item@1001 : Record 27);
     VAR
       ProdOrderLine@1002 : Record 5406;
@@ -699,7 +709,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeQtyAvailableToPromise@40(VAR Item@1000 : Record 27);
+    LOCAL PROCEDURE OnBeforeCalcGrossRequirement@35(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcScheduledReceipt@38(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeQtyAvailableToPromise@40(VAR Item@1000 : Record 27;AvailabilityDate@1001 : Date);
     BEGIN
     END;
 

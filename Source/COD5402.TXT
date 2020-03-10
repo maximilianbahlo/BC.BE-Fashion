@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -87,8 +87,46 @@
 
     [External]
     PROCEDURE QtyRndPrecision@4() : Decimal;
+    VAR
+      RoundingPrecision@1000 : Decimal;
     BEGIN
-      EXIT(0.00001);
+      OnBeforeQtyRndPrecision(RoundingPrecision);
+      IF RoundingPrecision = 0 THEN
+        RoundingPrecision := 0.00001;
+      EXIT(RoundingPrecision);
+    END;
+
+    [External]
+    PROCEDURE CubageRndPrecision@8() : Decimal;
+    VAR
+      RoundingPrecision@1000 : Decimal;
+    BEGIN
+      OnBeforeCubageRndPrecision(RoundingPrecision);
+      IF RoundingPrecision = 0 THEN
+        RoundingPrecision := 0.00001;
+      EXIT(RoundingPrecision);
+    END;
+
+    [External]
+    PROCEDURE TimeRndPrecision@15() : Decimal;
+    VAR
+      RoundingPrecision@1000 : Decimal;
+    BEGIN
+      OnBeforeTimeRndPrecision(RoundingPrecision);
+      IF RoundingPrecision = 0 THEN
+        RoundingPrecision := 0.00001;
+      EXIT(RoundingPrecision);
+    END;
+
+    [External]
+    PROCEDURE WeightRndPrecision@9() : Decimal;
+    VAR
+      RoundingPrecision@1000 : Decimal;
+    BEGIN
+      OnBeforeWeightRndPrecision(RoundingPrecision);
+      IF RoundingPrecision = 0 THEN
+        RoundingPrecision := 0.00001;
+      EXIT(RoundingPrecision);
     END;
 
     [Integration]
@@ -98,6 +136,26 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetResQtyPerUnitOfMeasure@7(Resource@1000 : Record 156;ResUnitOfMeasureCode@1001 : Code[10];VAR QtyPerUnitOfMeasure@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCubageRndPrecision@13(VAR RoundingPrecision@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeQtyRndPrecision@6(VAR RoundingPrecision@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTimeRndPrecision@14(VAR RoundingPrecision@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWeightRndPrecision@12(VAR RoundingPrecision@1000 : Decimal);
     BEGIN
     END;
 

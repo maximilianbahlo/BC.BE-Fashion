@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -226,6 +226,8 @@
               END;
           END;
       END;
+
+      OnAfterCode(ReqLine,OrderLineCounter,OrderCounter);
     END;
 
     [External]
@@ -447,12 +449,7 @@
         PurchOrderLine.VALIDATE(Type,Type);
         OnBeforePurchOrderLineValidateNo(PurchOrderLine,RequisitionLine);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -463,7 +460,6 @@
           PurchOrderLine.VALIDATE("Direct Unit Cost","Direct Unit Cost" * (1 + PurchOrderLine."VAT %" / 100))
         ELSE
           PurchOrderLine.VALIDATE("Direct Unit Cost","Direct Unit Cost");
-
         PurchOrderLine.VALIDATE("Line Discount %","Line Discount %");
         PurchOrderLine."Vendor Item No." := "Vendor Item No.";
         PurchOrderLine.Description := Description;
@@ -537,7 +533,7 @@
 
         OnBeforePurchOrderLineInsert(PurchOrderHeader,PurchOrderLine,ReqLine2,SuppressCommit);
         PurchOrderLine.INSERT;
-        OnAfterPurchOrderLineInsert(PurchOrderLine,ReqLine2);
+        OnAfterPurchOrderLineInsert(PurchOrderLine,ReqLine2,NextLineNo);
 
         IF Reserve THEN
           ReserveBindingOrderToPurch(PurchOrderLine,ReqLine2);
@@ -612,6 +608,7 @@
         PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
         PurchOrderHeader."No." := '';
         PurchOrderHeader."Posting Date" := PostingDateReq;
+        OnBeforePurchOrderHeaderInsert(PurchOrderHeader,ReqLine2);
         PurchOrderHeader.INSERT(TRUE);
         PurchOrderHeader."Your Reference" := ReferenceReq;
         PurchOrderHeader."Order Date" := OrderDateReq;
@@ -680,6 +677,7 @@
         ReqLine2.SETRANGE("Ship-to Code",PurchOrderHeader."Ship-to Code");
         ReqLine2.SETRANGE("Order Address Code",PurchOrderHeader."Order Address Code");
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
+        OnFinalizeOrderHeaderOnAfterSetFiltersForRecurringReqLine(ReqLine2,PurchOrderHeader);
         ReqLine2.FIND('-');
         REPEAT
           OrderLineCounter := OrderLineCounter + 1;
@@ -710,7 +708,6 @@
         ReqLine2.SETRANGE("Ship-to Code",PurchOrderHeader."Ship-to Code");
         ReqLine2.SETRANGE("Order Address Code",PurchOrderHeader."Order Address Code");
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
-        ReqLine2.SETRANGE("Location Code",PrevLocationCode);
         ReqLine2.SETRANGE("Purchasing Code",PrevPurchCode);
         IF ReqLine2.FINDSET THEN BEGIN
           ReqLine2.BlockDynamicTracking(TRUE);
@@ -965,7 +962,7 @@
                 NOT CheckDropShptAddressDetails(SalesOrderNo,UpdateAddressDetails);
             Purchasing."Special Order":
               Result :=
-                NOT CheckSpecOrderAddressDetails(SalesLine."Location Code");
+                NOT CheckSpecOrderAddressDetails(SalesLine."Location Code",UpdateAddressDetails);
           END;
     END;
 
@@ -990,7 +987,6 @@
           (PurchOrderHeader."Order Address Code" <> "Order Address Code") OR
           (PurchOrderHeader."Currency Code" <> "Currency Code") OR
           (PrevPurchCode <> "Purchasing Code") OR
-          (PrevLocationCode <> "Location Code") OR
           CheckAddressDetails("Sales Order No.","Sales Order Line No.",UpdateAddressDetails);
 
       OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine,PurchOrderHeader,CheckInsert);
@@ -1018,7 +1014,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE CheckSpecOrderAddressDetails@82(LocationCode@1000 : Code[10]) : Boolean;
+    LOCAL PROCEDURE CheckSpecOrderAddressDetails@82(LocationCode@1000 : Code[10];UpdateAddressDetails@1004 : Boolean) : Boolean;
     VAR
       Location@1001 : Record 14;
       CompanyInfo@1002 : Record 79;
@@ -1040,7 +1036,12 @@
       END;
       IF NameAddressDetails = '' THEN
         NameAddressDetails := SpecOrderNameAddressDetails;
-      EXIT(NameAddressDetails = SpecOrderNameAddressDetails);
+      IF NameAddressDetails = SpecOrderNameAddressDetails THEN
+        EXIT(TRUE);
+
+      IF UpdateAddressDetails THEN
+        NameAddressDetails := SpecOrderNameAddressDetails;
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE InitShipReceiveDetails@23();
@@ -1093,6 +1094,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePurchOrderHeaderInsert@40(VAR PurchaseHeader@1000 : Record 38;RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePurchOrderLineValidateNo@42(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246);
     BEGIN
     END;
@@ -1103,7 +1109,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPurchOrderLineInsert@41(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246);
+    LOCAL PROCEDURE OnAfterCode@39(VAR RequisitionLine@1000 : Record 246;OrderLineCounter@1001 : Integer;OrderCounter@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchOrderLineInsert@41(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246;VAR NextLineNo@1002 : Integer);
     BEGIN
     END;
 
@@ -1152,12 +1163,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnFinalizeOrderHeaderOnAfterSetFiltersForRecurringReqLine@45(VAR RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38);
     BEGIN
-    {
-      Fashion
+    END;
 
-      beterna CLI 30.11.18 Code aus Fkt. "InsertPurchOrderLine" in Fkt. "InsertPurchOrderLine" ausgelagert
-    }
+    BEGIN
     END.
   }
 }

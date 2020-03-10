@@ -2,34 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
-    OnInsert=BEGIN
-               // Fashion..
-               CASE "Document Type" OF
-                 "Document Type"::Order : BEGIN
-                   "Order Confirmation" := TRUE;
-                   "Delivery Note" := TRUE;
-                   Invoice := TRUE;
-                   "Picking Document" := TRUE;
-                 END;
-                 "Document Type"::Invoice : BEGIN
-                   Invoice := TRUE;
-                 END;
-                 "Document Type"::"Credit Memo" : BEGIN
-                   "Credit Memo" := TRUE;
-                 END;
-                 "Document Type"::"Return Order" : BEGIN
-                   "Credit Memo" := TRUE;
-                 END;
-               END;
-               // ..Fashion
-             END;
-
     CaptionML=[DEU=Verkaufsbemerkungszeile;
                ENU=Sales Comment Line];
     LookupPageID=Page69;
@@ -54,39 +32,11 @@
                                                               ENU=Comment] }
     { 7   ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Belegzeilennr.;
                                                               ENU=Document Line No.] }
-    { 5079200;;Source Document Type;Option        ;CaptionML=[DEU=Herkunftsbelegart;
-                                                              ENU=Source Document Type];
-                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation,Lieferung,Geb. Rechnung,Geb. Gutschrift,Geb. Rücksendung;
-                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt];
-                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079201;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunfstnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079202;;Order Confirmation  ;Boolean       ;CaptionML=[DEU=Auftragsbestätigung;
-                                                              ENU=Order Confirmation];
-                                                   Description=FN }
-    { 5079203;;Delivery Note       ;Boolean       ;CaptionML=[DEU=Lieferschein;
-                                                              ENU=Delivery Note];
-                                                   Description=FN }
-    { 5079204;;Invoice             ;Boolean       ;CaptionML=[DEU=Rechnung;
-                                                              ENU=Invoice];
-                                                   Description=FN }
-    { 5079205;;Credit Memo         ;Boolean       ;CaptionML=[DEU=Gutschrift;
-                                                              ENU=Credit Memo];
-                                                   Description=FN }
-    { 5079206;;Picking Document    ;Boolean       ;CaptionML=[DEU=Kommissionierschein;
-                                                              ENU=Picking Document];
-                                                   Description=FN }
   }
   KEYS
   {
     {    ;Document Type,No.,Document Line No.,Line No.;
                                                    Clustered=Yes }
-    {    ;No.,Document Line No.,Line No.,Document Type;
-                                                   MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -105,90 +55,8 @@
       SalesCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT SalesCommentLine.FINDFIRST THEN
         Date := WORKDATE;
-    END;
 
-    PROCEDURE "###Fashion###"@5079203();
-    BEGIN
-    END;
-
-    PROCEDURE ShowSalesComment_FN@5079202(DocType_P@5079202 : Integer;No_P@5079201 : Code[20];LineNo_P@5079200 : Integer);
-    VAR
-      SalesCommentLine_LT@5079203 : Record 44;
-    BEGIN
-      // Fashion..
-      SalesCommentLine_LT.RESET;
-      SalesCommentLine_LT.SETRANGE("Document Type",DocType_P);
-      SalesCommentLine_LT.SETRANGE("No.",No_P);
-      SalesCommentLine_LT.SETRANGE("Document Line No.",LineNo_P);
-      PAGE.RUN(PAGE::"Sales Comment Sheet",SalesCommentLine_LT);
-      // ..Fashion
-    END;
-
-    PROCEDURE CopyDiffDocsCommentLines_FN@5079201(FromDocumentType_P@5079203 : Integer;ToDocumentType_P@5079202 : Integer;FromNo_P@5079201 : Code[20];ToNo_P@5079200 : Code[20]);
-    VAR
-      SalesCommentLine_LT@5079206 : Record 44;
-      NewSalesCommentLine_LT@5079205 : Record 44;
-      NextLineNo_L@5079204 : Integer;
-    BEGIN
-      // Fashion..
-      NewSalesCommentLine_LT.RESET;
-      NewSalesCommentLine_LT.SETRANGE("Document Type",ToDocumentType_P);
-      NewSalesCommentLine_LT.SETRANGE("No.",ToNo_P);
-      NewSalesCommentLine_LT.SETRANGE("Document Line No.",0);
-      NewSalesCommentLine_LT.SETRANGE("Source Document Type",FromDocumentType_P);
-      NewSalesCommentLine_LT.SETRANGE("Source No.",FromNo_P);
-      IF NOT NewSalesCommentLine_LT.ISEMPTY THEN
-        EXIT;
-
-      SalesCommentLine_LT.RESET;
-      SalesCommentLine_LT.SETRANGE("Document Type",FromDocumentType_P);
-      SalesCommentLine_LT.SETRANGE("No.",FromNo_P);
-      SalesCommentLine_LT.SETRANGE("Document Line No.",0);
-      IF SalesCommentLine_LT.FIND('-') THEN BEGIN
-        NewSalesCommentLine_LT.RESET;
-        NewSalesCommentLine_LT.SETRANGE("Document Type",ToDocumentType_P);
-        NewSalesCommentLine_LT.SETRANGE("Document Line No.",0);
-        NewSalesCommentLine_LT.SETRANGE("No.",ToNo_P);
-        IF NewSalesCommentLine_LT.FINDLAST THEN
-          NextLineNo_L := NewSalesCommentLine_LT."Line No." + 10000
-        ELSE
-          NextLineNo_L := 10000;
-
-        REPEAT
-          NewSalesCommentLine_LT := SalesCommentLine_LT;
-          NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
-          NewSalesCommentLine_LT."No." := ToNo_P;
-          NewSalesCommentLine_LT."Line No." := NextLineNo_L;
-          NextLineNo_L := NextLineNo_L + 10000;
-          NewSalesCommentLine_LT."Source Document Type" := FromDocumentType_P;
-          NewSalesCommentLine_LT."Source No." := FromNo_P;
-          NewSalesCommentLine_LT.INSERT;
-        UNTIL SalesCommentLine_LT.NEXT = 0;
-      END;
-      // ..Fashion
-    END;
-
-    PROCEDURE CopyExtCommentLines_FN@5079200(FromDocumentType_P@5079205 : Integer;ToDocumentType_P@5079204 : Integer;FromNo_P@5079203 : Code[20];ToNo_P@5079202 : Code[20];FromLineNo_P@5079201 : Integer;ToLineNo_P@5079200 : Integer);
-    VAR
-      SalesCommentLine_LT@5079207 : Record 44;
-      NewSalesCommentLine_LT@5079206 : Record 44;
-    BEGIN
-      // Fashion..
-      SalesCommentLine_LT.RESET;
-      SalesCommentLine_LT.SETRANGE("Document Type",FromDocumentType_P);
-      SalesCommentLine_LT.SETRANGE("No.",FromNo_P);
-      SalesCommentLine_LT.SETRANGE("Document Line No.",FromLineNo_P);
-
-      IF SalesCommentLine_LT.FIND('-') THEN BEGIN
-        REPEAT
-          NewSalesCommentLine_LT := SalesCommentLine_LT;
-          NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
-          NewSalesCommentLine_LT."No." := ToNo_P;
-          NewSalesCommentLine_LT."Document Line No." := ToLineNo_P;
-          NewSalesCommentLine_LT.INSERT;
-        UNTIL SalesCommentLine_LT.NEXT = 0;
-      END;
-      // ..Fashion
+      OnAfterSetUpNewLine(Rec,SalesCommentLine);
     END;
 
     [External]
@@ -237,14 +105,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR SalesCommentLineRec@1000 : Record 44;VAR SalesCommentLineFilter@1001 : Record 44);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCopyComments@4(VAR SalesCommentLine@1000 : Record 44;ToDocumentType@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion Keys:  No.,Document Line No.,Line No.,Document Type
-    }
     END.
   }
 }

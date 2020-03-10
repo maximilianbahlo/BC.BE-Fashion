@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -122,6 +122,7 @@
 
         EntryNoBeforeApplication := FindLastApplDtldEmplLedgEntry;
 
+        OnEmplPostApplyEmplLedgEntryOnBeforeGenJnlPostLine(GenJnlLine,EmplLedgEntry);
         GenJnlPostLine.EmplPostApplyEmplLedgEntry(GenJnlLine,EmplLedgEntry);
 
         EntryNoAfterApplication := FindLastApplDtldEmplLedgEntry;
@@ -443,6 +444,11 @@
       EmplEntryApplyPostedEntries := Subscriber;
       PreviewMode := TRUE;
       Result := EmplEntryApplyPostedEntries.RUN(RecVar);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEmplPostApplyEmplLedgEntryOnBeforeGenJnlPostLine@9(VAR GenJournalLine@1000 : Record 81;EmployeeLedgerEntry@1001 : Record 5222);
+    BEGIN
     END;
 
     BEGIN

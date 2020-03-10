@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -1432,6 +1432,18 @@
         PurchCrMemoLine.INSERT;
         OnAfterPurchCrMemoLineInsert(PurchCrMemoLine,PurchCrMemoHdr,PrepmtInvLineBuffer,SuppressCommit);
       END;
+    END;
+
+    [External]
+    PROCEDURE GetPreviewMode@77() : Boolean;
+    BEGIN
+      EXIT(PreviewMode);
+    END;
+
+    [External]
+    PROCEDURE GetSuppressCommit@78() : Boolean;
+    BEGIN
+      EXIT(SuppressCommit);
     END;
 
     [External]

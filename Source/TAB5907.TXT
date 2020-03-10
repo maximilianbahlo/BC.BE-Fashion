@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -245,6 +245,8 @@
       "Bill-to Customer No." := ServHeader."Bill-to Customer No.";
       "Service Order Type" := ServHeader."Service Order Type";
       "Responsibility Center" := ServHeader."Responsibility Center";
+
+      OnAfterCopyFromServHeader(Rec,ServHeader);
     END;
 
     [External]
@@ -292,6 +294,8 @@
       "Service Price Group Code" := ServLine."Service Price Group Code";
       "Discount %" := ServLine."Line Discount %";
       "Variant Code" := ServLine."Variant Code";
+
+      OnAfterCopyFromServLine(Rec,ServLine);
     END;
 
     [External]
@@ -301,6 +305,16 @@
       "Item No. (Serviced)" := ItemNo;
       "Serial No. (Serviced)" := SerialNo;
       "Variant Code (Serviced)" := VariantCode;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromServHeader@6(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromServLine@5(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1001 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

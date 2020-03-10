@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
           GetReport(SalesHeader,0);
 
         COMMIT;
+        OnAfterPostPrepmtInvoiceYN(SalesHeader);
+
         SalesHeader2 := SalesHeader;
       END;
     END;
@@ -65,6 +67,8 @@
           GetReport(SalesHeader,1);
 
         COMMIT;
+        OnAfterPostPrepmtCrMemoYN(SalesHeader);
+
         SalesHeader2 := SalesHeader;
       END;
     END;
@@ -92,7 +96,7 @@
       GenJnlPostPreview.Preview(SalesPostPrepaymentYesNo,SalesHeader);
     END;
 
-    PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
     VAR
       IsHandled@1002 : Boolean;
     BEGIN
@@ -123,6 +127,16 @@
       PrepmtDocumentType := NewPrepmtDocumentType;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostPrepmtInvoiceYN@9(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostPrepmtCrMemoYN@10(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
     [EventSubscriber(Codeunit,19,OnRunPreview)]
     LOCAL PROCEDURE OnRunPreview@8(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
     VAR
@@ -149,12 +163,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 fkt GetReport nicht mehr lokal, aufrufen von C 5407527 Preypayment Mgt.
-      BEDAV LT 17.03.16 Commit vor Belegdruck
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -17,11 +17,7 @@
             ReturnRcptLine.SETCURRENTKEY("Bill-to Customer No.");
             ReturnRcptLine.SETRANGE("Bill-to Customer No.",SalesHeader."Bill-to Customer No.");
             ReturnRcptLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
-
-            // Fashion...
-            // statt: ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
-            ReturnRcptLine.SETRANGE("Currency Code Normal",SalesHeader."Currency Code");
-            // ...Fashion
+            ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
 
             GetReturnRcptLines.SETTABLEVIEW(ReturnRcptLine);
             GetReturnRcptLines.LOOKUPMODE := TRUE;
@@ -38,6 +34,7 @@
       SalesLine@1002 : Record 37;
       ReturnRcptHeader@1003 : Record 6660;
       ReturnRcptLine@1004 : Record 6661;
+      UOMMgt@1006 : Codeunit 5402;
       GetReturnRcptLines@1005 : Page 6638;
 
     [External]
@@ -77,6 +74,8 @@
           UNTIL NEXT = 0;
         END;
       END;
+
+      OnAfterCreateInvLines(SalesHeader);
     END;
 
     [External]
@@ -126,7 +125,8 @@
           REPEAT
             IF ItemChargeAssgntSales."Qty. to Assign" <> 0 THEN BEGIN
               ItemChargeAssgntSales2 := ItemChargeAssgntSales;
-              ItemChargeAssgntSales2."Qty. to Assign" := ROUND(QtyFactor * ItemChargeAssgntSales2."Qty. to Assign",0.00001);
+              ItemChargeAssgntSales2."Qty. to Assign" :=
+                ROUND(QtyFactor * ItemChargeAssgntSales2."Qty. to Assign",UOMMgt.QtyRndPrecision);
               SalesLine2.SETRANGE("Return Receipt No.",ReturnRcptLine."Document No.");
               SalesLine2.SETRANGE("Return Receipt Line No.",ReturnRcptLine."Line No.");
               IF SalesLine2.FIND('-') THEN
@@ -155,7 +155,7 @@
                   ReturnRcptLine2.SETCURRENTKEY("Return Order No.","Return Order Line No.");
                   ReturnRcptLine2.SETRANGE("Return Order No.",ItemChargeAssgntSales."Applies-to Doc. No.");
                   ReturnRcptLine2.SETRANGE("Return Order Line No.",ItemChargeAssgntSales."Applies-to Doc. Line No.");
-                  ReturnRcptLine2.SETRANGE("Document No.",ReturnRcptLine."Document No.");
+                  ReturnRcptLine2.SETFILTER(Quantity,'<>0');
                   IF ReturnRcptLine2.FINDFIRST THEN BEGIN
                     SalesLine2.SETCURRENTKEY("Document Type","Shipment No.","Shipment Line No.");
                     SalesLine2.SETRANGE("Document Type","Document Type"::"Credit Memo");
@@ -180,7 +180,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@3(ReturnReceiptHeader@1000 : Record 6660;ReturnReceiptLine@1001 : Record 6661;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
+    LOCAL PROCEDURE OnAfterCreateInvLines@4(SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@3(VAR ReturnReceiptHeader@1000 : Record 6660;VAR ReturnReceiptLine@1001 : Record 6661;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
     BEGIN
     END;
 

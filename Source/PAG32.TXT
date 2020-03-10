@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -35,9 +35,10 @@
                                  ItemList.SETTABLEVIEW(Rec);
                                  ItemList.SETRECORD(Rec);
                                  ItemList.LOOKUPMODE := TRUE;
-                                 IF ItemList.RUNMODAL = ACTION::LookupOK THEN
+                                 IF ItemList.RUNMODAL = ACTION::LookupOK THEN BEGIN
                                    ItemList.GETRECORD(Rec);
-                                 CurrPage.CLOSE;
+                                   CurrPage.CLOSE;
+                                 END;
                                END;
                                 }
     }
@@ -74,6 +75,236 @@
                            ENU=Specifies the price for one unit of the item.];
                 ApplicationArea=#All;
                 SourceExpr="Unit Price" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel aus einem Katalogartikel erstellt wurde.;
+                           ENU=Specifies that the item was created from a catalog item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created From Nonstock Item";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Lagerhaltungsdaten für diesen Artikel vorhanden sind.;
+                           ENU=Specifies that a stockkeeping unit exists for this item.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Stockkeeping Unit Exists";
+                Visible=FALSE }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Produktionsbestellung an, in der der Artikel verwendet wird.;
+                           ENU=Specifies the number of the production routing that the item is used in.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Routing No." }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wo der Artikel im Lager zu finden ist. Dies dient nur Informationszwecken.;
+                           ENU=Specifies where to find the item in the warehouse. This is informational only.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Kostenfluss des Artikels erfasst ist und ob ein tatsächlicher oder budgetierter Wert gebucht und in der Kostenberechnung verwendet wird.;
+                           ENU=Specifies how the item's cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Costing Method";
+                Visible=FALSE }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Einstandspreis des Artikels automatisch oder manuell reguliert wurde.;
+                           ENU=Specifies whether the item's unit cost has been adjusted, either automatically or manually.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cost is Adjusted";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Schätzung verwendet und zu einem späteren Zeitpunkt mit Abweichung angepasst wird. Er wird in der Regel in Montage oder Fertigung verwendet, wenn Kosten abweichen können.;
+                           ENU=Specifies the unit cost that is used as an estimation to be adjusted with variances later. It is typically used in assembly and production where costs can vary.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Standard Cost";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerwert pro Einheit des Artikels an.;
+                           ENU=Specifies the cost per unit of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Cost" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den letzten EK-Preis an, der für diesen Artikel bezahlt wurde.;
+                           ENU=Specifies the most recent direct unit cost that was paid for the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Direct Cost";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beziehung zwischen den Feldern "Einstandspreis", "VK-Preis" und "DB %" für diesen Artikel an.;
+                           ENU=Specifies the relationship between the Unit Cost, Unit Price, and Profit Percentage fields associated with this item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Price/Profit Calculation";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gewinnspanne an, mit der Sie den Artikel verkaufen möchten. Sie können einen Deckungsbeitrag in Prozent manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" eingeben lassen.;
+                           ENU=Specifies the profit margin that you want to sell the item at. You can enter a profit percentage manually or have it entered according to the Price/Profit Calculation field];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Profit %";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Verknüpfungen zwischen den Geschäftstransaktionen, die für den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um Beträge für diese Artikelart zu gruppieren.;
+                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inventory Posting Group";
+                Visible=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an. Verknüpft Geschäftstransaktionen für den Artikel, die Ressource oder den Betrag im Hauptbuch mit der Finanzbuchhaltung, um die MwSt.-Beträge zu erfassen, die sich aus dem Handel mit dem betreffenden Datensatz ergeben.;
+                           ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Artikelgruppencode an, der als Kriterium verwendet werden kann, um einen Skonto zu gewähren, wenn der Artikel an einen bestimmten Debitor verkauft wird.;
+                           ENU=Specifies an item group code that can be used as a criterion to grant a discount when the item is sold to a certain customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Disc. Group";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Kreditors an, der diesen Artikel standardmäßig liefert.;
+                           ENU=Specifies the vendor code of who supplies this item by default.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Item No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Zollposition des Artikels an.;
+                           ENU=Specifies a code for the item's tariff number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tariff No.";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Suchbegriff an, mit dem der Artikel in Listen zu finden ist.;
+                           ENU=Specifies a search description that you use to find the item in lists.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Search Description";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels als absoluten Betrag an.;
+                           ENU=Specifies the item's indirect cost as an absolute amount.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Overhead Rate";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Indirect Cost %";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
+                           ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Category Code";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Transaktionen mit dem Artikel nicht gebucht werden können, z. B. weil sich der Artikel in Quarantäne befindet.;
+                           ENU=Specifies that transactions with the item cannot be posted, for example, because the item is in quarantine.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Blocked;
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikelkarte zuletzt geändert wurde.;
+                           ENU=Specifies when the item card was last modified.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den beim Verkauf des Artikels verwendeten Einheitencode an.;
+                           ENU=Specifies the unit of measure code used when you sell the item.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Unit of Measure";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
+                           ENU=Specifies the type of supply order created by the planning system when the item needs to be replenished.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Replenishment System";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den beim Kauf des Artikels verwendeten Einheitencode an.;
+                           ENU=Specifies the unit of measure code used when you purchase the item.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purch. Unit of Measure";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
+                           ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Lead Time Calculation";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
+                           ENU=Specifies if additional orders for any related components are calculated.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Manufacturing Policy";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Verbrauch des Artikels (Komponente) berechnet und in Produktionsprozessen abgewickelt wird. Manuell: Geben Sie den Verbrauch manuell in das Verbrauchs Buch.-Blatt ein, und buchen Sie ihn. Vorwärts: Bucht den Verbrauch automatisch entsprechend den Fertigungsauftragskomponentenzeilen zu Beginn des ersten Arbeitsgangs. Rückwärts: Berechnet und bucht automatisch den Verbrauch entsprechend den Fertigungsauftragskomponentenzeilen am Ende des Fertigungsauftrags. Kommiss. + Vorwärts/Kommiss. + Rückwärts: Variationen mit Logistik.;
+                           ENU=Specifies how consumption of the item (component) is calculated and handled in production processes. Manual: Enter and post consumption in the consumption journal manually. Forward: Automatically posts consumption according to the production order component lines when the first operation starts. Backward: Automatically calculates and posts consumption according to the production order component lines when the production order is finished. Pick + Forward / Pick + Backward: Variations with warehousing.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Flushing Method";
+                Visible=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Standardbestellfluss verwendet wird, um diesen Montageartikel zu liefern.;
+                           ENU=Specifies which default order flow is used to supply this assembly item.];
+                ApplicationArea=#Assembly;
+                SourceExpr="Assembly Policy";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Artikel in der Lieferkette nachverfolgt werden.;
+                           ENU=Specifies how items are tracked in the supply chain.];
+                ApplicationArea=#ItemTracking;
+                SourceExpr="Item Tracking Code";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Standard-Abgrenzungsvorlage;
+                           ENU=Default Deferral Template];
+                ToolTipML=[DEU=Gibt die Standardvorlage an, die regelt, wie Einnahmen und Ausgaben von den Perioden des Auftretens abgegrenzt werden.;
+                           ENU=Specifies the default template that governs how to defer revenues and expenses to the periods when they occurred.];
+                ApplicationArea=#Suite;
+                SourceExpr="Default Deferral Template Code";
+                Importance=Additional;
+                Visible=FALSE }
 
   }
   CODE

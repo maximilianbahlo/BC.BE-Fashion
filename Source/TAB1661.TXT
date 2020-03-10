@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                                                       Account Type=CONST(Posting));
                                                    CaptionML=[DEU=Sachkonto;
                                                               ENU=G/L Account] }
-    { 4   ;   ;G/L Account Name    ;Text30        ;FieldClass=FlowField;
+    { 4   ;   ;G/L Account Name    ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("G/L Account".Name WHERE (No.=FIELD(G/L Account)));
                                                    CaptionML=[DEU=Sachkontoname;
                                                               ENU=G/L Account Name];

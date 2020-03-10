@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -353,12 +353,18 @@
 
     LOCAL PROCEDURE SetNextNo@10(GenJournalBatchNoSeries@1002 : Code[20]);
     VAR
+      GenJournalLine@1000 : Record 81;
       NoSeriesMgt@1001 : Codeunit 396;
     BEGIN
       IF GenJournalBatchNoSeries = '' THEN
         NextDocNo := ''
       ELSE BEGIN
-        NextDocNo := NoSeriesMgt.GetNextNo(GenJournalBatchNoSeries,PostingDate,FALSE);
+        GenJournalLine.SETRANGE("Journal Template Name",JournalTemplateName);
+        GenJournalLine.SETRANGE("Journal Batch Name",JournalBatchName);
+        IF GenJournalLine.FINDLAST THEN
+          NextDocNo := INCSTR(GenJournalLine."Document No.")
+        ELSE
+          NextDocNo := NoSeriesMgt.GetNextNo(GenJournalBatchNoSeries,PostingDate,FALSE);
         CLEAR(NoSeriesMgt);
       END;
     END;

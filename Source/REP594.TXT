@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -298,6 +298,7 @@
       CurrExchRate@1010 : Record 330;
       CompanyInfo@1011 : Record 79;
       Currency@1024 : Record 4;
+      UOMMgt@1018 : Codeunit 5402;
       StartDate@1013 : Date;
       EndDate@1014 : Date;
       IndirectCostPctReq@1015 : Decimal;
@@ -358,7 +359,7 @@
 
         VALIDATE("Item No.");
         "Source Type" := "Source Type"::"Item Entry";
-        VALIDATE(Quantity,ROUND(ABS(Quantity),0.00001));
+        VALIDATE(Quantity,ROUND(ABS(Quantity),UOMMgt.QtyRndPrecision));
         IF AmountInclItemCharges THEN
           VALIDATE("Cost Regulation %",IndirectCostPctReq)
         ELSE
@@ -529,6 +530,7 @@
                 ItemLedgEntry2.SETRANGE("Order Type","Order Type"::Transfer);
                 ItemLedgEntry2.SETRANGE("Order No.","Order No.");
                 ItemLedgEntry2.SETFILTER("Country/Region Code",'%1 | %2','',CompanyInfo."Country/Region Code");
+                ItemLedgEntry2.SETFILTER("Location Code",'<>%1','');
                 IF ItemLedgEntry2.FINDSET THEN
                   REPEAT
                     Location.GET(ItemLedgEntry2."Location Code");

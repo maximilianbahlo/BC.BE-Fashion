@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTableView=WHERE(Document Type=CONST(Blanket Order));
     PageType=List;
     UsageCategory=History;
-    CardPageID=Blanket Purch. Order Archives;
+    CardPageID=Blanket Purchase Order Archive;
     ActionList=ACTIONS
     {
       { 33      ;0   ;ActionContainer;

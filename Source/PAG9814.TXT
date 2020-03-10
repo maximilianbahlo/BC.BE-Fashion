@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
+    Permissions=TableData 2000000130=rimd;
     CaptionML=[DEU=Gerätekarte;
                ENU=Device Card];
     SourceTable=Table2000000130;

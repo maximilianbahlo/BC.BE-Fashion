@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -127,7 +127,13 @@
     LOCAL PROCEDURE PrintReceive@1(PurchHeader@1000 : Record 38);
     VAR
       PurchRcptHeader@1001 : Record 120;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintReceive(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PurchRcptHeader."No." := PurchHeader."Last Receiving No.";
       PurchRcptHeader.SETRECFILTER;
       PurchRcptHeader.PrintRecords(FALSE);
@@ -136,7 +142,13 @@
     LOCAL PROCEDURE PrintInvoice@4(PurchHeader@1000 : Record 38);
     VAR
       PurchInvHeader@1001 : Record 122;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintInvoice(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF PurchHeader."Last Posting No." = '' THEN
         PurchInvHeader."No." := PurchHeader."No."
       ELSE
@@ -148,7 +160,13 @@
     LOCAL PROCEDURE PrintShip@5(PurchHeader@1000 : Record 38);
     VAR
       ReturnShptHeader@1001 : Record 6650;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintShip(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ReturnShptHeader."No." := PurchHeader."Last Return Shipment No.";
       ReturnShptHeader.SETRECFILTER;
       ReturnShptHeader.PrintRecords(FALSE);
@@ -157,7 +175,13 @@
     LOCAL PROCEDURE PrintCrMemo@6(PurchHeader@1000 : Record 38);
     VAR
       PurchCrMemoHdr@1001 : Record 124;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintCrMemo(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF PurchHeader."Last Posting No." = '' THEN
         PurchCrMemoHdr."No." := PurchHeader."No."
       ELSE
@@ -183,6 +207,26 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetReport@11(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintInvoice@17(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintCrMemo@18(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintReceive@14(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintShip@16(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

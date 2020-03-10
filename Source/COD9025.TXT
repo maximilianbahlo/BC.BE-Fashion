@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -129,7 +129,13 @@
       FileMgt@1004 : Codeunit 419;
       FileName@1003 : Text;
       ToFile@1002 : Text;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeRunDetailTrialBalanceReport(UseRequestPage,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       DetailTrialBalance.USEREQUESTPAGE(UseRequestPage);
 
       FileName := FileMgt.ServerTempFileName('xlsx');
@@ -139,6 +145,11 @@
       ToFile := ToFileNameTxt;
       DOWNLOAD(FileName,'',FileMgt.Magicpath,'',ToFile);
       ERASE(FileName);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunDetailTrialBalanceReport@8(UseRequestPage@1000 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -40,7 +40,6 @@
       DataListTxt@1025 : TextConst '@@@={Locked};DEU=DataList;ENU=DataList';
       TableDoesNotExistErr@1015 : TextConst 'DEU=Fehler beim Importieren der Tabelle %1: Tabelle ist nicht in der Datenbank vorhanden.;ENU=An error occurred while importing the %1 table. The table does not exist in the database.';
       WrongFileTypeErr@1018 : TextConst 'DEU=Die angegebene Datei konnte nicht importiert werden, da es sich um keine gültige RapidStart-Paketdatei handelt.;ENU=The specified file could not be imported because it is not a valid RapidStart package file.';
-      ExportFromWksht@1019 : Boolean;
       RecordProgressTxt@1022 : TextConst '@@@="%1=The name of the table being imported.";DEU=%1 Datensätze importieren;ENU=Import %1 records';
       AddPrefixMode@1033 : Boolean;
       WorkingFolder@1023 : Text;
@@ -146,6 +145,36 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
+    LOCAL PROCEDURE AddDimPackageFields@41(VAR ConfigPackageTable@1001 : Record 8613;RecordNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    VAR
+      ConfigPackageField@1002 : Record 8616;
+      TempConfigPackageField@1005 : TEMPORARY Record 8616;
+      Dimension@1004 : Record 348;
+      i@1003 : Integer;
+      DimsAsColumns@1006 : Boolean;
+    BEGIN
+      IF NOT (ConfigMgt.IsDimSetIDTable(ConfigPackageTable."Table ID") OR ConfigMgt.IsDefaultDimTable(ConfigPackageTable."Table ID")) THEN
+        EXIT;
+      i := 1;
+      IF Dimension.FINDSET THEN
+        REPEAT
+          ConfigPackageMgt.InsertPackageField(
+            TempConfigPackageField,ConfigPackageTable."Package Code",ConfigPackageTable."Table ID",ConfigMgt.DimensionFieldID + i,
+            Dimension.Code,Dimension."Code Caption",TRUE,FALSE,FALSE,TRUE);
+          IF FieldNodeExists(RecordNode,GetElementName(TempConfigPackageField."Field Name")) THEN BEGIN
+            ConfigPackageField := TempConfigPackageField;
+            ConfigPackageField.INSERT;
+            DimsAsColumns := TRUE;
+            i := i + 1;
+          END;
+        UNTIL Dimension.NEXT = 0;
+
+      IF DimsAsColumns THEN BEGIN
+        ConfigPackageTable."Dimensions as Columns" := TRUE;
+        ConfigPackageTable.MODIFY;
+      END;
+    END;
+
     [External]
     PROCEDURE ApplyPackageFilter@7(ConfigPackageTable@1001 : Record 8613;VAR RecRef@1000 : RecordRef);
     VAR
@@ -231,7 +260,7 @@
               END;
             UNTIL ConfigPackageField.NEXT = 0;
 
-          IF ConfigPackageTable."Dimensions as Columns" AND ExcelMode AND ExportFromWksht THEN
+          IF ConfigPackageTable."Dimensions as Columns" AND ExcelMode THEN
             AddDimensionFields(ConfigPackageField,RecRef,PackageXML,RecordNode,FieldNode,TRUE);
           ExportMetadata := FALSE;
         UNTIL RecRef.NEXT = 0
@@ -254,7 +283,7 @@
               AddFieldAttributes(ConfigPackageField,FieldNode);
           UNTIL ConfigPackageField.NEXT = 0;
 
-        IF ConfigPackageTable."Dimensions as Columns" AND ExcelMode AND ExportFromWksht THEN
+        IF ConfigPackageTable."Dimensions as Columns" AND ExcelMode THEN
           AddDimensionFields(ConfigPackageField,RecRef,PackageXML,RecordNode,FieldNode,FALSE);
       END;
     END;
@@ -604,6 +633,7 @@
       RecordNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       FieldNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       Value@1006 : Text;
+      IsTableInserted@1011 : Boolean;
     BEGIN
       IF (TableID > 0) AND (NOT ConfigPackageTable.GET(PackageCode,TableID)) THEN BEGIN
         IF NOT ExcelMode THEN BEGIN
@@ -669,6 +699,7 @@
             END;
             ConfigPackageTable.INIT;
             ConfigPackageTable.INSERT(TRUE);
+            IsTableInserted := TRUE;
           END;
           PackageCode := ConfigPackageTable."Package Code";
         END;
@@ -703,6 +734,8 @@
                     ConfigPackageField.MODIFY;
                   END;
                 UNTIL Field.NEXT = 0;
+              IF IsTableInserted THEN
+                AddDimPackageFields(ConfigPackageTable,RecordNode);
             END;
           END;
         END;
@@ -1065,7 +1098,8 @@
     [External]
     PROCEDURE SetExportFromWksht@17(NewExportFromWksht@1000 : Boolean);
     BEGIN
-      ExportFromWksht := NewExportFromWksht;
+      // Obsolete method
+      CLEAR(NewExportFromWksht);
     END;
 
     [External]

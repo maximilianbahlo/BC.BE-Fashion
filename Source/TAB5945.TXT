@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
                                                    CaptionML=[DEU=Lösungsanleitungsnr.;
                                                               ENU=Troubleshooting No.];
                                                    NotBlank=Yes }
-    { 4   ;   ;Troubleshooting Description;Text50 ;FieldClass=FlowField;
+    { 4   ;   ;Troubleshooting Description;Text100;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Troubleshooting Header".Description WHERE (No.=FIELD(Troubleshooting No.)));
                                                    CaptionML=[DEU=Lösungsanleitungsbeschreibung;
                                                               ENU=Troubleshooting Description];

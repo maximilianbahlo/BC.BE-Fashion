@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -77,6 +77,7 @@
 
                                  ReservMgt.CopySign(NewQtyReservedThisLine,QtyToReserve);
                                  IF NewQtyReservedThisLine <> 0 THEN BEGIN
+                                   OnBeforeCreateReservation(ReservEntry,"Lot No.","Serial No.");
                                    IF ABS(NewQtyReservedThisLine) > ABS(QtyToReserve) THEN BEGIN
                                      CreateReservation(QtyToReserve);
                                      MaxQtyToReserve := MaxQtyToReserve - QtyToReserve;
@@ -589,6 +590,11 @@
 
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnAfterUpdateReservMgt@6();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateReservation@12(ReservationEntry@1000 : Record 337;LotNo@1001 : Code[50];SerialNo@1002 : Code[50]);
     BEGIN
     END;
 

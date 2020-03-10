@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -183,7 +183,7 @@
     { 36  ;4   ;Field     ;
                 CaptionML=[DEU=Zuschreibung;
                            ENU=Appreciation];
-                ToolTipML=[DEU=Legt die Summe fest, die für Abschreibungen gilt.;
+                ToolTipML=[DEU=Legt die Summe fest, die für Zuschreibungen gilt.;
                            ENU=Specifies the sum that applies to appreciations.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=LastAppreciation }
@@ -246,7 +246,7 @@
     { 12  ;4   ;Field     ;
                 CaptionML=[DEU=Zuschreibung;
                            ENU=Appreciation];
-                ToolTipML=[DEU=Legt die Summe fest, die für Abschreibungen gilt.;
+                ToolTipML=[DEU=Legt die Summe fest, die für Zuschreibungen gilt.;
                            ENU=Specifies the sum that applies to appreciations.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Appreciation2;

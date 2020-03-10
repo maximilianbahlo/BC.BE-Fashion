@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -26,6 +26,17 @@
                                                    CaptionML=[DEU=Datum;
                                                               ENU=Date];
                                                    NotBlank=Yes }
+    { 6   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 7   ;   ;Job Task No.        ;Code20        ;TableRelation="Job Task"."Job Task No." WHERE (Job No.=FIELD(Job No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job Task No.] }
+    { 9   ;   ;Cause of Absence Code;Code10       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code Abwesenheitsgrund;
+                                                              ENU=Cause of Absence Code] }
     { 15  ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -39,6 +50,9 @@
     { 21  ;   ;Employee No         ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mitarbeiternr.;
                                                               ENU=Employee No] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID] }
     { 5407;   ;Unit of Measure Code;Code10        ;TableRelation="Unit of Measure";
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -74,6 +88,9 @@
                                                    CaptionML=[DEU=Datum/Uhrzeit letzte Änderung;
                                                               ENU=Last Modified Date Time];
                                                    Editable=No }
+    { 8002;   ;Job Id              ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einzelvorgangskennung;
+                                                              ENU=Job Id] }
     { 9032;   ;Unit of Measure Id  ;GUID          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einheitenkennung;
                                                               ENU=Unit of Measure Id] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -288,7 +288,9 @@
         IF BankAccReconLine."Account No." = '' THEN
           ERROR(LineNoTAppliedErr,BankAccReconLine."Transaction Date",BankAccReconLine."Transaction Text");
         BankAcc.GET(BankAccReconLine."Bank Account No.");
+
         INIT;
+        SetSuppressCommit(TRUE);
         "Document Type" := "Document Type"::Payment;
 
         IF IsRefund(BankAccReconLine) THEN
@@ -315,6 +317,8 @@
 
         "Applies-to ID" := BankAccReconLine.GetAppliesToID;
       END;
+
+      OnPostPaymentApplicationsOnAfterInitGenJnlLine(GenJnlLine,BankAccReconLine);
 
       IsApplied := FALSE;
       WITH AppliedPmtEntry DO
@@ -417,15 +421,21 @@
       BankAccStmt@1001 : Record 275;
       BankAccStmtLine@1000 : Record 276;
       BankAccReconLine@1003 : Record 274;
+      BankAccStmtExists@1004 : Boolean;
     BEGIN
+      BankAccStmtExists := BankAccStmt.GET(BankAccRecon."Bank Account No.",BankAccRecon."Statement No.");
+      BankAccStmt.INIT;
+      BankAccStmt.TRANSFERFIELDS(BankAccRecon);
+      IF BankAccStmtExists THEN
+        BankAccStmt."Statement No." := GetNextStatementNoAndUpdateBankAccount(BankAccRecon."Bank Account No.");
       IF BankAccReconLine.LinesExist(BankAccRecon) THEN
         REPEAT
           BankAccStmtLine.TRANSFERFIELDS(BankAccReconLine);
+          BankAccStmtLine."Statement No." := BankAccStmt."Statement No.";
           BankAccStmtLine.INSERT;
           BankAccReconLine.ClearDataExchEntries;
         UNTIL BankAccReconLine.NEXT = 0;
 
-      BankAccStmt.TRANSFERFIELDS(BankAccRecon);
       OnBeforeBankAccStmtInsert(BankAccStmt,BankAccRecon);
       BankAccStmt.INSERT;
     END;
@@ -543,6 +553,21 @@
       END;
     END;
 
+    LOCAL PROCEDURE GetNextStatementNoAndUpdateBankAccount@52(BankAccountNo@1000 : Code[20]) : Code[20];
+    VAR
+      BankAccount@1001 : Record 270;
+    BEGIN
+      WITH BankAccount DO BEGIN
+        GET(BankAccountNo);
+        IF "Last Statement No." <> '' THEN
+          "Last Statement No." := INCSTR("Last Statement No.")
+        ELSE
+          "Last Statement No." := '1';
+        MODIFY;
+      END;
+      EXIT(BankAccount."Last Statement No.");
+    END;
+
     LOCAL PROCEDURE IsRefund@6(BankAccReconLine@1000 : Record 274) : Boolean;
     BEGIN
       WITH BankAccReconLine DO
@@ -560,6 +585,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostedPmtReconInsert@13(VAR PostedPaymentReconHdr@1000 : Record 1295;BankAccReconciliation@1001 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostPaymentApplicationsOnAfterInitGenJnlLine@16(VAR GenJournalLine@1000 : Record 81;BankAccReconciliationLine@1001 : Record 274);
     BEGIN
     END;
 

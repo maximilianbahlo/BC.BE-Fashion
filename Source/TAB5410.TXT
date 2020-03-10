@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -110,8 +110,6 @@
   KEYS
   {
     {    ;Status,Prod. Order No.,Requested Only,Routing No.,Routing Reference No.,Operation No.,Line No.;
-                                                   SumIndexFields=Allocated Time,Needed Time;
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Prod. Order No.,Routing No.,Routing Reference No.,Operation No.,Status,Line No.,Requested Only }
     {    ;Status,Prod. Order No.,Active,Requested Only,Routing No. }
@@ -132,6 +130,8 @@
     {    ;Worksheet Template Name,Worksheet Batch Name,Worksheet Line No.,Operation No.,Date,Starting Time;
                                                    MaintainSQLIndex=No }
     {    ;Worksheet Line No.,Operation No.         }
+    {    ;Status,Prod. Order No.,Type,No.,Work Center No.,Date,Requested Only;
+                                                   SumIndexFields=Allocated Time,Needed Time }
   }
   FIELDGROUPS
   {

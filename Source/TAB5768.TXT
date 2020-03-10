@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -199,8 +199,6 @@
   KEYS
   {
     {    ;Source Template Name,Source Name/No.,Source Line No.,Line No.;
-                                                   SumIndexFields=Qty. to Cross-Dock,Qty. to Cross-Dock (Base);
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Item No.,Location Code                  ;SumIndexFields=Qty. to Cross-Dock,Qty. to Cross-Dock (Base),Qty. Needed,Qty. Needed (Base) }
     {    ;From Source Type,From Source Subtype,From Source No.,From Source Line No.,From Source Subline No.;
@@ -218,6 +216,7 @@
   {
     VAR
       CrossDockQtyExceedsReceiptQtyErr@1001 : TextConst 'DEU=Die Summe der Felder "Menge für Zuordnung" und "Menge in Zuordnung (Basis)" darf den Wert im Feld "Menge akt. Lieferung" in der Wareneingangszeile nicht übersteigen.;ENU=The sum of the Qty. to Cross-Dock and Qty. Cross-Docked (Base) fields must not exceed the value in the Qty. to Receive field on the warehouse receipt line.';
+      UOMMgt@1000 : Codeunit 5402;
       QtyOnCrossdockAllUomBase@1006 : Decimal;
       NotUsed@1003 : Decimal;
 
@@ -262,7 +261,7 @@
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("To-Src. Qty. per Unit of Meas.");
-      EXIT(ROUND(Qty * "To-Src. Qty. per Unit of Meas.",0.00001));
+      EXIT(ROUND(Qty * "To-Src. Qty. per Unit of Meas.",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CalcQty@2(QtyBase@1000 : Decimal;QtyPerUOM@1001 : Decimal) : Decimal;
@@ -273,7 +272,7 @@
         QtyPerUOM := 1;
       Discriminant := QtyBase MOD QtyPerUOM;
       IF Discriminant = 0 THEN
-        EXIT(ROUND(QtyBase / QtyPerUOM,0.00001));
+        EXIT(ROUND(QtyBase / QtyPerUOM,UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CalcQtyToHandleBase@3(TemplateName@1000 : Code[10];NameNo@1001 : Code[20];LineNo@1002 : Integer) QtyToHandleBase@1004 : Decimal;

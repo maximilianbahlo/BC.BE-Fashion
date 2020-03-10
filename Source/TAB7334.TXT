@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -301,6 +301,7 @@
       Text002@1004 : TextConst 'DEU="%1 = %2 ist weniger als %3 = %4.\Möchten Sie die %5 wirklich löschen?";ENU="%1 = %2 is less than the %3 = %4.\Do you really want to delete the %5?"';
       Text003@1000 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
       Text004@1006 : TextConst 'DEU=darf nicht der %1 des %2es sein;ENU=must not be the %1 of the %2';
+      UOMMgt@1012 : Codeunit 5402;
       LastLineNo@1011 : Integer;
       HideValidationDialog@1008 : Boolean;
       Text005@1007 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=Nothing to handle.';
@@ -327,7 +328,7 @@
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE GetLocation@1(LocationCode@1000 : Code[10]);

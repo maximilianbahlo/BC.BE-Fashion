@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -181,7 +181,7 @@
       FormatAddr@1000 : Codeunit 365;
       LabelFormat@1001 : '36 x 70 mm (3 columns),37 x 70 mm (3 columns),36 x 105 mm (2 columns),37 x 105 mm (2 columns)';
       AddrFormat@1002 : 'Home Address,Current Alternative Address';
-      EmployeeAddr@1003 : ARRAY [3,8] OF Text[50];
+      EmployeeAddr@1003 : ARRAY [3,8] OF Text[100];
       NoOfRecords@1004 : Integer;
       RecordNo@1005 : Integer;
       NoOfColumns@1006 : Integer;

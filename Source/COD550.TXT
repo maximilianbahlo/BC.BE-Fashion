@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
     VAR
       VATRateChangeSetup@1001 : Record 550;
       VATRateChangeConversion@1000 : Record 551;
+      UOMMgt@1020 : Codeunit 5402;
       ProgressWindow@1002 : Dialog;
       Text0001@1003 : TextConst 'DEU="Tabelle wird verarbeitet...   #1#####################################  ";ENU="Progressing Table #1#####################################  "';
       Text0002@1004 : TextConst 'DEU="Datensatz wird verarbeitet... #2############ von #3####################  ";ENU="Progressing Record #2############ of #3####################  "';
@@ -591,7 +592,7 @@
                 NewItemChargeAssignmentSales."Line No." := GetNextItemChrgAssSaleLineNo(OldItemChargeAssignmentSales);
                 NewItemChargeAssignmentSales."Applies-to Doc. Line No." := NewLineNo;
                 NewItemChargeAssignmentSales."Qty. to Assign" :=
-                  ROUND(QtyRemainder / SalesLine.Quantity * SalesLine."Outstanding Quantity",0.00001);
+                  ROUND(QtyRemainder / SalesLine.Quantity * SalesLine."Outstanding Quantity",UOMMgt.QtyRndPrecision);
                 IF SalesLine."Quantity Shipped" - SalesLine."Quantity Invoiced" = 0 THEN
                   NewItemChargeAssignmentSales."Qty. to Assign" := QtyRemainder;
                 NewItemChargeAssignmentSales."Amount to Assign" :=
@@ -925,7 +926,7 @@
                 NewItemChargeAssignmentPurch."Line No." := GetNextItemChrgAssPurchLineNo(OldItemChargeAssignmentPurch);
                 NewItemChargeAssignmentPurch."Applies-to Doc. Line No." := NewLineNo;
                 NewItemChargeAssignmentPurch."Qty. to Assign" :=
-                  ROUND(QtyRemainder / PurchaseLine.Quantity * PurchaseLine."Outstanding Quantity",0.00001);
+                  ROUND(QtyRemainder / PurchaseLine.Quantity * PurchaseLine."Outstanding Quantity",UOMMgt.QtyRndPrecision);
                 IF PurchaseLine."Quantity Received" - PurchaseLine."Quantity Invoiced" = 0 THEN
                   NewItemChargeAssignmentPurch."Qty. to Assign" := QtyRemainder;
                 NewItemChargeAssignmentPurch."Amount to Assign" :=

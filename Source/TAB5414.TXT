@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -67,6 +67,8 @@
       ProdOrderCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT ProdOrderCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,ProdOrderCommentLine);
     END;
 
     LOCAL PROCEDURE CheckFinishedOrder@2();
@@ -78,6 +80,11 @@
       IF NOT IsHandled THEN
         IF Status = Status::Finished THEN
           ERROR(Text000,Status,TABLECAPTION);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@4(VAR ProdOrderCommentLineRec@1000 : Record 5414;VAR ProdOrderCommentLineFilter@1001 : Record 5414);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,8 @@
                 END;
 
     OnPostReport=BEGIN
+                   OnBeforePostReport;
+
                    JobCalcBatches.EndCreateInvoice(NoOfInvoices);
 
                    OnAfterPostReport(NoOfInvoices);
@@ -123,6 +125,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeJobTaskOnAfterGetRecord@3(JobTask@1000 : Record 1001;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostReport@4();
     BEGIN
     END;
 

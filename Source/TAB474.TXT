@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04,NOT;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -66,20 +66,6 @@
     { 18  ;   ;Error Call Stack    ;BLOB          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Fehleraufrufliste;
                                                               ENU=Error Call Stack] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
-                                                              ENU=Error Notification sent];
-                                                   Description=FN NOT }
-    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
-                                                              ENU=Success Notification sent];
-                                                   Description=FN NOT }
   }
   KEYS
   {
@@ -93,10 +79,10 @@
   CODE
   {
     VAR
-      Text001@1001 : TextConst 'DEU=Keine Fehlermeldung vorhanden.;ENU=There is no error message.';
-      Text002@1000 : TextConst 'DEU=Möchten Sie Aufgabenwarteschlangen-Protokolleinträge löschen?;ENU=Are you sure that you want to delete job queue log entries?';
-      Text003@1002 : TextConst 'DEU=Als Fehler gekennzeichnet von %1.;ENU=Marked as Error by %1.';
-      Text004@1003 : TextConst 'DEU=Nur Posten mit dem Status ''In Bearbeitung'' können als Fehler gekennzeichnet werden.;ENU=Only entries with status In Progress can be marked as Error.';
+      NoErrorMessageTxt@1001 : TextConst 'DEU=Keine Fehlermeldung vorhanden.;ENU=There is no error message.';
+      ConfirmDeletingEntriesQst@1000 : TextConst 'DEU=Möchten Sie Aufgabenwarteschlangen-Protokolleinträge löschen?;ENU=Are you sure that you want to delete job queue log entries?';
+      ErrorMessageMarkedByTxt@1002 : TextConst '@@@="%1 = User id";DEU=Von %1 als Fehler markiert.;ENU=Marked as an error by %1.';
+      OnlyEntriesInProgressCanBeMarkedErr@1003 : TextConst 'DEU=Nur Posten mit dem Status "In Bearbeitung" können als Fehler gekennzeichnet werden.;ENU=Only entries with the status In Progress can be marked as errors.';
       DeletingMsg@1004 : TextConst 'DEU=Posten werden gelöscht...;ENU=Deleting Entries...';
       DeletedMsg@1005 : TextConst 'DEU="<ph id=""1"" /> Posten wurden gelöscht.";ENU=Entries have been deleted.';
       Window@1006 : Dialog;
@@ -120,7 +106,7 @@
     [External]
     PROCEDURE DeleteEntries@3(DaysOld@1000 : Integer);
     BEGIN
-      IF NOT CONFIRM(Text002) THEN
+      IF NOT CONFIRM(ConfirmDeletingEntriesQst) THEN
         EXIT;
       Window.OPEN(DeletingMsg);
       SETFILTER(Status,'<>%1',Status::"In Process");
@@ -140,7 +126,7 @@
     BEGIN
       e := GetErrorMessage;
       IF e = '' THEN
-        e := Text001;
+        e := NoErrorMessageTxt;
       MESSAGE(e);
     END;
 
@@ -158,9 +144,9 @@
       ErrorMessage@1002 : Text;
     BEGIN
       IF Status <> Status::"In Process" THEN
-        ERROR(Text004);
+        ERROR(OnlyEntriesInProgressCanBeMarkedErr);
 
-      ErrorMessage := STRSUBSTNO(Text003,USERID);
+      ErrorMessage := STRSUBSTNO(ErrorMessageMarkedByTxt,USERID);
       OnBeforeMarkAsError(Rec,JobQueueEntry,ErrorMessage);
 
       IF JobQueueEntry.GET(ID) THEN
@@ -213,9 +199,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-    }
     END.
   }
 }

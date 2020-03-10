@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -98,6 +98,7 @@
                                                                 END;
                                                                 VALIDATE("Job Task No.",'');
                                                                 UpdateApproverID;
+                                                                UpdateJobId;
                                                               END;
 
                                                    CaptionML=[DEU=Projektnr.;
@@ -214,12 +215,19 @@
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangskennung;
+                                                              ENU=Job Id] }
   }
   KEYS
   {
     {    ;Time Sheet No.,Line No.                 ;Clustered=Yes }
     {    ;Type                                     }
     {    ;Time Sheet No.,Status,Posted             }
+    {    ;Type,Job No.                             }
   }
   FIELDGROUPS
   {
@@ -369,6 +377,21 @@
     BEGIN
       IF Resource."Privacy Blocked" THEN
         ERROR(PrivacyBlockedErr,Resource."No.");
+    END;
+
+    PROCEDURE UpdateJobId@10();
+    VAR
+      Job@1000 : Record 167;
+    BEGIN
+      IF "Job No." = '' THEN BEGIN
+        CLEAR("Job Id");
+        EXIT;
+      END;
+
+      IF NOT Job.GET("Job No.") THEN
+        EXIT;
+
+      "Job Id" := Job.Id;
     END;
 
     BEGIN
