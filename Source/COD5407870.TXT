@@ -1,0 +1,82 @@
+﻿OBJECT Codeunit 5407870 C_5704_TransOrderPostShip_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.09.19;
+    Time=11:30:24;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5704,OnBeforePostItemJournalLine)]
+    LOCAL PROCEDURE OnBeforePostItemJournalLine_FN@5079200(VAR ItemJournalLine@5079200 : Record 83;TransferLine@5079201 : Record 5741;TransferShipmentHeader@5079202 : Record 5744;TransferShipmentLine@5079203 : Record 5745;CommitIsSuppressed@5079204 : Boolean);
+    VAR
+      ItemJnlLineFunctions_LC@5079205 : Codeunit 5079447;
+    BEGIN
+      // beterna CLI 28.06.19
+      // FN Felder auf Item Jnl Line übertragen
+      ItemJnlLineFunctions_LC.OnBeforePostItemJournalLine_FN(ItemJournalLine,TransferLine);
+    END;
+
+    [EventSubscriber(Codeunit,5704,OnAfterCreateItemJnlLine)]
+    LOCAL PROCEDURE OnAfterCreateItemJnlLine_FN@5079201(VAR ItemJournalLine@5079201 : Record 83;TransferLine@5079202 : Record 5741;TransferShipmentHeader@5079203 : Record 5744;TransferShipmentLine@5079204 : Record 5745);
+    VAR
+      ItemJnlLineFunctions_LC@5079200 : Codeunit 5079447;
+    BEGIN
+      // beterna CLI 28.06.19
+      // FN Felder auf Item Jnl Line übertragen
+      ItemJnlLineFunctions_LC.OnAfterCreateItemJnlLine_FN(ItemJournalLine,TransferLine,TransferShipmentLine);
+    END;
+
+    [EventSubscriber(Codeunit,5704,OnBeforeCheckDimValuePosting)]
+    LOCAL PROCEDURE OnBeforeCheckDimValuePosting_FN@5079202(TransferHeader@5079200 : Record 5740;TransferLine@5079201 : Record 5741;VAR IsHandled@5079202 : Boolean);
+    VAR
+      DimensionMgtFunctions_LC@5079203 : Codeunit 5079409;
+    BEGIN
+      // beterna CLI 17.07.19
+      // FN Dimensionsbehandlung
+      DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader,TransferLine,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,5704,OnBeforeTransferOrderPostShipment)]
+    LOCAL PROCEDURE OnBeforeTransferOrderPostShipment_FN@5079203(VAR TransferHeader@5079200 : Record 5740;CommitIsSuppressed@5079201 : Boolean);
+    VAR
+      TransferHeaderFunctions_LC@5079202 : Codeunit 5079405;
+    BEGIN
+      // beterna CLI 24.07.19
+      // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten
+      TransferHeaderFunctions_LC.CheckAndPostAsSalesShipment(TransferHeader);
+
+      // Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
+      TransferHeaderFunctions_LC.CheckDirectTransferWithFN(TransferHeader);
+    END;
+
+    [EventSubscriber(Codeunit,5704,OnBeforePostItem)]
+    LOCAL PROCEDURE OnBeforePostItem_FN@5079204(VAR TransferShipmentHeader@5079200 : Record 5744;VAR IsHandled@5079201 : Boolean);
+    VAR
+      TransferHeaderFunctions_LC@5079202 : Codeunit 5079405;
+    BEGIN
+      // beterna CLI 24.07.19
+      // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
+      TransferHeaderFunctions_LC.CheckPostItemShipment(TransferShipmentHeader,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 18.06.19 Objekt angelegt
+      beterna CLI 28.06.19 Code-Isolierung: FN-Code aus COD5704 ausgelagert
+      beterna CLI 17.07.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+      beterna CLI 24.07.19 Code-Isolierung: FN-Code aus COD5704 ausgelagert
+      beterna CLI 13.09.2019 - EventFunction in Subscriber OnBeforePostItem_FN nach Upgrade auf BC140CU3 angepasst
+    }
+    END.
+  }
+}
+

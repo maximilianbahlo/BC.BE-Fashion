@@ -1,0 +1,283 @@
+﻿OBJECT Table 5232580 Fashion Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,IT,EMail;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Stapel;
+               ENU=Fashion Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Released Sales Quotes;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Quote),
+                                                                                           Status=FILTER(Released)));
+                                                   CaptionML=[DEU=Freigegebene Verkaufsangebote;
+                                                              ENU=Released Sales Quotes];
+                                                   Editable=No }
+    { 3   ;   ;Open Sales Orders   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Order),
+                                                                                           Status=FILTER(Open)));
+                                                   CaptionML=[DEU=Offene Verkaufsaufträge;
+                                                              ENU=Open Sales Orders];
+                                                   Editable=No }
+    { 4   ;   ;Released Sales Orders;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Order),
+                                                                                           Status=FILTER(Released)));
+                                                   CaptionML=[DEU=Freigegebene Verkaufsaufträge;
+                                                              ENU=Released Sales Orders];
+                                                   Editable=No }
+    { 5   ;   ;Released Purchase Orders;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Order),
+                                                                                              Status=FILTER(Released)));
+                                                   CaptionML=[DEU=Freigegebene Bestellungen;
+                                                              ENU=Released Purchase Orders];
+                                                   Editable=No }
+    { 6   ;   ;Overdue Sales Invoices;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Cust. Ledger Entry" WHERE (Document Type=FILTER(Invoice|Credit Memo),
+                                                                                                 Due Date=FIELD(Overdue Date Filter),
+                                                                                                 Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Überfällige Verkaufsrechnungen;
+                                                              ENU=Overdue Sales Invoices];
+                                                   Editable=No }
+    { 7   ;   ;SOs Shipped Not Invoiced;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=CONST(Order),
+                                                                                           Completely Shipped=CONST(Yes),
+                                                                                           Invoice=CONST(No)));
+                                                   CaptionML=[DEU=SOs - nicht fakt. Lieferungen;
+                                                              ENU=SOs Shipped Not Invoiced];
+                                                   Editable=No }
+    { 8   ;   ;Customers - Blocked ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Customer WHERE (Blocked=FILTER(<>' ')));
+                                                   CaptionML=[DEU=Debitoren - gesperrt;
+                                                              ENU=Customers - Blocked];
+                                                   Editable=No }
+    { 9   ;   ;Purchase Invoices Due Today;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Vendor Ledger Entry" WHERE (Document Type=FILTER(Invoice|Credit Memo),
+                                                                                                  Due Date=FIELD(Due Date Filter),
+                                                                                                  Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Heute fällige Einkaufsrechnungen;
+                                                              ENU=Purchase Invoices Due Today];
+                                                   Editable=No }
+    { 10  ;   ;Vendors - Payment on Hold;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Vendor WHERE (Blocked=FILTER(Payment)));
+                                                   CaptionML=[DEU=Kreditoren - Zahlung festgehalten;
+                                                              ENU=Vendors - Payment on Hold];
+                                                   Editable=No }
+    { 22  ;   ;Open Purchase Orders;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Order),
+                                                                                              Status=FILTER(Open)));
+                                                   CaptionML=[DEU=Offene Bestellungen;
+                                                              ENU=Open Purchase Orders];
+                                                   Editable=No }
+    { 23  ;   ;Released Sales Orders - Today;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Order),
+                                                                                           Status=FILTER(Released),
+                                                                                           Shipment Date=FIELD(Date Filter),
+                                                                                           Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Freigegebene Verkaufsaufträge - Heute;
+                                                              ENU=Released Sales Orders - Today];
+                                                   Editable=No }
+    { 24  ;   ;Posted Sales Shipments - Today;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Shipment Header" WHERE (Posting Date=FIELD(Date Filter2),
+                                                                                                    Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Gebuchte Verkaufslieferungen - Heute;
+                                                              ENU=Posted Sales Shipments - Today];
+                                                   Editable=No }
+    { 25  ;   ;Expected Purch. Orders - Today;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order),
+                                                                                              Status=FILTER(Released),
+                                                                                              Expected Receipt Date=FIELD(Date Filter),
+                                                                                              Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Erwartete Bestellungen - Heute;
+                                                              ENU=Expected Purchase Orders - Today];
+                                                   Editable=No }
+    { 26  ;   ;Posted Purch. Receipts - Today;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Purch. Rcpt. Header" WHERE (Posting Date=FIELD(Date Filter2),
+                                                                                                  Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Gebuchte Einkaufslieferungen - Heute;
+                                                              ENU=Posted Purchase Receipts - Today];
+                                                   Editable=No }
+    { 27  ;   ;Inventory Picks - Today;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Activity Header" WHERE (Type=FILTER(Invt. Pick),
+                                                                                                        Shipment Date=FIELD(Date Filter),
+                                                                                                        Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Lagerkommissionierungen - Heute;
+                                                              ENU=Inventory Picks - Today];
+                                                   Editable=No }
+    { 28  ;   ;Inventory Put-aways - Today;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Activity Header" WHERE (Type=FILTER(Invt. Put-away),
+                                                                                                        Shipment Date=FIELD(Date Filter),
+                                                                                                        Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Lagereinlagerungen - Heute;
+                                                              ENU=Inventory Put-aways - Today];
+                                                   Editable=No }
+    { 32  ;   ;Open Phys. Invt. Orders;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Phys. Invt. Order Header" WHERE (Status=CONST(Open)));
+                                                   CaptionML=[DEU=Inventuraufträge offen;
+                                                              ENU=Open Phys. Invt. Orders];
+                                                   Editable=No }
+    { 33  ;   ;Shipments - Today   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (Shipment Date=FIELD(Date Filter),
+                                                                                                        Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Lieferungen - Heute;
+                                                              ENU=Shipments - Today];
+                                                   Editable=No }
+    { 34  ;   ;Posted Shipments - Today;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Posted Whse. Shipment Header" WHERE (Posting Date=FIELD(Date Filter),
+                                                                                                           Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Gebuchte Lieferungen - Heute;
+                                                              ENU=Posted Shipments - Today];
+                                                   Editable=No }
+    { 35  ;   ;Expected Purchase Orders;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order),
+                                                                                              Status=FILTER(Released),
+                                                                                              Expected Receipt Date=FIELD(Date Filter),
+                                                                                              Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Erwartete Bestellungen;
+                                                              ENU=Expected Purchase Orders];
+                                                   Editable=No }
+    { 36  ;   ;Arrivals            ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Receipt Header" WHERE (Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Anlieferungen;
+                                                              ENU=Arrivals];
+                                                   Editable=No }
+    { 37  ;   ;Posted Receipts - Today;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Posted Whse. Receipt Header" WHERE (Posting Date=FIELD(Date Filter2),
+                                                                                                          Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Gebuchte Eingänge - Heute;
+                                                              ENU=Posted Receipts - Today];
+                                                   Editable=No }
+    { 38  ;   ;Picked Shipments - Today;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (Shipment Date=FIELD(Date Filter),
+                                                                                                        Location Code=FIELD(Location Filter),
+                                                                                                        Document Status=FILTER(Partially Picked|Completely Picked)));
+                                                   CaptionML=[DEU=Kommissionierte Lieferungen - Heute;
+                                                              ENU=Picked Shipments - Today];
+                                                   Editable=No }
+    { 39  ;   ;Return Orders       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Return Order)));
+                                                   CaptionML=[DEU=Einkaufsreklamationen;
+                                                              ENU=Return Orders];
+                                                   Editable=No }
+    { 201 ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Fälligkeitsdatumsfilter;
+                                                              ENU=Due Date Filter];
+                                                   Editable=No }
+    { 202 ;   ;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Überfälligkeits-Datumsfilter;
+                                                              ENU=Overdue Date Filter];
+                                                   Editable=No }
+    { 203 ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 204 ;   ;Date Filter2        ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter2;
+                                                              ENU=Date Filter2];
+                                                   Editable=No }
+    { 205 ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter];
+                                                   Editable=No }
+    { 300 ;   ;No. of Errors EMail Invoiced;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("E - Mail Document Entry" WHERE (Source Type=CONST(112),
+                                                                                                      E-Mail Sent=CONST(No),
+                                                                                                      Error E-Mail Send=CONST(Yes)));
+                                                   CaptionML=[DEU=Anzahl Rechnung E-Mail fehlerhafte;
+                                                              ENU=No. of Errors EMail Invoiced];
+                                                   Editable=No }
+    { 301 ;   ;No. of Errors EMail CrMemo;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("E - Mail Document Entry" WHERE (Source Type=CONST(114),
+                                                                                                      E-Mail Sent=CONST(No),
+                                                                                                      Error E-Mail Send=CONST(Yes)));
+                                                   CaptionML=[DEU=Anzahl Gutschrift E-Mail fehlerhafte;
+                                                              ENU=No. of Errors EMail CrMemo];
+                                                   Editable=No }
+    { 302 ;   ;No. of Open EMail Invoiced;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("E - Mail Document Entry" WHERE (Source Type=CONST(112),
+                                                                                                      E-Mail Sent=CONST(No),
+                                                                                                      Error E-Mail Send=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Rechnung E-Mail zu senden;
+                                                              ENU=No. of Open EMail Invoiced];
+                                                   Editable=No }
+    { 303 ;   ;No. of Open EMail Credit Memo;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("E - Mail Document Entry" WHERE (Source Type=CONST(114),
+                                                                                                      E-Mail Sent=CONST(No),
+                                                                                                      Error E-Mail Send=CONST(No)));
+                                                   CaptionML=[DEU=Anzahl Gutschriften E-Mail zu senden;
+                                                              ENU=No. of Open EMail Credit Memo];
+                                                   Editable=No }
+    { 1000;   ;Campaigns           ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Campaign);
+                                                   CaptionML=[DEU=Artikelaktionen;
+                                                              ENU=Campaigns];
+                                                   Editable=No }
+    { 1001;   ;Salesperson         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Salesperson/Purchaser);
+                                                   CaptionML=[DEU=Verkäufer;
+                                                              ENU=Salesperson];
+                                                   Editable=No }
+    { 2000;   ;Job Que Entry Ready ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Queue Entry" WHERE (Status=FILTER(Ready)));
+                                                   CaptionML=[DEU=Bereit Warteschlangenposten;
+                                                              ENU=Job Que Entry Ready];
+                                                   Description=FN IT;
+                                                   Editable=No }
+    { 2001;   ;Job Que Entry On Hold;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Queue Entry" WHERE (Status=FILTER(On Hold)));
+                                                   CaptionML=[DEU=Warten Warteschlangenposten;
+                                                              ENU=Job Que Entry On Hold];
+                                                   Description=FN IT;
+                                                   Editable=No }
+    { 2002;   ;Job Que Entry Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Queue Entry" WHERE (Status=FILTER(Error)));
+                                                   CaptionML=[DEU=Fehler Warteschlangenposten;
+                                                              ENU=Job Que Entry Error];
+                                                   Description=FN IT;
+                                                   Editable=No }
+    { 2003;   ;Job Que Entry In Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Queue Entry" WHERE (Status=FILTER(In Process)));
+                                                   CaptionML=[DEU=Bearbeitung Warteschlangenposten;
+                                                              ENU=Job Que Entry In Process];
+                                                   Description=FN IT;
+                                                   Editable=No }
+    { 2100;   ;Active Sessions     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Active Session" WHERE (Client Type=CONST(Windows Client)));
+                                                   CaptionML=[DEU=Aktive Sessions;
+                                                              ENU=Active Sessions];
+                                                   Description=FN IT BEDAV SF 22.04.15;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 06.05.2013 EDI FlowFields entfernt, es existiert eine separate Tabelle für diese
+      BEDAV SF 22.04.15 new field 2100
+      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+    }
+    END.
+  }
+}
+

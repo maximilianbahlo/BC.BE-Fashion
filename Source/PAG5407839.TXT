@@ -1,0 +1,62 @@
+﻿OBJECT Page 5407839 Collective Invoice List List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,RSL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Rechnungssammellisten;
+               ENU=Collective Invoice Lists];
+    SourceTable=Table5407837;
+    PageType=List;
+    CardPageID=Collective Invoice List Card;
+  }
+  CONTROLS
+  {
+    { 5079208;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079206;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Association No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Date Filter" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Bill-to Customer No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Document Date" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Canceled }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Status }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna MTH 11.10.2018 Objekt erstellt
+    }
+    END.
+  }
+}
+

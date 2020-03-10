@@ -1,0 +1,311 @@
+﻿OBJECT Table 5407839 Picking Proposal Batch Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Komm.-vorschlag Stapelverarb. Einrichtung;
+               ENU=Picking Proposal Batch Setup];
+    LookupPageID=Page5407853;
+    DrillDownPageID=Page5407853;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code;
+                                                              FRA=Code];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              FRA=Désignation] }
+    { 10  ;   ;Order Type (variable) Filter;Text50;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Auftragsartenfilter;
+                                                              ENU=Order Type (variable) Filter] }
+    { 11  ;   ;Shipment Date Formula;DateFormula  ;OnValidate=VAR
+                                                                TextManagement_LC@5079200 : Codeunit 41;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Warenausg.-Datumsformel;
+                                                              ENU=Shipment Date Formula] }
+    { 12  ;   ;Location Filter     ;Text50        ;TableRelation=Location;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 13  ;   ;Sell-to Customer Filter;Text50     ;TableRelation=Customer;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an Debitor Filter;
+                                                              ENU=Sell-to Customer Filter] }
+    { 14  ;   ;Customer Group Filter;Text50       ;TableRelation="Customer Group";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Kundengruppe Filter;
+                                                              ENU=Customer Group Filter] }
+    { 15  ;   ;Salesperson Code Filter;Text50     ;TableRelation=Salesperson/Purchaser;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verkäufercode Filter;
+                                                              ENU=Salesperson Code Filter] }
+    { 16  ;   ;Shipping Agent Code Filter;Text50  ;TableRelation="Shipping Agent";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Zusteller Code Filter;
+                                                              ENU=Shipping Agent Code Filter] }
+    { 17  ;   ;Shipment Method Filter;Text50      ;TableRelation="Shipment Method";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lieferbedingungscode Filter;
+                                                              ENU=Shipment Method Code Filter] }
+    { 18  ;   ;Currency Code Filter;Text50        ;TableRelation=Currency;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Währungscode Filter;
+                                                              ENU=Currency Code Filter] }
+    { 19  ;   ;Ship-to Country Code Filter;Text50 ;TableRelation=Country/Region;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode Filter;
+                                                              ENU=Ship-to Country/Region Code Filter] }
+    { 20  ;   ;Order Priority Filter;Text10       ;OnValidate=VAR
+                                                                CheckText_L@5079200 : Text;
+                                                                TestInt_L@5079201 : Integer;
+                                                              BEGIN
+                                                                IF "Order Priority Filter" <> '' THEN BEGIN
+                                                                  IF STRPOS("Order Priority Filter",'..') <> 0 THEN BEGIN
+                                                                    CheckText_L := DELCHR("Order Priority Filter",'=','.');
+                                                                  END ELSE
+                                                                    CheckText_L := "Order Priority Filter";
+
+                                                                  EVALUATE(TestInt_L,CheckText_L);
+                                                                  IF TestInt_L < 0 THEN
+                                                                    ERROR('');
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftrag Priorität Filter;
+                                                              ENU=Order Priority Filter] }
+    { 100 ;   ;Interval            ;Option        ;InitValue=Daily;
+                                                   OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Intervall;
+                                                              ENU=Interval];
+                                                   OptionCaptionML=[DEU=Täglich,Wöchentlich,Dekade,Monatlich;
+                                                                    ENU=Daily,Weekly,Decade,Monthly];
+                                                   OptionString=Daily,Weekly,Decade,Monthly }
+    { 101 ;   ;Special Day         ;Option        ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Spezieller Tag;
+                                                              ENU=Spezial Day];
+                                                   OptionCaptionML=[DEU=1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.;
+                                                                    ENU=1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.];
+                                                   OptionString=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31 }
+    { 102 ;   ;Monthly Interval    ;Option        ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Monatliches Intervall;
+                                                              ENU=Monthly Interval];
+                                                   OptionCaptionML=[DEU=Monatserster,Monatsletzter,Spezieller Tag,Monatsmitte und -ende;
+                                                                    ENU=First Day,Last Day,Special Day,Mid and end of month];
+                                                   OptionString=First Day,Last Day,Special Day,MidEndMonth }
+    { 103 ;   ;NextDocumentDate    ;Date          ;CaptionML=[DEU=Nächstes Belegdatum;
+                                                              ENU=Next Document Date];
+                                                   Editable=No }
+    { 104 ;   ;Monday              ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Montag;
+                                                              ENU=Monday] }
+    { 105 ;   ;Tuesday             ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Dienstag;
+                                                              ENU=Tuesday] }
+    { 106 ;   ;Wednesday           ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Mittwoch;
+                                                              ENU=Wednesday] }
+    { 107 ;   ;Thursday            ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Donnerstag;
+                                                              ENU=Thursday] }
+    { 108 ;   ;Friday              ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Freitag;
+                                                              ENU=Friday] }
+    { 109 ;   ;Saturday            ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Samstag;
+                                                              ENU=Saturday] }
+    { 110 ;   ;Sunday              ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Sonntag;
+                                                              ENU=Sunday] }
+    { 111 ;   ;Type                ;Option        ;InitValue=Customer;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Debitor,Vorlage;
+                                                                    ENU=Customer,Template];
+                                                   OptionString=Customer,Template }
+    { 112 ;   ;Create Whse.Ship for till %;Decimal;CaptionML=[DEU=Erstelle WA für Aufträge bis %;
+                                                              ENU=Create Whse.Ship for till %];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes }
+    { 120 ;   ;Active              ;Boolean       ;OnValidate=BEGIN
+                                                                CalcDates(Rec,WORKDATE,NextDocumentDate);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 121 ;   ;Processing Type     ;Option        ;CaptionML=[DEU=Verarbeitungart;
+                                                              ENU=Processing Type];
+                                                   OptionCaptionML=[DEU=Zuteilung vorschlagen,Zuteilung vorschl. u. Warenausg. errichten;
+                                                                    ENU=Allocation Proposal,Alloc. Prop. & Create Whse. Shipments];
+                                                   OptionString=Allocation Proposal,Alloc. Prop. and Create Whse. Shipments }
+    { 122 ;   ;Sequence            ;Integer       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Sequence];
+                                                   MinValue=0 }
+    { 200 ;   ;Last Executing      ;DateTime      ;CaptionML=[DEU=Letzte Ausführung;
+                                                              ENU=Last executing] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Sequence                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetDocumentDate@5079247(VAR PickingProposalBatchSetup_PT@5079200 : Record 5407839);
+    BEGIN
+      CalcDates(PickingProposalBatchSetup_PT,WORKDATE,PickingProposalBatchSetup_PT.NextDocumentDate);
+      PickingProposalBatchSetup_PT.MODIFY(FALSE);
+    END;
+
+    PROCEDURE IncreaseDocumentDate@5079205(VAR PickingProposalBatchSetup_PT@5079200 : Record 5407839);
+    BEGIN
+      CalcDates(PickingProposalBatchSetup_PT,PickingProposalBatchSetup_PT.NextDocumentDate+1,PickingProposalBatchSetup_PT.NextDocumentDate);
+      PickingProposalBatchSetup_PT.MODIFY(FALSE);
+    END;
+
+    PROCEDURE CalcDates@5079201(PickingProposalBatchSetup_PT@5079200 : Record 5407839;Date_P@5079202 : Date;VAR NextDocDate_P@63002 : Date) : Date;
+    VAR
+      Day_L@1117300000 : Integer;
+      Calctext_L@1117300002 : Text[250];
+      Text001_L@63001 : TextConst 'DEU=Unbekanntes Intervall;ENU=Unknown Interval';
+    BEGIN
+      CASE PickingProposalBatchSetup_PT.Interval OF
+        Interval::Daily: NextDocDate_P := Date_P;
+        Interval::Weekly:
+          BEGIN
+            IF NOT Monday AND
+               NOT Tuesday AND
+               NOT Wednesday AND
+               NOT Thursday AND
+               NOT Friday AND
+               NOT Saturday AND
+               NOT Sunday
+            THEN
+              NextDocDate_P := 0D
+            ELSE
+              NextDocDate_P := Date_P;
+
+            IF NextDocDate_P <> 0D THEN BEGIN
+              NextDocDate_P := 0D;
+              REPEAT
+                Day_L := DATE2DWY(Date_P,1);
+                CASE TRUE OF
+                  (Day_L = 1) AND Monday,
+                  (Day_L = 2) AND Tuesday,
+                  (Day_L = 3) AND Wednesday,
+                  (Day_L = 4) AND Thursday,
+                  (Day_L = 5) AND Friday,
+                  (Day_L = 6) AND Saturday,
+                  (Day_L = 7) AND Sunday: NextDocDate_P := Date_P;
+                  ELSE
+                    Date_P := Date_P + 1;
+                END;
+              UNTIL (Date_P >= CALCDATE('<+7D>',Date_P)) OR (NextDocDate_P <> 0D);
+              NextDocDate_P := Date_P;
+            END;
+          END;
+        Interval::Decade:
+          BEGIN
+            Day_L := DATE2DMY(Date_P,1);
+            CASE TRUE OF
+              ((Day_L >= 20) AND (DATE2DMY(Date_P,2) = 2)): NextDocDate_P := CALCDATE('<1M>',DMY2DATE(10,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3)));
+              Day_L < 10:                                   NextDocDate_P := DMY2DATE(10,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3));
+              Day_L < 20:                                   NextDocDate_P := DMY2DATE(20,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3));
+              Day_L < 30:                                   NextDocDate_P := DMY2DATE(30,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3));
+              ELSE                                          NextDocDate_P := CALCDATE('<1M>',DMY2DATE(10,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3)));
+            END;
+          END;
+        Interval::Monthly:
+          BEGIN
+            CASE PickingProposalBatchSetup_PT."Monthly Interval" OF
+              "Monthly Interval"::"Last Day": NextDocDate_P := CALCDATE('<CM>',Date_P);
+              "Monthly Interval"::"First Day":
+                BEGIN
+                  NextDocDate_P := CALCDATE('<-CM>',Date_P);
+                  IF NextDocDate_P < Date_P THEN
+                    NextDocDate_P := CALCDATE('<+1M>',NextDocDate_P);
+                END;
+              "Monthly Interval"::"Special Day":
+                BEGIN
+                  Calctext_L := '<-CM+'+DELCHR(FORMAT(PickingProposalBatchSetup_PT."Special Day"),'=','.')+'D-1D>';
+                  NextDocDate_P := CALCDATE(Calctext_L,Date_P);
+                  IF NextDocDate_P < Date_P THEN
+                    NextDocDate_P := CALCDATE('<+1M>',NextDocDate_P);
+                END;
+              "Monthly Interval"::MidEndMonth:
+                BEGIN
+                  Day_L := DATE2DMY(Date_P,1);
+                  CASE TRUE OF
+                    (Day_L < 14): NextDocDate_P := DMY2DATE(14,DATE2DMY(Date_P,2),DATE2DMY(Date_P,3));
+                    ELSE          NextDocDate_P := CALCDATE('<CM>',Date_P);
+                  END;
+                END;
+              ELSE ERROR(Text001_L);
+            END;
+          END;
+        ELSE ERROR(Text001_L);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 01.10.18 Objekt erstellt
+    }
+    END.
+  }
+}
+

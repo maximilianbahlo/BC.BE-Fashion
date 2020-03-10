@@ -1,0 +1,1262 @@
+﻿OBJECT Codeunit 134015 ERM Unreal VAT Option Last
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=rimd;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Unrealized VAT] [Last (Fully Paid)]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1005 : Codeunit 130000;
+      LibraryInventory@1009 : Codeunit 132201;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibraryPmtDiscSetup@1010 : Codeunit 131303;
+      LibrarySetupStorage@1011 : Codeunit 131009;
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryUtility@1008 : Codeunit 131000;
+      LibraryRandom@1004 : Codeunit 130440;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1000 : Boolean;
+      AmountError@1003 : TextConst 'ENU=%1 not updated correctly in %2, %3: %4.';
+      CumulativeVATAmount@1006 : TextConst 'ENU=CumulativeVATAmount must be equal to %1';
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Unreal VAT Option Last");
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Unreal VAT Option Last");
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERM.SetUnrealizedVAT(TRUE);
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Unreal VAT Option Last");
+    END;
+
+    [Test]
+    PROCEDURE PartialVATLastSales@27();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      SalesCrMemoLine@1002 : Record 115;
+    BEGIN
+      // Check the Partial VAT Amount Applied after posting Sales Credit Memo and making Refund against it.
+
+      // Create Sales Credit Memo and make Refund against it. Apply the Refund over Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UnrealizedVATSalesCrMemo(GenJournalLine,SalesCrMemoLine,VATPostingSetup);
+
+      // Verify: Verify that correct VAT Amount Applied in VAT Entry.
+      VerifyVATEntry(GenJournalLine,GenJournalLine.Amount - SalesCrMemoLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE RemainingVATLastSales@26();
+    VAR
+      VATPostingSetup@1003 : Record 325;
+      GenJournalLine@1002 : Record 81;
+      SalesCrMemoLine@1000 : Record 115;
+    BEGIN
+      // Check the Remaining VAT Amount Applied after posting Sales Credit Memo and making Refund twice against it.
+
+      // Create Sales Credit Memo and make Refund against it. Apply the Refund over Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UnrealizedVATSalesCrMemo(GenJournalLine,SalesCrMemoLine,VATPostingSetup);
+
+      // Make Refund again for the Credit Memo and then Apply Refund over Credit Memo.
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Refund,
+        SalesCrMemoLine."Sell-to Customer No.",GenJournalLine.Amount);
+      ApplyAndPostCustomerEntry(GenJournalLine."Document Type"::Refund,SalesCrMemoLine."Document No.",GenJournalLine."Document No.");
+
+      // Verify: Verify VAT Entries for Amount.
+      VerifyVATEntry(GenJournalLine,(SalesCrMemoLine."Amount Including VAT" - GenJournalLine.Amount));
+    END;
+
+    [Test]
+    PROCEDURE PartialVATLastPurchase@24();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GenJournalLine@1002 : Record 81;
+      PurchCrMemoLine@1001 : Record 125;
+    BEGIN
+      // Check the Partial VAT Amount Applied after posting Purchase Credit Memo and making Refund against it.
+
+      // Create Purchase Credit Memo and make Refund against it. Apply the Refund over Credit Memo.
+      Initialize;
+
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UnrealizedVATPurchaseCrMemo(GenJournalLine,PurchCrMemoLine,VATPostingSetup);
+
+      // Verify: Verify that correct VAT Amount Applied in VAT Entry.
+      VerifyVATEntry(GenJournalLine,GenJournalLine.Amount + PurchCrMemoLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE RemainingVATLastPurchase@23();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GenJournalLine@1002 : Record 81;
+      PurchCrMemoLine@1001 : Record 125;
+    BEGIN
+      // Check the Remaining VAT Amount Applied after posting Purchase Credit Memo and making Refund twice against it.
+
+      // Create Purchase Credit Memo and make Refund against it. Apply the Refund over Credit Memo.
+      Initialize;
+
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UnrealizedVATPurchaseCrMemo(GenJournalLine,PurchCrMemoLine,VATPostingSetup);
+
+      // Make Refund again for the Purchase Credit Memo and then Apply Refund over Credit Memo.
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,GenJournalLine."Document Type"::Refund,
+        PurchCrMemoLine."Buy-from Vendor No.",GenJournalLine.Amount);
+      ApplyAndPostVendorEntry(GenJournalLine."Document Type"::Refund,PurchCrMemoLine."Document No.",GenJournalLine."Document No.");
+
+      // Verify: Verify VAT Entries for Amount.
+      VerifyVATEntry(GenJournalLine,-(PurchCrMemoLine."Amount Including VAT" + GenJournalLine.Amount));
+    END;
+
+    [Test]
+    PROCEDURE NoVATLastFullyPaidSales@41();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      SalesInvoiceLine@1002 : Record 113;
+    BEGIN
+      // Check that no VAT Amount Applied after posting Sales Invoice and making Payment against it.
+
+      // Create Sales Invoice and make Payment against it. Apply the Payment over Invoice.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UnrealizedVATSalesInvoice(GenJournalLine,SalesInvoiceLine,VATPostingSetup);
+
+      // Verify: Verify that correct VAT Amount Applied in VAT Entry.
+      VerifyNoVATEntry(GenJournalLine);
+    END;
+
+    [Test]
+    PROCEDURE FullVATLastFullyPaidSales@13();
+    VAR
+      VATPostingSetup@1003 : Record 325;
+      GenJournalLine@1002 : Record 81;
+      SalesInvoiceLine@1001 : Record 113;
+    BEGIN
+      // Check that Full VAT Amount Applied after posting Sales Invoice and making Payment twice against it.
+
+      // Create Sales Invoice and make Payment against it. Apply the Payment over Invoice.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UnrealizedVATSalesInvoice(GenJournalLine,SalesInvoiceLine,VATPostingSetup);
+
+      // Make Payment again for the Sales Invoice and then Apply Payment over Invoice.
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Payment,
+        SalesInvoiceLine."Sell-to Customer No.",GenJournalLine.Amount);
+      ApplyAndPostCustomerEntry(GenJournalLine."Document Type"::Payment,SalesInvoiceLine."Document No.",GenJournalLine."Document No.");
+
+      // Verify: Verify VAT Entries for Amount.
+      VerifyVATEntry(GenJournalLine,-(SalesInvoiceLine."Amount Including VAT" - SalesInvoiceLine.Amount));
+    END;
+
+    [Test]
+    PROCEDURE NoVATLastFullyPaidPurchase@18();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      PurchInvLine@1002 : Record 123;
+    BEGIN
+      // Check that no VAT Amount Applied after posting Purchase Invoice and making Payment against it.
+
+      // Create Purchase Invoice and make Payment against it. Apply the Payment over Invoice.
+      Initialize;
+
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UnrealizedVATPurchaseInvoice(GenJournalLine,PurchInvLine,VATPostingSetup);
+
+      // Verify: Verify that no VAT Amount Applied in VAT Entry.
+      VerifyNoVATEntry(GenJournalLine);
+    END;
+
+    [Test]
+    PROCEDURE FullVATLastFullyPaidPurchase@15();
+    VAR
+      VATPostingSetup@1003 : Record 325;
+      GenJournalLine@1002 : Record 81;
+      PurchInvLine@1000 : Record 123;
+    BEGIN
+      // Covers Test Case: 125641, 125642.
+      // Check that Full VAT Amount Applied after posting Purchase Invoice and making Payment twice against it.
+
+      // Create Purchase Invoice and make Payment against it. Apply the Payment over Invoice.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UnrealizedVATPurchaseInvoice(GenJournalLine,PurchInvLine,VATPostingSetup);
+
+      // Make Payment again for the Purchase Invoice and then Apply Payment over Invoice.
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,GenJournalLine."Document Type"::Payment,
+        PurchInvLine."Buy-from Vendor No.",GenJournalLine.Amount);
+      ApplyAndPostVendorEntry(GenJournalLine."Document Type"::Payment,PurchInvLine."Document No.",GenJournalLine."Document No.");
+
+      // Verify: Verify the VAT Entries for Amount.
+      VerifyVATEntry(GenJournalLine,PurchInvLine."Amount Including VAT" - PurchInvLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE PartialPaymentLastFully@19();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      GenJournalLine@1000 : Record 81;
+      PaymentAmount@1004 : Decimal;
+      InvoiceAmount@1005 : Decimal;
+    BEGIN
+      // Check that no VAT Amount applied in VAT Entry after Posting General Journal Line with Document Type Invoice and
+      // making Partial Payment for Customer with Unrealized VAT Type - Last (Fully Paid).
+
+      // Create General Journal Line with document type Invoice and making partial payment against it.
+      Initialize;
+
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      InvoiceAmount := LibraryRandom.RandDec(1000,2);  // Use Random Number Generator for Amount.
+      PaymentAmount := InvoiceAmount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %");
+      SetupAndCreateGenJournalLine(GenJournalLine,VATPostingSetup,InvoiceAmount,PaymentAmount);
+
+      // Verify: Verify that no VAT Amount Applied in VAT Entry.
+      VerifyNoVATEntry(GenJournalLine);
+    END;
+
+    [Test]
+    PROCEDURE OverVATPaymentLastFully@30();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      GenJournalLine@1000 : Record 81;
+      PaymentAmount@1005 : Decimal;
+      InvoiceAmount@1006 : Decimal;
+      VATAmount@1002 : Decimal;
+    BEGIN
+      // Check that correct VAT Amount applied in VAT Entry after Posting General Journal Line with Document Type Invoice
+      // making Payment for Customer with Unrealized VAT Type - Last (Fully Paid).
+
+      // Create General Journal Line with document type Invoice and making partial Over Vat payment against it.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      InvoiceAmount := 100 + LibraryRandom.RandDec(1000,2);  // Use Random Number Generator for Amount.
+      VATAmount := ROUND(InvoiceAmount * VATPostingSetup."VAT %") / (100 + VATPostingSetup."VAT %");
+      PaymentAmount := VATAmount + InvoiceAmount + LibraryRandom.RandDec(10,2);
+      SetupAndCreateGenJournalLine(GenJournalLine,VATPostingSetup,InvoiceAmount,PaymentAmount);
+
+      // Verify: Verify that correct VAT Amount Applied in VAT Entry.
+      VerifyVATEntry(GenJournalLine,-VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE ClosePaymentUnrealVATLast@35();
+    VAR
+      GenJournalBatch@1008 : Record 232;
+      GenJournalLine@1003 : Record 81;
+      PaymentTerms@1006 : Record 3;
+      VATPostingSetup@1001 : Record 325;
+      GLEntry@1011 : Record 17;
+      PostedDocumentNo@1010 : Code[20];
+      CustomerNo@1004 : Code[20];
+      InvoiceAmount@1002 : Decimal;
+      PaymentAmount@1005 : Decimal;
+      CummulativeVATAmount@1007 : Decimal;
+      DiscountAmount@1009 : Decimal;
+    BEGIN
+      // Check that correct Amount applied in Customer Ledger Entry and G/L Entry and VAT Amount in VAT Entry after Posting General
+      // Journal Line with Document Type Invoice and making Full Payment for Customer with Unrealized VAT Type - Last.
+
+      // Setup: Update General Ledger and VAT Setup, and Create and post a General Journal Line.
+      Initialize;
+
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      LibraryERM.SetAddReportingCurrency(CreateCurrency);
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      UpdateVATPostingSetup(VATPostingSetup,TRUE);
+      CustomerNo := CreateCustomerPaymentTermCode(PaymentTerms,VATPostingSetup."VAT Bus. Posting Group");
+      InvoiceAmount := LibraryRandom.RandDec(1000,2);  // Use Random Number Generator for Amount.
+      DiscountAmount := ROUND(InvoiceAmount * PaymentTerms."Discount %" / 100);
+      PaymentAmount := InvoiceAmount - DiscountAmount;
+      CummulativeVATAmount :=
+        DiscountAmount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %") -
+        InvoiceAmount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %");
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account Type"::Customer,CustomerNo,
+        GenJournalLine."Document Type"::Invoice,InvoiceAmount);
+      GenJournalLine.VALIDATE("Bal. Account No.",FindGLAccountWithVAT(VATPostingSetup));
+      GenJournalLine.MODIFY(TRUE);
+      UpdateGeneralPostingSetup(GenJournalLine."Bal. Gen. Bus. Posting Group",GenJournalLine."Bal. Gen. Prod. Posting Group");
+      PostedDocumentNo := GenJournalLine."Document No.";
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise: Making payment against the invoice.
+      CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account Type"::Customer,CustomerNo,
+        GenJournalLine."Document Type"::Payment,-PaymentAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Verify: Verify that correct Amount, Amount(LCY), Remaining Amount, Remaining Amount(LCY) in Customer Ledger Entry, correct
+      // VAT Amount Applied in VAT Entry and correct Amount is posted in G/L Entry.
+      VerifyCustomerLedgerEntry(PostedDocumentNo,GenJournalLine."Document Type"::Invoice,InvoiceAmount,0);
+      VerifyGLEntry(
+        GLEntry,GenJournalLine."Document No.",GLEntry."Document Type"::Payment,PaymentAmount,
+        FindAdditionalCurrencyAmount(PaymentAmount));
+      VerifyCumulativeVATEntry(GenJournalLine,ROUND(CummulativeVATAmount));
+    END;
+
+    [Test]
+    PROCEDURE BelowVATPaymentUnrealVATLast@48();
+    VAR
+      GenJournalLine@1007 : Record 81;
+      VATPostingSetup@1005 : Record 325;
+      GLEntry@1000 : Record 17;
+      PostedDocumentNo@1010 : Code[20];
+      InvoiceAmount@1003 : Decimal;
+      PaymentAmount@1002 : Decimal;
+    BEGIN
+      // Check that correct Amount applied in Customer Ledger Entry and G/L Entry and no VAT Amount applied in VAT Entry after Posting
+      // General Journal Line with Document Type Invoice and making Payment(Below VAT) for Customer with Unrealized VAT Type - Last.
+      Initialize;
+      LibraryPmtDiscSetup.ClearAdjustPmtDiscInVATSetup;
+
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+
+      InvoiceAmount := LibraryRandom.RandDec(1000,2);  // Use Random Number Generator for Amount.
+      PaymentAmount := ROUND(InvoiceAmount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %"));
+      PostedDocumentNo := SetupAndCreateGenJournalLine(GenJournalLine,VATPostingSetup,InvoiceAmount,PaymentAmount);
+
+      // Verify: Verify that correct Amount, Amount(LCY), Remaining Amount, Remaining Amount(LCY) in Customer Ledger Entry and correct
+      // VAT Amount Applied in VAT Entry and correct Amount is posted in G/L Entry.
+      VerifyCustomerLedgerEntry(PostedDocumentNo,GenJournalLine."Document Type"::Invoice,InvoiceAmount,InvoiceAmount - PaymentAmount);
+      VerifyGLEntry(
+        GLEntry,GenJournalLine."Document No.",GLEntry."Document Type"::Payment,PaymentAmount,
+        FindAdditionalCurrencyAmount(PaymentAmount));
+      VerifyNoVATEntry(GenJournalLine);
+    END;
+
+    [Test]
+    PROCEDURE OverVATPaymentUnrealVATLast@47();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      GenJournalLine@1000 : Record 81;
+      GLEntry@1004 : Record 17;
+      PostedDocumentNo@1003 : Code[20];
+      PaymentAmount@1005 : Decimal;
+      InvoiceAmount@1006 : Decimal;
+      VATAmount@1002 : Decimal;
+    BEGIN
+      // Check that correct Amount applied in Customer Ledger Entry and G/L Entry and VAT Amount applied in VAT Entry after Posting
+      // General Journal Line with Document Type Invoice and making Payment(Above VAT) for Customer with Unrealized VAT Type - Last.
+      Initialize;
+      LibraryPmtDiscSetup.ClearAdjustPmtDiscInVATSetup;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      InvoiceAmount := LibraryRandom.RandDec(1000,2);  // Use Random Number Generator for Amount.
+      VATAmount := InvoiceAmount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %");
+      PaymentAmount := VATAmount + InvoiceAmount + LibraryRandom.RandDec(10,2);
+      PostedDocumentNo := SetupAndCreateGenJournalLine(GenJournalLine,VATPostingSetup,InvoiceAmount,PaymentAmount);
+
+      // Verify: Verify that correct Amount, Amount(LCY), Remaining Amount, Remaining Amount(LCY) in Customer Ledger Entry and correct
+      // VAT Amount Applied in VAT Entry and correct Amount is posted in G/L Entry.
+      VerifyCustomerLedgerEntry(PostedDocumentNo,GenJournalLine."Document Type"::Invoice,InvoiceAmount,0);
+      VerifyGLEntry(
+        GLEntry,GenJournalLine."Document No.",GLEntry."Document Type"::Payment,ROUND(PaymentAmount),
+        FindAdditionalCurrencyAmount(PaymentAmount));
+      VerifyVATEntry(GenJournalLine,-VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE ApplySalesCreditMemoTwice@146();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : Record 37;
+      GenJournalLine@1005 : Record 81;
+      CustLedgerEntry@1006 : Record 21;
+      DocumentNo@1007 : Code[20];
+      Amount@1008 : Decimal;
+    BEGIN
+      // Test VAT Entry after apply refund on Credit Memo twice for Customer with Unrealized VAT Type as Last.
+
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type Last.
+      // Create and post Sales Credit Memo, General Journal Line with Document Type as Refund and apply it on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Credit Memo",CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));
+
+      Amount := SalesLine.Quantity * SalesLine."Unit Price" * (1 + SalesLine."VAT %" / 100);
+
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // 2 is required for Partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',Amount / 2);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Again create and post General Journal Line with Document Type as Refund for Remaining Amount and apply it on
+      // Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',Amount - GenJournalLine.Amount);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify VAT Entry for Unrealized VAT.
+      VerifyVATEntry(GenJournalLine,Amount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %"));
+    END;
+
+    [Test]
+    PROCEDURE PartialVATPurchaseCreditMemo@110();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      // Test G/L Entry after Apply Refund on Credit Memo for Vendor with Unrealized VAT Type as Last.
+
+      PartialApplyCreditMemo('','',VATPostingSetup."Unrealized VAT Type"::Last);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue)]
+    PROCEDURE PartialCreditMemoWithCurrency@109();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      // Test G/L Entry after Apply Refund on Credit Memo for Vendor with Unrealized VAT Type as Last and Currency.
+
+      PartialApplyCreditMemo(CreateCurrency,CreateCurrency,VATPostingSetup."Unrealized VAT Type"::Last);
+    END;
+
+    LOCAL PROCEDURE PartialApplyCreditMemo@51(CurrencyCode@1010 : Code[10];CurrencyCode2@1011 : Code[10];UnrealizedVATType@1012 : Option);
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      GenJournalLine@1005 : Record 81;
+      GLEntry@1007 : Record 17;
+      VendorLedgerEntry@1006 : Record 25;
+      Amount@1008 : Decimal;
+      DocumentNo@1009 : Code[20];
+    BEGIN
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type Last.
+      // Create and post Purchase Credit Memo with currency.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,UnrealizedVATType);
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));
+
+      UpdatePurchaseHeader(PurchaseHeader,CurrencyCode);
+
+      Amount := PurchaseLine.Quantity * PurchaseLine."Direct Unit Cost" * (1 + PurchaseLine."VAT %" / 100);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create and post General Journal Line with Document Type as Refund with different Currency and apply it on Credit
+      // Memo. 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",CurrencyCode2,
+        -LibraryERM.ConvertCurrency(Amount,'',CurrencyCode,WORKDATE) / 2);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify Dtld Vendor Ledger Entry after apply Refund on Credit Memo.
+      LibraryERM.VerifyVendApplnWithZeroTransNo(
+        GenJournalLine."Document No.",GLEntry."Document Type"::Refund,-GenJournalLine."Amount (LCY)");
+    END;
+
+    [Test]
+    PROCEDURE ApplyPurchaseCreditMemoTwice@197();
+    BEGIN
+      // Test VAT Entry after Apply Refund on Credit Memo for Vendor Twice with Unrealized VAT Type as Last.
+
+      ApplyCreditMemoTwice('','');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue)]
+    PROCEDURE CreditMemoApplyTwiceCurrency@84();
+    BEGIN
+      // Test VAT Entry after Apply Refund on Credit Memo for Vendor Twice with Unrealized VAT Type as Last and Currency.
+
+      ApplyCreditMemoTwice(CreateCurrency,CreateCurrency);
+    END;
+
+    LOCAL PROCEDURE ApplyCreditMemoTwice@85(CurrencyCode@1010 : Code[10];CurrencyCode2@1007 : Code[10]);
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      GenJournalLine@1005 : Record 81;
+      VendorLedgerEntry@1006 : Record 25;
+      Amount@1008 : Decimal;
+      DocumentNo@1009 : Code[20];
+    BEGIN
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type Last. Create and
+      // post Purchase Credit Memo with Currency, General Journal Line with Document Type as Refund and apply it on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Last);
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));
+
+      UpdatePurchaseHeader(PurchaseHeader,CurrencyCode);
+
+      Amount := PurchaseLine.Quantity * PurchaseLine."Direct Unit Cost" * (1 + PurchaseLine."VAT %" / 100);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",CurrencyCode2,
+        -LibraryERM.ConvertCurrency(Amount,'',CurrencyCode,WORKDATE) / 2);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Again create and post General Journal Line with Document Type as Refund for Remaining Amount with different
+      // Currency and apply it on Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",CurrencyCode2,
+        GenJournalLine."Amount (LCY)" - LibraryERM.ConvertCurrency(Amount,'',CurrencyCode,WORKDATE));
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify VAT Entry for Unrealized VAT.
+      VerifyVATEntry(
+        GenJournalLine,
+        -ROUND(
+          LibraryERM.ConvertCurrency(Amount,CurrencyCode,CurrencyCode2,WORKDATE) *
+          VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %")));
+    END;
+
+    [Test]
+    PROCEDURE PartialVATSalesCreditMemo@50();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // Test G/L Entry after apply refund on Credit Memo for Customer with Unrealized VAT Type as Last.
+
+      PartialRefundSalesCreditMemo(VATPostingSetup."Unrealized VAT Type"::Last);
+    END;
+
+    [Test]
+    PROCEDURE PartialFullyVATSalesCreditMemo@28();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // Test G/L Entry after apply Refund on Credit Memo for Customer with Unrealized VAT Type as Last (Fully Paid).
+
+      PartialRefundSalesCreditMemo(VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+    END;
+
+    LOCAL PROCEDURE PartialRefundSalesCreditMemo@100(UnrealizedVATType@1009 : Option);
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : Record 37;
+      GenJournalLine@1005 : Record 81;
+      CustLedgerEntry@1006 : Record 21;
+      GLEntry@1007 : Record 17;
+      DocumentNo@1010 : Code[20];
+      Amount@1008 : Decimal;
+    BEGIN
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type as parameter.
+      // Create and post Sales Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,UnrealizedVATType);
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Credit Memo",CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));  // Use Random for Quantity.
+
+      Amount := SalesLine.Quantity * SalesLine."Unit Price" * (1 + SalesLine."VAT %" / 100);
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create and post General Journal Line with Document Type as Refund and apply it on Credit Memo.
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',Amount / 2);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify Dtld Customer Ledger Entry after apply Refund on Credit Memo.
+      LibraryERM.VerifyCustApplnWithZeroTransNo(
+        GenJournalLine."Document No.",GLEntry."Document Type"::Refund,-GenJournalLine."Amount (LCY)");
+    END;
+
+    [Test]
+    PROCEDURE ApplyPartialVATSalesCreditMemo@66();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : Record 37;
+      GenJournalLine@1005 : Record 81;
+      CustLedgerEntry@1006 : Record 21;
+      GLEntry@1007 : Record 17;
+      DocumentNo@1009 : Code[20];
+      Amount@1008 : Decimal;
+    BEGIN
+      // Test G/L Entry after apply Refund posted with partial VAT Amount covering on Credit Memo for Customer with Unrealized VAT
+      // Type as Last (Fully Paid).
+
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type Last
+      // (Fully Paid). Create and post Sales Credit Memo, General Journal Line with Document Type as Refund
+      // and apply it on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Credit Memo",CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));  // Use Random for Quantity.
+
+      Amount := SalesLine.Quantity * SalesLine."Unit Price" * (1 + SalesLine."VAT %" / 100);
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',Amount / 2);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Again create and post General Journal Line with Document Type as Refund with partial VAT Amount covering
+      // and apply it on Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',
+        Amount - GenJournalLine.Amount - LibraryUtility.GenerateRandomFraction);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify Dtld Customer Ledger Entry after apply Refund on Credit Memo.
+      LibraryERM.VerifyCustApplnWithZeroTransNo(
+        GenJournalLine."Document No.",GLEntry."Document Type"::Refund,-GenJournalLine."Amount (LCY)");
+    END;
+
+    [Test]
+    PROCEDURE ApplyFullyVATSalesCreditMemo@40();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : Record 37;
+      GenJournalLine@1005 : Record 81;
+      CustLedgerEntry@1006 : Record 21;
+      SalesCrMemoHeader@1010 : Record 114;
+      DocumentNo@1007 : Code[20];
+      Amount@1008 : Decimal;
+      RefundAmount@1009 : Decimal;
+    BEGIN
+      // Test G/L Entry after apply Refund posted with Full VAT Amount covering on Credit Memo for Customer with Unrealized VAT
+      // Type as Last (Fully Paid).
+
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type Last (Fully Paid).
+      // Create and post Sales Credit Memo, General Journal Line with Document Type as Refund twice firstly with
+      // partial Sales Credit Memo amount and secondly with partial VAT amount covering and apply both on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Credit Memo",CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));  // Use Random for Quantity.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      SalesCrMemoHeader.GET(DocumentNo);
+      SalesCrMemoHeader.CALCFIELDS("Amount Including VAT");
+      Amount := SalesCrMemoHeader."Amount Including VAT";
+
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',Amount / 2);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+      RefundAmount := GenJournalLine.Amount;
+
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',
+        Amount - RefundAmount - LibraryUtility.GenerateRandomFraction);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Create and post General Journal Line with Document Type as Refund with Full VAT amount covering and
+      // apply it on Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",'',
+        Amount - RefundAmount - GenJournalLine.Amount);
+      ApplyAndPostCustomerEntry(CustLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify VAT Entry after apply Refund on Credit Memo.
+      VerifyVATEntry(GenJournalLine,Amount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %"));
+    END;
+
+    [Test]
+    PROCEDURE PartialFullyPurchaseCreditMemo@70();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      // Test G/L Entry after Apply Refund on Credit Memo for Vendor with Unrealized VAT Type as Last (Fully Paid).
+
+      PartialApplyCreditMemo('','',VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+    END;
+
+    [Test]
+    PROCEDURE ApplyPartialPurchaseCreditMemo@88();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      GenJournalLine@1005 : Record 81;
+      VendorLedgerEntry@1006 : Record 25;
+      GLEntry@1007 : Record 17;
+      Amount@1008 : Decimal;
+      DocumentNo@1009 : Code[20];
+    BEGIN
+      // Test G/L Entry after apply Refund posted with partial VAT Amount covering on Credit Memo for Vendor with Unrealized VAT
+      // Type as Last (Fully Paid).
+
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type as Last
+      // (Fully Paid). Create and post Purchase Credit Memo, General Journal Line with Document Type as Refund
+      // and apply it on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));  // Use Random for Quantity.
+      UpdatePurchaseHeader(PurchaseHeader,'');
+      Amount := PurchaseLine.Quantity * PurchaseLine."Direct Unit Cost" * (1 + PurchaseLine."VAT %" / 100);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",'',-Amount / 2);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Again create and post General Journal Line with Document Type as Refund with partial VAT amount covering
+      // and apply it on Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",'',
+        LibraryUtility.GenerateRandomFraction - Amount - GenJournalLine.Amount);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify Dtld Vendor Ledger Entry after apply Refund on Credit Memo.
+      LibraryERM.VerifyVendApplnWithZeroTransNo(
+        GenJournalLine."Document No.",GLEntry."Document Type"::Refund,-GenJournalLine."Amount (LCY)");
+    END;
+
+    [Test]
+    PROCEDURE ApplyFullyPurchaseCreditMemo@125();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      GenJournalLine@1005 : Record 81;
+      VendorLedgerEntry@1006 : Record 25;
+      PurchCrMemoHdr@1007 : Record 124;
+      Amount@1008 : Decimal;
+      RefundAmount@1010 : Decimal;
+      DocumentNo@1009 : Code[20];
+    BEGIN
+      // Test G/L Entry after apply Refund posted with Full VAT Amount covering on Credit Memo for Vendor with Unrealized VAT
+      // Type as Last (Fully Paid).
+
+      // 1. Setup: Update Unrealized VAT as True on General Ledger Setup, VAT Posting Setup with Unrealized VAT Type as Last
+      // (Fully Paid). Create and post Purchase Credit Memo, General Journal Line with Document Type as Refund twice
+      // firstly with partial Sales Credit Memo amount and secondly with partial VAT amount covering and apply both on Credit Memo.
+      Initialize;
+      LibraryERM.FindUnrealVATPostingSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"Last (Fully Paid)");
+      UpdateVATPostingSetup(VATPostingSetup,FALSE);
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));  // Use Random for Quantity.
+      UpdatePurchaseHeader(PurchaseHeader,'');
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      PurchCrMemoHdr.GET(DocumentNo);
+      PurchCrMemoHdr.CALCFIELDS("Amount Including VAT");
+      Amount := PurchCrMemoHdr."Amount Including VAT";
+
+      // 2 is required for partial Refund.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",'',-Amount / 2);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+      RefundAmount := GenJournalLine.Amount;
+
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",'',
+        LibraryUtility.GenerateRandomFraction - Amount - RefundAmount);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 2. Exercise: Again create and post General Journal Line with Document Type as Refund with Full VAT amount covering
+      // and apply it on Credit Memo.
+      CreateAndPostGeneralJournal(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",'',
+        -Amount - RefundAmount - GenJournalLine.Amount);
+      ApplyAndPostVendorEntry(VendorLedgerEntry."Document Type"::Refund,DocumentNo,GenJournalLine."Document No.");
+
+      // 3. Verify: Verify VAT Entry for Unrealized VAT.
+      VerifyVATEntry(GenJournalLine,-Amount * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %"));
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostCustomerEntry@11(DocumentType@1004 : Option;PostedDocumentNo@1001 : Code[20];DocumentNo@1002 : Code[20]);
+    VAR
+      CustLedgerEntry@1003 : Record 21;
+      CustLedgerEntry2@1000 : Record 21;
+    BEGIN
+      // Apply Refund Entry on Posted Credit Memo.
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,DocumentType,DocumentNo);
+      CustLedgerEntry.CALCFIELDS("Remaining Amount");
+      LibraryERM.SetApplyCustomerEntry(CustLedgerEntry,CustLedgerEntry."Remaining Amount");
+
+      // Set Applies-to ID.
+      CustLedgerEntry2.SETRANGE("Document No.",PostedDocumentNo);
+      CustLedgerEntry2.FINDFIRST;
+      LibraryERM.SetAppliestoIdCustomer(CustLedgerEntry2);
+
+      // Post Application Entries.
+      LibraryERM.PostCustLedgerApplication(CustLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGeneralJournal@78(VAR GenJournalLine@1001 : Record 81;AccountType@1005 : Option;AccountNo@1003 : Code[20];CurrencyCode@1006 : Code[10];Amount@1004 : Decimal);
+    VAR
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      CreateGeneralJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::Refund,
+        AccountType,AccountNo,Amount);
+
+      // Value of Document No. is not important.
+      GenJournalLine.VALIDATE("Document No.",GenJournalLine."Journal Batch Name" + FORMAT(GenJournalLine."Line No."));
+      GenJournalLine.VALIDATE("Currency Code",CurrencyCode);
+      GenJournalLine.VALIDATE("Bal. Account Type",GenJournalLine."Bal. Account Type"::"G/L Account");
+      GenJournalLine.VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostVendorEntry@6(DocumentType@1003 : Option;PostedDocumentNo@1005 : Code[20];DocumentNo@1002 : Code[20]);
+    VAR
+      VendorLedgerEntry@1000 : Record 25;
+      VendorLedgerEntry2@1001 : Record 25;
+    BEGIN
+      // Apply Refund Entry on Posted Credit Memo.
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,DocumentType,DocumentNo);
+      VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+      LibraryERM.SetApplyVendorEntry(VendorLedgerEntry,VendorLedgerEntry."Remaining Amount");
+
+      // Set Applies-to ID.
+      VendorLedgerEntry2.SETRANGE("Document No.",PostedDocumentNo);
+      VendorLedgerEntry2.FINDFIRST;
+      LibraryERM.SetAppliestoIdVendor(VendorLedgerEntry2);
+
+      // Post Application Entries.
+      LibraryERM.PostVendLedgerApplication(VendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerApplyToOldest@46(VATBusPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer.VALIDATE("Application Method",Customer."Application Method"::"Apply to Oldest");
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustomerPaymentTermCode@42(VAR PaymentTerms@1001 : Record 3;VATBusPostingGroup@1003 : Code[20]) : Code[20];
+    VAR
+      Customer@1002 : Record 18;
+    BEGIN
+      Customer.GET(CreateCustomerApplyToOldest(VATBusPostingGroup));
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      Customer.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Customer.VALIDATE("Gen. Bus. Posting Group",FindGeneralPostingSetup);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItem@10(VATProdPostingGroup@1005 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Unit Price",10 * LibraryRandom.RandDec(100,2));  // Take Unit Price greater than 9 (Standard Value).
+      Item.VALIDATE("Last Direct Cost",Item."Unit Price");
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@31(VATBusPostingGroup@1002 : Code[20]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer."Block Payment Tolerance" := TRUE;
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCurrency@32() : Code[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      Currency.GET(LibraryERM.CreateCurrencyWithGLAccountSetup);
+      LibraryERM.CreateRandomExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateGenJournalLine@34(VAR GenJournalLine@1000 : Record 81;GenJournalBatch@1001 : Record 232;AccountType@1005 : Option;AccountNo@1002 : Code[20];DocumentType@1003 : Option;Amount@1004 : Decimal);
+    BEGIN
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,DocumentType,AccountType,AccountNo,Amount);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalBatch@94(VAR GenJournalBatch@1000 : Record 232);
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+    BEGIN
+      GenJournalTemplate.SETRANGE(Recurring,FALSE);
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplate.Type::General);
+      LibraryERM.FindGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+    END;
+
+    LOCAL PROCEDURE CreateVendor@43(VATBusPostingGroup@1002 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Vendor."Block Payment Tolerance" := TRUE;
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@7(VAR SalesHeader@1001 : Record 36;VATPostingSetup@1003 : Record 325;DocumentType@1000 : Option);
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // Create Sales Document with Random Quantity.
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));
+      IF DocumentType = SalesHeader."Document Type"::"Credit Memo" THEN
+        SalesLine.VALIDATE("Qty. to Ship",0);  // Qty. to Ship must be Zero in case of Sales Credit Memo Line.
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@21(VAR PurchaseHeader@1000 : Record 38;VATPostingSetup@1003 : Record 325;DocumentType@1001 : Option);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // Create Purchase Document with Random Quantity.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+      UpdatePurchaseHeader(PurchaseHeader,'');
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandDec(10,2));
+      IF DocumentType = PurchaseHeader."Document Type"::"Credit Memo" THEN
+        PurchaseLine.VALIDATE("Qty. to Receive",0);  // Qty. to Receive must be Zero in case of Purchase Credit Memo Line.
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostJournalLine@37(VAR GenJournalLine@1004 : Record 81;AccountType@1001 : Option;DocumentType@1000 : Option;AccountNo@1002 : Code[20];Amount@1005 : Decimal);
+    VAR
+      GenJournalBatch@1003 : Record 232;
+    BEGIN
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGenJournalLine(GenJournalLine,GenJournalBatch,AccountType,AccountNo,DocumentType,Amount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE FindAdditionalCurrencyAmount@67(Amount@1001 : Decimal) : Decimal;
+    BEGIN
+      EXIT(ROUND(LibraryERM.ConvertCurrency(ROUND(Amount),'',LibraryERM.GetAddReportingCurrency,WORKDATE)));
+    END;
+
+    LOCAL PROCEDURE FindAmountSalesCrMemo@9(VAR SalesCrMemoLine@1001 : Record 115;DocumentNo@1000 : Code[20]) : Decimal;
+    BEGIN
+      // Return Amount less than Sales Credit Memo VAT Amount to use it as partial Amount.
+      SalesCrMemoLine.SETRANGE("Document No.",DocumentNo);
+      SalesCrMemoLine.FINDFIRST;
+      EXIT(((SalesCrMemoLine.Amount * SalesCrMemoLine."VAT %") / 100) - LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE FindAmountPurchaseCrMemo@55(VAR PurchCrMemoLine@1001 : Record 125;DocumentNo@1000 : Code[20]) : Decimal;
+    BEGIN
+      // Return Amount less than Purchase Credit Memo VAT Amount to use it as partial Amount.
+      PurchCrMemoLine.SETRANGE("Document No.",DocumentNo);
+      PurchCrMemoLine.FINDFIRST;
+      EXIT(((PurchCrMemoLine.Amount * PurchCrMemoLine."VAT %") / 100) - LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE FindAmountSalesInvoice@22(VAR SalesInvoiceLine@1001 : Record 113;DocumentNo@1000 : Code[20]) : Decimal;
+    BEGIN
+      // Return Amount less than Sales Invoice VAT Amount to use it as partial Amount.
+      SalesInvoiceLine.SETRANGE("Document No.",DocumentNo);
+      SalesInvoiceLine.FINDFIRST;
+      EXIT(((SalesInvoiceLine.Amount * SalesInvoiceLine."VAT %") / 100) - LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE FindAmountPurchaseInvoice@20(VAR PurchInvLine@1001 : Record 123;DocumentNo@1000 : Code[20]) : Decimal;
+    BEGIN
+      // Return Amount less than Purchase Invoice VAT Amount to use it as partial Amount.
+      PurchInvLine.SETRANGE("Document No.",DocumentNo);
+      PurchInvLine.FINDFIRST;
+      EXIT(((PurchInvLine.Amount * PurchInvLine."VAT %") / 100) - LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE FindGLAccountWithVAT@29(VATPostingSetup@1000 : Record 325) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      EXIT(LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+    END;
+
+    LOCAL PROCEDURE FindGeneralPostingSetup@36() : Code[10];
+    VAR
+      GeneralPostingSetup@1001 : Record 252;
+    BEGIN
+      LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
+      GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := LibraryERM.CreateGLAccountNo;  // Using assignment to avoid error in ES.
+      GeneralPostingSetup.MODIFY(TRUE);
+      EXIT(GeneralPostingSetup."Gen. Bus. Posting Group");
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostingSetup@5(VAR VATPostingSetup@1000 : Record 325;AdjustForPaymentDisc@1002 : Boolean);
+    BEGIN
+      VATPostingSetup.VALIDATE("Sales VAT Unreal. Account",LibraryERM.CreateGLAccountNo);
+      VATPostingSetup.VALIDATE("Purch. VAT Unreal. Account",LibraryERM.CreateGLAccountNo);
+      VATPostingSetup."Adjust for Payment Discount" := AdjustForPaymentDisc;  // Using assignment to avoid error in ES.
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@38(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+    END;
+
+    LOCAL PROCEDURE SetupAndCreateGenJournalLine@1(VAR GenJournalLine@1000 : Record 81;VATPostingSetup@1005 : Record 325;InvoiceAmount@1001 : Decimal;PaymentAmount@1002 : Decimal) PostedDocumentNo : Code[20];
+    VAR
+      GenJournalBatch@1003 : Record 232;
+      CustomerNo@1006 : Code[20];
+    BEGIN
+      // Setup: Update General Ledger Setup and VAT Setup, Create and Post General Journal Line.
+      LibraryERM.SetAddReportingCurrency(CreateCurrency);
+      CustomerNo := CreateCustomerApplyToOldest(VATPostingSetup."VAT Bus. Posting Group");
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account Type"::Customer,CustomerNo,
+        GenJournalLine."Document Type"::Invoice,InvoiceAmount);
+      GenJournalLine.VALIDATE("Bal. Account No.",FindGLAccountWithVAT(VATPostingSetup));
+      GenJournalLine.MODIFY(TRUE);
+      PostedDocumentNo := GenJournalLine."Document No.";
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise: Making payment against the invoice.
+      CreateAndPostJournalLine(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Payment,CustomerNo,-PaymentAmount);
+    END;
+
+    LOCAL PROCEDURE UnrealizedVATSalesCrMemo@2(VAR GenJournalLine@1008 : Record 81;VAR SalesCrMemoLine@1001 : Record 115;VATPostingSetup@1004 : Record 325);
+    VAR
+      SalesHeader@1005 : Record 36;
+      PartialVATAmount@1002 : Decimal;
+      PostedDocumentNo@1006 : Code[20];
+    BEGIN
+      // Setup: Update General Ledger Setup and VAT Setup, Create and Post Sales Credit Memo.
+      CreateSalesDocument(SalesHeader,VATPostingSetup,SalesHeader."Document Type"::"Credit Memo");
+      PostedDocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Exercise: Make Refund against Credit Memo and Apply the Refund over Credit Memo.
+      PartialVATAmount := FindAmountSalesCrMemo(SalesCrMemoLine,PostedDocumentNo);
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Refund,
+        SalesHeader."Sell-to Customer No.",SalesCrMemoLine.Amount + PartialVATAmount);
+      ApplyAndPostCustomerEntry(GenJournalLine."Document Type"::Refund,PostedDocumentNo,GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE UnrealizedVATPurchaseCrMemo@4(VAR GenJournalLine@1008 : Record 81;VAR PurchCrMemoLine@1001 : Record 125;VATPostingSetup@1004 : Record 325);
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PartialVATAmount@1002 : Decimal;
+      PostedDocumentNo@1006 : Code[20];
+    BEGIN
+      // Setup: Update General Ledger Setup and VAT Setup, Create and Post Purchase Credit Memo.
+      CreatePurchaseDocument(PurchaseHeader,VATPostingSetup,PurchaseHeader."Document Type"::"Credit Memo");
+      PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Exercise: Make Refund against Purchase Credit Memo and Apply the Refund over Purchase Credit Memo.
+      PartialVATAmount := FindAmountPurchaseCrMemo(PurchCrMemoLine,PostedDocumentNo);
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,GenJournalLine."Document Type"::Refund,
+        PurchaseHeader."Buy-from Vendor No.",-(PurchCrMemoLine.Amount + PartialVATAmount));
+      ApplyAndPostVendorEntry(GenJournalLine."Document Type"::Refund,PostedDocumentNo,GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE UnrealizedVATSalesInvoice@12(VAR GenJournalLine@1008 : Record 81;VAR SalesInvoiceLine@1001 : Record 113;VATPostingSetup@1004 : Record 325);
+    VAR
+      SalesHeader@1005 : Record 36;
+      PartialVATAmount@1002 : Decimal;
+      PostedDocumentNo@1006 : Code[20];
+    BEGIN
+      // Setup: Update General Ledger Setup and VAT Setup, Create and Post Sales Invoice.
+      CreateSalesDocument(SalesHeader,VATPostingSetup,SalesHeader."Document Type"::Invoice);
+      PostedDocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Exercise: Make Payment against Sales Invoice and Apply the Payment over Sales Invoice.
+      PartialVATAmount := FindAmountSalesInvoice(SalesInvoiceLine,PostedDocumentNo);
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Payment,
+        SalesHeader."Sell-to Customer No.",-(SalesInvoiceLine.Amount + PartialVATAmount));
+      ApplyAndPostCustomerEntry(GenJournalLine."Document Type"::Payment,PostedDocumentNo,GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE UnrealizedVATPurchaseInvoice@3(VAR GenJournalLine@1008 : Record 81;VAR PurchInvLine@1001 : Record 123;VATPostingSetup@1004 : Record 325);
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PartialVATAmount@1002 : Decimal;
+      PostedDocumentNo@1006 : Code[20];
+    BEGIN
+      // Setup: Update General Ledger Setup and VAT Setup, Create and Post Purchase Invoice.
+      CreatePurchaseDocument(PurchaseHeader,VATPostingSetup,PurchaseHeader."Document Type"::Invoice);
+      PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Exercise: Make Payment against Purchase Invoice and Apply the Payment over Purchase Invoice.
+      PartialVATAmount := FindAmountPurchaseInvoice(PurchInvLine,PostedDocumentNo);
+      CreateAndPostJournalLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,GenJournalLine."Document Type"::Payment,
+        PurchaseHeader."Buy-from Vendor No.",PurchInvLine.Amount + PartialVATAmount);
+      ApplyAndPostVendorEntry(GenJournalLine."Document Type"::Payment,PostedDocumentNo,GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseHeader@60(VAR PurchaseHeader@1000 : Record 38;CurrencyCode@1001 : Code[10]);
+    BEGIN
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+
+      // Use Vendor Cr. Memo No. and Vendor Invoice No. as No. value is not important.
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralPostingSetup@63(GenBusPostingGroupCode@1001 : Code[20];GenProdPostingGroupCode@1002 : Code[20]);
+    VAR
+      GeneralPostingSetup@1000 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroupCode,GenProdPostingGroupCode);
+      // Using assignment to avoid error in ES.
+      GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := LibraryERM.CreateGLAccountNo;
+      GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := LibraryERM.CreateGLAccountNo;
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntry@17(GenJournalLine@1002 : Record 81;Amount@1004 : Decimal);
+    VAR
+      VATEntry@1001 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Bill-to/Pay-to No.",GenJournalLine."Account No.");
+      VATEntry.SETRANGE("Document No.",GenJournalLine."Document No.");
+      VATEntry.SETRANGE("Document Type",GenJournalLine."Document Type");
+      VATEntry.FINDFIRST;
+      Assert.AreNearlyEqual(
+        Amount,VATEntry.Amount,LibraryERM.GetAmountRoundingPrecision,STRSUBSTNO(AmountError,VATEntry.FIELDCAPTION(Amount),
+          VATEntry.TABLECAPTION,VATEntry.FIELDCAPTION("Entry No."),VATEntry."Entry No."));
+    END;
+
+    LOCAL PROCEDURE VerifyNoVATEntry@33(GenJournalLine@1002 : Record 81);
+    VAR
+      VATEntry@1000 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Bill-to/Pay-to No.",GenJournalLine."Account No.");
+      VATEntry.SETRANGE("Document No.",GenJournalLine."Document No.");
+      VATEntry.SETRANGE("Document Type",GenJournalLine."Document Type");
+      Assert.IsFalse(VATEntry.FINDFIRST,'VAT Entries must not exist.');
+    END;
+
+    LOCAL PROCEDURE VerifyCustomerLedgerEntry@44(DocumentNo@1001 : Code[20];DocumentType@1002 : Option;Amount@1003 : Decimal;RemainingAmount@1004 : Decimal);
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,DocumentType,DocumentNo);
+      CustLedgerEntry.CALCFIELDS(Amount,"Amount (LCY)","Remaining Amount","Remaining Amt. (LCY)");
+      CustLedgerEntry.TESTFIELD(Amount,Amount);
+      CustLedgerEntry.TESTFIELD("Amount (LCY)",Amount);
+      CustLedgerEntry.TESTFIELD("Remaining Amount",RemainingAmount);
+      CustLedgerEntry.TESTFIELD("Remaining Amt. (LCY)",RemainingAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@39(VAR GLEntry@1000 : Record 17;DocumentNo@1003 : Code[20];DocumentType@1002 : Option;Amount@1001 : Decimal;AdditionalCurrencyAmount@1005 : Decimal);
+    BEGIN
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("Document Type",DocumentType);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,Amount);
+      GLEntry.TESTFIELD("Additional-Currency Amount",AdditionalCurrencyAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyCumulativeVATEntry@45(GenJournalLine@1001 : Record 81;Amount@1000 : Decimal);
+    VAR
+      VATEntry@1002 : Record 254;
+      VATAmount@1003 : Decimal;
+    BEGIN
+      VATEntry.SETRANGE("Document No.",GenJournalLine."Document No.");
+      VATEntry.SETRANGE("Document Type",GenJournalLine."Document Type"::Payment);
+      VATEntry.FINDSET;
+      REPEAT
+        VATAmount += VATEntry.Amount;
+      UNTIL VATEntry.NEXT = 0;
+      Assert.AreNearlyEqual(
+        Amount,VATAmount,LibraryERM.GetAmountRoundingPrecision,STRSUBSTNO(CumulativeVATAmount,VATAmount));
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTrue@56(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

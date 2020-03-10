@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 5407741 C_5700_UserSetupManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.07.19;
+    Time=13:29:03;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5700,OnBeforeGetSalesFilter2)]
+    LOCAL PROCEDURE OnBeforeGetSalesFilter2_FN@5079200(UserCode@5079200 : Code[50];VAR UserLocation@5079201 : Code[10];VAR UserRespCenter@5079202 : Code[10];VAR IsHandled@5079203 : Boolean);
+    VAR
+      UserSetupMgtFunctions_LC@5079205 : Codeunit 5138670;
+    BEGIN
+      // beterna CLI 16.07.19
+
+      UserSetupMgtFunctions_LC.CheckUserLocationCentralWhseWholeSale_FN(UserCode,UserLocation,UserRespCenter,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 20.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD5700 ausgelagert
+      beterna CLI 16.07.19 Subscriber auf Standard-Event aus zukünftigem Update umgestellt
+    }
+    END.
+  }
+}
+

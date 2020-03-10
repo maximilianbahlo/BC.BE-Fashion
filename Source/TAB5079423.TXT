@@ -1,0 +1,241 @@
+﻿OBJECT Table 5079423 Package Header Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:52:07;
+    Version List=FN11.02,FK;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PackageLineArchive_LT@1117300000 : Record 5079424;
+             BEGIN
+               PackageLineArchive_LT.RESET;
+               PackageLineArchive_LT.SETRANGE("Document No.","No.");
+               PackageLineArchive_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Paketkopf Archiv;
+               ENU=Package Header Archive];
+    LookupPageID=Page5232569;
+    DrillDownPageID=Page5232569;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Created Date        ;Date          ;CaptionML=[DEU=Errichtet Datum;
+                                                              ENU=Created Date];
+                                                   Editable=No }
+    { 3   ;   ;Created Time        ;Time          ;CaptionML=[DEU=Errichtet Zeit;
+                                                              ENU=Created Time];
+                                                   Editable=No }
+    { 4   ;   ;Created by user     ;Code50        ;CaptionML=[DEU=Errichtet von Benutzer;
+                                                              ENU=Created by user];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50;
+                                                   Editable=No }
+    { 10  ;   ;Shipment No.        ;Code20        ;TableRelation="Warehouse Shipment Header";
+                                                   CaptionML=[DEU=Warenausgangsbelegnr.;
+                                                              ENU=Whs. Shipment No.] }
+    { 11  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Stato];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben,Adressetikett gedruckt,Gebucht;
+                                                                    ENU=Open,Released,Address Label printed,Posted];
+                                                   OptionString=Open,Released,Address Label printed,Posted }
+    { 12  ;   ;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht;
+                                                              ENU=Weight] }
+    { 15  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20 }
+    { 30  ;   ;Tracking ID         ;Code20        ;CaptionML=[DEU=Tracking ID;
+                                                              ENU=Tracking ID] }
+    { 40  ;   ;Shipping Unit       ;Code10        ;TableRelation="Shipping Unit";
+                                                   CaptionML=[DEU=Versandeinheit;
+                                                              ENU=Shipping Unit];
+                                                   Description=BEDAV SF 29.02.16 }
+    { 41  ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   AccessByPermission=TableData 5790=R;
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code];
+                                                   Description=FN }
+    { 42  ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code];
+                                                   Description=FN }
+    { 50  ;   ;Volume              ;Decimal       ;CaptionML=[DEU=Volumen mⁿ;
+                                                              ENU="Volume mⁿ "];
+                                                   DecimalPlaces=5:5;
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV SF 29.02.16;
+                                                   Editable=No }
+    { 100 ;   ;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
+                                                   CaptionML=[DEU=Zusteller Name;
+                                                              ENU=Shipping Agent Name];
+                                                   Description=FN, USC 28.02.18 Text30 => Text50;
+                                                   Editable=No }
+    { 101 ;   ;Shipping Agent Service Descr.;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipping Agent Services".Description WHERE (Shipping Agent Code=FIELD(Shipping Agent Code),
+                                                                                                                   Code=FIELD(Shipping Agent Service Code)));
+                                                   CaptionML=[DEU=Zustellertransportart Beschreibung;
+                                                              ENU=Shipping Agent Service Description];
+                                                   Description=FN, USC 28.02.18 Text30 => Text50;
+                                                   Editable=No }
+    { 1000;   ;Archived from user  ;Code50        ;CaptionML=[DEU=Archiviert von Benutzer;
+                                                              ENU=Archived from user];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 1001;   ;Archived at Date    ;Date          ;CaptionML=[DEU=Archiviert Datum;
+                                                              ENU=Archived at Date] }
+    { 1002;   ;Archived at Time    ;Time          ;CaptionML=[DEU=Archiviert Zeit;
+                                                              ENU=Archived at Time] }
+    { 5407507;;Posted Ship. No.    ;Code20        ;TableRelation="Posted Whse. Shipment Header";
+                                                   CaptionML=[DEU=Geb. Warenausgangsnr.;
+                                                              ENU=Pstd. Whs. Shipment No.];
+                                                   Description=FN }
+    { 5407508;;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407509;;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+                                                              ENU=Ship-to Name];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407510;;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407511;;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407512;;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407513;;Ship-to City        ;Text30        ;CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407514;;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407515;;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an PLZ-Code;
+                                                              ENU=Ship-to Post Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407516;;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407517;;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407518;;Destination No.     ;Code20        ;CaptionML=[DEU=Für Nr.;
+                                                              ENU=Destination No.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407550;;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Package Line Archive".Quantity WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5407560;;Manual Package      ;Boolean       ;CaptionML=[DEU=Manuelles Paket;
+                                                              ENU=Manual Package];
+                                                   Description=FN }
+    { 5407561;;Package was weighted;Boolean       ;CaptionML=[DEU=Paket wurde gewogen;
+                                                              ENU=Package was weighted];
+                                                   Description=FN WHS }
+    { 5407562;;Label Printed       ;Boolean       ;CaptionML=[DEU=Etikett gedruckt;
+                                                              ENU=Label Printed];
+                                                   Description=FN WHS }
+    { 5407563;;Label Printed at Date;Date         ;CaptionML=[DEU=Etikett gedruckt Datum;
+                                                              ENU=Label Printed at Date];
+                                                   Description=FN WHS }
+    { 5407564;;Label Printed from User;Code50     ;CaptionML=[DEU=Etikett gedruckt von Benutzer;
+                                                              ENU=Label Printed from User];
+                                                   Description=FN WHS, beterna USC 06.04.18 Code20 => Code50 }
+    { 5407565;;Ship. Consolidation No.;Code10     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Posted Whse. Shipment Header"."Ship. Consolidation No." WHERE (Whse. Shipment No.=FIELD(Shipment No.)));
+                                                   CaptionML=[DEU=Versand Konsolidierungsnr.;
+                                                              ENU=Ship. Consolidation No.];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5407566;;1 Step Multip. Colour assigned;Code10;
+                                                   TableRelation="Multipicking Colour".Code;
+                                                   CaptionML=[DEU=1 Stufiges Mulitpicking - zug. Farbe;
+                                                              ENU=1 Step Multip. Colour assigned];
+                                                   Description=FN MDE Multipicking 1 Stufig }
+    { 5407567;;1 Step Multip. Colour Picture;BLOB ;CaptionML=[DEU=1 Stufiges Mulitpicking - zug. Farbe Bild;
+                                                              ENU=1 Step Multip. Colour Picture];
+                                                   Description=FN MDE Multipicking 1 Stufig;
+                                                   SubType=Bitmap }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Shipment No.                            ;SumIndexFields=Weight;
+                                                   SIFTLevelsToMaintain=[{Shipment No.}] }
+    {    ;Posted Ship. No.                        ;SumIndexFields=Weight }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ArchivePackage@1119402000(PackageHeader_PT@1119402000 : Record 5079415);
+    VAR
+      PackageLine_LT@1119402001 : Record 5079416;
+      PackageHeaderArchiv_LT@1119402003 : Record 5079423;
+      PackageLineArchive_LT@1119402002 : Record 5079424;
+    BEGIN
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      IF PackageLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PackageLineArchive_LT.INIT;
+          PackageLineArchive_LT.TRANSFERFIELDS(PackageLine_LT);
+          PackageLineArchive_LT."Archived from user" := USERID;
+          PackageLineArchive_LT."Archived at Date" := WORKDATE;
+          PackageLineArchive_LT."Archived at Time" := TIME;
+          PackageLineArchive_LT.INSERT;
+
+          PackageLine_LT.DELETE(TRUE);
+        UNTIL PackageLine_LT.NEXT = 0;
+      END;
+
+      PackageHeaderArchiv_LT.INIT;
+      PackageHeaderArchiv_LT.TRANSFERFIELDS(PackageHeader_PT);
+      PackageHeaderArchiv_LT."Archived from user" := USERID;
+      PackageHeaderArchiv_LT."Archived at Date" := WORKDATE;
+      PackageHeaderArchiv_LT."Archived at Time" := TIME;
+      PackageHeaderArchiv_LT.INSERT;
+
+      PackageHeaderArchiv_LT.COPYLINKS(PackageHeader_PT); // ... BEDAV FN SAL ...
+
+      PackageHeader_PT.DELETE(TRUE);
+    END;
+
+    BEGIN
+    {
+      BEDAV LT 30.10.14 Feld "Posted Ship. No." TableRelation auf Geb. WA statt WA
+      BEDAV USC 09.06.15 Feld "Quantity": CalcFormula korrigiert
+      BEDAV SF 29.02.16 new field
+      beterna USC 28.02.18 - #1079 Text30 => Text50 bei Shipping Agent Name und Shipping Agent Service Descr.
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 15 No. Series
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,32 @@
+﻿OBJECT Codeunit 5407864 C_5761_WhsePostRecYesNo_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=11:37:27;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5761,OnBeforeConfirmWhseReceiptPost)]
+    LOCAL PROCEDURE OnBeforeConfirmWhseReceiptPost@5079200(VAR WhseReceiptLine@5079200 : Record 7317;VAR HideDialog@5079201 : Boolean;VAR IsPosted@5079202 : Boolean);
+    VAR
+      WhsePostRecYesNoFun_LC@5079203 : Codeunit 5138664;
+    BEGIN
+      // beterna SKe 20.05.2019
+      // Wareneingang buchen. Ersetzt COD5761 Whse.-Post Receipt (Yes/No)
+      WhsePostRecYesNoFun_LC.WhsePostReceiptYesNo_FN(WhseReceiptLine, HideDialog, IsPosted);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

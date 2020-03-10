@@ -1,0 +1,66 @@
+﻿OBJECT Page 5407602 HTTP Request Event Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5407572;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079211;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079210;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Event No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Event Date" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Event Time" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="HTTP-Request Command" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Parameter }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Nos. Sent" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Request }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

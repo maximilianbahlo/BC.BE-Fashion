@@ -1,0 +1,1677 @@
+﻿OBJECT Codeunit 134104 ERM Prepayment - VAT Rounding
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Prepayment] [Rounding]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1003 : Codeunit 131300;
+      LibraryInventory@1007 : Codeunit 132201;
+      LibraryPurchase@1006 : Codeunit 130512;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryUtility@1004 : Codeunit 131000;
+      isInitialized@1000 : Boolean;
+      WrongPrepmtVATAmountBalance@1008 : TextConst 'ENU=Prepayment VAT Amount balance should be zero.';
+      UnbalancedAccountErr@1001 : TextConst 'ENU=Balance is wrong for G/L Account: %1 filterd on document no.: %2.';
+
+    [Test]
+    PROCEDURE PrepmtCrMemoOnSalesOrderWith2PrepmtInvTFS283693@2();
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      VATPostingSetup@1001 : Record 325;
+      SalesPrepmtAccNo@1004 : Code[20];
+      LastGLRegisterNo@1000 : Integer;
+      PostedPrepmtVATAmount@1005 : Decimal;
+    BEGIN
+      Initialize;
+
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVATPct);
+
+      CreateSalesOrder(SalesHeader,VATPostingSetup."VAT Bus. Posting Group",'',FALSE);
+      PrepareSalesOrderLine(SalesLine,SalesHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      SalesPrepmtAccNo := SetSalesPrepmtAccount(SalesLine);
+
+      AddSalesOrderLine100PctPrepmt(SalesLine,GetLineAmountTFS283693(1));
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+
+      AddSalesOrderLine100PctPrepmt(SalesLine,GetLineAmountTFS283693(2));
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      PostedPrepmtVATAmount := SumNegativeVATAmount(LastGLRegisterNo);
+
+      PostSalesPrepmtCrMemo(SalesHeader);
+
+      PostedPrepmtVATAmount += SumPositiveVATAmount(LastGLRegisterNo);
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+
+      VerifyZeroBalanceOnGLAcc(SalesPrepmtAccNo,LastGLRegisterNo);
+      VerifyZeroBalanceOnGLAcc(VATPostingSetup."Sales VAT Account",LastGLRegisterNo);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtCrMemoOnPurchOrderWith2PrepmtInvTFS283693@42();
+    VAR
+      PurchHeader@1002 : Record 38;
+      PurchLine@1003 : Record 39;
+      VATPostingSetup@1001 : Record 325;
+      PurchPrepmtAccNo@1004 : Code[20];
+      LastGLRegisterNo@1000 : Integer;
+      PostedPrepmtVATAmount@1005 : Decimal;
+    BEGIN
+      Initialize;
+
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVATPct);
+      CreatePurchOrder(PurchHeader,VATPostingSetup."VAT Bus. Posting Group",'',FALSE);
+      PreparePurchOrderLine(PurchLine,PurchHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      PurchPrepmtAccNo := SetPurchPrepmtAccount(PurchLine);
+
+      AddPurchOrderLine100PctPrepmt(PurchLine,GetLineAmountTFS283693(1));
+      PostPurchPrepmtInvoice(PurchHeader);
+
+      LibraryPurchase.ReopenPurchaseDocument(PurchHeader);
+
+      AddPurchOrderLine100PctPrepmt(PurchLine,GetLineAmountTFS283693(2));
+      PostPurchPrepmtInvoice(PurchHeader);
+      PostedPrepmtVATAmount := SumPositiveVATAmount(LastGLRegisterNo);
+
+      PostPurchPrepmtCrMemo(PurchHeader);
+
+      PostedPrepmtVATAmount += SumNegativeVATAmount(LastGLRegisterNo);
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+
+      VerifyZeroBalanceOnGLAcc(PurchPrepmtAccNo,LastGLRegisterNo);
+      VerifyZeroBalanceOnGLAcc(VATPostingSetup."Purchase VAT Account",LastGLRegisterNo);
+    END;
+
+    LOCAL PROCEDURE GetLineAmountTFS283693@9(LineNo@1000 : Integer) : Decimal;
+    BEGIN
+      CASE LineNo OF
+        1:
+          EXIT(17.02);
+        2:
+          EXIT(15.16);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountOnInvoicedSalesOrderTFS258679@16();
+    VAR
+      SalesHeader@1005 : Record 36;
+      LastGLRegisterNo@1001 : Integer;
+      PostedPrepmtVATAmount@1006 : Decimal;
+    BEGIN
+      Initialize;
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      PostPrepmtInvForSalesOrderCase258679(SalesHeader);
+      PostedPrepmtVATAmount := SumNegativeVATAmount(LastGLRegisterNo);
+
+      InvoiceSalesOrder(SalesHeader);
+      PostedPrepmtVATAmount += SumPositiveVATAmount(LastGLRegisterNo);
+
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountOnInvoicedPurchOrderTFS258679@70();
+    VAR
+      PurchHeader@1005 : Record 38;
+      LastGLRegisterNo@1001 : Integer;
+      PostedPrepmtVATAmount@1006 : Decimal;
+    BEGIN
+      Initialize;
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      PostPrepmtInvForPurchOrderCase258679(PurchHeader);
+      PostedPrepmtVATAmount := SumPositiveVATAmount(LastGLRegisterNo);
+
+      InvoicePurchOrder(PurchHeader);
+      PostedPrepmtVATAmount += SumNegativeVATAmount(LastGLRegisterNo);
+
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountOnInvoicedShipmentTFS258679@76();
+    VAR
+      SalesHeader@1005 : Record 36;
+      ShipmentNo@1007 : Code[20];
+      LastGLRegisterNo@1001 : Integer;
+      PostedPrepmtVATAmount@1006 : Decimal;
+    BEGIN
+      Initialize;
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      PostPrepmtInvForSalesOrderCase258679(SalesHeader);
+      PostedPrepmtVATAmount := SumNegativeVATAmount(LastGLRegisterNo);
+
+      ShipmentNo := ShipSalesOrder(SalesHeader);
+      PostSalesInvoiceForOrder(SalesHeader,ShipmentNo);
+      PostedPrepmtVATAmount += SumPositiveVATAmount(LastGLRegisterNo);
+
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountOnInvoicedReceiptTFS258679@79();
+    VAR
+      PurchHeader@1005 : Record 38;
+      ReceiptNo@1007 : Code[20];
+      LastGLRegisterNo@1001 : Integer;
+      PostedPrepmtVATAmount@1006 : Decimal;
+    BEGIN
+      Initialize;
+      LastGLRegisterNo := GetLastGLRegisterNo;
+
+      PostPrepmtInvForPurchOrderCase258679(PurchHeader);
+      PostedPrepmtVATAmount := SumPositiveVATAmount(LastGLRegisterNo);
+
+      ReceiptNo := ReceivePurchOrder(PurchHeader);
+      PostPurchInvoiceForOrder(PurchHeader,ReceiptNo);
+      PostedPrepmtVATAmount += SumNegativeVATAmount(LastGLRegisterNo);
+
+      Assert.AreEqual(0,PostedPrepmtVATAmount,WrongPrepmtVATAmountBalance);
+    END;
+
+    LOCAL PROCEDURE PostPrepmtInvForSalesOrderCase258679@87(VAR SalesHeader@1002 : Record 36);
+    VAR
+      SalesLine@1003 : Record 37;
+      VATPostingSetup@1001 : Record 325;
+      CurrencyCode@1000 : Code[10];
+    BEGIN
+      PrepareSetupCase258679(VATPostingSetup,CurrencyCode);
+
+      CreateSalesOrder(SalesHeader,VATPostingSetup."VAT Bus. Posting Group",CurrencyCode,TRUE);
+      PrepareSalesOrderLine(SalesLine,SalesHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      SetSalesPrepmtAccount(SalesLine);
+
+      AddThreeSalesOrderLinesCase258679(SalesLine);
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PostPrepmtInvForPurchOrderCase258679@91(VAR PurchHeader@1000 : Record 38);
+    VAR
+      PurchLine@1004 : Record 39;
+      VATPostingSetup@1003 : Record 325;
+      CurrencyCode@1002 : Code[10];
+    BEGIN
+      PrepareSetupCase258679(VATPostingSetup,CurrencyCode);
+
+      CreatePurchOrder(PurchHeader,VATPostingSetup."VAT Bus. Posting Group",CurrencyCode,TRUE);
+      PreparePurchOrderLine(PurchLine,PurchHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      SetPurchPrepmtAccount(PurchLine);
+
+      AddThreePurchOrderLinesCase258679(PurchLine);
+      PostPurchPrepmtInvoice(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE PrepareSetupCase258679@22(VAR VATPostingSetup@1001 : Record 325;VAR CurrencyCode@1000 : Code[10]);
+    BEGIN
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVATPct);
+      CurrencyCode := CreateCurrencyExchRate(1.34);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithPrepmtAndPartShipTFS346807@37();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesPrepmtAccNo@1004 : Code[20];
+      LastGLRegisterNo@1003 : Integer;
+    BEGIN
+      // Verify the Final Invoice is posted successfully for a Sales Order with 100% Prepayment and
+      // partial Shipment.
+      InitializeSetVATPostingSetup(VATPostingSetup,LastGLRegisterNo);
+
+      CreateSalesOrder(SalesHeader,VATPostingSetup."VAT Bus. Posting Group",'',FALSE);
+      PrepareSalesOrderLine(SalesLine,SalesHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      SalesPrepmtAccNo := SetSalesPrepmtAccount(SalesLine);
+
+      AddSalesOrderLineCase346807(SalesLine);
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      ChangeQtyToShipOnSalesLine(SalesLine,1);
+      InvoiceSalesOrder(SalesHeader);
+
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+      ChangeQtyOnSalesLine(SalesHeader,5);
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      ChangeQtyToShipOnSalesLine(SalesLine,3);
+      InvoiceSalesOrder(SalesHeader);
+
+      InvoiceSalesOrder(SalesHeader);
+
+      VerifyZeroBalanceOnGLAcc(SalesPrepmtAccNo,LastGLRegisterNo);
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderWithPrepmtAndPartReceiceTFS346807@18();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchPrepmtAccNo@1004 : Code[20];
+      LastGLRegisterNo@1003 : Integer;
+    BEGIN
+      // Verify the Final Invoice is posted successfully for a Purchase Order with 100% Prepayment and
+      // partial Receipt.
+      InitializeSetVATPostingSetup(VATPostingSetup,LastGLRegisterNo);
+
+      CreatePurchOrder(PurchHeader,VATPostingSetup."VAT Bus. Posting Group",'',FALSE);
+      PreparePurchOrderLine(PurchLine,PurchHeader."No.",VATPostingSetup."VAT Prod. Posting Group");
+      PurchPrepmtAccNo := SetPurchPrepmtAccount(PurchLine);
+
+      AddPurchOrderLineCase346807(PurchLine);
+      PostPurchPrepmtInvoice(PurchHeader);
+
+      ChangeQtyToReceiveOnPurchLine(PurchLine,1);
+      InvoicePurchOrder(PurchHeader);
+
+      LibraryPurchase.ReopenPurchaseDocument(PurchHeader);
+      ChangeQtyOnPurchLine(PurchHeader,5);
+      PostPurchPrepmtInvoice(PurchHeader);
+
+      ChangeQtyToReceiveOnPurchLine(PurchLine,3);
+      InvoicePurchOrder(PurchHeader);
+
+      InvoicePurchOrder(PurchHeader);
+
+      VerifyZeroBalanceOnGLAcc(PurchPrepmtAccNo,LastGLRegisterNo);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountSalesOrderPriceIncVATTFS356880@86();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      SalesHeader@1001 : Record 36;
+      SalesPrepmtAccNo@1005 : Code[20];
+      LastGLRegisterNo@1004 : Integer;
+    BEGIN
+      // [SCENARIO 356880] Zero balance on Sales Prepayment Account after Sales order post with prices inclided VAT and specific VAT%
+      InitializeSetVATPostingSetup(VATPostingSetup,LastGLRegisterNo);
+
+      // [GIVEN] VAT posting setup with 19% VAT, customer and sales order with two lines with specific cost
+      SalesPrepmtAccNo := CreateSalesOrderPriceInclVAT356880(SalesHeader,VATPostingSetup);
+
+      // [GIVEN] Post prepayment invoice
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Post sales order
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Balance on Sales Prepayment Account = 0
+      VerifyZeroBalanceOnGLAcc(SalesPrepmtAccNo,LastGLRegisterNo);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtVATAmountPurchOrderPriceIncVATTFS356880@67();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      PurchaseHeader@1001 : Record 38;
+      PurchPrepmtAccNo@1005 : Code[20];
+      LastGLRegisterNo@1004 : Integer;
+    BEGIN
+      // [SCENARIO 356880] Zero balance on Purchase Prepayment Account after Purchase order post with prices inclided VAT and specific VAT%
+      InitializeSetVATPostingSetup(VATPostingSetup,LastGLRegisterNo);
+
+      // [GIVEN] VAT posting setup with 19% VAT, customer and sales order with two lines with specific cost
+      PurchPrepmtAccNo := CreatePurchOrderPriceInclVAT356880(PurchaseHeader,VATPostingSetup);
+
+      // [GIVEN] Post prepayment invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post sales order
+      InvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Balance on Purchase Prepayment Account = 0
+      VerifyZeroBalanceOnGLAcc(PurchPrepmtAccNo,LastGLRegisterNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE VerifyCLERemainingAmtLCYAfterPostPrepmtInvAndExchRateChanging@116();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      SalesHeader@1001 : Record 36;
+      GenJournalLine@1008 : Record 81;
+      CurrencyCode@1002 : Code[10];
+      DocumentNo@1007 : Code[20];
+      AmountInclVAT@1003 : Decimal;
+      NewDate@1004 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Currency] [Prices Incl. VAT]
+      // [SCENARIO 356261] 100% prepayment Sales Order (in FCY) invoiced twice on different dates produces zero GLEntry "Sales VAT Account" balance.
+      Initialize;
+      SetGeneralLedgerSetup(TRUE);
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVAT19Pct);
+      AmountInclVAT := 733.73;
+      NewDate := CALCDATE('<1M>',WORKDATE);
+
+      // [GIVEN] Currency with different Exch. Rates on dates "D1", "D2"
+      CurrencyCode := CreateCurrency;
+      LibraryERM.CreateExchangeRate(CurrencyCode,WORKDATE,4.180095,4.180095);
+      LibraryERM.CreateExchangeRate(CurrencyCode,NewDate,4.178296,4.178296);
+
+      // [GIVEN] Create Sales Order with "Posting Date" = "D1", post prepayment Invoice
+      DocumentNo := CreateSalesOrderPostPrepmtInvoice(SalesHeader,VATPostingSetup,CurrencyCode,AmountInclVAT);
+
+      // [GIVEN] Create and post Payment applied to the Invoice
+      CreateAndApplyPaymentToInvoice(
+        GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",DocumentNo,CurrencyCode,-AmountInclVAT);
+
+      // [GIVEN] Change Sales Order's "Posting Date" = "D2"
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+      SalesHeader.VALIDATE("Posting Date",NewDate);
+
+      // [WHEN] Post Sales Order
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] GLEntry's "Sales VAT Account" has zero balance
+      VerifyGLAccountBalance(VATPostingSetup."Sales VAT Account",DocumentNo,0);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE VerifyVLERemainingAmtLCYAfterPostPrepmtInvAndExchRateChanging@117();
+    VAR
+      VATPostingSetup@1004 : Record 325;
+      PurchaseHeader@1003 : Record 38;
+      GenJournalLine@1008 : Record 81;
+      CurrencyCode@1002 : Code[10];
+      DocumentNo@1007 : Code[20];
+      AmountInclVAT@1001 : Decimal;
+      NewDate@1000 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Currency] [Prices Incl. VAT]
+      // [SCENARIO 356261] 100% prepayment Purchase Order (in FCY) invoiced twice on different dates produces zero GLEntry "Purchase VAT Account" balance.
+      Initialize;
+      SetGeneralLedgerSetup(TRUE);
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVAT19Pct);
+      AmountInclVAT := 733.73;
+      NewDate := CALCDATE('<1M>',WORKDATE);
+
+      // [GIVEN] Currency with different Exch. Rates on dates "D1", "D2"
+      CurrencyCode := CreateCurrency;
+      LibraryERM.CreateExchangeRate(CurrencyCode,WORKDATE,4.180095,4.180095);
+      LibraryERM.CreateExchangeRate(CurrencyCode,NewDate,4.178296,4.178296);
+
+      // [GIVEN] Create Purchase Order with "Posting Date" = "D1", post prepayment Invoice
+      DocumentNo := CreatePurchOrderPostPrepmtInvoice(PurchaseHeader,VATPostingSetup,CurrencyCode,AmountInclVAT);
+
+      // [GIVEN] Create and post Payment applied to the Invoice
+      CreateAndApplyPaymentToInvoice(
+        GenJournalLine."Account Type"::Vendor,PurchaseHeader."Buy-from Vendor No.",DocumentNo,CurrencyCode,AmountInclVAT);
+
+      // [GIVEN] Change Purchase Order's "Posting Date" = "D2"
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Posting Date",NewDate);
+      PurchaseHeader."Vendor Invoice No." := LibraryUtility.GenerateGUID;
+
+      // [WHEN] Post Purchase Order
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] GLEntry's "Purchase VAT Account" = 0
+      VerifyGLAccountBalance(VATPostingSetup."Purchase VAT Account",DocumentNo,0);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtAndInvDiscEqualsTo100Pct_ExclVAT@57();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Sales]
+      // [SCENARIO 229419] Sales order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % = 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = FALSE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Sales order with prepayment (85%), invoice discount (15%), "Prices Including VAT" = FALSE, several lines with different vat setup
+      CreateSalesOrder_TFS229419_ExclVAT(SalesHeader,15,85);
+      VerifySalesHeaderTotals(SalesHeader,Amount,AmountIncludingVAT,InvDiscountExclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifySalesPostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtAndInvDiscEqualsTo100Pct_InclVAT@48();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Incl. VAT] [Sales]
+      // [SCENARIO 229419] Sales order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % = 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = TRUE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Sales order with prepayment (85%), invoice discount (15%), "Prices Including VAT" = TRUE, several lines with different vat setup
+      CreateSalesOrder_TFS229419_InclVAT(SalesHeader,15,85);
+      VerifySalesHeaderTotals(SalesHeader,Amount,AmountIncludingVAT,InvDiscountInclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifySalesPostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtAndInvDiscMoreThan100Pct_ExclVAT@140();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Sales]
+      // [SCENARIO 229419] Sales order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % > 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = FALSE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Sales order with prepayment (85.01%), invoice discount (15%), "Prices Including VAT" = FALSE, several lines with different vat setup
+      CreateSalesOrder_TFS229419_ExclVAT(SalesHeader,15,85.01);
+      VerifySalesHeaderTotals(SalesHeader,Amount,AmountIncludingVAT,InvDiscountExclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifySalesPostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtAndInvDiscMoreThan100Pct_InclVAT@139();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Incl. VAT] [Sales]
+      // [SCENARIO 229419] Sales order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % > 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = TRUE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Sales order with prepayment (85.01%), invoice discount (15%), "Prices Including VAT" = TRUE, several lines with different vat setup
+      CreateSalesOrder_TFS229419_InclVAT(SalesHeader,15,85.01);
+      VerifySalesHeaderTotals(SalesHeader,Amount,AmountIncludingVAT,InvDiscountInclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifySalesPostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchasePrepmtAndInvDiscEqualsTo100Pct_ExclVAT@93();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Purchase]
+      // [SCENARIO 229419] Purchase order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % = 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = FALSE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Purchase order with prepayment (85%), invoice discount (15%), "Prices Including VAT" = FALSE, several lines with different vat setup
+      CreatePurchaseOrder_TFS229419_ExclVAT(PurchaseHeader,15,85);
+      VerifyPurchaseHeaderTotals(PurchaseHeader,Amount,AmountIncludingVAT,InvDiscountExclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := InvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifyPurchasePostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchasePrepmtAndInvDiscEqualsTo100Pct_InclVAT@104();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Purchase]
+      // [SCENARIO 229419] Purchase order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % = 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = TRUE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Purchase order with prepayment (85%), invoice discount (15%), "Prices Including VAT" = TRUE, several lines with different vat setup
+      CreatePurchaseOrder_TFS229419_InclVAT(PurchaseHeader,15,85);
+      VerifyPurchaseHeaderTotals(PurchaseHeader,Amount,AmountIncludingVAT,InvDiscountInclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := InvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifyPurchasePostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchasePrepmtAndInvDiscMoreThan100Pct_ExclVAT@108();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Purchase]
+      // [SCENARIO 229419] Purchase order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % > 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = FALSE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Purchase order with prepayment (85.01%), invoice discount (15%), "Prices Including VAT" = FALSE, several lines with different vat setup
+      CreatePurchaseOrder_TFS229419_ExclVAT(PurchaseHeader,15,85.01);
+      VerifyPurchaseHeaderTotals(PurchaseHeader,Amount,AmountIncludingVAT,InvDiscountExclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := InvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifyPurchasePostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchasePrepmtAndInvDiscMoreThan100Pct_InclVAT@107();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PrepmtDocNo@1007 : Code[20];
+      InvoiceDocNo@1001 : Code[20];
+      Amount@1002 : Decimal;
+      AmountIncludingVAT@1003 : Decimal;
+      InvDiscountExclVAT@1006 : Decimal;
+      InvDiscountInclVAT@1004 : Decimal;
+      VATAmount@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Discount] [Prices Excl. VAT] [Purchase]
+      // [SCENARIO 229419] Purchase order post in case of prepayment (prepayment vat % = 0), invoice discount (order prepayment % + invoice discount % > 100),
+      // [SCENARIO 229419] several lines with different vat setup (vat % <> 0), "Prices Including VAT" = TRUE
+      Initialize;
+      PrepareExpectedAmounts_TFS229419(Amount,AmountIncludingVAT,InvDiscountExclVAT,InvDiscountInclVAT,VATAmount);
+
+      // [GIVEN] Purchase order with prepayment (85.01%), invoice discount (15%), "Prices Including VAT" = TRUE, several lines with different vat setup
+      CreatePurchaseOrder_TFS229419_InclVAT(PurchaseHeader,15,85.01);
+      VerifyPurchaseHeaderTotals(PurchaseHeader,Amount,AmountIncludingVAT,InvDiscountInclVAT,Amount);
+
+      // [GIVEN] Post prepayment invoice
+      PrepmtDocNo := LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post final invoice
+      InvoiceDocNo := InvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Posted prepayment invoice has Amount = 412.25, Amount Including VAT = 412.25
+      // [THEN] Posted final invoice has Amount = 0, Amount Including VAT = 31.02
+      VerifyPurchasePostedPrepmtAndInvAmounts(PrepmtDocNo,InvoiceDocNo,Amount,0,VATAmount);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1002 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Prepayment - VAT Rounding");
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Prepayment - VAT Rounding");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Prepayment - VAT Rounding");
+    END;
+
+    LOCAL PROCEDURE InitializeSetVATPostingSetup@53(VAR VATPostingSetup@1000 : Record 325;VAR LastGLRegisterNo@1001 : Integer);
+    BEGIN
+      Initialize;
+      SetGeneralLedgerSetup(TRUE);
+      CreateVATPostingSetupWithVATPct(VATPostingSetup,GetSpecificVAT19Pct);
+      LastGLRegisterNo := GetLastGLRegisterNo;
+    END;
+
+    LOCAL PROCEDURE PrepareExpectedAmounts_TFS229419@96(VAR Amount@1003 : Decimal;VAR AmountIncludingVAT@1002 : Decimal;VAR InvDiscountExclVAT@1001 : Decimal;VAR InvDiscountInclVAT@1004 : Decimal;VAR VATAmount@1000 : Decimal);
+    BEGIN
+      Amount := 412.25;
+      AmountIncludingVAT := 443.27;
+      InvDiscountExclVAT := 72.75;
+      InvDiscountInclVAT := 78.23;
+      VATAmount := 31.02;
+    END;
+
+    LOCAL PROCEDURE PrepareUnitPrices_TFS229419_ExclVAT@131(VAR UnitPrice@1000 : ARRAY [5] OF Decimal);
+    BEGIN
+      UnitPrice[1] := 99;
+      UnitPrice[2] := 116.5;
+      UnitPrice[3] := 86.5;
+      UnitPrice[4] := 66.5;
+      UnitPrice[5] := 116.5;
+    END;
+
+    LOCAL PROCEDURE PrepareUnitPrices_TFS229419_InclVAT@132(VAR UnitPrice@1000 : ARRAY [5] OF Decimal);
+    BEGIN
+      UnitPrice[1] := 103.95;
+      UnitPrice[2] := 122.33;
+      UnitPrice[3] := 97.75;
+      UnitPrice[4] := 75.15;
+      UnitPrice[5] := 122.32;
+    END;
+
+    LOCAL PROCEDURE GetLastGLRegisterNo@5() : Integer;
+    VAR
+      GLRegister@1000 : Record 45;
+    BEGIN
+      IF GLRegister.FINDLAST THEN
+        EXIT(GLRegister."No.");
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetupWithVATPct@17(VAR VATPostingSetup@1000 : Record 325;VATPct@1001 : Decimal);
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATPct);
+    END;
+
+    LOCAL PROCEDURE GetSpecificVAT19Pct@38() : Decimal;
+    BEGIN
+      EXIT(19);
+    END;
+
+    LOCAL PROCEDURE GetSpecificVATPct@31() : Decimal;
+    BEGIN
+      EXIT(20);
+    END;
+
+    LOCAL PROCEDURE GetSpecificUnitCost356880@109(LineNo@1000 : Integer) : Decimal;
+    BEGIN
+      CASE LineNo OF
+        1:
+          EXIT(19);
+        2:
+          EXIT(5.9);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetGeneralLedgerSetup@49(PrepmtUnrealVAT@1001 : Boolean);
+    VAR
+      GenLedgerSetup@1000 : Record 98;
+    BEGIN
+      WITH GenLedgerSetup DO BEGIN
+        GET;
+        IF NOT "Prepayment Unrealized VAT" THEN
+          VALIDATE("Prepayment Unrealized VAT",PrepmtUnrealVAT);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetSalesPrepmtAccount@3(SalesLine@1003 : Record 37) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      GenPostingSetup@1002 : Record 252;
+    BEGIN
+      GenPostingSetup.GET(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
+      IF GenPostingSetup."Sales Prepayments Account" = '' THEN BEGIN
+        GLAccount.GET(LibraryERM.CreateGLAccountWithSalesSetup);
+        GenPostingSetup."Sales Prepayments Account" := GLAccount."No.";
+        GenPostingSetup.MODIFY;
+      END ELSE
+        GLAccount.GET(GenPostingSetup."Sales Prepayments Account");
+      IF GLAccount."Gen. Prod. Posting Group" = '' THEN
+        GLAccount."Gen. Prod. Posting Group" := SalesLine."Gen. Prod. Posting Group";
+      GLAccount."VAT Prod. Posting Group" := SalesLine."VAT Prod. Posting Group";
+      GLAccount.MODIFY;
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE SetPurchPrepmtAccount@44(PurchLine@1003 : Record 39) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      GenPostingSetup@1002 : Record 252;
+    BEGIN
+      GenPostingSetup.GET(PurchLine."Gen. Bus. Posting Group",PurchLine."Gen. Prod. Posting Group");
+      IF GenPostingSetup."Purch. Prepayments Account" = '' THEN BEGIN
+        GLAccount.GET(LibraryERM.CreateGLAccountWithPurchSetup);
+        GenPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
+        GenPostingSetup.MODIFY;
+      END ELSE
+        GLAccount.GET(GenPostingSetup."Purch. Prepayments Account");
+      IF GLAccount."Gen. Prod. Posting Group" = '' THEN
+        GLAccount."Gen. Prod. Posting Group" := PurchLine."Gen. Prod. Posting Group";
+      GLAccount."VAT Prod. Posting Group" := PurchLine."VAT Prod. Posting Group";
+      GLAccount.MODIFY;
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithVATProdPostGroup@13(VATProdPostGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostGroup);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@52(VAR SalesHeader@1000 : Record 36;VATBusPostingGroupCode@1002 : Code[20];CurrencyCode@1004 : Code[10];PricesInclVAT@1001 : Boolean);
+    BEGIN
+      CreateSalesOrderSetCompressPrepmt(SalesHeader,VATBusPostingGroupCode,CurrencyCode,PricesInclVAT,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderSetCompressPrepmt@7(VAR SalesHeader@1000 : Record 36;VATBusPostingGroupCode@1002 : Code[20];CurrencyCode@1004 : Code[10];PricesInclVAT@1001 : Boolean;CompressPrepmt@1005 : Boolean);
+    VAR
+      CustomerNo@1003 : Code[20];
+    BEGIN
+      CustomerNo := LibrarySales.CreateCustomerWithVATBusPostingGroup(VATBusPostingGroupCode);
+      CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Order,CustomerNo,CurrencyCode,PricesInclVAT,CompressPrepmt,0);
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@90(VAR SalesHeader@1000 : Record 36;DocumentType@1005 : Option;CustomerNo@1002 : Code[20];CurrencyCode@1003 : Code[10];PricesIncludingVAT@1001 : Boolean;CompressPrepmt@1004 : Boolean;PrepmtPct@1006 : Decimal);
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+        VALIDATE("Currency Code",CurrencyCode);
+        VALIDATE("Prices Including VAT",PricesIncludingVAT);
+        VALIDATE("Compress Prepayment",CompressPrepmt);
+        VALIDATE("Prepayment %",PrepmtPct);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderPriceInclVAT356880@115(VAR SalesHeader@1002 : Record 36;VATPostingSetup@1004 : Record 325) SalesPrepAccountNo : Code[20];
+    VAR
+      Item@1007 : Record 27;
+      i@1000 : Integer;
+    BEGIN
+      CreateSalesOrderSetCompressPrepmt(SalesHeader,VATPostingSetup."VAT Bus. Posting Group",'',TRUE,FALSE);
+
+      Item.GET(CreateItemWithVATProdPostGroup(VATPostingSetup."VAT Prod. Posting Group"));
+
+      SalesPrepAccountNo := CreateGLAccount(Item."Gen. Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      UpdateSalesPrepmtAccount(SalesPrepAccountNo,SalesHeader."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+
+      FOR i := 1 TO 2 DO
+        CreateSalesLineWithSpecificPrice356880(SalesHeader,Item."No.",GetSpecificUnitCost356880(i));
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderPostPrepmtInvoice@137(VAR SalesHeader@1000 : Record 36;VATPostingSetup@1001 : Record 325;CurrencyCode@1002 : Code[10];UnitPriceInclVAT@1003 : Decimal) : Code[20];
+    BEGIN
+      CreateSalesOrder(SalesHeader,VATPostingSetup."VAT Bus. Posting Group",CurrencyCode,TRUE);
+      CreateSalesOrderLine(SalesHeader."No.",VATPostingSetup."VAT Prod. Posting Group",UnitPriceInclVAT);
+      EXIT(LibrarySales.PostSalesPrepaymentInvoice(SalesHeader));
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderLine@58(SalesHeaderNo@1001 : Code[20];VATProdPostingGroup@1002 : Code[20];UnitPrice@1003 : Decimal);
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      PrepareSalesOrderLine(SalesLine,SalesHeaderNo,VATProdPostingGroup);
+      SetSalesPrepmtAccount(SalesLine);
+      AddSalesOrderLine100PctPrepmt(SalesLine,UnitPrice);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineWithSpecificPrice356880@94(SalesHeader@1000 : Record 36;ItemNo@1003 : Code[20];UnitPrice@1001 : Decimal);
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        LibrarySales.CreateSalesLine(SalesLine,SalesHeader,Type::Item,ItemNo,1);
+        VALIDATE("Unit Price",UnitPrice);
+        VALIDATE("Prepayment %",100);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder_TFS229419_ExclVAT@64(VAR SalesHeader@1000 : Record 36;DiscountPct@1004 : Decimal;PrepaymentPct@1003 : Decimal);
+    VAR
+      ItemNo@1001 : ARRAY [3] OF Code[20];
+      UnitPrices@1002 : ARRAY [5] OF Decimal;
+    BEGIN
+      PrepareUnitPrices_TFS229419_ExclVAT(UnitPrices);
+      CreateSalesOrder_TFS229419(SalesHeader,ItemNo,FALSE,DiscountPct,PrepaymentPct);
+      CreateSalesOrderLines_TFS229419(SalesHeader,ItemNo,UnitPrices);
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder_TFS229419_InclVAT@63(VAR SalesHeader@1000 : Record 36;DiscountPct@1004 : Decimal;PrepaymentPct@1003 : Decimal);
+    VAR
+      ItemNo@1001 : ARRAY [3] OF Code[20];
+      UnitPrices@1002 : ARRAY [5] OF Decimal;
+    BEGIN
+      PrepareUnitPrices_TFS229419_InclVAT(UnitPrices);
+      CreateSalesOrder_TFS229419(SalesHeader,ItemNo,TRUE,DiscountPct,PrepaymentPct);
+      CreateSalesOrderLines_TFS229419(SalesHeader,ItemNo,UnitPrices);
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder_TFS229419@61(VAR SalesHeader@1000 : Record 36;VAR ItemNo@1004 : ARRAY [3] OF Code[20];PricesIncludingVAT@1006 : Boolean;DiscountPct@1007 : Decimal;PrepaymentPct@1008 : Decimal);
+    VAR
+      VATPostingSetup@1001 : ARRAY [3] OF Record 325;
+      GeneralPostingSetup@1002 : Record 252;
+      CustomerNo@1003 : Code[20];
+      i@1005 : Integer;
+    BEGIN
+      LibrarySales.SetInvoiceRounding(FALSE);
+      CreateThreeVATPostingSetups(VATPostingSetup,13,5,5);
+      CreateGeneralPostingSetupWithZeroPrepmtVATPct(GeneralPostingSetup,VATPostingSetup[1]."VAT Bus. Posting Group");
+      CustomerNo :=
+        CreateCustomerWithInvDiscount(
+          GeneralPostingSetup."Gen. Bus. Posting Group",VATPostingSetup[1]."VAT Bus. Posting Group",DiscountPct);
+      FOR i := 1 TO ARRAYLEN(ItemNo) DO
+        ItemNo[i] :=
+          CreateItemWithPostingSetup(GeneralPostingSetup."Gen. Prod. Posting Group",VATPostingSetup[i]."VAT Prod. Posting Group");
+      CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Order,CustomerNo,'',PricesIncludingVAT,TRUE,PrepaymentPct);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderLines_TFS229419@59(SalesHeader@1000 : Record 36;ItemNo@1001 : ARRAY [3] OF Code[20];UnitPrices@1002 : ARRAY [5] OF Decimal);
+    BEGIN
+      CreateSalesLineItem(SalesHeader,ItemNo[2],UnitPrices[1]);
+      CreateSalesLineItem(SalesHeader,ItemNo[2],UnitPrices[2]);
+      CreateSalesLineItem(SalesHeader,ItemNo[1],UnitPrices[3]);
+      CreateSalesLineItem(SalesHeader,ItemNo[1],UnitPrices[4]);
+      CreateSalesLineItem(SalesHeader,ItemNo[3],UnitPrices[5]);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineItem@72(SalesHeader@1000 : Record 36;ItemNo@1001 : Code[20];UnitPrice@1002 : Decimal);
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        LibrarySales.CreateSalesLine(SalesLine,SalesHeader,Type::Item,ItemNo,1);
+        VALIDATE("Unit Price",UnitPrice);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderPriceInclVAT356880@68(VAR PurchaseHeader@1002 : Record 38;VATPostingSetup@1004 : Record 325) PurchPrepAccountNo : Code[20];
+    VAR
+      Item@1007 : Record 27;
+      i@1000 : Integer;
+    BEGIN
+      CreatePurchOrderSetCompressPrepmt(PurchaseHeader,VATPostingSetup."VAT Bus. Posting Group",'',TRUE,FALSE);
+
+      Item.GET(CreateItemWithVATProdPostGroup(VATPostingSetup."VAT Prod. Posting Group"));
+
+      PurchPrepAccountNo := CreateGLAccount(Item."Gen. Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      UpdatePurchasePrepmtAccount(PurchPrepAccountNo,PurchaseHeader."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+
+      FOR i := 1 TO 2 DO
+        CreatePurchLineWithSpecificCost356880(PurchaseHeader,Item."No.",GetSpecificUnitCost356880(i));
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderPostPrepmtInvoice@151(VAR PurchHeader@1000 : Record 38;VATPostingSetup@1001 : Record 325;CurrencyCode@1002 : Code[10];UnitPriceInclVAT@1003 : Decimal) : Code[20];
+    BEGIN
+      CreatePurchOrder(PurchHeader,VATPostingSetup."VAT Bus. Posting Group",CurrencyCode,TRUE);
+      CreatePurchOrderLine(PurchHeader."No.",VATPostingSetup."VAT Prod. Posting Group",UnitPriceInclVAT);
+      EXIT(PostPurchPrepmtInvoice(PurchHeader));
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderLine@62(PurchHeaderNo@1001 : Code[20];VATProdPostingGroup@1002 : Code[20];UnitPrice@1003 : Decimal);
+    VAR
+      PurchLine@1000 : Record 39;
+    BEGIN
+      PreparePurchOrderLine(PurchLine,PurchHeaderNo,VATProdPostingGroup);
+      SetPurchPrepmtAccount(PurchLine);
+      AddPurchOrderLine100PctPrepmt(PurchLine,UnitPrice);
+    END;
+
+    LOCAL PROCEDURE CreatePurchLineWithSpecificCost356880@92(PurchaseHeader@1000 : Record 38;ItemNo@1003 : Code[20];UnitPrice@1001 : Decimal);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Type::Item,ItemNo,1);
+        VALIDATE("Direct Unit Cost",UnitPrice);
+        VALIDATE("Prepayment %",100);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder_TFS229419_ExclVAT@95(VAR PurchaseHeader@1000 : Record 38;DiscountPct@1004 : Decimal;PrepaymentPct@1003 : Decimal);
+    VAR
+      ItemNo@1001 : ARRAY [3] OF Code[20];
+      UnitPrices@1002 : ARRAY [5] OF Decimal;
+    BEGIN
+      PrepareUnitPrices_TFS229419_ExclVAT(UnitPrices);
+      CreatePurchaseOrder_TFS229419(PurchaseHeader,ItemNo,FALSE,DiscountPct,PrepaymentPct);
+      CreatePurchaseOrderLines_TFS229419(PurchaseHeader,ItemNo,UnitPrices);
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder_TFS229419_InclVAT@97(VAR PurchaseHeader@1000 : Record 38;DiscountPct@1004 : Decimal;PrepaymentPct@1003 : Decimal);
+    VAR
+      ItemNo@1001 : ARRAY [3] OF Code[20];
+      UnitPrices@1002 : ARRAY [5] OF Decimal;
+    BEGIN
+      PrepareUnitPrices_TFS229419_InclVAT(UnitPrices);
+      CreatePurchaseOrder_TFS229419(PurchaseHeader,ItemNo,TRUE,DiscountPct,PrepaymentPct);
+      CreatePurchaseOrderLines_TFS229419(PurchaseHeader,ItemNo,UnitPrices);
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder_TFS229419@99(VAR PurchaseHeader@1000 : Record 38;VAR ItemNo@1004 : ARRAY [3] OF Code[20];PricesIncludingVAT@1006 : Boolean;DiscountPct@1007 : Decimal;PrepaymentPct@1008 : Decimal);
+    VAR
+      VATPostingSetup@1001 : ARRAY [3] OF Record 325;
+      GeneralPostingSetup@1002 : Record 252;
+      VendorNo@1003 : Code[20];
+      i@1005 : Integer;
+    BEGIN
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      CreateThreeVATPostingSetups(VATPostingSetup,13,5,5);
+      CreateGeneralPostingSetupWithZeroPrepmtVATPct(GeneralPostingSetup,VATPostingSetup[1]."VAT Bus. Posting Group");
+      VendorNo :=
+        CreateVendorWithInvDiscount(
+          GeneralPostingSetup."Gen. Bus. Posting Group",VATPostingSetup[1]."VAT Bus. Posting Group",DiscountPct);
+      FOR i := 1 TO ARRAYLEN(ItemNo) DO
+        ItemNo[i] :=
+          CreateItemWithPostingSetup(GeneralPostingSetup."Gen. Prod. Posting Group",VATPostingSetup[i]."VAT Prod. Posting Group");
+      CreatePurchaseHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::Order,VendorNo,'',PricesIncludingVAT,TRUE,PrepaymentPct);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderLines_TFS229419@98(PurchaseHeader@1000 : Record 38;ItemNo@1001 : ARRAY [3] OF Code[20];UnitPrices@1002 : ARRAY [5] OF Decimal);
+    BEGIN
+      CreatePurchaseLineItem(PurchaseHeader,ItemNo[2],UnitPrices[1]);
+      CreatePurchaseLineItem(PurchaseHeader,ItemNo[2],UnitPrices[2]);
+      CreatePurchaseLineItem(PurchaseHeader,ItemNo[1],UnitPrices[3]);
+      CreatePurchaseLineItem(PurchaseHeader,ItemNo[1],UnitPrices[4]);
+      CreatePurchaseLineItem(PurchaseHeader,ItemNo[3],UnitPrices[5]);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLineItem@100(PurchaseHeader@1000 : Record 38;ItemNo@1001 : Code[20];DirectUnitCost@1002 : Decimal);
+    VAR
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Type::Item,ItemNo,1);
+        VALIDATE("Direct Unit Cost",DirectUnitCost);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAndApplyPaymentToInvoice@138(AccountType@1006 : Option;CVNo@1001 : Code[20];AppliestoDocNo@1009 : Code[20];CurrencyCode@1002 : Code[10];PaymentAmount@1003 : Decimal);
+    VAR
+      GenJournalLine@1004 : Record 81;
+      GenJournalBatch@1005 : Record 232;
+    BEGIN
+      CreateGenJournalBatch(GenJournalBatch);
+      WITH GenJournalLine DO BEGIN
+        LibraryERM.CreateGeneralJnlLineWithBalAcc(
+          GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,"Document Type"::Payment,
+          AccountType,CVNo,"Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,PaymentAmount);
+        VALIDATE("Applies-to Doc. Type","Applies-to Doc. Type"::Invoice);
+        VALIDATE("Applies-to Doc. No.",AppliestoDocNo);
+        VALIDATE("Currency Code",CurrencyCode);
+        MODIFY(TRUE);
+      END;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateGenJournalBatch@56(VAR GenJournalBatch@1001 : Record 232);
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+    BEGIN
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+    END;
+
+    LOCAL PROCEDURE CreateThreeVATPostingSetups@69(VAR VATPostingSetup@1000 : ARRAY [3] OF Record 325;VATRate1@1001 : Decimal;VATRate2@1002 : Decimal;VATRate3@1005 : Decimal);
+    VAR
+      ZeroVATPostingSetup@1003 : Record 325;
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup[1],VATPostingSetup[1]."VAT Calculation Type"::"Normal VAT",VATRate1);
+      CreateRelatedVATPostingSetup(VATPostingSetup[2],VATPostingSetup[1],VATRate2);
+      CreateRelatedVATPostingSetup(VATPostingSetup[3],VATPostingSetup[1],VATRate3);
+      LibraryERM.CreateVATPostingSetup(ZeroVATPostingSetup,VATPostingSetup[1]."VAT Bus. Posting Group",'');
+    END;
+
+    LOCAL PROCEDURE CreateRelatedVATPostingSetup@66(VAR NewVATPostingSetup@1000 : Record 325;VATPostingSetup@1001 : Record 325;VATRate@1002 : Decimal);
+    VAR
+      DummyGLAccount@1003 : Record 15;
+    BEGIN
+      DummyGLAccount."VAT Bus. Posting Group" := VATPostingSetup."VAT Bus. Posting Group";
+      DummyGLAccount."VAT Prod. Posting Group" := VATPostingSetup."VAT Prod. Posting Group";
+      WITH NewVATPostingSetup DO BEGIN
+        GET(VATPostingSetup."VAT Bus. Posting Group",LibraryERM.CreateRelatedVATPostingSetup(DummyGLAccount));
+        VALIDATE("VAT Identifier",LibraryUtility.GenerateGUID);
+        VALIDATE("VAT %",VATRate);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateRelatedZeroVATPostingSetup@65(VAR VATPostingSetup@1000 : Record 325;VATBusPostingGroupCode@1001 : Code[20]);
+    VAR
+      VATProductPostingGroup@1002 : Record 324;
+    BEGIN
+      LibraryERM.CreateVATProductPostingGroup(VATProductPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup,VATBusPostingGroupCode,VATProductPostingGroup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralPostingSetupWithZeroPrepmtVATPct@74(VAR GeneralPostingSetup@1000 : Record 252;VATBusPostingGroupCode@1003 : Code[20]);
+    VAR
+      VATPostingSetup@1002 : Record 325;
+    BEGIN
+      LibraryERM.CreateGeneralPostingSetupInvt(GeneralPostingSetup);
+      LibraryERM.SetGeneralPostingSetupPrepAccounts(GeneralPostingSetup);
+      LibraryERM.SetGeneralPostingSetupSalesAccounts(GeneralPostingSetup);
+      LibraryERM.SetGeneralPostingSetupPurchAccounts(GeneralPostingSetup);
+      LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
+      GeneralPostingSetup.MODIFY(TRUE);
+      CreateRelatedZeroVATPostingSetup(VATPostingSetup,VATBusPostingGroupCode);
+      UpdateGLAccountWithVATAndGenSetup(GeneralPostingSetup."Sales Prepayments Account",VATPostingSetup,GeneralPostingSetup);
+      UpdateGLAccountWithVATAndGenSetup(GeneralPostingSetup."Purch. Prepayments Account",VATPostingSetup,GeneralPostingSetup);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithInvDiscount@89(GenBusPostingGroupCode@1000 : Code[20];VATBusPostingGroupCode@1001 : Code[20];DiscountPct@1002 : Decimal) : Code[20];
+    VAR
+      CustInvoiceDisc@1003 : Record 19;
+    BEGIN
+      LibraryERM.CreateInvDiscForCustomer(
+        CustInvoiceDisc,LibrarySales.CreateCustomerWithBusPostingGroups(GenBusPostingGroupCode,VATBusPostingGroupCode),'',0);
+      WITH CustInvoiceDisc DO BEGIN
+        VALIDATE("Discount %",DiscountPct);
+        MODIFY(TRUE);
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithInvDiscount@102(GenBusPostingGroupCode@1000 : Code[20];VATBusPostingGroupCode@1001 : Code[20];DiscountPct@1002 : Decimal) : Code[20];
+    VAR
+      VendorInvoiceDisc@1003 : Record 24;
+    BEGIN
+      LibraryERM.CreateInvDiscForVendor(
+        VendorInvoiceDisc,LibraryPurchase.CreateVendorWithBusPostingGroups(GenBusPostingGroupCode,VATBusPostingGroupCode),'',0);
+      WITH VendorInvoiceDisc DO BEGIN
+        VALIDATE("Discount %",DiscountPct);
+        MODIFY(TRUE);
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithPostingSetup@75(GenProdPostingGroupCode@1000 : Code[20];VATProdPostingGroupCode@1001 : Code[20]) : Code[20];
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItemWithPostingSetup(Item,GenProdPostingGroupCode,VATProdPostingGroupCode);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoiceForOrder@77(SalesOrderHeader@1000 : Record 36;ShipmentNo@1001 : Code[20]);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        CreateSalesHeader(
+          SalesHeader,"Document Type"::Invoice,SalesOrderHeader."Sell-to Customer No.",
+          SalesOrderHeader."Currency Code",SalesOrderHeader."Prices Including VAT",SalesOrderHeader."Compress Prepayment",0);
+        GetShipmentLines(SalesHeader,ShipmentNo);
+        InvoiceSalesOrder(SalesHeader);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetShipmentLines@84(SalesHeader@1001 : Record 36;ShipmentNo@1000 : Code[20]);
+    VAR
+      SalesShipmentLine@1003 : Record 111;
+      SalesGetShipment@1002 : Codeunit 64;
+    BEGIN
+      SalesShipmentLine.SETFILTER("Document No.",ShipmentNo);
+      SalesGetShipment.SetSalesHeader(SalesHeader);
+      SalesGetShipment.CreateInvLines(SalesShipmentLine);
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrder@36(VAR PurchHeader@1000 : Record 38;VATBusPostingGroupCode@1002 : Code[20];CurrencyCode@1004 : Code[10];PricesInclVAT@1001 : Boolean);
+    BEGIN
+      CreatePurchOrderSetCompressPrepmt(PurchHeader,VATBusPostingGroupCode,CurrencyCode,PricesInclVAT,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderSetCompressPrepmt@43(VAR PurchHeader@1000 : Record 38;VATBusPostingGroupCode@1002 : Code[20];CurrencyCode@1004 : Code[10];PricesInclVAT@1001 : Boolean;CompressPrepmt@1005 : Boolean);
+    VAR
+      VendorNo@1003 : Code[20];
+    BEGIN
+      VendorNo := LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATBusPostingGroupCode);
+      CreatePurchaseHeader(
+        PurchHeader,PurchHeader."Document Type"::Order,VendorNo,CurrencyCode,PricesInclVAT,CompressPrepmt,0);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeader@103(VAR PurchaseHeader@1000 : Record 38;DocumentType@1005 : Option;VendorNo@1002 : Code[20];CurrencyCode@1003 : Code[10];PricesIncludingVAT@1001 : Boolean;CompressPrepmt@1004 : Boolean;PrepmtPct@1006 : Decimal);
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,VendorNo);
+        VALIDATE("Currency Code",CurrencyCode);
+        VALIDATE("Prices Including VAT",PricesIncludingVAT);
+        VALIDATE("Compress Prepayment",CompressPrepmt);
+        VALIDATE("Prepayment %",PrepmtPct);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostPurchInvoiceForOrder@80(PurchOrderHeader@1000 : Record 38;ReceiptNo@1001 : Code[20]);
+    VAR
+      PurchHeader@1002 : Record 38;
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        CreatePurchaseHeader(
+          PurchHeader,"Document Type"::Invoice,PurchOrderHeader."Buy-from Vendor No.",
+          PurchOrderHeader."Currency Code",PurchOrderHeader."Prices Including VAT",PurchOrderHeader."Compress Prepayment",0);
+        GetReceiptLines(PurchHeader,ReceiptNo);
+        InvoicePurchOrder(PurchHeader);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetReceiptLines@85(PurchHeader@1001 : Record 38;ReceiptNo@1000 : Code[20]);
+    VAR
+      PurchRcptLine@1003 : Record 121;
+      PurchGetReceipt@1002 : Codeunit 74;
+    BEGIN
+      PurchRcptLine.SETFILTER("Document No.",ReceiptNo);
+      PurchGetReceipt.SetPurchHeader(PurchHeader);
+      PurchGetReceipt.CreateInvLines(PurchRcptLine);
+    END;
+
+    LOCAL PROCEDURE PrepareSalesOrderLine@1(VAR SalesLine@1000 : Record 37;SalesOrderNo@1002 : Code[20];VATProdPostingGroupCode@1001 : Code[20]);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        "Document Type" := "Document Type"::Order;
+        "Document No." := SalesOrderNo;
+        "Line No." := 0;
+        Type := Type::Item;
+        VALIDATE("No.",CreateItemWithVATProdPostGroup(VATProdPostingGroupCode));
+      END;
+    END;
+
+    LOCAL PROCEDURE PreparePurchOrderLine@6(VAR PurchLine@1000 : Record 39;PurchOrderNo@1002 : Code[20];VATProdPostingGroupCode@1001 : Code[20]);
+    BEGIN
+      WITH PurchLine DO BEGIN
+        "Document Type" := "Document Type"::Order;
+        "Document No." := PurchOrderNo;
+        "Line No." := 0;
+        Type := Type::Item;
+        VALIDATE("No.",CreateItemWithVATProdPostGroup(VATProdPostingGroupCode));
+      END;
+    END;
+
+    LOCAL PROCEDURE ChangeQtyOnSalesLine@60(VAR SalesHeader@1000 : Record 36;Qty@1001 : Decimal);
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type",SalesHeader."Document Type");
+        SETRANGE("Document No.",SalesHeader."No.");
+        FINDFIRST;
+        VALIDATE(Quantity,Qty);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ChangeQtyOnPurchLine@51(VAR PurchHeader@1000 : Record 38;Qty@1001 : Decimal);
+    VAR
+      PurchLine@1002 : Record 39;
+    BEGIN
+      WITH PurchLine DO BEGIN
+        SETRANGE("Document Type",PurchHeader."Document Type");
+        SETRANGE("Document No.",PurchHeader."No.");
+        FINDFIRST;
+        VALIDATE(Quantity,Qty);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ChangeQtyToShipOnSalesLine@73(VAR SalesLine@1000 : Record 37;QtyToShip@1002 : Decimal);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        FIND;
+        VALIDATE("Qty. to Ship",QtyToShip);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ChangeQtyToReceiveOnPurchLine@50(VAR PurchLine@1001 : Record 39;QtyToReceive@1002 : Decimal);
+    BEGIN
+      WITH PurchLine DO BEGIN
+        FIND;
+        VALIDATE("Qty. to Receive",QtyToReceive);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddSalesOrderLine100PctPrepmt@29(VAR SalesLine@1002 : Record 37;UnitPrice@1000 : Decimal);
+    BEGIN
+      AddSalesOrderLine(SalesLine,1,UnitPrice,100);
+    END;
+
+    LOCAL PROCEDURE AddSalesOrderLine@12(VAR SalesLine@1001 : Record 37;Qty@1000 : Decimal;UnitPrice@1002 : Decimal;PrepmtPct@1003 : Decimal);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        "Line No." += 10000;
+        VALIDATE("No.");
+        VALIDATE(Quantity,Qty);
+        VALIDATE("Unit Price",UnitPrice);
+        VALIDATE("Prepayment %",PrepmtPct);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddPurchOrderLine100PctPrepmt@30(VAR PurchLine@1002 : Record 39;UnitPrice@1000 : Decimal);
+    BEGIN
+      AddPurchOrderLine(PurchLine,1,UnitPrice,100);
+    END;
+
+    LOCAL PROCEDURE AddPurchOrderLine@45(VAR PurchLine@1001 : Record 39;Qty@1004 : Decimal;UnitCost@1003 : Decimal;PrepmtPct@1000 : Decimal);
+    BEGIN
+      WITH PurchLine DO BEGIN
+        "Line No." += 10000;
+        VALIDATE("No.");
+        VALIDATE(Quantity,Qty);
+        VALIDATE("Direct Unit Cost",UnitCost);
+        VALIDATE("Prepayment %",PrepmtPct);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddThreeSalesOrderLinesCase258679@25(SalesLine@1003 : Record 37);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        AddSalesOrderLine(SalesLine,65,53.911,30);
+        AddSalesOrderLine(SalesLine,25,1.382,45);
+        AddSalesOrderLine(SalesLine,10,1.658,35);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddThreePurchOrderLinesCase258679@71(PurchLine@1003 : Record 39);
+    BEGIN
+      WITH PurchLine DO BEGIN
+        AddPurchOrderLine(PurchLine,65,53.911,30);
+        AddPurchOrderLine(PurchLine,25,1.382,45);
+        AddPurchOrderLine(PurchLine,10,1.658,35);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddSalesOrderLineCase346807@41(VAR SalesLine@1003 : Record 37);
+    BEGIN
+      AddSalesOrderLine(SalesLine,2,47.6,100);
+    END;
+
+    LOCAL PROCEDURE AddPurchOrderLineCase346807@40(VAR PurchLine@1003 : Record 39);
+    BEGIN
+      AddPurchOrderLine(PurchLine,2,47.6,100);
+    END;
+
+    LOCAL PROCEDURE PostPurchPrepmtInvoice@46(VAR PurchHeader@1000 : Record 38) : Code[20];
+    BEGIN
+      PurchHeader."Vendor Invoice No." := LibraryUtility.GenerateGUID;
+      EXIT(LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader));
+    END;
+
+    LOCAL PROCEDURE PostSalesPrepmtCrMemo@11(VAR SalesHeader@1000 : Record 36);
+    VAR
+      SalesPostPrepayments@1001 : Codeunit 442;
+    BEGIN
+      SalesPostPrepayments.CreditMemo(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PostPurchPrepmtCrMemo@47(VAR PurchHeader@1000 : Record 38);
+    VAR
+      PurchPostPrepayments@1001 : Codeunit 444;
+    BEGIN
+      PurchHeader."Vendor Cr. Memo No." := LibraryUtility.GenerateGUID;
+      PurchPostPrepayments.CreditMemo(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE InvoiceSalesOrder@33(VAR SalesHeader@1000 : Record 36) : Code[20];
+    BEGIN
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE ShipSalesOrder@34(VAR SalesHeader@1000 : Record 36) : Code[20];
+    BEGIN
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE));
+    END;
+
+    LOCAL PROCEDURE InvoicePurchOrder@35(VAR PurchHeader@1000 : Record 38) : Code[20];
+    BEGIN
+      PurchHeader."Vendor Invoice No." := LibraryUtility.GenerateGUID;
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE ReceivePurchOrder@28(VAR PurchHeader@1000 : Record 38) : Code[20];
+    BEGIN
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE));
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@32(GenProdPostingGroup@1002 : Code[20];VATProdPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE("Gen. Prod. Posting Group",GenProdPostingGroup);
+      GLAccount.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCurrency@4() : Code[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.SetCurrencyGainLossAccounts(Currency);
+      WITH Currency DO BEGIN
+        VALIDATE("Invoice Rounding Precision","Amount Rounding Precision");
+        MODIFY(TRUE);
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyExchRate@39(ExchRateAmount@1001 : Decimal) : Code[10];
+    VAR
+      CurrencyExchRate@1000 : Record 330;
+    BEGIN
+      LibraryERM.CreateExchRate(CurrencyExchRate,CreateCurrency,WORKDATE);
+      WITH CurrencyExchRate DO BEGIN
+        VALIDATE("Exchange Rate Amount",ExchRateAmount);
+        VALIDATE("Adjustment Exch. Rate Amount",ExchRateAmount);
+        VALIDATE("Relational Exch. Rate Amount",1);
+        VALIDATE("Relational Adjmt Exch Rate Amt",1);
+        MODIFY;
+        EXIT("Currency Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateSalesPrepmtAccount@54(SalesPrepaymentsAccount@1002 : Code[20];GenBusPostingGroup@1003 : Code[20];GenProdPostingGroup@1000 : Code[20]);
+    VAR
+      GeneralPostingSetup@1001 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      GeneralPostingSetup.VALIDATE("Sales Prepayments Account",SalesPrepaymentsAccount);
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatePurchasePrepmtAccount@82(PurchPrepaymentsAccount@1001 : Code[20];GenBusPostingGroup@1004 : Code[20];GenProdPostingGroup@1003 : Code[20]);
+    VAR
+      GeneralPostingSetup@1002 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      GeneralPostingSetup.VALIDATE("Purch. Prepayments Account",PurchPrepaymentsAccount);
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGLAccountWithVATAndGenSetup@26(GLAccountNo@1000 : Code[20];VATPostingSetup@1001 : Record 325;GeneralPostingSetup@1002 : Record 252);
+    VAR
+      GLAccount@1003 : Record 15;
+    BEGIN
+      WITH GLAccount DO BEGIN
+        GET(GLAccountNo);
+        VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+        VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+        VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedGLEntries@14(LastGLRegNo@1000 : Integer;VAR GLEntry@1002 : Record 17);
+    VAR
+      GLRegister@1001 : Record 45;
+      FromEntryNo@1004 : Integer;
+      ToEntryNo@1003 : Integer;
+    BEGIN
+      WITH GLRegister DO BEGIN
+        SETFILTER("No.",'>%1',LastGLRegNo);
+        FINDFIRST;
+        FromEntryNo := "From Entry No.";
+        FINDLAST;
+        ToEntryNo := "To Entry No.";
+      END;
+      GLEntry.SETRANGE("Entry No.",FromEntryNo,ToEntryNo);
+    END;
+
+    LOCAL PROCEDURE VerifyZeroBalanceOnGLAcc@15(GLAccountNo@1003 : Code[20];LastGLRegNo@1000 : Integer);
+    VAR
+      GLEntry@1001 : Record 17;
+    BEGIN
+      FindPostedGLEntries(LastGLRegNo,GLEntry);
+      WITH GLEntry DO BEGIN
+        SETRANGE("G/L Account No.",GLAccountNo);
+        CALCSUMS(Amount);
+        Assert.AreEqual(0,Amount,'Expected zero balance on G/L Account ' + GLAccountNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedVATEntries@23(LastGLRegNo@1000 : Integer;VAR VATEntry@1002 : Record 254);
+    VAR
+      GLRegister@1001 : Record 45;
+      FromEntryNo@1004 : Integer;
+      ToEntryNo@1003 : Integer;
+    BEGIN
+      WITH GLRegister DO BEGIN
+        SETFILTER("No.",'>%1',LastGLRegNo);
+        FINDFIRST;
+        FromEntryNo := "From VAT Entry No.";
+        FINDLAST;
+        ToEntryNo := "To VAT Entry No.";
+      END;
+      VATEntry.SETRANGE("Entry No.",FromEntryNo,ToEntryNo);
+    END;
+
+    LOCAL PROCEDURE SumPositiveVATAmount@24(LastGLRegisterNo@1000 : Integer) : Decimal;
+    BEGIN
+      EXIT(SumVATAmount(LastGLRegisterNo,TRUE));
+    END;
+
+    LOCAL PROCEDURE SumNegativeVATAmount@27(LastGLRegisterNo@1000 : Integer) : Decimal;
+    BEGIN
+      EXIT(SumVATAmount(LastGLRegisterNo,FALSE));
+    END;
+
+    LOCAL PROCEDURE SumVATAmount@21(LastGLRegisterNo@1000 : Integer;IsPositiveAmount@1004 : Boolean) Balance : Decimal;
+    VAR
+      VATEntry@1001 : Record 254;
+    BEGIN
+      FindPostedVATEntries(LastGLRegisterNo,VATEntry);
+      WITH VATEntry DO BEGIN
+        IF IsPositiveAmount THEN
+          SETFILTER(Amount,'>0')
+        ELSE
+          SETFILTER(Amount,'<0');
+        FINDSET;
+        REPEAT
+          Balance += Amount;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyGLAccountBalance@81(GLAccountNo@1001 : Code[20];DocumentNo@1002 : Code[20];ExpectedBalance@1004 : Decimal);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.CALCSUMS(Amount);
+      Assert.AreEqual(ExpectedBalance,GLEntry.Amount,STRSUBSTNO(UnbalancedAccountErr,GLAccountNo,DocumentNo));
+    END;
+
+    LOCAL PROCEDURE VerifySalesHeaderTotals@88(SalesHeader@1000 : Record 36;ExpectedAmount@1001 : Decimal;ExpectedAmountInclVAT@1002 : Decimal;ExpectedInvDiscAmount@1003 : Decimal;ExpectedPrepmtLineAmount@1005 : Decimal);
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        CALCFIELDS(Amount,"Amount Including VAT","Invoice Discount Amount");
+        TESTFIELD(Amount,ExpectedAmount);
+        TESTFIELD("Amount Including VAT",ExpectedAmountInclVAT);
+        TESTFIELD("Invoice Discount Amount",ExpectedInvDiscAmount);
+      END;
+
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type",SalesHeader."Document Type");
+        SETRANGE("Document No.",SalesHeader."No.");
+        CALCSUMS("Prepmt. Line Amount","Prepmt. Amt. Incl. VAT");
+        TESTFIELD("Prepmt. Line Amount",ExpectedPrepmtLineAmount);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseHeaderTotals@101(PurchaseHeader@1000 : Record 38;ExpectedAmount@1001 : Decimal;ExpectedAmountInclVAT@1002 : Decimal;ExpectedInvDiscAmount@1003 : Decimal;ExpectedPrepmtLineAmount@1005 : Decimal);
+    VAR
+      PurchaseLine@1004 : Record 39;
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        CALCFIELDS(Amount,"Amount Including VAT","Invoice Discount Amount");
+        TESTFIELD(Amount,ExpectedAmount);
+        TESTFIELD("Amount Including VAT",ExpectedAmountInclVAT);
+        TESTFIELD("Invoice Discount Amount",ExpectedInvDiscAmount);
+      END;
+
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("Document Type",PurchaseHeader."Document Type");
+        SETRANGE("Document No.",PurchaseHeader."No.");
+        CALCSUMS("Prepmt. Line Amount","Prepmt. Amt. Incl. VAT");
+        TESTFIELD("Prepmt. Line Amount",ExpectedPrepmtLineAmount);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPostedSalesInvoiceTotals@83(SalesInvoiceHeader@1002 : Record 112;ExpectedAmount@1001 : Decimal;ExpectedAmountInclVAT@1000 : Decimal);
+    BEGIN
+      WITH SalesInvoiceHeader DO BEGIN
+        CALCFIELDS(Amount,"Amount Including VAT");
+        TESTFIELD(Amount,ExpectedAmount);
+        TESTFIELD("Amount Including VAT",ExpectedAmountInclVAT);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPostedPurchaseInvoiceTotals@119(PurchInvHeader@1002 : Record 122;ExpectedAmount@1001 : Decimal;ExpectedAmountInclVAT@1000 : Decimal);
+    BEGIN
+      WITH PurchInvHeader DO BEGIN
+        CALCFIELDS(Amount,"Amount Including VAT");
+        TESTFIELD(Amount,ExpectedAmount);
+        TESTFIELD("Amount Including VAT",ExpectedAmountInclVAT);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifySalesPostedPrepmtAndInvAmounts@142(PrepmtDocNo@1006 : Code[20];InvoiceDocNo@1005 : Code[20];PrepmtAmount@1001 : Decimal;InvoiceAmount@1002 : Decimal;InvoiceAmountInclVAT@1003 : Decimal);
+    VAR
+      SalesInvoiceHeader@1004 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.GET(PrepmtDocNo);
+      VerifyPostedSalesInvoiceTotals(SalesInvoiceHeader,PrepmtAmount,PrepmtAmount);
+      SalesInvoiceHeader.GET(InvoiceDocNo);
+      VerifyPostedSalesInvoiceTotals(SalesInvoiceHeader,InvoiceAmount,InvoiceAmountInclVAT);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchasePostedPrepmtAndInvAmounts@114(PrepmtDocNo@1000 : Code[20];InvoiceDocNo@1005 : Code[20];PrepmtAmount@1001 : Decimal;InvoiceAmount@1002 : Decimal;InvoiceAmountInclVAT@1003 : Decimal);
+    VAR
+      PurchInvHeader@1004 : Record 122;
+    BEGIN
+      PurchInvHeader.GET(PrepmtDocNo);
+      VerifyPostedPurchaseInvoiceTotals(PurchInvHeader,PrepmtAmount,PrepmtAmount);
+      PurchInvHeader.GET(InvoiceDocNo);
+      VerifyPostedPurchaseInvoiceTotals(PurchInvHeader,InvoiceAmount,InvoiceAmountInclVAT);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@55(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

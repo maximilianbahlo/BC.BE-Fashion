@@ -1,0 +1,231 @@
+﻿OBJECT Codeunit 134836 Test Vendor Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase] [Find Vendor] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryVariableStorage@1025 : Codeunit 131004;
+      LibrarySmallBusiness@1009 : Codeunit 132213;
+      isInitialized@1000 : Boolean;
+      SelectVendErr@1007 : TextConst 'ENU=You must select an existing vendor.';
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      ConfigTemplateHeader@1000 : Record 8618;
+      InventorySetup@1001 : Record 313;
+      PurchaseHeader@1003 : Record 38;
+      LibraryERMCountryData@1002 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Vendor Lookup");
+      LibraryVariableStorage.Clear;
+
+      ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Vendor);
+      ConfigTemplateHeader.DELETEALL(TRUE);
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyVendorAddressNotificationId);
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Vendor Lookup");
+
+      LibraryERMCountryData.CreateVATData;
+
+      InventorySetup.GET;
+      InventorySetup."Automatic Cost Posting" := FALSE;
+      InventorySetup.MODIFY;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Vendor Lookup");
+    END;
+
+    [Test]
+    PROCEDURE ExistingVend@1();
+    VAR
+      Vend@1000 : Record 23;
+      PurchaseQuote@1001 : TestPage 49;
+    BEGIN
+      Initialize;
+
+      CreateVend(Vend);
+
+      // Exercise: Select existing Vend.
+      PurchaseQuote.OPENNEW;
+      PurchaseQuote."Buy-from Vendor Name".SETVALUE(Vend.Name);
+
+      // Verify.
+      VerifyPurchQuoteAgainstVend(PurchaseQuote,Vend);
+      VerifyPurchQuoteAgainstBillToVend(PurchaseQuote,Vend);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE UpdateVendNameWithExistingVendName@3();
+    VAR
+      Vend1@1003 : Record 23;
+      Vend@1000 : Record 23;
+      PurchaseQuote@1001 : TestPage 49;
+    BEGIN
+      Initialize;
+      CreateVend(Vend);
+      CreateVend(Vend1);
+
+      // Exercise: Select existing Vend.
+      PurchaseQuote.OPENNEW;
+      PurchaseQuote.PurchLines.FIRST;
+      PurchaseQuote."Buy-from Vendor Name".SETVALUE(Vend.Name);
+      PurchaseQuote."Buy-from Vendor Name".SETVALUE(Vend1.Name);
+
+      // Verify.
+      VerifyPurchQuoteAgainstVend(PurchaseQuote,Vend1);
+    END;
+
+    [Test]
+    PROCEDURE NewVendExpectError@19();
+    VAR
+      ConfigTemplateHeader@1002 : Record 8618;
+      PurchaseQuote@1001 : TestPage 49;
+      VendName@1003 : Text[50];
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateVendorTemplate(ConfigTemplateHeader);
+
+      // Exercise.
+      VendName := COPYSTR(FORMAT(CREATEGUID),1,50);
+
+      PurchaseQuote.OPENNEW;
+      PurchaseQuote.PurchLines.FIRST;
+
+      // Verify
+      ASSERTERROR PurchaseQuote."Buy-from Vendor Name".SETVALUE(VendName);
+    END;
+
+    [Test]
+    [HandlerFunctions(VendListPageHandler)]
+    PROCEDURE VendorsWithSameName@26();
+    VAR
+      Vend@1000 : Record 23;
+      PurchaseQuote@1001 : TestPage 49;
+    BEGIN
+      Initialize;
+
+      CreateTwoVendorsSameName(Vend);
+
+      // Exercise: Select existing Vend - second one in the page handler
+      LibraryVariableStorage.Enqueue(Vend.Name); // for the Vend list page handler
+      PurchaseQuote.OPENNEW;
+      PurchaseQuote."Buy-from Vendor Name".SETVALUE(COPYSTR(Vend.Name,2,STRLEN(Vend.Name) - 1));
+
+      // Verify.
+      VerifyPurchQuoteAgainstVend(PurchaseQuote,Vend);
+    END;
+
+    [Test]
+    [HandlerFunctions(VendListCancelPageHandler)]
+    PROCEDURE VendorsWithSameNameCancelSelect@6();
+    VAR
+      Vend@1000 : Record 23;
+      PurchaseQuote@1001 : TestPage 49;
+    BEGIN
+      Initialize;
+
+      CreateTwoVendorsSameName(Vend);
+
+      // Exercise: Select existing Vend - second one in the page handler
+      LibraryVariableStorage.Enqueue(Vend.Name); // for the Vend list page handler
+      PurchaseQuote.OPENNEW;
+      ASSERTERROR PurchaseQuote."Buy-from Vendor Name".SETVALUE(COPYSTR(Vend.Name,2,STRLEN(Vend.Name) - 1));
+      Assert.ExpectedError(SelectVendErr);
+    END;
+
+    LOCAL PROCEDURE CreateTwoVendorsSameName@17(VAR Vend@1000 : Record 23);
+    VAR
+      Vend1@1001 : Record 23;
+    BEGIN
+      CreateVend(Vend1);
+      CreateVend(Vend);
+      Vend.VALIDATE(Name,Vend1.Name);
+      Vend.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchQuoteAgainstVend@44(PurchaseQuote@1000 : TestPage 49;Vend@1001 : Record 23);
+    BEGIN
+      WITH PurchaseQuote DO BEGIN
+        "Buy-from Vendor Name".ASSERTEQUALS(Vend.Name);
+        "Buy-from Address".ASSERTEQUALS(Vend.Address);
+        "Buy-from City".ASSERTEQUALS(Vend.City);
+        "Buy-from Post Code".ASSERTEQUALS(Vend."Post Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchQuoteAgainstBillToVend@23(PurchaseQuote@1000 : TestPage 49;Vend@1001 : Record 23);
+    BEGIN
+      WITH PurchaseQuote DO BEGIN
+        "Pay-to Name".ASSERTEQUALS(Vend.Name);
+        "Pay-to Address".ASSERTEQUALS(Vend.Address);
+        "Pay-to City".ASSERTEQUALS(Vend.City);
+        "Pay-to Post Code".ASSERTEQUALS(Vend."Post Code");
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VendListPageHandler@35(VAR VendorList@1000 : TestPage 27);
+    VAR
+      VendName@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(VendName);
+      VendorList.FILTER.SETFILTER(Name,VendName);
+      VendorList.LAST;
+      VendorList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VendListCancelPageHandler@9(VAR VendorList@1000 : TestPage 27);
+    BEGIN
+      VendorList.CANCEL.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateVend@7(VAR Vend@1000 : Record 23);
+    BEGIN
+      LibrarySmallBusiness.CreateVendor(Vend);
+
+      WITH Vend DO BEGIN
+        VALIDATE(Name,LibraryUtility.GenerateRandomCode(FIELDNO(Name),DATABASE::Vendor));
+        VALIDATE(City,LibraryUtility.GenerateRandomCode(FIELDNO(City),DATABASE::Vendor));
+        VALIDATE(Address,LibraryUtility.GenerateRandomCode(FIELDNO(Address),DATABASE::Vendor));
+        VALIDATE("Address 2",LibraryUtility.GenerateRandomCode(FIELDNO("Address 2"),DATABASE::Vendor));
+        VALIDATE("Post Code",LibraryUtility.GenerateRandomCode(FIELDNO("Post Code"),DATABASE::Vendor));
+        MODIFY;
+      END;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@2(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

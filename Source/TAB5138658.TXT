@@ -1,0 +1,121 @@
+﻿OBJECT Table 5138658 Scenario Dimension Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Szenario Dimensionszeile;
+               ENU=Scenario Dimension Line];
+    LookupPageID=Page5138656;
+    DrillDownPageID=Page5138656;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Scenario Code       ;Code20        ;CaptionML=[DEU=Szenario Code;
+                                                              ENU=Scenario Code];
+                                                   Description=Szenario }
+    { 2   ;   ;Dimension Code      ;Code20        ;CaptionML=[DEU=Dimensionscode;
+                                                              ENU=Dimension Code];
+                                                   Description=Dimension }
+    { 3   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Active              ;Boolean       ;OnValidate=VAR
+                                                                ScenarioDimension_LT@1117300000 : Record 5138657;
+                                                              BEGIN
+                                                                ScenarioDimension_LT.RESET;
+                                                                IF ScenarioDimension_LT.GET("Scenario Code", "Dimension Code") THEN BEGIN
+                                                                  IF ScenarioDimension_LT.Dateline THEN BEGIN
+                                                                    Active := xRec.Active;
+                                                                    EXIT;
+                                                                  END;
+                                                                END;
+
+                                                                IF NOT Active THEN BEGIN
+                                                                  Percentage := 0;
+                                                                END;
+                                                                CalcPercentage();
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 6   ;   ;Sorting No.         ;Integer       ;CaptionML=[DEU=Sortiernummer;
+                                                              ENU=Sorting No.];
+                                                   Description=speziell für Monate, da Datum in Codefeld }
+    { 10  ;   ;Weight              ;Decimal       ;OnValidate=BEGIN
+                                                                IF Active THEN
+                                                                  CalcPercentage();
+                                                              END;
+
+                                                   CaptionML=[DEU=Wichtung;
+                                                              ENU=Weight] }
+    { 11  ;   ;Percentage          ;Decimal       ;CaptionML=[DEU=Prozent;
+                                                              ENU=Percentage] }
+    { 12  ;   ;Avg. Price          ;Decimal       ;CaptionML=[DEU=DS-Preis;
+                                                              ENU=Avg. Price];
+                                                   Description=für Ermittlung v. Mengen }
+  }
+  KEYS
+  {
+    {    ;Scenario Code,Dimension Code,Code       ;SumIndexFields=Percentage;
+                                                   Clustered=Yes }
+    {    ;Active                                  ;SumIndexFields=Percentage,Weight }
+    {    ;Sorting No.                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CalcPercentage@1117300000();
+    VAR
+      ScenarioDimLine_LT@1117300000 : Record 5138658;
+      WeightTotal_L@1117300001 : Decimal;
+      PercentTotal_L@1117300002 : Decimal;
+    BEGIN
+      ScenarioDimLine_LT.RESET;
+      ScenarioDimLine_LT.SETRANGE("Scenario Code", "Scenario Code");
+      ScenarioDimLine_LT.SETRANGE("Dimension Code", "Dimension Code");
+      ScenarioDimLine_LT.SETRANGE(Active, TRUE);
+      ScenarioDimLine_LT.SETFILTER(Code, '<>%1', Code);
+
+      WeightTotal_L := 0;
+
+      IF ScenarioDimLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          WeightTotal_L += ScenarioDimLine_LT.Weight;
+        UNTIL ScenarioDimLine_LT.NEXT = 0;
+      END;
+      IF Active THEN
+        WeightTotal_L += Weight;
+
+      PercentTotal_L := 0;
+
+      IF ScenarioDimLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF WeightTotal_L = 0 THEN
+            ScenarioDimLine_LT.Percentage := 0
+          ELSE
+            ScenarioDimLine_LT.Percentage := ScenarioDimLine_LT.Weight / WeightTotal_L * 100;
+          ScenarioDimLine_LT.MODIFY;
+          PercentTotal_L += ScenarioDimLine_LT.Percentage;
+        UNTIL ScenarioDimLine_LT.NEXT = 0;
+      END;
+
+      IF (WeightTotal_L + Weight) = 0 THEN
+        Percentage := 0
+      ELSE
+        Percentage := 100 - PercentTotal_L;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

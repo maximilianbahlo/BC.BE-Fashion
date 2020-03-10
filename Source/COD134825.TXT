@@ -1,0 +1,656 @@
+﻿OBJECT Codeunit 134825 UT Customer Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Customer] [Find Customer] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1007 : Codeunit 131000;
+      LibrarySales@1000 : Codeunit 130509;
+      CustNotRegisteredTxt@1003 : TextConst 'ENU=This customer is not registered. To continue, choose one of the following options:';
+      YouMustSelectCustomerErr@1005 : TextConst 'ENU=You must select an existing customer.';
+      CustomerNameWithFilterCharsTxt@1004 : TextConst 'ENU=&C*u|s(t''o)m)e&r*';
+      DummyValueForAddressTxt@1001 : TextConst 'ENU=Dummy address';
+      LibraryERM@1006 : Codeunit 131300;
+      LibrarySetupStorage@1008 : Codeunit 131009;
+      LibraryRandom@1011 : Codeunit 130440;
+      isInitialized@1009 : Boolean;
+      SalesDocumentType@1010 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+      DeleteCustomerSalesDocExistsErr@1012 : TextConst 'ENU=You cannot delete %1 %2 because there is at least one outstanding Sales %3 for this customer.';
+      DialogErr@1013 : TextConst 'ENU=Dialog';
+      PhoneNoCannotContainLettersErr@1014 : TextConst 'ENU="%1 must not contain letters in %2 %3=''%4''."';
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByExactNo@1();
+    VAR
+      Customer1@1006 : Record 18;
+      Customer2@1005 : Record 18;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+
+      CreateCustomerFromNo(Customer1,RandomText1);
+      CreateCustomerFromNo(Customer2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer1."No.",Customer1.GetCustNo(RandomText1),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByStartNo@27();
+    VAR
+      Customer1@1006 : Record 18;
+      Customer2@1005 : Record 18;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2 - 1);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+
+      CreateCustomerFromNo(Customer1,RandomText1);
+      CreateCustomerFromNo(Customer2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer1."No.",Customer1.GetCustNo(COPYSTR(RandomText1,1,8)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartNo@28();
+    VAR
+      Customer1@1006 : Record 18;
+      Customer2@1005 : Record 18;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2 - 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+
+      CreateCustomerFromNo(Customer1,RandomText1);
+      CreateCustomerFromNo(Customer2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer2."No.",Customer2.GetCustNo(COPYSTR(RandomText2,2,8)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByExactName@10();
+    VAR
+      Customer1@1000 : Record 18;
+      Customer2@1003 : Record 18;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+
+      CreateCustomerFromName(Customer1,RandomText1 + RandomText2);
+      CreateCustomerFromName(Customer2,RandomText1);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer2."No.",Customer2.GetCustNo(RandomText1),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByStartOfName@14();
+    VAR
+      Customer1@1000 : Record 18;
+      Customer2@1003 : Record 18;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+
+      CreateCustomerFromName(Customer1,RandomText1 + RandomText2);
+      CreateCustomerFromName(Customer2,RandomText1);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer2."No.",Customer1.GetCustNo(COPYSTR(RandomText1,1,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfName@15();
+    VAR
+      Customer1@1000 : Record 18;
+      Customer2@1003 : Record 18;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1.Name) / 2);
+
+      CreateCustomerFromName(Customer1,RandomText1 + RandomText2);
+      CreateCustomerFromName(Customer2,RandomText1);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer1."No.",Customer1.GetCustNo(COPYSTR(RandomText2,5,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfCity@36();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE(City,LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer.City)));
+      Customer.MODIFY(TRUE);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer."No.",Customer.GetCustNo(COPYSTR(Customer.City,5,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfContact@40();
+    VAR
+      Customer@1000 : Record 18;
+      RandomText@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      RandomText := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer.Contact) / 2 - 1);
+      Customer.VALIDATE(Contact,COPYSTR(RandomText + '  ' + RandomText,1,MAXSTRLEN(Customer.Contact)));
+      Customer.MODIFY(TRUE);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer."No.",Customer.GetCustNo(COPYSTR(Customer.Contact,5,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfPhoneNo@41();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Phone No.",FORMAT(LibraryRandom.RandIntInRange(100000000,999999999)));
+      Customer.MODIFY(TRUE);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer."No.",Customer.GetCustNo(COPYSTR(Customer."Phone No.",5,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfPostCode@42();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Post Code",LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer."Post Code")));
+      Customer.MODIFY(TRUE);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer."No.",Customer.GetCustNo(COPYSTR(Customer."Post Code",5,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetCustNoGetCustomerByPartOfNameIncludingFilterChars@3();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateCustomerFromName(Customer,CustomerNameWithFilterCharsTxt);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer."No.",Customer.GetCustNo(CustomerNameWithFilterCharsTxt),'Customer not found');
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerNotRegisteredStrMenuHandlerCancel)]
+    PROCEDURE TestGetCustNoGetCustomerByNoInputOverflow@5();
+    VAR
+      Customer@1006 : Record 18;
+    BEGIN
+      Initialize;
+      // Offset the random
+      LibraryUtility.GenerateRandomText(1);
+
+      // Setup
+      CreateCustomerFromNo(Customer,LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer."No.")));
+
+      // Exercise
+      ASSERTERROR Customer.GetCustNo(Customer."No." + 'Extra Text');
+      Assert.ExpectedError(YouMustSelectCustomerErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerNotRegisteredStrMenuHandlerCancel)]
+    PROCEDURE TestGetCustNoPromptCreateCustomer@22();
+    VAR
+      Customer@1000 : Record 18;
+      NoneExixtingCustomerNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      NoneExixtingCustomerNo := LibrarySales.CreateCustomerNo;
+      Customer.GET(NoneExixtingCustomerNo);
+      Customer.DELETE;
+
+      // Exercise and Verify None Existing Customer
+      ASSERTERROR Customer.GetCustNo(NoneExixtingCustomerNo);
+      Assert.ExpectedError(YouMustSelectCustomerErr);
+      // Confirm handler will verify the confirm and skip creation of customer
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForAddress@8();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.Address := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForAddress2@4();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer."Address 2" := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForCity@7();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.City := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForCounty@13();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.County := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForPostCode@11();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer."Post Code" := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    PROCEDURE TestHasAddressForContact@9();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibrarySales.CreateCustomer(Customer);
+      Customer.Contact := DummyValueForAddressTxt;
+
+      // Exercise
+      Assert.IsTrue(Customer.HasAddress,'The customer should have an address');
+    END;
+
+    [Test]
+    [HandlerFunctions(CancelSelectionOfCustomerFromCustomerListModalPageHandler)]
+    PROCEDURE TestGetCustNoPromptPickCustomer@47();
+    VAR
+      Customer1@1004 : Record 18;
+      Customer2@1003 : Record 18;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+
+      CreateCustomerFromNo(Customer1,RandomText1);
+      CreateCustomerFromNo(Customer2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Customer
+      ASSERTERROR Customer1.GetCustNo(COPYSTR(RandomText1,2,10));
+      Assert.ExpectedError(YouMustSelectCustomerErr);
+      // Confirm handler will verify the customer list opens and cancel selection of customer
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CancelSelectionOfCustomerFromCustomerListModalPageHandler@49(VAR CustomerList@1000 : TestPage 22);
+    BEGIN
+      CustomerList.CANCEL.INVOKE;
+    END;
+
+    [Test]
+    [HandlerFunctions(SelectionFirstCustomerFromCustomerListModalPageHandler)]
+    PROCEDURE TestGetCustNoSelectCustomerFromPickCustomer@56();
+    VAR
+      Customer1@1004 : Record 18;
+      Customer2@1003 : Record 18;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Customer1."No.") / 2);
+
+      CreateCustomerFromNo(Customer1,RandomText1);
+      CreateCustomerFromNo(Customer2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Customer
+      Assert.AreEqual(Customer1."No.",Customer1.GetCustNo(COPYSTR(RandomText1,2,10)),'Customer not found');
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerValidateContactWithEmptyBusRelationCode@17();
+    VAR
+      MarketingSetup@1000 : Record 5079;
+      Customer@1001 : Record 18;
+      ExpectedContact@1002 : Text[50];
+      ExpectedPrimaryContactNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Contact] [Marketing Setup]
+      // [SCENARIO 231916] When "Bus. Relation Code" is empty in Marketing Setup and random text is inserted into Customer Contact field then "Primary Contact No." and Contact fields are not cleared.
+      Initialize;
+      ExpectedPrimaryContactNo := LibraryUtility.GenerateGUID;
+
+      // [GIVEN] "Bus. Relation Code" = '' in Marketing Setup
+      MarketingSetup.VALIDATE("Bus. Rel. Code for Customers",'');
+      MarketingSetup.MODIFY(TRUE);
+
+      // [GIVEN] Customer with empty Contact field and "YY" in "Primary Contact No." field.
+      LibrarySales.CreateCustomer(Customer);
+      Customer."Primary Contact No." := ExpectedPrimaryContactNo;
+      Customer.Contact := '';
+      Customer.MODIFY;
+
+      // [GIVEN] Text[50] = "XX"
+      ExpectedContact := COPYSTR(LibraryUtility.GenerateRandomText(50),1,50);
+
+      // [WHEN] Update Contact field with "XX" value
+      Customer.VALIDATE(Contact,ExpectedContact);
+
+      // [THEN] Contact = "XX"
+      Customer.TESTFIELD(Contact,ExpectedContact);
+
+      // [THEN] "Primary Contact No." = "YY"
+      Customer.TESTFIELD("Primary Contact No.",ExpectedPrimaryContactNo);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenInvoiceExists@18();
+    BEGIN
+      // [FEATURE] [Sales] [Invoice]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Invoice.
+      Initialize;
+
+      // [GIVEN] Sales Invoice for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Invoice for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenQuoteExists@19();
+    BEGIN
+      // [FEATURE] [Sales] [Quote]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Quote.
+      Initialize;
+
+      // [GIVEN] Sales Quote for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Quote for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::Quote);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenCreditMemoExists@20();
+    BEGIN
+      // [FEATURE] [Sales] [Credit Memo]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Credit Memo.
+      Initialize;
+
+      // [GIVEN] Sales Credit Memo for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Credit Memo for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::"Credit Memo");
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenOrderExists@21();
+    BEGIN
+      // [FEATURE] [Sales] [Order]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Order.
+      Initialize;
+
+      // [GIVEN] Sales Order for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Order for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::Order);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenReturnOrderExists@24();
+    BEGIN
+      // [FEATURE] [Sales] [Return Order]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Return Order.
+      Initialize;
+
+      // [GIVEN] Sales Return Order for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Return Order for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::"Return Order");
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDeleteErrorWhenBlanketOrderExists@25();
+    BEGIN
+      // [FEATURE] [Sales] [Blanket Order]
+      // [SCENARIO 235731] The error is shown when trying to delete Customer with outstanding Sales Blanket Order.
+      Initialize;
+
+      // [GIVEN] Sales Blanket Order for Customer "C"
+      // [WHEN] Trying to delete "C"
+      // [THEN] Error is shown: 'You cannot delete Customer "C" because there is at least one outstanding Sales Blanket Order for this customer.'
+      ErrorOnDeleteCustomerIfOutstandingDocExists(SalesDocumentType::"Blanket Order");
+    END;
+
+    [Test]
+    PROCEDURE TestPhoneNoValidation@16();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      // [SCENARIO 321935] The error is shown when trying to enter letters in the Phone No. field.
+      Initialize;
+
+      // [GIVEN] Created a Customer
+      LibrarySales.CreateCustomer(Customer);
+
+      // [WHEN] Trying to enter letters in the Phone No. field
+      ASSERTERROR Customer.VALIDATE("Phone No.",LibraryUtility.GenerateRandomAlphabeticText(MAXSTRLEN(Customer."Phone No."),1));
+
+      // [THEN] Error is shown: 'Phone No. must not contain letters in Customer  No.=..'
+      Assert.ExpectedError(
+        STRSUBSTNO(
+          PhoneNoCannotContainLettersErr,Customer.FIELDCAPTION("Phone No."),Customer.TABLECAPTION,
+          Customer.FIELDCAPTION("No."),Customer."No."));
+      Assert.ExpectedErrorCode('NCLCSRTS:TableErrorStr');
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      Customer@1000 : Record 18;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"UT Customer Table");
+      Customer.DELETEALL;
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibrarySetupStorage.Restore;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"UT Customer Table");
+
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Marketing Setup");
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"UT Customer Table");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@26(SalesDocumentType@1002 : Integer;CustNo@1003 : Code[20]);
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesDocumentType,CustNo);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",LibraryERM.CreateGLAccountWithSalesSetup,LibraryRandom.RandInt(10));
+    END;
+
+    LOCAL PROCEDURE CreateCustomerFromNo@12(VAR Customer@1000 : Record 18;No@1001 : Text);
+    BEGIN
+      Customer.VALIDATE("No.",COPYSTR(No,1,MAXSTRLEN(Customer."No.")));
+      Customer.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerFromName@23(VAR Customer@1000 : Record 18;Name@1001 : Text);
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE(Name,COPYSTR(Name,1,MAXSTRLEN(Customer.Name)));
+      Customer.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ErrorOnDeleteCustomerIfOutstandingDocExists@37(DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order');
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      UpdateSalesReceivablesSetupNoS;
+      LibrarySales.CreateCustomer(Customer);
+      CreateSalesDocument(DocType,Customer."No.");
+
+      ASSERTERROR Customer.DELETE(TRUE);
+
+      Assert.ExpectedError(
+        STRSUBSTNO(
+          DeleteCustomerSalesDocExistsErr,Customer.TABLECAPTION,Customer."No.",DocType));
+
+      Assert.ExpectedErrorCode(DialogErr);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesReceivablesSetupNoS@29();
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      WITH SalesReceivablesSetup DO BEGIN
+        VALIDATE("Quote Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Invoice Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Posted Invoice Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Return Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Credit Memo Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Posted Credit Memo Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Blanket Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Customer Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SelectionFirstCustomerFromCustomerListModalPageHandler@55(VAR CustomerList@1000 : TestPage 22);
+    BEGIN
+      CustomerList.OK.INVOKE;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE CustomerNotRegisteredStrMenuHandlerCancel@6(Options@1000 : Text;VAR Choice@1001 : Integer;Instruction@1002 : Text);
+    BEGIN
+      Assert.ExpectedMessage(CustNotRegisteredTxt,Instruction);
+      Choice := 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

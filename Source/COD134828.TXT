@@ -1,0 +1,688 @@
+﻿OBJECT Codeunit 134828 Dimension Filter Scenario Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    OnRun=BEGIN
+            // [FEATURE] [Dimension Filter] [Chart of Accounts]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryDimension@1002 : Codeunit 131001;
+      LibraryERM@1003 : Codeunit 131300;
+      Assert@1007 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1008 : Codeunit 131004;
+      LibraryLowerPermissions@1009 : Codeunit 132217;
+      LibraryUtility@1011 : Codeunit 131000;
+      DimSetupArray@1004 : ARRAY [2,4] OF Code[20];
+      NewGLAccountNo@1006 : Code[20];
+      IsInitialized@1000 : Boolean;
+      Dim3ValueCount@1001 : Integer;
+      Dim4ValueCount@1005 : Integer;
+      NotificationMsg@1010 : TextConst 'ENU=The view is filtered by dimensions:';
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterSingleDimValue@21();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",DimSetupArray[1][1]);
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(4000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 3
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithOr@4();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1|%2',DimSetupArray[1][2],DimSetupArray[1][3]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(12000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 2, 4, 6
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithOrDifferent@7();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1|<>%2',DimSetupArray[1][2],DimSetupArray[1][3]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(51000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 5, 6, 7, 8, 9, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithOrDifferentAndNotBlank@15();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1|<>%2&<>%3',DimSetupArray[1][2],DimSetupArray[1][3],''''''));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(30000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 6, 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterRangeDimValue@10();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1..%2',DimSetupArray[1][2],DimSetupArray[1][4]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(30000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 2, 4, 6, 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterSingleDimAnyDimValue@12();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      // '<>''''' behaves the same as ''
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",'<>''''');
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(34000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 4, 6, 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterMultipleDimSingleValuesNoMatch@13();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",DimSetupArray[1][1]);
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",DimSetupArray[2][1]);
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      Assert.AreEqual('',ChartofAccounts."Net Change".VALUE,'Net Change does not match the sum of the entries within the filter'); // no lines
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterMultipleDimSingleValuesOneMatch@17();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",DimSetupArray[1][2]);
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",DimSetupArray[2][1]);
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(6000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 6
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterMultipleDimMultipleMatch@18();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",DimSetupArray[1][4]);
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",
+        STRSUBSTNO('%1|%2',DimSetupArray[2][2],DimSetupArray[2][3]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(18000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithDim1AnyValueAndNoDim2@28();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",'<>''''');
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",'''''');
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(10000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 4
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithNoDim1AndDim2AnyValue@1();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",'''''');
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",'<>''''');
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(21000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 5, 7, 9
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithDim1AnyValueAndDim2AnyValue@25();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",'<>''''');
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",'<>''''');
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(24000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 6, 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithDim1AnyValueOrDim2AnyValue@31();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",'''''|<>''''');
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",'''''|<>''''');
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(55000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerMultiple,SendNotificationHandler)]
+    PROCEDURE TestDimFilterWithDim1AndDim2@23();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1..%2&<>%3|%4',DimSetupArray[1][1],DimSetupArray[1][3],
+          DimSetupArray[1][2],DimSetupArray[1][4]));
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",
+        STRSUBSTNO('%1|%2|%3',DimSetupArray[2][1],DimSetupArray[2][3],DimSetupArray[2][2]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(18000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 8, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerRerun,SendNotificationHandler)]
+    PROCEDURE TestDimFilterIsMaintainedAfterCloseAndReopenPage@19();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      ChartofAccounts@1001 : TestPage 16;
+      NetChange@1002 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+      EnqueueDimensionCodeAndValueFilter('','');
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1|<>%2',DimSetupArray[1][2],DimSetupArray[1][3]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+
+      // Exercise
+      LibraryVariableStorage.AssertEmpty;
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 3 Code",
+        STRSUBSTNO('%1|<>%2',DimSetupArray[1][2],DimSetupArray[1][3]));
+      EnqueueDimensionCodeAndValueFilter(GeneralLedgerSetup."Shortcut Dimension 4 Code",
+        STRSUBSTNO('%1|<>%2',DimSetupArray[2][1],DimSetupArray[2][2]));
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(36000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 2, 3, 5, 6, 9, 10
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle)]
+    PROCEDURE TestDimFilterSingleNonExistingDim@30();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      DummyDimension@1001 : Record 348;
+      ChartofAccounts@1000 : TestPage 16;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(LibraryUtility.GenerateRandomCode(DummyDimension.FIELDNO(Code),DATABASE::Dimension),'');
+      ASSERTERROR ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      Assert.ExpectedError('The Dimension does not exist.')
+    END;
+
+    [Test]
+    [HandlerFunctions(DimSetFilterModalPageHandlerSingle,SendNotificationHandler)]
+    PROCEDURE TestDimFilterSingleAutoComplete@22();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChartofAccounts@1000 : TestPage 16;
+      NetChange@1001 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryLowerPermissions.SetO365Basic;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      ChartofAccounts.OPENVIEW;
+
+      // Exercise
+      EnqueueDimensionCodeAndValueFilter(
+        COPYSTR(GeneralLedgerSetup."Shortcut Dimension 3 Code",1,STRLEN(GeneralLedgerSetup."Shortcut Dimension 3 Code") - 2),
+        DimSetupArray[1][1]);
+      ChartofAccounts.SetDimensionFilter.INVOKE;
+      // modal page handler
+
+      // Verify
+      ChartofAccounts.GOTOKEY(NewGLAccountNo);
+      EVALUATE(NetChange,ChartofAccounts."Net Change".VALUE);
+      Assert.AreEqual(4000,NetChange,'Net Change does not match the sum of the entries within the filter'); // line 1, 3
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Dimension Filter Scenario Test");
+      LibraryVariableStorage.AssertEmpty;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Dimension Filter Scenario Test");
+
+      NewGLAccountNo := CreateAndPostGenJnlLinesWithDimData;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Dimension Filter Scenario Test");
+    END;
+
+    LOCAL PROCEDURE EnqueueDimensionCodeAndValueFilter@24(DimCode@1000 : Text;DimensionValueFilter@1001 : Text);
+    BEGIN
+      LibraryVariableStorage.Enqueue(DimCode);
+      LibraryVariableStorage.Enqueue(DimensionValueFilter);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJnlLinesWithDimData@6() GLAccountNo : Code[20];
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      Dim3ValueCount := 4;
+      Dim4ValueCount := 2;
+      CreateDimensionWithDimensionValues(GeneralLedgerSetup."Shortcut Dimension 3 Code",Dim3ValueCount);
+      CreateDimensionWithDimensionValues(GeneralLedgerSetup."Shortcut Dimension 4 Code",Dim4ValueCount);
+      GeneralLedgerSetup.MODIFY;
+      FillDimSetupArray(GeneralLedgerSetup."Shortcut Dimension 3 Code",1);
+      FillDimSetupArray(GeneralLedgerSetup."Shortcut Dimension 4 Code",2);
+      CreateDuplicateDimValues;
+
+      CreateGenJnlTemplateAndBatch(GenJournalBatch);
+      GLAccountNo := CreateAndPostGenJnlLines(GenJournalBatch);
+    END;
+
+    LOCAL PROCEDURE CreateDimensionWithDimensionValues@3(VAR DimensionCode@1001 : Code[20];Count@1002 : Integer);
+    VAR
+      DimensionValue@1000 : Record 349;
+      i@1003 : Integer;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      DimensionCode := DimensionValue."Dimension Code";
+      FOR i := 2 TO Count DO
+        LibraryDimension.CreateDimensionValue(DimensionValue,DimensionCode);
+    END;
+
+    LOCAL PROCEDURE FillDimSetupArray@11(DimensionCode@1004 : Code[20];i@1003 : Integer);
+    VAR
+      DimensionValue@1000 : Record 349;
+      j@1002 : Integer;
+    BEGIN
+      j := 1;
+      DimensionValue.SETRANGE("Dimension Code",DimensionCode);
+      DimensionValue.FINDSET;
+      REPEAT
+        DimSetupArray[i][j] := DimensionValue.Code;
+        j += 1;
+      UNTIL DimensionValue.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateDuplicateDimValues@9();
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+      DimensionValue@1000 : Record 349;
+    BEGIN
+      // duplicate value code in Dim3 and Dim4
+      GeneralLedgerSetup.GET;
+      DimensionValue.GET(GeneralLedgerSetup."Shortcut Dimension 3 Code",DimSetupArray[1][Dim3ValueCount]);
+      DimensionValue."Dimension Code" := GeneralLedgerSetup."Shortcut Dimension 4 Code";
+      DimensionValue."Dimension Value ID" := 0;
+      DimensionValue.INSERT;
+      Dim4ValueCount += 1;
+      DimSetupArray[2][Dim4ValueCount] := DimSetupArray[1][Dim3ValueCount]
+    END;
+
+    LOCAL PROCEDURE CreateGenJnlTemplateAndBatch@5(VAR GenJournalBatch@1001 : Record 232);
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+    BEGIN
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      GenJournalBatch."Bal. Account Type" := GenJournalBatch."Bal. Account Type"::"G/L Account";
+      GenJournalBatch."Bal. Account No." := LibraryERM.CreateGLAccountNoWithDirectPosting;
+      GenJournalBatch.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJnlLines@8(GenJournalBatch@1001 : Record 232) GLAccountNo : Code[20];
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      GLAccountNo := LibraryERM.CreateGLAccountNoWithDirectPosting;
+
+      // Line1: DimCode3,Value1 Amount = 1000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,1000,3,DimSetupArray[1][1],4,'');
+
+      // Line2: DimCode3,Value2 Amount = 2000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,2000,3,DimSetupArray[1][2],4,'');
+
+      // Line3: DimCode3,Value1 Amount = 3000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,3000,3,DimSetupArray[1][1],4,'');
+
+      // Line4: DimCode3,Value3 Amount = 4000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,4000,3,DimSetupArray[1][3],4,'');
+
+      // Line5: DimCode4,Value1 Amount = 5000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,5000,3,'',4,DimSetupArray[2][1]);
+
+      // Line6: DimCode3,Value4,DimCode4,Value1 Amount = 6000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,6000,3,DimSetupArray[1][2],4,DimSetupArray[2][1]);
+
+      // Line7: DimCode4,Value2 Amount = 7000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,7000,3,'',4,DimSetupArray[2][2]);
+
+      // Line8: DimCode3,Value4,DimCode4,Value2 Amount = 8000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,8000,3,DimSetupArray[1][4],4,DimSetupArray[2][2]);
+
+      // Line9: DimCode4,Value3 Amount = 9000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,9000,3,'',4,DimSetupArray[2][3]);
+
+      // Line10: DimCode3,Value4,DimCode4,Value3 Amount = 10000
+      CreateGenJnlLineWithDimInfo(GenJournalBatch,GLAccountNo,10000,3,DimSetupArray[1][4],4,DimSetupArray[2][3]);
+
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      GenJournalLine.FINDLAST;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateGenJnlLineWithDimInfo@14(GenJournalBatch@1000 : Record 232;GLAccountNo@1001 : Code[20];Amount@1002 : Decimal;DimShortCutId@1003 : Integer;DimValueCode@1004 : Code[20];DimShortCutId2@1007 : Integer;DimValueCode2@1006 : Code[20]);
+    VAR
+      GenJournalLine@1005 : Record 81;
+    BEGIN
+      LibraryERM.CreateGeneralJnlLine2(GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+        GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::"G/L Account",GLAccountNo,Amount);
+      GenJournalLine.ValidateShortcutDimCode(DimShortCutId,DimValueCode);
+      GenJournalLine.ValidateShortcutDimCode(DimShortCutId2,DimValueCode2);
+      GenJournalLine.MODIFY;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimSetFilterModalPageHandlerSingle@26(VAR DimensionSetIDFilter@1000 : TestPage 481);
+    BEGIN
+      SetDimCodeAndFilterOnDimFilterPage(DimensionSetIDFilter,LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText);
+      DimensionSetIDFilter.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimSetFilterModalPageHandlerMultiple@27(VAR DimensionSetIDFilter@1000 : TestPage 481);
+    BEGIN
+      SetDimCodeAndFilterOnDimFilterPage(DimensionSetIDFilter,LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText);
+      SetDimCodeAndFilterOnDimFilterPage(DimensionSetIDFilter,LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText);
+      DimensionSetIDFilter.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimSetFilterModalPageHandlerRerun@37(VAR DimensionSetIDFilter@1000 : TestPage 481);
+    BEGIN
+      DimensionSetIDFilter.GOTOKEY(LibraryVariableStorage.DequeueText);
+      Assert.AreEqual(LibraryVariableStorage.DequeueText,DimensionSetIDFilter.DimensionValueFilter.VALUE,
+        'The page opened with an unexpected dimension value filter');
+
+      SetDimCodeAndFilterOnDimFilterPage(DimensionSetIDFilter,LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText);
+      DimensionSetIDFilter.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SetDimCodeAndFilterOnDimFilterPage@16(VAR DimensionSetIDFilter@1002 : TestPage 481;DimCode@1000 : Text;DimValueFilter@1001 : Text);
+    BEGIN
+      DimensionSetIDFilter.NEW;
+      DimensionSetIDFilter.Code.SETVALUE(DimCode);
+      DimensionSetIDFilter.DimensionValueFilter.SETVALUE(DimValueFilter);
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendNotificationHandler@20(VAR Notification@1000 : Notification) : Boolean;
+    BEGIN
+      Assert.AreNotEqual(0,STRPOS(Notification.MESSAGE,NotificationMsg),'expected a different notification message');
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

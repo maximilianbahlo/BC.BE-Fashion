@@ -1,0 +1,2159 @@
+﻿OBJECT Codeunit 134141 ERM Bank Reconciliation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 271=ri,
+                TableData 275=rimd;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Bank Reconciliation]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1009 : Codeunit 131004;
+      LibraryERM@1003 : Codeunit 131300;
+      LibraryUtility@1005 : Codeunit 131000;
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryFiscalYear@1006 : Codeunit 131302;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibraryLowerPermissions@1010 : Codeunit 132217;
+      WrongAmountErr@1004 : TextConst '@@@={Locked};ENU=%1 must be %2.';
+      HasBankEntriesMsg@1000 : TextConst 'ENU=One or more bank account ledger entries in bank account';
+      LibraryERMCountryData@1007 : Codeunit 131305;
+      LibraryDimension@1011 : Codeunit 131001;
+      LibrarySetupStorage@1012 : Codeunit 131009;
+      LibrarySales@1013 : Codeunit 130509;
+      LibraryPurchase@1014 : Codeunit 130512;
+      LibraryReportDataset@1016 : Codeunit 131007;
+      LibraryJournals@1017 : Codeunit 131306;
+      LibraryApplicationArea@1018 : Codeunit 131102;
+      isInitialized@1008 : Boolean;
+      StatementNoEditableErr@1015 : TextConst '@@@=%1 - "Statement No." field caption;ENU=%1 should not be editable.';
+      TransactionAmountReducedMsg@1020 : TextConst 'ENU=The value in the Transaction Amount field has been reduced';
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithBalAcc@20();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      Initialize;
+
+      // Setup: Create a bank rec. and add a line to it
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // Exercise: Execute Batch Job Transfer to GL Journal
+      LibraryLowerPermissions.AddAccountReceivables;
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // Verify: Check that the line was transfered to the GL Journal
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      Assert.IsTrue(GenJournalLine.FINDFIRST,'Failed to find transfered journal line');
+      Assert.AreEqual(BankAccReconciliationLine."Statement Amount",GenJournalLine.Amount,
+        'Amount on transfered journal line is not correct');
+      GenJournalLine.TESTFIELD("Bal. Account Type",GenJournalBatch."Bal. Account Type");
+      GenJournalLine.TESTFIELD("Bal. Account No.",GenJournalBatch."Bal. Account No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithoutBalAcc@38();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      Initialize;
+
+      // Setup: Create a bank rec. and add a line to it
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,LibraryERM.SelectGenJnlTemplate);
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // Exercise: Execute Batch Job Transfer to GL Journal
+      LibraryLowerPermissions.AddAccountReceivables;
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+      // Verify: Check that the line was transfered to the GL Journal
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      Assert.IsTrue(GenJournalLine.FINDFIRST,'Failed to find transfered journal line');
+      Assert.AreEqual(-BankAccReconciliationLine."Statement Amount",GenJournalLine.Amount,
+        'Amount on transfered journal line is not correct');
+      GenJournalLine.TESTFIELD("Bal. Account Type",GenJournalLine."Bal. Account Type"::"Bank Account");
+      GenJournalLine.TESTFIELD("Bal. Account No.",BankAccReconciliation."Bank Account No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE DateCompressCheckLedgerEntries@7();
+    VAR
+      BankAccount@1003 : Record 270;
+      CheckLedgerEntry@1001 : Record 272;
+      DeleteCheckLedgerEntries@1000 : Report 1495;
+      CurrentYear@1004 : Integer;
+    BEGIN
+      Initialize;
+
+      // Create check ledger entries
+      PostCheck(BankAccount,CreateBankAccount,LibraryRandom.RandInt(1000));
+
+      // Date compress check ledger entries
+      // Close fiscal year
+      LibraryFiscalYear.CloseFiscalYear;
+      CurrentYear := DATE2DMY(WORKDATE,3);
+
+      // Run delete check batch job
+      CheckLedgerEntry.SETRANGE("Bank Account No.",BankAccount."No.");
+      DeleteCheckLedgerEntries.InitializeRequest(DMY2DATE(1,1,CurrentYear),DMY2DATE(31,12,CurrentYear));
+      DeleteCheckLedgerEntries.USEREQUESTPAGE := FALSE;
+      DeleteCheckLedgerEntries.SETTABLEVIEW(CheckLedgerEntry);
+      DeleteCheckLedgerEntries.RUN;
+
+      // Verify check ledger entries are deleted
+      CheckLedgerEntry.RESET;
+      CheckLedgerEntry.SETRANGE("Bank Account No.",BankAccount."No.");
+      CheckLedgerEntry.SETRANGE("Entry Status",CheckLedgerEntry."Entry Status"::Posted);
+      Assert.AreEqual(CheckLedgerEntry.COUNT,0,'Expected no posted check ledger entries to exist');
+    END;
+
+    [Test]
+    PROCEDURE CheckBankAccReconsiliation@1();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccount@1001 : Record 270;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      DocumentNo := PostCheck(BankAccount,CreateBankAccount,LibraryRandom.RandInt(1000));
+
+      // Exercise: Bank Account Reconciliation.
+      LibraryLowerPermissions.AddAccountReceivables;
+      CreateSuggestedBankReconc(BankAccReconciliation,BankAccount."No.",FALSE);  // FALSE for 'Include Checks'.
+
+      // Post the Bank Account Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // Verify: Verify Bank Ledger Entries closed
+      VerifyBankRecLedgerEntry(BankAccount."No.",DocumentNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,MessageHandler)]
+    PROCEDURE ReversalBankAccReconciliation@3();
+    VAR
+      BankAccReconciliation@1003 : Record 273;
+      GenJournalLine@1000 : Record 81;
+      GLRegister@1002 : Record 45;
+      ReversalEntry@1001 : Record 179;
+    BEGIN
+      // Create and post General Journal Line using Random Values and Reversal of Bank Ledger Entries for Bank Reconciliation.
+
+      // Setup: Create General Journal Line and Reverse Bank Ledger Entries for Bank Reconciliation.
+      Initialize;
+      CreateAndPostGenJournalLine(GenJournalLine,CreateBankAccount);
+      GLRegister.FINDLAST;
+      ReversalEntry.SetHideDialog(TRUE);
+      ReversalEntry.ReverseRegister(GLRegister."No.");
+
+      // Exercise: Bank Account Reconciliation.
+      LibraryLowerPermissions.AddAccountReceivables;
+      CreateSuggestedBankReconc(BankAccReconciliation,GenJournalLine."Bal. Account No.",FALSE);  // FALSE for 'Include Checks'.
+
+      // Post the Bank Account Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // Verify: Verify Bank Ledger Entry.
+      VerifyReversedBankLedgerEntry(GenJournalLine."Bal. Account No.",GenJournalLine."Document No.",GenJournalLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE SuggestBankReconcIncludeCheckTrue@11();
+    VAR
+      BankAccReconciliationLine@1000 : Record 274;
+      BankAccount@1005 : Record 270;
+    BEGIN
+      // Verify Bank Reconciliation Lines for Check Ledger entries ,when Include Check is True on Suggest Bank Account Reconciliation Lines.
+
+      // Setup: Create Bank Account, create Check Ledger Entries.
+      Initialize;
+      PostCheck(BankAccount,CreateBankAccount,LibraryRandom.RandInt(1000));  // Take random Amount.
+
+      // Exercise and Verification.
+      LibraryLowerPermissions.AddAccountReceivables;
+      SuggestAndVerifyBankReconcLine(BankAccount,'',BankAccReconciliationLine.Type::"Check Ledger Entry",TRUE);  // '' for DocumentNo, TRUE for 'Include Checks'.
+    END;
+
+    [Test]
+    PROCEDURE SuggestBankReconcIncludeCheckFalse@30();
+    VAR
+      BankAccount@1004 : Record 270;
+      BankAccReconciliationLine@1000 : Record 274;
+      DocumentNo@1001 : Code[20];
+    BEGIN
+      // Verify Bank Reconciliation Lines for Bank Account ledger entries ,when Include Check is False on Suggest Bank Account Reconciliation Lines.
+
+      // Setup: Create Bank Account, create Check Ledger Entries.
+      Initialize;
+      DocumentNo := PostCheck(BankAccount,CreateBankAccount,LibraryRandom.RandInt(1000));  // Take random Amount.
+
+      // Exercise and Verification.
+      LibraryLowerPermissions.AddAccountReceivables;
+      SuggestAndVerifyBankReconcLine(BankAccount,DocumentNo,BankAccReconciliationLine.Type::"Bank Account Ledger Entry",FALSE);  // '' for CheckNo, FALSE for 'Include Checks'.
+    END;
+
+    [Test]
+    [HandlerFunctions(DeleteStatementConfirmHandler)]
+    PROCEDURE DeleteBankStatementConfirmed@13();
+    VAR
+      BankAccountStatement@1001 : Record 275;
+    BEGIN
+      // Setup.
+      Initialize;
+      CreateBankReconciliationWithLedgerEntries(BankAccountStatement);
+
+      // Exercise.
+      LibraryLowerPermissions.AddAccountReceivables;
+      LibraryVariableStorage.Enqueue(TRUE);
+      BankAccountStatement.DELETE(TRUE);
+
+      // Verify.
+      ASSERTERROR
+        BankAccountStatement.GET(BankAccountStatement."Bank Account No.",
+          BankAccountStatement."Statement No.");
+      Assert.AssertRecordNotFound;
+    END;
+
+    [Test]
+    [HandlerFunctions(DeleteStatementConfirmHandler)]
+    PROCEDURE DeleteBankStatementNotConfirmed@16();
+    VAR
+      BankAccountStatement@1001 : Record 275;
+    BEGIN
+      // Setup.
+      Initialize;
+      CreateBankReconciliationWithLedgerEntries(BankAccountStatement);
+
+      // Exercise.
+      LibraryLowerPermissions.AddAccountReceivables;
+      LibraryVariableStorage.Enqueue(FALSE);
+      ASSERTERROR BankAccountStatement.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE VerifyTotalOutstandingChecks@19();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccount@1005 : Record 270;
+      OutstandingAmt@1001 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup.
+      PostCheck(BankAccount,CreateBankAccount,LibraryRandom.RandDec(1000,2));
+      CreateSuggestedBankReconc(BankAccReconciliation,BankAccount."No.",TRUE);
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      OutstandingAmt := LibraryRandom.RandDec(1000,2);
+      PostCheck(BankAccount,BankAccount."No.",OutstandingAmt);
+      CreateSuggestedBankReconc(BankAccReconciliation,BankAccount."No.",TRUE);
+
+      // Exercise.
+      BankAccount.CALCFIELDS("Total on Checks");
+
+      // Verify.
+      BankAccount.TESTFIELD("Total on Checks",OutstandingAmt);
+    END;
+
+    [Test]
+    PROCEDURE GetStatementNoFromBankAccount@23();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccount@1001 : Record 270;
+    BEGIN
+      Initialize;
+
+      // Setup.
+      LibraryERM.CreateBankAccount(BankAccount);
+      BankAccount."Last Statement No." := '';
+      BankAccount.MODIFY;
+
+      // Exercise.
+      LibraryLowerPermissions.AddAccountReceivables;
+      BankAccReconciliation.INIT;
+      BankAccReconciliation.VALIDATE("Statement Type",BankAccReconciliation."Statement Type"::"Bank Reconciliation");
+      BankAccReconciliation.VALIDATE("Bank Account No.",BankAccount."No.");
+      BankAccReconciliation.INSERT(TRUE);
+
+      // Verify.
+      BankAccReconciliation.TESTFIELD("Statement No.",FORMAT(1));
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconciliationBalanceToReconcile@26();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      GenJournalLine@1001 : Record 81;
+      BankAccReconciliationPage@1003 : TestPage 379;
+      BalanceToReconcile@1004 : Decimal;
+      i@1002 : Integer;
+    BEGIN
+      // [SCENARIO 363054] "Balance to Reconcile" does not include amounts from Posted Bank Reconciliations
+      Initialize;
+
+      // [GIVEN] Posted Bank Reconciliation A with Amount X
+      CreateAndPostGenJournalLine(GenJournalLine,CreateBankAccount);
+      CreateSuggestedBankReconc(BankAccReconciliation,GenJournalLine."Bal. Account No.",FALSE);
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [GIVEN] Bank Reconciliation B with Amount Y
+      FOR i := 1 TO LibraryRandom.RandInt(5) DO BEGIN
+        CreateAndPostGenJournalLine(GenJournalLine,GenJournalLine."Bal. Account No.");
+        BalanceToReconcile += GenJournalLine.Amount;
+      END;
+      CLEAR(BankAccReconciliation);
+      CreateSuggestedBankReconc(BankAccReconciliation,GenJournalLine."Bal. Account No.",FALSE);
+
+      // [WHEN] Bank Reconciliation B page is opened
+      LibraryLowerPermissions.AddAccountReceivables;
+      BankAccReconciliationPage.OPENVIEW;
+      BankAccReconciliationPage.GOTORECORD(BankAccReconciliation);
+
+      // [THEN] "Balance To Reconcile" = Y.
+      Assert.AreEqual(
+        -BalanceToReconcile,
+        BankAccReconciliationPage.ApplyBankLedgerEntries.BalanceToReconcile.ASDECIMAL,
+        STRSUBSTNO(
+          WrongAmountErr,BankAccReconciliationPage.ApplyBankLedgerEntries.BalanceToReconcile.CAPTION,
+          -BalanceToReconcile));
+    END;
+
+    [Test]
+    PROCEDURE AccountTypeChangeClearsAccountNo@27();
+    VAR
+      BankAccReconciliation@1002 : Record 273;
+      BankAccReconciliationLine@1001 : Record 274;
+      Customer@1000 : Record 18;
+    BEGIN
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+      Customer.FINDFIRST;
+      WITH BankAccReconciliationLine DO BEGIN
+        VALIDATE("Account Type","Account Type"::Customer);
+        VALIDATE("Account No.",Customer."No.");
+        VALIDATE("Account Type","Account Type"::"G/L Account");
+        Assert.AreEqual('',"Account No.",'');
+      END;
+    END;
+
+    [Test]
+    PROCEDURE ShortcutDimsOnPaymentReconJournalLine@28();
+    VAR
+      BankAccReconciliationLine@1000 : Record 274;
+      DimensionValue@1003 : ARRAY [8] OF Record 349;
+      i@1002 : Integer;
+    BEGIN
+      // [FEATURE] [Dimension] [UT]
+      // [SCENARIO 379516] Payment Reconciliation Journal correctly updates shortcut dimensions
+      Initialize;
+      UpdateGeneralShortcutDimensionSetup;
+
+      // [GIVEN] Dimension 'D' with value 'V'. GLSetup."Shortcut Dimension 1 Code" = 'D'.
+      // [GIVEN] Payment Reconciliation Journal Line.
+      // [WHEN] Update journal line "Shortcut Dimension 1 Code" = 'V'
+      BankAccReconciliationLine.INIT;
+      FOR i := 1 TO ARRAYLEN(DimensionValue) DO BEGIN
+        LibraryDimension.FindDimensionValue(DimensionValue[i],LibraryERM.GetShortcutDimensionCode(i));
+        BankAccReconciliationLine.ValidateShortcutDimCode(i,DimensionValue[i].Code);
+      END;
+
+      // [THEN] Journal line Dimension Set Entry ("Dimension Set ID") contains Dimension 'D' with value 'V' record.
+      FOR i := 1 TO ARRAYLEN(DimensionValue) DO
+        Assert.AreEqual(
+          DimensionValue[i].Code,
+          GetDimensionValueCodeFromSetEntry(BankAccReconciliationLine."Dimension Set ID",DimensionValue[i]."Dimension Code"),
+          DimensionValue[i].FIELDCAPTION(Code));
+    END;
+
+    [Test]
+    PROCEDURE SourceCodeSetupForReconPmtJnl@29();
+    VAR
+      SourceCode@1001 : Record 230;
+      SourceCodeSetup@1002 : Record 242;
+      SourceCodeSetupPage@1000 : TestPage 279;
+    BEGIN
+      // [FEATURE] [Source Code] [UT] [UI]
+      // [SCENARIO 379544] Page field "Payment Reconciliation Journal" is available from "Source Code Setup"
+      Initialize;
+
+      // [GIVEN] Open Source Code Setup page
+      LibraryERM.CreateSourceCode(SourceCode);
+      SourceCodeSetupPage.OPENEDIT;
+
+      // [WHEN] Validate "Payment Reconciliation Journal" = "X"
+      SourceCodeSetupPage."Payment Reconciliation Journal".SETVALUE(SourceCode.Code);
+      SourceCodeSetupPage.CLOSE;
+
+      // [THEN] Record SourceCodeSetup."Payment Reconciliation Journal" = "X"
+      SourceCodeSetup.GET;
+      Assert.AreEqual(
+        SourceCode.Code,
+        SourceCodeSetup."Payment Reconciliation Journal",
+        SourceCodeSetup.FIELDCAPTION("Payment Reconciliation Journal"));
+    END;
+
+    [Test]
+    PROCEDURE VerifyDimSetIDOfCustLedgerEntryAfterPostingBankAccReconLine@31();
+    VAR
+      BankAccReconciliation@1004 : Record 273;
+      BankAccReconciliationLine@1000 : Record 274;
+      StatementAmount@1010 : Decimal;
+      CustomerNo@1011 : Code[20];
+      CustLedgerEntryNo@1012 : Integer;
+      DimSetID@1013 : Integer;
+    BEGIN
+      // [FEATURE] [Customer]
+      // [SCENARIO 169462] "Dimension set ID" of Cust. Ledger Entry should be equal "Dimension Set ID" of Bank Acc. Reconcilation Line after posting
+      Initialize;
+
+      // [GIVEN] Posted sales invoice for a customer
+      CreateAndPostSalesInvoice(CustomerNo,CustLedgerEntryNo,StatementAmount);
+
+      // [GIVEN] Default dimension for the customer
+      CreateDefaultDimension(CustomerNo,DATABASE::Customer);
+
+      // [GIVEN] Bank Acc. Reconcilation Line with "Dimension Set ID" = "X" and "Account No." = the customer
+      CreateApplyBankAccReconcilationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::Customer,
+        CustomerNo,StatementAmount,LibraryERM.CreateBankAccountNo);
+      DimSetID := ApplyBankAccReconcilationLine(
+          BankAccReconciliationLine,CustLedgerEntryNo,BankAccReconciliationLine."Account Type"::Customer,'');
+
+      // [WHEN] Post Bank Acc. Reconcilation Line
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] "Cust. Ledger Entry"."Dimension Set ID" = "X"
+      VerifyCustLedgerEntry(CustomerNo,BankAccReconciliation."Statement No.",DimSetID);
+    END;
+
+    [Test]
+    PROCEDURE VerifyDimSetIDOfVendLedgerEntryAfterPostingBankAccReconLine@56();
+    VAR
+      BankAccReconciliation@1004 : Record 273;
+      BankAccReconciliationLine@1000 : Record 274;
+      StatementAmount@1010 : Decimal;
+      VendorNo@1011 : Code[20];
+      VendLedgerEntryNo@1012 : Integer;
+      DimSetID@1013 : Integer;
+    BEGIN
+      // [FEATURE] [Vendor]
+      // [SCENARIO 169462] "Dimension set ID" of Vendor Ledger Entry should be equal "Dimension Set ID" of Bank Acc. Reconcilation Line after posting
+      Initialize;
+
+      // [GIVEN] Posted purchase invoice for a vendor
+      CreateAndPostPurchaseInvoice(VendorNo,VendLedgerEntryNo,StatementAmount);
+
+      // [GIVEN] Default dimension for the vendor
+      CreateDefaultDimension(VendorNo,DATABASE::Vendor);
+
+      // [GIVEN] Bank Acc. Reconcilation Line with "Dimension Set ID" = "X" and "Account No." = the vendor
+      CreateApplyBankAccReconcilationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::Vendor,
+        VendorNo,StatementAmount,LibraryERM.CreateBankAccountNo);
+      DimSetID := ApplyBankAccReconcilationLine(
+          BankAccReconciliationLine,VendLedgerEntryNo,BankAccReconciliationLine."Account Type"::Vendor,'');
+
+      // [WHEN] Post Bank Acc. Reconcilation Line
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] "Vendor Ledger Entry"."Dimension Set ID" = "X"
+      VerifyVendLedgerEntry(VendorNo,BankAccReconciliation."Statement No.",DimSetID);
+    END;
+
+    [Test]
+    PROCEDURE VerifyVATEntryAfterPostingBankAccReconLineForGLAccount@33();
+    VAR
+      BankAccReconciliation@1003 : Record 273;
+      BankAccReconciliationLine@1004 : Record 274;
+      VATEntry@1000 : Record 254;
+      GLAccountNo@1001 : Code[20];
+      BankAccountNo@1008 : Code[20];
+      VATRate@1011 : Decimal;
+    BEGIN
+      // [FEATURE] [G/L Account]
+      // [SCENARIO 380298] VAT Entry shoud be created after posting Bank Acc. Reconcilation Line with G/L Account with VAT
+      Initialize;
+
+      // [GIVEN] G/L Account with VAT = 10%
+      GLAccountNo := CreateGLAccountWithVATPostingSetup(VATRate);
+      BankAccountNo := LibraryERM.CreateBankAccountNo;
+
+      // [GIVEN] Bank Account Reconciliation for G/L Account with Amount = 100 (including VAT)
+      CreateApplyBankAccReconcilationLine(BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::"G/L Account",
+        GLAccountNo,LibraryRandom.RandIntInRange(50,100),BankAccountNo);
+      BankAccReconciliationLine.TransferRemainingAmountToAccount;
+
+      // [WHEN] Post Bank Acc. Reconcilation Line
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] VAT Entry created with "Amount" = 9,09
+      VATEntry.SETRANGE("Document No.",BankAccReconciliation."Statement No.");
+      VATEntry.FINDFIRST;
+      VATEntry.TESTFIELD(Amount,-ROUND(((BankAccReconciliationLine."Statement Amount" / (1 + (VATRate / 100))) * (VATRate / 100))));
+    END;
+
+    [Test]
+    PROCEDURE VerifySalespersonInDimSetOfBankAccReconLine@32();
+    VAR
+      Customer@1000 : Record 18;
+      SalespersonPurchaser@1001 : Record 13;
+      BankAccReconciliationLine@1002 : Record 274;
+    BEGIN
+      // [FEATURE] [UT] [Customer]
+      // [SCENARIO 175792] Salesperson code as default dimension should be in dimension set of Bank Account Reconcilation Line after validation of Customer
+      Initialize;
+
+      // [GIVEN] Customer with Salesperson Code as default dimension = "X"
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      Customer."Salesperson Code" := SalespersonPurchaser.Code;
+      Customer.MODIFY;
+      CreateDefaultDimensionWithSpecCode(SalespersonPurchaser.Code,DATABASE::"Salesperson/Purchaser");
+
+      // [GIVEN] Record of Bank Account Reconcilation Line
+      MockBankAccReconLine(BankAccReconciliationLine,BankAccReconciliationLine."Account Type"::Customer);
+
+      // [WHEN] Validate Customer to "Account No." of Bank Account Reconcilation Line
+      BankAccReconciliationLine.VALIDATE("Account No.",Customer."No.");
+
+      // [THEN] Dimension set of Bank Account Reconcilation Line contains Salesperson Code = "X"
+      VerifyDimSetEntryValue(BankAccReconciliationLine."Dimension Set ID",Customer."Salesperson Code");
+    END;
+
+    [Test]
+    PROCEDURE VerifyPurchaserInDimSetOfBankAccReconLine@35();
+    VAR
+      Vendor@1000 : Record 23;
+      SalespersonPurchaser@1003 : Record 13;
+      BankAccReconciliationLine@1001 : Record 274;
+    BEGIN
+      // [FEATURE] [UT] [Vendor]
+      // [SCENARIO 175792] Purchaser code as default dimension should be in dimension set of Bank Account Reconcilation Line after validation of Vendor
+      Initialize;
+
+      // [GIVEN] Vendor with Purhaser Code as default dimension = "X"
+      LibraryPurchase.CreateVendor(Vendor);
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      Vendor."Purchaser Code" := SalespersonPurchaser.Code;
+      Vendor.MODIFY;
+      CreateDefaultDimensionWithSpecCode(SalespersonPurchaser.Code,DATABASE::"Salesperson/Purchaser");
+
+      // [GIVEN] Record of Bank Account Reconcilation Line
+      MockBankAccReconLine(BankAccReconciliationLine,BankAccReconciliationLine."Account Type"::Vendor);
+
+      // [WHEN] Validate Vendor to "Vendor No." of Bank Account Reconcilation Line
+      BankAccReconciliationLine.VALIDATE("Account No.",Vendor."No.");
+
+      // [THEN] Dimension set of Bank Account Reconcilation Line contains Purchaser Code = "X"
+      VerifyDimSetEntryValue(BankAccReconciliationLine."Dimension Set ID",Vendor."Purchaser Code");
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconciliationStatementNoIsNotEditable@88();
+    VAR
+      BankAccReconciliation@1000 : TestPage 379;
+    BEGIN
+      // [FEATURE] [UT] [UI]
+      // [SCENARIO 381659] "Statement No." should not be editable in Bank Account Reconciliation
+      BankAccReconciliation.OPENEDIT;
+      Assert.IsFalse(
+        BankAccReconciliation.StatementNo.EDITABLE,STRSUBSTNO(StatementNoEditableErr,BankAccReconciliation.StatementNo.CAPTION));
+    END;
+
+    [Test]
+    PROCEDURE LastStatementOfReconciliationIsUpdatedOnlyOnInsertion@90();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccount@1001 : ARRAY [2] OF Record 270;
+    BEGIN
+      // [SCENARIO 381659] "Last Statement No." should be updated in Bank Account only on Bank Account Reconciliation insertion
+
+      // [GIVEN] Bank Account Reconciliation "BA"
+      BankAccReconciliation.INIT;
+      BankAccReconciliation."Statement Type" := BankAccReconciliation."Statement Type"::"Bank Reconciliation";
+
+      // [GIVEN] Bank Account "Bank1" is set for "BA" having "Last Statement No." = "X01"
+      LibraryERM.CreateBankAccount(BankAccount[1]);
+      BankAccount[1]."Last Statement No." := 'X01';
+      BankAccount[1].MODIFY;
+      BankAccReconciliation.VALIDATE("Bank Account No.",BankAccount[1]."No.");
+
+      // [GIVEN] Bank Account "Bank2" is set for "BA" (instead of "Bank1") having "Last Statement No." = "Y01"
+      LibraryERM.CreateBankAccount(BankAccount[2]);
+      BankAccount[2]."Last Statement No." := 'Y01';
+      BankAccount[2].MODIFY;
+      BankAccReconciliation.VALIDATE("Bank Account No.",BankAccount[2]."No.");
+      BankAccount[2].TESTFIELD("Last Statement No.",'Y01');
+
+      // [WHEN] Bank Account Reconciliation "BA" is inserted with "Statement No." "1"
+      BankAccReconciliation.INSERT(TRUE);
+
+      // [THEN] Bank Account "Bank1" has "Last Statement No." = "X01"
+      BankAccount[1].FIND;
+      BankAccount[1].TESTFIELD("Last Statement No.",'X01');
+
+      // [THEN] Bank Account "Bank2" has "Last Statement No." = "Y02"
+      BankAccount[2].FIND;
+      BankAccount[2].TESTFIELD("Last Statement No.",BankAccReconciliation."Statement No.");
+    END;
+
+    [Test]
+    PROCEDURE LastStatementOfPaymentApplicationIsUpdatedOnlyOnInsertion@89();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccount@1001 : ARRAY [2] OF Record 270;
+    BEGIN
+      // [SCENARIO 381659] "Last Payment Statement No." should be updated in Bank Account only on Bank Account Reconciliation insertion
+
+      // [GIVEN] Bank Account Reconciliation "BA"
+      BankAccReconciliation.INIT;
+      BankAccReconciliation."Statement Type" := BankAccReconciliation."Statement Type"::"Payment Application";
+
+      // [GIVEN] Bank Account "Bank1" is set for "BA" having "Last Payment Statement No." = "X01"
+      LibraryERM.CreateBankAccount(BankAccount[1]);
+      BankAccount[1]."Last Payment Statement No." := 'X01';
+      BankAccount[1].MODIFY;
+      BankAccReconciliation.VALIDATE("Bank Account No.",BankAccount[1]."No.");
+
+      // [GIVEN] Bank Account "Bank2" is set for "BA" (instead of "Bank1") having "Last Payment Statement No." = "Y01"
+      LibraryERM.CreateBankAccount(BankAccount[2]);
+      BankAccount[2]."Last Payment Statement No." := 'Y01';
+      BankAccount[2].MODIFY;
+      BankAccReconciliation.VALIDATE("Bank Account No.",BankAccount[2]."No.");
+      BankAccount[2].TESTFIELD("Last Payment Statement No.",'Y01');
+
+      // [WHEN] Bank Account Reconciliation "BA" is inserted with "Statement No." "1"
+      BankAccReconciliation.INSERT(TRUE);
+
+      // [THEN] Bank Account "Bank1" has "Last Payment Statement No." = "X01"
+      BankAccount[1].FIND;
+      BankAccount[1].TESTFIELD("Last Payment Statement No.",'X01');
+
+      // [THEN] Bank Account "Bank2" has "Last Payment Statement No." = "Y02"
+      BankAccount[2].FIND;
+      BankAccount[2].TESTFIELD("Last Payment Statement No.",BankAccReconciliation."Statement No.");
+    END;
+
+    [Test]
+    PROCEDURE GlobalDimensionInheritsFromDimensionSetIDOfBankAccReconLineOnPosting@36();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1002 : Record 352;
+      GLAccount@1003 : Record 15;
+      BankAccReconciliation@1005 : Record 273;
+      BankAccReconciliationLine@1004 : Record 274;
+    BEGIN
+      // [FEATURE] [Dimension]
+      // [SCENARIO 202526] Global Dimension codes inherites from "Dimension Set ID" specified in Bank Acc. Reconciliation Line on posting
+
+      Initialize;
+
+      // [GIVEN] G/L Account "X" with Default dimension "DEPARTMENT - ADM"
+      GeneralLedgerSetup.GET;
+      LibraryDimension.CreateDimensionValue(DimensionValue,GeneralLedgerSetup."Global Dimension 1 Code");
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryDimension.CreateDefaultDimension(
+        DefaultDimension,DATABASE::"G/L Account",GLAccount."No.",GeneralLedgerSetup."Global Dimension 1 Code",DimensionValue.Code);
+
+      // [GIVEN] Bank Acc. Reconcilation Line with G/L Account "X"
+      CreateBankReconciliationWithGLAccount(BankAccReconciliation,BankAccReconciliationLine,GLAccount."No.");
+
+      // [GIVEN] Set "Dimension Set ID" = 'Y' with dimension "DEPARTMENT - VW" for Bank Acc. Reconcilation Line
+      LibraryDimension.CreateDimensionValue(DimensionValue,GeneralLedgerSetup."Global Dimension 1 Code");
+      BankAccReconciliationLine.VALIDATE(
+        "Dimension Set ID",LibraryDimension.CreateDimSet(0,GeneralLedgerSetup."Global Dimension 1 Code",DimensionValue.Code));
+      BankAccReconciliationLine.MODIFY(TRUE);
+
+      // [WHEN] Post Bank Acc. Reconcilation Line
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] G/L Entry with G/L Account "X" is posted. "Dimension Set ID" is 'Y', "Global Dimension 1 Code" is "DEPARTMENT - VW"
+      VerifyGlobalDimensionCodeAndSetInGLEntry(GLAccount."No.",DimensionValue.Code,BankAccReconciliationLine."Dimension Set ID");
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithReconcilBankAsBatchBalAcc@141();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      // [SCENARIO 201538] The gen. journal line for reconciliation Bank Account is created with a correct sign when transferred from Bank Acc. Reconclication.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconclication "BR" with Difference "D"
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // [GIVEN] Gen Journal Batch "JB" for "BR"."Bank Account No." as Bal. Account
+      SetupGenJournalBatch(
+        GenJournalBatch,GenJournalBatch."Bal. Account Type"::"Bank Account",BankAccReconciliation."Bank Account No.");
+
+      // [WHEN] Transfer to Gen. Journal is invoked from "BR"
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // [THEN] Created Gen. Journal Line with Bal. Account = "BR"."Bal. Account"; Amount = -"D"
+      VerifyGenJournalLine(
+        GenJournalBatch."Journal Template Name",GenJournalBatch.Name,-BankAccReconciliationLine.Difference,
+        GenJournalLine."Bal. Account Type"::"Bank Account",BankAccReconciliation."Bank Account No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithNotReconcilBankAsBatchBalAcc@143();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+      BalAccountNo@1000 : Code[20];
+    BEGIN
+      // [SCENARIO 201538] The gen. journal line for not reconciliation Bank Account is created with a correct sign when transferred from Bank Acc. Reconclication.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconclication "BR" with Difference "D"
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // [GIVEN] Bank Account "BA"
+      BalAccountNo := LibraryERM.CreateBankAccountNo;
+      // [GIVEN] Gen Journal Batch "JB" with Bal. type Bank Account and "JB"."Bal. Account No." = "BA"
+      SetupGenJournalBatch(
+        GenJournalBatch,GenJournalBatch."Bal. Account Type"::"Bank Account",BalAccountNo);
+
+      // [WHEN] Transfer to Gen. Journal is invoked from "BR"
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // [THEN] Created Gen. Journal Line with Bal. Account = "BA"; Amount = "D"
+      VerifyGenJournalLine(
+        GenJournalBatch."Journal Template Name",GenJournalBatch.Name,BankAccReconciliationLine.Difference,
+        GenJournalLine."Bal. Account Type"::"Bank Account",BalAccountNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithGLAsBatchBalAcc@137();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+      BalAccountNo@1000 : Code[20];
+    BEGIN
+      // [SCENARIO 201538] The gen. journal line for G/L Account is created with a correct sign when transferred from Bank Acc. Reconclication.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconclication "BR" with Difference "D"
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // [GIVEN] G/L Account "GLAcc"
+      BalAccountNo := LibraryERM.CreateGLAccountNo;
+      // [GIVEN] Gen Journal Batch "JB" for "GLAcc" as Bal. Account
+      SetupGenJournalBatch(
+        GenJournalBatch,GenJournalBatch."Bal. Account Type"::"G/L Account",BalAccountNo);
+
+      // [WHEN] Transfer to Gen. Journal is invoked from "BR"
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // [THEN] Created Gen. Journal Line with Bal. Account = "GLAcc"; Amount = "D"
+      VerifyGenJournalLine(
+        GenJournalBatch."Journal Template Name",GenJournalBatch.Name,BankAccReconciliationLine.Difference,
+        GenJournalLine."Bal. Account Type"::"G/L Account",BalAccountNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithEmptyBankAsBatchBalAcc@136();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      // [SCENARIO 201538] The gen. journal line for empty Bank Account is created with a correct sign when transferred from Bank Acc. Reconclication.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconclication "BR" with Difference "D"
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // [GIVEN] Gen Journal Batch "JB" for empty Bank Account as Bal. Account
+      SetupGenJournalBatch(
+        GenJournalBatch,GenJournalBatch."Bal. Account Type"::"Bank Account",'');
+
+      // [WHEN] Transfer to Gen. Journal is invoked from "BR"
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // [THEN] Created Gen. Journal Line with Bal. Account = "BR"."Bal. Account"; Amount = -"D"
+      VerifyGenJournalLine(
+        GenJournalBatch."Journal Template Name",GenJournalBatch.Name,-BankAccReconciliationLine.Difference,
+        GenJournalLine."Bal. Account Type"::"Bank Account",BankAccReconciliation."Bank Account No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(GenJnlPageHandler)]
+    PROCEDURE TransferToGenJnlLineWithEmptyGLAsBatchBalAcc@142();
+    VAR
+      GenJournalBatch@1007 : Record 232;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      // [SCENARIO 201538] The gen. journal line for empty G/L Account is created with a correct sign when transferred from Bank Acc. Reconclication.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconclication "BR" with Difference "D"
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // [GIVEN] Gen Journal Batch "JB" for empty G/L Account as Bal. Account
+      SetupGenJournalBatch(
+        GenJournalBatch,GenJournalBatch."Bal. Account Type"::"G/L Account",'');
+
+      // [WHEN] Transfer to Gen. Journal is invoked from "BR"
+      TransferToGenJnlReport(BankAccReconciliation,GenJournalBatch);
+
+      // [THEN] Created Gen. Journal Line Bal. with Account = "BR"."Bal. Account"; Amount = -"D"
+      VerifyGenJournalLine(
+        GenJournalBatch."Journal Template Name",GenJournalBatch.Name,-BankAccReconciliationLine.Difference,
+        GenJournalLine."Bal. Account Type"::"Bank Account",BankAccReconciliation."Bank Account No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(TransToDiffAccModalPageHandler)]
+    PROCEDURE PmtReconLineForCurrencyBankAccount@45();
+    VAR
+      BankAccReconciliation@1006 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      GenJournalLine@1004 : Record 81;
+      MatchBankPayments@1003 : Codeunit 1255;
+      CurrencyCode@1005 : Code[10];
+      GLAccNo@1000 : Code[20];
+      ExchRateAmount@1007 : Decimal;
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 211312] G/L Entry with LCY creates when post Bank Acc. Reconciliation Line with FCY Bank Account
+
+      // [GIVEN] Currency "X" with "Exchange Rate" = 1:5
+      ExchRateAmount := LibraryRandom.RandIntInRange(5,10);
+      CurrencyCode :=
+        LibraryERM.CreateCurrencyWithExchangeRate(WORKDATE,ExchRateAmount,LibraryRandom.RandIntInRange(5,10));
+
+      // [GIVEN] Bank Account Reconciliation Line with Bank Account with Currency "X" and FCY Amount = 100
+      CreateBankReconciliation(
+        BankAccReconciliation,CreateBankAccountWithCurrencyCode(CurrencyCode),
+        BankAccReconciliation."Statement Type"::"Payment Application");
+      CreateBankAccReconLine(BankAccReconciliationLine,BankAccReconciliation);
+      GLAccNo := LibraryERM.CreateGLAccountNo;
+      LibraryVariableStorage.Enqueue(GLAccNo); // for TransToDiffAccModalPageHandler
+      MatchBankPayments.TransferDiffToAccount(BankAccReconciliationLine,GenJournalLine);
+      LibraryLowerPermissions.SetAccountReceivables;
+
+      // [WHEN] Post Bank Acc. Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] G/L Entry created with Amount = 20
+      VerifyGLEntryAmount(
+        BankAccReconciliation."Statement No.",GLAccNo,-ROUND(BankAccReconciliationLine."Statement Amount" / ExchRateAmount));
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,MessageHandler,BankAccReconTestRequestPageHandler)]
+    PROCEDURE ReversedEntriesAreNotShownInBankAccReconTest@46();
+    VAR
+      BankAccReconciliation@1009 : Record 273;
+      ExpectedDocumentNo@1003 : ARRAY [2] OF Code[20];
+      BankAccountNo@1000 : Code[20];
+      RequestPageXML@1001 : Text;
+    BEGIN
+      // [FEATURE] [Reverse] [Payment] [Report] [Bank Acc. Recon. - Test]
+      // [SCENARIO 231426] Reversed Bank Account Ledger Entries are not shown when report "Bank Acc. Recon. - Test" is printed
+      Initialize;
+
+      // [GIVEN] Bank Account = "B"
+      BankAccountNo := LibraryERM.CreateBankAccountNo;
+
+      // [GIVEN] Two posted vendor payments "P1" and "P2" with balancing bank account "B"
+      PostTwoPaymentJournalLinesWithDocNoAndBalAccount(ExpectedDocumentNo,BankAccountNo);
+
+      // [GIVEN] Payment "P2" is reversed
+      ReverseTransactionGenJournalLine(ExpectedDocumentNo[2],BankAccountNo);
+
+      // [GIVEN] Bank Account Reconciliation for "B"
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Bank Reconciliation");
+      BankAccReconciliation.SETRECFILTER;
+
+      COMMIT;
+
+      // [WHEN] Run report "Bank Acc. Recon. - Test" with enabled "Print outstanding transactions" for "B".
+      RequestPageXML := REPORT.RUNREQUESTPAGE(REPORT::"Bank Acc. Recon. - Test",RequestPageXML);
+      LibraryReportDataset.RunReportAndLoad(REPORT::"Bank Acc. Recon. - Test",BankAccReconciliation,RequestPageXML);
+
+      // [THEN] Payment "P1" exists in export XML.
+      LibraryReportDataset.AssertElementWithValueExists('Outstd_Bank_Transac_Doc_No_',ExpectedDocumentNo[1]);
+
+      // [THEN] Payment "P2" doesn't exist in export XML.
+      LibraryReportDataset.AssertElementWithValueNotExist('Outstd_Bank_Transac_Doc_No_',ExpectedDocumentNo[2]);
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconciliationLine_GetDescription@64();
+    VAR
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1000 : Record 274;
+      Description@1002 : Text[50];
+    BEGIN
+      // [FEATURE] [Bank Acc. Reconciliation Line] [UT] [Description]
+      // [SCENARIO 233511] TAB 274 "Bank Acc. Reconciliation Line".GetDescription() returns "Description" field value if not blanked
+      // [SCENARIO 233511] and applied description info in case of blanked "Description" field
+      Initialize;
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+
+      // Blanked "Description", no applied entry
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,'');
+      Assert.AreEqual('',BankAccReconciliationLine.GetDescription,'');
+
+      // Typed "Description", no applied entry
+      Description := LibraryUtility.GenerateGUID;
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,Description);
+      Assert.AreEqual(Description,BankAccReconciliationLine.GetDescription,'');
+
+      // Blanked "Description", single applied entry
+      Description := LibraryUtility.GenerateGUID;
+      MockAppliedPmtEntry(BankAccReconciliationLine,1,Description);
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,'');
+      Assert.AreEqual(Description,BankAccReconciliationLine.GetDescription,'');
+
+      // Typed "Description", single applied entry
+      Description := LibraryUtility.GenerateGUID;
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,Description);
+      Assert.AreEqual(Description,BankAccReconciliationLine.GetDescription,'');
+
+      // Blanked "Description", multiple applied entries
+      MockAppliedPmtEntry(BankAccReconciliationLine,2,LibraryUtility.GenerateGUID);
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,'');
+      Assert.AreEqual('',BankAccReconciliationLine.GetDescription,'');
+
+      // Typed "Description", multiple applied entries
+      Description := LibraryUtility.GenerateGUID;
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,Description);
+      Assert.AreEqual(Description,BankAccReconciliationLine.GetDescription,'');
+    END;
+
+    [Test]
+    PROCEDURE PostBankAccRecon_Description_OnlyInLine@54();
+    VAR
+      BankAccReconciliation@1001 : Record 273;
+      GLEntry@1009 : Record 17;
+      Description@1005 : Text[50];
+    BEGIN
+      // [FEATURE] [Description]
+      // [SCENARIO 233511] Post bank account reconciliation in case of typed line's "Description" and blanked applied description
+      Initialize;
+
+      // [GIVEN]
+      Description := LibraryUtility.GenerateGUID;
+      CreateApplyBankReconWithDescription(BankAccReconciliation,'',Description);
+
+      // [WHEN]
+      GLEntry.FINDLAST;
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN]
+      VerifyGLEntryWithDescriptionExists(GLEntry."Entry No.",Description);
+    END;
+
+    [Test]
+    PROCEDURE PostBankAccRecon_Description_OnlyInAppliesEntry@77();
+    VAR
+      BankAccReconciliation@1001 : Record 273;
+      GLEntry@1009 : Record 17;
+      Description@1005 : Text[50];
+    BEGIN
+      // [FEATURE] [Description]
+      // [SCENARIO 233511] Post bank account reconciliation in case of blanked line's "Description" and typed applied description
+      Initialize;
+
+      // [GIVEN]
+      Description := LibraryUtility.GenerateGUID;
+      CreateApplyBankReconWithDescription(BankAccReconciliation,Description,'');
+
+      // [WHEN]
+      GLEntry.FINDLAST;
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN]
+      VerifyGLEntryWithDescriptionExists(GLEntry."Entry No.",Description);
+    END;
+
+    [Test]
+    PROCEDURE PostBankAccRecon_Description_Both@82();
+    VAR
+      BankAccReconciliation@1001 : Record 273;
+      GLEntry@1009 : Record 17;
+      Description@1005 : Text[50];
+    BEGIN
+      // [FEATURE] [Description]
+      // [SCENARIO 233511] Post bank account reconciliation in case of typed line's "Description" and typed applied description
+      Initialize;
+
+      // [GIVEN]
+      Description := LibraryUtility.GenerateGUID;
+      CreateApplyBankReconWithDescription(BankAccReconciliation,LibraryUtility.GenerateGUID,Description);
+
+      // [WHEN]
+      GLEntry.FINDLAST;
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN]
+      VerifyGLEntryWithDescriptionExists(GLEntry."Entry No.",Description);
+    END;
+
+    [Test]
+    PROCEDURE PostPmtOnlyBankAccReconLastStatementFields@67();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccountNo@1003 : Code[20];
+    BEGIN
+      // [SCENARIO 265955] When Payment Application Bank Acc. Reconciliation is posted without reconciliation, then Bank Account "Last Statement No." and "Balance Last Statement" are not changed,
+      // [SCENARIO 265955] whereas field "Last Payment Statement No." equals to Bank Acc. Reconciliation "Statement No."
+      Initialize;
+
+      // [GIVEN] Bank Account with "Last Statement No." = <blank>, "Last Payment Statement No." = <blank> and "Balance Last Statement" = 0
+      BankAccountNo := LibraryERM.CreateBankAccountNo;
+
+      // [GIVEN] Create Bank Acc. Reconciliation with Statement Type = "Payment Application" and "Post Payments Only" = TRUE, Reconciliation Line has Statement Amount <> 0
+      PrepareBankAccReconciliationWithPostPaymentsOnly(BankAccReconciliation,BankAccountNo,TRUE);
+
+      // [WHEN] Post Bank Acc. Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] Bank Account "Last Statement No." = <blank> and "Balance Last Statement" = 0
+      // [THEN] Bank Account "Last Payment Statement No." equals to "Statement No." from Bank Acc. Reconciliation
+      VerifyBankAccountLastStatementFields(BankAccountNo,BankAccReconciliation."Statement No.",'',0);
+    END;
+
+    [Test]
+    PROCEDURE PostBankAccReconLastStatementFields@96();
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      BankAccountNo@1003 : Code[20];
+    BEGIN
+      // [SCENARIO 265955] When Payment Application Bank Acc. Reconciliation is posted with reconciliation, then Bank Account "Last Statement No." and "Last Payment Statement No." are both equal to "Statement No." from Bank Acc. Reconciliation
+      // [SCENARIO 265955] "Balance Last Statement" is increased by Posted Payment Recon. Line "Statement Amount" value
+      Initialize;
+
+      // [GIVEN] Bank Account with "Last Statement No." = <blank>, "Last Payment Statement No." = <blank> and "Balance Last Statement" = 0
+      BankAccountNo := LibraryERM.CreateBankAccountNo;
+
+      // [GIVEN] Create Bank Acc. Reconciliation with Statement Type = "Payment Application" and "Post Payments Only" = FALSE, Reconciliation line has Statement Amount = 1000.0
+      PrepareBankAccReconciliationWithPostPaymentsOnly(BankAccReconciliation,BankAccountNo,FALSE);
+
+      // [WHEN] Post Bank Acc. Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] Bank Account "Last Statement No." and "Last Payment Statement No." are both equal to Bank Acc. Reconciliation "Statement No."
+      // [THEN] Bank Account "Balance Last Statement" = 1000.0
+      VerifyBankAccountLastStatementFields(
+        BankAccountNo,BankAccReconciliation."Statement No.",BankAccReconciliation."Statement No.",
+        GetStatementAmountFromBankAccRecon(BankAccountNo));
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,MessageHandler)]
+    PROCEDURE PostPmtReconciliationJournalWhenPostingDateOf2ndLineIsBefore1st@68();
+    VAR
+      BankAccReconciliation@1008 : Record 273;
+      BankAccReconciliationLine@1000 : Record 274;
+      BankAccReconPostYesNo@1001 : Codeunit 371;
+      Amount@1003 : Decimal;
+      BankAccountNo@1009 : Code[20];
+      PostingDate@1002 : Date;
+      VendorLedgerEntryNo@1010 : Integer;
+      VendorNo@1011 : Code[20];
+    BEGIN
+      // [SCENARIO 268197] When Posting Date of the 2nd Payment Line is before the 1st line, Payment Reconciliation must be able to post
+      Initialize;
+
+      // [GIVEN] Payment Reconciliation line for 01.04.18
+      BankAccountNo := CreateBankAccount;
+      CreateAndPostPurchaseInvoice(VendorNo,VendorLedgerEntryNo,Amount);
+
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Payment Application");
+      CreateBankAccReconciliationLine(BankAccReconciliation,BankAccReconciliationLine,VendorNo,Amount,WORKDATE);
+
+      BankAccReconciliation.VALIDATE("Post Payments Only",TRUE);
+      BankAccReconciliationLine.MODIFY(TRUE);
+
+      // [GIVEN] Payment Reconciliation line for 01.03.18
+      PostingDate := CALCDATE('<-1M>',WORKDATE);
+      CreatePurchaseInvoice(PostingDate);
+      CreateBankAccReconciliationLine(BankAccReconciliation,BankAccReconciliationLine,VendorNo,0,PostingDate);
+
+      CODEUNIT.RUN(CODEUNIT::"Match Bank Pmt. Appl.",BankAccReconciliation);
+
+      // [WHEN] Post payments
+      Assert.IsTrue(BankAccReconPostYesNo.BankAccReconPostYesNo(BankAccReconciliation),'Not all payments posted.');
+
+      // [THEN] Bank Acc. Reconciliation Lines are posted
+      VerifyBankAccountLastStatementFields(
+        BankAccountNo,BankAccReconciliation."Statement No.",BankAccReconciliation."Statement No.",0);
+    END;
+
+    [Test]
+    PROCEDURE BankAccountStatementLinesDrillDown@70();
+    VAR
+      BankAccountStatement@1000 : Record 275;
+      BankAccountStatementLine@1005 : Record 276;
+      BankAccountStatementPage@1001 : TestPage 383;
+      BankAccountLedgerEntries@1002 : TestPage 372;
+    BEGIN
+      // [FEATURE] [UT] [UI]
+      // [SCENARIO 274506] Drill Down on "Appled Amount" in Bank Statement Lines opens relevant Bank Account Ledger Entries
+      Initialize;
+      LibraryApplicationArea.EnableBasicSetup;
+      CreateBankReconciliationWithLedgerEntries(BankAccountStatement);
+      BankAccountStatementLine.SETRANGE("Bank Account No.",BankAccountStatement."Bank Account No.");
+      BankAccountStatementLine.SETRANGE("Statement No.",BankAccountStatement."Statement No.");
+      BankAccountStatementLine.FINDFIRST;
+
+      BankAccountStatementPage.OPENVIEW;
+      BankAccountStatementPage.GOTORECORD(BankAccountStatement);
+      BankAccountLedgerEntries.TRAP;
+      BankAccountStatementPage.Control11."Applied Amount".DRILLDOWN;
+      BankAccountLedgerEntries.Amount.ASSERTEQUALS(BankAccountStatementLine."Applied Amount");
+
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentApplicationModalPageHandler)]
+    PROCEDURE PostBankAccRecononciliationVendCrMemo@71();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1005 : Record 274;
+      DocumentNo@1000 : Code[20];
+      BankAccountNo@1006 : Code[20];
+      Amount@1004 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Refund] [Credit Memo]
+      // [SCENARIO 287960] Refund bank account ledger entry is closed after posting of bank reconciliation matched with credit memo
+      Initialize;
+
+      // [GIVEN] Create and post purchase credit memo
+      LibraryPurchase.CreatePurchaseCreditMemo(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS("Amount Including VAT");
+      Amount := PurchaseHeader."Amount Including VAT";
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [GIVEN] Create bank reconciliation
+      LibraryLowerPermissions.AddAccountReceivables;
+      BankAccountNo := CreateBankAccount;
+      CreateBankReconciliation(BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Payment Application");
+
+      // [GIVEN] Create bank reconciliation line and make manual match with posted credit memo
+      CreateBankAccReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,PurchaseHeader."Buy-from Vendor No.",Amount,WORKDATE);
+      LibraryVariableStorage.Enqueue(PurchaseHeader."Buy-from Vendor No.");
+      LibraryVariableStorage.Enqueue(DocumentNo);
+      MatchBankReconLineManually(BankAccReconciliationLine);
+
+      // [WHEN] Reconciliation is being posted
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] Bank Ledger Entry closed
+      VerifyBankRecLedgerEntry(BankAccountNo,BankAccReconciliation."Statement No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentApplicationWithReducedAmtModalPageHandler,TransToDiffAccModalPageHandler,MessageWithVerificationHandler)]
+    PROCEDURE TransferDifferenceAppliedToVendorToGLAccount@73();
+    VAR
+      BankAccReconciliationLine@1005 : Record 274;
+      GenJournalLine@1008 : Record 81;
+      MatchBankPayments@1007 : Codeunit 1255;
+      GLAccNo@1002 : Code[20];
+      LoweredAppliedAmount@1001 : Decimal;
+      DiffAmount@1003 : Decimal;
+    BEGIN
+      // [FEATURE] [Application] [UI]
+      // [SCENARIO 290815] Stan can transfer difference previously applied to vendor account to G/L Account
+
+      Initialize;
+
+      LibraryLowerPermissions.AddAccountReceivables;
+
+      // [GIVEN] Create Payment Reconciliation Line and transfer amount of 100 to vendor account
+      CreateBankAccReconLineWithAmountTransferredToAcc(BankAccReconciliationLine);
+      LibraryVariableStorage.Enqueue(BankAccReconciliationLine."Account No.");
+      LoweredAppliedAmount := ROUND(BankAccReconciliationLine."Statement Amount" / 3);
+      LibraryVariableStorage.Enqueue(LoweredAppliedAmount);
+      DiffAmount := BankAccReconciliationLine."Statement Amount" - LoweredAppliedAmount;
+
+      // [GIVEN] Applied amount changed to 75 so now there is difference of 25
+      MatchBankReconLineManually(BankAccReconciliationLine);
+      BankAccReconciliationLine.FIND;
+
+      // [WHEN] Transfer difference of 25 to account
+      GLAccNo := LibraryERM.CreateGLAccountNo;
+      LibraryVariableStorage.Enqueue(GLAccNo);
+      BankAccReconciliationLine.FIND;
+      LibraryVariableStorage.Enqueue(TransactionAmountReducedMsg);
+      MatchBankPayments.TransferDiffToAccount(BankAccReconciliationLine,GenJournalLine);
+
+      // [THEN] New Payment Reconciliation Line created with amount of 25
+      BankAccReconciliationLine.SETRANGE("Statement Type",BankAccReconciliationLine."Statement Type");
+      BankAccReconciliationLine.SETRANGE("Bank Account No.",BankAccReconciliationLine."Bank Account No.");
+      BankAccReconciliationLine.SETRANGE("Statement No.",BankAccReconciliationLine."Statement No.");
+      BankAccReconciliationLine.SETFILTER("Statement Line No.",'<>%1',BankAccReconciliationLine."Statement Line No.");
+      Assert.RecordCount(BankAccReconciliationLine,1);
+      BankAccReconciliationLine.FINDFIRST;
+      BankAccReconciliationLine.TESTFIELD("Statement Amount",DiffAmount);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentApplicationWithReducedAmtModalPageHandler)]
+    PROCEDURE ChangeAppliedAmountTransferredToVendor@98();
+    VAR
+      BankAccReconciliationLine@1005 : Record 274;
+      AppliedPaymentEntry@1002 : Record 1294;
+      LoweredAppliedAmount@1009 : Decimal;
+    BEGIN
+      // [FEATURE] [Application] [UI]
+      // [SCENARIO 290815] Stan can change "Applied Amount" on "Payment Application" page if remaining amount already transferred to vendor account
+
+      Initialize;
+
+      // [GIVEN] Create Payment Reconciliation
+      LibraryLowerPermissions.AddAccountReceivables;
+
+      // [GIVEN] Create Payment Reconciliation Line and transfer amount of 100 to vendor account
+      CreateBankAccReconLineWithAmountTransferredToAcc(BankAccReconciliationLine);
+      LibraryVariableStorage.Enqueue(BankAccReconciliationLine."Account No.");
+      LoweredAppliedAmount := ROUND(BankAccReconciliationLine."Statement Amount" / 3);
+      LibraryVariableStorage.Enqueue(LoweredAppliedAmount);
+
+      // [GIVEN] Opened "Payment Application" page
+
+      // [WHEN] Change "Applied Amount" to 75 on "Payment Application" page
+      MatchBankReconLineManually(BankAccReconciliationLine);
+
+      // [THEN] One Applied Payment Entry exists for Bank Reconciliation Line
+      BankAccReconciliationLine.FIND;
+      AppliedPaymentEntry.FilterAppliedPmtEntry(BankAccReconciliationLine);
+      Assert.RecordCount(AppliedPaymentEntry,1);
+
+      // [THEN] "Applied Amount" is 75 in Applied Payment Entry
+      AppliedPaymentEntry.FINDFIRST;
+      AppliedPaymentEntry.TESTFIELD("Applied Amount",LoweredAppliedAmount);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconciliationCanBePostedWhenStatementWithStatementNoAlreadyExists@99();
+    VAR
+      BankAccount@1000 : Record 270;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1003 : Record 274;
+      BankAccountStatement@1002 : Record 275;
+    BEGIN
+      // [SCENARIO 302967] Bank Acc. Reconciliation can be posted when Bank Account Statement with the same Statement No. already exists
+      Initialize;
+
+      // [GIVEN] A Bank Account with Last Statement No. = '1'
+      LibraryERM.CreateBankAccount(BankAccount);
+      InitLastStatementNo(BankAccount,'1');
+
+      // [GIVEN] A Bank Account Statement was created for this Bank Account with Statement No. = '1'
+      CreateBankAccountStatement(BankAccount);
+
+      // [GIVEN] A Bank Acc. Reconciliation with type = Payment was created with Statement No. = '1' and valid Line setup to be posted
+      CreateApplyBankAccReconcilationLine(BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,LibraryRandom.RandIntInRange(50,100),BankAccount."No.");
+      BankAccReconciliationLine.TransferRemainingAmountToAccount;
+
+      // [WHEN] Posting Bank Acc. Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] Bank Account Statement for this Reconciliation was created with Statement No. = '2'
+      BankAccountStatement.GET(BankAccount."No.",'2');
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconciliationStatementNoTransfersToStatementWhenPostedAndNoStatementWithThisNoExists@92();
+    VAR
+      BankAccount@1000 : Record 270;
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1003 : Record 274;
+      BankAccountStatement@1002 : Record 275;
+    BEGIN
+      // [SCENARIO 302967] When Bank Acc. Reconciliation is posted and there is no Bank Account Statement with same Statement No. exists the resulting Statement has that Statement No.
+      Initialize;
+
+      // [GIVEN] A Bank Account
+      LibraryERM.CreateBankAccount(BankAccount);
+
+      // [GIVEN] A Bank Acc. Reconciliation with type = Payment was created with Statement No. = '1' and valid Line setup to be posted
+      CreateApplyBankAccReconcilationLine(BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,LibraryRandom.RandIntInRange(50,100),BankAccount."No.");
+      BankAccReconciliationLine.TransferRemainingAmountToAccount;
+
+      // [WHEN] Posting Bank Acc. Reconciliation
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+
+      // [THEN] Bank Account Statement for this Reconciliation was created with Statement No. = '1'
+      BankAccountStatement.GET(BankAccount."No.",'1');
+    END;
+
+    [Test]
+    PROCEDURE BankAccountReconciliationLinesDrillDown@94();
+    VAR
+      BankAccReconciliation@1001 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      BankAccReconciliationPage@1003 : TestPage 379;
+      BankAccountLedgerEntryPage@1004 : TestPage 372;
+    BEGIN
+      // [FEATURE] [UT] [UI]
+      // [SCENARIO 307867] Drill Down on "Applied Amount" in Bank Acc. Reconciliation Lines opens relevant Bank Account Ledger Entries.
+      Initialize;
+
+      // [GIVEN] Bank Acc. Reconciliation with manually matched Bank Acc. Reconciliation Line and Bank Account Ledger Entry.
+      CreateBankAccountReconciliationWithMatchedLineAndLedgerEntry(BankAccReconciliation,BankAccReconciliationLine);
+      BankAccReconciliationPage.OPENVIEW;
+      BankAccReconciliationPage.FILTER.SETFILTER("Statement Type",FORMAT(BankAccReconciliation."Statement Type"));
+      BankAccReconciliationPage.FILTER.SETFILTER("Bank Account No.",FORMAT(BankAccReconciliation."Bank Account No."));
+      BankAccReconciliationPage.FILTER.SETFILTER("Statement No.",FORMAT(BankAccReconciliation."Statement No."));
+      BankAccountLedgerEntryPage.TRAP;
+
+      // [WHEN] Drill down to "Applied Amount".
+      BankAccReconciliationPage.StmtLine."Applied Amount".DRILLDOWN;
+
+      // [THEN] "Amount" at opened page equals to "Applied Amount" of Bank Acc. Reconciliation Line.
+      BankAccountLedgerEntryPage."Bank Account No.".ASSERTEQUALS(BankAccReconciliationLine."Bank Account No.");
+    END;
+
+    [Test]
+    PROCEDURE BankAccReconNotReversed@97();
+    VAR
+      BankAccReconciliation@1005 : Record 273;
+      BankAccReconciliationLine@1002 : Record 274;
+      BankAccountLedgerEntry@1003 : Record 271;
+      BankRecMatchCandidates@1000 : Query 1252;
+      Cnt@1004 : Integer;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 316656] Bank Rec. Match Candidates does not collect reversed entries
+
+      Initialize;
+      SetupBankAccReconciliation(BankAccReconciliation,BankAccReconciliationLine);
+      MockBankAccLedgerEntry(BankAccountLedgerEntry,BankAccReconciliation."Bank Account No.",TRUE);
+      MockBankAccLedgerEntry(BankAccountLedgerEntry,BankAccReconciliation."Bank Account No.",FALSE);
+
+      BankRecMatchCandidates.SETFILTER(BankRecMatchCandidates.Rec_Line_Bank_Account_No,BankAccReconciliationLine."Bank Account No.");
+      BankRecMatchCandidates.OPEN;
+      WHILE BankRecMatchCandidates.READ DO BEGIN
+        Assert.AreEqual(BankAccountLedgerEntry."Remaining Amount",BankRecMatchCandidates.Remaining_Amount,'');
+        Cnt += 1;
+      END;
+      Assert.AreEqual(1,Cnt,'Only one Bank Account Ledger Entry is expected.');
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Bank Reconciliation");
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Bank Reconciliation");
+      LibraryVariableStorage.Clear;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateLocalPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Source Code Setup");
+      isInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Bank Reconciliation");
+    END;
+
+    LOCAL PROCEDURE PostCheck@6(VAR BankAccount@1004 : Record 270;AccountNo@1003 : Code[20];JnlAmount@1002 : Decimal) : Code[20];
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+      GenJournalBatch@1000 : Record 232;
+      GenJournalLine@1005 : Record 81;
+    BEGIN
+      // Create General Journal Template and Batch for posting checks.
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      WITH GenJournalTemplate DO BEGIN
+        VALIDATE(Type,Type::Payments);
+        VALIDATE(Recurring,FALSE);
+        MODIFY(TRUE);
+      END;
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      WITH GenJournalBatch DO BEGIN
+        VALIDATE("Bal. Account Type","Bal. Account Type"::"Bank Account");
+        VALIDATE("Bal. Account No.",CreateBankAccount);
+        MODIFY(TRUE);
+        BankAccount.GET("Bal. Account No.");
+      END;
+
+      // Generate a journal line.
+      WITH GenJournalLine DO BEGIN
+        LibraryERM.CreateGeneralJnlLine(
+          GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+          "Document Type"::Payment,"Account Type"::"Bank Account",
+          AccountNo,JnlAmount);
+        VALIDATE("Document No.",LibraryUtility.GenerateRandomCode(FIELDNO("Document No."),DATABASE::"Gen. Journal Line"));
+        VALIDATE("Currency Code",BankAccount."Currency Code");
+        VALIDATE("Bal. Account Type","Bal. Account Type"::"Bank Account");
+        VALIDATE("Bal. Account No.",BankAccount."No.");
+        VALIDATE("Bank Payment Type","Bank Payment Type"::"Manual Check");
+        MODIFY(TRUE);
+      END;
+
+      // Post the check.
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      EXIT(GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE PrepareBankAccReconciliationWithPostPaymentsOnly@84(VAR BankAccReconciliation@1000 : Record 273;BankAccountNo@1002 : Code[20];PostPaymentsOnly@1004 : Boolean);
+    VAR
+      BankAccReconciliationLine@1001 : Record 274;
+      CustLedgerEntryNo@1005 : Integer;
+      CustNo@1006 : Code[20];
+      StatementAmount@1003 : Decimal;
+    BEGIN
+      StatementAmount := LibraryRandom.RandDecInRange(1000,2000,2);
+      CreateAndPostSalesInvoice(CustNo,CustLedgerEntryNo,StatementAmount);
+      CreateApplyBankAccReconcilationLine(
+        BankAccReconciliation,BankAccReconciliationLine,BankAccReconciliationLine."Account Type"::Customer,CustNo,StatementAmount,
+        BankAccountNo);
+      ApplyBankAccReconcilationLine(BankAccReconciliationLine,CustLedgerEntryNo,BankAccReconciliationLine."Account Type"::Customer,'');
+      BankAccReconciliation.VALIDATE("Post Payments Only",PostPaymentsOnly);
+    END;
+
+    LOCAL PROCEDURE PostTwoPaymentJournalLinesWithDocNoAndBalAccount@59(VAR DocumentNo@1000 : ARRAY [2] OF Code[20];BankAccountNo@1001 : Code[20]);
+    VAR
+      GenJournalLine@1003 : Record 81;
+      AccountNo@1002 : Code[20];
+      I@1006 : Integer;
+    BEGIN
+      AccountNo := LibraryPurchase.CreateVendorNo;
+
+      FOR I := 1 TO ARRAYLEN(DocumentNo) DO BEGIN
+        DocumentNo[I] := CreatePaymentJournalLineWithVendorAndBank(GenJournalLine,AccountNo,BankAccountNo);
+        LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE ReverseTransactionGenJournalLine@65(DocumentNo@1002 : Code[20];BankAccountNo@1003 : Code[20]);
+    VAR
+      BankAccountLedgerEntry@1001 : Record 271;
+    BEGIN
+      BankAccountLedgerEntry.SETRANGE("Bank Account No.",BankAccountNo);
+      BankAccountLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      BankAccountLedgerEntry.FINDFIRST;
+      LibraryERM.ReverseTransaction(BankAccountLedgerEntry."Transaction No.");
+    END;
+
+    LOCAL PROCEDURE CreatePaymentJournalLineWithVendorAndBank@79(VAR GenJournalLine@1002 : Record 81;AccountNo@1000 : Code[20];BankAccountNo@1001 : Code[20]) : Code[20];
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::Vendor,AccountNo,
+        LibraryRandom.RandDecInRange(1000,2000,2));
+      GenJournalLine.VALIDATE("Bal. Account Type",GenJournalLine."Bal. Account Type"::"Bank Account");
+      GenJournalLine.VALIDATE("Bal. Account No.",BankAccountNo);
+      GenJournalLine.MODIFY(TRUE);
+
+      EXIT(GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJournalLine@12(VAR GenJournalLine@1000 : Record 81;BankAccountNo@1003 : Code[20]);
+    VAR
+      GenJournalBatch@1002 : Record 232;
+    BEGIN
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      GenJournalLine.DELETEALL(TRUE);
+
+      // Use Random because value is not important.
+      LibraryERM.CreateGeneralJnlLineWithBalAcc(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::Payment,
+        GenJournalLine."Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,
+        GenJournalLine."Bal. Account Type"::"Bank Account",BankAccountNo,-LibraryRandom.RandDec(5,2));
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvoice@41(VAR CustomerNo@1001 : Code[20];VAR CustLedgerEntryNo@1002 : Integer;VAR RemainingAmount@1004 : Decimal);
+    VAR
+      SalesHeader@1000 : Record 36;
+      CustLedgerEntry@1003 : Record 21;
+    BEGIN
+      LibrarySales.CreateSalesInvoice(SalesHeader);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CustLedgerEntry.SETRANGE("Customer No.",SalesHeader."Sell-to Customer No.");
+      CustLedgerEntry.FINDFIRST;
+      CustLedgerEntry.CALCFIELDS("Remaining Amount");
+      CustomerNo := CustLedgerEntry."Customer No.";
+      CustLedgerEntryNo := CustLedgerEntry."Entry No.";
+      RemainingAmount := CustLedgerEntry."Remaining Amount";
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseInvoice@58(VAR VendorNo@1001 : Code[20];VAR VendLedgerEntryNo@1002 : Integer;VAR RemainingAmount@1004 : Decimal);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      VendorLedgerEntry@1003 : Record 25;
+    BEGIN
+      LibraryPurchase.CreatePurchaseInvoice(PurchaseHeader);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      VendorLedgerEntry.SETRANGE("Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+      VendorLedgerEntry.FINDFIRST;
+      VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+      VendorNo := VendorLedgerEntry."Vendor No.";
+      VendLedgerEntryNo := VendorLedgerEntry."Entry No.";
+      RemainingAmount := VendorLedgerEntry."Remaining Amount";
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountWithVATPostingSetup@52(VAR VATRate@1001 : Decimal) GLAccountNo : Code[20];
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      VATRate := LibraryRandom.RandIntInRange(2,5);
+      LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup,
+        VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATRate);
+      GLAccountNo := VATPostingSetup."Purchase VAT Account";
+      UpdateGLAccountPostingGroups(GLAccountNo,
+        VATPostingSetup."VAT Prod. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+    END;
+
+    LOCAL PROCEDURE UpdateGLAccountPostingGroups@55(GLAccountNo@1000 : Code[20];VATProdPostingGroup@1003 : Code[20];VATBusPostingGroup@1004 : Code[20]);
+    VAR
+      GLAccount@1001 : Record 15;
+      GenProductPostingGroup@1002 : Record 251;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      LibraryERM.CreateGenProdPostingGroup(GenProductPostingGroup);
+      GLAccount."Gen. Posting Type" := GLAccount."Gen. Posting Type"::Purchase;
+      GLAccount."Gen. Prod. Posting Group" := GenProductPostingGroup.Code;
+      GLAccount."VAT Prod. Posting Group" := VATProdPostingGroup;
+      GLAccount."VAT Bus. Posting Group" := VATBusPostingGroup;
+      GLAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateDefaultDimension@57(AccountNo@1000 : Code[20];TableID@1004 : Integer);
+    VAR
+      Dimension@1001 : Record 348;
+      DimensionValue@1002 : Record 349;
+      DefaultDimension@1003 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      LibraryDimension.CreateDefaultDimension(DefaultDimension,TableID,AccountNo,Dimension.Code,DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateDefaultDimensionWithSpecCode@37(AccountNo@1000 : Code[20];TableID@1001 : Integer);
+    VAR
+      Dimension@1002 : Record 348;
+      DimensionValue@1003 : Record 349;
+      DefaultDimension@1004 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimension(Dimension);
+      CreateDimensionValueWithSpecCode(DimensionValue,AccountNo,Dimension.Code);
+      LibraryDimension.CreateDefaultDimension(DefaultDimension,TableID,AccountNo,Dimension.Code,DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateDimensionValueWithSpecCode@60(VAR DimensionValue@1000 : Record 349;DimensionValueCode@1001 : Code[20];DimensionCode@1002 : Code[20]);
+    BEGIN
+      DimensionValue.INIT;
+      DimensionValue.VALIDATE("Dimension Code",DimensionCode);
+      DimensionValue.VALIDATE(Code,DimensionValueCode);
+      DimensionValue.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateBankAccount@15() : Code[20];
+    VAR
+      BankAccount@1000 : Record 270;
+    BEGIN
+      LibraryERM.CreateBankAccount(BankAccount);
+      BankAccount.VALIDATE("Last Statement No.",FORMAT(LibraryRandom.RandInt(10)));  // Take Random Value.
+      BankAccount.MODIFY(TRUE);
+      EXIT(BankAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateBankAccountWithCurrencyCode@63(CurrencyCode@1001 : Code[10]) : Code[20];
+    VAR
+      BankAccount@1000 : Record 270;
+    BEGIN
+      BankAccount.GET(CreateBankAccount);
+      BankAccount.VALIDATE("Currency Code",CurrencyCode);
+      BankAccount.MODIFY(TRUE);
+      EXIT(BankAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateBankAccountReconciliationWithMatchedLineAndLedgerEntry@103(VAR BankAccReconciliation@1005 : Record 273;VAR BankAccReconciliationLine@1004 : Record 274);
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      CreateAndPostGenJournalLine(GenJournalLine,CreateBankAccount);
+      CreateSuggestedBankReconc(BankAccReconciliation,GenJournalLine."Bal. Account No.",FALSE);
+
+      BankAccReconciliationLine.SETRANGE("Statement Type",BankAccReconciliation."Statement Type");
+      BankAccReconciliationLine.SETRANGE("Bank Account No.",BankAccReconciliation."Bank Account No.");
+      BankAccReconciliationLine.SETRANGE("Statement No.",BankAccReconciliation."Statement No.");
+      BankAccReconciliationLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE CreateBankAccountStatement@74(BankAccount@1001 : Record 270);
+    VAR
+      BankAccountStatement@1000 : Record 275;
+    BEGIN
+      BankAccountStatement.INIT;
+      BankAccountStatement."Bank Account No." := BankAccount."No.";
+      BankAccountStatement."Statement No." := BankAccount."Last Statement No.";
+      BankAccountStatement."Statement Date" := WORKDATE;
+      BankAccountStatement.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateBankReconciliation@21(VAR BankAccReconciliation@1001 : Record 273;BankAccountNo@1000 : Code[20];BankReconType@1002 : Option);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliation(BankAccReconciliation,BankAccountNo,BankReconType);
+      BankAccReconciliation.VALIDATE("Statement Date",WORKDATE);
+      BankAccReconciliation.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateBankReconciliationWithLedgerEntries@14(VAR BankAccountStatement@1001 : Record 275);
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      CreateAndPostGenJournalLine(GenJournalLine,CreateBankAccount);
+      CreateSuggestedBankReconc(BankAccReconciliation,GenJournalLine."Bal. Account No.",FALSE);
+      LibraryERM.PostBankAccReconciliation(BankAccReconciliation);
+      BankAccountStatement.GET(BankAccReconciliation."Bank Account No.",BankAccReconciliation."Statement No.");
+    END;
+
+    LOCAL PROCEDURE CreateBankReconciliationWithGLAccount@76(VAR BankAccReconciliation@1001 : Record 273;VAR BankAccReconciliationLine@1000 : Record 274;GLAccNo@1002 : Code[20]);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,CreateBankAccount,BankAccReconciliation."Statement Type"::"Payment Application");
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Account Type",BankAccReconciliationLine."Account Type"::"G/L Account");
+      BankAccReconciliationLine.VALIDATE("Account No.",GLAccNo);
+      BankAccReconciliationLine.VALIDATE("Statement Amount",LibraryRandom.RandDec(100,2));
+      BankAccReconciliationLine.VALIDATE("Transaction Date",WORKDATE);
+      BankAccReconciliationLine.VALIDATE(Description,GLAccNo);
+      BankAccReconciliationLine.MODIFY(TRUE);
+      ApplyBankAccReconLineToGLAccount(BankAccReconciliationLine,GLAccNo,BankAccReconciliationLine."Statement Amount");
+    END;
+
+    LOCAL PROCEDURE CreateBankAccReconciliationLine@69(BankAccReconciliation@1003 : Record 273;VAR BankAccReconciliationLine@1004 : Record 274;VendorNo@1002 : Code[20];Amount@1001 : Decimal;Date@1000 : Date);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Account Type",BankAccReconciliationLine."Account Type"::Vendor);
+      BankAccReconciliationLine.VALIDATE("Account No.",VendorNo);
+      BankAccReconciliationLine.VALIDATE("Document No.",LibraryUtility.GenerateGUID);
+      BankAccReconciliationLine.VALIDATE("Statement Amount",Amount);
+      BankAccReconciliationLine.VALIDATE("Transaction Date",Date);
+      BankAccReconciliationLine.VALIDATE(Description,VendorNo);
+      BankAccReconciliationLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateApplyBankAccReconcilationLine@48(VAR BankAccReconciliation@1000 : Record 273;VAR BankAccReconciliationLine@1007 : Record 274;AccountType@1001 : Option;AccountNo@1003 : Code[20];StatementAmount@1004 : Decimal;BankAccountNo@1002 : Code[20]);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Payment Application");
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Account Type",AccountType);
+      BankAccReconciliationLine.VALIDATE("Account No.",AccountNo);
+      BankAccReconciliationLine.VALIDATE("Document No.",
+        LibraryUtility.GenerateRandomCode(BankAccReconciliationLine.FIELDNO("Document No."),DATABASE::"Bank Acc. Reconciliation Line"));
+      BankAccReconciliationLine.VALIDATE("Statement Amount",StatementAmount);
+      BankAccReconciliationLine.VALIDATE("Dimension Set ID",CreateDimSet(BankAccReconciliationLine."Dimension Set ID"));
+      BankAccReconciliationLine.VALIDATE("Transaction Date",WORKDATE);
+      BankAccReconciliationLine.VALIDATE(Description,AccountNo);
+      BankAccReconciliationLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateApplyBankReconWithDescription@85(VAR BankAccReconciliation@1001 : Record 273;AppliesEntryDescription@1010 : Text[50];BankAccRecLineDescription@1011 : Text[50]);
+    VAR
+      BankAccReconciliationLine@1000 : Record 274;
+      CustomerNo@1003 : Code[20];
+      StatementAmount@1002 : Decimal;
+      CustLedgerEntryNo@1004 : Integer;
+    BEGIN
+      CreateAndPostSalesInvoice(CustomerNo,CustLedgerEntryNo,StatementAmount);
+      CreateApplyBankAccReconcilationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        BankAccReconciliationLine."Account Type"::Customer,
+        CustomerNo,StatementAmount,LibraryERM.CreateBankAccountNo);
+      ApplyBankAccReconcilationLine(
+        BankAccReconciliationLine,CustLedgerEntryNo,
+        BankAccReconciliationLine."Account Type"::Customer,AppliesEntryDescription);
+      UpdateBankAccReconciliationLineDescription(BankAccReconciliationLine,BankAccRecLineDescription);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoice@80(Date@1002 : Date);
+    VAR
+      PurchaseHeader@1003 : Record 38;
+    BEGIN
+      LibraryPurchase.CreatePurchaseInvoice(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Posting Date",Date);
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateBankAccReconLineWithAmountTransferredToAcc@109(VAR BankAccReconciliationLine@1000 : Record 274);
+    VAR
+      BankAccReconciliation@1002 : Record 273;
+      BankAccountNo@1001 : Code[20];
+    BEGIN
+      BankAccountNo := CreateBankAccount;
+      CreateBankReconciliation(BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Payment Application");
+      CreateBankAccReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,LibraryPurchase.CreateVendorNo,-LibraryRandom.RandDec(100,2),WORKDATE);
+      BankAccReconciliationLine.TransferRemainingAmountToAccount;
+      BankAccReconciliationLine.FIND;
+    END;
+
+    LOCAL PROCEDURE MockBankAccReconLine@61(VAR BankAccReconciliationLine@1001 : Record 274;AccountType@1002 : Option);
+    VAR
+      BankAccReconciliation@1000 : Record 273;
+    BEGIN
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,LibraryERM.CreateBankAccountNo,BankAccReconciliation."Statement Type"::"Payment Application");
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Account Type",AccountType);
+    END;
+
+    LOCAL PROCEDURE MockAppliedPmtEntry@87(VAR BankAccReconciliationLine@1001 : Record 274;AppliesToEntryNo@1003 : Integer;NewDescription@1002 : Text[50]);
+    VAR
+      AppliedPaymentEntry@1000 : Record 1294;
+    BEGIN
+      WITH AppliedPaymentEntry DO BEGIN
+        INIT;
+        TransferFromBankAccReconLine(BankAccReconciliationLine);
+        "Applies-to Entry No." := AppliesToEntryNo;
+        Description := NewDescription;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockBankAccLedgerEntry@108(VAR BankAccountLedgerEntry@1000 : Record 271;BankAccountNo@1001 : Code[20];IsReversed@1002 : Boolean);
+    BEGIN
+      BankAccountLedgerEntry.INIT;
+      BankAccountLedgerEntry."Entry No." :=
+        LibraryUtility.GetNewRecNo(BankAccountLedgerEntry,BankAccountLedgerEntry.FIELDNO("Entry No."));
+      BankAccountLedgerEntry."Bank Account No." := BankAccountNo;
+      BankAccountLedgerEntry."Remaining Amount" := LibraryRandom.RandDec(100,2);
+      BankAccountLedgerEntry."Statement Status" := BankAccountLedgerEntry."Statement Status"::Open;
+      BankAccountLedgerEntry.Open := TRUE;
+      BankAccountLedgerEntry.Reversed := IsReversed;
+      BankAccountLedgerEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDimSet@50(DimSetID@1000 : Integer) : Integer;
+    VAR
+      Dimension@1001 : Record 348;
+      DimensionValue@1002 : Record 349;
+    BEGIN
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      EXIT(LibraryDimension.CreateDimSet(DimSetID,Dimension.Code,DimensionValue.Code));
+    END;
+
+    LOCAL PROCEDURE ApplyBankAccReconcilationLine@51(VAR BankAccReconciliationLine@1000 : Record 274;LedgerEntryNo@1001 : Integer;AccountType@1003 : Option;Description@1004 : Text[50]) : Integer;
+    VAR
+      AppliedPaymentEntry@1002 : Record 1294;
+    BEGIN
+      AppliedPaymentEntry.INIT;
+      AppliedPaymentEntry.TransferFromBankAccReconLine(BankAccReconciliationLine);
+      AppliedPaymentEntry.VALIDATE("Account Type",AccountType);
+      AppliedPaymentEntry.VALIDATE("Account No.",BankAccReconciliationLine."Account No.");
+      AppliedPaymentEntry.VALIDATE("Applies-to Entry No.",LedgerEntryNo);
+      AppliedPaymentEntry.Description := Description;
+      AppliedPaymentEntry.INSERT(TRUE);
+      BankAccReconciliationLine.FIND;
+      EXIT(BankAccReconciliationLine."Dimension Set ID");
+    END;
+
+    LOCAL PROCEDURE ApplyBankAccReconLineToGLAccount@42(VAR BankAccReconLine@1000 : Record 274;AccountNo@1001 : Code[20];StatementAmount@1002 : Decimal);
+    VAR
+      AppliedPaymentEntry@1003 : Record 1294;
+    BEGIN
+      AppliedPaymentEntry.INIT;
+      AppliedPaymentEntry.TransferFromBankAccReconLine(BankAccReconLine);
+      AppliedPaymentEntry.VALIDATE("Account Type",AppliedPaymentEntry."Account Type"::"G/L Account");
+      AppliedPaymentEntry.VALIDATE("Account No.",AccountNo);
+      AppliedPaymentEntry.VALIDATE("Applied Amount",StatementAmount);
+      AppliedPaymentEntry.VALIDATE("Match Confidence",AppliedPaymentEntry."Match Confidence"::Manual);
+      AppliedPaymentEntry.INSERT(TRUE);
+      BankAccReconLine.FIND;
+    END;
+
+    LOCAL PROCEDURE CreateSuggestedBankReconc@2(VAR BankAccReconciliation@1000 : Record 273;BankAccountNo@1001 : Code[20];IncludeChecks@1002 : Boolean);
+    BEGIN
+      CreateBankReconciliation(BankAccReconciliation,BankAccountNo,BankAccReconciliation."Statement Type"::"Bank Reconciliation");
+      SuggestBankRecLines(BankAccReconciliation,IncludeChecks);
+
+      // Balance Bank Account Reconciliation.
+      BankAccReconciliation.VALIDATE("Statement Ending Balance",
+        BankAccReconciliation."Balance Last Statement" + BankAccRecSum(BankAccReconciliation));
+      BankAccReconciliation.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralShortcutDimensionSetup@39();
+    VAR
+      DimensionValue@1001 : Record 349;
+      i@1000 : Integer;
+    BEGIN
+      FOR i := 1 TO 8 DO BEGIN
+        LibraryDimension.CreateDimWithDimValue(DimensionValue);
+        LibraryERM.SetShortcutDimensionCode(i,DimensionValue."Dimension Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateBankAccReconciliationLineDescription@66(VAR BankAccReconciliationLine@1000 : Record 274;Description@1001 : Text[50]);
+    BEGIN
+      BankAccReconciliationLine.VALIDATE(Description,Description);
+      BankAccReconciliationLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetDimensionValueCodeFromSetEntry@40(DimensionSetID@1002 : Integer;ShortcutDimensionCode@1000 : Code[20]) : Code[20];
+    VAR
+      DimensionSetEntry@1001 : Record 480;
+    BEGIN
+      DimensionSetEntry.SETRANGE("Dimension Code",ShortcutDimensionCode);
+      LibraryDimension.FindDimensionSetEntry(DimensionSetEntry,DimensionSetID);
+      EXIT(DimensionSetEntry."Dimension Value Code");
+    END;
+
+    LOCAL PROCEDURE GetStatementAmountFromBankAccRecon@105(BankAccountNo@1000 : Code[20]) : Decimal;
+    VAR
+      PostedPaymentReconLine@1001 : Record 1296;
+    BEGIN
+      PostedPaymentReconLine.SETRANGE("Bank Account No.",BankAccountNo);
+      PostedPaymentReconLine.FINDFIRST;
+      EXIT(PostedPaymentReconLine."Statement Amount");
+    END;
+
+    LOCAL PROCEDURE BankAccRecSum@24(BankAccReconciliation@1000 : Record 273) : Decimal;
+    VAR
+      BankAccReconciliationLine@1001 : Record 274;
+    BEGIN
+      WITH BankAccReconciliationLine DO BEGIN
+        FilterBankRecLines(BankAccReconciliation);
+        CALCSUMS("Statement Amount");
+        EXIT("Statement Amount");
+      END;
+    END;
+
+    LOCAL PROCEDURE MatchBankReconLineManually@102(VAR BankAccReconciliationLine@1001 : Record 274);
+    VAR
+      PaymentReconciliationJournal@1000 : TestPage 1290;
+    BEGIN
+      PaymentReconciliationJournal.OPENEDIT;
+      PaymentReconciliationJournal.GOTORECORD(BankAccReconciliationLine);
+      PaymentReconciliationJournal.ApplyEntries.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SuggestBankRecLines@5(VAR BankAccReconciliation@1001 : Record 273;IncludeChecks@1003 : Boolean);
+    VAR
+      BankAccount@1002 : Record 270;
+      SuggestBankAccReconLines@1000 : Report 1496;
+    BEGIN
+      SuggestBankAccReconLines.SetStmt(BankAccReconciliation);
+      SuggestBankAccReconLines.SETTABLEVIEW(BankAccount);
+      SuggestBankAccReconLines.InitializeRequest(WORKDATE,WORKDATE,IncludeChecks);
+      SuggestBankAccReconLines.USEREQUESTPAGE(FALSE);
+      SuggestBankAccReconLines.RUN;
+    END;
+
+    LOCAL PROCEDURE SuggestAndVerifyBankReconcLine@10(BankAccount@1000 : Record 270;DocumentNo@1002 : Code[20];Type@1003 : Option;IncludeChecks@1004 : Boolean);
+    VAR
+      BankAccReconciliation@1006 : Record 273;
+    BEGIN
+      // Exercise: Suggest lines on Bank Account Reconciliation.
+      CreateSuggestedBankReconc(BankAccReconciliation,BankAccount."No.",IncludeChecks);
+
+      // Verify: Verify Check No., type on Bank Account Reconciliation Line.
+      BankAccount.CALCFIELDS(Balance);
+      VerifyBankAccReconcLine(BankAccount."No.",Type,DocumentNo,BankAccount.Balance);
+    END;
+
+    LOCAL PROCEDURE SetupBankAccReconciliation@25(VAR BankAccReconciliation@1001 : Record 273;VAR BankAccReconciliationLine@1000 : Record 274);
+    BEGIN
+      CreateBankReconciliation(BankAccReconciliation,CreateBankAccount,BankAccReconciliation."Statement Type"::"Bank Reconciliation");
+      CreateBankAccReconLine(BankAccReconciliationLine,BankAccReconciliation);
+    END;
+
+    LOCAL PROCEDURE CreateBankAccReconLine@53(VAR BankAccReconciliationLine@1000 : Record 274;BankAccReconciliation@1001 : Record 273);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Transaction Date",WORKDATE);
+      BankAccReconciliationLine.VALIDATE("Document No.",
+        LibraryUtility.GenerateRandomCode(BankAccReconciliationLine.FIELDNO("Document No."),DATABASE::"Bank Acc. Reconciliation Line"));
+      BankAccReconciliationLine.VALIDATE("Statement Amount",LibraryRandom.RandDec(1000,2));
+      BankAccReconciliationLine.VALIDATE(Description,BankAccReconciliationLine."Document No."); // required for APAC
+      BankAccReconciliationLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE TransferToGenJnlReport@34(BankAccReconciliation@1001 : Record 273;GenJournalBatch@1002 : Record 232);
+    VAR
+      TransBankRecToGenJnl@1000 : Report 1497;
+    BEGIN
+      TransBankRecToGenJnl.SetBankAccRecon(BankAccReconciliation);
+      TransBankRecToGenJnl.InitializeRequest(GenJournalBatch."Journal Template Name",GenJournalBatch.Name);
+      TransBankRecToGenJnl.USEREQUESTPAGE := FALSE;
+      TransBankRecToGenJnl.RUN;
+    END;
+
+    LOCAL PROCEDURE InitLastStatementNo@86(VAR BankAccount@1000 : Record 270;NewLastStatementNo@1001 : Code[20]);
+    BEGIN
+      BankAccount."Last Statement No." := NewLastStatementNo;
+      BankAccount.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetupGenJournalBatch@146(VAR GenJournalBatch@1000 : Record 232;BalAccountType@1001 : Option;BankAccountNo@1002 : Code[20]);
+    VAR
+      GenJournalTemplate@1003 : Record 80;
+    BEGIN
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      GenJournalBatch.VALIDATE("Bal. Account Type",BalAccountType);
+      GenJournalBatch.VALIDATE("Bal. Account No.",BankAccountNo);
+      GenJournalBatch.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyReversedBankLedgerEntry@9(BankAccountNo@1004 : Code[20];DocumentNo@1001 : Code[20];Amount@1003 : Decimal);
+    VAR
+      BankAccountLedgerEntry@1000 : Record 271;
+      GeneralLedgerSetup@1002 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      BankAccountLedgerEntry.SETRANGE("Bank Account No.",BankAccountNo);
+      BankAccountLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      BankAccountLedgerEntry.SETRANGE(Reversed,TRUE);
+      BankAccountLedgerEntry.SETFILTER("Reversed Entry No.",'<>0');
+      BankAccountLedgerEntry.FINDFIRST;
+      Assert.AreNearlyEqual(
+        Amount,BankAccountLedgerEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(WrongAmountErr,BankAccountLedgerEntry.Amount,Amount));
+    END;
+
+    LOCAL PROCEDURE VerifyBankRecLedgerEntry@47(AccountNo@1002 : Code[20];DocumentNo@1000 : Code[20]);
+    VAR
+      BankAccountLedgerEntry@1001 : Record 271;
+    BEGIN
+      WITH BankAccountLedgerEntry DO BEGIN
+        SETRANGE("Bank Account No.",AccountNo);
+        SETRANGE("Document No.",DocumentNo);
+        FINDSET;
+
+        REPEAT
+          Assert.IsFalse(Open,'Bank ledger entry did not close:');
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyBankAccReconcLine@22(BankAccountNo@1005 : Code[20];Type@1001 : Option;DocumentNo@1003 : Code[20];Amount@1000 : Decimal);
+    VAR
+      BankAccReconciliationLine@1002 : Record 274;
+    BEGIN
+      BankAccReconciliationLine.SETRANGE("Bank Account No.",BankAccountNo);
+      BankAccReconciliationLine.FINDFIRST;
+      BankAccReconciliationLine.TESTFIELD(Type,Type);
+      BankAccReconciliationLine.TESTFIELD("Document No.",DocumentNo);
+      BankAccReconciliationLine.TESTFIELD("Statement Amount",Amount);
+      BankAccReconciliationLine.TESTFIELD("Applied Amount",Amount);
+    END;
+
+    LOCAL PROCEDURE VerifyBankAccountLastStatementFields@81(BankAccountNo@1000 : Code[20];LastPaymentStatementNo@1001 : Code[20];LastStatementNo@1002 : Code[20];BalanceLastStatement@1003 : Decimal);
+    VAR
+      BankAccount@1004 : Record 270;
+    BEGIN
+      BankAccount.GET(BankAccountNo);
+      BankAccount.TESTFIELD("Last Payment Statement No.",LastPaymentStatementNo);
+      BankAccount.TESTFIELD("Last Statement No.",LastStatementNo);
+      BankAccount.TESTFIELD("Balance Last Statement",BalanceLastStatement);
+    END;
+
+    LOCAL PROCEDURE VerifyCustLedgerEntry@49(CustomerNo@1001 : Code[20];DocumentNo@1002 : Code[20];DimSetID@1003 : Integer);
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      CustLedgerEntry.SETRANGE("Customer No.",CustomerNo);
+      CustLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      CustLedgerEntry.FINDFIRST;
+      CustLedgerEntry.TESTFIELD("Dimension Set ID",DimSetID);
+    END;
+
+    LOCAL PROCEDURE VerifyVendLedgerEntry@62(VendorNo@1001 : Code[20];DocumentNo@1002 : Code[20];DimSetID@1003 : Integer);
+    VAR
+      VendorLedgerEntry@1000 : Record 25;
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Vendor No.",VendorNo);
+      VendorLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      VendorLedgerEntry.FINDFIRST;
+      VendorLedgerEntry.TESTFIELD("Dimension Set ID",DimSetID);
+    END;
+
+    LOCAL PROCEDURE VerifyDimSetEntryValue@44(DimSetID@1000 : Integer;DimValueCode@1001 : Code[20]);
+    VAR
+      DummyDimensionSetEntry@1002 : Record 480;
+    BEGIN
+      DummyDimensionSetEntry.SETRANGE("Dimension Set ID",DimSetID);
+      DummyDimensionSetEntry.SETRANGE("Dimension Value Code",DimValueCode);
+      DummyDimensionSetEntry.FINDFIRST;
+      Assert.RecordIsNotEmpty(DummyDimensionSetEntry);
+    END;
+
+    LOCAL PROCEDURE VerifyGlobalDimensionCodeAndSetInGLEntry@43(GLAccNo@1003 : Code[20];ExpectedGlobal1DimensionCode@1001 : Code[20];ExpectedDimSetID@1000 : Integer);
+    VAR
+      GLEntry@1002 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("G/L Account No.",GLAccNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD("Global Dimension 1 Code",ExpectedGlobal1DimensionCode);
+      GLEntry.TESTFIELD("Dimension Set ID",ExpectedDimSetID);
+    END;
+
+    LOCAL PROCEDURE VerifyGenJournalLine@131(GenJournalTemplateNo@1001 : Code[50];GenJournalBatchNo@1006 : Code[50];ExpectedAmount@1002 : Decimal;BalAccountType@1003 : Option;BAlAccountNo@1004 : Code[20]);
+    VAR
+      GenJournalLine@1005 : Record 81;
+    BEGIN
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalTemplateNo);
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatchNo);
+      GenJournalLine.FINDFIRST;
+      GenJournalLine.TESTFIELD("Bal. Account Type",BalAccountType);
+      GenJournalLine.TESTFIELD("Bal. Account No.",BAlAccountNo);
+      GenJournalLine.TESTFIELD(Amount,ExpectedAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryAmount@83(DocNo@1001 : Code[20];AccNo@1000 : Code[20];ExpectedAmount@1002 : Decimal);
+    VAR
+      GLEntry@1003 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document Type",GLEntry."Document Type"::Payment);
+      GLEntry.SETRANGE("Document No.",DocNo);
+      GLEntry.SETRANGE("G/L Account No.",AccNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,ExpectedAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryWithDescriptionExists@75(LastEntryNo@1000 : Integer;Description@1001 : Text[50]);
+    VAR
+      GLEntry@1002 : Record 17;
+    BEGIN
+      GLEntry.SETFILTER("Entry No.",'>%1',LastEntryNo);
+      GLEntry.SETRANGE(Description,Description);
+      Assert.RecordIsNotEmpty(GLEntry);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@78(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      // Handler for confirmation messages, always send positive reply.
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@4(Message@1000 : Text[1024]);
+    BEGIN
+      // Message Handler.
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageWithVerificationHandler@116(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,Message);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE DeleteStatementConfirmHandler@17(Question@1000 : Text[1024];VAR Reply@1003 : Boolean);
+    VAR
+      Confirm@1004 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(Confirm);
+
+      Assert.IsTrue(STRPOS(Question,HasBankEntriesMsg) > 0,'Unexpected message.');
+      Reply := Confirm;
+    END;
+
+    [PageHandler]
+    PROCEDURE GenJnlPageHandler@18(VAR GeneralJournal@1000 : TestPage 39);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE TransToDiffAccModalPageHandler@72(VAR TransferDifferencetoAccount@1000 : TestPage 1297);
+    BEGIN
+      TransferDifferencetoAccount."Account No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      TransferDifferencetoAccount.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE BankAccReconTestRequestPageHandler@91(VAR BankAccReconTest@1000 : TestRequestPage 1408);
+    BEGIN
+      // Close handler
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PaymentApplicationModalPageHandler@95(VAR PaymentApplication@1000 : TestPage 1292);
+    BEGIN
+      PaymentApplication.FILTER.SETFILTER("Account No.",LibraryVariableStorage.DequeueText);
+      PaymentApplication.FILTER.SETFILTER("Document No.",LibraryVariableStorage.DequeueText);
+      PaymentApplication.Applied.SETVALUE(TRUE);
+      PaymentApplication.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PaymentApplicationWithReducedAmtModalPageHandler@93(VAR PaymentApplication@1000 : TestPage 1292);
+    BEGIN
+      PaymentApplication.FILTER.SETFILTER("Account No.",LibraryVariableStorage.DequeueText);
+      PaymentApplication.AppliedAmount.SETVALUE(LibraryVariableStorage.DequeueDecimal);
+      PaymentApplication.Accept.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,461 @@
+﻿OBJECT Codeunit 134652 Posted Document Subtype Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Posted Document] [Line Subtype] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+
+    [Test]
+    PROCEDURE TypeFieldVisibilityNonSaaS@1();
+    VAR
+      PostedSalesShipment@1000 : TestPage 130;
+      PostedSalesInvoice@1001 : TestPage 132;
+      PostedSalesCreditMemo@1002 : TestPage 134;
+      PostedPurchaseReceipt@1003 : TestPage 136;
+      PostedPurchaseInvoice@1004 : TestPage 138;
+      PostedPurchaseCreditMemo@1005 : TestPage 140;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new posted document
+      PostedSalesShipment.OPENVIEW;
+      PostedSalesInvoice.OPENVIEW;
+      PostedSalesCreditMemo.OPENVIEW;
+      PostedPurchaseReceipt.OPENVIEW;
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseCreditMemo.OPENVIEW;
+
+      // [THEN] The Type field is visible and the subtype field is not
+      Assert.IsFalse(
+        PostedSalesShipment.SalesShipmLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should not be visible for OnPrem');
+      Assert.IsFalse(
+        PostedPurchaseCreditMemo.PurchCrMemoLines.FilteredTypeField.VISIBLE,
+        'FilteredTypeField field should not be visible for OnPrem');
+      Assert.IsFalse(
+        PostedSalesInvoice.SalesInvLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should not be visible for OnPrem');
+      Assert.IsFalse(
+        PostedSalesCreditMemo.SalesCrMemoLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should not be visible for OnPrem');
+      Assert.IsFalse(
+        PostedPurchaseReceipt.PurchReceiptLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should not be visible for OnPrem');
+      Assert.IsFalse(
+        PostedPurchaseInvoice.PurchInvLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should not be visible for OnPrem');
+
+      Assert.IsTrue(PostedSalesShipment.SalesShipmLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsTrue(PostedSalesInvoice.SalesInvLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsTrue(PostedSalesCreditMemo.SalesCrMemoLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsTrue(PostedPurchaseReceipt.PurchReceiptLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsTrue(PostedPurchaseInvoice.PurchInvLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsTrue(PostedPurchaseCreditMemo.PurchCrMemoLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE TypeFieldVisibilitySaaS@2();
+    VAR
+      PostedSalesShipment@1005 : TestPage 130;
+      PostedSalesInvoice@1004 : TestPage 132;
+      PostedSalesCreditMemo@1003 : TestPage 134;
+      PostedPurchaseReceipt@1002 : TestPage 136;
+      PostedPurchaseInvoice@1001 : TestPage 138;
+      PostedPurchaseCreditMemo@1000 : TestPage 140;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new posted document
+      PostedSalesShipment.OPENVIEW;
+      PostedSalesInvoice.OPENVIEW;
+      PostedSalesCreditMemo.OPENVIEW;
+      PostedPurchaseReceipt.OPENVIEW;
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseCreditMemo.OPENVIEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR PostedSalesShipment.SalesShipmLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      ASSERTERROR PostedSalesInvoice.SalesInvLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      ASSERTERROR PostedSalesCreditMemo.SalesCrMemoLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      ASSERTERROR PostedPurchaseReceipt.PurchReceiptLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      ASSERTERROR PostedPurchaseInvoice.PurchInvLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      ASSERTERROR PostedPurchaseCreditMemo.PurchCrMemoLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+
+      Assert.IsTrue(
+        PostedSalesShipment.SalesShipmLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+      Assert.IsTrue(PostedSalesInvoice.SalesInvLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+      Assert.IsTrue(
+        PostedSalesCreditMemo.SalesCrMemoLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+      Assert.IsTrue(
+        PostedPurchaseReceipt.PurchReceiptLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+      Assert.IsTrue(
+        PostedPurchaseInvoice.PurchInvLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+      Assert.IsTrue(
+        PostedPurchaseCreditMemo.PurchCrMemoLines.FilteredTypeField.VISIBLE,'FilteredTypeField field should be visible for SaaS');
+    END;
+
+    [Test]
+    PROCEDURE PostedSalesShipmentFilteredTypeField@3();
+    VAR
+      SalesShipmentLine@1002 : Record 111;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Sales Shipment subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      SalesShipmentLine.INIT;
+      SalesShipmentLine.INSERT;
+
+      // [WHEN] Line type is blank
+      SalesShipmentLine.Type := SalesShipmentLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,SalesLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      SalesShipmentLine.Type := SalesShipmentLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      SalesShipmentLine.Type := SalesShipmentLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      SalesShipmentLine.Type := SalesShipmentLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,FORMAT(SalesLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      SalesShipmentLine.Type := SalesShipmentLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,FORMAT(SalesLine.Type::"Charge (Item)"));
+
+      // [WHEN] Line type is Resource
+      SalesShipmentLine.Type := SalesShipmentLine.Type::Resource;
+      // [THEN] Subtype is Resource
+      VerifySubtypeOnSalesShipmentLine(SalesShipmentLine,FORMAT(SalesLine.Type::Resource));
+    END;
+
+    [Test]
+    PROCEDURE PostedSalesCrMemoFilteredTypeField@4();
+    VAR
+      SalesCrMemoLine@1002 : Record 115;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Sales Credit Memo subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      SalesCrMemoLine.INIT;
+      SalesCrMemoLine.INSERT;
+
+      // [WHEN] Line type is blank
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,SalesLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,FORMAT(SalesLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,FORMAT(SalesLine.Type::"Charge (Item)"));
+
+      // [WHEN] Line type is Resource
+      SalesCrMemoLine.Type := SalesCrMemoLine.Type::Resource;
+      // [THEN] Subtype is Resource
+      VerifySubtypeOnSalesCrMemoLine(SalesCrMemoLine,FORMAT(SalesLine.Type::Resource));
+    END;
+
+    [Test]
+    PROCEDURE PostedSalesInvoiceFilteredTypeField@5();
+    VAR
+      SalesInvoiceLine@1002 : Record 113;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Sales Invoice subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      SalesInvoiceLine.INIT;
+      SalesInvoiceLine.INSERT;
+
+      // [WHEN] Line type is blank
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,SalesLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,FORMAT(SalesLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,FORMAT(SalesLine.Type::"Charge (Item)"));
+
+      // [WHEN] Line type is Resource
+      SalesInvoiceLine.Type := SalesInvoiceLine.Type::Resource;
+      // [THEN] Subtype is Resource
+      VerifySubtypeOnSalesInvoiceLine(SalesInvoiceLine,FORMAT(SalesLine.Type::Resource));
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchRcptFilteredTypeField@6();
+    VAR
+      PurchRcptLine@1002 : Record 121;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Purchase Receipt subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      PurchRcptLine.INIT;
+      PurchRcptLine.INSERT;
+
+      // [WHEN] Line type is blank
+      PurchRcptLine.Type := PurchRcptLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnPurchRcptLine(PurchRcptLine,PurchaseLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      PurchRcptLine.Type := PurchRcptLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnPurchRcptLine(PurchRcptLine,FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      PurchRcptLine.Type := PurchRcptLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnPurchRcptLine(PurchRcptLine,FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      PurchRcptLine.Type := PurchRcptLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnPurchRcptLine(PurchRcptLine,FORMAT(PurchaseLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      PurchRcptLine.Type := PurchRcptLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnPurchRcptLine(PurchRcptLine,FORMAT(PurchaseLine.Type::"Charge (Item)"));
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchaseInvoiceFilteredTypeField@7();
+    VAR
+      PurchInvLine@1002 : Record 123;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Purchase Invoice subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      PurchInvLine.INIT;
+      PurchInvLine.INSERT;
+
+      // [WHEN] Line type is blank
+      PurchInvLine.Type := PurchInvLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnPurchInvLine(PurchInvLine,PurchaseLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      PurchInvLine.Type := PurchInvLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnPurchInvLine(PurchInvLine,FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      PurchInvLine.Type := PurchInvLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnPurchInvLine(PurchInvLine,FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      PurchInvLine.Type := PurchInvLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnPurchInvLine(PurchInvLine,FORMAT(PurchaseLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      PurchInvLine.Type := PurchInvLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnPurchInvLine(PurchInvLine,FORMAT(PurchaseLine.Type::"Charge (Item)"));
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchCrMemoFilteredTypeField@8();
+    VAR
+      PurchCrMemoLine@1002 : Record 125;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [SCENARIO] Subtype field on Posted Purchase Credit Memo subform contains correct value
+
+      // [GIVEN] A sales shipment line
+      PurchCrMemoLine.INIT;
+      PurchCrMemoLine.INSERT;
+
+      // [WHEN] Line type is blank
+      PurchCrMemoLine.Type := PurchCrMemoLine.Type::" ";
+      // [THEN] Subtype is comment
+      VerifySubtypeOnPurchCrMemoLine(PurchCrMemoLine,PurchaseLine.FormatType);
+
+      // [WHEN] Line type is Item (and no item is specified)
+      PurchCrMemoLine.Type := PurchCrMemoLine.Type::Item;
+      // [THEN] Subtype is Item
+      VerifySubtypeOnPurchCrMemoLine(PurchCrMemoLine,FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Line type is "G/L Account"
+      PurchCrMemoLine.Type := PurchCrMemoLine.Type::"G/L Account";
+      // [THEN] Subtype is "G/L Account"
+      VerifySubtypeOnPurchCrMemoLine(PurchCrMemoLine,FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Line type is "Fixed Asset"
+      PurchCrMemoLine.Type := PurchCrMemoLine.Type::"Fixed Asset";
+      // [THEN] Subtype is "Fixed Asset"
+      VerifySubtypeOnPurchCrMemoLine(PurchCrMemoLine,FORMAT(PurchaseLine.Type::"Fixed Asset"));
+
+      // [WHEN] Line type is "Charge (Item)"
+      PurchCrMemoLine.Type := PurchCrMemoLine.Type::"Charge (Item)";
+      // [THEN] Subtype is "Charge (Item)"
+      VerifySubtypeOnPurchCrMemoLine(PurchCrMemoLine,FORMAT(PurchaseLine.Type::"Charge (Item)"));
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchaseInvoiceJobNoField@9();
+    VAR
+      PostedPurchaseInvoice@1000 : TestPage 138;
+    BEGIN
+      // [SCENARIO 272496] "Job No." field on Posted Sales Invoice subform is visible for Jobs Application Area.
+      Initialize;
+
+      // [GIVEN] Jobs and Suite application area enabled.
+      LibraryApplicationArea.EnableJobsAndSuiteSetup;
+
+      // [WHEN] Open a new posted document.
+      PostedPurchaseInvoice.OPENVIEW;
+
+      // [THEN] The "Job No." field is visible.
+      Assert.IsTrue(PostedPurchaseInvoice.PurchInvLines."Job No.".VISIBLE,'Job No. field must be visible.');
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Posted Document Subtype Test");
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibraryVariableStorage.Clear;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnSalesShipmentLine@34(VAR SalesShipmentLine@1001 : Record 111;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedSalesShptSubform@1000 : TestPage 131;
+    BEGIN
+      SalesShipmentLine.MODIFY;
+      PostedSalesShptSubform.OPENVIEW;
+      PostedSalesShptSubform.GOTORECORD(SalesShipmentLine);
+      PostedSalesShptSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedSalesShptSubform.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnSalesInvoiceLine@35(VAR SalesInvoiceLine@1001 : Record 113;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedSalesInvoiceSubform@1000 : TestPage 133;
+    BEGIN
+      SalesInvoiceLine.MODIFY;
+      PostedSalesInvoiceSubform.OPENVIEW;
+      PostedSalesInvoiceSubform.GOTORECORD(SalesInvoiceLine);
+      PostedSalesInvoiceSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedSalesInvoiceSubform.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnSalesCrMemoLine@36(VAR SalesCrMemoLine@1001 : Record 115;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedSalesCrMemoSubform@1000 : TestPage 135;
+    BEGIN
+      SalesCrMemoLine.MODIFY;
+      PostedSalesCrMemoSubform.OPENVIEW;
+      PostedSalesCrMemoSubform.GOTORECORD(SalesCrMemoLine);
+      PostedSalesCrMemoSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedSalesCrMemoSubform.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnPurchRcptLine@37(VAR PurchRcptLine@1001 : Record 121;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedPurchaseRcptSubform@1000 : TestPage 137;
+    BEGIN
+      PurchRcptLine.MODIFY;
+      PostedPurchaseRcptSubform.OPENVIEW;
+      PostedPurchaseRcptSubform.GOTORECORD(PurchRcptLine);
+      PostedPurchaseRcptSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedPurchaseRcptSubform.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnPurchInvLine@38(VAR PurchInvLine@1001 : Record 123;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedPurchInvoiceSubform@1000 : TestPage 139;
+    BEGIN
+      PurchInvLine.MODIFY;
+      PostedPurchInvoiceSubform.OPENVIEW;
+      PostedPurchInvoiceSubform.GOTORECORD(PurchInvLine);
+      PostedPurchInvoiceSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedPurchInvoiceSubform.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifySubtypeOnPurchCrMemoLine@39(VAR PurchCrMemoLine@1001 : Record 125;ExpectedSubtype@1002 : Text);
+    VAR
+      PostedPurchCrMemoSubform@1000 : TestPage 141;
+    BEGIN
+      PurchCrMemoLine.MODIFY;
+      PostedPurchCrMemoSubform.OPENVIEW;
+      PostedPurchCrMemoSubform.GOTORECORD(PurchCrMemoLine);
+      PostedPurchCrMemoSubform.FilteredTypeField.ASSERTEQUALS(ExpectedSubtype);
+      PostedPurchCrMemoSubform.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,127 @@
+﻿OBJECT Codeunit 5138708 Sales Comment Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.08.19;
+    Time=09:54:20;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CopyDiffDocsCommentLines_FN@5079201(FromDocumentType_P@5079203 : Integer;ToDocumentType_P@5079202 : Integer;FromNo_P@5079201 : Code[20];ToNo_P@5079200 : Code[20]);
+    VAR
+      SalesCommentLine_LT@5079206 : Record 44;
+      NewSalesCommentLine_LT@5079205 : Record 44;
+      NextLineNo_L@5079204 : Integer;
+    BEGIN
+      // beterna KWE 05.08.2019
+      // Übernommen aus TAB44
+
+      // Fashion..
+      NewSalesCommentLine_LT.RESET;
+      NewSalesCommentLine_LT.SETRANGE("Document Type",ToDocumentType_P);
+      NewSalesCommentLine_LT.SETRANGE("No.",ToNo_P);
+      NewSalesCommentLine_LT.SETRANGE("Document Line No.",0);
+      NewSalesCommentLine_LT.SETRANGE("Source Document Type",FromDocumentType_P);
+      NewSalesCommentLine_LT.SETRANGE("Source No.",FromNo_P);
+      IF NOT NewSalesCommentLine_LT.ISEMPTY THEN
+        EXIT;
+
+      SalesCommentLine_LT.RESET;
+      SalesCommentLine_LT.SETRANGE("Document Type",FromDocumentType_P);
+      SalesCommentLine_LT.SETRANGE("No.",FromNo_P);
+      SalesCommentLine_LT.SETRANGE("Document Line No.",0);
+      IF SalesCommentLine_LT.FIND('-') THEN BEGIN
+        NewSalesCommentLine_LT.RESET;
+        NewSalesCommentLine_LT.SETRANGE("Document Type",ToDocumentType_P);
+        NewSalesCommentLine_LT.SETRANGE("Document Line No.",0);
+        NewSalesCommentLine_LT.SETRANGE("No.",ToNo_P);
+        IF NewSalesCommentLine_LT.FINDLAST THEN
+          NextLineNo_L := NewSalesCommentLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        REPEAT
+          NewSalesCommentLine_LT := SalesCommentLine_LT;
+          NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
+          NewSalesCommentLine_LT."No." := ToNo_P;
+          NewSalesCommentLine_LT."Line No." := NextLineNo_L;
+          NextLineNo_L := NextLineNo_L + 10000;
+          NewSalesCommentLine_LT."Source Document Type" := FromDocumentType_P;
+          NewSalesCommentLine_LT."Source No." := FromNo_P;
+          NewSalesCommentLine_LT.INSERT;
+        UNTIL SalesCommentLine_LT.NEXT = 0;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE CopyExtCommentLines_FN@5079200(FromDocumentType_P@5079205 : Integer;ToDocumentType_P@5079204 : Integer;FromNo_P@5079203 : Code[20];ToNo_P@5079202 : Code[20];FromLineNo_P@5079201 : Integer;ToLineNo_P@5079200 : Integer);
+    VAR
+      SalesCommentLine_LT@5079207 : Record 44;
+      NewSalesCommentLine_LT@5079206 : Record 44;
+    BEGIN
+      // beterna KWE 05.08.2019
+      // Übernommen aus TAB44
+
+      // Fashion..
+      SalesCommentLine_LT.RESET;
+      SalesCommentLine_LT.SETRANGE("Document Type",FromDocumentType_P);
+      SalesCommentLine_LT.SETRANGE("No.",FromNo_P);
+      SalesCommentLine_LT.SETRANGE("Document Line No.",FromLineNo_P);
+
+      IF SalesCommentLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          NewSalesCommentLine_LT := SalesCommentLine_LT;
+          NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
+          NewSalesCommentLine_LT."No." := ToNo_P;
+          NewSalesCommentLine_LT."Document Line No." := ToLineNo_P;
+          NewSalesCommentLine_LT.INSERT;
+        UNTIL SalesCommentLine_LT.NEXT = 0;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE OnInsert_FN@5079202(VAR SalesCommentLine_PT@5079200 : Record 44);
+    BEGIN
+      // beterna KWE 08.08.2019
+      // Übernommen aus TAB44 OnInsert().
+
+      // Fashion..
+      WITH SalesCommentLine_PT DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order : BEGIN
+            "Order Confirmation" := TRUE;
+            "Delivery Note" := TRUE;
+            Invoice := TRUE;
+            "Picking Document" := TRUE;
+          END;
+          "Document Type"::Invoice : BEGIN
+            Invoice := TRUE;
+          END;
+          "Document Type"::"Credit Memo" : BEGIN
+            "Credit Memo" := TRUE;
+          END;
+          "Document Type"::"Return Order" : BEGIN
+            "Credit Memo" := TRUE;
+          END;
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    BEGIN
+    {
+      beterna KWE 05.08.2019 - angelegt
+      beterna KWE 08.08.2019 - OnInsert_FN() angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,264 @@
+﻿OBJECT Codeunit 5138663 Chart Management Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.07.19;
+    Time=10:51:35;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ChartDescription_FN@5079201(ChartDefinition_PT@5079201 : Record 1310;VAR ChartDescription_P@5079203 : Text;VAR IsHandled_P@5079205 : Boolean);
+    VAR
+      TopFiveItemsChartDescriptionTxt_L@5079209 : TextConst 'DEU=In diesem Kuchendiagramm sind die fünf Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This Pie chart shows the five items with the highest total sales value.';
+      TopTenItemsChartDescriptionTxt_L@5079207 : TextConst 'DEU=In diesem Diagramm sind die zehn Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This chart shows the ten  items with the highest total sales value.';
+      SalesByBrandDescriptionTxt_L@5079204 : TextConst 'DEU=Dieses Diagramm zeigt Verkaufstrends nach Marken im ausgewählten Zeitraum.;ENU=This chart shows sales trends by brands in the selected period.';
+      BoxesByTransportMethodDescriptionTxt_L@5079202 : TextConst 'DEU=Dieses Diagramm zeigt erwartete Paketmengen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows expected no. of boxes by transport method in the selected period.';
+      CubageByTransportMethodDescriptionTxt_L@5079200 : TextConst 'DEU=Dieses Diagramm zeigt das erwartete Volumen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows the expected cubage by transport method in the selected period.';
+    BEGIN
+      // beterna CLI 20.05.19
+      CASE ChartDefinition_PT."Code Unit ID" OF
+        CODEUNIT::"Top Five Items Chart Mgt.":
+          BEGIN
+            ChartDescription_P := TopFiveItemsChartDescriptionTxt_L;
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Top Ten Items Chart Mgt.":
+          BEGIN
+            ChartDescription_P := TopTenItemsChartDescriptionTxt_L;
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Sales by Brand Chart Mgt.":
+          BEGIN
+            ChartDescription_P := SalesByBrandDescriptionTxt_L;
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Boxes Chart Mgt.":
+          BEGIN
+            ChartDescription_P := BoxesByTransportMethodDescriptionTxt_L;
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Cubage Chart Mgt.":
+          BEGIN
+            ChartDescription_P := CubageByTransportMethodDescriptionTxt_L;
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE DataPointClicked_FN@5079202(VAR BusinessChartBuffer_PT@5079201 : Record 485;VAR ChartDefinition_PT@5079200 : Record 1310;VAR IsHandled_P@5079207 : Boolean);
+    VAR
+      TopFiveItemsChartMgt_LC@5079206 : Codeunit 5407510;
+      TopTenItemsChartMgt_LC@5079205 : Codeunit 5407511;
+      SalesByBrandChartMgt_LC@5079204 : Codeunit 5407512;
+      AdvicedBoxesChartMgt_LC@5079203 : Codeunit 5407513;
+      AdvicedVolumeChartMgt_LC@5079202 : Codeunit 5407514;
+    BEGIN
+      // beterna CLI 20.05.19
+      CASE ChartDefinition_PT."Code Unit ID" OF
+        CODEUNIT::"Top Five Items Chart Mgt.":
+          BEGIN
+            TopFiveItemsChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Top Ten Items Chart Mgt.":
+          BEGIN
+            TopTenItemsChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Sales by Brand Chart Mgt.":
+          BEGIN
+            SalesByBrandChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Boxes Chart Mgt.":
+          BEGIN
+            AdvicedBoxesChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Cubage Chart Mgt.":
+          BEGIN
+            AdvicedVolumeChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE PopulateChartDefinitionTable_FN@5079203();
+    VAR
+      TopFiveItemsChartNameTxt_L@5079204 : TextConst 'DEU=Top fünf Artikel nach Verkaufswert;ENU=Top Five Items by Sales Value';
+      TopTenItemsChartNameTxt_L@5079203 : TextConst 'DEU=Top zehn Artikel nach Verkaufswert;ENU=Top ten Items by Sales Value';
+      SalesByBrandNameTxt_L@5079202 : TextConst 'DEU=Verkaufstrend nach Marken;ENU=Sales Trends by Brands';
+      BoxesByTransportMethodNameTxt_L@5079201 : TextConst 'DEU=Paketanzahl nach Transportart;ENU=No. of boxes by transport method';
+      CubageByTransportMethodNameTxt_L@5079200 : TextConst 'DEU=Volumen nach Transportart;ENU=Cubage by transport method';
+    BEGIN
+      // beterna CLI 20.05.19
+      // analog COD1315
+      InsertChartDefinition_FN(CODEUNIT::"Top Five Items Chart Mgt.",TopFiveItemsChartNameTxt_L);
+      InsertChartDefinition_FN(CODEUNIT::"Top Ten Items Chart Mgt.",TopTenItemsChartNameTxt_L);
+      InsertChartDefinition_FN(CODEUNIT::"Sales by Brand Chart Mgt.",SalesByBrandNameTxt_L);
+      InsertChartDefinition_FN(CODEUNIT::"Adviced Boxes Chart Mgt.",BoxesByTransportMethodNameTxt_L);
+      InsertChartDefinition_FN(CODEUNIT::"Adviced Cubage Chart Mgt.",CubageByTransportMethodNameTxt_L);
+    END;
+
+    PROCEDURE SetPeriodLength_FN@5079204(ChartDefinition_PT@5079202 : Record 1310;PeriodLength_P@5079201 : Option;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      UserChartPeriodSetup_LT@5079203 : Record 5407512;
+    BEGIN
+      // beterna CLI 20.05.19
+      CASE ChartDefinition_PT."Code Unit ID" OF
+        CODEUNIT::"Sales by Brand Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriodLength(PeriodLength_P);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Boxes Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriodLength(PeriodLength_P);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Cubage Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriodLength(PeriodLength_P);
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE UpdateChart_FN@5079205(VAR ChartDefinition_PT@5079204 : Record 1310;VAR BusinessChartBuffer_PT@5079203 : Record 485;Period_P@5079202 : Option;VAR IsHandled_P@5079201 : Boolean);
+    VAR
+      UserChartPeriodSetup_LT@5079200 : Record 5407512;
+      TopFiveItemsChartMgt_LC@5079209 : Codeunit 5407510;
+      TopTenItemsChartMgt_LC@5079208 : Codeunit 5407511;
+      SalesByBrandChartMgt_LC@5079207 : Codeunit 5407512;
+      AdvicedBoxesChartMgt_LC@5079206 : Codeunit 5407513;
+      AdvicedVolumeChartMgt_LC@5079205 : Codeunit 5407514;
+    BEGIN
+      // beterna CLI 20.05.19
+      CASE ChartDefinition_PT."Code Unit ID" OF
+        CODEUNIT::"Top Five Items Chart Mgt.":
+          BEGIN
+            TopFiveItemsChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+            UpdateLastUsedChart_FN(ChartDefinition_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Top Ten Items Chart Mgt.":
+          BEGIN
+            TopTenItemsChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+            UpdateLastUsedChart_FN(ChartDefinition_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Sales by Brand Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriod(Period_P);
+            SalesByBrandChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+            UpdateLastUsedChart_FN(ChartDefinition_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Boxes Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriod(Period_P);
+            AdvicedBoxesChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+            UpdateLastUsedChart_FN(ChartDefinition_PT);
+            IsHandled_P := TRUE;
+          END;
+        CODEUNIT::"Adviced Cubage Chart Mgt.":
+          BEGIN
+            UserChartPeriodSetup_LT.SetPeriod(Period_P);
+            AdvicedVolumeChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+            UpdateLastUsedChart_FN(ChartDefinition_PT);
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE UpdateNextPrevious_FN@5079206(VAR ChartDefinition_PT@5079202 : Record 1310;VAR UpdateNextPrevious_P@5079201 : Boolean;VAR IsHandled_P@5079200 : Boolean);
+    BEGIN
+      // beterna CLI 20.05.19
+      IF ChartDefinition_PT."Code Unit ID" IN
+        [CODEUNIT::"Sales by Brand Chart Mgt.",
+         CODEUNIT::"Adviced Boxes Chart Mgt.",
+         CODEUNIT::"Adviced Cubage Chart Mgt."
+         ]
+      THEN BEGIN
+        UpdateNextPrevious_P := TRUE;
+        IsHandled_P := TRUE;
+      END;
+    END;
+
+    PROCEDURE UpdateStatusText_FN@5079207(VAR ChartDefinition_PT@5079204 : Record 1310;VAR BusinessChartBuffer_PT@5079202 : Record 485;VAR StatusText_P@5079201 : Text;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      MediumStatusTxt_L@5079203 : TextConst '@@@=%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time;DEU=%1 | Anzeigen nach %2;ENU=%1 | View by %2';
+    BEGIN
+      // beterna CLI 20.05.19
+      CASE ChartDefinition_PT."Code Unit ID" OF
+        CODEUNIT::"Sales by Brand Chart Mgt.",
+        CODEUNIT::"Adviced Boxes Chart Mgt.",
+        CODEUNIT::"Adviced Cubage Chart Mgt.":
+          BEGIN
+            StatusText_P := STRSUBSTNO(MediumStatusTxt_L,ChartDefinition_PT."Chart Name",BusinessChartBuffer_PT."Period Length");
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "##locals"@5079210();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InsertChartDefinition_FN@5079208(ChartCodeunitId@1000 : Integer;ChartName@1001 : Text[60]);
+    VAR
+      ChartDefinition@1002 : Record 1310;
+    BEGIN
+      // beterna CLI 20.05.19
+      IF NOT ChartDefinition.GET(ChartCodeunitId,ChartName) THEN BEGIN
+        ChartDefinition."Code Unit ID" := ChartCodeunitId;
+        ChartDefinition."Chart Name" := ChartName;
+        ChartDefinition.Enabled := TRUE;
+        ChartDefinition.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateLastUsedChart_FN@4(ChartDefinition_PT@1001 : Record 1310);
+    VAR
+      LastUsedChart_LT@1000 : Record 1311;
+    BEGIN
+      // beterna CLI 20.05.19
+      // analog COD1315
+      WITH LastUsedChart_LT DO
+        IF GET(USERID) THEN BEGIN
+          VALIDATE("Code Unit ID",ChartDefinition_PT."Code Unit ID");
+          VALIDATE("Chart Name",ChartDefinition_PT."Chart Name");
+          MODIFY;
+        END ELSE BEGIN
+          VALIDATE(UID,USERID);
+          VALIDATE("Code Unit ID",ChartDefinition_PT."Code Unit ID");
+          VALIDATE("Chart Name",ChartDefinition_PT."Chart Name");
+          INSERT;
+        END;
+    END;
+
+    BEGIN
+    {
+      Fashion COD1315:
+      BEDAV FD 16.03.16  - Top Five Items (Pie-Chart)
+                         - Top Ten Items (Bar-Chart)
+                         - Item Sales by Brand (Bar-Line-Chart)
+      BEDAV FD 17.03.16  - Adviced No. of Boxes by Transport Method (Bar-Line-Chart)
+                         - Adviced Volume by Transport Method (Bar-Line-Chart)
+      BEDAV FD 18.03.16  - Volume = Cubage
+
+
+      beterna CLI 20.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD1315 ausgelagert
+    }
+    END.
+  }
+}
+

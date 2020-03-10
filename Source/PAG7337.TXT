@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=10.07.19;
+    Time=11:14:51;
+    Version List=NAVW114.00,FN14.00,EDI,FK;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchter Warenausgang;
                ENU=Posted Whse. Shipment];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table7322;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -46,6 +47,24 @@
                                  LookupPostedWhseShptHeader(Rec);
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseDocStatistics_LP@5079200 : Page 5232534;
+                               BEGIN
+                                 // Fashion...
+                                 WhseDocStatistics_LP.SetIsCalledFromPostedDoc(TRUE);
+                                 WhseDocStatistics_LP.CallCalculateValues("No.",DATABASE::"Posted Whse. Shipment Header");
+                                 WhseDocStatistics_LP.RUNMODAL;
+                                 // ...Fashion
+                               END;
+                                }
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -57,8 +76,55 @@
                                   Type=CONST(" "),
                                   No.=FIELD(No.);
                       Image=ViewComments }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=OUT DESADV;
+                                 ENU=OUT DESADV];
+                      Description=FN;
+                      RunObject=Page 5407768;
+                      RunPageLink=Source Type=CONST(7322),
+                                  Source No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Paketarchiv;
+                                 ENU=Archived Packages];
+                      Description=FN;
+                      RunObject=Page 5232569;
+                      RunPageView=SORTING(Shipment No.);
+                      RunPageLink=Shipment No.=FIELD(Whse. Shipment No.);
+                      Image=Archive }
+      { 5079217 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. WA-Nebenkosten;
+                                 ENU=Posted Whse. Additional Costs];
+                      Description=FN;
+                      RunObject=Page 5407699;
+                      RunPageLink=Posted Warehouse Shipment No.=FIELD(No.);
+                      Image=ViewPage }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 5079203 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Description=FN }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte OUT DESADV;
+                                 ENU=Create OUT DESADV];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIExportHandler_LT@5079203 : Record 5407710;
+                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
+                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
+                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
+                               BEGIN
+                                 // BEDAV CZ 14.04.16
+                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Posted Whse. Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
+                               END;
+                                }
       { 6       ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -100,6 +166,51 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
+    { 5079227;2;Field     ;
+                SourceExpr="Destination No." }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Customer Name" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Shipment Date";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des gebuchten Warenausgangs an.;
+                           ENU=Specifies the posting date of the posted warehouse shipment.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Shipping Agent Code";
+                Editable=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Shipping Agent Service Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                Name=ShipmentMethodCode;
+                SourceExpr="Shipment Method Code";
+                Editable=false }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Charge forward";
+                Editable=false }
+
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel geliefert wurden.;
                            ENU=Specifies the code of the location from which the items were shipped.];
@@ -119,13 +230,6 @@
                            ENU=Specifies the bin where the items are picked or put away.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
-                Editable=FALSE }
-
-    { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum des gebuchten Warenausgangs an.;
-                           ENU=Specifies the posting date of the posted warehouse shipment.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Posting Date";
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
@@ -158,9 +262,86 @@
                 PagePartID=Page7338;
                 PartType=Page }
 
+    { 5079216;1;Group     ;
+                CaptionML=[DEU=Lieferadresse;
+                           ENU=Shipmentaddress];
+                GroupType=Group }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Ship-to Name";
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Ship-to Name 2";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Ship-to Address";
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Ship-to Address 2";
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Ship-to Contact";
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Ship-to Post Code";
+                Editable=false }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Ship-to City";
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Ship-to County";
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Ship-to Country/Region Code";
+                Editable=false }
+
+    { 5079233;1;Group     ;
+                CaptionML=[DEU=Vorauszahlung;
+                           ENU=Prepayment];
+                Editable=false;
+                GroupType=Group }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Prepayment Necessary" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Prepayment Invoice Posted" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Prepayment Invoice No." }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Prepayment Cr. Memo Posted" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Prepayment Cr. Memo No." }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Advance Prepayments" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Advance Prepayments from";
+                Editable=false }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Advance Prepayments at";
+                Editable=false }
+
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Ship. Consolidation No.";
+                Editable=false }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
@@ -170,28 +351,37 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
-    { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
-                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipment Date";
-                Importance=Promoted;
-                Editable=FALSE }
+    { 5079236;2;Field     ;
+                SourceExpr="Collective Delivery";
+                Editable=false }
 
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipping Agent Code";
-                Editable=FALSE }
+    { 5079249;2;Group     ;
+                Name=1 Step Multipicking;
+                CaptionML=[DEU=1 Stufiges Multipicking;
+                           ENU=1 Step Multipicking];
+                GroupType=Group }
 
-    { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
-                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipping Agent Service Code";
-                Importance=Promoted;
-                Editable=FALSE }
+    { 5079248;3;Field     ;
+                SourceExpr="1 Step Multip. Doc. No.";
+                Editable=false }
+
+    { 5079240;2;Group     ;
+                Name=2 Step Multipicking;
+                CaptionML=[DEU=2 Stufiges Multipicking;
+                           ENU=2 Step Multipicking];
+                GroupType=Group }
+
+    { 5079239;3;Field     ;
+                SourceExpr="2 Step Multip. Whse. Act. Doc.";
+                Editable=false }
+
+    { 5079238;3;Field     ;
+                SourceExpr="2 Step Multip. P. W. Act. Doc.";
+                Editable=false }
+
+    { 5079241;3;Field     ;
+                SourceExpr="2 Step Multip. Pick From Bin";
+                Editable=false }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
@@ -202,6 +392,20 @@
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5232583;
+                ProviderID=97;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079208;1;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9090;
+                ProviderID=97;
+                Visible=TRUE;
+                PartType=Page }
 
     { 1900383207;1;Part   ;
                 ApplicationArea=#RecordLinks;
@@ -222,6 +426,10 @@
       WhseDocPrint@1000 : Codeunit 5776;
 
     BEGIN
+    {
+      Fashion BEDAV USC 28.01.15 DeleteAllowed NO
+      beterna KWE 10.07.19 - MDE Action entfernt
+    }
     END.
   }
 }

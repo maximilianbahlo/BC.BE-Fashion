@@ -1,0 +1,63 @@
+﻿OBJECT Page 5407830 Providing Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beistellung Einrichtung;
+               ENU=Providing Setup];
+    SourceTable=Table5407830;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 60600;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60601;1  ;Group     ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 60602;2  ;Field     ;
+                SourceExpr="Component Providing active" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Prod. Component Location Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Purch. Component Order Type" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Component Providing Nos." }
+
+    { 60603;2  ;Field     ;
+                SourceExpr="Comp. neg.Adj. GenB.Post. Grp." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Comp. neg.Adj. Reason Code" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 Erstellt für Materialbeistellung (KBS)
+    }
+    END.
+  }
+}
+

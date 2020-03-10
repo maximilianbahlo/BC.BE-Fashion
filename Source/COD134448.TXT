@@ -1,0 +1,569 @@
+﻿OBJECT Codeunit 134448 Custom Address Format
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Custom Address Format]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CompanyInformation@1004 : Record 79;
+      Assert@1002 : Codeunit 130000;
+      LibraryERM@1001 : Codeunit 131300;
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibraryRandom@1005 : Codeunit 130440;
+      IsInitialized@1000 : Boolean;
+      InvalidValueErr@1006 : TextConst 'ENU=Invalid array element %1 value.';
+      LimitExceededErr@1007 : TextConst 'ENU=You cannot create more than three Custom Address Format Lines.';
+
+    [Test]
+    PROCEDURE CustomAddressFormatActionEnabled@4();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CountriesRegions@1000 : TestPage 10;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 279413] Action Custom Address Format is enabled for country with Address Format = Custom
+      Initialize;
+
+      // [GIVEN] Create country with custom address format
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [WHEN] Open Country/Regions page with created country
+      CountriesRegions.OPENEDIT;
+      CountriesRegions.GOTORECORD(CountryRegion);
+
+      // [THEN] Action Custom Address Format is enabled
+      Assert.IsTrue(CountriesRegions.CustomAddressFormat.ENABLED,'Action must be enabled');
+    END;
+
+    [Test]
+    PROCEDURE CustomAddressFormatActionDisabled@10();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CountriesRegions@1000 : TestPage 10;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 279413] Action Custom Address Format is disabled for country with Address Format <> Custom
+      Initialize;
+
+      // [GIVEN] Create country with default address format
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      // [WHEN] Open Country/Regions page with created country
+      CountriesRegions.OPENEDIT;
+      CountriesRegions.GOTORECORD(CountryRegion);
+
+      // [THEN] Action Custom Address Format is enabled
+      Assert.IsFalse(CountriesRegions.CustomAddressFormat.ENABLED,'Action must be disabled');
+    END;
+
+    [Test]
+    PROCEDURE AddressFormatValidateCityPostCodeToCustom@2();
+    VAR
+      CountryRegion@1000 : Record 9;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] Custom Address Format initialized when user change Address Format to Custom
+      Initialize;
+
+      // [GIVEN] Create country with default Address Format = City+Post Code
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      // [WHEN] Address Format is being changed to Custom
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+
+      // [THEN] Custom Address Format initiated for City+Post Code
+      VerifyInitAddressFormatFromCityPostCode(CountryRegion.Code);
+    END;
+
+    [Test]
+    PROCEDURE AddressFormatValidateCityCountyPostCodeToCustom@3();
+    VAR
+      CountryRegion@1000 : Record 9;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] Custom Address Format initialized when user chage Address Format from City+County+Post Code to Custom
+      Initialize;
+
+      // [GIVEN] Create country with Address Format = City+County+Post Code
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::"City+County+Post Code");
+      CountryRegion.MODIFY;
+
+      // [WHEN] Address Format is being changed to Custom
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+
+      // [THEN] Custom Address Format initiated for City+County+Post Code
+      VerifyInitAddressFormatFromCityCountyPostCode(CountryRegion.Code);
+    END;
+
+    [Test]
+    PROCEDURE AddressFormatValidateCustomToCityPostCode@5();
+    VAR
+      CountryRegion@1000 : Record 9;
+      CustomAddressFormat@1001 : Record 725;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] Custom Address Format records should be deleted when user change Address Format from Custom to another value
+      Initialize;
+
+      // [GIVEN] Create country with default Address Format = City+Post Code
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      // [GIVEN] Address Format changed to Custom
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+
+      // [WHEN] Address Format is being changed to Custom
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::"City+Post Code");
+
+      // [THEN] Custom Address Format records deleted
+      CustomAddressFormat.SETRANGE("Country/Region Code",CountryRegion.Code);
+      Assert.RecordIsEmpty(CustomAddressFormat);
+    END;
+
+    [Test]
+    [HandlerFunctions(FieldsLookupModalPageHandler)]
+    PROCEDURE CustomAddressFormatLookupFieldId@1();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CustomAddressFormatPage@1000 : TestPage 725;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 279413] "Field Id" field of Custom Address Format page uses page 9806 for lookup
+      Initialize;
+
+      // [GIVEN] Create country with custom address format
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Open Custom Address Format page for created country
+      CustomAddressFormatPage.OPENEDIT;
+      CustomAddressFormatPage.FILTER.SETFILTER("Country/Region Code",CountryRegion.Code);
+
+      // [WHEN] Lookup for Field Id and pick field 51 Contact Person
+      LibraryVariableStorage.Enqueue(CompanyInformation.FIELDNO("Contact Person"));
+      CustomAddressFormatPage."Field ID".LOOKUP;
+
+      // [THEN] Field Id is changed to 51
+      CustomAddressFormatPage."Field ID".ASSERTEQUALS(CompanyInformation.FIELDNO("Contact Person"));
+    END;
+
+    [Test]
+    PROCEDURE RunSetupCustomAddressFormatWhenLineNoIsZero@53();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CustomAddressFormat@1000 : Record 725;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] When Line No. field of table Custom Address Format is 0 then user is not able to setup Custom Address Format lines
+      Initialize;
+
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Mock Custom Address Format line with Line No. = 0
+      CustomAddressFormat."Country/Region Code" := CountryRegion.Code;
+      CustomAddressFormat."Line No." := 0;
+
+      // [WHEN] Function CustomAddressFormat.ShowCustomAddressFormatLines is being run
+      ASSERTERROR CustomAddressFormat.ShowCustomAddressFormatLines;
+
+      // [THEN] Error "Line No. must have a value..."
+      Assert.ExpectedError('Line No. must have a value');
+    END;
+
+    [Test]
+    PROCEDURE InitCustomAddressFormatFieldIDZero@54();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CustomAddressFormat@1000 : Record 725;
+      CustomAddressFormatLine@1002 : Record 726;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] When Field ID field of Custom Address Format record updated with 0 value then linked Custom Address Format Line records deleted
+      Initialize;
+
+      // [GIVEN] Create new country with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Find defalut CustomAddressFormat wiht Field ID <> 0
+      CustomAddressFormat.SETFILTER("Field ID",'<>0');
+      CustomAddressFormat.FINDFIRST;
+
+      // [WHEN] Field ID is being updated to 0
+      CustomAddressFormat.VALIDATE("Field ID",0);
+
+      // [THEN] Related CustomAddressFormatLine records deleted
+      CustomAddressFormatLine.SETRANGE("Country/Region Code",CountryRegion.Code);
+      CustomAddressFormatLine.SETRANGE("Line No.",CustomAddressFormat."Line No.");
+      Assert.RecordIsEmpty(CustomAddressFormatLine);
+    END;
+
+    [Test]
+    PROCEDURE InitCustomAddressFormatFieldIDNonZero@60();
+    VAR
+      CountryRegion@1001 : Record 9;
+      CustomAddressFormat@1000 : Record 725;
+      CustomAddressFormatLine@1002 : Record 726;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] When Field ID field of Custom Address Format record updated with nonzero value then linked Custom Address Format Line records deleted and created new one
+      Initialize;
+
+      // [GIVEN] Create new country with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Create new CustomAddressFormat line with Field ID = 0
+      CustomAddressFormat."Country/Region Code" := CountryRegion.Code;
+      CustomAddressFormat."Field ID" := 0;
+      CustomAddressFormat.INSERT(TRUE);
+      // [GIVEN] Create related CustomAddressFormatLine records with Address and Address 2 values
+      CreateCustomFormatAddressLine(
+        CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(Address));
+      CreateCustomFormatAddressLine(
+        CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO("Address 2"));
+
+      // [WHEN] Field ID is being updated to 2 (Name)
+      CustomAddressFormat.VALIDATE("Field ID",CompanyInformation.FIELDNO(Name));
+
+      // [THEN] Related old CustomAddressFormatLine records deleted
+      CustomAddressFormatLine.SETRANGE("Country/Region Code",CountryRegion.Code);
+      CustomAddressFormatLine.SETRANGE("Line No.",CustomAddressFormat."Line No.");
+      Assert.AreEqual(1,CustomAddressFormatLine.COUNT,'There must be 1 CustomAddressFormatLine record');
+
+      // [THEN] Related new CustomAddressFormatLine record with Field ID = 2 created
+      CustomAddressFormatLine.FINDFIRST;
+      CustomAddressFormatLine.TESTFIELD("Field ID",CompanyInformation.FIELDNO(Name));
+    END;
+
+    [Test]
+    PROCEDURE InitFieldPositionForFirstCustomAddressFormatLine@7();
+    VAR
+      CountryRegion@1002 : Record 9;
+      CustomAddressFormat@1001 : Record 725;
+      CustomAddressFormatLine@1000 : Record 726;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] When user creates first Custom Address Format Line it has Field Position = 1
+      Initialize;
+
+      // [GIVEN] Create new country with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Create new CustomAddressFormat record with Field ID = 0
+      CustomAddressFormat."Country/Region Code" := CountryRegion.Code;
+      CustomAddressFormat."Field ID" := 0;
+      CustomAddressFormat.INSERT(TRUE);
+
+      // [WHEN] New CustomAddressFormatLine record is being inserted
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,0);
+
+      // [THEN] CustomAddressFormatLine."Field Position" = 1;
+      CustomAddressFormatLine.TESTFIELD("Field Position",CustomAddressFormatLine."Field Position"::"1");
+    END;
+
+    [Test]
+    PROCEDURE InitFieldPositionForNextCustomAddressFormatLine@12();
+    VAR
+      CountryRegion@1002 : Record 9;
+      CustomAddressFormat@1001 : Record 725;
+      CustomAddressFormatLine@1000 : Record 726;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] When user creates next Custom Address Format Line it has Field Position greater then previous one
+      Initialize;
+
+      // [GIVEN] Create new country with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Create new CustomAddressFormat record with Field ID = 0
+      CustomAddressFormat."Country/Region Code" := CountryRegion.Code;
+      CustomAddressFormat."Field ID" := 0;
+      CustomAddressFormat.INSERT(TRUE);
+
+      // [GIVEN] Create new CustomAddressFormatLine record for field "City"
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(City));
+
+      // [WHEN] Second CustomAddressFormatLine record is being inserted
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO("Post Code"));
+
+      // [THEN] CustomAddressFormatLine."Field Position" = 2;
+      CustomAddressFormatLine.TESTFIELD("Field Position",CustomAddressFormatLine."Field Position"::"2");
+
+      // [WHEN] Third CustomAddressFormatLine record is being inserted
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(County));
+
+      // [THEN] CustomAddressFormatLine."Field Position" = 3;
+      CustomAddressFormatLine.TESTFIELD("Field Position",CustomAddressFormatLine."Field Position"::"3");
+    END;
+
+    [Test]
+    PROCEDURE GetCustomAddressFormatValues@20();
+    VAR
+      CountryRegion@1003 : Record 9;
+      CustomAddressFormat@1002 : Record 725;
+      CustomAddressFormatLine@1001 : Record 726;
+      FormatAddress@1000 : Codeunit 365;
+      AddrArray@1013 : ARRAY [8] OF Text[90];
+      Name@1012 : Text[90];
+      Name2@1011 : Text[90];
+      Contact@1010 : Text[90];
+      Addr@1009 : Text[50];
+      Addr2@1008 : Text[50];
+      City@1007 : Text[50];
+      PostCode@1006 : Code[20];
+      County@1005 : Text[50];
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] Function FormatAddress.FormatAddr formats address accordingly custom address format setup
+      Initialize;
+
+      // [GIVEN] Create new country COUNTRY with Address Format = Custom
+      // [Name]
+      // [Name 2]
+      // [Contact Person]
+      // [Address]
+      // [Address 2]
+      // [City] [Post Code] [County]
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      CustomAddressFormat.SETRANGE("Country/Region Code",CountryRegion.Code);
+      CustomAddressFormat.SETRANGE("Field ID",0);
+      CustomAddressFormat.FINDFIRST;
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(County));
+
+      // [WHEN] Function FormatAddress.FormatAddr is being run with parameters NAME, NAME2, ADDRESS, ADDRESS2, CONTACTPERSON, CITY, POSTCODE, COUNTY, COUNTRY
+      Name := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.Name)),1,MAXSTRLEN(Name));
+      Name2 := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation."Name 2")),1,MAXSTRLEN(Name2));
+      Addr := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.Address)),1,MAXSTRLEN(Addr));
+      Addr2 := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation."Address 2")),1,MAXSTRLEN(Addr2));
+      Contact := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation."Contact Person")),1,MAXSTRLEN(Contact));
+      City := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.City)),1,MAXSTRLEN(City));
+      PostCode := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation."Post Code")),1,MAXSTRLEN(PostCode));
+      County := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.County)),1,MAXSTRLEN(County));
+      FormatAddress.FormatAddr(AddrArray,Name,Name2,Contact,Addr,Addr2,City,PostCode,County,CountryRegion.Code);
+
+      // [THEN] AddrArray[1] = NAME
+      VerifyAddrArrayElementValue(AddrArray,1,Name);
+      // [THEN] AddrArray[2] = NAME2
+      VerifyAddrArrayElementValue(AddrArray,2,Name2);
+      // [THEN] AddrArray[3] = CONTACTPERSON
+      VerifyAddrArrayElementValue(AddrArray,3,Contact);
+      // [THEN] AddrArray[4] = ADDRESS
+      VerifyAddrArrayElementValue(AddrArray,4,Addr);
+      // [THEN] AddrArray[5] = ADDRESS2
+      VerifyAddrArrayElementValue(AddrArray,5,Addr2);
+      // [THEN] AddrArray[6] = CITY POSTCODE COUNTY
+      VerifyAddrArrayElementValue(AddrArray,6,STRSUBSTNO('%1 %2 %3',City,PostCode,County));
+    END;
+
+    [Test]
+    PROCEDURE CustomAddressFormatLineSeparator@33();
+    VAR
+      CountryRegion@1003 : Record 9;
+      CustomAddressFormat@1002 : Record 725;
+      CustomAddressFormatLine@1001 : Record 726;
+      FormatAddress@1000 : Codeunit 365;
+      AddrArray@1007 : ARRAY [8] OF Text[90];
+      City@1006 : Text[50];
+      PostCode@1005 : Code[20];
+      County@1004 : Text[50];
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] Function FormatAddress.FormatAddr properly applies CustomAddressFormatLine.Separator
+      Initialize;
+
+      // [GIVEN] Create new country COUNTRY with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Setup first CustomAddressFormat record with different separators as [City]-[Post Code]+[County]
+      CustomAddressFormat.SETRANGE("Country/Region Code",CountryRegion.Code);
+      CustomAddressFormat.FINDFIRST;
+
+      CustomAddressFormat.VALIDATE("Field ID",0);
+      CustomAddressFormat.MODIFY;
+
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(City));
+      CustomAddressFormatLine.VALIDATE(Separator,'-');
+      CustomAddressFormatLine.MODIFY;
+
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO("Post Code"));
+      CustomAddressFormatLine.VALIDATE(Separator,'+');
+      CustomAddressFormatLine.MODIFY;
+
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(County));
+
+      // [WHEN] Function FormatAddress.FormatAddr is being run with parameters CITY, POSTCODE, COUNTY
+      City := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.City)),1,MAXSTRLEN(City));
+      PostCode := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation."Post Code")),1,MAXSTRLEN(PostCode));
+      County := COPYSTR(LibraryRandom.RandText(MAXSTRLEN(CompanyInformation.County)),1,MAXSTRLEN(County));
+      FormatAddress.FormatAddr(AddrArray,'','','','','',City,PostCode,County,CountryRegion.Code);
+
+      // [THEN] AddrArray[1] = CITY-POSTCODE+COUNTY
+      VerifyAddrArrayElementValue(AddrArray,1,STRSUBSTNO('%1-%2+%3',City,PostCode,County));
+    END;
+
+    [Test]
+    PROCEDURE MaxNoOfCustomAddressFormatLines@38();
+    VAR
+      CountryRegion@1002 : Record 9;
+      CustomAddressFormat@1001 : Record 725;
+      CustomAddressFormatLine@1000 : Record 726;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 279417] User is not able to setup more than three fields per CustomAddressFormat records
+      Initialize;
+
+      // [GIVEN] Create new country COUNTRY with Address Format = Custom
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+      CountryRegion.MODIFY;
+
+      // [GIVEN] Setup three fields for last custom address format record as [City] [Post Code] [County]
+      CustomAddressFormat.SETRANGE("Country/Region Code",CountryRegion.Code);
+      CustomAddressFormat.SETRANGE("Field ID",0);
+      CustomAddressFormat.FINDFIRST;
+      CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,CompanyInformation.FIELDNO(County));
+
+      // [WHEN] Forth field is being added
+      ASSERTERROR CreateCustomFormatAddressLine(CustomAddressFormat,CustomAddressFormatLine,0);
+
+      // [THEN] Error "You cannot create more than three..."
+      Assert.ExpectedError(LimitExceededErr);
+    END;
+
+    [Test]
+    PROCEDURE AddressFormatValidateNonExistingValueToCustom@13();
+    VAR
+      CountryRegion@1000 : Record 9;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 298365] Custom Address Format initialized without error when user change non-exising Address Format value to Custom
+      Initialize;
+
+      // [GIVEN] Create country with non-exiting Address Format value
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion."Address Format" := 99;
+      CountryRegion.MODIFY;
+
+      // [WHEN] Address Format is being changed to Custom
+      CountryRegion.VALIDATE("Address Format",CountryRegion."Address Format"::Custom);
+
+      // [THEN] Custom Address Format initiated for fields Name, Name 2, Address, Address 2, Contact Person
+      VerifyCommonCustomAddressFormatPart(CountryRegion.Code);
+    END;
+
+    LOCAL PROCEDURE Initialize@62();
+    BEGIN
+      LibraryVariableStorage.Clear;
+
+      IF IsInitialized THEN
+        EXIT;
+
+      IsInitialized := TRUE;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateCustomFormatAddressLine@66(CustomAddressFormat@1002 : Record 725;VAR CustomAddressFormatLine@1000 : Record 726;FieldID@1001 : Integer);
+    BEGIN
+      CustomAddressFormatLine.INIT;
+      CustomAddressFormatLine."Country/Region Code" := CustomAddressFormat."Country/Region Code";
+      CustomAddressFormatLine."Line No." := CustomAddressFormat."Line No.";
+      CustomAddressFormatLine.VALIDATE("Field ID",FieldID);
+      CustomAddressFormatLine.INSERT(TRUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE FieldsLookupModalPageHandler@8(VAR FieldsLookup@1000 : TestPage 9806);
+    VAR
+      Field@1001 : Record 2000000041;
+    BEGIN
+      Field.GET(DATABASE::"Company Information",LibraryVariableStorage.DequeueInteger);
+      FieldsLookup.GOTORECORD(Field);
+      FieldsLookup.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE VerifyInitAddressFormatFromCityPostCode@6(CountryCode@1000 : Code[10]);
+    BEGIN
+      VerifyCommonCustomAddressFormatPart(CountryCode);
+
+      AssertCustomAddressFormatExist(CountryCode,0);
+      AssertCustomAddressFormatLineExist(CountryCode,CompanyInformation.FIELDNO(City));
+      AssertCustomAddressFormatLineExist(CountryCode,CompanyInformation.FIELDNO("Post Code"));
+    END;
+
+    LOCAL PROCEDURE VerifyInitAddressFormatFromCityCountyPostCode@11(CountryCode@1000 : Code[10]);
+    BEGIN
+      VerifyCommonCustomAddressFormatPart(CountryCode);
+
+      AssertCustomAddressFormatExist(CountryCode,0);
+      AssertCustomAddressFormatLineExist(CountryCode,CompanyInformation.FIELDNO(City));
+      AssertCustomAddressFormatLineExist(CountryCode,CompanyInformation.FIELDNO(County));
+      AssertCustomAddressFormatLineExist(CountryCode,CompanyInformation.FIELDNO("Post Code"));
+    END;
+
+    LOCAL PROCEDURE VerifyCommonCustomAddressFormatPart@16(CountryCode@1000 : Code[10]);
+    BEGIN
+      AssertCustomAddressFormatExist(CountryCode,CompanyInformation.FIELDNO(Name));
+      AssertCustomAddressFormatExist(CountryCode,CompanyInformation.FIELDNO("Name 2"));
+      AssertCustomAddressFormatExist(CountryCode,CompanyInformation.FIELDNO(Address));
+      AssertCustomAddressFormatExist(CountryCode,CompanyInformation.FIELDNO("Address 2"));
+      AssertCustomAddressFormatExist(CountryCode,CompanyInformation.FIELDNO("Contact Person"));
+    END;
+
+    LOCAL PROCEDURE VerifyAddrArrayElementValue@27(AddrArray@1000 : ARRAY [8] OF Text[90];index@1002 : Integer;ExpectedValue@1001 : Text[90]);
+    BEGIN
+      Assert.AreEqual(ExpectedValue,AddrArray[index],STRSUBSTNO(InvalidValueErr,index));
+    END;
+
+    LOCAL PROCEDURE AssertCustomAddressFormatExist@9(CountryCode@1000 : Code[10];FieldId@1003 : Integer);
+    VAR
+      CustomAddressFormat@1001 : Record 725;
+    BEGIN
+      CustomAddressFormat.SETRANGE("Country/Region Code",CountryCode);
+      CustomAddressFormat.SETRANGE("Field ID",FieldId);
+      Assert.RecordIsNotEmpty(CustomAddressFormat);
+    END;
+
+    LOCAL PROCEDURE AssertCustomAddressFormatLineExist@15(CountryCode@1000 : Code[10];FieldId@1003 : Integer);
+    VAR
+      CustomAddressFormatLine@1002 : Record 726;
+    BEGIN
+      CustomAddressFormatLine.SETRANGE("Country/Region Code",CountryCode);
+      CustomAddressFormatLine.SETRANGE("Field ID",FieldId);
+      Assert.RecordIsNotEmpty(CustomAddressFormatLine);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

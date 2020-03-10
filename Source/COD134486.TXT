@@ -1,0 +1,2375 @@
+﻿OBJECT Codeunit 134486 Check Dimensions On Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Dimensions] [Error Message]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryApplicationArea@1019 : Codeunit 131102;
+      LibraryDimension@1003 : Codeunit 131001;
+      LibraryERMCountryData@1026 : Codeunit 131305;
+      LibraryErrorMessage@1023 : Codeunit 132215;
+      LibraryUtility@1013 : Codeunit 131000;
+      LibraryPurchase@1022 : Codeunit 130512;
+      LibraryRandom@1024 : Codeunit 130440;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryTestInitialize@1021 : Codeunit 132250;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      DimCombBlockedErr@1018 : TextConst 'ENU=Dimensions %1 and %2 can''t be used concurrently.';
+      DimCombLimitedErr@1015 : TextConst 'ENU=Dimension combinations %1 - %2 and %3 - %4 can''t be used concurrently.';
+      DimensionBlockedErr@1009 : TextConst 'ENU=Dimension %1 is blocked.';
+      DimensionMissingErr@1010 : TextConst 'ENU=Dimension %1 can''t be found.';
+      DimValueBlockedErr@1004 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code, %3 = Dim Value";ENU=%1 %2 - %3 is blocked.';
+      DimValueMissingErr@1007 : TextConst 'ENU=Dimension Value for %1 is missing.';
+      DimValueNotAllowedErr@1008 : TextConst 'ENU=Dimension Value Type for Dimension Value %1 - %2 must not be %3.';
+      DimValueMentionedForRecErr@1014 : TextConst 'ENU=%1 %2 must not be mentioned for %3 %4.';
+      DimValueSameCodeErr@1016 : TextConst 'ENU=Select %1 %2 for the %3 %4.';
+      DimValueBlankSameCodeRecErr@1017 : TextConst 'ENU=%1 %2 must be blank for %3 %4.';
+      SelectDimValueForRecErr@1011 : TextConst 'ENU=Select a Dimension Value Code for the Dimension Code %1 for %2 %3.';
+      SelectDimValueErr@1012 : TextConst 'ENU=Select a Dimension Value Code for the Dimension Code %1.';
+      DummyBlankRecID@1025 : RecordID;
+      IsInitialized@1020 : Boolean;
+      NothingToPostErr@1005 : TextConst 'ENU=There is nothing to post.';
+      OnAfterCheckDocErr@1027 : TextConst 'ENU=OnAfterCheckDoc';
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T090_SetSourceCode@23();
+    VAR
+      SourceCodeSetup@1001 : Record 242;
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [UT] [Source Code]
+      SourceCodeSetup.GET;
+      SourceCodeSetup.Sales := LibraryUtility.GenerateGUID;
+      SourceCodeSetup.Purchases := LibraryUtility.GenerateGUID;
+      SourceCodeSetup.MODIFY;
+
+      DimMgt.SetSourceCode(DATABASE::"Sales Header");
+      Assert.AreEqual(SourceCodeSetup.Sales,DimMgt.GetSourceCode,'36');
+      DimMgt.SetSourceCode(DATABASE::"Sales Line");
+      Assert.AreEqual(SourceCodeSetup.Sales,DimMgt.GetSourceCode,'37');
+      DimMgt.SetSourceCode(DATABASE::"Purchase Header");
+      Assert.AreEqual(SourceCodeSetup.Purchases,DimMgt.GetSourceCode,'38');
+      DimMgt.SetSourceCode(DATABASE::"Purchase Line");
+      Assert.AreEqual(SourceCodeSetup.Purchases,DimMgt.GetSourceCode,'39');
+    END;
+
+    [Test]
+    PROCEDURE T100_SalesHeaderWithBlockedDimensionValue@3();
+    VAR
+      SalesHeader@1000 : Record 36;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ErrorMessagesPage@1002 : TestPage 700;
+      SalesOrderPage@1003 : TestPage 42;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Dimension value 'Department','ADM' is blocked
+      ExpectedErrorMessage[1] := CreateCustBlockedDimensionValue(DimensionValue[1],CustomerNo);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'; "Field Name" is 'Blocked'
+      VerifyHeaderDimError(
+        SalesHeader.RECORDID,DimensionValue[1].RECORDID,DimensionValue[1].FIELDNO(Blocked),ExpectedErrorMessage);
+
+      // [WHEN] Run action "Open Related Record"
+      SalesOrderPage.TRAP;
+      LibraryErrorMessage.GetTestPage(ErrorMessagesPage);
+      ErrorMessagesPage.FIRST;
+      ErrorMessagesPage.OpenRelatedRecord.INVOKE;
+      // [THEN] "Sales Order" page is open on Sales Order '1002'
+      SalesOrderPage."No.".ASSERTEQUALS(SalesHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE T101_SalesHeaderWithDeletedDimensionValue@10();
+    VAR
+      SalesHeader@1000 : Record 36;
+      DimensionValue@1001 : Record 349;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for deleted dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      // [GIVEN] Dimension value 'Department','ADM' is deleted
+      DimensionValue.DELETE;
+      ExpectedErrorMessage[1] := STRSUBSTNO(DimValueMissingErr,DimensionValue."Dimension Code");
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension values for Department is missing.'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is <blank>
+      VerifyHeaderDimError(SalesHeader.RECORDID,DummyBlankRecID,0,ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T102_SalesHeaderWithNotAllowedDimensionValue@12();
+    VAR
+      SalesHeader@1000 : Record 36;
+      DimensionValue@1001 : Record 349;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for not allowed dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension value 'Department','ADM' is not allowed ("Dimension Value Type" = 'Heading')
+      SetNotAllowedDimensionValueType(DimensionValue,ExpectedErrorMessage[1]);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Value Type must not be Heading'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'; "Field Name" is 'Dimension Value Type'
+      VerifyHeaderDimError(
+        SalesHeader.RECORDID,DimensionValue.RECORDID,DimensionValue.FIELDNO("Dimension Value Type"),ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T103_SalesHeaderWithBlockedDimension@25();
+    VAR
+      SalesHeader@1000 : Record 36;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension.
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension: Department'; "Field Name" is 'Blocked'
+      VerifyHeaderDimError(SalesHeader.RECORDID,Dimension.RECORDID,Dimension.FIELDNO(Blocked),ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T104_SalesHeaderWithDeletedDimension@16();
+    VAR
+      SalesHeader@1000 : Record 36;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for deleted dimension.
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      // [GIVEN] Dimension 'Department' is deleted
+      Dimension.GET(DimensionValue."Dimension Code");
+      Dimension.DELETE;
+      ExpectedErrorMessage[1] := STRSUBSTNO(DimensionMissingErr,DimensionValue."Dimension Code");
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN]Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department cannot be found'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is <blank>
+      VerifyHeaderDimError(SalesHeader.RECORDID,DummyBlankRecID,0,ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T105_SalesHeaderWithBlockedDimensionAndDimValue@18();
+    VAR
+      SalesHeader@1000 : Record 36;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1003 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1005 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines: for blocked dimension and for blocked dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A' with default dimensions: 'Department' and 'Project'.
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateCustBlockedDimensionValue(DimensionValue,CustomerNo);
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN]  1st Dimension Errors line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension: Department'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Dimension value: Project,TOYOTA is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Project,TOYOTA'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T106_SalesHeaderWithBlankMandatoryDimensions@22();
+    VAR
+      Customer@1008 : Record 18;
+      SalesHeader@1000 : Record 36;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blank mandatory dimension.
+      Initialize;
+      // [GIVEN] Mandatory Default Dimension 'Project' is <blank> for table 'Customer'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(DefaultDimension[1],'',DimensionValue."Dimension Code",'');
+      DefaultDimension[1]."Value Posting" := DefaultDimension[1]."Value Posting"::"Code Mandatory";
+      DefaultDimension[1].MODIFY;
+      ExpectedErrorMessage[1] := STRSUBSTNO(SelectDimValueErr,DimensionValue."Dimension Code");
+      SourceDimRecID[1] := DefaultDimension[1].RECORDID;
+      SourceFieldNo[1] := DefaultDimension[1].FIELDNO("Value Posting");
+
+      // [GIVEN] Customer 'A'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Mandatory Default Dimension 'Department' is <blank> for Customer 'A'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(DefaultDimension[2],CustomerNo,DimensionValue."Dimension Code",'');
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"Code Mandatory";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] := STRSUBSTNO(SelectDimValueForRecErr,DimensionValue."Dimension Code",Customer.TABLENAME,CustomerNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+      // [GIVEN] Mandatory Default Dimension 'Department' is <blank> for table 'Customer'
+      LibraryDimension.CreateDefaultDimensionCustomer(DefaultDimension[3],'',DimensionValue."Dimension Code",'');
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Project'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Default Dimension: 18, <>, Project'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Department for Customer A'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Default Dimension: 18, A, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+      // TearDown
+      DefaultDimension[1].DELETE; // remove mandatory dim set for all customers
+    END;
+
+    [Test]
+    PROCEDURE T107_SalesHeaderWithBlankMandatoryAndBlockedDimensions@27();
+    VAR
+      Customer@1008 : Record 18;
+      SalesHeader@1000 : Record 36;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blank mandatory dimension.
+      Initialize;
+      // [GIVEN] Customer 'A'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+
+      // [GIVEN] "No Code" Default Dimension 'Project' is filled for Customer 'A'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[2],CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"No Code";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimValueMentionedForRecErr,
+          DefaultDimension[2].FIELDCAPTION("Dimension Code"),DimensionValue."Dimension Code",Customer.TABLENAME,CustomerNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+
+      // [GIVEN] Dimension Value 'Department: ADM' is blocked
+      ExpectedErrorMessage[1] := CreateCustBlockedDimensionValue(DimensionValue,CustomerNo);
+      SourceDimRecID[1] := DimensionValue.RECORDID;
+      SourceFieldNo[1] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN]  1st Dimension Errors line, where "Error Message" is '(Error: Dimension Value Department - ADM is blocked.)'.
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Department for Customer A'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Default Dimension: 18, A, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T108_SalesHeaderWithWrongSameCodeDimensions@26();
+    VAR
+      Customer@1008 : Record 18;
+      SalesHeader@1000 : Record 36;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      TempDimSetEntry@1002 : TEMPORARY Record 480;
+      DimMgt@1009 : Codeunit 408;
+      ContextDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1010 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for incorrect "Same Code" dimension.
+      Initialize;
+      // [GIVEN] Customer 'X'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] "Same Code" Default Dimension 'Project' is 'A' for table 'Customer'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[1],'',DimensionValue."Dimension Code",DimensionValue.Code);
+      DefaultDimension[1]."Value Posting" := DefaultDimension[1]."Value Posting"::"Same Code";
+      DefaultDimension[1].MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(
+          DimValueSameCodeErr,
+          DefaultDimension[1].FIELDCAPTION("Dimension Value Code"),DefaultDimension[1]."Dimension Value Code",
+          DefaultDimension[1].FIELDCAPTION("Dimension Code"),DefaultDimension[1]."Dimension Code");
+      SourceDimRecID[1] := DefaultDimension[1].RECORDID;
+      SourceFieldNo[1] := DefaultDimension[1].FIELDNO("Value Posting");
+
+      // [GIVEN] Mandatory Default Dimension 'Department' is '<blank>' for Customer 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[2],CustomerNo,DimensionValue."Dimension Code",'');
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"Same Code";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimValueBlankSameCodeRecErr,
+          DefaultDimension[2].FIELDCAPTION("Dimension Code"),DefaultDimension[2]."Dimension Code",
+          Customer.TABLENAME,CustomerNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'X'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+      // [GIVEN] Change dimensions on the header: 'Project' is 'B', 'Department' is <blank>
+      DimMgt.GetDimensionSet(TempDimSetEntry,SalesHeader."Dimension Set ID");
+      ChangeDimValueInSet(TempDimSetEntry,DefaultDimension[1]."Dimension Code",'');
+      LibraryDimension.CreateDimensionValue(DimensionValue,DefaultDimension[2]."Dimension Code");
+      AddDimValueInSet(TempDimSetEntry,DefaultDimension[2]."Dimension Code",DimensionValue.Code);
+      SalesHeader.VALIDATE("Dimension Set ID",DimMgt.GetDimensionSetID(TempDimSetEntry));
+      SalesHeader.MODIFY;
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value Code A for Dimension Code Project'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Default Dimension: 18, <>, Project'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Code Department must not be blank for Customer X'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Default Dimension: 18, X, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T109_SalesHeaderWithBlockedDimComb@28();
+    VAR
+      SalesHeader@1000 : Record 36;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionCombination@1011 : ARRAY [2] OF Record 350;
+      DimensionValue@1001 : Record 349;
+      DimensionValueCombination@1010 : Record 351;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension combination.
+      Initialize;
+      // [GIVEN] Customer 'X'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Default Dimension 'Project' is 'A' for Customer 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[1],CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      // [GIVEN] Default Dimension 'Department' is 'B' for Customer 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[2],CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      // [GIVEN] Default Dimension 'Salesperson' is 'S' for Customer 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension[3],CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DefaultDimension[1]."Dimension Code",DefaultDimension[2]."Dimension Code");
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimCombLimitedErr,DefaultDimension[1]."Dimension Code",DefaultDimension[1]."Dimension Value Code",
+          DefaultDimension[3]."Dimension Code",DefaultDimension[3]."Dimension Value Code");
+
+      // [GIVEN] Combination of dimension values 'Project' and 'Department' is blocked
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination[1],DefaultDimension[1]."Dimension Code",DefaultDimension[2]."Dimension Code");
+      DimensionCombination[1]."Combination Restriction" := DimensionCombination[1]."Combination Restriction"::Blocked;
+      DimensionCombination[1].MODIFY;
+      SourceDimRecID[1] := DimensionCombination[1].RECORDID;
+      SourceFieldNo[1] := DimensionCombination[1].FIELDNO("Combination Restriction");
+      // [GIVEN] Combination of dimension values 'Project' - 'A' and 'Salesperson' - 'S' is blocked
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination[2],DefaultDimension[1]."Dimension Code",DefaultDimension[3]."Dimension Code");
+      DimensionCombination[2]."Combination Restriction" := DimensionCombination[2]."Combination Restriction"::Limited;
+      DimensionCombination[2].MODIFY;
+      LibraryDimension.CreateDimValueCombination(
+        DimensionValueCombination,
+        DefaultDimension[1]."Dimension Code",DefaultDimension[3]."Dimension Code",
+        DefaultDimension[1]."Dimension Value Code",DefaultDimension[3]."Dimension Value Code");
+      SourceDimRecID[2] := DimensionValueCombination.RECORDID;
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'X'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Sales Order '1002'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value Code A for Dimension Code Project'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Combination: Project, Salesperson'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Code Department must not be blank for Customer X'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value Combination: Project,A,Salesperson,S'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T120_SalesLineWithBlockedDimensionAndCombination@51();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      LineRecID@1006 : ARRAY [10] OF RecordID;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in the document line.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Salesperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      // [GIVEN] Dimension 'Department' is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Customer 'A'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Sales Invoice '1004', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesInvoiceForCustomerNo(SalesHeader,CustomerNo);
+      // [GIVEN] Dimensions 'Department', 'Area' and 'Salesperson' are set in the lines.
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.MODIFYALL("Dimension Set ID",DimSetID);
+      COMMIT;
+      SalesLine.FINDFIRST;
+      LineRecID[1] := SalesLine.RECORDID;
+      LineRecID[2] := SalesLine.RECORDID;
+
+      // [WHEN] Post Sales Invoice '1004'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages" with two lines:
+      // [THEN] 1st line, where Error message is 'Dimensions Area and Salesperson cannot be used concurrently'
+      // [THEN] 2nd line, where Error message is 'Dimension Department is blocked'
+      // [THEN] "Source Record ID" in both lines is 'Sales Line: Order, 1004, 10000'
+      VerifyLineDimErrors(LineRecID,2,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    PROCEDURE T121_SalesLinesWithBlockedDimensionAndCombination@54();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      CheckDimensionsOnPosting@1010 : Codeunit 134486;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      ContextRecID@1006 : ARRAY [10] OF RecordID;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : ARRAY [2] OF Integer;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in two document lines.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Salesperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      DimSetID[1] := GetDimensionSetID(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      CLEAR(DimensionValue);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID[2] := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Customer 'A'
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Sales Invoice '1004', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesInvoiceForCustomerNo(SalesHeader,CustomerNo);
+      // [GIVEN] Expected the thrid error on after document check
+      BINDSUBSCRIPTION(CheckDimensionsOnPosting); // to throw an error in OnAfterCheckSalesDoc
+      ContextRecID[3] := SalesHeader.RECORDID;
+      CLEAR(SourceDimRecID[3]);
+      ExpectedErrorMessage[3] := OnAfterCheckDocErr;
+      // [GIVEN] Dimensions 'Area' and 'Salesperson' are set in the first line.
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.VALIDATE("Dimension Set ID",DimSetID[1]);
+      SalesLine.MODIFY;
+      ContextRecID[1] := SalesLine.RECORDID;
+      // [GIVEN] Dimensions 'Department' is set in the second line.
+      SalesLine."Line No." += 10000;
+      SalesLine.VALIDATE("Dimension Set ID",DimSetID[2]);
+      SalesLine.INSERT;
+      ContextRecID[2] := SalesLine.RECORDID;
+      COMMIT;
+
+      // [WHEN] Post Sales Invoice '1004'
+      PostSalesDocument(SalesHeader,CODEUNIT::"Sales-Post");
+
+      // [THEN] Opened page "Error Messages" with three lines:
+      // [THEN] 1st line: Error message is 'Dimensions Area and Salesperson cannot be used concurrently'; "Context" is 'Sales Line: Order, 1004, 10000'
+      // [THEN] 2nd line: Error message is 'Dimension Department is blocked'; "Context" is 'Sales Line: Order, 1004, 20000'
+      // [THEN] 3rd line: Error message is 'OnAfterCheckDoc'; "Context" is 'Sales Header: Order, 1004'
+      VerifyLineDimErrors(ContextRecID,3,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    PROCEDURE T130_SalesHeaderPreviewWithBlockedDimensionAndDimValue@4();
+    VAR
+      SalesHeader@1000 : Record 36;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1003 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1005 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales] [Preview]
+      // [SCENARIO] Failed posting preview opens "Error Messages" page that contains two lines: for blocked dimension and for blocked dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A' with default dimensions: 'Department' and 'Project'.
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateCustBlockedDimensionValue(DimensionValue,CustomerNo);
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Preview posting of Sales Order '1002'
+      ASSERTERROR PreviewSalesDocument(SalesHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages" with two lines (the third is 'Nothing to post'):
+      // [THEN]  1st Dimension Errors line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension: Department'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Dimension value: Project,TOYOTA is blocked'
+      // [THEN] "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Project,TOYOTA'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T140_BatchPostingSalesHeadersWithTwoDimErrors@20();
+    VAR
+      SalesHeader@1000 : Record 36;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      SalesBatchPostMgt@1003 : Codeunit 1371;
+      ContextDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales] [Batch Posting]
+      // [SCENARIO] Batch posting of two documents opens "Error Messages" page that contains three lines per document.
+      Initialize;
+      // [GIVEN] Customer 'A' with default dimensions: 'Department' and 'Project'.
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      ExpectedErrorMessage[4] := ExpectedErrorMessage[1];
+      ExpectedErrorMessage[3] := NothingToPostErr;
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      SourceDimRecID[4] := SourceDimRecID[1];
+      SourceFieldNo[4] := SourceFieldNo[1];
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateCustBlockedDimensionValue(DimensionValue,CustomerNo);
+      ExpectedErrorMessage[5] := ExpectedErrorMessage[2];
+      ExpectedErrorMessage[6] := NothingToPostErr;
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+      SourceDimRecID[5] := SourceDimRecID[2];
+      SourceFieldNo[5] := SourceFieldNo[2];
+
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SalesHeaderToPost(SalesHeader);
+      SetArray(ContextDimRecID,1,3,SalesHeader.RECORDID);
+      // [GIVEN] Sales Order '1003', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SalesHeaderToPost(SalesHeader);
+      SetArray(ContextDimRecID,4,6,SalesHeader.RECORDID);
+
+      // [WHEN] Post two Sales Orders '1002' and '1003' as a batch
+      LibraryErrorMessage.TrapErrorMessages;
+      SalesHeader.SETRANGE("Sell-to Customer No.",CustomerNo);
+      SalesBatchPostMgt.RunWithUI(SalesHeader,2,'');
+
+      // [THEN] Opened page "Error Messages" with six lines, where 2 are 'Nothing to post.':
+      // [THEN] 3 lines for 'Sales Header: Order, 1002' and 3 lines for 'Sales Header: Order, 1003'
+      VerifyHeaderDimErrors(ContextDimRecID,6,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T150_SalesHeaderPrepmtWithBlockedDimensionValue@59();
+    VAR
+      GLAccount@1003 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ContextDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1006 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1008 : ARRAY [10] OF Integer;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two errors for blocked dimension value.
+      Initialize;
+      // [GIVEN] Customer 'A'
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,GLAccount."Gen. Posting Type"::Sale);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      // [GIVEN] Dimension value 'Department','ADM' is blocked
+      ExpectedErrorMessage[1] := CreateCustBlockedDimensionValue(DimensionValue[1],CustomerNo);
+      SourceDimRecID[1] := DimensionValue[1].RECORDID;
+      SourceFieldNo[1] := DimensionValue[1].FIELDNO(Blocked);
+      ExpectedErrorMessage[2] := ExpectedErrorMessage[1];
+      SourceDimRecID[2] := DimensionValue[1].RECORDID;
+      SourceFieldNo[2] := SourceFieldNo[1];
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A', "Prepayment %" is 100.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccount."No.",1);
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(100,2));
+      SalesLine.VALIDATE("Prepayment %",100);
+      SalesLine.MODIFY(TRUE);
+      ContextDimRecID[1] := SalesHeader.RECORDID;
+      ContextDimRecID[2] := SalesLine.RECORDID;
+
+      // [WHEN] Post prepayment Invoice
+      PostSalesPrepmtDocument(SalesHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages" with two lines, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] 1st line: "Context" is 'Sales Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'
+      // [THEN] 2nd line: "Context" is 'Sales Line: Order, 1002, 10000'; "Source" is 'Dimension Value: Department, ADM'
+      VerifyHeaderDimErrors(ContextDimRecID,2,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T151_SalesLinesPrepmtWithBlockedDimensionAndCombination@74();
+    VAR
+      GLAccount@1010 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      LineRecID@1006 : ARRAY [10] OF RecordID;
+      CustomerNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : ARRAY [2] OF Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in two document lines.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Salesperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      DimSetID[1] := GetDimensionSetID(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      CLEAR(DimensionValue);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID[2] := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Customer 'A'
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,GLAccount."Gen. Posting Type"::Sale);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      // [GIVEN] Sales Order '1004', where "Sell-To Customer No." is 'A', "Prepayment %" is 100
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccount."No.",1);
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(100,2));
+      SalesLine.VALIDATE("Prepayment %",100);
+      // [GIVEN] Dimensions 'Area' and 'Salesperson' are set in the first line.
+      SalesLine.VALIDATE("Dimension Set ID",DimSetID[1]);
+      SalesLine.MODIFY;
+      LineRecID[1] := SalesLine.RECORDID;
+      // [GIVEN] Dimensions 'Department' is set in the second line.
+      SalesLine."Line No." += 10000;
+      SalesLine.VALIDATE("Dimension Set ID",DimSetID[2]);
+      SalesLine.INSERT;
+      LineRecID[2] := SalesLine.RECORDID;
+      COMMIT;
+
+      // [WHEN] Post prepayment Invoice
+      PostSalesPrepmtDocument(SalesHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages", where are two lines:
+      // [THEN] 1st line: Error message is 'Dimensions Area and Salesperson cannot be used concurrently'; "Context" is 'Sales Line: Order, 1004, 10000'
+      // [THEN] 2nd line: Error message is 'Dimension Department is blocked'; "Context" is 'Sales Line: Order, 1004, 20000'
+      VerifyLineDimErrors(LineRecID,2,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    PROCEDURE T200_PurchHeaderWithBlockedDimensionValue@37();
+    VAR
+      PurchHeader@1000 : Record 38;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ErrorMessagesPage@1003 : TestPage 700;
+      PurchOrderPage@1002 : TestPage 50;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension value.
+      Initialize;
+      // [GIVEN] Vendor 'A'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Dimension value 'Department','ADM' is blocked
+      ExpectedErrorMessage[1] := CreateVendBlockedDimensionValue(DimensionValue[1],VendorNo);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'; "Field Name" is 'Blocked'
+      VerifyHeaderDimError(PurchHeader.RECORDID,DimensionValue[1].RECORDID,DimensionValue[1].FIELDNO(Blocked),ExpectedErrorMessage);
+
+      // [WHEN] Run action "Open Related Record"
+      PurchOrderPage.TRAP;
+      LibraryErrorMessage.GetTestPage(ErrorMessagesPage);
+      ErrorMessagesPage.FIRST;
+      ErrorMessagesPage.OpenRelatedRecord.INVOKE;
+      // [THEN] "Purchase Order" page is open on Purchase Order '1002'
+      PurchOrderPage."No.".ASSERTEQUALS(PurchHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE T201_PurchHeaderWithDeletedDimensionValue@38();
+    VAR
+      PurchHeader@1000 : Record 38;
+      DimensionValue@1001 : Record 349;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for deleted dimension value..
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      // [GIVEN] Dimension value 'Department','ADM' is deleted
+      DimensionValue.DELETE;
+      ExpectedErrorMessage[1] := STRSUBSTNO(DimValueMissingErr,DimensionValue."Dimension Code");
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension values for Department is missing.'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'
+      // [THEN] "Source" is <blank>
+      VerifyHeaderDimError(PurchHeader.RECORDID,DummyBlankRecID,0,ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T202_PurchHeaderWithNotAllowedDimensionValue@39();
+    VAR
+      PurchHeader@1000 : Record 38;
+      DimensionValue@1001 : Record 349;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for not allowed dimension value.
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension value 'Department','ADM' is not allowed ("Dimension Value Type" = 'Heading')
+      SetNotAllowedDimensionValueType(DimensionValue,ExpectedErrorMessage[1]);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Value Type must not be Heading'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'; "Field Name" is 'Dimension Value Type'
+      VerifyHeaderDimError(
+        PurchHeader.RECORDID,DimensionValue.RECORDID,DimensionValue.FIELDNO("Dimension Value Type"),ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T203_PurchHeaderWithBlockedDimension@43();
+    VAR
+      PurchHeader@1000 : Record 38;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension.
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'; "Field Name" is 'Blocked'
+      VerifyHeaderDimError(PurchHeader.RECORDID,Dimension.RECORDID,Dimension.FIELDNO(Blocked),ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T204_PurchHeaderWithDeletedDimension@44();
+    VAR
+      PurchHeader@1000 : Record 38;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for deleted dimension.
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      // [GIVEN] Dimension 'Department' is deleted
+      Dimension.GET(DimensionValue."Dimension Code");
+      Dimension.DELETE;
+      ExpectedErrorMessage[1] := STRSUBSTNO(DimensionMissingErr,DimensionValue."Dimension Code");
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages" with one line, where "Error Message" is 'Dimension Department cannot be found'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is <blank>
+      VerifyHeaderDimError(PurchHeader.RECORDID,DummyBlankRecID,0,ExpectedErrorMessage);
+    END;
+
+    [Test]
+    PROCEDURE T205_PurchHeaderWithBlockedDimensionAndDimValue@45();
+    VAR
+      PurchHeader@1000 : Record 38;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1003 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1005 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines: for blocked dimension and for blocked dimension value.
+      Initialize;
+      // [GIVEN] Vendor 'A' with default dimensions: 'Department' and 'Project'.
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateVendBlockedDimensionValue(DimensionValue,VendorNo);
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN]  1st Dimension Errors line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension: Department'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Dimension value: Project,TOYOTA is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Project,TOYOTA'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T206_PurchHeaderWithBlankMandatoryDimensions@46();
+    VAR
+      Vendor@1008 : Record 23;
+      PurchHeader@1000 : Record 38;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blank mandatory dimension.
+      Initialize;
+      // [GIVEN] Mandatory Default Dimension 'Project' is <blank> for table 'Vendor'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(DefaultDimension[1],'',DimensionValue."Dimension Code",'');
+      DefaultDimension[1]."Value Posting" := DefaultDimension[1]."Value Posting"::"Code Mandatory";
+      DefaultDimension[1].MODIFY;
+      ExpectedErrorMessage[1] := STRSUBSTNO(SelectDimValueErr,DimensionValue."Dimension Code");
+      SourceDimRecID[1] := DefaultDimension[1].RECORDID;
+      SourceFieldNo[1] := DefaultDimension[1].FIELDNO("Value Posting");
+
+      // [GIVEN] Vendor 'A'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Mandatory Default Dimension 'Department' is <blank> for Vendor 'A'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(DefaultDimension[2],VendorNo,DimensionValue."Dimension Code",'');
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"Code Mandatory";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] := STRSUBSTNO(SelectDimValueForRecErr,DimensionValue."Dimension Code",Vendor.TABLENAME,VendorNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+
+      // [GIVEN] Mandatory Default Dimension 'Department' is <blank> for table 'Vendor'
+      LibraryDimension.CreateDefaultDimensionVendor(DefaultDimension[3],'',DimensionValue."Dimension Code",'');
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Project'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Default Dimension: 18, <>, Project'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Department for Vendor A'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Default Dimension: 18, A, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+      // TearDown
+      DefaultDimension[1].DELETE; // remove mandatory dim set for all customers
+    END;
+
+    [Test]
+    PROCEDURE T207_PurchHeaderWithBlankMandatoryAndBlockedDimensions@47();
+    VAR
+      Vendor@1008 : Record 23;
+      PurchHeader@1000 : Record 38;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blank mandatory dimension.
+      Initialize;
+      // [GIVEN] Vendor 'A'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] "No Code" Default Dimension 'Project' is filled for Vendor 'A'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[2],VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"No Code";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimValueMentionedForRecErr,
+          DefaultDimension[2].FIELDCAPTION("Dimension Code"),DimensionValue."Dimension Code",Vendor.TABLENAME,VendorNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+
+      // [GIVEN] Dimension Value 'Department: ADM' is blocked
+      ExpectedErrorMessage[1] := CreateVendBlockedDimensionValue(DimensionValue,VendorNo);
+      SourceDimRecID[1] := DimensionValue.RECORDID;
+      SourceFieldNo[1] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is '(Error: Dimension Value Department - ADM is blocked.)'.
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Value code for Dimension Code Department for Vendor A'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Default Dimension: 18, A, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T208_PurchHeaderWithWrongSameCodeDimensions@48();
+    VAR
+      Vendor@1008 : Record 23;
+      PurchHeader@1000 : Record 38;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionValue@1001 : Record 349;
+      TempDimSetEntry@1002 : TEMPORARY Record 480;
+      DimMgt@1009 : Codeunit 408;
+      ContextDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1010 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for incorrect "Same Code" dimension.
+      Initialize;
+      // [GIVEN] Vendor 'X'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] "Same Code" Default Dimension 'Project' is 'A' for table 'Vendor'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[1],'',DimensionValue."Dimension Code",DimensionValue.Code);
+      DefaultDimension[1]."Value Posting" := DefaultDimension[1]."Value Posting"::"Same Code";
+      DefaultDimension[1].MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(
+          DimValueSameCodeErr,
+          DefaultDimension[1].FIELDCAPTION("Dimension Value Code"),DefaultDimension[1]."Dimension Value Code",
+          DefaultDimension[1].FIELDCAPTION("Dimension Code"),DefaultDimension[1]."Dimension Code");
+      SourceDimRecID[1] := DefaultDimension[1].RECORDID;
+      SourceFieldNo[1] := DefaultDimension[1].FIELDNO("Value Posting");
+
+      // [GIVEN] Mandatory Default Dimension 'Department' is '<blank>' for Vendor 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[2],VendorNo,DimensionValue."Dimension Code",'');
+      DefaultDimension[2]."Value Posting" := DefaultDimension[2]."Value Posting"::"Same Code";
+      DefaultDimension[2].MODIFY;
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimValueBlankSameCodeRecErr,
+          DefaultDimension[2].FIELDCAPTION("Dimension Code"),DefaultDimension[2]."Dimension Code",
+          Vendor.TABLENAME,VendorNo);
+      SourceDimRecID[2] := DefaultDimension[2].RECORDID;
+      SourceFieldNo[2] := DefaultDimension[2].FIELDNO("Value Posting");
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'X'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+      // [GIVEN] Change dimensions on the header: 'Project' is 'B', 'Department' is <blank>
+      DimMgt.GetDimensionSet(TempDimSetEntry,PurchHeader."Dimension Set ID");
+      ChangeDimValueInSet(TempDimSetEntry,DefaultDimension[1]."Dimension Code",'');
+      LibraryDimension.CreateDimensionValue(DimensionValue,DefaultDimension[2]."Dimension Code");
+      AddDimValueInSet(TempDimSetEntry,DefaultDimension[2]."Dimension Code",DimensionValue.Code);
+      PurchHeader.VALIDATE("Dimension Set ID",DimMgt.GetDimensionSetID(TempDimSetEntry));
+      PurchHeader.MODIFY;
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value Code A for Dimension Code Project'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Default Dimension: 18, <>, Project'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Code Department must not be blank for Vendor X'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Default Dimension: 18, X, Department'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T209_PurchHeaderWithBlockedDimComb@49();
+    VAR
+      PurchHeader@1000 : Record 38;
+      DefaultDimension@1003 : ARRAY [3] OF Record 352;
+      DimensionCombination@1011 : ARRAY [2] OF Record 350;
+      DimensionValue@1001 : Record 349;
+      DimensionValueCombination@1010 : Record 351;
+      ContextDimRecID@1002 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains one line for blocked dimension combination.
+      Initialize;
+      // [GIVEN] Vendor 'X'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Default Dimension 'Project' is 'A' for Vendor 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[1],VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      // [GIVEN] Default Dimension 'Department' is 'B' for Vendor 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[2],VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      // [GIVEN] Default Dimension 'Salesperson' is 'S' for Vendor 'X'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension[3],VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DefaultDimension[1]."Dimension Code",DefaultDimension[2]."Dimension Code");
+      ExpectedErrorMessage[2] :=
+        STRSUBSTNO(
+          DimCombLimitedErr,DefaultDimension[1]."Dimension Code",DefaultDimension[1]."Dimension Value Code",
+          DefaultDimension[3]."Dimension Code",DefaultDimension[3]."Dimension Value Code");
+
+      // [GIVEN] Combination of dimension values 'Project' and 'Department' is blocked
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination[1],DefaultDimension[1]."Dimension Code",DefaultDimension[2]."Dimension Code");
+      DimensionCombination[1]."Combination Restriction" := DimensionCombination[1]."Combination Restriction"::Blocked;
+      DimensionCombination[1].MODIFY;
+      SourceDimRecID[1] := DimensionCombination[1].RECORDID;
+      SourceFieldNo[1] := DimensionCombination[1].FIELDNO("Combination Restriction");
+      // [GIVEN] Combination of dimension values 'Project' - 'A' and 'Salesperson' - 'S' is blocked
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination[2],DefaultDimension[1]."Dimension Code",DefaultDimension[3]."Dimension Code");
+      DimensionCombination[2]."Combination Restriction" := DimensionCombination[2]."Combination Restriction"::Limited;
+      DimensionCombination[2].MODIFY;
+      LibraryDimension.CreateDimValueCombination(
+        DimensionValueCombination,
+        DefaultDimension[1]."Dimension Code",DefaultDimension[3]."Dimension Code",
+        DefaultDimension[1]."Dimension Value Code",DefaultDimension[3]."Dimension Value Code");
+      SourceDimRecID[2] := DimensionValueCombination.RECORDID;
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'X'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Post Purchase Order '1002'
+      PostPurchDocument(PurchHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN] 1st Dimension Errors line, where "Error Message" is 'Select Dimension Value Code A for Dimension Code Project'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Combination: Project, Salesperson'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Select Dimension Code Department must not be blank for Vendor X'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value Combination: Project,A,Salesperson,S'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    PROCEDURE T220_PurchLineWithBlockedDimensionAndCombination@57();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      LineRecID@1006 : ARRAY [10] OF RecordID;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in the document line.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Purchaseperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      // [GIVEN] Dimension 'Department' is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Vendor 'A'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Purchase Invoice '1004', where "Sell-To Vendor No." is 'A'
+      LibraryPurchase.CreatePurchaseInvoiceForVendorNo(PurchaseHeader,VendorNo);
+      // [GIVEN] Dimensions 'Department', 'Area' and 'Purchaseperson' are set in the lines.
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.MODIFYALL("Dimension Set ID",DimSetID);
+      COMMIT;
+      PurchaseLine.FINDFIRST;
+      LineRecID[1] := PurchaseLine.RECORDID;
+      LineRecID[2] := PurchaseLine.RECORDID;
+
+      // [WHEN] Post Purchase Invoice '1004'
+      PostPurchDocument(PurchaseHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages", where are two lines:
+      // [THEN] 1st line, where Error message is 'Dimensions Area and Purchaseperson cannot be used concurrently'
+      // [THEN] 2nd line, where Error message is 'Dimension Department is blocked'
+      // [THEN] "Source Record ID" in both lines is 'Purchase Line: Order, 1004, 10000'
+      VerifyLineDimErrors(LineRecID,2,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    PROCEDURE T221_PurchLinesWithBlockedDimensionAndCombination@55();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      CheckDimensionsOnPosting@1010 : Codeunit 134486;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      ContextRecID@1006 : ARRAY [10] OF RecordID;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : ARRAY [2] OF Integer;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in two document lines.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Purchaseperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      DimSetID[1] := GetDimensionSetID(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      CLEAR(DimensionValue);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID[2] := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Vendor 'A'
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Purchase Invoice '1004', where "Sell-To Vendor No." is 'A'
+      LibraryPurchase.CreatePurchaseInvoiceForVendorNo(PurchaseHeader,VendorNo);
+      // [GIVEN] Expected the thrid error on after document check
+      BINDSUBSCRIPTION(CheckDimensionsOnPosting); // to throw an error in OnAfterCheckPurchDoc
+      ContextRecID[3] := PurchaseHeader.RECORDID;
+      CLEAR(SourceDimRecID[3]);
+      ExpectedErrorMessage[3] := OnAfterCheckDocErr;
+      // [GIVEN] Dimensions 'Area' and 'Purchaseperson' are set in the first line.
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      PurchaseLine.VALIDATE("Dimension Set ID",DimSetID[1]);
+      PurchaseLine.MODIFY;
+      ContextRecID[1] := PurchaseLine.RECORDID;
+      // [GIVEN] Dimensions 'Department' is set in the second line.
+      PurchaseLine."Line No." += 10000;
+      PurchaseLine.VALIDATE("Dimension Set ID",DimSetID[2]);
+      PurchaseLine.INSERT;
+      ContextRecID[2] := PurchaseLine.RECORDID;
+      COMMIT;
+
+      // [WHEN] Post Purchase Invoice '1004'
+      PostPurchDocument(PurchaseHeader,CODEUNIT::"Purch.-Post");
+
+      // [THEN] Opened page "Error Messages", where are two lines:
+      // [THEN] 1st line: Error message is 'Dimensions Area and Purchaseperson cannot be used concurrently'; "Context" is 'Purchase Line: Order, 1004, 10000'
+      // [THEN] 2nd line: Error message is 'Dimension Department is blocked'; "Context" is 'Purchase Line: Order, 1004, 20000'
+      // [THEN] 3rd line: Error message is 'OnAfterCheckDoc'; "Context" is 'Purchase Header: Order, 1004'
+      VerifyLineDimErrors(ContextRecID,3,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    PROCEDURE T230_PurchHeaderPreviewWithBlockedDimensionAndDimValue@21();
+    VAR
+      PurchHeader@1000 : Record 38;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      ContextDimRecID@1003 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1005 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase] [Preview]
+      // [SCENARIO] Failed posting preview opens "Error Messages" page that contains two lines: for blocked dimension and for blocked dimension value.
+      Initialize;
+      // [GIVEN] Vendor 'A' with default dimensions: 'Department' and 'Project'.
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateVendBlockedDimensionValue(DimensionValue,VendorNo);
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      ExpectedErrorMessage[3] := NothingToPostErr;
+
+      // [WHEN] Preview Posting of Purchase Order '1002'
+      ASSERTERROR PreviewPurchDocument(PurchHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages", where are two lines (the third is 'Nothing to post'):
+      // [THEN]  1st Dimension Errors line, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension: Department'
+      // [THEN] 2nd Dimension Errors line, where "Error Message" is 'Dimension value: Project,TOYOTA is blocked'
+      // [THEN] "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Project,TOYOTA'
+      VerifyHeaderDimErrors(ContextDimRecID,3,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T240_BatchPostingPurchHeadersWithTwoDimErrors@71();
+    VAR
+      PurchHeader@1000 : Record 38;
+      Dimension@1002 : Record 348;
+      DimensionValue@1001 : Record 349;
+      PurchBatchPostMgt@1005 : Codeunit 1372;
+      ContextDimRecID@1003 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1008 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1006 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase] [Batch Posting]
+      // [SCENARIO] Batch posting of two documents opens "Error Messages" page that contains three lines per document.
+      Initialize;
+      // [GIVEN] Vendor 'A' with default dimensions: 'Department' and 'Project'.
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      ExpectedErrorMessage[1] := SetDimensionBlocked(DimensionValue."Dimension Code",Dimension);
+      ExpectedErrorMessage[4] := ExpectedErrorMessage[1];
+      ExpectedErrorMessage[3] := NothingToPostErr;
+      SourceDimRecID[1] := Dimension.RECORDID;
+      SourceFieldNo[1] := Dimension.FIELDNO(Blocked);
+      SourceDimRecID[4] := SourceDimRecID[1];
+      SourceFieldNo[4] := SourceFieldNo[1];
+      // [GIVEN] Dimension value 'Project','TOYOTA' is blocked
+      ExpectedErrorMessage[2] := CreateVendBlockedDimensionValue(DimensionValue,VendorNo);
+      ExpectedErrorMessage[5] := ExpectedErrorMessage[2];
+      ExpectedErrorMessage[6] := NothingToPostErr;
+      SourceDimRecID[2] := DimensionValue.RECORDID;
+      SourceFieldNo[2] := DimensionValue.FIELDNO(Blocked);
+      SourceDimRecID[5] := SourceDimRecID[2];
+      SourceFieldNo[5] := SourceFieldNo[2];
+
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      PurchHeaderToPost(PurchHeader);
+      SetArray(ContextDimRecID,1,3,PurchHeader.RECORDID);
+      // [GIVEN] Purchase Order '1003', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      PurchHeaderToPost(PurchHeader);
+      SetArray(ContextDimRecID,4,6,PurchHeader.RECORDID);
+
+      // [WHEN] Post two Sales Orders '1002' and '1003' as a batch
+      LibraryErrorMessage.TrapErrorMessages;
+      PurchHeader.SETRANGE("Buy-from Vendor No.",VendorNo);
+      PurchBatchPostMgt.RunWithUI(PurchHeader,2,'');
+
+      // [THEN] Opened page "Error Messages" with six lines, where 2 are 'Nothing to post.':
+      // [THEN] 3 lines for 'Purchase Header: Order, 1002' and 3 lines for 'Purchase Header: Order, 1003'
+      VerifyHeaderDimErrors(ContextDimRecID,6,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T250_PurchHeaderPrepmtWithBlockedDimensionValue@77();
+    VAR
+      GLAccount@1002 : Record 15;
+      PurchHeader@1000 : Record 38;
+      PurchLine@1003 : Record 39;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ContextDimRecID@1006 : ARRAY [10] OF RecordID;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      SourceFieldNo@1008 : ARRAY [10] OF Integer;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two errors for blocked dimension value.
+      Initialize;
+      // [GIVEN] Vendor 'A'
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,GLAccount."Gen. Posting Type"::Purchase);
+      VendorNo :=
+        LibraryPurchase.CreateVendorWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      // [GIVEN] Dimension value 'Department','ADM' is blocked
+      ExpectedErrorMessage[1] := CreateVendBlockedDimensionValue(DimensionValue[1],VendorNo);
+      SourceDimRecID[1] := DimensionValue[1].RECORDID;
+      SourceFieldNo[1] := DimensionValue[1].FIELDNO(Blocked);
+      ExpectedErrorMessage[2] := ExpectedErrorMessage[1];
+      SourceDimRecID[2] := DimensionValue[1].RECORDID;
+      SourceFieldNo[2] := SourceFieldNo[1];
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A', "Prepayment %" is 100
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::"G/L Account",GLAccount."No.",1);
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));
+      PurchLine.VALIDATE("Prepayment %",100);
+      PurchLine.MODIFY(TRUE);
+      ContextDimRecID[1] := PurchHeader.RECORDID;
+      ContextDimRecID[2] := PurchLine.RECORDID;
+
+      // [WHEN] Post prepayment Invoice
+      PostPurchPrepmtDocument(PurchHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages" with two lines, where "Error Message" is 'Dimension Department is blocked'
+      // [THEN] 1st line: "Context" is 'Purchase Header: Order, 1002'; "Source" is 'Dimension Value: Department, ADM'
+      // [THEN] 2nd line: "Context" is 'Purchase Line: Order, 1002, 10000'; "Source" is 'Dimension Value: Department, ADM'
+      VerifyHeaderDimErrors(ContextDimRecID,2,ExpectedErrorMessage,SourceDimRecID,SourceFieldNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE T251_PurchLinesPrepmtWithBlockedDimensionAndCombination@78();
+    VAR
+      GLAccount@1010 : Record 15;
+      PurchHeader@1000 : Record 38;
+      PurchLine@1002 : Record 39;
+      Dimension@1009 : Record 348;
+      DimensionCombination@1003 : Record 350;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      SourceDimRecID@1005 : ARRAY [10] OF RecordID;
+      LineRecID@1006 : ARRAY [10] OF RecordID;
+      VendorNo@1004 : Code[20];
+      ExpectedErrorMessage@1007 : ARRAY [10] OF Text;
+      DimSetID@1008 : ARRAY [2] OF Integer;
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment]
+      // [SCENARIO] Failed posting opens "Error Messages" page that contains two lines for blocked dimension and combination used in two document lines.
+      Initialize;
+      // [GIVEN] Combination of 'Area' and 'Purchaseperson' dimensions is blocked
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimensionCombination(
+        DimensionCombination,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+      ExpectedErrorMessage[1] :=
+        STRSUBSTNO(DimCombBlockedErr,DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      SourceDimRecID[1] := DimensionCombination.RECORDID;
+      DimSetID[1] := GetDimensionSetID(DimensionValue);
+      // [GIVEN] Dimension 'Department' is blocked
+      CLEAR(DimensionValue);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+      ExpectedErrorMessage[2] := SetDimensionBlocked(DimensionValue[3]."Dimension Code",Dimension);
+      SourceDimRecID[2] := Dimension.RECORDID;
+      DimSetID[2] := GetDimensionSetID(DimensionValue);
+
+      // [GIVEN] Vendor 'A'
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,GLAccount."Gen. Posting Type"::Purchase);
+      VendorNo :=
+        LibraryPurchase.CreateVendorWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      // [GIVEN] Purchase Order '1004', where "Sell-To Vendor No." is 'A', "Prepayment %" is 100
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::"G/L Account",GLAccount."No.",1);
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));
+      PurchLine.VALIDATE("Prepayment %",100);
+      // [GIVEN] Dimensions 'Area' and 'Purchaseperson' are set in the first line.
+      PurchLine.VALIDATE("Dimension Set ID",DimSetID[1]);
+      PurchLine.MODIFY(TRUE);
+      LineRecID[1] := PurchLine.RECORDID;
+      // [GIVEN] Dimensions 'Department' is set in the second line.
+      PurchLine."Line No." += 10000;
+      PurchLine.VALIDATE("Dimension Set ID",DimSetID[2]);
+      PurchLine.INSERT;
+      LineRecID[2] := PurchLine.RECORDID;
+      COMMIT;
+
+      // [WHEN] Post prepayment Invoice
+      PostPurchPrepmtDocument(PurchHeader);
+
+      // [THEN] Error message is <blank>
+      Assert.ExpectedError('');
+      // [THEN] Opened page "Error Messages", where are two lines:
+      // [THEN] 1st line: Error message is 'Dimensions Area and Purchaseperson cannot be used concurrently'; "Context" is 'Purchase Line: Order, 1004, 10000'
+      // [THEN] 2nd line: Error message is 'Dimension Department is blocked'; "Context" is 'Purchase Line: Order, 1004, 20000'
+      VerifyLineDimErrors(LineRecID,2,ExpectedErrorMessage,SourceDimRecID);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T500_DimErrorsOpensDimValuesPageByDrilldown@6();
+    VAR
+      DimensionValue@1004 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      SalesHeader@1002 : Record 36;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1000 : TestPage 700;
+      DimensionValuesPage@1005 : TestPage 537;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO] Drilldown on "Source" opens "Dimension Values" page focused on the source record
+      Initialize;
+      // [GIVEN] Blocked Dimension Value 'Dimension Value: Department, ADM'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.BlockDimensionValue(DimensionValue);
+      // [GIVEN] Dim error, where "Source" = 'Dimension Value: Department, ADM'
+      TempErrorMessage.VALIDATE("Context Record ID",SalesHeader.RECORDID);
+      TempErrorMessage.VALIDATE("Record ID",DimensionValue.RECORDID);
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      DimensionValuesPage.TRAP;
+      ErrorMessagesPage.Source.DRILLDOWN;
+      // [THEN] "Dimension Values" page is open
+      Assert.AreEqual(DimensionValue.Code,DimensionValuesPage.Code.VALUE,'Dim Value Code');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T501_DimErrorsOpensDefaultDimsPageByDrilldown@5();
+    VAR
+      DefaultDimension@1004 : Record 352;
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1002 : TestPage 700;
+      DefaultDimensionsPage@1006 : TestPage 540;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO] Drilldown on "Source" opens "Default Dimensions" page focused on the source record
+      Initialize;
+      // [GIVEN] Default Dimension 'Default Dimension: Department, ADM'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimension(
+        DefaultDimension,DATABASE::Customer,LibrarySales.CreateCustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      // [GIVEN] Dim error, where "Source" = 'Default Dimension: Department, ADM'
+      TempErrorMessage.VALIDATE("Record ID",DefaultDimension.RECORDID);
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      DefaultDimensionsPage.TRAP;
+      ErrorMessagesPage.Source.DRILLDOWN;
+
+      // [THEN] "Default Dimensions" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DefaultDimension."Dimension Code",DefaultDimensionsPage."Dimension Code".VALUE,'Default Dim Code');
+      Assert.IsFalse(DefaultDimensionsPage.NEXT,'should be no second line');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T502_DimErrorsOpensDimensionsPageByDrilldown@29();
+    VAR
+      Dimension@1004 : Record 348;
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1002 : TestPage 700;
+      DimensionsPage@1006 : TestPage 536;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO] Drilldown on "Source" opens "Dimensions" page focused on the source record
+      Initialize;
+      // [GIVEN] Dimension 'Dimension: Department'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      Dimension.GET(DimensionValue."Dimension Code");
+
+      // [GIVEN] Dim error, where "Source" = 'Dimension: Department'
+      TempErrorMessage.VALIDATE("Record ID",Dimension.RECORDID);
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      DimensionsPage.TRAP;
+      ErrorMessagesPage.Source.DRILLDOWN;
+
+      // [THEN] "Dimensions" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(Dimension.Code,DimensionsPage.Code.VALUE,'Default Dim Code');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T503_DimErrorsOpensDimCombPageByDrilldown@40();
+    VAR
+      Dimension@1004 : Record 348;
+      DimensionCombination@1000 : Record 350;
+      DimensionValue@1005 : ARRAY [2] OF Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      ErrorMessages@1002 : Page 700;
+      ErrorMessagesPage@1006 : TestPage 700;
+      DimensionCombinations@1007 : TestPage 538;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO] Drilldown on "Source" opens "Dimension Combinations" page focused on the source record
+      Initialize;
+      // [GIVEN]  All dimension combinations with 'Department' are 'Limited'
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      Dimension.SETFILTER(Code,'<>%1',DimensionValue[1]."Dimension Code");
+      Dimension.FINDSET;
+      REPEAT
+        LibraryDimension.CreateDimensionCombination(DimensionCombination,DimensionValue[1]."Dimension Code",Dimension.Code);
+      UNTIL Dimension.NEXT = 0;
+      // [GIVEN] 'Dimension Combination: Department, Project' is blocked.
+      DimensionCombination.GET(DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code");
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      DimensionCombination.MODIFY;
+
+      // [GIVEN] Dim error, where "Source" = 'Dimension Combination: Department, Project'
+      TempErrorMessage.VALIDATE("Record ID",DimensionCombination.RECORDID);
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      DimensionCombinations.TRAP;
+      ErrorMessagesPage.Source.DRILLDOWN;
+
+      // [THEN] "Dimension Combinations" page is open, where "Code" = 'Department', Column1 is 'Blocked', Column2 is empty.
+      DimensionCombinations.MatrixForm.FIRST;
+      Assert.AreEqual(
+        DimensionValue[1]."Dimension Code",DimensionCombinations.MatrixForm.Code.VALUE,'Combination Dim Code');
+      Assert.AreEqual(
+        FORMAT(DimensionCombination."Combination Restriction"),DimensionCombinations.MatrixForm.Field1.VALUE,'Column1');
+      Assert.AreEqual('',DimensionCombinations.MatrixForm.Field2.VALUE,'Column2');
+      Assert.IsFalse(DimensionCombinations.MatrixForm.NEXT,'should be one record in matrix');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T504_DimErrorsOpensDimValueCombPageByDrilldown@41();
+    VAR
+      DimensionCombination@1001 : Record 350;
+      DimensionValue@1005 : ARRAY [2] OF Record 349;
+      DimensionValueCombination@1000 : Record 351;
+      TempErrorMessage@1006 : TEMPORARY Record 700;
+      ErrorMessages@1003 : Page 700;
+      ErrorMessagesPage@1004 : TestPage 700;
+      MyDimValueCombinations@1007 : TestPage 9252;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO] Drilldown on "Source" opens "Dimensions" page focused on the source record
+      Initialize;
+      // [GIVEN] Dimension Value Combination: Department,ADM,Project,TOYOTA
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+      LibraryDimension.CreateDimValueCombination(
+        DimensionValueCombination,
+        DimensionValue[1]."Dimension Code",DimensionValue[2]."Dimension Code",
+        DimensionValue[1].Code,DimensionValue[2].Code);
+
+      // [GIVEN] Dim error, where "Source" = 'Dimension Value Combination: Department,ADM,Project,TOYOTA'
+      TempErrorMessage.VALIDATE("Record ID",DimensionValueCombination.RECORDID);
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      MyDimValueCombinations.TRAP;
+      ErrorMessagesPage.Source.DRILLDOWN;
+
+      // [THEN] "MyDim Value Combinations" page is open, where "Code" = 'ADM', Column1 is 'Blocked', Column2 is empty
+      MyDimValueCombinations.MatrixForm.FIRST;
+      Assert.AreEqual(
+        DimensionValue[1].Code,MyDimValueCombinations.MatrixForm.Code.VALUE,'Dim Combination Value Code');
+      DimensionCombination."Combination Restriction" := DimensionCombination."Combination Restriction"::Blocked;
+      Assert.AreEqual(
+        FORMAT(DimensionCombination."Combination Restriction"),MyDimValueCombinations.MatrixForm.Field1.VALUE,'Column1');
+      Assert.AreEqual('',MyDimValueCombinations.MatrixForm.Field2.VALUE,'Column2');
+      Assert.IsFalse(MyDimValueCombinations.MatrixForm.NEXT,'should be one record in matrix');
+    END;
+
+    [Test]
+    [HandlerFunctions(DocDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T510_DimErrorsOpensSalesDocDimsPageByDrilldownIfDimRecBlank@14();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      SalesHeader@1007 : Record 36;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1002 : TestPage 700;
+      CustomerNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Sales]
+      // [SCENARIO] Drilldown on "Source" will open "Edit Dimension Set Entries" Page of the source document
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+
+      // [GIVEN] Dim error, where "Source Record ID" = 'Sales Header:Order,1002', "Source" is blank, "Table Number" is 349.
+      TempErrorMessage.VALIDATE("Context Record ID",SalesHeader.RECORDID);
+      TempErrorMessage.VALIDATE("Record ID",DimensionValue.RECORDID);
+      CLEAR(TempErrorMessage."Record ID");
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      ErrorMessagesPage.Source.DRILLDOWN;
+
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T511_DimErrorsOpensSalesDocDimsPageByDrilldown@13();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      SalesHeader@1007 : Record 36;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1000 : TestPage 700;
+      CustomerNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Sales]
+      // [SCENARIO] Drilldown on "Description" will open "Edit Dimension Set Entries" Page of the source document
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+
+      // [GIVEN] Dim error, where "Context Record ID" = 'Sales Header:Order,1002', "Table Number" := 351
+      TempErrorMessage.VALIDATE("Context Record ID",SalesHeader.RECORDID);
+      TempErrorMessage."Table Number" := DATABASE::"Dimension Value Combination";
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Description"
+      ErrorMessagesPage.Description.DRILLDOWN;
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocLineDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T512_DimErrorsOpensSalesLineDimsPageByDrilldown@58();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      SalesHeader@1007 : Record 36;
+      SalesLine@1002 : Record 37;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1000 : TestPage 700;
+      CustomerNo@1006 : Code[20];
+      DimSetID@1004 : Integer;
+    BEGIN
+      // [FEATURE] [UI] [Sales]
+      // [SCENARIO] Drilldown on "Description" will open "Edit Dimension Set Entries" Page of the source document line
+      Initialize;
+      // [GIVEN] Customer 'A', where dimension value 'Department','ADM' is default
+      CustomerNo := CreateCustDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Invoice '1002', where "Sell-To Customer No." is 'A'
+      LibrarySales.CreateSalesInvoiceForCustomerNo(SalesHeader,CustomerNo);
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      DimSetID := SalesLine."Dimension Set ID";
+      // [GIVEN] Dim error, where "Context Record ID" = 'Sales Line:Invoice,1002,10000', "Table Number" := 352
+      TempErrorMessage.VALIDATE("Context Record ID",SalesLine.RECORDID);
+      TempErrorMessage."Table Number" := DATABASE::"Default Dimension";
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Description"
+      ErrorMessagesPage.Description.DRILLDOWN;
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocLineDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+      // [THEN] Dimension Set is updated on the line
+      SalesLine.FIND;
+      Assert.AreNotEqual(DimSetID,SalesLine."Dimension Set ID",'Dim Set ID must be changed');
+    END;
+
+    [Test]
+    [HandlerFunctions(DocDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T520_DimErrorsOpensPurchDocDimsPageByDrilldownIfDimRecBlank@35();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      PurchHeader@1007 : Record 38;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1002 : TestPage 700;
+      VendorNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Purchase]
+      // [SCENARIO] Drilldown on "Source" will open "Edit Dimension Set Entries" Page of the source document
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Sales Order '1002', where "Sell-To Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+
+      // [GIVEN] Dim error, where "Context Record ID" = 'Purchase Header:Order,1002', "Source" is blank, "Table Number" is 349
+      TempErrorMessage.VALIDATE("Context Record ID",PurchHeader.RECORDID);
+      TempErrorMessage.VALIDATE("Record ID",DimensionValue.RECORDID);
+      CLEAR(TempErrorMessage."Record ID");
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Source"
+      ErrorMessagesPage.Source.DRILLDOWN;
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T521_DimErrorsOpensPurchDocDimsPageByDrilldown@36();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      PurchHeader@1007 : Record 38;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1000 : TestPage 700;
+      VendorNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Purchase]
+      // [SCENARIO] Drilldown on "Description" will open "Edit Dimension Set Entries" Page of the source document
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Purchase Order '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+
+      // [GIVEN] Dim error, where "Context Record ID" = 'Purchase Header:Order,1002', "Table Number" := 348
+      TempErrorMessage.VALIDATE("Context Record ID",PurchHeader.RECORDID);
+      TempErrorMessage."Table Number" := DATABASE::Dimension;
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Description"
+      ErrorMessagesPage.Description.DRILLDOWN;
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocLineDimsModalPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T522_DimErrorsOpensPurchLineDimsPageByDrilldown@60();
+    VAR
+      DimensionValue@1005 : Record 349;
+      TempErrorMessage@1003 : TEMPORARY Record 700;
+      PurchHeader@1007 : Record 38;
+      PurchLine@1002 : Record 39;
+      ErrorMessages@1001 : Page 700;
+      ErrorMessagesPage@1000 : TestPage 700;
+      VendorNo@1006 : Code[20];
+      DimSetID@1004 : Integer;
+    BEGIN
+      // [FEATURE] [UI] [Purchase]
+      // [SCENARIO] Drilldown on "Description" will open "Edit Dimension Set Entries" Page of the source document line
+      Initialize;
+      // [GIVEN] Vendor 'A', where dimension value 'Department','ADM' is default
+      VendorNo := CreateVendDefaultDimensionValue(DimensionValue);
+      // [GIVEN] Purchase Invoice '1002', where "Buy-from Vendor No." is 'A'
+      LibraryPurchase.CreatePurchaseInvoiceForVendorNo(PurchHeader,VendorNo);
+      PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+      PurchLine.FINDFIRST;
+      DimSetID := PurchLine."Dimension Set ID";
+      // [GIVEN] Dim error, where "Context Record ID" = 'Purchase Line:Invoice,1002,10000', "Table Number" := 350.
+      TempErrorMessage.VALIDATE("Context Record ID",PurchLine.RECORDID);
+      TempErrorMessage."Table Number" := DATABASE::"Dimension Combination";
+      TempErrorMessage.INSERT;
+
+      // [GIVEN] Open ErrorMessages page
+      ErrorMessages.SetRecords(TempErrorMessage);
+      ErrorMessagesPage.TRAP;
+      ErrorMessages.RUN;
+
+      // [WHEN] Drill Down on "Description"
+      ErrorMessagesPage.Description.DRILLDOWN;
+      // [THEN] "Edit Dimension Set Entries" page is open, where "Dimension Code" = 'Department'
+      Assert.AreEqual(DimensionValue."Dimension Code",LibraryVariableStorage.DequeueText,'Doc Dim Code'); // from DocDimsModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+      // [THEN] Dimension Set is updated on the line
+      PurchLine.FIND;
+      Assert.AreNotEqual(DimSetID,PurchLine."Dimension Set ID",'Dim Set ID must be changed');
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Check Dimensions On Posting");
+      LibraryErrorMessage.Clear;
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Check Dimensions On Posting");
+      LibraryApplicationArea.EnableEssentialSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdatePrepaymentAccounts;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Check Dimensions On Posting");
+    END;
+
+    LOCAL PROCEDURE AddDimValueInSet@42(VAR TempDimSetEntry@1000 : TEMPORARY Record 480;DimCode@1001 : Code[20];DimValue@1002 : Code[20]);
+    BEGIN
+      TempDimSetEntry.RESET;
+      TempDimSetEntry.FINDLAST;
+      TempDimSetEntry."Dimension Code" := DimCode;
+      TempDimSetEntry."Dimension Value Code" := DimValue;
+      TempDimSetEntry."Dimension Value ID" += 1;
+      TempDimSetEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE ChangeDimValueInSet@32(VAR TempDimSetEntry@1000 : TEMPORARY Record 480;DimCode@1001 : Code[20];DimValue@1002 : Code[20]);
+    BEGIN
+      TempDimSetEntry.RESET;
+      TempDimSetEntry.SETRANGE("Dimension Code",DimCode);
+      TempDimSetEntry.FINDFIRST;
+      TempDimSetEntry."Dimension Value Code" := DimValue;
+      TempDimSetEntry.MODIFY;
+      TempDimSetEntry.RESET;
+    END;
+
+    LOCAL PROCEDURE CreateCustBlockedDimensionValue@50(VAR DimensionValue@1000 : Record 349;CustomerNo@1001 : Code[20]) ExpectedErrorMessage : Text;
+    VAR
+      DefaultDimension@1003 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension,CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      LibraryDimension.BlockDimensionValue(DimensionValue);
+      ExpectedErrorMessage :=
+        STRSUBSTNO(DimValueBlockedErr,DimensionValue.TABLECAPTION,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateCustDefaultDimensionValue@63(VAR DimensionValue@1001 : Record 349) CustomerNo : Code[20];
+    VAR
+      DefaultDimension@1000 : Record 352;
+    BEGIN
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension,CustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateVendBlockedDimensionValue@53(VAR DimensionValue@1000 : Record 349;VendorNo@1001 : Code[20]) ExpectedErrorMessage : Text;
+    VAR
+      DefaultDimension@1003 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension,VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      LibraryDimension.BlockDimensionValue(DimensionValue);
+      ExpectedErrorMessage :=
+        STRSUBSTNO(DimValueBlockedErr,DimensionValue.TABLECAPTION,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateVendDefaultDimensionValue@65(VAR DimensionValue@1000 : Record 349) VendorNo : Code[20];
+    VAR
+      DefaultDimension@1001 : Record 352;
+    BEGIN
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionVendor(
+        DefaultDimension,VendorNo,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE GetDimensionSetID@52(DimensionValue@1000 : ARRAY [3] OF Record 349) : Integer;
+    VAR
+      DimSetEntry@1004 : Record 480;
+      TempDimSetEntry@1002 : TEMPORARY Record 480;
+      DimMgt@1001 : Codeunit 408;
+      i@1003 : Integer;
+      NextID@1005 : Integer;
+    BEGIN
+      DimSetEntry.SETCURRENTKEY("Dimension Value ID");
+      IF DimSetEntry.FINDLAST THEN
+        NextID := DimSetEntry."Dimension Value ID";
+      FOR i := 1 TO 3 DO
+        IF DimensionValue[i]."Dimension Code" <> '' THEN BEGIN
+          NextID += 1;
+          TempDimSetEntry."Dimension Code" := DimensionValue[i]."Dimension Code";
+          TempDimSetEntry."Dimension Value Code" := DimensionValue[i].Code;
+          TempDimSetEntry."Dimension Value ID" := NextID;
+          TempDimSetEntry.INSERT;
+        END;
+      EXIT(DimMgt.GetDimensionSetID(TempDimSetEntry));
+    END;
+
+    LOCAL PROCEDURE PostPurchDocument@11(PurchHeader@1000 : Record 38;CodeunitID@1001 : Integer);
+    BEGIN
+      PurchHeaderToPost(PurchHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      PurchHeader.SendToPosting(CodeunitID);
+    END;
+
+    LOCAL PROCEDURE PostPurchPrepmtDocument@17(PurchHeader@1000 : Record 38);
+    VAR
+      PurchPostPrepmtYesNo@1002 : Codeunit 445;
+    BEGIN
+      PurchHeaderToPost(PurchHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      PurchPostPrepmtYesNo.PostPrepmtInvoiceYN(PurchHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE PreviewPurchDocument@19(PurchHeader@1000 : Record 38);
+    VAR
+      PurchPostYesNo@1002 : Codeunit 91;
+    BEGIN
+      PurchHeaderToPost(PurchHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      PurchPostYesNo.Preview(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE PurchHeaderToPost@9(VAR PurchHeader@1000 : Record 38);
+    BEGIN
+      PurchHeader.Receive := TRUE;
+      PurchHeader.Invoice := TRUE;
+      PurchHeader.MODIFY;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE PostSalesDocument@1(SalesHeader@1000 : Record 36;CodeunitID@1001 : Integer);
+    BEGIN
+      SalesHeaderToPost(SalesHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      SalesHeader.SendToPosting(CodeunitID);
+    END;
+
+    LOCAL PROCEDURE PostSalesPrepmtDocument@83(SalesHeader@1000 : Record 36);
+    VAR
+      SalesPostPrepaymentYesNo@1002 : Codeunit 443;
+    BEGIN
+      SalesHeaderToPost(SalesHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      SalesPostPrepaymentYesNo.PostPrepmtInvoiceYN(SalesHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE PreviewSalesDocument@7(SalesHeader@1000 : Record 36);
+    VAR
+      SalesPostYesNo@1002 : Codeunit 81;
+    BEGIN
+      SalesHeaderToPost(SalesHeader);
+      LibraryErrorMessage.TrapErrorMessages;
+      SalesPostYesNo.Preview(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE SalesHeaderToPost@8(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      SalesHeader.Ship := TRUE;
+      SalesHeader.Invoice := TRUE;
+      SalesHeader.MODIFY;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SetDimensionBlocked@80(DimCode@1000 : Code[20];VAR Dimension@1001 : Record 348) ExpectedErrorMessage : Text;
+    BEGIN
+      Dimension.GET(DimCode);
+      LibraryDimension.BlockDimension(Dimension);
+      ExpectedErrorMessage := STRSUBSTNO(DimensionBlockedErr,DimCode);
+    END;
+
+    LOCAL PROCEDURE SetNotAllowedDimensionValueType@70(VAR DimensionValue@1000 : Record 349;VAR ExpectedErrorMessage@1001 : Text);
+    BEGIN
+      DimensionValue."Dimension Value Type" := DimensionValue."Dimension Value Type"::Heading;
+      DimensionValue.MODIFY;
+      ExpectedErrorMessage :=
+        STRSUBSTNO(DimValueNotAllowedErr,DimensionValue."Dimension Code",DimensionValue.Code,DimensionValue."Dimension Value Type");
+    END;
+
+    LOCAL PROCEDURE SetArray@34(VAR RecID@1000 : ARRAY [10] OF RecordID;FromIndex@1001 : Integer;ToIndex@1002 : Integer;Value@1003 : RecordID);
+    VAR
+      i@1004 : Integer;
+    BEGIN
+      FOR i := FromIndex TO ToIndex DO
+        RecID[i] := Value;
+    END;
+
+    LOCAL PROCEDURE VerifyHeaderDimError@73(ContextRecID@1000 : RecordID;SourceRecID@1003 : RecordID;SourceFieldNo@1004 : Integer;ExpectedErrorMessage@1002 : ARRAY [10] OF Text);
+    VAR
+      TempErrorMessage@1001 : TEMPORARY Record 700;
+    BEGIN
+      LibraryErrorMessage.GetErrorMessages(TempErrorMessage);
+      Assert.RecordCount(TempErrorMessage,2);
+      TempErrorMessage.FINDFIRST;
+      TempErrorMessage.TESTFIELD("Message Type",TempErrorMessage."Message Type"::Error);
+      TempErrorMessage.TESTFIELD(Description,ExpectedErrorMessage[1]);
+      TempErrorMessage.TESTFIELD("Context Record ID",ContextRecID);
+      TempErrorMessage.TESTFIELD("Record ID",SourceRecID);
+      TempErrorMessage.TESTFIELD("Field Number",SourceFieldNo);
+      // the last error is "There is nothing to post."
+      TempErrorMessage.FINDLAST;
+      TempErrorMessage.TESTFIELD(Description,NothingToPostErr);
+    END;
+
+    LOCAL PROCEDURE VerifyHeaderDimErrors@64(RecID@1000 : ARRAY [10] OF RecordID;ErrorCount@1005 : Integer;ExpectedErrorMessage@1002 : ARRAY [10] OF Text;SourceDimRecID@1004 : ARRAY [10] OF RecordID;SourceFieldNo@1001 : ARRAY [10] OF Integer);
+    VAR
+      TempErrorMessage@1007 : TEMPORARY Record 700;
+      i@1006 : Integer;
+    BEGIN
+      LibraryErrorMessage.GetErrorMessages(TempErrorMessage);
+      Assert.RecordCount(TempErrorMessage,ErrorCount);
+      i := 0;
+      TempErrorMessage.FINDSET;
+      REPEAT
+        i += 1;
+        Assert.ExpectedMessage(ExpectedErrorMessage[i],TempErrorMessage.Description);
+        Assert.AreEqual(RecID[i],TempErrorMessage."Context Record ID",'Context Record ID' + FORMAT(i));
+        Assert.AreEqual(SourceDimRecID[i],TempErrorMessage."Record ID",'Record ID' + FORMAT(i));
+        Assert.AreEqual(SourceFieldNo[i],TempErrorMessage."Field Number",'Field Number' + FORMAT(i));
+      UNTIL TempErrorMessage.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyLineDimErrors@62(LineRecID@1007 : ARRAY [10] OF RecordID;ErrorCount@1005 : Integer;ExpectedErrorMessage@1002 : ARRAY [10] OF Text;SourceDimRecID@1004 : ARRAY [10] OF RecordID);
+    VAR
+      TempErrorMessage@1008 : TEMPORARY Record 700;
+      i@1006 : Integer;
+    BEGIN
+      LibraryErrorMessage.GetErrorMessages(TempErrorMessage);
+      Assert.RecordCount(TempErrorMessage,ErrorCount);
+      i := 0;
+      TempErrorMessage.FINDSET;
+      REPEAT
+        i += 1;
+        Assert.ExpectedMessage(ExpectedErrorMessage[i],TempErrorMessage.Description);
+        Assert.AreEqual(LineRecID[i],TempErrorMessage."Context Record ID",'Context Record ID' + FORMAT(i));
+        Assert.AreEqual(SourceDimRecID[i],TempErrorMessage."Record ID",'Record ID' + FORMAT(i));
+      UNTIL (TempErrorMessage.NEXT = 0) OR (i = ErrorCount);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DocDimsModalPageHandler@15(VAR EditDimensionSetEntriesPage@1000 : TestPage 480);
+    BEGIN
+      LibraryVariableStorage.Enqueue(EditDimensionSetEntriesPage."Dimension Code".VALUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DocLineDimsModalPageHandler@56(VAR EditDimensionSetEntriesPage@1000 : TestPage 480);
+    VAR
+      DimensionValue@1001 : Record 349;
+    BEGIN
+      LibraryVariableStorage.Enqueue(EditDimensionSetEntriesPage."Dimension Code".VALUE);
+      // add another dimension with value to change the dimension set id.
+      EditDimensionSetEntriesPage.NEW;
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      EditDimensionSetEntriesPage."Dimension Code".VALUE(DimensionValue."Dimension Code");
+      EditDimensionSetEntriesPage.DimensionValueCode.VALUE(DimensionValue.Code);
+      EditDimensionSetEntriesPage.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmYesHandler@30(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterCheckSalesDoc)]
+    LOCAL PROCEDURE OnAfterCheckSalesDoc@24(VAR SalesHeader@1000 : Record 36;CommitIsSuppressed@1001 : Boolean;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean);
+    BEGIN
+      ERROR(OnAfterCheckDocErr);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterCheckPurchDoc)]
+    LOCAL PROCEDURE OnAfterCheckPurchDoc@31(VAR PurchHeader@1000 : Record 38;CommitIsSupressed@1001 : Boolean;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean);
+    BEGIN
+      ERROR(OnAfterCheckDocErr);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

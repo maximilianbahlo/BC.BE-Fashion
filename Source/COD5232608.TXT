@@ -1,0 +1,34 @@
+﻿OBJECT Codeunit 5232608 T_5901_ServiceItemLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=10:23:58;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5901,OnBeforeValidateEvent,"Vendor Item No.")]
+    LOCAL PROCEDURE OnBeforeValidateVendorItemNo_FN@5079200(VAR Rec@5079200 : Record 5901;VAR xRec@5079201 : Record 5901;CurrFieldNo@5079202 : Integer);
+    VAR
+      ServiceItemLineFunctions_LC@5079203 : Codeunit 5232560;
+    BEGIN
+      // beterna CLI 16.08.19
+      ServiceItemLineFunctions_LC.OnBeforeValidateVendorItemNo_FN(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.08.19 Objekt angelegt, Code-Isolierung: FN-Code aus TAB5901 "Service Item Line" in COD5232560 ausgelagert
+    }
+    END.
+  }
+}
+

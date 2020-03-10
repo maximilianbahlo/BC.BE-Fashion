@@ -1,0 +1,90 @@
+﻿OBJECT Codeunit 5232613 T_5876_PhysInvtOrderLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.19;
+    Time=16:34:18;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Item No.")]
+    LOCAL PROCEDURE OnAfterValidateItemNo_FN@5079200(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 19.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidateItemNo_FN(Rec);
+    END;
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Variant Code")]
+    LOCAL PROCEDURE OnAfterValidateVariantCode_FN@5079201(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 19.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidateVariantCode_FN(Rec);
+    END;
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Location Code")]
+    LOCAL PROCEDURE OnAfterValidateLocationCode_FN@5079202(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 19.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidateLocationCode_FN(Rec);
+    END;
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Unit Cost")]
+    LOCAL PROCEDURE OnAfterValidateUnitCost_FN@5079203(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 19.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidateUnitCost_FN(Rec);
+    END;
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Pos. Qty. (Base)")]
+    LOCAL PROCEDURE OnAfterValidatePosQtyBase_FN@5079204(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 21.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
+    END;
+
+    [EventSubscriber(Table,5876,OnAfterValidateEvent,"Neg. Qty. (Base)")]
+    LOCAL PROCEDURE OnAfterValidateNegQtyBase_FN@5079205(VAR Rec@5079200 : Record 5876;VAR xRec@5079201 : Record 5876;CurrFieldNo@5079202 : Integer);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna CLI 21.08.19
+      PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,408,OnBeforeGetDefaultDimID)]
+    LOCAL PROCEDURE OnCreateDim_FN@5079206(VAR PhysInvtOrderLine@5079202 : Record 5876;VAR TableID@5079200 : ARRAY [10] OF Integer;VAR No@5079201 : ARRAY [10] OF Code[20]);
+    VAR
+      PhysInvtOrderLineFunct_LC@5079203 : Codeunit 5138723;
+    BEGIN
+      // beterna KWE 05.09.2019
+      PhysInvtOrderLineFunct_LC.OnCreateDim_FN(PhysInvtOrderLine,TableID,No);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 19.08.19 Objekt angelegt, FN-Code aus TAB5876 "Phys. Invt. Order Line" in COD5138723 "Phys. Invt. Order Line Funct" ausgelagert
+      beterna CLI 21.08.19 FN-Code aus TAB5876 "Phys. Invt. Order Line" in COD5138723 "Phys. Invt. Order Line Funct" ausgelagert
+      beterna KWE 05.09.2019 "OnCreateDim_FN" angelegt
+    }
+    END.
+  }
+}
+

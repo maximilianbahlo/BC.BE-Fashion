@@ -1,0 +1,1637 @@
+﻿OBJECT Codeunit 136131 Service Demand Overview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Demand Overview]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryJob@1003 : Codeunit 131920;
+      DescriptionText@1010 : TextConst 'ENU=NTF_TEST_NTF_TEST';
+      NoDataForExecutionError@1009 : TextConst 'ENU=No service item has a non-blocked customer and non-blocked item. Execution stops.';
+      LibraryService@1004 : Codeunit 131902;
+      LibraryInventory@1015 : Codeunit 132201;
+      LibraryWarehouse@1014 : Codeunit 132204;
+      LibraryPurchase@1013 : Codeunit 130512;
+      ShipmentDateDocumentError@1006 : TextConst 'ENU=No Sales Line found with sales order no %1.';
+      LibrarySales@1016 : Codeunit 130509;
+      DemandOverviewAllFilter@1017 : TextConst 'ENU=All Demand';
+      DemandOverviewSaleFilter@1018 : TextConst 'ENU=Sale';
+      LibraryPlanning@1012 : Codeunit 132203;
+      LibraryManufacturing@1021 : Codeunit 132202;
+      LibraryAssembly@1022 : Codeunit 132207;
+      LibraryRandom@1023 : Codeunit 130440;
+      ItemNo@1008 : Code[20];
+      NoDate@1019 : Integer;
+      NeededDateBlankErrorText@1020 : TextConst 'ENU="Validation error for Field: Needed by Date,  Message = ''Needed by Date must have a value in Service Line: Document Type=Order, Document No.=%1, Line No.=10000. It cannot be zero or empty.''"';
+      IsInitialized@1000 : Boolean;
+      ReceiptDateDocumentError@1001 : TextConst 'ENU=No Purchase Line found with sales order no %1.';
+      LineCountError@1007 : TextConst 'ENU=No. of Lines in %1 must be equal to %2.';
+      OriginalQuantity@1011 : Decimal;
+
+    LOCAL PROCEDURE Initialize@6();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Service Demand Overview");
+      // Clear the needed globals
+      ClearGlobals;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Service Demand Overview");
+
+      // Setup demonstration data
+      LibraryService.SetupServiceMgtNoSeries;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      // Set the Stockout warning to checked in receivables setup
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Service Demand Overview");
+    END;
+
+    [Test]
+    PROCEDURE StartDateNoEndDateQtySumCheck@74();
+    VAR
+      Item@1011 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      FirstPurchaseQuantity@1000 : Integer;
+      SecondPurchaseQuantity@1001 : Integer;
+      FirstSaleQuantity@1002 : Integer;
+      SecondSaleQuantity@1003 : Integer;
+      PurchaseOrderNo@1004 : Code[20];
+      ExpectedRows@1005 : Integer;
+      SalesOrderNo@1006 : Code[20];
+      QuantitySum@1012 : Integer;
+      ActualRowCount@1013 : Integer;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Sales demand, start date filter, no end date. Set start date = W - 5. All supply and demand should be shown. The quantity sum should be 4.
+      Initialize;
+      FirstPurchaseQuantity := LibraryRandom.RandIntInRange(3,12);
+      SecondPurchaseQuantity := LibraryRandom.RandIntInRange(3,7);
+      FirstSaleQuantity := FirstPurchaseQuantity - 2;
+      SecondSaleQuantity := SecondPurchaseQuantity - 2;
+      ExpectedRows := 7;
+
+      // [GIVEN] Create Supply and demand.
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      PurchaseOrderNo := CreatePurchaseSupply(Item."No.",FirstPurchaseQuantity);
+      CreatePurchaseSupplyAfter(Item."No.",SecondPurchaseQuantity,GetReceiptDate(PurchaseOrderNo));
+      SalesOrderNo := CreateSalesDemand(Item."No.",FirstSaleQuantity);
+      CreateSalesDemandAfter(Item."No.",SecondSaleQuantity,GetShipmentDate(SalesOrderNo));
+
+      // [WHEN] Open Demand overview and set the needed fields.
+      DemandOverview.OPENEDIT;
+      SetItemOnlyFilter(DemandOverview,Item."No.");
+      DemandOverview.Calculate.INVOKE;
+
+      // [THEN] The number of rows returned and the total sum of quantities returned matches.
+      ActualRowCount := 0;
+      REPEAT
+        IF NOT DemandOverview.ISEXPANDED THEN
+          DemandOverview.EXPAND(TRUE);
+        IF DemandOverview.QuantityText.VALUE <> '' THEN
+          QuantitySum := QuantitySum + DemandOverview.QuantityText.ASINTEGER;
+        ActualRowCount := ActualRowCount + 1;
+      UNTIL NOT DemandOverview.NEXT;
+
+      Assert.AreEqual(FirstPurchaseQuantity + SecondPurchaseQuantity - FirstSaleQuantity - SecondSaleQuantity,QuantitySum,
+        'Sum of quantities of all lines');
+      Assert.AreEqual(ExpectedRows,ActualRowCount,'No. of expected rows match');
+    END;
+
+    [Test]
+    PROCEDURE StartDateEndFilterTests@2();
+    VAR
+      Item@1011 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      SalesOrderNo@1004 : Code[20];
+      PurchaseQuantity@1000 : Integer;
+      SaleQuantity@1002 : Integer;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO] Sales demand, Supply on workdate, Demand on workdate, workdate + 1, workdate + 2. Start date and end date are both before supply and demand.
+
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(100);
+      SaleQuantity := PurchaseQuantity;
+
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      CreatePurchaseSupply(Item."No.",PurchaseQuantity);
+
+      // [GIVEN] Create one row of supply on work date.
+      // [GIVEN] Create one row of Demand on work date,work date + 1, work date + 2.
+      SalesOrderNo := CreateSalesDemand(Item."No.",SaleQuantity);
+      SalesOrderNo := CreateSalesDemandAfter(Item."No.",SaleQuantity,GetShipmentDate(SalesOrderNo));
+      SalesOrderNo := CreateSalesDemandAfter(Item."No.",SaleQuantity,GetShipmentDate(SalesOrderNo));
+
+      // [WHEN] Open demand overview
+      DemandOverview.OPENVIEW;
+
+      // [THEN] When Start Date and end date are before supply and demand no lines are shown.
+      // [THEN] When Start date before supply and demand, end Date on workdate + 1, 6 lines are shown.
+      // [THEN] When Start Date on workdate + 1 and end date is blank, 5 lines are shown.
+      // [THEN] When Start Date and end date are after supply and demand no lines are shown.
+      // [THEN] When Start Date and end date are blank all lines (8) are shown.
+      SetAndVerifyDateFilters(DemandOverview,Item."No.",-10,-8,NoDate,0);
+      SetAndVerifyDateFilters(DemandOverview,Item."No.",-10,1,NoDate,6);
+      SetAndVerifyDateFilters(DemandOverview,Item."No.",1,NoDate,NoDate,5);
+      SetAndVerifyDateFilters(DemandOverview,Item."No.",10,20,NoDate,0);
+      SetAndVerifyDateFilters(DemandOverview,Item."No.",NoDate,NoDate,NoDate,8);
+    END;
+
+    [Test]
+    PROCEDURE SupplyDemandAllDemandTypes@75();
+    VAR
+      Item@1011 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      PurchaseQuantity@1000 : Integer;
+      SaleQuantity@1002 : Integer;
+      JobQuantity@1001 : Integer;
+      ServiceQuantity@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Service] [Job]
+      // [SCENARIO] The demand overview page should contain one line of each category.
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandIntInRange(11,15);
+      SaleQuantity := LibraryRandom.RandInt(3);
+      JobQuantity := LibraryRandom.RandInt(7);
+      ServiceQuantity := PurchaseQuantity - SaleQuantity - JobQuantity;
+
+      // [GIVEN] Create supply, Create demand of types sales, service, job.
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      CreatePurchaseSupply(Item."No.",PurchaseQuantity);
+      CreateJobDemand(Item."No.",JobQuantity);
+      CreateServiceDemand(Item."No.",ServiceQuantity);
+      CreateSalesDemand(Item."No.",SaleQuantity);
+
+      // [WHEN] open demand overview page. Set filter on item no and all demand types only.
+      DemandOverview.OPENEDIT;
+      SetItemOnlyFilter(DemandOverview,Item."No.");
+      DemandOverview.Calculate.INVOKE;
+
+      // [THEN] The number of rows returned and the sum of quantities returned.
+      VerifyOverviewLineQuantities(DemandOverview,'Sales',1,-SaleQuantity);
+      VerifyOverviewLineQuantities(DemandOverview,'Job',1,-JobQuantity);
+      VerifyOverviewLineQuantities(DemandOverview,'Service',1,-ServiceQuantity);
+      VerifyOverviewLineQuantities(DemandOverview,'Purchase',1,PurchaseQuantity);
+    END;
+
+    [Test]
+    PROCEDURE SupplyDemandUnusedItemFilter@111();
+    VAR
+      Item@1011 : Record 27;
+      UnusedItem@1005 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      Quantity@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Service] [Job]
+      // [SCENARO] When running demand overview for the unused item, no lines should be shown.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(12);
+
+      // [GIVEN] Create demand of types job, sales, service for item 1.
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      CreatePurchaseSupply(Item."No.",Quantity);
+      CreateJobDemand(Item."No.",Quantity);
+      CreateServiceDemand(Item."No.",Quantity);
+      CreateSalesDemand(Item."No.",Quantity);
+
+      // [WHEN] Run demand overview for item 2.
+      CreateItem(UnusedItem,Item."Reordering Policy"::" ");
+      DemandOverview.OPENEDIT;
+      SetItemOnlyFilter(DemandOverview,UnusedItem."No.");
+      DemandOverview.Calculate.INVOKE;
+
+      // [THEN] No lines are returned when no supply and demand have been created.
+      Assert.AreEqual(0,CountOverviewGridLines(DemandOverview),'Verify no rows are listed when filtering on a unused Item');
+    END;
+
+    [Test]
+    PROCEDURE SupplyDemandLocationFilter@30();
+    VAR
+      Item@1011 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      Quantity@1000 : Integer;
+      LocationCode@1001 : Code[10];
+    BEGIN
+      // [FEATURE] [Sales] [Service] [Job]
+      // [SCENARO] When running demand overview without location limitation, all lines should be shown. When running demand overview for a location without supply or demand, no lines should be shown.
+
+      Initialize;
+      Quantity := LibraryRandom.RandInt(12);
+
+      // [GIVEN] Create demand of types job, sales, service for item in location A.
+      LocationCode := CreateLocation;
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      CreatePurchaseSupplyAtLocation(Item."No.",Quantity,LocationCode);
+      CreateJobDemandAtLocation(Item."No.",Quantity,LocationCode);
+      CreateServiceDemandAtLocation(Item."No.",Quantity,LocationCode);
+      CreateSalesDemandAtLocation(Item."No.",Quantity,LocationCode);
+
+      // [WHEN] Run demand overview for Location B.
+      DemandOverview.OPENEDIT;
+      SetItemOnlyFilter(DemandOverview,Item."No.");
+      DemandOverview.LocationFilter.VALUE(FORMAT(CreateLocation));
+      DemandOverview.Calculate.INVOKE;
+
+      // [THEN] No lines are returned when no supply and demand have been created in location B.
+      Assert.AreEqual(0,CountOverviewGridLines(DemandOverview),'Verify no rows are listed when filtering on a unused Location');
+    END;
+
+    [Test]
+    PROCEDURE SupplyDemandSameVariantFilter@32();
+    VAR
+      Item@1011 : Record 27;
+      DemandOverview@1008 : TestPage 5830;
+      Quantity@1000 : Integer;
+      ActualRowsCount@1001 : Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Service] [Job]
+      // [SCENARIO] When running demand overview without variant filter or for variant 1, all lines should be shown. When running demand overview for another variant, no lines should be shown.
+
+      Initialize;
+      Quantity := LibraryRandom.RandInt(12);
+
+      // [GIVEN] Create Supply and Demand to Variant no. 1
+      CreateItemWithVariants(Item);
+      CreatePurchaseSupplyForVariant(Item."No.",Quantity,1);
+      CreateJobDemandForVariant(Item."No.",Quantity,1);
+      CreateServiceDemandForVariant(Item."No.",Quantity,1);
+      CreateSalesDemandForVariant(Item."No.",Quantity,1);
+
+      // [WHEN] Open Demand Overview and set Demand to Variant no. 1 and count lines (count1).
+      // [WHEN] Open Demand Overview and set Demand to Variant no. 2 and count lines (count2) .
+      DemandOverview.OPENEDIT;
+      SetItemOnlyFilter(DemandOverview,Item."No.");
+      DemandOverview.VariantFilter.VALUE(FORMAT(GetVariant(Item."No.",1)));
+      DemandOverview.Calculate.INVOKE;
+      ActualRowsCount := CountOverviewGridLines(DemandOverview);
+      DemandOverview.VariantFilter.VALUE(FORMAT(GetVariant(Item."No.",2)));
+      DemandOverview.Calculate.INVOKE;
+
+      // [THEN] count1 matches the no. of supply and demand lines created.
+      // [THEN] count2 is zero as no lines have been created for variant 2.
+      Assert.AreEqual(0,CountOverviewGridLines(DemandOverview),'Verify no rows are listed when filtering on a unused variant');
+      Assert.AreEqual(6,ActualRowsCount,'Verify rows are listed when filtering on a used variant');
+    END;
+
+    [Test]
+    PROCEDURE ServiceOrderBlankNeededByDate@65();
+    VAR
+      Item@1011 : Record 27;
+      ServiceLines@1008 : TestPage 5905;
+      PurchaseQuantity@1000 : Integer;
+      ServiceQuantity@1002 : Integer;
+      PurchaseOrderNo@1004 : Code[20];
+      ServiceOrderNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [Service]
+      // [SCENARIO] Service demand, start date filter, no end date. Set start date = W - 5. All supply and demand should be shown. The quantity sum should be 4.
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandIntInRange(2,10);
+      ServiceQuantity := LibraryRandom.RandInt(PurchaseQuantity - 1);
+
+      // [GIVEN] Create suppply and  service demand.
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      PurchaseOrderNo := CreatePurchaseSupply(Item."No.",PurchaseQuantity);
+      CreatePurchaseSupplyAfter(Item."No.",PurchaseQuantity,GetReceiptDate(PurchaseOrderNo));
+
+      // [WHEN] Edit the needed by date in Service line and blank it.
+      ServiceOrderNo := CreateServiceDemand(Item."No.",ServiceQuantity);
+      OpenFirstServiceLines(ServiceLines,ServiceOrderNo);
+      ServiceLines.FIRST;
+      ASSERTERROR ServiceLines."Needed by Date".VALUE := '';
+
+      // [THEN] The validation error text is displayed and matches expected.
+      Assert.AreEqual(
+        STRSUBSTNO(NeededDateBlankErrorText,ServiceOrderNo),FORMAT(GETLASTERRORTEXT),
+        'Verify operation was cancelled and right error message is displayed');
+    END;
+
+    [Test]
+    PROCEDURE CalculatePlanForServiceAndJobDemand@3();
+    VAR
+      Item@1001 : Record 27;
+      Quantity@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Job] [Service]
+      // [SCENARIO] Check Planning Lines for Sevice and Job Demand using Reordering Policy as Order after running Calculate Regenerative Plan.
+
+      // [GIVEN] Create Item with Reordering Policy as Order, Create demand for Service and Job.
+      Initialize;
+      Quantity := LibraryRandom.RandDec(10,2);
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      CreateJobDemand(Item."No.",Quantity);
+      CreateServiceDemand(Item."No.",Quantity);
+
+      // [WHEN] Calculate Regenerative Plan. Using Random Date for Order Date.
+      LibraryPlanning.CalcRegenPlanForPlanWksh(Item,WORKDATE,WORKDATE);
+
+      // [THEN] Verify: Verify Planning Worksheet Lines.
+      VerifyRequisitionLine(Item."No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandler)]
+    PROCEDURE ReservationForServiceAndJobDemand@5();
+    VAR
+      Item@1004 : Record 27;
+      RequisitionLine@1003 : Record 246;
+    BEGIN
+      // [FEATURE] [Job] [Service] [Planning Worksheet] [Reservation] [Reordering Policy]
+      // [SCENARIO] Check Planning Lines Reservation for Sevice and Job Demand using Reordering Policy as Order after running Calculate Regenerative Plan.
+
+      // [GIVEN] Create Item with Reordering Policy as Order, Create demand for Service and Job, Calculate Regenerative Plan. Using Random Date for Order Date.
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No.";  // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+      LibraryPlanning.CalcRegenPlanForPlanWksh(Item,WORKDATE,WORKDATE);
+
+      // [WHEN] Filter Planning Worksheet Lines for Item and run Reserve.
+      FilterRequisitionLine(RequisitionLine,Item."No.");
+      RequisitionLine.ShowReservation;
+
+      // [THEN] Demand is fully reserved
+      // Verification Done on ReservationPageHandler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationActionsPageHandler,AvailableJobPlanningLinesPageHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemand@49();
+    VAR
+      Item@1004 : Record 27;
+      RequisitionLine@1003 : Record 246;
+    BEGIN
+      // [FEATURE] [Job] [Planning Worksheet] [Reservation] [Reordering Policy]
+      // [SCENARIO] Check Available Job Planning Lines and Reservation Entries from Reservation using Reordering Policy as Order after running Calculate Regenerative Plan.
+
+      // [GIVEN] Create Item with Reordering Policy as Order, Create demand for Service and Job, Calculate Regenerative Plan. Using Random Date for Order Date.
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+      LibraryPlanning.CalcRegenPlanForPlanWksh(Item,WORKDATE,WORKDATE);
+
+      // [WHEN] Filter Planning Worksheet Lines for Item and run Reserve.
+      FilterRequisitionLine(RequisitionLine,Item."No.");
+      RequisitionLine.ShowReservation;
+
+      // [THEN] Demand is fully reserved
+      // Verification Done on AvailableJobPlanningLinesPageHandler and ReservationEntriesPageHandler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndPurchaseSupply@88();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Job Planning Lines" page when demand is Job Planning Line, and supply - Purchase Order
+
+      Initialize;
+      // [GIVEN] Job planning line and purchase order for the same item "I" with quantity "X"
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      // [WHEN] Open "Available - Job Planning Lines" page and run "Reserve" action
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Full supply quantity is reserved
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationActionsPageHandler,AvailableServiceLinesPageHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemand@14();
+    VAR
+      Item@1004 : Record 27;
+      RequisitionLine@1003 : Record 246;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Service Line, and supply - Purchase Order
+
+      // [GIVEN] Create Item with Reordering Policy as Order, Create demand for Service and Job, Calculate Regenerative Plan. Using Random Date for Order Date.
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+      LibraryPlanning.CalcRegenPlanForPlanWksh(Item,WORKDATE,WORKDATE);
+
+      // [WHEN] Filter Planning Worksheet Lines for Item and run Reserve.
+      FilterRequisitionLine(RequisitionLine,Item."No.");
+      RequisitionLine.ShowReservation;
+
+      // [THEN] Demand is fully reserved
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesCancelReservationPageHandler,ConfirmTrueHandler)]
+    PROCEDURE ReservationQuantityForJobDemandCancelReservation@72();
+    VAR
+      Item@1004 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Reservation]
+      // [SCENARIO] Cancel reservation from "Available - Job Planning Lines" page
+
+      // [GIVEN] Create Item "I" and job demand for this item
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      // [GIVEN] Create purchase supply for item "I" and autoreserve it.
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+      AutoReservePurchaseLine(PurchaseLine,OriginalQuantity);
+
+      // [WHEN] Open "Available - Job Planning Lines" page and cancel reservation
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Reserved quantity is 0
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesCancelReservationPageHandler,ConfirmTrueHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandCancelReservation@69();
+    VAR
+      Item@1004 : Record 27;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Reservation]
+      // [SCENARIO] Cancel reservation from "Available - Service Lines" page
+
+      // [GIVEN] Create Item "I" and service demand for this item
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      // [GIVEN] Create purchase order for item "I" and autoreserve it.
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+      AutoReservePurchaseLine(PurchaseLine,OriginalQuantity);
+
+      // [WHEN] Open "Available - Service Lines" page and cancel reservation
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Reserved quantity is 0
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndPurchaseSupply@39();
+    VAR
+      Item@1004 : Record 27;
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Service Line, and supply - Purchase Order
+
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      PurchaseLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndSalesReturnSupplyReserveFromSupply@59();
+    VAR
+      Item@1004 : Record 27;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - ServiceLines] [Service] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Service Line, and supply - Sales Return Order
+
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::"Return Order",'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      SalesLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableSalesLinesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndSalesReturnSupplyReserveFromDemand@67();
+    VAR
+      Item@1004 : Record 27;
+      ServiceLine@1002 : Record 5902;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Sales Lines] [Sales] [Service] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Sales Lines" page when demand is Service Line, and supply - Sales Return Order
+
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      FindServiceLine(ServiceLine,ServiceLine."Document Type"::Order,CreateServiceDemand(Item."No.",OriginalQuantity));
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::"Return Order",'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      ServiceLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndSalesReturnSupplyReserveFromSupply@68();
+    VAR
+      Item@1004 : Record 27;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Sales Return] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Job Planning Lines" page when demand is Job Planning Line, and supply - Sales Return Order
+
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::"Return Order",'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      SalesLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableSalesLinesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndSalesReturnSupplyReserveFromDemand@55();
+    VAR
+      Item@1001 : Record 27;
+      JobPlanningLine@1000 : Record 1003;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Sales Lines] [Job] [Sales Return] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Sales Lines" page when demand is Job Planning Line, and supply - Sales Return Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      JobPlanningLine.SETRANGE("Job No.",CreateJobDemand(Item."No.",OriginalQuantity));
+      JobPlanningLine.FINDFIRST;
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::"Return Order",'',ItemNo,OriginalQuantity,'',WORKDATE);
+      JobPlanningLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailablePurchaseLinesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndPurchaseSupplyReserveFromDemand@24();
+    VAR
+      Item@1000 : Record 27;
+      ServiceLine@1003 : Record 5902;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Purchase Lines] [Service] [Purchase] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Purchase Lines" page when demand is Service Line, and supply - Purchase Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      FindServiceLine(ServiceLine,ServiceLine."Document Type"::Order,CreateServiceDemand(Item."No.",OriginalQuantity));
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+      ServiceLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailablePurchaseLinesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndPurchaseSupplyReserveFromDemand@54();
+    VAR
+      Item@1000 : Record 27;
+      JobPlanningLine@1003 : Record 1003;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Purchase Lines] [Job] [Purchase] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Purchase Lines" page when demand is Job Planning Line, and supply - Purchase Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      JobPlanningLine.SETRANGE("Job No.",CreateJobDemand(Item."No.",OriginalQuantity));
+      JobPlanningLine.FINDFIRST;
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+      JobPlanningLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndProdOrderSupplyReserveFromSupply@78();
+    VAR
+      Item@1000 : Record 27;
+      ProductionOrder@1001 : Record 5405;
+      ProdOrderLine@1002 : Record 5406;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Production] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Sercice Line, and supply - Production Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      CreateAndRefreshProductionOrder(ProductionOrder,Item."No.",OriginalQuantity);
+      FindProdOrderLine(ProdOrderLine,ProductionOrder.Status,ProductionOrder."No.");
+
+      ProdOrderLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndProdOrderSupplyReserveFromSupply@80();
+    VAR
+      Item@1000 : Record 27;
+      ProductionOrder@1002 : Record 5405;
+      ProdOrderLine@1001 : Record 5406;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Production] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Job Planning Lines" page when demand is Job Planning Line, and supply - Production Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      CreateAndRefreshProductionOrder(ProductionOrder,Item."No.",OriginalQuantity);
+      FindProdOrderLine(ProdOrderLine,ProductionOrder.Status,ProductionOrder."No.");
+
+      ProdOrderLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableProdOrderLinesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndProdOrderSupplyReserveFromDemand@83();
+    VAR
+      Item@1000 : Record 27;
+      ProductionOrder@1001 : Record 5405;
+      ServiceLine@1002 : Record 5902;
+    BEGIN
+      // [FEATURE] [Available - Prod. Order Lines] [Production] [Service] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Prod. Order Lines" page when demand is Service Line, and supply - Production Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      FindServiceLine(ServiceLine,ServiceLine."Document Type"::Order,CreateServiceDemand(Item."No.",OriginalQuantity));
+
+      CreateAndRefreshProductionOrder(ProductionOrder,Item."No.",OriginalQuantity);
+
+      ServiceLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableProdOrderLinesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndProdOrderSupplyReserveFromDemand@81();
+    VAR
+      Item@1000 : Record 27;
+      ProductionOrder@1002 : Record 5405;
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      // [FEATURE] [Available - Prod. Order Lines] [Production] [Job] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Prod. Order Lines" page when demand is Job Planning Line, and supply - Production Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      JobPlanningLine.SETRANGE("Job No.",CreateJobDemand(Item."No.",OriginalQuantity));
+      JobPlanningLine.FINDFIRST;
+
+      CreateAndRefreshProductionOrder(ProductionOrder,Item."No.",OriginalQuantity);
+
+      JobPlanningLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler,ReservationPageHandlerAvailableToReserve,AvailableServiceLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndTransferSupplyReserveFromSupply@28();
+    VAR
+      Item@1000 : Record 27;
+      TransferLine@1002 : Record 5741;
+      FromLocation@1003 : Record 14;
+      ToLocation@1004 : Record 14;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Transfer] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Service Line, and supply - Transfer Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+      CreateServiceDemandBasis(Item."No.",OriginalQuantity,ToLocation.Code,'',WORKDATE);
+      CreateTransferOrder(TransferLine,FromLocation.Code,ToLocation.Code,Item."No.",OriginalQuantity);
+
+      TransferLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler,ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndTransferSupplyReserveFromSupply@22();
+    VAR
+      Item@1000 : Record 27;
+      TransferLine@1002 : Record 5741;
+      FromLocation@1003 : Record 14;
+      ToLocation@1004 : Record 14;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Transfer] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Job Planning Lines" page when demand is Job Planning Line, and supply - Transfer Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+
+      CreateJobDemandAtBasis(Item."No.",OriginalQuantity,ToLocation.Code,'',WORKDATE);
+      CreateTransferOrder(TransferLine,FromLocation.Code,ToLocation.Code,Item."No.",OriginalQuantity);
+
+      TransferLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableTransferLinesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndTransferSupplyReserveFromDemand@62();
+    VAR
+      Item@1000 : Record 27;
+      TransferLine@1002 : Record 5741;
+      FromLocation@1003 : Record 14;
+      ToLocation@1004 : Record 14;
+      ServiceLine@1006 : Record 5902;
+    BEGIN
+      // [FEATURE] [Available - Transfer Lines] [Service] [Transfer] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Transfer Lines" page when demand is Service Line, and supply - Transfer Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+
+      FindServiceLine(
+        ServiceLine,ServiceLine."Document Type"::Order,
+        CreateServiceDemandBasis(Item."No.",OriginalQuantity,ToLocation.Code,'',WORKDATE));
+      CreateTransferOrder(TransferLine,FromLocation.Code,ToLocation.Code,Item."No.",OriginalQuantity);
+
+      ServiceLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableTransferLinesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndTransferSupplyReserveFromDemand@61();
+    VAR
+      Item@1000 : Record 27;
+      TransferLine@1002 : Record 5741;
+      FromLocation@1003 : Record 14;
+      ToLocation@1004 : Record 14;
+      JobPlanningLine@1006 : Record 1003;
+    BEGIN
+      // [FEATURE] [Available - Transfer Lines] [Job] [Transfer] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Transfer Lines" page when demand is Job Planning Line, and supply - Transfer Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+
+      JobPlanningLine.SETRANGE("Job No.",CreateJobDemandAtBasis(Item."No.",OriginalQuantity,ToLocation.Code,'',WORKDATE));
+      JobPlanningLine.FINDFIRST;
+
+      CreateTransferOrder(TransferLine,FromLocation.Code,ToLocation.Code,Item."No.",OriginalQuantity);
+
+      JobPlanningLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndAssemblySupplyReserveFromSupply@42();
+    VAR
+      Item@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+    BEGIN
+      // [FEATURE] [Available - Service Lines] [Service] [Assembly] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Service Lines" page when demand is Service Line, and supply - Assembly Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",'',OriginalQuantity,'');
+      AssemblyHeader.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesReservePageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndAssemblySupplyReserveFromSupply@38();
+    VAR
+      Item@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Assembly] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Job Planning Lines" page when demand is Job Planning Line, and supply - Assembly Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",'',OriginalQuantity,'');
+      AssemblyHeader.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableAssemblyHeadersPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandAndAssemblySupplyReserveFromDemand@76();
+    VAR
+      Item@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+      ServiceLine@1002 : Record 5902;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines] [Service] [Assembly] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Assembly Lines" page when demand is Service Line, and supply - Assembly Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      FindServiceLine(
+        ServiceLine,ServiceLine."Document Type"::Order,CreateServiceDemand(Item."No.",OriginalQuantity));
+
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",'',OriginalQuantity,'');
+      ServiceLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableAssemblyHeadersPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandAndAssemblySupplyReserveFromDemand@73();
+    VAR
+      Item@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+      JobPlanningLine@1002 : Record 1003;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines] [Job] [Assembly] [Reservation]
+      // [SCENARIO] Item can be reserved from "Available - Assembly Lines" page when demand is Job Planning Line, and supply - Assembly Order
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+
+      JobPlanningLine.SETRANGE("Job No.",CreateJobDemand(Item."No.",OriginalQuantity));
+      JobPlanningLine.FINDFIRST;
+
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",'',OriginalQuantity,'');
+      JobPlanningLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableJobPlanningLinesDrillDownPageHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReservationQuantityForJobDemandDrillDownReservEntries@57();
+    VAR
+      Item@1004 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Reservation]
+      // [SCENARIO] Drill down "Current Reserve Quantity" in "Available - Job Planning Lines" shows correct reserved quantity
+
+      // [GIVEN] Create item "I" with job planning demand and purchase supply, quantity = "X". Autoreserve supply
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateJobDemand(Item."No.",OriginalQuantity);
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      AutoReservePurchaseLine(PurchaseLine,OriginalQuantity);
+
+      // [WHEN] Open "Available - Job Planning Lines" page and run drill down action in "Current Reserved Quantity" field
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Total quantity in reservation entries = "X"
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandlerAvailableToReserve,AvailableServiceLinesDrillDownPageHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReservationQuantityForServiceDemandDrillDownReservEntries@53();
+    VAR
+      Item@1004 : Record 27;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Job Planning Lines] [Job] [Reservation]
+      // [SCENARIO] Drill down "Current Reserve Quantity" in "Available - Job Planning Lines" shows correct reserved quantity
+
+      // [GIVEN] Create item "I" with service demand and purchase supply, quantity = "X". Autoreserve supply
+      Initialize;
+      CreateItem(Item,Item."Reordering Policy"::Order);
+      ItemNo := Item."No."; // Assigning global variables as required in Page Handler.
+      OriginalQuantity := LibraryRandom.RandDec(10,2);
+      CreateServiceDemand(Item."No.",OriginalQuantity);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,OriginalQuantity,'',WORKDATE);
+
+      AutoReservePurchaseLine(PurchaseLine,OriginalQuantity);
+
+      // [WHEN] Open "Available - Service Lines" page and run drill down action in "Current Reserved Quantity" field
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Total quantity in reservation entries = "X"
+    END;
+
+    LOCAL PROCEDURE AddBiasToWorkDate@56(DateBias@1000 : Integer) : Date;
+    VAR
+      TheDate@1002 : Date;
+      BiasString@1001 : DateFormula;
+    BEGIN
+      TheDate := WORKDATE;
+      IF DateBias <> 0 THEN BEGIN
+        EVALUATE(BiasString,'<' + FORMAT(DateBias) + 'D>');
+        TheDate := CALCDATE(BiasString,TheDate);
+      END;
+      EXIT(TheDate);
+    END;
+
+    LOCAL PROCEDURE AutoReservePurchaseLine@87(PurchaseLine@1001 : Record 39;Quantity@1003 : Decimal);
+    VAR
+      ReservMgt@1000 : Codeunit 99000845;
+      FullAutoReservation@1002 : Boolean;
+    BEGIN
+      ReservMgt.SetPurchLine(PurchaseLine);
+      ReservMgt.AutoReserve(FullAutoReservation,'',WORKDATE,Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE ClearGlobals@7();
+    BEGIN
+      // Clear all global variables
+      NoDate := -10000;
+      ItemNo := '';
+      OriginalQuantity := 0;
+    END;
+
+    LOCAL PROCEDURE ClearDemandTypeAndNoFilter@27(DemandOverview@1000 : TestPage 5830);
+    BEGIN
+      DemandOverview.DemandType.VALUE(DemandOverviewAllFilter);
+      DemandOverview.DemandType.VALUE(DemandOverviewSaleFilter);
+      DemandOverview.DemandNoCtrl.VALUE('');
+      DemandOverview.DemandType.VALUE(DemandOverviewAllFilter);
+    END;
+
+    LOCAL PROCEDURE CountOverviewGridLines@116(DemandOverview@1002 : TestPage 5830) : Integer;
+    VAR
+      RowsCount@1001 : Integer;
+    BEGIN
+      RowsCount := 0;
+      DemandOverview.FIRST;
+      IF DemandOverview."Item No.".VALUE = '' THEN
+        EXIT(RowsCount);
+      REPEAT
+        IF NOT DemandOverview.ISEXPANDED THEN
+          DemandOverview.EXPAND(TRUE);
+        RowsCount := RowsCount + 1;
+      UNTIL NOT DemandOverview.NEXT;
+
+      DemandOverview.FIRST;
+      EXIT(RowsCount);
+    END;
+
+    LOCAL PROCEDURE CreateAndRefreshProductionOrder@99(VAR ProductionOrder@1000 : Record 5405;ItemNo@1001 : Code[20];Quantity@1002 : Decimal);
+    BEGIN
+      LibraryManufacturing.CreateProductionOrder(
+        ProductionOrder,ProductionOrder.Status::Released,ProductionOrder."Source Type"::Item,ItemNo,Quantity);
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@12(VAR Item@1000 : Record 27;ReorderingPolicy@1001 : Option);
+    BEGIN
+      // Creates a new item. Wrapper for the library method.
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Reordering Policy",ReorderingPolicy);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateLocation@15() : Code[10];
+    VAR
+      Location@1001 : Record 14;
+    BEGIN
+      // Creates a new Location. Wrapper for the library method.
+      LibraryWarehouse.CreateLocation(Location);
+      EXIT(Location.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyBasis@36(ItemNo@1008 : Code[20];Quantity@1000 : Integer;LocationCode@1006 : Code[10];VariantCode@1003 : Code[10];ReceiptDate@1001 : Date) : Code[20];
+    VAR
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      // Creates a Purchase order for the given item.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Quantity);
+      PurchaseLine.VALIDATE(Quantity,Quantity);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.VALIDATE("Variant Code",VariantCode);
+      PurchaseLine.VALIDATE("Expected Receipt Date",ReceiptDate);
+      PurchaseLine.MODIFY;
+      EXIT(PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupply@25(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,ItemQuantity,'','',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyAtLocation@13(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer;LocationCode@1000 : Code[10]) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item at the specified location.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,ItemQuantity,LocationCode,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyForVariant@45(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer;VariantNo@1000 : Integer) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,ItemQuantity,'',GetVariant(ItemNo,VariantNo),WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyAfter@26(ItemNo@1004 : Code[20];Quantity@1000 : Integer;ReceiptDate@1001 : Date) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item After a source document date.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,Quantity,'','',CALCDATE('<+1D>',ReceiptDate)));
+    END;
+
+    LOCAL PROCEDURE CreateServiceDemandBasis@1(ItemNo@1001 : Code[20];ItemQty@1000 : Decimal;LocationCode@1009 : Code[10];VariantCode@1010 : Code[10];NeededBy@1008 : Date) : Code[20];
+    VAR
+      ServiceItem@1007 : Record 5940;
+      ServiceHeader@1004 : Record 5900;
+      ServiceItemLine@1003 : Record 5901;
+      ServiceLine@1002 : Record 5902;
+    BEGIN
+      FindServiceItem(ServiceItem);
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Order,ServiceItem."Customer No.");
+      ServiceHeader.VALIDATE("Bill-to Name",DescriptionText);
+      ServiceHeader.MODIFY;
+
+      LibraryService.CreateServiceItemLine(ServiceItemLine,ServiceHeader,ServiceItem."No.");
+      ServiceItemLine.VALIDATE("Line No.",10000);
+      ServiceItemLine.MODIFY;
+
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,ServiceLine.Type::Item,ItemNo);
+      ServiceLine.SetHideReplacementDialog(TRUE);
+      ServiceLine.VALIDATE(Quantity,ItemQty);
+      ServiceLine.VALIDATE("Location Code",LocationCode);
+      ServiceLine.VALIDATE("Variant Code",VariantCode);
+      ServiceLine.VALIDATE("Needed by Date",NeededBy);
+      ServiceLine.VALIDATE("Variant Code",VariantCode);
+      ServiceLine.MODIFY;
+
+      EXIT(ServiceHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateServiceDemand@40(ItemNo@1003 : Code[20];Quantity@1000 : Decimal) : Code[20];
+    BEGIN
+      EXIT(CreateServiceDemandBasis(ItemNo,Quantity,'','',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateServiceDemandForVariant@71(ItemNo@1004 : Code[20];Quantity@1000 : Integer;VariantNo@1002 : Integer) : Code[20];
+    BEGIN
+      EXIT(CreateServiceDemandBasis(ItemNo,Quantity,'',GetVariant(ItemNo,VariantNo),WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateServiceDemandAtLocation@70(ItemNo@1004 : Code[20];Quantity@1000 : Integer;LocationCode@1002 : Code[10]) : Code[20];
+    BEGIN
+      EXIT(CreateServiceDemandBasis(ItemNo,Quantity,LocationCode,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandAtBasis@31(ItemNo@1002 : Code[20];ItemQuantity@1001 : Decimal;LocationCode@1003 : Code[10];VariantCode@1006 : Code[10];PlanDate@1010 : Date) : Code[20];
+    VAR
+      Job@1000 : Record 167;
+      JobTaskLine@1004 : Record 1001;
+      JobPlanningLine@1005 : Record 1003;
+      DocumentNo@1007 : Code[20];
+    BEGIN
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE("Apply Usage Link",TRUE);
+      Job.VALIDATE("Description 2",DescriptionText);
+      Job.MODIFY;
+
+      // Job Task Line:
+      LibraryJob.CreateJobTask(Job,JobTaskLine);
+      JobTaskLine.MODIFY;
+
+      // Job Planning Line:
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,
+        JobPlanningLine.Type::Item,JobTaskLine,JobPlanningLine);
+
+      JobPlanningLine.VALIDATE("Planning Date",PlanDate);
+      JobPlanningLine.VALIDATE("Usage Link",TRUE);
+
+      DocumentNo := DELCHR(FORMAT(TODAY),'=','-/') + '_' + DELCHR(FORMAT(TIME),'=',':');
+      JobPlanningLine.VALIDATE("Document No.",DocumentNo);
+      JobPlanningLine.VALIDATE("No.",ItemNo);
+      JobPlanningLine.VALIDATE("Location Code",LocationCode);
+      JobPlanningLine.VALIDATE("Variant Code",VariantCode);
+      JobPlanningLine.VALIDATE(Quantity,ItemQuantity);
+      JobPlanningLine.MODIFY;
+
+      EXIT(Job."No.");
+    END;
+
+    LOCAL PROCEDURE CreateJobDemand@79(ItemNo@1002 : Code[20];ItemQuantity@1001 : Decimal) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,ItemQuantity,'','',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandAtLocation@33(ItemNo@1002 : Code[20];ItemQuantity@1001 : Integer;LocationCode@1003 : Code[10]) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,ItemQuantity,LocationCode,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandForVariant@47(ItemNo@1002 : Code[20];ItemQuantity@1001 : Integer;VariantNo@1003 : Integer) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,ItemQuantity,'',GetVariant(ItemNo,VariantNo),WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateItemWithVariants@35(VAR Item@1000 : Record 27);
+    VAR
+      ItemVariantA@1001 : Record 5401;
+      ItemVariantB@1002 : Record 5401;
+    BEGIN
+      // Creates a new item with a variant.
+      CreateItem(Item,Item."Reordering Policy"::" ");
+      LibraryInventory.CreateItemVariant(ItemVariantA,Item."No.");
+      ItemVariantA.VALIDATE(Description,Item.Description);
+      ItemVariantA.MODIFY;
+      LibraryInventory.CreateItemVariant(ItemVariantB,Item."No.");
+      ItemVariantB.VALIDATE(Description,Item.Description);
+      ItemVariantB.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateSalesDemandBasis@11(ItemNo@1008 : Code[20];Quantity@1000 : Integer;LocationCode@1006 : Code[10];VariantCode@1005 : Code[10];ShipDate@1001 : Date) : Code[20];
+    VAR
+      SalesLine@1003 : Record 37;
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      // Creates a sales order for the given item.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      SalesLine.VALIDATE("Location Code",LocationCode);
+      SalesLine.VALIDATE("Shipment Date",ShipDate);
+      SalesLine.VALIDATE("Variant Code",VariantCode);
+      SalesLine.MODIFY;
+      EXIT(SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDemand@10(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer) : Code[20];
+    BEGIN
+      // Creates a sales order for the given item.
+      EXIT(CreateSalesDemandBasis(ItemNo,ItemQuantity,'','',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateSalesDemandAfter@9(ItemNo@1004 : Code[20];Quantity@1000 : Integer;ShipDate@1001 : Date) : Code[20];
+    BEGIN
+      // Creates sales order after a source document date.
+      EXIT(CreateSalesDemandBasis(ItemNo,Quantity,'','',CALCDATE('<+1D>',ShipDate)));
+    END;
+
+    LOCAL PROCEDURE CreateSalesDemandAtLocation@16(ItemNo@1004 : Code[20];Quantity@1000 : Integer;LocationCode@1003 : Code[10]) : Code[20];
+    BEGIN
+      // Creates sales order for a specific item at a specified date.
+      EXIT(CreateSalesDemandBasis(ItemNo,Quantity,LocationCode,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateSalesDemandForVariant@48(ItemNo@1004 : Code[20];Quantity@1000 : Integer;VariantNo@1003 : Integer) : Code[20];
+    BEGIN
+      // Creates sales order for a specific item at a specified date.
+      EXIT(CreateSalesDemandBasis(ItemNo,Quantity,'',GetVariant(ItemNo,VariantNo),WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateTransferOrder@92(VAR TransferLine@1001 : Record 5741;FromLocationCode@1002 : Code[10];ToLocationCode@1003 : Code[10];ItemNo@1005 : Code[20];Quantity@1006 : Decimal);
+    VAR
+      TransferHeader@1000 : Record 5740;
+      InTransitLocation@1004 : Record 14;
+    BEGIN
+      LibraryWarehouse.CreateInTransitLocation(InTransitLocation);
+      LibraryInventory.CreateTransferHeader(TransferHeader,FromLocationCode,ToLocationCode,InTransitLocation.Code);
+      LibraryInventory.CreateTransferLine(TransferHeader,TransferLine,ItemNo,Quantity);
+    END;
+
+    LOCAL PROCEDURE FilterRequisitionLine@100(VAR RequisitionLine@1000 : Record 246;No@1001 : Code[20]);
+    BEGIN
+      RequisitionLine.SETRANGE(Type,RequisitionLine.Type::Item);
+      RequisitionLine.SETRANGE("No.",No);
+      RequisitionLine.FINDSET;
+    END;
+
+    LOCAL PROCEDURE FindProdOrderLine@104(VAR ProdOrderLine@1000 : Record 5406;Status@1001 : Option;ProdOrderNo@1002 : Code[20]);
+    BEGIN
+      ProdOrderLine.SETRANGE(Status,Status);
+      ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderNo);
+      ProdOrderLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindServiceItem@23(VAR ServiceItem@1000 : Record 5940);
+    VAR
+      Item@1001 : Record 27;
+      Customer@1002 : Record 18;
+    BEGIN
+      CLEAR(ServiceItem);
+      IF ServiceItem.FINDFIRST THEN
+        REPEAT
+          Customer.GET(ServiceItem."Customer No.");
+          Item.GET(ServiceItem."Item No.");
+          IF (Customer.Blocked = Customer.Blocked::" ") AND NOT Item.Blocked THEN
+            EXIT;
+        UNTIL ServiceItem.NEXT = 0;
+      ERROR(NoDataForExecutionError);
+    END;
+
+    LOCAL PROCEDURE FindServiceLine@90(VAR ServiceLine@1000 : Record 5902;DocumentType@1001 : Option;DocumentNo@1002 : Code[20]);
+    BEGIN
+      ServiceLine.SETRANGE("Document Type",DocumentType);
+      ServiceLine.SETRANGE("Document No.",DocumentNo);
+      ServiceLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GetReceiptDate@20(PurchaseHeaderNo@1000 : Code[20]) : Date;
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // Method returns the expected receipt date from a purchase order.
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::Order);
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeaderNo);
+      PurchaseLine.FINDFIRST;
+      IF PurchaseLine.COUNT > 0 THEN
+        EXIT(PurchaseLine."Expected Receipt Date");
+      ERROR(ReceiptDateDocumentError,PurchaseHeaderNo);
+    END;
+
+    LOCAL PROCEDURE GetShipmentDate@19(SalesHeaderNo@1000 : Code[20]) : Date;
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // Method returns the shipment date from a sales order.
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",SalesHeaderNo);
+      SalesLine.FINDFIRST;
+      IF SalesLine.COUNT > 0 THEN
+        EXIT(SalesLine."Shipment Date");
+      ERROR(ShipmentDateDocumentError,SalesHeaderNo);
+    END;
+
+    LOCAL PROCEDURE GetVariant@43(ItemNo@1003 : Code[20];VarNo@1000 : Integer) : Code[10];
+    VAR
+      ItemVariant@1001 : Record 5401;
+    BEGIN
+      ItemVariant.SETRANGE("Item No.",ItemNo);
+      ItemVariant.FIND('-');
+      IF VarNo > 1 THEN
+        ItemVariant.NEXT(VarNo - 1);
+      EXIT(ItemVariant.Code);
+    END;
+
+    LOCAL PROCEDURE OpenFirstServiceLines@66(ServiceLinesToReturn@1005 : TestPage 5905;ServiceOrderNo@1001 : Code[20]);
+    VAR
+      ServiceHeader@1004 : Record 5900;
+      ServiceLineToSelect@1003 : Record 5902;
+    BEGIN
+      ServiceHeader.GET(ServiceHeader."Document Type"::Order,ServiceOrderNo);
+      ServiceLinesToReturn.OPENEDIT;
+
+      FindServiceLine(ServiceLineToSelect,ServiceLineToSelect."Document Type"::Order,ServiceOrderNo);
+
+      ServiceLinesToReturn.FIRST;
+      ServiceLinesToReturn.FILTER.SETFILTER("Document Type",'Order');
+      ServiceLinesToReturn.FILTER.SETFILTER("Document No.",ServiceOrderNo);
+      ServiceLinesToReturn.FILTER.SETFILTER("Line No.",FORMAT(ServiceLineToSelect."Line No."));
+      ServiceLinesToReturn.FIRST;
+    END;
+
+    LOCAL PROCEDURE SetItemOnlyFilter@29(DemandOverview@1000 : TestPage 5830;ItemNo@1001 : Code[20]);
+    BEGIN
+      ClearDemandTypeAndNoFilter(DemandOverview);
+      DemandOverview.ItemFilter.VALUE(ItemNo);
+    END;
+
+    LOCAL PROCEDURE SetDateFilters@37(DemandOverview@1000 : TestPage 5830;StartDateBias@1001 : Integer;EndDateBias@1002 : Integer;NoDateBias@1003 : Integer);
+    VAR
+      StartDate@1004 : Date;
+      EndDate@1005 : Date;
+    BEGIN
+      IF StartDateBias <> NoDateBias THEN BEGIN
+        StartDate := AddBiasToWorkDate(StartDateBias);
+        DemandOverview.StartDate.VALUE(FORMAT(StartDate));
+      END ELSE
+        DemandOverview.StartDate.VALUE('');
+
+      IF EndDateBias <> NoDateBias THEN BEGIN
+        EndDate := AddBiasToWorkDate(EndDateBias);
+        DemandOverview.EndDate.VALUE(FORMAT(EndDate));
+      END ELSE
+        DemandOverview.EndDate.VALUE('');
+    END;
+
+    LOCAL PROCEDURE SetAndVerifyDateFilters@58(DemandOverview@1004 : TestPage 5830;ItemNo@1005 : Code[20];StartDateBias@1003 : Integer;EndDateBias@1002 : Integer;NoDateBias@1001 : Integer;ExpectedRowsCount@1000 : Integer);
+    BEGIN
+      SetItemOnlyFilter(DemandOverview,ItemNo);
+      SetDateFilters(DemandOverview,StartDateBias,EndDateBias,NoDateBias);
+      DemandOverview.Calculate.INVOKE;
+
+      VerifyOveriewGridForDates(DemandOverview,StartDateBias,EndDateBias,NoDateBias,ExpectedRowsCount);
+    END;
+
+    LOCAL PROCEDURE VerifyOveriewGridForDates@46(DemandOverview@1003 : TestPage 5830;StartDateBias@1002 : Integer;EndDateBias@1001 : Integer;NoDateBias@1000 : Integer;ExpectedRowsCount@1004 : Integer);
+    VAR
+      StartDate@1006 : Date;
+      EndDate@1005 : Date;
+      RowDate@1008 : Date;
+      ActualRowCount@1007 : Integer;
+    BEGIN
+      // Method verifies that all date listed in the grid are with in the date interval
+      // Method verifes the actual count of rows matched the expected rows count
+      ActualRowCount := 0;
+
+      IF StartDateBias <> NoDateBias THEN
+        StartDate := AddBiasToWorkDate(StartDateBias);
+      IF EndDateBias <> NoDateBias THEN
+        EndDate := AddBiasToWorkDate(EndDateBias);
+      DemandOverview.FIRST;
+
+      IF DemandOverview."Item No.".VALUE <> '' THEN
+        REPEAT
+          IF NOT DemandOverview.ISEXPANDED THEN
+            DemandOverview.EXPAND(TRUE);
+          ActualRowCount := ActualRowCount + 1;
+          IF DemandOverview.Date.VALUE <> '' THEN BEGIN
+            EVALUATE(RowDate,DemandOverview.Date.VALUE);
+            IF StartDateBias <> NoDateBias THEN
+              Assert.IsTrue(StartDate <= RowDate,'Start Date Should be lesser than or equal to row date');
+            IF EndDateBias <> NoDateBias THEN
+              Assert.IsTrue(EndDate >= RowDate,'End Date Should be Greater than or equal to row date');
+          END;
+        UNTIL NOT DemandOverview.NEXT;
+
+      Assert.AreEqual(ExpectedRowsCount,ActualRowCount,'No. of expected rows match');
+    END;
+
+    LOCAL PROCEDURE VerifyOverviewLineQuantities@97(DemandOverview@1002 : TestPage 5830;DemandLineType@1003 : Text[30];ExpectedRowsCount@1004 : Integer;ExpectedQuantitySum@1005 : Integer);
+    VAR
+      ActualRowsCount@1001 : Integer;
+      QuantitySum@1000 : Integer;
+    BEGIN
+      DemandOverview.FIRST;
+      REPEAT
+        IF NOT DemandOverview.ISEXPANDED THEN
+          DemandOverview.EXPAND(TRUE);
+        IF FORMAT(DemandOverview.SourceTypeText.VALUE) = DemandLineType THEN BEGIN
+          ActualRowsCount := ActualRowsCount + 1;
+          IF DemandOverview.QuantityText.VALUE <> '' THEN
+            QuantitySum := QuantitySum + DemandOverview.QuantityText.ASINTEGER;
+        END;
+      UNTIL NOT DemandOverview.NEXT;
+
+      Assert.AreEqual(ExpectedRowsCount,ActualRowsCount,'No. of rows match');
+      Assert.AreEqual(ExpectedQuantitySum,QuantitySum,'Sum of line Quantities matches');
+    END;
+
+    LOCAL PROCEDURE VerifyRequisitionLine@162(No@1004 : Code[20];Quantity@1005 : Decimal);
+    VAR
+      RequisitionLine@1000 : Record 246;
+    BEGIN
+      FilterRequisitionLine(RequisitionLine,No);
+      Assert.AreEqual(2,RequisitionLine.COUNT,STRSUBSTNO(LineCountError,RequisitionLine.TABLECAPTION,2));
+      REPEAT
+        RequisitionLine.TESTFIELD("Action Message",RequisitionLine."Action Message"::New);
+        RequisitionLine.TESTFIELD("Due Date",WORKDATE);
+        RequisitionLine.TESTFIELD(Quantity,Quantity);
+        RequisitionLine.TESTFIELD("Location Code",'');
+      UNTIL RequisitionLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyReservationLine@8(Reservation@1000 : TestPage 498;SummaryType@1001 : Text[80]);
+    BEGIN
+      Reservation."Summary Type".ASSERTEQUALS(SummaryType);
+      Reservation."Total Quantity".ASSERTEQUALS(OriginalQuantity);
+      Reservation.TotalReservedQuantity.ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandler@4(VAR Reservation@1000 : TestPage 498);
+    VAR
+      ServiceLine@1001 : Record 5902;
+      JobPlanningLine@1002 : Record 1003;
+      SummaryType@1003 : Text[80];
+    BEGIN
+      // Verify Item No., Service Line, Job Planning Line and Current Reserved Quantity on Reservation Page.
+      Reservation.ItemNo.ASSERTEQUALS(ItemNo);
+      Reservation.FIRST;
+      SummaryType := COPYSTR(STRSUBSTNO('%1',ServiceLine.TABLECAPTION),1,MAXSTRLEN(SummaryType));
+      VerifyReservationLine(Reservation,SummaryType);
+      Reservation.NEXT;
+      SummaryType := COPYSTR(STRSUBSTNO('%1, %2',JobPlanningLine.TABLECAPTION,JobPlanningLine.Status),1,MAXSTRLEN(SummaryType));
+      VerifyReservationLine(Reservation,SummaryType);
+      Reservation.FILTER.SETFILTER("Current Reserved Quantity",FORMAT(-OriginalQuantity));
+      Reservation.FIRST;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationActionsPageHandler@51(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      // Verify Reserved Quantity on Available Job Planning Lines Page and on Reservation Entries Page.
+      Reservation."Total Quantity".DRILLDOWN;
+      Reservation.TotalReservedQuantity.DRILLDOWN;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandlerAvailableToReserve@52(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Reservation.AvailableToReserve.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableAssemblyHeadersPageHandler@86(VAR AvailableAssemblyHeaders@1000 : TestPage 925);
+    BEGIN
+      AvailableAssemblyHeaders.Reserve.INVOKE;
+      AvailableAssemblyHeaders."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableJobPlanningLinesPageHandler@41(VAR AvailableJobPlanningLines@1000 : TestPage 1032);
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      // Verify Status, Reserved Quantity and "Remaining Qty. (Base)" on Available Job Planning Lines Page.
+      AvailableJobPlanningLines.Status.ASSERTEQUALS(JobPlanningLine.Status::Order);
+      AvailableJobPlanningLines."Reserved Quantity".ASSERTEQUALS(OriginalQuantity);
+      AvailableJobPlanningLines."Remaining Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableJobPlanningLinesDrillDownPageHandler@50(VAR AvailableJobPlanningLines@1000 : TestPage 1032);
+    BEGIN
+      AvailableJobPlanningLines.ReservedThisLine.DRILLDOWN;  // Current Reserved Quantity
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableJobPlanningLinesCancelReservationPageHandler@82(VAR AvailableJobPlanningLines@1000 : TestPage 1032);
+    BEGIN
+      AvailableJobPlanningLines.CancelReservation.INVOKE;
+      AvailableJobPlanningLines."Reserved Quantity".ASSERTEQUALS(0);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableJobPlanningLinesReservePageHandler@89(VAR AvailableJobPlanningLines@1000 : TestPage 1032);
+    BEGIN
+      AvailableJobPlanningLines.Reserve.INVOKE;
+      AvailableJobPlanningLines."Reserved Quantity".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableServiceLinesPageHandler@21(VAR AvailableServiceLines@1000 : TestPage 5999);
+    BEGIN
+      // Verify Reserved Quantity and "Remaining Qty. (Base)" on Available Service Lines Page.
+      AvailableServiceLines."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+      AvailableServiceLines."Outstanding Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableServiceLinesDrillDownPageHandler@44(VAR AvailableServiceLines@1000 : TestPage 5999);
+    BEGIN
+      AvailableServiceLines.ReservedThisLine.DRILLDOWN;  // Current Reserved Quantity
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableServiceLinesCancelReservationPageHandler@77(VAR AvailableServiceLines@1000 : TestPage 5999);
+    BEGIN
+      AvailableServiceLines.CancelReservation.INVOKE;
+      AvailableServiceLines."Reserved Qty. (Base)".ASSERTEQUALS(0);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableServiceLinesReservePageHandler@64(VAR AvailableServiceLines@1000 : TestPage 5999);
+    BEGIN
+      AvailableServiceLines.Reserve.INVOKE;
+      AvailableServiceLines."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailablePurchaseLinesPageHandler@18(VAR AvailablePurchaseLines@1000 : TestPage 501);
+    BEGIN
+      AvailablePurchaseLines.Reserve.INVOKE;
+      AvailablePurchaseLines."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableSalesLinesPageHandler@96(VAR AvailableSalesLines@1000 : TestPage 499);
+    BEGIN
+      AvailableSalesLines.Reserve.INVOKE;
+      AvailableSalesLines."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableTransferLinesPageHandler@63(VAR AvailableTransferLines@1000 : TestPage 99000896);
+    BEGIN
+      AvailableTransferLines.Reserve.INVOKE;
+      AvailableTransferLines."Reserved Qty. Inbnd. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableProdOrderLinesPageHandler@84(VAR AvailableProdOrderLines@1000 : TestPage 99000897);
+    BEGIN
+      AvailableProdOrderLines.Reserve.INVOKE;
+      AvailableProdOrderLines."Reserved Qty. (Base)".ASSERTEQUALS(OriginalQuantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationEntriesPageHandler@17(VAR ReservationEntries@1000 : TestPage 497);
+    BEGIN
+      // Verify "Quantity (Base)" on Reservation Entries Page.
+      ReservationEntries."Quantity (Base)".ASSERTEQUALS(-OriginalQuantity);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmTrueHandler@85(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler@60(Options@1000 : Text;VAR Choice@1001 : Integer;Instruction@1002 : Text);
+    BEGIN
+      Choice := 2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

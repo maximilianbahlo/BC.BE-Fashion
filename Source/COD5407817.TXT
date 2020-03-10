@@ -1,0 +1,46 @@
+﻿OBJECT Codeunit 5407817 T_120_PurchRcptHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,120,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 120;RunTrigger@5079201 : Boolean);
+    VAR
+      PurchRcptHeaderExtended_LT@5079202 : Record 5232546;
+    BEGIN
+      // beterna USC 04.05.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        PurchRcptHeaderExtended_LT.InsertPurchRcptHeaderExtFromPurchRcptHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,120,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079202(VAR Rec@5079200 : Record 120;RunTrigger@5079201 : Boolean);
+    VAR
+      PurchRcptHeaderExtended_LT@5079202 : Record 5232546;
+    BEGIN
+      // beterna USC 04.05.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        PurchRcptHeaderExtended_LT.DeletePurchRcptHeaderExtFromPurchRcptHeader(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna USC 04.05.2017 Objekt angelegt
+      beterna USC 04.05.2017 Datensätze in Purch. Rcpt. Header Extended-Tabelle mit anlegen und löschen (#901)
+    }
+    END.
+  }
+}
+

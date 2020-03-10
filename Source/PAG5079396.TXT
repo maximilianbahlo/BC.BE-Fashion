@@ -1,0 +1,107 @@
+﻿OBJECT Page 5079396 Calculation Regulation List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kalkul.-vorschriften;
+               ENU=Calculation Regulation List];
+    SourceTable=Table5079391;
+    PageType=List;
+    CardPageID=Calculation Regulation;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Calculation Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Calculation Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Creating Date" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Currency Exchange Rate" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Trader %" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Insurance %" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Foreign Transport %" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Duty %" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Quota (LCY)" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="National Transport %" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Finishing (LCY)" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Other Costs %" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Other Costs Description" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Plan Profit Wholesalel %" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Plan Surcharge Retail %" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Plan Profit Tetail DIS %>" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Plan Surcharge Retail DIS %" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Control Profit DIS %" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,108 @@
+﻿OBJECT Codeunit 134277 Country/Region UT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Country/Region]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      ASCIILetterErr@1001 : TextConst 'ENU=must contain ASCII letters only';
+      NumericErr@1002 : TextConst 'ENU=must contain numbers only';
+      LibraryApplicationArea@1003 : Codeunit 131102;
+
+    [Test]
+    PROCEDURE T100_ISOCodeIs2ASCIIChars@1();
+    VAR
+      CountryRegion@1000 : Record 9;
+    BEGIN
+      // [FEATURE] [ISO Code]
+      // [SCENARIO] Allowed "ISO Code" can be blank or must contain 2 ASCII letters
+      ASSERTERROR CountryRegion.VALIDATE("ISO Code",COPYSTR('EUR',1,3));
+      Assert.ExpectedError('is 3, but it must be less than or equal to 2 characters');
+
+      ASSERTERROR CountryRegion.VALIDATE("ISO Code",'E');
+      Assert.ExpectedError('is 1, but it must be equal to 2 characters');
+
+      ASSERTERROR CountryRegion.VALIDATE("ISO Code",'E1');
+      Assert.ExpectedError(ASCIILetterErr);
+
+      CountryRegion.VALIDATE("ISO Code",'eU');
+      CountryRegion.TESTFIELD("ISO Code",'EU');
+
+      CountryRegion.VALIDATE("ISO Code",'');
+      CountryRegion.TESTFIELD("ISO Code",'');
+    END;
+
+    [Test]
+    PROCEDURE T110_ISONumericCodeIs3Numbers@2();
+    VAR
+      CountryRegion@1000 : Record 9;
+    BEGIN
+      // [FEATURE] [ISO Code]
+      // [SCENARIO] Allowed "ISO Numeric Code" can be blank or must contain 2 ASCII letters
+      ASSERTERROR CountryRegion.VALIDATE("ISO Numeric Code",COPYSTR('1234',1,4));
+      Assert.ExpectedError('is 4, but it must be less than or equal to 3 characters');
+
+      ASSERTERROR CountryRegion.VALIDATE("ISO Numeric Code",'01');
+      Assert.ExpectedError('is 2, but it must be equal to 3 characters');
+
+      ASSERTERROR CountryRegion.VALIDATE("ISO Numeric Code",'EU1');
+      Assert.ExpectedError(NumericErr);
+
+      CountryRegion.VALIDATE("ISO Numeric Code",'001');
+      CountryRegion.TESTFIELD("ISO Numeric Code",'001');
+
+      CountryRegion.VALIDATE("ISO Numeric Code",'');
+      CountryRegion.TESTFIELD("ISO Numeric Code",'');
+    END;
+
+    [Test]
+    PROCEDURE T120_ISOCodesEditableInCountryList@3();
+    VAR
+      CountryRegion@1000 : Record 9;
+      CountriesRegions@1001 : TestPage 10;
+    BEGIN
+      // [FEATURE] [ISO Code] [UI]
+      // [SCENARIO] "ISO Code" and "ISO Numeric Code" are editable on the Countries\Regions page
+      LibraryApplicationArea.EnableFoundationSetup;
+      // [GIVEN] Country 'XX', where "ISO Code" is 'YY', "ISO Numeric Code" is '001'
+      CountryRegion.INIT;
+      CountryRegion.Code := 'XX';
+      CountryRegion."ISO Code" := 'YY';
+      CountryRegion."ISO Numeric Code" := '001';
+      CountryRegion.INSERT;
+
+      // [GIVEN] Open Country/Region list page, where both "ISO Code" and "ISO Numeric Code" are editable
+      CountriesRegions.OPENEDIT;
+      CountriesRegions.FILTER.SETFILTER(Code,'XX');
+      Assert.IsTrue(CountriesRegions."ISO Code".EDITABLE,'ISO Code.EDITABLE');
+      Assert.IsTrue(CountriesRegions."ISO Numeric Code".EDITABLE,'ISO Numeric Code.EDITABLE');
+      // [WHEN] set "ISO Code" is 'ZZ', "ISO Numeric Code" is '999' on the page
+      CountriesRegions."ISO Code".SETVALUE('ZZ');
+      CountriesRegions."ISO Numeric Code".SETVALUE('999');
+      CountriesRegions.CLOSE;
+
+      // [THEN] Country 'XX', where "ISO Code" is 'ZZ', "ISO Numeric Code" is '999'
+      CountryRegion.FIND;
+      CountryRegion.TESTFIELD("ISO Code",'ZZ');
+      CountryRegion.TESTFIELD("ISO Numeric Code",'999');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

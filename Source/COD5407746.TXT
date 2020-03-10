@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5407746 T_5232550_ReturnShptHeadExt_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.19;
+    Time=16:22:04;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,6650,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 6650;RunTrigger@5079201 : Boolean);
+    VAR
+      ReturnShptHeaderExtended_LT@5079202 : Record 5232550;
+    BEGIN
+      // beterna CLI 15.05.19
+      IF NOT Rec.ISTEMPORARY THEN
+        ReturnShptHeaderExtended_LT.InsertReturnShptHeaderExtFromReturnShptHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,6650,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079201(VAR Rec@5079200 : Record 6650;RunTrigger@5079201 : Boolean);
+    VAR
+      ReturnShptHeaderExtended_LT@5079202 : Record 5232550;
+    BEGIN
+      // beterna CLI 15.05.19
+      IF NOT Rec.ISTEMPORARY THEN
+        ReturnShptHeaderExtended_LT.DeleteReturnShptHeaderExtFromReturnShptHeader(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 15.05.19 Objekt angelegt, #1309 Datensätze in Return Shpt. Header Extended-Tabelle mit anlegen und löschen
+    }
+    END.
+  }
+}
+

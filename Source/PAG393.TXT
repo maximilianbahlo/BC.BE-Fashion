@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN7.04;
   }
   PROPERTIES
   {
@@ -36,6 +36,14 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
+
+                 // Fashion...
+                 IF SelectedBatchName_G <> '' THEN BEGIN
+                   CurrentJnlBatchName := SelectedBatchName_G;
+                   ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
+                   CurrPage.UPDATE(FALSE);
+                 END;
+                 // ...Fashion
                END;
 
     OnAfterGetRecord=BEGIN
@@ -372,6 +380,9 @@
                            END;
                             }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -384,6 +395,18 @@
                            ENU=Specifies a description of the item on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 5079206;2;Field     ;
+                SourceExpr="EAN-Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Buch.-Blattzeile registriert wird.;
@@ -422,6 +445,22 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="New Bin Code";
                 Visible=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Gross Sales Price (LCY)";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Valuation Price";
+                Enabled=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="New Gross Sales Price (LCY)";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="New Valuation Price";
+                Enabled=false }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Einkäufer oder Verkäufer an, der mit dem Verkauf oder Einkauf in der Buch.-Blattzeile verknüpft ist.;
@@ -776,6 +815,7 @@
       ItemDescription@1009 : Text[100];
       ShortcutDimCode@1010 : ARRAY [8] OF Code[20];
       NewShortcutDimCode@1011 : ARRAY [8] OF Code[20];
+      SelectedBatchName_G@5079201 : Code[10];
       DimVisible1@1020 : Boolean;
       DimVisible2@1019 : Boolean;
       DimVisible3@1018 : Boolean;
@@ -790,6 +830,19 @@
       CurrPage.SAVERECORD;
       ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
       CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE "###Fashion###"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE SetJnlBatch_FN@5079205(ItemJournalLine_PT@5079200 : Record 83);
+    BEGIN
+      // Fashion...
+      IF ItemJournalLine_PT."Journal Batch Name" <> '' THEN BEGIN
+        SelectedBatchName_G := ItemJournalLine_PT."Journal Batch Name";
+      END;
+      // ...Fashion
     END;
 
     LOCAL PROCEDURE SetDimensionsVisibility@3();

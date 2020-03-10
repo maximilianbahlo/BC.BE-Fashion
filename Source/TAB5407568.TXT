@@ -1,0 +1,173 @@
+﻿OBJECT Table 5407568 Webshop Contact
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=12:05:52;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               WebshopSetup_LT@1140000 : Record 5407541;
+               NoSeriesMgt_LC@1140001 : Codeunit 396;
+               WebshopContact_LT@50000 : Record 5407568;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 WebshopSetup_LT.GET;
+                 WebshopSetup_LT.TESTFIELD("Webshop Contact Nos.");
+                 NoSeriesMgt_LC.InitSeries(WebshopSetup_LT."Webshop Contact Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+
+               // alte nicht verarbeitet Version auf Skip setzen
+               IF (contactNo <> '') OR (contactEmail <> '') THEN BEGIN
+                 WebshopContact_LT.RESET;
+                 WebshopContact_LT.LOCKTABLE;
+                 WebshopContact_LT.SETCURRENTKEY(webshopChannel,contactNo,contactEmail,"Contact Created","Has Error",Skip);
+                 WebshopContact_LT.SETRANGE(webshopChannel,webshopChannel);
+                 WebshopContact_LT.SETRANGE(Skip,FALSE);
+                 WebshopContact_LT.SETRANGE("Contact Processing Date",0D);
+                 IF contactNo <> '' THEN BEGIN
+                   WebshopContact_LT.SETRANGE(contactNo,contactNo);
+                   IF WebshopContact_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                     WebshopContact_LT.Skip := TRUE;
+                     WebshopContact_LT.MODIFY;
+                   END;
+                 END ELSE BEGIN
+                   IF contactEmail <> '' THEN BEGIN
+                     WebshopContact_LT.SETRANGE(contactNo);
+                     WebshopContact_LT.SETRANGE(contactEmail,contactEmail);
+                     IF WebshopContact_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                       WebshopContact_LT.Skip := TRUE;
+                       WebshopContact_LT.MODIFY;
+                     END;
+                   END;
+                 END;
+               END;
+             END;
+
+    OnDelete=VAR
+               WebshopDocumentLine_LT@5079200 : Record 5407561;
+             BEGIN
+               WebshopDocumentLine_LT.RESET;
+               WebshopDocumentLine_LT.SETRANGE("Document No.","No.");
+               WebshopDocumentLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Webshopkontakte;
+               ENU=Webshop Contact];
+    LookupPageID=Page5407595;
+    DrillDownPageID=Page5407595;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code20        ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error];
+                                                   Editable=No }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehler Text;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 6   ;   ;Contact Created     ;Boolean       ;CaptionML=[DEU=Kontakt erstellt;
+                                                              ENU=Contact created];
+                                                   Editable=No }
+    { 7   ;   ;Contact Modified    ;Boolean       ;CaptionML=[DEU=Kontakt geändert;
+                                                              ENU=Contact modified];
+                                                   Editable=No }
+    { 8   ;   ;Contact Processing Date;Date       ;CaptionML=[DEU=Verarbeitungsdatum;
+                                                              ENU=Contact Processing Date];
+                                                   Editable=No }
+    { 9   ;   ;Import Date         ;Date          ;CaptionML=[DEU=Import Datum;
+                                                              ENU=Import Date];
+                                                   Editable=No }
+    { 10  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 11  ;   ;Contact Processing Time;Time       ;CaptionML=[DEU=Verarbeitungszeit;
+                                                              ENU=Contact Processing Time];
+                                                   Editable=No }
+    { 12  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Import Zeit;
+                                                              ENU=Import Time];
+                                                   Editable=No }
+    { 13  ;   ;Event No.           ;Integer       ;CaptionML=[DEU=Vorgangsnr;
+                                                              ENU=Event No.];
+                                                   Editable=No }
+    { 14  ;   ;Warning             ;Boolean       ;CaptionML=[DEU=Warnung;
+                                                              ENU=Warning];
+                                                   Editable=No }
+    { 15  ;   ;Skip                ;Boolean       ;CaptionML=[DEU=Skip;
+                                                              ENU=Skip] }
+    { 16  ;   ;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
+                                                              ENU=Error Notification sent] }
+    { 17  ;   ;Customer No.        ;Code20        ;CaptionML=[DEU=Kundennr.;
+                                                              ENU=Customer No.] }
+    { 101 ;   ;Contact No.         ;Code20        ;TableRelation=Contact.No.;
+                                                   CaptionML=[DEU=Kontakt Nr.;
+                                                              ENU=Contact No.];
+                                                   Editable=No }
+    { 107 ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungs Code;
+                                                              ENU=Currency Code];
+                                                   Editable=Yes }
+    { 108 ;   ;Language Code       ;Code10        ;CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 110 ;   ;Country/Region Code ;Code10        ;CaptionML=[DEU=Länder-/Regions- Code;
+                                                              ENU=Country/Region Code] }
+    { 111 ;   ;Post Code           ;Code20        ;CaptionML=[DEU=Postleitzahl;
+                                                              ENU=Post Code] }
+    { 117 ;   ;Saluation Code      ;Code10        ;TableRelation=Salutation.Code;
+                                                   CaptionML=[DEU=Anredecode;
+                                                              EUQ=Saluation Code] }
+    { 120 ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 1001;   ;contactNo           ;Text20         }
+    { 1002;   ;contactname         ;Text50         }
+    { 1003;   ;contactName2        ;Text50         }
+    { 1004;   ;contactAddress      ;Text50         }
+    { 1005;   ;contactAddress2     ;Text50         }
+    { 1006;   ;contactCity         ;Text30         }
+    { 1007;   ;currencyCode        ;Text10         }
+    { 1008;   ;languageCode        ;Text30         }
+    { 1009;   ;phoneNo             ;Text30         }
+    { 1010;   ;iso_contactCountry  ;Text10         }
+    { 1011;   ;postCode            ;Text30         }
+    { 1012;   ;contactCounty       ;Text30         }
+    { 1013;   ;contactEmail        ;Text80         }
+    { 1014;   ;firstName           ;Text30         }
+    { 1015;   ;contactSurname      ;Text30         }
+    { 1016;   ;contactSalutation   ;Text10         }
+    { 1017;   ;contactHouseNo      ;Text10         }
+    { 1018;   ;newsletter          ;Boolean        }
+    { 1019;   ;companyName         ;Text50         }
+    { 1020;   ;webshopChannel      ;Text30         }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Has Error,Contact Created,Skip           }
+    {    ;webshopChannel,contactNo,contactEmail,Contact Created,Has Error,Skip }
+    {    ;Has Error,Error Notification sent,Skip,Webshop Channel Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
+    }
+    END.
+  }
+}
+

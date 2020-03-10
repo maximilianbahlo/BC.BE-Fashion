@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=OPP365.14.00,INS,MP;
+    Version List=OPP365.14.00,INS,MP,CH;
   }
   PROPERTIES
   {

@@ -1,0 +1,31 @@
+﻿OBJECT Table 50010 Semaphore Tab
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.01.12;
+    Time=16:01:29;
+    Version List=;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Feld1               ;Code10         }
+    { 2   ;   ;Feld2               ;Text30         }
+  }
+  KEYS
+  {
+    {    ;Feld1                                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

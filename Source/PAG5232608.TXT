@@ -1,0 +1,196 @@
+﻿OBJECT Page 5232608 Sales Agent Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.07.19;
+    Time=11:03:10;
+    Version List=FN10.05,FK,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9053;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079214 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079215 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Aufträge;
+                           ENU=Sales Orders];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 1119402007;0 ;Action    ;
+                                  CaptionML=[DEU=Neuer Auftrag;
+                                             ENU=New Sales Order];
+                                  RunObject=Page 5079400;
+                                  RunPageMode=Create }
+                  { 5079200 ;    ;Action    ;
+                                  CaptionML=[DEU=Neuer Debitor;
+                                             ENU=New Customer];
+                                  RunObject=Page 21;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Sales Orders - All";
+                DrillDownPageID=Sales Order List }
+
+    { 1119402003;2;Field  ;
+                SourceExpr="Sales Orders - Overdue";
+                DrillDownPageID=Sales Order List }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Whse.Ship.Prepayment to Create";
+                LookupPageID=Warehouse Shipment List;
+                DrillDownPageID=Warehouse Shipment List }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Whse.Ship.Prepayment not Payed";
+                LookupPageID=Warehouse Shipment List;
+                DrillDownPageID=Warehouse Shipment List }
+
+    { 50005;1  ;Group     ;
+                CaptionML=[DEU=Rechnungen;
+                           ENU=Invoices];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50002   ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Rechnung;
+                                             ENU=New Sales Invoices];
+                                  RunObject=Page 43;
+                                  RunPageMode=Create }
+                  { 50003   ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Reklamation;
+                                             ENU=New Return Order];
+                                  RunObject=Page 6630;
+                                  RunPageMode=Create }
+                  { 50004   ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Gutschrift;
+                                             ENU=New Sales Credit Memo];
+                                  RunObject=Page 44;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Sales Invoices - All";
+                DrillDownPageID=Sales Invoice List }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Sales Return Orders - Open";
+                DrillDownPageID=Sales Return Order List }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Sales Credit Memos - Open";
+                DrillDownPageID=Sales Credit Memos }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Inv. need Freight Cost Check";
+                DrillDownPageID=Sales Invoice List }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Shipped Not Invoiced";
+                DrillDownPageID=Posted Sales Shipments }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=Drucken;
+                           ENU=Print];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079205 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Rechnung;
+                                             ENU=New Sales Invoices];
+                                  RunObject=Page 43;
+                                  RunPageMode=Create }
+                  { 5079206 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Reklamation;
+                                             ENU=New Return Order];
+                                  RunObject=Page 6630;
+                                  RunPageMode=Create }
+                  { 5079207 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Gutschrift;
+                                             ENU=New Sales Credit Memo];
+                                  RunObject=Page 44;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Posted Invoices to Print";
+                LookupPageID=Posted Sales Invoices;
+                DrillDownPageID=Posted Sales Invoices }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Posted Cr.Memos to Print";
+                LookupPageID=Posted Sales Credit Memos;
+                DrillDownPageID=Posted Sales Credit Memos }
+
+    { 5079211;1;Group     ;
+                CaptionML=[DEU=Qualitätskontrollen;
+                           ENU=Quality Checks];
+                GroupType=CueGroup }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Not Relased QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Not Finished QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+      BEDAV LT 20.04.15 Field "Shipped Not Invoiced"
+      beterna USC 05.07.17 Action "Stapel einrichten" eingebaut (#960)
+      beterna CLI 09.07.2019 #1317 "Geb. Gutschriften zu drucken" --> DrilldownPageID und LookupPageID korrigiert ("Posted Sales Invoices" > "Posted Sales Credit Memos")
+    }
+    END.
+  }
+}
+

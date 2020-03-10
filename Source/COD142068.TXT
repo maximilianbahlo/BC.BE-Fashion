@@ -1,0 +1,551 @@
+﻿OBJECT Codeunit 142068 UT REP LOWVAL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryReportDataset@114000 : Codeunit 131007;
+      LibraryUTUtility@114002 : Codeunit 131008;
+      LibraryUtility@1140100 : Codeunit 131000;
+      Assert@114003 : Codeunit 130000;
+      FieldMustEnabledMsg@1140001 : TextConst 'ENU=Field must be enabled';
+      NothingToAdjustTxt@1140000 : TextConst 'ENU=There is nothing to adjust.';
+      ValuationRefDateTxt@114004 : TextConst 'ENU=Valuation Reference Date: %1';
+      LibraryVariableStorage@114005 : Codeunit 131004;
+      LibraryERM@1140002 : Codeunit 131300;
+      LibraryRandom@1140003 : Codeunit 130440;
+      LibraryPurchase@1140004 : Codeunit 130512;
+      LibraryJournals@1140005 : Codeunit 131306;
+      RefValuationMethod@1140006 : 'Standard,Lowest Value,BilMoG (Germany)';
+      RatesAdjustedMsg@1140007 : TextConst 'ENU=One or more currency exchange rates have been adjusted.';
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesRequestPageHandler,ConfirmHandlerFALSE)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportAdjustExchangeRatesPostSettlementError@114000();
+    BEGIN
+      // Purpose of the test is to validate OnPreReport trigger of Report ID - 595 Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: The adjustment of exchange rates has been canceled.
+      Initialize;
+      AdjustExchangeRatesReportErrors(WORKDATE,TRUE,FALSE,'Dialog');  // Posting Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesRequestPageHandler,ConfirmHandlerTRUE)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportAdjustExchangeRatesDocumentNoError@114005();
+    BEGIN
+      // Purpose of the test is to validate OnPreReport trigger of Report ID - 595 Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: Document No. must be entered.
+      Initialize;
+      AdjustExchangeRatesReportErrors(WORKDATE,TRUE,FALSE,'Dialog');  // Posting Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesRequestPageHandler,ConfirmHandlerFALSE)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportAdjustExchangeRatesAdjGLAccError@114011();
+    BEGIN
+      // Purpose of the test is to validate OnPreReport trigger of Report ID - 595  Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: The adjustment of exchange rates has been canceled.
+      Initialize;
+      AdjustExchangeRatesReportErrors(WORKDATE,FALSE,TRUE,'Dialog');  // Posting Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE CheckPostingDateAdjustExchangeRatesStartDateError@114004();
+    BEGIN
+      // Purpose of the test is to validate CheckPostingDate function of Report ID - 595   Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: This posting date cannot be entered because it does not occur within the adjustment period. Reenter the posting date.
+      Initialize;
+      AdjustExchangeRatesReportErrors(CALCDATE('<-CM>',WORKDATE),FALSE,FALSE,'TestValidation');  // Posting Date less than Starting Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE CheckPostingDateAdjustExchangeRatesEndDateError@114007();
+    BEGIN
+      // Purpose of the test is to validate CheckPostingDate function of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: This posting date cannot be entered because it does not occur within the adjustment period. Reenter the posting date.
+      Initialize;
+      AdjustExchangeRatesReportErrors(CALCDATE('<+CM>',WORKDATE),FALSE,FALSE,'TestValidation');  // Posting Date more than Ending Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesDueDateLimitRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnValidateDueDateLimitAdjustExchangeRatesError@114044();
+    BEGIN
+      // Purpose of the test is to validate DueDateLimit - OnValidate Trigger of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run report Adjust Exchange Rates to verify Error Code, Actual error message: Short term liabilities until must not be before Valuation Reference Date.
+      Initialize;
+      AdjustExchangeRatesReportErrors(WORKDATE,FALSE,FALSE,'TestValidation');  // Posting Date, Post, Adjust G/L Accounts for Add.-Reporting Currency and Expected Error Code.
+    END;
+
+    LOCAL PROCEDURE AdjustExchangeRatesReportErrors@114077(PostingDate@114001 : Date;PostSettlement@114003 : Boolean;AdjGLAcc@114002 : Boolean;Expected@114000 : Text[1024]);
+    BEGIN
+      // Enqueue Required inside AdjustExchangeRatesRequestPageHandler and AdjustExchangeRatesDueDateLimitRequestPageHandler.
+      LibraryVariableStorage.Enqueue(PostSettlement);
+      LibraryVariableStorage.Enqueue(AdjGLAcc);
+      LibraryVariableStorage.Enqueue(PostingDate);
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"Adjust Exchange Rates");
+
+      // Verify: Verify Error Code.
+      Assert.ExpectedErrorCode(Expected);
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesValuationMethodRequestPageHandler,NothingToAdjustMessageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportAdjustExchangeRatesTxtReferenceDate@114002();
+    BEGIN
+      // Purpose of the test is to validate OnPreReport trigger of Report ID - 595  Adjust Exchange Rates.
+      // Setup.
+      Initialize;
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Adjust Exchange Rates");  // Opens AdjustExchangeRatesValuationMethodRequestPageHandler.
+
+      // Verify: Verify TxtReferenceDate is updated with Valuation Period End Date of Report - Adjust Exchange Rates.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('TxtReferenceDate',STRSUBSTNO(ValuationRefDateTxt,WORKDATE));
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesPostingDescRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnOpenPageAdjExchRatesPostingDescriptionBlank@114018();
+    BEGIN
+      // Purpose of the test is to validate OnOpenPage Trigger of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run Report to verify Posting Description is updated automatically on Report Adjust Exchange Rates inside AdjustExchangeRatesPostingDescRequestPageHandler.
+      Initialize;
+      AdjustExchangeRatesReport;
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesValPerEndRequestPageHandler,NothingToAdjustMessageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnValidateEndingDateAdjExchRatesUpdateControls@114084();
+    BEGIN
+      // Purpose of the test is to validate EndingDate - OnValidate Trigger of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run Report to verify Valuation Reference Date is automatically updated as last day of the month of Ending Date on Report Adjust Exchange Rates inside AdjustExchangeRatesValPerEndRequestPageHandler.
+      Initialize;
+      AdjustExchangeRatesReport;
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesValuationMethodRequestPageHandler,NothingToAdjustMessageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnValidateValPerEndAdjExchRatesUpdateControls@114085();
+    BEGIN
+      // Purpose of the test is to validate ValPerEnd - OnValidate Trigger of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run Report to verify DueDateLimit is automatically updated as next year of same date of Valuation Reference Date on Report Adjust Exchange Rates inside AdjustExchangeRatesValuationMethodRequestPageHandler.
+      Initialize;
+      AdjustExchangeRatesReport;
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesValuationMethodRequestPageHandler,NothingToAdjustMessageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnValidateValnMethodAdjExchRatesUpdateControls@114113();
+    BEGIN
+      // Purpose of the test is to validate ValuationMethod - OnValidate Trigger of Report ID -  Adjust Exchange Rates.
+
+      // Setup: Run Report to verify Valuation Reference Date and Short term liabilities until is enabled when Valuation Method Type is BilMoG (Germany) on Report Adjust Exchange Rates inside AdjustExchangeRatesValuationMethodRequestPageHandler.
+      Initialize;
+      AdjustExchangeRatesReport;
+    END;
+
+    LOCAL PROCEDURE AdjustExchangeRatesReport@114027();
+    BEGIN
+      // Exercise.
+      REPORT.RUN(REPORT::"Adjust Exchange Rates");
+
+      // Verify: Verify various Fields in AdjustExchangeRatesPostingDescRequestPageHandler, AdjustExchangeRatesValPerEndRequestPageHandler and  AdjustExchangeRatesValuationMethodRequestPageHandler.
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesCurrencyRequestPageHandler,ConfirmHandlerTRUE,NothingToAdjustMessageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordCurrencyAdjustExchangeRates@114010();
+    VAR
+      Currency@114000 : Record 4;
+      CurrencyCode@114001 : Code[10];
+    BEGIN
+      // Purpose of the test is to validate Currency - OnAfterGetRecord Trigger of Report ID -  Adjust Exchange Rates.
+      // Setup.
+      Initialize;
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Adjust Exchange Rates");  // Opens AdjustExchangeRatesCurrencyRequestPageHandler.
+
+      // Verify: Verify Posting Date of Report Adjust Exchange Rates is updated on Last Date Adjusted field of Currency.
+      Currency.GET(CurrencyCode);
+      Currency.TESTFIELD("Last Date Adjusted",WORKDATE);
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesForCurrencyAndPostingDateRPH,ConfirmHandlerTRUE,AdjustedMessageHandler)]
+    PROCEDURE PrintAdjAmountForVendorEntryClosedPriorAdjustment@1140001();
+    VAR
+      VATPostingSetup@1140006 : Record 325;
+      VendorNo@1140003 : Code[20];
+      CurrencyCode@1140000 : Code[10];
+      InvoiceNo@1140005 : Code[20];
+      AdjustmentDate@1140002 : ARRAY [2] OF Date;
+      InvoiceAmount@1140004 : Decimal;
+    BEGIN
+      // [SCENARIO 379603] Adjusted amount printed for vendor entry which was closed prior adjustment
+
+      Initialize;
+      // [GIVEN] Currency with exchange rates for the end of "Octomer", "November" and "December"
+      CurrencyCode := CreateCurrencyWithSpecificExchangeRates(AdjustmentDate);
+
+      // [GIVEN] Foreign Vendor with created currency
+      VendorNo := CreateForeignVendorNoWithVATPostingSetup(CurrencyCode,VATPostingSetup);
+
+      // [GIVEN] Posted vendor invoice on the mid of "November"
+      InvoiceAmount := 1000;
+      InvoiceNo :=
+        CreatePostJournalInvoice(
+          VendorNo,LibraryRandom.RandDateFrom(AdjustmentDate[1],-10),InvoiceAmount,VATPostingSetup);
+
+      // [GIVEN] Adjusted posted invoice in the end of "November" with Valuation Method "BilMoG (Germany)"
+      RunAdjExchRatesForVendorByDateBilMog(CurrencyCode,AdjustmentDate[1]);
+
+      // [GIVEN] Posted payment in "January" applied to invoice
+      CreatePostPaymentAppliedToInvoice(VendorNo,WORKDATE,InvoiceAmount,InvoiceNo);
+
+      // [WHEN] Adjust Exchange Rate report is being printed in the end of "December" with Valuation Method "BilMoG (Germany)"
+      RunAdjExchRatesForVendorByDateBilMog(CurrencyCode,AdjustmentDate[2]);
+
+      // [THEN] Invoice Adjusted amount printed in report
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('VendLedgEntryAdjAmt',-163.04);
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustExchangeRatesBankAccounts,ConfirmHandlerTRUE,AdjustedMessageHandler)]
+    PROCEDURE AdjustExchRatesGeneratesOnlyTotalRegisterPerBankAccPostingGroup@1140100();
+    VAR
+      BankAccountPostingGroup@1140001 : Record 277;
+      BankAccount@1140002 : ARRAY [2] OF Record 270;
+      GenJournalLine@1140003 : Record 81;
+      ExchRateAdjmtReg@1140005 : Record 86;
+      CurrencyCode@1140000 : Code[10];
+      TotalAmount@1140004 : Decimal;
+      StartingDate@1140006 : Date;
+    BEGIN
+      // [FEATURE] [Bank Account]
+      // [SCENARIO 210882] "Adjust Exchange Rates" report generates the only total entry in "Exch. Rate Adjmt. Reg." for multiple bank accounts with the same bank account posting group
+
+      // [GIVEN] Currency "C" with exchange rate = 1.3 at "01/01/17"
+      StartingDate := CALCDATE('<-CY+1D>',WORKDATE);
+
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(StartingDate,1,LibraryRandom.RandInt(5));
+
+      // [GIVEN] Bank accounts "A" and "B" with "Currency Code" = "C" and "Bank Acc. Posting Group" = "G"
+      LibraryERM.CreateBankAccountPostingGroup(BankAccountPostingGroup);
+      BankAccountPostingGroup.VALIDATE("G/L Bank Account No.",LibraryERM.CreateGLAccountNo);
+      BankAccountPostingGroup.MODIFY(TRUE);
+
+      CreateBankAccountWithCurrencyAndGroup(BankAccount[1],CurrencyCode,BankAccountPostingGroup.Code);
+      CreateBankAccountWithCurrencyAndGroup(BankAccount[2],CurrencyCode,BankAccountPostingGroup.Code);
+
+      // [GIVEN] Posted journal lines for "A" and "B" at "01/02/17" with amounts 100 and 200
+      PostGenJournalLineForBankAccount(GenJournalLine,StartingDate,BankAccount[1]);
+      TotalAmount += GenJournalLine.Amount;
+      PostGenJournalLineForBankAccount(GenJournalLine,StartingDate,BankAccount[2]);
+      TotalAmount += GenJournalLine.Amount;
+
+      // [GIVEN] Added exchange rate = 1.5 at "21/01/17"
+      LibraryERM.CreateExchangeRate(CurrencyCode,StartingDate + 1,1,LibraryRandom.RandIntInRange(10,15));
+
+      // [WHEN] Run "Adjust Exchange Rates" for bank account with posting
+      COMMIT;
+      RunAdjExchRatesForVendorByDateBilMog(CurrencyCode,CALCDATE('<CY>',StartingDate));
+
+      // [THEN] The only total entry inserted into "Exch. Rate Adjmt. Reg." table
+      ExchRateAdjmtReg.SETRANGE("Posting Group",BankAccountPostingGroup.Code);
+      Assert.RecordCount(ExchRateAdjmtReg,1);
+      // [THEN] The adjusted base amount = 100 + 200;
+      ExchRateAdjmtReg.FINDFIRST;
+      ExchRateAdjmtReg.TESTFIELD("Adjusted Base",TotalAmount);
+    END;
+
+    LOCAL PROCEDURE Initialize@114037();
+    BEGIN
+      LibraryVariableStorage.Clear;
+    END;
+
+    LOCAL PROCEDURE CreateBankAccountWithCurrencyAndGroup@1140110(VAR BankAccount@1140000 : Record 270;CurrencyCode@1140001 : Code[10];BankAccountPostingGroupCode@1140002 : Code[20]);
+    BEGIN
+      LibraryERM.CreateBankAccount(BankAccount);
+      BankAccount.VALIDATE("Currency Code",CurrencyCode);
+      BankAccount.VALIDATE("Bank Acc. Posting Group",BankAccountPostingGroupCode);
+      BankAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithExchangeRate@114030() : Code[10];
+    VAR
+      CurrencyExchangeRate@114000 : Record 330;
+      Currency@114002 : Record 4;
+    BEGIN
+      Currency.INIT;
+      Currency.Code := LibraryUTUtility.GetNewCode10;
+      Currency.INSERT;
+
+      CurrencyExchangeRate.INIT;
+      CurrencyExchangeRate."Currency Code" := Currency.Code;
+      CurrencyExchangeRate."Starting Date" := WORKDATE;
+      CurrencyExchangeRate."Adjustment Exch. Rate Amount" := 1;
+      CurrencyExchangeRate."Relational Adjmt Exch Rate Amt" := 1;
+      CurrencyExchangeRate.INSERT;
+      LibraryVariableStorage.Enqueue(Currency.Code);  // Required inside AdjustExchangeRatesCurrencyRequestPageHandler.
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithSpecificExchangeRates@1140022(VAR AdjustmentDate@1140001 : ARRAY [2] OF Date) CurrencyCode : Code[10];
+    BEGIN
+      // Exchange rate for "October"
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(CALCDATE('<CM - 3M>',WORKDATE),1.2368,1.2368);
+
+      // Exchange rate for "November"
+      AdjustmentDate[1] := CALCDATE('<CM - 2M>',WORKDATE);
+      LibraryERM.CreateExchangeRate(CurrencyCode,AdjustmentDate[1],0.92,0.92);
+
+      // Exchange rate for "December"
+      AdjustmentDate[2] := CALCDATE('<CM - 1M>',WORKDATE);
+      LibraryERM.CreateExchangeRate(CurrencyCode,AdjustmentDate[2],0.8,0.8);
+    END;
+
+    LOCAL PROCEDURE CreateForeignVendorNoWithVATPostingSetup@1140009(CurrencyCode@1140000 : Code[10];VAR VATPostingSetup@1140002 : Record 325) : Code[20];
+    VAR
+      Vendor@1140001 : Record 23;
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",LibraryRandom.RandIntInRange(10,20));
+
+      Vendor.GET(LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group"));
+      Vendor.VALIDATE("Currency Code",CurrencyCode);
+      Vendor.MODIFY;
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePostJournalInvoice@1140008(VendorNo@1140000 : Code[20];PostingDate@1140001 : Date;InvoiceAmount@1140002 : Decimal;VATPostingSetup@1140004 : Record 325) : Code[20];
+    VAR
+      GenJournalLine@1140003 : Record 81;
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        LibraryJournals.CreateGenJournalLineWithBatch(
+          GenJournalLine,"Document Type"::Invoice,
+          "Account Type"::"G/L Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,"Gen. Posting Type"::Purchase),
+          InvoiceAmount);
+        VALIDATE("Bal. Account Type","Bal. Account Type"::Vendor);
+        VALIDATE("Bal. Account No.",VendorNo);
+        VALIDATE("Posting Date",PostingDate);
+        MODIFY;
+        LibraryERM.PostGeneralJnlLine(GenJournalLine);
+        EXIT("Document No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostPaymentAppliedToInvoice@1140005(VendorNo@1140000 : Code[20];PostingDate@1140001 : Date;PaymentAmount@1140002 : Decimal;InvoiceNo@1140006 : Code[20]);
+    VAR
+      GenJournalLine@1140003 : Record 81;
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        LibraryJournals.CreateGenJournalLineWithBatch(GenJournalLine,"Document Type"::Payment,
+          "Account Type"::Vendor,VendorNo,PaymentAmount);
+        VALIDATE("Posting Date",PostingDate);
+        VALIDATE("Applies-to Doc. Type","Applies-to Doc. Type"::Invoice);
+        VALIDATE("Applies-to Doc. No.",InvoiceNo);
+        MODIFY;
+      END;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE PostGenJournalLineForBankAccount@1140123(VAR GenJournalLine@1140000 : Record 81;PostingDate@1140001 : Date;BankAccount@1140002 : Record 270);
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::"Bank Account",BankAccount."No.",
+        LibraryRandom.RandDecInRange(100,200,2));
+      GenJournalLine.VALIDATE("Posting Date",PostingDate);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE RunAdjExchRatesForVendorByDateBilMog@1140003(CurrencyCode@1140001 : Code[10];EndingDate@1140000 : Date);
+    BEGIN
+      LibraryVariableStorage.Enqueue(CurrencyCode);
+      LibraryVariableStorage.Enqueue(EndingDate);
+      LibraryVariableStorage.Enqueue(RatesAdjustedMsg);
+      REPORT.RUN(REPORT::"Adjust Exchange Rates");
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesRequestPageHandler@114009(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    VAR
+      PostSettlement@114002 : Variant;
+      AdjGLAcc@114003 : Variant;
+      PostingDate@114001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(PostSettlement);
+      LibraryVariableStorage.Dequeue(AdjGLAcc);
+      LibraryVariableStorage.Dequeue(PostingDate);
+      AdjustExchangeRates.Post.SETVALUE(PostSettlement);
+      AdjustExchangeRates.AdjGLAcc.SETVALUE(AdjGLAcc);
+      AdjustExchangeRates.StartingDate.SETVALUE(WORKDATE);
+      AdjustExchangeRates.EndingDate.SETVALUE(WORKDATE);
+      AdjustExchangeRates.PostingDate.SETVALUE(PostingDate);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesDueDateLimitRequestPageHandler@114045(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    BEGIN
+      AdjustExchangeRates.Method.SETVALUE(RefValuationMethod::"BilMoG (Germany)");
+      AdjustExchangeRates.ValPerEnd.SETVALUE(CALCDATE('<+CM>',WORKDATE));
+      AdjustExchangeRates.DueDateLimit.SETVALUE(WORKDATE);  // Less than ValPerEnd.
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesPostingDescRequestPageHandler@114019(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    BEGIN
+      AdjustExchangeRates.PostingDescription.ASSERTEQUALS('Adjmt. of %1 %2, Ex.Rate Adjust.');
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesValPerEndRequestPageHandler@114089(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    BEGIN
+      AdjustExchangeRates.Method.SETVALUE(RefValuationMethod::"BilMoG (Germany)");
+      AdjustExchangeRates.EndingDate.SETVALUE(WORKDATE);
+      AdjustExchangeRates.PostingDate.ASSERTEQUALS(WORKDATE);
+      AdjustExchangeRates.ValPerEnd.ASSERTEQUALS(CALCDATE('<+CM>',WORKDATE));  // ValPerEnd is equal to Last day of month of Posting Date.
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesValuationMethodRequestPageHandler@114088(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    BEGIN
+      AdjustExchangeRates.Method.SETVALUE(RefValuationMethod::"BilMoG (Germany)");
+      AdjustExchangeRates.ValPerEnd.SETVALUE(WORKDATE);
+      AdjustExchangeRates.DueDateLimit.ASSERTEQUALS(CALCDATE('<+1Y>',WORKDATE));  // DueDateLimit is equal to same day of next year of ValPerEnd.
+      Assert.IsTrue(AdjustExchangeRates.DueDateLimit.ENABLED,FieldMustEnabledMsg);
+      Assert.IsTrue(AdjustExchangeRates.ValPerEnd.ENABLED,FieldMustEnabledMsg);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesCurrencyRequestPageHandler@114032(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    VAR
+      CurrencyCode@114001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(CurrencyCode);
+      AdjustExchangeRates.AdjustBankAccounts.SETVALUE(TRUE);
+      AdjustExchangeRates.Post.SETVALUE(TRUE);
+      AdjustExchangeRates.DocumentNo.SETVALUE('DocumentNo');
+      AdjustExchangeRates.EndingDate.SETVALUE(WORKDATE);
+      AdjustExchangeRates.PostingDate.SETVALUE(WORKDATE);
+      AdjustExchangeRates.Currency.SETFILTER(Code,CurrencyCode);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesForCurrencyAndPostingDateRPH@1140007(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    VAR
+      PostingDate@114001 : Variant;
+    BEGIN
+      AdjustExchangeRates.Currency.SETFILTER(Code,LibraryVariableStorage.DequeueText);
+      LibraryVariableStorage.Dequeue(PostingDate);
+      AdjustExchangeRates.Post.SETVALUE(TRUE);
+      AdjustExchangeRates.AdjVendors.SETVALUE(TRUE);
+      AdjustExchangeRates.EndingDate.SETVALUE(PostingDate);
+      AdjustExchangeRates.DocumentNo.SETVALUE('DocumentNo');
+      AdjustExchangeRates.PostingDate.SETVALUE(PostingDate);
+      AdjustExchangeRates.Method.SETVALUE(RefValuationMethod::"BilMoG (Germany)");
+      AdjustExchangeRates.ValPerEnd.SETVALUE(PostingDate);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AdjustExchangeRatesBankAccounts@1140115(VAR AdjustExchangeRates@114000 : TestRequestPage 595);
+    VAR
+      PostingDate@114001 : Variant;
+    BEGIN
+      AdjustExchangeRates.Currency.SETFILTER(Code,LibraryVariableStorage.DequeueText);
+
+      AdjustExchangeRates.Post.SETVALUE(TRUE);
+      AdjustExchangeRates.AdjustBankAccounts.SETVALUE(TRUE);
+
+      LibraryVariableStorage.Dequeue(PostingDate);
+      AdjustExchangeRates.StartingDate.SETVALUE(CALCDATE('<-CY>',PostingDate));
+      AdjustExchangeRates.EndingDate.SETVALUE(PostingDate);
+      AdjustExchangeRates.PostingDate.SETVALUE(PostingDate);
+      AdjustExchangeRates.DocumentNo.SETVALUE(LibraryUtility.GenerateRandomText(10));
+      AdjustExchangeRates.Method.SETVALUE(RefValuationMethod::Standard);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerFALSE@114017(Question@114000 : Text[1024];VAR Reply@114001 : Boolean);
+    BEGIN
+      Reply := FALSE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTRUE@114008(Question@114000 : Text[1024];VAR Reply@114001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE NothingToAdjustMessageHandler@1140006(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(NothingToAdjustTxt,Message);
+    END;
+
+    [MessageHandler]
+    PROCEDURE AdjustedMessageHandler@1140010(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,Message);
+    END;
+
+    BEGIN
+    {
+      // FEATURE [Adjust Exchange Rates]
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,2437 @@
+﻿OBJECT Codeunit 134551 ERM Cash Flow Filling I
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=m,
+                TableData 25=m;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Cash Flow]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryERM@1003 : Codeunit 131300;
+      LibrarySales@1004 : Codeunit 130509;
+      LibraryPurchase@1005 : Codeunit 130512;
+      LibraryApplicationArea@1013 : Codeunit 131102;
+      CFHelper@1007 : Codeunit 131332;
+      LibraryCF@1009 : Codeunit 131331;
+      LibraryUtility@1012 : Codeunit 131000;
+      LibraryDimension@1019 : Codeunit 131001;
+      Assert@1011 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1008 : Boolean;
+      DocumentType@1002 : 'Sale,Purchase,Service';
+      DateFieldOption@1001 : 'DueDate,DiscountDate';
+      UnsupportedDateField@1006 : TextConst 'ENU=''Unsupported Date Field Option: %1''';
+      SourceType@1010 : ' ,Receivables,Payables,Liquid Funds,Cash Flow Manual Expense,Cash Flow Manual Revenue,Sales Orders,Purchase Orders,Fixed Assets Budget,Fixed Assets Disposal,Service Orders,G/L Budget,,,Job,Tax';
+      AmountError@1014 : TextConst '@@@="%1 = Expected Amount %2 = Actual Amount.";ENU=%1 must be equal to %2.';
+      NoLinesForAppliedPrepaymentErr@1015 : TextConst 'ENU=There should not be any %1 for the posted Prepayment Invoice.';
+      CFSourceExistsInJnlErr@1016 : TextConst 'ENU=%1 exists in Cash Flow Journal.';
+      ManualPmtRevExpNeedsUpdateMsg@1017 : TextConst 'ENU=There are one or more Cash Flow Manual Revenues/Expenses with a Recurring Frequency';
+      UnexpectedMessageErr@1018 : TextConst 'ENU=Unexpected message.';
+
+    [Test]
+    PROCEDURE FillCFJnlWithManRevenue@1();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualRevenue@1001 : Record 849;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual revenue
+      // and verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateManualRevenue(CFManualRevenue);
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Revenue"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CFManualRevenue.Code,SourceType::"Cash Flow Manual Revenue",
+        CashFlowForecast."No.",CFManualRevenue.Amount,CFManualRevenue."Starting Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithManExpense@2();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualExpense@1001 : Record 850;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual expense
+      // and verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateManualPayment(CFManualExpense);
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Expense"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CFManualExpense.Code,SourceType::"Cash Flow Manual Expense",
+        CashFlowForecast."No.",-CFManualExpense.Amount,CFManualExpense."Starting Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithManRevenueOutOfDate@40();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualRevenue@1001 : ARRAY [2] OF Record 849;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+      i@1003 : Integer;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual revenue out of forecast date
+      // and verify that it does not exist in journal
+
+      // Setup
+      Initialize;
+      CreateCashFlowForecastDefaultWithManualPmtDates(CashFlowForecast,WORKDATE,CALCDATE('<1M>',WORKDATE));
+      CreateManualRevenueWithStartingDate(CFManualRevenue[1],CALCDATE('<-1D>',CashFlowForecast."Manual Payments From"));
+      CreateManualRevenueWithStartingDate(CFManualRevenue[2],CALCDATE('<+1D>',CashFlowForecast."Manual Payments To"));
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Revenue"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      FOR i := 1 TO ARRAYLEN(CFManualRevenue) DO
+        Assert.AreEqual(
+          0,
+          CFHelper.FilterSingleJournalLine(
+            CFWorksheetLine,CFManualRevenue[i].Code,SourceType::"Cash Flow Manual Revenue",CashFlowForecast."No."),
+          STRSUBSTNO(CFSourceExistsInJnlErr,SourceType::"Cash Flow Manual Revenue"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithManExpenseOutOfDate@32();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualExpense@1001 : ARRAY [2] OF Record 850;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+      i@1003 : Integer;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual expense out of forecast date
+      // and verify that it does not exist in journal
+
+      // Setup
+      Initialize;
+      CreateCashFlowForecastDefaultWithManualPmtDates(CashFlowForecast,WORKDATE,CALCDATE('<1M>',WORKDATE));
+      CreateManualExpenseWithStartingDate(CFManualExpense[1],CALCDATE('<-1D>',CashFlowForecast."Manual Payments From"));
+      CreateManualExpenseWithStartingDate(CFManualExpense[2],CALCDATE('<+1D>',CashFlowForecast."Manual Payments To"));
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Expense"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      FOR i := 1 TO ARRAYLEN(CFManualExpense) DO
+        Assert.AreEqual(
+          0,
+          CFHelper.FilterSingleJournalLine(
+            CFWorksheetLine,CFManualExpense[i].Code,SourceType::"Cash Flow Manual Expense",CashFlowForecast."No."),
+          STRSUBSTNO(CFSourceExistsInJnlErr,SourceType::"Cash Flow Manual Expense"));
+    END;
+
+    [Test]
+    [HandlerFunctions(ManPmtRevExptNeedsUpdateMessageHandler)]
+    PROCEDURE FillCFJnlWithManRevenueWithoutManPmtToDate@107();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualRevenue@1001 : Record 849;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual revenue out of forecast date
+      // and verify that it does not exist in journal
+
+      // Setup
+      Initialize;
+      CreateCashFlowForecastDefaultWithManualPmtDates(CashFlowForecast,WORKDATE,0D);
+      CreateManualRevenueWithStartingDate(CFManualRevenue,CashFlowForecast."Manual Payments From");
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Revenue"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      Assert.AreEqual(
+        1,
+        CFHelper.FilterSingleJournalLine(
+          CFWorksheetLine,CFManualRevenue.Code,SourceType::"Cash Flow Manual Revenue",CashFlowForecast."No."),
+        STRSUBSTNO(CFSourceExistsInJnlErr,SourceType::"Cash Flow Manual Revenue"));
+    END;
+
+    [Test]
+    [HandlerFunctions(ManPmtRevExptNeedsUpdateMessageHandler)]
+    PROCEDURE FillCFJnlWithManExpenseWithoutManPmtToDate@105();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CFManualExpense@1001 : Record 850;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal using Fill batch with a manual expense out of forecast date
+      // and verify that it does not exist in journal
+
+      // Setup
+      Initialize;
+      CreateCashFlowForecastDefaultWithManualPmtDates(CashFlowForecast,WORKDATE,0D);
+      CreateManualExpenseWithStartingDate(CFManualExpense,CashFlowForecast."Manual Payments From");
+
+      // Exercise
+      ConsiderSource[SourceType::"Cash Flow Manual Expense"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify: Check text message in ManPmtRevExptNeedsUpdateMessageHandler
+      Assert.AreEqual(
+        1,
+        CFHelper.FilterSingleJournalLine(
+          CFWorksheetLine,CFManualExpense.Code,SourceType::"Cash Flow Manual Expense",CashFlowForecast."No."),
+        STRSUBSTNO(CFSourceExistsInJnlErr,SourceType::"Cash Flow Manual Expense"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithSalesOrder@3();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      SalesHeader@1001 : Record 36;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line sales order
+      // and verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultSalesOrder(SalesHeader);
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",CFHelper.GetTotalSalesAmount(SalesHeader,FALSE),SalesHeader."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithPurchOrder@4();
+    VAR
+      CashFlowForecast@1004 : Record 840;
+      PurchaseHeader@1003 : Record 38;
+      CFWorksheetLine@1002 : Record 846;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line purchase order
+      // and verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultPurchaseOrder(PurchaseHeader);
+
+      // Exercise
+      LibraryApplicationArea.EnableFoundationSetup;
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",-CFHelper.GetTotalPurchaseAmount(PurchaseHeader,FALSE),PurchaseHeader."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithServiceOrder@5();
+    VAR
+      CashFlowForecast@1004 : Record 840;
+      ServiceHeader@1003 : Record 5900;
+      CFWorksheetLine@1002 : Record 846;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line service order
+      // and verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultServiceOrder(ServiceHeader);
+
+      // Exercise
+      ConsiderSource[SourceType::"Service Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,ServiceHeader."No.",SourceType::"Service Orders",
+        CashFlowForecast."No.",CFHelper.GetTotalServiceAmount(ServiceHeader,FALSE),ServiceHeader."Document Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithCustomerLE@6();
+    VAR
+      CashFlowForecast@1004 : Record 840;
+      SalesHeader@1003 : Record 36;
+      CFWorksheetLine@1002 : Record 846;
+      CustLedgerEntry@1006 : Record 21;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a single customer ledger entry
+      // Verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultSalesOrder(SalesHeader);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CFHelper.FindFirstCustLEFromSO(CustLedgerEntry,SalesHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CustLedgerEntry.CALCFIELDS("Amount (LCY)");
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CustLedgerEntry."Document No.",SourceType::Receivables,
+        CashFlowForecast."No.",CustLedgerEntry."Amount (LCY)",CustLedgerEntry."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithVendorLE@7();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      PurchaseHeader@1001 : Record 38;
+      CFWorksheetLine@1007 : Record 846;
+      VendorLedgerEntry@1006 : Record 25;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a single vendor ledger entry
+      // Verify computed due and cash flow date
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultPurchaseOrder(PurchaseHeader);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      CFHelper.FindFirstVendorLEFromPO(VendorLedgerEntry,PurchaseHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Payables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,VendorLedgerEntry."Document No.",SourceType::Payables,
+        CashFlowForecast."No.",VendorLedgerEntry."Amount (LCY)",VendorLedgerEntry."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlFixedAssetAquisition@26();
+    VAR
+      CashFlowForecast@1005 : Record 840;
+      FixedAsset@1004 : Record 5600;
+      CFWorksheetLine@1001 : Record 846;
+      FASetup@1006 : Record 5603;
+      ExpectedDueAndCFDate@1000 : Date;
+      InvestmentAmount@1002 : Decimal;
+      FAPostingDateFormula@1010 : DateFormula;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with budgeted fixed asset acquisition costs (planned FA investment)
+      // Verify due and CF date match the posting date of the FA acquisition journal
+
+      // Setup
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      InvestmentAmount := LibraryRandom.RandDec(2000,2);
+      EVALUATE(FAPostingDateFormula,'<1M>');
+      FASetup.GET;
+      CFHelper.CreateFixedAssetForInvestment(FixedAsset,FASetup."Default Depr. Book",FAPostingDateFormula,InvestmentAmount);
+      ExpectedDueAndCFDate := CALCDATE(FAPostingDateFormula,WORKDATE);
+
+      // Exercise
+      ConsiderSource[SourceType::"Fixed Assets Budget"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,FixedAsset."No.",SourceType::"Fixed Assets Budget",
+        CashFlowForecast."No.",-InvestmentAmount,ExpectedDueAndCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlFixedAssetDisposal@27();
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      FixedAsset@1000 : Record 5600;
+      CFWorksheetLine@1004 : Record 846;
+      FASetup@1008 : Record 5603;
+      ExpectedDueAndCFDate@1005 : Date;
+      ExpectedDisposalDateFormula@1001 : DateFormula;
+      DeprecStartDateFormula@1002 : DateFormula;
+      DeprecEndDateFormula@1006 : DateFormula;
+      ExpectedDisposalAmount@1007 : Decimal;
+      ConsiderSource@1009 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with planned sale of fixed asset
+      // Verify due and CF date match the planned disposal date
+
+      // Setup
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      EVALUATE(DeprecStartDateFormula,'<-2Y>');
+      EVALUATE(DeprecEndDateFormula,'<1M-D5>');
+      EVALUATE(ExpectedDisposalDateFormula,'<1M+1W-WD1>');
+      ExpectedDisposalAmount := LibraryRandom.RandDec(2000,2);
+      FASetup.GET;
+      CFHelper.CreateFixedAssetForDisposal(FixedAsset,FASetup."Default Depr. Book",DeprecStartDateFormula,DeprecEndDateFormula,
+        ExpectedDisposalDateFormula,ExpectedDisposalAmount);
+      ExpectedDueAndCFDate := CALCDATE(ExpectedDisposalDateFormula,WORKDATE);
+
+      // Exercise
+      ConsiderSource[SourceType::"Fixed Assets Disposal"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,FixedAsset."No.",SourceType::"Fixed Assets Disposal",
+        CashFlowForecast."No.",ExpectedDisposalAmount,ExpectedDueAndCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSODiscount@9();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      SalesHeader@1001 : Record 36;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      ExpectedAmount@1006 : Decimal;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line sales order
+      // Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,PaymentTerms.Code,'');
+      ExpectedAmount := CFHelper.GetTotalSalesAmount(SalesHeader,TRUE);
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedAmount,CALCDATE(PaymentTerms."Discount Date Calculation",SalesHeader."Document Date"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSOCFPmtTerms@10();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      SalesHeader@1001 : Record 36;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      ExpectedCFDate@1006 : Date;
+      ExpectedAmount@1007 : Decimal;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line sales order where customer has
+      // CF payment terms set. Verify computed due and cash flow date and discounted amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,'',PaymentTerms.Code);
+      // set expected values considering only CF payment terms
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Sale,SalesHeader."No.",
+        SalesHeader."Sell-to Customer No.",SalesHeader."Document Date",FALSE,
+        ExpectedCFDate,ExpectedAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify - passing 0 as expected discount amount since discount is not considered on the CF card
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSODsctAndCFPmtTerms@11();
+    VAR
+      CashFlowForecast@1007 : Record 840;
+      SalesHeader@1006 : Record 36;
+      CFWorksheetLine@1005 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      PaymentTerms2@1004 : Record 3;
+      ExpectedCFDate@1000 : Date;
+      ExpectedAmount@1003 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line sales order
+      // where customer has CF payment terms set. Verify computed due and cash flow date and discounted amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscountAndCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms); // default pmt terms
+      CFHelper.GetDifferentDsctPaymentTerms(PaymentTerms2,PaymentTerms.Code); // cf pmt terms
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,PaymentTerms.Code,PaymentTerms2.Code);
+      // set expected vales considering CF payment terms and line discount
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Sale,SalesHeader."No.",
+        SalesHeader."Sell-to Customer No.",SalesHeader."Document Date",TRUE,
+        ExpectedCFDate,ExpectedAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSOPmtDscTolDate@12();
+    VAR
+      CashFlowForecast@1006 : Record 840;
+      SalesHeader@1005 : Record 36;
+      GeneralLedgerSetup@1004 : Record 98;
+      CFWorksheetLine@1003 : Record 846;
+      PaymentTerms@1008 : Record 3;
+      ExpectedCFDate@1000 : Date;
+      PmtDiscountGracePeriod@1007 : DateFormula;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line sales order
+      // and a payment discount grace period set. Verify computed due and cash flow date and discounted amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      CFHelper.SetPmtToleranceOptionsOnCashFlowForecast(CashFlowForecast,TRUE,FALSE);
+      GeneralLedgerSetup.GET;
+      CFHelper.CreateRandomDateFormula(PmtDiscountGracePeriod);
+      CFHelper.SetupPmtDsctGracePeriod(PmtDiscountGracePeriod);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,PaymentTerms.Code,'');
+      ExpectedCFDate :=
+        CALCDATE(PaymentTerms."Discount Date Calculation",
+          CALCDATE(PmtDiscountGracePeriod,SalesHeader."Document Date"));
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",CashFlowForecast."No.");
+      CFHelper.VerifyCFDateOnCFJnlLine(CFWorksheetLine,ExpectedCFDate);
+
+      // Tear down
+      CFHelper.SetupPmtDsctGracePeriod(GeneralLedgerSetup."Payment Discount Grace Period");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlCustLEDiscount@13();
+    VAR
+      PaymentTerms@1000 : Record 3;
+      CashFlowForecast@1007 : Record 840;
+      SalesHeader@1006 : Record 36;
+      CFWorksheetLine@1004 : Record 846;
+      CustLedgerEntry@1003 : Record 21;
+      ExpectedAmount@1009 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted single customer ledger entry
+      // Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,PaymentTerms.Code,'');
+      ExpectedAmount := CFHelper.GetTotalSalesAmount(SalesHeader,TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CFHelper.FindFirstCustLEFromSO(CustLedgerEntry,SalesHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CustLedgerEntry."Document No.",SourceType::Receivables,
+        CashFlowForecast."No.",ExpectedAmount,CustLedgerEntry."Pmt. Discount Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlCustLEPmtTerms@14();
+    VAR
+      CashFlowForecast@1011 : Record 840;
+      SalesHeader@1010 : Record 36;
+      CFWorksheetLine@1008 : Record 846;
+      CustLedgerEntry@1007 : Record 21;
+      PaymentTerms@1002 : Record 3;
+      ExpectedCFDate@1003 : Date;
+      ExpectedAmount@1001 : Decimal;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a single customer ledger entry
+      // where customer CF payment terms are set.
+      // Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,'',PaymentTerms.Code);
+
+      // Set expected values
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Sale,SalesHeader."No.",SalesHeader."Sell-to Customer No.",
+        SalesHeader."Posting Date",FALSE,ExpectedCFDate,ExpectedAmount);
+
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CFHelper.FindFirstCustLEFromSO(CustLedgerEntry,SalesHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CustLedgerEntry."Document No.",SourceType::Receivables,
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlCustLEDsctCFPmtTerms@15();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CustLedgerEntry@1001 : Record 21;
+      SalesHeader@1002 : Record 36;
+      CFWorksheetLine@1007 : Record 846;
+      PaymentTerms@1003 : Record 3;
+      PaymentTerms2@1005 : Record 3;
+      ExpectedCFDate@1006 : Date;
+      ExpectedAmount@1008 : Decimal;
+      ConsiderSource@1004 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted single customer ledger entry
+      // and customer CF payment terms set. Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscountAndCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.GetDifferentDsctPaymentTerms(PaymentTerms2,PaymentTerms.Code);
+      CFHelper.CreateSpecificSalesOrder(SalesHeader,PaymentTerms.Code,PaymentTerms2.Code);
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Sale,SalesHeader."No.",
+        SalesHeader."Sell-to Customer No.",SalesHeader."Posting Date",TRUE,
+        ExpectedCFDate,ExpectedAmount);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CFHelper.FindFirstCustLEFromSO(CustLedgerEntry,SalesHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,CustLedgerEntry."Document No.",SourceType::Receivables,
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlVendorLEDiscount@16();
+    VAR
+      CashFlowForecast@1007 : Record 840;
+      PurchaseHeader@1006 : Record 38;
+      CFWorksheetLine@1004 : Record 846;
+      VendorLedgerEntry@1003 : Record 25;
+      PaymentTerms@1000 : Record 3;
+      ExpectedAmount@1009 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted single vendor ledger entry
+      // Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,PaymentTerms.Code,'');
+      ExpectedAmount := -CFHelper.GetTotalPurchaseAmount(PurchaseHeader,TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      CFHelper.FindFirstVendorLEFromPO(VendorLedgerEntry,PurchaseHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Payables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,VendorLedgerEntry."Document No.",SourceType::Payables,
+        CashFlowForecast."No.",ExpectedAmount,VendorLedgerEntry."Pmt. Discount Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlVendorLECFPmtTerms@17();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      PurchaseHeader@1001 : Record 38;
+      VendorLedgerEntry@1003 : Record 25;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      ExpectedCFDate@1006 : Date;
+      ExpectedAmount@1007 : Decimal;
+      ConsiderSource@1005 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a single vendor ledger entry where vendor has
+      // CF payment terms set. Verify computed due, cash flow date and expected amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,'',PaymentTerms.Code);
+
+      // Set expected values
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Purchase,PurchaseHeader."No.",
+        PurchaseHeader."Buy-from Vendor No.",PurchaseHeader."Posting Date",FALSE,
+        ExpectedCFDate,ExpectedAmount);
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      CFHelper.FindFirstVendorLEFromPO(VendorLedgerEntry,PurchaseHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Payables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,VendorLedgerEntry."Document No.",SourceType::Payables,
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlVendorLEDsctCFPmtTerm@18();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      VendorLedgerEntry@1001 : Record 25;
+      PurchaseHeader@1002 : Record 38;
+      CFWorksheetLine@1007 : Record 846;
+      PaymentTerms@1003 : Record 3;
+      PaymentTerms2@1005 : Record 3;
+      ExpectedCFDate@1006 : Date;
+      ExpectedAmount@1008 : Decimal;
+      ConsiderSource@1004 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted single vendor ledger entry
+      // and vendor CF payment terms set. Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscountAndCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.GetDifferentDsctPaymentTerms(PaymentTerms2,PaymentTerms.Code);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,PaymentTerms.Code,PaymentTerms2.Code);
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Purchase,PurchaseHeader."No.",
+        PurchaseHeader."Buy-from Vendor No.",PurchaseHeader."Posting Date",TRUE,
+        ExpectedCFDate,ExpectedAmount);
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      CFHelper.FindFirstVendorLEFromPO(VendorLedgerEntry,PurchaseHeader."No.");
+
+      // Exercise
+      ConsiderSource[SourceType::Payables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,VendorLedgerEntry."Document No.",SourceType::Payables,
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlPODiscount@19();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      PurchaseHeader@1001 : Record 38;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1005 : Record 3;
+      ExpectedAmount@1006 : Decimal;
+      ExpectedCFDate@1003 : Date;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line purchase order
+      // Verify computed due and cash flow date, discounted amount and discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,PaymentTerms.Code,'');
+      ExpectedAmount := -CFHelper.GetTotalPurchaseAmount(PurchaseHeader,TRUE);
+      ExpectedCFDate := PurchaseHeader."Pmt. Discount Date";
+
+      // Exercise
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlPOCFPmtTerms@20();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      PurchaseHeader@1001 : Record 38;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      ExpectedCFDate@1006 : Date;
+      ExpectedAmount@1007 : Decimal;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line purchase order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and non-discounted amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,'',PaymentTerms.Code);
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Purchase,PurchaseHeader."No.",
+        PurchaseHeader."Buy-from Vendor No.",PurchaseHeader."Document Date",FALSE,
+        ExpectedCFDate,ExpectedAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlPODsctAndCFPmtTerms@21();
+    VAR
+      CashFlowForecast@1007 : Record 840;
+      PurchaseHeader@1006 : Record 38;
+      CFWorksheetLine@1005 : Record 846;
+      PaymentTerms@1002 : Record 3;
+      PaymentTerms2@1008 : Record 3;
+      ExpectedCFDate@1000 : Date;
+      ExpectedAmount@1004 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line purchase order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and discounted amount
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscountAndCFPmtTerms(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.GetDifferentDsctPaymentTerms(PaymentTerms2,PaymentTerms.Code);
+      CFHelper.CreateSpecificPurchaseOrder(PurchaseHeader,PaymentTerms.Code,PaymentTerms2.Code);
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Purchase,PurchaseHeader."No.",
+        PurchaseHeader."Buy-from Vendor No.",PurchaseHeader."Document Date",TRUE,
+        ExpectedCFDate,ExpectedAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSvcDiscount@22();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      ServiceHeader@1001 : Record 5900;
+      CFWorksheetLine@1004 : Record 846;
+      PaymentTerms@1005 : Record 3;
+      ExpectedAmount@1006 : Decimal;
+      ExpectedCFDate@1003 : Date;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line service order
+      // Verify computed due and cash flow date, discounted amount and order discount percentage
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastConsiderDiscount(CashFlowForecast);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      CFHelper.CreateSpecificServiceOrder(ServiceHeader,PaymentTerms.Code,'');
+      ExpectedAmount := CFHelper.GetTotalServiceAmount(ServiceHeader,TRUE);
+      ExpectedCFDate := ServiceHeader."Pmt. Discount Date";
+
+      // Exercise
+      ConsiderSource[SourceType::"Service Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,ServiceHeader."No.",SourceType::"Service Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSvcCFPmtTerms@23();
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line service order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and the full order amount
+      FillCFJnlSvcOrderWithCFPmtTerms(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSvcDsctAndCFPmtTerms@24();
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line service order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and discounted amount
+      FillCFJnlSvcOrderWithCFPmtTerms(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSvcCFPmtTermsAndGroupBy@62();
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-line service order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and the full order amount
+      FillCFJnlSvcOrderWithCFPmtTerms(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlSvcDsctAndCFPmtTermsAndGroupBy@59();
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a discounted 3-line service order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and discounted amount
+      FillCFJnlSvcOrderWithCFPmtTerms(TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE FillCFJnlSvcOrderWithCFPmtTerms@46(ConsiderDiscount@1008 : Boolean;GroupByDocumentType@1011 : Boolean);
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      ServiceHeader@1001 : Record 5900;
+      CFWorksheetLine@1005 : Record 846;
+      PaymentTerms@1006 : Record 3;
+      PaymentTerms2@1007 : Record 3;
+      ExpectedCFDate@1003 : Date;
+      ExpectedAmount@1004 : Decimal;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+      PaymentTermsCode@1009 : Code[10];
+      PaymentTermsCode2@1010 : Code[10];
+    BEGIN
+      // Test filling a CF journal by using Fill batch with/without a discounted 3-line service order where vendor has
+      // CF payment terms set. Verify computed due and cash flow date and discounted/full amount
+
+      // Setup
+      Initialize;
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      IF ConsiderDiscount THEN BEGIN
+        CFHelper.GetDifferentDsctPaymentTerms(PaymentTerms2,PaymentTerms.Code);
+        CFHelper.CreateCashFlowForecastConsiderDiscountAndCFPmtTerms(CashFlowForecast);
+        PaymentTermsCode := PaymentTerms.Code;
+        PaymentTermsCode2 := PaymentTerms2.Code;
+      END ELSE BEGIN
+        CFHelper.CreateCashFlowForecastConsiderCFPmtTerms(CashFlowForecast);
+        PaymentTermsCode2 := PaymentTerms.Code;
+      END;
+      CFHelper.CreateSpecificServiceOrder(ServiceHeader,PaymentTermsCode,PaymentTermsCode2);
+
+      CFHelper.SetExpectedDsctAPmtTermValues(DocumentType::Service,ServiceHeader."No.",ServiceHeader."Customer No.",
+        ServiceHeader."Document Date",ConsiderDiscount,ExpectedCFDate,ExpectedAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::"Service Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",GroupByDocumentType);
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,ServiceHeader."No.",SourceType::"Service Orders",
+        CashFlowForecast."No.",ExpectedAmount,ExpectedCFDate);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithJob@71();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      Job@1001 : Record 167;
+      JobPlanningLine@1003 : Record 1003;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+      OldDate@1009 : Date;
+      NewDate@1008 : Date;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with a 3-planning line job
+      // and verify computed due and cash flow date
+
+      // Setup - create the entities
+      SetupCashFlowForJobs(CashFlowForecast,Job,JobPlanningLine,OldDate,NewDate);
+
+      // Exercise
+      LibraryApplicationArea.EnableJobsSetup;
+      ConsiderSource[SourceType::Job] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,Job."No.",SourceType::Job,
+        CashFlowForecast."No.",CFHelper.GetTotalJobsAmount(Job,OldDate),OldDate);
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,Job."No.",SourceType::Job,
+        CashFlowForecast."No.",CFHelper.GetTotalJobsAmount(Job,NewDate),NewDate);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE FillCFJnlWithTax@88();
+    VAR
+      CashFlowSetup@1000 : Record 843;
+      SalesHeader1@1005 : Record 36;
+      SalesHeader2@1006 : Record 36;
+      SalesHeader3@1008 : Record 36;
+      CashFlowForecast@1007 : Record 840;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+      DocumentDate1@1002 : Date;
+      DocumentDate2@1001 : Date;
+      DocumentDate3@1009 : Date;
+      TaxDueDate1@1010 : Date;
+      TaxDueDate2@1011 : Date;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with 3 sales orders
+      // and verify computed due and cash flow date
+
+      Initialize;
+
+      // Setup - set the Tax schedule on CashFlowSetup
+      CashFlowSetup.GET;
+      CashFlowSetup."Taxable Period" := CashFlowSetup."Taxable Period"::Quarterly;
+      EVALUATE(CashFlowSetup."Tax Payment Window",'<5D>');
+      CashFlowSetup.MODIFY;
+      DocumentDate1 := CALCDATE('<-CQ+1D>',WORKDATE);
+      DocumentDate2 := CALCDATE('<CQ>',WORKDATE);
+      DocumentDate3 := CALCDATE('<3D>',DocumentDate2);
+
+      // Setup - create the sales orders - 2 in the same tax period and the third a little later
+      SalesHeader1.DELETEALL;
+      CFHelper.CreateDefaultSalesOrder(SalesHeader1);
+      SalesHeader1."Document Date" := DocumentDate1;
+      SalesHeader1.MODIFY;
+      CFHelper.CreateDefaultSalesOrder(SalesHeader2);
+      SalesHeader2."Document Date" := DocumentDate2;
+      SalesHeader2.MODIFY;
+      CFHelper.CreateDefaultSalesOrder(SalesHeader3);
+      SalesHeader3."Document Date" := DocumentDate3;
+      SalesHeader3.MODIFY;
+
+      // Setup - create the forecast entity
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+
+      // Exercise
+      ConsiderSource[SourceType::Tax] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify - worksheet lines for the two dates for sales
+      CFWorksheetLine.SETRANGE("Source No.",FORMAT(DATABASE::"Sales Header"));
+      TaxDueDate1 := CashFlowSetup.GetTaxPaymentDueDate(DocumentDate1);
+      CFWorksheetLine.SETRANGE("Cash Flow Date",TaxDueDate1);
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,'',SourceType::Tax,
+        CashFlowForecast."No.",CFHelper.GetTotalTaxAmount(TaxDueDate1,DATABASE::"Sales Header"),TaxDueDate1);
+      TaxDueDate2 := CashFlowSetup.GetTaxPaymentDueDate(DocumentDate3);
+      CFWorksheetLine.SETRANGE("Cash Flow Date",TaxDueDate2);
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,'',SourceType::Tax,
+        CashFlowForecast."No.",CFHelper.GetTotalTaxAmount(TaxDueDate2,DATABASE::"Sales Header"),TaxDueDate2);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE FillCFJnlWithTaxAfterTaxPayment@90();
+    VAR
+      GLAccount@1013 : Record 15;
+      Vendor@1012 : Record 23;
+      CashFlowSetup@1000 : Record 843;
+      SalesHeader@1005 : Record 36;
+      CashFlowForecast@1007 : Record 840;
+      CFWorksheetLine@1004 : Record 846;
+      BankAccountLedgerEntry@1001 : Record 271;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+      DocumentDate@1002 : Date;
+      TaxDueDate@1010 : Date;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with 1 sales orders
+      // and verify computed due and cash flow date
+
+      Initialize;
+
+      // Setup account to pay taxes to (vendor)
+      GLAccount.GET(LibraryERM.CreateGLAccountWithSalesSetup);
+      Vendor.GET(
+        LibraryPurchase.CreateVendorWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group"));
+
+      // Setup - set the Tax schedule on CashFlowSetup
+      CashFlowSetup.GET;
+      CashFlowSetup."Taxable Period" := CashFlowSetup."Taxable Period"::Quarterly;
+      EVALUATE(CashFlowSetup."Tax Payment Window",'<5D>');
+      CashFlowSetup."Tax Bal. Account Type" := CashFlowSetup."Tax Bal. Account Type"::Vendor;
+      CashFlowSetup."Tax Bal. Account No." := Vendor."No.";
+      CashFlowSetup.MODIFY;
+      DocumentDate := CALCDATE('<-CQ-30D>',WORKDATE);
+
+      // Setup - create the sales order
+      CFHelper.CreateDefaultSalesOrder(SalesHeader);
+      SalesHeader."Document Date" := DocumentDate;
+      SalesHeader.MODIFY;
+
+      // Setup - create the forecast entity
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+
+      // Setup - create an entry in the Bank Account Leger Entry for a valid tax payment date (represents payment of taxes)
+      TaxDueDate := CashFlowSetup.GetTaxPaymentDueDate(DocumentDate);
+      BankAccountLedgerEntry.FINDLAST;
+      BankAccountLedgerEntry."Entry No." += 1;
+      BankAccountLedgerEntry."Bal. Account Type" := BankAccountLedgerEntry."Bal. Account Type"::Vendor;
+      BankAccountLedgerEntry."Bal. Account No." := CashFlowSetup."Tax Bal. Account No.";
+      BankAccountLedgerEntry."Amount (LCY)" := LibraryRandom.RandDec(100,2);
+      BankAccountLedgerEntry."Posting Date" := CALCDATE('<-1D>',TaxDueDate);
+      BankAccountLedgerEntry.INSERT;
+
+      // Exercise
+      ConsiderSource[SourceType::Tax] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify - no worksheet lines for the sales
+      CFWorksheetLine.SETRANGE("Source No.",FORMAT(DATABASE::"Sales Header"));
+      CFWorksheetLine.SETRANGE("Cash Flow Date",TaxDueDate);
+      Assert.IsTrue(CFWorksheetLine.ISEMPTY,'As there is a bank account ledger entry for this date, no lines expected.');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE VerifyGetTaxAmountFromPurchaseOrder@111();
+    VAR
+      CashFlowSetup@1004 : Record 843;
+      PurchaseHeader1@1000 : Record 38;
+      PurchaseHeader2@1001 : Record 38;
+      CashFlowManagement@1002 : Codeunit 841;
+      Result@1003 : Decimal;
+    BEGIN
+      // Test that the tax amounts are correctly calculated for purchase orders
+
+      Initialize;
+
+      // Setup - set the Tax schedule on CashFlowSetup
+      CashFlowSetup.GET;
+      CashFlowSetup."Taxable Period" := CashFlowSetup."Taxable Period"::Quarterly;
+      EVALUATE(CashFlowSetup."Tax Payment Window",'<5D>');
+      CashFlowSetup.MODIFY;
+
+      // Setup: Create two purchase orders
+      PurchaseHeader1.DELETEALL;
+      CFHelper.CreateDefaultPurchaseOrder(PurchaseHeader1);
+      CFHelper.CreateDefaultPurchaseOrder(PurchaseHeader2);
+
+      // Exercise: Call the unit
+      Result := CashFlowManagement.GetTaxAmountFromPurchaseOrder(PurchaseHeader1) +
+        CashFlowManagement.GetTaxAmountFromPurchaseOrder(PurchaseHeader2);
+
+      // Verify: The sum of the tax amounts in the two purchase orders
+      Assert.AreEqual(CFHelper.GetTotalTaxAmount(CashFlowSetup.GetTaxPaymentDueDate(PurchaseHeader1."Document Date"),
+          DATABASE::"Purchase Header"),Result,'Incorrect total taxable amount on purchase order calculated.');
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithTaxSkipOlderPeriods@108();
+    VAR
+      CashFlowSetup@1000 : Record 843;
+      SalesHeaderPrevPeriod@1005 : Record 36;
+      SalesHeaderOlderThanPrevPeriod@1008 : Record 36;
+      CashFlowForecast@1007 : Record 840;
+      CFWorksheetLine@1004 : Record 846;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+      DocumentDatePrevPeriod@1002 : Date;
+      DocumentDateOlderThenPrevPeriod@1006 : Date;
+    BEGIN
+      // Test filling a CF journal by using Fill batch with 2 sales orders in two periods
+      // and verify that due and cash flow date are calculated only for the sales order whose taxa due date ends in current period.
+
+      Initialize;
+
+      // Setup - set the Tax schedule on CashFlowSetup
+      CashFlowSetup.GET;
+      CashFlowSetup."Taxable Period" := CashFlowSetup."Taxable Period"::Quarterly;
+      EVALUATE(CashFlowSetup."Tax Payment Window",'<5D>');
+      CashFlowSetup.MODIFY;
+      DocumentDatePrevPeriod := CALCDATE('<-CQ-30D>',WORKDATE);
+      DocumentDateOlderThenPrevPeriod := CALCDATE('<-CQ-30D>',DocumentDatePrevPeriod);
+
+      // Setup - create the sales orders
+      CFHelper.CreateDefaultSalesOrder(SalesHeaderPrevPeriod);
+      SalesHeaderPrevPeriod."Document Date" := DocumentDatePrevPeriod;
+      SalesHeaderPrevPeriod.MODIFY;
+      SalesHeaderPrevPeriod.CALCFIELDS("Amount Including VAT",Amount);
+      CFHelper.CreateDefaultSalesOrder(SalesHeaderOlderThanPrevPeriod);
+      SalesHeaderOlderThanPrevPeriod."Document Date" := DocumentDateOlderThenPrevPeriod;
+      SalesHeaderOlderThanPrevPeriod.MODIFY;
+
+      // Setup - create the forecast entity
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+
+      // Exercise
+      ConsiderSource[SourceType::Tax] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify - no worksheet lines for the sales
+      CFWorksheetLine.SETRANGE("Source No.",FORMAT(DATABASE::"Sales Header"));
+      CFWorksheetLine.SETFILTER("Cash Flow Date",'<%1',WORKDATE);
+      Assert.AreEqual(1,CFWorksheetLine.COUNT,'Old sales are going to be cumulated to the work date.');
+      CFWorksheetLine.FINDFIRST;
+      Assert.AreEqual(SalesHeaderPrevPeriod.Amount - SalesHeaderPrevPeriod."Amount Including VAT",
+        CFWorksheetLine."Amount (LCY)",'Only the sales from the prev period will be considered.');
+    END;
+
+    [Test]
+    PROCEDURE SOWithUnpostedPrepmt@8();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      SalesHeader@1001 : Record 36;
+      CFWorksheetLine@1005 : Record 846;
+      ExpectedSOAmount@1003 : Decimal;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Test filling a CF journal using Fill Batch where discount and CF payment terms are not considered,
+      // with a sales order which requires prepayment. The prepayment invoice has not been posted yet.
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtSalesOrder(SalesHeader,'','');
+      CFHelper.AddSOPrepayment(SalesHeader,LibraryRandom.RandInt(10));
+      ExpectedSOAmount := CFHelper.GetTotalSalesAmount(SalesHeader,FALSE);
+
+      // Exercise
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      // Prepayment has not been posted, therefore it must not be considered in the forecast!
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedSOAmount,SalesHeader."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE SOWithPendingPrepmt@28();
+    BEGIN
+      SOWithSinglePrepmt(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithPendingPrepmtAndGroupBy@42();
+    BEGIN
+      SOWithSinglePrepmt(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithAppliedPrepmt@29();
+    BEGIN
+      SOWithSinglePrepmt(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithAppliedPrepmtAndGroupBy@51();
+    BEGIN
+      SOWithSinglePrepmt(TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE SOWithSinglePrepmt@66(ApplyInvoicePayment@1009 : Boolean;GroupByDocumentType@1004 : Boolean);
+    VAR
+      CashFlowForecast@1005 : Record 840;
+      SalesHeader@1003 : Record 36;
+      CFWorksheetLine@1002 : Record 846;
+      GenJournalLine@1001 : Record 81;
+      PrepaymentInvNo@1006 : Code[20];
+      ExpectedSOAmount@1008 : Decimal;
+      ExpectedPrepaymentAmount@1010 : Decimal;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtSalesOrder(SalesHeader,'','');
+
+      PrepaymentInvNo := CFHelper.AddAndPostSOPrepaymentInvoice(SalesHeader,LibraryRandom.RandIntInRange(5,20));
+      ExpectedPrepaymentAmount := GetCustomerLedgerEntryAmount(PrepaymentInvNo,SalesHeader."Document Type"::Invoice);
+
+      ExpectedSOAmount := CFHelper.GetTotalSalesAmount(SalesHeader,FALSE);
+      ExpectedSOAmount := ExpectedSOAmount - ExpectedPrepaymentAmount;
+
+      IF ApplyInvoicePayment THEN
+        CFHelper.ApplyInvoicePayment(GenJournalLine,SalesHeader."Sell-to Customer No.",
+          GenJournalLine."Account Type"::Customer,PrepaymentInvNo,-ExpectedPrepaymentAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",GroupByDocumentType);
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedSOAmount,SalesHeader."Due Date");
+      IF NOT ApplyInvoicePayment THEN
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PrepaymentInvNo,SourceType::Receivables,
+          CashFlowForecast."No.",ExpectedPrepaymentAmount,SalesHeader."Due Date")
+      ELSE
+        Assert.AreEqual(0,CFHelper.FilterSingleJournalLine(CFWorksheetLine,PrepaymentInvNo,SourceType::Receivables,
+            CashFlowForecast."No."),STRSUBSTNO(NoLinesForAppliedPrepaymentErr,'Receivables'));
+    END;
+
+    [Test]
+    PROCEDURE SOWithPendingSecondPrepmt@64();
+    BEGIN
+      SOWithSecondPrepmt(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithPendingSecondPrepmtAndGroupBy@63();
+    BEGIN
+      SOWithSecondPrepmt(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithAppliedSecondPrepmt@52();
+    BEGIN
+      SOWithSecondPrepmt(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SOWithAppliedSecondPrepmtAndGroupBy@50();
+    BEGIN
+      SOWithSecondPrepmt(TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE SOWithSecondPrepmt@65(ApplySecondInvoicePayment@1009 : Boolean;GroupByDocumentType@1004 : Boolean);
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      SalesHeader@1002 : Record 36;
+      CFWorksheetLine@1001 : Record 846;
+      GenJournalLine@1000 : Record 81;
+      FirstPrepaymentInvNo@1005 : Code[20];
+      SecondPrepaymentInvNo@1006 : Code[20];
+      FirstPrepaymentAmount@1007 : Decimal;
+      SecondPrepaymentAmount@1008 : Decimal;
+      ExpectedSOAmount@1011 : Decimal;
+      ConsiderSource@1010 : ARRAY [16] OF Boolean;
+    BEGIN
+      // If second Prepayment is not applied, the first prepayment is applied.
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtSalesOrder(SalesHeader,'','');
+
+      FirstPrepaymentInvNo := CFHelper.AddAndPostSOPrepaymentInvoice(SalesHeader,LibraryRandom.RandIntInRange(5,20));
+      FirstPrepaymentAmount := GetCustomerLedgerEntryAmount(FirstPrepaymentInvNo,SalesHeader."Document Type"::Invoice);
+      SecondPrepaymentInvNo := AddSalesLineAndPostAdditionalPrepaymentInvoice(SalesHeader);
+      SecondPrepaymentAmount := GetCustomerLedgerEntryAmount(SecondPrepaymentInvNo,SalesHeader."Document Type"::Invoice);
+
+      ExpectedSOAmount := CFHelper.GetTotalSalesAmount(SalesHeader,FALSE);
+      ExpectedSOAmount := ExpectedSOAmount - FirstPrepaymentAmount - SecondPrepaymentAmount;
+
+      IF ApplySecondInvoicePayment THEN
+        CFHelper.ApplyInvoicePayment(GenJournalLine,SalesHeader."Sell-to Customer No.",
+          GenJournalLine."Account Type"::Customer,SecondPrepaymentInvNo,-SecondPrepaymentAmount)
+      ELSE
+        CFHelper.ApplyInvoicePayment(GenJournalLine,SalesHeader."Sell-to Customer No.",
+          GenJournalLine."Account Type"::Customer,FirstPrepaymentInvNo,-FirstPrepaymentAmount);
+
+      // Exercise
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      ConsiderSource[SourceType::"Sales Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",GroupByDocumentType);
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SalesHeader."No.",SourceType::"Sales Orders",
+        CashFlowForecast."No.",ExpectedSOAmount,SalesHeader."Due Date");
+      IF ApplySecondInvoicePayment THEN
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,FirstPrepaymentInvNo,SourceType::Receivables,
+          CashFlowForecast."No.",FirstPrepaymentAmount,SalesHeader."Due Date")
+      ELSE
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SecondPrepaymentInvNo,SourceType::Receivables,
+          CashFlowForecast."No.",SecondPrepaymentAmount,SalesHeader."Due Date")
+    END;
+
+    [Test]
+    PROCEDURE POWithUnpostedPrepmt@31();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      PurchaseHeader@1001 : Record 38;
+      CFWorksheetLine@1005 : Record 846;
+      ExpectedPOAmount@1003 : Decimal;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtPurchaseOrder(PurchaseHeader,'','');
+      CFHelper.AddPOPrepayment(PurchaseHeader,LibraryRandom.RandInt(10));
+      ExpectedPOAmount := CFHelper.GetTotalPurchaseAmount(PurchaseHeader,FALSE);
+
+      // Exercise
+      LibraryApplicationArea.EnableFoundationSetup;
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",TRUE);
+
+      // Verify
+      // Prepayment has not been posted, therefore it must not be considered in the forecast!
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",-ExpectedPOAmount,PurchaseHeader."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE POWithPendingPrepmt@30();
+    BEGIN
+      POWithSinglePrepmt(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE POWithPendingPrepmtAndGroupBy@44();
+    BEGIN
+      POWithSinglePrepmt(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE POWithAppliedPrepmt@25();
+    BEGIN
+      POWithSinglePrepmt(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE POWithAppliedPrepmtAndGroupBy@45();
+    BEGIN
+      POWithSinglePrepmt(TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE POWithSinglePrepmt@56(ApplyInvoicePayment@1009 : Boolean;GroupByDocumentType@1004 : Boolean);
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      PurchaseHeader@1002 : Record 38;
+      CFWorksheetLine@1001 : Record 846;
+      GenJournalLine@1000 : Record 81;
+      PrepaymentInvNo@1005 : Code[20];
+      ExpectedPrepaymentAmount@1006 : Decimal;
+      ExpectedPOAmount@1007 : Decimal;
+      ConsiderSource@1008 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtPurchaseOrder(PurchaseHeader,'','');
+
+      PrepaymentInvNo := CFHelper.AddAndPostPOPrepaymentInvoice(PurchaseHeader,LibraryRandom.RandIntInRange(5,20));
+      ExpectedPrepaymentAmount := -GetVendorLedgerEntryAmount(PrepaymentInvNo,PurchaseHeader."Document Type"::Invoice);
+
+      ExpectedPOAmount := CFHelper.GetTotalPurchaseAmount(PurchaseHeader,FALSE);
+      ExpectedPOAmount := ExpectedPOAmount - ExpectedPrepaymentAmount;
+
+      IF ApplyInvoicePayment THEN
+        CFHelper.ApplyInvoicePayment(GenJournalLine,PurchaseHeader."Buy-from Vendor No.",
+          GenJournalLine."Account Type"::Vendor,PrepaymentInvNo,ExpectedPrepaymentAmount);
+
+      // Exercise
+      LibraryApplicationArea.EnableFoundationSetup;
+      ConsiderSource[SourceType::Payables] := TRUE;
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",GroupByDocumentType);
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",-ExpectedPOAmount,PurchaseHeader."Due Date");
+      IF NOT ApplyInvoicePayment THEN
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PrepaymentInvNo,SourceType::Payables,
+          CashFlowForecast."No.",-ExpectedPrepaymentAmount,PurchaseHeader."Due Date")
+      ELSE
+        Assert.AreEqual(0,CFHelper.FilterSingleJournalLine(CFWorksheetLine,PrepaymentInvNo,SourceType::Receivables,
+            CashFlowForecast."No."),STRSUBSTNO(NoLinesForAppliedPrepaymentErr,'Payables'));
+    END;
+
+    [Test]
+    PROCEDURE POWithPendingSecondPrepmt@54();
+    BEGIN
+      POWithSecondPrepmt(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE POWithPendingSecondPrepmtAndGroupBy@49();
+    BEGIN
+      POWithSecondPrepmt(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE POWithAppliedSecondPrepmt@48();
+    BEGIN
+      POWithSecondPrepmt(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE POWithAppliedSecondPrepmtAndGroupBy@47();
+    BEGIN
+      POWithSecondPrepmt(TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE POWithSecondPrepmt@43(ApplySecondInvoicePayment@1009 : Boolean;GroupByDocumentType@1004 : Boolean);
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      PurchaseHeader@1002 : Record 38;
+      CFWorksheetLine@1001 : Record 846;
+      GenJournalLine@1000 : Record 81;
+      FirstPrepaymentInvNo@1005 : Code[20];
+      SecondPrepaymentInvNo@1006 : Code[20];
+      FirstPrepaymentAmount@1007 : Decimal;
+      SecondPrepaymentAmount@1008 : Decimal;
+      ExpectedPOAmount@1011 : Decimal;
+      ConsiderSource@1010 : ARRAY [16] OF Boolean;
+    BEGIN
+      // If second Prepayment is not applied, the first prepayment is applied.
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreatePrepmtPurchaseOrder(PurchaseHeader,'','');
+
+      FirstPrepaymentInvNo :=
+        CFHelper.AddAndPostPOPrepaymentInvoice(PurchaseHeader,LibraryRandom.RandIntInRange(5,20));
+      FirstPrepaymentAmount := -GetVendorLedgerEntryAmount(FirstPrepaymentInvNo,PurchaseHeader."Document Type"::Invoice);
+      SecondPrepaymentInvNo := AddPurchaseLineAndPostAdditionalPrepaymentInvoice(PurchaseHeader);
+      SecondPrepaymentAmount := -GetVendorLedgerEntryAmount(SecondPrepaymentInvNo,PurchaseHeader."Document Type"::Invoice);
+
+      ExpectedPOAmount := CFHelper.GetTotalPurchaseAmount(PurchaseHeader,FALSE);
+      ExpectedPOAmount := ExpectedPOAmount - FirstPrepaymentAmount - SecondPrepaymentAmount;
+
+      IF ApplySecondInvoicePayment THEN
+        CFHelper.ApplyInvoicePayment(GenJournalLine,PurchaseHeader."Buy-from Vendor No.",
+          GenJournalLine."Account Type"::Vendor,SecondPrepaymentInvNo,SecondPrepaymentAmount)
+      ELSE
+        CFHelper.ApplyInvoicePayment(GenJournalLine,PurchaseHeader."Buy-from Vendor No.",
+          GenJournalLine."Account Type"::Vendor,FirstPrepaymentInvNo,FirstPrepaymentAmount);
+
+      // Exercise
+      LibraryApplicationArea.EnableFoundationSetup;
+      ConsiderSource[SourceType::Payables] := TRUE;
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",GroupByDocumentType);
+
+      // Verify
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",-ExpectedPOAmount,PurchaseHeader."Due Date");
+      IF ApplySecondInvoicePayment THEN
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,FirstPrepaymentInvNo,SourceType::Payables,
+          CashFlowForecast."No.",-FirstPrepaymentAmount,PurchaseHeader."Due Date")
+      ELSE
+        CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,SecondPrepaymentInvNo,SourceType::Payables,
+          CashFlowForecast."No.",-SecondPrepaymentAmount,PurchaseHeader."Due Date");
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedCustLEDueDate@33();
+    BEGIN
+      // Filling CF journal lines without considering CF Payment Terms where the due date field on the customer ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify
+      VerifyModifiedCustLEDatesOnCFJnl(DateFieldOption::DueDate,FALSE,FALSE,0);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedCustLEDueDateConsiderCFPmtTerms@53();
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      // Filling CF journal lines considering CF Payment Terms where the due date field on the customer ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - dont consider discount but CF Pmt Terms
+      VerifyModifiedCustLEDatesOnCFJnl(DateFieldOption::DueDate,FALSE,TRUE,PaymentTerms.FIELDNO("Due Date Calculation"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedVendLEDueDate@34();
+    BEGIN
+      // Filling CF journal lines without considering CF Payment Terms where the due date field on the vendor ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - dont consider discount and CF Pmt Terms
+      VerifyModifiedVendLEDatesOnCFJnl(DateFieldOption::DueDate,FALSE,FALSE,0);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedVendLEDueDateConsiderCFPmtTerms@55();
+    VAR
+      PaymentTerms@1002 : Record 3;
+    BEGIN
+      // Filling CF journal lines considering CF Payment Terms where the due date field on the vendor ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - dont consider discount but CF Pmt Terms
+      VerifyModifiedVendLEDatesOnCFJnl(DateFieldOption::DueDate,FALSE,TRUE,PaymentTerms.FIELDNO("Due Date Calculation"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedCustLEDsctDate@35();
+    BEGIN
+      // Filling CF journal lines without considering CF Payment Terms where the discount date field on the customer ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - consider discount but not CF Pmt Terms
+      VerifyModifiedCustLEDatesOnCFJnl(DateFieldOption::DiscountDate,TRUE,FALSE,0);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedCustLEDsctDateConsiderCFPmtTerms@60();
+    VAR
+      PaymentTerms@1000 : Record 3;
+    BEGIN
+      // Filling CF journal lines considering CF Payment Terms where the discount date field on the customer ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - consider discount and CF Pmt Terms
+      VerifyModifiedCustLEDatesOnCFJnl(DateFieldOption::DiscountDate,TRUE,TRUE,PaymentTerms.FIELDNO("Discount Date Calculation"));
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedVendLEDsctDate@36();
+    BEGIN
+      // Filling CF journal lines without considering CF Payment Terms where the discount date field on the vendor ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - consider discount but not CF Pmt Terms
+      VerifyModifiedVendLEDatesOnCFJnl(DateFieldOption::DiscountDate,TRUE,FALSE,0);
+    END;
+
+    [Test]
+    PROCEDURE FillCFJnlWithModifiedVendLEDsctDateConsiderCFPmtTerms@61();
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      // Filling CF journal lines considering CF Payment Terms where the discount date field on the vendor ledger entries
+      // has been manually modified before running the fill batch job
+
+      // Exercise and Verify - consider discount and CF Pmt Terms
+      VerifyModifiedVendLEDatesOnCFJnl(DateFieldOption::DiscountDate,TRUE,TRUE,PaymentTerms.FIELDNO("Discount Date Calculation"));
+    END;
+
+    [Test]
+    PROCEDURE VerifyServiceOrderSourceTypeInJnlLine@37();
+    VAR
+      ServiceHeader@1000 : Record 5900;
+      CFWorksheetLine@1001 : Record 846;
+      CashFlowForecast@1002 : Record 840;
+      ConsiderSource@1003 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultServiceOrder(ServiceHeader);
+
+      // Exercise
+      ConsiderSource[SourceType::"Service Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,ServiceHeader."No.",SourceType::"Service Orders",CashFlowForecast."No.");
+      CFWorksheetLine.TESTFIELD("Source Type",CFWorksheetLine."Source Type"::"Service Orders");
+    END;
+
+    [Test]
+    PROCEDURE VerifyServiceOrderSourceTypeInLedgEntry@41();
+    VAR
+      ServiceHeader@1000 : Record 5900;
+      CFWorksheetLine@1001 : Record 846;
+      CashFlowForecast@1002 : Record 840;
+      CFForecastEntry@1003 : Record 847;
+      ConsiderSource@1004 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultServiceOrder(ServiceHeader);
+
+      // Exercise
+      ConsiderSource[SourceType::"Service Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,ServiceHeader."No.",SourceType::"Service Orders",CashFlowForecast."No.");
+
+      LibraryCF.PostJournalLines(CFWorksheetLine);
+
+      // Verify
+      CFForecastEntry.SETRANGE("Document No.",ServiceHeader."No.");
+      CFForecastEntry.FINDFIRST;
+      CFForecastEntry.TESTFIELD("Source Type",CFForecastEntry."Source Type"::"Service Orders");
+    END;
+
+    [Test]
+    PROCEDURE SuggestLinesConsideringGLBudget@38();
+    VAR
+      CashFlowForecast@1001 : Record 840;
+      CFWorksheetLine@1002 : Record 846;
+      GLBudgetEntry@1005 : Record 96;
+    BEGIN
+      // Suggest lines should set source type accordingly
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CashFlowForecast.VALIDATE("G/L Budget From",WORKDATE);
+      CashFlowForecast.VALIDATE("G/L Budget To",WORKDATE);
+      CashFlowForecast.MODIFY(TRUE);
+      CFHelper.CreateBudgetEntry(GLBudgetEntry,CashFlowForecast."G/L Budget To");
+
+      // Exercise
+      LibraryCF.FillBudgetJournal(FALSE,CashFlowForecast."No.",GLBudgetEntry."Budget Name");
+
+      // Verify
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,FORMAT(GLBudgetEntry."Entry No."),
+        CFWorksheetLine."Source Type"::"G/L Budget",CashFlowForecast."No.");
+      CFWorksheetLine.TESTFIELD("Source Type",CFWorksheetLine."Source Type"::"G/L Budget");
+      CFWorksheetLine.TESTFIELD("G/L Budget Name",GLBudgetEntry."Budget Name");
+      CFHelper.VerifyExpectedCFAmount(-GLBudgetEntry.Amount,CFWorksheetLine."Amount (LCY)");
+    END;
+
+    [Test]
+    PROCEDURE SingleSalesPrepaymentInvoicePriceExclVAT@67();
+    BEGIN
+      PostSingleSalesPrepaymentInvoice(FALSE);
+    END;
+
+    [Test]
+    PROCEDURE MultipleSalesPrepaymentInvoicePriceExclVAT@73();
+    BEGIN
+      PostMultipleSalesPrepaymentInvoice(FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SingleSalesPrepaymentInvoicePriceIncVAT@76();
+    BEGIN
+      PostSingleSalesPrepaymentInvoice(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE MultipleSalesPrepaymentInvoicePriceIncVAT@75();
+    BEGIN
+      PostMultipleSalesPrepaymentInvoice(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE TestApplicationAreasForJobs@150();
+    VAR
+      CashFlowForecast@1006 : Record 840;
+      Job@1005 : Record 167;
+      JobPlanningLine@1004 : Record 1003;
+      CFWorksheetLine@1003 : Record 846;
+      ConsiderSource@1002 : ARRAY [16] OF Boolean;
+      OldDate@1001 : Date;
+      NewDate@1000 : Date;
+    BEGIN
+      // [SCENARIO] Jobs are only included in the CF if Jobs App Area is enabled
+
+      SetupCashFlowForJobs(CashFlowForecast,Job,JobPlanningLine,OldDate,NewDate);
+
+      // Exercise
+      ConsiderSource[SourceType::Job] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify no data have been included for jobs
+      Assert.AreEqual(CashFlowForecast."Amount (LCY)",0,'Unexpected Cashflow ammount');
+
+      // Exercise
+      LibraryApplicationArea.EnableJobsSetup;
+      ConsiderSource[SourceType::Job] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify data have been included for jobs
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,Job."No.",SourceType::Job,
+        CashFlowForecast."No.",CFHelper.GetTotalJobsAmount(Job,OldDate),OldDate);
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,Job."No.",SourceType::Job,
+        CashFlowForecast."No.",CFHelper.GetTotalJobsAmount(Job,NewDate),NewDate);
+    END;
+
+    [Test]
+    PROCEDURE TestApplicationAreasForPurchaseOrders@134();
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      PurchaseHeader@1002 : Record 38;
+      CFWorksheetLine@1001 : Record 846;
+      ConsiderSource@1000 : ARRAY [16] OF Boolean;
+    BEGIN
+      // [SCENARIO] Purchase Orders are only included in the CF if Suite App Area is enabled
+
+      // Setup
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultPurchaseOrder(PurchaseHeader);
+
+      // GIVEN no application area is enabled
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify no data have been included for purchase orders
+      Assert.AreEqual(CashFlowForecast."Amount (LCY)",0,'Unexpected Cashflow ammount');
+
+      // GIVEN application area Suite is enabled
+      LibraryApplicationArea.EnableFoundationSetup;
+      ConsiderSource[SourceType::"Purchase Orders"] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify data have been included for purchase orders
+      CFHelper.VerifyCFDataOnSnglJnlLine(CFWorksheetLine,PurchaseHeader."No.",SourceType::"Purchase Orders",
+        CashFlowForecast."No.",-CFHelper.GetTotalPurchaseAmount(PurchaseHeader,FALSE),PurchaseHeader."Due Date");
+    END;
+
+    LOCAL PROCEDURE PostSingleSalesPrepaymentInvoice@97(PricesInclVAT@1000 : Boolean);
+    VAR
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      Initialize;
+
+      PostSalesPrepaymentInvoice(SalesHeader,PricesInclVAT);
+      VerifySalesOrderInCashFlowWorksheet(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PostMultipleSalesPrepaymentInvoice@98(PricesInclVAT@1000 : Boolean);
+    VAR
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      Initialize;
+
+      PostSalesPrepaymentInvoice(SalesHeader,PricesInclVAT);
+      AddSalesLineAndPostAdditionalPrepaymentInvoice(SalesHeader);
+      VerifySalesOrderInCashFlowWorksheet(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PostSalesPrepaymentInvoice@94(VAR SalesHeader@1000 : Record 36;PricesInclVAT@1001 : Boolean);
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesPostPrepayments@1003 : Codeunit 442;
+    BEGIN
+      CreateSalesPrepaymentInvoice(SalesHeader,SalesLine,PricesInclVAT);
+      SalesPostPrepayments.Invoice(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE AddSalesLineAndPostAdditionalPrepaymentInvoice@109(VAR SalesHeader@1000 : Record 36) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDLAST;
+      GLAccount.GET(SalesLine."No.");
+      CFHelper.CreateSalesLine(SalesHeader,GLAccount);
+      EXIT(CFHelper.PostSOPrepaymentInvoice(SalesHeader));
+    END;
+
+    LOCAL PROCEDURE VerifySalesOrderInCashFlowWorksheet@96(SalesHeader@1000 : Record 36);
+    VAR
+      CFWorksheetLine@1002 : Record 846;
+      ExpectedAmount@1001 : Decimal;
+    BEGIN
+      ExpectedAmount := GetSalesActualAmount(SalesHeader);
+
+      FindFilledCashFlowJnlLine(CFWorksheetLine,CFWorksheetLine."Source Type"::"Sales Orders",SalesHeader."No.");
+      Assert.AreNearlyEqual(
+        ExpectedAmount,CFWorksheetLine."Amount (LCY)",LibraryERM.GetAmountRoundingPrecision,
+        STRSUBSTNO(AmountError,ExpectedAmount,CFWorksheetLine."Amount (LCY)"));
+    END;
+
+    [Test]
+    PROCEDURE SinglePurchasePrepaymentInvoicePriceExclVAT@83();
+    BEGIN
+      PostSinglePurchasePrepaymentInvoice(FALSE);
+    END;
+
+    [Test]
+    PROCEDURE MultiplePurchasePrepaymentInvoicePriceExclVAT@82();
+    BEGIN
+      PostMultiplePurchasePrepaymentInvoice(FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SinglePurchasePrepaymentInvoicePriceIncVAT@81();
+    BEGIN
+      PostSinglePurchasePrepaymentInvoice(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE MultiplePurchasePrepaymentInvoicePriceIncVAT@80();
+    BEGIN
+      PostMultiplePurchasePrepaymentInvoice(TRUE);
+    END;
+
+    LOCAL PROCEDURE PostSinglePurchasePrepaymentInvoice@103(PricesInclVAT@1000 : Boolean);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      Initialize;
+
+      PostPurchasePrepaymentInvoice(PurchaseHeader,PricesInclVAT);
+      VerifyPurchaseOrderInCashFlowWorksheet(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE PostMultiplePurchasePrepaymentInvoice@102(PricesInclVAT@1000 : Boolean);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      Initialize;
+
+      PostPurchasePrepaymentInvoice(PurchaseHeader,PricesInclVAT);
+      AddPurchaseLineAndPostAdditionalPrepaymentInvoice(PurchaseHeader);
+      VerifyPurchaseOrderInCashFlowWorksheet(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE PostPurchasePrepaymentInvoice@101(VAR PurchaseHeader@1000 : Record 38;PricesInclVAT@1001 : Boolean);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      CreatePurchasePrepaymentInvoice(PurchaseHeader,PurchaseLine,PricesInclVAT);
+      PurchasePostPrepaymentInvoice(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE AddPurchaseLineAndPostAdditionalPrepaymentInvoice@106(VAR PurchaseHeader@1000 : Record 38) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      PurchLine@1002 : Record 39;
+    BEGIN
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",
+        LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."),DATABASE::"Purchase Header"));
+      PurchLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchLine.FINDLAST;
+      GLAccount.GET(PurchLine."No.");
+      CFHelper.CreatePurchaseLine(PurchaseHeader,GLAccount);
+      EXIT(CFHelper.PostPOPrepaymentInvoice(PurchaseHeader));
+    END;
+
+    LOCAL PROCEDURE PurchasePostPrepaymentInvoice@104(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchPostPrepayments@1001 : Codeunit 444;
+    BEGIN
+      SetPrepaymentPctOnPurchaseLines(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",LibraryUtility.GenerateGUID);
+
+      PurchPostPrepayments.Invoice(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseOrderInCashFlowWorksheet@99(PurchaseHeader@1000 : Record 38);
+    VAR
+      CFWorksheetLine@1002 : Record 846;
+      ExpectedAmount@1001 : Decimal;
+    BEGIN
+      ExpectedAmount := -GetPurchaseActualAmount(PurchaseHeader);
+
+      FindFilledCashFlowJnlLine(CFWorksheetLine,CFWorksheetLine."Source Type"::"Purchase Orders",PurchaseHeader."No.");
+      Assert.AreNearlyEqual(
+        ExpectedAmount,CFWorksheetLine."Amount (LCY)",LibraryERM.GetAmountRoundingPrecision,
+        STRSUBSTNO(AmountError,ExpectedAmount,CFWorksheetLine."Amount (LCY)"));
+    END;
+
+    [Test]
+    PROCEDURE MovingDefDimAfterRenameCashFlowManualRevenue@119();
+    VAR
+      CashFlowManualRevenue@1000 : Record 849;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+    BEGIN
+      // [SCENARIO 208630] Default dimension have to been exist after renaming record of "Cash Flow Manual Revenue"
+      Initialize;
+
+      // [GIVEN] "Cash Flow Manual Revenue" with Code = "NAME1"
+      LibraryCF.CreateManualLineRevenue(CashFlowManualRevenue,'');
+
+      // [GIVEN] Default dimension DIM1 with value DIMVALUE1
+      CreateDefDimForRecord(DimensionValue[1],DATABASE::"Cash Flow Manual Revenue",CashFlowManualRevenue.Code);
+
+      // [GIVEN] Default dimension DIM2 with value DIMVALUE2
+      CreateDefDimForRecord(DimensionValue[2],DATABASE::"Cash Flow Manual Revenue",CashFlowManualRevenue.Code);
+
+      // [WHEN] Rename "Cash Flow Manual Revenue" to "NAME2"
+      CashFlowManualRevenue.RENAME(
+        LibraryUtility.GenerateRandomCode(CashFlowManualRevenue.FIELDNO(Code),DATABASE::"Cash Flow Manual Revenue"));
+
+      // [THEN] Renamed record has values:
+      // [THEN] Global Dimension 1 Code = "DIM1" with value = "DIMVALUE1"
+      VerifyDefaultDimension(DimensionValue[1],DATABASE::"Cash Flow Manual Revenue",CashFlowManualRevenue.Code);
+
+      // [THEN] Global Dimension 2 Code = "DIM2" with value = "DIMVALUE2"
+      VerifyDefaultDimension(DimensionValue[2],DATABASE::"Cash Flow Manual Revenue",CashFlowManualRevenue.Code);
+    END;
+
+    [Test]
+    PROCEDURE MovingDefDimAfterRenameCashFlowManualExpense@117();
+    VAR
+      CashFlowManualExpense@1000 : Record 850;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+    BEGIN
+      // [SCENARIO 208630] Default dimension have to been exist after renaming record of "Cash Flow Manual Expense"
+      Initialize;
+
+      // [GIVEN] "Cash Flow Manual Expense" with Code = "NAME1"
+      LibraryCF.CreateManualLinePayment(CashFlowManualExpense,'');
+
+      // [GIVEN] Default dimension DIM1 with value DIMVALUE1
+      CreateDefDimForRecord(DimensionValue[1],DATABASE::"Cash Flow Manual Expense",CashFlowManualExpense.Code);
+
+      // [GIVEN] Default dimension DIM2 with value DIMVALUE2
+      CreateDefDimForRecord(DimensionValue[2],DATABASE::"Cash Flow Manual Expense",CashFlowManualExpense.Code);
+
+      // [WHEN] Rename "Cash Flow Manual Expense" to "NAME2"
+      CashFlowManualExpense.RENAME(
+        LibraryUtility.GenerateRandomCode(CashFlowManualExpense.FIELDNO(Code),DATABASE::"Cash Flow Manual Expense"));
+
+      // [THEN] Renamed record has values:
+      // [THEN] Global Dimension 1 Code = "DIM1" with value = "DIMVALUE1"
+      VerifyDefaultDimension(DimensionValue[1],DATABASE::"Cash Flow Manual Expense",CashFlowManualExpense.Code);
+
+      // [THEN] Global Dimension 2 Code = "DIM2" with value = "DIMVALUE2"
+      VerifyDefaultDimension(DimensionValue[2],DATABASE::"Cash Flow Manual Expense",CashFlowManualExpense.Code);
+    END;
+
+    LOCAL PROCEDURE Initialize@57();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Cash Flow Filling I");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Cash Flow Filling I");
+
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Cash Flow Filling I");
+    END;
+
+    LOCAL PROCEDURE CalculatePurchaseActualAmountInclPrepayment@121(PurchaseHeader@1001 : Record 38;InvoiceRoundingPrecision@1003 : Decimal) Amount : Decimal;
+    VAR
+      PurchaseLine@1000 : Record 39;
+      PrepaymentAmount@1002 : Decimal;
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      IF PurchaseLine.FINDSET THEN
+        REPEAT
+          PrepaymentAmount := ROUND(PurchaseLine.Amount * PurchaseHeader."Prepayment %" / 100,InvoiceRoundingPrecision);
+          PrepaymentAmount += ROUND(PrepaymentAmount * PurchaseLine."VAT %" / 100,InvoiceRoundingPrecision);
+          Amount += PurchaseLine."Amount Including VAT" - PrepaymentAmount;
+        UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CalculateSalesActualAmountInclPrepayment@123(SalesHeader@1001 : Record 36;InvoiceRoundingPrecision@1003 : Decimal) Amount : Decimal;
+    VAR
+      SalesLine@1000 : Record 37;
+      PrepaymentAmount@1002 : Decimal;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          PrepaymentAmount := ROUND(SalesLine.Amount * SalesHeader."Prepayment %" / 100,InvoiceRoundingPrecision);
+          PrepaymentAmount += ROUND(PrepaymentAmount * SalesLine."VAT %" / 100,InvoiceRoundingPrecision);
+          Amount += SalesLine."Amount Including VAT" - PrepaymentAmount;
+        UNTIL SalesLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateSalesPrepaymentInvoice@84(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;PricesInclVAT@1002 : Boolean);
+    VAR
+      GLAccount@1004 : Record 15;
+      VATPostingSetup@1003 : Record 325;
+      CustomerNo@1005 : Code[20];
+    BEGIN
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      CreateSalesOrder(SalesHeader,PricesInclVAT,CustomerNo);
+      SetPrepaymentPctOnSalesHeader(SalesHeader,LibraryRandom.RandDecInRange(10,90,2));
+      CreateTwoSalesOrderLines(SalesHeader,GLAccount."No.",SalesLine);
+    END;
+
+    LOCAL PROCEDURE CreatePurchasePrepaymentInvoice@85(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;PricesInclVAT@1002 : Boolean);
+    VAR
+      GLAccount@1004 : Record 15;
+      VATPostingSetup@1003 : Record 325;
+      VendorNo@1005 : Code[20];
+    BEGIN
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      VendorNo :=
+        LibraryPurchase.CreateVendorWithBusPostingGroups(
+          GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+      CreatePurchaseOrder(PurchaseHeader,PricesInclVAT,VendorNo);
+      SetPrepaymentPctOnPurchaseHeader(PurchaseHeader,LibraryRandom.RandDecInRange(10,90,2));
+      CreateTwoPurchaseOrderLines(PurchaseHeader,GLAccount."No.",PurchaseLine);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@70(VAR SalesHeader@1001 : Record 36;PricesInclVAT@1000 : Boolean;CustomerNo@1002 : Code[20]);
+    BEGIN
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SetPricesInclVATOnSalesHeader(SalesHeader,PricesInclVAT);
+    END;
+
+    LOCAL PROCEDURE CreateTwoSalesOrderLines@91(SalesHeader@1001 : Record 36;GLAccountNo@4047 : Code[20];VAR SalesLine@1000 : Record 37);
+    VAR
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO 2 DO BEGIN
+        LibrarySales.CreateSalesLine(
+          SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccountNo,LibraryRandom.RandDec(10,2));
+        SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDecInRange(10,100,2));
+        SalesLine.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder@87(VAR PurchaseHeader@1001 : Record 38;PricesInclVAT@1004 : Boolean;VendorNo@1000 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,VendorNo);
+      SetPricesInclVATOnPurchaseHeader(PurchaseHeader,PricesInclVAT);
+    END;
+
+    LOCAL PROCEDURE CreateTwoPurchaseOrderLines@93(PurchaseHeader@1001 : Record 38;GLAccountNo@1003 : Code[20];VAR PurchaseLine@1000 : Record 39);
+    VAR
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO 2 DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(
+          PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccountNo,LibraryRandom.RandDec(10,2));
+        PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDecInRange(10,100,2));
+        PurchaseLine.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCashFlowForecastDefaultWithManualPmtDates@100(VAR CashFlowForecast@1000 : Record 840;ManualPaymentsFrom@1001 : Date;ManualPaymentsTo@1002 : Date);
+    BEGIN
+      WITH CashFlowForecast DO BEGIN
+        CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+        "Manual Payments From" := ManualPaymentsFrom;
+        "Manual Payments To" := ManualPaymentsTo;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateManualRevenueWithStartingDate@95(VAR CFManualRevenue@1000 : Record 849;StartingDate@1001 : Date);
+    BEGIN
+      WITH CFManualRevenue DO BEGIN
+        CFHelper.CreateManualRevenue(CFManualRevenue);
+        EVALUATE("Recurring Frequency",'');
+        "Starting Date" := StartingDate;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateManualExpenseWithStartingDate@110(VAR CFManualExpense@1000 : Record 850;StartingDate@1001 : Date);
+    BEGIN
+      WITH CFManualExpense DO BEGIN
+        CFHelper.CreateManualPayment(CFManualExpense);
+        EVALUATE("Recurring Frequency",'');
+        "Starting Date" := StartingDate;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateDefDimForRecord@118(VAR DimensionValue@1000 : Record 349;TableID@1002 : Integer;Code@1003 : Code[20]);
+    VAR
+      DefaultDimension@1001 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimension(DefaultDimension,TableID,Code,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE FindFilledCashFlowJnlLine@74(VAR CashFlowWorksheetLine@1004 : Record 846;SourceType@1002 : Option;DocumentNo@1000 : Code[20]);
+    VAR
+      CashFlowForecast@1003 : Record 840;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      ConsiderSource[SourceType] := TRUE;
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecast."No.",TRUE);
+      CFHelper.FilterSingleJournalLine(CashFlowWorksheetLine,DocumentNo,SourceType,CashFlowForecast."No.");
+    END;
+
+    LOCAL PROCEDURE GetSalesActualAmount@78(SalesHeader@1000 : Record 36) Amount : Decimal;
+    VAR
+      Currency@1002 : Record 4;
+    BEGIN
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      IF SalesHeader."Currency Code" = '' THEN
+        Currency.InitRoundingPrecision
+      ELSE
+        Currency.GET(SalesHeader."Currency Code");
+
+      IF SalesHeader."Prices Including VAT" THEN BEGIN
+        SalesHeader.CALCFIELDS("Amount Including VAT");
+        Amount := SalesHeader."Amount Including VAT" - ROUND(SalesHeader."Amount Including VAT" * SalesHeader."Prepayment %" / 100,
+            Currency."Invoice Rounding Precision",'=');
+      END ELSE
+        Amount := CalculateSalesActualAmountInclPrepayment(SalesHeader,Currency."Invoice Rounding Precision");
+    END;
+
+    LOCAL PROCEDURE GetPurchaseActualAmount@92(PurchaseHeader@1000 : Record 38) Amount : Decimal;
+    VAR
+      Currency@1002 : Record 4;
+    BEGIN
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      IF PurchaseHeader."Currency Code" = '' THEN
+        Currency.InitRoundingPrecision
+      ELSE
+        Currency.GET(PurchaseHeader."Currency Code");
+
+      IF PurchaseHeader."Prices Including VAT" THEN BEGIN
+        PurchaseHeader.CALCFIELDS("Amount Including VAT");
+        Amount :=
+          PurchaseHeader."Amount Including VAT" - ROUND(PurchaseHeader."Amount Including VAT" * PurchaseHeader."Prepayment %" / 100,
+            Currency."Invoice Rounding Precision",'=');
+      END ELSE
+        Amount := CalculatePurchaseActualAmountInclPrepayment(PurchaseHeader,Currency."Invoice Rounding Precision");
+    END;
+
+    LOCAL PROCEDURE SetPrepaymentPctOnSalesHeader@69(VAR SalesHeader@1001 : Record 36;PrepaymentPct@1000 : Decimal);
+    BEGIN
+      SalesHeader.VALIDATE("Prepayment %",PrepaymentPct);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetPrepaymentPctOnPurchaseHeader@86(VAR PurchaseHeader@1001 : Record 38;PrepaymentPct@1000 : Decimal);
+    BEGIN
+      PurchaseHeader.VALIDATE("Prepayment %",PrepaymentPct);
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetPrepaymentPctOnPurchaseLines@79(PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDSET;
+      REPEAT
+        PurchaseLine.VALIDATE("Prepayment %",PurchaseHeader."Prepayment %");
+        PurchaseLine.MODIFY(TRUE);
+      UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyModifiedCustLEDatesOnCFJnl@115(DateField@1002 : Option;ConsiderDiscount@1015 : Boolean;ConsiderCFPmtTerms@1012 : Boolean;CFPmtTermsDateCalculationFieldNo@1013 : Integer);
+    VAR
+      GenJournalLine@1000 : Record 81;
+      CashFlowForecast@1005 : Record 840;
+      PaymentTerms@1004 : Record 3;
+      Customer@1008 : Record 18;
+      CFWorksheetLine@1011 : Record 846;
+      RecRef@1007 : RecordRef;
+      FieldRef@1003 : FieldRef;
+      ExpectedDate@1010 : Date;
+      CFPmtTermsDateFormula@1014 : DateFormula;
+      Amount@1017 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateSpecificCashFlowCard(CashFlowForecast,ConsiderDiscount,ConsiderCFPmtTerms);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      LibrarySales.CreateCustomer(Customer);
+      CFHelper.AssignPaymentTermToCustomer(Customer,PaymentTerms.Code);
+      IF ConsiderCFPmtTerms THEN
+        CFHelper.AssignCFPaymentTermToCustomer(Customer,PaymentTerms.Code);
+      Amount := LibraryRandom.RandDec(100,2);
+      CFHelper.CreateLedgerEntry(
+        GenJournalLine,Customer."No.",Amount,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Invoice);
+
+      // Exercise
+      ExpectedDate := UpdateCustLedgerEntry(GenJournalLine."Document No.",GenJournalLine."Document Type",DateField);
+      ConsiderSource[SourceType::Receivables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      // The expected behavior is that the CF Journal line must reflect the modified date if CF pmt terms are not considered,
+      // otherwise the CF pmt terms should be reflected
+      IF ConsiderCFPmtTerms THEN BEGIN
+        RecRef.GETTABLE(PaymentTerms);
+        FieldRef := RecRef.FIELD(CFPmtTermsDateCalculationFieldNo);
+        EVALUATE(CFPmtTermsDateFormula,FORMAT(FieldRef.VALUE));
+        ExpectedDate := CALCDATE(FORMAT(FieldRef.VALUE),GenJournalLine."Posting Date");
+      END;
+
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,GenJournalLine."Document No.",SourceType::Receivables,CashFlowForecast."No.");
+      CFHelper.VerifyCFDateOnCFJnlLine(CFWorksheetLine,ExpectedDate);
+    END;
+
+    LOCAL PROCEDURE VerifyModifiedVendLEDatesOnCFJnl@114(DateField@1002 : Option;ConsiderDiscount@1015 : Boolean;ConsiderCFPmtTerms@1012 : Boolean;CFPmtTermsDateCalculationFieldNo@1013 : Integer);
+    VAR
+      GenJournalLine@1000 : Record 81;
+      CashFlowForecast@1005 : Record 840;
+      PaymentTerms@1004 : Record 3;
+      Vendor@1009 : Record 23;
+      CFWorksheetLine@1011 : Record 846;
+      RecRef@1007 : RecordRef;
+      FieldRef@1003 : FieldRef;
+      ExpectedDate@1010 : Date;
+      CFPmtTermsDateFormula@1014 : DateFormula;
+      Amount@1017 : Decimal;
+      ConsiderSource@1001 : ARRAY [16] OF Boolean;
+    BEGIN
+      // Setup
+      Initialize;
+      CFHelper.CreateSpecificCashFlowCard(CashFlowForecast,ConsiderDiscount,ConsiderCFPmtTerms);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      LibraryPurchase.CreateVendor(Vendor);
+      CFHelper.AssignPaymentTermToVendor(Vendor,PaymentTerms.Code);
+      IF ConsiderCFPmtTerms THEN
+        CFHelper.AssignCFPaymentTermToVendor(Vendor,PaymentTerms.Code);
+      Amount := -LibraryRandom.RandDec(100,2);
+      CFHelper.CreateLedgerEntry(
+        GenJournalLine,Vendor."No.",Amount,GenJournalLine."Account Type"::Vendor,GenJournalLine."Document Type"::Invoice);
+
+      // Exercise
+      ExpectedDate := UpdateVendLedgerEntry(GenJournalLine."Document No.",GenJournalLine."Document Type",DateField);
+      ConsiderSource[SourceType::Payables] := TRUE;
+      FillJournalWithoutGroupBy(ConsiderSource,CashFlowForecast."No.");
+
+      // Verify
+      // The expected behavior is that the CF Journal line must reflect the modified date if CF pmt terms are not considered,
+      // otherwise the CF pmt terms should be reflected
+      IF ConsiderCFPmtTerms THEN BEGIN
+        RecRef.GETTABLE(PaymentTerms);
+        FieldRef := RecRef.FIELD(CFPmtTermsDateCalculationFieldNo);
+        EVALUATE(CFPmtTermsDateFormula,FORMAT(FieldRef.VALUE));
+        ExpectedDate := CALCDATE(FORMAT(FieldRef.VALUE),GenJournalLine."Posting Date");
+      END;
+
+      CFHelper.FilterSingleJournalLine(CFWorksheetLine,GenJournalLine."Document No.",SourceType::Payables,CashFlowForecast."No.");
+      CFHelper.VerifyCFDateOnCFJnlLine(CFWorksheetLine,ExpectedDate);
+    END;
+
+    LOCAL PROCEDURE VerifyDefaultDimension@116(DimensionValue@1001 : Record 349;TableID@1003 : Integer;No@1000 : Code[20]);
+    VAR
+      DefaultDimension@1002 : Record 352;
+    BEGIN
+      DefaultDimension.GET(TableID,No,DimensionValue."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Code",DimensionValue."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Value Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE UpdateCustLedgerEntry@112(DocumentNo@1003 : Code[20];DocumentType@1001 : Option;DateField@1004 : Option) ExpectedDate : Date;
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,DocumentType,DocumentNo);
+      IF DateField = DateFieldOption::DueDate THEN BEGIN
+        CFHelper.UpdateDueDateOnCustomerLedgerEntry(CustLedgerEntry);
+        ExpectedDate := CustLedgerEntry."Due Date";
+      END ELSE BEGIN
+        IF DateField = DateFieldOption::DiscountDate THEN BEGIN
+          CFHelper.UpdatePmtDiscountDateOnCustomerLedgerEntry(CustLedgerEntry);
+          ExpectedDate := CustLedgerEntry."Pmt. Discount Date";
+        END ELSE
+          ERROR(STRSUBSTNO(UnsupportedDateField,DateField));
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateVendLedgerEntry@113(DocumentNo@1003 : Code[20];DocumentType@1002 : Option;DateField@1001 : Option) ExpectedDate : Date;
+    VAR
+      VendorLedgerEntry@1004 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,DocumentType,DocumentNo);
+      IF DateField = DateFieldOption::DueDate THEN BEGIN
+        CFHelper.UpdateDueDateOnVendorLedgerEntry(VendorLedgerEntry);
+        ExpectedDate := VendorLedgerEntry."Due Date";
+      END ELSE BEGIN
+        IF DateField = DateFieldOption::DiscountDate THEN BEGIN
+          CFHelper.UpdatePmtDiscountDateOnVendorLedgerEntry(VendorLedgerEntry);
+          ExpectedDate := VendorLedgerEntry."Pmt. Discount Date";
+        END ELSE
+          ERROR(STRSUBSTNO(UnsupportedDateField,DateField));
+      END;
+    END;
+
+    LOCAL PROCEDURE FillJournalWithoutGroupBy@39(ConsiderSource@1000 : ARRAY [16] OF Boolean;CashFlowForecastNo@1001 : Code[20]);
+    BEGIN
+      CFHelper.FillJournal(ConsiderSource,CashFlowForecastNo,FALSE);
+    END;
+
+    LOCAL PROCEDURE SetPricesInclVATOnSalesHeader@77(VAR SalesHeader@1000 : Record 36;PricesInclVAT@1001 : Boolean);
+    BEGIN
+      SalesHeader.VALIDATE("Prices Including VAT",PricesInclVAT);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetPricesInclVATOnPurchaseHeader@89(VAR PurchaseHeader@1000 : Record 38;PricesInclVAT@1001 : Boolean);
+    BEGIN
+      PurchaseHeader.VALIDATE("Prices Including VAT",PricesInclVAT);
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetCustomerLedgerEntryAmount@68(DocumentNo@1000 : Code[20];DocumentType@1001 : Option) : Decimal;
+    VAR
+      CustLedgerEntry@1002 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,DocumentType,DocumentNo);
+      CustLedgerEntry.CALCFIELDS("Amount (LCY)");
+      EXIT(CustLedgerEntry."Amount (LCY)");
+    END;
+
+    LOCAL PROCEDURE GetVendorLedgerEntryAmount@58(DocumentNo@1000 : Code[20];DocumentType@1001 : Option) : Decimal;
+    VAR
+      VendorLedgerEntry@1002 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,DocumentType,DocumentNo);
+      VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
+      EXIT(VendorLedgerEntry."Amount (LCY)");
+    END;
+
+    [MessageHandler]
+    PROCEDURE ManPmtRevExptNeedsUpdateMessageHandler@126(Message@1000 : Text);
+    BEGIN
+      Assert.IsFalse(STRPOS(Message,ManualPmtRevExpNeedsUpdateMsg) = 0,UnexpectedMessageErr);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE SetupCashFlowForJobs@72(VAR CashFlowForecast@1000 : Record 840;VAR Job@1003 : Record 167;VAR JobPlanningLine@1002 : Record 1003;VAR OldDate@1004 : Date;VAR NewDate@1001 : Date);
+    BEGIN
+      // Setup - create the entities
+      Initialize;
+      CFHelper.CreateCashFlowForecastDefault(CashFlowForecast);
+      CFHelper.CreateDefaultJob(Job);
+      JobPlanningLine.SETRANGE("Job No.",Job."No.");
+      JobPlanningLine.FINDFIRST;
+      OldDate := JobPlanningLine."Planning Date";
+
+      // Setup - add two lines for a different date
+      NewDate := CALCDATE('<1D>',OldDate);
+      CFHelper.CreateJobPlanningLine(Job,JobPlanningLine."Line Type"::Billable,JobPlanningLine);
+      JobPlanningLine.VALIDATE("Planning Date",NewDate);
+      JobPlanningLine.MODIFY(TRUE);
+      CFHelper.CreateJobPlanningLine(Job,JobPlanningLine."Line Type"::"Both Budget and Billable",JobPlanningLine);
+      JobPlanningLine.VALIDATE("Planning Date",NewDate);
+      JobPlanningLine.MODIFY(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,174 @@
+﻿OBJECT Codeunit 5138712 Location Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=09:07:49;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ValidateShortcutDimCode_FN@5079200(VAR Location_PT@5079200 : Record 14;FieldNumber_P@5079201 : Integer;VAR ShortcutDimCode_P@5079202 : Code[20]);
+    VAR
+      DimMgt_LC@5079203 : Codeunit 408;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB14
+
+      // Fashion...
+      // BEDAV THK 27.03.14
+      DimMgt_LC.ValidateDimValueCode(FieldNumber_P,ShortcutDimCode_P);
+      DimMgt_LC.SaveDefaultDim(DATABASE::Location,Location_PT.Code,FieldNumber_P,ShortcutDimCode_P);
+      Location_PT.MODIFY;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckPostingNotAllowed@71511(LocationCode_P@71500 : Code[10]);
+    VAR
+      Location_LT@71501 : Record 14;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB14
+
+      // Fashion ...
+      IF NOT Location_LT.GET(LocationCode_P) THEN
+        EXIT;
+
+      Location_LT.TESTFIELD("Posting not allowed",FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckCompanyLocation@1119402003(Location_P@1119402000 : Code[10]);
+    VAR
+      Location_LT@1119402001 : Record 14;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB14
+
+      // Fashion...
+      // Buchung nur für Lagerorte in dennen der gleiche Mandant wie der aktuell ausgewählte oder LEER (für IC Lagerorte) enhalten ist
+      IF Location_P = '' THEN
+        EXIT;
+
+      Location_LT.GET(Location_P);
+      IF Location_LT."Attached to Company" <> '' THEN
+        Location_LT.TESTFIELD("Attached to Company",COMPANYNAME);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckValueEntryWithoutCostAmount@71523(ValueEntry_PT@71500 : Record 5802);
+    VAR
+      Text001_L@71501 : TextConst 'DEU=Einstandspreis für Artikel %1, Variantencode %2, (%4 - %5 - %6 - %7) Lagerort %3 ist Null. Es muss ein Einstandspreis hinterlegt sein.;ENU=Unit Cost for Item %1, Variant Code %2 ((%4 - %5 - %6 - %7) , Location Code %3 is Zero.';
+      Location_LT@71502 : Record 14;
+      Item_LT@71503 : Record 27;
+      ItemVariant_LT@5079200 : Record 5401;
+      ItemNo_L@5079201 : Code[20];
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB14
+
+      // Fashion...
+      // BEDAV FL 20.04.16...
+      // Kennzeichen je Lagerort
+      // nur für den Notfall im Rahmen z. Bsp. des Go-Live um auch einmal im Ausnahmefall eine Buchung ohne Einstandspreis buchen zu können
+
+      IF ValueEntry_PT."Item Ledger Entry Quantity" <= 0 THEN
+        EXIT;
+
+      IF ValueEntry_PT."Cost Amount (Actual)" + ValueEntry_PT."Cost Amount (Expected)" <> 0 THEN
+        EXIT;
+
+      IF NOT Location_LT.GET(ValueEntry_PT."Location Code") THEN
+        EXIT;
+
+      IF Location_LT."No Check Unit Cost necessary" THEN
+        EXIT;
+
+      // beterna USC 21.06.17 Prüfung Einstandspreis Umlagerung (#922)...
+      IF ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Transfer THEN
+        EXIT;
+      // ...beterna USC 21.06.17
+
+      IF NOT Item_LT.GET(ValueEntry_PT."Item No.") THEN
+        CLEAR(Item_LT);
+
+      // Fashion beterna SFI 11.06.18...
+      IF Item_LT."No Check Unit Cost necessary" THEN
+        EXIT;
+      // ... Fashion beterna SFI 11.06.18
+
+      IF NOT ItemVariant_LT.GET(ValueEntry_PT."Item No.",ValueEntry_PT."Variant Code") THEN
+        CLEAR(ItemVariant_LT);
+      ItemVariant_LT.CALCFIELDS("Colour Description");
+
+      IF Item_LT."No. 2" <> '' THEN
+        ItemNo_L := Item_LT."No. 2"
+      ELSE
+        ItemNo_L := ValueEntry_PT."Item No.";
+
+      ERROR(Text001_L,ItemNo_L,
+                      ValueEntry_PT."Variant Code",
+                      ValueEntry_PT."Location Code",
+                      ValueEntry_PT.Colour,
+                      ItemVariant_LT."Colour Description",
+                      ValueEntry_PT."Size Run",
+                      ValueEntry_PT.Size);
+      // ...BEDAV FL 20.04.16
+      //  ...Fashion
+    END;
+
+    PROCEDURE WebshopCallUpdateLocationFromLocation@5079202(VAR Rec@5079201 : Record 14;VAR xRec@5079200 : Record 14);
+    VAR
+      WebshopMgt_LC@5079202 : Codeunit 5407541;
+    BEGIN
+      // beterna KWE 16.08.2019
+      // Übernommen aus COD5407827.
+
+      // beterna OST 12.01.18
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      WebshopMgt_LC.CallUpdateLocationFromLocation(Rec,xRec,'');   // Fashion BE.Commerce
+    END;
+
+    PROCEDURE OnAfterDelete_FN@5079201(VAR Location_PT@5079202 : Record 14;RunTrigger_P@5079203 : Boolean);
+    VAR
+      NOSCorrectionFactor_LT@5079200 : Record 5079399;
+      ReplenishmentLocations_LT@5079201 : Record 5079373;
+    BEGIN
+      // beterna KWE 16.08.2019
+      // Übernommen aus TAB14 OnDelete().
+
+      WITH Location_PT DO BEGIN
+        // Fashion...
+        NOSCorrectionFactor_LT.RESET;
+        NOSCorrectionFactor_LT.SETRANGE("Location Code",Code);
+        NOSCorrectionFactor_LT.DELETEALL;
+
+        // NOS...
+        ReplenishmentLocations_LT.RESET;
+        ReplenishmentLocations_LT.SETRANGE("Location Code",Code);
+        ReplenishmentLocations_LT.DELETEALL(TRUE);
+        // ...NOS
+        // ...Fashion
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 26.07.2019 - angelegt
+      beterna KWE 16.08.2019 - Fkt. "WebshopCallUpdateLocationFromLocation" aus CODCOD5407827 übernommen
+                             - Fkt. "OnAfterDelete_FN" angelegt
+    }
+    END.
+  }
+}
+

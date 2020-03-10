@@ -2,14 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=04.09.19;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Semi-Manual Test Wizard;
-               ENU=Semi-Manual Test Wizard];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -29,10 +27,8 @@
                       ActionContainerType=ActionItems }
       { 6       ;1   ;Action    ;
                       Name=GetExecutionLog;
-                      CaptionML=[DEU=Download log;
-                                 ENU=Download log];
-                      ToolTipML=[DEU="Displays a list of actions executed so far ";
-                                 ENU="Displays a list of actions executed so far "];
+                      CaptionML=ENU=Download log;
+                      ToolTipML=ENU="Displays a list of actions executed so far ";
                       ApplicationArea=#All;
                       Enabled=TestExecuting;
                       InFooterBar=Yes;
@@ -58,10 +54,8 @@
                                 }
       { 5       ;1   ;Action    ;
                       Name=ClearExecutionLog;
-                      CaptionML=[DEU=Clear log;
-                                 ENU=Clear log];
-                      ToolTipML=[DEU=Delete all entries in the execution log.;
-                                 ENU=Delete all entries in the execution log.];
+                      CaptionML=ENU=Clear log;
+                      ToolTipML=ENU=Delete all entries in the execution log.;
                       ApplicationArea=#All;
                       InFooterBar=Yes;
                       OnAction=BEGIN
@@ -70,10 +64,8 @@
                                 }
       { 3       ;1   ;Action    ;
                       Name=LoadTest;
-                      CaptionML=[DEU=Load;
-                                 ENU=Load];
-                      ToolTipML=[DEU=Load the selected codeunit.;
-                                 ENU=Load the selected codeunit.];
+                      CaptionML=ENU=Load;
+                      ToolTipML=ENU=Load the selected codeunit.;
                       ApplicationArea=#All;
                       Enabled=NOT TestExecuting;
                       InFooterBar=Yes;
@@ -83,10 +75,8 @@
                                 }
       { 15      ;1   ;Action    ;
                       Name=SkipStep;
-                      CaptionML=[DEU=Skip step;
-                                 ENU=Skip step];
-                      ToolTipML=[DEU=Specifies that the automated actions are complete, and displays the manual actions for the next step.;
-                                 ENU=Specifies that the automated actions are complete, and displays the manual actions for the next step.];
+                      CaptionML=ENU=Skip step;
+                      ToolTipML=ENU=Specifies that the automated actions are complete, and displays the manual actions for the next step.;
                       ApplicationArea=#All;
                       Enabled=TestExecuting;
                       InFooterBar=Yes;
@@ -97,10 +87,8 @@
                                 }
       { 4       ;1   ;Action    ;
                       Name=NextStep;
-                      CaptionML=[DEU=Next step;
-                                 ENU=Next step];
-                      ToolTipML=[DEU=Specifies that the manual actions for this step are complete, and displays the actions for the next step.;
-                                 ENU=Specifies that the manual actions for this step are complete, and displays the actions for the next step.];
+                      CaptionML=ENU=Next step;
+                      ToolTipML=ENU=Specifies that the manual actions for this step are complete, and displays the actions for the next step.;
                       ApplicationArea=#All;
                       Enabled=TestExecuting;
                       InFooterBar=Yes;
@@ -125,11 +113,9 @@
 
     { 13  ;2   ;Group     ;
                 Name=Para1;
-                CaptionML=[DEU=Codeunit;
-                           ENU=Codeunit];
+                CaptionML=ENU=Codeunit;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Choose the codeunit, and then load it. The wizard will do the actions that could be automated, and list actions for each step that you need to do manually.;
-                                     ENU=Choose the codeunit, and then load it. The wizard will do the actions that could be automated, and list actions for each step that you need to do manually.] }
+                InstructionalTextML=ENU=Choose the codeunit, and then load it. The wizard will do the actions that could be automated, and list actions for each step that you need to do manually. }
 
     { 11  ;3   ;Field     ;
                 ApplicationArea=#All;
@@ -175,15 +161,12 @@
 
     { 14  ;2   ;Group     ;
                 Name=Para2;
-                CaptionML=[DEU=Manual steps;
-                           ENU=Manual steps];
+                CaptionML=ENU=Manual steps;
                 GroupType=Group;
-                InstructionalTextML=[DEU=These are the actions that cannot be automated. Manually perform each of the actions listed for each step. If an error message displays, you've found a bug! Copy information about the error after clicking on the Download log button, and provide that when you report the bug.;
-                                     ENU=These are the actions that cannot be automated. Manually perform each of the actions listed for each step. If an error message displays, you've found a bug! Copy information about the error after clicking on the Download log button, and provide that when you report the bug.] }
+                InstructionalTextML=ENU=These are the actions that cannot be automated. Manually perform each of the actions listed for each step. If an error message displays, you've found a bug! Copy information about the error after clicking on the Download log button, and provide that when you report the bug. }
 
     { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Specifies title of this set of manual actions;
-                           ENU=Specifies title of this set of manual actions];
+                ToolTipML=ENU=Specifies title of this set of manual actions;
                 ApplicationArea=#All;
                 SourceExpr=StepHeading;
                 Editable=FALSE;
@@ -191,8 +174,7 @@
                 StyleExpr=TRUE }
 
     { 8   ;3   ;Field     ;
-                ToolTipML=[DEU=Specifies the manual actions for this step in the test.;
-                           ENU=Specifies the manual actions for this step in the test.];
+                ToolTipML=ENU=Specifies the manual actions for this step in the test.;
                 ApplicationArea=#All;
                 SourceExpr=ManualSteps;
                 Editable=FALSE;
@@ -208,8 +190,8 @@
       CodeunitId@1002 : Integer;
       CodeunitIdentifier@1007 : Text;
       TestExecuting@1005 : Boolean;
-      ErrorOccuredErr@1003 : TextConst '@@@={Locked};DEU=The following error occured: %1;ENU=The following error occured: %1';
-      TestSuccessfulMsg@1006 : TextConst 'DEU=Test successfully completed.;ENU=Test successfully completed.';
+      ErrorOccuredErr@1003 : TextConst '@@@={Locked};ENU=The following error occured: %1';
+      TestSuccessfulMsg@1006 : TextConst 'ENU=Test successfully completed.';
 
     LOCAL PROCEDURE LoadTest@12();
     VAR

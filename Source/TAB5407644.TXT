@@ -1,0 +1,207 @@
+﻿OBJECT Table 5407644 BI Test Tool Results
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BI Test Tool Ergebnisse;
+               ENU=BI Test Tool Results];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Rec ID              ;Integer       ;CaptionML=[DEU=Rec ID;
+                                                              ENU=Rec ID] }
+    { 2   ;   ;Request ID          ;Integer       ;CaptionML=[DEU=Aufruf ID;
+                                                              ENU=Request ID] }
+    { 3   ;   ;LineType            ;Text30        ;CaptionML=DEU=Zeilenart }
+    { 4   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 5   ;   ;End Date            ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 6   ;   ;Error Exists        ;Boolean       ;CaptionML=[DEU=Fehler vorhanden;
+                                                              ENU=Error Exists] }
+    { 7   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 8   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variante Code;
+                                                              ENU=Variant Code] }
+    { 9   ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerort Code;
+                                                              ENU=Location Code] }
+    { 10  ;   ;Brand               ;Code10        ;CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 11  ;   ;Item Category Code  ;Code10        ;CaptionML=[DEU=Artikelkategorie Code;
+                                                              ENU=Item Category Code] }
+    { 12  ;   ;Main Waregroup      ;Code10        ;CaptionML=[DEU=Hauptwarengruppe;
+                                                              ENU=Main Waregroup] }
+    { 13  ;   ;Season              ;Code10        ;CaptionML=[DEU=Saison;
+                                                              ENU=Season] }
+    { 14  ;   ;Division            ;Code10        ;CaptionML=[DEU=Warenart;
+                                                              ENU=Warenart] }
+    { 100 ;   ;NAV Sale Quantity   ;Decimal       ;CaptionML=[DEU=NAV Verkauf Menge;
+                                                              ENU=NAV Sale Quantity] }
+    { 101 ;   ;NAV Sale Cost Amount;Decimal       ;CaptionML=[DEU=NAV Verkauf Wert EP;
+                                                              ENU=NAV Sale Cost Amount] }
+    { 102 ;   ;NAV Sale Gross Amount;Decimal      ;CaptionML=[DEU=NAV Verkauf Wert VK;
+                                                              ENU=NAV Sale Gross Value] }
+    { 103 ;   ;NAV Sale Margin     ;Decimal       ;CaptionML=[DEU=NAV Verkauf Spanne;
+                                                              ENU=NAV Sale Margin] }
+    { 104 ;   ;NAV Sale Quantity LP;Decimal       ;CaptionML=[DEU=NAV Verkauf Menge % VJ;
+                                                              ENU=NAV Sale Quantity LP] }
+    { 105 ;   ;NAV Sale Gross Amount LP;Decimal   ;CaptionML=[DEU=NAV Verkauf Wert VK % VJ;
+                                                              ENU=NAV Sale Gross Amount LP] }
+    { 106 ;   ;NAV Sale Average Gross Price;Decimal;
+                                                   CaptionML=[DEU=NAV Verkauf DVK;
+                                                              ENU=NAV Sale Average Gross Price] }
+    { 107 ;   ;NAV Sale Disc Amount Gross;Decimal ;CaptionML=[DEU=NAV Verkauf Rabatt;
+                                                              ENU=NAV Sale Disc Amount Gross] }
+    { 108 ;   ;NAV Purch Quantity Incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Menge (inkl. Rückgabe);
+                                                              ENU=NAV Purch Quantity Incl CrMemo] }
+    { 109 ;   ;NAV Purch Quantity Incl Trans;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Menge (inkl. Umlagerung);
+                                                              ENU=NAV Purch Quantity Incl Transfer] }
+    { 110 ;   ;NAV Purch Cost Amt Incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Wert EP (inkl. Rückgabe);
+                                                              ENU=NAV Purch Cost Amt Incl CrMemo] }
+    { 111 ;   ;NAV Purch Cost Amt Incl Trans;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Wert EP (inkl. Umlagerung);
+                                                              ENU=NAV Purch Cost Amt Incl Transfer] }
+    { 112 ;   ;NAV Purch Gross Value Incl CrM;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Wert VK (inkl. Rückgabe);
+                                                              ENU=NAV Purch Gross Value Incl CrMemo] }
+    { 113 ;   ;NAV Purch Gross Value Incl Tra;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Wert VK (inkl. Umlagerung);
+                                                              ENU=NAV Purch Gross Value Incl Transfer] }
+    { 114 ;   ;NAV Purch Margin Sale Incl CrM;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Spanne (inkl. Rückgabe);
+                                                              ENU=NAV Purch Margin Sale Incl CrM] }
+    { 115 ;   ;NAV Purch Margin Sale Incl Tra;Decimal;
+                                                   CaptionML=[DEU=NAV Wareneingang Spanne (inkl. Umlagerung);
+                                                              ENU=NAV Purch Margin Sale Incl Tra] }
+    { 116 ;   ;NAV Inventory Quantity;Decimal     ;CaptionML=[DEU=NAV Bestand Menge;
+                                                              ENU=NAV Inventory Quantity] }
+    { 117 ;   ;NAV Inventory Cost Amount;Decimal  ;CaptionML=[DEU=NAV Bestand Wert EP;
+                                                              ENU=NAV Inventory Cost Amount] }
+    { 118 ;   ;NAV Inventory Gross Amount;Decimal ;CaptionML=[DEU=NAV Bestand Wert VK;
+                                                              ENU=NAV Inventory Gross Amount] }
+    { 119 ;   ;NAV Inventory Margin Sale;Decimal  ;CaptionML=[DEU=NAV Bestand Spanne;
+                                                              ENU=NAV Inventory Margin Sale] }
+    { 120 ;   ;NAV Disc Amt Gross Incl Deduce;Decimal;
+                                                   CaptionML=[DEU=NAV Summe Rabatt und Abschriften;
+                                                              ENU=NAV Disc Amt Gross Incl Deduce] }
+    { 121 ;   ;NAV Deducer Amt Expected Rate;Decimal;
+                                                   CaptionML=[DEU=NAV Abschriften % zu Verkauf Wert VK;
+                                                              ENU=NAV Deducer Amt Expected Rate] }
+    { 122 ;   ;NAV Disc Amt Gross Rate;Decimal    ;CaptionML=[DEU=NAV Rabatt % zu Verkauf Wert VK;
+                                                              ENU=NAV Disc Amt Gross Rate] }
+    { 123 ;   ;NAV Sale Gross Profit;Decimal      ;CaptionML=[DEU=NAV Verkauf Rohertrag;
+                                                              ENU=NAV Sale Gross Profit] }
+    { 124 ;   ;NAV Sale Rate Cost Amount;Decimal  ;CaptionML=[DEU=NAV Verkauf AVQ Wert EP;
+                                                              ENU=NAV Sale Rate Cost Amount] }
+    { 125 ;   ;NAV LUG             ;Decimal       ;CaptionML=[DEU=NAV LUG;
+                                                              ENU=NAV LUG] }
+    { 126 ;   ;NAV Order Quantity  ;Decimal       ;CaptionML=[DEU=NAV Order Menge;
+                                                              ENU=NAV Order Quantity] }
+    { 127 ;   ;NAV Order Cost Amount;Decimal      ;CaptionML=[DEU=NAV Order Wert EP;
+                                                              ENU=NAV Order Cost Amount] }
+    { 128 ;   ;NAV Order Gross Amount;Decimal     ;CaptionML=[DEU=NAV Order Wert VK;
+                                                              ENU=NAV Order Gross Amount] }
+    { 129 ;   ;NAV Order Margin Sale;Decimal      ;CaptionML=[DEU=NAV Order Spanne;
+                                                              ENU=NAV Order Margin Sale] }
+    { 200 ;   ;BI Sale Quantity    ;Decimal       ;CaptionML=[DEU=BI Verkauf Menge;
+                                                              ENU=BI Sale Quantity] }
+    { 201 ;   ;BI Sale Cost Amount ;Decimal       ;CaptionML=[DEU=BI Verkauf Wert EP;
+                                                              ENU=BI Sale Cost Amount] }
+    { 202 ;   ;BI Sale Gross Amount;Decimal       ;CaptionML=[DEU=BI Verkauf Wert VK;
+                                                              ENU=BI Sale Gross Amount] }
+    { 203 ;   ;BI Sale Margin      ;Decimal       ;CaptionML=[DEU=BI Verkauf Spanne;
+                                                              ENU=BI Sale Margin] }
+    { 204 ;   ;BI Sale Quantity LP ;Decimal       ;CaptionML=[DEU=BI Verkauf Menge % VJ;
+                                                              ENU=BI Sale Quantity LP] }
+    { 205 ;   ;BI Sale Gross Amount LP;Decimal    ;CaptionML=[DEU=BI Verkauf Wert VK % VJ;
+                                                              ENU=BI Sale Gross Amount LP] }
+    { 206 ;   ;BI Sale Average Gross Price;Decimal;CaptionML=[DEU=BI Verkauf DVK;
+                                                              ENU=BI Sale Average Gross Price] }
+    { 207 ;   ;BI Sale Disc Amount Gross;Decimal  ;CaptionML=[DEU=BI Verkauf Rabatt;
+                                                              ENU=BI Sale Disc Amount Gross] }
+    { 208 ;   ;BI Purch Quantity Incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Menge (inkl. Rückgabe);
+                                                              ENU=BI Purch Quantity Incl CrMemo] }
+    { 209 ;   ;BI Purch Quantity Incl Trans;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Menge (inkl. Umlagerung);
+                                                              ENU=BI Purch Quantity Incl Transfer] }
+    { 210 ;   ;BI Purch Cost Amt Incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Wert EP (inkl. Rückgabe);
+                                                              ENU=BI Purch Cost Amt Incl CrMemo] }
+    { 211 ;   ;BI Purch Cost Amt Incl Trans;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Wert EP (inkl. Umlagerung);
+                                                              ENU=BI Purch Cost Amt Incl Transfer] }
+    { 212 ;   ;BI Purch Gross Value Incl CrM;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Wert VK (inkl. Rückgabe);
+                                                              ENU=BI Purch Gross Value Incl CrMemo] }
+    { 213 ;   ;BI Purch Gross Value Incl Tra;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Wert VK (inkl. Umlagerung);
+                                                              ENU=BI Purch Gross Value Incl Transfer] }
+    { 214 ;   ;BI Purch Margin Sale Incl CrM;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Spanne (inkl. Rückgabe);
+                                                              ENU=BI Purch Margin Sale Incl CrM] }
+    { 215 ;   ;BI Purch Margin Sale Incl Tra;Decimal;
+                                                   CaptionML=[DEU=BI Wareneingang Spanne (inkl. Umlagerung);
+                                                              ENU=BI Purch Margin Sale Incl Tra] }
+    { 216 ;   ;BI Inventory Quantity;Decimal      ;CaptionML=[DEU=BI Bestand Menge;
+                                                              ENU=BI Inventory Quantity] }
+    { 217 ;   ;BI Inventory Cost Amount;Decimal   ;CaptionML=[DEU=BI Bestand Wert EP;
+                                                              ENU=BI Inventory Cost Amount] }
+    { 218 ;   ;BI Inventory Gross Amount;Decimal  ;CaptionML=[DEU=BI Bestand Wert VK;
+                                                              ENU=BI Inventory Gross Amount] }
+    { 219 ;   ;BI Inventory Margin Sale;Decimal   ;CaptionML=[DEU=BI Bestand Spanne;
+                                                              ENU=BI Inventory Margin Sale] }
+    { 220 ;   ;BI Disc Amt Gross Incl Deduce;Decimal;
+                                                   CaptionML=[DEU=BI Summe Rabatt und Abschriften;
+                                                              ENU=BI Disc Amt Gross Incl Deduce] }
+    { 221 ;   ;BI Deducer Amt Expected Rate;Decimal;
+                                                   CaptionML=[DEU=BI Abschriften % zu Verkauf Wert VK;
+                                                              ENU=BI Deducer Amt Expected Rate] }
+    { 222 ;   ;BI Disc Amt Gross Rate;Decimal     ;CaptionML=[DEU=BI Rabatt % zu Verkauf Wert VK;
+                                                              ENU=BI Disc Amt Gross Rate] }
+    { 223 ;   ;BI Sale Gross Profit;Decimal       ;CaptionML=[DEU=BI Verkauf Rohertrag;
+                                                              ENU=BI Sale Gross Profit] }
+    { 224 ;   ;BI Sale Rate Cost Amount;Decimal   ;CaptionML=[DEU=BI Verkauf AVQ Wert EP;
+                                                              ENU=BI Sale Rate Cost Amount] }
+    { 225 ;   ;BI LUG              ;Decimal       ;CaptionML=[DEU=BI LUG;
+                                                              ENU=BI LUG] }
+    { 226 ;   ;BI Order Quantity   ;Decimal       ;CaptionML=[DEU=BI Order Menge;
+                                                              ENU=BI Order Quantity] }
+    { 227 ;   ;BI Order Cost Amount;Decimal       ;CaptionML=[DEU=BI Order Wert EP;
+                                                              ENU=BI Order Cost Amount] }
+    { 228 ;   ;BI Order Gross Amount;Decimal      ;CaptionML=[DEU=BI Order Wert VK;
+                                                              ENU=BI Order Gross Amount] }
+    { 229 ;   ;BI Order Margin Sale;Decimal       ;CaptionML=[DEU=BI Order Spanne;
+                                                              ENU=BI Order Margin Sale] }
+  }
+  KEYS
+  {
+    {    ;Rec ID                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CLI 05.11.2015 neue Felder
+                        10             Brand                     Marke                     Code10
+                        11             Item Category Code        Artikelkategorie Code     Code10
+                        12             Main Waregroup            Hauptwarengruppe          Code10
+                        13             Season                    Saison                    Code10
+                        14             Division                  Warenart                  Code10
+    }
+    END.
+  }
+}
+

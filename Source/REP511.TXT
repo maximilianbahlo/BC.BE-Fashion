@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN14.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,9 @@
                                      ICPartner.GET(InboxTransaction2."IC Partner Code")
                                   THEN
                                     ICPartner.TESTFIELD(Blocked,FALSE);
+
+                                  OnBeforeHandledInboxTransactionInsert_FN(InboxTransaction2); // beterna SKe 05.07.2019 FN Event
+
                                   HandledInboxTransaction2.TRANSFERFIELDS(InboxTransaction2);
                                   CASE InboxTransaction2."Line Action" OF
                                     InboxTransaction2."Line Action"::Accept:
@@ -425,6 +428,12 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeHandledInboxTransactionInsert_FN@5079200(VAR ICInboxTransaction_PT@5079200 : Record 418);
+    BEGIN
+      // beterna SKe 05.07.2019 FN Event
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterMoveICInboxSalesHeaderToHandled@2(VAR ICInboxSalesHeader@1000 : Record 434;VAR HandledICInboxSalesHeader@1001 : Record 438);
     BEGIN
     END;
@@ -440,6 +449,9 @@
     END;
 
     BEGIN
+    {
+      Fashion IC
+    }
     END.
   }
   RDLDATA

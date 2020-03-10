@@ -1,0 +1,186 @@
+﻿OBJECT XMLport 5407543 Inventory Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestandsexport;
+               ENU=Inventory Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Inventory Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    //IF NOT "Webshop Item Selection".ISEMPTY THEN BEGIN
+                    //  "Webshop Item Selection".MODIFYALL("Inventory Sent to Webshop",TRUE);
+                    //END;
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;items               ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;item                ;Element ;Table   ;
+                                                  ReqFilterFields=Field3;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=SORTING(Field20,Field1002,Field1003)
+                                                                  WHERE(Field20=CONST(Yes),
+                                                                        Field2=CONST(27));
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Bestände;ENU=Export Inventories';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Webshop Item Selection".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Webshop Item Selection".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopItemSelectionVariant_LT@5079200 : Record 5407555;
+                                                                             WebshopItemSelectionItem_LT@5079201 : Record 5407555;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                             WebshopItemSelectionVariant_LT.RESET;
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Webshop Channel Code","Webshop Item Selection"."Webshop Channel Code");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Type",DATABASE::"Item Variant");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Code 1","Webshop Item Selection"."Source Code 1");
+                                                                             WebshopItemSelectionVariant_LT.SETFILTER("First Released Date",'<>%1',0D);
+                                                                             IF WebshopItemSelectionVariant_LT.ISEMPTY THEN
+                                                                               currXMLport.SKIP;
+
+                                                                             IF CallFromWebservice_G THEN BEGIN
+                                                                               WebshopItemSelectionItem_LT.GET("Webshop Item Selection"."Webshop Channel Code",
+                                                                                                               "Webshop Item Selection"."Source Type",
+                                                                                                               "Webshop Item Selection"."Source Code 1",
+                                                                                                               "Webshop Item Selection"."Source Code 2",
+                                                                                                               "Webshop Item Selection"."Source Code 3");
+                                                                               WebshopItemSelectionItem_LT."Inventory Sent to Webshop" := TRUE;
+                                                                               WebshopItemSelectionItem_LT.MODIFY;
+                                                                             END;
+                                                                           END;
+                                                                            }
+
+    { [{ED069451-30EA-4945-954F-B7E78542E77F}];2 ;no                  ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Item Selection::Item No. }
+
+    { [{03C3161E-E0AC-4F24-B359-B01EBE73DB90}];2 ;itemVariants        ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{10032E89-7803-42C1-A0CE-9177D4D3D8E8}];3 ;itemVariant         ;Element ;Table   ;
+                                                  VariableName=WebshopItemSelectionVariant;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5)
+                                                                  WHERE(Field2=CONST(5401),
+                                                                        Field23=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field1),
+                                                             Field3=FIELD(Field3);
+                                                  LinkTable=Webshop Item Selection;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             Inventory_G := FORMAT(GetInventory(WebshopItemSelectionVariant),0,'<Precision,0:0><Standard Format,1>');
+                                                                           END;
+                                                                            }
+
+    { [{9CBE0EB3-1239-4A4A-A016-DE3453F536DE}];4 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Variant Code }
+
+    { [{4BC98795-1020-47E8-9CF2-DF31C0E1854D}];4 ;sizeRun             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Size Run }
+
+    { [{9CA20FBF-29EC-4469-B6DE-CB5B7E05EEB2}];4 ;size                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Size }
+
+    { [{2B600DA0-6A39-456F-A1D9-C1CB2D612848}];4 ;colour              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Colour;
+                                                  MaxOccurs=Once }
+
+    { [{D78EF2CF-E31D-45FB-A0F9-EB0E44FF0BB2}];4 ;inventory           ;Element ;Text    ;
+                                                  VariableName=Inventory_G;
+                                                  MaxOccurs=Once }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079204 : Record 5407551;
+      DialogMgt_GC@5079203 : Codeunit 5232540;
+      WebshopMgt_GC@5079202 : Codeunit 5407541;
+      WebshopChannel_G@5079201 : Code[10];
+      AvailabilityFromContainer_G@5079200 : Boolean;
+      CallFromWebservice_G@5079205 : Boolean;
+
+    PROCEDURE SetWebshopChannel@5079202(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    PROCEDURE GetInventory@5079201(VAR WebshopItemSelectionVariant_PT@5079200 : Record 5407555) : Decimal;
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+      WebshopMgt_LC@5079202 : Codeunit 5407541;
+      Availability_L@5079201 : Decimal;
+    BEGIN
+      ItemVariant_LT.GET(WebshopItemSelectionVariant_PT."Source Code 1",WebshopItemSelectionVariant_PT."Source Code 2");
+      // BEDAV BE.Commerce CW 23.01.15 ...
+      Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',WebshopItemSelectionVariant_PT."Webshop Channel Code",AvailabilityFromContainer_G);
+      //statt:
+      {
+      IF AvailabilityFromContainer_G THEN BEGIN
+        Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariantContainer(WebshopChannel_G,ItemVariant_LT);
+      END ELSE BEGIN
+        Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',WebshopItemSelectionVariant_PT."Webshop Channel Code");
+      END;
+      }
+      // ... BEDAV BE.Commerce CW 23.01.15
+
+      EXIT(Availability_L);
+    END;
+
+    PROCEDURE SetAvailabilityFromContainer@5079200(AvailabilityFromContainer_P@66000 : Boolean);
+    BEGIN
+      AvailabilityFromContainer_G := AvailabilityFromContainer_P;
+    END;
+
+    PROCEDURE SetCalledFromWebservice@5079203(CallFromWebservice_P@5079200 : Boolean);
+    BEGIN
+      //BEDAV SF 27.04.15
+      CallFromWebservice_G := CallFromWebservice_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

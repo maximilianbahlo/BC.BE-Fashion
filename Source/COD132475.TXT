@@ -1,0 +1,58 @@
+﻿OBJECT Codeunit 132475 Assisted Setup Mock Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    TableNo=1808;
+    EventSubscriberInstance=Manual;
+    Subtype=Normal;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FirstTestPageNameTxt@1003 : TextConst 'ENU=FIRST TEST Page';
+      SecondTestPageNameTxt@1002 : TextConst 'ENU=SECOND TEST Page';
+
+    [EventSubscriber(Table,1808,OnRegisterAssistedSetup)]
+    [Normal]
+    [External]
+    PROCEDURE HandleOnRegisterFirstExtensionAssistedSetup@36(VAR TempAggregatedAssistedSetup@1000 : TEMPORARY Record 1808);
+    BEGIN
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(
+        PAGE::"Item List",FirstTestPageNameTxt,TRUE,TempAggregatedAssistedSetup.RECORDID,
+        TempAggregatedAssistedSetup.Status::"Not Completed",'');
+    END;
+
+    [EventSubscriber(Table,1808,OnRegisterAssistedSetup)]
+    [Normal]
+    [External]
+    PROCEDURE HandleOnRegisterSecondExtensionAssistedSetup@55(VAR TempAggregatedAssistedSetup@1000 : TEMPORARY Record 1808);
+    BEGIN
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(
+        PAGE::"Customer List",SecondTestPageNameTxt,TRUE,TempAggregatedAssistedSetup.RECORDID,
+        TempAggregatedAssistedSetup.Status::"Not Completed",'');
+    END;
+
+    [EventSubscriber(Table,1808,OnUpdateAssistedSetupStatus)]
+    [Normal]
+    [External]
+    PROCEDURE HandleOnUpdateAssistedSetupStatus@1(VAR TempAggregatedAssistedSetup@1000 : TEMPORARY Record 1808);
+    BEGIN
+      TempAggregatedAssistedSetup.GET(PAGE::"Item List");
+      TempAggregatedAssistedSetup.SetStatus(
+        TempAggregatedAssistedSetup,TempAggregatedAssistedSetup."Page ID",TempAggregatedAssistedSetup.Status::Completed);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

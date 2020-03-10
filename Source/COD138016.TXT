@@ -1,0 +1,614 @@
+﻿OBJECT Codeunit 138016 O365 Simplify UI Sales Cr.Memo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Credit Memo] [SMB] [Sales] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryVariableStorage@1025 : Codeunit 131004;
+      LibrarySmallBusiness@1009 : Codeunit 132213;
+      LibraryRandom@1002 : Codeunit 130440;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryFiscalYear@1006 : Codeunit 131302;
+      LibraryLowerPermissions@1008 : Codeunit 132217;
+      isInitialized@1000 : Boolean;
+      SelectCustErr@1007 : TextConst 'ENU=You must select an existing customer.';
+      HelloWordTxt@1003 : TextConst 'ENU=Hello World';
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      ConfigTemplateHeader@1000 : Record 8618;
+      SalesReceivablesSetup@1001 : Record 311;
+      LibraryERMCountryData@1002 : Codeunit 131305;
+      LibraryApplicationArea@1004 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Simplify UI Sales Cr.Memo");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Customer);
+      ConfigTemplateHeader.DELETEALL(TRUE);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Simplify UI Sales Cr.Memo");
+
+      ClearTable(DATABASE::"Production BOM Line");
+      ClearTable(DATABASE::Resource);
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryERMCountryData.CreateVATData;
+
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup.VALIDATE("Stockout Warning",FALSE);
+      SalesReceivablesSetup.MODIFY(TRUE);
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Simplify UI Sales Cr.Memo");
+    END;
+
+    LOCAL PROCEDURE ClearTable@206(TableID@1000 : Integer);
+    VAR
+      ProductionBOMLine@1004 : Record 99000772;
+      Resource@1009 : Record 156;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      CASE TableID OF
+        DATABASE::"Production BOM Line":
+          ProductionBOMLine.DELETEALL;
+        DATABASE::Resource:
+          Resource.DELETEALL;
+      END;
+      LibraryLowerPermissions.SetO365Full;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostFromCard@8();
+    VAR
+      Customer@1000 : Record 18;
+      SalesHeader@1001 : Record 36;
+      Item@1002 : Record 27;
+      SalesLine@1003 : Record 37;
+      SalesCreditMemo@1004 : TestPage 44;
+      PostedSalesCreditMemo@1005 : TestPage 134;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryVariableStorage.Enqueue(TRUE);
+      LibraryVariableStorage.Enqueue(TRUE);
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      LibrarySmallBusiness.CreateItem(Item);
+      LibrarySmallBusiness.CreateSalesCrMemoHeader(SalesHeader,Customer);
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,LibraryRandom.RandDecInRange(1,100,2));
+
+      PostedSalesCreditMemo.TRAP;
+
+      // Exercise
+      SalesCreditMemo.OPENVIEW;
+      SalesCreditMemo.GOTORECORD(SalesHeader);
+      LibrarySales.EnableWarningOnCloseUnpostedDoc;
+      LibrarySales.EnableConfirmOnPostingDoc;
+      SalesCreditMemo.Post.INVOKE;
+
+      // Verify
+      PostedSalesCreditMemo.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostFromList@10();
+    VAR
+      Customer@1003 : Record 18;
+      SalesHeader@1002 : Record 36;
+      Item@1001 : Record 27;
+      SalesLine@1000 : Record 37;
+      SalesCreditMemos@1004 : TestPage 9302;
+      PostedSalesCreditMemo@1005 : TestPage 134;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryVariableStorage.Enqueue(TRUE);
+      LibraryVariableStorage.Enqueue(TRUE);
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      LibrarySmallBusiness.CreateItem(Item);
+      LibrarySmallBusiness.CreateSalesCrMemoHeader(SalesHeader,Customer);
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,LibraryRandom.RandDecInRange(1,100,2));
+
+      PostedSalesCreditMemo.TRAP;
+
+      // Exercise
+      SalesCreditMemos.OPENVIEW;
+      SalesCreditMemos.GOTORECORD(SalesHeader);
+      LibrarySales.EnableWarningOnCloseUnpostedDoc;
+      SalesCreditMemos.Post.INVOKE;
+
+      // Verify
+      PostedSalesCreditMemo.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(CurrencyHandler)]
+    PROCEDURE Currency@24();
+    VAR
+      Cust@1000 : Record 18;
+      Item@1001 : Record 27;
+      CurrExchRate@1003 : Record 330;
+      SalesHeader@1002 : Record 36;
+      SalesCreditMemo@1004 : TestPage 44;
+      OldValue@1005 : Decimal;
+    BEGIN
+      Initialize;
+
+      CurrExchRate.FINDFIRST;
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      Cust.VALIDATE("Currency Code",CurrExchRate."Currency Code");
+      Cust.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreateItem(Item);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Cust.Name);
+
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::"Credit Memo");
+      SalesHeader.SETRANGE("Sell-to Customer No.",Cust."No.");
+      SalesHeader.FINDFIRST;
+      OldValue := SalesHeader."Currency Factor";
+
+      // Exercise
+      SalesCreditMemo."Currency Code".ASSISTEDIT;
+      SalesCreditMemo.CLOSE;
+
+      // Verify
+      SalesHeader.FIND;
+      Assert.AreNotEqual(OldValue,SalesHeader."Currency Factor",'');
+    END;
+
+    [Test]
+    PROCEDURE ResponsibilityCenters@21();
+    VAR
+      Cust@1000 : Record 18;
+      Item@1001 : Record 27;
+      UserSetup@1005 : Record 91;
+      ResponsibilityCenter@1006 : Record 5714;
+      SalesHeader@1002 : Record 36;
+      SalesCreditMemo@1004 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      LibrarySmallBusiness.CreateItem(Item);
+      CreateNewRespCenter(ResponsibilityCenter);
+
+      UserSetup.INIT;
+      UserSetup."User ID" := USERID;
+      UserSetup.VALIDATE("Sales Resp. Ctr. Filter",ResponsibilityCenter.Code);
+      IF NOT UserSetup.INSERT THEN
+        UserSetup.MODIFY;
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Cust.Name);
+
+      SalesHeader.SETRANGE("Sell-to Customer No.",Cust."No.");
+      SalesHeader.FINDFIRST;
+      SalesCreditMemo.CLOSE;
+
+      Assert.AreEqual(ResponsibilityCenter.Code,SalesHeader."Responsibility Center",'');
+
+      CreateNewRespCenter(ResponsibilityCenter);
+
+      UserSetup.VALIDATE("Sales Resp. Ctr. Filter",ResponsibilityCenter.Code);
+      UserSetup.MODIFY;
+
+      SalesCreditMemo.OPENEDIT;
+      Assert.IsFalse(SalesCreditMemo.GOTORECORD(SalesHeader),'');
+      SalesCreditMemo.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE ExtendedText@12();
+    VAR
+      Cust@1000 : Record 18;
+      Item@1001 : Record 27;
+      SalesLine@1005 : Record 37;
+      ExtendedTextHeader@1002 : Record 279;
+      ExtendedTextLine@1003 : Record 280;
+      SalesCreditMemo@1004 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      LibrarySmallBusiness.CreateItem(Item);
+
+      ExtendedTextHeader.INIT;
+      ExtendedTextHeader.VALIDATE("Table Name",ExtendedTextHeader."Table Name"::Item);
+      ExtendedTextHeader.VALIDATE("No.",Item."No.");
+      ExtendedTextHeader.VALIDATE("Sales Invoice",TRUE);
+      ExtendedTextHeader.INSERT(TRUE);
+
+      ExtendedTextLine.INIT;
+      ExtendedTextLine.VALIDATE("Table Name",ExtendedTextHeader."Table Name");
+      ExtendedTextLine.VALIDATE("No.",ExtendedTextHeader."No.");
+      ExtendedTextLine.VALIDATE("Language Code",ExtendedTextHeader."Language Code");
+      ExtendedTextLine.VALIDATE("Text No.",ExtendedTextHeader."Text No.");
+      ExtendedTextLine.VALIDATE("Line No.",1);
+      ExtendedTextLine.VALIDATE(Text,HelloWordTxt);
+      ExtendedTextLine.INSERT(TRUE);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Cust.Name);
+
+      SalesCreditMemo.SalesLines."No.".SETVALUE(Item."No.");
+      SalesCreditMemo.SalesLines.InsertExtTexts.INVOKE;
+      SalesCreditMemo.SalesLines.NEW;
+      SalesCreditMemo.CLOSE;
+
+      // Verify
+      SalesLine.SETCURRENTKEY("Document Type","Document No.","Line No.");
+      SalesLine.SETRANGE("Sell-to Customer No.",Cust."No.");
+      SalesLine.FINDSET;
+      Assert.AreEqual(SalesLine."No.",Item."No.",'');
+
+      SalesLine.SETRANGE("Sell-to Customer No.");
+      SalesLine.NEXT;
+      Assert.AreEqual(SalesLine."No.",'','');
+      Assert.AreNotEqual(0,SalesLine."Attached to Line No.",'');
+      Assert.AreEqual(SalesLine.Description,FORMAT(HelloWordTxt),'');
+    END;
+
+    [Test]
+    PROCEDURE ExistingCustomer@1();
+    VAR
+      Customer@1000 : Record 18;
+      SalesCreditMemo@1001 : TestPage 44;
+    BEGIN
+      Initialize;
+      CreateCustomer(Customer);
+
+      // Exercise: Select existing customer.
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      // Verify.
+      VerifySalesCreditMemoAgainstCustomer(SalesCreditMemo,Customer);
+      VerifySalesCreditMemoAgainstBillToCustomer(SalesCreditMemo,Customer);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChangeSellToBillToCustomerConfirmHandler)]
+    PROCEDURE UpdateCustomerNameWithExistingCustomerName@3();
+    VAR
+      Customer1@1003 : Record 18;
+      Customer@1000 : Record 18;
+      SalesCreditMemo@1001 : TestPage 44;
+    BEGIN
+      Initialize;
+      CreateCustomer(Customer);
+      CreateCustomer(Customer1);
+
+      // Exercise: Select existing customer.
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo.SalesLines.FIRST;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+      // Enqueue for ChangeSellToBillToCustomerConfirmHandler that is called twice
+      // for sell-to and bill-to
+      AnswerYesToAllConfirmDialogs;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer1.Name);
+
+      // Verify.
+      VerifySalesCreditMemoAgainstCustomer(SalesCreditMemo,Customer1);
+    END;
+
+    [Test]
+    PROCEDURE NewCustomerExpectError@19();
+    VAR
+      ConfigTemplateHeader@1002 : Record 8618;
+      SalesCreditMemo@1001 : TestPage 44;
+      CustomerName@1003 : Text[50];
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateCustomerTemplate(ConfigTemplateHeader);
+
+      // Exercise.
+      CustomerName := COPYSTR(FORMAT(CREATEGUID),1,50);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo.SalesLines.FIRST;
+
+      // Verify
+      ASSERTERROR SalesCreditMemo."Sell-to Customer Name".SETVALUE(CustomerName);
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerListPageHandler)]
+    PROCEDURE CustomersWithSameName@26();
+    VAR
+      Customer@1000 : Record 18;
+      SalesCreditMemo@1001 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      CreateTwoCustomersSameName(Customer);
+
+      // Exercise: Select existing customer - second one in the page handler
+      LibraryVariableStorage.Enqueue(Customer.Name); // for the customer list page handler
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(COPYSTR(Customer.Name,2,STRLEN(Customer.Name) - 1));
+
+      // Verify.
+      VerifySalesCreditMemoAgainstCustomer(SalesCreditMemo,Customer);
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerListCancelPageHandler)]
+    PROCEDURE CustomersWithSameNameCancelSelect@6();
+    VAR
+      Customer@1000 : Record 18;
+      SalesCreditMemo@1001 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      CreateTwoCustomersSameName(Customer);
+
+      // Exercise: Select existing customer - second one in the page handler
+      LibraryVariableStorage.Enqueue(Customer.Name); // for the customer list page handler
+      SalesCreditMemo.OPENNEW;
+      ASSERTERROR SalesCreditMemo."Sell-to Customer Name".SETVALUE(COPYSTR(Customer.Name,2,STRLEN(Customer.Name) - 1));
+      Assert.ExpectedError(SelectCustErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE SalesCreditMemoLinesControlsItem@16();
+    VAR
+      Item@1002 : Record 27;
+      Customer@1001 : Record 18;
+      SalesCreditMemo@1000 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateItem(Item);
+      CreateCustomer(Customer);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      // Set item on line - if no errors than is ok
+      SalesCreditMemo.SalesLines."No.".SETVALUE(Item."No.");
+      SalesCreditMemo.SalesLines.Quantity.SETVALUE(LibraryRandom.RandDec(100,2));
+      SalesCreditMemo.SalesLines.NEW;
+
+      LibraryVariableStorage.Enqueue(TRUE); // for the posting confirm handler
+      LibraryVariableStorage.Enqueue(FALSE); // for open posted sales credit memo confirm handler
+      SalesCreditMemo.Post.INVOKE;
+
+      VerifyUnitCostOnItemCard(Item,FALSE); // ILEs exist and control should be non - editable
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE SalesCreditMemoLinesControlsService@5();
+    VAR
+      Item@1002 : Record 27;
+      Customer@1001 : Record 18;
+      SalesCreditMemo@1000 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateItemAsService(Item);
+      CreateCustomer(Customer);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      // Set item as service on line - if no errors than is ok
+      SalesCreditMemo.SalesLines."No.".SETVALUE(Item."No.");
+      SalesCreditMemo.SalesLines.Quantity.SETVALUE(LibraryRandom.RandDec(100,2));
+      SalesCreditMemo.SalesLines.NEW;
+
+      LibraryVariableStorage.Enqueue(TRUE); // for the posting confirm handler
+      LibraryVariableStorage.Enqueue(FALSE); // for open posted sales credit memo confirm handler
+      SalesCreditMemo.Post.INVOKE;
+
+      VerifyUnitCostOnItemCard(Item,TRUE); // ILEs exist but is service item so control should be editable
+    END;
+
+    [Test]
+    PROCEDURE DueDateAutoFilled@33();
+    VAR
+      Customer@1001 : Record 18;
+      SalesCreditMemo@1000 : TestPage 44;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+      Customer."Payment Terms Code" := '';
+      Customer.MODIFY;
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      Assert.AreEqual(SalesCreditMemo."Payment Terms Code".VALUE,'','Payment Terms Code should be empty by default');
+      Assert.AreEqual(SalesCreditMemo."Due Date".ASDATE,SalesCreditMemo."Document Date".ASDATE,'Due Date incorrectly calculated.');
+    END;
+
+    [Test]
+    PROCEDURE DueDateUpdatedWithPaymentTermsChange@25();
+    VAR
+      Customer@1001 : Record 18;
+      PaymentTerms@1002 : Record 3;
+      SalesCreditMemo@1000 : TestPage 44;
+      ExpectedDueDate@1003 : Date;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      PaymentTerms.GET(Customer."Payment Terms Code");
+      SalesCreditMemo."Payment Terms Code".SETVALUE(PaymentTerms.Code);
+      ExpectedDueDate := CALCDATE(PaymentTerms."Due Date Calculation",SalesCreditMemo."Document Date".ASDATE);
+      Assert.AreEqual(SalesCreditMemo."Due Date".ASDATE,ExpectedDueDate,'Due Date incorrectly calculated.');
+    END;
+
+    [Test]
+    PROCEDURE ShipmentDatePresentOnSalesCreditMemo@15();
+    VAR
+      SalesCreditMemo@1000 : TestPage 44;
+      PostedSalesCreditMemo@1002 : TestPage 134;
+    BEGIN
+      Initialize;
+
+      SalesCreditMemo.OPENNEW;
+      Assert.IsTrue(SalesCreditMemo."Shipment Date".ENABLED,
+        FORMAT('Shipment Date should be present on Sales Credit Memo'));
+
+      PostedSalesCreditMemo.OPENVIEW;
+      Assert.IsTrue(SalesCreditMemo."Shipment Date".ENABLED,
+        FORMAT('Shipment Date should be present on Posted Sales Credit Memo'));
+    END;
+
+    LOCAL PROCEDURE CreateTwoCustomersSameName@17(VAR Customer@1000 : Record 18);
+    VAR
+      Customer1@1001 : Record 18;
+    BEGIN
+      CreateCustomer(Customer1);
+      CreateCustomer(Customer);
+      Customer.VALIDATE(Name,Customer1.Name);
+      Customer.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifySalesCreditMemoAgainstCustomer@44(SalesCreditMemo@1000 : TestPage 44;Customer@1001 : Record 18);
+    BEGIN
+      SalesCreditMemo."Sell-to Customer Name".ASSERTEQUALS(Customer.Name);
+      SalesCreditMemo."Sell-to Address".ASSERTEQUALS(Customer.Address);
+      SalesCreditMemo."Sell-to City".ASSERTEQUALS(Customer.City);
+      SalesCreditMemo."Sell-to Post Code".ASSERTEQUALS(Customer."Post Code");
+    END;
+
+    LOCAL PROCEDURE VerifySalesCreditMemoAgainstBillToCustomer@23(SalesCreditMemo@1000 : TestPage 44;Customer@1001 : Record 18);
+    BEGIN
+      SalesCreditMemo."Bill-to Name".ASSERTEQUALS(Customer.Name);
+      SalesCreditMemo."Bill-to Address".ASSERTEQUALS(Customer.Address);
+      SalesCreditMemo."Bill-to City".ASSERTEQUALS(Customer.City);
+      SalesCreditMemo."Bill-to Post Code".ASSERTEQUALS(Customer."Post Code");
+    END;
+
+    LOCAL PROCEDURE VerifyUnitCostOnItemCard@22(Item@1000 : Record 27;Editable@1002 : Boolean);
+    VAR
+      ItemCard@1001 : TestPage 30;
+    BEGIN
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+      Assert.IsTrue(ItemCard."Unit Cost".EDITABLE = Editable,
+        'Editable property for Unit cost field should be: ' + FORMAT(Editable));
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@2(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    VAR
+      VarReply@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(VarReply);
+      Reply := VarReply;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CustomerListPageHandler@35(VAR CustomerList@1000 : TestPage 22);
+    VAR
+      CustomerName@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(CustomerName);
+      CustomerList.FILTER.SETFILTER(Name,CustomerName);
+      CustomerList.LAST;
+      CustomerList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CustomerListCancelPageHandler@9(VAR CustomerList@1000 : TestPage 22);
+    BEGIN
+      CustomerList.CANCEL.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@7(VAR Customer@1000 : Record 18);
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      Customer.VALIDATE(Name,LibraryUtility.GenerateRandomCode(Customer.FIELDNO(Name),DATABASE::Customer));
+      Customer.VALIDATE(Address,LibraryUtility.GenerateRandomCode(Customer.FIELDNO(Address),DATABASE::Customer));
+      Customer.VALIDATE("Address 2",LibraryUtility.GenerateRandomCode(Customer.FIELDNO("Address 2"),DATABASE::Customer));
+      Customer.VALIDATE(City,LibraryUtility.GenerateRandomCode(Customer.FIELDNO(City),DATABASE::Customer));
+      Customer.VALIDATE("Post Code",LibraryUtility.GenerateRandomCode(Customer.FIELDNO("Post Code"),DATABASE::Customer));
+      Customer.MODIFY;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ChangeSellToBillToCustomerConfirmHandler@13(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    VAR
+      VarReply@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(VarReply);
+      Reply := VarReply;
+    END;
+
+    LOCAL PROCEDURE AnswerYesToAllConfirmDialogs@29();
+    VAR
+      I@1000 : Integer;
+    BEGIN
+      ASSERTERROR BEGIN
+        FOR I := 1 TO 10 DO
+          LibraryVariableStorage.Enqueue(TRUE);
+        COMMIT;
+        ERROR('');
+      END
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CurrencyHandler@36(VAR ChangeExchRate@1000 : TestPage 511);
+    VAR
+      OldValue@1001 : Decimal;
+    BEGIN
+      EVALUATE(OldValue,ChangeExchRate.RefExchRate.VALUE);
+      ChangeExchRate.RefExchRate.SETVALUE(OldValue + 1);
+      ChangeExchRate.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateNewRespCenter@28(VAR ResponsibilityCenter@1000 : Record 5714);
+    VAR
+      NewCode@1001 : Code[10];
+    BEGIN
+      ResponsibilityCenter.INIT;
+      NewCode := LibraryUtility.GenerateRandomCode(ResponsibilityCenter.FIELDNO(Code),DATABASE::"Responsibility Center");
+      ResponsibilityCenter.VALIDATE(Code,NewCode);
+      ResponsibilityCenter.INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

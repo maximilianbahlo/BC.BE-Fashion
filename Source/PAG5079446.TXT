@@ -1,0 +1,57 @@
+﻿OBJECT Page 5079446 EDI Season Conversion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Saisonkonvertierung;
+               ENU=EDI Season Conversion];
+    SourceTable=Table5079446;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Vendor No. internal" }
+
+    { 11  ;2   ;Field     ;
+                SourceExpr="Vendor Name" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Vendor Season" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Season (internal)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

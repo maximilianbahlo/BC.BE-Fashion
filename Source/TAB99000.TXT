@@ -1,0 +1,72 @@
+﻿OBJECT Table 99000 Version List Comparison
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.01.19;
+    Time=15:00:13;
+    Version List=FN,VL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vergleich Versionsübersicht;
+               ENU=New Version List Comparison];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Object Type         ;Integer       ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type] }
+    { 2   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+    { 3   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 4   ;   ;TARGET Name         ;Text30        ;CaptionML=[DEU=TARGET Name;
+                                                              ENU=TARGET Name] }
+    { 5   ;   ;MODIFIED Name       ;Text30        ;CaptionML=[DEU=MODIFIED Name;
+                                                              ENU=MODIFIED Name] }
+    { 6   ;   ;TARGET Version List ;Text248       ;CaptionML=[DEU=TARGET Versionsübersicht;
+                                                              ENU=TARGET Version List] }
+    { 7   ;   ;MODIFIED Version List;Text248      ;CaptionML=[DEU=MODIFIED Versionsübersicht;
+                                                              ENU=MODIFIED Version List] }
+    { 8   ;   ;TARGET Date         ;Date          ;CaptionML=[DEU=TARGET Datum;
+                                                              ENU=TARGET Date] }
+    { 9   ;   ;MODIFIED Date       ;Date          ;CaptionML=[DEU=MODIFIED Datum;
+                                                              ENU=MODIFIED Date] }
+    { 10  ;   ;TARGET Time         ;Time          ;CaptionML=[DEU=TARGET Zeit;
+                                                              ENU=TARGET Time] }
+    { 11  ;   ;MODIFIED Time       ;Time          ;CaptionML=[DEU=MODIFIED Zeit;
+                                                              ENU=MODIFIED Time] }
+    { 12  ;   ;Name changed        ;Boolean       ;CaptionML=[DEU=Name geändert;
+                                                              ENU=Name changed] }
+    { 13  ;   ;Version List changed;Boolean       ;CaptionML=[DEU=Versionsübersicht geändert;
+                                                              ENU=Version List changed] }
+    { 14  ;   ;Date changed        ;Boolean       ;CaptionML=[DEU=Datum geändert;
+                                                              ENU=Date changed] }
+    { 15  ;   ;Time changed        ;Boolean       ;CaptionML=[DEU=Zeit geändert;
+                                                              ENU=Time changed] }
+    { 30  ;   ;ORIGINAL Name       ;Text30        ;CaptionML=[DEU=ORIGINAL Name;
+                                                              ENU=ORIGINAL Name] }
+    { 31  ;   ;ORIGINAL Version List;Text248      ;CaptionML=[DEU=ORIGINAL Versionsübersicht;
+                                                              ENU=ORIGINAL Version List] }
+    { 32  ;   ;ORIGINAL Date       ;Date          ;CaptionML=[DEU=ORIGINAL Datum;
+                                                              ENU=ORIGINAL Date] }
+    { 33  ;   ;ORIGINAL Time       ;Time          ;CaptionML=[DEU=ORIGINAL Zeit;
+                                                              ENU=ORIGINAL Time] }
+  }
+  KEYS
+  {
+    {    ;Object Type,Company Name,ID             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 21.01.19 Feldnamen an Microsoft-Bezeichnungen angepasst (BASE/CUSTOM/NEW -> ORIGINAL/MODIFIED/TARGET), Captions ergänzt
+    }
+    END.
+  }
+}
+

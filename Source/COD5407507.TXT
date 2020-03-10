@@ -1,0 +1,430 @@
+﻿OBJECT Codeunit 5407507 General Scan Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,Scan;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Silence_G@1119402000 : Boolean;
+      IsManualPackage_G@62300 : Boolean;
+      ShippingUnit_G@5079200 : Code[20];
+
+    PROCEDURE CreatePackageHeader@1119402001(WhsShipHeader_PT@1119402000 : Record 7320;PackageNo_P@5079200 : Code[20]) : Code[20];
+    VAR
+      PackageHeader_LT@1119402001 : Record 5079415;
+    BEGIN
+      //WhsShipHeader_PT.TESTFIELD(Status,WhsShipHeader_PT.Status::Released);
+
+      PackageHeader_LT.LOCKTABLE;
+      PackageHeader_LT.INIT;
+      IF PackageNo_P <> '' THEN
+        PackageHeader_LT."No." := PackageNo_P
+      ELSE
+        PackageHeader_LT."No." := '';
+      PackageHeader_LT.VALIDATE("Shipment No.",WhsShipHeader_PT."No.");
+      IF ShippingUnit_G <> '' THEN
+        PackageHeader_LT.VALIDATE("Shipping Unit",ShippingUnit_G);
+
+      FillAddionalFieldsPackageHeader(PackageHeader_LT,WhsShipHeader_PT."No.");
+      PackageHeader_LT.INSERT(TRUE);
+
+      EXIT(PackageHeader_LT."No.");
+    END;
+
+    PROCEDURE FillAddionalFieldsPackageHeader@62305(VAR PackageHeader_PT@62300 : Record 5079415;WhsShipmentNo_P@62301 : Code[20]);
+    VAR
+      WarehouseShipmentHeader_LT@62302 : Record 7320;
+    BEGIN
+      WarehouseShipmentHeader_LT.GET(WhsShipmentNo_P);
+
+      PackageHeader_PT."Shipment Date" := WarehouseShipmentHeader_LT."Shipment Date";
+      PackageHeader_PT."Ship-to Name" := WarehouseShipmentHeader_LT."Ship-to Name";
+      PackageHeader_PT."Ship-to Name 2" := WarehouseShipmentHeader_LT."Ship-to Name 2";
+      PackageHeader_PT."Ship-to Address" := WarehouseShipmentHeader_LT."Ship-to Address";
+      PackageHeader_PT."Ship-to Address 2" := WarehouseShipmentHeader_LT."Ship-to Address 2";
+      PackageHeader_PT."Ship-to City" := WarehouseShipmentHeader_LT."Ship-to City";
+      PackageHeader_PT."Ship-to Contact" := WarehouseShipmentHeader_LT."Ship-to Contact";
+      PackageHeader_PT."Ship-to Post Code" := WarehouseShipmentHeader_LT."Ship-to Post Code";
+      PackageHeader_PT."Ship-to County" := WarehouseShipmentHeader_LT."Ship-to County";
+      PackageHeader_PT."Ship-to Country/Region Code" := WarehouseShipmentHeader_LT."Ship-to Country/Region Code";
+      PackageHeader_PT."Destination No." := WarehouseShipmentHeader_LT."Destination No.";
+      PackageHeader_PT."Shipping Agent Code" := WarehouseShipmentHeader_LT."Shipping Agent Code";
+      PackageHeader_PT."Shipping Agent Service Code" := WarehouseShipmentHeader_LT."Shipping Agent Service Code";
+      PackageHeader_PT."Manual Package" := IsManualPackage_G;
+    END;
+
+    PROCEDURE ScannEANToPackage@1119402000(PackageHeader_PT@1119402000 : Record 5079415;EAN_P@1119402001 : Code[20];Quantity_P@1119402008 : Decimal);
+    VAR
+      EAN_LT@1119402002 : Record 5079220;
+      Text001_L@1119402003 : TextConst 'DEU=EAN %1 nicht vorhanden!;ENU=EAN %1 does not exits!';
+      WhsShipHeader_LT@1119402004 : Record 7320;
+      Text002_L@1119402005 : TextConst 'DEU=Warenausgang %1 nicht vorhanden!;ENU=Whs.Shipment %1 does not exits!';
+      WhsShipLine_LT@1119402006 : Record 7321;
+      Text003_L@1119402007 : TextConst 'DEU=EAN %1 nicht im Warenausgang %2 vorhanden!;ENU=EAN %1 does not exits in whs. shipment %2!';
+      Text004_L@1119402009 : TextConst 'DEU=Menge darf nicht kleiner 1 sein!;ENU=Quantity is less than 1!';
+      MaxQtyForWhsShipLine_L@1119402010 : Decimal;
+      DecimalBuffer_L@1119402011 : Decimal;
+      Text005_L@1119402012 : TextConst 'DEU=Scannmenge um %1 Einheiten zu hoch!';
+    BEGIN
+      PackageHeader_PT.TESTFIELD("No.");
+      PackageHeader_PT.TESTFIELD("Shipment No.");
+
+      IF Quantity_P <= 0 THEN
+        ERROR(Text004_L);
+
+      EAN_LT.RESET;
+      IF NOT EAN_LT.GET(EAN_P) THEN
+        ERROR(Text001_L,EAN_P);
+
+      EAN_LT.TESTFIELD("Item No.");
+      EAN_LT.TESTFIELD("Variant Code");
+      EAN_LT.TESTFIELD("Size Run");
+      EAN_LT.TESTFIELD(Size);
+      EAN_LT.TESTFIELD("Colour Code");  // BEDAV USC 04.11.15
+
+      WhsShipHeader_LT.RESET;
+      IF NOT WhsShipHeader_LT.GET(PackageHeader_PT."Shipment No.") THEN
+        ERROR(Text002_L,PackageHeader_PT."Shipment No.");
+
+      //WhsShipHeader_LT.TESTFIELD(Status,WhsShipHeader_LT.Status::Released);
+
+      DecimalBuffer_L := Quantity_P;
+
+      WhsShipLine_LT.RESET;
+      WhsShipLine_LT.SETRANGE("No.",WhsShipHeader_LT."No.");
+      WhsShipLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+      WhsShipLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+      WhsShipLine_LT.LOCKTABLE;
+      IF WhsShipLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          //ACHTUNG: doppelte Varianten in Beleg prüfen!!!
+          WhsShipLine_LT.CALCFIELDS("Quantity in Package");
+          MaxQtyForWhsShipLine_L := WhsShipLine_LT."Qty. Outstanding (Base)" - WhsShipLine_LT."Quantity in Package";
+
+          IF MaxQtyForWhsShipLine_L > 0 THEN BEGIN
+            IF MaxQtyForWhsShipLine_L >= DecimalBuffer_L THEN BEGIN
+              CreatePackageLine(PackageHeader_PT,WhsShipLine_LT,EAN_LT,DecimalBuffer_L);
+              DecimalBuffer_L := 0;
+            END ELSE BEGIN
+              //Scannmenge aufteilen
+              CreatePackageLine(PackageHeader_PT,WhsShipLine_LT,EAN_LT,MaxQtyForWhsShipLine_L);
+              DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+            END;
+          END;
+        UNTIL (WhsShipLine_LT.NEXT = 0) OR (DecimalBuffer_L = 0);
+
+        IF DecimalBuffer_L > 0 THEN
+          ERROR(Text005_L,DecimalBuffer_L);
+
+      END ELSE BEGIN
+        ERROR(Text003_L,EAN_P,PackageHeader_PT."Shipment No.");
+      END;
+    END;
+
+    PROCEDURE ScannEANRetourePackage@1000000002(PackageHeader_PT@1119402000 : Record 5079415;EAN_P@1119402001 : Code[20];Quantity_P@1119402008 : Decimal);
+    VAR
+      EAN_LT@1119402002 : Record 5079220;
+      Text001_L@1119402003 : TextConst 'DEU=EAN %1 nicht vorhanden!;ENU=EAN %1 does not exits!';
+      WhsShipHeader_LT@1119402004 : Record 7320;
+      Text002_L@1119402005 : TextConst 'DEU=Warenausgang %1 nicht vorhanden!;ENU=Whs.Shipment %1 does not exits!';
+      PackageLine_LT@1119402006 : Record 5079416;
+      Text003_L@1119402007 : TextConst 'DEU=EAN %1 nicht im Paket %2 vorhanden!;ENU=EAN %1 does not exits in whs. shipment %2!';
+      Text004_L@1119402009 : TextConst 'DEU=Menge darf nicht kleiner 1 sein!;ENU=Quantity is less than 1!';
+      MaxQtyForWhsShipLine_L@1119402010 : Decimal;
+      DecimalBuffer_L@1119402011 : Decimal;
+      Text005_L@1119402012 : TextConst 'DEU=Scannmenge um %1 Einheiten zu hoch!';
+    BEGIN
+      PackageHeader_PT.TESTFIELD("No.");
+      PackageHeader_PT.TESTFIELD("Shipment No.");
+
+      IF Quantity_P <= 0 THEN
+        ERROR(Text004_L);
+
+      EAN_LT.RESET;
+      IF NOT EAN_LT.GET(EAN_P) THEN
+        ERROR(Text001_L,EAN_P);
+
+      EAN_LT.TESTFIELD("Item No.");
+      EAN_LT.TESTFIELD("Variant Code");
+      EAN_LT.TESTFIELD("Size Run");
+      EAN_LT.TESTFIELD(Size);
+      EAN_LT.TESTFIELD("Colour Code");  // BEDAV USC 04.11.15
+
+      WhsShipHeader_LT.RESET;
+      IF NOT WhsShipHeader_LT.GET(PackageHeader_PT."Shipment No.") THEN
+        ERROR(Text002_L,PackageHeader_PT."Shipment No.");
+
+      //WhsShipHeader_LT.TESTFIELD(Status,WhsShipHeader_LT.Status::Released);
+
+      DecimalBuffer_L := Quantity_P;
+
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      PackageLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+      PackageLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+      PackageLine_LT.SETRANGE("Size Run",EAN_LT."Size Run");
+      PackageLine_LT.SETRANGE(Size,EAN_LT.Size);
+      PackageLine_LT.SETRANGE(Colour,EAN_LT."Colour Code");  // BEDAV USC 04.11.15
+      PackageLine_LT.LOCKTABLE;
+      IF PackageLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
+
+          IF MaxQtyForWhsShipLine_L > 0 THEN BEGIN
+            IF MaxQtyForWhsShipLine_L > DecimalBuffer_L THEN BEGIN
+              PackageLine_LT.Quantity := PackageLine_LT.Quantity - DecimalBuffer_L;
+              PackageLine_LT.MODIFY;
+              DecimalBuffer_L := 0;
+            END ELSE BEGIN
+              //Scannmenge aufteilen
+              DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+              PackageLine_LT.DELETE(TRUE);
+            END;
+          END;
+        UNTIL (PackageLine_LT.NEXT = 0) OR (DecimalBuffer_L = 0);
+
+        IF DecimalBuffer_L > 0 THEN
+          ERROR(Text005_L,DecimalBuffer_L);
+
+      END ELSE BEGIN
+        ERROR(Text003_L,EAN_P,PackageHeader_PT."No.");
+      END;
+    END;
+
+    PROCEDURE CreatePackageLine@1119402014(PackageHeader_PT@1119402000 : Record 5079415;WhsShipLine_PT@1119402005 : Record 7321;EAN_PT@1119402001 : Record 5079220;Quantity_P@1119402002 : Decimal);
+    VAR
+      PackageLine_LT@1119402003 : Record 5079416;
+      NextLineNo_L@1119402004 : Integer;
+      WhsShipHeader_LT@1119402006 : Record 7320;
+    BEGIN
+      WhsShipHeader_LT.GET(PackageHeader_PT."Shipment No.");
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      PackageLine_LT.LOCKTABLE;
+      IF PackageLine_LT.FINDLAST THEN
+        NextLineNo_L := PackageLine_LT."Line No.";
+
+      PackageLine_LT.INIT;
+      PackageLine_LT."Document No." := PackageHeader_PT."No.";
+      PackageLine_LT."Line No." := NextLineNo_L + 10000;
+      PackageLine_LT.INSERT(TRUE);
+
+      PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
+      PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
+      PackageLine_LT."EAN-Code" := EAN_PT.Code;
+      PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
+      PackageLine_LT."Item No. 2" := WhsShipLine_PT."Item No. 2";
+      PackageLine_LT."Size Run" := WhsShipLine_PT."Size Run";
+      PackageLine_LT.Colour := WhsShipLine_PT.Colour;
+      PackageLine_LT.Size := WhsShipLine_PT.Size;
+      PackageLine_LT."Variant Code" := WhsShipLine_PT."Variant Code";
+      PackageLine_LT."Sequence Size" := WhsShipLine_PT."Size Sequence";
+      PackageLine_LT.Quantity := Quantity_P;
+      PackageLine_LT."Source Type" := WhsShipLine_PT."Source Type";
+      PackageLine_LT."Source Subtype" := WhsShipLine_PT."Source Subtype";
+      PackageLine_LT."Source No." := WhsShipLine_PT."Source No.";
+      PackageLine_LT."Source Line No." := WhsShipLine_PT."Source Line No.";
+      PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
+      PackageLine_LT."Manual Packageline" := IsManualPackage_G;
+
+      PackageLine_LT.MODIFY;
+    END;
+
+    PROCEDURE GetCustNoForWhsShip@1119402004(WhsShipHeader_PT@1119402000 : Record 7320;VAR CustNo_P@1119402001 : Code[20];VAR InCompany_P@1119402002 : Text[30]);
+    VAR
+      SalesHeader_LT@1119402003 : Record 36;
+      SalesHeaderIC_LT@1119402004 : Record 36;
+    BEGIN
+      SalesHeader_LT.GET(WhsShipHeader_PT."Source Subtype",WhsShipHeader_PT."Source No.");
+      //IF SalesHeader_LT."IC Sales Source No." = '' THEN BEGIN
+        CustNo_P := SalesHeader_LT."Sell-to Customer No.";
+        InCompany_P := COMPANYNAME;
+      {
+      END ELSE BEGIN
+        SalesHeader_LT.TESTFIELD("IC Source Company");
+        CLEAR(SalesHeaderIC_LT);
+        SalesHeaderIC_LT.CHANGECOMPANY(SalesHeader_LT."IC Source Company");
+        SalesHeaderIC_LT.GET(SalesHeader_LT."IC Source Subtype",SalesHeader_LT."IC Sales Source No.");
+        CustNo_P := SalesHeaderIC_LT."Sell-to Customer No.";
+        InCompany_P := SalesHeader_LT."IC Source Company";
+      END;
+       }
+    END;
+
+    PROCEDURE ReleasePackage@1117300000(VAR PackageHeader_PT@1117300000 : Record 5079415);
+    VAR
+      WhsShipHead_LT@1117300002 : Record 7320;
+      WhsShipLine_LT@1117300001 : Record 7321;
+      PackageLine_LT@1117300003 : Record 5079416;
+      WhseShpmtHeader_LT@1117300004 : Record 7320;
+    BEGIN
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      PackageLine_LT.FIND('-');
+      REPEAT
+        WhsShipHead_LT.GET(PackageLine_LT."Shipment No.");
+        WhsShipHead_LT.TESTFIELD(WhsShipHead_LT.Status,WhsShipHead_LT.Status::Released);
+
+        WhsShipLine_LT.LOCKTABLE;
+        WhsShipLine_LT.GET(PackageLine_LT."Shipment No.",PackageLine_LT."Shipment Line No.");
+        WhsShipLine_LT.VALIDATE("Qty. to Ship",WhsShipLine_LT."Qty. to Ship" + PackageLine_LT.Quantity);
+        WhsShipLine_LT.MODIFY;
+      UNTIL PackageLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE ArchivePackage@1119402007(PackageHeader_PT@1119402000 : Record 5079415);
+    VAR
+      PackageLine_LT@1119402001 : Record 5079416;
+      PackageLineArchive_LT@1119402002 : Record 5079424;
+      PackageHeaderArchiv_LT@1119402003 : Record 5079423;
+    BEGIN
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      IF PackageLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PackageLineArchive_LT.INIT;
+          PackageLineArchive_LT.TRANSFERFIELDS(PackageLine_LT);
+
+          PackageLineArchive_LT."Archived at Time" := TIME;
+          PackageLineArchive_LT."Archived at Date" := WORKDATE;
+          PackageLineArchive_LT."Archived from user" := USERID;
+          PackageLineArchive_LT.INSERT;
+
+          PackageLine_LT.DELETE(TRUE);
+        UNTIL PackageLine_LT.NEXT = 0;
+      END;
+
+      PackageHeaderArchiv_LT.INIT;
+      PackageHeaderArchiv_LT.TRANSFERFIELDS(PackageHeader_PT);
+      PackageHeaderArchiv_LT."Archived at Time" := TIME;
+      PackageHeaderArchiv_LT."Archived at Date" := WORKDATE;
+      PackageHeaderArchiv_LT."Archived from user" := USERID;
+      PackageHeaderArchiv_LT.INSERT;
+
+      PackageHeader_PT.DELETE(TRUE);
+    END;
+
+    PROCEDURE "---ManualPackages---"@62300();
+    BEGIN
+    END;
+
+    PROCEDURE PropposalQtyManualPackage@62301(WarehouseShipmentHeader_PT@62300 : Record 7320;AskConfirm_P@62301 : Boolean);
+    VAR
+      Text001_L@62302 : TextConst 'DEU=Wollen Sie für WA %1 die nicht gepackten Mengen für ein manuelles Paket vorschlagen?;ENU=Would you like to propose the not picked qty. for a manual package for whs. shipment %1?';
+      WarehouseShipmentLine_LT@62303 : Record 7321;
+      DialogMgt_LC@62304 : Codeunit 5232540;
+      Text002_L@62305 : TextConst 'DEU=Vorschlag für manuelles Paket;ENU=Proposal manual package';
+    BEGIN
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WarehouseShipmentHeader_PT."No.")) THEN
+          EXIT;
+      END;
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+      IF WarehouseShipmentLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.COUNT,Text002_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+          WarehouseShipmentLine_LT.CALCFIELDS("Quantity in Package");
+          WarehouseShipmentLine_LT.VALIDATE("Quantity for manual Package",WarehouseShipmentLine_LT."Qty. Outstanding" - WarehouseShipmentLine_LT."Quantity in Package");
+          WarehouseShipmentLine_LT.MODIFY;
+        UNTIL WarehouseShipmentLine_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE CheckQtyManualPackage@62302(WarehouseShipmentLine_PT@62300 : Record 7321);
+    VAR
+      Text001_L@62301 : TextConst 'DEU=Die max. mögliche Menge ist %1!;ENU=Max. quantity allowed is %1!';
+    BEGIN
+      WarehouseShipmentLine_PT.CALCFIELDS("Quantity in Package");
+      IF WarehouseShipmentLine_PT."Quantity for manual Package" > WarehouseShipmentLine_PT."Qty. Outstanding" - WarehouseShipmentLine_PT."Quantity in Package" THEN
+        ERROR(Text001_L,WarehouseShipmentLine_PT."Qty. Outstanding" - WarehouseShipmentLine_PT."Quantity in Package");
+    END;
+
+    PROCEDURE CreateManualPackage@62303(WarehouseShipmentHeader_PT@62302 : Record 7320;AskConfirm_P@62301 : Boolean;PrintPackageLabel_P@62300 : Boolean);
+    VAR
+      Text001_L@62303 : TextConst 'DEU=Wollen Sie für WA %1 ein manuelles Paket errichten?;ENU=Wouly you like to create a manual package for whs. shipment %1?';
+      WarehouseShipmentLine_LT@62304 : Record 7321;
+      Text002_L@62305 : TextConst 'DEU=Keine Mengne für manuelle Paket erfasst!;ENU=No quantitites for manuel packages exists!';
+      PackageHeader_LT@62306 : Record 5079415;
+      EAN_LT@62307 : Record 5079220;
+      Text003_L@62308 : TextConst 'DEU=Paket %1 errichtet!;ENU=Package %1 created!';
+      PackageNo_L@5079201 : Code[20];
+    BEGIN
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WarehouseShipmentHeader_PT."No.")) THEN
+          EXIT;
+      END;
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+      WarehouseShipmentLine_LT.SETFILTER("Quantity for manual Package",'>%1',0);
+      IF WarehouseShipmentLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+
+        IsManualPackage_G := TRUE;
+        PackageNo_L := CreatePackageHeader(WarehouseShipmentHeader_PT,'');
+        PackageHeader_LT.GET(PackageNo_L);
+
+        REPEAT
+          WarehouseShipmentLine_LT.TESTFIELD("EAN-Code");
+          EAN_LT.GET(WarehouseShipmentLine_LT."EAN-Code");
+
+          CreatePackageLine(PackageHeader_LT,WarehouseShipmentLine_LT,EAN_LT,WarehouseShipmentLine_LT."Quantity for manual Package");
+          WarehouseShipmentLine_LT.VALIDATE("Quantity for manual Package",0);
+          WarehouseShipmentLine_LT.MODIFY;
+        UNTIL WarehouseShipmentLine_LT.NEXT = 0;
+      END ELSE
+        ERROR(Text002_L);
+
+      IF PrintPackageLabel_P THEN
+        PackageHeader_LT.PrintDefaultLabel(PackageHeader_LT,FALSE);
+
+      COMMIT;
+      MESSAGE(Text003_L,PackageHeader_LT."No.");
+    END;
+
+    PROCEDURE UpdatePackageTypeOnPackage@63001(VAR PackageHeader_PT@63000 : Record 5079415);
+    VAR
+      ShippingUnit_LT@63001 : Record 5407698;
+      Text001_L@63003 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled from user.';
+    BEGIN
+      PackageHeader_PT.TESTFIELD("No.");
+
+      ShippingUnit_LT.RESET;
+      IF NOT(PAGE.RUNMODAL(0,ShippingUnit_LT) = ACTION::LookupOK) THEN
+        ERROR(Text001_L);
+
+      IF PackageHeader_PT."Shipping Unit" <> ShippingUnit_LT.Code THEN BEGIN
+        PackageHeader_PT.VALIDATE("Shipping Unit",ShippingUnit_LT.Code);
+        PackageHeader_PT.MODIFY;
+      END;
+
+      PackageHeader_PT.PrintDefaultLabel(PackageHeader_PT,FALSE)
+    END;
+
+    PROCEDURE SetShippingUnit@5079200(ShippingUnit_P@5079200 : Code[20]);
+    BEGIN
+      ShippingUnit_G := ShippingUnit_P;
+    END;
+
+    BEGIN
+    {
+      Fashion Scan
+
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

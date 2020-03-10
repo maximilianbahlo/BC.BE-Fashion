@@ -1,0 +1,121 @@
+﻿OBJECT Table 5079285 Stockt. Shelf Protocol Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:46:06;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FashionSetup_GT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD("Stocktaking Bin Check");
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Stocktaking Bin Check",xRec."No. Series",0D,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=BEGIN
+               StocktakingAreaLines_GT.RESET;
+               StocktakingAreaLines_GT.SETRANGE("Document No.","No.");
+               IF StocktakingAreaLines_GT.FIND('-') THEN
+                 ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Inventur Fachprotokollkopf;
+               ENU=Stockt. Shelf Protocol Header];
+    LookupPageID=Page5079287;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Stocktaking Bin Check");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 4   ;   ;Location Code       ;Code10        ;TableRelation=Location.Code;
+                                                   OnValidate=BEGIN
+                                                                StocktakingAreaLines_GT.RESET;
+                                                                StocktakingAreaLines_GT.SETRANGE("Document No.","No.");
+                                                                IF StocktakingAreaLines_GT.FIND('-') THEN
+                                                                  ERROR(Text5079201_G);
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 5   ;   ;Journal Batch Name  ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name] }
+    { 6   ;   ;Stocktaking with Corrections;Boolean;
+                                                   CaptionML=[DEU=Inventur mit Korrekturmenge;
+                                                              ENU=Stocktaking with Corrections] }
+    { 7   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+    { 11  ;   ;Calculated Quantity ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Shelf Protocol Entry".Quantity WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Berechnete Menge;
+                                                              ENU=Calculated Quantity];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 12  ;   ;Journal Template Name;Code10       ;TableRelation="Item Journal Template".Name WHERE (Type=CONST(Phys. Inventory));
+                                                   CaptionML=[DEU=Buch.-Blatt Vorlage;
+                                                              ENU=Journal Batch Name] }
+    { 13  ;   ;Transferred         ;Boolean       ;CaptionML=[DEU=Übertragen;
+                                                              ENU=Transferred] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      StocktakingAreaLines_GT@1117300000 : Record 5079287;
+      Text5079200_G@1117300001 : TextConst 'DEU=Sie können diese Fachinventur nicht löschen, da bereits Inventurzeilen existieren.;ENU=You can not delete this Stocktaking, because Stocktaking Lines exist.';
+      Text5079201_G@1117300002 : TextConst 'DEU=Sie können den Lagerort nicht ändern, da bereits Inventurzeilen existieren.;ENU=You can not change the location, because Stoicktaking Lines exist.';
+      StocktakingAreaHeader_GT@1117300003 : Record 5079285;
+      FashionSetup_GT@1117300004 : Record 5079200;
+      NoSeriesMgmt_GC@1117300005 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079200(OldDoc_PT@1000 : Record 5079285) : Boolean;
+    BEGIN
+      WITH StocktakingAreaHeader_GT DO BEGIN
+        StocktakingAreaHeader_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD(FashionSetup_GT."Stocktaking Bin Check");
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Stocktaking Bin Check",OldDoc_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD(FashionSetup_GT."Stocktaking Bin Check");
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := StocktakingAreaHeader_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 7 No. Series
+    }
+    END.
+  }
+}
+

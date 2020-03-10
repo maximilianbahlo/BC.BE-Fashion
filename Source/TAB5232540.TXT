@@ -1,0 +1,65 @@
+﻿OBJECT Table 5232540 Sales Header Extended
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.09.19;
+    Time=09:58:18;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiteter Verkaufskopf;
+               ENU=Sales Header Extended];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Editable=No }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InsertSalesHeaderExtFromSalesHeader@5079200(SalesHeader_PT@5079200 : Record 36);
+    VAR
+      SalesHeaderExtended_LT@5079201 : Record 5232540;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)
+      // Insert Sales Header Extension
+      SalesHeaderExtended_LT.INIT;
+      SalesHeaderExtended_LT."Document Type" := SalesHeader_PT."Document Type";
+      SalesHeaderExtended_LT."No." := SalesHeader_PT."No.";
+      SalesHeaderExtended_LT.INSERT;
+    END;
+
+    PROCEDURE DeleteSalesHeaderExtFromSalesHeader@5079201(SalesHeader_PT@5079201 : Record 36);
+    VAR
+      SalesHeaderExtended_LT@5079200 : Record 5232540;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)
+      // Delete sales header extension
+      IF SalesHeaderExtended_LT.GET(SalesHeader_PT."Document Type",SalesHeader_PT."No.") THEN
+        SalesHeaderExtended_LT.DELETE;
+    END;
+
+    BEGIN
+    {
+      beterna USC 25.04.2017 Objekt angelegt (#901)
+    }
+    END.
+  }
+}
+

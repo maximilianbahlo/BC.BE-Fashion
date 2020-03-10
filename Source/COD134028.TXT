@@ -1,0 +1,714 @@
+﻿OBJECT Codeunit 134028 ERM Change VAT On VAT Amt Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [VAT Difference]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryRandom@1002 : Codeunit 130440;
+      LibraryERM@1004 : Codeunit 131300;
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryService@1010 : Codeunit 131902;
+      LibrarySetupStorage@1005 : Codeunit 131009;
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibraryUtility@1011 : Codeunit 131000;
+      IsInitialized@1000 : Boolean;
+      ErrorWithCurrency@1008 : TextConst '@@@="%1=Field Caption;%2=Field Value;%3=Field Caption;%4=Field Value;";ENU="%1 for %2 must not exceed %3 = %4."';
+      ErrorWithoutCurrency@1009 : TextConst '@@@="%1=Field Caption;%2=Field Caption;%3=Field Value;";ENU="%1 must not exceed %2 = %3."';
+      DefaultVATAmountLineTxt@1012 : TextConst 'ENU=VAT Amount';
+      PercentVATAmountTxt@1013 : TextConst 'ENU=%1% VAT';
+
+    [Test]
+    PROCEDURE TestPositiveManlVATOnSalesOrd@2();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11191, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnSalesOrder(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE TestNegativeManlVATOnSalesOrd@10();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11191, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnSalesOrder(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE TestPositiveManlVATOnPurchOrd@8();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11192, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnPurchaseOrder(TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE TestNegativeManlVATOnPurchOrd@11();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11192, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnPurchaseOrder(FALSE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE TestManlVATOnSalesOrdWithFCY@24();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11191, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnSalesOrder(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE TestManlVATOnPurchOrdWithFCY@23();
+    BEGIN
+      // Covers documents TFS_TC_ID=11190, TFS_TC_ID=11192, TFS_TC_ID=11193, TFS_TC_ID=11194.
+      UpdateVATLineOnPurchaseOrder(FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE VATAmountWithVATDiffForSales@9();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1004 : Record 37;
+      VATAmountLine@1003 : Record 290;
+      VATPostingSetup@1006 : Record 325;
+      MaxVATDiffAmt@1001 : Decimal;
+      QtyType@1000 : 'General,Invoicing,Shipping';
+    BEGIN
+      // Verify program allow to changing the VAT Amount when Allow VAT Difference = Yes on the Sales & Receivables Setup.
+
+      // Setup: Update General Ledger Setup and Sales & Receivables Setup for VAT Difference.
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(TRUE);
+
+      // Create Sales Order and update the VAT Difference on Sales Line.
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,MaxVATDiffAmt);
+
+      VATPostingSetup.GET(SalesLine."VAT Bus. Posting Group",SalesLine."VAT Prod. Posting Group");
+      SalesLine.CalcVATAmountLines(QtyType::Invoicing,SalesHeader,SalesLine,VATAmountLine);
+
+      // Exercise: Post Sales Order.
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify: Verify G/L Entry for changed VAT Amount.
+      VerifyGLEntry(VATPostingSetup."Sales VAT Account",SalesHeader."Last Posting No.",-VATAmountLine."VAT Amount");
+    END;
+
+    [Test]
+    PROCEDURE VATAmountWithVATDiffForPurchase@16();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      VATAmountLine@1008 : Record 290;
+      VATPostingSetup@1007 : Record 325;
+      MaxVATDiffAmt@1002 : Decimal;
+      QtyType@1005 : 'General,Invoicing,Shipping';
+    BEGIN
+      // Verify program allow to changing the VAT Amount when Allow VAT Difference = Yes on the Purchase & Payables Setup.
+
+      // Setup: Update General Ledger Setup and Purchase & Payables Setup for VAT Difference.
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(FALSE);
+
+      // Create Purchase Order and update the VAT Difference on Purchase Line.
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,MaxVATDiffAmt);
+
+      VATPostingSetup.GET(PurchaseLine."VAT Bus. Posting Group",PurchaseLine."VAT Prod. Posting Group");
+      PurchaseLine.CalcVATAmountLines(QtyType::Invoicing,PurchaseHeader,PurchaseLine,VATAmountLine);
+      UpdateGeneralPostingSetupWithDirectCostAppliedAccount(
+        PurchaseLine."Gen. Bus. Posting Group",PurchaseLine."Gen. Prod. Posting Group");
+
+      // Exercise: Post Purchase Order.
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Verify: Verify G/L Entry for changed VAT Amount.
+      VerifyGLEntry(VATPostingSetup."Purchase VAT Account",PurchaseHeader."Last Posting No.",VATAmountLine."VAT Amount");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesOrderStatisticsHandler,VATAmountLinesHandler)]
+    PROCEDURE StatisticsInvoicingTabVATAmountUpdatesGeneralTabForSalesOrder@18();
+    VAR
+      SalesHeader@1006 : Record 36;
+      SalesLine@1000 : Record 37;
+      MaxVATDiffAmt@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Statistics] [Sales]
+      // [SCENARIO] Statistics VAT Amount changes in Invoicing tab are also updates General tab for Sales Order.
+
+      // [GIVEN] General Ledger Setup and Sales & Receivables Setup for VAT Difference = 0.05
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(TRUE);
+      LibraryVariableStorage.Enqueue(MaxVATDiffAmt);
+
+      // [GIVEN] Sales Order with VAT Amount = 10
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,0);
+
+      // [GIVEN] Open "Sales Order Statistics" and drilldown "No. of VAT Lines" from Invoicing tab
+      // [WHEN] Change "VAT Amount" to 10.02 and close "VAT Amount Lines" page
+      PAGE.RUNMODAL(PAGE::"Sales Order Statistics",SalesHeader);
+
+      // [THEN] Sales Order Statistics General tab "VAT Amount" = 10.02
+      // Verify is done in  SalesOrderStatisticsHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(PurchaseOrderStatisticsHandler,VATAmountLinesHandler)]
+    PROCEDURE StatisticsInvoicingTabVATAmountUpdatesGeneralTabForPurchaseOrder@19();
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      MaxVATDiffAmt@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Statistics] [Purchase]
+      // [SCENARIO] Statistics VAT Amount changes in Invoicing tab are also updates General tab for Purchase Order
+
+      // [GIVEN] General Ledger Setup and Purchases & Payables Setup for VAT Difference = 0.05
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(FALSE);
+      LibraryVariableStorage.Enqueue(MaxVATDiffAmt);
+
+      // [GIVEN] Purchase Order with VAT Amount = 10
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,0);
+
+      // [GIVEN] Open "Purchase Order Statistics" and drilldown "No. of VAT Lines" from Invoicing tab
+      // [WHEN] Change "VAT Amount" to 10.02 and close "VAT Amount Lines" page
+      PAGE.RUNMODAL(PAGE::"Purchase Order Statistics",PurchaseHeader);
+
+      // [THEN] Purchase Order Statistics General tab "VAT Amount" = 10.02
+      // Verify is done in  PurchaseOrderStatisticsHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesStatisticsHandler)]
+    PROCEDURE StatisticsVATAmountLineUpdatesGeneralTabForSalesInvoice@30();
+    VAR
+      SalesHeader@1006 : Record 36;
+      SalesLine@1000 : Record 37;
+      MaxVATDiffAmt@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Statistics] [Sales]
+      // [SCENARIO 377509] Statistics VAT Amount changes in VAT Amount Lines tab are also updates General tab for Sales Invoice.
+
+      // [GIVEN] General Ledger Setup and Sales & Receivables Setup for VAT Difference = 0.05
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(TRUE);
+      LibraryVariableStorage.Enqueue(MaxVATDiffAmt);
+
+      // [GIVEN] Sales Order with VAT Amount = 10
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Invoice,0);
+      LibraryVariableStorage.Enqueue(SalesHeader."No.");
+
+      // [GIVEN] Open "Sales Statistics"
+      // [WHEN] Change "VAT Amount" to 10.02 on "VAT Amount Lines" tab and Refresh the page
+      PAGE.RUNMODAL(PAGE::"Sales Statistics",SalesHeader);
+
+      // [THEN] Sales Invoice Statistics General tab "VAT Amount" = 10.02
+      // Verify is done in  SalesStatisticsHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(PurchaseStatisticsHandler)]
+    PROCEDURE StatisticsVATAmountLineUpdatesGeneralTabForPurchaseInvoice@17();
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      MaxVATDiffAmt@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Statistics] [Purchase]
+      // [SCENARIO 377509] Statistics VAT Amount changes in VAT Amount Lines tab are also updates General tab for Sales Invoice.
+
+      // [GIVEN] General Ledger Setup and Purchases & Payables Setup for VAT Difference = 0.05
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(FALSE);
+      LibraryVariableStorage.Enqueue(MaxVATDiffAmt);
+
+      // [GIVEN] Purchase Order with VAT Amount = 10
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Invoice,0);
+      LibraryVariableStorage.Enqueue(PurchaseHeader."No.");
+
+      // [GIVEN] Open "Purchase Statistics"
+      // [WHEN] Change "VAT Amount" to 10.02 on "VAT Amount Lines" tab and Refresh the page
+      PAGE.RUNMODAL(PAGE::"Purchase Statistics",PurchaseHeader);
+
+      // [THEN] Purchase Statistics General tab "VAT Amount" = 10.02
+      // Verify is done in  PurchaseStatisticsHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(ServiceStatisticsHandler)]
+    PROCEDURE StatisticsVATAmountLineUpdatesGeneralTabForServiceInvoice@22();
+    VAR
+      ServiceHeader@1000 : Record 5900;
+      MaxVATDiffAmt@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Statistics] [Service]
+      // [SCENARIO 377509] Statistics VAT Amount changes in VAT Amount Lines tab are also updates General tab for Service Invoice.
+
+      // [GIVEN] General Ledger Setup and Sales & Receivables Setup for VAT Difference = 0.05
+      Initialize;
+      MaxVATDiffAmt := EnableVATDiffAmount(TRUE);
+      LibraryVariableStorage.Enqueue(MaxVATDiffAmt);
+
+      // [GIVEN] Service Order with VAT Amount = 10
+      CreateServiceInvoice(ServiceHeader);
+      LibraryVariableStorage.Enqueue(ServiceHeader."No.");
+
+      // [GIVEN] Open "Service Statistics"
+      // [WHEN] Change "VAT Amount" to 10.02 on "VAT Amount Lines" tab and Refresh the page
+      PAGE.RUNMODAL(PAGE::"Service Statistics",ServiceHeader);
+
+      // [THEN] Service Invoice Statistics General tab "VAT Amount" = 10.02
+      // Verify is done in  ServiceStatisticsHandler
+    END;
+
+    [Test]
+    PROCEDURE VATAmountLineVATAmountTextUT1@32();
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+    BEGIN
+      // [FEATURES] [UT]
+      // [SCENARIO 281727] VAT Amount Line.VATAmountText() returns "VAT Amount" for 0 VAT Amount Lines
+      Initialize;
+
+      // [THEN] For 0 lines VATAmountText returns default text
+      Assert.AreEqual(DefaultVATAmountLineTxt,TempVATAmountLine.VATAmountText,'VATAmountText returned wrong text');
+    END;
+
+    [Test]
+    PROCEDURE VATAmountLineVATAmountTextUT2@40();
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+      VATPercent@1000 : Decimal;
+    BEGIN
+      // [FEATURES] [UT]
+      // [SCENARIO 281727] VAT Amount Line.VATAmountText() returns "VAT X%" for 1 VAT Amount Line with "VAT %" <> 0
+      Initialize;
+
+      // [GIVEN] A VAT %
+      VATPercent := LibraryRandom.RandDec(10,2);
+
+      // [GIVEN] One VAT Amount Line is added
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,VATPercent,TRUE);
+
+      // [THEN] For 1 line VATAmountText returns "VAT X%" text
+      Assert.AreEqual(STRSUBSTNO(PercentVATAmountTxt,VATPercent),TempVATAmountLine.VATAmountText,'VATAmountText returned wrong text');
+    END;
+
+    [Test]
+    PROCEDURE VATAmountLineVATAmountTextUT3@41();
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+      VATPercent@1000 : Decimal;
+    BEGIN
+      // [FEATURES] [UT]
+      // [SCENARIO 281727] VAT Amount Line.VATAmountText() returns "VAT X%" for 2 lines with same "VAT %"
+      Initialize;
+
+      // [GIVEN] A VAT %
+      VATPercent := LibraryRandom.RandDec(10,2);
+
+      // [GIVEN] 2 VAT Amount Lines were added with same VAT%
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,VATPercent,TRUE);
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,VATPercent,FALSE);
+
+      // [THEN] For 2 lines with same "VAT %" VATAmountText returns "VAT X%" text
+      Assert.AreEqual(STRSUBSTNO(PercentVATAmountTxt,VATPercent),TempVATAmountLine.VATAmountText,'VATAmountText returned wrong text');
+    END;
+
+    [Test]
+    PROCEDURE VATAmountLineVATAmountTextUT4@43();
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+      VATPercent@1000 : ARRAY [2] OF Decimal;
+    BEGIN
+      // [FEATURES] [UT]
+      // [SCENARIO 281727] VAT Amount Line.VATAmountText() returns "VAT Amount" for 2 lines with different "VAT %"
+      Initialize;
+
+      // [GIVEN] 2 different VAT %
+      VATPercent[1] := LibraryRandom.RandDec(10,2);
+      VATPercent[2] := VATPercent[1] + 1;
+
+      // [GIVEN] 2 VAT Amount Lines were added with same Positive, but different VAT%
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,VATPercent[1],TRUE);
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,VATPercent[2],TRUE);
+
+      // [THEN] For 2 lines with different "VAT %" VATAmount returns default text
+      Assert.AreEqual(DefaultVATAmountLineTxt,TempVATAmountLine.VATAmountText,'VATAmountText returned wrong text');
+    END;
+
+    [Test]
+    PROCEDURE VATAmountLineVATAmountTextUT5@45();
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+    BEGIN
+      // [FEATURES] [UT]
+      // [SCENARIO 281727] VAT Amount Line.VATAmountText() returns "Amount VAT" for 1 VAT Amount Line with VAT % = 0
+      Initialize;
+
+      // [GIVEN] One VAT Amount Line is added with 0 VAT
+      CreateVATAmountLine(TempVATAmountLine,LibraryUtility.GenerateGUID,0,TRUE);
+
+      // [THEN] For 1 line VATAmountText returns "VAT X%" text
+      Assert.AreEqual(DefaultVATAmountLineTxt,TempVATAmountLine.VATAmountText,'VATAmountText returned wrong text');
+    END;
+
+    LOCAL PROCEDURE Initialize@12();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Change VAT On VAT Amt Line");
+      // Lazy Setup.
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Change VAT On VAT Amt Line");
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Change VAT On VAT Amt Line");
+    END;
+
+    LOCAL PROCEDURE EnableVATDiffAmount@35(SalesAndReceivables@1000 : Boolean) Result : Decimal;
+    BEGIN
+      Result := LibraryRandom.RandDec(2,2);  // Use any Random decimal value between 0.01 and 1.99, value is not important.
+      LibraryERM.SetMaxVATDifferenceAllowed(Result);
+      IF SalesAndReceivables THEN
+        LibrarySales.SetAllowVATDifference(TRUE)
+      ELSE
+        LibraryPurchase.SetAllowVATDifference(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVATLineOnSalesOrder@6(Positive@1000 : Boolean;CurrencyFCY@1005 : Boolean);
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1003 : Record 37;
+      VATAmountLine@1002 : Record 290;
+      MaxVATDiffAmt@1006 : Decimal;
+      QtyType@1007 : 'General,Invoicing,Shipping';
+    BEGIN
+      // 1. Find VAT Posting Setup to use it in creating Item and Customer.
+      // 2. Update General Ledger Setup and Sales and Receivables Setup.
+      // 3. Create a new Item and Customer.
+      // 4. Create a Sales Order with the newly created Item and Customer.
+      // 5. Update Currency Code on Sales Header if CurrencyFCY Boolean is TRUE.
+
+      // Setup: Update General Ledger Setup, Sales and Receivables Setup, Create a Sales Order with a new Customer, Item and with
+      // random Quantity between 11 to 20. Generate the data on VAT Amount Line.
+      Initialize;
+      MaxVATDiffAmt := LibraryRandom.RandDec(2,2);  // Use any random decimal value between 0.01 and 1.99, value is not important.
+      LibraryERM.SetMaxVATDifferenceAllowed(MaxVATDiffAmt);
+      LibrarySales.SetAllowVATDifference(TRUE);
+
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CreateCustomer);
+      IF CurrencyFCY THEN BEGIN
+        SalesHeader.VALIDATE("Currency Code",CreateCurrencyWithVATDiffAmt(MaxVATDiffAmt));
+        SalesHeader.MODIFY(TRUE);
+      END;
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,10 + LibraryRandom.RandInt(10));
+
+      // Using base object helper function for generating data on VAT Amount Lines. Use any of the option value for Qty Type field as
+      // these represent tabs in Sales Order Statistics Form.
+      SalesLine.CalcVATAmountLines(QtyType::Invoicing,SalesHeader,SalesLine,VATAmountLine);
+
+      // Exercise: Update the VAT Amount with an amount greater than Max. VAT Difference Amount on VAT Amount Line.
+      UpdateVATAmount(VATAmountLine,LibraryRandom.RandDec(1,2) + MaxVATDiffAmt,Positive);
+
+      // Verify: Verify the Error Message after updating VAT Amount on VAT Amount Lines.
+      VerifyVATAmountDifference(VATAmountLine,SalesHeader."Currency Code");
+    END;
+
+    LOCAL PROCEDURE UpdateVATLineOnPurchaseOrder@4(Positive@1009 : Boolean;CurrencyFCY@1000 : Boolean);
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      VATAmountLine@1003 : Record 290;
+      MaxVATDiffAmt@1001 : Decimal;
+      QtyType@1006 : 'General,Invoicing,Shipping';
+    BEGIN
+      // 1. Find VAT Posting Setup to use it in Item and Vendor.
+      // 2. Update General Ledger Setup and Purchases and Payables Setup.
+      // 3. Create a new Item and Vendor.
+      // 4. Create a Purchase Order with the newly created Item and Vendor.
+      // 5. Update Currency Code on Purchase Header if CurrencyFCY Boolean is TRUE.
+
+      // Setup: Update General Ledger Setup, Purchase and Payables Setup, Create a Purchase Order with a new Vendor, Item and random
+      // Quantity between 11 to 20. Generate the data on VAT Amount Line.
+      Initialize;
+      MaxVATDiffAmt := LibraryRandom.RandDec(2,2);  // Use any random decimal value between 0.01 and 1.99, value is not important.
+      LibraryERM.SetMaxVATDifferenceAllowed(MaxVATDiffAmt);
+      LibraryPurchase.SetAllowVATDifference(TRUE);
+
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,CreateVendor);
+      IF CurrencyFCY THEN BEGIN
+        PurchaseHeader.VALIDATE("Currency Code",CreateCurrencyWithVATDiffAmt(MaxVATDiffAmt));
+        PurchaseHeader.MODIFY(TRUE);
+      END;
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem,10 + LibraryRandom.RandInt(10));
+
+      // Using base object helper function for generating data on VAT Amount Lines. Use any of the option value for Qty Type field as
+      // these represent tabs in Purchase Order Statistics Form.
+      PurchaseLine.CalcVATAmountLines(QtyType::Invoicing,PurchaseHeader,PurchaseLine,VATAmountLine);
+
+      // Exercise: Update the VAT Amount with an amount greater than Max. VAT Difference Amount on VAT Amount Line.
+      UpdateVATAmount(VATAmountLine,LibraryRandom.RandDec(1,2) + MaxVATDiffAmt,Positive);
+
+      // Verify: Verify the Error Message after updating VAT Amount on VAT Amount Lines.
+      VerifyVATAmountDifference(VATAmountLine,PurchaseHeader."Currency Code");
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralPostingSetupWithDirectCostAppliedAccount@13(GenBusPostingGroup@1000 : Code[20];GenProdPostingGroup@1001 : Code[20]);
+    VAR
+      GeneralPostingSetup@1002 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      IF GeneralPostingSetup."Direct Cost Applied Account" = '' THEN BEGIN
+        GeneralPostingSetup."Direct Cost Applied Account" := LibraryERM.CreateGLAccountNo;
+        GeneralPostingSetup.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItem@5() : Code[20];
+    VAR
+      Item@1001 : Record 27;
+      VATPostingSetup@1002 : Record 325;
+      LibraryInventory@1000 : Codeunit 132201;
+    BEGIN
+      // Create an Item with Unit Price. Create Amount between 101 to 200. Value is not important.
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      Item.VALIDATE("Unit Price",100 + LibraryRandom.RandInt(100));
+      Item.VALIDATE("Last Direct Cost",Item."Unit Price");
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithVATDiffAmt@27(MaxVATDiffAmt@1001 : Decimal) : Code[10];
+    VAR
+      Currency@1002 : Record 4;
+      LibraryERM@1000 : Codeunit 131300;
+    BEGIN
+      // Create Currency with Exchange Rate.
+      LibraryERM.CreateCurrency(Currency);
+      Currency.VALIDATE("Max. VAT Difference Allowed",MaxVATDiffAmt);
+      Currency.MODIFY(TRUE);
+
+      CreateCurrencyExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyExchangeRate@25(CurrencyCode@1000 : Code[10]);
+    VAR
+      CurrencyExchangeRate@1002 : Record 330;
+      LibraryERM@1001 : Codeunit 131300;
+    BEGIN
+      LibraryERM.CreateExchRate(CurrencyExchangeRate,CurrencyCode,WORKDATE);
+
+      // Create random Exchange Rate Amount and Adjustment Exchange Rate Amount between 11 to 100. Value is not important.
+      CurrencyExchangeRate.VALIDATE("Exchange Rate Amount",10 + LibraryRandom.RandInt(90));
+      CurrencyExchangeRate.VALIDATE("Adjustment Exch. Rate Amount",CurrencyExchangeRate."Exchange Rate Amount");
+
+      // Create random Relational Exchange Rate Amount and Relational Adjustment Exchange Rate Amount between 101 to 500.
+      // Value is not important.
+      CurrencyExchangeRate.VALIDATE("Relational Exch. Rate Amount",100 + LibraryRandom.RandInt(400));
+      CurrencyExchangeRate.VALIDATE("Relational Adjmt Exch Rate Amt",CurrencyExchangeRate."Relational Exch. Rate Amount");
+      CurrencyExchangeRate.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVATAmountLine@55(VAR VATAmountLine@1001 : Record 290;VATIdentifier@1002 : Code[20];VATPercent@1003 : Decimal;Positive@1004 : Boolean);
+    BEGIN
+      VATAmountLine.INIT;
+      VATAmountLine."VAT %" := VATPercent;
+      VATAmountLine."VAT Identifier" := VATIdentifier;
+      VATAmountLine.Positive := Positive;
+      VATAmountLine."VAT Base" := LibraryRandom.RandDec(100,2);
+      VATAmountLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateVendor@15() : Code[20];
+    VAR
+      Vendor@1000 : Record 23;
+      VATPostingSetup@1003 : Record 325;
+      LibraryPurchase@1004 : Codeunit 130512;
+    BEGIN
+      // Create Vendor and update General Business Posting Group.
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@7() : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+      VATPostingSetup@1001 : Record 325;
+      LibrarySales@1002 : Codeunit 130509;
+    BEGIN
+      // Create Customer and update VAT Business Posting Group.
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@20(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;DocumentType@1003 : Option;VATDifference@1002 : Decimal);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,CreateVendor);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));  // Use Random Quantity.
+      PurchaseLine.VALIDATE("VAT Difference",VATDifference);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@21(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1002 : Record 37;DocumentType@1003 : Option;VATDifference@1001 : Decimal);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CreateCustomer);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));  // Use Random Quantity.
+      SalesLine.VALIDATE("VAT Difference",VATDifference);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateServiceInvoice@28(VAR ServiceHeader@1001 : Record 5900);
+    VAR
+      ServiceLine@1000 : Record 5902;
+    BEGIN
+      LibraryService.CreateServiceHeader(
+        ServiceHeader,ServiceHeader."Document Type"::Invoice,CreateCustomer);
+      LibraryService.CreateServiceLineWithQuantity(
+        ServiceLine,ServiceHeader,ServiceLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));
+    END;
+
+    LOCAL PROCEDURE UpdateVATAmount@3(VAR VATAmountLine@1000 : Record 290;NewVATAmount@1001 : Decimal;Positive@1002 : Boolean);
+    BEGIN
+      // Update VAT Amount on VAT Amount Line.
+      VATAmountLine.FINDFIRST;
+      IF Positive THEN
+        VATAmountLine.VALIDATE("VAT Amount",VATAmountLine."VAT Amount" + NewVATAmount)
+      ELSE
+        VATAmountLine.VALIDATE("VAT Amount",VATAmountLine."VAT Amount" - NewVATAmount);
+      VATAmountLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyVATAmountDifference@1(VATAmountLine@1001 : Record 290;CurrencyCode@1003 : Code[10]);
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      Currency@1002 : Record 4;
+    BEGIN
+      // Verify the Error Message after updating VAT Amount on VAT Amount Lines.
+      GeneralLedgerSetup.GET;
+
+      IF CurrencyCode <> '' THEN
+        Currency.GET(CurrencyCode);
+
+      ASSERTERROR VATAmountLine.CheckVATDifference(CurrencyCode,TRUE);
+      IF CurrencyCode <> '' THEN
+        Assert.ExpectedError(
+          STRSUBSTNO(ErrorWithCurrency,VATAmountLine.FIELDCAPTION("VAT Difference"),Currency.Code,
+            Currency.FIELDCAPTION("Max. VAT Difference Allowed"),Currency."Max. VAT Difference Allowed"))
+      ELSE
+        Assert.ExpectedError(
+          STRSUBSTNO(ErrorWithoutCurrency,VATAmountLine.FIELDCAPTION("VAT Difference"),
+            Currency.FIELDCAPTION("Max. VAT Difference Allowed"),GeneralLedgerSetup."Max. VAT Difference Allowed"));
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@14(GLAccount@1002 : Code[20];DocumentNo@1003 : Code[20];Amount@1001 : Decimal);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("G/L Account No.",GLAccount);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,Amount);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SalesOrderStatisticsHandler@42(VAR SalesOrderStatistics@1000 : TestPage 402);
+    BEGIN
+      SalesOrderStatistics.NoOfVATLines_Invoicing.DRILLDOWN;
+      SalesOrderStatistics.VATAmount.ASSERTEQUALS(SalesOrderStatistics.VATAmount_Invoicing.ASDECIMAL);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SalesStatisticsHandler@31(VAR SalesStatistics@1000 : TestPage 160);
+    VAR
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      SalesStatistics.SubForm."VAT Amount".SETVALUE(
+        SalesStatistics.SubForm."VAT Amount".ASDECIMAL + LibraryVariableStorage.DequeueDecimal);
+      SalesHeader.GET(SalesHeader."Document Type"::Invoice,LibraryVariableStorage.DequeueText);
+      SalesStatistics.GOTORECORD(SalesHeader); // Refresh
+      SalesStatistics.VATAmount.ASSERTEQUALS(SalesStatistics.SubForm."VAT Amount".ASDECIMAL);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PurchaseOrderStatisticsHandler@49(VAR PurchaseOrderStatistics@1000 : TestPage 403);
+    BEGIN
+      PurchaseOrderStatistics.NoOfVATLines_Invoicing.DRILLDOWN;
+      PurchaseOrderStatistics.VATAmount.ASSERTEQUALS(PurchaseOrderStatistics.VATAmount_Invoicing.ASDECIMAL);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PurchaseStatisticsHandler@26(VAR PurchaseStatistics@1000 : TestPage 161);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PurchaseStatistics.SubForm."VAT Amount".SETVALUE(
+        PurchaseStatistics.SubForm."VAT Amount".ASDECIMAL + LibraryVariableStorage.DequeueDecimal);
+      PurchaseHeader.GET(PurchaseHeader."Document Type"::Invoice,LibraryVariableStorage.DequeueText);
+      PurchaseStatistics.GOTORECORD(PurchaseHeader); // Refresh
+      PurchaseStatistics.VATAmount.ASSERTEQUALS(PurchaseStatistics.SubForm."VAT Amount".ASDECIMAL);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VATAmountLinesHandler@29(VAR VATAmountLines@1000 : TestPage 9401);
+    BEGIN
+      VATAmountLines."VAT Amount".SETVALUE(
+        VATAmountLines."VAT Amount".ASDECIMAL + LibraryVariableStorage.DequeueDecimal);
+      VATAmountLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ServiceStatisticsHandler@39(VAR ServiceStatistics@1000 : TestPage 6030);
+    VAR
+      ServiceHeader@1001 : Record 5900;
+    BEGIN
+      ServiceStatistics.SubForm."VAT Amount".SETVALUE(
+        ServiceStatistics.SubForm."VAT Amount".ASDECIMAL + LibraryVariableStorage.DequeueDecimal);
+      ServiceHeader.GET(ServiceHeader."Document Type"::Invoice,LibraryVariableStorage.DequeueText);
+      ServiceStatistics.GOTORECORD(ServiceHeader); // Refresh
+      ServiceStatistics."VAT Amount_General".ASSERTEQUALS(ServiceStatistics.SubForm."VAT Amount".ASDECIMAL);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

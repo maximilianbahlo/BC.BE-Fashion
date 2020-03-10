@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN7.00;
   }
   PROPERTIES
   {
@@ -137,9 +137,10 @@
 
                                                    CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf;
-                                                                    ENU=Item,Family,Sales Header];
-                                                   OptionString=Item,Family,Sales Header }
+                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf,Artikelgruppe;
+                                                                    ENU=Item,Family,Sales Header,Item Group];
+                                                   OptionString=Item,Family,Sales Header,Item Group;
+                                                   Description=FN: Option Item Group added }
     { 10  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Item)) Item WHERE (Type=CONST(Inventory))
                                                                  ELSE IF (Source Type=CONST(Family)) Family
                                                                  ELSE IF (Status=CONST(Simulated),
@@ -501,6 +502,90 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 5138661;;Remaining Qty. (Base);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Prod. Order Line"."Remaining Qty. (Base)" WHERE (Status=FIELD(Status),
+                                                                                                                     Prod. Order No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restmenge (Basis);
+                                                              ENU=Remaining Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5138662;;Finished Qty. (Base);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Prod. Order Line"."Finished Qty. (Base)" WHERE (Status=FIELD(Status),
+                                                                                                                    Prod. Order No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Fertig gestellte Menge (Basis);
+                                                              ENU=Finished Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5138663;;Split               ;Boolean       ;CaptionML=[DEU=Aufgeteilt;
+                                                              ENU=Splitted];
+                                                   Description=FN }
+    { 5138664;;Source No. Fashion  ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Family_LT@5079201 : Record 99000773;
+                                                                SalesHeader_LT@5079202 : Record 36;
+                                                              BEGIN
+                                                                // Fashion..
+                                                                IF "Source No." <> xRec."Source No." THEN
+                                                                  CheckProdOrderStatus(FIELDCAPTION("Source No."));
+
+                                                                IF "Source No." = '' THEN
+                                                                  EXIT;
+
+                                                                CASE "Source Type" OF
+                                                                  "Source Type"::Item:
+                                                                    BEGIN
+                                                                      Item_LT.GET("Source No.");
+                                                                      Item_LT.TESTFIELD(Blocked,FALSE);
+                                                                      Description := Item_LT.Description;
+                                                                      "Description 2" := Item_LT."Description 2";
+                                                                      "Routing No." := Item_LT."Routing No.";
+                                                                      "Inventory Posting Group" := Item_LT."Inventory Posting Group";
+                                                                      "Gen. Prod. Posting Group" := Item_LT."Gen. Prod. Posting Group";
+                                                                      "Unit Cost" := Item_LT."Unit Cost";
+                                                                      CreateDim(DATABASE::Item,"Source No.");
+                                                                    END;
+                                                                  "Source Type"::Family:
+                                                                    BEGIN
+                                                                      Family_LT.GET("Source No.");
+                                                                      Description := Family_LT.Description;
+                                                                      "Description 2" := Family_LT."Description 2";
+                                                                      "Routing No." := Family_LT."Routing No.";
+                                                                      "Inventory Posting Group" := '';
+                                                                      "Gen. Prod. Posting Group" := '';
+                                                                      "Unit Cost" := 0;
+                                                                    END;
+                                                                  "Source Type"::"Sales Header":
+                                                                    BEGIN
+                                                                      IF Status = Status::Simulated THEN
+                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Quote,"Source No.")
+                                                                      ELSE
+                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,"Source No.");
+                                                                      Description := SalesHeader_LT."Ship-to Name";
+                                                                      "Description 2" := SalesHeader_LT."Ship-to Name 2";
+                                                                      "Routing No." := '';
+                                                                      "Inventory Posting Group" := '';
+                                                                      "Gen. Prod. Posting Group" := '';
+                                                                      "Gen. Bus. Posting Group" := SalesHeader_LT."Gen. Bus. Posting Group";
+                                                                      "Unit Cost" := 0;
+                                                                      "Location Code" := SalesHeader_LT."Location Code";
+                                                                      "Due Date" := SalesHeader_LT."Shipment Date";
+                                                                      "Ending Date" := SalesHeader_LT."Shipment Date";
+                                                                    END;
+                                                                END;
+                                                                VALIDATE(Description);
+                                                                InitRecord;
+                                                                UpdateDatetime;
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsnr. Fashion;
+                                                              ENU=Source No. Fashion];
+                                                   Description=FN }
+    { 5138665;;Ingredients completed;Boolean      ;CaptionML=[DEU=Zutaten komplett;
+                                                              ENU=Ingredients completed];
+                                                   Description=FN }
   }
   KEYS
   {
@@ -1152,6 +1237,12 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen aufgrund Nichtverwendung gelöscht:
+                                                    - SpltProdOrder_FN
+                                                    - GetPeriodCapacity_FN
+    }
     END.
   }
 }

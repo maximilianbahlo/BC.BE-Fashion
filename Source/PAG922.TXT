@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN7.05;
   }
   PROPERTIES
   {
@@ -172,6 +172,24 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079200;2;Field     ;
+                SourceExpr="EAN-Code" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
                            ENU=Specifies how many units of the assembly item were posted with this posted assembly order.];
@@ -202,6 +220,10 @@
   {
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.03.15 Fashion Felder rein
+    }
     END.
   }
 }

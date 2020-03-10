@@ -1,0 +1,110 @@
+﻿OBJECT Codeunit 137812 PageTestChangeViewMode
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [UI]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1001 : Boolean;
+
+    LOCAL PROCEDURE Initialize@8();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::PageTestChangeViewMode);
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::PageTestChangeViewMode);
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::PageTestChangeViewMode);
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrderStatistics@1();
+    VAR
+      SalesOrderStatistics@1000 : TestPage 402;
+    BEGIN
+      Initialize;
+      SalesOrderStatistics.OPENVIEW;
+
+      Assert.IsFalse(SalesOrderStatistics.InvDiscountAmount_General.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.TotalAmount1.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.InvDiscountAmount_Invoicing.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.TotalInclVAT_Invoicing.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.PrepmtTotalAmount.EDITABLE,'Field should not be editable in View');
+
+      // switch to edit
+      SalesOrderStatistics.EDIT.INVOKE;
+      Assert.IsTrue(SalesOrderStatistics.InvDiscountAmount_General.EDITABLE,'Field should be editable in Edit');
+      Assert.IsTrue(SalesOrderStatistics.TotalAmount1.EDITABLE,'Field should be editable in Edit');
+      Assert.IsTrue(SalesOrderStatistics.InvDiscountAmount_Invoicing.EDITABLE,'Field should be editable in Edit');
+      Assert.IsTrue(SalesOrderStatistics.TotalInclVAT_Invoicing.EDITABLE,'Field should be editable in Edit');
+      Assert.IsTrue(SalesOrderStatistics.PrepmtTotalAmount.EDITABLE,'Field should be editable in Edit');
+
+      // switch to view
+      SalesOrderStatistics.VIEW.INVOKE;
+      Assert.IsFalse(SalesOrderStatistics.InvDiscountAmount_General.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.TotalAmount1.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.InvDiscountAmount_Invoicing.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.TotalInclVAT_Invoicing.EDITABLE,'Field should not be editable in View');
+      Assert.IsFalse(SalesOrderStatistics.PrepmtTotalAmount.EDITABLE,'Field should not be editable in View');
+    END;
+
+    [Test]
+    PROCEDURE TestCompanyInformation@2();
+    VAR
+      CompanyInformation@1001 : TestPage 1;
+    BEGIN
+      Initialize;
+      CompanyInformation.OPENVIEW;
+      Assert.IsFalse(CompanyInformation."System Indicator Text".EDITABLE,'Field should not be editable in View');
+
+      // switch to edit
+      CompanyInformation.EDIT.INVOKE;
+      CompanyInformation."System Indicator".VALUE := 'Custom Text';
+      Assert.IsTrue(CompanyInformation."System Indicator Text".EDITABLE,'Field should be editable in Edit');
+      CompanyInformation."System Indicator".VALUE := 'Company';
+
+      // switch to view
+      CompanyInformation.VIEW.INVOKE;
+      Assert.IsFalse(CompanyInformation."System Indicator Text".EDITABLE,'Field should not be editable in View');
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrder@3();
+    VAR
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      Initialize;
+      SalesOrder.OPENVIEW;
+      Assert.IsFalse(SalesOrder.SalesLines.EDITABLE,'Field should not be editable in View');
+
+      // switch to edit
+      SalesOrder.EDIT.INVOKE;
+      Assert.IsTrue(SalesOrder.SalesLines.EDITABLE,'Field should be editable in Edit');
+
+      // switch to view
+      SalesOrder.VIEW.INVOKE;
+      Assert.IsFalse(SalesOrder.SalesLines.EDITABLE,'Field should not be editable in View');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

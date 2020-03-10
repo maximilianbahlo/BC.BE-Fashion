@@ -1,0 +1,175 @@
+﻿OBJECT Page 82101 Scouring Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.05.16;
+    Time=16:49:01;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scouring Subform;
+               ENU=Scouring Subform];
+    MultipleNewLines=Yes;
+    SourceTable=Table82101;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetCurrRecord=BEGIN
+                           //BEDAV NKD TJ 13.06.12...
+                           DocumentNo_G := "Document No.";
+                           LineNo_G := "Line No.";
+                           //...BEDAV NKD TJ 13.06.12
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079211 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079206 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on "to &delete";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("to delete",TRUE);
+                               END;
+                                }
+      { 5079205 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on "use &trigger";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("use trigger",TRUE);
+                               END;
+                                }
+      { 5079204 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on "all companies";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("all companies",TRUE);
+                               END;
+                                }
+      { 5079203 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on NOT "to &delete";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("to delete",FALSE);
+                               END;
+                                }
+      { 5079202 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on NOT "use &trigger";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("use trigger",FALSE);
+                               END;
+                                }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=DEU=Set selected on NOT "all companies";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 //SL.SETRANGE("Document No.","No.");
+                                 CurrPage.SETSELECTIONFILTER(SL);
+                                 SL.MODIFYALL("all companies",FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Document No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Company;
+                OnValidate=BEGIN
+                             CompanyOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Table No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Table name" }
+
+    { 1140000;2;Field     ;
+                SourceExpr=Caption }
+
+    { 1140002;2;Field     ;
+                SourceExpr="Versions List" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Entries }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Calculation Date" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Calcualtion Time" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="to delete" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="all companies" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="use trigger" }
+
+  }
+  CODE
+  {
+    VAR
+      DocumentNo_G@1117300000 : Code[10];
+      LineNo_G@1117300001 : Integer;
+      SL@5079200 : Record 82101;
+
+    LOCAL PROCEDURE CompanyOnAfterValidate@19024135();
+    BEGIN
+      CurrPage.SAVERECORD;
+    END;
+
+    PROCEDURE CallScouringLine@1117300000();
+    VAR
+      ScouringLine_LT@1117300000 : Record 82101;
+      ScouringFilterfieldContainer_LP@1117300001 : Page 82103;
+    BEGIN
+      ScouringLine_LT.RESET;
+      IF ScouringLine_LT.GET(DocumentNo_G,LineNo_G) THEN BEGIN
+        ScouringFilterfieldContainer_LP.InitLines(ScouringLine_LT."Table No.");
+        ScouringFilterfieldContainer_LP.RUN;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

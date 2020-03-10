@@ -1,0 +1,100 @@
+﻿OBJECT Codeunit 5232643 T_900_AssemblyHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.09.19;
+    Time=15:27:56;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,900,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE OnAfterValidateQuantity@5079200(VAR Rec@5079200 : Record 900;VAR xRec@5079201 : Record 900;CurrFieldNo@5079202 : Integer);
+    VAR
+      AssemblyHeaderFunctions_LC@5079203 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 23.08.2019
+      AssemblyHeaderFunctions_LC.OnAfterValidateQuantity_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,900,OnAfterValidateEvent,"Variant Code")]
+    LOCAL PROCEDURE OnAfterValidateVariantCode@5079201(VAR Rec@5079200 : Record 900;VAR xRec@5079201 : Record 900;CurrFieldNo@5079202 : Integer);
+    VAR
+      AssemblyHeaderFunctions_LC@5079203 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 23.08.2019
+      AssemblyHeaderFunctions_LC.OnAfterValidateVariantCode_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,900,OnBeforeReplaceLinesFromBOM_FN)]
+    LOCAL PROCEDURE OnBeforeReplaceLinesFromBOM_FN@5079202(VAR AssemblyHeader@5079200 : Record 900;VAR xAssemblyHeader@5079201 : Record 900;VAR ReturnValue@5079202 : Boolean;VAR IsHandled@5079203 : Boolean);
+    VAR
+      AssemblyHeaderFunctions_LC@5079204 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 02.09.2019
+      AssemblyHeaderFunctions_LC.OnBeforeReplaceLinesFromBOM_FN(AssemblyHeader,xAssemblyHeader,ReturnValue,IsHandled);
+    END;
+
+    [EventSubscriber(Table,900,OnValidateLocationCodeOnBeforeValidateDates_FN)]
+    LOCAL PROCEDURE OnValidateLocationCodeOnBeforeValidateDates_FN@5079203(VAR AssemblyHeader@5079200 : Record 900;VAR IsHandled@5079201 : Boolean);
+    VAR
+      AssemblyHeaderFunctions_LC@5079202 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 02.09.2019
+      AssemblyHeaderFunctions_LC.OnValidateLocationCodeOnBeforeValidateDates_FN(AssemblyHeader,IsHandled);
+    END;
+
+    [EventSubscriber(Table,900,OnValidateVariantCodeOnBeforeValidateDates_FN)]
+    LOCAL PROCEDURE OnValidateVariantCodeOnBeforeValidateDates_FN@5079204(VAR AssemblyHeader@5079200 : Record 900;VAR IsHandled@5079201 : Boolean);
+    VAR
+      AssemblyHeaderFunctions_LC@5079202 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 02.09.2019
+      AssemblyHeaderFunctions_LC.OnValidateVariantCodeOnBeforeValidateDates_FN(AssemblyHeader,IsHandled);
+    END;
+
+    [EventSubscriber(Table,900,OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN)]
+    LOCAL PROCEDURE OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN@5079207(VAR AssemblyHeader@5079200 : Record 900;xAssemblyHeader@5079201 : Record 900;CurrFieldNo@5079202 : Integer;CurrentFieldNum@5079203 : Integer;VAR IsHandled@5079204 : Boolean);
+    VAR
+      AssemblyHeaderFunctions_LC@5079205 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 02.09.2019
+      AssemblyHeaderFunctions_LC.OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN(AssemblyHeader,xAssemblyHeader,CurrFieldNo,CurrentFieldNum,IsHandled);
+    END;
+
+    [EventSubscriber(Table,900,OnValidateItemNoOnBeforeValidateDates_FN)]
+    LOCAL PROCEDURE OnValidateItemNoOnBeforeValidateDates_FN@5079205(VAR AssemblyHeader@5079200 : Record 900;VAR IsHandled@5079201 : Boolean);
+    VAR
+      AssemblyHeaderFunctions_LC@5079202 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 03.09.2019
+      AssemblyHeaderFunctions_LC.OnValidateItemNoOnBeforeValidateDates_FN(AssemblyHeader,IsHandled);
+    END;
+
+    [EventSubscriber(Table,900,OnValidateItemNoOnAfterGetDefaultBin_FN)]
+    LOCAL PROCEDURE OnValidateItemNoOnAfterGetDefaultBin_FN@5079208(VAR AssemblyHeader@5079200 : Record 900;Item@5079201 : Record 27);
+    VAR
+      AssemblyHeaderFunctions_LC@5079202 : Codeunit 5138728;
+    BEGIN
+      // beterna KWE 03.09.2019
+      AssemblyHeaderFunctions_LC.OnValidateItemNoOnAfterGetDefaultBin_FN(AssemblyHeader,Item);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 23.08.2019 - angelegt
+      beterna KWE 02.09.2019 - "OnBeforeReplaceLinesFromBOM_FN", "OnValidateLocationCodeOnBeforeValidateDates_FN",
+                               "OnValidateVariantCodeOnBeforeValidateDates_FN", "OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN" angelegt
+      beterna KWE 03.09.2019 - "OnValidateItemNoOnBeforeValidateDates_FN", "OnValidateItemNoOnAfterGetDefaultBin_FN" angelegt
+    }
+    END.
+  }
+}
+

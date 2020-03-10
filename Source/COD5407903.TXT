@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407903 C_5752_GetSourceDocOutbound_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=13:27:10;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5752,OnBeforeGetSingleOutboundDoc)]
+    LOCAL PROCEDURE OnBeforeGetSingleOutboundDoc_FN@5079200(VAR WarehouseShipmentHeader@5079200 : Record 7320;VAR IsHandled@5079201 : Boolean);
+    VAR
+      GetSourceDocOutboundFunc_LC@5079202 : Codeunit 5138704;
+    BEGIN
+      // beterna CLI 09.08.19
+      GetSourceDocOutboundFunc_LC.GetSingleOutboundDoc_FN(WarehouseShipmentHeader,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 25.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5752 ausgelagert
+      beterna CLI 09.08.19 Subscriber an Standard-Event aus zukünftigem Release angepasst
+    }
+    END.
+  }
+}
+

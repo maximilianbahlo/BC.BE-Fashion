@@ -1,0 +1,89 @@
+﻿OBJECT Codeunit 5079409 Dimension Mgt. Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.19;
+    Time=15:11:01;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetupObjectNoList_FN@5079200(VAR TempAllObjWithCaption_PTT@5079200 : TEMPORARY Record 2000000058);
+    VAR
+      DimensionManagement_LC@5079201 : Codeunit 408;
+    BEGIN
+      // beterna USC 07.02.2018
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::"Item Category");
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::Location);
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::Brand);
+    END;
+
+    PROCEDURE CheckDimValuePostingForTransferOrderPost_FN@5079201(TransferHeader_PT@5079201 : Record 5740;TransferLine_PT@5079200 : Record 5741;VAR IsHandled_P@5079206 : Boolean);
+    VAR
+      DimMgt_LC@5079204 : Codeunit 408;
+      TableIDArr_L@5079203 : ARRAY [10] OF Integer;
+      NumberArr_L@5079202 : ARRAY [10] OF Code[20];
+      Text007_L@5079205 : TextConst 'DEU=Die im Umlagerungsauftrag %1 (Zeilennr. %2) verwendeten Dimensionen sind ungültig. %3.;ENU=The dimensions that are used in transfer order %1, line no. %2 are not valid. %3.';
+    BEGIN
+      // beterna CLI 28.06.2019
+      // aus COD5704 Fkt. CheckDimValuePosting
+      // FN Dimensionsbehandlung
+      TableIDArr_L[1] := DATABASE::Item;
+      NumberArr_L[1] := TransferLine_PT."Item No.";
+
+      IF TransferLine_PT."Line No." = 0 THEN
+        IF NOT DimMgt_LC.CheckDimValuePosting(TableIDArr_L,NumberArr_L,TransferHeader_PT."Dimension Set ID") THEN
+          ERROR(Text007_L,TransferHeader_PT."No.",TransferLine_PT."Line No.",DimMgt_LC.GetDimValuePostingErr);
+
+      IF TransferLine_PT."Line No." <> 0 THEN BEGIN
+        //from Location
+        CLEAR(TableIDArr_L);
+        CLEAR(NumberArr_L);
+        TableIDArr_L[1] := DATABASE::Item;
+        NumberArr_L[1] := TransferLine_PT."Item No.";
+        TableIDArr_L[2] := DATABASE::Location;
+        NumberArr_L[2] := TransferLine_PT."Transfer-from Code";
+        IF NOT DimMgt_LC.CheckDimValuePosting(TableIDArr_L,NumberArr_L,TransferLine_PT."Dimension Set ID") THEN
+          ERROR(Text007_L,TransferHeader_PT."No.",TransferLine_PT."Line No.",DimMgt_LC.GetDimValuePostingErr);
+        //In-Transit Code
+        IF TransferLine_PT."In-Transit Code" <> '' THEN BEGIN
+          CLEAR(TableIDArr_L);
+          CLEAR(NumberArr_L);
+          TableIDArr_L[1] := DATABASE::Item;
+          NumberArr_L[1] := TransferLine_PT."Item No.";
+          TableIDArr_L[2] := DATABASE::Location;
+          NumberArr_L[2] := TransferLine_PT."In-Transit Code";
+          IF NOT DimMgt_LC.CheckDimValuePosting(TableIDArr_L,NumberArr_L,TransferLine_PT."Transit Dimension Set ID") THEN
+            ERROR(Text007_L,TransferHeader_PT."No.",TransferLine_PT."Line No.",DimMgt_LC.GetDimValuePostingErr);
+        END;
+        //To Location
+        CLEAR(TableIDArr_L);
+        CLEAR(NumberArr_L);
+        TableIDArr_L[1] := DATABASE::Item;
+        NumberArr_L[1] := TransferLine_PT."Item No.";
+        TableIDArr_L[2] := DATABASE::Location;
+        NumberArr_L[2] := TransferLine_PT."Transfer-to Code";
+        IF NOT DimMgt_LC.CheckDimValuePosting(TableIDArr_L,NumberArr_L,TransferLine_PT."New Dimension Set ID") THEN
+          ERROR(Text007_L,TransferHeader_PT."No.",TransferLine_PT."Line No.",DimMgt_LC.GetDimValuePostingErr);
+      END;
+      IsHandled_P := TRUE;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 07.02.2018 - Objekt angelegt
+                             - Quellcode aus CU 408 ausgelagert
+      beterna CLI 28.06.2019 - Code-Isolierung: FN-Code ausgelagert
+    }
+    END.
+  }
+}
+

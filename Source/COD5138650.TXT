@@ -1,0 +1,1053 @@
+﻿OBJECT Codeunit 5138650 Production BOM Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Komponenten benötigen genau 1 Größengang.;ENU=Ingredients need 1 Size Run.';
+      Text002@1117300001 : TextConst 'DEU=Keine Größe %1 zu Größengang %2 gefunden.;ENU=No size %1 found to size run %2.';
+      Text003@1117300002 : TextConst 'DEU=Die Fertigungskomponente gibt es nicht in der Farbe %1.;ENU=Element does not exist in Colour %1.';
+      Text004@1117300003 : TextConst 'DEU=Eingabe unzulässig.;ENU=Invalid value inserted.';
+      Text005@1117300004 : TextConst 'DEU=Bitte wählen Sie die Farbe aus, für welche Sie die Verbräuche übernehmen wollen.;ENU=Choose Colour, for copy consumption.';
+
+    PROCEDURE CreateMatrixSize@1117300007(ProdBomNo_P@1117300003 : Code[20];Item_PT@1117300002 : Record 27;VAR ProdBOMMatrixBuffer_PT@1117300000 : Record 5138664);
+    VAR
+      ProdBOMMatrixBufferSize_LT@1117300013 : Record 5138664;
+      SizeRunsAss_LT@1117300004 : Record 5079206;
+      ProdBOMSize_LT@1117300012 : Record 5138663;
+      LineNo_L@1117300001 : Integer;
+      EntrySize_L@1117300008 : Integer;
+      RecRefSizes_L@1117300005 : RecordRef;
+      ProdBOMLine_LT@1117300006 : Record 99000772;
+      SizeRunsAssIngr_LT@1117300007 : Record 5079206;
+      RecRef_L@1117300009 : RecordRef;
+      RecRefIngredientLine_L@1117300014 : RecordRef;
+      FieldRefIngredientLine_L@1117300015 : FieldRef;
+      i_L@1117300010 : Integer;
+      TmpSize_L@1117300011 : Code[10];
+      Text001_L@5079200 : TextConst 'DEU=Komponente hat keinen Größengang.;ENU=Ingredient has no size run.';
+    BEGIN
+      SizeRunsAss_LT.RESET;
+      SizeRunsAss_LT.SETCURRENTKEY("Item No.");
+      SizeRunsAss_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF SizeRunsAss_LT.FIND('-') THEN BEGIN
+        LineNo_L := 0;
+        REPEAT
+          LineNo_L :=  LineNo_L + 1;
+          ProdBOMMatrixBuffer_PT.INIT;
+          CreateSizeLine(Item_PT."No.",'',SizeRunsAss_LT."Size Run",ProdBOMMatrixBuffer_PT,LineNo_L,RecRefSizes_L);
+          ProdBOMMatrixBufferSize_LT := ProdBOMMatrixBuffer_PT;
+          EntrySize_L := LineNo_L;
+
+          ProdBOMLine_LT.RESET;
+          ProdBOMLine_LT.SETCURRENTKEY("Production BOM No.","Base BOM");
+          ProdBOMLine_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+          ProdBOMLine_LT.SETRANGE("Base BOM",TRUE);
+          ProdBOMLine_LT.SETRANGE(Type,ProdBOMLine_LT.Type::Item);
+          IF ProdBOMLine_LT.FINDSET THEN BEGIN
+            REPEAT
+              LineNo_L :=  LineNo_L + 1;
+              SizeRunsAssIngr_LT.RESET;
+              SizeRunsAssIngr_LT.SETCURRENTKEY("Item No.");
+              SizeRunsAssIngr_LT.SETRANGE("Item No.",ProdBOMLine_LT."No.");
+
+              // BEDAV USC 15.07.15...
+              //IF NOT SizeRunsAssIngr_LT.FIND('-') AND (SizeRunsAssIngr_LT.NEXT = 0) THEN
+              //  ERROR(Text001);
+
+              IF NOT SizeRunsAssIngr_LT.FIND('-') THEN
+                ERROR(Text001_L);
+
+              REPEAT
+              // ...BEDAV USC 15.07.15
+
+                ProdBOMMatrixBuffer_PT.INIT;
+                ProdBOMMatrixBuffer_PT."Entry No." := LineNo_L;
+                ProdBOMMatrixBuffer_PT."Ingredient No." := ProdBOMLine_LT."No.";
+                ProdBOMMatrixBuffer_PT."Ingredient No. 2" := ProdBOMLine_LT."No. 2";
+                ProdBOMMatrixBuffer_PT."Ingredient Size Run" := SizeRunsAssIngr_LT."Size Run";
+                ProdBOMMatrixBuffer_PT."Ingredient Unit of Measure" := ProdBOMLine_LT."Unit of Measure Code";
+                ProdBOMMatrixBuffer_PT."Prod. BOM No." := ProdBOMLine_LT."Production BOM No.";
+                ProdBOMMatrixBuffer_PT."Prod. BOM Line No." := ProdBOMLine_LT."Line No.";
+                ProdBOMMatrixBuffer_PT."Model No." := Item_PT."No.";
+                ProdBOMMatrixBuffer_PT."Model Size Run" := SizeRunsAss_LT."Size Run";
+                ProdBOMMatrixBuffer_PT."Line Type" := ProdBOMMatrixBuffer_PT."Line Type"::Component;
+                ProdBOMMatrixBuffer_PT."Item Description" := ProdBOMLine_LT.Description;
+                ProdBOMMatrixBuffer_PT."Entry No. Size" := EntrySize_L;
+                ProdBOMMatrixBuffer_PT.INSERT;
+
+                // Material Größen aus Tabelle anzeigen
+                RecRef_L.GETTABLE(ProdBOMMatrixBufferSize_LT);
+                RecRefIngredientLine_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+
+                FOR i_L := ProdBOMMatrixBufferSize_LT.FIELDNO("Field 1") TO ProdBOMMatrixBufferSize_LT.FIELDNO("Field 20") DO BEGIN
+                  CLEAR(TmpSize_L);
+                  TmpSize_L := FORMAT(RecRefSizes_L.FIELD(i_L));
+
+                  ProdBOMSize_LT.RESET;
+                  ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+                  ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBOMMatrixBuffer_PT."Prod. BOM No.");
+                  ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+                  ProdBOMSize_LT.SETRANGE("Model No.",ProdBOMMatrixBuffer_PT."Model No.");
+                  ProdBOMSize_LT.SETRANGE("Model Size Run",ProdBOMMatrixBuffer_PT."Model Size Run");
+                  ProdBOMSize_LT.SETRANGE("Model Size",TmpSize_L);
+                  ProdBOMSize_LT.SETRANGE("Ingredient No.",ProdBOMMatrixBuffer_PT."Ingredient No.");
+                  ProdBOMSize_LT.SETRANGE("Ingredient Size Run",ProdBOMMatrixBuffer_PT."Ingredient Size Run");
+                  IF ProdBOMSize_LT.FIND('-') THEN BEGIN
+                    FieldRefIngredientLine_L := RecRefIngredientLine_L.FIELD(i_L);
+                    FieldRefIngredientLine_L.VALUE(ProdBOMSize_LT."Ingredient Size");
+                    RecRefIngredientLine_L.MODIFY;
+                  END;
+                END;
+                LineNo_L :=  LineNo_L + 1;  // BEDAV USC 15.07.15
+              UNTIL SizeRunsAssIngr_LT.NEXT = 0;  // BEDAV USC 15.07.15
+            UNTIL ProdBOMLine_LT.NEXT = 0;
+          END;
+        UNTIL SizeRunsAss_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE MatrixSizeLookup@1117300004(VAR ProdBOMMatrixBuffer_PT@1117300000 : Record 5138664) : Code[10];
+    VAR
+      SizesAssigned_LT@1117300001 : Record 5079208;
+    BEGIN
+      SizesAssigned_LT.RESET;
+      SizesAssigned_LT.SETRANGE("Size Run",ProdBOMMatrixBuffer_PT."Ingredient Size Run");
+      IF PAGE.RUNMODAL(0,SizesAssigned_LT) = ACTION::LookupOK THEN
+        EXIT(SizesAssigned_LT.Size);
+    END;
+
+    PROCEDURE MatrixSizeInsertSize@1117300006(VAR CurrentProdBOMMatrixBuffer_PT@1117300007 : Record 5138664;VAR ProdBOMMatrixBuffer_PT@1117300000 : Record 5138664;SizeIngredient_P@1117300001 : Code[10];FildNoSize_P@1117300006 : Integer;SizeIngredientOld_P@1117300009 : Code[10]);
+    VAR
+      SizesAssigned_LT@1117300002 : Record 5079208;
+      ProdBOMSize_LT@1117300003 : Record 5138663;
+      ProdBOMConsumption_LT@1117300010 : Record 5138665;
+      LineNo_L@1117300004 : Integer;
+      RecRef_L@1117300005 : RecordRef;
+      SizeModel_L@1117300008 : Code[10];
+    BEGIN
+      CLEAR(SizeModel_L);
+      ProdBOMMatrixBuffer_PT.GET(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
+      RecRef_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+      EVALUATE(SizeModel_L,FORMAT(RecRef_L.FIELD(FildNoSize_P)));
+
+      // aus Größenverbrauchsmatrix alten Wert löschen
+      IF SizeIngredientOld_P <> '' THEN BEGIN
+        ProdBOMConsumption_LT.RESET;
+        ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size",SizeIngredientOld_P);
+        ProdBOMConsumption_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMConsumption_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Model Size",SizeModel_L);
+        ProdBOMConsumption_LT.DELETEALL(TRUE);
+      END;
+
+      IF SizeIngredient_P <> '' THEN BEGIN
+        IF NOT SizesAssigned_LT.GET(CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run",SizeIngredient_P) THEN
+          ERROR(Text002,SizeIngredient_P,CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+
+        ProdBOMSize_LT.RESET;
+        ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMSize_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base",CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+        ProdBOMSize_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMSize_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMSize_LT.SETRANGE("Model Size",SizeModel_L);
+        ProdBOMSize_LT.SETRANGE("Ingredient No.",CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
+        ProdBOMSize_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        IF ProdBOMSize_LT.FIND('-') THEN BEGIN
+          ProdBOMSize_LT."Ingredient Size" := SizeIngredient_P;
+          ProdBOMSize_LT.MODIFY;
+        END ELSE BEGIN
+          ProdBOMSize_LT.RESET;
+          ProdBOMSize_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+          IF ProdBOMSize_LT.FIND('+') THEN
+            LineNo_L := ProdBOMSize_LT."Line No." + 1
+          ELSE
+            LineNo_L := 1;
+
+          ProdBOMSize_LT.INIT;
+          ProdBOMSize_LT."Production BOM No." := CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.";
+          ProdBOMSize_LT."Line No." := LineNo_L;
+          ProdBOMSize_LT.INSERT(TRUE);
+          ProdBOMSize_LT."Model No." := CurrentProdBOMMatrixBuffer_PT."Model No.";
+          ProdBOMSize_LT."Model Size Run" := CurrentProdBOMMatrixBuffer_PT."Model Size Run";
+          ProdBOMSize_LT."Model Size" := SizeModel_L;
+          ProdBOMSize_LT."Ingredient No." := CurrentProdBOMMatrixBuffer_PT."Ingredient No.";
+          ProdBOMSize_LT."Ingredient Size Run" := CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run";
+          ProdBOMSize_LT."Ingredient Size" := SizeIngredient_P;
+          ProdBOMSize_LT."Prod. BOM Line No. Base" := CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.";
+          ProdBOMSize_LT.MODIFY;
+        END;
+      END ELSE BEGIN
+        ProdBOMSize_LT.RESET;
+        ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMSize_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base",CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+        ProdBOMSize_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMSize_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMSize_LT.SETRANGE("Model Size",SizeModel_L);
+        ProdBOMSize_LT.SETRANGE("Ingredient No.",CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
+        ProdBOMSize_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        ProdBOMSize_LT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE CreateMatrixColour@1117300011();
+    BEGIN
+      // erfolgt über Standard Matrixcolour da Anzahl Modellfarben nicht fest definiert ist (im Gegensatz max. 20 Größen je Größengang)
+    END;
+
+    PROCEDURE MatrixColourInsertColour@1117300009(VAR ProdBOMLine_PT@1117300002 : Record 99000772;IngredientColour_P@1117300001 : Code[35];ModelNo_P@1117300000 : Code[20];ModelColour_P@1117300006 : Code[35];IngredientColourOld_P@1117300007 : Code[35]);
+    VAR
+      ColoursAssigned_LT@1117300005 : Record 5079216;
+      ProdBOMCol_LT@1117300004 : Record 5138662;
+      ProdBOMConsumption_LT@1117300008 : Record 5138665;
+      LineNo_L@1117300003 : Integer;
+    BEGIN
+      // BEDAV USC 03.11.15 ModelColour_P, IngredientColour_P, IngredientColourOld_P Code10=>Code35
+      // aus Größenverbrauchsmatrix alten Wert löschen!
+      IF IngredientColourOld_P <> '' THEN BEGIN
+        ProdBOMConsumption_LT.RESET;
+        ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBOMLine_PT."Production BOM No.");
+        ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMLine_PT."Line No.");
+        ProdBOMConsumption_LT.SETRANGE("Model No.",ModelNo_P);
+        ProdBOMConsumption_LT.SETRANGE("Model Colour",ModelColour_P);
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Colour",IngredientColourOld_P);
+        ProdBOMConsumption_LT.DELETEALL(TRUE);
+      END;
+
+      IF IngredientColour_P <> '' THEN BEGIN
+        IF NOT ColoursAssigned_LT.GET(ProdBOMLine_PT."No.",IngredientColour_P) THEN
+          ERROR(Text003,IngredientColour_P);
+
+        ProdBOMCol_LT.RESET;
+        ProdBOMCol_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBOMLine_PT."Production BOM No.");
+        ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMLine_PT."Line No.");
+        ProdBOMCol_LT.SETRANGE("Model No.",ModelNo_P);
+        ProdBOMCol_LT.SETRANGE("Model Colour",ModelColour_P);
+        ProdBOMCol_LT.SETRANGE("Ingredient No.",ProdBOMLine_PT."No.");
+        IF ProdBOMCol_LT.FIND('-') THEN BEGIN
+          ProdBOMCol_LT."Ingredient Colour" := IngredientColour_P;
+          ProdBOMCol_LT.MODIFY;
+        END ELSE BEGIN
+          ProdBOMCol_LT.RESET;
+          ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBOMLine_PT."Production BOM No.");
+          IF ProdBOMCol_LT.FIND('+') THEN
+            LineNo_L := ProdBOMCol_LT."Line No." + 1
+          ELSE
+            LineNo_L := 1;
+
+          ProdBOMCol_LT.INIT;
+          ProdBOMCol_LT."Production BOM No." := ProdBOMLine_PT."Production BOM No.";
+          ProdBOMCol_LT."Line No."  := LineNo_L;
+          ProdBOMCol_LT.INSERT(TRUE);
+
+          ProdBOMCol_LT."Model No." := ModelNo_P;
+          ProdBOMCol_LT."Model Colour" := ModelColour_P;
+          ProdBOMCol_LT."Ingredient No." := ProdBOMLine_PT."No.";
+          ProdBOMCol_LT."Ingredient Colour" := IngredientColour_P;
+          ProdBOMCol_LT."Prod. BOM Line No. Base" := ProdBOMLine_PT."Line No.";
+          ProdBOMCol_LT.MODIFY;
+
+        END;
+      END ELSE BEGIN
+        ProdBOMCol_LT.RESET;
+        ProdBOMCol_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBOMLine_PT."Production BOM No.");
+        ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMLine_PT."Line No.");
+        ProdBOMCol_LT.SETRANGE("Model No.",ModelNo_P);
+        ProdBOMCol_LT.SETRANGE("Model Colour",ModelColour_P);
+        ProdBOMCol_LT.SETRANGE("Ingredient No.",ProdBOMLine_PT."No.");
+        ProdBOMCol_LT.DELETEALL(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateMatrixConsumption@1117300000(ProdBomNo_P@1117300006 : Code[20];Item_PT@1117300000 : Record 27;Colour_P@1117300001 : Code[35];VAR ProdBOMMatrix_PT@1117300003 : Record 5138664);
+    VAR
+      SizeRunsAss_LT@1117300002 : Record 5079206;
+      ProdBOMCol_LT@1117300005 : Record 5138662;
+      ProdBOMSize_LT@1117300014 : Record 5138663;
+      ProdBOMBase_LT@1117300015 : Record 99000772;
+      ProdBOMConsumption_LT@1117300017 : Record 5138665;
+      LineNo_L@1117300004 : Integer;
+      RecRef_L@1117300010 : RecordRef;
+      RecRefSizes_L@1117300012 : RecordRef;
+      FieldRef_L@1117300009 : FieldRef;
+      i_L@1117300011 : Integer;
+      TmpQty_L@1117300008 : Decimal;
+      EntrySize_L@1117300013 : Integer;
+      SizeAssignedTmp_LT@1117300016 : TEMPORARY Record 5079208;
+      Item_LT@5079200 : Record 27;
+      ConsumptionFound_L@5079210 : Boolean;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code10=>Code35
+      SizeRunsAss_LT.RESET;
+      SizeRunsAss_LT.SETCURRENTKEY("Item No.");
+      SizeRunsAss_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF SizeRunsAss_LT.FINDSET THEN BEGIN
+        LineNo_L := 0;
+        REPEAT
+          LineNo_L :=  LineNo_L + 1;
+          ProdBOMMatrix_PT.INIT;
+
+          // BEDAV USC 15.07.15 prüfen ob dem Größengang Komponenten zugeordnet wurden...
+          // statt: CreateSizeLine(Item_PT."No.",Colour_P,SizeRunsAss_LT."Size Run",ProdBOMMatrix_PT,LineNo_L,RecRefSizes_L);
+          ProdBOMSize_LT.RESET;
+          ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+          ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+          ProdBOMSize_LT.SETRANGE("Model No.",Item_PT."No.");
+          ProdBOMSize_LT.SETRANGE("Model Size Run",SizeRunsAss_LT."Size Run");
+          IF NOT ProdBOMSize_LT.ISEMPTY THEN
+            CreateSizeLine(Item_PT."No.",Colour_P,SizeRunsAss_LT."Size Run",ProdBOMMatrix_PT,LineNo_L,RecRefSizes_L);
+          // ...BEDAV USC 15.07.15
+
+          EntrySize_L := LineNo_L;
+
+          // Basisstückliste holen
+          ProdBOMBase_LT.RESET;
+          ProdBOMBase_LT.SETCURRENTKEY("Production BOM No.","Base BOM");
+          ProdBOMBase_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+          ProdBOMBase_LT.SETRANGE("Base BOM",TRUE);
+          IF ProdBOMBase_LT.FINDSET THEN BEGIN
+            REPEAT
+              // Komponentenfarbe für Modell Farbe suchen
+              ProdBOMCol_LT.RESET;
+              ProdBOMCol_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+              ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+              ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMBase_LT."Line No.");
+              ProdBOMCol_LT.SETRANGE("Model No.",Item_PT."No.");
+              ProdBOMCol_LT.SETRANGE("Model Colour",Colour_P);
+              ProdBOMCol_LT.SETRANGE("Ingredient No.",ProdBOMBase_LT."No.");
+              IF ProdBOMCol_LT.FINDSET THEN BEGIN
+                REPEAT
+                  // Komponentengrößen suchen
+                  ProdBOMSize_LT.RESET;
+                  ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+                  ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+                  ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMBase_LT."Line No.");
+                  ProdBOMSize_LT.SETRANGE("Model No.",Item_PT."No.");
+                  ProdBOMSize_LT.SETRANGE("Model Size Run",SizeRunsAss_LT."Size Run");
+                  ProdBOMSize_LT.SETRANGE("Ingredient No.",ProdBOMCol_LT."Ingredient No.");
+                  IF ProdBOMSize_LT.FINDSET THEN BEGIN
+                    SizeAssignedTmp_LT.DELETEALL;
+                    REPEAT
+                      IF NOT SizeAssignedTmp_LT.GET(ProdBOMSize_LT."Ingredient Size Run",ProdBOMSize_LT."Ingredient Size") THEN BEGIN
+                        SizeAssignedTmp_LT.INIT;
+                        SizeAssignedTmp_LT."Size Run" := ProdBOMSize_LT."Ingredient Size Run";
+                        SizeAssignedTmp_LT.Size := ProdBOMSize_LT."Ingredient Size";
+                        SizeAssignedTmp_LT.INSERT;
+
+                        LineNo_L :=  LineNo_L + 1;
+                        ProdBOMMatrix_PT.INIT;
+                        ProdBOMMatrix_PT."Entry No." := LineNo_L;
+                        ProdBOMMatrix_PT.INSERT;
+
+                        ProdBOMMatrix_PT."Model No." := ProdBOMCol_LT."Model No.";
+                        ProdBOMMatrix_PT."Model Colour" := ProdBOMCol_LT."Model Colour";
+                        ProdBOMMatrix_PT."Model Size Run" := SizeRunsAss_LT."Size Run";
+                        ProdBOMMatrix_PT."Line Type" := ProdBOMMatrix_PT."Line Type"::Component;
+                        ProdBOMMatrix_PT."Entry No. Size" := EntrySize_L;
+
+                        ProdBOMMatrix_PT."Ingredient No." := ProdBOMCol_LT."Ingredient No.";
+                        Item_LT.GET(ProdBOMMatrix_PT."Ingredient No.");
+                        ProdBOMMatrix_PT."Ingredient No. 2" := Item_LT."No. 2";
+
+                        ProdBOMMatrix_PT."Ingredient Size Run" := ProdBOMSize_LT."Ingredient Size Run";
+                        ProdBOMMatrix_PT."Ingredient Size" := ProdBOMSize_LT."Ingredient Size";
+                        ProdBOMMatrix_PT."Ingredient Colour" := ProdBOMCol_LT."Ingredient Colour";
+
+                        // Prüfen das Variante angelegt, da sonst bei Variantenstückliste Fehler
+                        // Über boolean kennzeichen das Varianten fehlen!
+
+                        ProdBOMMatrix_PT."Prod. BOM No." := ProdBOMCol_LT."Production BOM No.";
+                        ProdBOMMatrix_PT."Prod. BOM Line No." := ProdBOMCol_LT."Prod. BOM Line No. Base";
+                        ProdBOMMatrix_PT."Ingredient Unit of Measure" := ProdBOMBase_LT."Unit of Measure Code";
+                        ProdBOMMatrix_PT.MODIFY;
+
+                        // Komponentenverbrauch berechnen
+                        ProdBOMConsumption_LT.RESET;
+                        ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+                        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBOMBase_LT."Production BOM No.");
+                        ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMBase_LT."Line No.");
+                        ProdBOMConsumption_LT.SETRANGE("Model No.",ProdBOMCol_LT."Model No.");
+                        ProdBOMConsumption_LT.SETRANGE("Model Size Run",SizeRunsAss_LT."Size Run");
+                        ProdBOMConsumption_LT.SETRANGE("Model Colour",ProdBOMCol_LT."Model Colour");
+                        ProdBOMConsumption_LT.SETRANGE("Ingredient No.",ProdBOMCol_LT."Ingredient No.");
+                        ProdBOMConsumption_LT.SETRANGE("Ingredient Size Run",ProdBOMSize_LT."Ingredient Size Run");
+                        ProdBOMConsumption_LT.SETRANGE("Ingredient Size",ProdBOMSize_LT."Ingredient Size");
+                        ProdBOMConsumption_LT.SETRANGE("Ingredient Colour",ProdBOMCol_LT."Ingredient Colour");
+
+                        RecRef_L.GETTABLE(ProdBOMMatrix_PT);
+                        FOR i_L := ProdBOMMatrix_PT.FIELDNO("Field 1") TO ProdBOMMatrix_PT.FIELDNO("Field 20") DO BEGIN
+                          ProdBOMConsumption_LT.SETRANGE("Model Size",FORMAT(RecRefSizes_L.FIELD(i_L)));
+                          IF ProdBOMConsumption_LT.FIND('-') THEN BEGIN
+                            TmpQty_L := 0;
+                            REPEAT
+                              TmpQty_L := TmpQty_L + ProdBOMConsumption_LT.Consumption;
+                            UNTIL ProdBOMConsumption_LT.NEXT = 0;
+
+                            IF TmpQty_L <> 0 THEN BEGIN
+                              FieldRef_L := RecRef_L.FIELD(i_L);
+                              FieldRef_L.VALUE(FORMAT(TmpQty_L));
+                              RecRef_L.MODIFY;
+                            END;
+                          END;
+                        END;
+                      END;
+                    UNTIL ProdBOMSize_LT.NEXT = 0;
+                  END;
+                UNTIL ProdBOMCol_LT.NEXT = 0;
+              END;
+            UNTIL ProdBOMBase_LT.NEXT = 0;
+          END;
+        UNTIL SizeRunsAss_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE MarixConsumptionInsertConsumpt@1117300005(VAR CurrentProdBOMMatrixBuffer_PT@1117300003 : Record 5138664;VAR ProdBOMMatrixBuffer_PT@1117300002 : Record 5138664;FildNoSize_P@1117300000 : Integer;Consumption_P@1117300001 : Text[30]);
+    VAR
+      SizesAssigned_LT@1117300006 : Record 5079208;
+      ProdBOMConsumption_LT@1117300007 : Record 5138665;
+      SizeModel_L@1117300004 : Code[10];
+      RecRef_L@1117300005 : RecordRef;
+      LineNo_L@1117300008 : Integer;
+      DecConsumption_L@1117300009 : Decimal;
+    BEGIN
+      CLEAR(SizeModel_L);
+      ProdBOMMatrixBuffer_PT.GET(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
+      RecRef_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+      EVALUATE(SizeModel_L,FORMAT(RecRef_L.FIELD(FildNoSize_P)));
+
+      IF Consumption_P <> '' THEN BEGIN
+        CLEAR(DecConsumption_L);
+        IF NOT EVALUATE(DecConsumption_L,Consumption_P) THEN
+          ERROR(Text004);
+
+        IF NOT SizesAssigned_LT.GET(CurrentProdBOMMatrixBuffer_PT."Model Size Run",SizeModel_L) THEN
+          ERROR(Text002,SizeModel_L,CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+
+        ProdBOMConsumption_LT.RESET;
+        ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+        ProdBOMConsumption_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMConsumption_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Model Size",SizeModel_L);
+        ProdBOMConsumption_LT.SETRANGE("Model Colour",CurrentProdBOMMatrixBuffer_PT."Model Colour");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient No.",CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size",CurrentProdBOMMatrixBuffer_PT."Ingredient Size");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Colour",CurrentProdBOMMatrixBuffer_PT."Ingredient Colour");
+        IF ProdBOMConsumption_LT.FIND('-') THEN BEGIN
+          ProdBOMConsumption_LT.Consumption := DecConsumption_L;
+          ProdBOMConsumption_LT.MODIFY;
+        END ELSE BEGIN
+          ProdBOMConsumption_LT.RESET;
+          ProdBOMConsumption_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+          IF ProdBOMConsumption_LT.FIND('+') THEN
+            LineNo_L := ProdBOMConsumption_LT."Line No." + 1
+          ELSE
+            LineNo_L := 1;
+
+          ProdBOMConsumption_LT.INIT;
+          ProdBOMConsumption_LT."Production BOM No." := CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.";
+          ProdBOMConsumption_LT."Line No." := LineNo_L;
+          ProdBOMConsumption_LT.INSERT(TRUE);
+
+          ProdBOMConsumption_LT."Model No." := CurrentProdBOMMatrixBuffer_PT."Model No.";
+          ProdBOMConsumption_LT."Model Size Run" := CurrentProdBOMMatrixBuffer_PT."Model Size Run";
+          ProdBOMConsumption_LT."Model Size" := SizeModel_L;
+          ProdBOMConsumption_LT."Model Colour" := CurrentProdBOMMatrixBuffer_PT."Model Colour";
+          ProdBOMConsumption_LT."Ingredient No." := CurrentProdBOMMatrixBuffer_PT."Ingredient No.";
+          ProdBOMConsumption_LT."Ingredient Size Run" := CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run";
+          ProdBOMConsumption_LT."Ingredient Size" := CurrentProdBOMMatrixBuffer_PT."Ingredient Size";
+          ProdBOMConsumption_LT."Ingredient Colour" := CurrentProdBOMMatrixBuffer_PT."Ingredient Colour";
+          ProdBOMConsumption_LT."Prod. BOM Line No. Base" := CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.";
+          ProdBOMConsumption_LT.Consumption := DecConsumption_L;
+          ProdBOMConsumption_LT.MODIFY;
+        END;
+      END ELSE BEGIN
+        ProdBOMConsumption_LT.RESET;
+        ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",CurrentProdBOMMatrixBuffer_PT."Prod. BOM Line No.");
+        ProdBOMConsumption_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMConsumption_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Model Size",SizeModel_L);
+        ProdBOMConsumption_LT.SETRANGE("Model Colour",CurrentProdBOMMatrixBuffer_PT."Model Colour");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient No.",CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Size",CurrentProdBOMMatrixBuffer_PT."Ingredient Size");
+        ProdBOMConsumption_LT.SETRANGE("Ingredient Colour",CurrentProdBOMMatrixBuffer_PT."Ingredient Colour");
+        ProdBOMConsumption_LT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE CreateSizeLine@1117300002(ItemNo_P@1117300007 : Code[20];Colour_P@1117300008 : Code[35];SizeRun_P@1117300000 : Code[10];VAR ProdBOMMatrixBuffer_PT@1117300001 : Record 5138664;LineNo_P@1117300002 : Integer;VAR RecRefSizes_P@1117300010 : RecordRef);
+    VAR
+      SizesAss_LT@1117300003 : Record 5079208;
+      ItemVariant_LT@1117300009 : Record 5401;
+      RecRef_L@1117300004 : RecordRef;
+      FieldRef_L@1117300006 : FieldRef;
+      NextFieldNo_L@1117300005 : Integer;
+    BEGIN
+      // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35
+      SizesAss_LT.RESET;
+      SizesAss_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+      SizesAss_LT.SETRANGE("Size Run",SizeRun_P);
+      IF SizesAss_LT.FIND('-') THEN BEGIN
+        ProdBOMMatrixBuffer_PT."Entry No." := LineNo_P;
+        ProdBOMMatrixBuffer_PT."Line Type" := ProdBOMMatrixBuffer_PT."Line Type"::Size;
+        ProdBOMMatrixBuffer_PT."Model No." := ItemNo_P;
+        ProdBOMMatrixBuffer_PT."Model Colour" := Colour_P;
+        ProdBOMMatrixBuffer_PT."Model Size Run" := SizeRun_P;
+
+        RecRef_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+        NextFieldNo_L := ProdBOMMatrixBuffer_PT.FIELDNO("Field 1");
+
+        REPEAT
+          ItemVariant_LT.RESET;
+          ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run");
+          ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+          ItemVariant_LT.SETRANGE("Size Run",SizeRun_P);
+          ItemVariant_LT.SETRANGE(Size,SizesAss_LT.Size);
+          IF ItemVariant_LT.FIND('-') THEN BEGIN
+
+            IF RecRef_L.FIELDEXIST(NextFieldNo_L) THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(NextFieldNo_L);
+              FieldRef_L.VALUE(SizesAss_LT.Size);
+            END;
+            NextFieldNo_L := NextFieldNo_L + 1;
+         END;
+        UNTIL SizesAss_LT.NEXT = 0;
+        RecRef_L.INSERT;
+      END;
+
+      RecRefSizes_P := RecRef_L;
+    END;
+
+    PROCEDURE CheckIfFieldEditable@1117300008(VAR CurrentProdBOMMatrixBuffer_PT@1117300002 : Record 5138664;VAR ProdBOMMatrixBuffer_PT@1117300001 : Record 5138664;FildNoSize_P@1117300000 : Integer) : Boolean;
+    VAR
+      RecRef_L@1117300003 : RecordRef;
+      TmpSize_L@1117300004 : Code[10];
+    BEGIN
+      IF CurrentProdBOMMatrixBuffer_PT."Line Type" = CurrentProdBOMMatrixBuffer_PT."Line Type"::Size THEN
+        EXIT(FALSE);
+
+      IF ProdBOMMatrixBuffer_PT.GET(CurrentProdBOMMatrixBuffer_PT."Entry No. Size") THEN BEGIN;
+        RecRef_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+        EVALUATE(TmpSize_L,FORMAT(RecRef_L.FIELD(FildNoSize_P)));
+        IF TmpSize_L <> '' THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE CreateProdBOMVariant@1117300001(ProdBOMHeader_PT@1117300000 : Record 99000771);
+    VAR
+      ProdBOMLine_LT@1117300001 : Record 99000772;
+      ProdBOMLineVariant_LT@1117300004 : Record 99000772;
+      ProdBOMConsumption_LT@1117300002 : Record 5138665;
+      ModelVariant_LT@1117300005 : Record 5401;
+      IngredientVariant_LT@1117300006 : Record 5401;
+      LineNo_L@1117300003 : Integer;
+      F_L@1117300007 : Dialog;
+      I_L@1117300008 : Integer;
+      Ges_L@1117300009 : Integer;
+      Text01_L@1117300010 : TextConst 'DEU=Erstelle Variantenstücklisten   \;ENU=Create Variant Piece List        \';
+      Text02_L@1117300011 : TextConst 'DEU=Komponente #1###################\;ENU=Element        #1###################\';
+    BEGIN
+      // Löschen der bestehenden Variantenstückliste
+      ProdBOMLine_LT.RESET;
+      ProdBOMLine_LT.SETCURRENTKEY("Production BOM No.","Base BOM");
+      ProdBOMLine_LT.SETRANGE("Production BOM No.",ProdBOMHeader_PT."No.");
+      ProdBOMLine_LT.SETRANGE("Base BOM",FALSE);
+      ProdBOMLine_LT.DELETEALL(TRUE);
+
+      ProdBOMLine_LT.RESET;
+      ProdBOMLine_LT.SETRANGE("Production BOM No.",ProdBOMHeader_PT."No.");
+      IF ProdBOMLine_LT.FIND('+') THEN
+        LineNo_L := ProdBOMLine_LT."Line No."
+      ELSE
+        LineNo_L := 0;
+
+      // Schreiben der Variantenstücklisten; über Basisstückliste gehen damit nur DIESE Komponenten eingetragen werden
+      // (wenn Verbrauchsmatrix nicht aktuell sein sollte)
+      ProdBOMLine_LT.RESET;
+      ProdBOMLine_LT.SETCURRENTKEY("Production BOM No.","Base BOM");
+      ProdBOMLine_LT.SETRANGE("Production BOM No.",ProdBOMHeader_PT."No.");
+      ProdBOMLine_LT.SETRANGE("Base BOM",TRUE);
+      IF ProdBOMLine_LT.FIND('-') THEN BEGIN
+        F_L.OPEN(Text01_L +
+                 Text02_L +
+                 '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+        Ges_L := ProdBOMLine_LT.COUNT;
+
+        REPEAT
+          I_L := I_L + 1;
+          F_L.UPDATE(1,ProdBOMLine_LT."No.");
+          F_L.UPDATE(2,ROUND(I_L / Ges_L * 10000,1));
+
+          ProdBOMConsumption_LT.RESET;
+          ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+          ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBOMLine_LT."Production BOM No.");
+          ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMLine_LT."Line No.");
+          IF ProdBOMConsumption_LT.FIND('-') THEN BEGIN
+            REPEAT
+              LineNo_L := LineNo_L + 1;
+
+              ProdBOMLineVariant_LT.INIT;
+              ProdBOMLineVariant_LT."Production BOM No." := ProdBOMLine_LT."Production BOM No.";
+              ProdBOMLineVariant_LT."Version Code" := '';
+              ProdBOMLineVariant_LT."Line No." := LineNo_L;
+              ProdBOMLineVariant_LT.INSERT(TRUE);
+
+              ProdBOMLineVariant_LT.VALIDATE(Type,ProdBOMLine_LT.Type);
+              ProdBOMLineVariant_LT."Prod. BOM Line No. Base" := ProdBOMLine_LT."Line No.";
+
+              ProdBOMLineVariant_LT.VALIDATE("No.",ProdBOMConsumption_LT."Ingredient No.");
+              ProdBOMLineVariant_LT."Ingredient Colour" := ProdBOMConsumption_LT."Ingredient Colour";
+              ProdBOMLineVariant_LT."Ingredient Size Run" := ProdBOMConsumption_LT."Ingredient Size Run";
+              ProdBOMLineVariant_LT."Ingredient Size" := ProdBOMConsumption_LT."Ingredient Size";
+
+              IngredientVariant_LT.RESET;
+              IngredientVariant_LT.SETCURRENTKEY("Item No.");
+              IngredientVariant_LT.SETRANGE("Item No.",ProdBOMConsumption_LT."Ingredient No.");
+              IngredientVariant_LT.SETRANGE("Size Run",ProdBOMConsumption_LT."Ingredient Size Run");
+              IngredientVariant_LT.SETRANGE(Size,ProdBOMConsumption_LT."Ingredient Size");
+              IngredientVariant_LT.SETRANGE(Colour,ProdBOMConsumption_LT."Ingredient Colour");
+              IngredientVariant_LT.FIND('-');
+              ProdBOMLineVariant_LT."Variant Code" := IngredientVariant_LT.Code;
+
+              ProdBOMLineVariant_LT.VALIDATE("Unit of Measure Code",ProdBOMLine_LT."Unit of Measure Code");
+              ProdBOMLineVariant_LT.VALIDATE(Quantity,ProdBOMConsumption_LT.Consumption);
+              ProdBOMLineVariant_LT.VALIDATE("Quantity per",ProdBOMConsumption_LT.Consumption);
+
+              ProdBOMLineVariant_LT.VALIDATE("Model No.",ProdBOMConsumption_LT."Model No.");
+              ProdBOMLineVariant_LT."Model Colour" := ProdBOMConsumption_LT."Model Colour";
+              ProdBOMLineVariant_LT."Model Size Run" := ProdBOMConsumption_LT."Model Size Run";
+              ProdBOMLineVariant_LT."Model Size" := ProdBOMConsumption_LT."Model Size";
+
+              ModelVariant_LT.RESET;
+              ModelVariant_LT.SETCURRENTKEY("Item No.");
+              ModelVariant_LT.SETRANGE("Item No.",ProdBOMConsumption_LT."Model No.");
+              ModelVariant_LT.SETRANGE("Size Run",ProdBOMConsumption_LT."Model Size Run");
+              ModelVariant_LT.SETRANGE(Size,ProdBOMConsumption_LT."Model Size");
+              ModelVariant_LT.SETRANGE(Colour,ProdBOMConsumption_LT."Model Colour");
+              ModelVariant_LT.FIND('-');
+              ProdBOMLineVariant_LT."Model Variant" := ModelVariant_LT.Code;
+              ProdBOMLineVariant_LT."Will Be Provided" := ProdBOMLine_LT."Will Be Provided";    // beterna MTH 25.07.18
+              ProdBOMLineVariant_LT.MODIFY;
+
+            UNTIL ProdBOMConsumption_LT.NEXT = 0;
+          END;
+        UNTIL ProdBOMLine_LT.NEXT = 0;
+        F_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CheckIfFieldConsumptEditable@1117300003(VAR CurrentProdBOMMatrixBuffer_PT@1117300002 : Record 5138664;VAR ProdBOMMatrixBuffer_PT@1117300001 : Record 5138664;FildNoSize_P@1117300000 : Integer) : Boolean;
+    VAR
+      TmpSize_L@1117300003 : Code[10];
+      RecRef_L@1117300004 : RecordRef;
+      ModelVariant_LT@1117300005 : Record 5401;
+      ProdBOMSize_LT@1117300006 : Record 5138663;
+    BEGIN
+      IF CurrentProdBOMMatrixBuffer_PT."Line Type" = CurrentProdBOMMatrixBuffer_PT."Line Type"::Size THEN
+        EXIT(FALSE);
+
+      IF ProdBOMMatrixBuffer_PT.GET(CurrentProdBOMMatrixBuffer_PT."Entry No. Size") THEN BEGIN;
+        RecRef_L.GETTABLE(ProdBOMMatrixBuffer_PT);
+        EVALUATE(TmpSize_L,FORMAT(RecRef_L.FIELD(FildNoSize_P)));
+        IF TmpSize_L = '' THEN
+          EXIT(FALSE);
+
+        // Modellvariante vorhanden?
+        ModelVariant_LT.RESET;
+        ModelVariant_LT.SETCURRENTKEY("Item No.");
+        ModelVariant_LT.SETRANGE("Item No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ModelVariant_LT.SETRANGE("Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ModelVariant_LT.SETRANGE(Size,TmpSize_L);
+        ModelVariant_LT.SETRANGE(Colour,CurrentProdBOMMatrixBuffer_PT."Model Colour");
+        IF NOT ModelVariant_LT.FIND('-') THEN
+          EXIT(FALSE);
+
+        // ist Materialgröße der Modellgröße überhaupt zugeordnet?
+        ProdBOMSize_LT.RESET;
+        ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Model No.");
+        ProdBOMSize_LT.SETRANGE("Production BOM No.",CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
+        ProdBOMSize_LT.SETRANGE("Model No.",CurrentProdBOMMatrixBuffer_PT."Model No.");
+        ProdBOMSize_LT.SETRANGE("Model Size Run",CurrentProdBOMMatrixBuffer_PT."Model Size Run");
+        ProdBOMSize_LT.SETRANGE("Model Size",TmpSize_L);
+        ProdBOMSize_LT.SETRANGE("Ingredient No.",CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
+        ProdBOMSize_LT.SETRANGE("Ingredient Size Run",CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
+        ProdBOMSize_LT.SETRANGE("Ingredient Size",CurrentProdBOMMatrixBuffer_PT."Ingredient Size");
+        IF NOT ProdBOMSize_LT.FIND('-') THEN
+          EXIT(FALSE)
+        ELSE
+          EXIT(TRUE);
+
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE "---KomfortFunktionen---"@1117300010();
+    BEGIN
+    END;
+
+    PROCEDURE InitConsumptionFromBaseBOM@1117300012(ProdBomNo_P@1117300004 : Code[20];ModelNo_P@1117300000 : Code[20];ModelColour_P@1117300001 : Code[35]);
+    VAR
+      ModelVariant_LT@1117300002 : Record 5401;
+      ProdBOMSize_LT@1117300003 : Record 5138663;
+      ProdBOMCol_LT@1117300008 : Record 5138662;
+      ProdBomLine_LT@1117300005 : Record 99000772;
+      ProdBOMConsumption_LT@1117300006 : Record 5138665;
+      ProdBOMConsumptionExists_LT@1117300009 : Record 5138665;
+      LineNo_L@1117300007 : Integer;
+    BEGIN
+      // BEDAV USC 03.11.15 ModelColour_P Code10=>Code35
+      // aus Basisstückliste Komponentenmengen übertragen als Vorschlag
+
+      // bestehenden Verbrauch löschen
+      ProdBOMConsumption_LT.RESET;
+      ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Colour");
+      ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+      ProdBOMConsumption_LT.SETRANGE("Model No.",ModelNo_P);
+      ProdBOMConsumption_LT.SETRANGE("Model Colour",ModelColour_P);
+      ProdBOMConsumption_LT.DELETEALL;
+
+      ModelVariant_LT.RESET;
+      ModelVariant_LT.SETCURRENTKEY("Item No.",Colour);
+      ModelVariant_LT.SETRANGE("Item No.",ModelNo_P);
+      ModelVariant_LT.SETRANGE(Colour,ModelColour_P);
+      IF ModelVariant_LT.FIND('-') THEN BEGIN
+        ProdBOMConsumption_LT.RESET;
+        ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+        IF ProdBOMConsumption_LT.FIND('+') THEN
+          LineNo_L := ProdBOMConsumption_LT."Line No." + 1
+        ELSE
+          LineNo_L := 1;
+
+        REPEAT
+          ProdBOMSize_LT.RESET;
+          ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Size Run","Model Size");
+          ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+          ProdBOMSize_LT.SETRANGE("Model No.",ModelVariant_LT."Item No.");
+          ProdBOMSize_LT.SETRANGE("Model Size Run",ModelVariant_LT."Size Run");
+          ProdBOMSize_LT.SETRANGE("Model Size",ModelVariant_LT.Size);
+          IF ProdBOMSize_LT.FIND('-') THEN BEGIN
+            REPEAT
+              ProdBOMCol_LT.RESET;
+              ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBOMSize_LT."Production BOM No.");
+              ProdBOMCol_LT.SETRANGE("Model No.",ProdBOMSize_LT."Model No.");
+              ProdBOMCol_LT.SETRANGE("Model Colour",ModelColour_P);
+              ProdBOMCol_LT.SETRANGE("Ingredient No.",ProdBOMSize_LT."Ingredient No.");
+              ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMSize_LT."Prod. BOM Line No. Base");
+              IF ProdBOMCol_LT.FIND('-') THEN BEGIN
+                REPEAT
+                  ProdBomLine_LT.RESET;
+                  ProdBomLine_LT.SETRANGE("Production BOM No.",ProdBOMSize_LT."Production BOM No.");
+
+                  ProdBomLine_LT.SETRANGE("Line No.",ProdBOMSize_LT."Prod. BOM Line No. Base");
+                  IF ProdBomLine_LT.FIND('-') THEN BEGIN
+                    // doppelte Zeilen vermeiden wenn Komp. dopplet (in 2 Farben) vorkommt...
+                    ProdBOMConsumptionExists_LT.RESET;
+                    ProdBOMConsumptionExists_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Colour");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Production BOM No.",ProdBomLine_LT."Production BOM No.");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Prod. BOM Line No. Base",ProdBomLine_LT."Line No.");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Model No.",ProdBOMSize_LT."Model No.");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Model Size Run",ProdBOMSize_LT."Model Size Run");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Model Size",ProdBOMSize_LT."Model Size");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Model Colour",ModelColour_P);
+                    ProdBOMConsumptionExists_LT.SETRANGE("Ingredient No.",ProdBOMSize_LT."Ingredient No.");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Ingredient Size Run",ProdBOMSize_LT."Ingredient Size Run");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Ingredient Size",ProdBOMSize_LT."Ingredient Size");
+                    ProdBOMConsumptionExists_LT.SETRANGE("Ingredient Colour",ProdBOMCol_LT."Ingredient Colour");
+                    IF NOT ProdBOMConsumptionExists_LT.FIND('-') THEN BEGIN
+                      ProdBOMConsumption_LT.INIT;
+                      ProdBOMConsumption_LT."Production BOM No." := ProdBomLine_LT."Production BOM No.";
+                      ProdBOMConsumption_LT."Line No." := LineNo_L;
+                      ProdBOMConsumption_LT.INSERT(TRUE);
+
+                      ProdBOMConsumption_LT."Model No." := ProdBOMSize_LT."Model No.";
+                      ProdBOMConsumption_LT."Model Size Run" := ProdBOMSize_LT."Model Size Run";
+                      ProdBOMConsumption_LT."Model Size" := ProdBOMSize_LT."Model Size";
+                      ProdBOMConsumption_LT."Model Colour" := ModelColour_P;
+                      ProdBOMConsumption_LT."Ingredient No." := ProdBOMSize_LT."Ingredient No.";
+                      ProdBOMConsumption_LT."Ingredient Size Run" := ProdBOMSize_LT."Ingredient Size Run";
+                      ProdBOMConsumption_LT."Ingredient Size" := ProdBOMSize_LT."Ingredient Size";
+                      ProdBOMConsumption_LT."Ingredient Colour" := ProdBOMCol_LT."Ingredient Colour";
+                      ProdBOMConsumption_LT."Prod. BOM Line No. Base" := ProdBomLine_LT."Line No.";
+                      ProdBOMConsumption_LT.Consumption := ProdBomLine_LT."Quantity per";
+                      ProdBOMConsumption_LT.MODIFY;
+                    END;
+                  END;
+                  LineNo_L := LineNo_L + 1
+                UNTIL ProdBOMCol_LT.NEXT = 0;
+              END;
+              LineNo_L := LineNo_L + 1;
+            UNTIL ProdBOMSize_LT.NEXT = 0;
+          END;
+        UNTIL ModelVariant_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InitIngridSizeIfOnlyOneSize@1117300014(ProdBomHeader_PT@1117300000 : Record 99000771);
+    VAR
+      ProdBOMLine_LT@1117300001 : Record 99000772;
+      SizeRunsAss_LT@1117300003 : Record 5079206;
+      SizesAss_LT@1117300004 : Record 5079208;
+      ModelSizeRunsAss_LT@1117300002 : Record 5079206;
+      ModelSizesAss_LT@1117300005 : Record 5079208;
+      ItemVariant_LT@1117300006 : Record 5401;
+      ProdBOMSize_LT@1117300007 : Record 5138663;
+      LineNo_L@1117300008 : Integer;
+    BEGIN
+      // wenn Komponenten nur eine Größe haben, dann diese sofort zurodnen
+      ProdBOMLine_LT.RESET;
+      ProdBOMLine_LT.SETCURRENTKEY("Production BOM No.","Base BOM");
+      ProdBOMLine_LT.SETRANGE("Production BOM No.",ProdBomHeader_PT."No.");
+      ProdBOMLine_LT.SETRANGE("Base BOM",TRUE);
+      ProdBOMLine_LT.SETRANGE(Type,ProdBOMLine_LT.Type::Item);
+      IF ProdBOMLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SizeRunsAss_LT.RESET;
+          SizeRunsAss_LT.SETCURRENTKEY("Item No.");
+          SizeRunsAss_LT.SETRANGE("Item No.",ProdBOMLine_LT."No.");
+          SizeRunsAss_LT.FIND('-');
+
+          SizesAss_LT.RESET;
+          SizesAss_LT.SETRANGE("Size Run",SizeRunsAss_LT."Size Run");
+          IF SizesAss_LT.COUNT = 1 THEN BEGIN
+            SizesAss_LT.FIND('-');
+            ModelSizeRunsAss_LT.RESET;
+            ModelSizeRunsAss_LT.SETCURRENTKEY("Item No.");
+            ModelSizeRunsAss_LT.SETRANGE("Item No.",ProdBomHeader_PT."Model No.");
+            IF ModelSizeRunsAss_LT.FIND('-') THEN BEGIN
+              REPEAT
+                ModelSizesAss_LT.RESET;
+                ModelSizesAss_LT.SETRANGE("Size Run",ModelSizeRunsAss_LT."Size Run");
+                IF ModelSizesAss_LT.FIND('-') THEN BEGIN
+                  REPEAT
+                    ItemVariant_LT.RESET;
+                    ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run");
+                    ItemVariant_LT.SETRANGE("Item No.",ModelSizeRunsAss_LT."Item No.");
+                    ItemVariant_LT.SETRANGE("Size Run",ModelSizeRunsAss_LT."Size Run");
+                    ItemVariant_LT.SETRANGE(Size,ModelSizesAss_LT.Size);
+                    IF ItemVariant_LT.FIND('-') THEN BEGIN
+
+                      ProdBOMSize_LT.RESET;
+                      ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+                      ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBomHeader_PT."No.");
+                      ProdBOMSize_LT.SETRANGE("Model No.",ModelSizeRunsAss_LT."Item No.");
+                      ProdBOMSize_LT.SETRANGE("Model Size Run",ModelSizeRunsAss_LT."Size Run");
+                      ProdBOMSize_LT.SETRANGE("Model Size",ModelSizesAss_LT.Size);
+                      ProdBOMSize_LT.SETRANGE("Ingredient No.",ProdBOMLine_LT."No.");
+                      ProdBOMSize_LT.SETRANGE("Ingredient Size Run",SizesAss_LT.Size);
+                      ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMLine_LT."Line No.");
+                      IF ProdBOMSize_LT.FIND('-') THEN BEGIN
+                        ProdBOMSize_LT."Ingredient Size" := SizesAss_LT.Size;
+                        ProdBOMSize_LT.MODIFY;
+                      END ELSE BEGIN
+                        ProdBOMSize_LT.RESET;
+                        ProdBOMSize_LT.SETRANGE("Production BOM No.",ProdBomHeader_PT."No.");
+                        IF ProdBOMSize_LT.FIND('+') THEN
+                          LineNo_L := ProdBOMSize_LT."Line No." + 1
+                        ELSE
+                          LineNo_L := 1;
+
+                        ProdBOMSize_LT.INIT;
+                        ProdBOMSize_LT."Production BOM No." := ProdBomHeader_PT."No.";
+                        ProdBOMSize_LT."Line No." := LineNo_L;
+                        ProdBOMSize_LT.INSERT(TRUE);
+                        ProdBOMSize_LT."Model No." := ModelSizeRunsAss_LT."Item No.";
+                        ProdBOMSize_LT."Model Size Run" := ModelSizeRunsAss_LT."Size Run";
+                        ProdBOMSize_LT."Model Size" := ModelSizesAss_LT.Size;
+                        ProdBOMSize_LT."Ingredient No." := ProdBOMLine_LT."No.";
+                        ProdBOMSize_LT."Ingredient Size Run" := SizeRunsAss_LT."Size Run";
+                        ProdBOMSize_LT."Ingredient Size" := SizesAss_LT.Size;
+                        ProdBOMSize_LT."Prod. BOM Line No. Base" := ProdBOMLine_LT."Line No.";
+                        ProdBOMSize_LT.MODIFY;
+                      END;
+                    END;
+                  UNTIL ModelSizesAss_LT.NEXT = 0;
+                END;
+              UNTIL ModelSizeRunsAss_LT.NEXT = 0;
+            END;
+          END;
+        UNTIL ProdBOMLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CopyConsumptionToOtherColour@1117300013(ProdBomNo_P@1117300001 : Code[20];ModelNo_P@1117300007 : Code[20];SourceModelColour_P@1117300000 : Code[35];CopyAtAllColours_P@1117300008 : Boolean);
+    VAR
+      ProdBOMConsumption_LT@1117300003 : Record 5138665;
+      ProdBOMCol_LT@1117300004 : Record 5138662;
+      NewProdBOMConsumption_LT@1117300005 : Record 5138665;
+      ProdBOMConsumptionDelte_LT@1117300009 : Record 5138665;
+      LineNo_L@1117300006 : Integer;
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+      ItemVariant_LT@5079200 : Record 5401;
+      F_L@1117300010 : Dialog;
+      I_L@1117300011 : Integer;
+      Ges_L@1117300012 : Integer;
+      Text01_L@1117300013 : TextConst 'DEU="Kopiere Verbrauch auf Farben ";ENU=Copy usage on colours';
+    BEGIN
+      // BEDAV USC 03.11.15 SourceModelColour_P Code10=>Code35
+
+      IF NOT CopyAtAllColours_P THEN BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",ModelNo_P);
+        ColoursAssigned_LT.SETFILTER("Colour Code",'<>%1',SourceModelColour_P);
+        MESSAGE(Text005);
+        IF PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK THEN
+          ColoursAssigned_LT.SETRANGE("Colour Code",ColoursAssigned_LT."Colour Code");
+      END ELSE BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",ModelNo_P);
+        ColoursAssigned_LT.SETFILTER("Colour Code",'<>%1',SourceModelColour_P);
+      END;
+
+      NewProdBOMConsumption_LT.RESET;
+      NewProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+      IF NewProdBOMConsumption_LT.FIND('+') THEN
+        LineNo_L := NewProdBOMConsumption_LT."Line No." + 1
+      ELSE
+        LineNo_L := 1;
+
+      ProdBOMConsumption_LT.RESET;
+      ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Colour");
+      ProdBOMConsumption_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+      ProdBOMConsumption_LT.SETRANGE("Model Colour",SourceModelColour_P);
+      IF ProdBOMConsumption_LT.FIND('-') THEN BEGIN
+        F_L.OPEN(Text01_L + '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+        Ges_L := ProdBOMConsumption_LT.COUNT;
+        REPEAT
+          I_L := I_L + 1;
+          F_L.UPDATE(1,ROUND(I_L / Ges_L * 10000,1));
+          IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF ColoursAssigned_LT."Colour Code" <> SourceModelColour_P THEN BEGIN
+                // bestehende Werte löschen
+                ProdBOMConsumptionDelte_LT.RESET;
+                ProdBOMConsumptionDelte_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Colour");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+                ProdBOMConsumptionDelte_LT.SETRANGE("Model No.",ColoursAssigned_LT."Item No.");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Model Colour",ColoursAssigned_LT."Colour Code");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Model Size",ProdBOMConsumption_LT."Model Size");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Ingredient No.",ProdBOMConsumption_LT."Ingredient No.");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Ingredient Size Run",ProdBOMConsumption_LT."Ingredient Size Run");
+                ProdBOMConsumptionDelte_LT.SETRANGE("Ingredient Size",ProdBOMConsumption_LT."Ingredient Size");
+
+                ProdBOMConsumptionDelte_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMConsumption_LT."Prod. BOM Line No. Base");
+                ProdBOMConsumptionDelte_LT.DELETEALL;
+
+                ProdBOMCol_LT.RESET;
+                ProdBOMCol_LT.SETCURRENTKEY("Production BOM No.","Model No.","Model Colour");
+                ProdBOMCol_LT.SETRANGE("Production BOM No.",ProdBomNo_P);
+                ProdBOMCol_LT.SETRANGE("Model No.",ColoursAssigned_LT."Item No.");
+                ProdBOMCol_LT.SETRANGE("Model Colour",ColoursAssigned_LT."Colour Code");
+                ProdBOMCol_LT.SETRANGE("Ingredient No.",ProdBOMConsumption_LT."Ingredient No.");
+
+                ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base",ProdBOMConsumption_LT."Prod. BOM Line No. Base");
+                IF ProdBOMCol_LT.FIND('-') THEN BEGIN
+                  // nur kopieren, wenn Variante für Zielfarbe vorhanden ist
+                  ItemVariant_LT.RESET;
+                  ItemVariant_LT.SETCURRENTKEY("Item No.",Colour);
+                  ItemVariant_LT.SETRANGE("Item No.",ProdBOMConsumption_LT."Model No.");
+                  ItemVariant_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
+                  ItemVariant_LT.SETRANGE("Size Run",ProdBOMConsumption_LT."Model Size Run");
+                  ItemVariant_LT.SETRANGE(Size,ProdBOMConsumption_LT."Model Size");
+                  IF NOT ItemVariant_LT.ISEMPTY THEN BEGIN
+                    NewProdBOMConsumption_LT.INIT;
+                    NewProdBOMConsumption_LT.TRANSFERFIELDS(ProdBOMConsumption_LT);
+                    NewProdBOMConsumption_LT."Line No." := LineNo_L;
+                    NewProdBOMConsumption_LT."Model Colour" := ColoursAssigned_LT."Colour Code";
+                    NewProdBOMConsumption_LT."Ingredient Colour" := ProdBOMCol_LT."Ingredient Colour";
+                    NewProdBOMConsumption_LT.INSERT(TRUE);
+                  END;
+                END;
+                LineNo_L := LineNo_L + 1;
+              END;
+            UNTIL ColoursAssigned_LT.NEXT = 0;
+          END;
+        UNTIL ProdBOMConsumption_LT.NEXT = 0;
+        F_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE InitializeColour@1117300015(ProductionHeader_PT@1117300006 : Record 99000771;ProductionBOMLine_PT@1117300000 : Record 99000772);
+    VAR
+      ProductionBOMLine_LT@1117300001 : Record 99000772;
+      ProdBOMCol_LT@1117300005 : Record 5138662;
+      ColoursAssignedBOM_LT@1117300007 : Record 5079216;
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+      DialogMgt_LC@1117300003 : Codeunit 5232540;
+      Text000_L@1117300004 : TextConst 'DEU=Farben initialisieren';
+    BEGIN
+      ColoursAssignedBOM_LT.RESET;
+      ColoursAssignedBOM_LT.SETRANGE(ColoursAssignedBOM_LT."Item No.", ProductionHeader_PT."Model No.");
+      IF ColoursAssignedBOM_LT.FIND('-') THEN BEGIN
+        DialogMgt_LC.OpenDialog(ColoursAssignedBOM_LT.COUNT,Text000_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(0);
+          ProductionBOMLine_LT.RESET;
+          ProductionBOMLine_LT.SETRANGE("Production BOM No.", ProductionHeader_PT."No.");
+          ProductionBOMLine_LT.SETRANGE(Type, ProductionBOMLine_LT.Type::Item);
+          ProductionBOMLine_LT.SETRANGE("Base BOM", TRUE);
+          IF ProductionBOMLine_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+            ColoursAssigned_LT.RESET;
+            ColoursAssigned_LT.SETRANGE("Item No.", ProductionBOMLine_LT."No.");
+            IF ColoursAssigned_LT.FINDFIRST AND (ColoursAssigned_LT.COUNT = 1) THEN
+              MatrixColourInsertColour(ProductionBOMLine_LT,
+                                       ColoursAssigned_LT."Colour Code",
+                                       ProductionHeader_PT."Model No.",
+                                       ColoursAssignedBOM_LT."Colour Code",
+                                       '');
+          UNTIL ProductionBOMLine_LT.NEXT=0;
+        UNTIL ColoursAssignedBOM_LT.NEXT=0;
+        DialogMgt_LC.CloseDialog();
+      END;
+    END;
+
+    BEGIN
+    {
+      offene Punkte
+      - Status wann darf geändert werden-->Varianten Stücklisten neu bestimmen!
+      - Komponentenvarianten prüfen ob Vorhanden bei Zuordnung (in Größenverbrauchstabelle) u. sonst anlegen
+      - bei ProdBOMLine immer auf Variante leer filtern bzw. mitgeben
+
+      BEDAV LT 24.03.15 div. Anpassunegn wenn gleicher Artikel mehrfach in Stückliste wegen verschiedenen Farben etc.
+      BEDAV LT 24.03.15 Modelnr.2 / Zutat Nr.2
+      BEDAV LT 24.03.15 neue Fkt. InitializeColour
+      BEDAV USC 15.07.15 aus BrandsFashion ⁿbernommen:
+                        CreateMatrixSize mehrere Größengänge für Zutat beachten
+                        CreateMatrixConsumption nur Größenzeilen schreiben wenn Größenmatrix für aktuellen Größengang gefüllt ist
+      BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

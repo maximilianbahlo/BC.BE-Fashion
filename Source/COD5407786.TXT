@@ -1,0 +1,64 @@
+﻿OBJECT Codeunit 5407786 T_7311_WhseJnlLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.08.19;
+    Time=07:51:10;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,7311,OnBeforeCheckTemplateName)]
+    LOCAL PROCEDURE OnBeforeCheckTemplateName@5079201(VAR JnlTemplateName@5079200 : Code[10];VAR JnlBatchName@5079201 : Code[10];VAR LocationCode@5079203 : Code[10];VAR IsHandled@5079204 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Table,7311,OnBeforeCheckName)]
+    LOCAL PROCEDURE OnBeforeCheckName@5079200(VAR JnlBatchName@5079200 : Code[10];VAR LocationCode@5079201 : Code[10];VAR IsHandled@5079203 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Table,7311,OnBeforeGetLocation_FN)]
+    LOCAL PROCEDURE OnBeforeGetLocation_FN@5079202(VAR Location@5079200 : Record 14;VAR LocationCode@5079201 : Code[10];VAR IsHandled@5079202 : Boolean);
+    VAR
+      WhseJnlLineFunctions_LC@5079203 : Codeunit 5079412;
+    BEGIN
+      // beterna KWE 26.08.2019
+      WhseJnlLineFunctions_LC.OnBeforeGetLocation_FN(Location,LocationCode,IsHandled);
+    END;
+
+    [EventSubscriber(Table,7311,OnBeforeValidateEvent,"Whse. Document Type")]
+    LOCAL PROCEDURE OnBeforeValidateWhseDocumentType@5079203(VAR Rec@5079200 : Record 7311;VAR xRec@5079201 : Record 7311;CurrFieldNo@5079202 : Integer);
+    VAR
+      WhseJnlLineFunctions_LC@5079203 : Codeunit 5079412;
+    BEGIN
+      // beterna KWE 27.08.2019
+      WhseJnlLineFunctions_LC.OnBeforeValidateWhseDocumentType_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7311 in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+      beterna KWE 26.08.2019 - "OnBeforeGetLocation_FN" angelegt
+      beterna KWE 27.08.2019 - "OnBeforeValidateWhseDocumentType" angelegt
+    }
+    END.
+  }
+}
+

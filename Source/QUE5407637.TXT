@@ -1,0 +1,87 @@
+﻿OBJECT Query 5407637 Advanced Inv. Information PRL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EWB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Bestandsauskunft Produktionsverbrauch;
+               ENU=Advanced Inv. Information Production Consumption];
+    OrderBy=Location_Code=Ascending,
+            Due_Date=Ascending,
+            Prod_Order_No=Ascending;
+  }
+  ELEMENTS
+  {
+    { 71000;   ;DataItem;ProdOrderComponent  ;
+               DataItemTable=Table5407 }
+
+    { 71022;1  ;Filter  ;Prod_Order_No_Filter;
+               DataSource=Prod. Order No. }
+
+    { 71017;1  ;Filter  ;Location_Code_Filter;
+               DataSource=Location Code }
+
+    { 71007;1  ;Filter  ;ItemNo_Filter       ;
+               DataSource=Item No. }
+
+    { 71002;1  ;Filter  ;Colour_Filter       ;
+               DataSource=Colour }
+
+    { 71003;1  ;Filter  ;Size_Run_Filter     ;
+               DataSource=Size Run }
+
+    { 71001;1  ;Filter  ;Variant_Code_Filter ;
+               DataSource=Variant Code }
+
+    { 71014;1  ;Filter  ;Due_Date_Filter     ;
+               DataSource=Due Date }
+
+    { 71019;1  ;Filter  ;Quantity_Filter     ;
+               DataSource=Quantity }
+
+    { 71021;1  ;Filter  ;RemainingQtyBase_Filter;
+               DataSource=Remaining Qty. (Base) }
+
+    { 71008;1  ;Column  ;ItemNo              ;
+               DataSource=Item No. }
+
+    { 71010;1  ;Column  ;Variant_Code        ;
+               DataSource=Variant Code }
+
+    { 71012;1  ;Column  ;Location_Code       ;
+               DataSource=Location Code }
+
+    { 71005;1  ;Column  ;Due_Date            ;
+               DataSource=Due Date }
+
+    { 71016;1  ;Column  ;Prod_Order_No       ;
+               DataSource=Prod. Order No. }
+
+    { 71011;1  ;Column  ;Sum_Quantity        ;
+               CaptionML=[DEU=Summe Menge;
+                          ENU=Sum Quantity];
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71020;1  ;Column  ;Remaining_Qty_Base  ;
+               DataSource=Remaining Qty. (Base);
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV SCH ASH 160120 : "Option Order"
+    }
+    END.
+  }
+}
+

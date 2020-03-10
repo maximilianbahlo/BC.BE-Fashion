@@ -1,0 +1,99 @@
+﻿OBJECT Codeunit 92010 Library - Transfer FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.07.19;
+    Time=09:20:25;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryInventory_GC@5079200 : Codeunit 132201;
+
+    [External]
+    PROCEDURE CreateTransferOrder_FN@5079200(VAR TransferHeader_PT@5079205 : Record 5740;FromLocation_P@5079202 : Code[10];ToLocation_P@5079201 : Code[10];InTransitLocation_P@5079203 : Code[10];PostTransfer_P@5079213 : Boolean);
+    VAR
+      TransferLine_LT@5079204 : Record 5741;
+      Item_LT@5079206 : Record 27;
+      ItemVariant_LT@5079207 : Record 5401;
+      ItemJournalLine_LT@5079212 : Record 83;
+      LibraryRandom_LC@5079210 : Codeunit 130440;
+      LibraryWarehouse_LC@5079200 : Codeunit 132204;
+      LibraryInventoryFN_LC@5079211 : Codeunit 92001;
+      Quantity_L@5079208 : Decimal;
+      Counter_L@5079209 : Integer;
+    BEGIN
+      // beterna CLI 05.07.19
+      // Fashion Transfer Header
+      LibraryWarehouse_LC.CreateTransferHeader(TransferHeader_PT,FromLocation_P,ToLocation_P,InTransitLocation_P);
+      FOR Counter_L := 1 TO 1 + LibraryRandom_LC.RandInt(8) DO BEGIN
+        LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT,ItemVariant_LT);
+        Quantity_L := LibraryRandom_LC.RandInt(100);
+        IF PostTransfer_P THEN
+          CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine_LT."Entry Type"::"Positive Adjmt.",Item_LT."No.",Quantity_L,LibraryRandom_LC.RandIntInRange(10,20),FromLocation_P,ItemVariant_LT.Code);  // beterna CLI 08.07.19
+        CreateTransferLines_FN(TransferLine_LT,TransferHeader_PT,Item_LT."No.",ItemVariant_LT.Code,Quantity_L);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateTransferLines_FN@5079201(VAR TransferLine_PT@5079208 : Record 5741;TransferHeader_PT@5079207 : Record 5740;ItemNo_P@5079205 : Code[20];VariantCode_P@5079204 : Code[10];Quantity_P@5079203 : Decimal);
+    VAR
+      LibraryWarehouse_LC@5079200 : Codeunit 132204;
+    BEGIN
+      // beterna CLI 05.07.19
+      // Fashion Transfer Line
+      LibraryWarehouse_LC.CreateTransferLine(TransferHeader_PT,TransferLine_PT,ItemNo_P,Quantity_P);
+      TransferLine_PT.VALIDATE("Variant Code",VariantCode_P);
+      TransferLine_PT.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE CreateAndPostItemJrnlWithLocationAndCost_FN@44(EntryType_P@1002 : Option;ItemNo_P@1004 : Code[20];Qty_P@1005 : Decimal;Cost_P@1001 : Decimal;LocationCode_P@1000 : Code[10];VariantCode_P@5079200 : Code[10]);
+    VAR
+      ItemJournalLine_LT@1003 : Record 83;
+    BEGIN
+      // beterna CLI 05.07.19
+      // Artikelbuchblattzeile mit Lagerort erstellen
+      CreateItemJrnl_FN(ItemJournalLine_LT,EntryType_P,ItemNo_P,Qty_P);
+      WITH ItemJournalLine_LT DO BEGIN
+        VALIDATE("Location Code",LocationCode_P);
+        VALIDATE("Variant Code",VariantCode_P);
+        VALIDATE("Unit Cost",Cost_P);
+        MODIFY(TRUE);
+      END;
+      LibraryInventory_GC.PostItemJournalLine(ItemJournalLine_LT."Journal Template Name",ItemJournalLine_LT."Journal Batch Name");
+    END;
+
+    [External]
+    PROCEDURE CreateItemJrnl_FN@81(VAR ItemJournalLine_PT@1006 : Record 83;EntryType_P@1002 : Option;ItemNo_P@1004 : Code[20];Qty_P@1005 : Decimal);
+    VAR
+      ItemJournalTemplate_LT@1001 : Record 82;
+      ItemJournalBatch_LT@1000 : Record 233;
+    BEGIN
+      // beterna CLI 05.07.19
+      // Artikelbuchblattzeile erstellen
+      LibraryInventory_GC.SelectItemJournalTemplateName(ItemJournalTemplate_LT,ItemJournalTemplate_LT.Type::Item);
+      LibraryInventory_GC.SelectItemJournalBatchName(ItemJournalBatch_LT,ItemJournalTemplate_LT.Type::Item,ItemJournalTemplate_LT.Name);
+      LibraryInventory_GC.CreateItemJournalLine(ItemJournalLine_PT,
+                                                ItemJournalBatch_LT."Journal Template Name",
+                                                ItemJournalBatch_LT.Name,
+                                                EntryType_P,
+                                                ItemNo_P,
+                                                Qty_P);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 04.07.19 Objekt angelegt
+    }
+    END.
+  }
+}
+

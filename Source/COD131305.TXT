@@ -1,0 +1,391 @@
+﻿OBJECT Codeunit 131305 Library - ERM Country Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1140001 : Codeunit 131300;
+      PCS@1140017 : TextConst 'ENU=PCS';
+      BOX@1140018 : TextConst 'ENU=BOX';
+
+    [External]
+    PROCEDURE InitializeCountry@20();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE CreateVATData@18();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE GetVATCalculationType@29() : Integer;
+    VAR
+      DummyVATPostingSetup@1000 : Record 325;
+    BEGIN
+      EXIT(DummyVATPostingSetup."VAT Calculation Type"::"Normal VAT");
+    END;
+
+    PROCEDURE GetReportSelectionsUsagePurchaseQuote@32() : Integer;
+    VAR
+      ReportSelections@1000 : Record 77;
+    BEGIN
+      EXIT(ReportSelections.Usage::"P.Quote");
+    END;
+
+    PROCEDURE GetReportSelectionsUsageSalesQuote@34() : Integer;
+    VAR
+      ReportSelections@1000 : Record 77;
+    BEGIN
+      EXIT(ReportSelections.Usage::"S.Quote");
+    END;
+
+    [External]
+    PROCEDURE SetupCostAccounting@19();
+    BEGIN
+      SetupCostTypeLinks;
+    END;
+
+    [External]
+    PROCEDURE SetupReportSelections@209();
+    VAR
+      DummyReportSelections@1000 : Record 77;
+      LibraryERM@1001 : Codeunit 131300;
+    BEGIN
+      LibraryERM.SetupReportSelection(DummyReportSelections.Usage::"S.Quote",REPORT::"Standard Sales - Quote");
+      LibraryERM.SetupReportSelection(DummyReportSelections.Usage::"S.Invoice",REPORT::"Standard Sales - Invoice");
+      LibraryERM.SetupReportSelection(DummyReportSelections.Usage::"S.Cr.Memo",REPORT::"Standard Sales - Credit Memo");
+      LibraryERM.SetupReportSelection(DummyReportSelections.Usage::"SM.Invoice",REPORT::"Service - Invoice");
+      LibraryERM.SetupReportSelection(DummyReportSelections.Usage::"SM.Credit Memo",REPORT::"Service - Credit Memo");
+    END;
+
+    [External]
+    PROCEDURE UpdateAccountInCustomerPostingGroup@1();
+    BEGIN
+      UpdateCustomerPostingGroup;
+    END;
+
+    [External]
+    PROCEDURE UpdateAccountInVendorPostingGroups@2();
+    BEGIN
+      UpdateVendorPostingGroup;
+    END;
+
+    [External]
+    PROCEDURE UpdateAccountsInServiceContractAccountGroups@3();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateAccountInServiceCosts@4();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateCalendarSetup@9();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateGeneralPostingSetup@5();
+    BEGIN
+      UpdateAccountsInGeneralPostingSetup;
+    END;
+
+    [External]
+    PROCEDURE UpdateInventoryPostingSetup@140();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateGenJournalTemplate@6();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateGeneralLedgerSetup@11();
+    BEGIN
+      UpdateGLSetup;
+    END;
+
+    [External]
+    PROCEDURE UpdatePrepaymentAccounts@14();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdatePurchasesPayablesSetup@7();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateSalesReceivablesSetup@8();
+    BEGIN
+      UpdateSalesReceivablesSetupData;
+    END;
+
+    [External]
+    PROCEDURE UpdateGenProdPostingGroup@13();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE CreateGeneralPostingSetupData@10();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE CreateUnitsOfMeasure@12();
+    VAR
+      UnitofMeasure@1140018 : Record 204;
+    BEGIN
+      IF NOT UnitofMeasure.GET(PCS) THEN
+        CreateUnitOfMeasure(PCS);
+      IF NOT UnitofMeasure.GET(BOX) THEN
+        CreateUnitOfMeasure(BOX);
+    END;
+
+    [External]
+    PROCEDURE CreateTransportMethodTableData@23();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateFAPostingGroup@15();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateFAPostingType@27();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateFAJnlTemplateName@21();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE CreateNewFiscalYear@16();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateVATPostingSetup@17();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE DisableActivateChequeNoOnGeneralLedgerSetup@22();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE RemoveBlankGenJournalTemplate@24();
+    BEGIN
+      EXIT;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@1140004() : Code[20];
+    VAR
+      GLAccount@1140001 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE FindGLAccount@1140002(VAR GLAccount@1140001 : Record 15;No@1140002 : Code[20]) : Boolean;
+    BEGIN
+      IF GLAccount.GET(No) THEN
+        IF (GLAccount."Income/Balance" = GLAccount."Income/Balance"::"Income Statement") AND (GLAccount."Account Type" = GLAccount."Account Type"::Posting) THEN
+          EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE UpdateLocalPostingSetup@25();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE UpdateLocalData@26();
+    BEGIN
+      EXIT;
+    END;
+
+    [External]
+    PROCEDURE CompanyInfoSetVATRegistrationNo@30();
+    VAR
+      CompanyInformation@1000 : Record 79;
+      LibraryERM@1001 : Codeunit 131300;
+    BEGIN
+      CompanyInformation.GET;
+      CompanyInformation."VAT Registration No." := LibraryERM.GenerateVATRegistrationNo(CompanyInformation."Country/Region Code");
+      CompanyInformation.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE AmountOnBankAccountLedgerEntriesPage@28(VAR BankAccountLedgerEntries@1000 : TestPage 372) : Decimal;
+    VAR
+      EntryRemainingAmount@1001 : Decimal;
+    BEGIN
+      EVALUATE(EntryRemainingAmount,BankAccountLedgerEntries.Amount.VALUE);
+      EXIT(EntryRemainingAmount);
+    END;
+
+    [External]
+    PROCEDURE InsertRecordsToProtectedTables@31();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetupCostTypeLinks@1140001();
+    VAR
+      CostType@1140002 : Record 1103;
+      GLAccount@1140003 : Record 15;
+    BEGIN
+      // Copy of LinkCostTypesToGLAccounts function from COD1100.
+      CostType.SETRANGE(Type,CostType.Type::"Cost Type");
+      CostType.SETFILTER(CostType."G/L Account Range",'');
+      IF CostType.FINDSET THEN
+        REPEAT
+          IF FindGLAccount(GLAccount,CostType."No.") THEN BEGIN
+            CostType."G/L Account Range" := CostType."No.";
+            CostType.MODIFY;
+            GLAccount."Cost Type No." := CostType."No.";
+            GLAccount.MODIFY;
+          END;
+        UNTIL CostType.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateAccountsInGeneralPostingSetup@1140003();
+    VAR
+      GeneralPostingSetup@1140001 : Record 252;
+    BEGIN
+      IF GeneralPostingSetup.FINDSET THEN
+        REPEAT
+          // Use assignment to avoid error
+          IF GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." = '' THEN
+            GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." = '' THEN
+            GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Purch. Pmt. Tol. Debit Acc." = '' THEN
+            GeneralPostingSetup."Purch. Pmt. Tol. Debit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Purch. Pmt. Tol. Credit Acc." = '' THEN
+            GeneralPostingSetup."Purch. Pmt. Tol. Credit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Sales Pmt. Tol. Debit Acc." = '' THEN
+            GeneralPostingSetup."Sales Pmt. Tol. Debit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." = '' THEN
+            GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Purch. Credit Memo Account" = '' THEN
+            GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := CreateGLAccount;
+          IF GeneralPostingSetup."Invt. Accrual Acc. (Interim)" = '' THEN
+            GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := CreateGLAccount;
+          IF GeneralPostingSetup."COGS Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("COGS Account",CreateGLAccount);
+          IF GeneralPostingSetup."Inventory Adjmt. Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Inventory Adjmt. Account",CreateGLAccount);
+          GeneralPostingSetup.MODIFY(TRUE);
+        UNTIL GeneralPostingSetup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateCustomerPostingGroup@1140000();
+    VAR
+      CustomerPostingGroup@1140001 : Record 92;
+    BEGIN
+      IF CustomerPostingGroup.FINDSET THEN
+        REPEAT
+          IF CustomerPostingGroup."Payment Disc. Debit Acc." = '' THEN BEGIN
+            CustomerPostingGroup.VALIDATE("Payment Disc. Debit Acc.",CreateGLAccount);
+            CustomerPostingGroup.MODIFY(TRUE);
+          END;
+          IF CustomerPostingGroup."Payment Disc. Credit Acc." = '' THEN BEGIN
+            CustomerPostingGroup.VALIDATE("Payment Disc. Credit Acc.",CreateGLAccount);
+            CustomerPostingGroup.MODIFY(TRUE);
+          END;
+        UNTIL CustomerPostingGroup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateGLSetup@10400000();
+    VAR
+      GeneralLedgerSetup@1040001 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;  // Need to set value to match field value with W1 Demo Data.
+      GeneralLedgerSetup."Adjust for Payment Disc." := FALSE;  // Using VALIDATE cause an error message,hence using Assignment.
+      GeneralLedgerSetup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE UpdateSalesReceivablesSetupData@1140006();
+    VAR
+      SalesAndReceivableSetup@1140006 : Record 311;
+    BEGIN
+      SalesAndReceivableSetup.GET;
+      SalesAndReceivableSetup.VALIDATE("Arch. Orders and Ret. Orders",TRUE);
+      SalesAndReceivableSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVendorPostingGroup@1140005();
+    VAR
+      VendorPostingGroup@1140001 : Record 93;
+    BEGIN
+      IF VendorPostingGroup.FINDSET THEN
+        REPEAT
+          IF VendorPostingGroup."Payment Disc. Debit Acc." = '' THEN BEGIN
+            VendorPostingGroup.VALIDATE("Payment Disc. Debit Acc.",CreateGLAccount);
+            VendorPostingGroup.MODIFY(TRUE);
+          END;
+          IF VendorPostingGroup."Payment Disc. Credit Acc." = '' THEN BEGIN
+            VendorPostingGroup.VALIDATE("Payment Disc. Credit Acc.",CreateGLAccount);
+            VendorPostingGroup.MODIFY(TRUE);
+          END;
+        UNTIL VendorPostingGroup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateUnitOfMeasure@1140017(Code@1140009 : Text);
+    VAR
+      UnitofMeasure@1140014 : Record 204;
+    BEGIN
+      UnitofMeasure.INIT;
+      UnitofMeasure.Code := Code;
+      UnitofMeasure.Description := Code;
+      UnitofMeasure.INSERT;
+    END;
+
+    BEGIN
+    {
+      Procedures to create demo data present in W1 but missing in countries
+    }
+    END.
+  }
+}
+

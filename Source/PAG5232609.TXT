@@ -1,0 +1,168 @@
+﻿OBJECT Page 5232609 Purchaser Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,LDIFF,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9055;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);  // BEDAV USC 01.07.15
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079204 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079205 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407636;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407635;1;Group     ;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Purchase];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5407632 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Kreditor;
+                                             ENU=New Vendor];
+                                  RunObject=Page 26;
+                                  RunPageMode=Create }
+                  { 5407633 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Artikel;
+                                             ENU=New Item];
+                                  RunObject=Page 5079203;
+                                  Image=NewItem;
+                                  RunPageMode=Create }
+                  { 5407634 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Bestellung;
+                                             ENU=New Purchase Order];
+                                  RunObject=Page 5079403;
+                                  RunPageMode=Create }
+                  { 5079200 ;    ;Action    ;
+                                  CaptionML=[DEU=Lieferdifferenzen ermitteln;
+                                             ENU=Calc Receipt Differences];
+                                  RunObject=Page 5407710 }
+                }
+                 }
+
+    { 5407631;2;Field     ;
+                SourceExpr="Purchase Orders - All";
+                DrillDownPageID=Purchase Order List }
+
+    { 5407630;2;Field     ;
+                SourceExpr="Purchase Orders - Overdue";
+                DrillDownPageID=Purchase Order List }
+
+    { 5407629;2;Field     ;
+                SourceExpr="Advices - All";
+                DrillDownPageID=Advice List }
+
+    { 5407628;2;Field     ;
+                SourceExpr="Advices - Overdue";
+                DrillDownPageID=Advice List }
+
+    { 5407627;1;Group     ;
+                CaptionML=[DEU=Rechnung;
+                           ENU=Invoice];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5407624 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Rechnung;
+                                             ENU=New Purchase Invoice];
+                                  RunObject=Page 5079391;
+                                  RunPageMode=Create }
+                  { 5407625 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Reklamation;
+                                             ENU=New Purchase Return Order];
+                                  RunObject=Page 9311;
+                                  RunPageMode=Create }
+                  { 5407626 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Gutschrift;
+                                             ENU=New Credit Memo];
+                                  RunObject=Page 9309;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Purchase Invoices - All";
+                DrillDownPageID=Purchase Invoices }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Purchase Return Orders - All";
+                DrillDownPageID=Purchase Return Order List }
+
+    { 5407621;2;Field     ;
+                SourceExpr="Purchase Credit Memos - All";
+                DrillDownPageID=Purchase Credit Memos }
+
+    { 5407620;2;Field     ;
+                SourceExpr="Received Not Invoiced";
+                DrillDownPageID=Posted Purchase Receipts }
+
+    { 5079203;1;Group     ;
+                CaptionML=[DEU=Qualitätskontrollen;
+                           ENU=Quality Checks];
+                GroupType=CueGroup }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Not Relased QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Not Finished QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+
+      BEDAV LT 20.04.15 Field "Received Not Invoiced"
+      BEDAV USC 01.07.15 "Overdue Date Filter" in OnOpenPage-Trigger setzen
+      BEDAV SF 10.03.16. Funktionsaufruf Lieferdifferenzen
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

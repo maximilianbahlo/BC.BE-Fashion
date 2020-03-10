@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
                            ENU=Specifies the Item No. of the table physical inventory recording line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -128,6 +131,10 @@
   {
 
     BEGIN
+    {
+       Fashion INV
+       beterna CLI 24.05.19 Upgrade BC140RTM
+    }
     END.
   }
 }

@@ -1,0 +1,113 @@
+﻿OBJECT Table 5407619 Results Short Term Profit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ergebnisse KER nach Monaten;
+               ENU=Results Short Term Profit];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Rec ID              ;Integer       ;CaptionML=[DEU=Rec ID;
+                                                              ENU=Rec ID] }
+    { 2   ;   ;Request ID          ;Integer       ;CaptionML=[DEU=Aufruf ID;
+                                                              ENU=Request ID] }
+    { 100 ;   ;Start Date          ;Date          ;CaptionML=[DEU=Anfangsdatum;
+                                                              ENU=Start Date] }
+    { 101 ;   ;End Date            ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 102 ;   ;Sale Realized Amount Gross;Decimal ;CaptionML=[DEU=Verkauf Wert VK inkl. MwSt. (erzielt);
+                                                              ENU=Sale Realized Amount Gross] }
+    { 103 ;   ;Sale Cost Amount    ;Decimal       ;CaptionML=[DEU=Verkauf Wert EP;
+                                                              ENU=Sale Cost Value] }
+    { 104 ;   ;Disc Amount Gross incl Deducer;Decimal;
+                                                   CaptionML=[DEU=Reduzierung: Verkauf Rabatt Betrag (inkl. MwSt.) + Abschriften Betrag (erwartet);
+                                                              ENU=Disc. Amount Gross incl. Deducer] }
+    { 105 ;   ;Sale Disc Amount Gross;Decimal     ;CaptionML=[DEU=Verkauf Rabatt Betrag inkl. MwSt.;
+                                                              ENU=Sale Disc. Amount Gross] }
+    { 106 ;   ;Sale Margin Sales   ;Decimal       ;CaptionML=[DEU=Verkauf Abschlagsspanne inkl. MwSt.;
+                                                              ENU=Sale Margin Sales] }
+    { 107 ;   ;Sale Gross Profit   ;Decimal       ;CaptionML=[DEU=Verkauf Rohertrag inkl. MwSt.;
+                                                              ENU=Sale Gross Profit] }
+    { 108 ;   ;Purch Cost Amount incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=Wareneingang Wert EP (inkl. Rückgabe);
+                                                              ENU=Purch. Cost Amount incl. CrMemo] }
+    { 109 ;   ;Purch Margin Sales incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=Wareneingang (inkl. Rückgabe) Abschlagsspanne inkl. MwSt.;
+                                                              ENU=Purch. Margin Sales incl. CrMemo] }
+    { 110 ;   ;Closing Inventory Cost Amount;Decimal;
+                                                   CaptionML=[DEU=Endbestand Wert EP;
+                                                              ENU=Closing Inventory Cost Amount] }
+    { 111 ;   ;Inventory Margin Sales;Decimal     ;CaptionML=[DEU=Endbestand Abschlagsspanne inkl. MwSt.;
+                                                              ENU=Inventory Margin Sales] }
+    { 112 ;   ;Purch Order Amt LCY Outstand;Decimal;
+                                                   CaptionML=[DEU=Bestellung Betrag MW Rest;
+                                                              ENU=Purch Order Amt LCY Outstand] }
+    { 113 ;   ;Purch Order Margin Sales;Decimal   ;CaptionML=[DEU=Bestellung Abschlagsspanne inkl. MwSt.;
+                                                              ENU=Purch Order Margin Sales] }
+    { 114 ;   ;Sales LUG           ;Decimal       ;CaptionML=[DEU=Verkauf LUG;
+                                                              ENU=Sales LUG] }
+    { 115 ;   ;Sale Average Gross Price;Decimal   ;CaptionML=[DEU=Verkauf Preis inkl. MwSt. (durchschn.);
+                                                              ENU=Sale Average Gross Price] }
+    { 116 ;   ;Sale Rate Cost Amount;Decimal      ;CaptionML=[DEU=Verkauf AVQ Wert EP;
+                                                              ENU=Sale Rate Cost Amount] }
+    { 117 ;   ;Year Description    ;Text30        ;CaptionML=[DEU=Jahr;
+                                                              ENU=Year] }
+    { 118 ;   ;Month Description   ;Text30        ;CaptionML=[DEU=Monat;
+                                                              ENU=Month] }
+    { 200 ;   ;PY Start Date       ;Date          ;CaptionML=[DEU=VJ Anfangsdatum;
+                                                              ENU=PY Start Date] }
+    { 201 ;   ;PY End Date         ;Date          ;CaptionML=[DEU=VJ Endedatum;
+                                                              ENU=PY End Date] }
+    { 202 ;   ;PY Sale Realized Amount Gross;Decimal;
+                                                   CaptionML=[DEU=VJ Verkauf Wert VK inkl. MwSt. (erzielt);
+                                                              ENU=PY Sale Realized Amount Gross] }
+    { 203 ;   ;PY Sale Cost Amount ;Decimal       ;CaptionML=[DEU=VJ Verkauf Wert EP;
+                                                              ENU=PY Sale Cost Value] }
+    { 204 ;   ;PY Disc Amt Gross incl Deducer;Decimal;
+                                                   CaptionML=[DEU=VJ Reduzierung: Verkauf Rabatt Betrag (inkl. MwSt.) + Abschriften Betrag (erwartet);
+                                                              ENU=PY Disc. Amount Gross incl. Deducer] }
+    { 205 ;   ;PY Sale Disc Amount Gross;Decimal  ;CaptionML=[DEU=VJ Verkauf Rabatt Betrag inkl. MwSt.;
+                                                              ENU=PY Sale Disc. Amount Gross] }
+    { 206 ;   ;PY Sale Margin Sales;Decimal       ;CaptionML=[DEU=VJ Verkauf Abschlagsspanne inkl. MwSt.;
+                                                              ENU=PY Sale Margin Sales] }
+    { 207 ;   ;PY Sale Gross Profit;Decimal       ;CaptionML=[DEU=VJ Verkauf Rohertrag inkl. MwSt.;
+                                                              ENU=PY Sale Gross Profit] }
+    { 208 ;   ;PY Purch Cost Amt incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=VJ Wareneingang Wert EP (inkl. Rückgabe);
+                                                              ENU=PY Purch. Cost Amount incl. CrMemo] }
+    { 209 ;   ;PY Purch Marg Sls incl CrMemo;Decimal;
+                                                   CaptionML=[DEU=VJ Wareneingang (inkl. Rückgabe) Abschlagsspanne inkl. MwSt.;
+                                                              ENU=PY Purch. Margin Sales incl. CrMemo] }
+    { 210 ;   ;PY Closing Inventory Cost Amt;Decimal;
+                                                   CaptionML=[DEU=VJ Endbestand Wert EP;
+                                                              ENU=PY Closing Inventory Cost Amount] }
+    { 211 ;   ;PY Inventory Margin Sales;Decimal  ;CaptionML=[DEU=VJ Endbestand Abschlagsspanne inkl. MwSt.;
+                                                              ENU=PY Inventory Margin Sales] }
+    { 214 ;   ;PY Sales LUG        ;Decimal       ;CaptionML=[DEU=VJ Verkauf LUG;
+                                                              ENU=PY Sales LUG] }
+    { 215 ;   ;PY Sale Average Gross Price;Decimal;CaptionML=[DEU=VJ Verkauf Preis inkl. MwSt. (durchschn.);
+                                                              ENU=PY Sale Average Gross Price] }
+    { 216 ;   ;PY Sale Rate Cost Amount;Decimal   ;CaptionML=[DEU=VJ Verkauf AVQ Wert EP;
+                                                              ENU=PY Sale Rate Cost Amount] }
+  }
+  KEYS
+  {
+    {    ;Rec ID                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

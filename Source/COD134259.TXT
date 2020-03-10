@@ -1,0 +1,693 @@
+﻿OBJECT Codeunit 134259 Bank Pmt. Appl. Algorithm II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=imd,
+                TableData 25=imd;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Bank Payment Application]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1009 : Codeunit 131000;
+      LibraryERM@1008 : Codeunit 131300;
+      LibraryRandom@1007 : Codeunit 130440;
+      LibraryJournals@1006 : Codeunit 131306;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryPurchase@1004 : Codeunit 130512;
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibraryTestInitialize@1002 : Codeunit 132250;
+      Assert@1001 : Codeunit 130000;
+      IsInitialized@1000 : Boolean;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectionForCAMT@18();
+    VAR
+      BankAccReconciliation@1008 : Record 273;
+      BankAccReconciliationLine@1007 : Record 274;
+      BankPmtApplRule@1006 : Record 1252;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry for CAMT.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1".
+      CreateAndPostSalesInvoice(
+        GenJournalLine,LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E1", "Transaction ID" = "T1", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine.Amount / 2,'','',DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is found for Ledger Entry "E1".
+      SetRule(
+        BankPmtApplRule,BankPmtApplRule."Related Party Matched"::"Not Considered",
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Not Considered",
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",BankPmtApplRule."Direct Debit Collect. Matched"::Yes);
+      VerifyReconciliation(BankPmtApplRule,TempBankStatementMatchingBuffer,BankAccReconciliationLine."Statement Line No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenVendLedgerEntryWithTransactionIDExists@19();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      VendorLedgerEntry@1001 : Record 25;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of Vendor Ledger Entry has "Transaction ID" from Direct Debit Collection Entry.
+      Initialize;
+
+      // [GIVEN] Opened Vendor Ledger Entry with "Entry No." = "E1".
+      CreateAndPostPurchaseInvoice(
+        GenJournalLine,LibraryPurchase.CreateVendorNo,
+        LibraryUtility.GenerateGUID,LibraryUtility.GenerateGUID,LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Invoice,GenJournalLine."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E1", "Transaction ID" = "T1", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",VendorLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine.Amount / 2,'','',DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is not found.
+      Assert.RecordIsEmpty(TempBankStatementMatchingBuffer);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenCollectionStatusCanceled@20();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of Direct Debit Collection Status is Canceled.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1".
+      CreateAndPostSalesInvoice(
+        GenJournalLine,LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "Canceled".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E1", "Transaction ID" = "T1", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::Canceled,DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine.Amount / 2,'','',DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is not found.
+      Assert.RecordIsEmpty(TempBankStatementMatchingBuffer);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenCollectionEntryStatusRejected@21();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of Direct Debit Collection Entry Status is Rejected.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1".
+      CreateAndPostSalesInvoice(
+        GenJournalLine,LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E1", "Transaction ID" = "T1", Status = "Rejected".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::Rejected);
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine.Amount / 2,'','',DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is not found.
+      Assert.RecordIsEmpty(TempBankStatementMatchingBuffer);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenCustLedgerEntryHasDifferentTransactionID@22();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of Customer Ledger Entry has "Transaction ID", that is different from the Direct Debit Collection Entry's one.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1".
+      CreateAndPostSalesInvoice(
+        GenJournalLine,LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E1", "Transaction ID" = "T1", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T2" <> "T1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine.Amount / 2,'','',LibraryUtility.GenerateGUID);
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is not found.
+      Assert.RecordIsEmpty(TempBankStatementMatchingBuffer);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenCustLedgerEntryIsClosed@23();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankPmtApplRule@1008 : Record 1252;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : ARRAY [2] OF Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of closed Customer Ledger Entry.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1", Amount = "A1", "Document No." = "D1".
+      // [GIVEN] Closed Customer Ledger Entry with "Entry No." = "E2".
+      CreateAndPostSalesInvoice(
+        GenJournalLine[1],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      CreateAndPostSalesInvoice(
+        GenJournalLine[2],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',GenJournalLine[1].Amount + LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine[2]."Document No.");
+      CustLedgerEntry.Open := FALSE;
+      CustLedgerEntry.MODIFY;
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E2", "Transaction ID" = "T2", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T2", Amount = "A1", "Additional Transaction Info" = "D1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine[1].Amount,'',GenJournalLine[1]."Document No.",DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is found for Ledger Entry "E1".
+      SetRule(
+        BankPmtApplRule,BankPmtApplRule."Related Party Matched"::No,
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
+      VerifyReconciliation(BankPmtApplRule,TempBankStatementMatchingBuffer,BankAccReconciliationLine."Statement Line No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenCustLedgerEntryPostingDateGreaterTransactionDate@24();
+    VAR
+      BankAccReconciliation@1007 : Record 273;
+      BankAccReconciliationLine@1006 : Record 274;
+      BankPmtApplRule@1008 : Record 1252;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : ARRAY [2] OF Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of Customer Ledger Entry "Posting Date" is greater than "Transaction Date" of Reconciliation Line.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E1", Amount = "A1", "Document No." = "D1", "Posting Date" = 01.01.20.
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E2", "Posting Date" = 02.01.20 .
+      CreateAndPostSalesInvoice(
+        GenJournalLine[1],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      CreateAndPostSalesInvoice(
+        GenJournalLine[2],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine[2]."Document No.");
+      CustLedgerEntry."Posting Date" := WORKDATE + 1;
+      CustLedgerEntry.MODIFY;
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E2", "Transaction ID" = "T2", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction Date" = 01.01.20, "Transaction ID" = "T2", Amount = "A1", "Additional Transaction Info" = "D1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine[1].Amount,'',GenJournalLine[1]."Document No.",DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is found for Ledger Entry "E1".
+      SetRule(
+        BankPmtApplRule,BankPmtApplRule."Related Party Matched"::No,
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes,
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"One Match",
+        BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered");
+      VerifyReconciliation(BankPmtApplRule,TempBankStatementMatchingBuffer,BankAccReconciliationLine."Statement Line No.");
+    END;
+
+    [Test]
+    PROCEDURE MatchDirectDebitCollectWhenApplyEntryIsFalse@25();
+    VAR
+      BankAccReconciliation@1008 : Record 273;
+      BankAccReconciliationLine@1007 : Record 274;
+      BankPmtApplRule@1006 : Record 1252;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : Record 1208;
+      CustLedgerEntry@1001 : Record 21;
+      GenJournalLine@1000 : ARRAY [2] OF Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of ApplyEntry parameter of "Match Bank Payments" codeunit is false.
+      Initialize;
+
+      // [GIVEN] Opened Customer Ledger Entry with Amount = "A1", "Document No." = "D1".
+      // [GIVEN] Opened Customer Ledger Entry with "Entry No." = "E2".
+      CreateAndPostSalesInvoice(
+        GenJournalLine[1],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      CreateAndPostSalesInvoice(
+        GenJournalLine[2],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',GenJournalLine[1].Amount + LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,GenJournalLine[2]."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Direct Debit Collection with Status = "File Created".
+      // [GIVEN] Direct Debit Collection Entry with "Applies-to Entry No." = "E2", "Transaction ID" = "T2", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry,BankAccount."No.",CustLedgerEntry."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry.Status::"File Created");
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T2", Amount = "A1", "Additional Transaction Info" = "D1".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine[1].Amount,'',GenJournalLine[1]."Document No.",DirectDebitCollectionEntry."Transaction ID");
+
+      // [WHEN] Run matching procedure with ApplyEntry = FALSE.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,FALSE);
+
+      // [THEN] A match is found for Ledger Entry "E1".
+      SetRule(
+        BankPmtApplRule,BankPmtApplRule."Related Party Matched"::"Not Considered",
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Not Considered",
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::Yes);
+      VerifyReconciliation(BankPmtApplRule,TempBankStatementMatchingBuffer,BankAccReconciliationLine."Statement Line No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE MatchDirectDebitCollectWhenTwoCollectionEntriesHaveSameTransactionID@26();
+    VAR
+      BankAccReconciliation@1008 : Record 273;
+      BankAccReconciliationLine@1007 : Record 274;
+      BankPmtApplRule@1006 : Record 1252;
+      BankAccount@1005 : Record 270;
+      TempBankStatementMatchingBuffer@1004 : TEMPORARY Record 1250;
+      DirectDebitCollection@1003 : Record 1207;
+      DirectDebitCollectionEntry@1002 : ARRAY [2] OF Record 1208;
+      CustLedgerEntry@1001 : ARRAY [2] OF Record 21;
+      GenJournalLine@1000 : ARRAY [2] OF Record 81;
+    BEGIN
+      // [FEATURE] [CAMT] [Direct Debit]
+      // [SCENARIO 282632] Match Direct Debit Collection Entry in case of two DD Collect. Entries have the same "Transaction ID".
+      Initialize;
+
+      // [GIVEN] Two opened Customer Ledger Entries with "Entry No." = "E1","E2", Amount = "A1","A2", "Document No." = "D1","D2".
+      CreateAndPostSalesInvoice(
+        GenJournalLine[1],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',LibraryRandom.RandDecInRange(100,200,2));
+      CreateAndPostSalesInvoice(
+        GenJournalLine[2],LibrarySales.CreateCustomerNo,
+        LibraryUtility.GenerateGUID,'',GenJournalLine[1].Amount + LibraryRandom.RandDecInRange(100,200,2));
+      LibraryERM.FindCustomerLedgerEntry(
+        CustLedgerEntry[1],CustLedgerEntry[1]."Document Type"::Invoice,GenJournalLine[1]."Document No.");
+      LibraryERM.FindCustomerLedgerEntry(
+        CustLedgerEntry[2],CustLedgerEntry[2]."Document Type"::Invoice,GenJournalLine[2]."Document No.");
+
+      // [GIVEN] Bank Account with "Bank Statement Import Format" = "SEPA CAMT".
+      CreateBankAccWithBankStatementImportFormat(BankAccount,CreateBankExportImportSetupCAMT);
+
+      // [GIVEN] Two Direct Debit Collections with Status = "File Created".
+      // [GIVEN] Two Direct Debit Collection Entries with "Applies-to Entry No." = "E1","E2", "Transaction ID" = "T1", Status = "File Created".
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry[1],BankAccount."No.",CustLedgerEntry[1]."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry[1].Status::"File Created");
+      MockDirectDebitCollectionEntry(
+        DirectDebitCollectionEntry[2],BankAccount."No.",CustLedgerEntry[2]."Entry No.",
+        DirectDebitCollection.Status::"File Created",DirectDebitCollectionEntry[2].Status::"File Created");
+      DirectDebitCollectionEntry[2]."Transaction ID" := DirectDebitCollectionEntry[1]."Transaction ID";
+      DirectDebitCollectionEntry[2].MODIFY;
+
+      // [GIVEN] Reconciliation Line with "Transaction ID" = "T1", Amount = "A2", "Document No." = "D2".
+      CreateBankReconciliation(BankAccReconciliation,BankAccount."No.");
+      CreateBankReconciliationLine(
+        BankAccReconciliation,BankAccReconciliationLine,
+        GenJournalLine[2].Amount,'',GenJournalLine[2]."Document No.",DirectDebitCollectionEntry[1]."Transaction ID");
+
+      // [WHEN] Run matching procedure.
+      RunMatch(BankAccReconciliation,TempBankStatementMatchingBuffer,TRUE);
+
+      // [THEN] A match is found for Ledger Entry "E1".
+      SetRule(
+        BankPmtApplRule,BankPmtApplRule."Related Party Matched"::"Not Considered",
+        BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::"Not Considered",
+        BankPmtApplRule."Amount Incl. Tolerance Matched"::"Not Considered",
+        BankPmtApplRule."Direct Debit Collect. Matched"::Yes);
+      VerifyReconciliation(BankPmtApplRule,TempBankStatementMatchingBuffer,BankAccReconciliationLine."Statement Line No.");
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+      VendorLedgerEntry@1000 : Record 25;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Bank Pmt. Appl. Algorithm II");
+
+      CustLedgerEntry.DELETEALL;
+      VendorLedgerEntry.DELETEALL;
+      InsertDefaultMatchingRules;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Bank Pmt. Appl. Algorithm II");
+
+      LibraryERM.SetLCYCode(GetEURCurrency);
+      COMMIT;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Bank Pmt. Appl. Algorithm II");
+    END;
+
+    LOCAL PROCEDURE GetEURCurrency@2() : Code[10];
+    BEGIN
+      EXIT('EUR');
+    END;
+
+    LOCAL PROCEDURE GetCAMTDataExch@3() : Code[20];
+    VAR
+      DataExchLineDef@1000 : Record 1227;
+    BEGIN
+      DataExchLineDef.SETFILTER(Namespace,GetNamespace05302);
+      DataExchLineDef.FINDFIRST;
+      EXIT(DataExchLineDef."Data Exch. Def Code");
+    END;
+
+    LOCAL PROCEDURE GetCAMTProcCodID@4() : Integer;
+    BEGIN
+      EXIT(CODEUNIT::"Imp. SEPA CAMT Bank Rec. Lines");
+    END;
+
+    LOCAL PROCEDURE GetNamespace05302@5() : Text;
+    BEGIN
+      EXIT('urn:iso:std:iso:20022:tech:xsd:camt.053.001.02');
+    END;
+
+    LOCAL PROCEDURE CreateBankAccWithBankStatementImportFormat@6(VAR BankAccount@1001 : Record 270;BankStatementImportFormat@1000 : Code[20]);
+    BEGIN
+      LibraryERM.CreateBankAccount(BankAccount);
+      BankAccount."Bank Statement Import Format" := BankStatementImportFormat;
+      BankAccount.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateBankExportImportSetupCAMT@7() : Code[20];
+    VAR
+      BankExportImportSetup@1000 : Record 1200;
+    BEGIN
+      BankExportImportSetup.INIT;
+      BankExportImportSetup.Code :=
+        LibraryUtility.GenerateRandomCode(BankExportImportSetup.FIELDNO(Code),DATABASE::"Bank Export/Import Setup");
+      BankExportImportSetup.Direction := BankExportImportSetup.Direction::Import;
+      BankExportImportSetup."Data Exch. Def. Code" := GetCAMTDataExch;
+      BankExportImportSetup."Processing Codeunit ID" := GetCAMTProcCodID;
+      BankExportImportSetup.INSERT;
+      EXIT(BankExportImportSetup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateBankReconciliation@8(VAR BankAccReconciliation@1001 : Record 273;BankAccountNo@1000 : Code[20]);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliation(
+        BankAccReconciliation,BankAccountNo,
+        BankAccReconciliation."Statement Type"::"Payment Application");
+    END;
+
+    LOCAL PROCEDURE CreateBankReconciliationLine@9(VAR BankAccReconciliation@1005 : Record 273;VAR BankAccReconciliationLine@1004 : Record 274;Amount@1003 : Decimal;TransactionText@1002 : Text[140];AdditionalTransactionInfo@1001 : Text[100];TransactionID@1000 : Text[50]);
+    BEGIN
+      LibraryERM.CreateBankAccReconciliationLn(BankAccReconciliationLine,BankAccReconciliation);
+      BankAccReconciliationLine.VALIDATE("Transaction Text",TransactionText);
+      BankAccReconciliationLine.VALIDATE("Additional Transaction Info",AdditionalTransactionInfo);
+      BankAccReconciliationLine.VALIDATE("Transaction ID",TransactionID);
+      BankAccReconciliationLine.VALIDATE("Transaction Date",WORKDATE);
+      BankAccReconciliationLine.VALIDATE("Statement Amount",Amount);
+      BankAccReconciliationLine.VALIDATE(Type,BankAccReconciliationLine.Type::"Bank Account Ledger Entry");
+      BankAccReconciliationLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvoice@11(VAR GenJournalLine@1004 : Record 81;CustomerNo@1003 : Code[20];DocNo@1002 : Code[20];ExtDocNo@1001 : Code[20];Amount@1000 : Decimal);
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,
+        GenJournalLine."Account Type"::Customer,CustomerNo,Amount);
+
+      GenJournalLine."Document No." := DocNo;
+      GenJournalLine."External Document No." := ExtDocNo;
+      GenJournalLine.MODIFY;
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseInvoice@12(VAR GenJournalLine@1004 : Record 81;VendorNo@1003 : Code[20];DocNo@1002 : Code[20];ExtDocNo@1001 : Code[20];Amount@1000 : Decimal);
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,
+        GenJournalLine."Account Type"::Vendor,VendorNo,-Amount);
+
+      GenJournalLine."Document No." := DocNo;
+      GenJournalLine."External Document No." := ExtDocNo;
+      GenJournalLine.MODIFY;
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE MockDirectDebitCollectionEntry@13(VAR DirectDebitCollectionEntry@1004 : Record 1208;BankAccountNo@1003 : Code[20];CustLedgerEntryNo@1002 : Integer;DDCollectionStatus@1001 : Option;DDCollectionEntryStatus@1000 : Option);
+    VAR
+      DirectDebitCollection@1005 : Record 1207;
+    BEGIN
+      DirectDebitCollection.INIT;
+      DirectDebitCollection."No." := LibraryUtility.GetNewRecNo(DirectDebitCollection,DirectDebitCollection.FIELDNO("No."));
+      DirectDebitCollection.Identifier := LibraryUtility.GenerateGUID;
+      DirectDebitCollection.Status := DDCollectionStatus;
+      DirectDebitCollection."To Bank Account No." := BankAccountNo;
+      DirectDebitCollection.INSERT;
+
+      WITH DirectDebitCollectionEntry DO BEGIN
+        INIT;
+        "Direct Debit Collection No." := DirectDebitCollection."No.";
+        "Entry No." := LibraryUtility.GetNewRecNo(DirectDebitCollectionEntry,FIELDNO("Entry No."));
+        "Applies-to Entry No." := CustLedgerEntryNo;
+        "Transaction ID" := DirectDebitCollection.Identifier + '/' + FORMAT("Entry No.");
+        Status := DDCollectionEntryStatus;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertDefaultMatchingRules@14();
+    VAR
+      BankPmtApplRule@1000 : Record 1252;
+    BEGIN
+      BankPmtApplRule.DELETEALL;
+      BankPmtApplRule.InsertDefaultMatchingRules;
+    END;
+
+    LOCAL PROCEDURE SetRule@15(VAR BankPmtApplRule@1004 : Record 1252;RelatedPartyMatched@1003 : Option;DocNoMatched@1002 : Option;AmountInclToleranceMatched@1001 : Option;DirectDebitCollectMatched@1000 : Option);
+    BEGIN
+      BankPmtApplRule.INIT;
+      BankPmtApplRule."Related Party Matched" := RelatedPartyMatched;
+      BankPmtApplRule."Doc. No./Ext. Doc. No. Matched" := DocNoMatched;
+      BankPmtApplRule."Amount Incl. Tolerance Matched" := AmountInclToleranceMatched;
+      BankPmtApplRule."Direct Debit Collect. Matched" := DirectDebitCollectMatched;
+    END;
+
+    LOCAL PROCEDURE RunMatch@16(BankAccReconciliation@1004 : Record 273;VAR TempBankStatementMatchingBuffer@1003 : TEMPORARY Record 1250;ApplyEntries@1002 : Boolean);
+    VAR
+      BankAccReconciliationLine@1001 : Record 274;
+      MatchBankPayments@1000 : Codeunit 1255;
+    BEGIN
+      IF ApplyEntries THEN
+        LibraryVariableStorage.Enqueue('are applied');
+
+      BankAccReconciliationLine.SETRANGE("Statement Type",BankAccReconciliation."Statement Type");
+      BankAccReconciliationLine.SETRANGE("Statement No.",BankAccReconciliation."Statement No.");
+      BankAccReconciliationLine.SETRANGE("Bank Account No.",BankAccReconciliation."Bank Account No.");
+      BankAccReconciliationLine.FINDFIRST;
+      MatchBankPayments.SetApplyEntries(ApplyEntries);
+      MatchBankPayments.RUN(BankAccReconciliationLine);
+
+      MatchBankPayments.GetBankStatementMatchingBuffer(TempBankStatementMatchingBuffer);
+    END;
+
+    LOCAL PROCEDURE VerifyReconciliation@17(ExpectedBankPmtApplRule@1002 : Record 1252;VAR TempBankStatementMatchingBuffer@1001 : TEMPORARY Record 1250;StatementLineNo@1000 : Integer);
+    VAR
+      TempBankPmtApplRule@1004 : TEMPORARY Record 1252;
+      Score@1003 : Integer;
+    BEGIN
+      TempBankPmtApplRule.LoadRules;
+      Score := TempBankPmtApplRule.GetBestMatchScore(ExpectedBankPmtApplRule);
+
+      TempBankStatementMatchingBuffer.RESET;
+      TempBankStatementMatchingBuffer.SETRANGE("Line No.",StatementLineNo);
+      TempBankStatementMatchingBuffer.SETRANGE(Quality,Score);
+      Assert.RecordIsNotEmpty(TempBankStatementMatchingBuffer);
+
+      TempBankStatementMatchingBuffer.SETFILTER(Quality,'>%1',Score);
+      Assert.RecordIsEmpty(TempBankStatementMatchingBuffer);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@27(Message@1000 : Text[1024]);
+    VAR
+      ExpectedMsg@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ExpectedMsg);
+      Assert.IsTrue(STRPOS(Message,ExpectedMsg) > 0,Message);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

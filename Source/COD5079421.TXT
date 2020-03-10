@@ -1,0 +1,237 @@
+﻿OBJECT Codeunit 5079421 Release Purch. Document Fcts.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=09:21:45;
+    Version List=FN14.00,FN11.01,DISTR,EDI,FK,IC,KONSI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE UpdateInvoiceDifference@5079200(VAR PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna SKe 17.06.2019
+      // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
+      WITH PurchaseHeader_PT DO BEGIN
+        "Invoice Amount Difference" := 0;
+        "Released User" := '';
+        "Released Date" := 0D;
+        "Released Time" := 0T;
+        IF ("Document Type" = "Document Type"::Invoice) OR
+            ("Document Type" = "Document Type"::"Credit Memo")
+        THEN BEGIN
+          CalcInvoiceDifference_FN(PurchaseHeader_PT);
+          "Released User" := USERID;
+          "Released Date" := TODAY;
+          "Released Time" := TIME;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcInvoiceDifference_FN@5079210(VAR PurchaseHeader_PT@71500 : Record 38);
+    VAR
+      ININVOICHeader_LT@72300 : Record 5079475;
+      ININVOICMgt_LC@5079200 : Codeunit 5079468;
+    BEGIN
+      // Fashion BEDAV CZ 24.02.16
+      // Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren
+      IF PurchaseHeader_PT."Document Type" IN [PurchaseHeader_PT."Document Type"::Invoice,PurchaseHeader_PT."Document Type"::"Credit Memo"] THEN BEGIN
+        PurchaseHeader_PT.TESTFIELD(Status,PurchaseHeader_PT.Status::Released);
+        PurchaseHeader_PT.CALCFIELDS("Amount Including VAT");
+        PurchaseHeader_PT."Invoice Amount Difference" := PurchaseHeader_PT."Check Total (Document)" - PurchaseHeader_PT."Amount Including VAT";
+
+        IF PurchaseHeader_PT."Source Type" IN [DATABASE::"IN INVOIC Header"] THEN BEGIN
+          ININVOICHeader_LT.LOCKTABLE;
+          IF ININVOICHeader_LT.GET(PurchaseHeader_PT."Source No.") THEN BEGIN
+            CLEAR(ININVOICMgt_LC);
+            ININVOICMgt_LC.UpdateInInvoicAmount(PurchaseHeader_PT,ININVOICHeader_LT);
+            ININVOICHeader_LT.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateFreightChargeLine_FN@5079209(VAR PurchaseHeader_PT@71500 : Record 38;ItemChargeAmount_P@71501 : Decimal;ChargeType_P@5079200 : ',&Zu gleichen Teilen,&Betrag');
+    VAR
+      PurchaseLine_LT@71503 : Record 39;
+      ItemChargeAssgntPurch_LC@71511 : Codeunit 5805;
+      ItemChargeText_L@5079202 : Text[150];
+      NextCounter_L@71506 : Integer;
+      Sign_L@5079204 : Decimal;
+      Text001_L@71513 : TextConst 'DEU=Zuschlag (Mengenrabatt) alle Pos. ( %1)';
+      ReleasePurchHeader_L@71507 : Boolean;
+    BEGIN
+      // beterna SKe 17.06.2019
+      // Frachtkostenzeile Artikelzuschlag erstellen.
+      // Aus Purchase Header -  Fashion BEDAV CZ 24.02.16
+      IF NOT (PurchaseHeader_PT."Document Type" IN [PurchaseHeader_PT."Document Type"::Invoice]) THEN
+        EXIT;
+
+      // Div. Prüfungen...
+      IF ItemChargeAmount_P = 0 THEN
+        EXIT;
+
+      // Div. Prüfungen...
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      IF PurchaseLine_LT.ISEMPTY THEN
+        EXIT;
+
+      // zuvor Frachtkosten löschen
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE("Freight Charge Line",TRUE);
+      PurchaseLine_LT.DELETEALL(TRUE);
+
+      // beterna CLI 08.11.2018 #1237...
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.FINDLAST;
+      NextCounter_L := PurchaseLine_LT."Line No." + 10000;
+      // ...beterna CLI 08.11.2018
+
+      // neue Zeile anlegen.....
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.INIT;
+      PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+      PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+      PurchaseLine_LT."Line No." := NextCounter_L;
+      PurchaseLine_LT.INSERT;
+      PurchaseLine_LT.VALIDATE(Type,PurchaseLine_LT.Type::"Charge (Item)");
+      PurchaseLine_LT.VALIDATE("No.",PurchaseHeader_PT."Freight Charge Code");
+      PurchaseLine_LT.VALIDATE("Expected Receipt Date",PurchaseHeader_PT."Expected Receipt Date");
+      PurchaseLine_LT.VALIDATE(Quantity,1);
+      // Bei Freigabe des Beleges wird der Betrag der im Kopf eingegeben wird der "Rechnungsbetrag (Beleg)" im Kopf mit dem Bruttobetrag der Rechnung verglichen
+      PurchaseLine_LT.VALIDATE("Direct Unit Cost",ItemChargeAmount_P);
+      PurchaseLine_LT."Freight Charge Line" := TRUE;
+      PurchaseLine_LT.MODIFY;
+
+      // Verteilung durchführen.....
+      // beterna CLI 09.08.19...
+      // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+      PurchaseHeader_PT."Do not open Item Charge Page" := TRUE;
+      PurchaseHeader_PT.MODIFY;
+      // ...beterna CLI 09.08.19
+      PurchaseLine_LT.ShowItemChargeAssgnt;
+
+      CLEAR(ItemChargeAssgntPurch_LC);
+      ItemChargeAssgntPurch_LC.SuggestAssgnt2(PurchaseLine_LT,
+                                              PurchaseLine_LT.Quantity,
+                                              PurchaseLine_LT."Direct Unit Cost",
+                                              ChargeType_P);
+    END;
+
+    PROCEDURE CheckICDoc_FN@5079205(PurchHeader_PT@5079200 : Record 38);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+      Text001_L@5079202 : TextConst 'DEU=Es können nur Artikelzeilen per Intercompany (IC) übertragen werden.;ENU=Only Items can be transfered intercompany.';
+      Text002_L@5079203 : TextConst 'DEU=Es können nur die Belegarten %1 oder %2 Intercompany (IC) übertragen werden.;ENU=Only Document Types %1 or %2 can be transfered intercompany.';
+    BEGIN
+      // beterna SKe 01.07.2019
+      // IC - Prüfungen. Aus COD 415 Release Purchase Document.
+      IF (PurchHeader_PT."Pay-to IC Partner Code" = '') OR PurchHeader_PT."Created from IC Inbox Trans." THEN
+        EXIT;
+
+      IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::Order,
+                                                PurchHeader_PT."Document Type"::"Return Order"])
+         THEN BEGIN
+        ERROR(Text002_L,FORMAT(PurchHeader_PT."Document Type"::Order),FORMAT(PurchHeader_PT."Document Type"::"Return Order"));
+      END;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      PurchLine_LT.SETFILTER(Type,'<>%1',PurchLine_LT.Type::Item);
+      IF NOT PurchLine_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE SetStatusOnPurchLinesOnReopen_FN@5079201(PurchHeader_PT@5079200 : Record 38);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+    BEGIN
+      // beterna SKe 03.07.2019
+      // Status auf Purchase Lines setzen (Reopen)
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      PurchLine_LT.MODIFYALL(Status,PurchHeader_PT.Status);
+    END;
+
+    PROCEDURE SetStatusOnPurchLinesOnRelease_FN@5079202(PurchHeader_PT@5079200 : Record 38;VAR LinesWereModified_P@5079202 : Boolean);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+    BEGIN
+      // beterna SKe 03.07.2019
+      // Status auf Purchase Lines setzen (Release)
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      PurchLine_LT.MODIFYALL(Status,PurchHeader_PT.Status);
+      LinesWereModified_P := TRUE;
+    END;
+
+    PROCEDURE CheckOpenItemDistribution_FN@5079206(PurchHeader_PT@5079200 : Record 38);
+    VAR
+      DistributionHeaderPurchase_LT@5079201 : Record 5079311;
+      Text001_L@5079202 : TextConst 'DEU=Zur Einkaufsbestellung ''%1'' existiert bereits ein Verteiler, daher kann der Status nicht zurückgesetzt werden.;ENU=Item Distribution existing for purchase order ''%1''. Purchase order cannot be reopened.';
+    BEGIN
+      // Fashion BEDAV MTH 13.07.15
+      // Prüfen, ob Einkaufsverteiler existiert bei Reopen
+      IF PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order THEN
+        EXIT;
+
+      DistributionHeaderPurchase_LT.RESET;
+      DistributionHeaderPurchase_LT.SETRANGE("Allocation Type",DistributionHeaderPurchase_LT."Allocation Type"::Purchase);
+      DistributionHeaderPurchase_LT.SETRANGE("Source Document No.",PurchHeader_PT."No.");
+      IF NOT DistributionHeaderPurchase_LT.ISEMPTY THEN
+        ERROR(Text001_L,PurchHeader_PT."No.",DistributionHeaderPurchase_LT.TABLECAPTION);
+    END;
+
+    PROCEDURE SendAsEDI@5079203(VAR PurchHeader_PT@5079200 : Record 38);
+    VAR
+      EDIExportMgt_LC@5079202 : Codeunit 5407707;
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIPartnerOrderType_LT@5079203 : Record 5407707;
+    BEGIN
+      // beterna SKe 05.07.2019
+      // Als EDI-Dokument versenden
+      WITH PurchHeader_PT DO BEGIN
+        IF Status <> PurchHeader_PT.Status::Released THEN // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
+          EXIT;
+
+        IF PurchHeader_PT."Send as EDI" THEN BEGIN
+          EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Purchase Header",
+                                                      "Document Type",
+                                                      "No.",
+                                                      EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
+                                                      EDIExportHandler_LT,
+                                                      EDIExportHandler_LT.Status::Create,
+                                                      FALSE, // autom. Erstellung
+                                                      EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 17.06.2019 - erstellt.
+      beterna CLI 09.08.2019 - setzen "Do not open Item Charge Page" in Fkt. CreateFreightChargeLine_FN
+    }
+    END.
+  }
+}
+

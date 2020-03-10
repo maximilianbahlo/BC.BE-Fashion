@@ -1,0 +1,27 @@
+﻿OBJECT Codeunit 5407822 C_1535_ApprovalMgtm_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,1535,OnSendPurchaseDocForApproval)]
+    LOCAL PROCEDURE OnSendPurchaseDocForApproval@5079201(VAR PurchaseHeader@5079200 : Record 38);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
