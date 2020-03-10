@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -98,7 +98,7 @@
                                 }
       { 39      ;2   ;Action    ;
                       ShortCutKey=Shift+F7;
-                      CaptionML=[DEU=Aktions&details;
+                      CaptionML=[DEU=Aktivität &Details;
                                  ENU=Activity &Details];
                       ToolTipML=[DEU=Zeigt die Anzahl der Stunden für jeden Status des Arbeitszeitnachweises an.;
                                  ENU=View the quantity of hours for each time sheet status.];
@@ -458,7 +458,7 @@
 
     { 38  ;1   ;Part      ;
                 Name=ActivityDetailsFactBox;
-                CaptionML=[DEU=Aktionsdetails;
+                CaptionML=[DEU=Aktivitätsdetails;
                            ENU=Activity Details];
                 ApplicationArea=#Jobs;
                 SubPageLink=Time Sheet No.=FIELD(Time Sheet No.),

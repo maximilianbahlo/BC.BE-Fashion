@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.08.19;
-    Time=16:59:42;
-    Version List=NAVW114.03;
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -420,6 +420,8 @@
                     END;
                   END;
                 END;
+
+              OnAfterSalesPost(WhseShptLine,SalesHeader,Invoice);
               CLEAR(SalesPost);
             END;
           DATABASE::"Purchase Line": // Return Order
@@ -459,6 +461,8 @@
                     PurchCrMemHeader.PrintRecords(FALSE);
                   END;
                 END;
+
+              OnAfterPurchPost(WhseShptLine,PurchHeader,Invoice);
               CLEAR(PurchPost);
             END;
           DATABASE::"Transfer Line":
@@ -482,6 +486,8 @@
                 TransShptHeader.SETRECFILTER;
                 TransShptHeader.PrintRecords(FALSE);
               END;
+
+              OnAfterTransferPostShipment(WhseShptLine,TransHeader);
               CLEAR(TransferPostShipment);
             END;
           DATABASE::"Service Line":
@@ -510,6 +516,8 @@
                     ServiceInvHeader.PrintRecords(FALSE);
                   END;
                 END;
+
+              OnAfterServicePost(WhseShptLine,ServiceHeader,Invoice);
               CLEAR(ServicePost);
             END;
           ELSE
@@ -1165,6 +1173,26 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPostWhseJnlLine@31(VAR WarehouseShipmentLine@1000 : Record 7321);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchPost@62(VAR WarehouseShipmentLine@1000 : Record 7321;PurchaseHeader@1001 : Record 38;Invoice@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesPost@61(VAR WarehouseShipmentLine@1000 : Record 7321;SalesHeader@1001 : Record 36;Invoice@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServicePost@63(VAR WarehouseShipmentLine@1000 : Record 7321;ServiceHeader@1001 : Record 5900;Invoice@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferPostShipment@57(VAR WarehouseShipmentLine@1000 : Record 7321;TransferHeader@1001 : Record 5740);
     BEGIN
     END;
 

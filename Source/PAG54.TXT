@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -28,9 +28,6 @@
 
     OnOpenPage=BEGIN
                  SetDimensionsVisibility;
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -379,23 +376,6 @@
                                  END;
                                END;
                                 }
-      { 5483220 ;1   ;ActionGroup;
-                      Name=OPP FixedAssets;
-                      CaptionML=[DEU=&Anlagen;
-                                 ENU=&Fixed Assets];
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      Image=FixedAssets }
-      { 5483221 ;2   ;Action    ;
-                      Name=OPP CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -422,7 +402,7 @@
 
     { 31  ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU="Gibt die Art der Transaktion an, die für die Belegzeile gebucht wird. Wenn Sie ""Bemerkung"" auswählen, können Sie beliebigen Text in das Feld ""Beschreibung"" eingeben, z. B. eine Nachricht an einen Debitor. ";
                            ENU="Specifies the type of transaction that will be posted with the document line. If you select Comment, then you can enter any text in the Description field, such as a message to a customer. "];
@@ -558,8 +538,8 @@
                            ENU=Specifies a code for the location where you want the items to be placed when they are received.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -578,8 +558,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -624,8 +604,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Direct Unit Cost";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -661,8 +641,8 @@
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
                 Visible=FALSE;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -674,8 +654,8 @@
                 ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -1303,7 +1283,6 @@
       DimVisible6@1026 : Boolean;
       DimVisible7@1025 : Boolean;
       DimVisible8@1024 : Boolean;
-      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     [External]
     PROCEDURE ApproveCalcInvDisc@7();
@@ -1434,7 +1413,7 @@
     BEGIN
       IsCommentLine := Type = Type::" ";
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT PurchasesPayablesSetup."Calc. Inv. Discount";
     END;
 
@@ -1490,21 +1469,7 @@
     BEGIN
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR PurchaseLine@5157802 : Record 39);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -203,7 +203,7 @@
                                 }
       { 34      ;1   ;Action    ;
                       Name=Get Users from Office 365;
-                      CaptionML=[DEU=Get New Users from Office 365;
+                      CaptionML=[DEU=Neue Benutzer von Office 365 abrufen;
                                  ENU=Get New Users from Office 365];
                       ToolTipML=[DEU=Ruft neue Benutzer oder neue Benutzerinformationen vom Office 365-Portal ab. Beachten Sie, dass vorhandene, nicht geänderte Benutzer nicht aktualisiert werden.;
                                  ENU=Retrieve new users or new user information from the Office 365 portal. Note that existing, unchanged users will not be updated.];

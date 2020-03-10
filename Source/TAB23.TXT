@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.19;
-    Time=14:34:59;
-    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00,INS,MP,FN14.02,EDI,KBS,KONSI,SM,TB;
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.05,NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -246,7 +246,7 @@
                                                               BEGIN
                                                                 FOR i := 1 TO STRLEN("Phone No.") DO
                                                                   IF Char.IsLetter("Phone No."[i]) THEN
-                                                                    ERROR(PhoneNoCannotContainLettersErr);
+                                                                    FIELDERROR("Phone No.",PhoneNoCannotContainLettersErr);
                                                               END;
 
                                                    ExtendedDatatype=Phone No.;
@@ -324,10 +324,7 @@
                                                               ENU=Invoice Disc. Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    OnValidate=BEGIN
-                                                                // beterna CLI 06.09.19... #1342
-                                                                // PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
-                                                                PostCode.ValidateCountryCode(City,"Post Code",County,"Country/Region Code");
-                                                                // ...beterna CLI 06.09.19
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
 
                                                                 IF "Country/Region Code" <> xRec."Country/Region Code" THEN
                                                                   VATRegistrationValidation;
@@ -1242,239 +1239,6 @@
     { 5005270;;Delivery Reminder Terms;Code10     ;TableRelation="Delivery Reminder Term";
                                                    CaptionML=[DEU=Lieferanmahnungsmethoden;
                                                               ENU=Delivery Reminder Terms] }
-    { 5079200;;Min. Order Quantity ;Decimal       ;CaptionML=[DEU=Mindestbestellmenge;
-                                                              ENU=Min. Order Quantity];
-                                                   Description=FN }
-    { 5079201;;Unified Vendor Colour List;Boolean ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                // BEDAV USC 16.10.15..
-                                                                IF "Unified Vendor Colour List" THEN
-                                                                  "Use Vendor Colours" := TRUE;
-                                                                // ..BEDAV USC 16.10.15
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Einheitliche Kreditorenfarbtabelle;
-                                                              ENU=Unified Vendor Colour List];
-                                                   Description=FN }
-    { 5079202;;Def. Condition      ;Code10        ;TableRelation="Supplier Condition".Code WHERE (Type=CONST(Vendor),
-                                                                                                  Source No.=FIELD(No.));
-                                                   CaptionML=[DEU=Standard-Kondition;
-                                                              ENU=Def. Condition];
-                                                   Description=FN }
-    { 5079203;;Payment Terms Description;Text50   ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Terms".Description WHERE (Code=FIELD(Payment Terms Code)));
-                                                   CaptionML=[DEU=Zahlungsbedingung Beschreibung;
-                                                              ENU=Payment Terms Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079204;;Payment Method Description;Text50  ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Method".Description WHERE (Code=FIELD(Payment Method Code)));
-                                                   CaptionML=[DEU=Zahlungsform Beschreibung;
-                                                              ENU=Payment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
-                                                   CaptionML=[DEU=Zusteller Name;
-                                                              ENU=Shipping Agent Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079206;;Shipment Method Description;Text50 ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
-                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
-                                                              ENU=Shipment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079220;;Use Vendor Colours  ;Boolean       ;CaptionML=[DEU=Kred.-Farben verwenden;
-                                                              ENU=Use Vendor Colours];
-                                                   Description=FN USC 16.10.15 }
-    { 5079221;;Purchase only allowed Variants;Boolean;
-                                                   CaptionML=[DEU=Einkauf nur für erlaubte Variante;
-                                                              ENU=Purchase only allowed Variants];
-                                                   Description=FN USC 06.11.15 }
-    { 5079440;;Item Validity Date Calculation;DateFormula;
-                                                   OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 muss in die Vergangenheit verweisen.;ENU=%1 has to refer to past.';
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF FORMAT("Item Validity Date Calculation") <> '' THEN BEGIN
-                                                                  IF WORKDATE < CALCDATE("Item Validity Date Calculation",WORKDATE) THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("Item Validity Date Calculation"));
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Artikel Gültigkeit Datumsformel;
-                                                              ENU=Item Validity Date Calculation];
-                                                   Description=FN }
-    { 5079446;;No. of Vendor GLN   ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("GLN Participants" WHERE (Source Type=CONST(Vendor),
-                                                                                               Source No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl GLN-Nummern;
-                                                              ENU=No. of Vendor GLN];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079452;;Sanction Template No.;Code20       ;TableRelation="Sanction Template Header";
-                                                   CaptionML=[DEU=Sanktion Vorlagennr.;
-                                                              ENU=Sanction Template No.];
-                                                   Description=FN SM FD 17.12.15 }
-    { 5157840;;OPP Linked Customers;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("OPP Customer / Vendor Link"."Customer No." WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Verbundene Debitoren;
-                                                              ENU=Linked Customers];
-                                                   Description=EXT;
-                                                   Editable=No }
-    { 5157841;;OPP Association No. ;Code20        ;TableRelation="OPP Association".No. WHERE (Type=CONST(Vendor));
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verbandsnr.;
-                                                              ENU=Association No.];
-                                                   Description=EXT }
-    { 5157842;;OPP Association Sort Code;Code20   ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verbandsschlüssel;
-                                                              ENU=Association Sort Code];
-                                                   Description=EXT }
-    { 5157863;;OPP Balance Acknowledgmt. Code;Code10;
-                                                   TableRelation="Reminder Terms";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldobestätigungscode;
-                                                              ENU=Balance Acknowledgement Code];
-                                                   Description=VAL }
-    { 5157864;;OPP Last Posting at ;Date          ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Letzte Buchung am;
-                                                              ENU=Last Posting at];
-                                                   Description=VAL }
-    { 5157865;;OPP Highest Reminder Level;Integer ;FieldClass=FlowField;
-                                                   CalcFormula=Max("Vendor Ledger Entry"."OPP Last Issued Reminder Level" WHERE (Open=CONST(Yes),
-                                                                                                                                 Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Höchste Mahnstufe;
-                                                              ENU=Highest Reminder Level];
-                                                   Description=VAL;
-                                                   Editable=No }
-    { 5157866;;OPP Bal. Ack. Shipping Address;Code20;
-                                                   TableRelation=Contact;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldenbestätigungsversandadresse;
-                                                              ENU=Balance Acknowledgement Shipping Address];
-                                                   Description=VAL }
-    { 5157867;;OPP Bal. Ack. Shipping Type;Option ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldenbestätigungsversandart;
-                                                              ENU=Bal. Ack. Shipping Type];
-                                                   OptionCaptionML=[DEU=" ,Brief,E-Mail";
-                                                                    ENU=" ,Letter,Email"];
-                                                   OptionString=[ ,Letter,Email];
-                                                   Description=VAL }
-    { 5157903;;OPP Advice Shipping Type;Option    ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Avisversandart;
-                                                              ENU=Advice Shipping Type];
-                                                   OptionCaptionML=[DEU=" ,Brief,Fax,E-Mail";
-                                                                    ENU=" ,Letter,Fax,Email"];
-                                                   OptionString=[ ,Letter,Fax,Email];
-                                                   Description=PMT }
-    { 5157904;;OPP Advice Shipping Address;Code20 ;TableRelation=Contact;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Avisversandadresse;
-                                                              ENU=Advice Shipping Address];
-                                                   Description=PMT }
-    { 5407700;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
-                                                   CaptionML=[DEU=EDI Partner Code;
-                                                              ENU=EDI Partner Code];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407701;;Retail Consigment Type;Option      ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec,TRUE);    // Fashion EDI BEDAV CZ 12.02.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignationsart;
-                                                              ENU=Retail Consigment Type];
-                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
-                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
-                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407702;;Retail Consigment Net Margin;Decimal;
-                                                   OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                // Fashion EDI...
-                                                                // BEDAV CZ 12.02.16
-                                                                IF "Retail Consigment Net Margin" > 0 THEN
-                                                                  ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.",TRUE);
-                                                                // ...Fashion EDI
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignation Netto Spanne;
-                                                              ENU=Retail Consigment Net Margin];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   BlankZero=Yes;
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407703;;Process POS Return Sale per;Option ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                // Fashion EDI BEDAV CZ 12.02.16
-                                                                ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.",TRUE);
-                                                              END;
-
-                                                   CaptionML=[DEU=Verarbeite POS-Kundenrückgaben Konsignation als;
-                                                              ENU=Process POS Return Sale per];
-                                                   OptionCaptionML=[DEU=" ,neg. EK-Bestellung,EK-Reklamation";
-                                                                    ENU=" ,Purchase Order,Purchase Ret. Order"];
-                                                   OptionString=[ ,Purchase Order,Purchase Ret. Order];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407704;;Vendor Type         ;Option        ;CaptionML=[DEU=Kreditorenart;
-                                                              ENU=Vendor Type];
-                                                   OptionCaptionML=[DEU=Kreditor,Agentur,Werk;
-                                                                    ENU=Vendor,Agency,Factory];
-                                                   OptionString=Vendor,Agency,Factory;
-                                                   Description=FN FD 09.03.17 }
-    { 5407705;;No. of Factories Assigned;Integer  ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Factories Assigned" WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Werke;
-                                                              ENU=No. of Factories assigned];
-                                                   Description=FN FD 09.03.17;
-                                                   Editable=No }
-    { 5407706;;No. of Agencies Assigned;Integer   ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Agencies Assigned" WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Agenturen;
-                                                              ENU=No. of Agencies assigned];
-                                                   Description=FN FD 09.03.17;
-                                                   Editable=No }
-    { 5407707;;Factory Certified   ;Boolean       ;CaptionML=[DEU=Werk zertifiziert;
-                                                              ENU=Factory Certified];
-                                                   Description=FN FD 09.03.17 }
-    { 5407708;;Certification No.   ;Code10        ;CaptionML=[DEU=Zertifikatsnr.;
-                                                              ENU=Certification No.];
-                                                   Description=FN FD 09.03.17 }
-    { 5407709;;Supplier of Goods   ;Boolean       ;CaptionML=[DEU=Warenlieferant;
-                                                              ENU=Supplier of Goods];
-                                                   Description=FN FD 09.03.17 }
-    { 5407830;;Prod. Component Location Code;Code10;
-                                                   TableRelation=Location;
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Produktion Komponentenlagerort Code;
-                                                              ENU=Prod. Component Location Code];
-                                                   Description=FN KBS - beterna MTH 25.07.18 }
-    { 5483207;;OPP Installment Template;Code10    ;TableRelation="OPP Installment Template".Code WHERE (Type=FIELD(OPP Installment Template Type));
-                                                   TestTableRelation=No;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
-                                                              ENU=Installment Template];
-                                                   Description=INS }
-    { 5483208;;OPP Installment Template Type;Option;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungsvorlagenart;
-                                                              ENU=Installment Template Type];
-                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
-                                                                    ENU=General,Customer,Vendor];
-                                                   OptionString=General,Customer,Vendor;
-                                                   Description=INS }
-    { 5483212;;OPP Value Date Calculation;DateFormula;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Valutaformel;
-                                                              ENU=Value Date Calculation];
-                                                   Description=MP }
   }
   KEYS
   {
@@ -1492,7 +1256,6 @@
     {    ;Phone No.                                }
     {    ;Contact                                  }
     {    ;Blocked                                  }
-    {    ;OPP Association No.                     ;KeyGroups=EXT }
   }
   FIELDGROUPS
   {
@@ -1541,7 +1304,7 @@
       PrivacyBlockedGenericTxt@1062 : TextConst '@@@="%1 = vendor code";DEU="""Datenschutzsperre"" darf für den Kreditor %1 nicht ""true"" sein.";ENU=Privacy Blocked must not be true for vendor %1.';
       ConfirmBlockedPrivacyBlockedQst@1030 : TextConst 'DEU=Wenn Sie das Feld "Gesperrt" ändern, wird das Feld "Datenschutzsperre" in "Nein" geändert. Möchten Sie fortfahren?;ENU=If you change the Blocked field, the Privacy Blocked field is changed to No. Do you want to continue?';
       CanNotChangeBlockedDueToPrivacyBlockedErr@1029 : TextConst 'DEU=Das Feld "Gesperrt" kann nicht geändert werden, weil der Benutzer aus Datenschutzgründen gesperrt ist.;ENU=The Blocked field cannot be changed because the user is blocked for privacy reasons.';
-      PhoneNoCannotContainLettersErr@1031 : TextConst 'DEU=Sie können keine Buchstaben in dieses Feld eingeben.;ENU=You cannot enter letters in this field.';
+      PhoneNoCannotContainLettersErr@1031 : TextConst 'DEU=darf keine Buchstaben enthalten;ENU=must not contain letters';
 
     [External]
     PROCEDURE AssistEdit@2(OldVend@1000 : Record 23) : Boolean;
@@ -2219,31 +1982,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   Extended Application
-                      - New Fields added
-                      - New Keys added
-      INS  24.11.16   OPplus Installments
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-      Fashion EDI,KBS,KONSI,SM,TB
-
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV USC 06.11.15 neues Feld "Purchase only allowed Variants"
-      BEDAV FD  17.12.15 neues Feld "Sanction Template No." aus Sanktionsverwaltung (SM)
-
-      beterna FD 09.03.17  - #867 neue Felder für Strukturierung der Kreditoren nach (Lieferant, Agentur und Werk)
-                             5407704..5407709
-                           - Kennzeichnung Warenlieferant
-      beterna MTH 25.07.18 KBS Feld 5407830 "Prod. Component Location Code"
-      beterna KWE 15.08.2019 - OnDelete() in COD5407810 ausgelagert
-      beterna CLI 06.09.19 #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst
-    }
     END.
   }
 }

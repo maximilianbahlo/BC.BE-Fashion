@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
                                                    CaptionML=[DEU=Postennr.;
                                                               ENU=Ledger Entry No.] }
     { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Typ;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];

@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.08.19;
-    Time=16:53:56;
+    Date=23.07.19;
+    Time=12:00:00;
     Version List=NAVW114.03;
   }
   PROPERTIES

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -251,19 +251,23 @@
 
     [External]
     PROCEDURE Caption@3() : Text[100];
+    VAR
+      FilterText@1000 : Text;
     BEGIN
-      IF "Capacity Type" = "Capacity Type"::"Machine Center" THEN BEGIN
-        IF NOT MachineCenter.GET(GETFILTER("No.")) THEN
-          EXIT('');
-        EXIT(
-          STRSUBSTNO('%1 %2',
-            MachineCenter."No.",MachineCenter.Name));
-      END;
-      IF NOT WorkCenter.GET(GETFILTER("No.")) THEN
+      FilterText := GETFILTER("No.");
+      IF FilterText = '' THEN
         EXIT('');
-      EXIT(
-        STRSUBSTNO('%1 %2',
-          WorkCenter."No.",WorkCenter.Name));
+
+      IF "Capacity Type" = "Capacity Type"::"Machine Center" THEN BEGIN
+        MachineCenter.SETFILTER("No.",FilterText);
+        IF NOT MachineCenter.FINDFIRST THEN
+          EXIT('');
+        EXIT(COPYSTR(STRSUBSTNO('%1 %2',MachineCenter."No.",MachineCenter.Name),1,100));
+      END;
+      WorkCenter.SETFILTER("No.",FilterText);
+      IF NOT WorkCenter.FINDFIRST THEN
+        EXIT('');
+      EXIT(COPYSTR(STRSUBSTNO('%1 %2',WorkCenter."No.",WorkCenter.Name),1,100));
     END;
 
     LOCAL PROCEDURE UpdateDatetime@11();

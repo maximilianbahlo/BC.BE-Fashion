@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                 GroupType=Repeater }
 
     { 11  ;2   ;Field     ;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt den Typ des Objekts an.;
                            ENU=Specifies the object type.];

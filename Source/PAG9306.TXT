@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                              ENU=rfq,request for quote,purchase requisition];
     CardPageID=Purchase Quote;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigung anfordern,Drucken/Senden,Angebot;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigung anfordern,Drucken/Senden,Anfrage;
                                 ENU=New,Process,Report,Request Approval,Print/Send,Quote];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;

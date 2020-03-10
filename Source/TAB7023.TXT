@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -212,6 +212,7 @@
       SalesPrice.SETRANGE("Starting Date",0D,"Starting Date");
       SalesPrice.SETRANGE("Minimum Quantity",0,"Minimum Quantity");
       SalesPrice.SETRANGE("Variant Code","Variant Code");
+      OnCalcCurrentPriceOnAfterSetFilters(SalesPrice,Rec);
       IF SalesPrice.FINDLAST THEN BEGIN
         "Current Unit Price" := SalesPrice."Unit Price";
         "Price Includes VAT" := SalesPrice."Price Includes VAT";
@@ -251,6 +252,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcCurrentPriceFound@2(VAR SalesPriceWorksheet@1000 : Record 7023;SalesPrice@1001 : Record 7002);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcCurrentPriceOnAfterSetFilters@3(VAR SalesPrice@1000 : Record 7002;SalesPriceWorksheet@1001 : Record 7023);
     BEGIN
     END;
 

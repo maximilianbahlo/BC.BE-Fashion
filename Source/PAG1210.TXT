@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -194,7 +194,7 @@
                 SourceExpr="Custom Column Separator" }
 
     { 20  ;2   ;Group     ;
-                CaptionML=[DEU=Typ: Import;
+                CaptionML=[DEU=Art: Import;
                            ENU=Type: Import];
                 Enabled=IsImportType;
                 GroupType=Group }

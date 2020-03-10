@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -64,21 +64,24 @@
 
     LOCAL PROCEDURE UpdateExceptionEntry@1();
     VAR
-      CalendarException@1001 : Record 7602;
+      CustomizedCalendarChange@1001 : Record 7602;
     BEGIN
-      CalendarException.SETRANGE("Source Type","Source Type");
-      CalendarException.SETRANGE("Source Code","Source Code");
-      CalendarException.SETRANGE("Base Calendar Code","Base Calendar Code");
-      CalendarException.SETRANGE(Date,Date);
-      CalendarException.DELETEALL;
-      CalendarException.INIT;
-      CalendarException."Source Type" := "Source Type";
-      CalendarException."Source Code" := "Source Code";
-      CalendarException."Base Calendar Code" := "Base Calendar Code";
-      CalendarException.VALIDATE(Date,Date);
-      CalendarException.Nonworking := Nonworking;
-      CalendarException.Description := Description;
-      CalendarException.INSERT;
+      CustomizedCalendarChange.SETRANGE("Source Type","Source Type");
+      CustomizedCalendarChange.SETRANGE("Source Code","Source Code");
+      CustomizedCalendarChange.SETRANGE("Base Calendar Code","Base Calendar Code");
+      CustomizedCalendarChange.SETRANGE(Date,Date);
+      CustomizedCalendarChange.DELETEALL;
+
+      CustomizedCalendarChange.INIT;
+      CustomizedCalendarChange."Source Type" := "Source Type";
+      CustomizedCalendarChange."Source Code" := "Source Code";
+      CustomizedCalendarChange."Base Calendar Code" := "Base Calendar Code";
+      CustomizedCalendarChange.VALIDATE(Date,Date);
+      CustomizedCalendarChange.Nonworking := Nonworking;
+      CustomizedCalendarChange.Description := Description;
+      CustomizedCalendarChange.INSERT;
+
+      OnAfterUpdateExceptionEntry(CustomizedCalendarChange,Rec);
     END;
 
     [External]
@@ -103,6 +106,11 @@
           IF ServMgtsetup.GET THEN
             EXIT("Source Code" + ' ' + ServMgtsetup.TABLECAPTION);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateExceptionEntry@3(VAR CustomizedCalendarChange@1000 : Record 7602;CustomizedCalendarEntry@1001 : Record 7603);
+    BEGIN
     END;
 
     BEGIN

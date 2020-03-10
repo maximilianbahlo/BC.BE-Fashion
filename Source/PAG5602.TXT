@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -94,7 +94,7 @@
                 ToolTipML=[DEU=Legt die Gesamtsumme der mit der Buchungsart "Buchwert bei Verkauf" gebuchten Posten in MW fest. Posten dieses Typs werden erzeugt, wenn Sie den Verkauf einer Anlage auf ein AfA-Buch buchen, bei dem im Feld "Abgangsmethode Brutto" gewählt wurde.;
                            ENU=Specifies the total LCY amount of entries posted with the Book Value on Disposal posting type. Entries of this kind are created when you post disposal of a fixed asset to a depreciation book where the Gross method has been selected in the Disposal Calculation Method field.];
                 ApplicationArea=#All;
-                SourceExpr=BookValueAfterDisposal;
+                SourceExpr="Book Value on Disposal";
                 AutoFormatType=1;
                 Visible=DisposalValueVisible;
                 Editable=FALSE;
@@ -241,7 +241,6 @@
   {
     VAR
       Disposed@1000 : Boolean;
-      BookValueAfterDisposal@1001 : Decimal;
       DisposalValueVisible@19039552 : Boolean INDATASET;
       ProceedsOnDisposalVisible@19043726 : Boolean INDATASET;
       GainLossVisible@19008122 : Boolean INDATASET;

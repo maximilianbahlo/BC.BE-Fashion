@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -47,7 +47,7 @@
       DevicePlanFoundMsg@1019 : TextConst '@@@={Locked};DEU=Device plan %1 found for user %2.;ENU=Device plan %1 found for user %2.';
       NotBCUserMsg@1020 : TextConst '@@@={Locked};DEU=User %1 is not a Business Central user.;ENU=User %1 is not a Business Central user.';
       DeviceGroupNameTxt@1021 : TextConst '@@@={Locked};DEU=Dynamics 365 Business Central Device Users;ENU=Dynamics 365 Business Central Device Users';
-      DeviceUserCannotBeFirstUserErr@1022 : TextConst 'DEU=The device user cannot be the first user to log into the system.;ENU=The device user cannot be the first user to log into the system.';
+      DeviceUserCannotBeFirstUserErr@1022 : TextConst 'DEU=Der Gerätebenutzer darf nicht der erste Benutzer sein, der sich am System anmeldet.;ENU=The device user cannot be the first user to log into the system.';
 
     [Internal]
     PROCEDURE Run@3(ForUserSecurityId@1000 : GUID);

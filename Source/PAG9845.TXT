@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -121,7 +121,7 @@
 
     { 7   ;2   ;Field     ;
                 Name=EventType;
-                CaptionML=[DEU=Ereignistyp;
+                CaptionML=[DEU=Ereignisart;
                            ENU=Event Type];
                 ToolTipML=[DEU=Gibt den Typ des Ereignisses an, das aufgerufen wird.;
                            ENU=Specifies the type of the event that is called.];
@@ -140,7 +140,7 @@
 
     { 11  ;2   ;Field     ;
                 Name=ObjectType;
-                CaptionML=[DEU=Objekttyp;
+                CaptionML=[DEU=Objektart;
                            ENU=Object Type];
                 ToolTipML=[DEU=Gibt den Typ des Objekts an, das das aufgerufene Ereignis enthält.;
                            ENU=Specifies the type of object that contains the called event.];

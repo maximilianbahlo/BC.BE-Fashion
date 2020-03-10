@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
   PROPERTIES
   {
     AccessByPermission=TableData 130401=RIMD;
-    CaptionML=ENU=Test Tool;
+    CaptionML=[DEU=Test Tool;
+               ENU=Test Tool];
     ApplicationArea=#All;
     SaveValues=Yes;
     DeleteAllowed=Yes;
@@ -56,11 +57,14 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 19      ;1   ;ActionGroup;
-                      CaptionML=ENU=F&unctions }
+                      CaptionML=[DEU=F&unctions;
+                                 ENU=F&unctions] }
       { 12      ;2   ;Action    ;
                       Name=DeleteLines;
-                      CaptionML=ENU=Delete Lines;
-                      ToolTipML=ENU=Delete the selected line.;
+                      CaptionML=[DEU=Delete Lines;
+                                 ENU=Delete Lines];
+                      ToolTipML=[DEU=Delete the selected line.;
+                                 ENU=Delete the selected line.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -77,7 +81,8 @@
                                 }
       { 7       ;2   ;Action    ;
                       Name=GetTestCodeunits;
-                      CaptionML=ENU=Get Test Codeunits;
+                      CaptionML=[DEU=Get Test Codeunits;
+                                 ENU=Get Test Codeunits];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -94,7 +99,8 @@
       { 24      ;2   ;Action    ;
                       Name=Run;
                       ShortCutKey=Shift+Ctrl+L;
-                      CaptionML=ENU=&Run;
+                      CaptionML=[DEU=&Run;
+                                 ENU=&Run];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -114,7 +120,8 @@
                                 }
       { 10      ;2   ;Action    ;
                       Name=RunSelected;
-                      CaptionML=ENU=Run &Selected;
+                      CaptionML=[DEU=Run &Selected;
+                                 ENU=Run &Selected];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -135,7 +142,8 @@
       { 26      ;2   ;Action    ;
                       Name=ClearResults;
                       ShortCutKey=Ctrl+F7;
-                      CaptionML=ENU=Clear &Results;
+                      CaptionML=[DEU=Clear &Results;
+                                 ENU=Clear &Results];
                       ApplicationArea=#All;
                       Image=ClearLog;
                       OnAction=VAR
@@ -150,7 +158,8 @@
       { 6       ;2   ;Action    ;
                       Name=GetTestMethods;
                       ShortCutKey=F9;
-                      CaptionML=ENU=Get Test Methods;
+                      CaptionML=[DEU=Get Test Methods;
+                                 ENU=Get Test Methods];
                       ApplicationArea=#All;
                       Image=RefreshText;
                       OnAction=VAR
@@ -161,10 +170,12 @@
                                END;
                                 }
       { 8       ;1   ;ActionGroup;
-                      CaptionML=ENU=TCM }
+                      CaptionML=[DEU=TCM;
+                                 ENU=TCM] }
       { 5       ;2   ;Action    ;
                       Name=TestCoverageMap;
-                      CaptionML=ENU=Test Coverage Map;
+                      CaptionML=[DEU=Test Coverage Map;
+                                 ENU=Test Coverage Map];
                       ApplicationArea=#All;
                       Image=Workdays;
                       OnAction=VAR
@@ -174,11 +185,14 @@
                                END;
                                 }
       { 13      ;1   ;ActionGroup;
-                      CaptionML=ENU=P&rojects }
+                      CaptionML=[DEU=P&rojects;
+                                 ENU=P&rojects] }
       { 17      ;2   ;Action    ;
                       Name=ExportProject;
-                      CaptionML=ENU=Export;
-                      ToolTipML=ENU=Export the picture to a file.;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      ToolTipML=[DEU=Export the picture to a file.;
+                                 ENU=Export the picture to a file.];
                       ApplicationArea=#All;
                       Image=Export;
                       OnAction=VAR
@@ -189,7 +203,8 @@
                                 }
       { 18      ;2   ;Action    ;
                       Name=ImportProject;
-                      CaptionML=ENU=Import;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import];
                       ApplicationArea=#All;
                       Image=Import;
                       OnAction=VAR
@@ -200,8 +215,10 @@
                                 }
       { 2       ;1   ;Action    ;
                       Name=NextError;
-                      CaptionML=ENU=Next Error;
-                      ToolTipML=ENU=Go to the next error.;
+                      CaptionML=[DEU=Next Error;
+                                 ENU=Next Error];
+                      ToolTipML=[DEU=Go to the next error.;
+                                 ENU=Go to the next error.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=NextRecord;
@@ -212,8 +229,10 @@
                                 }
       { 3       ;1   ;Action    ;
                       Name=PreviousError;
-                      CaptionML=ENU=Previous Error;
-                      ToolTipML=ENU=Go to the previous error.;
+                      CaptionML=[DEU=Previous Error;
+                                 ENU=Previous Error];
+                      ToolTipML=[DEU=Go to the previous error.;
+                                 ENU=Go to the previous error.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=PreviousRecord;
@@ -231,7 +250,8 @@
 
     { 30  ;1   ;Field     ;
                 Name=CurrentSuiteName;
-                CaptionML=ENU=Suite Name;
+                CaptionML=[DEU=Suite Name;
+                           ENU=Suite Name];
                 ApplicationArea=#All;
                 SourceExpr=CurrentSuiteName;
                 OnValidate=BEGIN
@@ -259,7 +279,8 @@
 
     { 16  ;2   ;Field     ;
                 Name=LineType;
-                CaptionML=ENU=Line Type;
+                CaptionML=[DEU=Line Type;
+                           ENU=Line Type];
                 ApplicationArea=#All;
                 SourceExpr="Line Type";
                 Editable=FALSE;
@@ -268,7 +289,8 @@
 
     { 22  ;2   ;Field     ;
                 Name=TestCodeunit;
-                CaptionML=ENU=Codeunit ID;
+                CaptionML=[DEU=Codeunit ID;
+                           ENU=Codeunit ID];
                 ApplicationArea=#All;
                 BlankZero=Yes;
                 SourceExpr="Test Codeunit";
@@ -278,7 +300,8 @@
 
     { 20  ;2   ;Field     ;
                 Name=Name;
-                ToolTipML=ENU=Specifies the name of the test tool.;
+                ToolTipML=[DEU=Specifies the name of the test tool.;
+                           ENU=Specifies the name of the test tool.];
                 ApplicationArea=#All;
                 SourceExpr=Name;
                 Editable=FALSE;
@@ -332,7 +355,8 @@
 
     { 4   ;2   ;Field     ;
                 Name=Duration;
-                CaptionML=ENU=Duration;
+                CaptionML=[DEU=Duration;
+                           ENU=Duration];
                 ApplicationArea=#All;
                 SourceExpr="Finish Time" - "Start Time" }
 
@@ -340,7 +364,8 @@
 
     { 38  ;2   ;Field     ;
                 Name=SuccessfulTests;
-                CaptionML=ENU=Successful Tests;
+                CaptionML=[DEU=Successful Tests;
+                           ENU=Successful Tests];
                 ApplicationArea=#All;
                 SourceExpr=Success;
                 AutoFormatType=1;
@@ -348,7 +373,8 @@
 
     { 15  ;2   ;Field     ;
                 Name=FailedTests;
-                CaptionML=ENU=Failed Tests;
+                CaptionML=[DEU=Failed Tests;
+                           ENU=Failed Tests];
                 ApplicationArea=#All;
                 SourceExpr=Failure;
                 AutoFormatType=1;
@@ -356,7 +382,8 @@
 
     { 36  ;2   ;Field     ;
                 Name=SkippedTests;
-                CaptionML=ENU=Skipped Tests;
+                CaptionML=[DEU=Skipped Tests;
+                           ENU=Skipped Tests];
                 ApplicationArea=#All;
                 SourceExpr=Skipped;
                 AutoFormatType=1;
@@ -364,7 +391,8 @@
 
     { 40  ;2   ;Field     ;
                 Name=NotExecutedTests;
-                CaptionML=ENU=Tests not Executed;
+                CaptionML=[DEU=Tests not Executed;
+                           ENU=Tests not Executed];
                 ApplicationArea=#All;
                 SourceExpr=NotExecuted;
                 AutoFormatType=1;
@@ -387,7 +415,7 @@
       TestCodeunitEmphasize@1009 : Boolean INDATASET;
       ResultEmphasize@1011 : Boolean INDATASET;
       LanguageWarningShown@1005 : Boolean;
-      LanguageWarningMsg@1010 : TextConst 'ENU=Warning: The current language is not set to English (US). The tests may only contain captions in English (US), which will cause the tests to fail. Resolve the issue by switching the language or introducing translations in the test.';
+      LanguageWarningMsg@1010 : TextConst 'DEU=Warning: The current language is not set to English (US). The tests may only contain captions in English (US), which will cause the tests to fail. Resolve the issue by switching the language or introducing translations in the test.;ENU=Warning: The current language is not set to English (US). The tests may only contain captions in English (US), which will cause the tests to fail. Resolve the issue by switching the language or introducing translations in the test.';
 
     LOCAL PROCEDURE ClearResults@3(CALTestSuite@1002 : Record 130400);
     VAR

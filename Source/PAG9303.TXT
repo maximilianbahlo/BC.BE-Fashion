@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     UsageCategory=Lists;
     CardPageID=Blanket Sales Order;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigung anfordern,Drucken/Senden,Bestellung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigung anfordern,Drucken/Senden,Auftrag;
                                 ENU=New,Process,Report,Request Approval,Print/Send,Order];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;

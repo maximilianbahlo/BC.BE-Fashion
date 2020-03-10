@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                                                 "API Type" := Type;
                                                               END;
 
-                                                   CaptionML=[DEU=Typ;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Sachkonto,Artikel,Ressource,Anlage,Zu-/Abschlag (Artikel)";
                                                                     ENU=" ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)"];

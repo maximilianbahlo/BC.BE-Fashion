@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -63,26 +63,8 @@
     LOCAL PROCEDURE SendViaSMTP@5() : Boolean;
     VAR
       ErrorMessageManagement@1001 : Codeunit 28;
-      EmailItem@5157806 : Record 9500;
-      DocumentMailing@5157804 : Codeunit 260;
-      BodyText@5157805 : Text;
-      OPPPmtExportSetupInfo@5157807 : Codeunit 5157913;
-      OPPViewsandListsSetupInfo@5157808 : Codeunit 5157864;
     BEGIN
       WITH TempEmailItem DO BEGIN
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF ("OPP Report Usage" IN [OPPPmtExportSetupInfo.WhatIsAdviceReport,OPPViewsandListsSetupInfo.WhatAreBalAckReports(0),OPPViewsandListsSetupInfo.WhatAreBalAckReports(1),OPPPmtExportSetupInfo.WhatIsMandateReport]) AND
-           ("OPP Report Usage" <> 0)
-        THEN BEGIN
-          BodyText := GetBodyText;
-          CASE "OPP Report Usage" OF
-            OPPPmtExportSetupInfo.WhatIsAdviceReport: DocumentMailing.CalculateAdviceBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPViewsandListsSetupInfo.WhatAreBalAckReports(0),OPPViewsandListsSetupInfo.WhatAreBalAckReports(1): DocumentMailing.CalculateBalAckBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPPmtExportSetupInfo.WhatIsMandateReport: DocumentMailing.CalculateMandateBodyText(BodyText,TempEmailItem,EmailItem);
-          END;
-          SetBodyText(BodyText);
-        END;
-        // gbedv OPP ------------------------------------------------- END
         SMTPMail.CreateMessage("From Name","From Address","Send to",Subject,GetBodyText,NOT "Plaintext Formatted");
         SMTPMail.AddAttachment("Attachment File Path","Attachment Name");
         IF "Attachment File Path 2" <> '' THEN
@@ -619,16 +601,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
     END.
   }
 }

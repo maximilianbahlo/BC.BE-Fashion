@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
       PurchSetup.GET;
 
       IsHandled := FALSE;
-      OnBeforeCalcPurchaseDiscount(PurchHeader,IsHandled);
+      OnBeforeCalcPurchaseDiscount(PurchHeader,IsHandled,PurchLine2,UpdateHeader);
       IF IsHandled THEN
         EXIT;
 
@@ -236,7 +236,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCalcPurchaseDiscount@4(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCalcPurchaseDiscount@4(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean;VAR PurchaseLine@1002 : Record 39;UpdateHeader@1003 : Boolean);
     BEGIN
     END;
 

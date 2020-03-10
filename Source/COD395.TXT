@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -303,6 +303,8 @@
           IssuedFinChrgMemoHeader."Source Code" := SourceCode.Code;
         END;
       END;
+
+      OnAfterTestDeleteHeader(IssuedFinChrgMemoHeader,FinChrgMemoHeader);
     END;
 
     [External]
@@ -335,6 +337,7 @@
       IssuedFinChrgMemoHeader."Pre-Assigned No." := FinChrgMemoHeader."No.";
       IssuedFinChrgMemoHeader."Source Code" := SrcCode;
       IssuedFinChrgMemoHeader."User ID" := USERID;
+      OnBeforeIssuedFinChrgMemoHeaderInsert(IssuedFinChrgMemoHeader,FinChrgMemoHeader);
       IssuedFinChrgMemoHeader.INSERT;
     END;
 
@@ -421,7 +424,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTestDeleteHeader@12(VAR IssuedFinChargeMemoHeader@1000 : Record 304;FinanceChargeMemoHeader@1001 : Record 302);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeIssueFinChargeMemo@4(VAR FinChargeMemoHeader@1000 : Record 302);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIssuedFinChrgMemoHeaderInsert@14(VAR IssuedFinChargeMemoHeader@1000 : Record 304;FinanceChargeMemoHeader@1001 : Record 302);
     BEGIN
     END;
 

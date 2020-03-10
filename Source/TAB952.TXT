@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
                                                               ENU=Id] }
     { 8001;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified DateTime] }
-    { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangskennung;
+    { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangs-ID;
                                                               ENU=Job Id] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -184,6 +184,7 @@
     { 2   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
                                                    OnValidate=VAR
                                                                 ConfirmManagement@1000 : Codeunit 27;
+                                                                IsHandled@1001 : Boolean;
                                                               BEGIN
                                                                 IF ("Customer No." <> xRec."Customer No.") AND (xRec."Customer No." <> '') THEN BEGIN
                                                                   IF "Contract No." <> '' THEN
@@ -263,7 +264,10 @@
 
                                                                 GetCust("Customer No.");
                                                                 IF "Customer No." <> '' THEN BEGIN
-                                                                  Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
+                                                                  IsHandled := FALSE;
+                                                                  OnBeforeCheckBlockedCustomer(Cust,IsHandled);
+                                                                  IF NOT IsHandled THEN
+                                                                    Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
                                                                   Cust.TESTFIELD("Gen. Bus. Posting Group");
                                                                   CopyCustomerFields(Cust);
                                                                 END;
@@ -307,6 +311,7 @@
                                                    OnValidate=VAR
                                                                 CustCheckCrLimit@1000 : Codeunit 312;
                                                                 ConfirmManagement@1002 : Codeunit 27;
+                                                                IsHandled@1001 : Boolean;
                                                               BEGIN
                                                                 IF (xRec."Bill-to Customer No." <> "Bill-to Customer No.") AND
                                                                    (xRec."Bill-to Customer No." <> '')
@@ -337,7 +342,12 @@
                                                                 END;
 
                                                                 GetCust("Bill-to Customer No.");
-                                                                Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
+
+                                                                IsHandled := FALSE;
+                                                                OnBeforeCheckBlockedCustomer(Cust,IsHandled);
+                                                                IF NOT IsHandled THEN
+                                                                  Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
+
                                                                 Cust.TESTFIELD("Customer Posting Group");
 
                                                                 IF GUIALLOWED AND NOT HideValidationDialog AND
@@ -2107,31 +2117,6 @@
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;OPP Payment Bank Code;Code20       ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "OPP Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                                Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                OPPPmtExpTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                OPPPmtExpTools.ValidateMandate("OPP Mandate ID","Posting Date",0,"OPP Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2292,7 +2277,7 @@
           Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",ContractDimensionSetID,DATABASE::"Service Contract Header");
 
-      OnCreateDimOnBeforeUpdateLines(Rec);
+      OnCreateDimOnBeforeUpdateLines(Rec,xRec,CurrFieldNo);
 
       IF "Dimension Set ID" <> OldDimSetID THEN BEGIN
         MODIFY;
@@ -3769,6 +3754,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBlockedCustomer@69(Customer@1000 : Record 18;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeConfirmUpdateContractNo@63(VAR ServiceHeader@1000 : Record 5900;Confirmed@1001 : Boolean;HideValidationDialog@1002 : Boolean;IsHandled@1003 : Boolean);
     BEGIN
     END;
@@ -3809,21 +3799,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCreateDimOnBeforeUpdateLines@66(VAR ServiceHeader@1000 : Record 5900);
+    LOCAL PROCEDURE OnCreateDimOnBeforeUpdateLines@66(VAR ServiceHeader@1000 : Record 5900;xServiceHeader@1001 : Record 5900;CurrentFieldNo@1002 : Integer);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN14.02;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -358,9 +358,8 @@
 
                                                    CaptionML=[DEU=Bestelldatum;
                                                               ENU=Order Date] }
-    { 22  ;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 22  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 23  ;   ;Sales Order No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
                                                    OnValidate=BEGIN
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
@@ -601,7 +600,7 @@
                                                               ENU=Reserved Qty. (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
+    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Bedarfsart;
                                                               ENU=Demand Type];
                                                    Editable=No }
@@ -765,91 +764,8 @@
                                                    CaptionML=[DEU=Rahmenbestellung vorhanden;
                                                               ENU=Blanket Purch. Order Exists];
                                                    Editable=No }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF ("No."<>'') THEN BEGIN
-                                                                  GetItem();
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079205;;Size Run            ;Code10        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) "Size Runs Total";
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                                RequisitionLineFunctions_LC@5079201 : Codeunit 5138707;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                RequisitionLineFunctions_LC.GetVariant_FN(Rec);
-                                                                RequisitionLineFunctions_LC.CheckChangeOK_FN(Rec,xRec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                RequisitionLineFunctions_LC@5079200 : Codeunit 5138707;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                RequisitionLineFunctions_LC.GetVariant_FN(Rec);
-                                                                RequisitionLineFunctions_LC.CheckChangeOK_FN(Rec,xRec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) Colour;
-                                                   OnValidate=VAR
-                                                                RequisitionLineFunctions_LC@5079200 : Codeunit 5138707;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                RequisitionLineFunctions_LC.GetVariant_FN(Rec);
-                                                                RequisitionLineFunctions_LC.CheckChangeOK_FN(Rec,xRec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079217;;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(No.));
-                                                   CaptionML=[DEU=Lotcode;
-                                                              ENU=Lot Code];
-                                                   Description=FN }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation="Item Identifier".Code WHERE (Item No.=FIELD(No.));
-                                                   OnValidate=VAR
-                                                                RequisitionLineFunctions_LC@5079200 : Codeunit 5138707;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  RequisitionLineFunctions_LC.GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN }
+    { 7110;   ;Custom Sorting Order;Code50        ;CaptionML=[DEU=Benutzerdefinierte Sortierreihenfolge;
+                                                              ENU=Custom Sorting Order] }
     { 99000750;;Routing No.        ;Code20        ;TableRelation="Routing Header";
                                                    OnValidate=VAR
                                                                 RoutingHeader@1001 : Record 99000763;
@@ -1371,6 +1287,7 @@
     {    ;User ID,Demand Type,Demand Subtype,Demand Order No.,Demand Line No.,Demand Ref. No. }
     {    ;User ID,Worksheet Template Name,Journal Batch Name,Line No.;
                                                    MaintainSQLIndex=No }
+    {    ;Worksheet Template Name,Journal Batch Name,Custom Sorting Order }
   }
   FIELDGROUPS
   {
@@ -3172,14 +3089,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      beterna CLI 22.05.19 Upgrade BC140RTM: - Code aus Validate-Trigger von Feld "No." in Fkt. CopyFromItem ausgelagert
-      beterna KWE 05.08.2019 - Fkt. "GetVariant_FN", "CheckChangeOK_FN", "GetEANValues_FN", "GetEANCode_FN" in COD5138707 ausgelagert
-      beterna KWE 08.08.2019 - Vendor Item No. - OnValidate() in COD5407628 ausgelagert
-      beterna KWE 22.08.2019 - Variant Code - OnValidate() in COD5407628 ausgelagert
-    }
     END.
   }
 }

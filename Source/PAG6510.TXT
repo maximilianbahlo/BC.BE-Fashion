@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -2672,7 +2672,7 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnAfterSetControls@74(ItemTrackingCode@1000 : Record 6502;VAR Controls@1002 : 'Handle,Invoice,Quantity,Reclass,Tracking';VAR SetAccess@1001 : Boolean);
     BEGIN
     END;

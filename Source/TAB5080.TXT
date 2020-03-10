@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -614,7 +614,7 @@
     { 9507;   ;Team Meeting Organizer;Code20      ;CaptionML=[DEU=Organisator der Teambesprechung;
                                                               ENU=Team Meeting Organizer] }
     { 9508;   ;Activity Code       ;Code10        ;TableRelation=Activity.Code;
-                                                   CaptionML=[DEU=Aktionscode;
+                                                   CaptionML=[DEU=Aktivitätscode;
                                                               ENU=Activity Code] }
     { 9509;   ;Wizard Contact Name ;Text100       ;CaptionML=[DEU=Assistent für Kontaktname;
                                                               ENU=Wizard Contact Name] }
@@ -646,7 +646,7 @@
       Text000@1000 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text001@1001 : TextConst 'DEU=%1 Nr. %2 wurde ausgehend von der wiederkehrenden %3 %4 erstellt.;ENU=%1 No. %2 has been created from recurring %3 %4.';
       Text002@1002 : TextConst '@@@="%1 = Segment Header No.";DEU=Möchten Sie eine Aufgabe für alle Kontakte in Segment %1 erstellen?;ENU=Do you want to create a Task for all contacts in the %1 Segment';
-      Text003@1003 : TextConst '@@@="%1 = Segment Header No.";DEU=Möchten Sie allen Kontakten in Segment %1 eine Aktion zuordnen?;ENU=Do you want to assign an activity to all Contacts in the %1 Segment';
+      Text003@1003 : TextConst '@@@="%1 = Segment Header No.";DEU=Möchten Sie allen Kontakten in Segment %1 eine Aktivität zuordnen?;ENU=Do you want to assign an activity to all Contacts in the %1 Segment';
       RMSetup@1004 : Record 5079;
       Cont@1005 : Record 5050;
       Salesperson@1021 : Record 13;
@@ -694,9 +694,9 @@
       Text042@1054 : TextConst '@@@="%1=Task No.,%2=Team Code";DEU=Aufgabennr. %1 ist geschlossen. Soll sie neu geöffnet und Team %2 zugewiesen werden?;ENU=Task No. %1 is closed. Do you want to reopen it and assign to the %2 team?';
       Text043@1068 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
       Text047@1072 : TextConst 'DEU=Sie können den Assistenten nicht für die Erstellung eines Dateianhangs verwenden. Einen Dateianhang können Sie im Fenster Aktivitätenvorlage erstellen.;ENU=You cannot use the wizard to create an attachment. You can create an attachment in the Interaction Template window.';
-      Text051@1077 : TextConst 'DEU=Aktionscode;ENU=Activity Code';
+      Text051@1077 : TextConst 'DEU=Aktivitätscode;ENU=Activity Code';
       Text053@1076 : TextConst 'DEU=Sie müssen %1 oder %2 angeben.;ENU=You must specify %1 or %2.';
-      Text056@1073 : TextConst '@@@="%1=Activity Code";DEU=Aktion %1 enthält Aufgaben des Typs "Besprechung". Sie müssen das Feld "Organisator für die Besprechung" ausfüllen.;ENU=Activity %1 contains Tasks of type Meeting. You must fill in the Meeting Organizer field.';
+      Text056@1073 : TextConst '@@@="%1=Activity Code";DEU=Aktivität %1 enthält Aufgaben des Typs "Besprechung". Sie müssen das Feld "Organisator für die Besprechung" ausfüllen.;ENU=Activity %1 contains Tasks of type Meeting. You must fill in the Meeting Organizer field.';
       Text065@1083 : TextConst 'DEU=Sie müssen den Aufgabenorganisator angeben.;ENU=You must specify the Task organizer.';
       Text067@1019 : TextConst 'DEU=Wenn Sie eine Einladung an ''%2'' vom Typ ''Kontakt'' senden möchten, muss ''%1'' einen Dateianhang enthalten.;ENU=The %1 must contain an attachment if you want to send an invitation to an %2 of the contact type.';
       Text068@1080 : TextConst 'DEU=Sie können das Feld ''Einladung(en) versenden, wenn auf Beenden geklickt wird'' nicht aktivieren, da keines der Felder für %1 ausgewählt wurde.;ENU=You cannot select the Send invitation(s) on Finish check box, because none of the %1 check boxes are selected.';

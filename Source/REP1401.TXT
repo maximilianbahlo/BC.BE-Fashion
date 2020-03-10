@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.05,NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -1108,8 +1108,6 @@
     END;
 
     LOCAL PROCEDURE VendUpdateAmounts@4(VAR VendLedgEntry2@1000 : Record 25;RemainingAmount2@1001 : Decimal);
-    VAR
-      AmountToApply@1002 : Decimal;
     BEGIN
       IF (ApplyMethod = ApplyMethod::OneLineOneEntry) OR
          (ApplyMethod = ApplyMethod::MoreLinesOneEntry)
@@ -1145,18 +1143,18 @@
         IF VendLedgEntry2."Accepted Payment Tolerance" <> 0 THEN
           LineDiscount := LineDiscount - VendLedgEntry2."Accepted Payment Tolerance";
       END ELSE BEGIN
-        AmountToApply := ROUND(-ExchangeAmt(
+        LineAmount2 :=
+          ROUND(
+            -ExchangeAmt(
               GenJnlLine."Currency Code",CurrencyCode2,VendLedgEntry2."Amount to Apply"),Currency."Amount Rounding Precision");
-        IF ABS(RemainingAmount2) >= ABS(AmountToApply) THEN BEGIN
-          LineAmount2 := AmountToApply;
-          LineAmount :=
-            ROUND(ExchangeAmt(CurrencyCode2,GenJnlLine."Currency Code",LineAmount2),Currency."Amount Rounding Precision");
-        END ELSE BEGIN
-          LineAmount2 := RemainingAmount2;
-          LineAmount :=
-            ROUND(
-              ExchangeAmt(CurrencyCode2,GenJnlLine."Currency Code",LineAmount2),Currency."Amount Rounding Precision");
-        END;
+
+        IF ApplyMethod <> ApplyMethod::OneLineID THEN
+          IF ABS(RemainingAmount2) < ABS(LineAmount2) THEN
+            LineAmount2 := RemainingAmount2;
+
+        LineAmount :=
+          ROUND(ExchangeAmt(CurrencyCode2,GenJnlLine."Currency Code",LineAmount2),Currency."Amount Rounding Precision");
+
         LineDiscount := 0;
       END;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -1274,12 +1274,17 @@
       TempItemLedgEntry@1010 : TEMPORARY Record 32;
       ItemTrackingMgt@1009 : Codeunit 6500;
       DistributeCharge@1011 : Boolean;
+      IsHandled@1003 : Boolean;
     BEGIN
       IF NOT ReturnRcptLine.GET(
            TempItemChargeAssgntSales."Applies-to Doc. No.",TempItemChargeAssgntSales."Applies-to Doc. Line No.")
       THEN
         ERROR(ShipmentLinesDeletedErr);
-      ReturnRcptLine.TESTFIELD("Job No.",'');
+
+      IsHandled := FALSE;
+      OnPostItemChargePerRetRcptOnBeforeTestFieldJobNo(ReturnRcptLine,IsHandled);
+      IF NOT IsHandled THEN
+        ReturnRcptLine.TESTFIELD("Job No.",'');
 
       IF ReturnRcptLine."Item Rcpt. Entry No." <> 0 THEN
         DistributeCharge :=
@@ -7609,6 +7614,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostItemChargePerShptOnBeforeTestJobNo@318(SalesShipmentLine@1000 : Record 111;VAR SkipTestJobNo@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemChargePerRetRcptOnBeforeTestFieldJobNo@351(ReturnReceiptLine@1000 : Record 6661;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

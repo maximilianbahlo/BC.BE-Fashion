@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -100,7 +100,7 @@
                     Item.TESTFIELD(Blocked,FALSE);
                   END;
 
-                  OnCheckTransLine(TransLine);
+                  OnCheckTransLine(TransLine,TransHeader,Location,WhseReceive);
 
                   InsertTransRcptLine(TransRcptHeader."No.",TransRcptLine,TransLine);
                 UNTIL TransLine.NEXT = 0;
@@ -732,7 +732,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCheckTransLine@27(TransferLine@1000 : Record 5741);
+    LOCAL PROCEDURE OnCheckTransLine@27(TransferLine@1000 : Record 5741;TransferHeader@1001 : Record 5740;Location@1002 : Record 14;WhseReceive@1003 : Boolean);
     BEGIN
     END;
 

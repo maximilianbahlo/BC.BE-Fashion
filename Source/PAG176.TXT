@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -87,7 +87,7 @@
 
     { 7   ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt an, ob die Zeile für ein Sachkonto, einen Artikel, eine Anlage oder einen Artikelzuschlag ist.;
                            ENU=Specifies whether the line is for a general ledger account, item, fixed asset or item charge.];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.19;
-    Time=16:28:56;
-    Version List=NAVW114.00,FN,10.00;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -248,7 +248,6 @@
       PhysInvtOrderLine.VALIDATE("Bin Code",BinCode);
       PhysInvtOrderLine.INSERT(TRUE);
       PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
-
       IF CalcQtyExpected THEN
         PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
       PhysInvtOrderLine.MODIFY;
@@ -256,10 +255,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (REP50053) ⁿbernommen
-      beterna KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst
-    }
     END.
   }
   RDLDATA

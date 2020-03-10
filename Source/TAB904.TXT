@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -593,21 +593,18 @@
 
           CreateReservEntry.CreateReservEntryFor(
             DATABASE::"Assembly Header",AsmHeader."Document Type",AsmHeader."No.",'',0,0,
-            AsmHeader."Qty. per Unit of Measure",
-            0,
-            TrackingSpecification."Quantity (Base)",
+            AsmHeader."Qty. per Unit of Measure",0,TrackingSpecification."Quantity (Base)",
             TrackingSpecification."Serial No.",TrackingSpecification."Lot No.");
           CreateReservEntry.CreateReservEntryFrom(
             DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",'',0,SalesLine."Line No.",
             AsmHeader."Qty. per Unit of Measure",
             TrackingSpecification."Serial No.",TrackingSpecification."Lot No.");
+
+          OnRestoreItemTrackingOnAfterCreateReservEntryFrom(TrackingSpecification);
+
           CreateReservEntry.CreateEntry(
-            AsmHeader."Item No.",
-            AsmHeader."Variant Code",
-            AsmHeader."Location Code",
-            AsmHeader.Description,
-            AsmHeader."Due Date",
-            AsmHeader."Due Date",0,0);
+            AsmHeader."Item No.",AsmHeader."Variant Code",AsmHeader."Location Code",AsmHeader.Description,
+            AsmHeader."Due Date",AsmHeader."Due Date",0,0);
         UNTIL TrackingSpecification.NEXT = 0;
       TrackingSpecification.DELETEALL;
     END;
@@ -1304,6 +1301,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnRemoveTrackingFromReservationOnAfterSetTracking@74(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRestoreItemTrackingOnAfterCreateReservEntryFrom@83(VAR TrackingSpecification@1000 : Record 336);
     BEGIN
     END;
 

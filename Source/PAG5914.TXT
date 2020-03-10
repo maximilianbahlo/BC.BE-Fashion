@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -60,7 +60,6 @@
                          ServAmtsMgt.SumServiceLinesTemp(
                            Rec,TempServLine,i - 1,TotalServLine[i],TotalServLineLCY[i],
                            VATAmount[i],VATAmountText[i],ProfitLCY[i],ProfitPct[i],TotalAdjCostLCY[i]);
-                         ProfitLCY[i] := MakeNegativeZero(ProfitLCY[i]);
 
                          IF i = 3 THEN
                            TotalAdjCostLCY[i] := TotalServLineLCY[i]."Unit Cost (LCY)";
@@ -71,7 +70,7 @@
                            ProfitPct[i] := ROUND(100 * ProfitLCY[i] / TotalServLineLCY[i].Amount,0.1);
 
                          AdjProfitLCY[i] := TotalServLineLCY[i].Amount - TotalAdjCostLCY[i];
-                         AdjProfitLCY[i] := MakeNegativeZero(AdjProfitLCY[i]);
+
                          IF TotalServLineLCY[i].Amount <> 0 THEN
                            AdjProfitPct[i] := ROUND(100 * AdjProfitLCY[i] / TotalServLineLCY[i].Amount,0.1);
 
@@ -200,6 +199,7 @@
                 Editable=FALSE }
 
     { 32  ;2   ;Field     ;
+                Name=Original_ProfitLCY_Gen;
                 CaptionML=[DEU=DB ursprünglich (MW);
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Einstandsbetrag in Mandantenwährung der Sachposten, der Kosten, der Artikel und/oder der Ressourcen im Verkaufsauftrag. Der Einstandsbetrag wird als Produkt aus Einstandspreis * Menge der entsprechenden Artikel oder Ressourcen berechnet.;
@@ -210,6 +210,7 @@
                 Editable=FALSE }
 
     { 135 ;2   ;Field     ;
+                Name=Adj_ProfitLCY_Gen;
                 CaptionML=[DEU=DB reguliert (MW);
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Deckungsbeitrag (in Mandantenwährung) für den Serviceauftrag an, der hinsichtlich sämtlicher Änderungen an den ursprünglichen Artikelkosten korrigiert wurde.;
@@ -220,6 +221,7 @@
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
+                Name=Original_ProfitPct_Gen;
                 CaptionML=[DEU=DB ursprünglich %;
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den DB % vor einer Einstandspreisregulierung auf dem Serviceauftrag an.;
@@ -230,6 +232,7 @@
                 Editable=FALSE }
 
     { 137 ;2   ;Field     ;
+                Name=Adj_ProfitPct_Gen;
                 CaptionML=[DEU=DB reguliert %;
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Betrag für "DB reguliert" auf dem Serviceauftrag an, der als Prozentsatz des Betrags im Feld "Betrag ohne MwSt." (Betrag mit MwSt.) ausgedrückt wird.;
@@ -1463,14 +1466,14 @@
           UseDate,"Currency Code",TotalServLineLCY[IndexNo].Amount,"Currency Factor");
 
       ProfitLCY[IndexNo] := TotalServLineLCY[IndexNo].Amount - TotalServLineLCY[IndexNo]."Unit Cost (LCY)";
-      ProfitLCY[IndexNo] := MakeNegativeZero(ProfitLCY[IndexNo]);
+
       IF TotalServLineLCY[IndexNo].Amount = 0 THEN
         ProfitPct[IndexNo] := 0
       ELSE
         ProfitPct[IndexNo] := ROUND(100 * ProfitLCY[IndexNo] / TotalServLineLCY[IndexNo].Amount,0.1);
 
       AdjProfitLCY[IndexNo] := TotalServLineLCY[IndexNo].Amount - TotalAdjCostLCY[IndexNo];
-      AdjProfitLCY[IndexNo] := MakeNegativeZero(AdjProfitLCY[IndexNo]);
+
       IF TotalServLineLCY[IndexNo].Amount = 0 THEN
         AdjProfitPct[IndexNo] := 0
       ELSE
@@ -1671,13 +1674,6 @@
       END;
       ActiveTab := ActiveTab::General;
       UpdateInvDiscAmount(1);
-    END;
-
-    LOCAL PROCEDURE MakeNegativeZero@10(Amount@1000 : Decimal) : Decimal;
-    BEGIN
-      IF Amount < 0 THEN
-        EXIT(0);
-      EXIT(Amount);
     END;
 
     BEGIN

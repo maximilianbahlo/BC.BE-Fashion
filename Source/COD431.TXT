@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=18.07.19;
-    Time=10:45:30;
-    Version List=NAVW114.01,FN14.00;
+    Date=22.05.19;
+    Time=12:00:00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -183,7 +183,7 @@
         ICOutboxTrans.SETFILTER("IC Partner Code",ICPartnerFilter);
     END;
 
-    PROCEDURE SendToInternalPartner@2(VAR ICOutboxTrans@1000 : Record 414);
+    LOCAL PROCEDURE SendToInternalPartner@2(VAR ICOutboxTrans@1000 : Record 414);
     VAR
       Company@1002 : Record 2000000006;
       ICPartner@1001 : Record 413;
@@ -287,9 +287,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 13.05.19 Funktion "SendToInternalPartner" auf global gesetzt
-    }
     END.
   }
 }

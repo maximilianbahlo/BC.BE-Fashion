@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -213,9 +213,16 @@
     PROCEDURE SetJournalSimplePageModePreference@180(SetToSimpleMode@1000 : Boolean;PageIdToSet@1001 : Integer);
     VAR
       JournalUserPreferences@1002 : Record 1182;
+      IsHandled@1003 : Boolean;
     BEGIN
       // sets journal page preference for a page
       // preference set to simple page if SetToSimpleMode is true; else set to classic mode
+
+      IsHandled := FALSE;
+      OnBeforeSetJournalSimplePageModePreference(SetToSimpleMode,PageIdToSet,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       JournalUserPreferences.RESET;
       JournalUserPreferences.SETFILTER("User ID",'%1',USERSECURITYID);
       JournalUserPreferences.SETFILTER("Page ID",'%1',PageIdToSet);
@@ -425,6 +432,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeLookupName@15(VAR GenJnlBatch@1000 : Record 232);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetJournalSimplePageModePreference@14(VAR SetToSimpleMode@1000 : Boolean;PageIdToSet@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02,QS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,6 @@
     CaptionML=[DEU=Gebuchte Wareneingänge;
                ENU=Posted Warehouse Receipts];
     ApplicationArea=#Warehouse;
-    DeleteAllowed=No;
     SourceTable=Table7318;
     SourceTableView=SORTING(Posting Date)
                     ORDER(Descending);
@@ -87,11 +86,6 @@
                       RunPageLink=Whse. Document Type=CONST(Receipt),
                                   Whse. Document No.=FIELD(No.);
                       Image=RegisteredDocs }
-      { 5079209 ;2   ;Action    ;
-                      CaptionML=DEU=Qualitätskontrollen;
-                      RunObject=Page 5232670;
-                      RunPageLink=Posted Whse. Receipt No.=FIELD(No.);
-                      Image=Documents }
       { 17      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -129,9 +123,6 @@
                            ENU=Specifies the code of the location where the items were received.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code" }
-
-    { 5079208;2;Field     ;
-                SourceExpr=Canceled }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
@@ -186,78 +177,6 @@
                 SourceExpr="Assignment Date";
                 Visible=FALSE }
 
-    { 5079210;2;Field     ;
-                SourceExpr="Destination Type" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Destination No." }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Destination Name" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Vendor Invoice No." }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Currency Code" }
-
-    { 5079202;2;Field     ;
-                DecimalPlaces=0:2;
-                SourceExpr="Total Quantity" }
-
-    { 5079201;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount" }
-
-    { 5079200;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount (LCY)" }
-
-    { 5079223;2;Field     ;
-                SourceExpr="Transport Method" }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Transport Reference" }
-
-    { 5079221;2;Field     ;
-                SourceExpr="Est. Time of Departure ETD" }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Port of Departure" }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Port of Arrival" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Estimated Time of Arrival ETA" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Bill of Lading No." }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Container Type" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Container No." }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Customs Registration No." }
-
-    { 5079214;2;Field     ;
-                SourceExpr="No. of Boxes" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Type of shipment" }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Unit Volume" }
-
-    { 5079211;2;Field     ;
-                SourceExpr=Weight }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -278,11 +197,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 26.03.15 Delete False
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -137,6 +137,7 @@
     VAR
       PrepaymentMgt@1001 : Codeunit 441;
     BEGIN
+      OnPerformManualReleaseOnBeforeTestPurchasePrepayment(PurchHeader,PreviewMode);
       IF PrepaymentMgt.TestPurchasePrepayment(PurchHeader) THEN
         ERROR(UnpostedPrepaymentAmountsErr,PurchHeader."Document Type",PurchHeader."No.");
 
@@ -152,6 +153,8 @@
       ApprovalsMgmt@1000 : Codeunit 1535;
       IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforePerformManualCheckAndRelease(PurchHeader,PreviewMode);
+
       WITH PurchHeader DO
         IF ("Document Type" = "Document Type"::Order) AND PrepaymentMgt.TestPurchasePayment(PurchHeader) THEN BEGIN
           IF Status <> Status::"Pending Prepayment" THEN BEGIN
@@ -224,6 +227,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePerformManualCheckAndRelease@29(VAR PurchHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeReleasePurchaseDoc@5(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
     BEGIN
     END;
@@ -275,6 +283,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCodeOnBeforeModifyHeader@20(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;PreviewMode@1002 : Boolean;VAR LinesWereModified@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPerformManualReleaseOnBeforeTestPurchasePrepayment@21(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
     BEGIN
     END;
 

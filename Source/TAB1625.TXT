@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                    Editable=No }
     { 6   ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
-    { 7   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 7   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Unternehmen,Kontaktperson;
                                                                     ENU=Company,Contact Person];

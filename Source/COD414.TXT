@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -154,6 +154,7 @@
     VAR
       PrepaymentMgt@1001 : Codeunit 441;
     BEGIN
+      OnPerformManualReleaseOnBeforeTestSalesPrepayment(SalesHeader,PreviewMode);
       IF PrepaymentMgt.TestSalesPrepayment(SalesHeader) THEN
         ERROR(UnpostedPrepaymentAmountsErr,SalesHeader."Document Type",SalesHeader."No.");
 
@@ -169,6 +170,8 @@
       ApprovalsMgmt@1000 : Codeunit 1535;
       IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforePerformManualCheckAndRelease(SalesHeader,PreviewMode);
+
       WITH SalesHeader DO
         IF ("Document Type" = "Document Type"::Order) AND PrepaymentMgt.TestSalesPayment(SalesHeader) THEN BEGIN
           IF Status <> Status::"Pending Prepayment" THEN BEGIN
@@ -340,7 +343,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePerformManualCheckAndRelease@29(VAR SalesHeader@1000 : Record 36;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnReopenOnBeforeSalesHeaderModify@26(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPerformManualReleaseOnBeforeTestSalesPrepayment@28(VAR SalesHeader@1000 : Record 36;PreviewMode@1001 : Boolean);
     BEGIN
     END;
 

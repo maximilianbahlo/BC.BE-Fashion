@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -97,7 +97,7 @@
                                 }
       { 13      ;2   ;Action    ;
                       ShortCutKey=Shift+F7;
-                      CaptionML=[DEU=Aktions&details;
+                      CaptionML=[DEU=Aktivität &Details;
                                  ENU=Activity &Details];
                       ToolTipML=[DEU=Zeigt die Anzahl der Stunden für jeden Status des Arbeitszeitnachweises an.;
                                  ENU=View the quantity of hours for each time sheet status.];

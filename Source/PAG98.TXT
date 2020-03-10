@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.08.19;
-    Time=12:42:31;
-    Version List=NAVW114.03,OPP365.14.00,FN14.00,PROV;
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -153,18 +153,6 @@
                                  GetReturnShipment;
                                END;
                                 }
-      { 5079305 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matri&xerfassung;
-                                 ENU=Matri&x Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=VAR
-                                 PurchaseLineFunctions_LC@5079200 : Codeunit 5079403;
-                               BEGIN
-                                 PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);  // Fashion    // beterna CLI 07.08.19
-                               END;
-                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -266,17 +254,6 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079200 ;2   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN PROV;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Purchase),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
       { 985     ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -320,7 +297,7 @@
 
     { 29  ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU="Gibt die Art der Transaktion an, die für die Belegzeile gebucht wird. Wenn Sie ""Bemerkung"" auswählen, können Sie beliebigen Text in das Feld ""Beschreibung"" eingeben, z. B. eine Nachricht an einen Debitor. ";
                            ENU="Specifies the type of transaction that will be posted with the document line. If you select Comment, then you can enter any text in the Description field, such as a message to a customer. "];
@@ -356,9 +333,6 @@
                            END;
 
                 ShowMandatory=NOT IsCommentLine }
-
-    { 5079205;2;Field     ;
-                SourceExpr="No. 2" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -412,10 +386,6 @@
                            END;
                             }
 
-    { 5079206;2;Field     ;
-                SourceExpr="EAN-Code";
-                Visible=FALSE }
-
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -461,22 +431,13 @@
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem sich die Artikel in der Zeile befinden.;
                            ENU=Specifies the code for the location where the items on the line will be located.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -495,8 +456,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -528,8 +489,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Direct Unit Cost";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -563,8 +524,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -576,8 +537,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -589,8 +550,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -786,11 +747,6 @@
                            ENU=Specifies if, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. Acquisition Cost";
-                Visible=FALSE }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP FA Error Entry No.";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
@@ -1202,19 +1158,6 @@
       SendLineInvoiceDiscountResetNotification;
     END;
 
-    PROCEDURE "####Fashion####"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079202();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE UpdateEditableOnRow@19();
     BEGIN
       IF Type <> Type::" " THEN
@@ -1224,7 +1167,7 @@
 
       IsCommentLine := Type = Type::" ";
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT PurchasesPayablesSetup."Calc. Inv. Discount";
     END;
 
@@ -1281,20 +1224,6 @@
     END;
 
     BEGIN
-    {
-      Fashion PROV
-      Fashion BEDAV USC 28.01.2015 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   24.11.17   Fixed Asset
-      -----------------------------------------------------
-
-      beterna KWE 25.07.2019 - Fkt. "GetReturnShipmentHeaders" in COD5138689 ausgelagert
-      beterna CLI 07.08.19 Code-Isolierung: Funktionsaufruf angepasst
-    }
     END.
   }
 }

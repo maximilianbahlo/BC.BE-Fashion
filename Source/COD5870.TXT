@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -264,6 +264,7 @@
       CostCalculationMgt@1010 : Codeunit 5836;
       LotSize@1001 : Decimal;
       BomQtyPerUom@1009 : Decimal;
+      IsHandled@1011 : Boolean;
     BEGIN
       ParentBOMBuffer := BOMBuffer;
       IF NOT ProdBOMLine.READPERMISSION THEN
@@ -273,7 +274,10 @@
         SETRANGE("Version Code",VersionMgt.GetBOMVersion(ParentItem."Production BOM No.",WORKDATE,TRUE));
         SETFILTER("Starting Date",'%1|..%2',0D,ParentBOMBuffer."Needed by Date");
         SETFILTER("Ending Date",'%1|%2..',0D,ParentBOMBuffer."Needed by Date");
-        SETFILTER("Quantity per",'>%1',0);
+        IsHandled := FALSE;
+        OnBeforeFilterByQuantityPer(ProdBOMLine,IsHandled);
+        IF NOT IsHandled THEN
+          SETFILTER("Quantity per",'>%1',0);
         IF FINDSET THEN BEGIN
           IF ParentItem."Replenishment System" <> ParentItem."Replenishment System"::"Prod. Order" THEN
             EXIT(TRUE);
@@ -987,6 +991,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFilterBOMBuffer@43(VAR ParentItem@1003 : Record 27;VAR BOMBuffer@1002 : Record 5870;DemandDate@1001 : Date;TreeType@1000 : Option;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFilterByQuantityPer@48(VAR ProductionBOMLine@1000 : Record 99000772;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

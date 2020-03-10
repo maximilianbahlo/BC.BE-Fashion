@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -62,7 +62,14 @@
                                                    CaptionML=[DEU=Beschreibung des benutzerdefinierten Berichts;
                                                               ENU=Custom Report Description];
                                                    Editable=No }
-    { 9   ;   ;Send To Email       ;Text200       ;CaptionML=[DEU=Empfänger-E-Mail;
+    { 9   ;   ;Send To Email       ;Text200       ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                IF "Send To Email" <> '' THEN
+                                                                  MailManagement.CheckValidEmailAddresses("Send To Email");
+                                                              END;
+
+                                                   CaptionML=[DEU=Empfänger-E-Mail;
                                                               ENU=Send To Email] }
     { 19  ;   ;Use for Email Attachment;Boolean   ;InitValue=Yes;
                                                    OnValidate=BEGIN

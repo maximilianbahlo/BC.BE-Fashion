@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
@@ -25,11 +25,17 @@
              END;
 
     ReplicateData=No;
+    CaptionML=[DEU=CAL Test Line;
+               ENU=CAL Test Line];
   }
   FIELDS
   {
-    { 1   ;   ;Test Suite          ;Code10        ;TableRelation="CAL Test Suite".Name }
-    { 2   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes }
+    { 1   ;   ;Test Suite          ;Code10        ;TableRelation="CAL Test Suite".Name;
+                                                   CaptionML=[DEU=Test Suite;
+                                                              ENU=Test Suite] }
+    { 2   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Line No.;
+                                                              ENU=Line No.] }
     { 3   ;   ;Line Type           ;Option        ;InitValue=Codeunit;
                                                    OnValidate=BEGIN
                                                                 CASE "Line Type" OF
@@ -45,6 +51,10 @@
                                                                 UpdateLevelNo;
                                                               END;
 
+                                                   CaptionML=[DEU=Line Type;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Group,Codeunit,Function;
+                                                                    ENU=Group,Codeunit,Function];
                                                    OptionString=Group,Codeunit,Function;
                                                    Editable=No }
     { 4   ;   ;Test Codeunit       ;Integer       ;TableRelation=IF (Line Type=CONST(Codeunit)) AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit),
@@ -62,6 +72,8 @@
                                                                 UpdateLevelNo;
                                                               END;
 
+                                                   CaptionML=[DEU=Test Codeunit;
+                                                              ENU=Test Codeunit];
                                                    Editable=No }
     { 5   ;   ;Name                ;Text128       ;OnValidate=VAR
                                                                 TestUnitNo@1000 : Integer;
@@ -80,6 +92,8 @@
                                                                 END;
                                                               END;
 
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
                                                    Editable=No }
     { 6   ;   ;Function            ;Text128       ;OnValidate=BEGIN
                                                                 IF "Line Type" <> "Line Type"::"Function" THEN BEGIN
@@ -90,6 +104,8 @@
                                                                 Name := "Function";
                                                               END;
 
+                                                   CaptionML=[DEU=Function;
+                                                              ENU=Function];
                                                    Editable=No }
     { 7   ;   ;Run                 ;Boolean       ;OnValidate=BEGIN
                                                                 IF "Function" = 'OnRun' THEN
@@ -98,19 +114,35 @@
                                                                 UpdateGroup(CALTestLine);
                                                                 UpdateChildren(CALTestLine);
                                                               END;
-                                                               }
+
+                                                   CaptionML=[DEU=Run;
+                                                              ENU=Run] }
     { 8   ;   ;Result              ;Option        ;OnValidate=BEGIN
                                                                 "First Error" := '';
                                                               END;
 
+                                                   CaptionML=[DEU=Result;
+                                                              ENU=Result];
+                                                   OptionCaptionML=[DEU=" ,Failure,Success,Skipped";
+                                                                    ENU=" ,Failure,Success,Skipped"];
                                                    OptionString=[ ,Failure,Success,Skipped];
                                                    Editable=No }
-    { 9   ;   ;First Error         ;Text250       ;Editable=No }
-    { 10  ;   ;Start Time          ;DateTime      ;Editable=No }
-    { 11  ;   ;Finish Time         ;DateTime      ;Editable=No }
-    { 12  ;   ;Level               ;Integer       ;Editable=No }
+    { 9   ;   ;First Error         ;Text250       ;CaptionML=[DEU=First Error;
+                                                              ENU=First Error];
+                                                   Editable=No }
+    { 10  ;   ;Start Time          ;DateTime      ;CaptionML=[DEU=Start Time;
+                                                              ENU=Start Time];
+                                                   Editable=No }
+    { 11  ;   ;Finish Time         ;DateTime      ;CaptionML=[DEU=Finish Time;
+                                                              ENU=Finish Time];
+                                                   Editable=No }
+    { 12  ;   ;Level               ;Integer       ;CaptionML=[DEU=Level;
+                                                              ENU=Level];
+                                                   Editable=No }
     { 13  ;   ;Hit Objects         ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("CAL Test Coverage Map" WHERE (Test Codeunit ID=FIELD(Test Codeunit)));
+                                                   CaptionML=[DEU=Hit Objects;
+                                                              ENU=Hit Objects];
                                                    Editable=No }
   }
   KEYS
@@ -125,7 +157,7 @@
   {
     VAR
       CALTestLine@1002 : Record 130401;
-      CannotChangeValueErr@1001 : TextConst '@@@={Locked};ENU=You cannot change the value of the OnRun.';
+      CannotChangeValueErr@1001 : TextConst '@@@={Locked};DEU=You cannot change the value of the OnRun.;ENU=You cannot change the value of the OnRun.';
       CALTestMgt@1003 : Codeunit 130401;
 
     [External]

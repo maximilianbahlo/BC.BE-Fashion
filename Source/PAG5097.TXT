@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -141,7 +141,7 @@
                 Name=AllDayEvent;
                 CaptionML=[DEU=Ganztägiges Ereignis;
                            ENU=All Day Event];
-                ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktion, die mindestens 24 Stunden dauert.;
+                ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktivität, die mindestens 24 Stunden dauert.;
                            ENU=Specifies that the Task of the Meeting type is an all-day event, which is an activity that lasts 24 hours or longer.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="All Day Event";

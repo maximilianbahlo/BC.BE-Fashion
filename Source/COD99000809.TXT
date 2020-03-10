@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -425,6 +425,7 @@
         ELSE
           ReqLine.CalcStartingDate('');
         ReqLine.UpdateDatetime;
+        OnCalculateRoutingOnAfterUpdateReqLine(ReqLine);
         EXIT;
       END;
 
@@ -608,6 +609,8 @@
     [External]
     PROCEDURE RecalculateWithOptionalModify@15(VAR ReqLine2@1000 : Record 246;Direction@1001 : 'Forward,Backward';ModifyRec@1002 : Boolean);
     BEGIN
+      OnBeforeRecalculateWithOptionalModify(ReqLine2,Direction);
+
       ReqLine := ReqLine2;
 
       CalculateRouting(Direction);
@@ -1001,12 +1004,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeRecalculateWithOptionalModify@35(VAR RequisitionLine@1000 : Record 246;Direction@1001 : 'Forward,Backward');
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeTransferRouting@23(VAR RequisitionLine@1000 : Record 246;PlanningResilency@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnCalculateOnBeforeTransferBOM@34(VAR RequisitionLine@1000 : Record 246;VAR StockkeepingUnit@1001 : Record 5700;PlanningResilency@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateRoutingOnAfterUpdateReqLine@30(VAR RequisitionLine@1000 : Record 246);
     BEGIN
     END;
 

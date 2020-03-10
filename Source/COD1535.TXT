@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -271,28 +271,37 @@
 
     [External]
     PROCEDURE ApproveApprovalRequests@108(VAR ApprovalEntry@1000 : Record 454);
+    VAR
+      ApprovalEntryToUpdate@1002 : Record 454;
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN
         REPEAT
-          ApproveSelectedApprovalRequest(ApprovalEntry);
+          ApprovalEntryToUpdate := ApprovalEntry;
+          ApproveSelectedApprovalRequest(ApprovalEntryToUpdate);
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
     [External]
     PROCEDURE RejectApprovalRequests@28(VAR ApprovalEntry@1000 : Record 454);
+    VAR
+      ApprovalEntryToUpdate@1001 : Record 454;
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN
         REPEAT
-          RejectSelectedApprovalRequest(ApprovalEntry);
+          ApprovalEntryToUpdate := ApprovalEntry;
+          RejectSelectedApprovalRequest(ApprovalEntryToUpdate);
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
     [External]
     PROCEDURE DelegateApprovalRequests@27(VAR ApprovalEntry@1000 : Record 454);
+    VAR
+      ApprovalEntryToUpdate@1001 : Record 454;
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN BEGIN
         REPEAT
-          DelegateSelectedApprovalRequest(ApprovalEntry,TRUE);
+          ApprovalEntryToUpdate := ApprovalEntry;
+          DelegateSelectedApprovalRequest(ApprovalEntryToUpdate,TRUE);
         UNTIL ApprovalEntry.NEXT = 0;
         MESSAGE(ApprovalsDelegatedMsg);
       END;

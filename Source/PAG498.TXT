@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -1868,34 +1868,36 @@
       UpdateReservFrom;
     END;
 
-    LOCAL PROCEDURE GetQtyPerUOMFromSource@24() : Decimal;
+    LOCAL PROCEDURE GetQtyPerUOMFromSource@24() QtyPerUOM : Decimal;
     BEGIN
       CASE ReservEntry."Source Type" OF
         DATABASE::"Sales Line":
-          EXIT(GetQtyPerUomFromSalesLine);
+          QtyPerUOM := GetQtyPerUomFromSalesLine;
         DATABASE::"Requisition Line":
-          EXIT(GetQtyPerUomFromReqLine);
+          QtyPerUOM := GetQtyPerUomFromReqLine;
         DATABASE::"Purchase Line":
-          EXIT(GetQtyPerUomFromPurchLine);
+          QtyPerUOM := GetQtyPerUomFromPurchLine;
         DATABASE::"Item Journal Line":
-          EXIT(GetQtyPerUomFromItemJnlLine);
+          QtyPerUOM := GetQtyPerUomFromItemJnlLine;
         DATABASE::"Prod. Order Line":
-          EXIT(GetQtyPerUomFromProdOrderLine);
+          QtyPerUOM := GetQtyPerUomFromProdOrderLine;
         DATABASE::"Prod. Order Component":
-          EXIT(GetQtyPerUomFromProdOrderComponent);
+          QtyPerUOM := GetQtyPerUomFromProdOrderComponent;
         DATABASE::"Assembly Header":
-          EXIT(GetQtyPerUomFromAssemblyHeader);
+          QtyPerUOM := GetQtyPerUomFromAssemblyHeader;
         DATABASE::"Assembly Line":
-          EXIT(GetQtyPerUomFromAssemblyLine);
+          QtyPerUOM := GetQtyPerUomFromAssemblyLine;
         DATABASE::"Planning Component":
-          EXIT(GetQtyPerUomFromPlanningComponent);
+          QtyPerUOM := GetQtyPerUomFromPlanningComponent;
         DATABASE::"Transfer Line":
-          EXIT(GetQtyPerUomFromTransferLine);
+          QtyPerUOM := GetQtyPerUomFromTransferLine;
         DATABASE::"Service Line":
-          EXIT(GetQtyPerUomFromServiceLine);
+          QtyPerUOM := GetQtyPerUomFromServiceLine;
         DATABASE::"Job Planning Line":
-          EXIT(GetQtyPerUomFromJobPlanningLine);
+          QtyPerUOM := GetQtyPerUomFromJobPlanningLine;
       END;
+
+      OnAfterGetQtyPerUOMFromSource(ReservEntry,QtyPerUOM);
     END;
 
     LOCAL PROCEDURE GetQtyPerUomFromSalesLine@25() : Decimal;
@@ -2050,6 +2052,11 @@
       EXIT(JobPlanningLine."Qty. per Unit of Measure");
     END;
 
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterGetQtyPerUOMFromSource@58(ReservationEntry@1000 : Record 337;VAR QtyPerUOM@1001 : Decimal);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterRelatesToSummEntry@52(FromEntrySummary@1000 : Record 338;VAR FilterReservEntry@1001 : Record 337;VAR IsHandled@1002 : Boolean);
     BEGIN
@@ -2130,7 +2137,7 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnUpdateReservMgt@54(VAR ReservationEntry@1000 : Record 337;VAR ReservationManagement@1001 : Codeunit 99000845);
     BEGIN
     END;

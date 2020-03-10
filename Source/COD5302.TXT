@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     VAR
       Text001@1001 : TextConst 'DEU=Der Filterausdruck ''%1'' ist ungültig.\Führen Sie eine Neudefinition der Kriterien aus.;ENU=The filter expression ''%1'' is invalid.\Please redefine your criteria.';
       Text002@1000 : TextConst 'DEU=Der Filter kann nicht verarbeitet werden, weil der Ausdruck zu lang ist.\Führen Sie eine Neudefinition der Kriterien aus.;ENU=The filter cannot be processed because the expression is too long.\Please redefine your criteria.';
-      Text003@1003 : TextConst 'DEU=Fehler bei der Synchronisierung, weil das %1-Feld in der %2-Tabelle einen nicht unterstützten Typ aufweist. Wenden Sie sich an den Systemadministrator.;ENU=The synchronization failed because the %1 field in the %2 table is of an unsupported type. Please contact your system administrator.';
+      Text003@1003 : TextConst 'DEU=Fehler bei der Synchronisierung, weil das %1-Feld in der %2-Tabelle eine nicht unterstützte Art aufweist. Wenden Sie sich an den Systemadministrator.;ENU=The synchronization failed because the %1 field in the %2 table is of an unsupported type. Please contact your system administrator.';
       Field@1002 : Record 2000000041;
 
     LOCAL PROCEDURE GetOptionsQuantity@52(OptionString@1000 : Text) : Integer;

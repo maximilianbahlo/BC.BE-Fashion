@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -76,14 +76,48 @@
       CustomReportSelection2.SETRANGE("Custom Report Layout Code",CustomReportLayoutCode);
 
       IF CustomReportSelection2.FINDSET THEN
-        REPEAT
-          IF Filter <> '' THEN
-            Filter := Filter + '|';
-          Filter := STRSUBSTNO('%1%2',Filter,CustomReportSelection2."Source No.");
-        UNTIL CustomReportSelection2.NEXT = 0;
+        CASE CustomReportSelection2."Source Type" OF
+          DATABASE::Customer:
+            Filter := GetCustomerFilter(CustomReportSelection2);
+          DATABASE::Vendor:
+            Filter := GetVendorFilter(CustomReportSelection2);
+          ELSE BEGIN
+            REPEAT
+              IF Filter <> '' THEN
+                Filter := Filter + '|';
+              Filter := STRSUBSTNO('%1%2',Filter,CustomReportSelection2."Source No.");
+            UNTIL CustomReportSelection2.NEXT = 0;
+          END;
+        END;
 
       // Set the more restrictive filter
       SetNextGroupFilter(FilterRecordRef,FilterRecordKeyFieldRef,Filter)
+    END;
+
+    LOCAL PROCEDURE GetCustomerFilter@68(VAR CustomReportSelection@1000 : Record 9657) : Text;
+    VAR
+      Customer@1001 : Record 18;
+      SelectionFilterMgt@1005 : Codeunit 46;
+    BEGIN
+      REPEAT
+        Customer.GET(CustomReportSelection."Source No.");
+        Customer.MARK(TRUE);
+      UNTIL CustomReportSelection.NEXT = 0;
+      Customer.MARKEDONLY(TRUE);
+      EXIT(SelectionFilterMgt.GetSelectionFilterForCustomer(Customer));
+    END;
+
+    LOCAL PROCEDURE GetVendorFilter@69(VAR CustomReportSelection@1000 : Record 9657) : Text;
+    VAR
+      Vendor@1002 : Record 23;
+      SelectionFilterMgt@1005 : Codeunit 46;
+    BEGIN
+      REPEAT
+        Vendor.GET(CustomReportSelection."Source No.");
+        Vendor.MARK(TRUE);
+      UNTIL CustomReportSelection.NEXT = 0;
+      Vendor.MARKEDONLY(TRUE);
+      EXIT(SelectionFilterMgt.GetSelectionFilterForVendor(Vendor));
     END;
 
     [Internal]

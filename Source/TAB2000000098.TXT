@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.08.19;
+    Date=10.09.19;
     Time=12:00:00;
     Version List=;
   }
@@ -26,7 +26,7 @@
                                                               ENU=Entity Key Value] }
     { 5   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit letzte Änderung;
                                                               ENU=Last Modified Date Time] }
-    { 6   ;   ;Change Type         ;Option        ;CaptionML=[DEU=Änderungstyp;
+    { 6   ;   ;Change Type         ;Option        ;CaptionML=[DEU=Art ändern;
                                                               ENU=Change Type];
                                                    OptionCaptionML=[DEU=Erstellt,Aktualisiert,Gelöscht,Sammlung;
                                                                     ENU=Created,Updated,Deleted,Collection];

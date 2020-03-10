@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -138,7 +138,7 @@
         VALIDATE(Correction,DeprBook."Mark Errors as Corrections");
         "Posting No. Series" := FAJnlSetup.GetGenNoSeries(GenJnlLine);
         "Line No." := "Line No." + 10000;
-        OnBeforeGenJnlLineInsert(GenJnlLine,FALedgEntry);
+        OnBeforeGenJnlLineInsert(GenJnlLine,FALedgEntry,BalAccount);
         INSERT(TRUE);
         IF BalAccount THEN
           FAInsertGLAcc.GetBalAcc(GenJnlLine);
@@ -168,7 +168,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@3(VAR GenJournalLine@1000 : Record 81;FALedgerEntry@1001 : Record 5601);
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@3(VAR GenJournalLine@1000 : Record 81;FALedgerEntry@1001 : Record 5601;BalAccount@1002 : Boolean);
     BEGIN
     END;
 

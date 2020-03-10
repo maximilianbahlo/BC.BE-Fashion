@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -81,7 +81,7 @@
                 SourceExpr="Chances of Success %" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Aktion an, die mit dieser Verkaufsprozessstufe verknüpft ist (wenn vorhanden).;
+                ToolTipML=[DEU=Gibt den Code der Aktivität an, die mit dieser Verkaufsprozessstufe verknüpft ist (wenn vorhanden).;
                            ENU=Specifies the code of the activity linked to this sales cycle stage (if there is one).];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Activity Code" }

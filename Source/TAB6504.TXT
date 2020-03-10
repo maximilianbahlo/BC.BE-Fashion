@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
   KEYS
   {
     {    ;Item No.,Variant Code,Serial No.        ;Clustered=Yes }
-    {    ;Serial No.                               }
+    { No ;Serial No.                               }
   }
   FIELDGROUPS
   {
@@ -93,9 +93,6 @@
       ItemTrackingComment@1000 : Record 6506;
 
     BEGIN
-    {
-      BEDAV DAN 07.10.16 Schlüssel "Serial No." eingeschaltet
-    }
     END.
   }
 }

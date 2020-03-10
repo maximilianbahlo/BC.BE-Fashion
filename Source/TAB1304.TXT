@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -465,7 +465,7 @@
           "Currency Code" := SalesLineDiscount."Currency Code";
           "Ending Date" := SalesLineDiscount."Ending Date";
           "Variant Code" := SalesLineDiscount."Variant Code";
-
+          OnLoadSalesLineDiscountOnBeforeInsert(Rec,SalesLineDiscount);
           INSERT;
         UNTIL SalesLineDiscount.NEXT = 0;
     END;
@@ -574,7 +574,14 @@
     END;
 
     LOCAL PROCEDURE DeleteOldRecordVersion@12();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeDeleteOldRecordVersion(Rec,xRec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       TESTFIELD("Line Type");
       IF xRec."Line Type" = xRec."Line Type"::"Sales Line Discount" THEN
         DeleteOldRecordVersionFromDiscounts
@@ -791,6 +798,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteOldRecordVersion@35(VAR SalesPriceAndLineDiscBuff@1000 : Record 1304;xSalesPriceAndLineDiscBuff@1001 : Record 1304;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeDeleteOldRecordVersionFromPrices@28(xSalesPriceAndLineDiscBuff@1000 : Record 1304;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
@@ -802,6 +814,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnInsertNewPriceLineOnBeforeInsert@37(VAR SalesPrice@1000 : Record 7002;SalesPriceAndLineDiscBuff@1001 : Record 1304);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLoadSalesLineDiscountOnBeforeInsert@41(VAR SalesPriceAndLineDiscBuff@1000 : Record 1304;SalesLineDiscount@1001 : Record 7004);
     BEGIN
     END;
 

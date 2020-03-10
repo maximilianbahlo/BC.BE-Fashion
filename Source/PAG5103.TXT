@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -28,13 +28,13 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Aktion an.;
+                ToolTipML=[DEU=Gibt den Code für die Aktivität an.;
                            ENU=Specifies the code for the activity.];
                 ApplicationArea=#All;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Beschreibung der Aktion an.;
+                ToolTipML=[DEU=Gibt die Beschreibung der Aktivität an.;
                            ENU=Specifies the description of the activity.];
                 ApplicationArea=#All;
                 SourceExpr=Description }

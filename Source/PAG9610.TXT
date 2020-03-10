@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -248,7 +248,7 @@
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Typ an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                ToolTipML=[DEU=Gibt eine Art an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies a type. This field is intended only for internal use.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Node Type";

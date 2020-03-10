@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.04,PROV;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -135,16 +135,6 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
-      { 5079201 ;2   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN PROV;
-                      RunObject=Page 5232632;
-                      RunPageLink=Type=CONST(Purchase),
-                                  Posted Document No.=FIELD(Document No.),
-                                  Posted Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
     }
   }
   CONTROLS
@@ -163,7 +153,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Transaktion an, die in der Zeile gebucht wurde.;
                            ENU=Specifies the type of transaction that was posted with the line.];
@@ -176,10 +166,6 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
-
-    { 5079203;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -212,18 +198,6 @@
                            ENU=Specifies the code explaining why the item was returned.];
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Gutschriftzeile an.;
@@ -557,9 +531,6 @@
     END;
 
     BEGIN
-    {
-      Fashion PROV
-    }
     END.
   }
 }

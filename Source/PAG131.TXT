@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -155,7 +155,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Transaktion an, die in der Zeile gebucht wurde.;
                            ENU=Specifies the type of transaction that was posted with the line.];
@@ -168,10 +168,6 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -192,18 +188,6 @@
                            ENU=Specifies a description of the record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
@@ -335,13 +319,6 @@
                 SourceExpr=Correction;
                 Visible=FALSE;
                 Editable=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Amount (LCY)";
-                Editable=false }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Amount }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -489,11 +466,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV LT 20.04.15 FN Felder eingeblendet
-    }
     END.
   }
 }

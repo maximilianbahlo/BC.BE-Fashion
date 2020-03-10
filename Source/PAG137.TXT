@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.07.19;
-    Time=10:15:27;
-    Version List=NAVW114.00,FN14.00;
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -126,16 +126,6 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
-      { 5079320 ;2   ;Action    ;
-                      CaptionML=[DEU=Ungeb. Artikelrechnungszeilen;
-                                 ENU=Unposted Invoice Lines];
-                      OnAction=VAR
-                                 PurchaseLineFunctions_LC@5079200 : Codeunit 5079403;
-                               BEGIN
-                                 // beterna KWE 25.07.2019
-                                 PurchaseLineFunctions_LC.ShowUnpostedInvoiceLines(Rec);
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -154,7 +144,7 @@
 
     { 37  ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Transaktion an, die in der Zeile gebucht wurde.;
                            ENU=Specifies the type of transaction that was posted with the line.];
@@ -167,10 +157,6 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -198,18 +184,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
@@ -339,12 +313,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Correction;
                 Visible=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Amount }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -492,10 +460,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      beterna KWE 25.07.2019 - Action5079320 in COD5079403 ausgelagert
-    }
     END.
   }
 }

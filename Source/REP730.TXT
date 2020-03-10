@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -134,7 +134,7 @@
 
       { 22  ;3   ;Field     ;
                   Name=UnitsOfMeasure;
-                  CaptionML=[DEU=Einheiten;
+                  CaptionML=[DEU=Maßeinheiten;
                              ENU=Units of measure];
                   ToolTipML=[DEU=Gibt an, ob der ausgewählte Datentyp auch in den neuen Artikel kopiert wird.;
                              ENU=Specifies if the selected data type if also copied to the new item.];
@@ -218,7 +218,7 @@
 
       { 11  ;3   ;Field     ;
                   Name=Troubleshooting;
-                  CaptionML=[DEU=Problembehebung;
+                  CaptionML=[DEU=Problembehandlung;
                              ENU=Troubleshooting];
                   ToolTipML=[DEU=Gibt an, ob der ausgewählte Datentyp auch in den neuen Artikel kopiert wird.;
                              ENU=Specifies if the selected data type if also copied to the new item.];

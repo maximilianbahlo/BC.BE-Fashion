@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -1586,7 +1586,7 @@
       VAT_Posting_Setup__Sales_VAT_Account_CaptionLbl@4701 : TextConst 'DEU=Verkauf MwSt.;ENU=Sales VAT';
       VAT_Posting_Setup__Adjust_for_Payment_Discount_CaptionLbl@4378 : TextConst 'DEU=Red. auf Skonto;ENU=Red. on Cash D.';
       VAT_Posting_Setup__Unrealized_VAT_Type_CaptionLbl@2884 : TextConst 'DEU=Unreal. MwSt. - Typ;ENU=Unreal. VAT Type';
-      VAT_Posting_Setup__VAT_Calculation_Type_CaptionLbl@2447 : TextConst 'DEU=Berech. Typ;ENU=Calc. Type';
+      VAT_Posting_Setup__VAT_Calculation_Type_CaptionLbl@2447 : TextConst 'DEU=Berechn.art;ENU=Calc. Type';
       VAT_Posting_Setup__VAT_Prod__Posting_Group_CaptionLbl@6856 : TextConst 'DEU=MwSt.-Produktgr.;ENU=VAT Product Gr.';
       VAT_Posting_Setup__VAT_Bus__Posting_Group_CaptionLbl@4136 : TextConst 'DEU=MwSt.-Geschäftsbuchungsgruppen;ENU=VAT Business Posting Groups';
       SourceCaptionLbl@2564 : TextConst 'DEU=Herkunft;ENU=Source';

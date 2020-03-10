@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -47,12 +47,15 @@
     PROCEDURE CancelReservation@9(ReservEntry@1002 : Record 337);
     VAR
       ReservEntry3@1003 : Record 337;
+      DoCancel@1000 : Boolean;
     BEGIN
       ReservEntry.TESTFIELD("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       ReservEntry.TESTFIELD("Disallow Cancellation",FALSE);
 
       ReservEntry3.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive);
-      IF ReservEntry3.TrackingExists OR ReservEntry.TrackingExists THEN BEGIN
+      DoCancel := ReservEntry3.TrackingExists OR ReservEntry.TrackingExists;
+      OnCancelReservationOnBeforeDoCancel(ReservEntry3,ReservEntry,DoCancel);
+      IF DoCancel THEN BEGIN
         ReservEntry."Reservation Status" := ReservEntry."Reservation Status"::Surplus;
         ReservEntry.Binding := ReservEntry.Binding::" ";
         ReservEntry3."Reservation Status" := ReservEntry3."Reservation Status"::Surplus;
@@ -1344,6 +1347,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateItemTracking@36(VAR ReservEntry@1001 : Record 337;VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCancelReservationOnBeforeDoCancel@38(ReservationEntry3@1000 : Record 337;ReservationEntry@1001 : Record 337;VAR DoCancel@1002 : Boolean);
     BEGIN
     END;
 

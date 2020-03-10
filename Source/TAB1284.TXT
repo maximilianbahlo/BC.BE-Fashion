@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
     { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 8   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 8   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Bankposten,Scheckposten;
                                                                     ENU=Bank Account Ledger Entry,Check Ledger Entry];

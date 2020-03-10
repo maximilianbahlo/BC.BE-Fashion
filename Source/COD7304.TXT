@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -456,29 +456,15 @@
                 (WhseItemTrkgLine."New Expiration Date" <> WhseItemTrkgLine."Expiration Date"))
             THEN BEGIN
               CreateReservEntry.CreateReservEntryFor(
-                DATABASE::"Item Journal Line",
-                ItemJnlLine."Entry Type",
-                '',
-                '',
-                0,
-                "Line No.",
-                WhseItemTrkgLine."Qty. per Unit of Measure",
-                ABS(WhseItemTrkgLine."Qty. to Handle"),
-                ABS(WhseItemTrkgLine."Qty. to Handle (Base)"),
-                WhseItemTrkgLine."Serial No.",
-                WhseItemTrkgLine."Lot No.");
+                DATABASE::"Item Journal Line",ItemJnlLine."Entry Type",'','',0,"Line No.",WhseItemTrkgLine."Qty. per Unit of Measure",
+                ABS(WhseItemTrkgLine."Qty. to Handle"),ABS(WhseItemTrkgLine."Qty. to Handle (Base)"),
+                WhseItemTrkgLine."Serial No.",WhseItemTrkgLine."Lot No.");
               CreateReservEntry.SetNewSerialLotNo(WhseItemTrkgLine."New Serial No.",WhseItemTrkgLine."New Lot No.");
               CreateReservEntry.SetDates(WhseItemTrkgLine."Warranty Date",WhseItemTrkgLine."Expiration Date");
               CreateReservEntry.SetNewExpirationDate(WhseItemTrkgLine."New Expiration Date");
+              OnBeforeCreateReservEntry(WhseJnlLine2,WhseItemTrkgLine);
               CreateReservEntry.CreateEntry(
-                "Item No.",
-                "Variant Code",
-                "Location Code",
-                Description,
-                0D,
-                0D,
-                0,
-                ReservEntry."Reservation Status"::Prospect);
+                "Item No.","Variant Code","Location Code",Description,0D,0D,0,ReservEntry."Reservation Status"::Prospect);
               QtyToHandleBase += ABS(WhseItemTrkgLine."Qty. to Handle (Base)");
             END;
           UNTIL WhseItemTrkgLine.NEXT = 0;
@@ -638,6 +624,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCode@23(VAR WarehouseJournalLine@1000 : Record 7311;VAR HideDialog@1003 : Boolean;VAR SuppressCommit@1002 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateReservEntry@25(WarehouseJournalLine@1000 : Record 7311;VAR WhseItemTrackingLine@1001 : Record 6550);
     BEGIN
     END;
 

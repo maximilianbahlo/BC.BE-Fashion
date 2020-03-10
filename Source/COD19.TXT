@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -82,7 +82,13 @@
     VAR
       TempDocumentEntry@1000 : TEMPORARY Record 265;
       GLPostingPreview@1001 : Page 115;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeShowAllEntries(TempDocumentEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PostingPreviewEventHandler.FillDocumentEntry(TempDocumentEntry);
       IF NOT TempDocumentEntry.ISEMPTY THEN BEGIN
         GLPostingPreview.Set(TempDocumentEntry,PostingPreviewEventHandler);
@@ -130,6 +136,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterIsActive@9(VAR Result@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowAllEntries@10(VAR TempDocumentEntry@1000 : TEMPORARY Record 265;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

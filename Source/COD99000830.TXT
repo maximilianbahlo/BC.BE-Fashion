@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -336,9 +336,8 @@
               // the IT is set only in Consumption/Output Journal and we need to update all fields properly
               QtyToInvoiceThisLine := NewReservEntry."Quantity (Base)";
           END;
+          OnTransferReservEntryOnNewItemTracking(NewReservEntry,InsertReservEntry,TransferQty);
         END;
-
-      OnTransferReservEntryOnNewItemTracking(NewReservEntry,InsertReservEntry,TransferQty);
 
       IF InsertReservEntry."Item Ledger Entry No." <> 0 THEN BEGIN
         NewReservEntry."Item Ledger Entry No." := InsertReservEntry."Item Ledger Entry No.";
