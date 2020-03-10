@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.08.19;
-    Time=13:37:09;
-    Version List=NAVW114.00,FN14.02,WHS;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -47,58 +47,6 @@
                                                               ENU=Zone Ranking] }
     { 40  ;   ;Cross-Dock Bin Zone ;Boolean       ;CaptionML=[DEU=Zuordnungslagerplatzzone;
                                                               ENU=Cross-Dock Bin Zone] }
-    { 5232650;;Fixed               ;Boolean       ;CaptionML=[DEU=Fest;
-                                                              ENU=Fixed];
-                                                   Description=FN WHS }
-    { 5232651;;Picking Zone        ;Boolean       ;CaptionML=[DEU=Kommissionierungszone;
-                                                              ENU=Picking Zone];
-                                                   Description=FN WHS }
-    { 5232652;;Reserve Zone        ;Boolean       ;CaptionML=[DEU=Reservezone;
-                                                              ENU=Reserve Zone];
-                                                   Description=FN WHS }
-    { 5232653;;Short Name          ;Text15        ;CaptionML=[DEU=Kurzname (BE.Mobile);
-                                                              ENU=MDE Short Name];
-                                                   Description=FN WHS }
-    { 5232654;;Replenish           ;Boolean       ;OnValidate=BEGIN
-                                                                IF Replenish THEN
-                                                                  VALIDATE("Replenish from Location","Location Code")
-                                                                ELSE
-                                                                  VALIDATE("Replenish from Location",'');
-                                                              END;
-
-                                                   CaptionML=[DEU=Nachsortierung für diese Zone;
-                                                              ENU=Replenish];
-                                                   Description=FN WHS }
-    { 5232655;;Replenish from Location;Code10     ;OnValidate=BEGIN
-                                                                IF "Replenish from Location" <> '' THEN BEGIN
-                                                                  TESTFIELD(Replenish);
-
-                                                                  // Aktuell, da die Nachsortierung nur für den gleichen Lagerort realisiert ist...
-                                                                  TESTFIELD("Replenish from Location","Location Code");
-                                                                END ELSE
-                                                                  VALIDATE("Replenish from Zone",'');
-                                                              END;
-
-                                                   CaptionML=[DEU=Nachsortierung aus Lagerort;
-                                                              ENU=Replenish from Location];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232656;;Replenish from Zone ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Replenish from Location));
-                                                   OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 und %2 dürfen nicht gleich sein.;ENU=%1 and %2 are the same.';
-                                                              BEGIN
-                                                                IF "Replenish from Zone" <> '' THEN BEGIN
-                                                                  TESTFIELD(Replenish);
-                                                                  IF "Replenish from Zone" = Code THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("Replenish from Zone"),FIELDCAPTION(Code));
-                                                                END;
-                                                              END;
-
-                                                   CaptionML=DEU=Nachsortierung aus Zone;
-                                                   Description=FN WHS }
-    { 5232695;;2 Step Multip. Taget Zone;Boolean  ;CaptionML=[DEU=2 Stufiges Multipicking --> Zielzone für 1. Stufe;
-                                                              ENU=2 Step Multip. Taget Zone];
-                                                   Description=FN WHS Multipicking 2 Step }
   }
   KEYS
   {
@@ -113,13 +61,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS
-      FN WHS Multipicking 2 Step FL 07.04.16 Feld 5232695
-
-      BEDAV FL 14.04.16 BinIsMultiPicking
-      beterna KWE 26.08.2019 - "BinIsMultiPicking_FN" in COD5232573 ausgelagert
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -43,10 +43,6 @@
                                                    ObsoleteReason=Moved to Elster extension, new field Sales VAT Adv. Notif.;
                                                    CaptionML=[DEU=USt.-Voranmeldung;
                                                               ENU=Sales VAT Adv. Notification] }
-    { 5157882;;OPP Affiliation     ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Organschaft;
-                                                              ENU=Affiliation];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -61,16 +57,6 @@
       VATStmtLine@1000 : Record 256;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

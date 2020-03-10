@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
       SupportedSourceType@1002 : ',RecordID,GUID';
       NoMappingErr@1003 : TextConst '@@@="%1=Table Caption";DEU=Für %1 ist keine Zuordnung festgelegt.;ENU=No mapping is set for %1.';
       OutOfMapFilter@1008 : Boolean;
-      ModifiedByFieldMustBeGUIDErr@1011 : TextConst '@@@=%1 - a field name, %2 - a table name;DEU=Das Feld %1 in der Tabelle %2 muss vom Typ GUID sein.;ENU=The field %1 in the table %2 must be of type GUID.';
+      ModifiedByFieldMustBeGUIDErr@1011 : TextConst '@@@=%1 - a field name, %2 - a table name;DEU=Das Feld %1 in der Tabelle %2 muss von der Art GUID sein.;ENU=The field %1 in the table %2 must be of type GUID.';
 
     LOCAL PROCEDURE InitConnection@21() ConnectionName : Text;
     VAR

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -107,7 +107,7 @@
                                                               END;
 
                                                    DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Shipment Method Code;
+                                                   CaptionML=[DEU=Lieferbedingungscode;
                                                               ENU=Shipment Method Code] }
     { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    DataClassification=CustomerContent;
@@ -306,7 +306,7 @@
                                                               END;
 
                                                    DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Shipment Method Id;
+                                                   CaptionML=[DEU=Lieferbedingungskennung;
                                                               ENU=Shipment Method Id] }
     { 9638;   ;Bill-to Customer Id ;GUID          ;TableRelation=Customer.Id;
                                                    OnValidate=BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVDACH14.01;
+    Version List=NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -473,85 +473,8 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{D2FE6BC6-7984-4591-A01F-E9953A08091D}] ;NextNodeID=[{8E2DF665-94B6-4FAE-8101-0E84F4746782}] }
     {                ;[{32A1AC9B-4544-4FCA-98D9-FA2F0B06C7BF}] ;NextNodeID=[{24D2709D-49AD-4A27-B358-CEFBD1BAF1F7}] }
-    { MenuItem       ;[{24D2709D-49AD-4A27-B358-CEFBD1BAF1F7}] ;Name=Phys. Inventory Order;
-                                                                CaptionML=[DEU=Inventurauftrag;
-                                                                           ENU=Phys. Inventory Order];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5005351;
-                                                                ParentNodeID=[{E0AA5D47-8A99-4F51-AB33-2749A3791A59}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{90AB7627-BDEB-4FFF-90D6-50D286CC2573}];
-                                                                DepartmentCategory=Lists }
     {                ;[{4B39FF20-275F-439E-968A-D8D588ADE11F}] ;NextNodeID=[{65E2DFB3-0C1B-4357-AF34-9D8C2F8695BF}] }
     {                ;[{E75275F0-0770-442C-81E5-DA4205BCAC21}] ;NextNodeID=[{06F5FE90-74F5-49B3-8781-AC53F6A867F9}] }
-    { MenuItem       ;[{363D07D4-34BD-4D96-87D5-1CF91E83DA64}] ;Name=Phys. Invt. Order Diff. List;
-                                                                CaptionML=[DEU=Inventur Auftrag Diff. Liste;
-                                                                           ENU=Phys. Invt. Order Diff. List];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005350;
-                                                                ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{D4CAA2E8-E13F-46EF-AA67-3BE253D93E15}];
-                                                                DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{90AB7627-BDEB-4FFF-90D6-50D286CC2573}] ;Name=Phys. Inventory Recording;
-                                                                CaptionML=[DEU=Inventurerfassung;
-                                                                           ENU=Phys. Inventory Recording];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5005355;
-                                                                ParentNodeID=[{E0AA5D47-8A99-4F51-AB33-2749A3791A59}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{E41B48EA-D037-4008-9544-AF3ED85C527B}];
-                                                                DepartmentCategory=Lists }
-    { MenuItem       ;[{D4CAA2E8-E13F-46EF-AA67-3BE253D93E15}] ;Name=Posted Phys. Invt. Order Diff.;
-                                                                CaptionML=[DEU=Geb. Inventur Auftr. Differenz;
-                                                                           ENU=Posted Phys. Invt. Order Diff.];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005351;
-                                                                ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{8D754DC2-A712-41B8-98C1-5528F769505D}];
-                                                                DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{8D754DC2-A712-41B8-98C1-5528F769505D}] ;Name=Phys. Invt. Order - Test;
-                                                                CaptionML=[DEU=Inventur Auftrag - Test;
-                                                                           ENU=Phys. Invt. Order - Test];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005352;
-                                                                ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{12E064C1-6E9C-41F7-AE8E-447531B0C785}];
-                                                                DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{12E064C1-6E9C-41F7-AE8E-447531B0C785}] ;Name=Phys. Invt. Recording;
-                                                                CaptionML=[DEU=Inventurerfassung;
-                                                                           ENU=Phys. Invt. Recording];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005353;
-                                                                ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{DB59B1C0-087E-442B-A5E6-D30FD8F7860C}];
-                                                                DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{DB59B1C0-087E-442B-A5E6-D30FD8F7860C}] ;Name=Posted Phys. Invt. Recording;
-                                                                CaptionML=[DEU=Geb. Inventurerfassung;
-                                                                           ENU=Posted Phys. Invt. Recording];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Report;
-                                                                RunObjectID=5005354;
-                                                                ParentNodeID=[{895A9409-5CA3-4994-9C4A-39129E7FC88D}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{CA532485-499D-473B-B91B-CD29CC066FCF}];
-                                                                DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{382E9AC6-AB83-44A5-B3F7-A1A863528305}] ;Name=Report Selection - Comf. Purch;
                                                                 CaptionML=[DEU=Berichtsauswahl - Komfort EK;
                                                                            ENU=Report Selection - Comf. Purch];
@@ -564,17 +487,6 @@
                                                                 NextNodeID=[{BA6DAAA8-7369-4653-B604-6A31684DDBB5}];
                                                                 DepartmentCategory=Tasks }
     {                ;[{33353E35-E16E-4232-9E8D-039AD12B49EB}] ;NextNodeID=[{382E9AC6-AB83-44A5-B3F7-A1A863528305}] }
-    { MenuItem       ;[{40660A65-5D39-4A71-B927-338C4655B086}] ;Name=Report Selection - Comf. Invt.;
-                                                                CaptionML=[DEU=Berichtsauswahlen - Komf. Inv.;
-                                                                           ENU=Report Selection - Comf. Invt.];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5005392;
-                                                                ParentNodeID=[{C6562A74-D464-4AD0-B071-571FDBD88EFE}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{FC79AC31-AC4F-48F3-B8F3-563805AAC7BE}];
-                                                                DepartmentCategory=Tasks }
     {                ;[{7CEA59FF-A695-44FD-A274-BF6178760FD7}] ;NextNodeID=[{40660A65-5D39-4A71-B927-338C4655B086}] }
     { MenuItem       ;[{8202F27D-B049-457E-86B5-57E17A7C47AC}] ;Name=Fixed Assets - List AT;
                                                                 CaptionML=[DEU=Übersicht AT;
@@ -611,28 +523,6 @@
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Tasks }
     {                ;[{1D4B3171-FC28-423E-AB4C-24F6BB049A82}] ;NextNodeID=[{7C025D7E-8D1E-44A5-B20A-385DE6F74102}] }
-    { MenuItem       ;[{48C336CB-1561-4EA4-B6A8-7C7FC67C80CD}] ;Name=Posted Phys. Invt. Order;
-                                                                CaptionML=[DEU=Geb. Inventurauftrag;
-                                                                           ENU=Posted Phys. Invt. Order];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5005359;
-                                                                ParentNodeID=[{945C6E88-24BF-41ED-A543-A004AC72B04F}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{0C030C76-46C1-4F05-8EFD-C62DE1251805}];
-                                                                DepartmentCategory=History }
-    { MenuItem       ;[{0C030C76-46C1-4F05-8EFD-C62DE1251805}] ;Name=Posted Phys. Invt. Recording;
-                                                                CaptionML=[DEU=Geb. Inventurerfassung;
-                                                                           ENU=Posted Phys. Invt. Recording];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=5005363;
-                                                                ParentNodeID=[{945C6E88-24BF-41ED-A543-A004AC72B04F}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=History }
     { MenuItem       ;[{98049953-C2B2-44AB-A6EA-197D620C9D96}] ;Name=Crossborder Services;
                                                                 CaptionML=[DEU=Grenzüberschreitende Services;
                                                                            ENU=Crossborder Services];

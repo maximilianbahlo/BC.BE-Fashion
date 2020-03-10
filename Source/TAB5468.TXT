@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -281,12 +281,12 @@
         ELSE BEGIN
           IsHandled := FALSE;
           OnGetDefaultMediaDescriptionElseCase(ParentRecordRef,MediaDescription,IsHandled);
-          IF IsHandled THEN
-            EXIT(MediaDescription);
+          IF NOT IsHandled THEN
+            EXIT('');
         END;
       END;
 
-      EXIT('');
+      EXIT(MediaDescription);
     END;
 
     [External]

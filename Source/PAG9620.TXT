@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -70,7 +70,7 @@
                 SourceExpr="Field ID" }
 
     { 5   ;2   ;Field     ;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art des Felds an.;
                            ENU=Specifies the type of the field.];

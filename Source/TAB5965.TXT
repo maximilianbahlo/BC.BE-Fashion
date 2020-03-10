@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
     DataCaptionFields=Contract No.,Description;
     OnInsert=VAR
+               ServiceContractTemplate@1001 : Record 5968;
+               ServContractQuoteTmplUpd@1003 : Codeunit 5942;
                ConfirmManagement@1000 : Codeunit 27;
+               IsHandled@1002 : Boolean;
              BEGIN
                ServMgtSetup.GET;
                IF "Contract No." = '' THEN BEGIN
@@ -20,13 +23,19 @@
                END;
                "Starting Date" := WORKDATE;
                "First Service Date" := WORKDATE;
-               ServContractTmplt.RESET;
-               IF ServContractTmplt.FINDFIRST THEN
-                 IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN BEGIN
-                   COMMIT;
-                   CLEAR(ServContrQuoteTmplUpd);
-                   ServContrQuoteTmplUpd.RUN(Rec);
-                 END;
+
+               IsHandled := FALSE;
+               OnBeforeApplyServiceContractQuoteTemplate(Rec,IsHandled);
+               IF NOT IsHandled THEN BEGIN
+                 ServiceContractTemplate.RESET;
+                 IF ServiceContractTemplate.FINDFIRST THEN
+                   IF ConfirmManagement.ConfirmProcess(Text000,FALSE) THEN BEGIN
+                     COMMIT;
+                     CLEAR(ServContractQuoteTmplUpd);
+                     ServContractQuoteTmplUpd.RUN(Rec);
+                   END;
+               END;
+
                VALIDATE("Starting Date");
              END;
 
@@ -570,6 +579,7 @@
                                                    Editable=No }
     { 34  ;   ;Next Invoice Date   ;Date          ;OnValidate=VAR
                                                                 ServLedgEntry@1000 : Record 5907;
+                                                                IsHandled@1001 : Boolean;
                                                               BEGIN
                                                                 IF "Next Invoice Date" = 0D THEN BEGIN
                                                                   "Next Invoice Period Start" := 0D;
@@ -589,8 +599,12 @@
                                                                   ERROR(Text024,FIELDCAPTION("Next Invoice Date"),FIELDCAPTION("Starting Date"));
 
                                                                 IF Prepaid THEN BEGIN
-                                                                  IF "Next Invoice Date" <> CALCDATE('<-CM>',"Next Invoice Date") THEN
-                                                                    ERROR(Text026,FIELDCAPTION("Next Invoice Date"));
+                                                                  IF "Next Invoice Date" <> CALCDATE('<-CM>',"Next Invoice Date") THEN BEGIN
+                                                                    IsHandled := FALSE;
+                                                                    OnValidateNextInvoiceDateOnBeforeCheck(Rec,IsHandled);
+                                                                    IF NOT IsHandled THEN
+                                                                      ERROR(Text026,FIELDCAPTION("Next Invoice Date"));
+                                                                  END;
                                                                   TempDate := CalculateEndPeriodDate(TRUE,"Next Invoice Date");
                                                                   IF "Expiration Date" <> 0D THEN
                                                                     IF "Next Invoice Date" > "Expiration Date" THEN
@@ -1388,7 +1402,6 @@
       Text034@1024 : TextConst 'DEU=Einige der Vertragszeilen haben eine längere Reaktionszeit als Feld %1 im Servicevertragskopf. Sollen sie aktualisiert werden?;ENU=Some of the contract lines have a longer response time than the %1 field on the service contract header. Do you want to update them?';
       Text040@1030 : TextConst 'DEU=Ihre Benutzereinrichtung lässt nur %1 %2 zu.;ENU=Your identification is set up to process from %1 %2 only.';
       ServHeader@1075 : Record 5900;
-      ServContractTmplt@1049 : Record 5968;
       ServContractHeader@1032 : Record 5965;
       ServContractLine@1059 : Record 5964;
       ServMgtSetup@1034 : Record 5911;
@@ -1407,7 +1420,6 @@
       UserMgt@1046 : Codeunit 5700;
       ServContractMgt@1047 : Codeunit 5940;
       ServOrderMgt@1048 : Codeunit 5900;
-      ServContrQuoteTmplUpd@1050 : Codeunit 5942;
       DimMgt@1040 : Codeunit 408;
       MoveEntries@1077 : Codeunit 361;
       DaysInThisInvPeriod@1051 : Integer;
@@ -1699,9 +1711,17 @@
     LOCAL PROCEDURE CalculateEndPeriodDate@3(Prepaid@1000 : Boolean;NextInvDate@1001 : Date) : Date;
     VAR
       TempDate2@1002 : Date;
+      IsHandled@1003 : Boolean;
+      Result@1004 : Date;
     BEGIN
       IF NextInvDate = 0D THEN
         EXIT(0D);
+
+      IsHandled := FALSE;
+      OnBeforeCalculateEndPeriodDate(Rec,Prepaid,NextInvDate,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF Prepaid THEN BEGIN
         CASE "Invoice Period" OF
           "Invoice Period"::Month:
@@ -1785,7 +1805,13 @@
     VAR
       InvFrom@1001 : Date;
       InvTo@1000 : Date;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeValidateNextInvoicePeriod(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NextInvoicePeriod = '' THEN BEGIN
         "Amount per Period" := 0;
         EXIT;
@@ -2194,6 +2220,26 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdContractChangeLog@10(VAR ServiceContractHeader@1000 : Record 5965;OldServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyServiceContractQuoteTemplate@22(ServiceContractHeader@1000 : Record 5965;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalculateEndPeriodDate@33(VAR ServiceContractHeader@1000 : Record 5965;PrepaidContract@1001 : Boolean;NextInvDate@1002 : Date;VAR Result@1003 : Date;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateNextInvoicePeriod@31(VAR ServiceContractHeader@1000 : Record 5965;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateNextInvoiceDateOnBeforeCheck@29(ServiceContractHeader@1000 : Record 5965;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

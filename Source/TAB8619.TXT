@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -202,7 +202,7 @@
       Text000@1000 : TextConst 'DEU=Eine Vorlage kann nicht mit sich selbst verknüpft sein. Geben Sie eine andere Vorlage an.;ENU=A template cannot relate to itself. Specify a different template.';
       Text003@1003 : TextConst 'DEU=Die Vorlage %1 ist bereits in dieser Hierarchie vorhanden.;ENU=The template %1 is already in this hierarchy.';
       Text004@1004 : TextConst 'DEU=Feld %1 ist bereits in der Vorlage vorhanden.;ENU=Field %1 is already in the template.';
-      Text005@1005 : TextConst 'DEU=Die Vorlagenzeile kann im Zeilentyp ''Feld'' nicht bearbeitet werden.;ENU=The template line cannot be edited if type is Field.';
+      Text005@1005 : TextConst 'DEU=Die Vorlagenzeile kann nicht bearbeitet werden, wenn die Art ''Feld'' ist.;ENU=The template line cannot be edited if type is Field.';
       EmptyDefaultValueErr@1001 : TextConst 'DEU=Das Feld "Standardwert" muss ausgefüllt werden, wenn das Kontrollkästchen "Notwendig" aktiviert ist.;ENU=The Default Value field must be filled in if the Mandatory check box is selected.';
 
     [External]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
                                                    CaptionML=[DEU=Sitzungs-ID;
                                                               ENU=Session ID] }
     { 2   ;   ;Object Type         ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Objekttyp;
+                                                   CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
                                                    OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
                                                                     ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
@@ -45,7 +45,7 @@
                                                    CaptionML=[DEU=Name des Ereignisses;
                                                               ENU=Event Name] }
     { 6   ;   ;Event Type          ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ereignistyp;
+                                                   CaptionML=[DEU=Ereignisart;
                                                               ENU=Event Type];
                                                    OptionCaptionML=[DEU=,Benutzerdefiniertes Ereignis,Auslöserereignis;
                                                                     ENU=,Custom Event,Trigger Event];

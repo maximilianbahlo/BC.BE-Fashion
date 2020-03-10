@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -75,6 +75,8 @@
       ErrorMessageHandler@1004 : Codeunit 29;
       ErrorMessageMgt@1001 : Codeunit 28;
     BEGIN
+      OnBeforePostPrepmtDocument(PurchHeader,PrepmtDocumentType);
+
       ErrorMessageMgt.Activate(ErrorMessageHandler);
       PurchPostPrepayments.SetDocumentType(PrepmtDocumentType);
       COMMIT;
@@ -156,6 +158,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetReport@5(VAR PurchaseHeader@1000 : Record 38;DocumentType@1002 : 'Invoice,Credit Memo';VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostPrepmtDocument@11(VAR PurchaseHeader@1000 : Record 38;PrepmtDocumentType@1001 : Option);
     BEGIN
     END;
 

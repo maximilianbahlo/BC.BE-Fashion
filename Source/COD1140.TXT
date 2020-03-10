@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -28,7 +28,6 @@
       EncryptionIsNotActivatedQst@1000 : TextConst 'DEU=Die Datenverschlüsselung ist nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
       ActivityLogContextTxt@1006 : TextConst '@@@={Locked};DEU=OAuth 2.0;ENU=OAuth 2.0';
       AuthorizeTxt@1012 : TextConst 'DEU=Autorisieren;ENU=Authorize';
-      TestTokenTok@1013 : TextConst '@@@={Locked};DEU=Test;ENU=Test';
       LimitExceededTxt@1014 : TextConst '@@@={Locked};DEU=Http daily request limit is exceeded.;ENU=Http daily request limit is exceeded.';
 
     [EventSubscriber(Page,1140,OnAfterGetCurrRecordEvent)]
@@ -101,18 +100,9 @@
     [External]
     PROCEDURE RequestAccessTokenWithGivenRequestJson@26(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR MessageText@1002 : Text;AuthorizationCode@1003 : Text;ClientID@1006 : Text;ClientSecret@1007 : Text;VAR AccessToken@1008 : Text;VAR RefreshToken@1009 : Text) Result : Boolean;
     VAR
-      JSONMgt@1013 : Codeunit 5459;
       RequestJsonContent@1001 : Text;
       HttpError@1011 : Text;
     BEGIN
-      OnBeforeCreateJsonRequest(RequestJson);
-      IF RequestJson <> '' THEN
-        IF JSONMgt.InitializeFromString(RequestJson) THEN
-          IF JSONMgt.SelectTokenFromRoot(GetTestToken) THEN BEGIN
-            ClientID := JSONMgt.GetValue('ClientID');
-            ClientSecret := JSONMgt.GetValue('ClientSecret');
-          END;
-
       WITH OAuth20Setup DO BEGIN
         Status := Status::Disabled;
         TESTFIELD("Service URL");
@@ -143,19 +133,9 @@
     [External]
     PROCEDURE RefreshAccessTokenWithGivenRequestJson@29(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR MessageText@1002 : Text;ClientID@1010 : Text;ClientSecret@1009 : Text;VAR AccessToken@1006 : Text;VAR RefreshToken@1001 : Text) Result : Boolean;
     VAR
-      JSONMgt@1003 : Codeunit 5459;
       RequestJsonContent@1005 : Text;
       HttpError@1008 : Text;
     BEGIN
-      OnBeforeCreateJsonRequest(RequestJson);
-      IF RequestJson <> '' THEN
-        IF JSONMgt.InitializeFromString(RequestJson) THEN
-          IF JSONMgt.SelectTokenFromRoot(GetTestToken) THEN BEGIN
-            ClientID := JSONMgt.GetValue('ClientID');
-            ClientSecret := JSONMgt.GetValue('ClientSecret');
-            RefreshToken := JSONMgt.GetValue('RefreshToken');
-          END;
-
       WITH OAuth20Setup DO BEGIN
         Status := Status::Disabled;
         TESTFIELD("Service URL");
@@ -252,9 +232,8 @@
     PROCEDURE CheckEncryption@11();
     VAR
       PermissionManager@1000 : Codeunit 9002;
-      EncryptionMgt@1001 : Codeunit 1266;
     BEGIN
-      IF NOT PermissionManager.SoftwareAsAService AND NOT EncryptionMgt.IsEncryptionEnabled AND GUIALLOWED THEN
+      IF NOT PermissionManager.SoftwareAsAService AND NOT ENCRYPTIONENABLED AND GUIALLOWED THEN
         IF CONFIRM(EncryptionIsNotActivatedQst) THEN
           PAGE.RUNMODAL(PAGE::"Data Encryption Management");
     END;
@@ -265,12 +244,6 @@
       HttpWebRequestMgt@1007 : Codeunit 1297;
       JSONMgt@1001 : Codeunit 5459;
     BEGIN
-      OnBeforeCreateJsonRequest(RequestJson);
-      IF RequestJson <> '' THEN
-        IF JSONMgt.InitializeFromString(RequestJson) THEN
-          IF JSONMgt.SelectTokenFromRoot(GetTestToken) THEN
-            AccessToken := JSONMgt.GetValue('AccessToken');
-
       WITH OAuth20Setup DO BEGIN
         TESTFIELD("Service URL");
         TESTFIELD("Access Token");
@@ -292,6 +265,7 @@
         END ELSE BEGIN
           Result := FALSE;
           HttpError := LimitExceededTxt;
+          SENDTRACETAG('00009YL',ActivityLogContextTxt,VERBOSITY::Normal,LimitExceededTxt,DATACLASSIFICATION::SystemMetadata);
         END;
 
         LogActivity(OAuth20Setup,Result,STRSUBSTNO(InvokeRequestTxt,JSONMgt.GetValue('Method')),HttpError,RequestJson,ResponseJson);
@@ -435,11 +409,6 @@
       COMMIT; // need to prevent rollback to save the log
     END;
 
-    PROCEDURE GetTestToken@20() : Text;
-    BEGIN
-      EXIT(TestTokenTok);
-    END;
-
     [NonDebuggableAttribute]
     LOCAL PROCEDURE MaskHeaders@27(RequestJson@1000 : Text) Result : Text;
     VAR
@@ -457,11 +426,6 @@
             ResultJSONMgt.SetValue(STRSUBSTNO('Header.%1',Name),'***');
           Result := ResultJSONMgt.WriteObjectToString;
         END;
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeCreateJsonRequest@19(VAR RequestJson@1002 : Text);
-    BEGIN
     END;
 
     BEGIN

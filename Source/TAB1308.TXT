@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                                                               ENU=Display Target] }
     { 3   ;   ;Wizard ID           ;Integer       ;CaptionML=[DEU=Assistenten-ID;
                                                               ENU=Wizard ID] }
-    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=,Bild,Text;
                                                                     ENU=,Image,Text];

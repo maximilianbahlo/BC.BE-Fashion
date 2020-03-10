@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -507,7 +507,7 @@
 
         InsertHeaderItemEntryRelation(PostedAssemblyHeader,ItemJnlPostLine,ItemLedgEntryNo);
         PostedAssemblyHeader.MODIFY;
-        OnAfterPostedAssemblyHeaderModify(PostedAssemblyHeader,AssemblyHeader);
+        OnAfterPostedAssemblyHeaderModify(PostedAssemblyHeader,AssemblyHeader,ItemLedgEntryNo);
       END;
     END;
 
@@ -1495,7 +1495,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostedAssemblyHeaderModify@70(VAR PostedAssemblyHeader@1000 : Record 910;AssemblyHeader@1001 : Record 900);
+    LOCAL PROCEDURE OnAfterPostedAssemblyHeaderModify@70(VAR PostedAssemblyHeader@1000 : Record 910;AssemblyHeader@1001 : Record 900;ItemLedgEntryNo@1002 : Integer);
     BEGIN
     END;
 

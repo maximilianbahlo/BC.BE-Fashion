@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -997,6 +997,8 @@
         ELSE
           SETFILTER("Prepmt. Amt. Inv.",'<>0');
       END;
+
+      OnAfterApplyFilter(SalesLine,SalesHeader,DocumentType);
     END;
 
     [External]
@@ -1466,6 +1468,11 @@
     PROCEDURE SetPreviewMode@76(NewPreviewMode@1000 : Boolean);
     BEGIN
       PreviewMode := NewPreviewMode;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApplyFilter@80(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36;DocumentType@1002 : Option);
+    BEGIN
     END;
 
     [Integration]

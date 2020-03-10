@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
       InvtAdjmtEntryOrder@1031 : Record 5896;
       ServLedgEntry@1023 : Record 5907;
       WarrantyLedgEntry@1024 : Record 5908;
-      CannotDeleteGLBugetEntriesErr@1026 : TextConst '@@@="%1 - G/L Account No., %2 - Date, %3 - G/L Budget Name. You cannot delete G/L Account 1000 because it has budget ledger entries\ after 25/01/2018 in G/L Budget Name = Budget_2018.";DEU=Das Sachkonto %1 kann nicht gelöscht werden, da es Budgetposten nach %2 für den Finanzbudgetnamen %3 enthält.;ENU=You cannot delete G/L account %1 because it contains budget ledger entries after %2 for G/L budget name %3.';
+      CannotDeleteGLBudgetEntriesErr@1026 : TextConst '@@@="%1 - G/L Account No., %2 - Date, %3 - G/L Budget Name. You cannot delete G/L Account 1000 because it has budget ledger entries\ after 25/01/2018 in G/L Budget Name = Budget_2018.";DEU=Das Sachkonto %1 kann nicht gelöscht werden, da es Budgetposten nach %2 für den Finanzbudgetnamen %3 enthält.;ENU=You cannot delete G/L account %1 because it contains budget ledger entries after %2 for G/L budget name %3.';
       Text013@1028 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2 because prepaid contract entries exist in %3.';
       Text014@1029 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da offene vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2, because open prepaid contract entries exist in %3.';
       Text015@1030 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Einkaufsreklamationszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because there are outstanding purchase return order lines.';
@@ -70,7 +70,10 @@
     VAR
       GLSetup@1004 : Record 98;
       CalcGLAccWhereUsed@1001 : Codeunit 100;
+      NewGLAccNo@1002 : Code[20];
     BEGIN
+      OnBeforeMoveGLEntries(GLAcc,NewGLAccNo);
+
       GLSetup.GET;
 
       CheckGLAccountEntries(GLAcc,GLSetup);
@@ -81,7 +84,7 @@
       GLEntry.RESET;
       GLEntry.SETCURRENTKEY("G/L Account No.");
       GLEntry.SETRANGE("G/L Account No.",GLAcc."No.");
-      GLEntry.MODIFYALL("G/L Account No.",'');
+      GLEntry.MODIFYALL("G/L Account No.",NewGLAccNo);
 
       OnAfterMoveGLEntries(GLAcc,GLEntry);
     END;
@@ -90,7 +93,10 @@
     PROCEDURE MoveCustEntries@2(Cust@1000 : Record 18);
     VAR
       IdentityManagement@1001 : Codeunit 9801;
+      NewCustNo@1002 : Code[20];
     BEGIN
+      OnBeforeMoveCustEntries(Cust,NewCustNo);
+
       CustLedgEntry.RESET;
       CustLedgEntry.SETCURRENTKEY("Customer No.","Posting Date");
       CustLedgEntry.SETRANGE("Customer No.",Cust."No.");
@@ -121,10 +127,10 @@
       ReminderEntry.RESET;
       ReminderEntry.SETCURRENTKEY("Customer No.");
       ReminderEntry.SETRANGE("Customer No.",Cust."No.");
-      ReminderEntry.MODIFYALL("Customer No.",'');
+      ReminderEntry.MODIFYALL("Customer No.",NewCustNo);
 
       CustLedgEntry.SETRANGE(Open);
-      CustLedgEntry.MODIFYALL("Customer No.",'');
+      CustLedgEntry.MODIFYALL("Customer No.",NewCustNo);
 
       ServLedgEntry.RESET;
       ServLedgEntry.SETRANGE("Customer No.",Cust."No.");
@@ -144,7 +150,7 @@
           Cust.TABLECAPTION,Cust."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("Customer No.",'');
+      ServLedgEntry.MODIFYALL("Customer No.",NewCustNo);
 
       ServLedgEntry.RESET;
       ServLedgEntry.SETRANGE("Bill-to Customer No.",Cust."No.");
@@ -164,7 +170,7 @@
           Cust.TABLECAPTION,Cust."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("Bill-to Customer No.",'');
+      ServLedgEntry.MODIFYALL("Bill-to Customer No.",NewCustNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE("Customer No.",Cust."No.");
@@ -172,14 +178,18 @@
 
       WarrantyLedgEntry.SETRANGE("Customer No.");
       WarrantyLedgEntry.SETRANGE("Bill-to Customer No.",Cust."No.");
-      WarrantyLedgEntry.MODIFYALL("Bill-to Customer No.",'');
+      WarrantyLedgEntry.MODIFYALL("Bill-to Customer No.",NewCustNo);
 
       OnAfterMoveCustEntries(Cust,CustLedgEntry,ReminderEntry,ServLedgEntry,WarrantyLedgEntry);
     END;
 
     [External]
     PROCEDURE MoveVendorEntries@3(Vend@1000 : Record 23);
+    VAR
+      NewVendNo@1001 : Code[20];
     BEGIN
+      OnBeforeMoveVendEntries(Vend,NewVendNo);
+
       VendLedgEntry.RESET;
       VendLedgEntry.SETCURRENTKEY("Vendor No.","Posting Date");
       VendLedgEntry.SETRANGE("Vendor No.",Vend."No.");
@@ -202,18 +212,22 @@
           Vend.TABLECAPTION,Vend."No.");
 
       VendLedgEntry.SETRANGE(Open);
-      VendLedgEntry.MODIFYALL("Vendor No.",'');
+      VendLedgEntry.MODIFYALL("Vendor No.",NewVendNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE("Vendor No.",Vend."No.");
-      WarrantyLedgEntry.MODIFYALL("Vendor No.",'');
+      WarrantyLedgEntry.MODIFYALL("Vendor No.",NewVendNo);
 
       OnAfterMoveVendorEntries(Vend,VendLedgEntry,WarrantyLedgEntry);
     END;
 
     [External]
     PROCEDURE MoveBankAccEntries@5(BankAcc@1000 : Record 270);
+    VAR
+      NewBankAccNo@1001 : Code[20];
     BEGIN
+      OnBeforeMoveBankAccEntries(BankAcc,NewBankAccNo);
+
       BankAccLedgEntry.RESET;
       BankAccLedgEntry.SETCURRENTKEY("Bank Account No.","Posting Date");
       BankAccLedgEntry.SETRANGE("Bank Account No.",BankAcc."No.");
@@ -239,7 +253,7 @@
       BankAccLedgEntry.MODIFYALL("Bank Account No.",'');
       CheckLedgEntry.SETCURRENTKEY("Bank Account No.");
       CheckLedgEntry.SETRANGE("Bank Account No.",BankAcc."No.");
-      CheckLedgEntry.MODIFYALL("Bank Account No.",'');
+      CheckLedgEntry.MODIFYALL("Bank Account No.",NewBankAccNo);
 
       OnAfterMoveBankAccEntries(BankAcc,BankAccLedgEntry,CheckLedgEntry);
     END;
@@ -248,7 +262,10 @@
     PROCEDURE MoveItemEntries@4(Item@1000 : Record 27);
     VAR
       IdentityManagement@1001 : Codeunit 9801;
+      NewItemNo@1002 : Code[20];
     BEGIN
+      OnBeforeMoveItemEntries(Item,NewItemNo);
+
       ItemLedgEntry.RESET;
       ItemLedgEntry.SETCURRENTKEY("Item No.");
       ItemLedgEntry.SETRANGE("Item No.",Item."No.");
@@ -308,12 +325,12 @@
       END;
 
       ItemLedgEntry.SETRANGE(Open);
-      ItemLedgEntry.MODIFYALL("Item No.",'');
+      ItemLedgEntry.MODIFYALL("Item No.",NewItemNo);
 
       ValueEntry.RESET;
       ValueEntry.SETCURRENTKEY("Item No.");
       ValueEntry.SETRANGE("Item No.",Item."No.");
-      ValueEntry.MODIFYALL("Item No.",'');
+      ValueEntry.MODIFYALL("Item No.",NewItemNo);
 
       AvgCostAdjmt.RESET;
       AvgCostAdjmt.SETRANGE("Item No.",Item."No.");
@@ -324,7 +341,7 @@
       InvtAdjmtEntryOrder.SETRANGE("Order Type",InvtAdjmtEntryOrder."Order Type"::Production);
       InvtAdjmtEntryOrder.MODIFYALL("Cost is Adjusted",TRUE);
       InvtAdjmtEntryOrder.SETRANGE("Order Type");
-      InvtAdjmtEntryOrder.MODIFYALL("Item No.",'');
+      InvtAdjmtEntryOrder.MODIFYALL("Item No.",NewItemNo);
 
       ServLedgEntry.RESET;
       ServLedgEntry.SETRANGE("Item No. (Serviced)",Item."No.");
@@ -344,7 +361,7 @@
           Item.TABLECAPTION,Item."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("Item No. (Serviced)",'');
+      ServLedgEntry.MODIFYALL("Item No. (Serviced)",NewItemNo);
 
       ServLedgEntry.SETRANGE("Item No. (Serviced)");
       ServLedgEntry.SETRANGE(Type,ServLedgEntry.Type::Item);
@@ -365,23 +382,27 @@
           Item.TABLECAPTION,Item."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("No.",'');
+      ServLedgEntry.MODIFYALL("No.",NewItemNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE("Item No. (Serviced)",Item."No.");
-      WarrantyLedgEntry.MODIFYALL("Item No. (Serviced)",'');
+      WarrantyLedgEntry.MODIFYALL("Item No. (Serviced)",NewItemNo);
 
       WarrantyLedgEntry.SETRANGE("Item No. (Serviced)");
       WarrantyLedgEntry.SETRANGE(Type,WarrantyLedgEntry.Type::Item);
       WarrantyLedgEntry.SETRANGE("No.",Item."No.");
-      WarrantyLedgEntry.MODIFYALL("No.",'');
+      WarrantyLedgEntry.MODIFYALL("No.",NewItemNo);
 
       OnAfterMoveItemEntries(Item,ItemLedgEntry,ValueEntry,ServLedgEntry,WarrantyLedgEntry,InvtAdjmtEntryOrder);
     END;
 
     [External]
     PROCEDURE MoveResEntries@6(Res@1000 : Record 156);
+    VAR
+      NewResNo@1001 : Code[20];
     BEGIN
+      OnBeforeMoveResEntries(Res,NewResNo);
+
       ResLedgEntry.RESET;
       ResLedgEntry.SETCURRENTKEY("Resource No.","Posting Date");
       ResLedgEntry.SETRANGE("Resource No.",Res."No.");
@@ -396,7 +417,7 @@
       ResLedgEntry.RESET;
       ResLedgEntry.SETCURRENTKEY("Resource No.");
       ResLedgEntry.SETRANGE("Resource No.",Res."No.");
-      ResLedgEntry.MODIFYALL("Resource No.",'');
+      ResLedgEntry.MODIFYALL("Resource No.",NewResNo);
 
       ServLedgEntry.RESET;
       ServLedgEntry.SETRANGE(Type,ServLedgEntry.Type::Resource);
@@ -417,12 +438,12 @@
           Res.TABLECAPTION,Res."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("No.",'');
+      ServLedgEntry.MODIFYALL("No.",NewResNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE(Type,WarrantyLedgEntry.Type::Resource);
       WarrantyLedgEntry.SETRANGE("No.",Res."No.");
-      WarrantyLedgEntry.MODIFYALL("No.",'');
+      WarrantyLedgEntry.MODIFYALL("No.",NewResNo);
 
       OnAfterMoveResEntries(Res,ResLedgEntry,ServLedgEntry,WarrantyLedgEntry);
     END;
@@ -431,10 +452,12 @@
     PROCEDURE MoveJobEntries@7(Job@1000 : Record 167);
     VAR
       TimeSheetLine@1001 : Record 951;
+      NewJobNo@1002 : Code[20];
     BEGIN
+      OnBeforeMoveJobEntries(Job,NewJobNo);
+
       JobLedgEntry.SETCURRENTKEY("Job No.");
       JobLedgEntry.SETRANGE("Job No.",Job."No.");
-
       IF NOT JobLedgEntry.ISEMPTY THEN
         ERROR(
           Text006,
@@ -477,7 +500,7 @@
           Job.TABLECAPTION,Job."No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("Job No.",'');
+      ServLedgEntry.MODIFYALL("Job No.",NewJobNo);
 
       OnAfterMoveJobEntries(Job,JobLedgEntry,TimeSheetLine,ServLedgEntry);
     END;
@@ -486,25 +509,32 @@
     PROCEDURE MoveServiceItemLedgerEntries@8(ServiceItem@1000 : Record 5940);
     VAR
       ResultDescription@1001 : Text;
+      NewServiceItemNo@1002 : Code[20];
     BEGIN
+      OnBeforeMoveServiceItemLedgerEntries(ServiceItem,NewServiceItemNo);
+
       ServLedgEntry.LOCKTABLE;
 
       ResultDescription := CheckIfServiceItemCanBeDeleted(ServLedgEntry,ServiceItem."No.");
       IF ResultDescription <> '' THEN
         ERROR(ResultDescription);
 
-      ServLedgEntry.MODIFYALL("Service Item No. (Serviced)",'');
+      ServLedgEntry.MODIFYALL("Service Item No. (Serviced)",NewServiceItemNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE("Service Item No. (Serviced)",ServiceItem."No.");
-      WarrantyLedgEntry.MODIFYALL("Service Item No. (Serviced)",'');
+      WarrantyLedgEntry.MODIFYALL("Service Item No. (Serviced)",NewServiceItemNo);
 
       OnAfterMoveServiceItemLedgerEntries(ServiceItem);
     END;
 
     [External]
     PROCEDURE MoveServContractLedgerEntries@9(ServiceContractHeader@1000 : Record 5965);
+    VAR
+      NewContractNo@1001 : Code[20];
     BEGIN
+      OnBeforeMoveServContractLedgerEntries(ServiceContractHeader,NewContractNo);
+
       IF ServiceContractHeader.Prepaid THEN BEGIN
         ServLedgEntry.RESET;
         ServLedgEntry.SETCURRENTKEY(Type,"No.");
@@ -542,7 +572,7 @@
           ServiceContractHeader.TABLECAPTION,ServiceContractHeader."Contract No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("Service Contract No.",'');
+      ServLedgEntry.MODIFYALL("Service Contract No.",NewContractNo);
 
       ServLedgEntry.SETRANGE("Service Contract No.");
       ServLedgEntry.SETRANGE(Type,ServLedgEntry.Type::"Service Contract");
@@ -563,18 +593,22 @@
           ServiceContractHeader.TABLECAPTION,ServiceContractHeader."Contract No.");
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("No.",'');
+      ServLedgEntry.MODIFYALL("No.",NewContractNo);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE("Service Contract No.",ServiceContractHeader."Contract No.");
-      WarrantyLedgEntry.MODIFYALL("Service Contract No.",'');
+      WarrantyLedgEntry.MODIFYALL("Service Contract No.",NewContractNo);
 
       OnAfterMoveServContractLedgerEntries(ServiceContractHeader);
     END;
 
     [External]
     PROCEDURE MoveServiceCostLedgerEntries@13(ServiceCost@1000 : Record 5905);
+    VAR
+      NewCostCode@1001 : Code[10];
     BEGIN
+      OnBeforeMoveServiceCostLedgerEntries(ServiceCost,NewCostCode);
+
       ServLedgEntry.RESET;
       ServLedgEntry.SETRANGE(Type,ServLedgEntry.Type::"Service Cost");
       ServLedgEntry.SETRANGE("No.",ServiceCost.Code);
@@ -594,12 +628,12 @@
           ServiceCost.TABLECAPTION,ServiceCost.Code);
 
       ServLedgEntry.SETRANGE(Open);
-      ServLedgEntry.MODIFYALL("No.",'');
+      ServLedgEntry.MODIFYALL("No.",NewCostCode);
 
       WarrantyLedgEntry.LOCKTABLE;
       WarrantyLedgEntry.SETRANGE(Type,WarrantyLedgEntry.Type::"Service Cost");
       WarrantyLedgEntry.SETRANGE("No.",ServiceCost.Code);
-      WarrantyLedgEntry.MODIFYALL("No.",'');
+      WarrantyLedgEntry.MODIFYALL("No.",NewCostCode);
 
       OnAfterMoveServiceCostLedgerEntries(ServiceCost);
     END;
@@ -610,7 +644,10 @@
       CFForecastEntry@1003 : Record 847;
       CFSetup@1002 : Record 843;
       CFWorksheetLine@1000 : Record 846;
+      NewAccountNo@1001 : Code[20];
     BEGIN
+      OnBeforeMoveCashFlowEntries(CashFlowAccount,NewAccountNo);
+
       CashFlowAccount.LOCKTABLE;
 
       IF CashFlowAccount."Account Type" = CashFlowAccount."Account Type"::Entry THEN BEGIN
@@ -670,6 +707,8 @@
       ValueEntry2@1004 : Record 5802;
       CostCalcMgt@1000 : Codeunit 5836;
     BEGIN
+      OnBeforeMoveDocRelatedEntries(TableNo,DocNo);
+
       ItemLedgEntry2.LOCKTABLE;
       ItemLedgEntry2.SETCURRENTKEY("Document No.");
       ItemLedgEntry2.SETRANGE("Document No.",DocNo);
@@ -755,7 +794,7 @@
             GLAccount."No.",GeneralLedgerSetup."Allow G/L Acc. Deletion Before");
         IF HasGLBudgetEntries THEN
           ERROR(
-            CannotDeleteGLBugetEntriesErr,
+            CannotDeleteGLBudgetEntriesErr,
             GLAccount."No.",GeneralLedgerSetup."Allow G/L Acc. Deletion Before",GLBudgetEntry."Budget Name");
       END;
     END;
@@ -817,6 +856,66 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterMoveDocRelatedEntries@25(TableNo@1001 : Integer;DocNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveGLEntries@29(GLAccount@1000 : Record 15;VAR GLAccNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveCustEntries@26(Customer@1000 : Record 18;VAR NewCustNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveVendEntries@28(Vendor@1000 : Record 23;VAR NewVendNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveBankAccEntries@32(BankAccount@1000 : Record 270;VAR NewBankAccNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveItemEntries@33(Item@1000 : Record 27;VAR NewItemNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveResEntries@40(Resource@1000 : Record 156;VAR NewResNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveJobEntries@39(Job@1000 : Record 167;VAR NewJobNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveServiceItemLedgerEntries@38(ServiceItem@1000 : Record 5940;VAR NewServiceItemNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveServContractLedgerEntries@37(ServiceContractHeader@1000 : Record 5965;VAR NewContractNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveServiceCostLedgerEntries@36(ServiceCost@1000 : Record 5905;VAR NewCostCode@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveCashFlowEntries@35(CashFlowAccount@1000 : Record 841;VAR NewAccountNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMoveDocRelatedEntries@34(TableNo@1001 : Integer;DocNo@1000 : Code[20]);
     BEGIN
     END;
 

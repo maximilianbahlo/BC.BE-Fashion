@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                  LineNo@1004 : Integer;
                BEGIN
                  GetLocationsIncludingUnspecifiedLocation(NOT ApplicationAreaMgmtFacade.IsLocationEnabled,TRUE);
+                 SETRANGE("Directed Put-away and Pick",FALSE);
                  LocationCount := COUNT;
 
                  FINDSET;

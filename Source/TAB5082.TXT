@@ -2,19 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Aktionsschritt;
+    CaptionML=[DEU=Aktivitätsschritt;
                ENU=Activity Step];
   }
   FIELDS
   {
     { 1   ;   ;Activity Code       ;Code10        ;TableRelation=Activity;
-                                                   CaptionML=[DEU=Aktionscode;
+                                                   CaptionML=[DEU=Aktivitätscode;
                                                               ENU=Activity Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Step No.            ;Integer       ;CaptionML=[DEU=Schrittnr.;

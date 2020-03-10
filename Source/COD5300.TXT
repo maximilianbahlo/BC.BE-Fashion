@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
       OSynchTypeConversion@1035 : Codeunit 5302;
       OObjLibrary@1005 : DotNet "'Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.OLSyncSupplier.OutlookObjectLibrary";
       Text001@1021 : TextConst 'DEU=Sie müssen eine Tabelle auswählen und einen Filter definieren.;ENU=You should select a table and define a filter.';
-      Text002@1015 : TextConst 'DEU=Für dieses Feld kann keine Korrelation mit einer Eigenschaft eines Outlook-Eintrags eingerichtet werden, weil es nicht den Typ ''Option'' aufweist.;ENU=You cannot setup a correlation with a property of an Outlook item for this field because it is not of the Option type.';
+      Text002@1015 : TextConst 'DEU=Für dieses Feld kann keine Korrelation mit einer Eigenschaft eines Outlook-Eintrags eingerichtet werden, weil es nicht die Art ''Option'' aufweist.;ENU=You cannot setup a correlation with a property of an Outlook item for this field because it is not of the Option type.';
       Text003@1009 : TextConst 'DEU=Der Filter kann nicht verarbeitet werden, weil seine Länge %1 Zeichen überschreitet. Definieren Sie die Kriterien neu.;ENU=The filter cannot be processed because its length exceeds %1 symbols. Please redefine your criteria.';
       Text004@1003 : TextConst 'DEU=Die %1-Einheit wurde nicht in %2 für die ausgewählte Sammlung gefunden.;ENU=The %1 entity cannot be found in the %2 for the selected collection.';
       Text005@1002 : TextConst 'DEU=Die %1-Einheit sollte nicht ''%2'' %3 in %4 aufweisen.;ENU=The %1 entity should not have the ''%2'' %3 in the %4.';

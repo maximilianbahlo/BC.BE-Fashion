@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Rechnung gesendet,Rechnung bezahlt,Entwurf Mahnung,Überfällige Rechnung,Fakturierung inaktiv,Schätzung gesendet,Schätzung akzeptiert,Schätzung läuft ab,Fehler beim Senden der Rechnungs-E-Mail,Fehler beim Senden der Schätzungs-E-Mail,KPI-Aktualisierung;
                                                                     ENU=Invoice Sent,Invoice Paid,Draft Reminder,Invoice Overdue,Invoicing Inactivity,Estimate Sent,Estimate Accepted,Estimate Expiring,Invoice Email Failed,Estimate Email Failed,KPI Update];

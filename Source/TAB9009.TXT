@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                    CaptionML=[DEU=App-Name;
                                                               ENU=App Name] }
     { 6   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Typ;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Benutzerdefiniert,Erweiterung,System;
                                                                     ENU=User-Defined,Extension,System];

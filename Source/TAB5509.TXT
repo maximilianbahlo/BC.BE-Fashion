@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                                    CaptionML=[DEU=Dateiname;
                                                               ENU=File Name] }
     { 6   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Typ;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Bild,PDF,Word,Excel,PowerPoint,E-Mail,XML,Sonstiges";
                                                                     ENU=" ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other"];

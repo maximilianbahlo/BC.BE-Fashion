@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -167,22 +167,9 @@
         OrderLineCounter := 0;
         CLEAR(PurchOrderHeader);
         SetPurchOrderHeader;
-        SETCURRENTKEY(
-          "Worksheet Template Name","Journal Batch Name","Vendor No.",
-          "Sell-to Customer No.","Ship-to Code","Order Address Code","Currency Code",
-          "Ref. Order Type","Ref. Order Status","Ref. Order No.",
-          "Location Code","Transfer-from Code","Purchasing Code");
+        SetReqLineSortingKey(ReqLine);
 
-        IF FIND('-') THEN
-          REPEAT
-            IF PlanningResiliency THEN BEGIN
-              IF NOT TryCarryOutReqLineAction(ReqLine) THEN BEGIN
-                SetFailedReqLine(ReqLine);
-                CounterFailed := CounterFailed + 1;
-              END;
-            END ELSE
-              CarryOutReqLineAction(ReqLine);
-          UNTIL NEXT = 0;
+        ProcessReqLineActions(ReqLine);
 
         IF PrintPurchOrders THEN
           PrintTransOrder(TransHeader);
@@ -320,12 +307,17 @@
     VAR
       CarryOutAction@1000 : Codeunit 99000813;
       Failed@1002 : Boolean;
+      IsHandled@1003 : Boolean;
     BEGIN
-      OnBeforeCarryOutReqLineAction(ReqLine,Failed);
+      IsHandled := FALSE;
+      OnBeforeCarryOutReqLineAction(ReqLine,Failed,IsHandled);
       IF Failed THEN BEGIN
         SetFailedReqLine(ReqLine);
         EXIT;
       END;
+
+      IF IsHandled THEN
+        EXIT;
 
       WITH ReqLine DO
         CASE "Replenishment System" OF
@@ -446,9 +438,11 @@
         PurchOrderLine."Document No." := PurchOrderHeader."No.";
         NextLineNo := NextLineNo + 10000;
         PurchOrderLine."Line No." := NextLineNo;
+        OnBeforePurchOrderLineValidateType(PurchOrderLine,RequisitionLine);
         PurchOrderLine.VALIDATE(Type,Type);
         OnBeforePurchOrderLineValidateNo(PurchOrderLine,RequisitionLine);
         PurchOrderLine.VALIDATE("No.","No.");
+        OnAfterPurchOrderLineValidateNo(PurchOrderLine,RequisitionLine);
         PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
@@ -598,6 +592,8 @@
       Vendor@1003 : Record 23;
       SpecialOrder@1001 : Boolean;
     BEGIN
+      OnBeforeInsertHeader(ReqLine2,PurchOrderHeader,OrderDateReq,PostingDateReq,ReceiveDateReq,ReferenceReq);
+
       WITH ReqLine2 DO BEGIN
         OrderCounter := OrderCounter + 1;
         IF NOT PlanningResiliency THEN
@@ -711,6 +707,7 @@
         ReqLine2.SETRANGE("Order Address Code",PurchOrderHeader."Order Address Code");
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
         ReqLine2.SETRANGE("Purchasing Code",PrevPurchCode);
+        OnFinalizeOrderHeaderOnAfterSetFiltersForNonRecurringReqLine(ReqLine2,PurchOrderHeader);
         IF ReqLine2.FINDSET THEN BEGIN
           ReqLine2.BlockDynamicTracking(TRUE);
           ReservEntry.SETCURRENTKEY(
@@ -943,12 +940,46 @@
       END;
     END;
 
+    LOCAL PROCEDURE ProcessReqLineActions@52(VAR ReqLine@1000 : Record 246);
+    BEGIN
+      OnBeforeProcessReqLineActions(ReqLine,SuppressCommit);
+
+      WITH ReqLine DO
+        IF FIND('-') THEN
+          REPEAT
+            IF NOT PlanningResiliency THEN
+              CarryOutReqLineAction(ReqLine)
+            ELSE
+              IF NOT TryCarryOutReqLineAction(ReqLine) THEN BEGIN
+                SetFailedReqLine(ReqLine);
+                CounterFailed := CounterFailed + 1;
+              END;
+          UNTIL NEXT = 0;
+    END;
+
     LOCAL PROCEDURE SetPurchOrderHeader@16();
     BEGIN
       PurchOrderHeader."Order Date" := OrderDateReq;
       PurchOrderHeader."Posting Date" := PostingDateReq;
       PurchOrderHeader."Expected Receipt Date" := ReceiveDateReq;
       PurchOrderHeader."Your Reference" := ReferenceReq;
+    END;
+
+    LOCAL PROCEDURE SetReqLineSortingKey@50(VAR RequisitionLine@1000 : Record 246);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetReqLineSortingKey(RequisitionLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH RequisitionLine DO
+        SETCURRENTKEY(
+          "Worksheet Template Name","Journal Batch Name","Vendor No.",
+          "Sell-to Customer No.","Ship-to Code","Order Address Code","Currency Code",
+          "Ref. Order Type","Ref. Order Status","Ref. Order No.",
+          "Location Code","Transfer-from Code","Purchasing Code");
     END;
 
     LOCAL PROCEDURE CheckAddressDetails@100(SalesOrderNo@1002 : Code[20];SalesLineNo@1003 : Integer;UpdateAddressDetails@1001 : Boolean) Result : Boolean;
@@ -1086,7 +1117,17 @@
     END;
 
     [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnBeforeCarryOutReqLineAction@37(VAR RequisitionLine@1000 : Record 246;VAR Failed@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCarryOutReqLineAction@37(VAR RequisitionLine@1000 : Record 246;VAR Failed@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeProcessReqLineActions@54(VAR RequisitionLine@1000 : Record 246;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertHeader@150(RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38;VAR OrderDateReq@1002 : Date;VAR PostingDateReq@1003 : Date;VAR ReceiveDateReq@1004 : Date;VAR ReferenceReq@1005 : Text[35]);
     BEGIN
     END;
 
@@ -1106,7 +1147,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePurchOrderLineValidateType@47(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCheckInsertFinalizePurchaseOrderHeader@33(RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38;VAR CheckInsert@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetReqLineSortingKey@48(VAR RequisitionLine@1000 : Record 246;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -1161,6 +1212,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPurchOrderLineValidateNo@147(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCheckNewNameNeccessary@34(RequisitionWkshName@1000 : Record 245;VAR NewReqWkshName@1001 : Boolean);
     BEGIN
     END;
@@ -1172,6 +1228,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnFinalizeOrderHeaderOnAfterSetFiltersForRecurringReqLine@45(VAR RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinalizeOrderHeaderOnAfterSetFiltersForNonRecurringReqLine@152(VAR RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38);
     BEGIN
     END;
 

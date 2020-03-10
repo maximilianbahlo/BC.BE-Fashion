@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
     { 14  ;   ;Belongs To Subscription Plan;Boolean;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Exist("User Plan" WHERE (User Security ID=FIELD(User Security ID)));
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=The table User Plan will be marked as internal so it will not be possible to query it using a CalcFormaula;
                                                    CaptionML=[DEU=Gehört zum Abonnementplan;
                                                               ENU=Belongs To Subscription Plan] }
     { 15  ;   ;Belongs to User Group;Boolean      ;FieldClass=FlowField;
@@ -47,6 +49,8 @@
                                                    FieldClass=FlowField;
                                                    CalcFormula=[Count("User Security Status" WHERE (Belongs To Subscription Plan=CONST(No),
                                                                                                     User Security ID=FILTER(<>{00000000-0000-0000-0000-000000000000})))];
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=The field refers to Belongs To Subscription Plan which is marked as pending;
                                                    CaptionML=[DEU=Benutzer - Ohne Abonnements;
                                                               ENU=Users - Without Subscriptions] }
     { 22  ;   ;Users - Not Group Members;Integer  ;FieldClass=FlowField;

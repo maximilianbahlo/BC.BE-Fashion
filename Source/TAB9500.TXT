@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -101,10 +101,6 @@
                                                               ENU=Attachment File Path 7] }
     { 32  ;   ;Attachment Name 7   ;Text50        ;CaptionML=[DEU=Dateianhangname 7;
                                                               ENU=Attachment Name 7] }
-    { 5157802;;OPP Report Usage    ;Integer       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verwendeter Bericht;
-                                                              ENU=Report Usage];
-                                                   Description=OPP }
   }
   KEYS
   {
@@ -319,16 +315,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
     END.
   }
 }

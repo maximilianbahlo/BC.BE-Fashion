@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -237,17 +237,6 @@
                                                    Editable=No }
     { 30  ;   ;Increment Batch Name;Boolean       ;CaptionML=[DEU=Stapelname erhöhen;
                                                               ENU=Increment Batch Name] }
-    { 5157802;;OPP Application Method;Option      ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ausgleichsmethode;
-                                                              ENU=Application Method];
-                                                   OptionCaptionML=[DEU=Standard,Erweitert;
-                                                                    ENU=Standard,Extended];
-                                                   OptionString=Standard,Extended;
-                                                   Description=EA }
-    { 5157804;;OPP Template        ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=OPplus Template;
-                                                              ENU=OPplus Template];
-                                                   Description=OPP }
   }
   KEYS
   {
@@ -284,16 +273,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

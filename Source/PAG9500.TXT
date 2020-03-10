@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -236,7 +236,7 @@
                       ShortCutKey=Shift+F5;
                       CaptionML=[DEU=Beenden;
                                  ENU=Stop];
-                      ToolTipML=[DEU=Beendet die aktuelle Aktion in der Session, die gedebuggt wird. Das Debuggen der Session wird dabei fortgesetzt.;
+                      ToolTipML=[DEU=Beendet die aktuelle Aktivität in der Session, die gedebuggt wird. Das Debuggen der Session wird dabei fortgesetzt.;
                                  ENU=Stop the current activity in the session being debugged while continuing to debug the session.];
                       ApplicationArea=#All;
                       Promoted=Yes;

@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN14.00,NOS,WHS;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -22,12 +22,6 @@
                END;
 
     OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       SETRANGE("No.");
-                       IF "No." <> xRec."No." THEN
-                         Cancel_G := FALSE;
-                       // ...Fashion
-
                        EnableTransferFields := NOT IsPartiallyShipped;
                      END;
 
@@ -265,48 +259,6 @@
                                  GetBinContent.RUNMODAL;
                                END;
                                 }
-      { 5079215 ;2   ;Action    ;
-                      CaptionML=[DEU=Beleg kopieren;
-                                 ENU=Copy Document];
-                      Promoted=Yes;
-                      Image=Copy;
-                      OnAction=VAR
-                                 CopyTransferDocument_LR@5079200 : Report 5079234;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(CopyTransferDocument_LR);
-
-                                 CopyTransferDocument_LR.SetTransferHeader(Rec);
-                                 CopyTransferDocument_LR.RUNMODAL;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079219 ;2   ;Action    ;
-                      CaptionML=[DEU=Kompletten Bestand holen;
-                                 ENU=Get completly Inventory];
-                      Image=Info;
-                      OnAction=VAR
-                                 TransferHeaderFunctions_LC@5079200 : Codeunit 5079405;
-                               BEGIN
-                                 // beterna CLI 02.08.19...
-                                 // GetCompletlyInventory_FN(Rec,TRUE);//BEDAV SF 27.04.15
-                                 TransferHeaderFunctions_LC.GetCompletlyInventory_FN(Rec,TRUE);
-                                 // ..beterna CLI 02.08.19
-                               END;
-                                }
-      { 5079216 ;2   ;Action    ;
-                      CaptionML=[DEU=Verfügbaren Mengen holen (Filter);
-                                 ENU=Get completly Availaible Quantities];
-                      Image=Info;
-                      OnAction=VAR
-                                 TransferHeaderFunctions_LC@5079200 : Codeunit 5079405;
-                               BEGIN
-                                 // beterna CLI 02.08.19...
-                                 // GetAvailableQuantityWithItemFilter_FN(Rec);//BEDAV SF 27.04.15
-                                 TransferHeaderFunctions_LC.GetAvailableQuantityWithItemFilter_FN(Rec);
-                                 // ..beterna CLI 02.08.19
-                               END;
-                                }
       { 30      ;2   ;Action    ;
                       Name=GetReceiptLines;
                       CaptionML=[DEU=Wareneingangszeilen abrufen;
@@ -429,9 +381,6 @@
                 Enabled=(NOT "Direct Transfer") AND (Status = Status::Open);
                 Editable=EnableTransferFields }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Return Reason Code" }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Umlagerungsauftrags an.;
                            ENU=Specifies the posting date of the transfer order.];
@@ -472,61 +421,6 @@
                 ApplicationArea=#Location;
                 SourceExpr=Status;
                 Importance=Promoted }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Source Type";
-                Editable=false }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Source No.";
-                Editable=false }
-
-    { 5079223;2;Group     ;
-                CaptionML=[DEU=Schnellerfassung;
-                           ENU=Fast Entry];
-                GroupType=Group }
-
-    { 5079222;3;Field     ;
-                Name=FastEntry;
-                CaptionML=[DEU=Artikelnr.(Alt.Nr.2) Schnelleingabe;
-                           ENU=Item No.  (alt. Nr.2)  Fast entry];
-                SourceExpr=ItemNo2_G;
-                OnValidate=VAR
-                             TransferHeaderFunctions_LC@5079200 : Codeunit 5079405;
-                           BEGIN
-                             // Fashion BEDAV SF 27.04.15...
-                             MODIFY(TRUE);
-                             // beterna CLI 02.08.19...
-                             // InsertTransferLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-                             TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-                             // ...beterna CLI 02.08.19
-                             CLEAR(ItemNo2_G);
-                             CurrPage.UPDATE(FALSE);
-                             // ...Fashion BEDAV SF 27.04.15
-                           END;
-
-                OnLookup=VAR
-                           Item_LT@62300 : Record 27;
-                           TransferHeaderFunctions_LC@5079201 : Codeunit 5079405;
-                         BEGIN
-                           // Fashion...
-                           IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                             ItemNo2_G := Item_LT."No. 2";
-                           END;
-
-                           // Fashion BEDAV SF 27.04.15...
-                           MODIFY(TRUE);
-                           // beterna CLI 02.08.19...
-                           // InsertTransferLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-                           TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G,Rec,TRUE);
-                           // ...beterna CLI 02.08.19
-                           CLEAR(ItemNo2_G);
-                           CurrPage.UPDATE(FALSE);
-                           // ...Fashion BEDAV SF 27.04.15
-
-                           // ...Fashion
-                         END;
-                          }
 
     { 55  ;1   ;Part      ;
                 Name=TransferLines;
@@ -865,123 +759,8 @@
                 ApplicationArea=#Location;
                 SourceExpr="Entry/Exit Point" }
 
-    { 5079204;1;Group     ;
-                CaptionML=[DEU=Artikel Scan;
-                           ENU=Item];
-                GroupType=Group }
-
-    { 5079206;2;Field     ;
-                Name=ScanField;
-                CaptionML=[DEU=Scannen;
-                           ENU=Scan];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             TransferLine_LT@5079201 : Record 5741;
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                             TransferHeaderFunctions_LC@5079203 : Codeunit 5079405;
-                             Barcode_L@5079200 : Code[20];
-                           BEGIN
-                             // Fashion...
-                             IF Barcode_G = '' THEN
-                               EXIT;
-                             CLEAR(TransferLine_LT);
-
-                             MODIFY(TRUE);
-                             Barcode_L := Barcode_G;
-
-                             BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_G,Rec,Cancel_G);
-
-                             TransferHeaderFunctions_LC.GetLastScannInformation_FN(Rec,Barcode_L,  // beterna CLI 02.08.19
-                                                        LastScanItemNo_G,
-                                                        LastScanItemDescription_G,
-                                                        LastScanSize_G,
-                                                        LastScanColour_G,
-                                                        LastScanColourText_G,
-                                                        LastEAN_G,
-                                                        QtyScannedLastSKU_G,
-                                                        QtyTotalScanned_G);
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-                             CurrPage.UPDATE(FALSE);
-                             CurrPage.TransferLines.PAGE.FindLastRecord_FN;
-
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079203;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079214;2;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information];
-                Editable=false;
-                GroupType=Group }
-
-    { 5079213;3;Field     ;
-                CaptionML=[DEU=Artikelnr.;
-                           ENU=Itemno.];
-                SourceExpr=LastScanItemNo_G;
-                Editable=false }
-
-    { 5079212;3;Field     ;
-                CaptionML=[DEU=Artikelbeschreibung;
-                           ENU=Itemdescription];
-                SourceExpr=LastScanItemDescription_G;
-                Editable=false }
-
-    { 5079211;3;Field     ;
-                CaptionML=[DEU=Farbe;
-                           ENU=Colour];
-                SourceExpr=LastScanColour_G + '  ' + LastScanColourText_G;
-                Editable=false }
-
-    { 5079210;3;Field     ;
-                CaptionML=[DEU=Größe;
-                           ENU=Size];
-                SourceExpr=LastScanSize_G;
-                Editable=false }
-
-    { 5079209;3;Field     ;
-                CaptionML=[DEU=Barcode;
-                           ENU=Barcode];
-                SourceExpr=LastEAN_G;
-                Editable=false }
-
-    { 5079208;3;Field     ;
-                CaptionML=[DEU=SKU Menge gescannt;
-                           ENU=Qty. last SKU scanned from User];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyScannedLastSKU_G;
-                Editable=false }
-
-    { 5079207;3;Field     ;
-                CaptionML=[DEU=Gesamtmenge gescannt;
-                           ENU=Total Qty. scanned];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyTotalScanned_G;
-                Editable=false }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079217;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page5232583;
-                ProviderID=55;
-                PartType=Page }
-
-    { 5079218;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page9090;
-                ProviderID=55;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1900383207;1;Part   ;
                 ApplicationArea=#RecordLinks;
@@ -998,18 +777,7 @@
   CODE
   {
     VAR
-      Barcode_G@5079200 : Code[20];
-      Cancel_G@5079201 : Boolean;
       Text000@1000 : TextConst 'DEU=Möchten Sie %1 in allen verknüpften Datensätzen im Lager ändern?;ENU=Do you want to change %1 in all related records in the warehouse?';
-      LastScanItemNo_G@5079209 : Code[20];
-      LastScanItemDescription_G@5079208 : Text[50];
-      LastScanSize_G@5079207 : Code[10];
-      LastScanColour_G@5079206 : Code[35];
-      LastScanColourText_G@5079205 : Text[50];
-      LastEAN_G@5079204 : Code[20];
-      QtyScannedLastSKU_G@5079203 : Decimal;
-      QtyTotalScanned_G@5079202 : Decimal;
-      ItemNo2_G@5079210 : Code[20];
       FormatAddress@1006 : Codeunit 365;
       DocNoVisible@1001 : Boolean;
       EnableTransferFields@1003 : Boolean;
@@ -1079,19 +847,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOS (Feld: "From Replenishment Doc.-No.")
-      Fashion WHS - Felder eingeblendet
-
-      BEDAV SF 20.03.15 Scannfeld, neue Funktion Beleg kopieren
-      BEDAV SF 27.04.15 2 neue fkt. hole Bestand, hole verf. Menge, neues Feld Schnellerfassung
-      BEDAV LT 09.06.15 PingPong2 auf falschen Focushandler
-      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (LastScanColour_G Code10 => Code35)
-      beterna DAN 29.09.17 #1011 Anpassung Scanfunktion für Identnummern
-      beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
-      beterna KWE 24.07.2019 - Fkt. "FastEntry_FN" in FastEntry.OnValidate() + FastEntry.OnLookup() verschoben
-      beterna CLI 02.08.19 Code-Isolierung: Funktionsaufrufe angepasst
-    }
     END.
   }
 }

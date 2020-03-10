@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=time;
                            ENU=time];
-                ToolTipML=[DEU=Gibt die Zeit für die Aktion an.;
+                ToolTipML=[DEU=Gibt die Zeit für die Aktivität an.;
                            ENU=Specifies the activity time.];
                 ApplicationArea=#All;
                 SourceExpr="Activity Date" }
@@ -63,7 +63,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=status;
                            ENU=status];
-                ToolTipML=[DEU=Gibt den Status der Aktion an.;
+                ToolTipML=[DEU=Gibt den Status der Aktivität an.;
                            ENU=Specifies the activity status.];
                 ApplicationArea=#All;
                 SourceExpr=Status }
@@ -73,7 +73,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=message;
                            ENU=message];
-                ToolTipML=[DEU=Gibt die Meldung für die Aktion an.;
+                ToolTipML=[DEU=Gibt die Meldung für die Aktivität an.;
                            ENU=Specifies the activity message.];
                 ApplicationArea=#All;
                 SourceExpr=Description }

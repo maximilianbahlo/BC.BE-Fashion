@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.19;
-    Time=15:04:20;
-    Version List=NAVW114.03,FN14.00,BC,EDI,FDOC,KBS,KONSI,NOS,PDM,TB,TRACK;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -70,7 +70,7 @@
 
     CaptionML=[DEU=Artikel;
                ENU=Item];
-    LookupPageID=Page31;
+    LookupPageID=Page32;
     DrillDownPageID=Page31;
   }
   FIELDS
@@ -363,9 +363,8 @@
                                                    TestTableRelation=Yes;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 32  ;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=Fashion Text20 -> Text35 }
+    { 32  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 33  ;   ;Lead Time Calculation;DateFormula  ;OnValidate=BEGIN
                                                                 LeadTimeMgt.CheckLeadTimeIsNotNegative("Lead Time Calculation");
                                                               END;
@@ -509,22 +508,17 @@
                                                    CaptionML=[DEU=Lagerortfilter;
                                                               ENU=Location Filter] }
     { 68  ;   ;Inventory           ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Item Ledger Entry Quantity" WHERE (Item No.=FIELD(No.),
-                                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                                     Location Code=FIELD(Location Filter),
-                                                                                                                     Drop Shipment=FIELD(Drop Shipment Filter),
-                                                                                                                     Variant Code=FIELD(Variant Filter),
-                                                                                                                     Lot No.=FIELD(Lot No. Filter),
-                                                                                                                     Serial No.=FIELD(Serial No. Filter),
-                                                                                                                     Colour=FIELD(Colour Filter),
-                                                                                                                     Size Run=FIELD(Size Run Filter),
-                                                                                                                     Size=FIELD(Sizes Filter),
-                                                                                                                     Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CalcFormula=Sum("Item Ledger Entry".Quantity WHERE (Item No.=FIELD(No.),
+                                                                                                       Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                       Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                       Location Code=FIELD(Location Filter),
+                                                                                                       Drop Shipment=FIELD(Drop Shipment Filter),
+                                                                                                       Variant Code=FIELD(Variant Filter),
+                                                                                                       Lot No.=FIELD(Lot No. Filter),
+                                                                                                       Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Lagerbestand;
                                                               ENU=Inventory];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN CalcFormular changed, FlowFilter added;
                                                    Editable=No }
     { 69  ;   ;Net Invoiced Qty.   ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Item Ledger Entry"."Invoiced Quantity" WHERE (Item No.=FIELD(No.),
@@ -534,14 +528,10 @@
                                                                                                                   Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                   Variant Code=FIELD(Variant Filter),
                                                                                                                   Lot No.=FIELD(Lot No. Filter),
-                                                                                                                  Serial No.=FIELD(Serial No. Filter),
-                                                                                                                  Colour=FIELD(Colour Filter),
-                                                                                                                  Size Run=FIELD(Size Run Filter),
-                                                                                                                  Size=FIELD(Sizes Filter)));
+                                                                                                                  Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Fakturierter Bestand;
                                                               ENU=Net Invoiced Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 70  ;   ;Net Change          ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Item Ledger Entry".Quantity WHERE (Item No.=FIELD(No.),
@@ -552,33 +542,25 @@
                                                                                                        Posting Date=FIELD(Date Filter),
                                                                                                        Variant Code=FIELD(Variant Filter),
                                                                                                        Lot No.=FIELD(Lot No. Filter),
-                                                                                                       Serial No.=FIELD(Serial No. Filter),
-                                                                                                       Colour=FIELD(Colour Filter),
-                                                                                                       Size Run=FIELD(Size Run Filter),
-                                                                                                       Size=FIELD(Sizes Filter)));
+                                                                                                       Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Bewegung;
                                                               ENU=Net Change];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 71  ;   ;Purchases (Qty.)    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Invoiced Quantity" WHERE (Item Ledger Entry Type=CONST(Purchase),
-                                                                                                            Item No.=FIELD(No.),
-                                                                                                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                            Location Code=FIELD(Location Filter),
-                                                                                                            Drop Shipment=FIELD(Drop Shipment Filter),
-                                                                                                            Variant Code=FIELD(Variant Filter),
-                                                                                                            Posting Date=FIELD(Date Filter),
-                                                                                                            Lot No.=FIELD(Lot No. Filter),
-                                                                                                            Serial No.=FIELD(Serial No. Filter),
-                                                                                                            Colour=FIELD(Colour Filter),
-                                                                                                            Size Run=FIELD(Size Run Filter),
-                                                                                                            Size=FIELD(Sizes Filter)));
+                                                   CalcFormula=Sum("Item Ledger Entry"."Invoiced Quantity" WHERE (Entry Type=CONST(Purchase),
+                                                                                                                  Item No.=FIELD(No.),
+                                                                                                                  Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                  Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                  Location Code=FIELD(Location Filter),
+                                                                                                                  Drop Shipment=FIELD(Drop Shipment Filter),
+                                                                                                                  Variant Code=FIELD(Variant Filter),
+                                                                                                                  Posting Date=FIELD(Date Filter),
+                                                                                                                  Lot No.=FIELD(Lot No. Filter),
+                                                                                                                  Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Einkauf (Menge);
                                                               ENU=Purchases (Qty.)];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN CalcFormular changed, FlowFilter added;
                                                    Editable=No }
     { 72  ;   ;Sales (Qty.)        ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=-Sum("Value Entry"."Invoiced Quantity" WHERE (Item Ledger Entry Type=CONST(Sale),
@@ -588,17 +570,10 @@
                                                                                                              Location Code=FIELD(Location Filter),
                                                                                                              Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                              Variant Code=FIELD(Variant Filter),
-                                                                                                             Posting Date=FIELD(Date Filter),
-                                                                                                             Lot No.=FIELD(Lot No. Filter),
-                                                                                                             Serial No.=FIELD(Serial No. Filter),
-                                                                                                             Colour=FIELD(Colour Filter),
-                                                                                                             Size Run=FIELD(Size Run Filter),
-                                                                                                             Size=FIELD(Sizes Filter),
-                                                                                                             Order Season=FIELD(Season Filter)));
+                                                                                                             Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Verkauf (Menge);
                                                               ENU=Sales (Qty.)];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 73  ;   ;Positive Adjmt. (Qty.);Decimal     ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Item Ledger Entry"."Invoiced Quantity" WHERE (Entry Type=CONST(Positive Adjmt.),
@@ -610,14 +585,10 @@
                                                                                                                   Variant Code=FIELD(Variant Filter),
                                                                                                                   Posting Date=FIELD(Date Filter),
                                                                                                                   Lot No.=FIELD(Lot No. Filter),
-                                                                                                                  Serial No.=FIELD(Serial No. Filter),
-                                                                                                                  Colour=FIELD(Colour Filter),
-                                                                                                                  Size Run=FIELD(Size Run Filter),
-                                                                                                                  Size=FIELD(Sizes Filter)));
+                                                                                                                  Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Zugang (Menge);
                                                               ENU=Positive Adjmt. (Qty.)];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 74  ;   ;Negative Adjmt. (Qty.);Decimal     ;FieldClass=FlowField;
                                                    CalcFormula=-Sum("Item Ledger Entry"."Invoiced Quantity" WHERE (Entry Type=CONST(Negative Adjmt.),
@@ -629,14 +600,10 @@
                                                                                                                    Variant Code=FIELD(Variant Filter),
                                                                                                                    Posting Date=FIELD(Date Filter),
                                                                                                                    Lot No.=FIELD(Lot No. Filter),
-                                                                                                                   Serial No.=FIELD(Serial No. Filter),
-                                                                                                                   Colour=FIELD(Colour Filter),
-                                                                                                                   Size Run=FIELD(Size Run Filter),
-                                                                                                                   Size=FIELD(Sizes Filter)));
+                                                                                                                   Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Abgang (Menge);
                                                               ENU=Negative Adjmt. (Qty.)];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 77  ;   ;Purchases (LCY)     ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Value Entry"."Purchase Amount (Actual)" WHERE (Item Ledger Entry Type=CONST(Purchase),
@@ -646,13 +613,9 @@
                                                                                                                    Location Code=FIELD(Location Filter),
                                                                                                                    Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                    Variant Code=FIELD(Variant Filter),
-                                                                                                                   Posting Date=FIELD(Date Filter),
-                                                                                                                   Colour=FIELD(Colour Filter),
-                                                                                                                   Size Run=FIELD(Size Run Filter),
-                                                                                                                   Size=FIELD(Sizes Filter)));
+                                                                                                                   Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Einkauf (MW);
                                                               ENU=Purchases (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 78  ;   ;Sales (LCY)         ;Decimal       ;FieldClass=FlowField;
@@ -663,13 +626,9 @@
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Posting Date=FIELD(Date Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter)));
+                                                                                                                Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Verkauf (MW);
                                                               ENU=Sales (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 79  ;   ;Positive Adjmt. (LCY);Decimal      ;FieldClass=FlowField;
@@ -680,13 +639,9 @@
                                                                                                                Location Code=FIELD(Location Filter),
                                                                                                                Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                Variant Code=FIELD(Variant Filter),
-                                                                                                               Posting Date=FIELD(Date Filter),
-                                                                                                               Colour=FIELD(Colour Filter),
-                                                                                                               Size Run=FIELD(Size Run Filter),
-                                                                                                               Size=FIELD(Sizes Filter)));
+                                                                                                               Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Zugang (MW);
                                                               ENU=Positive Adjmt. (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 80  ;   ;Negative Adjmt. (LCY);Decimal      ;FieldClass=FlowField;
@@ -697,13 +652,9 @@
                                                                                                                Location Code=FIELD(Location Filter),
                                                                                                                Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                Variant Code=FIELD(Variant Filter),
-                                                                                                               Posting Date=FIELD(Date Filter),
-                                                                                                               Colour=FIELD(Colour Filter),
-                                                                                                               Size Run=FIELD(Size Run Filter),
-                                                                                                               Size=FIELD(Sizes Filter)));
+                                                                                                               Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Abgang (MW);
                                                               ENU=Negative Adjmt. (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 83  ;   ;COGS (LCY)          ;Decimal       ;FieldClass=FlowField;
@@ -714,13 +665,9 @@
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Posting Date=FIELD(Date Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter)));
+                                                                                                                Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Verbrauch (MW);
                                                               ENU=COGS (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 84  ;   ;Qty. on Purch. Order;Decimal       ;FieldClass=FlowField;
@@ -732,15 +679,11 @@
                                                                                                                     Location Code=FIELD(Location Filter),
                                                                                                                     Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                     Variant Code=FIELD(Variant Filter),
-                                                                                                                    Expected Receipt Date=FIELD(Date Filter),
-                                                                                                                    Colour=FIELD(Colour Filter),
-                                                                                                                    Size Run=FIELD(Size Run Filter),
-                                                                                                                    Size=FIELD(Sizes Filter)));
+                                                                                                                    Expected Receipt Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Menge in Bestellung;
                                                               ENU=Qty. on Purch. Order];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 85  ;   ;Qty. on Sales Order ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Sales Line"."Outstanding Qty. (Base)" WHERE (Document Type=CONST(Order),
@@ -751,15 +694,11 @@
                                                                                                                  Location Code=FIELD(Location Filter),
                                                                                                                  Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                 Shipment Date=FIELD(Date Filter),
-                                                                                                                 Colour=FIELD(Colour Filter),
-                                                                                                                 Size Run=FIELD(Size Run Filter),
-                                                                                                                 Size=FIELD(Sizes Filter)));
+                                                                                                                 Shipment Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 110=R;
                                                    CaptionML=[DEU=Menge in Auftrag;
                                                               ENU=Qty. on Sales Order];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 87  ;   ;Price Includes VAT  ;Boolean       ;OnValidate=VAR
                                                                 VATPostingSetup@1000 : Record 325;
@@ -822,14 +761,10 @@
                                                                                                                   Variant Code=FIELD(Variant Filter),
                                                                                                                   Posting Date=FIELD(Date Filter),
                                                                                                                   Lot No.=FIELD(Lot No. Filter),
-                                                                                                                  Serial No.=FIELD(Serial No. Filter),
-                                                                                                                  Colour=FIELD(Colour Filter),
-                                                                                                                  Size Run=FIELD(Size Run Filter),
-                                                                                                                  Size=FIELD(Sizes Filter)));
+                                                                                                                  Serial No.=FIELD(Serial No. Filter)));
                                                    CaptionML=[DEU=Umgelagert (Menge);
                                                               ENU=Transferred (Qty.)];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 94  ;   ;Transferred (LCY)   ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Value Entry"."Sales Amount (Actual)" WHERE (Item Ledger Entry Type=CONST(Transfer),
@@ -839,13 +774,9 @@
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Posting Date=FIELD(Date Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter)));
+                                                                                                                Posting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Umgelagert (MW);
                                                               ENU=Transferred (LCY)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 95  ;   ;Country/Region of Origin Code;Code10;
@@ -892,15 +823,11 @@
                                                                                                                 Serial No.=FIELD(Serial No. Filter),
                                                                                                                 Lot No.=FIELD(Lot No. Filter),
                                                                                                                 Location Code=FIELD(Location Filter),
-                                                                                                                Variant Code=FIELD(Variant Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter)));
+                                                                                                                Variant Code=FIELD(Variant Filter)));
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Reservierte Menge am Lager;
                                                               ENU=Reserved Qty. on Inventory];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 102 ;   ;Reserved Qty. on Purch. Orders;Decimal;
                                                    FieldClass=FlowField;
@@ -910,15 +837,11 @@
                                                                                                                 Reservation Status=CONST(Reservation),
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter),
                                                                                                                 Expected Receipt Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 120=R;
                                                    CaptionML=[DEU=Reservierte Menge in Bestell.;
                                                               ENU=Reserved Qty. on Purch. Orders];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 103 ;   ;Reserved Qty. on Sales Orders;Decimal;
                                                    FieldClass=FlowField;
@@ -928,15 +851,11 @@
                                                                                                                  Reservation Status=CONST(Reservation),
                                                                                                                  Location Code=FIELD(Location Filter),
                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                 Colour=FIELD(Colour Filter),
-                                                                                                                 Size Run=FIELD(Size Run Filter),
-                                                                                                                 Size=FIELD(Sizes Filter),
                                                                                                                  Shipment Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 110=R;
                                                    CaptionML=[DEU=Reservierte Menge in Aufträgen;
                                                               ENU=Reserved Qty. on Sales Orders];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 105 ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
                                                    OnValidate=BEGIN
@@ -962,15 +881,11 @@
                                                                                                                  Reservation Status=CONST(Reservation),
                                                                                                                  Location Code=FIELD(Location Filter),
                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                 Colour=FIELD(Colour Filter),
-                                                                                                                 Size Run=FIELD(Size Run Filter),
-                                                                                                                 Size=FIELD(Sizes Filter),
                                                                                                                  Shipment Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Res. Menge in ausgeh. Umlag.;
                                                               ENU=Res. Qty. on Outbound Transfer];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 108 ;   ;Res. Qty. on Inbound Transfer;Decimal;
                                                    FieldClass=FlowField;
@@ -980,15 +895,11 @@
                                                                                                                 Reservation Status=CONST(Reservation),
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter),
                                                                                                                 Expected Receipt Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Res. Menge in eingeh. Umlag.;
                                                               ENU=Res. Qty. on Inbound Transfer];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 109 ;   ;Res. Qty. on Sales Returns;Decimal ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Reservation Entry"."Quantity (Base)" WHERE (Item No.=FIELD(No.),
@@ -997,15 +908,11 @@
                                                                                                                 Reservation Status=CONST(Reservation),
                                                                                                                 Location Code=FIELD(Location Filter),
                                                                                                                 Variant Code=FIELD(Variant Filter),
-                                                                                                                Shipment Date=FIELD(Date Filter),
-                                                                                                                Colour=FIELD(Colour Filter),
-                                                                                                                Size Run=FIELD(Size Run Filter),
-                                                                                                                Size=FIELD(Sizes Filter)));
+                                                                                                                Shipment Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 6660=R;
                                                    CaptionML=[DEU=Res. Menge aus Retouren;
                                                               ENU=Res. Qty. on Sales Returns];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 110 ;   ;Res. Qty. on Purch. Returns;Decimal;FieldClass=FlowField;
                                                    CalcFormula=-Sum("Reservation Entry"."Quantity (Base)" WHERE (Item No.=FIELD(No.),
@@ -1014,15 +921,11 @@
                                                                                                                  Reservation Status=CONST(Reservation),
                                                                                                                  Location Code=FIELD(Location Filter),
                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                 Expected Receipt Date=FIELD(Date Filter),
-                                                                                                                 Colour=FIELD(Colour Filter),
-                                                                                                                 Size Run=FIELD(Size Run Filter),
-                                                                                                                 Size=FIELD(Sizes Filter)));
+                                                                                                                 Expected Receipt Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 6650=R;
                                                    CaptionML=[DEU=Res. Menge aus Rücklieferungen;
                                                               ENU=Res. Qty. on Purch. Returns];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 120 ;   ;Stockout Warning    ;Option        ;CaptionML=[DEU=Bestandswarnung;
                                                               ENU=Stockout Warning];
@@ -1385,13 +1288,9 @@
                                                                                                                No.=FIELD(No.),
                                                                                                                Variant Code=FIELD(Variant Filter),
                                                                                                                Transfer-from Code=FIELD(Location Filter),
-                                                                                                               Transfer Shipment Date=FIELD(Date Filter),
-                                                                                                               Colour=FIELD(Colour Filter),
-                                                                                                               Size Run=FIELD(Size Run Filter),
-                                                                                                               Size=FIELD(Sizes Filter)));
+                                                                                                               Transfer Shipment Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Planung, Umlagerungsausgang (Menge).;
                                                               ENU=Planning Transfer Ship. (Qty).];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 5450;   ;Planning Worksheet (Qty.);Decimal  ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Requisition Line"."Quantity (Base)" WHERE (Planning Line Origin=CONST(Planning),
@@ -1401,13 +1300,9 @@
                                                                                                                Variant Code=FIELD(Variant Filter),
                                                                                                                Due Date=FIELD(Date Filter),
                                                                                                                Shortcut Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                                               Shortcut Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                               Colour=FIELD(Colour Filter),
-                                                                                                               Size Run=FIELD(Size Run Filter),
-                                                                                                               Size=FIELD(Sizes Filter)));
+                                                                                                               Shortcut Dimension 2 Code=FIELD(Global Dimension 2 Filter)));
                                                    CaptionML=[DEU=Planungsvorschlag (Menge);
                                                               ENU=Planning Worksheet (Qty.)];
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 5700;   ;Stockkeeping Unit Exists;Boolean   ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Stockkeeping Unit" WHERE (Item No.=FIELD(No.)));
@@ -1482,14 +1377,10 @@
                                                    CalcFormula=Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE (Item No.=FIELD(No.),
                                                                                                                               Location Code=FIELD(Location Filter),
                                                                                                                               Variant Code=FIELD(Variant Filter),
-                                                                                                                              Due Date=FIELD(Date Filter),
-                                                                                                                              Colour=FIELD(Colour Filter),
-                                                                                                                              Size Run=FIELD(Size Run Filter),
-                                                                                                                              Size=FIELD(Sizes Filter)));
+                                                                                                                              Due Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Zugewiesen für Warenausgang;
                                                               ENU=Qty. Assigned to ship];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 5777;   ;Qty. Picked         ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Shipment Line"."Qty. Picked (Base)" WHERE (Item No.=FIELD(No.),
@@ -1611,15 +1502,11 @@
                                                                                                                     Location Code=FIELD(Location Filter),
                                                                                                                     Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                     Variant Code=FIELD(Variant Filter),
-                                                                                                                    Expected Receipt Date=FIELD(Date Filter),
-                                                                                                                    Colour=FIELD(Colour Filter),
-                                                                                                                    Size Run=FIELD(Size Run Filter),
-                                                                                                                    Size=FIELD(Sizes Filter)));
+                                                                                                                    Expected Receipt Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 6660=R;
                                                    CaptionML=[DEU=Menge in Rücklieferung;
                                                               ENU=Qty. on Purch. Return];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 6660;   ;Qty. on Sales Return;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Sales Line"."Outstanding Qty. (Base)" WHERE (Document Type=CONST(Return Order),
@@ -1630,15 +1517,11 @@
                                                                                                                  Location Code=FIELD(Location Filter),
                                                                                                                  Drop Shipment=FIELD(Drop Shipment Filter),
                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                 Shipment Date=FIELD(Date Filter),
-                                                                                                                 Colour=FIELD(Colour Filter),
-                                                                                                                 Size Run=FIELD(Size Run Filter),
-                                                                                                                 Size=FIELD(Sizes Filter)));
+                                                                                                                 Shipment Date=FIELD(Date Filter)));
                                                    AccessByPermission=TableData 6650=R;
                                                    CaptionML=[DEU=Menge in Verkaufsreklamation;
                                                               ENU=Qty. on Sales Return];
                                                    DecimalPlaces=0:5;
-                                                   Description=FN FlowFilter added;
                                                    Editable=No }
     { 7171;   ;No. of Substitutes  ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Item Substitution" WHERE (Type=CONST(Item),
@@ -1754,530 +1637,6 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelkategorie-ID;
                                                               ENU=Item Category Id] }
-    { 5079204;;Ident Numbers Type  ;Option        ;InitValue=EAN;
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079230;;Season              ;Code10        ;TableRelation=Season;
-                                                   CaptionML=[DEU=Saisoncode;
-                                                              ENU=Season Code];
-                                                   Description=FN }
-    { 5079231;;Sales Zone          ;Code10        ;TableRelation="Sales Zone";
-                                                   CaptionML=[DEU=Verkaufszonencode;
-                                                              ENU=Sales Zone Code];
-                                                   Description=FN }
-    { 5079257;;Season Type         ;Option        ;CaptionML=[DEU=Saisonkennzeichen;
-                                                              ENU=Season Type];
-                                                   OptionCaptionML=[DEU=Ganzjahr,Sommer,Winter;
-                                                                    ENU=Complete Year,Summer,Winter];
-                                                   OptionString=Complete Year,Summer,Winter;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079265;;Brand               ;Code10        ;TableRelation=Brand;
-                                                   CaptionML=[DEU=Marke;
-                                                              ENU=Brand];
-                                                   Description=FN BEDAV USC 30.11.11 Text => Code }
-    { 5079266;;Replenishment by    ;Option        ;CaptionML=[DEU=Nachsortierung über;
-                                                              ENU=Replenishment by];
-                                                   OptionCaptionML=[DEU=" ,Sollbestand,Abverkauf";
-                                                                    ENU=" ,Keep on Stock Quantities,Sales"];
-                                                   OptionString=[ ,Keep on Stock Quantities,Sales];
-                                                   Description=FN NOS }
-    { 5079267;;Brand Description   ;Text30        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Brand.Description WHERE (Code=FIELD(Brand)));
-                                                   CaptionML=[DEU=Marke Beschreibung;
-                                                              ENU=Brand Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079268;;Collection Description;Text50      ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Collection Header".Description WHERE (No.=FIELD(Collection)));
-                                                   CaptionML=[DEU=Kollektion Beschreibung;
-                                                              ENU=Collection Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079280;;Division            ;Code10        ;TableRelation=Division;
-                                                   CaptionML=[DEU=Abteilungscode;
-                                                              ENU=Divison Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079281;;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
-                                                   CaptionML=[DEU=Hauptwarengruppencode;
-                                                              ENU=Main Waregroup Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079283;;Division Description;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Division.Description WHERE (Code=FIELD(Division)));
-                                                   CaptionML=[DEU=Abteilung Beschreibung;
-                                                              ENU=Division Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079284;;Main Waregroup Description;Text50  ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Main Waregroup".Description WHERE (Code=FIELD(Main Waregroup)));
-                                                   CaptionML=[DEU=Hauptwarengruppe Beschreibung;
-                                                              ENU=Main Waregroup Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079285;;Item Category Description;Text50   ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
-                                                   CaptionML=[DEU=Artikelkategorie Beschreibung;
-                                                              ENU=Item Category Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079310;;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
-                                                              ENU=Label Price (LCY)];
-                                                   Description=FN }
-    { 5079311;;Label Type          ;Code10        ;TableRelation="Label Type";
-                                                   CaptionML=[DEU=Etikettentyp;
-                                                              ENU=Label Type];
-                                                   Description=FN }
-    { 5079339;;NOS Order Limit Quantity;Decimal   ;CaptionML=[DEU=NOS Bestellpunkt;
-                                                              ENU=NOS Order Limit Quantity];
-                                                   MinValue=0;
-                                                   BlankZero=Yes;
-                                                   Description=FN NOS }
-    { 5079340;;NOS Pick Quantity   ;Decimal       ;CaptionML=[DEU=NOS Griffeinheit;
-                                                              ENU=NOS Pick Quantity];
-                                                   DecimalPlaces=0:3;
-                                                   MinValue=0;
-                                                   BlankZero=Yes;
-                                                   Description=FN NOS }
-    { 5079341;;NOS Starting Date   ;Date          ;CaptionML=[DEU=NOS Startdatum;
-                                                              ENU=NOS Starting Date];
-                                                   Description=FN NOS }
-    { 5079342;;NOS Ending Date     ;Date          ;CaptionML=[DEU=NOS Enddatum;
-                                                              ENU=NOS Ending Date];
-                                                   Description=FN NOS }
-    { 5079343;;NOS                 ;Boolean       ;CaptionML=[DEU=NOS;
-                                                              ENU=NOS];
-                                                   Description=FN NOS }
-    { 5079344;;Set Item            ;Boolean       ;CaptionML=[DEU=Setartikel;
-                                                              ENU=Set Item];
-                                                   Description=FN }
-    { 5079351;;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 1;
-                                                              ENU=Fashion Dimension 1 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,1,1' }
-    { 5079352;;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 2;
-                                                              ENU=Fashion Dimension 2 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,2,1' }
-    { 5079353;;FDim3               ;Code20        ;TableRelation="Fashion Dimension 3";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 3;
-                                                              ENU=Fashion Dimension 3 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,3,1' }
-    { 5079354;;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 4;
-                                                              ENU=Fashion Dimension 4 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,4,1' }
-    { 5079355;;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 5;
-                                                              ENU=Fashion Dimension 5 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,5,1' }
-    { 5079356;;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 6;
-                                                              ENU=Fashion Dimension 6 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,6,1' }
-    { 5079357;;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 7;
-                                                              ENU=Fashion Dimension 7 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,7,1' }
-    { 5079358;;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 8;
-                                                              ENU=Fashion Dimension 8 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,8,1' }
-    { 5079359;;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 9;
-                                                              ENU=Fashion Dimension 9 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,9,1' }
-    { 5079360;;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 10;
-                                                              ENU=Fashion Dimension 10 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,10,1' }
-    { 5079370;;No. of Size Runs    ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Size Runs Assigned" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Größengänge;
-                                                              ENU=Nos. of Size Runs];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079371;;No. of Colours      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Colours Assigned" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Farben;
-                                                              ENU=Nos. of Colours];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079372;;No. of Variants     ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Item Variant" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Varianten;
-                                                              ENU=Nos. of Variants];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079373;;No. of Lots         ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Lot Header" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Lots;
-                                                              ENU=Nos. of Lots];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079374;;No. of Campaign     ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Retail Action Assigned" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Aktionen;
-                                                              ENU=Nos. of Campaign];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079375;;Warehouse Value     ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Cost Amount (Actual)" WHERE (Item No.=FIELD(No.),
-                                                                                                               Location Code=FIELD(Location Filter),
-                                                                                                               Variant Code=FIELD(Variant Filter),
-                                                                                                               Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Tatsächlicher Lagerwert;
-                                                              ENU=Warehouse Value];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079376;;Warehouse Value Sale;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Stock Value Entry"."Sales Stock Value" WHERE (Item No.=FIELD(No.),
-                                                                                                                  Posting Date=FIELD(UPPERLIMIT(Date Filter)),
-                                                                                                                  Variant Code=FIELD(Variant Filter),
-                                                                                                                  Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Lagerwert VK;
-                                                              ENU=Warehouse Value Sale];
-                                                   Description=FN BEDAV TK 07.12.12;
-                                                   Editable=No }
-    { 5079377;;Quantity Replenished;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Replenishment Line".Quantity WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Menge nachsortiert;
-                                                              ENU=Quantity Replenished];
-                                                   DecimalPlaces=0:0;
-                                                   Description=FN USC 08.01.14 Name and ENU Caption changed;
-                                                   Editable=No }
-    { 5079378;;Gross Sales (LCY)   ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Item Ledger Entry Type=CONST(Sale),
-                                                                                                                       Item No.=FIELD(No.),
-                                                                                                                       Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                                                       Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                                       Location Code=FIELD(Location Filter),
-                                                                                                                       Drop Shipment=FIELD(Drop Shipment Filter),
-                                                                                                                       Variant Code=FIELD(Variant Filter),
-                                                                                                                       Posting Date=FIELD(Date Filter),
-                                                                                                                       Colour=FIELD(Colour Filter),
-                                                                                                                       Size Run=FIELD(Size Run Filter),
-                                                                                                                       Size=FIELD(Sizes Filter)));
-                                                   CaptionML=[DEU=Verkauf Brutto (MW);
-                                                              ENU=Gross Sales (LCY)];
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079379;;Qty. on Purch. Quote;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Purchase Line"."Outstanding Qty. (Base)" WHERE (Document Type=CONST(Quote),
-                                                                                                                    Type=CONST(Item),
-                                                                                                                    No.=FIELD(No.),
-                                                                                                                    Shortcut Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                                                    Shortcut Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                                    Location Code=FIELD(Location Filter),
-                                                                                                                    Drop Shipment=FIELD(Drop Shipment Filter),
-                                                                                                                    Variant Code=FIELD(Variant Filter),
-                                                                                                                    Expected Receipt Date=FIELD(Date Filter),
-                                                                                                                    Colour=FIELD(Colour Filter),
-                                                                                                                    Size Run=FIELD(Size Run Filter),
-                                                                                                                    Size=FIELD(Sizes Filter),
-                                                                                                                    Order Season=FIELD(Season Filter)));
-                                                   CaptionML=[DEU=Menge in Anfrage;
-                                                              ENU=Qty. on Purch. Quote];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079380;;Reduction (Expected);Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Stock Value Entry"."Reduction (Expected)" WHERE (Item No.=FIELD(No.),
-                                                                                                                     Posting Date=FIELD(Date Filter),
-                                                                                                                     Variant Code=FIELD(Variant Filter),
-                                                                                                                     Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Abschrift (geplant);
-                                                              ENU=Reduction (Expected)];
-                                                   Description=FN BEDAV TK 07.12.12;
-                                                   Editable=No }
-    { 5079381;;Reduction (Actual)  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Stock Value Entry"."Reduction (Actual)" WHERE (Item No.=FIELD(No.),
-                                                                                                                   Posting Date=FIELD(Date Filter),
-                                                                                                                   Variant Code=FIELD(Variant Filter),
-                                                                                                                   Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Abschrift (realisiert);
-                                                              ENU=Reduction (Actual)];
-                                                   Description=FN BEDAV TK 07.12.12;
-                                                   Editable=No }
-    { 5079382;;Purchase Type       ;Option        ;CaptionML=[DEU=Einkaufsart;
-                                                              ENU=Purchase Type];
-                                                   OptionCaptionML=[DEU=Normal,Kommissionsware;
-                                                                    ENU=Default,Consigned Goods];
-                                                   OptionString=Default,Consigned Goods;
-                                                   Description=FN }
-    { 5079390;;Colour Filter       ;Code35        ;FieldClass=FlowFilter;
-                                                   TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.));
-                                                   CaptionML=[DEU=Farbfilter;
-                                                              ENU=Colour Filter];
-                                                   Description=FN BEDAV USC 14.10.15 Code10 => Code35 }
-    { 5079391;;Size Run Filter     ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.));
-                                                   CaptionML=[DEU=Größengangfilter;
-                                                              ENU=Size Run Filter];
-                                                   Description=FN }
-    { 5079392;;Sizes Filter        ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation=IF (Size Run Filter=FILTER(='')) "Sizes Assigned".Size
-                                                                 ELSE IF (Size Run Filter=FILTER(<>'')) "Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run Filter));
-                                                   CaptionML=[DEU=Größenfilter;
-                                                              ENU=Sizes Filter];
-                                                   Description=FN }
-    { 5079393;;Entry Type Filter   ;Option        ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Postenartfilter;
-                                                              ENU=Entry Type Filter];
-                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
-                                                                    ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer];
-                                                   OptionString=Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
-                                                   Description=FN }
-    { 5079394;;Sorting             ;Decimal       ;CaptionML=[DEU=Sortierung;
-                                                              ENU=Sorting];
-                                                   Description=FN }
-    { 5079395;;Sorting Way         ;Option        ;CaptionML=[DEU=Sortierungsmöglichkeit;
-                                                              ENU=Sorting Way];
-                                                   OptionCaptionML=[DEU=Artikel,Quote,Verkauf(MW),Verkauf(ME),Bestand,LUG;
-                                                                    ENU=Item,Quote,Sale(LCY),Sale(Quantity),Inventory,LUG];
-                                                   OptionString=Item,Quote,Sale(LCY),Sale(Quantity),Inventory,LUG;
-                                                   Description=FN }
-    { 5079396;;Season Filter       ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation=Season;
-                                                   CaptionML=[DEU=Saisonfilter;
-                                                              ENU=Season Filter];
-                                                   Description=FN }
-    { 5079400;;Width               ;Decimal       ;CaptionML=[DEU=Breite;
-                                                              ENU=Widht];
-                                                   Description=FN Manufacturing }
-    { 5079401;;Description 3       ;Text65        ;CaptionML=[DEU=Beschreibung 3;
-                                                              ENU=Description 3];
-                                                   Description=FN Manufacturing }
-    { 5079402;;Ingredient          ;Boolean       ;CaptionML=[DEU=Zutat;
-                                                              ENU=Ingredient];
-                                                   Description=FN Manufacturing }
-    { 5079403;;Collection          ;Code20        ;TableRelation="Collection Header";
-                                                   CaptionML=[DEU=Kollektion;
-                                                              ENU=Collection];
-                                                   Description=FN Manufacturing }
-    { 5079440;;Created from IN PRICAT;Boolean     ;CaptionML=[DEU=Errichtet aus IN PRICAT;
-                                                              ENU=Created from IN PRICAT];
-                                                   Description=FN EDI }
-    { 5079441;;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
-                                                              ENU=Creation Date];
-                                                   Description=FN }
-    { 5079442;;Keep In Stock       ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Keep in Stock Quantities"."Keep in Stock Quantity" WHERE (Variant Code=FIELD(No.),
-                                                                                                                              Location Code=FIELD(Location Filter),
-                                                                                                                              Item No.=FIELD(Variant Filter),
-                                                                                                                              Starting Date=FIELD(Colour Filter),
-                                                                                                                              Size Run=FIELD(Size Run Filter),
-                                                                                                                              Size=FIELD(Sizes Filter)));
-                                                   CaptionML=[DEU=Sollbestand;
-                                                              ENU=Keep in Stock Quantity];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079443;;Vendor Name         ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
-                                                   CaptionML=[DEU=Kreditor Name;
-                                                              ENU=Vendor Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079444;;Vendor Item Description;Text50     ;CaptionML=[DEU=Kreditor Artikel Beschreibung;
-                                                              ENU=Vendor Item Description];
-                                                   Description=FN }
-    { 5079445;;To Correct          ;Boolean       ;CaptionML=[DEU=Zu korrigieren;
-                                                              ENU=To Correct];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079446;;Depository Item     ;Boolean       ;CaptionML=[DEU=Depot-Artikel;
-                                                              ENU=Depository Item];
-                                                   Description=FN }
-    { 5079451;;FDim1 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 1".Description WHERE (Code=FIELD(FDim1)));
-                                                   CaptionML=[DEU=Fashion Dimension 1 Beschreibung;
-                                                              ENU=Fashion Dimension 1 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,1,9' }
-    { 5079452;;FDim2 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 2".Description WHERE (Code=FIELD(FDim2)));
-                                                   CaptionML=[DEU=Fashion Dimension 2 Beschreibung;
-                                                              ENU=Fashion Dimension 2 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,2,9' }
-    { 5079453;;FDim3 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 3".Description WHERE (Code=FIELD(FDim3)));
-                                                   CaptionML=[DEU=Fashion Dimension 3 Beschreibung;
-                                                              ENU=Fashion Dimension 3 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,3,9' }
-    { 5079454;;FDim4 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 4".Description WHERE (Code=FIELD(FDim4)));
-                                                   CaptionML=[DEU=Fashion Dimension 4 Beschreibung;
-                                                              ENU=Fashion Dimension 4 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,4,9' }
-    { 5079455;;FDim5 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 5".Description WHERE (Code=FIELD(FDim5)));
-                                                   CaptionML=[DEU=Fashion Dimension 5 Beschreibung;
-                                                              ENU=Fashion Dimension 5 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,5,9' }
-    { 5079456;;FDim6 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 6".Description WHERE (Code=FIELD(FDim6)));
-                                                   CaptionML=[DEU=Fashion Dimension 6 Beschreibung;
-                                                              ENU=Fashion Dimension 6 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,6,9' }
-    { 5079457;;FDim7 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 7".Description WHERE (Code=FIELD(FDim7)));
-                                                   CaptionML=[DEU=Fashion Dimension 7 Beschreibung;
-                                                              ENU=Fashion Dimension 7 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,7,9' }
-    { 5079458;;FDim8 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 8".Description WHERE (Code=FIELD(FDim8)));
-                                                   CaptionML=[DEU=Fashion Dimension 8 Beschreibung;
-                                                              ENU=Fashion Dimension 8 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,8,9' }
-    { 5079459;;FDim9 Description   ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 9".Description WHERE (Code=FIELD(FDim9)));
-                                                   CaptionML=[DEU=Fashion Dimension 9 Beschreibung;
-                                                              ENU=Fashion Dimension 9 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,9,9' }
-    { 5079460;;FDim10 Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Fashion Dimension 10".Description WHERE (Code=FIELD(FDim10)));
-                                                   CaptionML=[DEU=Fashion Dimension 10 Beschreibung;
-                                                              ENU=Fashion Dimension 10 Description];
-                                                   Description=FN USC 19.06.14;
-                                                   Editable=No;
-                                                   CaptionClass='12,10,9' }
-    { 5138661;;Model Status        ;Option        ;CaptionML=[DEU=Modellstatus;
-                                                              ENU=Model Status];
-                                                   OptionCaptionML=[DEU=Verkauf,Vorbereitung,Produktion;
-                                                                    ENU=Sale,Preparation,Production];
-                                                   OptionString=Sale,Preparation,Production;
-                                                   Description=FN PDM }
-    { 5138662;;Item Type           ;Option        ;CaptionML=[DEU=Artikeltyp;
-                                                              ENU=Item Type];
-                                                   OptionCaptionML=[DEU=Zukauf,Eigenproduktion,Sortiment;
-                                                                    ENU=Purchase,Production,Bundle];
-                                                   OptionString=Purchase,Production,Bundle;
-                                                   Description=FN PDM }
-    { 5138665;;Target Group        ;Code10        ;TableRelation="Target Group";
-                                                   CaptionML=[DEU=Zielgruppe;
-                                                              ENU=Target Group];
-                                                   Description=FN PDM }
-    { 5138666;;Price Level         ;Code10        ;TableRelation="Price Level";
-                                                   CaptionML=[DEU=Preisstufe;
-                                                              ENU=Price Level];
-                                                   Description=FN PDM }
-    { 5138667;;Main Material       ;Code10        ;TableRelation=Material;
-                                                   CaptionML=[DEU=Hauptmaterial;
-                                                              ENU=Main Material];
-                                                   Description=FN PDM }
-    { 5138670;;Attachments         ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Fashion Document" WHERE (Source Table=CONST(27),
-                                                                                               Source Field 1=FIELD(No.)));
-                                                   CaptionML=[DEU=Dateianhänge;
-                                                              ENU=Attachments];
-                                                   Description=FN PDM, FDOC;
-                                                   Editable=No }
-    { 5138671;;Workflows           ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Model Procedure Line" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Prozesskette;
-                                                              ENU=Process Chain];
-                                                   Description=FN PDM, BEDAV USC 06.01.15 Caption geändert;
-                                                   Editable=No }
-    { 5138672;;Properties          ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Model Property" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Eigenschaften;
-                                                              ENU=Properties];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138673;;Colour Break Down   ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Colour Position" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Farbmatrix;
-                                                              ENU=Colour Break Down];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138674;;Admeasurement Scales;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Admeasurement Scale" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Maßtabellen;
-                                                              ENU=Admeasurements Scales];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138675;;Calculations        ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Calculation Header" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Kalkulationen;
-                                                              ENU=Calculations];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138676;;Used Sizes          ;Text250       ;CaptionML=[DEU=Größenlauf;
-                                                              ENU=Used Sizes];
-                                                   Description=FN }
-    { 5138677;;Nos. of Washing Labels;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Washing Labels assigned" WHERE (Item No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Pflegesymbole;
-                                                              ENU=Nos. of Washing Labels];
-                                                   Description=FN PDM;
-                                                   Editable=No }
-    { 5138678;;Preview Picture     ;BLOB          ;CaptionML=[DEU=Bild;
-                                                              ENU=Picture];
-                                                   SubType=Bitmap }
-    { 5138679;;No Check Unit Cost necessary;Boolean;
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Keine Prüfung ob Einstandspreis in Zugängen notwendig;
-                                                              ENU=No Check Unit Cost necessary];
-                                                   Description=FN beterna SFI 08.06.18 }
-    { 5138680;;In-Season Item Tracking Active;Boolean;
-                                                   InitValue=Yes;
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=In-Season Artikelverfolgung aktiv;
-                                                              ENU=In-Season Item Tracking Active];
-                                                   Description=FN beterna FD 05.09.18 }
-    { 5138681;;In-Season Show Item Tracking;Boolean;
-                                                   InitValue=Yes;
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=In-Season Artikelverfolgunganzeige;
-                                                              ENU=In-Season Show Item Tracking];
-                                                   Description=FN beterna FD 05.09.18 }
-    { 5407541;;Webshop Item        ;Boolean       ;CaptionML=[DEU=Webshopartikel;
-                                                              ENU=Webshop Item];
-                                                   Description=FN BE.Commerce }
-    { 5407700;;Retail Consigment Type;Option      ;CaptionML=[DEU=Retail Konsignationsart;
-                                                              ENU=Retail Consigment Type];
-                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
-                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
-                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
-                                                   Description=FN KONSI BEDAV CZ 12.02.16 }
-    { 5407830;;Providing Unit of Measure;Code10   ;TableRelation=IF (No.=FILTER(<>'')) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
-                                                                 ELSE "Unit of Measure";
-                                                   CaptionML=[DEU=Beistellung Einheitencode;
-                                                              ENU=Providing Unit of Measure];
-                                                   Description=beterna MTH 11.09.18 KBS }
     { 99000750;;Routing No.        ;Code20        ;TableRelation="Routing Header";
                                                    OnValidate=BEGIN
                                                                 IF "Routing No." <> '' THEN
@@ -2291,7 +1650,7 @@
 
                                                    CaptionML=[DEU=Arbeitsplannr.;
                                                               ENU=Routing No.] }
-    { 99000751;;Production BOM No. ;Code20        ;TableRelation="Production BOM Header".No. WHERE (Model No.=FIELD(No.));
+    { 99000751;;Production BOM No. ;Code20        ;TableRelation="Production BOM Header";
                                                    OnValidate=VAR
                                                                 MfgSetup@1000 : Record 99000765;
                                                                 ProdBOMHeader@1001 : Record 99000771;
@@ -2584,15 +1943,6 @@
     {    ;Description                              }
     {    ;Base Unit of Measure                     }
     {    ;Type                                     }
-    {    ;Sorting                                 ;MaintainSIFTIndex=No }
-    {    ;Ident Numbers Type                      ;MaintainSIFTIndex=No }
-    {    ;Item Category Code                      ;MaintainSIFTIndex=No }
-    {    ;Ingredient,Item Category Code           ;MaintainSIFTIndex=No }
-    {    ;NOS,Replenishment by                    ;MaintainSIFTIndex=No }
-    {    ;Collection                              ;MaintainSIFTIndex=No }
-    {    ;To Correct                              ;MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
-    {    ;Webshop Item                            ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -3708,60 +3058,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys: Sorting
-                    Ident Numbers Type
-                    Item Category Code
-                    Ingredient,Item Category Code
-                    NOS,Replenishment by
-                    Collection
-                    To Correct
-                    Webshop Item  => BE.Commerce (BC)
-      Fashion BC, EDI, FDOC, KBS, KONSI, NOS, PDM, TB
-
-      BEDAV USC 08.01.14 Feld 5079377: Name and ENU Caption changed
-      BEDAV DAN 15.04.14 Anpassung für FDOC
-      BEDAV USC 05.05.14 Korrektur in Fkt. CreateEANCard_FN vorgenommen
-      BEDAV USC 19.09.14 Löschen der Saisonfarben
-      BEDAV LT 20.04.15 No.2 Prüfung eindeutig
-      BEDAV SF 23.04.15 Caption Class FDIM Fields
-      BEDAV USC 14.10.15 + 26.10.15 diverse Anpassungen an neues Farbdatenmodell
-      BEDAV USC 26.10.15 Fkt CopyItem_FN entfernt, wird nicht benötigt (ID 567)
-      BEDAV USC 06.01.15 Feld 5138671 Workflow Caption geändert
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV FD 17.03.16 CaptionClass für FDim und "FDim Description" erneuert
-      BEDAV DAN 08.11.16 Feld 5138678 Preview Picture für Anzeige Bild in Übersicht und Karte
-      BEDAV DAN 06.12.16 Anpassung Löschen FDOC beim Löschen des Artikels
-      beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-      beterna USC 25.04.2017 (#900)
-      beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole
-      beterna OST 12.01.18 Umbau BE.Commerce auf Events
-      beterna SFI 08.06.18 new field 5138679 No Check Unit Cost necessary Ticket 1118
-      beterna ROP 14.06.18 #1141, Anp. ItemSizesInText_FN
-      beterna MTH 25.07.18 KBS Erweiterung TableRelation "Production BOM No." WHERE (Model No.=FIELD(No.))
-      beterna FD 05.09.18  - In-Season Steuerung (5138680..5138681)
-      beterna MTH 11.09.18 KBS Feld 5407830 "Providing Unit of Measure"
-      beterna ROP 25.10.18 Anp. ItemSizesInText_FN
-      beterna CLI 09.12.2018 - Feld 5704 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Anpassung Code
-                             - Keys "Item Category Code,Product Group Code" und "Ingredient,Item Category Code,Product Group Code" angepasst
-      beterna KWE 22.07.2019 - Fkt. "OpenItemDetailsPage_FN" ausgelagert in COD5079410
-      beterna KWE 26.07.2019 - Fkt. "CreateEANCards_FN", "CheckValidateFDim_FN", "ItemSizesInText_FN"
-                               "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" ausgelagert in COD5079410
-      beterna KWE 09.08.2019 - No. 2 - OnValidate(), Description - OnValidate(), Vendor Item No. - OnValidate(),
-                               Ident Numbers Type - OnValidate(), Season - OnValidate(), Brand - OnValidate(),
-                               DeleteRelatedData(), Replenishment by - OnValidate(), Division - OnValidate(),
-                               Main Waregroup - OnValidate(), NOS Starting Date - OnValidate(),
-                               NOS Ending Date - OnValidate(), NOS - OnValidate(), FDim1 - OnValidate(),
-                               FDim2 - OnValidate(), FDim3 - OnValidate(), FDim4 - OnValidate(), FDim5 - OnValidate(),
-                               FDim6 - OnValidate(), FDim7 - OnValidate(), FDim8 - OnValidate(), FDim9 - OnValidate(),
-                               FDim10 - OnValidate(), Purchase Type - OnValidate(), Ingredient - OnValidate(),
-                               Depository Item - OnValidate(), No Check Unit Cost necessary - OnValidate(),
-                               Webshop Item - OnValidate(), Retail Consigment Type - OnValidate(),
-                               Item Category Code - OnValidate(), Vendor No. - OnValidate(),
-                               Base Unit of Measure - OnValidate() in COD5407812 ausgelagert
-                             - Product Group Code: ObsoleteState=Removed gesetzt
-      beterna CLI 06.09.19 #1344 LookupPageID angepasst (Item Lookup -> Item List)
-    }
     END.
   }
 }

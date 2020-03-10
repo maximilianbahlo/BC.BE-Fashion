@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -2287,7 +2287,7 @@
                                                                 NextNodeID=[{B856FC84-5BD8-445D-903D-162BD749F3A2}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{25E9E4C1-A0EF-4967-90B3-DFF4F29B50F0}] ;Name=Activities;
-                                                                CaptionML=[DEU=Aktionen;
+                                                                CaptionML=[DEU=Aktivitäten;
                                                                            ENU=Activities];
                                                                 ApplicationArea=#RelationshipMgmt;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -9258,7 +9258,7 @@
                                                                 NextNodeID=[{7EDDD00E-EF63-441D-8818-3814EEE8EDE4}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{7EDDD00E-EF63-441D-8818-3814EEE8EDE4}] ;Name=Activity;
-                                                                CaptionML=[DEU=Aktionen;
+                                                                CaptionML=[DEU=Aktivitäten;
                                                                            ENU=Activities];
                                                                 ApplicationArea=#RelationshipMgmt;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];

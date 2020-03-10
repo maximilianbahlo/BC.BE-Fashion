@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.03,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,8 +30,7 @@
                       ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
                                  ENU=Open the document that the selected line exists on.];
                       ApplicationArea=#Suite;
-                      Description=FN;
-                      RunObject=Page 5079403;
+                      RunObject=Page 50;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=View }
@@ -69,33 +68,11 @@
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
-    { 5232657;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu kaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
                            ENU=Specifies a description of the entry of the product to be purchased. To add a non-transactional text line, fill in the Description field only.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU="Enthält das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
@@ -177,9 +154,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

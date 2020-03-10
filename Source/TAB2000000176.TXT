@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.08.19;
+    Date=10.09.19;
     Time=12:00:00;
     Version List=;
   }
@@ -17,7 +17,7 @@
   {
     { 1   ;   ;Package ID          ;GUID          ;CaptionML=[DEU=Paket-ID;
                                                               ENU=Package ID] }
-    { 2   ;   ;Type                ;Integer       ;CaptionML=[DEU=Typ;
+    { 2   ;   ;Type                ;Integer       ;CaptionML=[DEU=Art;
                                                               ENU=Type] }
     { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }

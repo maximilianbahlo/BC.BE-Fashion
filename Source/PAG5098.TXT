@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -119,7 +119,7 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 35      ;2   ;Action    ;
-                      CaptionML=[DEU=Aktionen zuordnen;
+                      CaptionML=[DEU=Aktivitäten zuordnen;
                                  ENU=Assign Activities];
                       ToolTipML=[DEU=Zeigt alle Aufgaben an, die Verkäufern und Teams zugewiesen wurden. Eine Aufgabe kann zum Beispiel darin bestehen, Besprechungen zu organisieren oder Anrufe zu tätigen.;
                                  ENU=View all the tasks that have been assigned to salespeople and teams. A task can be organizing meetings, making phone calls, and so on.];
@@ -318,7 +318,7 @@
 
     { 12  ;2   ;Field     ;
                 Name=TypeSaaS;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
                            ENU=Specifies the type of the task.];
@@ -334,7 +334,7 @@
 
     { 3   ;2   ;Field     ;
                 Name=TypeOnPrem;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
                            ENU=Specifies the type of the task.];
@@ -352,7 +352,7 @@
                 Name=AllDayEvent;
                 CaptionML=[DEU=Ganztägiges Ereignis;
                            ENU=All Day Event];
-                ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktion, die mindestens 24 Stunden dauert.;
+                ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktivität, die mindestens 24 Stunden dauert.;
                            ENU=Specifies that the task of the Meeting type is an all-day event, which is an activity that lasts 24 hours or longer.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="All Day Event";

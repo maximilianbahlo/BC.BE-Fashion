@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00,FN14.00,PROV;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -151,18 +151,6 @@
                                  GetReturnReceipt;
                                END;
                                 }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=VAR
-                                 SalesLineFunctions_LC@5079200 : Codeunit 5079401;
-                               BEGIN
-                                 SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);  // Fashion
-                               END;
-                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -265,17 +253,6 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079202 ;2   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN PROV;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Sale),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
       { 1901458458;2 ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -318,7 +295,7 @@
 
     { 9   ;2   ;Field     ;
                 Name=FilteredTypeField;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU="Gibt die Art der Transaktion an, die für die Belegzeile gebucht wird. Wenn Sie ""Bemerkung"" auswählen, können Sie beliebigen Text in das Feld ""Beschreibung"" eingeben, z. B. eine Nachricht an einen Debitor. ";
                            ENU="Specifies the type of transaction that will be posted with the document line. If you select Comment, then you can enter any text in the Description field, such as a message to a customer. "];
@@ -408,29 +385,6 @@
                            END;
                             }
 
-    { 5079212;2;Field     ;
-                SourceExpr="EAN-Code";
-                Visible=FALSE;
-                OnValidate=VAR
-                             CommissionMgt_LC@5079200 : Codeunit 5079326;
-                           BEGIN
-                             InsertExtendedText(FALSE);
-
-                             // Fashion PROV ...
-                             IF "Agent No." <> '' THEN BEGIN
-                               CurrPage.SAVERECORD;
-                               CLEAR(CommissionMgt_LC);
-                               CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-                             END;
-                             // ... Fashion PROV
-
-                             IF (Type = Type::"Charge (Item)") AND ("EAN-Code" <> xRec."EAN-Code") AND
-                                (xRec."EAN-Code" <> '')
-                             THEN
-                               CurrPage.SAVERECORD;
-                           END;
-                            }
-
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -475,29 +429,13 @@
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Return Reason Description";
-                Visible=false }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079206;2;Field     ;
-                SourceExpr=Size }
-
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
                            ENU=Specifies the inventory location from which the items sold should be picked and where the inventory decrease is registered.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -527,8 +465,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
                            END;
@@ -582,8 +520,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -596,8 +534,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -610,8 +548,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT (IsCommentLine OR IsBlankNumber);
-                Editable=NOT (IsCommentLine OR IsBlankNumber);
+                Enabled=NOT IsBlankNumber;
+                Editable=NOT IsBlankNumber;
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -756,11 +694,6 @@
                                ShowDeferralSchedule;
                              END;
                               }
-
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP FA Error Entry No.";
-                Visible=false }
 
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -1066,19 +999,8 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@409();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
-
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
-
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
          (xRec."No." <> '')
       THEN
@@ -1122,7 +1044,7 @@
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := "No." = '';
+      IsBlankNumber := ("No." = '') OR IsCommentLine;
       InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
@@ -1203,34 +1125,7 @@
     BEGIN
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079201();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion PROV
-      BEDAV LT 11.08.15 "Return Reason description"
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-
-      beterna KWE 25.07.2019 - Fkt. "EANCodeNoOnAfterValidate" in EAN-Code.OnValidate() verschoben
-      beterna KWE 06.08.2019 - Action5079200() SalesLineFunctions_LC verwendet
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -750,6 +750,8 @@
       ProdOrderCapNeed.SETRANGE("Routing Reference No.","Routing Reference No.");
       ProdOrderCapNeed.SETRANGE("Operation No.","Operation No.");
       ProdOrderCapNeed.DELETEALL;
+
+      OnAfterDeleteRelations(Rec,SkipUpdateOfCompBinCodes);
     END;
 
     LOCAL PROCEDURE WorkCenterTransferFields@2();
@@ -1307,6 +1309,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcStartingEndingDates@39(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;VAR ProdOrderLine@1002 : Record 5406;CallingFieldNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteRelations@44(VAR ProdOrderRoutingLine@1000 : Record 5409;SkipUpdateOfCompBinCodes@1001 : Boolean);
     BEGIN
     END;
 

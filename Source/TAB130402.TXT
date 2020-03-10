@@ -2,18 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
   PROPERTIES
   {
     ReplicateData=No;
+    CaptionML=[DEU=CAL Test Codeunit;
+               ENU=CAL Test Codeunit];
   }
   FIELDS
   {
-    { 1   ;   ;ID                  ;Integer        }
-    { 2   ;   ;File                ;Text250        }
+    { 1   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;File                ;Text250       ;CaptionML=[DEU=File;
+                                                              ENU=File] }
   }
   KEYS
   {

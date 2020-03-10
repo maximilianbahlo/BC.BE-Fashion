@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -973,6 +973,20 @@
       DateTime := DateTime.Now;
       DateTime := DateTime.ToUniversalTime + TimezoneOffset;
       EXIT(DateTime.ToString(StringFormat));
+    END;
+
+    [External]
+    PROCEDURE GetCurrentDateTimeInUserTimeZone@77() Result : DateTime;
+    VAR
+      DateTime@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
+      TimezoneOffset@1001 : Duration;
+    BEGIN
+      IF NOT GetUserTimezoneOffset(TimezoneOffset) THEN
+        TimezoneOffset := 0;
+      DateTime := DateTime.Now;
+      DateTime := DateTime.ToUniversalTime + TimezoneOffset;
+      SYSTEM.EVALUATE(Result,DateTime.ToString);
+      EXIT(Result);
     END;
 
     [External]

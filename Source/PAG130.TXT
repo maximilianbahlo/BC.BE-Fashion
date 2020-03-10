@@ -4,14 +4,13 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN10.04,EDI;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufslieferung;
                ENU=Posted Sales Shipment];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table110;
     PageType=Document;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Lieferung;
@@ -117,21 +116,6 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(110),
-                                  Source No.=FIELD(No.),
-                                  EDI Document Type=CONST(OUT DESADV);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 74      ;1   ;ActionGroup;
@@ -149,28 +133,6 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  StartTrackingSite;
-                               END;
-                                }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 18.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
                                END;
                                 }
       { 49      ;1   ;Action    ;
@@ -561,9 +523,6 @@
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
 
-    { 5079203;3;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 62  ;3   ;Field     ;
                 CaptionML=[DEU=Zusteller;
                            ENU=Agent];
@@ -721,12 +680,6 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Amount }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -746,19 +699,12 @@
   {
     VAR
       SalesShptHeader@1000 : Record 110;
-      SalesShipmentHeaderExtended_GT@5079200 : Record 5232541;
       FormatAddress@1004 : Codeunit 365;
       IsBillToCountyVisible@1003 : Boolean;
       IsSellToCountyVisible@1002 : Boolean;
       IsShipToCountyVisible@1001 : Boolean;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 22.02.16 Felder einblenden
-      beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

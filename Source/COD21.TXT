@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -169,8 +169,12 @@
             IF CheckFindProdOrderLine(ProdOrderLine,"Order No.","Order Line No.") THEN
               TESTFIELD("Item No.",ProdOrderLine."Item No.");
           IF Subcontracting THEN BEGIN
-            WorkCenter.GET("Work Center No.");
-            WorkCenter.TESTFIELD("Subcontractor No.");
+            IsHandled := FALSE;
+            OnBeforeCheckSubcontracting(ItemJnlLine,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              WorkCenter.GET("Work Center No.");
+              WorkCenter.TESTFIELD("Subcontractor No.");
+            END;
           END;
           IF NOT CalledFromInvtPutawayPick THEN
             CheckWarehouse(ItemJnlLine);
@@ -504,6 +508,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckLocation@14(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSubcontracting@15(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

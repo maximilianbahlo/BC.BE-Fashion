@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Datentyp;
                            ENU=Type Name];
-                ToolTipML=[DEU=Gibt den Typ des Felds an, das synchronisiert werden soll.;
+                ToolTipML=[DEU=Gibt die Art des Felds an, das synchronisiert werden soll.;
                            ENU=Specifies the type name of the field that will be synchronized.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Type Name" }

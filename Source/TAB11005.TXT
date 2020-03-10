@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -85,7 +85,7 @@
                                                    OptionCaptionML=[DEU=" ,Periode,bis Enddatum,bis Startdatum";
                                                                     ENU=" ,Period,End Date Only,Start Date Only"];
                                                    OptionString=[ ,Period,End Date Only,Start Date Only] }
-    { 10  ;   ;Field Type          ;Option        ;CaptionML=[DEU=Feldtyp;
+    { 10  ;   ;Field Type          ;Option        ;CaptionML=[DEU=Feldart;
                                                               ENU=Field Type];
                                                    OptionCaptionML=[DEU=,Datum,Dezimalzahl,Text,Code,Boolesch,Ganzzahl,Option;
                                                                     ENU=,Date,Decimal,Text,Code,Boolean,Integer,Option];
@@ -108,7 +108,7 @@
   {
     VAR
       CannotModifyErr@1140000 : TextConst 'DEU=%1 kann nur für Felder geändert werden, in denen die Eigenschaft FieldClass auf "FlowField" gesetzt ist.;ENU=The %1 can only be modified for fields that have the FieldClass property set to "FlowField".';
-      FieldAlreadyAddedErr@1140001 : TextConst 'DEU=Das Feld %1 wurde bereits hinzugefügt. Nur Felder vom Typ "FlowField" können mehr als einmal hinzugefügt werden.;ENU=The %1 field has already been added. Only fields of type "FlowField" can be added more than once.';
+      FieldAlreadyAddedErr@1140001 : TextConst 'DEU=Das Feld %1 wurde bereits hinzugefügt. Nur Felder der Art "FlowField" können mehr als einmal hinzugefügt werden.;ENU=The %1 field has already been added. Only fields of type "FlowField" can be added more than once.';
 
     PROCEDURE MoveRecordUp@1140000(SelectedDataExportRecordField@1140000 : Record 11005) NewLineNo : Integer;
     BEGIN

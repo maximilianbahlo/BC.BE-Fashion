@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -169,7 +169,7 @@
     BEGIN
       SourceCodeSetup.GET;
       TempCostJnlLine.INIT;
-      LastLineNo := LastLineNo + 10000;
+      LastLineNo += 1;
       TempCostJnlLine."Line No." := LastLineNo;
       TempCostJnlLine."Cost Type No." := CostType."No.";
       TempCostJnlLine."Posting Date" := PostingDate;
@@ -215,18 +215,13 @@
       CostJnlLine@1000 : Record 1101;
       CAJnlPostLine@1001 : Codeunit 1102;
       Window2@1003 : Dialog;
-      CostJnlLineStep@1004 : Integer;
-      JournalLineCount@1005 : Integer;
     BEGIN
       TempCostJnlLine.RESET;
       Window2.OPEN(Text006);
-      IF TempCostJnlLine.COUNT > 0 THEN
-        JournalLineCount := 10000 * 100000 DIV TempCostJnlLine.COUNT;
       TempCostJnlLine.SETCURRENTKEY("G/L Entry No.");
       IF TempCostJnlLine.FINDSET THEN
         REPEAT
-          CostJnlLineStep := CostJnlLineStep + JournalLineCount;
-          Window2.UPDATE(1,CostJnlLineStep DIV 100000);
+          Window2.UPDATE(1,TempCostJnlLine."Line No.");
           CostJnlLine := TempCostJnlLine;
           CAJnlPostLine.RunWithCheck(CostJnlLine);
         UNTIL TempCostJnlLine.NEXT = 0;

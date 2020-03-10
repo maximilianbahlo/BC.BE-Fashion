@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.08.19;
+    Date=10.09.19;
     Time=12:00:00;
     Version List=;
   }
@@ -35,7 +35,7 @@
     { 6   ;   ;Field Type          ;Option        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Field.Type WHERE (TableNo=FIELD(Table No),
                                                                                         No.=FIELD(Field No)));
-                                                   CaptionML=[DEU=Feldtyp;
+                                                   CaptionML=[DEU=Feldart;
                                                               ENU=Field Type];
                                                    OptionCaptionML=[DEU=TableFilter,RecordID,OemText,Datum,Uhrzeit,DateFormula,Dezimal,Medien,MediaSet,Text,Code,Binär,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Dauer,GUID,Datum/Uhrzeit;
                                                                     ENU=TableFilter,RecordID,OemText,Date,Time,DateFormula,Decimal,Media,MediaSet,Text,Code,Binary,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Duration,GUID,DateTime];

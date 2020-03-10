@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -62,7 +62,7 @@
       ClientTypeManagement@1000 : Codeunit 4030;
     BEGIN
       OnBeforeCompanyClose;
-      IF GUIALLOWED OR (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Web) THEN
+      IF GUIALLOWED OR (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Phone,CLIENTTYPE::Tablet]) THEN
         LogInEnd;
       OnAfterCompanyClose;
     END;

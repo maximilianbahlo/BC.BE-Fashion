@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -3230,7 +3230,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSyncActivItemTrkgOnBeforeTempTrackingSpecModify@137(VAR TrackingSpecification@1000 : Record 336;ReservationEntry@1001 : Record 337);
+    LOCAL PROCEDURE OnSyncActivItemTrkgOnBeforeTempTrackingSpecModify@137(VAR TrackingSpecification@1000 : Record 336;VAR ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 

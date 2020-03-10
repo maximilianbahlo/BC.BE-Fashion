@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH14.05;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
                 StyleExpr=ClassColumnStyle }
 
     { 1140005;2;Field     ;
-                CaptionML=[DEU=Typ;
+                CaptionML=[DEU=Art;
                            ENU=Type];
                 ToolTipML=[DEU=Gibt die Art an.;
                            ENU=Specifies the type.];

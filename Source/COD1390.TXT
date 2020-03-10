@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -24,6 +24,8 @@
     BEGIN
       IF NOT ModifyCustomerAddressNotification.HASDATA(SalesHeader.FIELDNAME("Sell-to Customer No.")) THEN
         EXIT;
+
+      OnBeforeCopySellToCustomerAddressFieldsFromSalesDocument(ModifyCustomerAddressNotification,SalesHeader);
 
       // Document Type
       EVALUATE(SalesHeader."Document Type",ModifyCustomerAddressNotification.GETDATA(SalesHeader.FIELDNAME("Document Type")));
@@ -51,6 +53,9 @@
     BEGIN
       IF NOT ModifyCustomerAddressNotification.HASDATA(SalesHeader.FIELDNAME("Bill-to Customer No.")) THEN
         EXIT;
+
+      OnBeforeCopyBillToCustomerAddressFieldsFromSalesDocument(ModifyCustomerAddressNotification,SalesHeader);
+
       // Document Type
       EVALUATE(SalesHeader."Document Type",ModifyCustomerAddressNotification.GETDATA(SalesHeader.FIELDNAME("Document Type")));
       SalesHeader.GET(SalesHeader."Document Type",ModifyCustomerAddressNotification.GETDATA(SalesHeader.FIELDNAME("No.")));
@@ -162,6 +167,8 @@
       IF NOT ModifyVendorAddressNotification.HASDATA(PurchaseHeader.FIELDNAME("Buy-from Vendor No.")) THEN
         EXIT;
 
+      OnBeforeCopyBuyFromVendorAddressFieldsFromSalesDocument(ModifyVendorAddressNotification,PurchaseHeader);
+
       // Document Type
       EVALUATE(PurchaseHeader."Document Type",ModifyVendorAddressNotification.GETDATA(PurchaseHeader.FIELDNAME("Document Type")));
       PurchaseHeader.GET(PurchaseHeader."Document Type",ModifyVendorAddressNotification.GETDATA(PurchaseHeader.FIELDNAME("No.")));
@@ -188,6 +195,9 @@
     BEGIN
       IF NOT ModifyVendorAddressNotification.HASDATA(PurchaseHeader.FIELDNAME("Pay-to Vendor No.")) THEN
         EXIT;
+
+      OnBeforeCopyPayToVendorAddressFieldsFromSalesDocument(ModifyVendorAddressNotification,PurchaseHeader);
+
       // Document Type
       EVALUATE(PurchaseHeader."Document Type",ModifyVendorAddressNotification.GETDATA(PurchaseHeader.FIELDNAME("Document Type")));
       PurchaseHeader.GET(PurchaseHeader."Document Type",ModifyVendorAddressNotification.GETDATA(PurchaseHeader.FIELDNAME("No.")));
@@ -314,6 +324,26 @@
       PurchaseHeader@1000 : Record 38;
     BEGIN
       PurchaseHeader.SetShowExternalDocAlreadyExistNotificationDefaultState(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyBillToCustomerAddressFieldsFromSalesDocument@9(VAR ModifyCustomerAddressNotification@1001 : Notification;VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySellToCustomerAddressFieldsFromSalesDocument@12(VAR ModifyCustomerAddressNotification@1001 : Notification;VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyBuyFromVendorAddressFieldsFromSalesDocument@13(VAR ModifyVendorAddressNotification@1000 : Notification;VAR PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPayToVendorAddressFieldsFromSalesDocument@14(VAR ModifyVendorAddressNotification@1000 : Notification;VAR PurchaseHeader@1001 : Record 38);
+    BEGIN
     END;
 
     BEGIN

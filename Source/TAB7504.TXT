@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -313,6 +313,7 @@
     PROCEDURE FindAttributeValueFromRecord@9(VAR ItemAttributeValue@1000 : Record 7501;ItemAttributeValueSelection@1002 : Record 7504) : Boolean;
     VAR
       ValDecimal@1001 : Decimal;
+      ValDate@1003 : Date;
     BEGIN
       ItemAttributeValue.RESET;
       ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValueSelection."Attribute ID");
@@ -320,7 +321,11 @@
         EVALUATE(ValDecimal,ItemAttributeValueSelection.Value);
         ItemAttributeValue.SETRANGE("Numeric Value",ValDecimal);
       END ELSE
-        ItemAttributeValue.SETRANGE(Value,ItemAttributeValueSelection.Value);
+        IF IsNotBlankDate THEN BEGIN
+          EVALUATE(ValDate,ItemAttributeValueSelection.Value);
+          ItemAttributeValue.SETRANGE("Date Value",ValDate);
+        END ELSE
+          ItemAttributeValue.SETRANGE(Value,ItemAttributeValueSelection.Value);
       EXIT(ItemAttributeValue.FINDFIRST);
     END;
 
@@ -353,6 +358,17 @@
         EXIT(FALSE);
       ItemAttribute.GET("Attribute ID");
       EXIT(ItemAttribute.Type = ItemAttribute.Type::Decimal);
+    END;
+
+    [External]
+    PROCEDURE IsNotBlankDate@17() : Boolean;
+    VAR
+      ItemAttribute@1000 : Record 7500;
+    BEGIN
+      IF Value = '' THEN
+        EXIT(FALSE);
+      ItemAttribute.GET("Attribute ID");
+      EXIT(ItemAttribute.Type = ItemAttribute.Type::Date);
     END;
 
     [Integration]

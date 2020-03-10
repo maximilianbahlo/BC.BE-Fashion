@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.08.19;
+    Date=10.09.19;
     Time=12:00:00;
     Version List=;
   }
@@ -23,7 +23,7 @@
                                                                                                                 Object ID=FIELD(Report ID)));
                                                    CaptionML=[DEU=Berichtsname;
                                                               ENU=Report Name] }
-    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=RDLC,Word;
                                                                     ENU=RDLC,Word];

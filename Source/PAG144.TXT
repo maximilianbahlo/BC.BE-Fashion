@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN10.04;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -515,27 +515,6 @@
                 SourceExpr="Applies-to Doc. Type";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="External Document No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Belegs an, wenn Sie einen Belegaustauschdienst verwenden, um den Beleg als elektronischen Beleg zu senden. Die Statuswerte werden vom Belegaustauschdienst gemeldet.;
                            ENU=Specifies the status of the document if you are using a document exchange service to send it as an electronic document. The status values are reported by the document exchange service.];
@@ -581,7 +560,6 @@
       DocExchStatusStyle@1111 : Text;
       DocExchStatusVisible@1000 : Boolean;
       IsOfficeAddin@1001 : Boolean;
-      SalesCrMemoHeaderExtended_GT@5079200 : Record 5232543;
       IsFoundationEnabled@1003 : Boolean;
 
     [Integration]
@@ -590,10 +568,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesCrMemoHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -172,7 +172,7 @@
                 GroupType=Repeater }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Aktionsart für die Lageraktivitätszeile fest.;
+                ToolTipML=[DEU=Legt die Aktivitätsart für die Lageraktivitätszeile fest.;
                            ENU=Specifies the action type for the warehouse activity line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Action Type";

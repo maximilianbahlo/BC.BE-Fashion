@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 46      ;2   ;Action    ;
-                      CaptionML=[DEU=Aktionen zuordnen;
+                      CaptionML=[DEU=Aktivitäten zuordnen;
                                  ENU=Assign Activities];
                       ToolTipML=[DEU=Zeigt alle Aufgaben an, die Verkäufern und Teams zugewiesen wurden. Eine Aufgabe kann zum Beispiel darin bestehen, Besprechungen zu organisieren oder Anrufe zu tätigen.;
                                  ENU=View all the tasks that have been assigned to salespeople and teams. A task can be organizing meetings, making phone calls, and so on.];

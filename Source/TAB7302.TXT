@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.08.19;
-    Time=15:22:21;
-    Version List=NAVW114.03,FN14.02,WHS;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
                                                                   "Warehouse Class Code" := Bin."Warehouse Class Code";
                                                                   "Bin Ranking" := Bin."Bin Ranking";
                                                                   "Block Movement" := Bin."Block Movement";
-                                                                  VALIDATE("Zone Code",Bin."Zone Code");
+                                                                  "Zone Code" := Bin."Zone Code";
                                                                 END;
                                                               END;
 
@@ -112,26 +112,15 @@
                                                               ENU=Bin Code];
                                                    NotBlank=Yes }
     { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item WHERE (Type=CONST(Inventory));
-                                                   OnValidate=VAR
-                                                                IsHandled@5079200 : Boolean;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF (CurrFieldNo <> 0) AND ("Item No." <> xRec."Item No.") THEN BEGIN
                                                                   CheckManualChange(FIELDCAPTION("Item No."));
-
-                                                                  // beterna KWE 26.08.2019 ...
-                                                                  IsHandled := FALSE;
-                                                                  OnValidateItemNoOnBeforeValidateVariantCode_FN(Rec,IsHandled);
-                                                                  IF NOT IsHandled THEN
-                                                                  // ... beterna KWE 26.08.2019
-                                                                    "Variant Code" := '';
+                                                                  "Variant Code" := '';
                                                                 END;
 
                                                                 IF ("Item No." <> xRec."Item No.") AND ("Item No." <> '') THEN BEGIN
                                                                   GetItem("Item No.");
                                                                   VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
-                                                                  // beterna KWE 26.08.2019 ...
-                                                                  OnValidateItemNoOnAfterValidateUoMCode_FN(Rec,Item);
-                                                                  // ... beterna KWE 26.08.2019
                                                                 END;
                                                               END;
 
@@ -377,93 +366,6 @@
                                                    TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Einheitenfilter;
                                                               ENU=Unit of Measure Filter] }
-    { 5232650;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO("Size Run"));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengang;
-                                                              ENU=Size Run];
-                                                   Description=FN WHS }
-    { 5232651;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO(Size));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN WHS }
-    { 5232652;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO(Colour));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbe;
-                                                              ENU=Colour];
-                                                   Description=FN WHS BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5232653;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN WHS, BEDAV USC 22.09.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5232654;;Item Category Code  ;Code20        ;TableRelation="Item Category";
-                                                   CaptionML=[DEU=Artikelkategorie Code;
-                                                              ENU=Item Category Code];
-                                                   Description=FN WHS, beterna USC 28.02.18 Code10 => Code20 }
-    { 5232655;;Item Description    ;Text100       ;CaptionML=[DEU=Artikel Beschreibung;
-                                                              ENU=Item Description];
-                                                   Description=FN WHS }
-    { 5232656;;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikel Nr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN WHS }
-    { 5232657;;Zone Description    ;Text100       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Zone.Description WHERE (Location Code=FIELD(Location Code),
-                                                                                              Code=FIELD(Zone Code)));
-                                                   CaptionML=[DEU=Zone Beschreibung;
-                                                              ENU=Zone Description];
-                                                   Description=FN WHS, BEDAV USC 22.09.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5232658;;Bin Description     ;Text100       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Bin.Description WHERE (Location Code=FIELD(Location Code),
-                                                                                             Code=FIELD(Bin Code)));
-                                                   CaptionML=[DEU=Lagerplatz Beschreibung;
-                                                              ENU=Bin Description];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232659;;First EAN           ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(EAN.Code WHERE (Item No.=FIELD(Item No.),
-                                                                                      Variant Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Erste EAN;
-                                                              ENU=First EAN];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232670;;Last Phys. Inv. Date;Date          ;CaptionML=[DEU=Letztes Inventurdatum;
-                                                              ENU=Last Phys. Inv. Date];
-                                                   Description=FN WHS }
-    { 5232671;;Last Phys. Inv. User;Code50        ;TableRelation="Warehouse Employee"."User ID";
-                                                   CaptionML=[DEU=Letzte Inventur durch;
-                                                              ENU=Last Phys. Inv. User];
-                                                   Description=FN WHS }
-    { 5232672;;Last Phys. Inv. Time;Time          ;CaptionML=[DEU=Letztes Inventurzeit;
-                                                              ENU=Last Phys. Inv. Time];
-                                                   Description=FN WHS }
-    { 5232680;;Registering Date    ;Date          ;CaptionML=[DEU=Registriert am;
-                                                              ENU=Registering Date];
-                                                   Description=FN WHS }
   }
   KEYS
   {
@@ -514,16 +416,7 @@
     END;
 
     LOCAL PROCEDURE CheckManualChange@6(CaptionField@1000 : Text[80]);
-    VAR
-      IsHandled@5079200 : Boolean;
     BEGIN
-      // beterna KWE 26.08.2019 ...
-      IsHandled := FALSE;
-      OnBeforeCheckManualChange_FN(CaptionField,IsHandled);
-      IF IsHandled THEN
-        EXIT;
-      // ... beterna KWE 26.08.2019
-
       xRec.CALCFIELDS(
         "Quantity (Base)","Positive Adjmt. Qty. (Base)","Put-away Quantity (Base)",
         "Negative Adjmt. Qty. (Base)","Pick Quantity (Base)");
@@ -1193,45 +1086,7 @@
     BEGIN
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnBeforeCheckManualChange_FN@5079200(CaptionField@5079200 : Text[80];VAR IsHandled@5079201 : Boolean);
     BEGIN
-      // beterna KWE 26.08.2019
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnValidateItemNoOnAfterValidateUoMCode_FN@5079201(VAR BinContent@5079200 : Record 7302;Item@5079201 : Record 27);
-    BEGIN
-      // beterna KWE 26.08.2019
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnValidateItemNoOnBeforeValidateVariantCode_FN@5079207(VAR BinContent@5079200 : Record 7302;VAR IsHandled@5079201 : Boolean);
-    BEGIN
-      // beterna KWE 26.08.2019
-    END;
-
-    BEGIN
-    {
-      Fashion WHS
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      WHS BEDAV FL 14.03.16 ShowBinContentsForZone
-      BEDAV FL 05.04.16 Fkt. SetInventoryDataOnBinContent
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeGetWhseLocation_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-      beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD 5138717 "Bin Content Functions" ausgelagert:
-                                                  - ShowBinContentsForZone_FN
-                                                  - SetInventoryDataOnBinContent_FN
-      beterna CLI 12.08.19 Merge BC140RTM auf BC140CU2
-      beterna KWE 26.08.2019 - OnInsert(), OnDelete(), OnRename(), Variant Code - OnValidate(),
-                               Zone Code - OnValidate(), Item No. - OnValidate() in COD5407787 ausgelagert
-                             - "OnBeforeCheckManualChange_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
-                               "OnValidateItemNoOnBeforeValidateVariantCode_FN" angelegt
-    }
     END.
   }
 }

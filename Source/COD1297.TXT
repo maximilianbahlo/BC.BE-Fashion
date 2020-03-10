@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -26,17 +26,8 @@
       TimeoutErr@1000 : TextConst 'DEU=Zeitüberschreitung am Server beim Warten auf die Anforderung.;ENU=The server timed out waiting for the request.';
 
     [Internal]
-    PROCEDURE InvokeJSONRequest@66(RequestJson@1002 : Text;VAR ResponseJson@1001 : Text;VAR HttpError@1009 : Text) Result : Boolean;
-    VAR
-      JSONMgt@1000 : Codeunit 5459;
-      OAuth20Mgt@1003 : Codeunit 1140;
+    PROCEDURE InvokeJSONRequest@66(RequestJson@1002 : Text;VAR ResponseJson@1001 : Text;VAR HttpError@1009 : Text) : Boolean;
     BEGIN
-      IF JSONMgt.InitializeFromString(RequestJson) THEN
-        IF JSONMgt.SelectTokenFromRoot(OAuth20Mgt.GetTestToken) THEN BEGIN
-          OnBeforeInvokeTestJSONRequest(Result,RequestJson,ResponseJson,HttpError);
-          EXIT(Result);
-        END;
-
       ResponseJson := '';
       HttpError := '';
 
@@ -572,7 +563,7 @@
       ContentJson@1004 : Text;
       Content@1001 : Text;
     BEGIN
-      IF ResponseInStream.READTEXT(Content) = 0 THEN
+      IF ResponseInStream.READ(Content) = 0 THEN
         EXIT(TRUE);
 
       IF NOT JSONMgt.InitializeFromString(Content) THEN
@@ -633,11 +624,6 @@
             END;
           END;
       END;
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeInvokeTestJSONRequest@42(VAR Result@1003 : Boolean;RequestJson@1002 : Text;VAR ResponseJson@1001 : Text;VAR HttpError@1000 : Text);
-    BEGIN
     END;
 
     BEGIN

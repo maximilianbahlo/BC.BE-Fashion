@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -577,6 +577,8 @@
               QtyToPost := GetNeededQty(1,FALSE)
             ELSE
               QtyToPost := GetNeededQty(0,FALSE);
+
+            OnAfterCalculateQtyToPost(ProdOrderComp,QtyToPost);
             QtyToPost := ROUND(QtyToPost,Item."Rounding Precision",'>');
 
             IF QtyToPost <> 0 THEN BEGIN
@@ -872,6 +874,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterToProdOrderLineModify@27(VAR ToProdOrderLine@1000 : Record 5406;VAR FromProdOrderLine@1001 : Record 5406;VAR NewStatus@1002 : 'Quote,Planned,Firm Planned,Released,Finished');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateQtyToPost@40(ProdOrderComponent@1000 : Record 5407;VAR QtyToPost@1001 : Decimal);
     BEGIN
     END;
 

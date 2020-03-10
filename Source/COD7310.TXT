@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=12.07.19;
-    Time=09:09:06;
-    Version List=NAVW113.00,FN14.00;
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -18,7 +18,6 @@
       Text000@1005 : TextConst 'DEU=Für %1 %2 gibt es nichts freizugeben.;ENU=There is nothing to release for %1 %2.';
       Text001@1000 : TextConst 'DEU=Der Status des Warenausgangs kann nicht zurückgesetzt werden, da Lagervorschlagszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the shipment because warehouse worksheet lines exist that must first be handled or deleted.';
       Text002@1002 : TextConst 'DEU=Der Status des Warenausgangs kann nicht zurückgesetzt werden, da Lageraktivitätszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the shipment because warehouse activity lines exist that must first be handled or deleted.';
-      SuppressCommit@5079200 : Boolean;
 
     [External]
     PROCEDURE Release@1(VAR WhseShptHeader@1000 : Record 7320);
@@ -70,6 +69,8 @@
         Status := Status::Released;
         MODIFY;
 
+        OnAfterReleaseWarehouseShipment(WhseShptHeader);
+
         CreateWhsePickRqst(WhseShptHeader);
 
         WhsePickRqst.SETRANGE("Document Type",WhsePickRqst."Document Type"::Shipment);
@@ -78,8 +79,7 @@
         IF NOT WhsePickRqst.ISEMPTY THEN
           WhsePickRqst.DELETEALL(TRUE);
 
-        IF NOT SuppressCommit THEN // beterna SKe 12.07.2019
-          COMMIT;
+        COMMIT;
       END;
 
       OnAfterRelease(WhseShptHeader,WhseShptLine);
@@ -144,13 +144,6 @@
         END;
     END;
 
-    [External]
-    PROCEDURE SetSuppressCommit_FN@210(NewSuppressCommit@1000 : Boolean);
-    BEGIN
-      // beterna SKe 12.07.2019
-      SuppressCommit := NewSuppressCommit;
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterRelease@9(VAR WarehouseShipmentHeader@1000 : Record 7320;VAR WarehouseShipmentLine@1001 : Record 7321);
     BEGIN
@@ -158,6 +151,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterReopen@5(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReleaseWarehouseShipment@6(VAR WarehouseShipmentHeader@1000 : Record 7320);
     BEGIN
     END;
 

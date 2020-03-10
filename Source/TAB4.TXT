@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.08.19;
-    Time=08:24:26;
-    Version List=NAVW114.01,OPP365.14.00,FN14.00;
+    Date=22.05.19;
+    Time=12:00:00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -398,18 +398,10 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5157802;;OPP ECB Import      ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=EZB Import;
-                                                              ENU=ECB Import];
-                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
-                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
-                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
-                                                   Description=OPP }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
-    {    ;ISO Code                                 }
   }
   FIELDGROUPS
   {
@@ -743,22 +735,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion Key: ISO Code
-      BEDAV LT 20.04.15 CheckCurrency_FN
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Feld 5079200 ISO Code gel÷scht da bereits vorhanden (#4)
-      beterna KWE 26.07.2019 - Fkt. "CheckCurrency_FN" in COD5138711 ausgelagert
-      beterna KWE 07.08.2019 - OnInsert(), OnModify(),ISO Code-OnValidate() in COD5138711 ausgelagert
-    }
     END.
   }
 }
