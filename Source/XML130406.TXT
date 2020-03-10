@@ -2,14 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=23.08.19;
     Time=12:00:00;
     Version List=NAVW19.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CAL Test Coverage Map;
-               ENU=CAL Test Coverage Map];
     Direction=Both;
     Format=Variable Text;
   }

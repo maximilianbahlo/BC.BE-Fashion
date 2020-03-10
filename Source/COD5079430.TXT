@@ -1,0 +1,147 @@
+﻿OBJECT Codeunit 5079430 Sales-PostYesNo Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.05.19;
+    Time=10:17:09;
+    Version List=FN11.00,IC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SalesPostYesNo_FN@5079211(VAR SalesHeader_PT@5079202 : Record 36;VAR HideDialog_P@5079201 : Boolean;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      TransferCustomerPost_LC@5079203 : Codeunit 5079439;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN Funktion zum Aufruf von CU 80 Sales-Post. Ersetzt CU 81 Code().
+      IF IsHandled_P THEN
+        EXIT;
+
+      IF SalesHeader_PT."Transfer Customer" THEN BEGIN
+        // Verkaufsbeleg als Umlagerung buchen (Umlagerungsdebitor)
+        IF AskConfirmForTransfer(SalesHeader_PT, HideDialog_P) THEN BEGIN
+          TransferCustomerPost_LC.RUN(SalesHeader_PT);
+        END;
+      END ELSE BEGIN
+        // Buchung ohne Commit
+        IF NOT ConfirmPost(SalesHeader_PT) THEN BEGIN
+          IsHandled_P :=TRUE;
+          EXIT;
+        END;
+        CallSalesPostWithSupressedCommit(SalesHeader_PT, HideDialog_P);
+      END;
+      IsHandled_P :=TRUE;
+    END;
+
+    PROCEDURE CallSalesPostWithSupressedCommit@5079200(VAR SalesHeader_PT@5079200 : Record 36;VAR HideDialog_P@5079201 : Boolean);
+    VAR
+      SalesPostFunctions_LC@5079202 : Codeunit 5079437;
+      SalesSetup_LT@5079203 : Record 311;
+      Text001_L@5079204 : TextConst 'DEU=Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.;ENU=Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.';
+    BEGIN
+      // beterna SKe 24.04.2019
+      // Buchung CU 80 ohne COMMIT.
+      SalesSetup_LT.GET;
+      IF SalesSetup_LT."Post with Job Queue" THEN BEGIN
+        //SalesSetup_LT.TESTFIELD("Post with Job Queue",FALSE); // SalesPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
+        ERROR(Text001_L);
+        // SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT)
+      END ELSE BEGIN
+        SalesPostFunctions_LC.CallSalesPostWithSupressedCommit(SalesHeader_PT);
+      END;
+    END;
+
+    LOCAL PROCEDURE "## locals"@5079208();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ConfirmPost@4(VAR SalesHeader@1000 : Record 36) : Boolean;
+    VAR
+      Selection@1001 : Integer;
+      ShipInvoiceQst@5079202 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Ship,&Invoice,Ship &and Invoice';
+      PostConfirmQst@5079201 : TextConst '@@@="%1 = Document Type";DEU=Möchten Sie die %1 buchen?;ENU=Do you want to post the %1?';
+      ReceiveInvoiceQst@5079200 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
+    BEGIN
+      // beterna SKe 24.04.2019
+      // analog CU 81 ConfirmPost().
+      WITH SalesHeader DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order:
+            BEGIN
+              Selection := STRMENU(ShipInvoiceQst,3);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+            END;
+          "Document Type"::"Return Order":
+            BEGIN
+              Selection := STRMENU(ReceiveInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+            END
+          ELSE
+            IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
+              EXIT(FALSE);
+        END;
+        "Print Posted Documents" := FALSE;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE AskConfirmForTransfer@5079205(VAR SalesHeader_PT@5079202 : Record 36;VAR HideDialog_P@5079201 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Möchten Sie die Umlagerung von Lagerort %1 an Lagerort %2 buchen?;ENU=Post transfer from location %1 to location %2?';
+      SalesSetup_LT@5079207 : Record 311;
+      SalesPostViaJobQueue_LC@5079206 : Codeunit 88;
+      SalesPostYesNo_LC@5079204 : Codeunit 81;
+      PostAndSend_L@5079205 : Boolean;
+    BEGIN
+      // beterna SKe 17.04.2019
+      // Confirm vor Buchung aus CU 81.
+      IF NOT HideDialog_P THEN BEGIN
+        WITH SalesHeader_PT DO BEGIN
+          CASE "Document Type" OF
+            "Document Type"::Order:
+              BEGIN
+                IF "Transfer Customer" THEN BEGIN
+                  IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN BEGIN
+                    EXIT(FALSE);
+                  END;
+                END;
+              END;
+            "Document Type"::"Return Order":
+              BEGIN
+                TESTFIELD("IC Source Company",'');  // IC
+
+                IF "Transfer Customer" THEN BEGIN
+                  IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN BEGIN
+                    EXIT(FALSE);
+                  END;
+                END;
+              END
+          END;
+        END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 14.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD81 ausgelagert
+      beterna SKe 17.04.2019 - PostSalesHeaderAsTransfer(), AskConfirm().
+      beterna SKe 24.04.2019 - CallSalesPostWithSupressedCommit()
+    }
+    END.
+  }
+}
+

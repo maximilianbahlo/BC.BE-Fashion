@@ -1,0 +1,2676 @@
+﻿OBJECT Codeunit 137413 SCM Item Attributes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [SCM] [Item Attribute] [UI]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryRandom@1014 : Codeunit 130440;
+      LibraryInventory@1001 : Codeunit 132201;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryApplicationArea@1017 : Codeunit 131102;
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      AttributeValueAlreadySpecifiedErr@1004 : TextConst 'ENU=You have already specified a value for item attribute ''%1''.';
+      AttributeBlockedErr@1006 : TextConst '@@@=%1 - arbitrary name;ENU=The item attribute ''%1'' is blocked.';
+      AttributeValueBlockedErr@1005 : TextConst '@@@=%1 - arbitrary name;ENU=The item attribute value ''%1'' is blocked.';
+      ReuseValuesAndTranslationsQst@1007 : TextConst '@@@=%1 - arbitrary name,%2 - arbitrary name;ENU=There are values and translations for item attribute ''%1''.\\Do you want to reuse them after changing the item attribute name to ''%2''?';
+      ReuseValueTranslationsQst@1009 : TextConst '@@@=%1 - arbitrary name,%2 - arbitrary name;ENU=There are translations for item attribute value ''%1''.\\Do you want to reuse these translations for the new value ''%2''?';
+      DeleteUsedAttributeQst@1011 : TextConst 'ENU=This item attribute has been assigned to at least one item.\\Are you sure you want to delete it?';
+      RenameUsedAttributeQst@1010 : TextConst 'ENU=This item attribute has been assigned to at least one item.\\Are you sure you want to rename it?';
+      DeleteUsedAttributeValueQst@1013 : TextConst 'ENU=This item attribute value has been assigned to at least one item.\\Are you sure you want to delete it?';
+      RenameUsedAttributeValueQst@1012 : TextConst 'ENU=This item attribute value has been assigned to at least one item.\\Are you sure you want to rename it?';
+      AttributeValueTypeMismatchErr@1015 : TextConst 'ENU=The value ''%1'' does not match the item attribute of type %2.';
+      ChangingAttributeTypeErr@1016 : TextConst '@@@=%1 - arbirtrary text;ENU=You cannot change the type of item attribute ''%1'', because it is either in use or it has predefined values.';
+      WrongAttrNameForUnknownLanguageErr@1018 : TextConst 'ENU=Default attribute name should be used when the selected system language is not set up';
+      IsInitialized@1019 : Boolean;
+
+    LOCAL PROCEDURE CreateItemAndSetOfItemsAttributes@48(VAR Item@1002 : Record 27);
+    BEGIN
+      CreateTestOptionItemAttributes;
+      LibraryInventory.CreateItem(Item);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignOptionAttributesToItemViaItemCard@6();
+    VAR
+      Item@1000 : Record 27;
+      FirstItemAttribute@1003 : Record 7500;
+      FirstItemAttributeValue@1002 : Record 7501;
+      SecondItemAttribute@1005 : Record 7500;
+      SecondItemAttributeValue@1004 : Record 7501;
+      ItemCard@1001 : TestPage 30;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item and a set of item attributes
+      CreateTestOptionItemAttributes;
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] The user assigns some attribute values to the item
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemCard(FirstItemAttribute,FirstItemAttributeValue,ItemCard);
+
+      SecondItemAttribute.FINDLAST;
+      AssignItemAttributeViaItemCard(SecondItemAttribute,SecondItemAttributeValue,ItemCard);
+
+      // [THEN] The factbox on the item card shows the names of the chosen attributes and values
+      ItemCard.ItemAttributesFactbox.FIRST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(FirstItemAttributeValue.Value);
+      ItemCard.ItemAttributesFactbox.LAST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(SecondItemAttributeValue.Value);
+    END;
+
+    LOCAL PROCEDURE TestAssignNonOptionAttributesToItemViaItemCard@60(ItemAttributeType@1008 : Option);
+    VAR
+      ItemAttribute@1009 : Record 7500;
+      Item1@1005 : Record 27;
+      Item2@1001 : Record 27;
+      Item3@1003 : Record 27;
+      FirstItemAttribute@1004 : Record 7500;
+      SecondItemAttribute@1002 : Record 7500;
+      ItemCard@1000 : TestPage 30;
+      FirstItemAttributeValue@1006 : Text;
+      SecondItemAttributeValue@1007 : Text;
+    BEGIN
+      // [GIVEN] An item and a set of item attributes
+      ItemAttribute.DELETEALL;
+      LibraryInventory.CreateItemAttribute(FirstItemAttribute,ItemAttributeType,'');
+      IF ItemAttributeType <> ItemAttribute.Type::Text THEN
+        LibraryInventory.CreateItemAttribute(SecondItemAttribute,ItemAttributeType,LibraryUtility.GenerateGUID)
+      ELSE
+        LibraryInventory.CreateItemAttribute(SecondItemAttribute,ItemAttributeType,'');
+      LibraryInventory.CreateItem(Item1);
+      LibraryInventory.CreateItem(Item2);
+      LibraryInventory.CreateItem(Item3);
+
+      CASE ItemAttributeType OF
+        ItemAttribute.Type::Text:
+          BEGIN
+            FirstItemAttributeValue := LibraryUtility.GenerateGUID;
+            SecondItemAttributeValue := LibraryUtility.GenerateGUID;
+          END;
+        ItemAttribute.Type::Decimal:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryRandom.RandDec(10000,2));
+            SecondItemAttributeValue := FORMAT(LibraryRandom.RandDec(10000,2));
+          END;
+        ItemAttribute.Type::Integer:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryRandom.RandInt(10000));
+            SecondItemAttributeValue := FORMAT(LibraryRandom.RandInt(10000));
+          END;
+        ItemAttribute.Type::Date:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryUtility.GenerateRandomDate(CALCDATE('<-CY>',TODAY),CALCDATE('<CY>',TODAY)));
+            SecondItemAttributeValue := FORMAT(LibraryUtility.GenerateRandomDate(CALCDATE('<-CY>',TODAY),CALCDATE('<CY>',TODAY)));
+          END;
+      END;
+
+      // [WHEN] The user assigns some attribute values to the item
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item1);
+      SetItemAttributesViaItemCard(ItemCard,FirstItemAttribute,FirstItemAttributeValue);
+
+      ItemCard.GOTORECORD(Item2);
+      SetItemAttributesViaItemCard(ItemCard,FirstItemAttribute,FirstItemAttributeValue);
+
+      ItemCard.GOTORECORD(Item3);
+      SetItemAttributesViaItemCard(ItemCard,SecondItemAttribute,SecondItemAttributeValue);
+      ItemCard.CLOSE;
+
+      // [THEN] The factbox on the item card shows the names of the chosen attributes and values
+      ItemCard.OPENVIEW;
+      ItemCard.GOTORECORD(Item1);
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(FirstItemAttributeValue);
+
+      ItemCard.GOTORECORD(Item2);
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(FirstItemAttributeValue);
+
+      ItemCard.GOTORECORD(Item3);
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+      IF (ItemAttributeType <> ItemAttribute.Type::Text) AND (ItemAttributeType <> ItemAttribute.Type::Date) THEN
+        ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(
+          STRSUBSTNO('%1 %2',SecondItemAttributeValue,SecondItemAttribute."Unit of Measure"))
+      ELSE
+        ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(SecondItemAttributeValue);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignTextAttributesToItemViaItemCard@65();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestAssignNonOptionAttributesToItemViaItemCard(DummyItemAttribute.Type::Text);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignIntegerAttributesToItemViaItemCard@72();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestAssignNonOptionAttributesToItemViaItemCard(DummyItemAttribute.Type::Integer);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignDecimalAttributesToItemViaItemCard@73();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestAssignNonOptionAttributesToItemViaItemCard(DummyItemAttribute.Type::Decimal);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignDateAttributesToItemViaItemCard@89();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestAssignNonOptionAttributesToItemViaItemCard(DummyItemAttribute.Type::Date);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignOptionAttributesThatHaveSameValueNames@14();
+    VAR
+      Item@1000 : Record 27;
+      FirstItemAttribute@1003 : Record 7500;
+      FirstItemAttributeValue@1002 : Record 7501;
+      SecondItemAttribute@1005 : Record 7500;
+      SecondItemAttributeValue@1004 : Record 7501;
+      ItemCard@1001 : TestPage 30;
+      FirstItemAttributeValueName@1007 : Text[250];
+      SecondItemAttributeValueName@1006 : Text[250];
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item and a set of item attributes
+      CreateTestOptionItemAttributes;
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] The user assigns some attribute values that have same name in different attributes, to the item
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      FirstItemAttribute.FINDFIRST;
+      FirstItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      FirstItemAttributeValue.FINDFIRST;
+      FirstItemAttributeValueName := FirstItemAttributeValue.Value;
+      SecondItemAttributeValue.FINDLAST;
+      SecondItemAttributeValueName := SecondItemAttributeValue.Value;
+      SetItemAttributesViaItemCard(ItemCard,FirstItemAttribute,FirstItemAttributeValue.Value);
+
+      SecondItemAttribute.FINDLAST;
+      SecondItemAttributeValue.SETRANGE("Attribute ID",SecondItemAttribute.ID);
+      SecondItemAttributeValue.FINDFIRST;
+      SecondItemAttributeValue.Value := FirstItemAttributeValueName;
+      SecondItemAttributeValue.MODIFY;
+      SecondItemAttributeValue.FINDLAST;
+      SecondItemAttributeValue.Value := SecondItemAttributeValueName;
+      SecondItemAttributeValue.MODIFY;
+      SetItemAttributesViaItemCard(ItemCard,SecondItemAttribute,SecondItemAttributeValue.Value);
+
+      // [THEN] The factbox on the item card shows the names of the chosen attributes and values
+      ItemCard.ItemAttributesFactbox.FIRST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(FirstItemAttributeValue.Value);
+      ItemCard.ItemAttributesFactbox.LAST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(SecondItemAttributeValue.Value);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestAssignOptionAttributesToItemViaItemList@4();
+    VAR
+      Item@1000 : Record 27;
+      FirstItemAttribute@1003 : Record 7500;
+      FirstItemAttributeValue@1002 : Record 7501;
+      SecondItemAttribute@1005 : Record 7500;
+      SecondItemAttributeValue@1004 : Record 7501;
+      ItemList@1001 : TestPage 31;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemList(FirstItemAttribute,FirstItemAttributeValue,ItemList);
+
+      SecondItemAttribute.FINDLAST;
+      AssignItemAttributeViaItemList(SecondItemAttribute,SecondItemAttributeValue,ItemList);
+
+      // [THEN] The factbox on the item list shows the names of the chosen attributes and values
+      ItemList.ItemAttributesFactBox.FIRST;
+      ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(FirstItemAttributeValue.Value);
+      ItemList.ItemAttributesFactBox.LAST;
+      ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+      ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(SecondItemAttributeValue.Value);
+    END;
+
+    [Test]
+    PROCEDURE TestOptionAttributeValuesShownOnItemAttributesListAndCard@12();
+    VAR
+      FirstItemAttribute@1003 : Record 7500;
+      SecondItemAttribute@1001 : Record 7500;
+    BEGIN
+      Initialize;
+
+      // [WHEN] The user creates item attributes with some values
+      CreateTestOptionItemAttributes;
+
+      // [THEN] The Values field on the Item Attributes list shows the comma separated string with the item attribute values
+      FirstItemAttribute.FINDFIRST;
+      CheckOptionItemAttributeValues(FirstItemAttribute);
+      SecondItemAttribute.FINDLAST;
+      CheckOptionItemAttributeValues(SecondItemAttribute);
+    END;
+
+    [Test]
+    PROCEDURE TestModifyOptionItemAttributeValuesViaValuesDrilldownOnList@31();
+    VAR
+      FirstItemAttribute@1003 : Record 7500;
+      ItemAttributes@1002 : TestPage 7500;
+      ItemAttributeCard@1000 : TestPage 7503;
+      ItemAttributeValues@1001 : TestPage 7501;
+    BEGIN
+      Initialize;
+
+      // [WHEN] The user creates item attributes with some values
+      CreateTestOptionItemAttributes;
+
+      // [THEN] The Values field drilldown on Item Attriobutes window, launches the Item Attribute Values window, in which you can change the attribute values
+      FirstItemAttribute.FINDFIRST;
+      ItemAttributes.OPENEDIT;
+      ItemAttributes.GOTORECORD(FirstItemAttribute);
+      ItemAttributeCard.TRAP;
+      ItemAttributes.EDIT.INVOKE;
+      ItemAttributeValues.TRAP;
+      ItemAttributeCard.Values.DRILLDOWN;
+      ItemAttributeValues.NEW;
+      ItemAttributeValues.Value.SETVALUE(LibraryUtility.GenerateGUID);
+      ItemAttributeValues.CLOSE;
+      ItemAttributeCard.CLOSE;
+      CheckOptionItemAttributeValues(FirstItemAttribute);
+    END;
+
+    [Test]
+    PROCEDURE TestModifyOptionItemAttributeValuesViaValuesDrilldownOnCard@36();
+    VAR
+      FirstItemAttribute@1003 : Record 7500;
+      ItemAttributes@1000 : TestPage 7500;
+      ItemAttributeValues@1001 : TestPage 7501;
+    BEGIN
+      Initialize;
+
+      // [WHEN] The user creates item attributes with some values
+      CreateTestOptionItemAttributes;
+
+      // [THEN] The Values field drilldown on Item Attriobutes window, launches the Item Attribute Values window, in which you can change the attribute values
+      FirstItemAttribute.FINDFIRST;
+      ItemAttributes.OPENEDIT;
+      ItemAttributes.GOTORECORD(FirstItemAttribute);
+      ItemAttributeValues.TRAP;
+      ItemAttributes.Values.DRILLDOWN;
+      ItemAttributeValues.NEW;
+      ItemAttributeValues.Value.SETVALUE(LibraryUtility.GenerateGUID);
+      ItemAttributeValues.CLOSE;
+      CheckOptionItemAttributeValues(FirstItemAttribute);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestReuseTranslationsAfterRenamingOptionItemAttributeValue@17();
+    VAR
+      FirstItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1004 : Record 7501;
+      ItemAttrValueTranslation@1003 : Record 7503;
+      Language@1007 : Record 8;
+      TestLanguageID@1005 : Integer;
+      TranslatedName@1008 : Text[250];
+      NewName@1002 : Text[250];
+    BEGIN
+      Initialize;
+
+      // [GIVEN] A set of item attributes
+      CreateTestOptionItemAttributes;
+      FirstItemAttribute.FINDFIRST;
+      ItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      ItemAttributeValue.FINDFIRST;
+
+      // [WHEN] The user translates attribute values
+      TestLanguageID := 1030;
+      Language.SETRANGE("Windows Language ID",TestLanguageID);
+      IF Language.FINDFIRST THEN BEGIN
+        TranslatedName := InsertOptionItemAttributeValueTranslation(Language,FirstItemAttribute,ItemAttributeValue);
+
+        // [WHEN] The user renames the attribute value
+        // [WHEN] The user answers that he wants to reuse the attribute value translations
+        NewName := LibraryUtility.GenerateGUID;
+        LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValueTranslationsQst,ItemAttributeValue.Value,NewName));
+        LibraryVariableStorage.Enqueue(TRUE);
+        ItemAttributeValue.VALIDATE(Value,NewName);
+        ItemAttributeValue.MODIFY;
+
+        // [THEN] The underlying attribute value translations are unchanged
+        ItemAttrValueTranslation.GET(ItemAttributeValue."Attribute ID",ItemAttributeValue.ID,Language.Code);
+        Assert.AreEqual(TranslatedName,ItemAttrValueTranslation.Name,'');
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestDontReuseTranslationsAfterRenamingOptionItemAttributeValue@18();
+    VAR
+      FirstItemAttribute@1008 : Record 7500;
+      ItemAttributeValue@1007 : Record 7501;
+      ItemAttrValueTranslation@1006 : Record 7503;
+      Language@1005 : Record 8;
+      NewName@1003 : Text[250];
+      TestLanguageID@1002 : Integer;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] A set of item attributes
+      CreateTestOptionItemAttributes;
+      FirstItemAttribute.FINDFIRST;
+      ItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      ItemAttributeValue.FINDFIRST;
+
+      // [WHEN] The user translates attribute values
+      TestLanguageID := 1030;
+      Language.SETRANGE("Windows Language ID",TestLanguageID);
+      IF Language.FINDFIRST THEN BEGIN
+        InsertOptionItemAttributeValueTranslation(Language,FirstItemAttribute,ItemAttributeValue);
+
+        // [WHEN] The user renames the attribute value
+        // [WHEN] The user answers that he wants to reuse the attribute value translations
+        NewName := LibraryUtility.GenerateGUID;
+        LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValueTranslationsQst,ItemAttributeValue.Value,NewName));
+        LibraryVariableStorage.Enqueue(FALSE);
+        ItemAttributeValue.VALIDATE(Value,NewName);
+        ItemAttributeValue.MODIFY;
+
+        // [THEN] The underlying attribute value translations are deleted
+        Assert.IsFalse(ItemAttrValueTranslation.GET(ItemAttributeValue."Attribute ID",ItemAttributeValue.ID,Language.Code),'');
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestReuseValuesAfterRenamingOptionItemAttribute@21();
+    VAR
+      FirstItemAttribute@1000 : Record 7500;
+      Values@1001 : Text;
+      NewName@1002 : Text[250];
+    BEGIN
+      Initialize;
+
+      // [GIVEN] A set of item attributes
+      CreateTestOptionItemAttributes;
+      FirstItemAttribute.FINDFIRST;
+      Values := FirstItemAttribute.GetValues;
+
+      // [WHEN] The user renames an attribute
+      // [WHEN] The user answers that he wants to reuse the attribute values
+      NewName := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValuesAndTranslationsQst,FirstItemAttribute.Name,NewName));
+      LibraryVariableStorage.Enqueue(TRUE);
+      FirstItemAttribute.VALIDATE(Name,NewName);
+      FirstItemAttribute.MODIFY;
+
+      // [THEN] The underlying attribute values are unchanged
+      Assert.AreEqual(Values,FirstItemAttribute.GetValues,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestDontReuseValuesAfterRenamingOptionItemAttribute@20();
+    VAR
+      FirstItemAttribute@1000 : Record 7500;
+      Values@1001 : Text;
+      NewName@1002 : Text[250];
+    BEGIN
+      Initialize;
+
+      // [GIVEN] A set of item attributes
+      CreateTestOptionItemAttributes;
+      FirstItemAttribute.FINDFIRST;
+      Values := FirstItemAttribute.GetValues;
+      Assert.AreNotEqual('',Values,'');
+
+      // [WHEN] The user renames an attribute
+      // [WHEN] The user answers that he doesn't want to reuse the attribute values
+      NewName := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValuesAndTranslationsQst,FirstItemAttribute.Name,NewName));
+      LibraryVariableStorage.Enqueue(FALSE);
+      FirstItemAttribute.VALIDATE(Name,NewName);
+      FirstItemAttribute.MODIFY;
+
+      // [THEN] The underlying attribute values are deleted
+      Assert.AreEqual('',FirstItemAttribute.GetValues,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestBlockedAttributesShownInItemAttributesFactbox@11();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      FirstItemAttributeValue@1001 : Record 7501;
+      ItemList@1000 : TestPage 31;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemList(FirstItemAttribute,FirstItemAttributeValue,ItemList);
+      ItemList.CLOSE;
+
+      // [WHEN] The user blocks the assigned attribute or value
+      FirstItemAttribute.Blocked := TRUE;
+      FirstItemAttribute.MODIFY;
+      FirstItemAttributeValue.Blocked := TRUE;
+      FirstItemAttributeValue.MODIFY;
+
+      // [THEN] The factbox on the item list still shows the name of the blocked attribute and value
+      ItemList.OPENVIEW;
+      ItemList.GOTORECORD(Item);
+      ItemList.ItemAttributesFactBox.FIRST;
+      ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(FirstItemAttributeValue.Value);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueSetBlockedAttributeError)]
+    PROCEDURE TestBlockedAttributesCannotBeNewlyAssigned@16();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      FirstItemAttributeValue@1001 : Record 7501;
+      ItemList@1000 : TestPage 31;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+      FirstItemAttribute.FINDLAST;
+      FirstItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      FirstItemAttributeValue.FINDLAST;
+
+      // [WHEN] The user blocks the assigned attribute
+      FirstItemAttribute.Blocked := TRUE;
+      FirstItemAttribute.MODIFY;
+
+      // [THEN] The user cannot set the blocked attributes on items (verified in the modal page handler methods)
+      SetItemAttributesViaItemList(ItemList,FirstItemAttribute,FirstItemAttributeValue.Value);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueSetBlockedAttributeValueError)]
+    PROCEDURE TestBlockedAttributeValuesCannotBeNewlyAssigned@10();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      FirstItemAttributeValue@1001 : Record 7501;
+      ItemList@1000 : TestPage 31;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+      FirstItemAttribute.FINDFIRST;
+      FirstItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      FirstItemAttributeValue.FINDFIRST;
+
+      // [WHEN] The user blocks the assigned attribute value
+      FirstItemAttributeValue.Blocked := TRUE;
+      FirstItemAttributeValue.MODIFY;
+
+      // [THEN] The user cannot set the blocked attribute value on items (verified in the modal page handler methods)
+      SetItemAttributesViaItemList(ItemList,FirstItemAttribute,FirstItemAttributeValue.Value);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestDeletedAttributesNotShownInItemAttributesFactbox@8();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      DummyItemAttributeValue@1001 : Record 7501;
+      ItemList@1000 : TestPage 31;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemList(FirstItemAttribute,DummyItemAttributeValue,ItemList);
+      ItemList.CLOSE;
+
+      // [WHEN] The user deletes the assigned attribute value
+      DummyItemAttributeValue.DELETEALL;
+
+      // [THEN] The factbox on the item list doesn't show the name of the deleted attribute and value
+      ItemList.OPENVIEW;
+      ItemList.GOTORECORD(Item);
+      ItemList.ItemAttributesFactBox.FIRST;
+      ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS('');
+      ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestRenamedAttributesShownInItemAttributesFactbox@23();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      FirstItemAttributeValue@1001 : Record 7501;
+      ItemList@1000 : TestPage 31;
+      NewAttributeCode@1006 : Text;
+      NewValueCode@1007 : Text;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      // [WHEN] The user assigns some attribute values to the item
+      ItemList.OPENEDIT;
+      ItemList.GOTORECORD(Item);
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemList(FirstItemAttribute,FirstItemAttributeValue,ItemList);
+      ItemList.CLOSE;
+
+      // [WHEN] The user renames the assigned attribute or value
+      NewAttributeCode := LibraryUtility.GenerateGUID;
+      FirstItemAttribute.Name := LOWERCASE(NewAttributeCode);
+      FirstItemAttribute.MODIFY(TRUE);
+      NewValueCode := LibraryUtility.GenerateGUID;
+      FirstItemAttributeValue.Value := LOWERCASE(NewValueCode);
+      FirstItemAttributeValue.MODIFY;
+
+      // [THEN] The factbox on the item list still shows the new name of the attribute and value
+      ItemList.OPENVIEW;
+      ItemList.GOTORECORD(Item);
+      ItemList.ItemAttributesFactBox.FIRST;
+      ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(LOWERCASE(NewAttributeCode));
+      ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(LOWERCASE(NewValueCode));
+    END;
+
+    [Test]
+    PROCEDURE TestAttributesFactboxWithTranslatedAndNonTranslatedAttributes@19();
+    VAR
+      Item@1003 : Record 27;
+      FirstItemAttribute@1002 : Record 7500;
+      FirstItemAttributeValue@1001 : Record 7501;
+      SecondItemAttribute@1011 : Record 7500;
+      SecondItemAttributeValue@1010 : Record 7501;
+      Language@1013 : Record 8;
+      ItemList@1000 : TestPage 31;
+      ItemAttributes@1004 : TestPage 7500;
+      ItemAttributeTranslations@1005 : TestPage 7502;
+      ItemAttributeValues@1009 : TestPage 7501;
+      ItemAttrValueTranslations@1008 : TestPage 7505;
+      TestLanguageID@1006 : Integer;
+      TranslationPrefix@1007 : Text[250];
+      OriginalLanguageID@1012 : Integer;
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemAndSetOfItemsAttributes(Item);
+      OriginalLanguageID := GLOBALLANGUAGE;
+      TestLanguageID := 1030;
+      TranslationPrefix := 'Danish';
+
+      // [WHEN] The user assigns some attribute values to the item
+      SecondItemAttribute.FINDLAST;
+      SecondItemAttributeValue.SETRANGE("Attribute ID",SecondItemAttribute.ID);
+      SecondItemAttributeValue.FINDFIRST;
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",SecondItemAttribute.ID,SecondItemAttributeValue.ID);
+
+      FirstItemAttribute.FINDFIRST;
+      FirstItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      FirstItemAttributeValue.FINDFIRST;
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",FirstItemAttribute.ID,FirstItemAttributeValue.ID);
+
+      // [WHEN] The user translates the assigned attribute or value, and switches the global language
+      ItemAttributes.OPENEDIT;
+      ItemAttributes.GOTORECORD(FirstItemAttribute);
+      ItemAttributeTranslations.TRAP;
+      ItemAttributes.ItemAttributeTranslations.INVOKE;
+      ItemAttributeTranslations.NEW;
+
+      Language.SETRANGE("Windows Language ID",TestLanguageID);
+      IF Language.FINDFIRST THEN BEGIN
+        ItemAttributeTranslations."Language Code".SETVALUE(Language.Code);
+        ItemAttributeTranslations.Name.SETVALUE(TranslationPrefix + FirstItemAttribute.Name);
+        ItemAttributeTranslations.OK.INVOKE;
+        ItemAttributeValues.TRAP;
+        ItemAttributes.ItemAttributeValues.INVOKE;
+        ItemAttributeValues.FINDFIRSTFIELD(Value,FirstItemAttributeValue.Value);
+        ItemAttrValueTranslations.TRAP;
+        ItemAttributeValues.ItemAttributeValueTranslations.INVOKE;
+        ItemAttrValueTranslations.NEW;
+        ItemAttrValueTranslations."Language Code".SETVALUE(Language.Code);
+        ItemAttrValueTranslations.Name.SETVALUE(TranslationPrefix + FirstItemAttributeValue.Value);
+        ItemAttrValueTranslations.OK.INVOKE;
+        GLOBALLANGUAGE := TestLanguageID;
+
+        // [THEN] The factbox on the item list shows the translated name of the attribute and value
+        ItemList.OPENVIEW;
+        ItemList.GOTORECORD(Item);
+        ItemList.ItemAttributesFactBox.FIRST;
+        ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(TranslationPrefix + FirstItemAttribute.Name);
+        ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(TranslationPrefix + FirstItemAttributeValue.Value);
+        ItemList.ItemAttributesFactBox.LAST;
+        ItemList.ItemAttributesFactBox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+        ItemList.ItemAttributesFactBox.Value.ASSERTEQUALS(SecondItemAttributeValue.Value);
+
+        // cleanup
+        GLOBALLANGUAGE := OriginalLanguageID;
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestOnlyOneValueForTheAttributeCanBeAssignedToItem@26();
+    VAR
+      Item@1005 : Record 27;
+      FirstItemAttribute@1004 : Record 7500;
+      FirstItemAttributeValue@1003 : Record 7501;
+      SecondItemAttributeValue@1001 : Record 7501;
+      ItemCard@1000 : TestPage 30;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item and a set of item attributes
+      LibraryInventory.CreateItem(Item);
+      CreateTestOptionItemAttributes;
+
+      // [WHEN] The user assigns some attribute values to the item
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      FirstItemAttribute.FINDFIRST;
+      AssignItemAttributeViaItemCard(FirstItemAttribute,FirstItemAttributeValue,ItemCard);
+
+      // [WHEN] The user assigns the same attribute value to the item again
+      SecondItemAttributeValue.SETRANGE("Attribute ID",FirstItemAttribute.ID);
+      SecondItemAttributeValue.FINDLAST;
+
+      // [THEN] The user gets an error message
+      ASSERTERROR SetItemAttributesViaItemCard(ItemCard,FirstItemAttribute,SecondItemAttributeValue.Value);
+      Assert.ExpectedError(STRSUBSTNO(AttributeValueAlreadySpecifiedErr,FirstItemAttribute.Name));
+    END;
+
+    [Test]
+    PROCEDURE TestValidationErrForIntegerAttribute@81();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValueSelection@1002 : Record 7504;
+      Item@1001 : Record 27;
+      InvalidValue@1003 : Text[250];
+    BEGIN
+      Initialize;
+
+      CreateTestIntegerItemAttributes;
+      ItemAttribute.FINDFIRST;
+      LibraryInventory.CreateItem(Item);
+      InvalidValue := FORMAT(LibraryRandom.RandDec(1000,2));
+
+      ItemAttributeValueSelection.VALIDATE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValueSelection.VALIDATE("Attribute Type",ItemAttributeValueSelection."Attribute Type"::Integer);
+      ASSERTERROR ItemAttributeValueSelection.VALIDATE(Value,InvalidValue);
+
+      Assert.ExpectedError(STRSUBSTNO(AttributeValueTypeMismatchErr,InvalidValue,ItemAttribute.Type));
+    END;
+
+    [Test]
+    PROCEDURE TestValidationErrForDecimalAttribute@85();
+    VAR
+      ItemAttribute@1003 : Record 7500;
+      ItemAttributeValueSelection@1002 : Record 7504;
+      Item@1001 : Record 27;
+      InvalidValue@1000 : Text[250];
+    BEGIN
+      Initialize;
+
+      CreateTestDecimalItemAttributes;
+      ItemAttribute.FINDFIRST;
+      LibraryInventory.CreateItem(Item);
+      InvalidValue := LibraryUtility.GenerateGUID;
+
+      ItemAttributeValueSelection.VALIDATE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValueSelection.VALIDATE("Attribute Type",ItemAttributeValueSelection."Attribute Type"::Decimal);
+      ASSERTERROR ItemAttributeValueSelection.VALIDATE(Value,InvalidValue);
+
+      Assert.ExpectedError(STRSUBSTNO(AttributeValueTypeMismatchErr,InvalidValue,ItemAttribute.Type));
+    END;
+
+    [Test]
+    PROCEDURE TestValidationErrForDateAttribute@92();
+    VAR
+      ItemAttribute@1003 : Record 7500;
+      ItemAttributeValueSelection@1002 : Record 7504;
+      Item@1001 : Record 27;
+      InvalidValue@1000 : Text[250];
+    BEGIN
+      Initialize;
+
+      CreateTestDecimalItemAttributes;
+      ItemAttribute.FINDFIRST;
+      LibraryInventory.CreateItem(Item);
+      InvalidValue := LibraryUtility.GenerateGUID;
+
+      ItemAttributeValueSelection.VALIDATE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValueSelection.VALIDATE("Attribute Type",ItemAttributeValueSelection."Attribute Type"::Date);
+      ASSERTERROR ItemAttributeValueSelection.VALIDATE(Value,InvalidValue);
+
+      Assert.ExpectedError(STRSUBSTNO(AttributeValueTypeMismatchErr,InvalidValue,ItemAttribute.Type));
+    END;
+
+    [Test]
+    PROCEDURE TestChangeTypeErrOptionAttributeWithValues@90();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      CreateTestOptionItemAttributes;
+      DummyItemAttribute.FINDFIRST;
+      ASSERTERROR DummyItemAttribute.VALIDATE(Type,DummyItemAttribute.Type::Integer);
+      Assert.ExpectedError(STRSUBSTNO(ChangingAttributeTypeErr,DummyItemAttribute.Name));
+    END;
+
+    [Test]
+    PROCEDURE TestChangeTypeErrNonOptionAttributeWithValues@93();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      DummyItemAttributeValue@1001 : Record 7501;
+    BEGIN
+      Initialize;
+
+      CreateTestIntegerItemAttributes;
+      ItemAttribute.FINDFIRST;
+      DummyItemAttributeValue."Attribute ID" := ItemAttribute.ID;
+      DummyItemAttributeValue.Value := FORMAT(LibraryRandom.RandInt(1000));
+      DummyItemAttributeValue.INSERT;
+      ASSERTERROR ItemAttribute.VALIDATE(Type,ItemAttribute.Type::Decimal);
+      Assert.ExpectedError(STRSUBSTNO(ChangingAttributeTypeErr,ItemAttribute.Name));
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestDeleteAttributeInUse@97();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+    BEGIN
+      // [SCENARIO] Item attribue assigned to an item should not be deleted after deletion is confirmed
+
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemWithIntegerAttribute(ItemAttributeValue);
+
+      // [WHEN] User deletes the attribute assigned to item
+      ItemAttribute.GET(ItemAttributeValue."Attribute ID");
+      LibraryVariableStorage.Enqueue(DeleteUsedAttributeQst);
+      LibraryVariableStorage.Enqueue(TRUE);
+      ItemAttribute.DELETE(TRUE);
+
+      // [THEN] Attribute is not deleted
+      Assert.IsFalse(ItemAttribute.GET(ItemAttributeValue."Attribute ID"),'Item Attribute was not deleted!');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestDeleteAttributeValueInUse@123();
+    VAR
+      ItemAttributeValue@1003 : Record 7501;
+    BEGIN
+      // [SCENARIO] Item attribue value assigned to an item should not be deleted after deletion is confirmed
+
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      CreateItemWithIntegerAttribute(ItemAttributeValue);
+
+      // [WHEN] User deletes the attribute value assigned to item
+      LibraryVariableStorage.Enqueue(DeleteUsedAttributeValueQst);
+      LibraryVariableStorage.Enqueue(TRUE);
+      ItemAttributeValue.DELETE(TRUE);
+
+      // [THEN] Attribute value is not deleted
+      Assert.IsFalse(ItemAttributeValue.GET(ItemAttributeValue.ID),'Item Attribute was not deleted!');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestRenameAttributeInUse@124();
+    VAR
+      Item@1005 : Record 27;
+      ItemAttribute@1004 : Record 7500;
+      ItemAttributeValue@1002 : Record 7501;
+      NewName@1001 : Text[250];
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,FORMAT(LibraryRandom.RandInt(100)));
+
+      // [WHEN] The user assigns some attribute values to the item
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",ItemAttribute.ID,ItemAttributeValue.ID);
+
+      NewName := LibraryUtility.GenerateGUID;
+
+      LibraryVariableStorage.Enqueue(RenameUsedAttributeQst);
+      LibraryVariableStorage.Enqueue(TRUE);
+
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValuesAndTranslationsQst,ItemAttribute.Name,NewName));
+      LibraryVariableStorage.Enqueue(TRUE);
+      ItemAttribute.VALIDATE(Name,NewName);
+      ItemAttribute.MODIFY;
+
+      ItemAttribute.GET(ItemAttribute.ID);
+      Assert.AreEqual(NewName,ItemAttribute.Name,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestRenameAttributeValueInUse@133();
+    VAR
+      Item@1005 : Record 27;
+      ItemAttribute@1004 : Record 7500;
+      ItemAttributeValue@1003 : Record 7501;
+      NewValue@1001 : Text[250];
+    BEGIN
+      Initialize;
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+      // [GIVEN] An item and a set of item attributes
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LibraryUtility.GenerateGUID);
+
+      // [WHEN] The user assigns some attribute values to the item
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",ItemAttribute.ID,ItemAttributeValue.ID);
+
+      NewValue := LibraryUtility.GenerateGUID;
+
+      LibraryVariableStorage.Enqueue(RenameUsedAttributeValueQst);
+      LibraryVariableStorage.Enqueue(TRUE);
+
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(ReuseValueTranslationsQst,ItemAttributeValue.Value,NewValue));
+      LibraryVariableStorage.Enqueue(TRUE);
+      ItemAttributeValue.VALIDATE(Value,NewValue);
+      ItemAttributeValue.MODIFY;
+
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValue.FINDFIRST;
+      Assert.AreEqual(NewValue,ItemAttributeValue.Value,'');
+    END;
+
+    [Test]
+    PROCEDURE TestUoMNotShownForTextAndOptionAttributes@139();
+    VAR
+      DummyItemAttribute@1002 : Record 7500;
+      ItemAttributeCard@1001 : TestPage 7503;
+      AttributeName@1000 : Text;
+    BEGIN
+      Initialize;
+
+      ItemAttributeCard.OPENNEW;
+      AttributeName := LibraryUtility.GenerateGUID;
+      ItemAttributeCard.Name.SETVALUE(LOWERCASE(AttributeName));
+      ItemAttributeCard.Type.SETVALUE(DummyItemAttribute.Type::Text);
+      Assert.IsFalse(ItemAttributeCard."Unit of Measure".VISIBLE,'UoF Field is shown while it should be invisible');
+      ItemAttributeCard.Type.SETVALUE(DummyItemAttribute.Type::Option);
+      Assert.IsFalse(ItemAttributeCard."Unit of Measure".VISIBLE,'UoF Field is shown while it should be invisible');
+      ItemAttributeCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE TestValuesNotShownForNonOptionAttributes@140();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+      ItemAttributeCard@1002 : TestPage 7503;
+      AttributeName@1001 : Text;
+    BEGIN
+      Initialize;
+
+      ItemAttributeCard.OPENNEW;
+      AttributeName := LibraryUtility.GenerateGUID;
+      ItemAttributeCard.Name.SETVALUE(LOWERCASE(AttributeName));
+      ItemAttributeCard.Type.SETVALUE(DummyItemAttribute.Type::Text);
+      Assert.IsFalse(ItemAttributeCard.Values.VISIBLE,'Values field is shown while it should be invisible');
+      ItemAttributeCard.Type.SETVALUE(DummyItemAttribute.Type::Integer);
+      Assert.IsFalse(ItemAttributeCard.Values.VISIBLE,'Values field is shown while it should be invisible');
+      ItemAttributeCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE TestVisibilityInApplicationAreas@22();
+    VAR
+      ExperienceTierSetup@1001 : Record 9176;
+    BEGIN
+      Initialize;
+
+      VerifyVisibilityInApplicationArea(ExperienceTierSetup.FIELDCAPTION(Basic));
+      VerifyVisibilityInApplicationArea(ExperienceTierSetup.FIELDCAPTION(Essential));
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestChangeTextAttributesOnItem@35();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestChangeAttributesOnItem(DummyItemAttribute.Type::Text);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestChangeIntegerAttributesOnItem@33();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestChangeAttributesOnItem(DummyItemAttribute.Type::Integer);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestChangeDecimalAttributesOnItem@30();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestChangeAttributesOnItem(DummyItemAttribute.Type::Decimal);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestChangeOptionAttributesOnItem@29();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestChangeAttributesOnItem(DummyItemAttribute.Type::Option);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueListHandler)]
+    PROCEDURE TestChangeDateAttributesOnItem@78();
+    VAR
+      DummyItemAttribute@1000 : Record 7500;
+    BEGIN
+      Initialize;
+
+      TestChangeAttributesOnItem(DummyItemAttribute.Type::Date);
+    END;
+
+    LOCAL PROCEDURE TestChangeAttributesOnItem@27(ItemAttributeType@1008 : Option);
+    VAR
+      ItemAttributeValueMapping@1003 : Record 7505;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttribute@1009 : Record 7500;
+      Item@1005 : Record 27;
+      ItemCard@1000 : TestPage 30;
+      FirstItemAttributeValue@1006 : Text;
+      SecondItemAttributeValue@1007 : Text;
+      OriginalAttributeValueID@1002 : Integer;
+    BEGIN
+      // [GIVEN] An item and a set of item attributes
+      ItemAttribute.DELETEALL;
+      LibraryVariableStorage.Clear;
+      IF ItemAttributeType = ItemAttribute.Type::Option THEN
+        CreateTestOptionItemAttributes
+      ELSE
+        LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttributeType,'');
+      LibraryInventory.CreateItem(Item);
+
+      ItemAttribute.FINDFIRST;
+
+      CASE ItemAttributeType OF
+        ItemAttribute.Type::Text:
+          BEGIN
+            FirstItemAttributeValue := LibraryUtility.GenerateGUID;
+            SecondItemAttributeValue := LibraryUtility.GenerateGUID;
+          END;
+        ItemAttribute.Type::Decimal:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryRandom.RandDec(10000,2));
+            SecondItemAttributeValue := FORMAT(LibraryRandom.RandDec(10000,2));
+          END;
+        ItemAttribute.Type::Integer:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryRandom.RandInt(10000));
+            SecondItemAttributeValue := FORMAT(LibraryRandom.RandInt(10000));
+          END;
+        ItemAttribute.Type::Option:
+          BEGIN
+            ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+            ItemAttributeValue.FINDFIRST;
+            FirstItemAttributeValue := ItemAttributeValue.Value;
+            ItemAttributeValue.FINDLAST;
+            SecondItemAttributeValue := ItemAttributeValue.Value;
+          END;
+        ItemAttribute.Type::Date:
+          BEGIN
+            FirstItemAttributeValue := FORMAT(LibraryUtility.GenerateRandomDate(CALCDATE('<-CY>',TODAY),CALCDATE('<CY>',TODAY)));
+            SecondItemAttributeValue := FORMAT(LibraryUtility.GenerateRandomDate(CALCDATE('<-CY>',TODAY),CALCDATE('<CY>',TODAY)));
+          END;
+      END;
+
+      // [WHEN] The user assigns and then changes some attribute values to the item
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+      SetItemAttributesViaItemCard(ItemCard,ItemAttribute,FirstItemAttributeValue);
+      ItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      ItemAttributeValueMapping.SETRANGE("No.",Item."No.");
+      ItemAttributeValueMapping.SETRANGE("Item Attribute ID",ItemAttribute.ID);
+      ItemAttributeValueMapping.FINDFIRST;
+      OriginalAttributeValueID := ItemAttributeValueMapping."Item Attribute Value ID";
+      ItemAttributeValueMapping.DELETE(TRUE);
+      SetItemAttributesViaItemCard(ItemCard,ItemAttribute,SecondItemAttributeValue);
+      ItemCard.CLOSE;
+
+      // [THEN] The factbox on the item card shows the names of the changed attributes and values
+      ItemCard.OPENVIEW;
+      ItemCard.GOTORECORD(Item);
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(ItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(SecondItemAttributeValue);
+
+      // [THEN] The unused value is removed from Item Attribute Value table, if and only if the type of the attribute is not Option
+      ItemAttributeValue.SETRANGE(ID,OriginalAttributeValueID);
+      Assert.AreEqual(ItemAttribute.Type <> ItemAttribute.Type::Option,ItemAttributeValue.ISEMPTY,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingSingleFilter@28();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemNoAttributes@1004 : Record 27;
+      ItemList@1003 : TestPage 31;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item with an single attribute
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Option);
+      LibraryInventory.CreateItem(ItemWithAttributes);
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+      LibraryInventory.CreateItem(ItemNoAttributes);
+
+      // [WHEN] The user sets filters on the page
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [THEN] An single item is shown
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList.FILTER.GETFILTER("No."),'Wrong filter was set');
+      ItemList.FIRST;
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown');
+      Assert.IsFalse(ItemList.NEXT,'There should not be any records present in the list');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestFindingMultipleItems@46();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttributeValue2@1006 : Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemWithAttributes2@1007 : Record 27;
+      ItemNoAttributes@1004 : Record 27;
+      ItemList@1003 : TestPage 31;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Two items with the same attribute exist
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Text);
+      CreateItemAttributeValues(ItemAttributeValue2,10,ItemAttribute.Type::Text);
+
+      LibraryInventory.CreateItem(ItemWithAttributes);
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+
+      LibraryInventory.CreateItem(ItemWithAttributes2);
+      SetItemAttributeValue(ItemWithAttributes2,ItemAttributeValue);
+
+      LibraryInventory.CreateItem(ItemNoAttributes);
+
+      // [WHEN] The user sets a filter on the page
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [THEN] Both Items are shown
+      ItemList.FIRST;
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown');
+      ItemList.NEXT;
+      Assert.AreEqual(ItemWithAttributes2."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown for the second item');
+      Assert.IsFalse(ItemList.NEXT,'There should not be any records present in the list');
+      Assert.AreEqual(
+        STRSUBSTNO('%1..%2',ItemWithAttributes."No.",ItemWithAttributes2."No."),ItemList.FILTER.GETFILTER("No."),
+        'Wrong filter was set');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE TestFinding2200ItemsCompressedFilter@45();
+    VAR
+      ItemAttributeValue@1001 : Record 7501;
+      ItemList@1003 : TestPage 31;
+      ItemNo@1006 : ARRAY [5] OF Code[20];
+    BEGIN
+      // [SCENARIO 277697] Filter 2200 sorted items by attribute in case of consecutive item numbers.
+      Initialize;
+
+      // [GIVEN] Items with sorted numbers "A00001" - "A02205".
+      // [GIVEN] Items "A00001" and "A00003" don't have any attributes, all other items have attribute "A".
+      CreateItemsWithConsecutiveNosAndAttributes(ItemNo,ItemAttributeValue);
+
+      // [WHEN] Stan applies filter to items for Item Attribute "A".
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [THEN] Only items with attribute "A" are shown.
+      // [THEN] ".." are placed between "A00004" and "A02205", i.e the filter is "A00002|A00004..A02205".
+      ItemList.FIRST;
+      Assert.AreEqual(ItemNo[2],ItemList."No.".VALUE,'Wrong ItemAttribute was shown');
+      ItemList.LAST;
+      Assert.AreEqual(ItemNo[5],ItemList."No.".VALUE,'Wrong ItemAttribute was shown for the last item');
+      Assert.AreEqual(
+        STRSUBSTNO('%1|%2..%3',ItemNo[2],ItemNo[4],ItemNo[5]),
+        ItemList.FILTER.GETFILTER("No."),'Wrong filter was set');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE TestFinding2200ItemsUncompressedFilter@49();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttributeValue2@1006 : Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemWithAttributes2@1007 : Record 27;
+      ItemNoAttributes@1004 : Record 27;
+      ItemAttributeValueMapping@1008 : Record 7505;
+      TypeHelper@1010 : Codeunit 10;
+      ItemList@1003 : TestPage 31;
+      I@1005 : Integer;
+      ItemNo@1009 : Code[10];
+    BEGIN
+      // [SCENARIO 226323] Item List shows only items with attribute when no adjacent items with same attribute
+
+      Initialize;
+
+      // [GIVEN] Two attributes = "A" and "B"
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Text);
+      CreateItemAttributeValues(ItemAttributeValue2,10,ItemAttribute.Type::Text);
+
+      ItemNo := FORMAT(LibraryRandom.RandIntInRange(1000000,2000000));
+
+      CreateSimpleItem(ItemWithAttributes,ItemNo);
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+
+      // [GIVEN] "N" items. N1 has attribute "A", N2 has attribute "B", N3 has attribute "A",...,NX has attribute "A"
+      WHILE I < TypeHelper.GetMaxNumberOfParametersInSQLQuery + 100 DO BEGIN
+        CreateSimpleItemWithNextNoAndSetItemAttributeValue(ItemWithAttributes2,ItemNo,ItemAttributeValue2);
+
+        CreateSimpleItemWithNextNoAndSetItemAttributeValue(ItemWithAttributes2,ItemNo,ItemAttributeValue);
+        I += 1;
+      END;
+
+      CreateSimpleItemWithNextNo(ItemNoAttributes,ItemNo);
+
+      // [WHEN] The user sets an attribute filter "A" on the page "Item List"
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [THEN] First item on page "Item List" is N1
+      ItemList.FIRST;
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown');
+
+      // [THEN] Second item on page "Item List" has attribute "A"
+      ItemList.NEXT;
+      ItemAttributeValueMapping.GET(DATABASE::Item,ItemList."No.".VALUE,ItemAttributeValue."Attribute ID");
+
+      // [THEN] Last item on page "Item List" is NX
+      ItemList.LAST;
+      Assert.AreEqual(ItemWithAttributes2."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown for the last item');
+      Assert.AreEqual('',ItemList.FILTER.GETFILTER("No."),'No filter should be set - MARK should have been used.');
+
+      // [THEN] After clearing attributes all filters on Item List is reseted
+      ItemList.ClearAttributes.INVOKE;
+      ItemNoAttributes.RESET;
+      ItemNoAttributes.FINDLAST;
+      ItemList.LAST;
+      Assert.AreEqual(ItemNoAttributes."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown for the last item');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetFilterItemWithAttributeAfterUncompressedFilterApplied@96();
+    VAR
+      ItemAttributeValue@1005 : Record 7501;
+      ItemList@1002 : TestPage 31;
+      ItemNo@1000 : ARRAY [3] OF Code[20];
+    BEGIN
+      // [SCENARIO 277697] Stan sets filter for item with an attribute after he filters 2200 items by attribute in case of nonconsecutive item numbers.
+      Initialize;
+
+      // [GIVEN] Items with sorted numbers "A00001" - "A04402".
+      // [GIVEN] Even items - "A00002", "A00004" and so on - have attribute "A", odd items don't have any attribute.
+      CreateItemsWithNonConsecutiveNosAndAttributes(ItemNo,ItemAttributeValue);
+
+      // [GIVEN] Filter by attribute "A" is applied to items list.
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [WHEN] Stan sets filter "A00002" for Item."No.".
+      ItemList.FILTER.SETFILTER("No.",ItemNo[2]);
+
+      // [THEN] Only item "A00002" is shown.
+      ItemList.FIRST;
+      Assert.AreEqual(ItemNo[2],ItemList."No.".VALUE,'Wrong first item');
+      ItemList.LAST;
+      Assert.AreEqual(ItemNo[2],ItemList."No.".VALUE,'Wrong last item');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetFilterItemWithoutAttributeAfterUncompressedFilterApplied@112();
+    VAR
+      ItemAttributeValue@1005 : Record 7501;
+      ItemList@1002 : TestPage 31;
+      ItemNo@1000 : ARRAY [3] OF Code[20];
+    BEGIN
+      // [SCENARIO 277697] Stan sets filter for item without an attribute after he filters 2200 items by attribute in case of nonconsecutive item numbers.
+      Initialize;
+
+      // [GIVEN] Items with sorted numbers "A00001" - "A04402".
+      // [GIVEN] Even items - "A00002", "A00004" and so on - have attribute "A", odd items don't have any attribute.
+      CreateItemsWithNonConsecutiveNosAndAttributes(ItemNo,ItemAttributeValue);
+
+      // [GIVEN] Filter by attribute "A" is applied to items list.
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      InvokeFindByAttributes(ItemList,ItemAttributeValue);
+
+      // [WHEN] Stan sets filter "A00001" for Item."No.".
+      ItemList.FILTER.SETFILTER("No.",ItemNo[1]);
+
+      // [THEN] No items are shown.
+      ItemList.FIRST;
+      Assert.AreEqual('',ItemList."No.".VALUE,'First item exists');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingMultipleAttributesInFilter@79();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttributeValue2@1005 : Record 7501;
+      TempItemAttributeValue@1006 : TEMPORARY Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemNoAttributes@1004 : Record 27;
+      ItemList@1003 : TestPage 31;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item with an multiple attributes assigned
+      CreateItemAttributeValues(ItemAttributeValue,10,ItemAttribute.Type::Integer);
+      CreateItemAttributeValues(ItemAttributeValue2,11,ItemAttribute.Type::Integer);
+
+      LibraryInventory.CreateItem(ItemWithAttributes);
+      LibraryInventory.CreateItem(ItemNoAttributes);
+
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue2);
+      TempItemAttributeValue.COPY(ItemAttributeValue2);
+      TempItemAttributeValue.INSERT;
+      TempItemAttributeValue.COPY(ItemAttributeValue);
+      TempItemAttributeValue.INSERT;
+
+      // [WHEN] The user sets two filters on the page
+      InvokeFindByAttributes(ItemList,TempItemAttributeValue);
+
+      // [THEN] An single item is shown
+      ItemList.FIRST;
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown, single item should be shown');
+      Assert.IsFalse(ItemList.NEXT,'There should not be any records present in the list');
+      Assert.AreEqual(ItemWithAttributes."No.",ItemList.FILTER.GETFILTER("No."),'Wrong filter was set');
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingRangesInFilterByTyping@128();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttributeValue2@1008 : Record 7501;
+      ItemAttributeValue3@1009 : Record 7501;
+      ItemInsideRange1@1002 : Record 27;
+      ItemInsideRange2@1004 : Record 27;
+      ItemOutsideRange@1007 : Record 27;
+      ItemList@1003 : TestPage 31;
+      RangeText@1010 : Text;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item with an multiple attributes assigned
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer);
+      CreateItemAttributeValue(ItemAttribute,ItemAttributeValue,FORMAT(LibraryRandom.RandInt(10000),0,9));
+      LibraryInventory.CreateItem(ItemInsideRange1);
+      SetItemAttributeValue(ItemInsideRange1,ItemAttributeValue);
+
+      CreateItemAttributeValue(ItemAttribute,ItemAttributeValue2,FORMAT(ItemAttributeValue."Numeric Value" + 1,0,9));
+      LibraryInventory.CreateItem(ItemInsideRange2);
+      SetItemAttributeValue(ItemInsideRange2,ItemAttributeValue2);
+
+      CreateItemAttributeValue(ItemAttribute,ItemAttributeValue3,FORMAT(ItemAttributeValue2."Numeric Value" + 1,0,9));
+      LibraryInventory.CreateItem(ItemOutsideRange);
+      SetItemAttributeValue(ItemOutsideRange,ItemAttributeValue3);
+
+      RangeText := STRSUBSTNO('>=%1&<=%2',ItemAttributeValue."Numeric Value",ItemAttributeValue2."Numeric Value");
+
+      // [WHEN] The user sets range filter on the filter page
+      LibraryVariableStorage.Enqueue(1);
+      LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+      LibraryVariableStorage.Enqueue(RangeText);
+      ItemList.OPENVIEW;
+      ItemList.FilterByAttributes.INVOKE;
+
+      // [THEN] Two items are found, item outside the range is not
+      Assert.AreEqual(
+        STRSUBSTNO('%1..%2',ItemInsideRange1."No.",ItemInsideRange2."No."),ItemList.FILTER.GETFILTER("No."),'Wrong filter was set');
+      ItemList.FIRST;
+      Assert.AreEqual(ItemInsideRange1."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown');
+      ItemList.NEXT;
+      Assert.AreEqual(ItemInsideRange2."No.",ItemList."No.".VALUE,'Wrong ItemAttribute was shown for the second item');
+      Assert.IsFalse(ItemList.NEXT,'There should not be any records present in the list');
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyAssistEditFilterItemAttributesHandler,AssistEditFilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingRangeFilterWithAssistEditCard@41();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemList@1003 : TestPage 31;
+      ExpectedRangeText@1010 : Text;
+      Value1@1005 : Text;
+      Value2@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An attribute of type decimal
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Decimal);
+
+      Value1 := '1000';
+      Value2 := '2000';
+      ExpectedRangeText := STRSUBSTNO('%1..%2',Value1,Value2);
+
+      // [WHEN] The user sets range filter on the filter page
+      LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+      LibraryVariableStorage.Enqueue(Value1);
+      LibraryVariableStorage.Enqueue(Value2);
+      LibraryVariableStorage.Enqueue(ExpectedRangeText);
+      ItemList.OPENVIEW;
+      ItemList.FilterByAttributes.INVOKE;
+
+      // [THEN] Proper filter is filled out - verified in handler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyAssistEditFilterItemAttributesHandler,AssistEditFilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingTextStartsWithAssistEditCard@42();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemList@1003 : TestPage 31;
+      ExpectedFilterText@1010 : Text;
+      TextValue@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An attriubte of type text
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text);
+
+      TextValue := 'wood';
+      ExpectedFilterText := STRSUBSTNO('@*%1',TextValue);
+
+      // [WHEN] The user sets ends with filter on thext page
+      LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+      LibraryVariableStorage.Enqueue(TextValue);
+      LibraryVariableStorage.Enqueue(ExpectedFilterText);
+      ItemList.OPENVIEW;
+      ItemList.FilterByAttributes.INVOKE;
+
+      // [THEN] Proper filter is filled out - verified in handler
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingTextOrConditions@43();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemWithAttributes2@1007 : Record 27;
+      ItemWithAttributes3@1004 : Record 27;
+      ItemList@1003 : TestPage 31;
+      FilterText@1005 : Text;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Three items with text attribute
+      CreateItemAttributeValues(ItemAttributeValue,10,ItemAttribute.Type::Text);
+
+      LibraryInventory.CreateItem(ItemWithAttributes);
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+      FilterText := ItemAttributeValue.Value;
+
+      LibraryInventory.CreateItem(ItemWithAttributes2);
+      ItemAttributeValue.NEXT;
+      SetItemAttributeValue(ItemWithAttributes2,ItemAttributeValue);
+      FilterText += '|' + ItemAttributeValue.Value;
+
+      LibraryInventory.CreateItem(ItemWithAttributes3);
+      ItemAttributeValue.NEXT;
+      SetItemAttributeValue(ItemWithAttributes3,ItemAttributeValue);
+
+      // [WHEN] The user sets a filter on the page searching for or condition
+      ItemAttribute.GET(ItemAttributeValue."Attribute ID");
+      LibraryVariableStorage.Enqueue(1);
+      LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+      LibraryVariableStorage.Enqueue(FilterText);
+
+      ItemList.OPENVIEW;
+      ItemList.FilterByAttributes.INVOKE;
+
+      // [THEN] First and second items are shown, third is not
+      Assert.AreEqual(
+        STRSUBSTNO('%1..%2',ItemWithAttributes."No.",ItemWithAttributes2."No."),ItemList.FILTER.GETFILTER("No."),
+        'Wrong filter was set');
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyAssistEditFilterItemAttributesHandler,SelectOptionValueFilterItemAttributesHandler)]
+    PROCEDURE TestSpecifyingOptionFilterUserCancelsWithAssistEditCard@44();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1009 : Record 7501;
+      ItemList@1003 : TestPage 31;
+      ExpectedRangeText@1010 : Text;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An attribute of option type
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Option);
+      CreateItemAttributeValues(ItemAttributeValue,10,ItemAttribute.Type);
+
+      // [WHEN] The user cancels the select page
+      LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+      ExpectedRangeText := '';
+      LibraryVariableStorage.Enqueue(ExpectedRangeText);
+
+      ItemList.OPENVIEW;
+      ItemList.FilterByAttributes.INVOKE;
+
+      // [THEN] Proper filter is filled out - verified in handler
+    END;
+
+    [Test]
+    [HandlerFunctions(FilterItemAttributesHandler)]
+    PROCEDURE TestClearingTheFilter@102();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      TempItemAttributeValue@1006 : TEMPORARY Record 7501;
+      ItemWithAttributes@1002 : Record 27;
+      ItemNoAttributes@1004 : Record 27;
+      ItemList@1003 : TestPage 31;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Item list is already filtered with Attributes
+      CreateItemAttributeValues(ItemAttributeValue,10,ItemAttribute.Type::Integer);
+
+      LibraryInventory.CreateItem(ItemWithAttributes);
+      LibraryInventory.CreateItem(ItemNoAttributes);
+
+      SetItemAttributeValue(ItemWithAttributes,ItemAttributeValue);
+
+      ItemAttributeValue.SETRANGE(ID,ItemAttributeValue.ID);
+      InvokeFindByAttributes(ItemList,TempItemAttributeValue);
+
+      // [WHEN] The user clears the attribute filter
+      ItemList.ClearAttributes.INVOKE;
+
+      // [THEN] Full item list is shown
+      ItemList.GOTORECORD(ItemNoAttributes);
+      Assert.AreEqual('',ItemList.FILTER.GETFILTER("No."),'Filter should be removed from the page');
+    END;
+
+    [Test]
+    [HandlerFunctions(CloseItemAttributeValueListHandler)]
+    PROCEDURE TestItemAttributesSavedAfterPageClosed@37();
+    VAR
+      Item@1005 : Record 27;
+      FirstItemAttribute@1004 : Record 7500;
+      FirstItemAttributeValue@1003 : Record 7501;
+      SecondItemAttribute@1002 : Record 7500;
+      SecondItemAttributeValue@1001 : Record 7501;
+      ItemCard@1000 : TestPage 30;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An item and a set of item attributes
+      CreateTestOptionItemAttributes;
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] The user assigns some attribute values to the item and closes the Item Attribute Value Editor page
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      FirstItemAttribute.FINDFIRST;
+      SecondItemAttribute.FINDLAST;
+
+      AssignItemAttributeViaItemCard(FirstItemAttribute,FirstItemAttributeValue,ItemCard);
+      AssignItemAttributeViaItemCard(SecondItemAttribute,SecondItemAttributeValue,ItemCard);
+
+      // [THEN] The attributes are saved
+      ItemCard.ItemAttributesFactbox.FIRST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(FirstItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(FirstItemAttributeValue.Value);
+      ItemCard.ItemAttributesFactbox.LAST;
+      ItemCard.ItemAttributesFactbox.Attribute.ASSERTEQUALS(SecondItemAttribute.Name);
+      ItemCard.ItemAttributesFactbox.Value.ASSERTEQUALS(SecondItemAttributeValue.Value);
+    END;
+
+    [Test]
+    PROCEDURE TestItemAttributeValueExists@52();
+    VAR
+      ItemAttributeValue@1000 : Record 7501;
+      SearchedItemAttributeValue@1004 : Record 7501;
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeManagement@1002 : Codeunit 7500;
+      SearchResult@1003 : Boolean;
+      NonExistingValue@1005 : Text[250];
+    BEGIN
+      // [GIVEN] An item attribute value that does not exist
+      NonExistingValue := 'Item attribute value that does not exist.';
+
+      // [WHEN] We search for it
+      SearchResult := ItemAttributeManagement.DoesValueExistInItemAttributeValues(NonExistingValue,SearchedItemAttributeValue);
+
+      // [THEN]  We don not find it
+      Assert.IsFalse(SearchResult,'Expected the non existing item attribute value not to be found.');
+
+      // [GIVEN] An item attribute value that exists
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Option);
+
+      // [WHEN] We search for it
+      SearchResult := ItemAttributeManagement.DoesValueExistInItemAttributeValues(ItemAttributeValue.Value,SearchedItemAttributeValue);
+
+      // [THEN] We find it
+      Assert.IsTrue(SearchResult,'Expected the newly created item attribute value to be found.');
+
+      // [WHEN] We search for it with different case (uppercase)
+      Assert.AreEqual(
+        ItemAttributeValue.Value,LOWERCASE(ItemAttributeValue.Value),'Expected the item attribute value to be lowercase.');
+      Assert.AreNotEqual(
+        ItemAttributeValue.Value,UPPERCASE(ItemAttributeValue.Value),
+        'Expected the uppercase item attribute value to be different from the item attribute value.');
+      SearchResult :=
+        ItemAttributeManagement.DoesValueExistInItemAttributeValues(UPPERCASE(ItemAttributeValue.Value),SearchedItemAttributeValue);
+
+      // [THEN] We also find it because the search is not case-sensitive
+      Assert.IsTrue(SearchResult,'Expected the newly created item attribute value to be found, even when uppercase.');
+    END;
+
+    [Test]
+    PROCEDURE DefaultItemAttributeNameUsedForUnknownLanguage@54();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+    BEGIN
+      // [SCENARIO 215293] Default item attribute name should be shown when the current system language is not found in the Language table
+      Initialize;
+
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      // Negative value to ensure that the parameter does not correspond to any Windows language ID
+      Assert.AreEqual(ItemAttribute.Name,ItemAttribute.GetTranslatedName(-1),WrongAttrNameForUnknownLanguageErr);
+    END;
+
+    [Test]
+    PROCEDURE DefaultItemAttributeValueUsedForUnknownLanguage@59();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+    BEGIN
+      // [SCENARIO 215293] Default item attribute value should be shown when the current system language is not found in the Language table
+      Initialize;
+
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LibraryUtility.GenerateGUID);
+
+      // Negative value to ensure that the parameter does not correspond to any Windows language ID
+      Assert.AreEqual(ItemAttributeValue.Value,ItemAttributeValue.GetTranslatedName(-1),WrongAttrNameForUnknownLanguageErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SaveItemAttributesWhenRenameItem@53();
+    VAR
+      Item@1005 : Record 27;
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1002 : Record 7501;
+      ItemAttributeValueMapping@1007 : Record 7505;
+      ItemNo@1006 : Code[20];
+      PrevItemNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 211711] If Item is renamed, it's Attributes should not be lost
+      Initialize;
+
+      // [GIVEN] An item and a set of item attributes
+      LibraryInventory.CreateItem(Item);
+
+      // [GIVEN] Two attribute values assigned to the Item "III"
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Decimal);
+      CreateItemAttributeValueMapping(ItemAttribute.ID,Item."No.");
+      CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer);
+      CreateItemAttributeValueMapping(ItemAttribute.ID,Item."No.");
+      CreateItemAttributeValue(ItemAttribute,ItemAttributeValue,FORMAT(LibraryRandom.RandInt(100)));
+
+      // [WHEN] Rename Item "III" to "III2"
+      PrevItemNo := Item."No.";
+      ItemNo := LibraryUtility.GenerateGUID;
+      Item.RENAME(ItemNo);
+
+      // [THEN] There are two attributes for Item "III2"
+      ItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      ItemAttributeValueMapping.SETRANGE("No.",ItemNo);
+      Assert.RecordCount(ItemAttributeValueMapping,2);
+
+      // [THEN] There are no attributes for Item "III"
+      ItemAttributeValueMapping.SETRANGE("No.",PrevItemNo);
+      Assert.RecordIsEmpty(ItemAttributeValueMapping);
+
+      // [THEN] Item Attribute Value is accessible
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+      Assert.RecordCount(ItemAttributeValue,1);
+    END;
+
+    [Test]
+    PROCEDURE FindingExistingAttributeValueByNumericValue@68();
+    VAR
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1002 : Record 7501;
+      ItemAttributeValueSelection@1000 : Record 7504;
+      AttrValueUSFormat@1004 : Text[250];
+      AttrValue@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 226997] FindAttributeValue function in Table 7504 "Item Attribute Value Selection" finds existing attribute of decimal type by its Numeric Value, as long as Value depends on regional settings.
+      Initialize;
+
+      // [GIVEN] Item Attribute "A".
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Decimal,LibraryUtility.GenerateGUID);
+
+      AttrValueUSFormat := '12,345.67';
+      AttrValue := 12345.67;
+
+      // [GIVEN] Item Attribute Value "V" of the attribute "A".
+      // [GIVEN] "V".Value = '12,345.67' (in US format), "V"."Numeric Value" = 12345.67 (decimal)
+      ItemAttributeValue.INIT;
+      ItemAttributeValue."Attribute ID" := ItemAttribute.ID;
+      ItemAttributeValue.ID := LibraryRandom.RandInt(100);
+      ItemAttributeValue.Value := AttrValueUSFormat;
+      ItemAttributeValue."Numeric Value" := AttrValue;
+      ItemAttributeValue.INSERT;
+      CLEAR(ItemAttributeValue);
+
+      // [WHEN] Invoke FindAttributeValue function in Table 7504 in order to find Item Attribute Value record for item attribute "A" and value 12345.67.
+      ItemAttributeValueSelection."Attribute ID" := ItemAttribute.ID;
+      ItemAttributeValueSelection.Value := FORMAT(AttrValue);
+      ItemAttributeValueSelection.FindAttributeValue(ItemAttributeValue);
+
+      // [THEN] Item Attribute Value "V" with Value = '12,345.67' is found.
+      ItemAttributeValue.TESTFIELD(Value,AttrValueUSFormat);
+    END;
+
+    [Test]
+    PROCEDURE ItemAttrValueTranslationsAreDeletedOnDeleteItemAttribute@69();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttrValueTranslation@1001 : Record 7503;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228474] Item Attribute Value Translation is deleted when Item Attribute is deleted.
+      Initialize;
+
+      // [GIVEN] Item Attribute with Item Attr. Value Translation.
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Option,'');
+      ItemAttrValueTranslation.INIT;
+      ItemAttrValueTranslation."Attribute ID" := ItemAttribute.ID;
+      ItemAttrValueTranslation.INSERT;
+
+      // [WHEN] Delete the item attribute.
+      ItemAttribute.DELETE(TRUE);
+
+      // [THEN] Item attribute value translation is deleted.
+      ItemAttrValueTranslation.SETRANGE("Attribute ID",ItemAttribute.ID);
+      Assert.RecordIsEmpty(ItemAttrValueTranslation);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueChangeValueEditor)]
+    PROCEDURE ChangeItemAttribueValueWhenOtherMappedValuesExist@71();
+    VAR
+      Item@1002 : Record 27;
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1000 : Record 7501;
+      NewAttributeValue@1005 : Text;
+      I@1003 : Integer;
+      ItemCount@1006 : Integer;
+    BEGIN
+      // [SCENARIO 235152] When changing a value of an item attribue, other values of the same attribute mapped to other items should not be affected
+
+      Initialize;
+
+      // [GIVEN] 5 items with the same attribute "A" and different values of that attribute - from "V1" to "V5"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+
+      ItemCount := LibraryRandom.RandIntInRange(3,6);
+      FOR I := 1 TO ItemCount DO
+        CreateItemWithTextAttributeValue(Item,ItemAttributeValue,ItemAttribute.ID);
+
+      // [GIVEN] Select the first item and open the attribute value editor page
+      // [WHEN] Change the value of the attribute from "V1" to "Z"
+      NewAttributeValue := InvokeItemAttributesEditor(Item."No.");
+
+      // [THEN] Attribute value "V1" is deleted
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,0);
+
+      // [THEN] Attribute value "Z" is inserted
+      FindItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,NewAttributeValue);
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,1);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueChangeValueEditor)]
+    PROCEDURE ChangeItemAttribueValueWhenSameValueIsMapped@94();
+    VAR
+      Item@1002 : Record 27;
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1000 : Record 7501;
+      NewAttributeValue@1005 : Text;
+      I@1003 : Integer;
+      ItemCount@1006 : Integer;
+    BEGIN
+      // [SCENARIO 235152] When changing a value of an item attribue, value should not be deleted if it is mapped to other items
+
+      Initialize;
+
+      // [GIVEN] 5 items with the same attribute "A", value "V"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LibraryUtility.GenerateGUID);
+
+      ItemCount := LibraryRandom.RandIntInRange(3,6);
+      FOR I := 1 TO ItemCount DO
+        CreateItemWithTextAttributeMapping(Item,ItemAttribute.ID,ItemAttributeValue.ID);
+
+      // [GIVEN] Select the first item and open the attribute value editor page
+      // [WHEN] Change the value of the attribute from "V" to "Z"
+      NewAttributeValue := InvokeItemAttributesEditor(Item."No.");
+
+      // [THEN] Attribute value "V" is not deleted, since it is mapped to the 4 remaining items
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,ItemCount - 1);
+
+      // [THEN] New attribute value "Z" is inserted
+      FindItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,NewAttributeValue);
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,1);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemAttributeValueChangeValueEditor)]
+    PROCEDURE ChangeItemAttribueValueWhenNoOtherMappingsExist@82();
+    VAR
+      Item@1002 : Record 27;
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1000 : Record 7501;
+      NewAttributeValue@1005 : Text;
+    BEGIN
+      // [SCENARIO 235152] When changing a value of an item attribue, value should be deleted if it is not mapped to other items
+
+      Initialize;
+
+      // [GIVEN] One item with attribute "A", value "V"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      CreateItemWithTextAttributeValue(Item,ItemAttributeValue,ItemAttribute.ID);
+
+      // [GIVEN] Select the item and open the attribute value editor page
+      // [WHEN] Change the value of the attribute from "V" to "Z"
+      NewAttributeValue := InvokeItemAttributesEditor(Item."No.");
+
+      // [THEN] Attribute value "V" is deleted, since it is not mapped to any item anymore
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,0);
+
+      // [THEN] New attribute value "Z" is inserted
+      FindItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,NewAttributeValue);
+      VerifyAttributeMappingCount(ItemAttribute.ID,ItemAttributeValue.ID,1);
+    END;
+
+    [Test]
+    PROCEDURE DeleteCategoryAtributeUnusedValueDeleted@74();
+    VAR
+      ItemCategory@1000 : Record 5722;
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1002 : Record 7501;
+      TempItemAttributeValue@1007 : TEMPORARY Record 7501;
+      Item@1003 : Record 27;
+      ItemAttributeManagement@1006 : Codeunit 7500;
+      I@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Item Category]
+      // [SCENARIO 252765] When attribute value mapping is deleted for all items in a category, attribute value that is not mapped to other items, should be deleted
+
+      Initialize;
+
+      // [GIVEN] Item attribute "A" with value "V"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LibraryUtility.GenerateGUID);
+
+      // [GIVEN] Item category "C"
+      LibraryInventory.CreateItemCategory(ItemCategory);
+
+      // [GIVEN] 3 items in the category "C", all having the same attribute value (attribute "A", value "V")
+      FOR I := 1 TO 3 DO
+        CreateItemWithAttributeAndCategory(Item,ItemAttribute.ID,ItemAttributeValue.ID,ItemCategory.Code);
+
+      // [WHEN] Delete attribute value mapping for the category "C"
+      TempItemAttributeValue := ItemAttributeValue;
+      TempItemAttributeValue.INSERT;
+      ItemAttributeManagement.DeleteCategoryItemsAttributeValueMapping(TempItemAttributeValue,ItemCategory.Code);
+
+      // [THEN] Item attribute value "V" should be deleted
+      ItemAttributeValue.SETRECFILTER;
+      Assert.RecordIsEmpty(ItemAttributeValue);
+    END;
+
+    [Test]
+    PROCEDURE ChangeCategoryAtributeValueUnusedValueDeleted@83();
+    VAR
+      ItemCategory@1008 : Record 5722;
+      ItemAttribute@1007 : Record 7500;
+      ItemAttributeValue@1006 : Record 7501;
+    BEGIN
+      // [FEATURE] [Item Category]
+      // [SCENARIO 252765] When category attribute value is changed, old attribute value that is not mapped to other items, should be deleted
+
+      Initialize;
+
+      // [GIVEN] Item category "C" with attribute "A" and attribute value "V1"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      CreateItemCategoryWithTextAttributeValue(ItemCategory,ItemAttributeValue,ItemAttribute.ID);
+
+      // [WHEN] Change the attribute value from "V1" to "V2" for the category
+      SetCategoryAttributeValue(ItemCategory.Code);
+
+      // [THEN] Attribute value "V1" should be deleted
+      ItemAttributeValue.SETRECFILTER;
+      Assert.RecordIsEmpty(ItemAttributeValue);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE ChangeCategoryAtributeValueItemMappingExists@106();
+    VAR
+      ItemCategory@1008 : Record 5722;
+      ItemAttribute@1007 : Record 7500;
+      ItemAttributeValue@1006 : Record 7501;
+      Item@1004 : Record 27;
+      I@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Item Category]
+      // [SCENARIO 252765] When an attribute value is deleted for a category, but not its items, attribute value should not be deleted
+
+      Initialize;
+
+      // [GIVEN] Item category "C" with attribute "A" and attribute value "V1"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      CreateItemCategoryWithTextAttributeValue(ItemCategory,ItemAttributeValue,ItemAttribute.ID);
+
+      // [GIVEN] 3 items in the category "C". Attribute value "V1" is automatically inherited from the category.
+      FOR I := 1 TO 3 DO
+        CreateItemWithCategory(Item,ItemCategory.Code);
+
+      // [WHEN] Change the attribute value from "V1" to "V2" for the category
+      SetCategoryAttributeValue(ItemCategory.Code);
+
+      // [THEN] Attribute value "V1" should not be deleted
+      ItemAttributeValue.SETRECFILTER;
+      Assert.RecordIsNotEmpty(ItemAttributeValue);
+    END;
+
+    [Test]
+    PROCEDURE DeleteCategoryAtributeValueMappingExists@84();
+    VAR
+      ItemCategory@1008 : Record 5722;
+      ItemAttribute@1007 : Record 7500;
+      ItemAttributeValue@1006 : Record 7501;
+      TempItemAttributeValue@1005 : TEMPORARY Record 7501;
+      Item@1004 : Record 27;
+      ItemAttributeManagement@1001 : Codeunit 7500;
+      I@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Item Category]
+      // [SCENARIO 252765] When attribute value mapping is deleted for items in a category, but the value is mapped to items with no category code, attribute value should not be deleted
+
+      Initialize;
+
+      // [GIVEN] Item category "C" with attribute "A" and attribute value "V1"
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemCategory(ItemCategory);
+
+      // [GIVEN] 2 items in the category "C". Attribute value "V1" is automatically inherited from the category.
+      FOR I := 1 TO 2 DO
+        CreateItemWithCategory(Item,ItemCategory.Code);
+
+      // [GIVEN] Item that does not belong to any category
+      CreateItemWithTextAttributeValue(Item,ItemAttributeValue,ItemAttribute.ID);
+
+      // [WHEN] Delete attribute value mapping for all items in the category "C"
+      TempItemAttributeValue := ItemAttributeValue;
+      TempItemAttributeValue.INSERT;
+      ItemAttributeManagement.DeleteCategoryItemsAttributeValueMapping(TempItemAttributeValue,ItemCategory.Code);
+
+      // [THEN] Attribute value "V1" should not be deleted
+      ItemAttributeValue.SETRECFILTER;
+      Assert.RecordIsNotEmpty(ItemAttributeValue);
+    END;
+
+    LOCAL PROCEDURE Initialize@38();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      ItemAttributeValue@1001 : Record 7501;
+      ItemAttributeValueMapping@1002 : Record 7505;
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      LibraryNotificationMgt@1004 : Codeunit 132222;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Item Attributes");
+      LibraryApplicationArea.EnableFoundationSetup;
+      ItemAttribute.DELETEALL;
+      ItemAttributeValue.DELETEALL;
+      ItemAttributeValueMapping.DELETEALL;
+      LibraryVariableStorage.Clear;
+      LibraryNotificationMgt.DisableAllNotifications;
+
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Item Attributes");
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Item Attributes");
+    END;
+
+    LOCAL PROCEDURE VerifyVisibilityInApplicationArea@24(Experience@1000 : Text);
+    VAR
+      ItemAttribute@1009 : Record 7500;
+      ApplicationAreaSetup@1010 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+      ItemAttributes@1002 : TestPage 7500;
+      ItemAttributeValues@1003 : TestPage 7501;
+      ItemAttributeTranslations@1004 : TestPage 7502;
+      ItemAttributeCard@1005 : TestPage 7503;
+      ItemAttributeValueList@1006 : TestPage 7504;
+      ItemAttrValueTranslations@1007 : TestPage 7505;
+      ItemAttributesFactbox@1008 : TestPage 9110;
+    BEGIN
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(Experience);
+
+      ItemAttributes.OPENNEW;
+      Assert.IsTrue(ItemAttributes.ItemAttributeValues.VISIBLE,'');
+      Assert.IsTrue(ItemAttributes.ItemAttributeTranslations.VISIBLE,'');
+      Assert.IsTrue(ItemAttributes.Name.VISIBLE,'');
+      Assert.IsTrue(ItemAttributes.Values.VISIBLE,'');
+      Assert.IsTrue(ItemAttributes.Blocked.VISIBLE,'');
+      ItemAttributes.CLOSE;
+
+      ItemAttributeValues.OPENNEW;
+      Assert.IsTrue(ItemAttributeValues.ItemAttributeValueTranslations.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeValues.Value.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeValues.Blocked.VISIBLE,'');
+      ItemAttributeValues.CLOSE;
+
+      ItemAttributeTranslations.OPENNEW;
+      Assert.IsTrue(ItemAttributeTranslations."Language Code".VISIBLE,'');
+      Assert.IsTrue(ItemAttributeTranslations.Name.VISIBLE,'');
+      ItemAttributeTranslations.CLOSE;
+
+      ItemAttributeCard.OPENNEW;
+      Assert.IsTrue(ItemAttributeCard.ItemAttributeValues.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeCard.ItemAttributeTranslations.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeCard.Name.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeCard.Type.VISIBLE,'');
+      Assert.IsTrue(ItemAttributeCard.Blocked.VISIBLE,'');
+      ItemAttributeCard.Type.SETVALUE(ItemAttribute.Type::Option);
+      Assert.IsFalse(ItemAttributeCard."Unit of Measure".VISIBLE,'');
+      Assert.IsTrue(ItemAttributeCard.Values.VISIBLE,'');
+      ItemAttributeCard.Type.SETVALUE(ItemAttribute.Type::Integer);
+      Assert.IsTrue(ItemAttributeCard."Unit of Measure".VISIBLE,'');
+      Assert.IsFalse(ItemAttributeCard.Values.VISIBLE,'');
+      ItemAttributeCard.Type.SETVALUE(ItemAttribute.Type::Decimal);
+      Assert.IsTrue(ItemAttributeCard."Unit of Measure".VISIBLE,'');
+      Assert.IsFalse(ItemAttributeCard.Values.VISIBLE,'');
+      ItemAttributeCard.Type.SETVALUE(ItemAttribute.Type::Text);
+      Assert.IsFalse(ItemAttributeCard."Unit of Measure".VISIBLE,'');
+      Assert.IsFalse(ItemAttributeCard.Values.VISIBLE,'');
+      ItemAttributeCard.CLOSE;
+
+      ItemAttributeValueList.OPENNEW;
+      Assert.IsTrue(ItemAttributeValueList."Attribute Name".VISIBLE,'');
+      Assert.IsTrue(ItemAttributeValueList.Value.VISIBLE,'');
+      ItemAttributeValueList.CLOSE;
+
+      ItemAttrValueTranslations.OPENNEW;
+      Assert.IsTrue(ItemAttrValueTranslations."Language Code".VISIBLE,'');
+      Assert.IsTrue(ItemAttrValueTranslations.Name.VISIBLE,'');
+      ItemAttrValueTranslations.CLOSE;
+
+      ItemAttributesFactbox.OPENVIEW;
+      Assert.IsTrue(ItemAttributesFactbox.Attribute.VISIBLE,'');
+      Assert.IsTrue(ItemAttributesFactbox.Value.VISIBLE,'');
+      ItemAttributesFactbox.CLOSE;
+
+      ApplicationAreaSetup.DELETEALL;
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    LOCAL PROCEDURE AssignItemAttributeViaItemList@67(ItemAttribute@1002 : Record 7500;VAR ItemAttributeValue@1000 : Record 7501;VAR ItemList@1001 : TestPage 31);
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValue.FINDFIRST;
+      SetItemAttributesViaItemList(ItemList,ItemAttribute,ItemAttributeValue.Value);
+    END;
+
+    LOCAL PROCEDURE AssignItemAttributeViaItemCard@47(ItemAttribute@1002 : Record 7500;VAR ItemAttributeValue@1000 : Record 7501;VAR ItemCard@1001 : TestPage 30);
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+      ItemAttributeValue.FINDFIRST;
+      SetItemAttributesViaItemCard(ItemCard,ItemAttribute,ItemAttributeValue.Value);
+    END;
+
+    LOCAL PROCEDURE CreateItemAttributeValues@58(VAR ItemAttributeValue@1001 : Record 7501;NumerOfValuesPerAttribute@1002 : Integer;ItemAttributeType@1003 : Option);
+    VAR
+      ItemAttribute@1000 : Record 7500;
+      I@1004 : Integer;
+      ValueText@1005 : Text;
+    BEGIN
+      CreateItemAttribute(ItemAttribute,ItemAttributeType);
+
+      IF NumerOfValuesPerAttribute = 0 THEN
+        EXIT;
+
+      FOR I := 1 TO NumerOfValuesPerAttribute DO BEGIN
+        CLEAR(ItemAttributeValue);
+
+        CASE ItemAttributeType OF
+          ItemAttribute.Type::Decimal:
+            ValueText := FORMAT(LibraryRandom.RandDecInDecimalRange(-1000000,1000000,3),9);
+          ItemAttribute.Type::Integer:
+            ValueText := FORMAT(LibraryRandom.RandIntInRange(-1000000,1000000),9);
+          ItemAttribute.Type::Option,
+          ItemAttribute.Type::Text:
+            ValueText :=
+              FORMAT(
+                LibraryUtility.GenerateRandomAlphabeticText(
+                  ROUND(MAXSTRLEN(ItemAttributeValue.Value) / (NumerOfValuesPerAttribute * 2),1),1));
+        END;
+
+        CreateItemAttributeValue(ItemAttribute,ItemAttributeValue,ValueText);
+      END;
+
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValue."Attribute ID");
+      ItemAttributeValue.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE CreateItemAttributeValue@145(VAR ItemAttribute@1000 : Record 7500;VAR ItemAttributeValue@1001 : Record 7501;ValueText@1002 : Text);
+    BEGIN
+      ItemAttributeValue.INIT;
+      ItemAttributeValue."Attribute ID" := ItemAttribute.ID;
+      ItemAttributeValue.VALIDATE(Value,COPYSTR(ValueText,1,MAXSTRLEN(ItemAttributeValue.Value)));
+      ItemAttributeValue.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemAttributeValueMapping@80(ItemAttributeID@1001 : Integer;ItemNo@1002 : Code[20]);
+    VAR
+      ItemAttributeValueMapping@1000 : Record 7505;
+    BEGIN
+      ItemAttributeValueMapping.INIT;
+      ItemAttributeValueMapping."Table ID" := DATABASE::Item;
+      ItemAttributeValueMapping."No." := ItemNo;
+      ItemAttributeValueMapping."Item Attribute ID" := ItemAttributeID;
+      ItemAttributeValueMapping.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateItemAttribute@144(VAR ItemAttribute@1000 : Record 7500;ItemAttributeType@1001 : Option);
+    VAR
+      RecRef@1003 : RecordRef;
+    BEGIN
+      ItemAttribute.INIT;
+      ItemAttribute.Name := COPYSTR(LibraryUtility.GenerateRandomText(MAXSTRLEN(ItemAttribute.Name)),1,MAXSTRLEN(ItemAttribute.Name));
+      ItemAttribute.Type := ItemAttributeType;
+      RecRef.GETTABLE(ItemAttribute);
+      ItemAttribute.ID := LibraryUtility.GetNewLineNo(RecRef,ItemAttribute.FIELDNO(ID));
+      ItemAttribute.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemCategoryWithTextAttributeValue@87(VAR ItemCategory@1000 : Record 5722;VAR ItemAttributeValue@1001 : Record 7501;ItemAttributeID@1002 : Integer);
+    BEGIN
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttributeID,LibraryUtility.GenerateGUID);
+      CreateItemCategoryWithTextAttributeMapping(ItemCategory,ItemAttributeID,ItemAttributeValue.ID);
+    END;
+
+    LOCAL PROCEDURE CreateItemCategoryWithTextAttributeMapping@86(VAR ItemCategory@1002 : Record 5722;ItemAttributeID@1000 : Integer;ItemAttributeValueID@1001 : Integer);
+    BEGIN
+      LibraryInventory.CreateItemCategory(ItemCategory);
+      LibraryInventory.CreateItemAttributeValueMapping(
+        DATABASE::"Item Category",ItemCategory.Code,ItemAttributeID,ItemAttributeValueID);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithCategory@118(VAR Item@1000 : Record 27;CategoryCode@1001 : Code[20]);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Item Category Code",CategoryCode);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithAttributeAndCategory@109(VAR Item@1000 : Record 27;ItemAttributeID@1003 : Integer;ItemAttributeValueID@1002 : Integer;CategoryCode@1001 : Code[20]);
+    BEGIN
+      CreateItemWithCategory(Item,CategoryCode);
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",ItemAttributeID,ItemAttributeValueID);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithTextAttributeValue@88(VAR Item@1000 : Record 27;VAR ItemAttributeValue@1001 : Record 7501;ItemAttributeID@1002 : Integer);
+    BEGIN
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttributeID,LibraryUtility.GenerateGUID);
+      CreateItemWithTextAttributeMapping(Item,ItemAttributeID,ItemAttributeValue.ID);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithTextAttributeMapping@95(VAR Item@1002 : Record 27;ItemAttributeID@1000 : Integer;ItemAttributeValueID@1001 : Integer);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",ItemAttributeID,ItemAttributeValueID);
+    END;
+
+    LOCAL PROCEDURE CreateSimpleItem@57(VAR Item@1000 : Record 27;ItemNo@1001 : Code[20]);
+    BEGIN
+      Item."No." := ItemNo;
+      Item.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSimpleItemWithNextNo@61(VAR Item@1000 : Record 27;VAR ItemNo@1001 : Code[20]);
+    BEGIN
+      ItemNo := INCSTR(ItemNo);
+      CreateSimpleItem(Item,ItemNo);
+    END;
+
+    LOCAL PROCEDURE CreateSimpleItemWithNextNoAndSetItemAttributeValue@63(VAR Item@1000 : Record 27;VAR ItemNo@1001 : Code[20];ItemAttributeValue@1002 : Record 7501);
+    BEGIN
+      CreateSimpleItemWithNextNo(Item,ItemNo);
+      LibraryInventory.CreateItemAttributeValueMapping(
+        DATABASE::Item,Item."No.",ItemAttributeValue."Attribute ID",ItemAttributeValue.ID);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithIntegerAttribute@3(VAR ItemAttributeValue@1000 : Record 7501);
+    VAR
+      Item@1001 : Record 27;
+      ItemAttribute@1002 : Record 7500;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer,'');
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,FORMAT(LibraryRandom.RandInt(100)));
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,Item."No.",ItemAttribute.ID,ItemAttributeValue.ID);
+    END;
+
+    LOCAL PROCEDURE CreateTestOptionItemAttributes@1();
+    VAR
+      ItemAttribute@1001 : Record 7500;
+    BEGIN
+      ItemAttribute.DELETEALL;
+      CreateTestOptionItemAttribute;
+      CreateTestOptionItemAttribute;
+    END;
+
+    LOCAL PROCEDURE CreateTestIntegerItemAttributes@50();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+    BEGIN
+      ItemAttribute.DELETEALL;
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer,'');
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Integer,LibraryUtility.GenerateGUID);
+    END;
+
+    LOCAL PROCEDURE CreateTestDecimalItemAttributes@51();
+    VAR
+      ItemAttribute@1000 : Record 7500;
+    BEGIN
+      ItemAttribute.DELETEALL;
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Decimal,'');
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Decimal,LibraryUtility.GenerateGUID);
+    END;
+
+    LOCAL PROCEDURE CreateTestOptionItemAttribute@2();
+    VAR
+      ItemAttribute@1002 : Record 7500;
+      ItemAttributeValue@1003 : Record 7501;
+    BEGIN
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Option,'');
+
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LOWERCASE(LibraryUtility.GenerateGUID));
+      LibraryInventory.CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,LOWERCASE(LibraryUtility.GenerateGUID));
+    END;
+
+    LOCAL PROCEDURE CreateItemsWithConsecutiveNosAndAttributes@98(VAR ItemNo@1003 : ARRAY [5] OF Code[20];VAR ItemAttributeValue@1002 : Record 7501);
+    VAR
+      Item@1001 : Record 27;
+      ItemAttribute@1000 : Record 7500;
+      TypeHelper@1005 : Codeunit 10;
+      i@1004 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(ItemNo) DO
+        ItemNo[i] := 'A0000' + FORMAT(i);
+
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Text);
+
+      CreateSimpleItem(Item,ItemNo[1]);
+      CreateSimpleItem(Item,ItemNo[2]);
+      SetItemAttributeValue(Item,ItemAttributeValue);
+      CreateSimpleItem(Item,ItemNo[3]);
+      CreateSimpleItem(Item,ItemNo[4]);
+      SetItemAttributeValue(Item,ItemAttributeValue);
+
+      FOR i := 1 TO TypeHelper.GetMaxNumberOfParametersInSQLQuery + 100 DO
+        CreateSimpleItemWithNextNoAndSetItemAttributeValue(Item,ItemNo[5],ItemAttributeValue);
+
+      CreateSimpleItem(Item,INCSTR(ItemNo[5]));
+    END;
+
+    LOCAL PROCEDURE CreateItemsWithNonConsecutiveNosAndAttributes@110(VAR ItemNo@1003 : ARRAY [3] OF Code[20];VAR ItemAttributeValue@1002 : Record 7501);
+    VAR
+      Item@1001 : Record 27;
+      ItemAttribute@1000 : Record 7500;
+      TypeHelper@1005 : Codeunit 10;
+      i@1004 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(ItemNo) DO
+        ItemNo[i] := 'A0000' + FORMAT(i - 1);
+
+      CreateItemAttributeValues(ItemAttributeValue,1,ItemAttribute.Type::Text);
+
+      CreateSimpleItemWithNextNo(Item,ItemNo[1]);
+      CreateSimpleItemWithNextNoAndSetItemAttributeValue(Item,ItemNo[2],ItemAttributeValue);
+
+      FOR i := 1 TO TypeHelper.GetMaxNumberOfParametersInSQLQuery + 100 DO BEGIN
+        CreateSimpleItemWithNextNo(Item,ItemNo[3]);
+        CreateSimpleItemWithNextNoAndSetItemAttributeValue(Item,ItemNo[3],ItemAttributeValue);
+      END;
+
+      CreateSimpleItem(Item,INCSTR(ItemNo[3]));
+    END;
+
+    LOCAL PROCEDURE CheckOptionItemAttributeValues@15(VAR ItemAttribute@1001 : Record 7500);
+    VAR
+      ItemAttributeValue@1002 : Record 7501;
+      ItemAttributes@1000 : TestPage 7500;
+      ItemAttributeCard@1004 : TestPage 7503;
+      expectedValue@1003 : Text;
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttribute.ID);
+      ItemAttributes.OPENVIEW;
+      ItemAttributes.GOTORECORD(ItemAttribute);
+      ItemAttributeCard.OPENVIEW;
+      ItemAttributeCard.GOTORECORD(ItemAttribute);
+      ItemAttributeValue.FINDSET;
+      REPEAT
+        IF expectedValue <> '' THEN
+          expectedValue += ',';
+        expectedValue += ItemAttributeValue.Value;
+      UNTIL ItemAttributeValue.NEXT = 0;
+      ItemAttributes.Values.ASSERTEQUALS(expectedValue);
+      ItemAttributeCard.Values.ASSERTEQUALS(expectedValue);
+      ItemAttributes.CLOSE;
+      ItemAttributeCard.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FindItemAttributeValue@103(VAR ItemAttributeValue@1000 : Record 7501;ItemAttributeID@1001 : Integer;AttributeValue@1002 : Text);
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeID);
+      ItemAttributeValue.SETRANGE(Value,AttributeValue);
+      ItemAttributeValue.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE InsertOptionItemAttributeValueTranslation@34(Language@1000 : Record 8;ItemAttribute@1001 : Record 7500;ItemAttributeValue@1002 : Record 7501) TranslatedName : Text[250];
+    VAR
+      ItemAttrValueTranslation@1005 : Record 7503;
+    BEGIN
+      ItemAttrValueTranslation.INIT;
+      ItemAttrValueTranslation."Language Code" := Language.Code;
+      ItemAttrValueTranslation."Attribute ID" := ItemAttribute.ID;
+      ItemAttrValueTranslation.ID := ItemAttributeValue.ID;
+      TranslatedName := LibraryUtility.GenerateGUID;
+      ItemAttrValueTranslation.Name := TranslatedName;
+      ItemAttrValueTranslation.INSERT;
+    END;
+
+    LOCAL PROCEDURE SetCategoryAttributeValue@76(ItemCategoryCode@1001 : Code[20]);
+    VAR
+      ItemCategoryCard@1000 : TestPage 5733;
+    BEGIN
+      ItemCategoryCard.OPENEDIT;
+      ItemCategoryCard.GOTOKEY(ItemCategoryCode);
+      ItemCategoryCard.Attributes.FIRST;
+      ItemCategoryCard.Attributes.Value.SETVALUE(LibraryUtility.GenerateGUID);
+      ItemCategoryCard.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SetItemAttributesViaItemCard@9(VAR ItemCard@1000 : TestPage 30;VAR ItemAttribute@1001 : Record 7500;VAR ItemAttributeValue@1002 : Text);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemAttribute);
+      LibraryVariableStorage.Enqueue(ItemAttributeValue);
+      ItemCard.Attributes.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SetItemAttributesViaItemList@5(VAR ItemList@1000 : TestPage 31;VAR ItemAttribute@1001 : Record 7500;VAR ItemAttributeValue@1002 : Text);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemAttribute);
+      LibraryVariableStorage.Enqueue(ItemAttributeValue);
+      ItemList.Attributes.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SetItemAttributeValue@40(Item@1000 : Record 27;ItemAttributeValue@1001 : Record 7501);
+    VAR
+      ItemAttributeValueMapping@1002 : Record 7505;
+    BEGIN
+      ItemAttributeValueMapping.INIT;
+      ItemAttributeValueMapping.VALIDATE("No.",Item."No.");
+      ItemAttributeValueMapping.VALIDATE("Table ID",DATABASE::Item);
+      ItemAttributeValueMapping.VALIDATE("Item Attribute ID",ItemAttributeValue."Attribute ID");
+      ItemAttributeValueMapping.VALIDATE("Item Attribute Value ID",ItemAttributeValue.ID);
+      ItemAttributeValueMapping.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE InvokeFindByAttributes@55(VAR ItemList@1000 : TestPage 31;VAR ItemAttributeValue@1001 : Record 7501);
+    VAR
+      ItemAttribute@1002 : Record 7500;
+    BEGIN
+      ItemList.OPENVIEW;
+      LibraryVariableStorage.Enqueue(ItemAttributeValue.COUNT);
+      IF ItemAttributeValue.FINDSET THEN
+        REPEAT
+          ItemAttribute.GET(ItemAttributeValue."Attribute ID");
+          LibraryVariableStorage.Enqueue(ItemAttribute.Name);
+          LibraryVariableStorage.Enqueue(ItemAttributeValue.Value);
+        UNTIL ItemAttributeValue.NEXT = 0;
+
+      ItemList.FilterByAttributes.INVOKE;
+    END;
+
+    LOCAL PROCEDURE InvokeItemAttributesEditor@105(ItemNo@1002 : Code[20]) : Text;
+    VAR
+      ItemCard@1001 : TestPage 30;
+      NewAttributeValue@1000 : Text;
+    BEGIN
+      ItemCard.OPENVIEW;
+      ItemCard.GOTOKEY(ItemNo);
+
+      NewAttributeValue := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(NewAttributeValue);
+      ItemCard.Attributes.INVOKE;
+
+      EXIT(NewAttributeValue);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyAssistEditFilterItemAttributesHandler@62(VAR FilterItemsbyAttribute@1000 : TestPage 7506);
+    BEGIN
+      FilterItemsbyAttribute.NEW;
+      FilterItemsbyAttribute.Attribute.SETVALUE(LibraryVariableStorage.PeekText(1));
+      FilterItemsbyAttribute.Value.ASSISTEDIT;
+
+      Assert.AreEqual(LibraryVariableStorage.DequeueText,FilterItemsbyAttribute.Value.VALUE,'Wrong filter was set');
+    END;
+
+    LOCAL PROCEDURE VerifyAttributeMappingCount@77(AttributeID@1001 : Integer;AttrValueID@1002 : Integer;ExpectedCount@1003 : Integer);
+    VAR
+      ItemAttributeValueMapping@1000 : Record 7505;
+    BEGIN
+      ItemAttributeValueMapping.SETRANGE("Item Attribute ID",AttributeID);
+      ItemAttributeValueMapping.SETRANGE("Item Attribute Value ID",AttrValueID);
+      Assert.AreEqual(ExpectedCount,ItemAttributeValueMapping.COUNT,'');
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@25(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    VAR
+      ExpectedQuestion@1002 : Text;
+    BEGIN
+      ExpectedQuestion := LibraryVariableStorage.DequeueText;
+      Assert.AreEqual(ExpectedQuestion,Question,'');
+      Reply := LibraryVariableStorage.DequeueBoolean;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@70(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemAttributeValueListHandler@7(VAR ItemAttributeValueEditor@1000 : TestPage 7510);
+    VAR
+      ItemAttribute@1003 : Record 7500;
+      ItemAttributeVar@1001 : Variant;
+      ItemAttributeValueVar@1002 : Variant;
+      ItemAttributeValue@1004 : Text;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ItemAttributeVar);
+      LibraryVariableStorage.Dequeue(ItemAttributeValueVar);
+      ItemAttribute := ItemAttributeVar;
+      ItemAttributeValue := ItemAttributeValueVar;
+      ItemAttributeValueEditor.ItemAttributeValueList.NEW;
+      ItemAttributeValueEditor.ItemAttributeValueList."Attribute Name".SETVALUE(ItemAttribute.Name);
+      ItemAttributeValueEditor.ItemAttributeValueList.Value.SETVALUE(ItemAttributeValue);
+      ItemAttributeValueEditor.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CloseItemAttributeValueListHandler@56(VAR ItemAttributeValueEditor@1000 : TestPage 7510);
+    VAR
+      ItemAttribute@1003 : Record 7500;
+      ItemAttributeVar@1001 : Variant;
+      ItemAttributeValueVar@1002 : Variant;
+      ItemAttributeValue@1004 : Text;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ItemAttributeVar);
+      LibraryVariableStorage.Dequeue(ItemAttributeValueVar);
+      ItemAttribute := ItemAttributeVar;
+      ItemAttributeValue := ItemAttributeValueVar;
+      ItemAttributeValueEditor.ItemAttributeValueList.NEW;
+      ItemAttributeValueEditor.ItemAttributeValueList."Attribute Name".SETVALUE(ItemAttribute.Name);
+      ItemAttributeValueEditor.ItemAttributeValueList.Value.SETVALUE(ItemAttributeValue);
+      ItemAttributeValueEditor.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemAttributeValueSetBlockedAttributeError@32(VAR ItemAttributeValueEditor@1000 : TestPage 7510);
+    VAR
+      ItemAttribute@1003 : Record 7500;
+      ItemAttributeVar@1001 : Variant;
+      ItemAttributeValueVar@1002 : Variant;
+      ItemAttributeValue@1004 : Text;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ItemAttributeVar);
+      LibraryVariableStorage.Dequeue(ItemAttributeValueVar);
+      ItemAttribute := ItemAttributeVar;
+      ItemAttributeValue := ItemAttributeValueVar;
+      ItemAttributeValueEditor.ItemAttributeValueList.NEW;
+      ASSERTERROR ItemAttributeValueEditor.ItemAttributeValueList."Attribute Name".SETVALUE(ItemAttribute.Name);
+      Assert.ExpectedError(STRSUBSTNO(AttributeBlockedErr,ItemAttribute.Name));
+      ASSERTERROR ItemAttributeValueEditor.ItemAttributeValueList.Value.SETVALUE(ItemAttributeValue);
+      ItemAttributeValueEditor.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemAttributeValueSetBlockedAttributeValueError@13(VAR ItemAttributeValueEditor@1000 : TestPage 7510);
+    VAR
+      ItemAttribute@1004 : Record 7500;
+      ItemAttributeVar@1002 : Variant;
+      ItemAttributeValueVar@1001 : Variant;
+      ItemAttributeValue@1003 : Text;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ItemAttributeVar);
+      LibraryVariableStorage.Dequeue(ItemAttributeValueVar);
+      ItemAttribute := ItemAttributeVar;
+      ItemAttributeValue := ItemAttributeValueVar;
+      ItemAttributeValueEditor.ItemAttributeValueList.NEW;
+      ItemAttributeValueEditor.ItemAttributeValueList."Attribute Name".SETVALUE(ItemAttribute.Name);
+      ASSERTERROR ItemAttributeValueEditor.ItemAttributeValueList.Value.SETVALUE(ItemAttributeValue);
+      Assert.ExpectedError(STRSUBSTNO(AttributeValueBlockedErr,ItemAttributeValue));
+      ItemAttributeValueEditor.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemAttributeValueChangeValueEditor@75(VAR ItemAttributeValueEditor@1000 : TestPage 7510);
+    BEGIN
+      ItemAttributeValueEditor.ItemAttributeValueList.Value.SETVALUE(LibraryVariableStorage.DequeueText);
+      ItemAttributeValueEditor.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE FilterItemAttributesHandler@39(VAR FilterItemsbyAttribute@1000 : TestPage 7506);
+    VAR
+      NumberOfParameters@1001 : Integer;
+      I@1004 : Integer;
+    BEGIN
+      NumberOfParameters := LibraryVariableStorage.DequeueInteger;
+      FOR I := 1 TO NumberOfParameters DO BEGIN
+        FilterItemsbyAttribute.NEW;
+        FilterItemsbyAttribute.Attribute.SETVALUE(LibraryVariableStorage.DequeueText);
+        FilterItemsbyAttribute.Value.SETVALUE(LibraryVariableStorage.DequeueText);
+      END;
+
+      FilterItemsbyAttribute.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AssistEditFilterItemAttributesHandler@64(VAR FilterItemsAssistEdit@1000 : TestPage 7507);
+    VAR
+      ItemAttribute@1002 : Record 7500;
+      AttributeName@1001 : Text;
+    BEGIN
+      AttributeName := LibraryVariableStorage.DequeueText;
+      ItemAttribute.SETRANGE(Name,AttributeName);
+      ItemAttribute.FINDFIRST;
+
+      CASE ItemAttribute.Type OF
+        ItemAttribute.Type::Decimal,ItemAttribute.Type::Integer:
+          BEGIN
+            FilterItemsAssistEdit.NumericConditions.SETVALUE(1); // Range
+            FilterItemsAssistEdit.NumericValue.SETVALUE(LibraryVariableStorage.DequeueText);
+            FilterItemsAssistEdit.MaxNumericValue.SETVALUE(LibraryVariableStorage.DequeueText);
+          END;
+        ItemAttribute.Type::Text:
+          BEGIN
+            FilterItemsAssistEdit.TextConditions.SETVALUE(2); // Starts with
+            FilterItemsAssistEdit.TextValue.SETVALUE(LibraryVariableStorage.DequeueText);
+          END;
+      END;
+
+      FilterItemsAssistEdit.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SelectOptionValueFilterItemAttributesHandler@66(VAR SelectItemAttributeValue@1000 : TestPage 7508);
+    BEGIN
+      LibraryVariableStorage.DequeueText;
+      SelectItemAttributeValue.CANCEL.INVOKE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@99(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

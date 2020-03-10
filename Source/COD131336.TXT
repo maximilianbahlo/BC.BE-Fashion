@@ -1,0 +1,30 @@
+﻿OBJECT Codeunit 131336 ERM PE Source test moq
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    TableNo=1220;
+    SingleInstance=Yes;
+    OnRun=VAR
+            TempBlob@1000 : Record 99008535;
+          BEGIN
+            TempBlob.FINDLAST;
+            "File Name" := STRSUBSTNO('ERM PE Source test moq (Key = %1)',TempBlob."Primary Key");
+            TempBlob.CALCFIELDS(Blob);
+            "File Content" := TempBlob.Blob;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

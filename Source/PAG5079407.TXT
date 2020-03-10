@@ -1,0 +1,283 @@
+﻿OBJECT Page 5079407 Contact Selector
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontakt auswählen;
+               ENU=Contact Selector];
+    SourceTable=Table5079394;
+    PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 FashionSetup_GT.GET;
+
+                 RESET;
+                 Count_G:=CurrPage.Subform.PAGE.FilterReset();
+
+                 SearchCriterion_G        := 1;
+                 RespectTallSmall_G  := FALSE;
+                 ParaTallSmall_G := '@';
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=A&lle anzeigen;
+                                 ENU=&Reset];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RESET;
+                                 Count_G := CurrPage.Subform.PAGE.FilterReset();
+                               END;
+                                }
+      { 29      ;1   ;Action    ;
+                      CaptionML=[DEU=&Karte;
+                                 ENU=&Card];
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.Subform.PAGE.ShowCard();
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren&karte errichten;
+                                 ENU=&Create Customer No.];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CustNo_G := CurrPage.Subform.PAGE.GetCustomer();
+                                 IF CustNo_G = '' THEN BEGIN
+                                   CurrPage.Subform.PAGE.RunCreateCustomer();
+                                   CustNo_G := CurrPage.Subform.PAGE.GetCustomer();
+                                 END;
+                                 IF CustNo_G <> '' THEN BEGIN
+                                   Customer_GT.SETRANGE("No.",CustNo_G);
+                                   IF Customer_GT.FIND('-') THEN
+                                     PAGE.RUNMODAL(PAGE::"Customer Card",Customer_GT);
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 38      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=&Neuer  Kontakt;
+                                 ENU=&New Contact];
+                      OnAction=BEGIN
+                                 IF GETFILTER("Name Filter")='' THEN
+                                   ERROR(Text5079200_G);
+                                 IF GETFILTER("First Name Filter")='' THEN
+                                   ERROR(Text5079201_G);
+                                 IF GETFILTER("City Filter")='' THEN
+                                   ERROR(Text5079202_G);
+                                 IF GETFILTER("Post Code Filter")='' THEN
+                                   ERROR(Text5079203_G);
+                                 IF GETFILTER("Street Filter")='' THEN
+                                   ERROR(Text5079204_G);
+
+                                 Contact_GT.INIT;
+                                 Contact_GT.INSERT(TRUE);
+                                 Contact_GT.Surname := GETFILTER("Name Filter");
+                                 Contact_GT."First Name" := GETFILTER("First Name Filter");
+                                 Contact_GT.VALIDATE(Name,DELCHR(GETFILTER("Name Filter")+', '+GETFILTER("First Name Filter"),'>',', '));
+                                 Contact_GT.Address := GETFILTER("Street Filter");
+                                 Contact_GT.City := GETFILTER("City Filter");
+                                 Contact_GT."Post Code" := GETFILTER("Post Code Filter");
+                                 Contact_GT.MODIFY;
+
+                                 MESSAGE(Text5079205_G);
+                               END;
+                                }
+      { 14      ;2   ;Separator  }
+      { 17      ;2   ;Action    ;
+                      CaptionML=[DEU=Neuer &Auftrag;
+                                 ENU=New &Order];
+                      OnAction=BEGIN
+                                 CustNo_G := CurrPage.Subform.PAGE.GetCustomer();
+
+                                 IF CustNo_G = '' THEN BEGIN
+                                   CurrPage.Subform.PAGE.RunCreateCustomer();
+                                   Contact_GT.GET(CurrPage.Subform.PAGE.GetContact);
+                                   CustNo_G := CurrPage.Subform.PAGE.GetCustomer();
+                                 END;
+                                 COMMIT;
+
+
+                                 Contact_GT.GET(CurrPage.Subform.PAGE.GetContact);
+                                 CustNo_G := Contact_GT."No.";
+                                 CLEAR(SalesHeader_GT);
+                                 SalesHeader_GT.RESET;
+                                 SalesHeader_GT.INIT;
+                                 SalesHeader_GT."Document Type" := SalesHeader_GT."Document Type"::Order;
+                                 SalesHeader_GT.INSERT(TRUE);
+                                 COMMIT;
+                                 SalesHeader_GT.VALIDATE(SalesHeader_GT."Sell-to Customer No.",Contact_GT."Customer No.");
+                                 SalesHeader_GT.MODIFY;
+                                 COMMIT;
+                                 PAGE.RUNMODAL(PAGE::"Fashion Sales Order",SalesHeader_GT);
+                                 COMMIT;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group      }
+
+    { 9   ;2   ;Field     ;
+                SourceExpr="Customer No. Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterungNo(GETFILTER("Customer No. Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Name Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterName(GETFILTER("Name Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="First Name Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterFirstName(GETFILTER("First Name Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="Post Code Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterPostCode(GETFILTER("Post Code Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="City Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterCity(GETFILTER("City Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Street Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterSteet(GETFILTER("Street Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Country Filter";
+                OnValidate=BEGIN
+                             CurrPage.Subform.PAGE.FilterCountry(GETFILTER("Country Filter"),ParaTallSmall_G,SearchCriterion_G);
+                           END;
+                            }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=S&uchen nach;
+                           ENU=Find &What];
+                OptionCaptionML=[DEU=Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen;
+                                 ENU=Whole Field,Beginning of Field,Any Part of Field];
+                SourceExpr=SearchCriterion_G;
+                OnValidate=BEGIN
+                             IF SearchCriterion_G = SearchCriterion_G::"Teil des Feldinhaltes suchen" THEN
+                               TeildesFeldinhaSearchCriterion;
+                             IF SearchCriterion_G = SearchCriterion_G::"Am Beginn des Feldes" THEN
+                               AmBeginndesFeldSearchCriterion;
+                             IF SearchCriterion_G = SearchCriterion_G::"Nur ganzes Feld suchen" THEN
+                               NurganzesFeldsuSearchCriterion;
+                           END;
+                            }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Groß- Kleinschreibung beachten;
+                           ENU=Match &Case];
+                SourceExpr=RespectTallSmall_G;
+                OnValidate=BEGIN
+                             IF RespectTallSmall_G THEN
+                               ParaTallSmall_G := ''
+                             ELSE
+                               ParaTallSmall_G := '@';
+                             ResetHeader();
+                             CurrPage.Subform.PAGE.FilterReset();
+                           END;
+                            }
+
+    { 21  ;1   ;Part      ;
+                Name=Subform;
+                SubPageView=SORTING(Name,First Name,City,Post Code);
+                PagePartID=Page5079408 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Customer_GT@1117300000 : Record 18;
+      SalesHeader_GT@1002 : Record 36;
+      Contact_GT@1003 : Record 5050;
+      FashionSetup_GT@1006 : Record 5079200;
+      Count_G@1016 : Integer;
+      Text5079200_G@1017 : TextConst 'DEU=Name fehlt.;ENU=Name is missing.';
+      Text5079201_G@1018 : TextConst 'DEU=Vorname fehlt.;ENU=First Name is missing.';
+      Text5079202_G@1019 : TextConst 'DEU=Ort fehlt.;ENU=City is missing.';
+      Text5079203_G@1020 : TextConst 'DEU=PLZ fehlt.;ENU=Post Code is missing.';
+      Text5079204_G@1021 : TextConst 'DEU=Straße fehlt.;ENU=Street is missing.';
+      Text5079205_G@1022 : TextConst 'DEU=Neue Adresse % errichtet.;ENU=New Address % created.';
+      SearchCriterion_G@1000 : 'Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen';
+      RespectTallSmall_G@1023 : Boolean;
+      ParaTallSmall_G@1024 : Code[1];
+      CustNo_G@1117300001 : Code[20];
+
+    PROCEDURE ResetHeader@1();
+    BEGIN
+      RESET;
+    END;
+
+    LOCAL PROCEDURE NurganzesFeldsuSearchCriterion@19069720();
+    BEGIN
+      ResetHeader();
+      CurrPage.Subform.PAGE.FilterReset();
+    END;
+
+    LOCAL PROCEDURE AmBeginndesFeldSearchCriterion@19049395();
+    BEGIN
+      ResetHeader();
+      CurrPage.Subform.PAGE.FilterReset();
+    END;
+
+    LOCAL PROCEDURE TeildesFeldinhaSearchCriterion@19058569();
+    BEGIN
+      ResetHeader();
+      CurrPage.Subform.PAGE.FilterReset();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,816 @@
+﻿OBJECT Codeunit 132217 Library - Lower Permissions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 232=rimd;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PermissionTestHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.PermissionTestHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.PermissionTestHelper";
+      StartedLogging@1012 : Boolean;
+      HasChangedPermissionsBelowO365Full@1009 : Boolean;
+      XO365FULLTxt@1051 : TextConst 'ENU=D365 Full Access';
+      XCUSTOMERVIEWTxt@1049 : TextConst 'ENU=D365 Customer, View';
+      XCUSTOMEREDITTxt@1047 : TextConst 'ENU=D365 Customer, Edit';
+      XITEMVIEWTxt@1045 : TextConst 'ENU=D365 Item, View';
+      XITEMEDITTxt@1043 : TextConst 'ENU=D365 Item, Edit';
+      XSALESDOCCREATETxt@1041 : TextConst 'ENU=D365 Sales Doc, Edit';
+      XSALESDOCPOSTTxt@1039 : TextConst 'ENU=D365 Sales Doc, Post';
+      XBASICTxt@1037 : TextConst 'ENU=D365 Basic';
+      XSETUPTxt@1035 : TextConst 'ENU=D365 Setup';
+      XACCOUNTSRECEIVABLETxt@1033 : TextConst 'ENU=D365 Acc. Receivable';
+      XBANKINGTxt@1031 : TextConst 'ENU=D365 Banking';
+      XFINANCIALREPORTSTxt@1029 : TextConst 'ENU=D365 Financial Rep.';
+      XJOURNALSEDITTxt@1027 : TextConst 'ENU=D365 Journals, Edit';
+      XJOURNALSPOSTTxt@1025 : TextConst 'ENU=D365 Journals, Post';
+      XACCOUNTSPAYABLETxt@1023 : TextConst 'ENU=D365 Acc. Payable';
+      XVENDORVIEWTxt@1021 : TextConst 'ENU=D365 Vendor, View';
+      XVENDOREDITTxt@1019 : TextConst 'ENU=D365 Vendor, Edit';
+      XSECURITYTxt@1017 : TextConst '@@@={Locked};ENU=Security';
+      XPURCHDOCCREATETxt@1015 : TextConst 'ENU=D365 Purch Doc, Edit';
+      XPURCHDOCPOSTTxt@1013 : TextConst 'ENU=D365 Purch Doc, Post';
+      XTestPermissionSetTxt@1038 : TextConst 'ENU=Test Tables';
+      XLOCALTxt@1001 : TextConst 'ENU=LOCAL';
+      XDYNCRMMGTTxt@1002 : TextConst 'ENU=D365 Dyn CRM Mgt';
+      XRMCONTEDITTxt@1003 : TextConst 'ENU=RM-CONT, Edit';
+      XFIXEDASSETSSETUPTxt@1004 : TextConst 'ENU=D365 FA, Setup';
+      XFIXEDASSETSVIEWTxt@1005 : TextConst 'ENU=D365 FA, View';
+      XFIXEDASSETSEDITTxt@1006 : TextConst 'ENU=D365 FA, Edit';
+      XBASICHRSETUPTxt@1018 : TextConst 'ENU=D365 HR, Setup';
+      XBASICHRVIEWTxt@1016 : TextConst 'ENU=D365 HR, View';
+      XBASICHREDITTxt@1011 : TextConst 'ENU=D365 HR, Edit';
+      XCASHFLOWTxt@1007 : TextConst 'ENU=D365 Cash Flow';
+      XD365BUSFULLTxt@1091 : TextConst 'ENU=D365 Bus Full Access';
+      XD365BusinessPremiumTxt@1110 : TextConst '@@@={Locked};ENU=D365 BUS PREMIUM';
+      XD365EXTENSIONMGTTxt@1088 : TextConst 'ENU=D365 Extension Mgt';
+      XTEAMMEMBERTxt@1014 : TextConst 'ENU=D365 Team Member';
+      XREADTxt@1010 : TextConst 'ENU=D365 Read';
+      XOPPMGTTxt@1008 : TextConst 'ENU=D365 Opportunity MGT';
+      XINVENTORYSETUPTxt@1060 : TextConst 'ENU=D365 Inv, Setup';
+      XINVENTORYCREATETxt@1061 : TextConst 'ENU=D365 Inv Doc, Create';
+      XINVENTORYPOSTTxt@1062 : TextConst 'ENU=D365 Inv Doc, Post';
+      IntercompanyPostingsSetupTok@1030 : TextConst '@@@={Locked};ENU=D365 IC, SETUP';
+      IntercompanyPostingsViewTok@1026 : TextConst '@@@={Locked};ENU=D365 IC, VIEW';
+      IntercompanyPostingsEditTok@1022 : TextConst '@@@={Locked};ENU=D365 IC, EDIT';
+      CostAccountingSetupTok@1020 : TextConst '@@@={Locked};ENU=D365 COSTACC, SETUP';
+      CostAccountingEditTok@1024 : TextConst '@@@={Locked};ENU=D365 COSTACC, EDIT';
+      CostAccountingViewTok@1028 : TextConst '@@@={Locked};ENU=D365 COSTACC, VIEW';
+      GlobalDimMgtTok@1032 : TextConst '@@@={Locked};ENU=D365 GLOBAL DIM MGT';
+      JobsEditTok@1034 : TextConst '@@@={Locked};ENU=D365 JOBS, EDIT';
+      InvtPickPutawayMovementTxt@1064 : TextConst 'ENU=WM-R/PA/A/P/S, POST';
+      WhseMgtActivitiesTxt@1036 : TextConst 'ENU=WM-PERIODIC';
+      BasicISVTok@1040 : TextConst '@@@={Locked};ENU=D365 BASIC ISV';
+      XSalesQOIRCTok@1089 : TextConst 'ENU=S&R-Q/O/I/R/C';
+      XSalesQOIRCPostTok@1090 : TextConst 'ENU=S&R-Q/O/I/R/C, POST';
+      D365ServiceMgtTxt@1042 : TextConst 'ENU=D365PREM SMG, VIEW';
+
+    [External]
+    PROCEDURE AddTestObjectsToTestPermissionSet@41();
+    VAR
+      PermissionSet@1002 : Record 2000000004;
+      Permission@1000 : Record 2000000005;
+      TestObject@1001 : Record 2000000001;
+      PermissionManager@1003 : Codeunit 9002;
+    BEGIN
+      IF PermissionSet.GET(XTestPermissionSetTxt) THEN
+        EXIT; // Permission set has already been created
+
+      PermissionSet.INIT;
+      PermissionSet."Role ID" := XTestPermissionSetTxt;
+      IF PermissionSet.INSERT THEN;
+
+      TestObject.SETRANGE(Type,TestObject.Type::TableData);
+      TestObject.SETRANGE(ID,130000,149999);
+      IF TestObject.FINDSET THEN
+        REPEAT
+          Permission.INIT;
+          Permission."Role ID" := XTestPermissionSetTxt;
+          Permission."Object Type" := TestObject.Type;
+          Permission."Object ID" := TestObject.ID;
+          IF Permission.INSERT THEN;
+        UNTIL TestObject.NEXT = 0;
+      PermissionManager.UpdateHashForPermissionSet(PermissionSet."Role ID");
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE AddExtensionsPermissions@15();
+    VAR
+      LibraryExtensionPerm@1000 : Codeunit 130800;
+    BEGIN
+      LibraryExtensionPerm.InsertExtensionPermissions;
+    END;
+
+    [External]
+    PROCEDURE StartLoggingNAVPermissions@2(PermissionSetRoleID@1000 : Code[20]);
+    BEGIN
+      IF ISNULL(PermissionTestHelper) THEN
+        PermissionTestHelper := PermissionTestHelper.PermissionTestHelper;
+      StartedLogging := TRUE;
+      HasChangedPermissionsBelowO365Full := FALSE;
+      PushPermissionSet(PermissionSetRoleID);
+    END;
+
+    [External]
+    PROCEDURE StopLoggingNAVPermissions@3();
+    BEGIN
+      StartedLogging := FALSE;
+      PermissionTestHelper.Dispose;
+      CLEAR(PermissionTestHelper);
+    END;
+
+    [External]
+    PROCEDURE HasChangedPermissions@24() : Boolean;
+    BEGIN
+      EXIT(HasChangedPermissionsBelowO365Full);
+    END;
+
+    [External]
+    PROCEDURE SetO365Basic@8();
+    BEGIN
+      PushPermissionSet(XBASICTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365Full@1();
+    BEGIN
+      PushPermissionSet(XO365FULLTxt);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerView@29();
+    BEGIN
+      PushPermissionSet(XCUSTOMERVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetCustomerEdit@28();
+    BEGIN
+      PushPermissionSet(XCUSTOMEREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetItemView@27();
+    BEGIN
+      PushPermissionSet(XITEMVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetItemEdit@58();
+    BEGIN
+      PushPermissionSet(XITEMEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetSalesDocsCreate@38();
+    BEGIN
+      PushPermissionSet(XSALESDOCCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE SetPurchDocsCreate@21();
+    BEGIN
+      PushPermissionSet(XPURCHDOCCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE SetSalesDocsPost@20();
+    BEGIN
+      PushPermissionSet(XSALESDOCPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetPurchDocsPost@37();
+    BEGIN
+      PushPermissionSet(XPURCHDOCPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365Setup@36();
+    BEGIN
+      PushPermissionSet(XSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE SetAccountReceivables@35();
+    BEGIN
+      PushPermissionSet(XACCOUNTSRECEIVABLETxt);
+    END;
+
+    [External]
+    PROCEDURE SetBanking@34();
+    BEGIN
+      PushPermissionSet(XBANKINGTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365CashFlow@14();
+    BEGIN
+      PushPermissionSet(XCASHFLOWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetFinancialReporting@33();
+    BEGIN
+      PushPermissionSet(XFINANCIALREPORTSTxt);
+    END;
+
+    [External]
+    PROCEDURE SetJournalsPost@32();
+    BEGIN
+      PushPermissionSet(XJOURNALSPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetJournalsEdit@31();
+    BEGIN
+      PushPermissionSet(XJOURNALSEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetAccountPayables@30();
+    BEGIN
+      PushPermissionSet(XACCOUNTSPAYABLETxt);
+    END;
+
+    [External]
+    PROCEDURE SetVendorView@39();
+    BEGIN
+      PushPermissionSet(XVENDORVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetVendorEdit@26();
+    BEGIN
+      PushPermissionSet(XVENDOREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetSecurity@64();
+    BEGIN
+      PushPermissionSet(XSECURITYTxt);
+    END;
+
+    [External]
+    PROCEDURE SetOutsideO365Scope@13();
+    BEGIN
+      PushPermissionSet('SUPER');
+    END;
+
+    [External]
+    PROCEDURE SetLocal@97();
+    BEGIN
+      PushPermissionSet(XLOCALTxt);
+    END;
+
+    [External]
+    PROCEDURE SetCRMManagement@66();
+    BEGIN
+      PushPermissionSet(XDYNCRMMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetInvoiceApp@87();
+    BEGIN
+      // Set the permission set used for Invoicing App
+      SetO365BusFull;
+    END;
+
+    [External]
+    PROCEDURE AddO365Basic@16();
+    BEGIN
+      AddPermissionSet(XBASICTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365Full@57();
+    BEGIN
+      AddPermissionSet(XO365FULLTxt);
+    END;
+
+    [External]
+    PROCEDURE AddCustomerView@56();
+    BEGIN
+      AddPermissionSet(XCUSTOMERVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE AddCustomerEdit@55();
+    BEGIN
+      AddPermissionSet(XCUSTOMEREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddItemView@54();
+    BEGIN
+      AddPermissionSet(XITEMVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE AddItemCreate@61();
+    BEGIN
+      AddPermissionSet(XITEMEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddSalesDocsCreate@53();
+    BEGIN
+      AddPermissionSet(XSALESDOCCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE AddPurchDocsCreate@19();
+    BEGIN
+      AddPermissionSet(XPURCHDOCCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE AddPurchDocsPost@18();
+    BEGIN
+      AddPermissionSet(XPURCHDOCPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddSalesDocsPost@52();
+    BEGIN
+      AddPermissionSet(XSALESDOCPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365Setup@51();
+    BEGIN
+      AddPermissionSet(XSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE AddAccountReceivables@49();
+    BEGIN
+      AddPermissionSet(XACCOUNTSRECEIVABLETxt);
+    END;
+
+    [External]
+    PROCEDURE AddBanking@48();
+    BEGIN
+      AddPermissionSet(XBANKINGTxt);
+    END;
+
+    [External]
+    PROCEDURE AddFinancialReporting@47();
+    BEGIN
+      AddPermissionSet(XFINANCIALREPORTSTxt);
+    END;
+
+    [External]
+    PROCEDURE AddJournalsPost@46();
+    BEGIN
+      AddPermissionSet(XJOURNALSPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddJournalsEdit@45();
+    BEGIN
+      AddPermissionSet(XJOURNALSEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddAccountPayables@44();
+    BEGIN
+      AddPermissionSet(XACCOUNTSPAYABLETxt);
+    END;
+
+    [External]
+    PROCEDURE AddVendorView@43();
+    BEGIN
+      AddPermissionSet(XVENDORVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE AddVendorEdit@42();
+    BEGIN
+      AddPermissionSet(XVENDOREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddSecurity@65();
+    BEGIN
+      AddPermissionSet(XSECURITYTxt);
+    END;
+
+    [External]
+    PROCEDURE AddLocal@98();
+    BEGIN
+      AddPermissionSet(XLOCALTxt);
+    END;
+
+    [External]
+    PROCEDURE AddCRMManagement@67();
+    BEGIN
+      AddPermissionSet(XDYNCRMMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddRMContEdit@4();
+    BEGIN
+      AddPermissionSet(XRMCONTEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE PushPermissionSet@10(PermissionSetRoleID@1000 : Code[20]);
+    BEGIN
+      PushPermissionSetInternal(PermissionSetRoleID,TRUE);
+    END;
+
+    [External]
+    PROCEDURE PushPermissionSetWithoutDefaults@95(PermissionSetRoleID@1000 : Code[20]);
+    BEGIN
+      PushPermissionSetInternal(PermissionSetRoleID,FALSE);
+    END;
+
+    LOCAL PROCEDURE PushPermissionSetInternal@96(PermissionSetRoleID@1000 : Code[20];AddDefaults@1001 : Boolean);
+    BEGIN
+      IF NOT StartedLogging THEN
+        EXIT;
+
+      IF (UPPERCASE(PermissionSetRoleID) <> UPPERCASE(XO365FULLTxt)) AND
+         (UPPERCASE(PermissionSetRoleID) <> UPPERCASE('SUPER'))
+      THEN
+        HasChangedPermissionsBelowO365Full := TRUE;
+
+      PermissionTestHelper.Clear;
+      IF AddDefaults THEN
+        PermissionTestHelper.AddEffectivePermissionSet(XBASICTxt);
+      PermissionTestHelper.AddEffectivePermissionSet(XTestPermissionSetTxt);
+      PermissionTestHelper.AddEffectivePermissionSet(PermissionSetRoleID);
+      IF AddDefaults THEN
+        PermissionTestHelper.AddEffectivePermissionSet(XLOCALTxt);
+    END;
+
+    [External]
+    PROCEDURE AddPermissionSet@59(PermissionSetRoleID@1000 : Code[20]);
+    BEGIN
+      IF NOT StartedLogging THEN
+        EXIT;
+
+      PermissionTestHelper.AddEffectivePermissionSet(PermissionSetRoleID);
+    END;
+
+    [External]
+    PROCEDURE AddO365INVSetup@83();
+    BEGIN
+      AddPermissionSet(XINVENTORYSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365INVCreate@84();
+    BEGIN
+      AddPermissionSet(XINVENTORYCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365INVPost@85();
+    BEGIN
+      AddPermissionSet(XINVENTORYPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365INVSetup@86();
+    BEGIN
+      PushPermissionSet(XINVENTORYSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365INVCreate@88();
+    BEGIN
+      PushPermissionSet(XINVENTORYCREATETxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365INVPost@89();
+    BEGIN
+      PushPermissionSet(XINVENTORYPOSTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetSellReturn@108();
+    BEGIN
+      PushPermissionSet(XSalesQOIRCTok);
+    END;
+
+    [External]
+    PROCEDURE SetSellReturnPost@109();
+    BEGIN
+      PushPermissionSet(XSalesQOIRCPostTok);
+    END;
+
+    [External]
+    PROCEDURE AddO365FASetup@5();
+    BEGIN
+      AddPermissionSet(XFIXEDASSETSSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365FAView@6();
+    BEGIN
+      AddPermissionSet(XFIXEDASSETSVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365FAEdit@7();
+    BEGIN
+      AddPermissionSet(XFIXEDASSETSEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365FASetup@9();
+    BEGIN
+      PushPermissionSet(XFIXEDASSETSSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365FAView@11();
+    BEGIN
+      PushPermissionSet(XFIXEDASSETSVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365FAEdit@12();
+    BEGIN
+      PushPermissionSet(XFIXEDASSETSEDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365HRSetup@73();
+    BEGIN
+      AddPermissionSet(XBASICHRSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365HRView@72();
+    BEGIN
+      AddPermissionSet(XBASICHRVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365HREdit@60();
+    BEGIN
+      AddPermissionSet(XBASICHREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365HRSetup@50();
+    BEGIN
+      PushPermissionSet(XBASICHRSETUPTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365HRView@25();
+    BEGIN
+      PushPermissionSet(XBASICHRVIEWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365HREdit@23();
+    BEGIN
+      PushPermissionSet(XBASICHREDITTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365CashFlow@22();
+    BEGIN
+      AddPermissionSet(XCASHFLOWTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365BusFull@17();
+    BEGIN
+      PushPermissionSet(XD365BUSFULLTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365BusFull@40();
+    BEGIN
+      AddPermissionSet(XD365BUSFULLTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365BusinessPremium@116();
+    BEGIN
+      PushPermissionSet(XD365BusinessPremiumTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365BusinessPremium@117();
+    BEGIN
+      AddPermissionSet(XD365BusinessPremiumTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365ExtensionMGT@75();
+    BEGIN
+      PushPermissionSet(XD365EXTENSIONMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365ExtensionMGT@74();
+    BEGIN
+      AddPermissionSet(XD365EXTENSIONMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetO365GlobalDimMgt@100();
+    BEGIN
+      PushPermissionSet(GlobalDimMgtTok);
+    END;
+
+    [External]
+    PROCEDURE AddO365GlobalDimMgt@99();
+    BEGIN
+      AddPermissionSet(GlobalDimMgtTok);
+    END;
+
+    [External]
+    PROCEDURE SetO365ServiceMgtRead@112();
+    BEGIN
+      PushPermissionSet(D365ServiceMgtTxt);
+    END;
+
+    [External]
+    PROCEDURE AddO365ServiceMgtRead@113();
+    BEGIN
+      AddPermissionSet(D365ServiceMgtTxt);
+    END;
+
+    [External]
+    PROCEDURE AddSellReturn@110();
+    BEGIN
+      AddPermissionSet(XSalesQOIRCTok);
+    END;
+
+    [External]
+    PROCEDURE AddSellReturnPost@111();
+    BEGIN
+      AddPermissionSet(XSalesQOIRCPostTok);
+    END;
+
+    [External]
+    PROCEDURE SetTeamMember@71();
+    BEGIN
+      PushPermissionSet(XTEAMMEMBERTxt);
+    END;
+
+    [External]
+    PROCEDURE AddTeamMember@70();
+    BEGIN
+      AddPermissionSet(XTEAMMEMBERTxt);
+    END;
+
+    [External]
+    PROCEDURE SetRead@69();
+    BEGIN
+      PushPermissionSet(XREADTxt);
+    END;
+
+    [External]
+    PROCEDURE AddeRead@68();
+    BEGIN
+      AddPermissionSet(XREADTxt);
+    END;
+
+    [External]
+    PROCEDURE SetOppMGT@63();
+    BEGIN
+      PushPermissionSet(XOPPMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE AddOppMGT@62();
+    BEGIN
+      AddPermissionSet(XOPPMGTTxt);
+    END;
+
+    [External]
+    PROCEDURE SetIntercompanyPostingsEdit@78();
+    BEGIN
+      PushPermissionSet(IntercompanyPostingsEditTok);
+    END;
+
+    [External]
+    PROCEDURE AddIntercompanyPostingsEdit@77();
+    BEGIN
+      AddPermissionSet(IntercompanyPostingsEditTok);
+    END;
+
+    [External]
+    PROCEDURE SetIntercompanyPostingsView@82();
+    BEGIN
+      PushPermissionSet(IntercompanyPostingsViewTok);
+    END;
+
+    [External]
+    PROCEDURE AddIntercompanyPostingsView@81();
+    BEGIN
+      AddPermissionSet(IntercompanyPostingsViewTok);
+    END;
+
+    [External]
+    PROCEDURE SetIntercompanyPostingsSetup@91();
+    BEGIN
+      PushPermissionSet(IntercompanyPostingsSetupTok);
+    END;
+
+    [External]
+    PROCEDURE AddIntercompanyPostingsSetup@90();
+    BEGIN
+      AddPermissionSet(IntercompanyPostingsSetupTok);
+    END;
+
+    [External]
+    PROCEDURE SetCostAccountingEdit@94();
+    BEGIN
+      PushPermissionSet(CostAccountingEditTok);
+    END;
+
+    [External]
+    PROCEDURE AddCostAccountingEdit@93();
+    BEGIN
+      AddPermissionSet(CostAccountingEditTok);
+    END;
+
+    [External]
+    PROCEDURE SetCostAccountingView@92();
+    BEGIN
+      PushPermissionSet(CostAccountingViewTok);
+    END;
+
+    [External]
+    PROCEDURE AddCostAccountingView@80();
+    BEGIN
+      AddPermissionSet(CostAccountingViewTok);
+    END;
+
+    [External]
+    PROCEDURE SetCostAccountingSetup@79();
+    BEGIN
+      PushPermissionSet(CostAccountingSetupTok);
+    END;
+
+    [External]
+    PROCEDURE AddCostAccountingSetup@76();
+    BEGIN
+      AddPermissionSet(CostAccountingSetupTok);
+    END;
+
+    PROCEDURE SetJobs@101();
+    BEGIN
+      PushPermissionSet(JobsEditTok);
+    END;
+
+    PROCEDURE AddJobs@102();
+    BEGIN
+      AddPermissionSet(JobsEditTok);
+    END;
+
+    PROCEDURE AddInvtPickPutawayMovement@103();
+    BEGIN
+      AddPermissionSet(InvtPickPutawayMovementTxt);
+    END;
+
+    PROCEDURE AddWhseMgtActivities@105();
+    BEGIN
+      AddPermissionSet(WhseMgtActivitiesTxt);
+    END;
+
+    PROCEDURE SetO365BasicISV@104();
+    BEGIN
+      PushPermissionSetInternal(BasicISVTok,FALSE);
+    END;
+
+    [Integration]
+    PROCEDURE OnGetDisableEnforcingPermissionChange@106(VAR Disable@1000 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE CanLowerPermission@107() : Boolean;
+    BEGIN
+      EXIT(StartedLogging);
+    END;
+
+    BEGIN
+    {
+      This library uses permission recorder until platform implements lowering permissions, for now this is the simplest approach to achieve the same
+    }
+    END.
+  }
+}
+

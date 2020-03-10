@@ -1,0 +1,48 @@
+﻿OBJECT Page 5232698 Bin Contens Subpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,WHS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerplatzinhalte;
+               ENU=Bin Contents];
+    SourceTable=Table7302;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5232650;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5232651;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Zone Code" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Bin Code" }
+
+    { 5232655;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5232656;2;Field     ;
+                SourceExpr="Variant Code" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

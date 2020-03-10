@@ -1,0 +1,190 @@
+﻿OBJECT Codeunit 131302 Library - Fiscal Year
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DateCompressErrorErr@1000 : TextConst '@@@="%1:FieldCaption1;%2:TableCaption;%3:FieldCaption2;%4:FieldValue";ENU="%1 must be equal to ''Yes''  in %2: %3=%4. Current value is ''No''."';
+      Assert@1001 : Codeunit 130000;
+
+    [External]
+    PROCEDURE CloseFiscalYear@2();
+    VAR
+      AccountingPeriod@1000 : Record 50;
+      Counter@1002 : Integer;
+    BEGIN
+      // Close All opened Fiscal Years.
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETRANGE(Closed,FALSE);
+      FOR Counter := 1 TO AccountingPeriod.COUNT - 1 DO BEGIN
+        CODEUNIT.RUN(CODEUNIT::"Fiscal Year-Close",AccountingPeriod);
+        IF Counter < AccountingPeriod.COUNT THEN
+          AccountingPeriod.NEXT;
+      END;
+      COMMIT;  // Required because Modal Page Pops Up.
+    END;
+
+    [External]
+    PROCEDURE CloseAccountingPeriod@5();
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE(Closed,FALSE);
+      AccountingPeriod.MODIFYALL(Closed,TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateFiscalYear@3();
+    VAR
+      Date@1000 : Record 2000000007;
+      CreateFiscalYear@1001 : Report 93;
+      PeriodLength@1002 : DateFormula;
+    BEGIN
+      // Find a Date to create a new Fiscal Year if no Fiscal Year exists in Demo Data.
+      Date.SETRANGE("Period Type",Date."Period Type"::Year);
+      Date.SETRANGE("Period No.",DATE2DMY(WORKDATE,3));
+      Date.FINDFIRST;
+
+      // Create a new Fiscal Year With Number of Periods = 12, Period Length = 1M.
+      CLEAR(CreateFiscalYear);
+      EVALUATE(PeriodLength,'<1M>');
+      CreateFiscalYear.InitializeRequest(12,PeriodLength,Date."Period Start");
+      CreateFiscalYear.USEREQUESTPAGE(FALSE);
+      CreateFiscalYear.HideConfirmationDialog(TRUE);
+      CreateFiscalYear.RUN;
+    END;
+
+    [External]
+    PROCEDURE CheckPostingDate@4(PostingDate@1001 : Date);
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      // Check if Posting Date is outside the Accounting Period then Create New Fiscal Year and close it.
+      AccountingPeriod.FINDLAST;
+      IF PostingDate > AccountingPeriod."Starting Date" THEN BEGIN
+        CreateFiscalYear;
+        CloseFiscalYear;
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetFirstPostingDate@1(Closed@1001 : Boolean) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE(Closed,Closed);
+      AccountingPeriod.FINDFIRST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    [External]
+    PROCEDURE GetLastPostingDate@8(Closed@1001 : Boolean) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE(Closed,Closed);
+      AccountingPeriod.FINDLAST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    [External]
+    PROCEDURE GetStatisticsPeriod@6() : Text;
+    BEGIN
+      EXIT('<Year><Month,2>');
+    END;
+
+    [External]
+    PROCEDURE GetAccountingPeriodDate@7(PostingDate@1001 : Date) : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("Starting Date",0D,PostingDate);
+      AccountingPeriod.FINDLAST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    PROCEDURE GetPastNewYearDate@11(NumberOfPastYears@1000 : Integer) : Date;
+    BEGIN
+      EXIT(CALCDATE(STRSUBSTNO('<-%1Y-CY>',NumberOfPastYears),WORKDATE));
+    END;
+
+    PROCEDURE UpdateAllowGAccDeletionBeforeDateOnGLSetup@22(NewDate@1000 : Date);
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Allow G/L Acc. Deletion Before" := NewDate;
+      GeneralLedgerSetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE IdentifyOpenAccountingPeriod@65() : Date;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      CLEAR(AccountingPeriod);
+      CloseAccountingPeriod;
+      AccountingPeriod.INIT;
+      AccountingPeriod.VALIDATE("Starting Date",CALCDATE('<+1M>',GetLastPostingDate(TRUE)));
+      AccountingPeriod.INSERT(TRUE);
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    [External]
+    PROCEDURE VerifyDateCompressFALedgerError@97();
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("Date Locked",FALSE);
+      AccountingPeriod.SETRANGE(Closed,FALSE);
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.FINDFIRST;
+      Assert.ExpectedError(
+        STRSUBSTNO(DateCompressErrorErr,AccountingPeriod.FIELDCAPTION("Date Locked"),AccountingPeriod.TABLECAPTION,
+          AccountingPeriod.FIELDCAPTION("Starting Date"),AccountingPeriod."Starting Date"));
+    END;
+
+    [External]
+    PROCEDURE GetInitialPostingDate@1030() : Date;
+    BEGIN
+      EXIT(GetFirstPostingDate(TRUE));
+    END;
+
+    [External]
+    PROCEDURE FindAccountingPeriodStartEndDate@9(VAR StartDate@1001 : Date;VAR EndDate@1002 : Date;NumberOfPeriods@1003 : Integer);
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      AccountingPeriod.FINDSET;
+      StartDate := AccountingPeriod."Starting Date";
+      AccountingPeriod.NEXT(NumberOfPeriods);
+      EndDate := AccountingPeriod."Starting Date" - 1;
+    END;
+
+    [External]
+    PROCEDURE AccountingPeriodsExists@10() : Boolean;
+    VAR
+      AccountingPeriod@1000 : Record 50;
+    BEGIN
+      EXIT(NOT AccountingPeriod.ISEMPTY);
+    END;
+
+    BEGIN
+    {
+      Library Functions related to Fiscal Year.
+    }
+    END.
+  }
+}
+

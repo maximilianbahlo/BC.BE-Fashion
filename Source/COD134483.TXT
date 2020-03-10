@@ -1,0 +1,3887 @@
+﻿OBJECT Codeunit 134483 ERM Change Global Dimensions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Dimension] [Change Global Dimensions]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempChangeGlobalDimLogEntry@1006 : TEMPORARY Record 483;
+      TempCounterLineNumberBuffer@1004 : TEMPORARY Record 283;
+      ChangeGlobalDimLogMgt@1017 : Codeunit 484;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryDimension@1003 : Codeunit 131001;
+      LibraryVariableStorage@1001 : Codeunit 131004;
+      LibraryApplicationArea@1002 : Codeunit 131102;
+      LibrarySetupStorage@1010 : Codeunit 131009;
+      ApplicationAreaMgmtFacade@1018 : Codeunit 9179;
+      LibraryUtility@1005 : Codeunit 131000;
+      DimIsUsedInGLSetupErr@1007 : TextConst '@@@=%1 - a dimension code, like PROJECT;ENU=The dimension %1 is used in General Ledger Setup window as a shortcut dimension.';
+      LibraryLowerPermissions@1009 : Codeunit 132217;
+      IsInitialized@1011 : Boolean;
+      FailOnModifyTAB134483@1012 : Boolean;
+      CloseActiveSessionsMsg@1013 : TextConst 'ENU=Close all other active sessions.';
+      CurrSessionIsActiveOnly@1014 : Boolean;
+      TAB134483OnBeforeModifyErr@1016 : TextConst 'ENU=TAB134483.OnBeforeModify';
+      InsertRecToEmptyTable134482@1019 : Boolean;
+      UnexpectedTableErr@1008 : TextConst '@@@=%1 - a number.;ENU=Unexpected table in the list: %1';
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T100_ActionChangeGlobalDimOnGLSetupPageIsNotVisibleInBasicExp@8();
+    VAR
+      GeneralLedgerSetupPage@1000 : TestPage 118;
+    BEGIN
+      // [FEATURE] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryLowerPermissions.SetO365BusFull;
+      // [GIVEN] 'Basic' experience
+      LibraryApplicationArea.EnableBasicSetup;
+      // [WHEN] Open page "General Ledger Setup"
+      GeneralLedgerSetupPage.OPENEDIT;
+      // [THEN] Action 'Change Global Dimensions' is not available
+      ASSERTERROR GeneralLedgerSetupPage.ChangeGlobalDimensions.INVOKE;
+      Assert.ExpectedError('The action with ID = 44 is not found on the page.');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T101_ActionChangeGlobalDimOnGLSetupPageOpensPage577inEssentialExp@1();
+    VAR
+      ExperienceTierSetup@1002 : Record 9176;
+      GeneralLedgerSetupPage@1000 : TestPage 118;
+      ChangeGlobalDimensionsPage@1001 : TestPage 577;
+    BEGIN
+      // [FEATURE] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryLowerPermissions.SetO365BusFull;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] Open page "General Ledger Setup"
+      GeneralLedgerSetupPage.OPENEDIT;
+      // [WHEN] Run action "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.TRAP;
+      GeneralLedgerSetupPage.ChangeGlobalDimensions.INVOKE;
+      // [WHEN] "Parallel Processing" is set to 'Yes'
+      ChangeGlobalDimensionsPage."Parallel Processing".SETVALUE(FORMAT(TRUE));
+      // [THEN] Page 577 is open, where are visible, editable "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 1 Code".VISIBLE,'Global Dimension 1 Code should be visible');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 2 Code".VISIBLE,'Global Dimension 2 Code should be visible');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'Global Dimension 1 Code should be editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'Global Dimension 2 Code should be editable');
+      // [THEN] "Parallel Processing" is 'Yes', the control is visible and editable
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Parallel Processing".EDITABLE,'Parallel Processing should be editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Parallel Processing".VISIBLE,'Parallel Processing should be visible');
+      ChangeGlobalDimensionsPage."Parallel Processing".ASSERTEQUALS(FORMAT(TRUE));
+      // [THEN] Action "Prepare" is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Prepare.VISIBLE,'Action Prepare should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      // [THEN] Action "Reset" is visible, but disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should be disabled');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be visible');
+      // [THEN] Action "Start" is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Start.VISIBLE,'Action Start should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Start.ENABLED,'Action Start should be disabled');
+      // [THEN] Part "Log Lines" is empty and not editable.
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.FIRST,'Log Lines should be empty');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.EDITABLE,'Log Lines should be not editable');
+      // [THEN] "Table ID", "Table Name", "Total Records", "Progress", "Status", "Remaining Duration" are enabled, but not editable
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines."Table ID".ENABLED,'Table ID column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines."Table ID".EDITABLE,'Table ID column to be not editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines."Table Name".ENABLED,'Table Name column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines."Table Name".EDITABLE,'Table Name column to be not editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines."Total Records".ENABLED,'Total Records column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines."Total Records".EDITABLE,'Total Records column to be not editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.Progress.ENABLED,'Progress column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.Progress.EDITABLE,'Progress column to be not editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.Status.ENABLED,'Status column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.Status.EDITABLE,'Status column to be not editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines."Remaining Duration".ENABLED,'Remaining Duration column to be enabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines."Remaining Duration".EDITABLE,'Remaining Duration column to be not editable');
+      ChangeGlobalDimensionsPage.CLOSE;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T105_ParallelProcessingDisabledByDefault@136();
+    VAR
+      ChangeGlobalDimHeader@1001 : Record 484;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Sequential Processing] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      ChangeGlobalDimHeader.DELETEALL;
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      // [WHEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+      // [THEN] "Parallel Processing" is 'No'
+      ChangeGlobalDimensionsPage."Parallel Processing".ASSERTEQUALS(FORMAT(FALSE));
+      // [THEN] Action "Prepare" is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Prepare.VISIBLE,'Action Prepare should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      // [THEN] Action "Reset" is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should be disabled');
+      // [THEN] Action "Start" (Parallel) is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Start.VISIBLE,'Action Start(Parallel) should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Start.ENABLED,'Action Start(Parallel) should be disabled');
+      // [THEN] Action "Start" (Sequential) is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.StartSequential.VISIBLE,'Action Start(Sequential) should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.StartSequential.ENABLED,'Action Start(Sequential) should be disabled');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T106_ActionSequentialStartUpdatesDimsIfAllTablesEmpty@139();
+    VAR
+      DimensionValue@1006 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1005 : Record 98;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Sequential Processing] [UI]
+      Initialize;
+      // [GIVEN] Empty tables 134483, 134484, 134485 are in the list for change
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      // [GIVEN] Open page "Change Global Dimensions" and
+      ChangeGlobalDimensionsPage.OPENEDIT;
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimsOnPage(ChangeGlobalDimensionsPage,DimensionValue);
+      // [GIVEN] Action "Start" (Sequential) is visible and enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.StartSequential.VISIBLE,'Action Start(Sequential) should be visible');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.StartSequential.ENABLED,'Action Start(Sequential) should be enabled');
+
+      // [WHEN] Run Action "Start" (Sequential)
+      ChangeGlobalDimensionsPage.StartSequential.INVOKE;
+
+      // [THEN] The list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Global Dimensions are updated in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      // [THEN] Action "Start" (Sequential) is visible, but disabled (as dimension codes are refreshed)
+      Assert.IsFalse(ChangeGlobalDimensionsPage.StartSequential.ENABLED,'Action Start (Sequential) should be disabled');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.StartSequential.VISIBLE,'Action Start (Sequential) should be visible');
+      // [THEN] gobal dimension codes are swapped and controls are editable
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should be editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension2Code should be editable');
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".ASSERTEQUALS(DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".ASSERTEQUALS(DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".ASSERTEQUALS(DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".ASSERTEQUALS(DimensionValue[1]."Dimension Code");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T107_ActionSequentialStartRunsWholeProcess@142();
+    VAR
+      DimensionValue@1006 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1005 : Record 98;
+      JobTask@1000 : Record 1001;
+      TableWithDefaultDim@1003 : Record 134482;
+      TableWithDimensionSetID@1002 : Record 134483;
+      DetailedEntryWithGlobalDim@1004 : Record 134485;
+      ChangeGlobalDimensions@1007 : Codeunit 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Sequential Processing]
+      Initialize;
+      // [GIVEN] General Ledger Setup, where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Filled tables 134483, 134484, 134485 are in the list
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      TableWithDefaultDim.INSERT;
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      TableWithDimensionSetID.INSERT;
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      // [GIVEN] Empty table 1001 is in the list
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Job Task");
+      JobTask.DELETEALL;
+
+      // [GIVEN] Open page "Change Global Dimensions" and
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimensions(ChangeGlobalDimensions);
+
+      // [WHEN] Run Action "Start" (Sequential)
+      ChangeGlobalDimensions.StartSequential;
+
+      // [THEN] The list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Global Dimensions are updated in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+    END;
+
+    [Test]
+    PROCEDURE T108_SequentialStartDoesNotCommitTillEnd@143();
+    VAR
+      GeneralLedgerSetup@1005 : Record 98;
+      TableWithDefaultDim@1006 : Record 134482;
+      DimensionValue@1004 : ARRAY [2] OF Record 349;
+      TableWithDimensionSetID@1001 : Record 134483;
+      ChangeGlobalDimensions@1002 : Codeunit 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      Counter@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Sequential Processing] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] General Ledger Setup, where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] 101 records in TAB134482 and
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID.INSERT;
+      FOR Counter := 1 TO 100 DO BEGIN
+        TableWithDimensionSetID."Entry No." := 0;
+        TableWithDimensionSetID.INSERT;
+      END;
+      // [GIVEN] 1 record in TAB134483, where "Global Dimension 1 Code" = 'A', "Shortcut Dimension 2 Code" = 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] TAB134482 and TAB134483 to be updated, but will fail on TAB134483
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimensions(ChangeGlobalDimensions);
+      COMMIT;
+      // [GIVEN] Run Action "Start" (Sequential)
+      ChangeGlobalDimensions.StartSequential;
+      // [WHEN] Error happens in the end of the update
+      ASSERTERROR ERROR(TAB134483OnBeforeModifyErr);
+
+      // [THEN] Error message: 'TAB134483.OnBeforeModify'
+      Assert.ExpectedError(TAB134483OnBeforeModifyErr);
+      // [THEN] The list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Global Dimensions are NOT updated in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[1]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[2]."Dimension Code");
+      // [THEN] TableWithDefaultDim and TableWithDimensionSetID are not modified
+      TableWithDimensionSetID.FIND;
+      TableWithDimensionSetID.TESTFIELD("Global Dimension 1 Code",DimensionValue[1].Code);
+      TableWithDimensionSetID.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[2].Code);
+      TableWithDefaultDim.FIND;
+      TableWithDefaultDim.TESTFIELD("Global Dimension 1 Code",DimensionValue[1].Code);
+      TableWithDefaultDim.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[2].Code);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T109_SequentialStartCompleteEmptyTables@151();
+    VAR
+      DimensionValue@1006 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1005 : Record 98;
+      JobTask@1000 : Record 1001;
+      TableWithDimensionSetID@1002 : Record 134483;
+      DetailedEntryWithGlobalDim@1004 : Record 134485;
+      ChangeGlobalDimensions@1007 : Codeunit 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Sequential Processing]
+      Initialize;
+      // [GIVEN] General Ledger Setup, where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Filled tables 134483, 134485 are in the list
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      TableWithDimensionSetID.INSERT;
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      // [GIVEN] Empty table 134482 is in the list, but will get one record inserted during update
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ERMChangeGlobalDimensions.SetInsertRecToEmptyTable;
+      // [GIVEN] Empty table 1001 is in the list
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Job Task");
+      JobTask.DELETEALL;
+
+      // [GIVEN] Open page "Change Global Dimensions" and
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimensions(ChangeGlobalDimensions);
+
+      // [WHEN] Run Action "Start" (Sequential)
+      ChangeGlobalDimensions.StartSequential;
+
+      // [THEN] Table 134482 is not empty
+      Assert.TableIsNotEmpty(DATABASE::"Table With Default Dim");
+      // [THEN] The list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Global Dimensions are updated in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T111_ActionPrepareFillsTableList@2();
+    VAR
+      ChangeGlobalDimHeader@1005 : Record 484;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1002 : Record 98;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      LibraryERMCountryData@1004 : Codeunit 131305;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryERMCountryData.InsertRecordsToProtectedTables;
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      // [GIVEN] Global Dimensions are set as 'A' and 'B'
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimHeader.DELETEALL;
+      ChangeGlobalDimensionsPage.OPENEDIT;
+      // [GIVEN] "Parallel Processing" set to 'Yes'
+      ChangeGlobalDimensionsPage."Parallel Processing".SETVALUE(TRUE);
+      // [GIVEN] Set "Global Dimension 1 Code" = 'B', "Global Dimension 2 Code" = 'A'
+      SwapGlobalDimsOnPage(ChangeGlobalDimensionsPage,DimensionValue);
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      // [WHEN] Run Action "Prepare"
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+
+      // [THEN] Part "Log Lines" gets filled by tables, both with default and global dimensions, and Table "Job Task"
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.FINDFIRSTFIELD("Table ID",DATABASE::"Job Task"),'1001');
+      // [THEN] Action "Rerun" is disabled, as all lines in <blank> Status
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.Rerun.ENABLED,'Action Rerun should be disabled');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.FINDFIRSTFIELD("Table ID",DATABASE::"Table With Default Dim"),'134482');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.FINDFIRSTFIELD("Table ID",DATABASE::"Table With Dimension Set ID"),'134483');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.FINDFIRSTFIELD("Table ID",DATABASE::"Table With Dim Flowfilter"),'134484');
+      // [THEN] Action "Prepare" is disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled.');
+      // [THEN] Action "Reset" is visible and enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be visible.');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should be enabled.');
+      // [THEN] Action "Start" (Parallle) is enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Start.ENABLED,'Action Start (Parallel) should be enabled.');
+      // [THEN] Action "Start" (Sequential) is visible, but disabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.StartSequential.VISIBLE,'Action Start(Sequential) should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.StartSequential.ENABLED,'Action Start(Sequential) should be disabled');
+      // [THEN] G/L Setup is not changed, "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[1]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[2]."Dimension Code");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T112_NewDimCodesAreRestoredOnPageReopen@110();
+    VAR
+      Dimension@1001 : ARRAY [2] OF Record 348;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] There is no other active session
+      MockActiveSessions(0);
+      // [GIVEN] Open page "Change Global Dimensions"
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      // [GIVEN] "Parallel Processing" is set to 'Yes'
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      // [GIVEN] Set new "Global Dimension 1 Code" and "Global Dimension 2 Code" of maximum length
+      LibraryDimension.CreateDimension(Dimension[1]);
+      Assert.AreEqual(MAXSTRLEN(Dimension[1].Code),STRLEN(Dimension[1].Code),'Dim1 code is not of maximum length');
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(Dimension[1].Code);
+      LibraryDimension.CreateDimension(Dimension[2]);
+      Assert.AreEqual(MAXSTRLEN(Dimension[2].Code),STRLEN(Dimension[2].Code),'Dim2 code is not of maximum length');
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(Dimension[2].Code);
+
+      // [GIVEN] run Action "Prepare"
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+      // [GIVEN] Close the page
+      ChangeGlobalDimensionsPage.CLOSE;
+
+      // [WHEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [THEN] The list is filled with lines of <blank> Status
+      Assert.TableIsNotEmpty(DATABASE::"Change Global Dim. Log Entry");
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.FIRST,'Should be lines.');
+      Assert.AreNotEqual(0,ChangeGlobalDimensionsPage.LogLines."Table ID".ASINTEGER,'First line Table ID.');
+      Assert.AreEqual(0,ChangeGlobalDimensionsPage.LogLines.Status.ASDECIMAL,'Status should be blank.');
+      // [THEN] "Parallel Processing" is 'Yes'
+      ChangeGlobalDimensionsPage."Parallel Processing".ASSERTEQUALS(FORMAT(TRUE));
+      // [THEN] Action "Prepare" is disabled, action 'Reset' is visible
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be visible');
+      // [THEN] Global dimension codes set to new values and controls are not editable
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should not be editable');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension1Code should not be editable');
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".ASSERTEQUALS(Dimension[1].Code);
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".ASSERTEQUALS(Dimension[2].Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(SendCloseSessionsNotificationHandlerWithActionClick,RecallCloseSessionsNotificationHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T113_ActionPrepareOpensSessionListPagefromNotification@113();
+    VAR
+      ActiveSession@1003 : Record 2000000110;
+      ExperienceTierSetup@1006 : Record 9176;
+      DimensionValue@1002 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+      ConcurrentSessionListPage@1001 : TestPage 670;
+      ActiveSessionNo@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] There is another active session
+      ActiveSessionNo := MockActiveSessions(1);
+      // [GIVEN] Open page "Change Global Dimensions"
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimsOnPage(ChangeGlobalDimensionsPage,DimensionValue);
+
+      // [WHEN] run Action "Prepare"
+      ConcurrentSessionListPage.TRAP;
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+
+      // [THEN] Notification is shown: "Close all other active sessions"
+      Assert.ExpectedMessage(CloseActiveSessionsMsg,LibraryVariableStorage.DequeueText); // from Notification handler
+      // [THEN] "Concurrent Session List" page open on click on "Details" action
+      // [THEN] There is the first line, where "Current Session" is 'No', "Client Type" is 'Background'
+      ConcurrentSessionListPage.FINDFIRSTFIELD("Session ID",ActiveSessionNo);
+      ConcurrentSessionListPage.CurrentSession.ASSERTEQUALS(FORMAT(FALSE));
+      ConcurrentSessionListPage."Client Type".ASSERTEQUALS(ActiveSession."Client Type"::Background);
+      ConcurrentSessionListPage.NEXT;
+      // [THEN] The secont line, where "Current Session" is 'Yes', "User ID", "Client Computer Name" are shown.
+      ConcurrentSessionListPage.FINDFIRSTFIELD("Session ID",SESSIONID);
+      ConcurrentSessionListPage.CurrentSession.ASSERTEQUALS(FORMAT(TRUE));
+      ConcurrentSessionListPage."Session ID".ASSERTEQUALS(SESSIONID);
+      ConcurrentSessionListPage."User ID".ASSERTEQUALS(USERID);
+      Assert.IsTrue(ConcurrentSessionListPage."Client Computer Name".VISIBLE,'Client Computer Name is not visible.');
+      Assert.IsFalse(ConcurrentSessionListPage.NEXT,'should be two sessions in the list.');
+      ConcurrentSessionListPage.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE T114_ActionPrepareUpdatesDimsIfAllTablesEmpty@127();
+    VAR
+      DimensionValue@1005 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1003 : Record 98;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      // [SCENARIO 255725] Action "Prepare" updates dimensions and cleans up the list if no related records to update.
+      Initialize;
+      // [GIVEN] Current Session is active only
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] One empty table is in the list to update
+      MockNullTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      // [GIVEN] Open page "Change Global Dimensions"
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      // [GIVEN] Swap "Global Dimension 1 Code" and "Global Dimension 2 Code"
+      SwapGlobalDimsOnPage(ChangeGlobalDimensionsPage,DimensionValue);
+      // [WHEN] run Action "Prepare"
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+
+      // [THEN] The list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Global Dimensions are updated in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      // [THEN] Action "Prepare" is disabled, action 'Reset' is visible, but disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be visible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should not be enabled');
+      // [THEN] gobal dimension codes are swapped and controls are editable
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should be editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension2Code should be editable');
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".ASSERTEQUALS(DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".ASSERTEQUALS(DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".ASSERTEQUALS(DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".ASSERTEQUALS(DimensionValue[1]."Dimension Code");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T115_ActionPrepareDisabledIfDimCodesAreNotChanged@9();
+    VAR
+      Dimension@1002 : Record 348;
+      ChangeGlobalDimensionsPage@1001 : TestPage 577;
+      OriginalDimCode@1000 : ARRAY [2] OF Code[20];
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      Initialize;
+      LibraryLowerPermissions.SetO365BusFull;
+      // [GIVEN] Open page "Change Global Dimensions", where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      OriginalDimCode[1] := ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE;
+      OriginalDimCode[2] := ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE;
+      // [WHEN] Set "Global Dimension 1 Code" to 'X'
+      LibraryDimension.CreateDimension(Dimension);
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(Dimension.Code);
+      // [THEN] Action "Prepare" is enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be enabled (by Dim1).');
+      // [THEN] Current Global Dimension Codes are 'A' and 'B', disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".ENABLED,'CurrGlobalDimension1Code should be disabled');
+      Assert.AreEqual(OriginalDimCode[1],ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".VALUE,'CurrGlobalDimension1Code');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".ENABLED,'CurrGlobalDimension2Code should be disabled');
+      Assert.AreEqual(OriginalDimCode[2],ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".VALUE,'CurrGlobalDimension2Code');
+
+      // [WHEN] Set "Global Dimension 2 Code" to 'X'
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(OriginalDimCode[1]);
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(Dimension.Code);
+      // [THEN] Action "Prepare" is enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be enabled (by Dim2).');
+      // [WHEN] Set "Global Dimension 1 Code" and "Global Dimension 2 Code" to 'A' and 'B'
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(OriginalDimCode[1]);
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(OriginalDimCode[2]);
+      // [THEN] Action "Prepare" is disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled.');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T116_ActionPrepareDisabledIfLogEntriesAreInNotBlankStatus@5();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      DimensionValue@1002 : Record 349;
+      ChangeGlobalDimensionsPage@1001 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue);
+      // [GIVEN] Log Entry record for table "Job Task", where Status = "Scheduled"
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Job Task";
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::Scheduled;
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry.INSERT;
+      // [GIVEN] Open page "Change Global Dimensions"
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      ChangeGlobalDimensionsPage.OPENEDIT;
+      // [WHEN] modify "Global Dimension 2 Code"
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(DimensionValue."Dimension Code");
+
+      // [THEN] Action "Prepare" is disabled, controls "Global Dimension 1/2 Code" are disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should be not editable');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension2Code should be not editable');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T117_ActionPrepareDisabledIfLogEntriesAreInBlankStatus@107();
+    VAR
+      ChangeGlobalDimHeader@1003 : Record 484;
+      DimensionValue@1002 : Record 349;
+      ERMChangeGlobalDimensions@1000 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1001 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Prepare] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      ChangeGlobalDimHeader.DELETEALL;
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue);
+      // [GIVEN] Open page "Change Global Dimensions"
+      LibraryLowerPermissions.SetO365BusFull;
+      LibraryLowerPermissions.AddO365GlobalDimMgt;
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      // [GIVEN] modify "Global Dimension 1 Code"
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(DimensionValue."Dimension Code");
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+
+      // [WHEN] run Action "Prepare"
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+
+      // [THEN] Action "Prepare" is disabled, controls "Global Dimension 1/2 Code" are disabled
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should be not editable');
+      Assert.IsFalse(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension2Code should be not editable');
+    END;
+
+    [Test]
+    PROCEDURE T120_ActionResetRemovesAllLinesRestoresDimCodes@129();
+    VAR
+      ChangeGlobalDimensionsPage@1001 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Reset] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log lines are created by "Prepare" action
+      MockPreparedLines(DATABASE::"Salesperson/Purchaser",DATABASE::"Cust. Ledger Entry");
+      // [GIVEN] Open page "Change Global Dimensions"
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should be enabled initially');
+
+      // [WHEN] Run action "Reset"
+      ChangeGlobalDimensionsPage.Reset.INVOKE;
+
+      // [THEN] The table list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] Action "Reset" is visible, but disabled, Action "Prepare" is enabled
+      Assert.IsTrue(ChangeGlobalDimensionsPage.Reset.VISIBLE,'Action Reset should be invisible');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Reset.ENABLED,'Action Reset should be disabled');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled');
+      // [THEN] New Dim codes are editable and equal to the current Dim codes
+      Assert.AreEqual(
+        ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE,
+        ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".VALUE,'GlobalDimension1Code');
+      Assert.AreEqual(
+        ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE,
+        ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".VALUE,'GlobalDimension2Code');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 1 Code".EDITABLE,'GlobalDimension1Code should be editable');
+      Assert.IsTrue(ChangeGlobalDimensionsPage."Global Dimension 2 Code".EDITABLE,'GlobalDimension2Code should be editable');
+    END;
+
+    [Test]
+    PROCEDURE T121_ActionResetUnbindsCOD484Subscription@85();
+    VAR
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+    BEGIN
+      // [FEATURE] [Reset]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      ChangeGlobalDimensions.ResetState;
+      // [GIVEN] Log lines are created by "Prepare" action
+      MockPreparedLines(DATABASE::"Salesperson/Purchaser",DATABASE::"Cust. Ledger Entry");
+      // [GIVEN] COD484 is subscribed on session start
+      ChangeGlobalDimensions.RefreshHeader;
+
+      // [WHEN] Run action "Reset"
+      ChangeGlobalDimensions.ResetState;
+
+      // [THEN] The table list is empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+    END;
+
+    [Test]
+    PROCEDURE T130_ActionStartUpdatesGLSetupAndDimValues@96();
+    VAR
+      DimensionValue@1003 : ARRAY [2] OF Record 349;
+      GeneralLedgerSetup@1002 : Record 98;
+      ChangeGlobalDimensions@1004 : Codeunit 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Start] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      ChangeGlobalDimensions.ResetState;
+      // [GIVEN] Open page "Change Global Dimensions" and set "Parallel Processing" to 'Yes'
+      OpenPageForParalllelProcessing(ChangeGlobalDimensionsPage);
+      // [GIVEN] Global Dimensions are set as 'A' and 'B', swap "Global Dimension 1 Code" and "Global Dimension 2 Code" on the page
+      SwapGlobalDimsOnPage(ChangeGlobalDimensionsPage,DimensionValue);
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      // [GIVEN] Action "Prepare" filled the list of tables
+      ChangeGlobalDimensionsPage.Prepare.INVOKE;
+
+      // [WHEN] Run Action "Start"
+      ChangeGlobalDimensionsPage.Start.INVOKE;
+
+      // [THEN] G/L Setup , where "Global Dimension 1 Code" = 'B', "Global Dimension 2 Code" = 'A'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.TESTFIELD("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      // [THEN] Dimension Values, where "Dimension Code" = 'A' have "Global Dimension No." = 2
+      DimensionValue[1].FIND;
+      DimensionValue[1].TESTFIELD("Global Dimension No.",2);
+      // [THEN] Dimension Values, where "Dimension Code" = 'B' have "Global Dimension No." = 1
+      DimensionValue[2].FIND;
+      DimensionValue[2].TESTFIELD("Global Dimension No.",1);
+      // [THEN] "Parallel Processing" is 'Yes'
+      ChangeGlobalDimensionsPage."Parallel Processing".ASSERTEQUALS(FORMAT(TRUE));
+      // [THEN] Action "Prepare" is disabled, Old Global Dimension Codes are equal to Global Dimension Codes
+      Assert.IsFalse(ChangeGlobalDimensionsPage.Prepare.ENABLED,'Action Prepare should be disabled.');
+      Assert.AreEqual(
+        ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE,
+        ChangeGlobalDimensionsPage."Old Global Dimension 1 Code".VALUE,'OldGlobalDimension1Code <> GlobalDimension1Code');
+      Assert.AreEqual(
+        ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE,
+        ChangeGlobalDimensionsPage."Old Global Dimension 2 Code".VALUE,'OldGlobalDimension2Code <> GlobalDimension2Code');
+    END;
+
+    [Test]
+    PROCEDURE T140_ActionRerunEnabledForIncompleteOrBlankJob@75();
+    VAR
+      ExperienceTierSetup@1001 : Record 9176;
+      ChangeGlobalDimLogEntry@1002 : ARRAY [5] OF Record 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Rerun] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 5 log entries in different statuses:
+      // [GIVEN] Line for TAB21 is in <blank> status
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[1],DATABASE::"Cust. Ledger Entry",0,1);
+      CLEAR(ChangeGlobalDimLogEntry[1]."Task ID");
+      ChangeGlobalDimLogEntry[1].Status := ChangeGlobalDimLogEntry[3].Status::" ";
+      ChangeGlobalDimLogEntry[1].MODIFY;
+      // [GIVEN] Line for TAB25 is in "Scheduled" status
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Vendor Ledger Entry");
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[2],DATABASE::"Vendor Ledger Entry",0,1);
+      // [GIVEN] Line for TAB1001 is in "In Progress" status
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[3],1001,0,1);
+      ChangeGlobalDimLogEntry[3]."Completed Records" := 1;
+      ChangeGlobalDimLogEntry[3]."Server Instance ID" := SERVICEINSTANCEID;
+      ChangeGlobalDimLogEntry[3]."Session ID" := SESSIONID;
+      ChangeGlobalDimLogEntry[3].Status := ChangeGlobalDimLogEntry[3].Status::"In Progress";
+      ChangeGlobalDimLogEntry[3].MODIFY;
+      // [GIVEN] Line for TAB134482 is in "Completed" status
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[4],134482,0,1);
+      MockCompletedLogEntry(ChangeGlobalDimLogEntry[4]);
+      // [GIVEN] Line for TAB134483 is in "Incomplete" status
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[5],134483,0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry[5]);
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] Going through all lines
+      // [THEN] Actions "Rerun" and "Show Error" are enabled for TAB21, where is <blank> status
+      ChangeGlobalDimensionsPage.LogLines.FIRST;
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimLogEntry[1].Status::" "),FORMAT(ChangeGlobalDimensionsPage.LogLines.Status),'TAB21: Status');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.Rerun.ENABLED,'TAB21: Rerun');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.ShowError.ENABLED,'TAB21: ShowError');
+      // [THEN] Actions "Rerun" and "Show Error" are enabled for TAB25, where is 'Scheduled' status
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimLogEntry[2].Status::Scheduled),FORMAT(ChangeGlobalDimensionsPage.LogLines.Status),'TAB25: Status');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.Rerun.ENABLED,'TAB25: Rerun');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.ShowError.ENABLED,'TAB25: ShowError');
+      // [THEN] Actions "Rerun" and "Show Error" are disabled for TAB1001, where is 'In Progress' status
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimLogEntry[3].Status::"In Progress"),FORMAT(ChangeGlobalDimensionsPage.LogLines.Status),'TAB1001: Status');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.Rerun.ENABLED,'TAB1001: Rerun');
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.ShowError.ENABLED,'TAB1001: ShowError');
+      // [THEN] Actions "Rerun" and "Show Error" are enabled for TAB134483, where is 'Incomplete' status
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimLogEntry[5].Status::Incomplete),FORMAT(ChangeGlobalDimensionsPage.LogLines.Status),'TAB134483: Status');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.Rerun.ENABLED,'TAB134483: Rerun');
+      Assert.IsTrue(ChangeGlobalDimensionsPage.LogLines.ShowError.ENABLED,'TAB134483: ShowError');
+      // [THEN] 'Completed' line is removed
+      Assert.IsFalse(ChangeGlobalDimensionsPage.LogLines.NEXT,'There should be 4 lines');
+    END;
+
+    [Test]
+    PROCEDURE T141_ActionRerunReschedulesIncompleteJob@73();
+    VAR
+      TableWithDefaultDim@1005 : Record 134482;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      xChangeGlobalDimLogEntry@1003 : Record 483;
+      ExperienceTierSetup@1007 : Record 9176;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+      TaskID@1004 : GUID;
+      CurrDT@1006 : DateTime;
+    BEGIN
+      // [FEATURE] [Rerun] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 2 records of table 134482
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      TableWithDefaultDim."No." := '2';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Log Entry, where status is "Incomplete", "Completed records" = 1, "Total Records" = 2.
+      ChangeGlobalDimLogEntry.DELETEALL;
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry);
+      xChangeGlobalDimLogEntry := ChangeGlobalDimLogEntry;
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] run action "Rerun"
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      TaskID := MockTaskScheduling(ERMChangeGlobalDimensions,ChangeGlobalDimLogEntry."Table ID");
+      CurrDT := CURRENTDATETIME;
+      ChangeGlobalDimensionsPage.LogLines.Rerun.INVOKE;
+
+      // [THEN] Log entry, where Status is "Scheduled", "Task ID" is new, "Completed records" = 1, "Total Records" = 2.
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",xChangeGlobalDimLogEntry."Total Records");
+      ChangeGlobalDimLogEntry.TESTFIELD("Completed Records",xChangeGlobalDimLogEntry."Completed Records");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",TaskID);
+      // [THEN] "Earliest Start Date/Time" is delayed for 2 seconds
+      Assert.AreEqual(
+        2000,ROUND(ChangeGlobalDimLogEntry."Earliest Start Date/Time" - CurrDT,1000),'Earliest Start Date/Time shift');
+    END;
+
+    [Test]
+    PROCEDURE T142_ActionRerunSchedulesBlankJob@97();
+    VAR
+      TableWithDefaultDim@1005 : Record 134482;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      xChangeGlobalDimLogEntry@1003 : Record 483;
+      ExperienceTierSetup@1007 : Record 9176;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+      TaskID@1004 : GUID;
+    BEGIN
+      // [FEATURE] [Rerun] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 2 records of table 134482
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      TableWithDefaultDim."No." := '2';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Log Entry for TAB134483, where status is in "Incomplete" status
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry);
+      // [GIVEN] Log Entry, where status is in <blank> status, "Completed records" = 0, "Total Records" = 2.
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,1);
+      CLEAR(ChangeGlobalDimLogEntry."Task ID");
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry.MODIFY;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+      xChangeGlobalDimLogEntry := ChangeGlobalDimLogEntry;
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] run action "Rerun" for table 134482
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      TaskID := MockTaskScheduling(ERMChangeGlobalDimensions,ChangeGlobalDimLogEntry."Table ID");
+      ChangeGlobalDimensionsPage.LogLines.Rerun.INVOKE;
+
+      // [THEN] Log entry, where Status is "Scheduled", "Task ID" is new, "Completed records" = 0, "Total Records" = 2.
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",xChangeGlobalDimLogEntry."Total Records");
+      ChangeGlobalDimLogEntry.TESTFIELD("Completed Records",0);
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",TaskID);
+    END;
+
+    [Test]
+    PROCEDURE T143_ActionRerunReschedulesScheduledJob@91();
+    VAR
+      TableWithDefaultDim@1009 : Record 134482;
+      ChangeGlobalDimLogEntry@1008 : Record 483;
+      ExperienceTierSetup@1006 : Record 9176;
+      ERMChangeGlobalDimensions@1005 : Codeunit 134483;
+      ChangeGlobalDimensionsPage@1004 : TestPage 577;
+      TaskID@1003 : GUID;
+      CurrDT@1000 : DateTime;
+    BEGIN
+      // [FEATURE] [Rerun] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 2 records of table 134482
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      TableWithDefaultDim."No." := '2';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Log Entry, where status is in 'Scheduled' status, "Completed records" = 0, "Total Records" = 2.
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,1);
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry."Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME - 10000);
+      ChangeGlobalDimLogEntry.MODIFY;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] run action "Rerun" for table 134482
+      TaskID := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      CurrDT := CURRENTDATETIME;
+      ChangeGlobalDimensionsPage.LogLines.Rerun.INVOKE;
+
+      // [THEN] Log entry, where Status is "Scheduled", "Task ID" is new
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",TaskID);
+      // [THEN] "Earliest Start Date/Time" is delayed for 2 seconds
+      Assert.AreEqual(
+        2000,ROUND(ChangeGlobalDimLogEntry."Earliest Start Date/Time" - CurrDT,1000),'Earliest Start Date/Time shift');
+    END;
+
+    [Test]
+    [HandlerFunctions(JobQueueLogEntriesModalHandler)]
+    PROCEDURE T150_ActionShowErrorOpensJobQueueLogEntriesByTaskID@132();
+    VAR
+      JobQueueLogEntry@1006 : ARRAY [3] OF Record 474;
+      TableWithDefaultDim@1005 : Record 134482;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      ExperienceTierSetup@1007 : Record 9176;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Error] [UI]
+      // [SCENARIO] "Show Error" shows Job Queue Log Entry, where ID is equal to non-null "Task ID"
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 2 records of table 134482
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      TableWithDefaultDim."No." := '2';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Log Entry, where status is "Incomplete", "Task ID" = 'X'.
+      ChangeGlobalDimLogEntry.DELETEALL;
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry);
+      // [GIVEN] Job Queue Log Entry 'A', where "Object ID to Run" = 485, "Status" = 'Error', "Description" = 'Table X', "ID" = 'X'
+      // [GIVEN] Job Queue Log Entry 'B', where "Object ID to Run" = 485, "Status" = 'Success', "Description" = 'Table Name', "ID" = 'X'
+      // [GIVEN] Job Queue Log Entry 'C', where "Object ID to Run" = 485, "Status" = 'Error', "Description" = 'Table Name', "ID" = 'Y'
+      MockJobQueueLogEntries(JobQueueLogEntry,ChangeGlobalDimLogEntry);
+
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] run action "Show Error"
+      ChangeGlobalDimensionsPage.LogLines.ShowError.INVOKE;
+
+      // [THEN] Page "Job Queue Log Entres" shows entry 'A'.
+      Assert.AreEqual('Table X',LibraryVariableStorage.DequeueText,'Description'); // from JobQueueLogEntriesModalHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(JobQueueLogEntriesModalHandler)]
+    PROCEDURE T151_ActionShowErrorOpensJobQueueLogEntriesByTableName@138();
+    VAR
+      JobQueueLogEntry@1006 : ARRAY [3] OF Record 474;
+      TableWithDefaultDim@1005 : Record 134482;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      ExperienceTierSetup@1007 : Record 9176;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Error] [UI]
+      // [SCENARIO] "Show Error" shows Job Queue Log Entry, where "Description" contains the table name.
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 'Suite' experience
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      // [GIVEN] 2 records of table 134482
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      TableWithDefaultDim."No." := '2';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Log Entry, where status is "Incomplete", "Task ID" = <null>.
+      ChangeGlobalDimLogEntry.DELETEALL;
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry);
+      CLEAR(ChangeGlobalDimLogEntry."Task ID");
+      ChangeGlobalDimLogEntry.MODIFY;
+      // [GIVEN] Job Queue Log Entry 'A', where "Object ID to Run" = 485, "Status" = 'Error', "Description" = 'Table X', "ID" = 'X'
+      // [GIVEN] Job Queue Log Entry 'B', where "Object ID to Run" = 485, "Status" = 'Success', "Description" = 'Table Name', "ID" = 'X'
+      // [GIVEN] Job Queue Log Entry 'C', where "Object ID to Run" = 485, "Status" = 'Error', "Description" = 'Table Name', "ID" = 'Y'
+      MockJobQueueLogEntries(JobQueueLogEntry,ChangeGlobalDimLogEntry);
+
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] run action "Show Error"
+      ChangeGlobalDimensionsPage.LogLines.ShowError.INVOKE;
+
+      // [THEN] Page "Job Queue Log Entres" shows entry 'C'.
+      Assert.AreEqual(ChangeGlobalDimLogEntry."Table Name",LibraryVariableStorage.DequeueText,'Description'); // from JobQueueLogEntriesModalHandler
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T155_ErrorHandlerCreatesJobQueueLogEntry@144();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      JobQueueLogEntry@1001 : Record 474;
+      ExpectedErrorMsg@1002 : Text;
+    BEGIN
+      // [FEATURE] [Error] [UT]
+      Initialize;
+      // [GIVEN] Job is failed with the error message: 'Err'
+      ExpectedErrorMsg := LibraryUtility.GenerateGUID;
+      CLEARLASTERROR;
+      ASSERTERROR ERROR(ExpectedErrorMsg);
+      // [GIVEN] ChangeGlobalDimLogEntry is in progress, where "Task ID" = 'X', "Table Name" = 'T'
+      ChangeGlobalDimLogEntry.DELETEALL;
+      ChangeGlobalDimLogEntry.INIT;
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::"In Progress";
+      ChangeGlobalDimLogEntry."Completed Records" := 0;
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"G/L Entry";
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Table Name" := LibraryUtility.GenerateGUID;
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] Run "Change Global Dim Err. Handler" for ChangeGlobalDimLogEntry
+      CODEUNIT.RUN(CODEUNIT::"Change Global Dim Err. Handler",ChangeGlobalDimLogEntry);
+
+      // [THEN] ChangeGlobalDimLogEntry got Status 'Incomplete'
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Incomplete);
+
+      // [THEN] Job Queue Log Entry, where "Object ID to Run" = 483, "ID" = 'X', "Status" = 'Error', "Error Message" = 'Err', Description = 'T'
+      Assert.IsTrue(JobQueueLogEntry.FINDLAST,'not inserted JobQueueLogEntry');
+      JobQueueLogEntry.TESTFIELD(ID,ChangeGlobalDimLogEntry."Task ID");
+      JobQueueLogEntry.TESTFIELD("Object Type to Run",JobQueueLogEntry."Object Type to Run"::Codeunit);
+      JobQueueLogEntry.TESTFIELD("Object ID to Run",CODEUNIT::"Change Global Dimensions");
+      JobQueueLogEntry.TESTFIELD(Status,JobQueueLogEntry.Status::Error);
+      JobQueueLogEntry.TESTFIELD(Description,ChangeGlobalDimLogEntry."Table Name");
+      Assert.AreEqual(ExpectedErrorMsg,JobQueueLogEntry.GetErrorMessage,'Error message');
+      // [THEN] "Start Date/Time" and "End Date/Time" are equal, "User ID" and "Processed by User ID" are the current user id.
+      JobQueueLogEntry.TESTFIELD("Start Date/Time");
+      JobQueueLogEntry.TESTFIELD("End Date/Time",JobQueueLogEntry."Start Date/Time");
+      JobQueueLogEntry.TESTFIELD("User ID",USERID);
+      JobQueueLogEntry.TESTFIELD("Processed by User ID",USERID);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T160_GlobalDimCodeControlIsFilledFromGLSetup@3();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensionsPage@1002 : TestPage 577;
+    BEGIN
+      // [FEATURE] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] GLSetup, where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+
+      // [WHEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [THEN] Page is open, where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      GeneralLedgerSetup.GET;
+      Assert.AreEqual(
+        GeneralLedgerSetup."Global Dimension 1 Code",
+        ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE,'Global Dimension 1 Code');
+      Assert.AreEqual(
+        GeneralLedgerSetup."Global Dimension 2 Code",
+        ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE,'Global Dimension 2 Code');
+    END;
+
+    [Test]
+    [HandlerFunctions(DimListModalHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T161_GlobalDimCode1EqualToDim2BlanksDim2@6();
+    VAR
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Open page "Change Global Dimensions", where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] Set "Global Dimension 1 Code" to 'B'
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(DimensionValue[2]."Dimension Code");
+
+      // [THEN] "Global Dimension 1 Code" = 'B', "Global Dimension 2 Code" = <blank>
+      Assert.AreEqual(
+        DimensionValue[2]."Dimension Code",ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE,'Global Dimension 1 Code');
+      Assert.AreEqual(
+        '',ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE,'Global Dimension 2 Code');
+      // [THEN] Lookup on "Global Dimension 1 Code" opens page "Dimension List"
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".LOOKUP; // handled by DimListModalHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(DimListModalHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T162_GlobalDimCode2EqualToDim1BlanksDim1@14();
+    VAR
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Open page "Change Global Dimensions", where "Global Dimension 1 Code" = 'A', "Global Dimension 2 Code" = 'B'
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [WHEN] Set "Global Dimension 2 Code" to 'A'
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(DimensionValue[1]."Dimension Code");
+
+      // [THEN] "Global Dimension 1 Code" = <blank>, "Global Dimension 2 Code" = 'A'
+      Assert.AreEqual(
+        '',ChangeGlobalDimensionsPage."Global Dimension 1 Code".VALUE,'Global Dimension 1 Code');
+      Assert.AreEqual(
+        DimensionValue[1]."Dimension Code",ChangeGlobalDimensionsPage."Global Dimension 2 Code".VALUE,'Global Dimension 2 Code');
+      // [THEN] Lookup on "Global Dimension 2 Code" opens page "Dimension List"
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".LOOKUP; // handled by DimListModalHandler
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T170_ShortcutDimCannotBeSetAsGlobalDim@63();
+    VAR
+      ChangeGlobalDimHeader@1003 : Record 484;
+      GeneralLedgerSetup@1000 : Record 98;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+    BEGIN
+      // [FEATURE] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Dimensions 'A' and 'B' are global
+      CreateDimSet(DimensionValue);
+      // [GIVEN] Dimension 'C' is "Shortcut Dimension 3 Code"
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Shortcut Dimension 3 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+      ChangeGlobalDimHeader.INSERT;
+      ChangeGlobalDimHeader.Refresh;
+
+      // [WHEN] Set 'C' as a global dimension 1
+      ASSERTERROR ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",DimensionValue[3]."Dimension Code");
+      // [THEN] Error message: "Shortcut Cannot Be Global Dim"
+      Assert.ExpectedError(STRSUBSTNO(DimIsUsedInGLSetupErr,DimensionValue[3]."Dimension Code"));
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T200_COD408DefaultDimObjectNoListCollectsAllTablesWithDefaultDims@7();
+    VAR
+      AllObj@1005 : Record 2000000038;
+      TempAllObjWithCaptionByCOD408@1001 : TEMPORARY Record 2000000058;
+      DimensionManagement@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [Default Dimension]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Table 134482 mocks a table with default dimension
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Default Dim");
+      // [GIVEN] Table 134483 mocks a table with "Dimension Set Id"
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dimension Set ID");
+      // [GIVEN] Table 134484 mocks a table with dimension fields flowfilters
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dim Flowfilter");
+      // [GIVEN] Table 134485 mocks a dependent table with dimension fields
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Detailed Entry With Global Dim");
+
+      // [WHEN] COD408.DefaultDimObjectNoWithGlobalDimsList() returns a list of tables 'A'
+      DimensionManagement.DefaultDimObjectNoWithGlobalDimsList(TempAllObjWithCaptionByCOD408);
+
+      // [THEN] The list 'A' contains 134482, but not 134483, 134484, 134485.
+      // [THEN] The list 'A' does not contain: 349, 379, 380, 397, 5223, 8383.
+      // [THEN] The list 'A' does not contain exceptions: 98, 1001.
+      WITH TempAllObjWithCaptionByCOD408 DO BEGIN
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Table With Default Dim"),'134482');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Table With Dimension Set ID"),'134483');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Table With Dim Flowfilter"),'134484');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Detailed Entry With Global Dim"),'134485');
+        // Exceptions in W1
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Dimension Value"),'349');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Detailed Cust. Ledg. Entry"),'379');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Detailed Vendor Ledg. Entry"),'380');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"XBRL G/L Map Line"),'397');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Detailed Employee Ledger Entry"),'5223');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Dimensions Field Map"),'8383');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"General Ledger Setup"),'98');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Job Task"),'1001');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Change Global Dim. Header"),'484');
+      END;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T201_COD408GlobalDimObjectNoListCollectsAllTablesWithDimSetIDAndDependentTables@66();
+    VAR
+      AllObj@1005 : Record 2000000038;
+      TempAllObjWithCaptionByCOD408@1001 : TEMPORARY Record 2000000058;
+      DimensionManagement@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [Parent Table]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Table 134482 mocks a table with default dimension
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Default Dim");
+      // [GIVEN] Table 134483 mocks a table with "Dimension Set Id"
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dimension Set ID");
+      // [GIVEN] Table 134484 mocks a table with dimension fields flowfilters
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dim Flowfilter");
+      // [GIVEN] Table 134485 mocks a dependent table with dimension fields
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Detailed Entry With Global Dim");
+
+      // [WHEN] COD408.GlobalDimObjectNoList() returns a list of tables 'A'
+      DimensionManagement.GlobalDimObjectNoList(TempAllObjWithCaptionByCOD408);
+
+      // [THEN] The list 'A' contains 134483 and 134485, but not 134482 nor 134484
+      // [THEN] The list 'A' does contain: 379, 380, 5223.
+      // [THEN] The list 'A' does not contain exceptions: 98, 1001.
+      WITH TempAllObjWithCaptionByCOD408 DO BEGIN
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Table With Default Dim"),'134482');
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Table With Dimension Set ID"),'134483');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Table With Dim Flowfilter"),'134484');
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Detailed Entry With Global Dim"),'134485');
+        // Dependent tables
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Detailed Cust. Ledg. Entry"),'379');
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Detailed Vendor Ledg. Entry"),'380');
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Detailed Employee Ledger Entry"),'5223');
+
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"General Ledger Setup"),'98');
+        Assert.IsFalse(GET("Object Type"::Table,DATABASE::"Job Task"),'1001');
+      END;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T202_COD408JobTaskDimObjectNoListCollectsJobTaskTable@68();
+    VAR
+      TempAllObjWithCaptionByCOD408@1001 : TEMPORARY Record 2000000058;
+      DimensionManagement@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [Job Task]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [WHEN] COD408.JobTaskDimObjectNoList() returns a list of tables
+      DimensionManagement.JobTaskDimObjectNoList(TempAllObjWithCaptionByCOD408);
+
+      // [THEN] The list contains one table "Job Task"
+      WITH TempAllObjWithCaptionByCOD408 DO BEGIN
+        Assert.IsTrue(GET("Object Type"::Table,DATABASE::"Job Task"),'1001');
+        Assert.AreEqual(1,COUNT,'total count');
+      END;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T203_ListOfTablesIncludesAllTablesWithGlobalAndDefaultDimFields@10();
+    VAR
+      AllObj@1002 : Record 2000000038;
+      JobTask@1005 : Record 1001;
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      TableWithDefaultDim@1003 : Record 134482;
+      TableWithDimensionSetID@1004 : Record 134483;
+      ChangeGlobalDimensions@1001 : Codeunit 483;
+      I@1006 : Integer;
+    BEGIN
+      // [FEATURE] [Log]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Table 134482 mocks a table with default dimension, COUNT = 1
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Default Dim");
+      TableWithDefaultDim."No." := '1';
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Table 134483 mocks a table with "Dimension Set Id", COUNT = 2
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dimension Set ID");
+      TableWithDimensionSetID."Entry No." := 1;
+      TableWithDimensionSetID.INSERT;
+      TableWithDimensionSetID."Entry No." := 2;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] Table 134484 mocks a table with dimension fields flowfilters
+      AllObj.GET(AllObj."Object Type"::Table,DATABASE::"Table With Dim Flowfilter");
+      // [GIVEN] Table "Job Task" contains 3 records
+      JobTask.DELETEALL;
+      FOR I := 1 TO 3 DO BEGIN
+        JobTask."Job Task No." := FORMAT(I);
+        JobTask.INSERT;
+      END;
+      // [WHEN] run InitTableList()
+      ChangeGlobalDimensions.InitTableList;
+      // [THEN] The list contains tables 1001, 134482, 134483, but not 134484
+      Assert.IsTrue(ChangeGlobalDimLogEntry.GET(DATABASE::"Job Task"),'Table 1001 is not found');
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",3);
+      Assert.IsTrue(ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim"),'Table 134482 is not found');
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",1);
+      ChangeGlobalDimLogEntry.TESTFIELD("Dim. Set ID Field No.",0);
+      ChangeGlobalDimLogEntry.TESTFIELD("Primary Key Field No.",1);
+      Assert.IsTrue(ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID"),'Table 134483 is not found');
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",2);
+      ChangeGlobalDimLogEntry.TESTFIELD("Dim. Set ID Field No.",TableWithDimensionSetID.FIELDNO("Dimension Set ID"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Primary Key Field No.",0);
+      Assert.IsFalse(ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dim Flowfilter"),'Table 134484 is found');
+      // [THEN] There are dependent tables in the list
+      ChangeGlobalDimLogEntry.SETFILTER("Table ID",'>0');
+      ChangeGlobalDimLogEntry.SETFILTER("Parent Table ID",'>0');
+      Assert.AreNotEqual(0,ChangeGlobalDimLogEntry.COUNT,'total count of dependent tables');
+      // [THEN] All global dim tables are in the list
+      ChangeGlobalDimLogEntry.SETRANGE("Parent Table ID");
+      CountGlobalDimTables(ChangeGlobalDimLogEntry);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T205_TablesAreSortedByProgress@79();
+    VAR
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Log] [Progress] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+
+      // [GIVEN] Log entries for tables with different progress: 13 - 100%, 15 - 100%, 21 - 50%, 25 - 10%,
+      MockLogEntryWithProgress(DATABASE::"Salesperson/Purchaser",10000);
+      MockLogEntryWithProgress(DATABASE::"G/L Account",10000);
+      MockLogEntryWithProgress(DATABASE::"Cust. Ledger Entry",5000);
+      MockLogEntryWithProgress(DATABASE::"Vendor Ledger Entry",1000);
+
+      // [WHEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENVIEW;
+
+      // [THEN] lines are sorted by "Progress", then by "Table ID": 25, 21, 13, 15
+      Assert.AreEqual(25,ChangeGlobalDimensionsPage.LogLines."Table ID".ASDECIMAL,'1st');
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(21,ChangeGlobalDimensionsPage.LogLines."Table ID".ASDECIMAL,'2nd');
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(13,ChangeGlobalDimensionsPage.LogLines."Table ID".ASDECIMAL,'3rd');
+      ChangeGlobalDimensionsPage.LogLines.NEXT;
+      Assert.AreEqual(15,ChangeGlobalDimensionsPage.LogLines."Table ID".ASDECIMAL,'4th');
+    END;
+
+    [Test]
+    PROCEDURE T210_CalcProgressFor0of0@16();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Log] [Progress] [UT]
+      ChangeGlobalDimLogEntry."Total Records" := 0;
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",0);
+      Assert.AreEqual(10000,ChangeGlobalDimLogEntry.Progress,'0 of 0 should give 100%');
+    END;
+
+    [Test]
+    PROCEDURE T211_CalcProgressFor0of100@18();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Log] [Progress] [UT]
+      ChangeGlobalDimLogEntry."Total Records" := 100;
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",0);
+      Assert.AreEqual(0,ChangeGlobalDimLogEntry.Progress,'0 of 100 should give 0%');
+    END;
+
+    [Test]
+    PROCEDURE T212_CalcProgressFor100of100@21();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Log] [Progress] [UT]
+      ChangeGlobalDimLogEntry."Total Records" := 100;
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",100);
+      Assert.AreEqual(10000,ChangeGlobalDimLogEntry.Progress,'100 of 100 should give 100%');
+    END;
+
+    [Test]
+    PROCEDURE T213_CalcProgressFor101of100@20();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Log] [Progress] [UT]
+      ChangeGlobalDimLogEntry."Total Records" := 100;
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",101);
+      Assert.AreEqual(10000,ChangeGlobalDimLogEntry.Progress,'101 of 100 should give 100%');
+    END;
+
+    [Test]
+    PROCEDURE T215_CountRecordsOnLogEntryInsert@13();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      JobTask@1001 : Record 1001;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      ChangeGlobalDimLogEntry.DELETEALL;
+      // [GIVEN] zero records in table 1001
+      JobTask.DELETEALL;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Job Task";
+      // [WHEN] Insert LogEntry for table 1001
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      // [THEN] "Total Records" = 0
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",0);
+
+      // [GIVEN] 1 record in table 1001
+      ChangeGlobalDimLogEntry.DELETEALL;
+      JobTask.INSERT;
+      // [WHEN] Insert LogEntry for table 1001
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      // [THEN] "Total Records" = 1
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",1);
+    END;
+
+    [Test]
+    PROCEDURE T216_FillFieldNumbersForDefaultDimTable@12();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      TableWithDefaultDim@1001 : Record 134482;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Default Dim";
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.1 Field No.",TableWithDefaultDim.FIELDNO("Global Dimension 1 Code"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.2 Field No.",TableWithDefaultDim.FIELDNO("Shortcut Dimension 2 Code"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Dim. Set ID Field No.",0);
+      ChangeGlobalDimLogEntry.TESTFIELD("Primary Key Field No.",TableWithDefaultDim.FIELDNO("No."));
+    END;
+
+    [Test]
+    PROCEDURE T217_FillFieldNumbersForGlobalDimTable@25();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      TableWithDimensionSetID@1002 : Record 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dimension Set ID";
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.1 Field No.",TableWithDimensionSetID.FIELDNO("Global Dimension 1 Code"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.2 Field No.",TableWithDimensionSetID.FIELDNO("Shortcut Dimension 2 Code"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Dim. Set ID Field No.",TableWithDimensionSetID.FIELDNO("Dimension Set ID"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Primary Key Field No.",0);
+    END;
+
+    [Test]
+    PROCEDURE T218_FillFieldNumbersForFlowfieldDimTable@26();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      TableWithDimFlowfilter@1003 : Record 134484;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dim Flowfilter";
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.1 Field No.",0);
+      ChangeGlobalDimLogEntry.TESTFIELD("Global Dim.2 Field No.",0);
+      ChangeGlobalDimLogEntry.TESTFIELD("Dim. Set ID Field No.",TableWithDimFlowfilter.FIELDNO("Dimension Set ID"));
+      ChangeGlobalDimLogEntry.TESTFIELD("Primary Key Field No.",0);
+    END;
+
+    [Test]
+    PROCEDURE T220_IntegrationIsDisabledBeforeTaskRun@104();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : ARRAY [2] OF Record 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      IntegrationManagement@1006 : Codeunit 5150;
+      ActiveManualInstances@1007 : Integer;
+      Flag@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [Log] [Integration] [UT]
+      Initialize;
+      // [GIVEN] LogEntry "36" for table 36 is in progress
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[1],DATABASE::"Sales Header",0,1);
+      ChangeGlobalDimLogEntry[1].Status := ChangeGlobalDimLogEntry[1].Status::"In Progress";
+      ChangeGlobalDimLogEntry[1].MODIFY;
+      // [GIVEN] LogEntry "37" for dependent table 37 is scheduled
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[2],DATABASE::"Sales Line",0,1);
+      // [GIVEN] Integration is enabled
+      IntegrationManagement.SetConnectorIsEnabledForSession(TRUE);
+      ActiveManualInstances := GetActiveManualInstances;
+
+      // [WHEN] LogEntry "37" is getting started
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Sales Line");
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[2]);
+
+      // [THEN] LogEntry "37" is completed and removed
+      Assert.IsFalse(ChangeGlobalDimLogEntry[2].FIND,'Log entry for Table 37 should be removed');
+      // [THEN] Integration is enabled
+      Assert.AreEqual(0,GetActiveManualInstances - ActiveManualInstances,'COD484 should not be subscribed');
+      IntegrationManagement.GetDatabaseTableTriggerSetup(DATABASE::"Sales Line",Flag,Flag,Flag,Flag);
+      Assert.IsTrue(IntegrationManagement.IsIntegrationActivated,'IsIntegrationActivated');
+    END;
+
+    [Test]
+    PROCEDURE T250_RunTaskCommitsStatusChangeBeforeExecutingDataUpdate@98();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      TableWithDimensionSetID@1001 : Record 134483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 1 record in TAB134483
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] The Log line for TAB134483, where "Status" is "Scheduled", "Session ID" is 0, "Total Records" = 1
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",0,1);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",1);
+      ChangeGlobalDimLogEntry.TESTFIELD("Session ID",0);
+
+      // [WHEN] run RunTask() but fail on TAB134483 update
+      ERMChangeGlobalDimensions.SetFailOnModifyTAB134483;
+      ASSERTERROR RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Error message: 'TAB134483.OnBeforeModify'
+      Assert.ExpectedError(TAB134483OnBeforeModifyErr);
+      // [THEN] The log line is updated: "Status" is "In Progress", "Session ID" is filled, "Total Records" = 1
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",1);
+      ChangeGlobalDimLogEntry.TESTFIELD("Session ID");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    PROCEDURE T300_ChangeWithTypeNoneDoesNothing@32();
+    VAR
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Global Dim codes are not changed
+      ChangeGlobalDimensions.RefreshHeader;
+      // [WHEN] Run Prepare() and Start()
+      ChangeGlobalDimensions.Prepare;
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Table "Change Global Dim. Log Entry" is still empty
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry")
+    END;
+
+    [Test]
+    PROCEDURE T301_BlankGlobalDim1ChangeTypeBlankNone@24();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [2] OF Record 349;
+      TableWithDefaultDim@1001 : Record 134482;
+      TableWithDimensionSetID@1002 : Record 134483;
+      ChangeGlobalDimensions@1003 : Codeunit 483;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      ExpectedTaskID@1005 : ARRAY [2] OF GUID;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Tables "Table With Default Dim" and "Table With Dimension Set ID" are not empty
+      TableWithDefaultDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" is set to <blank>
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",'');
+      ChangeGlobalDimHeader.MODIFY;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ExpectedTaskID[1] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ExpectedTaskID[2] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entries got "Task ID" values, "Change Type 1" is 'Blank',"Change Type 2" is 'None', "Status" is 'Scheduled'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[1]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::None);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[2]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::None);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+    END;
+
+    [Test]
+    PROCEDURE T302_ReplaceGlobalDim2ChangeTypeBlankReplace@46();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [2] OF Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+      TableWithDimensionSetID@1001 : Record 134483;
+      ChangeGlobalDimensions@1003 : Codeunit 483;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      ExpectedTaskID@1005 : ARRAY [2] OF GUID;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Tables "Table With Default Dim" and "Table With Dimension Set ID" are not empty
+      TableWithDefaultDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 2 Code" is set to "Global Dimension 1 Code"
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimHeader.MODIFY;
+
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ExpectedTaskID[1] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ExpectedTaskID[2] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entries got "Task ID" values, "Change Type 1" is 'Blank',"Change Type 2" is 'Replace', "Status" is 'Scheduled'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[1]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[2]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+    END;
+
+    [Test]
+    PROCEDURE T303_BlankBothGlobalDimsChangeTypeBlankBlank@49();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [2] OF Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+      TableWithDimensionSetID@1001 : Record 134483;
+      ChangeGlobalDimensions@1003 : Codeunit 483;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      ExpectedTaskID@1005 : ARRAY [2] OF GUID;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Tables "Table With Default Dim" and "Table With Dimension Set ID" are not empty
+      TableWithDefaultDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" and "Global Dimension 2 Code" are both set to <blank>
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",'');
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",'');
+      ChangeGlobalDimHeader.MODIFY;
+
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ExpectedTaskID[1] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ExpectedTaskID[2] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entries got "Task ID" values and "Change Type 1" and "Change Type 2" are 'Blank'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[1]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Blank);
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[2]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Blank);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Blank);
+    END;
+
+    [Test]
+    PROCEDURE T304_SwapGlobalDimsChangeTypeReplaceReplace@53();
+    VAR
+      ChangeGlobalDimHeader@1008 : Record 484;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1001 : ARRAY [2] OF Record 349;
+      TableWithDefaultDim@1007 : Record 134482;
+      TableWithDimensionSetID@1002 : Record 134483;
+      ChangeGlobalDimensions@1003 : Codeunit 483;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      ExpectedTaskID@1005 : ARRAY [2] OF GUID;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] Tables "Table With Default Dim" and "Table With Dimension Set ID" are not empty
+      TableWithDefaultDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" and "Global Dimension 2 Code" are swapped
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimHeader.MODIFY;
+
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ExpectedTaskID[1] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ExpectedTaskID[2] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entries got "Task ID" values and "Change Type 1" and "Change Type 2" are 'Replace'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[1]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Replace);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[2]);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 1",ChangeGlobalDimLogEntry."Change Type 1"::Replace);
+      ChangeGlobalDimLogEntry.TESTFIELD("Change Type 2",ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+    END;
+
+    [Test]
+    PROCEDURE T305_DependentTableIsNotScheduledSeparately@72();
+    VAR
+      ChangeGlobalDimHeader@1006 : Record 484;
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+      TableWithDimensionSetID@1004 : Record 134483;
+      DetailedEntryWithGlobalDim@1002 : Record 134485;
+      DimensionValue@1005 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] One record in table "Detailed Entry With GlobalDim"
+      DetailedEntryWithGlobalDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      // [GIVEN] Run Prepare()
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimHeader.MODIFY;
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      MockTaskScheduling(
+        ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entry for table 134485 is not scheduled
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Detailed Entry With Global Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+      Assert.IsTrue(ISNULLGUID(ChangeGlobalDimLogEntry."Task ID"),'Task ID should be null');
+    END;
+
+    [Test]
+    PROCEDURE T306_DependentTableIsScheduledByParentTable@76();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+      TableWithDimensionSetID@1005 : Record 134483;
+      DetailedEntryWithGlobalDim@1002 : Record 134485;
+      DimensionValue@1006 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      ExpectedTaskID@1004 : GUID;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] One record in table "Table With Dimension Set ID"
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] One related record in table "Detailed Entry With GlobalDim"
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      // [GIVEN] Gobal dimensions are swapped
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimHeader.MODIFY;
+
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      ExpectedTaskID :=
+        MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      MockTaskScheduling(
+        ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entry for table 134483 is scheduled and its "Task ID" = 'X'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID);
+      ChangeGlobalDimLogEntry.TESTFIELD("Is Parent Table",TRUE);
+      // [THEN] Log entry for table 134485 is scheduled and its "Task ID" = 'X'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Detailed Entry With Global Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID);
+      ChangeGlobalDimLogEntry.TESTFIELD("Parent Table ID",DATABASE::"Table With Dimension Set ID");
+    END;
+
+    [Test]
+    PROCEDURE T307_DependentTableIsNotScheduledIfParentNotScheduled@83();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+      TableWithDimensionSetID@1005 : Record 134483;
+      DetailedEntryWithGlobalDim@1002 : Record 134485;
+      DimensionValue@1006 : ARRAY [2] OF Record 349;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      ExpectedTaskID@1004 : GUID;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] One record in table "Table With Dimension Set ID"
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] One related record in table "Detailed Entry With GlobalDim"
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      // [GIVEN] Run Prepare()
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      ChangeGlobalDimHeader.MODIFY;
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start(), but scheduling failed
+      ExpectedTaskID :=
+        MockNullTaskScheduling(
+          ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      MockTaskScheduling(
+        ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entry for table 134483 is not scheduled and its "Task ID" = <null>
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+      Assert.IsTrue(ISNULLGUID(ChangeGlobalDimLogEntry."Task ID"),'Task ID should be null');
+      // [THEN] Log entry for table 134485 is not scheduled and its "Task ID" = <null>
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Detailed Entry With Global Dim");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T308_DependentTableRerunWithParentTable@94();
+    VAR
+      ChangeGlobalDimLogEntry@1005 : ARRAY [2] OF Record 483;
+      TableWithDimensionSetID@1004 : Record 134483;
+      DetailedEntryWithGlobalDim@1003 : Record 134485;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+    BEGIN
+      // [FEATURE] [Rerun] [Parent Table]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID"
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] Two related records in table "Detailed Entry With GlobalDim"
+      DetailedEntryWithGlobalDim."Entry No." := 0;
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      DetailedEntryWithGlobalDim."Entry No." := 0;
+      DetailedEntryWithGlobalDim.INSERT;
+      // [GIVEN] Job for "Table With Dimension Set ID" was incomplete, "Is Parent Table" is 'Yes'
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[1],DATABASE::"Table With Dimension Set ID",0,1);
+      ChangeGlobalDimLogEntry[1]."Is Parent Table" := TRUE;
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry[1]);
+      // [GIVEN] Job for "Detailed Entry With GlobalDim" was incomplete
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[2],DATABASE::"Detailed Entry With Global Dim",0,1);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry[2]);
+
+      // [WHEN] Rerun on "Detailed Entry With GlobalDim"
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Detailed Entry With Global Dim");
+      ChangeGlobalDimensions.Rerun(ChangeGlobalDimLogEntry[2]);
+
+      // [THEN] Jobs for both tables, where "Completed Records" = 0, "Status" is "Scheduled"
+      ChangeGlobalDimLogEntry[1].FIND;
+      ChangeGlobalDimLogEntry[1].TESTFIELD(Status,ChangeGlobalDimLogEntry[1].Status::Scheduled);
+      ChangeGlobalDimLogEntry[1].TESTFIELD("Completed Records",0);
+      ChangeGlobalDimLogEntry[2].FIND;
+      ChangeGlobalDimLogEntry[2].TESTFIELD(Status,ChangeGlobalDimLogEntry[1].Status::Scheduled);
+      ChangeGlobalDimLogEntry[2].TESTFIELD("Completed Records",0);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T309_DetailedEntryTablesGetParentTableID@62();
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      Assert.AreEqual(
+        DATABASE::"Table With Dimension Set ID",GetParentTableNo(DATABASE::"Detailed Entry With Global Dim"),'Parent for 134485');
+      Assert.AreEqual(DATABASE::"Cust. Ledger Entry",GetParentTableNo(DATABASE::"Detailed Cust. Ledg. Entry"),'Parent for 379');
+      Assert.AreEqual(DATABASE::"Vendor Ledger Entry",GetParentTableNo(DATABASE::"Detailed Vendor Ledg. Entry"),'Parent for 380');
+      Assert.AreEqual(
+        DATABASE::"Employee Ledger Entry",GetParentTableNo(DATABASE::"Detailed Employee Ledger Entry"),'Parent for 5223');
+      Assert.AreEqual(0,GetParentTableNo(DATABASE::"CV Ledger Entry Buffer"),'Parent for 382');
+      Assert.AreEqual(0,GetParentTableNo(DATABASE::"Detailed CV Ledg. Entry Buffer"),'Parent for 383');
+    END;
+
+    [Test]
+    PROCEDURE T310_RemovalOfCompletedParentRemovesCompletedDependentTables@131();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ParentChangeGlobalDimLogEntry@1001 : Record 483;
+      TableWithDimensionSetID@1002 : Record 134483;
+      DetailedEntryWithGlobalDim@1003 : Record 134485;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      TaskID@1005 : GUID;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID"
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] One related record in table "Detailed Entry With GlobalDim"
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+
+      // [GIVEN] Parent entry, where "Table ID" = 134483, "Status" = 'Scheduled'
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      TaskID := MockTaskScheduling(ERMChangeGlobalDimensions,ChangeGlobalDimLogEntry."Table ID");
+      MockScheduledLogEntry(
+        ParentChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",0,1);
+      ParentChangeGlobalDimLogEntry."Is Parent Table" := TRUE;
+      ParentChangeGlobalDimLogEntry."Task ID" := TaskID;
+      ParentChangeGlobalDimLogEntry.UpdateStatus;
+      ParentChangeGlobalDimLogEntry.MODIFY;
+      // [GIVEN] Dependent entry, where "Table ID" = 134485, "Parent Table ID" = 134483, "Status" = 'Scheduled'
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Detailed Entry With Global Dim",0,1);
+      ChangeGlobalDimLogEntry."Task ID" := TaskID;
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry.MODIFY;
+
+      // [WHEN] RunTask() on Parent entry
+      RunChangeGlobalDimensionsInParallel(ParentChangeGlobalDimLogEntry);
+
+      // [THEN] Both Parent and Dependent entries are removed
+      Assert.IsFalse(ParentChangeGlobalDimLogEntry.FIND,'Parent entry must be deleted.');
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'Dependent entry must be deleted.');
+    END;
+
+    [Test]
+    PROCEDURE T311_RemovalOfCompletedParentNotRemoveIncompleteDependentTables@140();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ParentChangeGlobalDimLogEntry@1001 : Record 483;
+      TableWithDimensionSetID@1005 : Record 134483;
+      DetailedEntryWithGlobalDim@1004 : Record 134485;
+      ERMChangeGlobalDimensions@1003 : Codeunit 134483;
+      TaskID@1002 : GUID;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      Initialize;
+      // [GIVEN] Two records in table "Table With Dimension Set ID"
+      // [GIVEN] Two related records in table "Detailed Entry With GlobalDim"
+      TableWithDimensionSetID.INSERT;
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+      TableWithDimensionSetID."Entry No." := 0;
+      TableWithDimensionSetID.INSERT;
+      DetailedEntryWithGlobalDim."Entry No." := 0;
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim.INSERT;
+
+      // [GIVEN] Parent entry, where "Table ID" = 134483, "Status" = 'Scheduled', "Completed Records" = 1
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      TaskID := MockTaskScheduling(ERMChangeGlobalDimensions,ChangeGlobalDimLogEntry."Table ID");
+      MockScheduledLogEntry(
+        ParentChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",0,1);
+      ParentChangeGlobalDimLogEntry."Is Parent Table" := TRUE;
+      ParentChangeGlobalDimLogEntry."Task ID" := TaskID;
+      ParentChangeGlobalDimLogEntry."Completed Records" := 1;
+      ParentChangeGlobalDimLogEntry.UpdateStatus;
+      ParentChangeGlobalDimLogEntry.MODIFY;
+      // [GIVEN] Dependent entry, where "Table ID" = 134485, "Parent Table ID" = 134483, "Status" = 'Scheduled'
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Detailed Entry With Global Dim",0,1);
+      ChangeGlobalDimLogEntry."Task ID" := TaskID;
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry.MODIFY;
+
+      // [WHEN] RunTask on Parent entry
+      RunChangeGlobalDimensionsInParallel(ParentChangeGlobalDimLogEntry);
+
+      // [THEN] Dependent entry is not removed; both entries are 'Incomplete'
+      Assert.IsTrue(ParentChangeGlobalDimLogEntry.FIND,'Parent entry must not be deleted.');
+      ParentChangeGlobalDimLogEntry.TESTFIELD(Status,ParentChangeGlobalDimLogEntry.Status::Incomplete);
+      Assert.IsTrue(ChangeGlobalDimLogEntry.FIND,'Dependent entry must not be deleted.');
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Incomplete);
+    END;
+
+    [Test]
+    PROCEDURE T320_NotScheduledTableHasUndefinedStatus@27();
+    VAR
+      ChangeGlobalDimHeader@1007 : Record 484;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [2] OF Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+      TableWithDimensionSetID@1001 : Record 134483;
+      ChangeGlobalDimensions@1003 : Codeunit 483;
+      ERMChangeGlobalDimensions@1004 : Codeunit 134483;
+      ExpectedTaskID@1005 : ARRAY [2] OF GUID;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      // [GIVEN] "Global Dimension 1 Code" is set to <blank>
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",'');
+      ChangeGlobalDimHeader.MODIFY;
+      // [GIVEN] Tables "Table With Default Dim" and "Table With Dimension Set ID" are not empty
+      TableWithDefaultDim.INSERT;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] Run Prepare()
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockNullTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      ExpectedTaskID[2] := MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start(), but scheduling for "Table With Default Dim" didn't happen
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] "Table With Default Dim" log entry, where "Task ID" is <null>,  "Status" is ' '
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim");
+      Assert.IsTrue(ISNULLGUID(ChangeGlobalDimLogEntry."Task ID"),'Task ID should be null');
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+      // [THEN] "Table With Dimension Set ID" log entry , where "Task ID" is 'X', "Status" is 'Scheduled'
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimLogEntry.TESTFIELD("Task ID",ExpectedTaskID[2]);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+    END;
+
+    [Test]
+    PROCEDURE T321_StatusIsInProgressIfNotAllRecsCompletedSessionIsActive@29();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry, where "Server Instance ID" and "Session ID" are current, "Task ID" = 'X'
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Session ID" := SESSIONID;
+      ChangeGlobalDimLogEntry."Server Instance ID" := SERVICEINSTANCEID;
+      // [GIVEN] "Completed Records" = 0, "Total Records" > 0
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Completed Records" := 0;
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] run UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is "In Progress"
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    PROCEDURE T322_StatusIsIncompleteIfNotAllRecsCompletedSessionIsNotActive@52();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry, where "Session ID" = X (not active), "Task ID" = 'A',
+      // [GIVEN] "Completed Records" = 1, "Total Records" = 2
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Session ID" := -1; // to make sure it is not active
+      ChangeGlobalDimLogEntry."Total Records" := 2;
+      ChangeGlobalDimLogEntry."Completed Records" := 1;
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] run UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is "Incomplete", "Session ID" is -1, "Server Instance ID" is -1
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Incomplete);
+      ChangeGlobalDimLogEntry.TESTFIELD("Session ID",-1);
+      ChangeGlobalDimLogEntry.TESTFIELD("Server Instance ID",-1);
+    END;
+
+    [Test]
+    PROCEDURE T323_StatusIsCompletedIfAllRecordsCompleted@41();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry, where "Completed Records" = "Total Records"
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Completed Records" := ChangeGlobalDimLogEntry."Total Records";
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] run UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is "Completed", "Session ID" = -1, "Server Instance ID" is -1
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Completed);
+      ChangeGlobalDimLogEntry.TESTFIELD("Session ID",-1);
+      ChangeGlobalDimLogEntry.TESTFIELD("Server Instance ID",-1);
+    END;
+
+    [Test]
+    PROCEDURE T324_StatusIsScheduledIfTaskIDIsSetButSessionIDIsZero@43();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry, where Session ID = 0, "Task ID" = 'X', "Completed Records" = 0, "Total Records" > 0
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Session ID" := 0;
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Completed Records" := 0;
+      ChangeGlobalDimLogEntry.INSERT;
+      // [GIVEN] Task 'X' is scheduled
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // to mock TASKEXIST call
+
+      // [WHEN] run UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is "Scheduled"
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Scheduled);
+    END;
+
+    [Test]
+    PROCEDURE T325_StatusIsUndefinedIfTaskIDIsBlank@44();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry, where Session ID = 0, "Task ID" = <null>, "Completed Records" = 0, "Total Records" > 0
+      CLEAR(ChangeGlobalDimLogEntry."Task ID");
+      ChangeGlobalDimLogEntry."Session ID" := 0;
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Completed Records" := 0;
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] run UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is <blank>
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::" ");
+    END;
+
+    [Test]
+    PROCEDURE T326_StatusIsCompletedIfAllRecordsCompletedFor0Recs@31();
+    VAR
+      ChangeGlobalDimHeader@1003 : Record 484;
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+      TableWithDefaultDim@1005 : Record 134482;
+      ChangeGlobalDimensions@1002 : Codeunit 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 0 records in "Table With Default Dim"
+      TableWithDefaultDim.DELETEALL;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      // [GIVEN] Run Prepare()
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimHeader.GET;
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",ChangeGlobalDimHeader."Global Dimension 2 Code");
+      ChangeGlobalDimHeader.MODIFY;
+      ChangeGlobalDimensions.Prepare;
+
+      // [WHEN] Run Start()
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      StartChangeGlobalDims(ChangeGlobalDimensions);
+
+      // [THEN] Log entries do exist
+      Assert.TableIsNotEmpty(DATABASE::"Change Global Dim. Log Entry");
+      // [THEN] but entry for "Table With Default Dim" is deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Default Dim"),'Entry should be deleted.');
+    END;
+
+    [Test]
+    PROCEDURE T327_StatusIsCompletedIfAllRecordsCompletedFor1Rec@35();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : Record 483;
+      TableWithDimensionSetID@1005 : Record 134483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 1 record in table "Table With Dimension Set ID"
+      TableWithDimensionSetID.DELETEALL;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] Log Entry for "Table With Default Dim", where Session ID = 0, "Task ID" = 'X'
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dimension Set ID";
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Session ID" := 0;
+      ChangeGlobalDimLogEntry.INSERT;
+
+      // [WHEN] Run task for "Table With Default Dim"
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log Entry is completed and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+    END;
+
+    [Test]
+    PROCEDURE T328_StatusIncompleteIfTaskNotExistForScheduledLine@93();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Status] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Log Entry for "Table With Default Dim", where Session ID = 0, Status = "Scheduled"
+      // [GIVEN] "Task ID" = 'X' and task does not exist.
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dimension Set ID";
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::Scheduled;
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Session ID" := 0;
+      ChangeGlobalDimLogEntry.INSERT;
+      // [WHEN] UpdateStatus()
+      ChangeGlobalDimLogEntry.UpdateStatus;
+
+      // [THEN] "Status" is "Incomplete"
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Incomplete);
+    END;
+
+    [Test]
+    PROCEDURE T329_StatusGetsIncompleteOnPageRefresh@69();
+    VAR
+      ChangeGlobalDimLogEntry@1004 : ARRAY [3] OF Record 483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Status] [UI]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      ChangeGlobalDimLogEntry[1].DELETEALL;
+      // [GIVEN] 2 Log Entries, where "Session ID" = X (not active), "Task ID" is not <null> ,
+      // [GIVEN] "Status" = "In Progress", "Completed Records" = 1, "Total Records" = 2
+      ChangeGlobalDimLogEntry[1]."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry[1]."Session ID" := -1; // to make sure it is not active
+      ChangeGlobalDimLogEntry[1]."Total Records" := 2;
+      ChangeGlobalDimLogEntry[1]."Completed Records" := 1;
+      ChangeGlobalDimLogEntry[1].Status := ChangeGlobalDimLogEntry[1].Status::"In Progress";
+      ChangeGlobalDimLogEntry[1].INSERT;
+      ChangeGlobalDimLogEntry[2] := ChangeGlobalDimLogEntry[1];
+      ChangeGlobalDimLogEntry[2]."Table ID" += 1;
+      ChangeGlobalDimLogEntry[2].INSERT;
+      // [GIVEN] 3rd Log entry, where "Total Records" = 0, "Status" = "Completed"
+      ChangeGlobalDimLogEntry[3] := ChangeGlobalDimLogEntry[2];
+      CLEAR(ChangeGlobalDimLogEntry[3]."Task ID");
+      ChangeGlobalDimLogEntry[3]."Table ID" += 1;
+      ChangeGlobalDimLogEntry[3]."Total Records" := 0;
+      ChangeGlobalDimLogEntry[3]."Completed Records" := 0;
+      ChangeGlobalDimLogEntry[3].Status := ChangeGlobalDimLogEntry[3].Status::Completed;
+      ChangeGlobalDimLogEntry[3].Progress := 10000;
+      ChangeGlobalDimLogEntry[3].INSERT;
+
+      // [GIVEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENEDIT;
+
+      // [THEN] "Status" is "Incomplete" in the first record on the page
+      Assert.AreEqual(
+        ChangeGlobalDimLogEntry[1].Status::Incomplete,
+        ChangeGlobalDimensionsPage.LogLines.Status.ASINTEGER,'1st Status');
+      // [THEN] "Status" is "Completed" in the 3rd record on the page
+      ChangeGlobalDimensionsPage.LogLines.LAST;
+      Assert.AreEqual(
+        ChangeGlobalDimLogEntry[3]."Table ID",
+        ChangeGlobalDimensionsPage.LogLines."Table ID".ASINTEGER,'3rd Table ID');
+      Assert.AreEqual(
+        ChangeGlobalDimLogEntry[3].Status::Completed,
+        ChangeGlobalDimensionsPage.LogLines.Status.ASINTEGER,'3rd Status');
+      ChangeGlobalDimensionsPage.CLOSE;
+      // [THEN] "Status" is "In Progress" on both records
+      ChangeGlobalDimLogEntry[1].FIND;
+      ChangeGlobalDimLogEntry[1].TESTFIELD(Status,ChangeGlobalDimLogEntry[1].Status::"In Progress");
+      ChangeGlobalDimLogEntry[2].FIND;
+      ChangeGlobalDimLogEntry[2].TESTFIELD(Status,ChangeGlobalDimLogEntry[2].Status::"In Progress");
+      // [THEN] "Status" is "Completed" on 3rd records
+      ChangeGlobalDimLogEntry[3].FIND;
+      ChangeGlobalDimLogEntry[3].TESTFIELD(Status,ChangeGlobalDimLogEntry[3].Status::Completed);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T330_SetSessionInProgress@82();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Salesperson/Purchaser";
+      ChangeGlobalDimLogEntry.INSERT;
+
+      ChangeGlobalDimLogEntry.SetSessionInProgress;
+
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD("Session ID",SESSIONID);
+      ChangeGlobalDimLogEntry.TESTFIELD("Server Instance ID",SERVICEINSTANCEID);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T335_TotalRecordUpdatedOnEqualTotalRecNo@78();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      SalespersonPurchaser@1001 : Record 13;
+      TotalRecords@1002 : Integer;
+    BEGIN
+      Initialize;
+      // [GIVEN] Log Entry, where "Total Records" = 100, "Completed Records" = 99, Status = 'In Progress'
+      TotalRecords := SalespersonPurchaser.COUNT;
+      CreateLogEntryNearlyCompleted(ChangeGlobalDimLogEntry,TotalRecords);
+      // [GIVEN] Added 1 more record
+      SalespersonPurchaser.Code := LibraryUtility.GenerateGUID;
+      SalespersonPurchaser.INSERT(TRUE);
+
+      // [WHEN] run LogEntry.Update(100,0)
+      ChangeGlobalDimLogEntry.Update(TotalRecords,0);
+
+      // [THEN] "Total Records" = 101, "Completed Records" = 100, Status = 'In Progress'
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",TotalRecords + 1);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T336_TotalRecordUpdatedOnExceededTotalRecNo@87();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      SalespersonPurchaser@1001 : Record 13;
+      TotalRecords@1002 : Integer;
+    BEGIN
+      Initialize;
+      // [GIVEN] Log Entry, where "Total Records" = 100, "Completed Records" = 99, Status = 'In Progress'
+      TotalRecords := SalespersonPurchaser.COUNT;
+      CreateLogEntryNearlyCompleted(ChangeGlobalDimLogEntry,TotalRecords);
+      // [GIVEN] Added 2 more records
+      SalespersonPurchaser.Code := LibraryUtility.GenerateGUID;
+      SalespersonPurchaser.INSERT(TRUE);
+      SalespersonPurchaser.Code := LibraryUtility.GenerateGUID;
+      SalespersonPurchaser.INSERT(TRUE);
+
+      // [WHEN] run LogEntry.Update(101,0)
+      ChangeGlobalDimLogEntry.Update(TotalRecords + 1,0);
+
+      // [THEN] "Total Records" = 102, "Completed Records" = 101, Status = 'In Progress'
+      ChangeGlobalDimLogEntry.TESTFIELD("Total Records",TotalRecords + 2);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    PROCEDURE T340_LogModifyCalled1TimeFor10Records@33();
+    VAR
+      ChangeGlobalDimLogEntry@1005 : ARRAY [2] OF Record 483;
+      ERMChangeGlobalDimensions@1001 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Performance]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 10 records in table "Table With Dimension Set ID" with "Detailed Entry With Global Dim"
+      // [GIVEN] Log Entry for "Table With Dimension Set ID"
+      CreateRecords(ChangeGlobalDimLogEntry[1],ChangeGlobalDimLogEntry[2],10);
+      // [WHEN] Run task for "Table With Dimension Set ID"
+      DisableEntriesDeletion;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[1]);
+      // [THEN] 1 Entry.MODIFY call is executed, "Status" is "Completed"
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[1],1,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Table With Dimension Set ID"));
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[2],1,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Detailed Entry With Global Dim"));
+    END;
+
+    [Test]
+    PROCEDURE T341_LogModifyCalled2TimesFor11Records@38();
+    VAR
+      ChangeGlobalDimLogEntry@1002 : ARRAY [2] OF Record 483;
+      ERMChangeGlobalDimensions@1000 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Performance]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 11 records in table "Table With Dimension Set ID" with "Detailed Entry With Global Dim"
+      // [GIVEN] Log Entry for "Table With Dimension Set ID"
+      CreateRecords(ChangeGlobalDimLogEntry[1],ChangeGlobalDimLogEntry[2],11);
+      // [WHEN] Run task for "Table With Dimension Set ID"
+      DisableEntriesDeletion;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[1]);
+      // [THEN] 2 Entry.MODIFY calls are executed, "Status" is "Completed"
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[1],2,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Table With Dimension Set ID"));
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[2],2,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Detailed Entry With Global Dim"));
+    END;
+
+    [Test]
+    PROCEDURE T342_LogModifyCalledMax100TimesFor1000PlusRecords@39();
+    VAR
+      ChangeGlobalDimLogEntry@1002 : ARRAY [2] OF Record 483;
+      ERMChangeGlobalDimensions@1000 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Performance]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 1100 records in table "Table With Dimension Set ID" with "Detailed Entry With Global Dim"
+      // [GIVEN] Log Entry for "Table With Dimension Set ID"
+      CreateRecords(ChangeGlobalDimLogEntry[1],ChangeGlobalDimLogEntry[2],1100);
+      // [WHEN] Run task for "Table With Dimension Set ID"
+      DisableEntriesDeletion;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[1]);
+      // [THEN] 100 Entry.MODIFY calls are executed, "Status" is "Completed"
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[1],100,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Table With Dimension Set ID"));
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[2],100,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Detailed Entry With Global Dim"));
+    END;
+
+    [Test]
+    PROCEDURE T343_LogModifyCalled3TimesFor31RecordsOnPartialRerun@89();
+    VAR
+      ChangeGlobalDimLogEntry@1002 : ARRAY [2] OF Record 483;
+      ERMChangeGlobalDimensions@1000 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Rerun] [Performance]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] 31 records in table "Table With Dimension Set ID" with "Detailed Entry With Global Dim"
+      // [GIVEN] Log Entry for "Table With Dimension Set ID", where "Completed Records" = 1 of "Total Records" = 31
+      CreateRecords(ChangeGlobalDimLogEntry[1],ChangeGlobalDimLogEntry[2],31);
+      ChangeGlobalDimLogEntry[1].VALIDATE("Completed Records",1);
+      ChangeGlobalDimLogEntry[1].MODIFY;
+      ChangeGlobalDimLogEntry[2].VALIDATE("Completed Records",1);
+      ChangeGlobalDimLogEntry[2].MODIFY;
+      // [WHEN] Run task for "Table With Dimension Set ID"
+      DisableEntriesDeletion;
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[1]);
+      // [THEN] 3 Entry.MODIFY calls are executed, "Status" is "Completed"
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[1],3,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Table With Dimension Set ID"));
+      VerifyModifyCount(
+        ChangeGlobalDimLogEntry[2],3,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Detailed Entry With Global Dim"));
+    END;
+
+    [Test]
+    PROCEDURE T350_UpdateWithCommitForInProgressRec@146();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'In Progress', "Total Records" = 1, "Completed Records" = 0
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,0,ChangeGlobalDimLogEntry.Status::"In Progress");
+      // [WHEN] UpdateWithCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithCommit(1,0),'Completed');
+
+      // [THEN] LogEntry, where "Completed Records" = 1, "Status" = 'Completed'; number of MODIFY calls is 1
+      VerifyLogEntryAfterUpdate(ChangeGlobalDimLogEntry,1,ERMChangeGlobalDimensions);
+    END;
+
+    [Test]
+    PROCEDURE T351_UpdateWithCommitForCompletedRec@147();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'Completed', "Total Records" = 1, "Completed Records" = 1
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,1,ChangeGlobalDimLogEntry.Status::Completed);
+
+      // [WHEN] UpdateWithCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithCommit(1,0),'Completed');
+
+      // [THEN] LogEntry, where "Completed Records" = 1, "Status" = 'Completed'; number of MODIFY calls is 0
+      VerifyLogEntryAfterUpdate(ChangeGlobalDimLogEntry,0,ERMChangeGlobalDimensions);
+    END;
+
+    [Test]
+    PROCEDURE T352_UpdateWithCommitForInProgressRecWithError@168();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'In Progress', "Total Records" = 1, "Completed Records" = 0
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,0,ChangeGlobalDimLogEntry.Status::"In Progress");
+      // [GIVEN] UpdateWithCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithCommit(1,0),'Completed');
+
+      // [WHEN] Error is thrown
+      ASSERTERROR ERROR('');
+
+      // [THEN] LogEntry, where "Completed Records" = 1, "Status" = 'Completed'
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD("Completed Records",1);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Completed);
+    END;
+
+    [Test]
+    PROCEDURE T355_UpdateWithoutCommitForInProgressRec@150();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'In Progress', "Total Records" = 1, "Completed Records" = 0
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,0,ChangeGlobalDimLogEntry.Status::"In Progress");
+
+      // [WHEN] UpdateWithoutCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithoutCommit(1,0),'Completed');
+
+      // [THEN] LogEntry, where "Completed Records" = 1, "Status" = 'Completed'; number of MODIFY calls is 1
+      VerifyLogEntryAfterUpdate(ChangeGlobalDimLogEntry,1,ERMChangeGlobalDimensions);
+    END;
+
+    [Test]
+    PROCEDURE T356_UpdateWithoutCommitForCompletedRec@149();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'Completed', "Total Records" = 1, "Completed Records" = 1
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,1,ChangeGlobalDimLogEntry.Status::Completed);
+
+      // [WHEN] UpdateWithoutCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithoutCommit(1,0),'Completed');
+
+      // [THEN] LogEntry, where "Completed Records" = 1, "Status" = 'Completed'; number of MODIFY calls is 0
+      VerifyLogEntryAfterUpdate(ChangeGlobalDimLogEntry,0,ERMChangeGlobalDimensions);
+    END;
+
+    [Test]
+    PROCEDURE T357_UpdateWithoutCommitForInProgressRecWithError@169();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+      ERMChangeGlobalDimensions@1002 : Codeunit 134483;
+    BEGIN
+      // [FEATURE] [Log] [UT]
+      Initialize;
+      // [GIVEN] One record of TableWithDimensionSetID
+      // [GIVEN] LogEntry, where "Status" = 'In Progress', "Total Records" = 1, "Completed Records" = 0
+      MockLogEntryForUpdate(ChangeGlobalDimLogEntry,0,ChangeGlobalDimLogEntry.Status::"In Progress");
+      COMMIT;
+      // [GIVEN] UpdateWithoutCommit(1,0)
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions); // subscribe to count MODIFY's
+      Assert.IsTrue(ChangeGlobalDimLogEntry.UpdateWithoutCommit(1,0),'Completed');
+
+      // [WHEN] Error is thrown
+      ASSERTERROR ERROR('');
+
+      // [THEN] LogEntry, where "Completed Records" = 0, "Status" = 'In Progress'
+      ChangeGlobalDimLogEntry.FIND;
+      ChangeGlobalDimLogEntry.TESTFIELD("Completed Records",0);
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::"In Progress");
+    END;
+
+    [Test]
+    PROCEDURE T400_ChangeTypeNewNoneUpdatesDim1@47();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [3] OF Record 349;
+      TableWithDefaultDim@1001 : Record 134482;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Default Dim", where Global Dim Codes are 'A' and 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Record has non-global default dimension 'X' with value 'Y'
+      CreateDefaultDimensions(DATABASE::"Table With Default Dim",TableWithDefaultDim."No.",DimensionValue);
+
+      // [GIVEN] "Global Dim 1" is changed to 'X'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 1 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New"
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",ChangeGlobalDimLogEntry."Change Type 1"::New,0);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is 'X', "Shortcut Dimension 2 Code" is 'B'
+      TableWithDefaultDim.FIND;
+      TableWithDefaultDim.TESTFIELD("Global Dimension 1 Code",DimensionValue[3].Code);
+      TableWithDefaultDim.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[2].Code);
+    END;
+
+    [Test]
+    PROCEDURE T401_ChangeTypeNoneNewUpdatesDim2@40();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1001 : Record 134483;
+      DimSetID@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      DimSetID := CreateDimSet(DimensionValue);
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      // [GIVEN] Record has non-global dimension 'X' with value 'Y'
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] G/L Setup "Global Dimension 2 Code" is changed to 'X'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 2 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 2" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",0,ChangeGlobalDimLogEntry."Change Type 1"::New);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is 'A', "Shortcut Dimension 2 Code" is 'Y'
+      TableWithDimensionSetID.FIND;
+      TableWithDimensionSetID.TESTFIELD("Global Dimension 1 Code",DimensionValue[1].Code);
+      TableWithDimensionSetID.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[3].Code);
+    END;
+
+    [Test]
+    PROCEDURE T402_ChangeTypeNewBlankUpdatesBothDims@17();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [3] OF Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Default Dim", where Global Dim Codes are 'A' and 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Record has non-global default dimension 'X' with value 'Y'
+      CreateDefaultDimensions(DATABASE::"Table With Default Dim",TableWithDefaultDim."No.",DimensionValue);
+
+      // [GIVEN] "Global Dim 1" is changed to 'X', "Global Dim 2" is changed to <blank>
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",DimensionValue[3]."Dimension Code");
+      GeneralLedgerSetup.VALIDATE("Global Dimension 2 Code",'');
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New", "Change Type 2" is "Blank"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",
+        ChangeGlobalDimLogEntry."Change Type 1"::New,ChangeGlobalDimLogEntry."Change Type 2"::Blank);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is 'Y', "Shortcut Dimension 2 Code" is <blank>
+      TableWithDefaultDim.FIND;
+      TableWithDefaultDim.TESTFIELD("Global Dimension 1 Code",DimensionValue[3].Code);
+      TableWithDefaultDim.TESTFIELD("Shortcut Dimension 2 Code",'');
+    END;
+
+    [Test]
+    PROCEDURE T403_ChangeTypeBlankReplaceUpdatesBothDims@30();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [3] OF Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Default Dim", where Global Dim Codes are 'A' and 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Record has non-global default dimension 'X' with value 'Y'
+      CreateDefaultDimensions(DATABASE::"Table With Default Dim",TableWithDefaultDim."No.",DimensionValue);
+
+      // [GIVEN] "Global Dim 1" is changed to <blank>, "Global Dim 2" is changed to 'A'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",'');
+      GeneralLedgerSetup.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "Blank", "Change Type 2" is "Replace"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",
+        ChangeGlobalDimLogEntry."Change Type 1"::Blank,ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is <blank>, "Shortcut Dimension 2 Code" is 'A'
+      TableWithDefaultDim.FIND;
+      TableWithDefaultDim.TESTFIELD("Global Dimension 1 Code",'');
+      TableWithDefaultDim.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[1].Code);
+    END;
+
+    [Test]
+    PROCEDURE T404_ChangeTypeReplaceReplaceUpdatesDimsBySwapping@15();
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      ChangeGlobalDimLogEntry@1003 : Record 483;
+      DimensionValue@1002 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1001 : Record 134483;
+      DimSetID@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Change Type]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      DimSetID := CreateDimSet(DimensionValue);
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      // [GIVEN] Record has non-global dimension 'X' with value 'Y'
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" is changed to 'B', "Global Dimension 2 Code" is changed to 'A'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 1 Code" := DimensionValue[2]."Dimension Code";
+      GeneralLedgerSetup."Global Dimension 2 Code" := DimensionValue[1]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "Replace","Change Type 2" is "Replace"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",
+        ChangeGlobalDimLogEntry."Change Type 1"::Replace,ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is 'B', "Shortcut Dimension 2 Code" is 'A'
+      TableWithDimensionSetID.FIND;
+      TableWithDimensionSetID.TESTFIELD("Dimension Set ID",DimSetID);
+      TableWithDimensionSetID.TESTFIELD("Global Dimension 1 Code",DimensionValue[2].Code);
+      TableWithDimensionSetID.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[1].Code);
+    END;
+
+    [Test]
+    PROCEDURE T405_GlobalDimCodeIsBlankInDefaultDimTableByNewDim@37();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1000 : ARRAY [3] OF Record 349;
+      NewDimensionValue@1001 : Record 349;
+      TableWithDefaultDim@1002 : Record 134482;
+    BEGIN
+      // [FEATURE] [Default Dimension]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Default Dim", where Global Dim Codes are 'A' and 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] New Dimension 'Z' is set as a "Global Dimension 1 Code"
+      LibraryDimension.CreateDimWithDimValue(NewDimensionValue);
+      // [GIVEN] "Global Dimension 1 Code" is changed to 'Z'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",NewDimensionValue."Dimension Code");
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",ChangeGlobalDimLogEntry."Change Type 1"::New,0);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDefaultDim, where "Global Dimension 1 Code" is <blank>, "Shortcut Dimension 2 Code" is 'B'
+      TableWithDefaultDim.FIND;
+      TableWithDefaultDim.TESTFIELD("Global Dimension 1 Code",'');
+      TableWithDefaultDim.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[2].Code);
+    END;
+
+    [Test]
+    PROCEDURE T406_GlobalDimCodeIsBlankInDimSetIdTableByNewDim@58();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1004 : ARRAY [3] OF Record 349;
+      NewDimensionValue@1002 : Record 349;
+      TableWithDimensionSetID@1001 : Record 134483;
+      DimSetID@1000 : Integer;
+    BEGIN
+      // [FEATURE] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      DimSetID := CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] New Dimension 'Z' is set as a "Global Dimension 1 Code"
+      LibraryDimension.CreateDimWithDimValue(NewDimensionValue);
+      // [GIVEN] "Global Dimension 1 Code" is changed to 'Z'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",NewDimensionValue."Dimension Code");
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",ChangeGlobalDimLogEntry."Change Type 1"::New,0);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] TableWithDimensionSetID, where "Global Dimension 1 Code" is <blank>, "Shortcut Dimension 2 Code" is 'B'
+      TableWithDimensionSetID.FIND;
+      TableWithDimensionSetID.TESTFIELD("Global Dimension 1 Code",'');
+      TableWithDimensionSetID.TESTFIELD("Shortcut Dimension 2 Code",DimensionValue[2].Code);
+    END;
+
+    [Test]
+    PROCEDURE T407_GlobalDimCodeIsBlankInJobTaskTableByNewDim@59();
+    VAR
+      GeneralLedgerSetup@1007 : Record 98;
+      ChangeGlobalDimLogEntry@1006 : Record 483;
+      DimensionValue@1004 : ARRAY [3] OF Record 349;
+      NewDimensionValue@1001 : Record 349;
+      JobTask@1003 : Record 1001;
+    BEGIN
+      // [FEATURE] [Job Task]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Job Task", where Global Dim Codes are 'A' and 'B'
+      JobTask.DELETEALL;
+      CreateJobTask(JobTask,DimensionValue);
+      // [GIVEN] New Dimension 'Z' is set as a "Global Dimension 1 Code"
+      LibraryDimension.CreateDimWithDimValue(NewDimensionValue);
+      // [GIVEN] "Global Dimension 1 Code" is changed to 'Z'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",NewDimensionValue."Dimension Code");
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Job Task",ChangeGlobalDimLogEntry."Change Type 1"::New,0);
+
+      // [WHEN] Run task
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry);
+
+      // [THEN] Log entry is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      // [THEN] Job Task, where "Global Dimension 1 Code" is <blank>, "Shortcut Dimension 2 Code" is 'B'
+      JobTask.FIND;
+      JobTask.TESTFIELD("Global Dimension 1 Code",'');
+      JobTask.TESTFIELD("Global Dimension 2 Code",DimensionValue[2].Code);
+    END;
+
+    [Test]
+    PROCEDURE T408_DependentTableGetsDimCodesFromParent@70();
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      ChangeGlobalDimLogEntry@1003 : ARRAY [2] OF Record 483;
+      DimensionValue@1002 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1001 : Record 134483;
+      DimSetID@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Log] [Parent Table] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      DimSetID := CreateDimSet(DimensionValue);
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] 3 dependent records, where Global Dim Codes are 'A' and 'B'
+      CreateDependentRecords(TableWithDimensionSetID,3);
+      // [GIVEN] "Global Dimension 1 Code" is changed to 'B', "Global Dimension 2 Code" is changed to 'A'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 1 Code" := DimensionValue[2]."Dimension Code";
+      GeneralLedgerSetup."Global Dimension 2 Code" := DimensionValue[1]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry for table "Table With Dimension Set ID", where "Status" is "Scheduled","Is Parent Table" is 'Yes'
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry[1],DATABASE::"Table With Dimension Set ID",
+        ChangeGlobalDimLogEntry[1]."Change Type 1"::Replace,ChangeGlobalDimLogEntry[1]."Change Type 2"::Replace);
+      ChangeGlobalDimLogEntry[1]."Is Parent Table" := TRUE;
+      ChangeGlobalDimLogEntry[1].MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry for dependent table, where "Status" is " "
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry[2],DATABASE::"Detailed Entry With Global Dim",0,0);
+      ChangeGlobalDimLogEntry[2].Status := ChangeGlobalDimLogEntry[2].Status::" ";
+      ChangeGlobalDimLogEntry[2].MODIFY;
+
+      // [WHEN] Run task for table "Table With Dimension Set ID"
+      DisableEntriesDeletion;
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[1]);
+
+      // [THEN] ChangeGlobalDimLogEntry for "Table With Dimension Set ID" is 'Completed' and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry[1].FIND,'LogEntry should be deleted');
+      // [THEN] ChangeGlobalDimLogEntry for dependent table, where "Status" is "Completed" and deleted
+      Assert.IsFalse(ChangeGlobalDimLogEntry[2].FIND,'Dependent LogEntry should be deleted');
+      // [THEN] Records of dependent table gets global dim codes from parent table
+      TableWithDimensionSetID.FIND;
+      VerifyDependentRecords(TableWithDimensionSetID);
+    END;
+
+    [Test]
+    PROCEDURE T410_FindDimValueCodeForDefaultDimTable@48();
+    VAR
+      GeneralLedgerSetup@1005 : Record 98;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      ActualDimensionValue@1004 : ARRAY [3] OF Record 349;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      TableWithDefaultDim@1000 : Record 134482;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      // [FEATURE] [Default Dimension]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Default Dim", where Global Dim Codes are 'A' and 'B'
+      TableWithDefaultDim."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDefaultDim."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDefaultDim.INSERT;
+      RecRef.GETTABLE(TableWithDefaultDim);
+      // [GIVEN] Record has non-global default dimension 'X' with value 'Y'
+      CreateDefaultDimensions(DATABASE::"Table With Default Dim",TableWithDefaultDim."No.",DimensionValue);
+      // [GIVEN] G/L Setup "Global Dimension 2 Code" is changed to 'X'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 2 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 2" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Default Dim",0,ChangeGlobalDimLogEntry."Change Type 2"::New);
+
+      // [WHEN] run FindDimensionValueCode for Dimensions 1 and 2.
+      ActualDimensionValue[1].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,1);
+      ActualDimensionValue[2].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,2);
+
+      // [THEN] result is 'A' and 'X'
+      Assert.AreEqual(DimensionValue[1].Code,ActualDimensionValue[1].Code,'Dim 1');
+      Assert.AreEqual(DimensionValue[3].Code,ActualDimensionValue[2].Code,'Dim 2');
+    END;
+
+    [Test]
+    PROCEDURE T411_FindDimValueCodeForDimSetIDTable@54();
+    VAR
+      GeneralLedgerSetup@1005 : Record 98;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      ActualDimensionValue@1004 : ARRAY [3] OF Record 349;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1000 : Record 134483;
+      RecRef@1003 : RecordRef;
+      DimSetID@1006 : Integer;
+    BEGIN
+      // [FEATURE] [UT]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      DimSetID := CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      RecRef.GETTABLE(TableWithDimensionSetID);
+      // [GIVEN] G/L Setup "Global Dimension 1 Code" is changed to 'X'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 1 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Table With Dimension Set ID",ChangeGlobalDimLogEntry."Change Type 1"::New,0);
+
+      // [WHEN] run FindDimensionValueCode for Dimensions 1 and 2.
+      ActualDimensionValue[1].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,1);
+      ActualDimensionValue[2].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,2);
+
+      // [THEN] result is 'X' and 'B'
+      Assert.AreEqual(DimensionValue[3].Code,ActualDimensionValue[1].Code,'Dim 1');
+      Assert.AreEqual(DimensionValue[2].Code,ActualDimensionValue[2].Code,'Dim 2');
+    END;
+
+    [Test]
+    PROCEDURE T412_FindDimValueCodeForJobTaskTable@50();
+    VAR
+      GeneralLedgerSetup@1005 : Record 98;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      ActualDimensionValue@1004 : ARRAY [3] OF Record 349;
+      DimensionValue@1001 : ARRAY [3] OF Record 349;
+      JobTask@1000 : Record 1001;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      // [FEATURE] [Job Task]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      CreateDimSet(DimensionValue);
+      // [GIVEN] One record in table "Job Task", where Global Dim Codes are 'A' and 'B'
+      JobTask.DELETEALL;
+      CreateJobTask(JobTask,DimensionValue);
+      RecRef.GETTABLE(JobTask);
+      // [GIVEN] Record has non-global default dimension 'X' with value 'Y'
+      CreateJobTaskDimensions(JobTask,DimensionValue);
+
+      // [GIVEN] G/L Setup, "Global Dimension 1 Code" is set to 'X', "Global Dimension 2 Code" is set to 'A'
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Global Dimension 1 Code" := DimensionValue[3]."Dimension Code";
+      GeneralLedgerSetup."Global Dimension 2 Code" := DimensionValue[1]."Dimension Code";
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled", "Change Type 1" is "New", "Change Type 2" is "Replace"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry,DATABASE::"Job Task",
+        ChangeGlobalDimLogEntry."Change Type 1"::New,ChangeGlobalDimLogEntry."Change Type 2"::Replace);
+
+      // [WHEN] run FindDimensionValueCode for Dimensions 1 and 2.
+      ActualDimensionValue[1].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,1);
+      ActualDimensionValue[2].Code := ChangeGlobalDimLogEntry.FindDimensionValueCode(RecRef,2);
+
+      // [THEN] result is 'X' and 'A'
+      Assert.AreEqual(DimensionValue[3].Code,ActualDimensionValue[1].Code,'Dim 1');
+      Assert.AreEqual(DimensionValue[1].Code,ActualDimensionValue[2].Code,'Dim 2');
+    END;
+
+    [Test]
+    PROCEDURE T500_LastCompletedTaskRemovesOthersIfAllCompleted@64();
+    VAR
+      ChangeGlobalDimLogEntry@1005 : Record 483;
+      DimensionValue@1004 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1002 : Record 134483;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+      ERMChangeGlobalDimensions@1007 : Codeunit 134483;
+      DimSetID@1001 : Integer;
+    BEGIN
+      // [FEATURE] [Log]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] Current Session is active only
+      ERMChangeGlobalDimensions.SetCurrSessionIsActiveOnly;
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      DimSetID := CreateDimSet(DimensionValue);
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" and "Global Dimension 1 Code" are swapped
+      SwapGlobalDimensions(ChangeGlobalDimensions);
+      // [GIVEN] ChangeGlobalDimLogEntry for table 134483, where "Status" is "Scheduled"
+      BINDSUBSCRIPTION(ERMChangeGlobalDimensions);
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Job Task");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Default Dim");
+      MockTaskScheduling(ERMChangeGlobalDimensions,DATABASE::"Table With Dimension Set ID");
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimensions.Prepare;
+      // [GIVEN] New session, where COD484 is subscribed to OnDatabase triggers
+      ChangeGlobalDimLogMgt.ClearBuffer;
+      // [GIVEN] 2 ChangeGlobalDimLogEntries for tables 1001 and 134482, where "Status" is "Completed"
+      ChangeGlobalDimensions.Start;
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Job Task");
+      MockCompletedLogEntry(ChangeGlobalDimLogEntry);
+
+      // [WHEN] Run task for table 134483
+      ChangeGlobalDimLogEntry.GET(DATABASE::"Table With Dimension Set ID");
+      CODEUNIT.RUN(CODEUNIT::"Change Global Dimensions",ChangeGlobalDimLogEntry);
+
+      // [THEN] All log entries are deleted
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+    END;
+
+    [Test]
+    PROCEDURE T501_LastCompletedTaskLeavesOthersIfNotCompleted@60();
+    VAR
+      GeneralLedgerSetup@1006 : Record 98;
+      ChangeGlobalDimLogEntry@1005 : ARRAY [2] OF Record 483;
+      DimensionValue@1004 : ARRAY [3] OF Record 349;
+      TableWithDimensionSetID@1002 : Record 134483;
+      DimSetID@1001 : Integer;
+    BEGIN
+      // [FEATURE] [Log]
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+      // [GIVEN] One record in table "Table With Dimension Set ID", where Global Dim Codes are 'A' and 'B'
+      DimSetID := CreateDimSet(DimensionValue);
+      TableWithDimensionSetID."Global Dimension 1 Code" := DimensionValue[1].Code;
+      TableWithDimensionSetID."Shortcut Dimension 2 Code" := DimensionValue[2].Code;
+      TableWithDimensionSetID."Dimension Set ID" := DimSetID;
+      TableWithDimensionSetID.INSERT;
+      // [GIVEN] "Global Dimension 1 Code" and "Global Dimension 1 Code" are swapped
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",DimensionValue[2]."Dimension Code");
+      GeneralLedgerSetup.VALIDATE("Global Dimension 2 Code",DimensionValue[1]."Dimension Code");
+      GeneralLedgerSetup.MODIFY;
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Incomplete"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry[1],DATABASE::"Table With Default Dim",
+        ChangeGlobalDimLogEntry[1]."Change Type 1"::Replace,ChangeGlobalDimLogEntry[1]."Change Type 2"::Replace);
+      MockIncompleteLogEntry(ChangeGlobalDimLogEntry[1]);
+      // [GIVEN] ChangeGlobalDimLogEntry, where "Status" is "Scheduled"
+      MockScheduledLogEntry(
+        ChangeGlobalDimLogEntry[2],DATABASE::"Table With Dimension Set ID",
+        ChangeGlobalDimLogEntry[2]."Change Type 1"::Replace,ChangeGlobalDimLogEntry[2]."Change Type 2"::Replace);
+
+      // [WHEN] Run task
+      RunChangeGlobalDimensionsInParallel(ChangeGlobalDimLogEntry[2]);
+
+      // [THEN] One log entry, where "Status" is 'Incomplete'.
+      Assert.RecordCount(ChangeGlobalDimLogEntry[1],1);
+      Assert.IsTrue(ChangeGlobalDimLogEntry[1].FIND,'LogEntry[1]');
+      ChangeGlobalDimLogEntry[1].TESTFIELD(Status,ChangeGlobalDimLogEntry[1].Status::Incomplete);
+      // [THEN] The scheduled log entry is completed and removed.
+      Assert.IsFalse(ChangeGlobalDimLogEntry[2].FIND,'LogEntry[2] should be removed');
+    END;
+
+    [Test]
+    PROCEDURE T510_AutoResetOnOpenPageIfAllCompleted@133();
+    VAR
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+      ChangeGlobalDimensionsPage@1000 : TestPage 577;
+    BEGIN
+      // [FEATURE] [Log] [UI]
+      // [SCENARIO 261674] Log Entries should be deleted on open "Change Global Dimensions" page if all 'Completed'
+      Initialize;
+      // [GIVEN] Two log entries and both are 'Completed'
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,134482,0,1);
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,134483,0,1);
+      // [GIVEN] COD484 is subscribed to OnDatabase triggers
+      ChangeGlobalDimLogMgt.ClearBuffer;
+
+      // [WHEN] Open page "Change Global Dimensions"
+      ChangeGlobalDimensionsPage.OPENVIEW;
+
+      // [THEN] All log entries are deleted
+      Assert.TableIsEmpty(DATABASE::"Change Global Dim. Log Entry");
+    END;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      ChangeGlobalDimHeader@1004 : Record 484;
+      TableWithDefaultDim@1002 : Record 134482;
+      TableWithDimensionSetID@1001 : Record 134483;
+      DetailedEntryWithGlobalDim@1003 : Record 134485;
+      ChangeGlobalDimensions@1000 : Codeunit 483;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Change Global Dimensions");
+      ChangeGlobalDimHeader.DELETEALL;
+      ChangeGlobalDimensions.ResetState;
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      TableWithDefaultDim.DELETEALL;
+      TableWithDimensionSetID.DELETEALL;
+      DetailedEntryWithGlobalDim.DELETEALL;
+      UNBINDSUBSCRIPTION(ChangeGlobalDimLogMgt);
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Change Global Dimensions");
+
+      IsInitialized := TRUE;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Change Global Dimensions");
+    END;
+
+    LOCAL PROCEDURE InsertChangeGlobalDimLogEntry@126(VAR ChangeGlobalDimLogEntry@1000 : Record 483);
+    VAR
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.OPEN(ChangeGlobalDimLogEntry."Table ID");
+      ChangeGlobalDimLogEntry.FillData(RecRef);
+      ChangeGlobalDimLogEntry.INSERT;
+      RecRef.CLOSE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimListModalHandler@11(VAR DimensionList@1000 : TestPage 548);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE DisableEntriesDeletion@56();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      // Insert an entry to avoid deletion after the task completion
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::" ";
+      ChangeGlobalDimLogEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDefaultDimensions@92(TableNo@1000 : Integer;PKey@1001 : Code[20];DimensionValue@1002 : ARRAY [3] OF Record 349);
+    VAR
+      DefaultDimension@1004 : Record 352;
+      DimNo@1003 : Integer;
+    BEGIN
+      DefaultDimension.SETRANGE("Table ID",TableNo);
+      DefaultDimension.DELETEALL;
+      FOR DimNo := 1 TO 3 DO
+        LibraryDimension.CreateDefaultDimension(
+          DefaultDimension,TableNo,PKey,DimensionValue[DimNo]."Dimension Code",DimensionValue[DimNo].Code);
+    END;
+
+    LOCAL PROCEDURE CreateDimSet@80(VAR DimensionValue@1000 : ARRAY [3] OF Record 349) DimSetID : Integer;
+    VAR
+      Dimension@1002 : Record 348;
+    BEGIN
+      LibraryDimension.GetGlobalDimCodeValue(1,DimensionValue[1]);
+      DimSetID := LibraryDimension.CreateDimSet(0,DimensionValue[1]."Dimension Code",DimensionValue[1].Code);
+      LibraryDimension.GetGlobalDimCodeValue(2,DimensionValue[2]);
+      DimSetID := LibraryDimension.CreateDimSet(DimSetID,DimensionValue[2]."Dimension Code",DimensionValue[2].Code);
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue[3],Dimension.Code);
+      DimSetID := LibraryDimension.CreateDimSet(DimSetID,DimensionValue[3]."Dimension Code",DimensionValue[3].Code);
+    END;
+
+    LOCAL PROCEDURE CreateJobTask@51(VAR JobTask@1000 : Record 1001;DimensionValue@1001 : ARRAY [2] OF Record 349);
+    BEGIN
+      JobTask.INIT;
+      JobTask."Job No." := LibraryUtility.GenerateGUID;
+      JobTask."Job Task No." := LibraryUtility.GenerateGUID;
+      JobTask."Global Dimension 1 Code" := DimensionValue[1].Code;
+      JobTask."Global Dimension 2 Code" := DimensionValue[2].Code;
+      JobTask.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateJobTaskDimensions@55(JobTask@1000 : Record 1001;DimensionValue@1001 : ARRAY [3] OF Record 349);
+    VAR
+      JobTaskDimension@1002 : Record 1002;
+      DimNo@1003 : Integer;
+    BEGIN
+      JobTaskDimension.DELETEALL;
+      JobTaskDimension."Job No." := JobTask."Job No.";
+      JobTaskDimension."Job Task No." := JobTask."Job Task No.";
+      FOR DimNo := 1 TO 3 DO BEGIN
+        JobTaskDimension."Dimension Code" := DimensionValue[DimNo]."Dimension Code";
+        JobTaskDimension."Dimension Value Code" := DimensionValue[DimNo].Code;
+        JobTaskDimension.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateLogEntryNearlyCompleted@90(VAR ChangeGlobalDimLogEntry@1000 : Record 483;TotalRecords@1001 : Integer);
+    BEGIN
+      ChangeGlobalDimLogEntry.INIT;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Salesperson/Purchaser";
+      ChangeGlobalDimLogEntry."Total Records" := TotalRecords;
+      ChangeGlobalDimLogEntry."Completed Records" := TotalRecords - 1;
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::"In Progress";
+      ChangeGlobalDimLogEntry."Earliest Start Date/Time" := CURRENTDATETIME;
+      ChangeGlobalDimLogEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateRecords@42(VAR ChangeGlobalDimLogEntry@1001 : Record 483;VAR DependentChangeGlobalDimLogEntry@1005 : Record 483;NoOfRecs@1000 : Integer);
+    VAR
+      TableWithDimensionSetID@1002 : Record 134483;
+      DetailedEntryWithGlobalDim@1004 : Record 134485;
+      I@1003 : Integer;
+    BEGIN
+      TableWithDimensionSetID.DELETEALL;
+      FOR I := 1 TO NoOfRecs DO BEGIN
+        TableWithDimensionSetID."Entry No." := I;
+        TableWithDimensionSetID.INSERT;
+        DetailedEntryWithGlobalDim."Entry No." := 0; // autoinc
+        DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+        DetailedEntryWithGlobalDim.INSERT;
+      END;
+      DependentChangeGlobalDimLogEntry.INIT;
+      DependentChangeGlobalDimLogEntry."Table ID" := DATABASE::"Detailed Entry With Global Dim";
+      DependentChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      DependentChangeGlobalDimLogEntry."Change Type 1" := ChangeGlobalDimLogEntry."Change Type 1"::Blank;
+      DependentChangeGlobalDimLogEntry."Session ID" := 0;
+      DependentChangeGlobalDimLogEntry."Parent Table ID" := DATABASE::"Table With Dimension Set ID";
+      InsertChangeGlobalDimLogEntry(DependentChangeGlobalDimLogEntry);
+      ChangeGlobalDimLogEntry.INIT;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dimension Set ID";
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Change Type 1" := ChangeGlobalDimLogEntry."Change Type 1"::Blank;
+      ChangeGlobalDimLogEntry."Session ID" := 0;
+      ChangeGlobalDimLogEntry."Is Parent Table" := TRUE;
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+    END;
+
+    LOCAL PROCEDURE CreateDependentRecords@71(TableWithDimensionSetID@1000 : Record 134483;NoOfRecords@1002 : Integer);
+    VAR
+      DetailedEntryWithGlobalDim@1001 : Record 134485;
+      RecNo@1003 : Integer;
+    BEGIN
+      DetailedEntryWithGlobalDim."Entry No." := 0;
+      DetailedEntryWithGlobalDim."Parent Entry No." := TableWithDimensionSetID."Entry No.";
+      DetailedEntryWithGlobalDim."Initial Entry Global Dim. 1" := TableWithDimensionSetID."Global Dimension 1 Code";
+      DetailedEntryWithGlobalDim."Initial Entry Global Dim. 2" := TableWithDimensionSetID."Shortcut Dimension 2 Code";
+      DetailedEntryWithGlobalDim.INSERT;
+      FOR RecNo := 2 TO NoOfRecords DO BEGIN
+        DetailedEntryWithGlobalDim."Entry No." := 0;
+        DetailedEntryWithGlobalDim.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CountGlobalDimTables@122(VAR ChangeGlobalDimLogEntry@1000 : Record 483) Result : Integer;
+    VAR
+      Field@1001 : Record 2000000041;
+      TableID@1002 : Integer;
+    BEGIN
+      Field.SETFILTER(
+        TableNo,'<>%1&<>%2&<>%3&<>%4',
+        DATABASE::"General Ledger Setup",
+        DATABASE::"Detailed CV Ledg. Entry Buffer",
+        DATABASE::"Change Global Dim. Header",
+        DATABASE::"G/L Account (Analysis View)");
+      Field.SETFILTER(FieldName,'*Shortcut Dim*|*Global Dim*');
+      Field.SETRANGE(Class,Field.Class::Normal);
+      Field.SETRANGE(Type,Field.Type::Code);
+      Field.SETRANGE(Len,20);
+      IF Field.FINDSET THEN
+        REPEAT
+          IF (TableID <> Field.TableNo) AND NOT IsObsolete(Field.TableNo) AND
+             (PKContainsOneField(Field.TableNo) OR TableContainsDimSetIDField(Field.TableNo))
+          THEN BEGIN
+            ChangeGlobalDimLogEntry.GET(Field.TableNo);
+            ChangeGlobalDimLogEntry.DELETE;
+            TableID := Field.TableNo;
+            Result += 1;
+          END;
+        UNTIL Field.NEXT = 0;
+      ChangeGlobalDimLogEntry.SETFILTER("Table ID",'<>0&<>%1',DATABASE::"Job Task");
+      IF ChangeGlobalDimLogEntry.FINDFIRST THEN
+        ERROR(UnexpectedTableErr,ChangeGlobalDimLogEntry."Table ID");
+    END;
+
+    LOCAL PROCEDURE GetParentTableNo@74(TableNo@1000 : Integer) : Integer;
+    VAR
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+    BEGIN
+      ChangeGlobalDimLogEntry."Table ID" := TableNo;
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      EXIT(ChangeGlobalDimLogEntry."Parent Table ID");
+    END;
+
+    LOCAL PROCEDURE GetActiveManualInstances@77() : Integer;
+    VAR
+      EventSubscription@1000 : Record 2000000140;
+    BEGIN
+      WITH EventSubscription DO BEGIN
+        SETRANGE("Publisher Object Type","Publisher Object Type"::Codeunit);
+        SETRANGE("Publisher Object ID",CODEUNIT::"Integration Management");
+        SETRANGE("Published Function",'OnGetIntegrationDisabled');
+        SETRANGE("Subscriber Codeunit ID",CODEUNIT::"Change Global Dim. Log Mgt.");
+        SETRANGE("Subscriber Instance",'Manual');
+        FINDFIRST;
+        EXIT("Active Manual Instances");
+      END;
+    END;
+
+    LOCAL PROCEDURE IsObsolete@99(TableID@1000 : Integer) : Boolean;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.ObsoleteState <> TableMetadata.ObsoleteState::No);
+    END;
+
+    LOCAL PROCEDURE MockActiveSessions@112(NoOfSessions@1000 : Integer) LastSessionID : Integer;
+    VAR
+      ActiveSession@1001 : Record 2000000110;
+      i@1002 : Integer;
+    BEGIN
+      WITH ActiveSession DO BEGIN
+        SETFILTER("Session ID",'<>%1',SESSIONID);
+        DELETEALL;
+        RESET;
+        FINDFIRST;
+        "Session ID" := 0;
+        FOR "Client Type" := "Client Type"::"Web Service" TO "Client Type"::"Management Client" DO BEGIN
+          "Session ID" -= 1;
+          "Session Unique ID" := CREATEGUID;
+          IF "Client Type" <> "Client Type"::Background THEN
+            INSERT;
+        END;
+        "Client Type" := "Client Type"::Background;
+        FOR i := 1 TO NoOfSessions DO BEGIN
+          "Session ID" -= 1;
+          "Session Unique ID" := CREATEGUID;
+          INSERT;
+          "Client Type" := "Client Type"::"Web Client";
+        END;
+        LastSessionID := "Session ID";
+
+        // Session for another ServiceID
+        "Client Type" := "Client Type"::"Web Client";
+        "Session ID" := "Session ID";
+        "Server Instance ID" := SERVICEINSTANCEID + 1000;
+        "Session Unique ID" := CREATEGUID;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockJobQueueLogEntries@135(VAR JobQueueLogEntry@1000 : ARRAY [3] OF Record 474;ChangeGlobalDimLogEntry@1001 : Record 483);
+    BEGIN
+      JobQueueLogEntry[1]."Entry No." := 0;
+      JobQueueLogEntry[1]."Object Type to Run" := JobQueueLogEntry[1]."Object Type to Run"::Codeunit;
+      JobQueueLogEntry[1]."Object ID to Run" := CODEUNIT::"Change Global Dim Err. Handler";
+      JobQueueLogEntry[1].Status := JobQueueLogEntry[1].Status::Error;
+      JobQueueLogEntry[1].ID := ChangeGlobalDimLogEntry."Task ID";
+      JobQueueLogEntry[1].Description := 'Table X';
+      JobQueueLogEntry[1].INSERT;
+      JobQueueLogEntry[2] := JobQueueLogEntry[1];
+      JobQueueLogEntry[2]."Entry No." := 0;
+      JobQueueLogEntry[2].Description := ChangeGlobalDimLogEntry."Table Name";
+      JobQueueLogEntry[2].Status := JobQueueLogEntry[2].Status::Success;
+      JobQueueLogEntry[2].INSERT;
+      JobQueueLogEntry[3] := JobQueueLogEntry[2];
+      JobQueueLogEntry[3]."Entry No." := 0;
+      JobQueueLogEntry[3].ID := CREATEGUID;
+      JobQueueLogEntry[3].Status := JobQueueLogEntry[3].Status::Error;
+      JobQueueLogEntry[3].INSERT;
+    END;
+
+    LOCAL PROCEDURE MockLogEntryForUpdate@157(VAR ChangeGlobalDimLogEntry@1000 : Record 483;CompletedRecs@1001 : Integer;Status@1002 : Option);
+    VAR
+      TableWithDimensionSetID@1003 : Record 134483;
+    BEGIN
+      TableWithDimensionSetID.INSERT;
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::"Table With Dimension Set ID";
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry."Completed Records" := CompletedRecs;
+      ChangeGlobalDimLogEntry.Status := Status;
+      ChangeGlobalDimLogEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockLogEntryWithProgress@84(TableID@1000 : Integer;Progress@1001 : Decimal);
+    VAR
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+    BEGIN
+      ChangeGlobalDimLogEntry."Table ID" := TableID;
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::"In Progress";
+      ChangeGlobalDimLogEntry."Total Records" := 100;
+      ChangeGlobalDimLogEntry.Progress := Progress;
+      ChangeGlobalDimLogEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockNullTaskScheduling@28(VAR ERMChangeGlobalDimensions@1000 : Codeunit 134483;TableNo@1001 : Integer) ExpectedTaskID : GUID;
+    BEGIN
+      CLEAR(ExpectedTaskID);
+      ERMChangeGlobalDimensions.SetTaskID(ExpectedTaskID,TableNo);
+    END;
+
+    LOCAL PROCEDURE MockTaskScheduling@23(VAR ERMChangeGlobalDimensions@1000 : Codeunit 134483;TableNo@1001 : Integer) ExpectedTaskID : GUID;
+    BEGIN
+      ExpectedTaskID := CREATEGUID;
+      ERMChangeGlobalDimensions.SetTaskID(ExpectedTaskID,TableNo);
+    END;
+
+    LOCAL PROCEDURE MockCompletedLogEntry@65(VAR ChangeGlobalDimLogEntry@1000 : Record 483);
+    BEGIN
+      ChangeGlobalDimLogEntry."Session ID" := SESSIONID;
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",ChangeGlobalDimLogEntry."Total Records");
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry.MODIFY;
+      ChangeGlobalDimLogEntry.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE MockIncompleteLogEntry@61(VAR ChangeGlobalDimLogEntry@1000 : Record 483);
+    BEGIN
+      ChangeGlobalDimLogEntry."Session ID" := -1; // inactive session
+      ChangeGlobalDimLogEntry.VALIDATE("Completed Records",ChangeGlobalDimLogEntry."Total Records" - 1);
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      ChangeGlobalDimLogEntry.MODIFY;
+    END;
+
+    LOCAL PROCEDURE MockScheduledLogEntry@67(VAR ChangeGlobalDimLogEntry@1000 : Record 483;TableNo@1001 : Integer;ChangeType1@1002 : Option;ChangeType2@1003 : Option);
+    BEGIN
+      ChangeGlobalDimLogEntry.INIT;
+      ChangeGlobalDimLogEntry."Table ID" := TableNo;
+      ChangeGlobalDimLogEntry."Table Name" := FORMAT(TableNo);
+      InsertChangeGlobalDimLogEntry(ChangeGlobalDimLogEntry);
+      ChangeGlobalDimLogEntry."Task ID" := CREATEGUID;
+      ChangeGlobalDimLogEntry."Change Type 1" := ChangeType1;
+      ChangeGlobalDimLogEntry."Change Type 2" := ChangeType2;
+      ChangeGlobalDimLogEntry.UpdateStatus;
+      IF ChangeGlobalDimLogEntry."Total Records" = 0 THEN
+        ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry.MODIFY;
+    END;
+
+    LOCAL PROCEDURE MockPreparedLines@123(TableNo1@1000 : Integer;TableNo2@1001 : Integer);
+    VAR
+      GeneralLedgerSetup@1003 : Record 98;
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+    BEGIN
+      MockScheduledLogEntry(ChangeGlobalDimLogEntry,TableNo1,1,2);
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::" ";
+      ChangeGlobalDimLogEntry.MODIFY;
+      ChangeGlobalDimLogEntry."Table ID" := TableNo2;
+      ChangeGlobalDimLogEntry.INSERT;
+      // new values stored for page reopening
+      GeneralLedgerSetup.GET;
+      ChangeGlobalDimLogEntry."Table ID" := 0;
+      ChangeGlobalDimLogEntry."Table Name" := STRSUBSTNO('%1;%2','',GeneralLedgerSetup."Global Dimension 1 Code");
+      ChangeGlobalDimLogEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE OpenPageForParalllelProcessing@141(VAR ChangeGlobalDimensionsPage@1000 : TestPage 577);
+    BEGIN
+      ChangeGlobalDimensionsPage.OPENEDIT;
+      ChangeGlobalDimensionsPage."Parallel Processing".SETVALUE(FORMAT(TRUE));
+    END;
+
+    LOCAL PROCEDURE PKContainsOneField@95(TableID@1000 : Integer) Result : Boolean;
+    VAR
+      KeyRef@1002 : KeyRef;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      Result := KeyRef.FIELDCOUNT = 1;
+      RecRef.CLOSE;
+    END;
+
+    PROCEDURE RunChangeGlobalDimensionsInParallel@145(VAR ChangeGlobalDimLogEntry@1000 : Record 483);
+    VAR
+      ChangeGlobalDimensions@1001 : Codeunit 483;
+    BEGIN
+      ChangeGlobalDimLogMgt.ClearBuffer;
+      ChangeGlobalDimensions.SetParallelProcessing(TRUE);
+      ChangeGlobalDimensions.RUN(ChangeGlobalDimLogEntry);
+    END;
+
+    LOCAL PROCEDURE StartChangeGlobalDims@88(VAR ChangeGlobalDimensions@1000 : Codeunit 483);
+    BEGIN
+      ChangeGlobalDimensions.Start;
+    END;
+
+    LOCAL PROCEDURE SwapGlobalDimensions@119(VAR ChangeGlobalDimensions@1001 : Codeunit 483);
+    VAR
+      ChangeGlobalDimHeader@1002 : Record 484;
+      GlobalDimCode@1000 : Code[20];
+    BEGIN
+      ChangeGlobalDimensions.RefreshHeader;
+      ChangeGlobalDimHeader.GET;
+      GlobalDimCode := ChangeGlobalDimHeader."Global Dimension 1 Code";
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 1 Code",ChangeGlobalDimHeader."Global Dimension 2 Code");
+      ChangeGlobalDimHeader.VALIDATE("Global Dimension 2 Code",GlobalDimCode);
+      ChangeGlobalDimHeader.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SwapGlobalDimsOnPage@115(VAR ChangeGlobalDimensionsPage@1000 : TestPage 577;VAR DimensionValue@1001 : ARRAY [2] OF Record 349);
+    VAR
+      ChangeGlobalDimHeader@1002 : Record 484;
+    BEGIN
+      ChangeGlobalDimHeader.GET;
+      DimensionValue[1]."Dimension Code" := ChangeGlobalDimHeader."Old Global Dimension 1 Code";
+      IF DimensionValue[1].FIND('><') THEN;
+      DimensionValue[2]."Dimension Code" := ChangeGlobalDimHeader."Old Global Dimension 2 Code";
+      IF DimensionValue[2].FIND('><') THEN;
+      ChangeGlobalDimensionsPage."Global Dimension 1 Code".SETVALUE(DimensionValue[2]."Dimension Code");
+      ChangeGlobalDimensionsPage."Global Dimension 2 Code".SETVALUE(DimensionValue[1]."Dimension Code");
+    END;
+
+    LOCAL PROCEDURE TableContainsDimSetIDField@103(TableID@1000 : Integer) : Boolean;
+    VAR
+      Field@1001 : Record 2000000041;
+    BEGIN
+      Field.SETRANGE(TableNo,TableID);
+      Field.SETRANGE(RelationTableNo,DATABASE::"Dimension Set Entry");
+      EXIT(NOT Field.ISEMPTY);
+    END;
+
+    PROCEDURE GetModifyCount@34(TableID@1000 : Integer) : Integer;
+    BEGIN
+      IF TempCounterLineNumberBuffer.GET(TableID) THEN
+        EXIT(TempCounterLineNumberBuffer."New Line Number");
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE VerifyModifyCount@45(ChangeGlobalDimLogEntry@1000 : Record 483;ExpectedCount@1001 : Integer;ActualCount@1002 : Integer);
+    BEGIN
+      Assert.IsFalse(ChangeGlobalDimLogEntry.FIND,'LogEntry should be deleted');
+      Assert.AreEqual(ExpectedCount,ActualCount,'Count of MODIFY calls');
+    END;
+
+    LOCAL PROCEDURE VerifyDependentRecords@81(TableWithDimensionSetID@1000 : Record 134483);
+    VAR
+      DetailedEntryWithGlobalDim@1001 : Record 134485;
+    BEGIN
+      WITH DetailedEntryWithGlobalDim DO BEGIN
+        SETRANGE("Parent Entry No.",TableWithDimensionSetID."Entry No.");
+        FINDSET;
+        REPEAT
+          TESTFIELD("Initial Entry Global Dim. 1",TableWithDimensionSetID."Global Dimension 1 Code");
+          TESTFIELD("Initial Entry Global Dim. 2",TableWithDimensionSetID."Shortcut Dimension 2 Code");
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyLogEntryAfterUpdate@161(VAR ChangeGlobalDimLogEntry@1001 : Record 483;ModifyCount@1000 : Integer;VAR ERMChangeGlobalDimensions@1002 : Codeunit 134483);
+    BEGIN
+      Assert.AreEqual(ModifyCount,ERMChangeGlobalDimensions.GetModifyCount(DATABASE::"Table With Dimension Set ID"),'ModifyCount');
+      ChangeGlobalDimLogEntry.TESTFIELD("Completed Records",ChangeGlobalDimLogEntry."Total Records");
+      ChangeGlobalDimLogEntry.TESTFIELD(Status,ChangeGlobalDimLogEntry.Status::Completed);
+    END;
+
+    PROCEDURE SetTaskID@22(TaskID@1000 : GUID;TableNo@1001 : Integer);
+    BEGIN
+      TempChangeGlobalDimLogEntry."Table ID" := TableNo;
+      TempChangeGlobalDimLogEntry."Task ID" := TaskID;
+      IF NOT TempChangeGlobalDimLogEntry.INSERT THEN
+        TempChangeGlobalDimLogEntry.MODIFY;
+    END;
+
+    [EventSubscriber(Codeunit,483,OnAfterGetObjectNoList)]
+    LOCAL PROCEDURE OnAfterGetObjectNoList@57(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+      IF NOT TempChangeGlobalDimLogEntry.ISEMPTY THEN
+        IF TempAllObjWithCaption.FINDSET THEN
+          REPEAT
+            IF NOT TempChangeGlobalDimLogEntry.GET(TempAllObjWithCaption."Object ID") THEN
+              TempAllObjWithCaption.DELETE;
+          UNTIL TempAllObjWithCaption.NEXT = 0;
+    END;
+
+    [EventSubscriber(Codeunit,483,OnBeforeScheduleTask)]
+    LOCAL PROCEDURE OnBeforeScheduleTask@19(TableNo@1000 : Integer;VAR DoNotScheduleTask@1001 : Boolean;VAR TaskID@1002 : GUID);
+    BEGIN
+      DoNotScheduleTask := TRUE;
+      IF TempChangeGlobalDimLogEntry.GET(TableNo) THEN
+        TaskID := TempChangeGlobalDimLogEntry."Task ID";
+    END;
+
+    [EventSubscriber(Table,483,OnBeforeModifyEvent)]
+    PROCEDURE OnBeforeModifyChangeGlobalDimLogEntry@36(VAR Rec@1000 : Record 483;VAR xRec@1001 : Record 483;RunTrigger@1002 : Boolean);
+    VAR
+      xChangeGlobalDimLogEntry@1003 : Record 483;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      xChangeGlobalDimLogEntry.GET(Rec."Table ID");
+      IF xChangeGlobalDimLogEntry.Status = xChangeGlobalDimLogEntry.Status::"In Progress" THEN
+        IncModifyCounter(Rec."Table ID");
+    END;
+
+    LOCAL PROCEDURE IncModifyCounter@86(TableID@1000 : Integer);
+    BEGIN
+      IF TempCounterLineNumberBuffer.GET(TableID) THEN BEGIN
+        TempCounterLineNumberBuffer."New Line Number" += 1;
+        TempCounterLineNumberBuffer.MODIFY;
+      END ELSE BEGIN
+        TempCounterLineNumberBuffer."Old Line Number" := TableID;
+        TempCounterLineNumberBuffer."New Line Number" := 1;
+        TempCounterLineNumberBuffer.INSERT;
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE JobQueueLogEntriesModalHandler@134(VAR JobQueueLogEntriesPage@1000 : TestPage 674);
+    VAR
+      JobQueueLogEntry@1001 : Record 474;
+    BEGIN
+      Assert.IsTrue(JobQueueLogEntriesPage.FIRST,'empty list');
+      Assert.AreEqual(JobQueueLogEntry.Status::Error,JobQueueLogEntriesPage.Status.ASINTEGER,'Status');
+      Assert.AreEqual(
+        JobQueueLogEntry."Object Type to Run"::Codeunit,JobQueueLogEntriesPage."Object Type to Run".ASINTEGER,'Object Type to Run');
+      Assert.AreEqual(
+        CODEUNIT::"Change Global Dim Err. Handler",JobQueueLogEntriesPage."Object ID to Run".ASINTEGER,'Object ID to Run');
+      LibraryVariableStorage.Enqueue(JobQueueLogEntriesPage.Description.VALUE);
+    END;
+
+    [RecallNotificationHandler]
+    PROCEDURE RecallCloseSessionsNotificationHandler@117(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      ChangeGlobalDimensions@1001 : Codeunit 483;
+    BEGIN
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimensions.GetCloseSessionsNotificationID),
+        FORMAT(Notification.ID),'Notification ID');
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendCloseSessionsNotificationHandlerWithActionClick@114(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      ChangeGlobalDimensions@1001 : Codeunit 483;
+    BEGIN
+      Assert.AreEqual(
+        FORMAT(ChangeGlobalDimensions.GetCloseSessionsNotificationID),
+        FORMAT(Notification.ID),'Notification ID');
+      LibraryVariableStorage.Enqueue(Notification.MESSAGE);
+      ChangeGlobalDimensions.ShowActiveSessions(Notification); // simulate click on notification action
+    END;
+
+    [EventSubscriber(Table,483,OnFindingScheduledTask)]
+    LOCAL PROCEDURE OnFindingScheduledTaskHandler@105(TaskID@1000 : GUID;VAR IsTaskExist@1001 : Boolean);
+    BEGIN
+      IsTaskExist := NOT ISNULLGUID(TaskID);
+    END;
+
+    PROCEDURE SetFailOnModifyTAB134483@111();
+    BEGIN
+      FailOnModifyTAB134483 := TRUE;
+    END;
+
+    [EventSubscriber(Table,134483,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyTAB134483@108(VAR Rec@1000 : Record 134483;VAR xRec@1001 : Record 134483;RunTrigger@1002 : Boolean);
+    BEGIN
+      IF FailOnModifyTAB134483 THEN
+        ERROR(TAB134483OnBeforeModifyErr);
+    END;
+
+    PROCEDURE SetCurrSessionIsActiveOnly@118();
+    BEGIN
+      CurrSessionIsActiveOnly := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,483,OnCountingActiveSessions)]
+    LOCAL PROCEDURE OnCountingActiveSessionsHandler@116(VAR IsCurrSessionActiveOnly@1000 : Boolean);
+    BEGIN
+      IsCurrSessionActiveOnly := CurrSessionIsActiveOnly;
+    END;
+
+    PROCEDURE SetInsertRecToEmptyTable@152();
+    BEGIN
+      InsertRecToEmptyTable134482 := TRUE;
+    END;
+
+    [EventSubscriber(Table,483,OnAfterModifyEvent)]
+    PROCEDURE OnAfterModifyZeroRec483@153(VAR Rec@1000 : Record 483;VAR xRec@1001 : Record 483;RunTrigger@1002 : Boolean);
+    VAR
+      TableWithDefaultDim@1003 : Record 134482;
+    BEGIN
+      IF InsertRecToEmptyTable134482 THEN BEGIN
+        InsertRecToEmptyTable134482 := FALSE;
+        IF TableWithDefaultDim.ISEMPTY THEN
+          TableWithDefaultDim.INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

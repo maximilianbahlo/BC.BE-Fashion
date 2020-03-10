@@ -1,0 +1,180 @@
+﻿OBJECT Table 5407724 IN SLSRPT Statistic Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IN SLSRPT Statistikposten;
+               ENU=IN SLSRPT Statistic Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              FRA=N° séquence] }
+    { 2   ;   ;Statistic Only      ;Boolean       ;CaptionML=[DEU=nur Statistik;
+                                                              ENU=Statistic Only] }
+    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date;
+                                                              FRA=Date comptabilisation] }
+    { 4   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code;
+                                                              FRA=Code magasin] }
+    { 5   ;   ;IN SLSRPT Document No.;Code20      ;TableRelation="IN SLSRPT Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;IN SLSRPT Line No.  ;Integer       ;TableRelation="IN SLSRPT Line"."Line No." WHERE (Document No.=FIELD(IN SLSRPT Document No.));
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 7   ;   ;IN SLSPRT Position No.;Text6       ;CaptionML=[DEU=Positionsnummer;
+                                                              ENU=Position No.] }
+    { 9   ;   ;Destination Document Type;Option   ;CaptionML=[DEU=Zielbelegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation";
+                                                                    ENU=" ,Order,Invoice,Credit Memo,Blanket Order,Return Order"];
+                                                   OptionString=[ ,Order,Invoice,Credit Memo,Blanket Order,Return Order] }
+    { 10  ;   ;Destination Document No.;Code20    ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Destination Document Type));
+                                                   CaptionML=[DEU=Zielbelegnr.;
+                                                              ENU=Document No.] }
+    { 11  ;   ;Destination Line No.;Integer       ;CaptionML=[DEU=Zielzeilennr.;
+                                                              ENU=Destination Line No.] }
+    { 12  ;   ;Sales Period Beginning;Date        ;CaptionML=[DEU=Anfang Verkaufsperiode;
+                                                              ENU=Sales Period Beginning (int.)] }
+    { 13  ;   ;Sales Period End    ;Date          ;CaptionML=[DEU=Ende Verkaufsperiode;
+                                                              ENU=Sales Period End (internal)] }
+    { 14  ;   ;Sales Quantity      ;Decimal       ;CaptionML=[DEU=Verkaufsmenge;
+                                                              ENU=Sales Quantity (internal)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 15  ;   ;Realized Sales Price (LCY);Decimal ;CaptionML=[DEU=VK-Preis, erzielter (MW);
+                                                              ENU=Realized Sales Price (LCY)];
+                                                   BlankZero=Yes }
+    { 16  ;   ;Original Sales Price (LCY);Decimal ;CaptionML=[DEU=VK-Preis, ursprünglich (MW);
+                                                              ENU=Original Sales Price (LCY)];
+                                                   BlankZero=Yes }
+    { 17  ;   ;Discount Amount Gross (LCY);Decimal;CaptionML=[DEU=Rabattbetrag Brutto (MW);
+                                                              ENU=Discount Amount Gross (LCY)];
+                                                   BlankZero=Yes }
+    { 18  ;   ;Amount Gross (LCY)  ;Decimal       ;CaptionML=[DEU=Betrag Brutto (MW);
+                                                              ENU=Amount Gross (LCY)];
+                                                   BlankZero=Yes }
+    { 20  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              FRA=N° article] }
+    { 21  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              FRA=Code variante] }
+    { 22  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 23  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 24  ;   ;Colour              ;Code10        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 25  ;   ;EAN                 ;Code20        ;TableRelation=EAN.Code;
+                                                   CaptionML=[DEU=EAN;
+                                                              ENU=EAN] }
+    { 26  ;   ;Item Layout         ;Code10        ;TableRelation=Table71017.Field2 WHERE (Field1=FIELD(Item No.));
+                                                   CaptionML=[DEU=Artikelaufmachung;
+                                                              ENU=Item Layout] }
+    { 27  ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.;
+                                                              FRA=N° donneur d'ordre] }
+    { 28  ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.;
+                                                              FRA=N° client facturé] }
+    { 29  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              FRA=Code devise];
+                                                   Description=HB AxS 17.10.14 }
+    { 30  ;   ;Realized Sales Price;Decimal       ;CaptionML=[DEU=VK-Preis, erzielter;
+                                                              ENU=Realized Sales Price];
+                                                   BlankZero=Yes;
+                                                   Description=HB AxS 17.10.14 }
+    { 31  ;   ;Original Sales Price;Decimal       ;CaptionML=[DEU=VK-Preis, ursprünglich;
+                                                              ENU=Original Sales Price];
+                                                   BlankZero=Yes;
+                                                   Description=HB AxS 17.10.14 }
+    { 32  ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=Währungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Description=HB AxS 17.10.14;
+                                                   Editable=No }
+    { 33  ;   ;Canceled            ;Boolean       ;OnValidate=BEGIN
+                                                                //HB SKe 22.02.16.. Ticket #1853
+                                                                IF Canceled THEN BEGIN
+                                                                  "Cancel User" := USERID;
+                                                                  "Cancel Date" := TODAY;
+                                                                  "Cancel Time" := TIME;
+                                                                END;
+                                                                //..HB SKe 22.02.16
+                                                              END;
+
+                                                   CaptionML=[DEU=Storniert für BI;
+                                                              ENU=Canceled for BI];
+                                                   Description=HB SKe 22.02.16 Ticket #1853 }
+    { 34  ;   ;Cancel User         ;Code50        ;CaptionML=[DEU=Storniert (Benutzer);
+                                                              ENU=Canceled (User)];
+                                                   Description=HB SKe 22.02.16 Ticket #1853;
+                                                   Editable=No }
+    { 35  ;   ;Cancel Date         ;Date          ;CaptionML=[DEU=Storniert (Datum);
+                                                              ENU=Canceled (Date)];
+                                                   Description=HB SKe 22.02.16 Ticket #1853;
+                                                   Editable=No }
+    { 36  ;   ;Cancel Time         ;Time          ;CaptionML=[DEU=Storniert (Uhrzeit);
+                                                              ENU=Canceled (Time)];
+                                                   Description=HB SKe 22.02.16 Ticket #1853 }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Sell-to Customer No.,Item No.,Variant Code,Sales Period Beginning;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetSLSRPTQty@71001(VAR ReplenishmentLine_PTT@71000 : TEMPORARY Record 5079397;LastInventoryReportDate_P@71004 : Date) : Decimal;
+    VAR
+      INSLSRPTStatisticEntry_LT@71008 : Record 5407724;
+      SalesQty_L@71001 : Decimal;
+    BEGIN
+      //HB TJ 04.11.15
+      IF LastInventoryReportDate_P = 0D THEN
+        EXIT;
+
+      INSLSRPTStatisticEntry_LT.RESET;
+      INSLSRPTStatisticEntry_LT.SETCURRENTKEY("Sell-to Customer No.","Item No.","Variant Code","Sales Period Beginning");
+      INSLSRPTStatisticEntry_LT.SETRANGE("Sell-to Customer No.",ReplenishmentLine_PTT."Location Code");
+      INSLSRPTStatisticEntry_LT.SETRANGE("Item No.",ReplenishmentLine_PTT."Item No.");
+      INSLSRPTStatisticEntry_LT.SETRANGE("Variant Code",ReplenishmentLine_PTT."Variant Code");
+      INSLSRPTStatisticEntry_LT.SETFILTER("Sales Period Beginning",'>=%1',LastInventoryReportDate_P);
+      IF NOT INSLSRPTStatisticEntry_LT.ISEMPTY THEN BEGIN
+        INSLSRPTStatisticEntry_LT.CALCSUMS("Sales Quantity");
+        EXIT(INSLSRPTStatisticEntry_LT."Sales Quantity");
+      END;
+
+      EXIT(0);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

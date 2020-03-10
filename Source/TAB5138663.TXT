@@ -1,0 +1,59 @@
+﻿OBJECT Table 5138663 Production BOM Size Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stückliste Größenmatrix;
+               ENU=Production BOM Size Matrix];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Production BOM No.  ;Code20        ;TableRelation="Production BOM Header";
+                                                   CaptionML=[DEU=Fert.-Stücklistennr.;
+                                                              ENU=Production BOM No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Model No.           ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Modell Nr.;
+                                                              ENU=Model No.] }
+    { 6   ;   ;Model Size Run      ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Model No.));
+                                                   CaptionML=[DEU=Modell Größengang;
+                                                              ENU=Model Size Run] }
+    { 7   ;   ;Model Size          ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Model Size Run));
+                                                   CaptionML=[DEU=Modell Größe;
+                                                              ENU=Model Size] }
+    { 10  ;   ;Ingredient No.      ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Komponente Nr.;
+                                                              ENU=Ingredient No.] }
+    { 11  ;   ;Ingredient Size Run ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Ingredient No.));
+                                                   CaptionML=[DEU=Komponente Größengang;
+                                                              ENU=Ingredient Size Run] }
+    { 12  ;   ;Ingredient Size     ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Ingredient Size Run));
+                                                   CaptionML=[DEU=Komponente Größe;
+                                                              ENU=Ingredient Size] }
+    { 50  ;   ;Prod. BOM Line No. Base;Integer    ;CaptionML=[DEU=Basisstückliste Zeilennr.;
+                                                              ENU=Prod. BOM Line No. Base] }
+  }
+  KEYS
+  {
+    {    ;Production BOM No.,Line No.             ;Clustered=Yes }
+    {    ;Production BOM No.,Prod. BOM Line No. Base }
+    {    ;Production BOM No.,Model No.             }
+    {    ;Production BOM No.,Model No.,Model Size Run,Model Size }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

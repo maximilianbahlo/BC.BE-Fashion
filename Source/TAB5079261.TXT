@@ -1,0 +1,264 @@
+﻿OBJECT Table 5079261 Order Correction Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:44:37;
+    Version List=FN9.02,KB;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.GET;
+                 FashionSetup_GT.TESTFIELD("Sales Order Corrections");
+                 NoSeriesMngmt_GC.InitSeries(FashionSetup_GT."Sales Order Corrections",xRec."No. Series",0D,"No.","No. Series");
+               END;
+               "Processing Date" := WORKDATE;
+
+               "Process Sales Orders" := TRUE;
+             END;
+
+    OnModify=BEGIN
+               TESTFIELD(Status,Status::Open);
+             END;
+
+    OnDelete=VAR
+               CorrectionDocLine_LT@5079201 : Record 5079262;
+               OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+             BEGIN
+               CorrectionDocLine_LT.SETRANGE("Document No.","No.");
+               CorrectionDocLine_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Korrekturbeleg;
+               ENU=Order Correction Header];
+    LookupPageID=Page5079263;
+    DrillDownPageID=Page5079263;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMngmt_GC.TestManual(FashionSetup_GT."Sales Order Corrections");
+                                                                  "No. Series":='';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Processing Date     ;Date          ;CaptionML=[DEU=Bearbeitungsdatum;
+                                                              ENU=Processing Date] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20 }
+    { 6   ;   ;Description 2       ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 7   ;   ;Cancel Reason Code  ;Code10        ;TableRelation="Cancel Reason";
+                                                   CaptionML=[DEU=Stornogrundcode;
+                                                              ENU=Cancel Reason Code] }
+    { 8   ;   ;Order Season        ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Auftragssaison;
+                                                              ENU=Order Season] }
+    { 9   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 10  ;   ;Type                ;Option        ;InitValue=Cancel;
+                                                   OnValidate=VAR
+                                                                CorrectionDocLine_LT@5079201 : Record 5079262;
+                                                                FashionSetup_LT@5079200 : Record 5079200;
+                                                              BEGIN
+                                                                CheckLinesExists(Rec,TRUE);
+
+                                                                CASE Type OF
+                                                                  Type::"New Shipment Date":
+                                                                    BEGIN
+                                                                      "New Shipment Date" := 0D;
+                                                                    END;
+                                                                  Type::Cancel:
+                                                                    BEGIN
+                                                                      "New Shipment Date" := 0D;
+                                                                    END;
+                                                                  Type::"Order Text",
+                                                                  Type::Substitute:
+                                                                    BEGIN
+                                                                      "New Shipment Date" := 0D;
+                                                                      "Cancel Reason Code":= '';
+                                                                    END;
+                                                                END;
+
+                                                                IF Type <> xRec.Type THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  FashionSetup_LT.TESTFIELD("Sales Preorder Order Type");
+
+                                                                  IF (Type = Type::"New Shipment Date") AND ("Order Type (variable)" <> FashionSetup_LT."Sales Preorder Order Type") THEN
+                                                                    IF NOT CONFIRM(Text5079201_G) THEN
+                                                                      CorrectionDoc_GT.TESTFIELD("Order Type (variable)",FashionSetup_LT."Sales Preorder Order Type");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Austauschen,Stornieren,Lieferterminverschiebung,,,,,Auftragstext einfügen;
+                                                                    ENU=Substitute,Cancel,New Shipment Date,,,,,Order Text];
+                                                   OptionString=Substitute,Cancel,New Shipment Date,,,,,Order Text }
+    { 11  ;   ;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)] }
+    { 12  ;   ;From Order No.      ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
+                                                   OnValidate=BEGIN
+                                                                IF ("From Order No." <>'') AND ("To Order No."='') THEN
+                                                                  "To Order No.":="From Order No.";
+
+                                                                IF ("From Order No." ='') AND ("To Order No."<>'') THEN
+                                                                  "From Order No.":="To Order No.";
+                                                              END;
+
+                                                   CaptionML=[DEU=Von Auftragsnr.;
+                                                              ENU=From Order No.] }
+    { 13  ;   ;To Order No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
+                                                   OnValidate=BEGIN
+                                                                IF ("From Order No." <>'') AND (("To Order No."='') OR ("To Order No."<"From Order No."))THEN
+                                                                  "To Order No.":="From Order No.";
+                                                              END;
+
+                                                   CaptionML=[DEU=Bis Auftragsnr.;
+                                                              ENU=To Order No.] }
+    { 15  ;   ;Customer Filter     ;Code100       ;TableRelation=Customer;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Debitor Filter;
+                                                              ENU=Customer Filter] }
+    { 16  ;   ;Shipment Date Filter;Text30        ;OnValidate=VAR
+                                                                TextManagement_LC@5079201 : Codeunit 5079428;
+                                                              BEGIN
+                                                                // BEDAV SF 04.03.16...
+                                                                // ApplicationManagement_LC.MakeDateFilter("Shipment Date Filter");
+                                                                TextManagement_LC.CreateDateFilter_FN("Shipment Date Filter");  // beterna CLI 11.03.19
+                                                                // ...BEDAV bf SF 04.03.16
+                                                              END;
+
+                                                   CaptionML=[DEU=Lieferdatum Filter;
+                                                              ENU=Shipment Date Filter] }
+    { 19  ;   ;New Shipment Date   ;Date          ;OnValidate=BEGIN
+                                                                IF "New Shipment Date" <> 0D THEN
+                                                                  TESTFIELD(Type,Type::"New Shipment Date");
+                                                                UpdateLines(Rec,FIELDNO("New Shipment Date"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Neues Lieferdatum;
+                                                              ENU=New Shipment Date] }
+    { 40  ;   ;Location Filter     ;Code10        ;CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 41  ;   ;Agent Filter        ;Text250       ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreter Filter;
+                                                              ENU=Agent Filter] }
+    { 45  ;   ;Process Sales Orders;Boolean       ;CaptionML=[DEU=VK-Aufträge bearbeiten;
+                                                              ENU=Process Sales Orders] }
+    { 46  ;   ;Posted Corr. Document No.;Code20   ;CaptionML=[DEU=Geb. Korrekturbelegnr.;
+                                                              ENU=Posted Corr. Document No.] }
+    { 47  ;   ;Cancel Reason Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Cancel Reason".Description WHERE (Code=FIELD(Cancel Reason Code)));
+                                                   TableRelation="Cancel Reason";
+                                                   CaptionML=[DEU=Stornogrund Beschreibung;
+                                                              ENU=Cancel Reason Description];
+                                                   Editable=No }
+    { 60  ;   ;By Substitute Save Price/Disc;Boolean;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Type,Type :: Substitute);
+                                                              END;
+
+                                                   CaptionML=[DEU=Bei Austausch Preis/Rabatt erhalten;
+                                                              ENU=By Substitute Save Price/Disc];
+                                                   Description=BEDAV SF 22.02.16 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079200 : Record 5079200;
+      CorrectionDoc_GT@5079202 : Record 5079261;
+      Text5079200_G@5079203 : TextConst 'DEU=Änderung der Art ist nicht möglich, es existieren bereits Zeilen der Art "%1".;ENU=To change type is not possible, because exists lines with type "%1".';
+      Text5079201_G@5079204 : TextConst 'DEU=Für die betroffenen Auftragszeilen werden die Liefertermine ohne Verfügbarkeitsprüfung geändert.\Weiter...;ENU=Sales Lines will be modified without checking the availabilty.\Continue...';
+      NoSeriesMngmt_GC@5079201 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079202(OldCorrectionDoc_PT@5079200 : Record 5079261) : Boolean;
+    BEGIN
+      WITH CorrectionDoc_GT DO BEGIN
+        CorrectionDoc_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD("Sales Order Corrections");
+        IF NoSeriesMngmt_GC.SelectSeries(FashionSetup_GT."Sales Order Corrections",OldCorrectionDoc_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD("Sales Order Corrections");
+          NoSeriesMngmt_GC.SetSeries("No.");
+          Rec := CorrectionDoc_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckLinesExists@5079201(OrderCorrectionHeader_PT@5079201 : Record 5079261;ShowError_P@5079200 : Boolean);
+    VAR
+      OrderCorrectionLine_LT@5079202 : Record 5079262;
+      Text001_L@5079204 : TextConst 'DEU=Es existieren Zeilen. Änderung nicht möglich.;ENU=Lines existing. Change not allowed.';
+      Text002_L@5079203 : TextConst 'DEU=Es existieren Zeilen.;ENU=Lines existing!';
+    BEGIN
+      OrderCorrectionHeader_PT.TESTFIELD(Status,OrderCorrectionHeader_PT.Status::Open);
+
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+      IF NOT OrderCorrectionLine_LT.ISEMPTY THEN
+        IF ShowError_P THEN
+          ERROR(Text001_L)
+        ELSE
+          MESSAGE(Text001_L);
+    END;
+
+    PROCEDURE UpdateLines@5079200(OrderCorrectionHeader_PT@5079201 : Record 5079261;FieldNo_P@5079200 : Integer);
+    VAR
+      OrderCorrectionLine_LT@5079202 : Record 5079262;
+    BEGIN
+      OrderCorrectionLine_LT.RESET;
+      OrderCorrectionLine_LT.SETRANGE("Document No.",OrderCorrectionHeader_PT."No.");
+      IF OrderCorrectionLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          CASE FieldNo_P OF
+            OrderCorrectionHeader_PT.FIELDNO("New Shipment Date"):
+              OrderCorrectionLine_LT.VALIDATE("New Shipment Date",OrderCorrectionHeader_PT."New Shipment Date");
+
+         END;
+         OrderCorrectionLine_LT.MODIFY;
+        UNTIL OrderCorrectionLine_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+      BEDAV SF 22.02.16 new field 50
+      BEDAV SF 04.03.16 Debitorfilter von FlowFilter auf normales Feld,Debitorfilter Text 100 u. kein ValidateTable Relation,
+                        Shipment Date Filter von FlowFilter auf normales Feld
+      beterna CLI 11.03.19 Code-Isolierung: Variable in Trigger "Shipment Date Filter - OnValidate" angepasst (COD41 -> COD5079428)
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
+    }
+    END.
+  }
+}
+

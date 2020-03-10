@@ -1,0 +1,107 @@
+﻿OBJECT Codeunit 5232561 Sales Shipment Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.19;
+    Time=07:54:54;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE PostedWhseShpmtShown_FN@5079206(PostedWhseShpmtLine_PT@5079201 : Record 7323;SalesLine_PT@5079200 : Record 37) : Boolean;
+    VAR
+      PostedWhseShpmtLine_LT@5079204 : Record 7323;
+      SalesLine_LT@5079203 : Record 37;
+      LastDocNo_L@5079202 : Code[20];
+    BEGIN
+      // beterna KWE 05.08.2019
+      // Übernommen aus TAB111
+
+      // Fashion...
+      PostedWhseShpmtLine_LT.RESET;
+      PostedWhseShpmtLine_LT.SETRANGE("No.",PostedWhseShpmtLine_PT."No.");
+      PostedWhseShpmtLine_LT.SETRANGE("Posted Source Document",PostedWhseShpmtLine_PT."Posted Source Document");
+      IF NOT PostedWhseShpmtLine_LT.ISEMPTY THEN BEGIN
+        PostedWhseShpmtLine_LT.SETFILTER("Posted Source No.",'<>%1',PostedWhseShpmtLine_PT."Posted Source No.");
+        IF NOT PostedWhseShpmtLine_LT.ISEMPTY THEN BEGIN
+          PostedWhseShpmtLine_LT.SETRANGE("Posted Source No.");
+          PostedWhseShpmtLine_LT.FINDFIRST;
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+          SalesLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+          SalesLine_LT.SETRANGE("Shipment No.",PostedWhseShpmtLine_LT."Posted Source No.");
+          IF NOT SalesLine_LT.ISEMPTY THEN
+            EXIT(TRUE);
+        END ELSE BEGIN
+          PostedWhseShpmtLine_LT.SETRANGE("Posted Source No.");
+          PostedWhseShpmtLine_LT.FIND('-');
+          REPEAT
+            IF LastDocNo_L <> PostedWhseShpmtLine_LT."Posted Source No." THEN BEGIN
+              SalesLine_LT.RESET;
+              SalesLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+              SalesLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+              SalesLine_LT.SETRANGE("Shipment No.",PostedWhseShpmtLine_LT."Posted Source No.");
+              IF NOT SalesLine_LT.ISEMPTY THEN
+                EXIT(TRUE);
+              LastDocNo_L := PostedWhseShpmtLine_LT."Posted Source No.";
+            END;
+          UNTIL PostedWhseShpmtLine_LT.NEXT = 0;
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE OnAfterInitFromSalesLine@5079207(VAR SalesShipmentLine_PT@5079201 : Record 111;SalesLine_PT@5079200 : Record 37);
+    BEGIN
+      // beterna KWE 05.08.2019
+      // Übernommen aus TAB111 InitFromSalesLine()
+
+      //BEDAV SF 26.07.16...Bei direkter Rechnungsbuchung ohne Lieferbezug auch Quantity in Invoice füllen
+      WITH SalesShipmentLine_PT DO BEGIN
+        CASE SalesLine_PT."Document Type" OF
+          SalesLine_PT."Document Type" :: Invoice:
+          BEGIN
+            "Quantity in Invoice" := "Quantity Invoiced";
+            "Complete in Invoice" := "Quantity in Invoice" =Quantity;
+          END;
+        END;
+      END;
+      //...BEDAV SF 26.07.16
+    END;
+
+    PROCEDURE OnAfterInsertInvLineFromShptLine_FN@5079200(VAR SalesLine_PT@5079202 : Record 37;SalesOrderLine_PT@5079203 : Record 37;NextLineNo_P@5079204 : Integer;SalesShipmentLine_PT@5079205 : Record 111);
+    VAR
+      SalesCommentLine_LT@5079206 : Record 44;
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+      SalesCommentLineFunctions_LC@5079201 : Codeunit 5138708;
+    BEGIN
+      // beterna KWE 20.08.2019
+      // Übernommen aus TAB111 "Sales Shipment Line" - InsertInvLineFromShptLine().
+
+      WITH SalesShipmentLine_PT DO BEGIN
+        // Fashion..
+        // PROV ...
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine_PT,SalesLine_PT);
+        // ...PROV
+        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::Order,SalesLine_PT."Document Type","Order No.",
+                                                SalesLine_PT."Document No.","Order Line No.",SalesLine_PT."Line No.");
+        // ...Fashion
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 20.08.2019 - angelegt
+    }
+    END.
+  }
+}
+

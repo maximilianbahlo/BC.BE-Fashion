@@ -1,0 +1,184 @@
+﻿OBJECT Codeunit 5138721 Phys. Invt. Record Line Func.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=15:23:22;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetVariant_FN@5079200(VAR PhysInvRecLine_PT@5079200 : Record 5878);
+    VAR
+      ItemVariant_LT@5079201 : Record 5401;
+    BEGIN
+      // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
+      // Fashion...
+      IF (PhysInvRecLine_PT."Ident Numbers Type" <> PhysInvRecLine_PT."Ident Numbers Type"::Default) THEN BEGIN
+        IF (PhysInvRecLine_PT."Item No." <> '') THEN BEGIN
+          IF (PhysInvRecLine_PT.Colour = '') OR (PhysInvRecLine_PT."Size Run" = '') OR (PhysInvRecLine_PT.Size = '') THEN BEGIN
+            IF PhysInvRecLine_PT."Variant Code" <> '' THEN
+              PhysInvRecLine_PT."Variant Code" := '';
+          END ELSE BEGIN
+            IF PhysInvRecLine_PT."Variant Code" <> '' THEN BEGIN
+              ItemVariant_LT.GET(PhysInvRecLine_PT."Item No.",PhysInvRecLine_PT."Variant Code");
+              PhysInvRecLine_PT.TESTFIELD(Colour,ItemVariant_LT.Colour);
+              PhysInvRecLine_PT.TESTFIELD("Size Run",ItemVariant_LT."Size Run");
+              PhysInvRecLine_PT.TESTFIELD(Size,ItemVariant_LT.Size);
+            END ELSE BEGIN
+              ItemVariant_LT.SETRANGE("Item No.",PhysInvRecLine_PT."Item No.");
+              ItemVariant_LT.SETRANGE(Colour,PhysInvRecLine_PT.Colour);
+              ItemVariant_LT.SETRANGE("Size Run",PhysInvRecLine_PT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,PhysInvRecLine_PT.Size);
+              ItemVariant_LT.FINDFIRST;
+              PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
+            END;
+          END;
+        END;
+      END;
+      GetEAN_FN(PhysInvRecLine_PT);;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckChangeOK_FN@5079201(VAR PhysInvRecLine_PT@5079200 : Record 5878;xPhysInvRecLine_PT@5079201 : Record 5878);
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Änderung der Attribute nicht mehr erlaubt.;ENU=Changing Attributes not allowed.';
+    BEGIN
+      // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
+      // Fashion...
+      IF (PhysInvRecLine_PT.Quantity <> 0) THEN BEGIN
+        IF (PhysInvRecLine_PT.Colour <> xPhysInvRecLine_PT.Colour) OR (PhysInvRecLine_PT."Size Run" <> xPhysInvRecLine_PT."Size Run") OR (PhysInvRecLine_PT.Size <> xPhysInvRecLine_PT.Size) THEN
+          ERROR(Text001_L);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetEANValues_FN@5079203(EANNo_P@5079201 : Code[20];VAR PhysInvRecLine_PT@5079200 : Record 5878);
+    VAR
+      EAN_LT@5079202 : Record 5079220;
+    BEGIN
+      // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
+      // Fashion...
+      IF EANNo_P <> '' THEN BEGIN
+        EAN_LT.GET(EANNo_P);
+        WITH PhysInvRecLine_PT DO BEGIN
+          "Item No." := EAN_LT."Item No.";
+          VALIDATE("Item No.");
+          "EAN-Code" := EANNo_P;
+          Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
+          "Statistic Colour Code" := EAN_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+          "Size Run" := EAN_LT."Size Run";
+          Size := EAN_LT.Size;
+          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
+        END;
+        PhysInvRecLine_PT.VALIDATE(Size);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetEAN_FN@5079215(VAR PhysInvRecLine_PT@5079200 : Record 5878) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
+      // Fashion..
+      IF (PhysInvRecLine_PT."Ident Numbers Type" <> PhysInvRecLine_PT."Ident Numbers Type"::Default) AND (PhysInvRecLine_PT."Variant Code" = '') THEN
+        EXIT;
+
+      // BEDAV SF 22.02.16...
+      IF EAN_LT.GetEAN_FN(PhysInvRecLine_PT."Item No.",PhysInvRecLine_PT."Variant Code",EAN_LT) THEN
+        PhysInvRecLine_PT."EAN-Code" := EAN_LT.Code
+      // ...BEDAV SF 22.02.16
+      // ..Fashion
+    END;
+
+    PROCEDURE OnBeforeInsert_FN@5079202(VAR PhysInvtRecordLine_PT@5079200 : Record 5878);
+    BEGIN
+      // beterna CLI 23.08.19 aus TAB5878 "Phys. Invt. Record Line" OnInsert
+      WITH PhysInvtRecordLine_PT DO BEGIN
+        // Fashion...
+        "Created from User" := USERID;
+        "Date Recorded" := WORKDATE;
+        "Time Recorded" := TIME;
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterInitItemNo_FN@5079204(VAR PhysInvtRecordLine_PT@5079200 : Record 5878;TempPhysInvtRecordLine_PT@5079201 : TEMPORARY Record 5878);
+    BEGIN
+      // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
+      WITH PhysInvtRecordLine_PT DO BEGIN
+        // Fashion..
+        "Loc. Code (Phys. Invt. File)" := TempPhysInvtRecordLine_PT."Loc. Code (Phys. Invt. File)";
+        "Quantity (Phys. Invt. File)" := TempPhysInvtRecordLine_PT."Quantity (Phys. Invt. File)";
+        "EAN-Code (Phys. Invt. File)" := TempPhysInvtRecordLine_PT."EAN-Code (Phys. Invt. File)";
+        "Inventory Zone" := TempPhysInvtRecordLine_PT."Inventory Zone";
+        "Import Type" := TempPhysInvtRecordLine_PT."Import Type";
+        "Source Type" := TempPhysInvtRecordLine_PT."Source Type";
+        "Source Subtype" := TempPhysInvtRecordLine_PT."Source Subtype";
+        "Source No." := TempPhysInvtRecordLine_PT."Source No.";
+        "Source Line No." := TempPhysInvtRecordLine_PT."Source Line No.";
+        "Source Subline No." := TempPhysInvtRecordLine_PT."Source Subline No.";
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateItemNo_FN@5079205(VAR PhysInvtRecordLine_PT@5079200 : Record 5878);
+    VAR
+      Item_LT@5079202 : Record 27;
+      ConsignmentMgt_LC@5079203 : Codeunit 5407705;
+    BEGIN
+      // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
+      WITH PhysInvtRecordLine_PT DO BEGIN
+        Item_LT.GET(PhysInvtRecordLine_PT."Item No.");
+        // Fashion...
+        "Item Category Code" := Item_LT."Item Category Code";
+        VALIDATE("Ident Numbers Type",Item_LT."Ident Numbers Type");
+
+        // KONSI BEDAV CZ 14.03.16...
+        // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
+        ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryRecordingOrderLine(PhysInvtRecordLine_PT,PhysInvtRecordLine_PT.FIELDNO("Item No."));
+        // ...BEDAV CZ 14.03.16
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateVariantCode_FN@5079206(VAR PhysInvtRecordLine_PT@5079200 : Record 5878);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+    BEGIN
+      // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Variant Code OnValidate
+      WITH PhysInvtRecordLine_PT DO BEGIN
+        ItemVariant_LT.GET("Item No.","Variant Code");
+        // Fashion...
+        VALIDATE(Colour,ItemVariant_LT.Colour);
+        VALIDATE("Size Run",ItemVariant_LT."Size Run");
+        VALIDATE(Size,ItemVariant_LT.Size);
+        GetEAN_FN(PhysInvtRecordLine_PT);
+        // ...Fashion
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 31.07.19 Objekt angelegt, COde-Isolierung: - FN-Funktionen aus TAB5878 "Phys. Invt. Record Line" ausgelagert, Funktionsaufrufe angepasst:
+                                                                  - GetVariant_FN
+                                                                  - CheckChangeOK_FN
+                                                                  - GetEANValues_FN
+                                                                  - GetEAN_FN
+                                                             - Kommentare aus TAB5878 "Phys. Invt. Record Line" übernommen:
+                                                                  - BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+                                                                  - BEDAV SF 22.02.16 Zentrale EAN FKT.
+      beterna CLI 23.08.19 Code-Isolierung: - FN-Code aus TAB5878 "Phys. Invt. Record Line" ausgelagert
+    }
+    END.
+  }
+}
+

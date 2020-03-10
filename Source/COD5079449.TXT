@@ -1,0 +1,233 @@
+﻿OBJECT Codeunit 5079449 Purch-Post Print Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.19;
+    Time=09:27:59;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "## post"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE PurchPostPrint_FN@5079211(VAR PurchaseHeader_PT@5079202 : Record 38;VAR HideDialog_P@5079201 : Boolean;VAR IsHandled_P@5079200 : Boolean);
+    BEGIN
+      // beterna CLI 13.05.19
+      // FN Funktion zum Aufruf von COD 90 Sales-Post. Ersetzt COD 92 Code().
+      IF IsHandled_P THEN
+        EXIT;
+
+      // Buchung ohne Commit
+      IF (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Return Order") AND
+         (PurchaseHeader_PT."Buy-from IC Partner Code" <> '') THEN
+      BEGIN
+        IF NOT AskConfirmIC_FN(PurchaseHeader_PT,HideDialog_P) THEN BEGIN
+          IsHandled_P := TRUE;
+          EXIT;
+        END;
+        CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT, HideDialog_P);
+      END ELSE BEGIN
+        IF NOT ConfirmPost_FN(PurchaseHeader_PT) THEN BEGIN
+          IsHandled_P := TRUE;
+          EXIT;
+        END;
+        CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT, HideDialog_P);
+      END;
+      IsHandled_P := TRUE;
+    END;
+
+    PROCEDURE CallPurchPostWithSupressedCommit_FN@5079202(VAR PurchaseHeader_PT@5079200 : Record 38;VAR HideDialog_P@5079201 : Boolean);
+    VAR
+      PurchasePostFunctions_LC@5079202 : Codeunit 5079431;
+      PurchSetup_LT@5079203 : Record 312;
+      Text001_L@5079204 : TextConst 'DEU=Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.;ENU=Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.';
+    BEGIN
+      // beterna CLI 13.05.19
+      // Buchung CU 90 ohne COMMIT.
+      PurchSetup_LT.GET;
+      IF PurchSetup_LT."Post with Job Queue" THEN BEGIN
+        //PurchSetup_LT.TESTFIELD("Post with Job Queue",FALSE); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
+        ERROR(Text001_L);
+        // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
+      END ELSE BEGIN
+        PurchasePostFunctions_LC.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
+      END;
+    END;
+
+    LOCAL PROCEDURE "## print"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE GetReport_FN@3(VAR PurchaseHeader_PT@1000 : Record 38;VAR IsHandled_P@5079201 : Boolean);
+    BEGIN
+      // beterna CLI 13.05.19
+      // ersetzt COD 92 GetReport() zum setzen der Commits vor Belegdruck
+      IF IsHandled_P THEN
+        EXIT;
+
+      WITH PurchaseHeader_PT DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order:
+            BEGIN
+              IF Receive THEN
+                PrintReceive_FN(PurchaseHeader_PT);
+              IF Invoice THEN
+                PrintInvoice_FN(PurchaseHeader_PT);
+            END;
+          "Document Type"::Invoice:
+            PrintInvoice_FN(PurchaseHeader_PT);
+          "Document Type"::"Return Order":
+            BEGIN
+              IF Ship THEN
+                PrintShip_FN(PurchaseHeader_PT);
+              IF Invoice THEN
+                PrintCrMemo_FN(PurchaseHeader_PT);
+            END;
+          "Document Type"::"Credit Memo":
+            PrintCrMemo_FN(PurchaseHeader_PT);
+        END;
+      END;
+      IsHandled_P := TRUE;
+    END;
+
+    LOCAL PROCEDURE "## locals"@5079208();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ConfirmPost_FN@9(VAR PurchHeader@1000 : Record 38) : Boolean;
+    VAR
+      Selection@1001 : Integer;
+      ReceiveInvoiceQst@5079202 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
+      PostAndPrintQst@5079201 : TextConst '@@@="%1 = Document Type";DEU=Möchten Sie die %1 buchen und drucken?;ENU=Do you want to post and print the %1?';
+      ShipInvoiceQst@5079200 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Ship,&Invoice,Ship &and Invoice';
+    BEGIN
+      // beterna CLI 13.05.19
+      // analog CU 92 ConfirmPost().
+      WITH PurchHeader DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order:
+            BEGIN
+              Selection := STRMENU(ReceiveInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+            END;
+          "Document Type"::"Return Order":
+            BEGIN
+              Selection := STRMENU(ShipInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+            END
+          ELSE
+            IF NOT CONFIRM(PostAndPrintQst,FALSE,"Document Type") THEN
+              EXIT(FALSE);
+        END;
+        "Print Posted Documents" := TRUE;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE AskConfirmIC_FN@5079205(VAR PurchaseHeader_PT@5079202 : Record 38;VAR HideDialog_P@5079201 : Boolean) : Boolean;
+    VAR
+      PostAndPrintQst@5079200 : TextConst '@@@="%1 = Document Type";DEU=Möchten Sie die %1 buchen und drucken?;ENU=Do you want to post and print the %1?';
+      Text001_L@5079203 : TextConst 'DEU=Möchten Sie die Umlagerung von Lagerort %1 an Lagerort %2 buchen?;ENU=Post transfer from location %1 to location %2?';
+      PurchSetup_LC@5079207 : Record 312;
+      PurchPostViaJobQueue_LC@5079206 : Codeunit 98;
+      PurchPostYesNo_LC@5079204 : Codeunit 91;
+      PostAndSend_L@5079205 : Boolean;
+    BEGIN
+      // beterna CLI 13.05.19
+      // Confirm vor Buchung aus COD 92.
+      IF NOT HideDialog_P THEN BEGIN
+        WITH PurchaseHeader_PT DO BEGIN
+          CASE "Document Type" OF
+            "Document Type"::"Return Order":
+              IF "Buy-from IC Partner Code" <> '' THEN BEGIN
+                IF NOT CONFIRM(PostAndPrintQst,FALSE,"Document Type") THEN
+                  EXIT(FALSE);
+
+                Ship := TRUE;
+                Invoice := FALSE;
+              END;
+          END;
+        END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE PrintReceive_FN@1(PurchHeader@1000 : Record 38);
+    VAR
+      PurchRcptHeader@1001 : Record 120;
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 13.05.19
+      COMMIT;
+      PurchRcptHeader."No." := PurchHeader."Last Receiving No.";
+      PurchRcptHeader.SETRECFILTER;
+      PurchRcptHeader.PrintRecords(FALSE);
+    END;
+
+    LOCAL PROCEDURE PrintInvoice_FN@4(PurchHeader@1000 : Record 38);
+    VAR
+      PurchInvHeader@1001 : Record 122;
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 13.05.19
+      COMMIT;
+      IF PurchHeader."Last Posting No." = '' THEN
+        PurchInvHeader."No." := PurchHeader."No."
+      ELSE
+        PurchInvHeader."No." := PurchHeader."Last Posting No.";
+      PurchInvHeader.SETRECFILTER;
+      PurchInvHeader.PrintRecords(FALSE);
+    END;
+
+    LOCAL PROCEDURE PrintShip_FN@5(PurchHeader@1000 : Record 38);
+    VAR
+      ReturnShptHeader@1001 : Record 6650;
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 13.05.19
+      COMMIT;
+      ReturnShptHeader."No." := PurchHeader."Last Return Shipment No.";
+      ReturnShptHeader.SETRECFILTER;
+      ReturnShptHeader.PrintRecords(FALSE);
+    END;
+
+    LOCAL PROCEDURE PrintCrMemo_FN@6(PurchHeader@1000 : Record 38);
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 13.05.19
+      COMMIT;
+      IF PurchHeader."Last Posting No." = '' THEN
+        PurchCrMemoHdr."No." := PurchHeader."No."
+      ELSE
+        PurchCrMemoHdr."No." := PurchHeader."Last Posting No.";
+      PurchCrMemoHdr.SETRECFILTER;
+      PurchCrMemoHdr.PrintRecords(FALSE);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 10.05.19 Objekte angelegt, Code-Isolierung: FN-Code aus COD92 ausgelagert
+      beterna CLI 13.05.19 Anpassung analog Verarbeitung in COD81 / COD5407838 / COD5079430
+      beterna CLI 14.05.19 keine Änderung
+    }
+    END.
+  }
+}
+

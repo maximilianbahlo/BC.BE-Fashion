@@ -1,0 +1,681 @@
+﻿OBJECT Page 5079200 Fashion Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.09.19;
+    Time=09:42:29;
+    Version List=FN13.00,EMail,LL,NOS,OV,PROV,RSL,SM,WHS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung Fashion;
+               ENU=Fashion Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079200;
+    DataCaptionFields=Key;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 // beterna CLI 09.07.2019 #1307...
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+                 // ... beterna CLI 09.07.2019
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000000;1 ;Action    ;
+                      CaptionML=[DEU=Info;
+                                 ENU=About];
+                      RunObject=Page 5232731;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DepositSlip;
+                      PromotedCategory=Process }
+      { 1117300032;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300033;2 ;Action    ;
+                      CaptionML=[DEU=Statistikdateien pflegen;
+                                 ENU=Reorganize statistic tables];
+                      RunObject=Page 5079335;
+                      Image=StatisticsDocument }
+      { 5079313 ;1   ;Action    ;
+                      CaptionML=[DEU=Standardeinrichtung wiederherstellen;
+                                 ENU=Restore Default Values];
+                      Image=Action;
+                      OnAction=BEGIN
+                                 // beterna SKe 29.05.2019
+                                 // Grundlegende Fashion Einrichtung aktivieren
+                                 EnableFNChecks;
+                               END;
+                                }
+      { 5079314 ;1   ;Action    ;
+                      CaptionML=[DEU=Standardeinrichtung deaktivieren;
+                                 ENU=Deactivate Default Values];
+                      Image=Action;
+                      OnAction=BEGIN
+                                 // beterna SKe 29.05.2019
+                                 // Grundlegende Fashion Einrichtung deaktivieren
+                                 DisableNChecks;
+                               END;
+                                }
+      { 5079258 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079259 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents] }
+      { 5079260 ;2   ;Action    ;
+                      Name=FooterSetup;
+                      CaptionML=[DEU=Einrichtung Fußzeile;
+                                 ENU=Footer Setup];
+                      RunObject=Page 5407828;
+                      Image=EndingText }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Test Database" }
+
+    { 41  ;2   ;Field     ;
+                SourceExpr="Default Distribution Option" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Printjob One Piece One Line" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Default Reduction Level" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Assembly Order with Produc.Bom" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Noti.LinkAddress Legal Details" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Calculation Type Shop Class" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Shop Class Sales Period" }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=Inventur;
+                           ENU=Phys. Inventory];
+                GroupType=Group }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Gr. P. Inv." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Use Phys. Inventory Query" }
+
+    { 5079302;1;Group     ;
+                CaptionML=[DEU=Buchung;
+                           ENU=Posting];
+                GroupType=Group }
+
+    { 5079231;2;Field     ;
+                SourceExpr="PostWithemptGen.Bus.PosGr.allo" }
+
+    { 5079312;2;Field     ;
+                SourceExpr=PostWithEmptVATBusPosGrAllowed }
+
+    { 5079303;2;Field     ;
+                SourceExpr="Non Gross Sales Price necess." }
+
+    { 5079301;1;Group     ;
+                CaptionML=[DEU=Ansicht;
+                           ENU=View];
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Symb. Invalid Variants Matrix" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Disable G/L Analysis View" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Matrix View for non editable" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Disable Item Analysis View" }
+
+    { 5079295;1;Group     ;
+                CaptionML=[DEU=Verfügbarkeit;
+                           ENU=Availability];
+                GroupType=Group }
+
+    { 5079300;2;Field     ;
+                SourceExpr="Cumulative Availability" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Availability with Assembly Ord" }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Availability with Prod.Orders" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Availability with Trans.Order" }
+
+    { 5079265;1;Group     ;
+                CaptionML=[DEU=Logistik;
+                           ENU=Logistics];
+                GroupType=Group }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Check Warehouse Employee" }
+
+    { 5079270;2;Field     ;
+                SourceExpr="Central Warehouse Retail" }
+
+    { 5079255;2;Field     ;
+                SourceExpr="Central Warehouse Whole Sale" }
+
+    { 5079269;2;Field     ;
+                SourceExpr="Default Return Location" }
+
+    { 5079283;2;Field     ;
+                SourceExpr="Complete Whse. Receipts" }
+
+    { 5079282;2;Field     ;
+                SourceExpr="Complete Whse. Shipment" }
+
+    { 5079309;2;Field     ;
+                SourceExpr="Init. Whse. Qty. to Ship" }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Logistic Corr. PostingGroup" }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Logistic Corr. Reason Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Negativ Inventory allowed" }
+
+    { 5079297;2;Group     ;
+                CaptionML=[DEU=Umlagerung;
+                           ENU=Transfer];
+                GroupType=Group }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Post direct Transfer with FN" }
+
+    { 5079257;3;Field     ;
+                SourceExpr="Gen. Bus. Posting Group Tr." }
+
+    { 5079296;3;Field     ;
+                SourceExpr="Complete Transfer Order" }
+
+    { 5079298;3;Field     ;
+                SourceExpr="Reduction realized by transfer" }
+
+    { 5079266;1;Group     ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                GroupType=Group }
+
+    { 5079278;2;Field     ;
+                SourceExpr="Retail Price Group" }
+
+    { 5079277;2;Field     ;
+                SourceExpr="Sales Preorder Order Type" }
+
+    { 5079276;2;Field     ;
+                SourceExpr="Sales Reorder Order Type" }
+
+    { 5079280;2;Field     ;
+                SourceExpr="Current Sales Season" }
+
+    { 5079279;2;Field     ;
+                SourceExpr="Current Season Of Evaluation" }
+
+    { 5079287;2;Field     ;
+                SourceExpr="Filter empty lines (Sales)" }
+
+    { 5079293;2;Field     ;
+                ToolTipML=[DEU=Grundlage für die Preisfindung in Verkaufsaufträgen ist das Warenausg.-Datum auf der Verkaufszeile.;
+                           ENU=Sales Price in Sales Orders is calculated by using the Shipment Date of the current Sales Line.];
+                SourceExpr="Sales Price per Shipment Date" }
+
+    { 5079288;2;Field     ;
+                SourceExpr="Use Calendar for Sale" }
+
+    { 5079306;2;Field     ;
+                SourceExpr="Centr. Whse. Def. Loc. In SO" }
+
+    { 5079319;2;Group     ;
+                CaptionML=[DEU=Pflichtfelder;
+                           ENU=Mandatory Fields];
+                GroupType=Group }
+
+    { 5079304;3;Field     ;
+                SourceExpr="Use Order Type (Variable) Sal." }
+
+    { 5079310;3;Field     ;
+                SourceExpr="Check Sales Doc. Ret. Reason" }
+
+    { 5079311;3;Field     ;
+                SourceExpr="Check Sales Doc. Unit Price" }
+
+    { 5079320;3;Field     ;
+                ToolTipML=[DEU=Prüfen, ob Warenausgang freigegeben ist, bevor gebucht werden kann.;
+                           ENU=Check if Warehouse SHipment is released before posting.];
+                SourceExpr="Check Whse. Ship. Status" }
+
+    { 5079321;3;Field     ;
+                ToolTipML=[DEU=Zusteller ist Pflichtfeld im Warenausgang.;
+                           ENU=Shipping Agent is mandatory in warehouse shipment.];
+                SourceExpr="Check Whse. Ship Ship. Agent" }
+
+    { 5079267;1;Group     ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase];
+                GroupType=Group }
+
+    { 5079305;2;Field     ;
+                SourceExpr="Use Order Type (Variable) Pur." }
+
+    { 5079291;2;Field     ;
+                SourceExpr="Purch. Preorder Order Type" }
+
+    { 5079292;2;Field     ;
+                SourceExpr="Purch. Reorder Order Type" }
+
+    { 5079281;2;Field     ;
+                SourceExpr="Current Purchase Season" }
+
+    { 5079286;2;Field     ;
+                SourceExpr="Filter empty lines (Purchase)" }
+
+    { 5079290;2;Field     ;
+                SourceExpr="Use Calendar for Purchase" }
+
+    { 5079318;2;Group     ;
+                CaptionML=[DEU=Pflichtfelder;
+                           ENU=Mandatory Fields];
+                GroupType=Group }
+
+    { 5079315;3;Field     ;
+                SourceExpr="Check PO Exp. Rec. Date" }
+
+    { 5079316;3;Field     ;
+                SourceExpr="Check PO Order Date" }
+
+    { 5079317;3;Field     ;
+                SourceExpr="Check Purch Doc. Ret. Reason" }
+
+    { 5079268;1;Group     ;
+                CaptionML=[DEU=Stammdaten;
+                           ENU=Masterdata];
+                GroupType=Group }
+
+    { 5079308;2;Field     ;
+                SourceExpr="Use FN Item Variant" }
+
+    { 5079273;2;Field     ;
+                SourceExpr="Division used" }
+
+    { 5079272;2;Field     ;
+                SourceExpr="Main Waregroups used" }
+
+    { 5079307;2;Field     ;
+                SourceExpr="Use Item Category" }
+
+    { 5079271;2;Field     ;
+                SourceExpr="Brands used" }
+
+    { 5079274;2;Field     ;
+                SourceExpr="Default Colour" }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Use Colour Seasons" }
+
+    { 5079256;2;Field     ;
+                SourceExpr="Use Vendor Colour as Internal" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Source for Colour Description" }
+
+    { 5079284;2;Field     ;
+                SourceExpr="Item Numbering" }
+
+    { 5079285;2;Field     ;
+                SourceExpr="Save Serial-No.-Info-Record" }
+
+    { 5079264;2;Field     ;
+                SourceExpr="Save Lot-No.-Info-Record" }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Create EAN card automaticly" }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Create Item from Description";
+                Visible=false;
+                Enabled=false }
+
+    { 5079289;2;Field     ;
+                SourceExpr="Single Ident Allowed" }
+
+    { 5079299;2;Field     ;
+                SourceExpr="Disable Reservation" }
+
+    { 5079275;2;Field     ;
+                SourceExpr="Use Item No. 2 in Reports" }
+
+    { 5079294;1;Group     ;
+                CaptionML=[DEU=Verfügbarkeit;
+                           ENU=Sales Order];
+                GroupType=Group }
+
+    { 1904569201;1;Group  ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Tracking Code Group Ident" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Group Ident Nos." }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Tracking Code Single Ident" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Single Ident Nos." }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="EAN Codes" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=Productplanning }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Consignment Invoices" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Whole Sale Price List" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr=Replenishments }
+
+    { 1119402022;2;Field  ;
+                SourceExpr=Packages }
+
+    { 1119402026;2;Field  ;
+                SourceExpr="NOS Proposal" }
+
+    { 1119402028;2;Field  ;
+                SourceExpr=Bundle }
+
+    { 1119402030;2;Field  ;
+                SourceExpr=Advices }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Posted Advice Nos." }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Receipt Book" }
+
+    { 35  ;2   ;Field     ;
+                SourceExpr=Distributions }
+
+    { 37  ;2   ;Field     ;
+                SourceExpr="Retail Price Reductions" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Posted Retail Price Reductions" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Gratifications }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Posted Gratifications" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Stocktakings }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Stocktaking Bin Check" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Printjobs }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Allocations }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Sales Order Corrections" }
+
+    { 1119402036;2;Field  ;
+                SourceExpr="Posted Sales Order Corrections" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Sales Distribution" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr=Redistribution }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Reg. Inv. Restacking Nos." }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Process Chain Nos." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Order Proposal Nos." }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Delivery Distribution Nos." }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Logistic Corr. Nos." }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Posted Logistic Corr. Nos." }
+
+    { 5079261;2;Field     ;
+                SourceExpr="Freight List Nos." }
+
+    { 5079262;2;Field     ;
+                SourceExpr="Registered Freight List Nos." }
+
+    { 5079263;2;Field     ;
+                SourceExpr="Collective Invoice Nos." }
+
+    { 1900309501;1;Group  ;
+                CaptionML=[DEU=Dimensionen;
+                           ENU=Dimensions] }
+
+    { 1117300044;2;Field  ;
+                SourceExpr=FDim1 }
+
+    { 1117300057;2;Field  ;
+                SourceExpr=FDim2 }
+
+    { 1117300059;2;Field  ;
+                SourceExpr=FDim3 }
+
+    { 1117300061;2;Field  ;
+                SourceExpr=FDim4 }
+
+    { 1117300063;2;Field  ;
+                SourceExpr=FDim5 }
+
+    { 1117300065;2;Field  ;
+                SourceExpr=FDim6 }
+
+    { 1117300073;2;Field  ;
+                SourceExpr=FDim7 }
+
+    { 1117300075;2;Field  ;
+                SourceExpr=FDim8 }
+
+    { 1117300077;2;Field  ;
+                SourceExpr=FDim9 }
+
+    { 1117300079;2;Field  ;
+                SourceExpr=FDim10 }
+
+    { 1902692901;1;Group  ;
+                CaptionML=[DEU=Zusatzmodule;
+                           ENU=Additional Modules] }
+
+    { 1117300069;2;Group  ;
+                CaptionML=[DEU=EDI;
+                           ENU=EDI] }
+
+    { 1117300070;3;Field  ;
+                SourceExpr="EDI EAN Items allowed" }
+
+    { 5079229;2;Group     ;
+                CaptionML=[DEU=Avis / Lieferdifferenzen;
+                           ENU=Advice / Ship Difference];
+                GroupType=Group }
+
+    { 5079239;3;Field     ;
+                SourceExpr="Finish Advice automatically" }
+
+    { 5079233;3;Field     ;
+                SourceExpr="Dif. AdviceGenB. Posting Group" }
+
+    { 5079232;3;Field     ;
+                SourceExpr="Dif. Advice Reason Code" }
+
+    { 5079230;3;Field     ;
+                SourceExpr="Advice Qty.Diff.Type" }
+
+    { 5079221;2;Group     ;
+                CaptionML=[DEU=Sanktionsverwaltung;
+                           ENU=Sanction Management];
+                GroupType=Group }
+
+    { 5079223;3;Field     ;
+                SourceExpr="Sanction Nos." }
+
+    { 5079224;3;Field     ;
+                SourceExpr="Sanction Templ. Nos." }
+
+    { 5079222;3;Field     ;
+                SourceExpr="Default Sanction Account" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Migration;
+                           ENU=Migration];
+                GroupType=Group }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Company Start ID No. Series" }
+
+    { 5079247;1;Group     ;
+                CaptionML=[DEU=Alte Daten löschen;
+                           ENU=Delete Old Data];
+                GroupType=Group }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Delete Formular WebshopJournal" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Delete Formular WebshopChange" }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Delete Printjobs" }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Delete Picking Proposals" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Delete Session Events" }
+
+    { 5079240;1;Group     ;
+                CaptionML=[DEU=E-Mail Versand;
+                           ENU=Send E-Mail];
+                GroupType=Group }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Test E-Mail Address" }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Standard Text E-Mail SalesInv." }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Standard Text E-Mail SalesCrMe" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE EnableFNChecks@5079201();
+    VAR
+      FashionSetupMgt_LC@5079200 : Codeunit 5138672;
+    BEGIN
+      // beterna SKe 29.05.2019
+      // Grundlegende Fashion Einrichtung aktivieren
+      FashionSetupMgt_LC.EnableFNChecksForTestingWithConfirm;
+    END;
+
+    LOCAL PROCEDURE DisableNChecks@5079202();
+    VAR
+      FashionSetupMgt_LC@5079200 : Codeunit 5138672;
+    BEGIN
+      // beterna SKe 29.05.2019
+      // Grundlegende Fashion Einrichtung deaktivieren
+      FashionSetupMgt_LC.DisableFNChecksForTestingWithConfirm;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 25.10.12 Control "Non Def. Doc. Dim from System" entfernt
+      BEDAV USC 07.06.13 Felder "Use G/L Analysis View" und "Use Item Analysis View" eingebaut
+      Fashion PROV Provisionsnummernserie
+      BEDAV BSF 11.03.2014 - OV neues Control "Order Proposal Nos."
+
+      FN WHS "Purch. Location Group" entfernt, da auf die Lagerorte verschoben
+      BEDAV THK 23.04.14 - "Posted Gratifications" eingeblendet
+      BEDAV FL 12.05.14 - Field "Company Start ID No. Series" --> Ausschließliche Verwendung in der Tabele 86000 (Automatische Anlage der Nr. Serien je Mandant)
+      BEDAV FL 26.09.14 Feld 99 "Non Gross Sales Price necess." --> wenn dieser Haken gesetzt ist, dann ist kein zwingender Lagerwert VK in Zugangsposten notwendig
+      BEDAV CLI 06.08.15 Feld 5079219 "Symb. Invalid Variants Matrix" hinzugefügt
+      BEDAV USC 14.10.15 Feld "Use Vendor Colours" entfernt
+      BEDAV USC 06.11.15 Feld "Purchase only allowed variants" entfernt
+      BEDAV FD 17.12.15 Felder 102..104 für Sanktionsverwaltung
+      BEDAV FD 18.12.15 Feld 105 eingeblendet "Default Reduction Level"
+      BEDAV ASH 160314 : Felder für Lagerkorrekturbeleg
+      BEDAV SF 15.03.16 Delete OLD Datas
+      BEDAV USC 05.04.16 nicht mehr benötigte Felder entfernt
+      Fashion CLI 07.04.16 neues Feld Prüfung Lagermitarbeiter
+      beterna DAN 27.10.17 Felder Nummernserie Umschichtung, Retourenlager
+      beterna DAN 09.11.17 Felder 800, 801 für Handling Kreditorenfarbe
+      beterna LS 05.06.2018 : Aktion Footer Setup
+      beterna CLI 02.11.18 #1117: Field 51 "Create Item from Description" added
+      beterna SKe 27.05.2019 - Felder strukturiert Einkauf/Verkauf/...
+      beterna CLI 09.07.2019 #1307 Initialisierung im OnOpenPage-Trigger ergänzt
+    }
+    END.
+  }
+}
+

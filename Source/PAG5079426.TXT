@@ -1,0 +1,122 @@
+﻿OBJECT Page 5079426 OUT SLSRPT List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT SLSRPT List;
+               ENU=OUT SLSRPT List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079462;
+    PageType=List;
+    CardPageID=OUT SLSRPT;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Creation Time" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="File created" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Creation Date" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="File Creation Time" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Message Version" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Message Release" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Record Key 2" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Salesreport No." }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Document Date" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Sales Period Beginning" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Sales Period End" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="GLN Sender/Seller" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="GLN Receiver/Supplier" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Purchasing Department" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

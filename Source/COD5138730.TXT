@@ -1,0 +1,42 @@
+﻿OBJECT Codeunit 5138730 Sales Line Archive Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=10:02:38;
+    Version List=FN14.00,BC,IC,KBS,KONSI,PROV;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE DeleteCommissionLines_FN@5079200(VAR SalesLineArchive_PT@1119402000 : Record 5108);
+    VAR
+      DocCommissionLineArchiv_LT@5079201 : Record 5079337;
+    BEGIN
+      // beterna CLI 05.08.19 aus COD5138730 Sales Line Archive Functions
+      // Fashion PROV...
+      DocCommissionLineArchiv_LT.RESET;
+      DocCommissionLineArchiv_LT.SETRANGE("Document Type",SalesLineArchive_PT."Document Type");
+      DocCommissionLineArchiv_LT.SETRANGE("Document No.",SalesLineArchive_PT."Document No.");
+      DocCommissionLineArchiv_LT.SETRANGE("Document Line No.",SalesLineArchive_PT."Line No.");
+      DocCommissionLineArchiv_LT.SETRANGE("Version No.",SalesLineArchive_PT."Version No.");
+      DocCommissionLineArchiv_LT.SETRANGE("Doc. No. Occurrence",SalesLineArchive_PT."Doc. No. Occurrence");
+      IF NOT DocCommissionLineArchiv_LT.ISEMPTY THEN
+        DocCommissionLineArchiv_LT.DELETEALL;
+      // ...Fashion PROV
+    END;
+
+    BEGIN
+    {
+      beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktion "DeleteCommissionLines_FN" aus TAB5108 "Sales Line Archive" ausgelagert
+    }
+    END.
+  }
+}
+

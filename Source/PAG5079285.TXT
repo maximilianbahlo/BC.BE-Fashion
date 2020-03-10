@@ -1,0 +1,162 @@
+﻿OBJECT Page 5079285 Stockt. Shelf Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventur Fachprotokoll;
+               ENU=Stockt. Shelf Protocol];
+    SourceTable=Table5079285;
+    DataCaptionFields=No.,Description;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300011;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300023;2 ;Action    ;
+                      CaptionML=[DEU=Errichte &Fächer;
+                                 ENU=Create &Areas];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(CreateStocktakingAreas_GR);
+                                 CreateStocktakingAreas_GR.GetStockTaking("No.");
+                                 CreateStocktakingAreas_GR.RUNMODAL();
+                               END;
+                                }
+      { 1117300027;2 ;Separator  }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=Inventur &erfassen;
+                                 ENU=Record Phys. Inventory];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInvRecordingScanform_LP@1117300000 : Page 5079309;
+                               BEGIN
+                                 PhysInvRecordingScanform_LP.SetFormParameters('','',FALSE,'',0,FALSE,"No.",TRUE);
+                                 PhysInvRecordingScanform_LP.RUN;
+                               END;
+                                }
+      { 1117300024;2 ;Separator  }
+      { 1117300028;2 ;Action    ;
+                      CaptionML=[DEU=In&ventur übertragen;
+                                 ENU=&Transfer Phys. Inventory];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 StocktakingTransfer_LR@1117300000 : Report 5079354;
+                               BEGIN
+                                 StocktakingTransfer_LR.SetReportParameters("No.");
+                                 StocktakingTransfer_LR.RUN;
+                               END;
+                                }
+      { 1117300013;1 ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 1117300025;2 ;Action    ;
+                      CaptionML=[DEU=&Lagerfachetiketten;
+                                 ENU=&Area Label];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1000000001 : TextConst 'DEU=Hier wird je Fachnummer ein Fachetikett (EAN) gedruckt.;ENU=For each Area No. one Label (EAN) will be printed.';
+                               BEGIN
+                                 MESSAGE(Text001_L);
+                               END;
+                                }
+      { 1117300026;2 ;Separator  }
+      { 1117300014;2 ;Action    ;
+                      CaptionML=[DEU=&Fachdifferenzliste;
+                                 ENU=Area &Difference List];
+                      Promoted=Yes;
+                      Image=PrintChecklistReport;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 StocktakingAreaHeader_LT@1117300001 : Record 5079285;
+                               BEGIN
+                                 StocktakingAreaHeader_LT.RESET;
+                                 StocktakingAreaHeader_LT.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Area Difference List",TRUE,TRUE,StocktakingAreaHeader_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Calculated Quantity" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr=Transferred;
+                Editable=FALSE }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Journal Template Name";
+                Editable=FALSE }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Journal Batch Name";
+                Editable=FALSE }
+
+    { 1117300008;1;Part   ;
+                Name=Subform;
+                SubPageView=SORTING(Document No.,Shelf/Bin No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079286 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CreateStocktakingAreas_GR@1117300002 : Report 5079386;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,443 @@
+﻿OBJECT Codeunit 5407731 Component Providing Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CreateComponentProvidingLinesFromPurchaseOrder@5079205(ComponentProvidingHeader_PT@5079202 : Record 5407832);
+    VAR
+      Text001_L@71802 : TextConst 'DEU=Bereitstellungsauftrag erstellen?;ENU=Create Material Resourcing?';
+      Text002_L@71807 : TextConst 'DEU=Erstelle Bereitstellungsauftrag;ENU=Create Material Resourcing';
+      Text003_L@71810 : TextConst 'DEU=Berechne Bestand;ENU=Calculate inventory';
+      PurchaseComponentLine_LT@5079205 : Record 5407831;
+      TEMPPurchaseComponentLine_LTT@5079208 : TEMPORARY Record 5407831;
+      MODPurchaseComponentLine_LT@5079204 : Record 5407831;
+      ComponentProvidingLine_LT@5079203 : Record 5407833;
+      CompProvidingDetailLine_LT@5079206 : Record 5407834;
+      GetPurchaseComponentLines_LP@5079209 : Page 5407832;
+      DialogMgt_LC@5079201 : Codeunit 5232540;
+      LineNo_L@5079200 : Integer;
+      DetailLineNo_L@5079207 : Integer;
+    BEGIN
+
+      ComponentProvidingHeader_PT.TESTFIELD("No.");
+      ComponentProvidingHeader_PT.TESTFIELD("Vendor No.");
+      ComponentProvidingHeader_PT.TESTFIELD("Providing Registered",FALSE);
+
+      PurchaseComponentLine_LT.RESET;
+      PurchaseComponentLine_LT.SETCURRENTKEY("Vendor Component Location Code","In Providing Document");
+      PurchaseComponentLine_LT.FILTERGROUP(2);
+      PurchaseComponentLine_LT.SETRANGE("Vendor Component Location Code",ComponentProvidingHeader_PT."Vendor Component Location Code");
+      PurchaseComponentLine_LT.SETRANGE("In Providing Document",FALSE);
+      PurchaseComponentLine_LT.SETFILTER("Outstanding Quantity (Base)",'<>%1',0);
+      PurchaseComponentLine_LT.FILTERGROUP(0);
+
+      CLEAR(GetPurchaseComponentLines_LP);
+      GetPurchaseComponentLines_LP.SETTABLEVIEW(PurchaseComponentLine_LT);
+      GetPurchaseComponentLines_LP.LOOKUPMODE(TRUE);
+      IF GetPurchaseComponentLines_LP.RUNMODAL <> ACTION::LookupOK THEN
+        EXIT;
+
+      TEMPPurchaseComponentLine_LTT.RESET;
+      TEMPPurchaseComponentLine_LTT.DELETEALL;
+
+      GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
+
+      TEMPPurchaseComponentLine_LTT.RESET;
+      TEMPPurchaseComponentLine_LTT.SETCURRENTKEY("Item No.","Variant Code");
+      IF TEMPPurchaseComponentLine_LTT.FINDSET(TRUE,FALSE) THEN BEGIN
+
+        DialogMgt_LC.OpenDialog(TEMPPurchaseComponentLine_LTT.COUNT,Text002_L);
+
+        CLEAR(LineNo_L);
+
+        ComponentProvidingLine_LT.RESET;
+        ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+        IF ComponentProvidingLine_LT.FINDLAST THEN
+          LineNo_L := ComponentProvidingLine_LT."Line No.";
+
+        REPEAT
+          PurchaseComponentLine_LT.GET(TEMPPurchaseComponentLine_LTT."Document Type",TEMPPurchaseComponentLine_LTT."Document No.",TEMPPurchaseComponentLine_LTT."Document Line No.",TEMPPurchaseComponentLine_LTT."Line No.");
+          PurchaseComponentLine_LT.TESTFIELD("Item No.");
+          PurchaseComponentLine_LT.TESTFIELD("Variant Code");
+
+          IF PurchaseComponentLine_LT."Outstanding Quantity (Base)" <> 0 THEN BEGIN
+            ComponentProvidingLine_LT.RESET;
+            ComponentProvidingLine_LT.SETCURRENTKEY("Item No.","Variant Code");
+            ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+            ComponentProvidingLine_LT.SETRANGE("Item No.",PurchaseComponentLine_LT."Item No.");
+            ComponentProvidingLine_LT.SETRANGE("Variant Code",PurchaseComponentLine_LT."Variant Code");
+            ComponentProvidingLine_LT.SETRANGE("Component Base Unit of Measure",PurchaseComponentLine_LT."Unit of Measure Code");
+            IF NOT ComponentProvidingLine_LT.FINDFIRST THEN BEGIN
+              ComponentProvidingLine_LT.INIT;
+              ComponentProvidingLine_LT."Document No." := ComponentProvidingHeader_PT."No.";
+              LineNo_L += 10000;
+              ComponentProvidingLine_LT."Line No." := LineNo_L;
+              ComponentProvidingLine_LT.INSERT(TRUE);
+              ComponentProvidingLine_LT.VALIDATE("Item No.",PurchaseComponentLine_LT."Item No.");
+              ComponentProvidingLine_LT.VALIDATE("Variant Code",PurchaseComponentLine_LT."Variant Code");
+              ComponentProvidingLine_LT."Component Location Code" := PurchaseComponentLine_LT."Component Location Code";
+              ComponentProvidingLine_LT."Component Base Unit of Measure" := PurchaseComponentLine_LT."Unit of Measure Code";
+            END;
+
+            ComponentProvidingLine_LT."Quantity Reqiured (Base)" += PurchaseComponentLine_LT."Outstanding Quantity (Base)";
+            ComponentProvidingLine_LT.MODIFY;
+
+            CLEAR(DetailLineNo_L);
+
+            CompProvidingDetailLine_LT.INIT;
+            CompProvidingDetailLine_LT.SETRANGE("Document No.",ComponentProvidingLine_LT."Document No.");
+            CompProvidingDetailLine_LT.SETRANGE("Document Line No.",ComponentProvidingLine_LT."Line No.");
+            IF CompProvidingDetailLine_LT.FINDLAST THEN
+              DetailLineNo_L := CompProvidingDetailLine_LT."Line No.";
+
+            CompProvidingDetailLine_LT.INIT;
+            CompProvidingDetailLine_LT."Document No." := ComponentProvidingLine_LT."Document No.";
+            CompProvidingDetailLine_LT."Document Line No." := ComponentProvidingLine_LT."Line No.";
+            DetailLineNo_L += 10000;
+            CompProvidingDetailLine_LT."Line No." := DetailLineNo_L;
+            CompProvidingDetailLine_LT."Purch. Comp. Document Type" := PurchaseComponentLine_LT."Document Type";
+            CompProvidingDetailLine_LT."Purch. Comp. Document No." := PurchaseComponentLine_LT."Document No.";
+            CompProvidingDetailLine_LT."Purch. Comp. Document Line No." := PurchaseComponentLine_LT."Document Line No.";
+            CompProvidingDetailLine_LT."Purch. Comp. Line No." := PurchaseComponentLine_LT."Line No.";
+            CompProvidingDetailLine_LT."Quantity Provided" := PurchaseComponentLine_LT."Outstanding Quantity";    //hier nicht mit Basis rechnen!
+            CompProvidingDetailLine_LT.INSERT;
+
+            //damit eine Komponentenzeile nicht mehrfach in einem Beistellungsbeleg landen kann
+            MODPurchaseComponentLine_LT.GET(PurchaseComponentLine_LT."Document Type",PurchaseComponentLine_LT."Document No.",PurchaseComponentLine_LT."Document Line No.",PurchaseComponentLine_LT."Line No.");
+            MODPurchaseComponentLine_LT."In Providing Document" := TRUE;
+            MODPurchaseComponentLine_LT.MODIFY;
+          END;
+
+          DialogMgt_LC.UpdateDialog(0);
+
+        UNTIL TEMPPurchaseComponentLine_LTT.NEXT = 0;
+
+        DialogMgt_LC.CloseDialog
+      END;
+
+      //### Berechnung der Bestände und Vorbelegung der Mengen
+      UpdateInventory(ComponentProvidingHeader_PT,FALSE,FALSE);
+    END;
+
+    PROCEDURE UpdateInventory@5079211(ComponentProvidingHeader_PT@5079202 : Record 5407832;ShowDialog_P@5079201 : Boolean;ConfirmIfCalcQuantity_P@5079200 : Boolean);
+    VAR
+      ComponentProvidingLine_LT@5079208 : Record 5407833;
+      Item_LT@5079207 : Record 27;
+      DialogMgt_LC@5079206 : Codeunit 5232540;
+      Inventory_L@5079205 : Decimal;
+      QtyToTransfer_L@5079204 : Decimal;
+      UpdateQuantity_L@5079203 : Boolean;
+      Text001_L@5079211 : TextConst 'DEU=Bestände aktualisieren?;ENU=Update inventory?';
+      Text002_L@5079210 : TextConst 'DEU=Aktualisiere Bestände;ENU=Update inventory';
+      Text003_L@5079209 : TextConst 'DEU=Vorschlag für Umlagerungsmengen und Bereitstellungsmengen berechnen? Bestehende Mengen werden gelöscht.;ENU=Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.';
+    BEGIN
+      ComponentProvidingHeader_PT.TESTFIELD("Providing Registered", FALSE);
+
+      IF ShowDialog_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L, FALSE) THEN
+          EXIT;
+      END;
+
+      UpdateQuantity_L := TRUE;
+      IF ConfirmIfCalcQuantity_P THEN
+        UpdateQuantity_L := CONFIRM(Text003_L, TRUE);
+
+      ComponentProvidingLine_LT.RESET;
+      ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      IF ComponentProvidingLine_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        IF ShowDialog_P THEN
+          DialogMgt_LC.OpenDialog(ComponentProvidingLine_LT.COUNT,Text002_L);
+
+        REPEAT
+          Item_LT.GET(ComponentProvidingLine_LT."Item No.");
+
+          UpdateInventoryForOneLine(ComponentProvidingHeader_PT,ComponentProvidingLine_LT,UpdateQuantity_L);
+          ComponentProvidingLine_LT.MODIFY;
+
+          IF ShowDialog_P THEN
+            DialogMgt_LC.UpdateDialog(0);
+        UNTIL ComponentProvidingLine_LT.NEXT = 0;
+
+        IF ShowDialog_P THEN
+          DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE UpdateInventoryForOneLine@5079210(ComponentProvidingHeader_PT@5079202 : Record 5407832;VAR ComponentProvidingLine_PT@5079201 : Record 5407833;CalcQuantity_P@5079200 : Boolean);
+    VAR
+      Inventory_L@5079205 : Decimal;
+      QtyToTransfer_L@5079204 : Decimal;
+      Text001_L@5079207 : TextConst 'DEU=Bestände aktualisieren?;ENU=Update inventory?';
+      Text002_L@5079206 : TextConst 'DEU=Aktualisiere Bestände;ENU=Update inventory';
+    BEGIN
+
+      ComponentProvidingLine_PT.TESTFIELD("Providing Registered", FALSE);
+      ComponentProvidingLine_PT.TESTFIELD("Component Location Code");
+      ComponentProvidingLine_PT.TESTFIELD("Qty. per Unit of Measure");
+      ComponentProvidingHeader_PT.TESTFIELD("Vendor Component Location Code");
+
+      //### Bestand Rohwarenlager:
+      Inventory_L := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                         ComponentProvidingLine_PT."Variant Code",
+                                         ComponentProvidingLine_PT."Component Location Code");
+
+      QtyToTransfer_L := CalculateQuantityToTransfer(ComponentProvidingLine_PT."Item No.",
+                                                      ComponentProvidingLine_PT."Variant Code",
+                                                      ComponentProvidingLine_PT."Component Location Code");
+
+      ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" := Inventory_L - QtyToTransfer_L;
+
+      //### Bestand Produzentenlager:
+      ComponentProvidingLine_PT."Inv.Qty. Vend. Location (Base)" := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                                                                        ComponentProvidingLine_PT."Variant Code",
+                                                                                        ComponentProvidingHeader_PT."Vendor Component Location Code");
+
+      //### bereitgestellte Menge:
+      ComponentProvidingLine_PT.VALIDATE("Quantity Provided (Base)",CalculateProvidedQuantity(ComponentProvidingLine_PT."Item No.",
+                                                                                               ComponentProvidingLine_PT."Variant Code",
+                                                                                               ComponentProvidingHeader_PT."Vendor Component Location Code"));
+
+      //### Umlagerungseingang auf Produzentenlager:
+      ComponentProvidingLine_PT."Qty. in Transf (Vendor) (Base)" := CalculateQuantityInTransit(ComponentProvidingLine_PT."Item No.",
+                                                                                                ComponentProvidingLine_PT."Variant Code",
+                                                                                                ComponentProvidingHeader_PT."Vendor Component Location Code");
+
+      ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" := ComponentProvidingLine_PT."Inv.Qty. Vend. Location (Base)" +
+                                                                  ComponentProvidingLine_PT."Qty. in Transf (Vendor) (Base)" -
+                                                                  ComponentProvidingLine_PT."Quantity Provided (Base)";
+      IF ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < 0 THEN
+        ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" := 0;
+
+      //### Vorbelegung der Eingabefelder...
+      IF CalcQuantity_P THEN BEGIN
+        IF ComponentProvidingLine_PT."Quantity Reqiured (Base)" = 0 THEN BEGIN
+          //### wenn kein Bedarf: keine Vorbelegungen
+          ComponentProvidingLine_PT.VALIDATE("Quantity to Transfer (Base)",0);
+          ComponentProvidingLine_PT.VALIDATE("Quantity to Provide (Base)",0);
+        END ELSE BEGIN
+
+          //########################
+          //### Menge umzulagern ###
+          //########################
+
+          //### Verfügbare Menge Produzent reicht nicht:
+          IF ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < ComponentProvidingLine_PT."Quantity Reqiured (Base)" THEN BEGIN
+            //### Bestand RWL > Bedarf: Bedarf umlagern
+            IF ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" THEN BEGIN
+              ComponentProvidingLine_PT.VALIDATE("Quantity to Transfer (Base)",ComponentProvidingLine_PT."Quantity Reqiured (Base)");
+            END ELSE BEGIN
+              //### sonst kompletten Bestand RWL umlagern
+              ComponentProvidingLine_PT.VALIDATE("Quantity to Transfer (Base)",ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)");
+            END;
+          END ELSE BEGIN
+            //### Verfügbare Menge Produzent reicht: nichts umlagern
+            ComponentProvidingLine_PT.VALIDATE("Quantity to Transfer (Base)",0);
+          END;
+          IF ComponentProvidingLine_PT."Quantity to Transfer (Base)" < 0 THEN
+            ComponentProvidingLine_PT.VALIDATE("Quantity to Transfer (Base)",0);
+
+          //#############################
+          //### Menge bereitzustellen ###
+          //#############################
+
+          //### wenn verf. Menge + umzulagernde Menge >= Bedarf:  Menge Bereitstellung := Bedarf
+          IF (ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)") >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" THEN BEGIN
+            //### bereitszustellende Menge:
+            ComponentProvidingLine_PT.VALIDATE("Quantity to Provide (Base)",ComponentProvidingLine_PT."Quantity Reqiured (Base)");
+          END ELSE BEGIN
+          //### Bedarf kann nicht gedeckt werden: Bereitstellung auf Maximum
+            ComponentProvidingLine_PT.VALIDATE("Quantity to Provide (Base)",ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)");
+          END;
+          IF ComponentProvidingLine_PT."Quantity to Provide (Base)" < 0 THEN
+            ComponentProvidingLine_PT.VALIDATE("Quantity to Provide (Base)",0);
+        END;
+
+        ComponentProvidingLine_PT."Balance to Provide" := ComponentProvidingLine_PT."Quantity to Provide";
+        ComponentProvidingLine_PT."Balance to Provide (Base)" := ComponentProvidingLine_PT."Quantity to Provide (Base)";
+        ComponentProvidingLine_PT."Balance to Transfer" := ComponentProvidingLine_PT."Quantity to Transfer";
+        ComponentProvidingLine_PT."Balance to Transfer (Base)" := ComponentProvidingLine_PT."Quantity to Transfer (Base)";
+      END;
+    END;
+
+    LOCAL PROCEDURE CalculateInventory@5079209(ItemNo_P@5079202 : Code[20];VariantCode_P@5079201 : Code[10];LocationCode_P@5079200 : Code[10]) : Decimal;
+    VAR
+      InventoryperLocation_LQ@5079204 : Query 5232711;
+      InventoryQty_L@5079203 : Decimal;
+    BEGIN
+      //### Berechnung Bestand Rohwarenlager:
+      CLEAR(InventoryperLocation_LQ);
+      InventoryperLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
+      InventoryperLocation_LQ.SETRANGE(Variant_Filter,VariantCode_P);
+      InventoryperLocation_LQ.SETFILTER(Location_Filter,LocationCode_P);
+      InventoryperLocation_LQ.OPEN;
+      IF InventoryperLocation_LQ.READ THEN
+        InventoryQty_L := InventoryperLocation_LQ.InventoryQty_Sum
+      ELSE
+        InventoryQty_L :=0;
+
+      EXIT(InventoryQty_L);
+    END;
+
+    LOCAL PROCEDURE CalculateQuantityToTransfer@5079208(ItemNo_P@5079202 : Code[20];VariantCode_P@5079201 : Code[10];LocationCode_P@5079200 : Code[10]) : Decimal;
+    VAR
+      TransferLine_LT@5079203 : Record 5741;
+    BEGIN
+      //### Berechnung noch umzulagernde Menge:
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Item No.", "Variant Code", "Transfer-from Code", "Derived From Line No.", "Shipment Date");
+      TransferLine_LT.SETRANGE("Item No.", ItemNo_P);
+      TransferLine_LT.SETRANGE("Variant Code", VariantCode_P);
+      TransferLine_LT.SETRANGE("Transfer-from Code",LocationCode_P);     //### von Lagerort
+      IF NOT TransferLine_LT.ISEMPTY THEN BEGIN
+        TransferLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+        EXIT(TransferLine_LT."Outstanding Qty. (Base)");
+      END ELSE
+        EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalculateProvidedQuantity@5079207(ItemNo_P@71801 : Code[20];VariantCode_P@71800 : Code[10];LocCode_P@5079200 : Code[20]) : Decimal;
+    VAR
+      PurchaseComponentLine_LT@71802 : Record 5407831;
+    BEGIN
+      //### Berechnung bereitgestellte Menge:
+      PurchaseComponentLine_LT.RESET;
+      PurchaseComponentLine_LT.SETCURRENTKEY("Item No.","Variant Code","Vendor Component Location Code");
+      PurchaseComponentLine_LT.SETRANGE("Item No.",ItemNo_P);
+      PurchaseComponentLine_LT.SETRANGE("Variant Code",VariantCode_P);
+      PurchaseComponentLine_LT.SETRANGE("Vendor Component Location Code",LocCode_P);
+      PurchaseComponentLine_LT.CALCSUMS("Qty. Prov. not Consumed (Base)");
+      EXIT(PurchaseComponentLine_LT."Qty. Prov. not Consumed (Base)");
+    END;
+
+    LOCAL PROCEDURE CalculateQuantityInTransit@5079206(ItemNo_P@5079202 : Code[20];VariantCode_P@5079201 : Code[10];LocationCode_P@5079200 : Code[10]) : Decimal;
+    VAR
+      TransferLine_LT@5079203 : Record 5741;
+    BEGIN
+      //### Berechnung der Menge in Transit:
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date");
+      TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+      TransferLine_LT.SETRANGE("Variant Code", VariantCode_P);
+      TransferLine_LT.SETRANGE("Transfer-to Code",LocationCode_P);       //### an Lagerort
+      IF NOT TransferLine_LT.ISEMPTY THEN BEGIN
+        TransferLine_LT.CALCSUMS("Outstanding Qty. (Base)", "Qty. in Transit (Base)");
+        EXIT(TransferLine_LT."Outstanding Qty. (Base)" + TransferLine_LT."Qty. in Transit (Base)");
+      END ELSE
+        EXIT(0);
+    END;
+
+    PROCEDURE GetPurchaseOrders@5079200(ComponentProvidingHeader_PT@5079200 : Record 5407832);
+    VAR
+      PurchaseHeader_LT@5079202 : Record 38;
+      CompProvidingDetailLine_LT@5079201 : Record 5407834;
+    BEGIN
+
+      CLEAR(PurchaseHeader_LT);
+
+      CompProvidingDetailLine_LT.RESET;
+      CompProvidingDetailLine_LT.SETCURRENTKEY("Purch. Comp. Document No.");
+      CompProvidingDetailLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      CompProvidingDetailLine_LT.SETRANGE("Purch. Comp. Document Type",CompProvidingDetailLine_LT."Purch. Comp. Document Type"::Order);
+      CompProvidingDetailLine_LT.FINDSET(FALSE,FALSE);
+      REPEAT
+        CompProvidingDetailLine_LT.SETRANGE("Purch. Comp. Document No.",CompProvidingDetailLine_LT."Purch. Comp. Document No.");
+
+        PurchaseHeader_LT.GET(CompProvidingDetailLine_LT."Purch. Comp. Document Type",CompProvidingDetailLine_LT."Purch. Comp. Document No.");
+        PurchaseHeader_LT.MARK(TRUE);
+
+        CompProvidingDetailLine_LT.FINDLAST;
+        CompProvidingDetailLine_LT.SETRANGE("Purch. Comp. Document No.");
+
+      UNTIL CompProvidingDetailLine_LT.NEXT = 0;
+
+      PurchaseHeader_LT.MARKEDONLY(TRUE);
+
+      PAGE.RUNMODAL(0,PurchaseHeader_LT);
+    END;
+
+    LOCAL PROCEDURE "###Registrierung#####"@5079217();
+    BEGIN
+    END;
+
+    PROCEDURE CallRegisterComponentProviding@5079218(VAR ComponentProvidingHeader_PT@5079201 : Record 5407832;AskConfirm_P@5079200 : Boolean);
+    VAR
+      ComponentProvidingLine_LT@5079205 : Record 5407833;
+      RegisterCompProvidingMgt_LC@5079209 : Codeunit 5407732;
+      QuantityCount_L@5079204 : Decimal;
+      QtyCheckOK_L@5079203 : Boolean;
+      SomethingToRegister_L@5079202 : Boolean;
+      Text001_L@5079208 : TextConst 'DEU=Möchten Sie wirklich einen Umlagerungsauftrag für Bereitstellung "%1" erstellen?;ENU=Do You really want to create a transfer order for providing document "%1"?';
+      Text002_L@5079207 : TextConst 'DEU=Es gibt nichts zu registrieren;ENU=There is nothing to registrate';
+    BEGIN
+      CLEAR(SomethingToRegister_L);
+      ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      IF ComponentProvidingLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF (ComponentProvidingLine_LT."Quantity to Provide (Base)" <> 0) OR
+             (ComponentProvidingLine_LT."Quantity to Transfer (Base)" <> 0)
+          THEN
+            SomethingToRegister_L := TRUE;
+        UNTIL (ComponentProvidingLine_LT.NEXT = 0) OR SomethingToRegister_L;
+      END;
+      IF NOT SomethingToRegister_L THEN
+        ERROR(Text002_L);
+
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L,FALSE,ComponentProvidingHeader_PT."No.") THEN
+          EXIT;
+      END;
+
+      CLEAR(RegisterCompProvidingMgt_LC);
+      RegisterCompProvidingMgt_LC.RUN(ComponentProvidingHeader_PT);
+    END;
+
+    PROCEDURE CheckAvailableInventory@5079219(ComponentProvidingLine_PT@5079201 : Record 5407833;ThrowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      Inventory_L@5079204 : Decimal;
+      QtyToTransfer_L@5079203 : Decimal;
+      CompLocInventory_L@5079202 : Decimal;
+      Text001_L@5079205 : TextConst 'DEU=Bestand ist nicht ausreichend für Komponente %1, Farbe %2, Größengang %3, Größe %4;ENU=Inventory not available for component %1, colour %2, size run %3, size %4';
+    BEGIN
+      //### Bestand Rohwarenlager:
+      Inventory_L := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                        ComponentProvidingLine_PT."Variant Code",
+                                        ComponentProvidingLine_PT."Component Location Code");
+
+      QtyToTransfer_L := CalculateQuantityToTransfer(ComponentProvidingLine_PT."Item No.",
+                                                     ComponentProvidingLine_PT."Variant Code",
+                                                     ComponentProvidingLine_PT."Component Location Code");
+
+      //### ausgehende Umlagerungen vom verfügbaren Bestand abziehen:
+      CompLocInventory_L := Inventory_L - QtyToTransfer_L;
+
+      //### verfügbarer Bestand zu gering? --> Fehlermeldung
+      IF ComponentProvidingLine_PT."Quantity to Transfer (Base)" > CompLocInventory_L THEN BEGIN
+        IF ThrowError_P THEN
+          ERROR(Text001_L,ComponentProvidingLine_PT."Item No. 2",ComponentProvidingLine_PT.Colour,ComponentProvidingLine_PT."Size Run",ComponentProvidingLine_PT.Size)
+        ELSE
+          EXIT(FALSE);
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
+    }
+    END.
+  }
+}
+

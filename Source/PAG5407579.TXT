@@ -1,0 +1,123 @@
+﻿OBJECT Page 5407579 Webshop Properties Selections
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopeigenschaften Auswahlen;
+               ENU=Webshop Properties Selections];
+    OnOpenPage=VAR
+                 WebshopMgt_LC@50000 : Codeunit 5407541;
+               BEGIN
+                 CLEAR(WebshopMgt_LC);
+                 WebshopMgt_LC.SetEnabledProperties(SourceItem_G,Enabled_G);
+                 SetProberties;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079206; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Field     ;
+                CaptionML=[DEU=Webshop Kategorien;
+                           ENU=Webshop Categories];
+                SourceExpr=Boolean_G[1];
+                Enabled=EnabledWebshopCategory_G }
+
+    { 5079204;1;Field     ;
+                CaptionML=[DEU=Dynamische Attribute;
+                           ENU=Dynamic Attributes];
+                SourceExpr=Boolean_G[2];
+                Enabled=EnabledDynamicAttribute_G }
+
+    { 5079205;1;Field     ;
+                CaptionML=[DEU=Freitext Attribute;
+                           ENU=Free Text Attributes];
+                SourceExpr=Boolean_G[3];
+                Enabled=EnabledFreetext_G }
+
+    { 5079202;1;Field     ;
+                CaptionML=[DEU=Cross Selling;
+                           ENU=Cross Selling];
+                SourceExpr=Boolean_G[4];
+                Enabled=EnabledCrossSelling_G }
+
+    { 5079203;1;Field     ;
+                CaptionML=[DEU=Meta Titel;
+                           ENU=Meta Title];
+                SourceExpr=Boolean_G[5];
+                Enabled=EnabledMetaTitle_G }
+
+    { 5079200;1;Field     ;
+                CaptionML=[DEU=Kurzbeschreibung;
+                           ENU=Short Description];
+                SourceExpr=Boolean_G[6];
+                Enabled=EnabledShortDescription_G }
+
+    { 5079201;1;Field     ;
+                CaptionML=[DEU=Langbeschreibung;
+                           ENU=Long Desciption];
+                SourceExpr=Boolean_G[7];
+                Enabled=EnabledLongDescription_G }
+
+  }
+  CODE
+  {
+    VAR
+      Boolean_G@50000 : ARRAY [15] OF Boolean;
+      Enabled_G@50001 : ARRAY [15] OF Boolean;
+      SourceItem_G@50002 : Record 27;
+      EnabledWebshopCategory_G@50003 : Boolean;
+      EnabledFreetext_G@50004 : Boolean;
+      EnabledDynamicAttribute_G@50005 : Boolean;
+      EnabledCrossSelling_G@50006 : Boolean;
+      EnabledMetaTitle_G@50007 : Boolean;
+      EnabledShortDescription_G@50008 : Boolean;
+      EnabledLongDescription_G@50009 : Boolean;
+
+    PROCEDURE GetSelections@50000(VAR Boolean_P@50000 : ARRAY [15] OF Boolean);
+    BEGIN
+      COPYARRAY(Boolean_P,Boolean_G,1);
+    END;
+
+    PROCEDURE SetProberties@50001();
+    BEGIN
+      EnabledWebshopCategory_G := Enabled_G[1];
+      EnabledDynamicAttribute_G:= Enabled_G[2];
+      EnabledFreetext_G:= Enabled_G[3];
+      EnabledCrossSelling_G:= Enabled_G[4];
+      EnabledMetaTitle_G:= Enabled_G[5];
+      EnabledShortDescription_G:= Enabled_G[6];
+      EnabledLongDescription_G:= Enabled_G[7];
+    END;
+
+    PROCEDURE SetItem@50002(ItemNo_P@50000 : Code[20]);
+    BEGIN
+      SourceItem_G.GET(ItemNo_P);
+    END;
+
+    PROCEDURE SetAllProperties@66002();
+    BEGIN
+      Enabled_G[1]:=FALSE; //geht bei Webshop Category nicht!
+      Enabled_G[2]:=TRUE;
+      Enabled_G[3]:=TRUE;
+      Enabled_G[4]:=TRUE;
+      Enabled_G[5]:=TRUE;
+      Enabled_G[6]:=TRUE;
+      Enabled_G[7]:=TRUE;
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

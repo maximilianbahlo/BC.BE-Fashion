@@ -1,0 +1,149 @@
+﻿OBJECT Codeunit 5138727 Prod. Order Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.08.19;
+    Time=08:39:23;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetVariant_FN@5079200(VAR ProdLine_PT@5079200 : Record 5406);
+    VAR
+      ItemVariant_LT@5079201 : Record 5401;
+    BEGIN
+      // beterna CLI 02.08.19 aus TAB5406 Prod. Order Line
+      // Fashion..
+      IF (ProdLine_PT."Ident Numbers Type" <> ProdLine_PT."Ident Numbers Type"::Default) THEN BEGIN
+        IF ProdLine_PT."Item No." <> '' THEN
+          IF (ProdLine_PT.Colour = '') OR (ProdLine_PT."Size Run" = '') OR (ProdLine_PT.Size = '') THEN BEGIN
+            IF ProdLine_PT."Variant Code" <> '' THEN
+              ProdLine_PT."Variant Code" := '';
+          END ELSE BEGIN
+            IF ProdLine_PT."Variant Code" <> '' THEN BEGIN
+              ItemVariant_LT.GET(ProdLine_PT."Item No.",ProdLine_PT."Variant Code");
+              ProdLine_PT.TESTFIELD(Colour,ItemVariant_LT.Colour);
+              ProdLine_PT.TESTFIELD("Size Run",ItemVariant_LT."Size Run");
+              ProdLine_PT.TESTFIELD(Size,ItemVariant_LT.Size);
+            END ELSE BEGIN
+              ItemVariant_LT.SETRANGE("Item No.",ProdLine_PT."Item No.");
+              ItemVariant_LT.SETRANGE(Colour,ProdLine_PT.Colour);
+              ItemVariant_LT.SETRANGE("Size Run",ProdLine_PT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,ProdLine_PT.Size);
+              ItemVariant_LT.FINDFIRST;
+              ProdLine_PT."Variant Code" := ItemVariant_LT.Code
+            END;
+          END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE CheckChangeOK_FN@5079201(VAR ProdLine_PT@5079201 : Record 5406;xProdLine_PT@5079202 : Record 5406);
+    VAR
+      Text01_L@5079200 : TextConst 'DEU=Änderung der Attribute nicht mehr erlaubt.;ENU=Changing Attributes not allowed.';
+    BEGIN
+      // beterna CLI 02.08.19 aus TAB5406 Prod. Order Line
+      // Fashion..
+      IF (ProdLine_PT."Finished Quantity"<>0) THEN BEGIN
+        IF (ProdLine_PT.Colour <> xProdLine_PT.Colour) OR (ProdLine_PT."Size Run" <> xProdLine_PT."Size Run") OR (ProdLine_PT.Size <> xProdLine_PT.Size) THEN
+          ERROR(Text01_L);
+      END;
+      // .. Fashion
+    END;
+
+    PROCEDURE GetEANValues_FN@5079202(EANNoCode_P@5079201 : Code[20];VAR ProdLine_PT@5079200 : Record 5406);
+    VAR
+      EAN_LT@5079202 : Record 5079220;
+    BEGIN
+      // beterna CLI 02.08.19 aus TAB5406 Prod. Order Line
+      // Fashion..
+      IF EAN_LT.GET(EANNoCode_P) THEN BEGIN
+        WITH ProdLine_PT DO BEGIN
+          "Item No." := EAN_LT."Item No.";
+          VALIDATE("Item No.");
+          "EAN-Code" := EANNoCode_P;
+          Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
+          "Size Run" := EAN_LT."Size Run";
+          Size := EAN_LT.Size     ;
+          "Unit Cost" := EAN_LT."Unit Cost (LCY)";
+          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
+        END;
+        ProdLine_PT.VALIDATE(Size);
+      END;
+      // .. Fashion
+    END;
+
+    PROCEDURE OnAfterValidateQuantity_FN@5079203(VAR ProdOrderLine_PT@5079200 : Record 5406;VAR xProdOrderLine_PT@5079201 : Record 5406;CurrFieldNo_P@5079202 : Integer);
+    BEGIN
+      // beterna KWE 16.08.2019
+      // Übernommen aus TAB5406 Quantity - OnValidate().
+
+      WITH ProdOrderLine_PT DO BEGIN
+        VALIDATE("Quantity to Produce", Quantity);  // Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateVariantCode_FN@5079204(VAR ProdOrderLine_PT@5079202 : Record 5406;VAR xProdOrderLine_PT@5079201 : Record 5406;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+    BEGIN
+      // beterna KWE 16.08.2019
+      // Übernommen aus TAB5406 Variant Code - OnValidate().
+
+      WITH ProdOrderLine_PT DO BEGIN
+        ItemVariant_LT.GET("Item No.","Variant Code");
+        // Fashion..
+        VALIDATE(Colour,ItemVariant_LT.Colour);
+        VALIDATE("Size Run",ItemVariant_LT."Size Run");
+        VALIDATE(Size,ItemVariant_LT.Size);
+        // ..Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterCopyFromItem_FN@5079205(VAR ProdOrderLine_PT@5079200 : Record 5406;VAR Item_PT@5079201 : Record 27;VAR xProdOrderLine_PT@5079202 : Record 5406);
+    VAR
+      SizeRunAssi_LT@5079204 : Record 5079206;
+      ColourAssi_LT@5079203 : Record 5079216;
+      ProductionOrder_LT@5079205 : Record 5405;
+    BEGIN
+      // beterna KWE 19.08.2019
+      // Übernommen aus TAB5406 Item No. - OnValidate().
+
+      WITH ProdOrderLine_PT DO BEGIN
+        ProductionOrder_LT.GET(Status,"Prod. Order No.");
+        IF ProductionOrder_LT."Source Type" <> ProductionOrder_LT."Source Type"::Family THEN BEGIN
+          // Fashion...
+          VALIDATE("Ident Numbers Type",Item_PT."Ident Numbers Type");
+          SizeRunAssi_LT.RESET;
+          SizeRunAssi_LT.SETRANGE("Item No.","Item No.");
+          IF SizeRunAssi_LT.FIND('-') AND (SizeRunAssi_LT.NEXT = 0) THEN
+            VALIDATE("Size Run",SizeRunAssi_LT."Size Run");
+          ColourAssi_LT.RESET;
+          ColourAssi_LT.SETRANGE("Item No.","Item No.");
+          IF ColourAssi_LT.FIND('-') AND (ColourAssi_LT.NEXT = 0) THEN
+            VALIDATE(Colour,ColourAssi_LT."Colour Code");
+          // ...Fashion
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen aus TAB5406 "Prod. Order Line" ausgelagert
+                                                      - GetVariant_FN
+                                                      - CheckChangeOK_FN
+                                                      - GetEANValues_FN
+      beterna KWE 16.08.2019 - "OnAfterValidateQuantity_FN", "OnAfterValidateVariantCode_FN" aus TAB5406 ausgelagert
+      beterna KWE 19.08.2019 - "OnAfterCopyFromItem_FN" aus TAB5406 ausgelagert
+    }
+    END.
+  }
+}
+

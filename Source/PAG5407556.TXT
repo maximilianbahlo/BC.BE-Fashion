@@ -1,0 +1,282 @@
+﻿OBJECT Page 5407556 Webshop Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshop Rollencenter;
+               ENU=Webshop Role Center];
+    PageType=RoleCenter;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Einrichtung,Suche;
+                                ENU=New,Process,Report,Setup,Search];
+    ActionList=ACTIONS
+    {
+      { 5079251 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079250 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New] }
+      { 5079249 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks] }
+      { 5079248 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelsuche;
+                                 ENU=Item Search];
+                      RunObject=Page 5407520;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Category5 }
+      { 5079247 ;2   ;Action    ;
+                      CaptionML=[DEU=Kundensuche;
+                                 ENU=Customer Search];
+                      RunObject=Page 5407526;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Category5 }
+      { 5079246 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel nach Farben und Größen;
+                                 ENU=Items b&y colours and sizes];
+                      RunObject=Page 5079316;
+                      Image=ItemTrackingLines }
+      { 5079245 ;2   ;Action    ;
+                      CaptionML=[DEU=Verfügbarkeit;
+                                 ENU=Item Availibilitymatrix];
+                      RunObject=Page 5232545;
+                      Image=ItemAvailability }
+      { 5079244 ;2   ;Action    ;
+                      CaptionML=[DEU=Cockpit Artikeleigensschaften;
+                                 ENU=Item Properties Cockpit];
+                      RunObject=Report 5407541;
+                      Promoted=Yes;
+                      Image=OpportunitiesList;
+                      PromotedCategory=Process }
+      { 5079243 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration] }
+      { 5079242 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Einrichtung;
+                                 ENU=Webshop Setup];
+                      RunObject=Page 5407607;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Category4 }
+      { 5079241 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 5079240 ;2   ;Action    ;
+                      CaptionML=[DEU=Navi&gate;
+                                 ENU=Navigate];
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5079239 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5079238 ;0   ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 5079237 ;1   ;Action    ;
+                      CaptionML=[DEU=Webshopartikel;
+                                 ENU=Webshop Items];
+                      RunObject=Page 5407557 }
+      { 5079236 ;1   ;Action    ;
+                      CaptionML=[DEU=Webshopbelege;
+                                 ENU=Webshop Documents];
+                      RunObject=Page 5407582 }
+      { 5079235 ;1   ;Action    ;
+                      CaptionML=[DEU=Webshopkontakte;
+                                 ENU=Webshop Contacts];
+                      RunObject=Page 5407595 }
+      { 5079234 ;0   ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 5079233 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Stammdaten;
+                                 ENU=Master Data];
+                      Image=SNInfo }
+      { 5079232 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshopkanäle;
+                                 ENU=Webshop Channels];
+                      RunObject=Page 5407559 }
+      { 5079231 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshopkategorien;
+                                 ENU=Webshop Categories];
+                      RunObject=Page 5407563 }
+      { 5079230 ;2   ;Action    ;
+                      CaptionML=[DEU=Dynamische Attribute;
+                                 ENU=Dynamic Attributes];
+                      RunObject=Page 5407565 }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Freitextattribute;
+                                 ENU=Free Text Attributes];
+                      RunObject=Page 5407569 }
+      { 5079228 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      RunObject=Page 5407557 }
+      { 5079227 ;2   ;Action    ;
+                      CaptionML=[DEU=Abteilungen;
+                                 ENU=Division];
+                      RunObject=Page 5079243 }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU=Hauptwarengruppen;
+                                 ENU=Main Waregroup];
+                      RunObject=Page 5079282 }
+      { 5079225 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelkategorien;
+                                 ENU=Item Categories];
+                      RunObject=Page 5730 }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshopfarben;
+                                 ENU=Webshop Colours];
+                      RunObject=Page 5407574 }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Lieferantenfarben;
+                                 ENU=Webshop Vendor Colours];
+                      RunObject=Page 5407576 }
+      { 5079222 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      Image=FiledPosted }
+      { 5079221 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Änderungsprotokoll;
+                                 ENU=Webshop Change Queue];
+                      RunObject=Page 5407573 }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Vorgangsjournal;
+                                 ENU=Webshop Event Journal];
+                      RunObject=Page 5407568 }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshopbelegarchiv;
+                                 ENU=Webshop Document Archive];
+                      RunObject=Page 5407586 }
+      { 5079252 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshopkontaktarchiv;
+                                 ENU=Webshop Contacts Archive];
+                      RunObject=Page 5407610 }
+      { 5079218 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Auftragshistorien;
+                                 ENU=Webshop Order Histories];
+                      RunObject=Page 5407592 }
+      { 5079217 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Lieferungen;
+                                 ENU=Posted Sales Shipments];
+                      RunObject=Page 142 }
+      { 5079216 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Warenausgänge;
+                                 ENU=Posted Whse. Shipments];
+                      RunObject=Page 7340 }
+      { 5079215 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Rechnungen;
+                                 ENU=Posted Sales Invoices];
+                      RunObject=Page 143 }
+      { 5079214 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Rücksendungen;
+                                 ENU=Posted Return Receipts];
+                      RunObject=Page 6662 }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Gutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      RunObject=Page 144 }
+      { 5079212 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup];
+                      Image=Setup }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Zusteller-IDs;
+                                 ENU=Webshop Shipping Agent IDs];
+                      RunObject=Page 5407590 }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Zahlungs-IDs;
+                                 ENU=Webshop Payment IDs];
+                      RunObject=Page 5407591 }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Webshop Länder;
+                                 ENU=Webshop Country/Regions];
+                      RunObject=Page 5407597 }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=HTTP Einrichtung;
+                                 ENU=HTTP Setup];
+                      RunObject=Page 5407604 }
+      { 5079259 ;1   ;ActionGroup;
+                      Name=Control Lines;
+                      CaptionML=[DEU=Kontrollzeilen;
+                                 ENU=Control Lines] }
+      { 5079258 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen WWS;
+                                 ENU=Control Lines WWS];
+                      RunObject=Page 5232706 }
+      { 5079257 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen EDI;
+                                 ENU=Control Lines EDI];
+                      RunObject=Page 5232707 }
+      { 5079256 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen POS;
+                                 ENU=Control Lines POS];
+                      RunObject=Page 5232708 }
+      { 5079255 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen IC;
+                                 ENU=Control Lines IC];
+                      RunObject=Page 5232709 }
+      { 5079254 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen NAS;
+                                 ENU=Control Lines NAS];
+                      RunObject=Page 5232705 }
+      { 5079260 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen FICO;
+                                 ENU=Control Lines FICO];
+                      RunObject=Page 5079437 }
+      { 5079253 ;2   ;Action    ;
+                      Name=<Page Control Line Company Setup>;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      Image=SetupList }
+    }
+  }
+  CONTROLS
+  {
+    { 5079206;0;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 5079207;1;Group      }
+
+    { 5079204;2;Part      ;
+                PagePartID=Page5407555;
+                PartType=Page }
+
+    { 5079205;2;Part      ;
+                Visible=false;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 5079202;2;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5079203;1;Group      }
+
+    { 5079200;2;Part      ;
+                PagePartID=Page9152;
+                PartType=Page }
+
+    { 5079201;2;Part      ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,141 @@
+﻿OBJECT Table 99505 User Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:40:17;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               AppBenchSetup.GET;
+               IF "No." = '' THEN BEGIN
+                 AppBenchSetup.TESTFIELD("User Profile Nos.");
+                 NoSeriesMgt.InitSeries(AppBenchSetup."User Profile Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               GetDefaultValues;
+             END;
+
+    OnDelete=BEGIN
+               IF NOT CONFIRM(TEXT000,FALSE,"No.") THEN
+                 ERROR('');;
+
+               UserProfileLine.RESET;
+               UserProfileLine.SETRANGE("User Profile No.","No.");
+               UserProfileLine.DELETEALL(TRUE);
+
+               BenchCommLine.RESET;
+               BenchCommLine.SETRANGE(BenchCommLine."Table Name",0);
+               BenchCommLine.SETRANGE(BenchCommLine."No.","No.");
+               BenchCommLine.DELETEALL;
+             END;
+
+    LookupPageID=Page99509;
+    DrillDownPageID=Page99509;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=ENU=No. }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=ENU=Description }
+    { 3   ;   ;Run Indefinitely    ;Boolean       ;CaptionML=ENU=Run Indefinitely;
+                                                   NotBlank=Yes }
+    { 4   ;   ;Change Workdate     ;Boolean       ;CaptionML=ENU=Change Workdate;
+                                                   NotBlank=Yes }
+    { 10  ;   ;G/L Lines to Simulate;Integer      ;CaptionML=ENU=G/L Lines to Simulate }
+    { 11  ;   ;G/L Lines to Lookup ;Integer       ;CaptionML=ENU=G/L Lines to Lookup }
+    { 12  ;   ;Max G/L Amount      ;Integer       ;CaptionML=ENU=Max G/L Amount }
+    { 20  ;   ;Number of Sales Lines;Integer      ;CaptionML=ENU=Number of Sales Lines;
+                                                   MinValue=1;
+                                                   MaxValue=20 }
+    { 21  ;   ;Sales Lines to Lookup;Integer      ;CaptionML=ENU=Sales Lines to Lookup }
+    { 22  ;   ;Sales Line Allocation Method;Option;CaptionML=ENU=Sales Line Allocation Method;
+                                                   OptionString=Max,Fixed }
+    { 23  ;   ;Max Sales Amount    ;Integer       ;CaptionML=ENU=Max Sales Amount }
+    { 30  ;   ;Number of Purchases Lines;Integer  ;CaptionML=ENU=Number of Purchases Lines;
+                                                   MinValue=1;
+                                                   MaxValue=20 }
+    { 31  ;   ;Purchases Lines to Lookup;Integer  ;CaptionML=ENU=Purchases Lines to Lookup }
+    { 32  ;   ;Max Purchases Amount;Integer       ;CaptionML=ENU=Max Purchases Amount }
+    { 33  ;   ;Purch. Line Allocation Method;Option;
+                                                   CaptionML=ENU=Purch. Line Allocation Method;
+                                                   OptionString=Max,Fixed }
+    { 40  ;   ;Items to Lookup     ;Integer       ;CaptionML=ENU=Items to Lookup }
+    { 50  ;   ;Number of Item Journal Lines;Integer;
+                                                   CaptionML=ENU=Number of Item Journal Lines;
+                                                   MinValue=1;
+                                                   MaxValue=20 }
+    { 51  ;   ;Journal Line Allocation Method;Option;
+                                                   CaptionML=ENU=Journal Line Allocation Method;
+                                                   OptionString=Max,Fixed }
+    { 100 ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Benchmark Comment Line" WHERE (Table Name=CONST(User Profile),
+                                                                                                     No.=FIELD(No.)));
+                                                   CaptionML=ENU=Comment }
+    { 101 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=No. Series;
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AppBenchSetup@1000 : Record 99500;
+      UserProfile@1001 : Record 99505;
+      UserProfileLine@1002 : Record 99506;
+      BenchCommLine@1003 : Record 99508;
+      NoSeriesMgt@1004 : Codeunit 396;
+      TEXT000@1005 : TextConst 'ENU=The User Profile "%1", User Profile Lines and Comments will be deleted. Do you want to continue?';
+
+    PROCEDURE GetDefaultValues@1();
+    BEGIN
+      AppBenchSetup.GET;
+      "Run Indefinitely" := AppBenchSetup."Run Indefinitely";
+      "Change Workdate" := AppBenchSetup."Change Workdate";
+      "Number of Sales Lines" := AppBenchSetup."Number of Sales Lines";
+      "Sales Line Allocation Method" := AppBenchSetup."Sales Line Allocation Method";
+      "Number of Purchases Lines" := AppBenchSetup."Number of Purchases Lines";
+      "Purch. Line Allocation Method" := AppBenchSetup."Purch. Line Allocation Method";
+      "G/L Lines to Simulate" := AppBenchSetup."G/L Lines to Simulate";
+      "G/L Lines to Lookup" := AppBenchSetup."G/L Lines to Lookup";
+      "Max G/L Amount" := AppBenchSetup."Max G/L Amount";
+      "Sales Lines to Lookup" := AppBenchSetup."Sales Lines to Lookup";
+      "Max Sales Amount" := AppBenchSetup."Max Sales Amount";
+      "Purchases Lines to Lookup" := AppBenchSetup."Purchases Lines to Lookup";
+      "Max Purchases Amount" := AppBenchSetup."Max Purchase Amount";
+      "Items to Lookup" := AppBenchSetup."Items to Lookup";
+      IF MODIFY THEN;
+    END;
+
+    PROCEDURE AssistEdit@2(OldUserProfile@1000 : Record 99505) : Boolean;
+    BEGIN
+      WITH UserProfile DO BEGIN
+        UserProfile := Rec;
+        AppBenchSetup.GET;
+        AppBenchSetup.TESTFIELD("User Profile Nos.");
+        IF NoSeriesMgt.SelectSeries(AppBenchSetup."User Profile Nos.",OldUserProfile."No. Series","No. Series") THEN BEGIN
+          AppBenchSetup.GET;
+          AppBenchSetup.TESTFIELD("User Profile Nos.");
+          NoSeriesMgt.SetSeries("No.");
+          Rec := UserProfile;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 101 No. Series
+    }
+    END.
+  }
+}
+

@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
+    Date=11.09.19;
+    Time=09:43:12;
     Version List=NAVW114.00;
   }
   PROPERTIES
@@ -582,6 +582,9 @@
   {
 
     BEGIN
+    {
+      beterna CLI 02.11.18 - #1117: Hide field 51 "Create Item from Description"
+    }
     END.
   }
 }

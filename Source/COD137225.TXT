@@ -1,0 +1,260 @@
+﻿OBJECT Codeunit 137225 SCM Test UpdateDateTime
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Production Order] [Date-Time] [SCM] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1001 : Codeunit 131000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE TAB5405@1();
+    VAR
+      ProductionOrder@1000 : Record 5405;
+    BEGIN
+      Initialize;
+      WITH ProductionOrder DO BEGIN
+        SetNullNull("Starting Date","Starting Time");
+        SetNullNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateNull("Starting Date","Starting Time");
+        SetDateNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetNullTime("Starting Date","Starting Time");
+        SetNullTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateTime("Starting Date","Starting Time");
+        SetDateTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time");
+        TESTFIELD("Ending Date-Time");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TAB5406@3();
+    VAR
+      ProdOrderLine@1000 : Record 5406;
+    BEGIN
+      Initialize;
+      WITH ProdOrderLine DO BEGIN
+        SetNullNull("Starting Date","Starting Time");
+        SetNullNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateNull("Starting Date","Starting Time");
+        SetDateNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetNullTime("Starting Date","Starting Time");
+        SetNullTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateTime("Starting Date","Starting Time");
+        SetDateTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time");
+        TESTFIELD("Ending Date-Time");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TAB5407@7();
+    VAR
+      ProdOrderComponent@1000 : Record 5407;
+    BEGIN
+      Initialize;
+      WITH ProdOrderComponent DO BEGIN
+        SetNullNull("Due Date","Due Time");
+        UpdateDatetime;
+        TESTFIELD("Due Date-Time",0DT);
+
+        SetDateNull("Due Date","Due Time");
+        UpdateDatetime;
+        TESTFIELD("Due Date-Time",0DT);
+
+        SetNullTime("Due Date","Due Time");
+        UpdateDatetime;
+        TESTFIELD("Due Date-Time",0DT);
+
+        SetDateTime("Due Date","Due Time");
+        UpdateDatetime;
+        TESTFIELD("Due Date-Time");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TAB5409@8();
+    VAR
+      ProdOrderRoutingLine@1000 : Record 5409;
+    BEGIN
+      Initialize;
+      WITH ProdOrderRoutingLine DO BEGIN
+        SetNullNull("Starting Date","Starting Time");
+        SetNullNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateNull("Starting Date","Starting Time");
+        SetDateNull("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetNullTime("Starting Date","Starting Time");
+        SetNullTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateTime("Starting Date","Starting Time");
+        SetDateTime("Ending Date","Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time");
+        TESTFIELD("Ending Date-Time");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TAB5410@9();
+    VAR
+      ProdOrderCapNeed@1000 : Record 5410;
+    BEGIN
+      Initialize;
+      WITH ProdOrderCapNeed DO BEGIN
+        SetNullNull(Date,"Starting Time");
+        SetNullNull(Date,"Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateNull(Date,"Starting Time");
+        SetDateNull(Date,"Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetNullTime(Date,"Starting Time");
+        SetNullTime(Date,"Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time",0DT);
+        TESTFIELD("Ending Date-Time",0DT);
+
+        SetDateTime(Date,"Starting Time");
+        SetDateTime(Date,"Ending Time");
+        UpdateDatetime;
+        TESTFIELD("Starting Date-Time");
+        TESTFIELD("Ending Date-Time");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DueTimeIsUpdatedWithDueDateOnProdOrderComp@10();
+    VAR
+      ProdOrderComponent@1000 : Record 5407;
+      ProdOrderLine@1001 : Record 5406;
+    BEGIN
+      // [SCENARIO 230435] "Due Time" and "Due Date-Time" are updated on Prod. Order Component from related Prod. Order Line when "Due Date" is updated.
+      Initialize;
+
+      // [GIVEN] Prod. Order Line with "Due Date" = "D" and "Due Time" = "T".
+      MockProdOrderLine(ProdOrderLine);
+
+      WITH ProdOrderComponent DO BEGIN
+        // [GIVEN] Prod. order component.
+        "Prod. Order No." := ProdOrderLine."Prod. Order No.";
+        "Qty. per Unit of Measure" := 1;
+        INSERT;
+
+        // [WHEN] Validate "Calculation Formula" on the component to trigger copying due date and time from production order line.
+        VALIDATE("Calculation Formula");
+
+        // [THEN] "Due Date" on the component = "D", "Due Time" = "T", "Due Date-Time" = "D" "T".
+        TESTFIELD("Due Date",ProdOrderLine."Starting Date");
+        TESTFIELD("Due Time",ProdOrderLine."Starting Time");
+        TESTFIELD("Due Date-Time",CREATEDATETIME("Due Date","Due Time"));
+      END;
+    END;
+
+    LOCAL PROCEDURE SetNullNull@2(VAR DateVar@1000 : Date;VAR TimeVar@1001 : Time);
+    BEGIN
+      DateVar := 0D;
+      TimeVar := 0T;
+    END;
+
+    LOCAL PROCEDURE SetDateNull@4(VAR DateVar@1000 : Date;VAR TimeVar@1001 : Time);
+    BEGIN
+      DateVar := DMY2DATE(1,1,2001);
+      TimeVar := 0T;
+    END;
+
+    LOCAL PROCEDURE SetNullTime@5(VAR DateVar@1000 : Date;VAR TimeVar@1001 : Time);
+    BEGIN
+      DateVar := 0D;
+      TimeVar := 111100T;
+    END;
+
+    LOCAL PROCEDURE SetDateTime@6(VAR DateVar@1000 : Date;VAR TimeVar@1001 : Time);
+    BEGIN
+      DateVar := DMY2DATE(1,1,2001);
+      TimeVar := 111100T;
+    END;
+
+    LOCAL PROCEDURE MockProdOrderLine@36(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+      WITH ProdOrderLine DO BEGIN
+        INIT;
+        "Prod. Order No." := LibraryUtility.GenerateGUID;
+        "Starting Date" := WORKDATE;
+        "Starting Time" := 120000T;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE Initialize@11();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Test UpdateDateTime");
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Test UpdateDateTime");
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Test UpdateDateTime");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

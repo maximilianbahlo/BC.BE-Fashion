@@ -1,0 +1,162 @@
+﻿OBJECT Codeunit 134631 Graph Collect Mgt Customer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Graph] [Customer]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryUtility@1002 : Codeunit 131000;
+
+    [Test]
+    PROCEDURE TestSetPostalAddress@36();
+    VAR
+      Customer@1000 : Record 18;
+      GraphMgtCustomer@1003 : Codeunit 5471;
+      PostalAddressJSON@1002 : Text;
+      CustomerNo@1001 : Code[20];
+    BEGIN
+      // Setup
+      FindCustomerWithAddress(Customer);
+      CustomerNo := Customer."No.";
+      PostalAddressJSON := GraphMgtCustomer.PostalAddressToJSON(Customer);
+
+      // Execute
+      Customer.GET(CustomerNo);
+      GraphMgtCustomer.UpdatePostalAddress(PostalAddressJSON,Customer);
+      Customer.MODIFY(TRUE);
+
+      // Verify
+      VerifyMatchingPostalAddress(PostalAddressJSON,Customer);
+    END;
+
+    [Test]
+    PROCEDURE TestSetBlankPostalAddress@35();
+    VAR
+      Customer@1000 : Record 18;
+      GraphMgtCustomer@1001 : Codeunit 5471;
+    BEGIN
+      // Setup
+      FindCustomerWithAddress(Customer);
+      Customer.MODIFY(TRUE);
+
+      // Execute
+      GraphMgtCustomer.UpdatePostalAddress('null',Customer);
+      Customer.MODIFY(TRUE);
+
+      // Verify
+      Customer.TESTFIELD(Address,'');
+      Customer.TESTFIELD("Address 2",'');
+      Customer.TESTFIELD(City,'');
+      Customer.TESTFIELD(County,'');
+      Customer.TESTFIELD("Country/Region Code",'');
+      Customer.TESTFIELD("Post Code",'');
+    END;
+
+    [Test]
+    PROCEDURE TestSetInvalidPostalAddress@1();
+    VAR
+      Customer@1000 : Record 18;
+      GraphMgtCustomer@1003 : Codeunit 5471;
+      CustomerNo@1001 : Code[20];
+      InvalidCountryCode@1005 : Code[10];
+      PostalAddressJSON@1002 : Text;
+      ActualError@1004 : Text;
+    BEGIN
+      // Setup
+      FindCustomerWithAddress(Customer);
+      InvalidCountryCode := 'zq-v1'; // Invalid country/region code
+      Customer."Country/Region Code" := InvalidCountryCode;
+      CustomerNo := Customer."No.";
+      PostalAddressJSON := GraphMgtCustomer.PostalAddressToJSON(Customer);
+
+      // Execute
+      Customer.GET(CustomerNo);
+      ASSERTERROR GraphMgtCustomer.UpdatePostalAddress(PostalAddressJSON,Customer);
+      ActualError := GETLASTERRORTEXT;
+
+      // Verify
+      ASSERTERROR Customer.VALIDATE("Country/Region Code",InvalidCountryCode);
+      Assert.ExpectedError(ActualError);
+    END;
+
+    [Test]
+    PROCEDURE TestSetSamePostalAddress@34();
+    VAR
+      Customer@1000 : Record 18;
+      GraphMgtCustomer@1002 : Codeunit 5471;
+      PostalAddressJSON@1001 : Text;
+    BEGIN
+      // Setup
+      FindCustomerWithAddress(Customer);
+      Customer.MODIFY(TRUE);
+      PostalAddressJSON := GraphMgtCustomer.PostalAddressToJSON(Customer);
+
+      // Execute
+      GraphMgtCustomer.UpdatePostalAddress(PostalAddressJSON,Customer);
+
+      // Verify
+      VerifyMatchingPostalAddress(PostalAddressJSON,Customer);
+    END;
+
+    LOCAL PROCEDURE FindCustomerWithAddress@25(VAR Customer@1000 : Record 18);
+    VAR
+      CountryRegion@1001 : Record 9;
+    BEGIN
+      Customer.FINDFIRST;
+      CountryRegion.FINDLAST;
+      Customer.Address := RandomCode10;
+      Customer."Address 2" := RandomCode10;
+      Customer.City := RandomCode10;
+      Customer.County := RandomCode10;
+      Customer."Country/Region Code" := CountryRegion.Code;
+      Customer."Post Code" := RandomCode10;
+    END;
+
+    LOCAL PROCEDURE RandomCode10@18() : Code[10];
+    BEGIN
+      EXIT(LibraryUtility.GenerateGUID);
+    END;
+
+    LOCAL PROCEDURE VerifyMatchingPostalAddress@26(ActualJSON@1000 : Text;Customer@1001 : Record 18);
+    VAR
+      TempCustomer@1010 : TEMPORARY Record 18;
+      GraphMgtComplexTypes@1008 : Codeunit 5468;
+      RecRef@1009 : RecordRef;
+    BEGIN
+      // Apply complex type JSON to TempCustomer
+      RecRef.GETTABLE(TempCustomer);
+      WITH TempCustomer DO
+        GraphMgtComplexTypes.ApplyPostalAddressFromJSON(ActualJSON,RecRef,
+          FIELDNO(Address),FIELDNO("Address 2"),FIELDNO(City),FIELDNO(County),FIELDNO("Country/Region Code"),FIELDNO("Post Code"));
+      RecRef.SETTABLE(TempCustomer);
+
+      // Verify Customer fields match TempCustomer fields (which were from the JSON)
+      WITH TempCustomer DO BEGIN
+        Customer.TESTFIELD(Address,Address);
+        Customer.TESTFIELD("Address 2","Address 2");
+        Customer.TESTFIELD(City,City);
+        Customer.TESTFIELD(County,County);
+        Customer.TESTFIELD("Country/Region Code","Country/Region Code");
+        Customer.TESTFIELD("Post Code","Post Code");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

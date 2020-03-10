@@ -1,0 +1,46 @@
+﻿OBJECT Codeunit 5407814 T_112_SalesInvoiceHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,112,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 112;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesInvoiceHeaderExtended_LT@5079202 : Record 5232542;
+    BEGIN
+      // beterna USC 26.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        SalesInvoiceHeaderExtended_LT.InsertSalesInvHeaderExtFromSalesInvHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,112,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079202(VAR Rec@5079200 : Record 112;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesInvoiceHeaderExtended_LT@5079202 : Record 5232542;
+    BEGIN
+      // beterna USC 26.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        SalesInvoiceHeaderExtended_LT.DeleteSalesInvHeaderExtFromSalesInvHeader(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna USC 26.04.2017 Objekt angelegt
+      beterna USC 26.04.2017 Datensätze in Sales Invoice Header Extended-Tabelle mit anlegen und löschen (#901)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5232618 Block Code-Isolierung EH 155
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=08:42:09;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

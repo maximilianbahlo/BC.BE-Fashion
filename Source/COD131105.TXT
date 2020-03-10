@@ -1,0 +1,54 @@
+﻿OBJECT Codeunit 131105 Library - SMTP Mail Handler
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.40.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempNameValueBuffer@1000 : TEMPORARY Record 823;
+      LibraryUtility@1001 : Codeunit 131000;
+      RunOnAfterTrySendSubscriber@1002 : Boolean;
+
+    PROCEDURE AddOnAfterTrySendIgnoringError@2(IgnoringErrorText@1000 : Text);
+    BEGIN
+      TempNameValueBuffer.Name := COPYSTR(IgnoringErrorText,1,MAXSTRLEN(TempNameValueBuffer.Name));
+      TempNameValueBuffer.INSERT(TRUE);
+    END;
+
+    PROCEDURE ActivateOnAfterTrySendSubscriber@4();
+    BEGIN
+      RunOnAfterTrySendSubscriber := TRUE;
+    END;
+
+    PROCEDURE DeactivateOnAfterTrySendSubscriber@5();
+    BEGIN
+      RunOnAfterTrySendSubscriber := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,400,OnAfterTrySend)]
+    LOCAL PROCEDURE TrackResultOnAfterTrySend@1(VAR SendResult@1000 : Text);
+    BEGIN
+      IF NOT RunOnAfterTrySendSubscriber THEN
+        EXIT;
+
+      TempNameValueBuffer.SETRANGE(Name,LibraryUtility.ConvertCRLFToBackSlash(SendResult));
+      IF NOT TempNameValueBuffer.ISEMPTY THEN
+        SendResult := '';
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

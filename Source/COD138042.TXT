@@ -1,0 +1,217 @@
+﻿OBJECT Codeunit 138042 O365 Page Dimensions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Dimension] [SMB] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1008 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibrarySmallBusiness@1000 : Codeunit 132213;
+      LibraryRandom@1003 : Codeunit 130440;
+      LibraryFiscalYear@1001 : Codeunit 131302;
+      LibraryLowerPermissions@1009 : Codeunit 132217;
+      ApplicationAreaMgmtFacade@1015 : Codeunit 9179;
+      TestDimensionCode@1007 : Code[20];
+      TestDimensionValue@1006 : Code[20];
+      IsInitialized@1012 : Boolean;
+
+    LOCAL PROCEDURE Initialize@5();
+    VAR
+      DimensionValue@1003 : Record 349;
+      ExperienceTierSetup@1009 : Record 9176;
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryERMCountryData@1004 : Codeunit 131305;
+      InstructionMgt@1007 : Codeunit 1330;
+      DimensionValues@1001 : TestPage 537;
+      Dimensions@1002 : TestPage 536;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Page Dimensions");
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.QueryPostOnCloseCode);
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Page Dimensions");
+
+      ClearTable(DATABASE::Resource);
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryERMCountryData.CreateVATData;
+
+      TestDimensionCode := LibraryUtility.GenerateGUID;
+      TestDimensionValue := LibraryUtility.GenerateGUID;
+      Dimensions.OPENNEW;
+      Dimensions.NEW;
+      Dimensions.Code.SETVALUE(TestDimensionCode);
+      Dimensions.OK.INVOKE;
+      DimensionValue.INIT;
+      DimensionValue."Dimension Code" := TestDimensionCode;
+      DimensionValue.Code := TestDimensionValue;
+      DimensionValue.INSERT;
+      Dimensions.OPENEDIT;
+      DimensionValues.TRAP;
+      Dimensions.FINDFIRSTFIELD(Code,TestDimensionCode);
+      Dimensions."Page Dimension Values".INVOKE;
+      DimensionValues.NEW;
+      DimensionValues.Code.SETVALUE(TestDimensionValue);
+      DimensionValues.OK.INVOKE;
+      Dimensions.OK.INVOKE;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Page Dimensions");
+    END;
+
+    LOCAL PROCEDURE ClearTable@206(TableID@1000 : Integer);
+    VAR
+      Resource@1001 : Record 156;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      CASE TableID OF
+        DATABASE::Resource:
+          Resource.DELETEALL;
+      END;
+      LibraryLowerPermissions.SetO365Full;
+    END;
+
+    [Test]
+    [HandlerFunctions(DimensionEntryHandler,ConfirmationHandler,DimensionCheckHandler)]
+    PROCEDURE DimensionsOnSalesInvoices@2();
+    VAR
+      TestCustomer@1006 : Record 18;
+      TestItem@1005 : Record 27;
+      TestSalesLine@1004 : Record 37;
+      TestSalesHeader@1003 : Record 36;
+      SalesInvoiceHeader@1000 : Record 112;
+      SalesInvoice@1002 : TestPage 43;
+      PostedSalesInvoice@1001 : TestPage 132;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateCustomer(TestCustomer);
+      LibrarySmallBusiness.CreateItem(TestItem);
+      LibrarySmallBusiness.CreateSalesInvoiceHeader(TestSalesHeader,TestCustomer);
+      LibrarySmallBusiness.CreateSalesLine(TestSalesLine,TestSalesHeader,TestItem,LibraryRandom.RandInt(100));
+
+      // open the test sales invoice and add the test dimension
+      SalesInvoice.OPENEDIT;
+      SalesInvoice.GOTORECORD(TestSalesHeader);
+      SalesInvoice.Dimensions.INVOKE;
+
+      // we need to get the sales header again, because dimension has been added to it
+      TestSalesHeader.GET(TestSalesHeader."Document Type",TestSalesHeader."No.");
+
+      // post the test sales invoice
+      LibrarySmallBusiness.PostSalesInvoice(TestSalesHeader);
+
+      // check that the posted sales invoice has test dimension
+      SalesInvoiceHeader.SETRANGE("Sell-to Customer No.",TestCustomer."No.");
+      SalesInvoiceHeader.FINDFIRST;
+      PostedSalesInvoice.OPENVIEW;
+      PostedSalesInvoice.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoice.Dimensions.INVOKE;
+    END;
+
+    [Test]
+    [HandlerFunctions(DimensionEntryHandler,ConfirmationHandler)]
+    PROCEDURE DimensionsOnSalesQuotes@3();
+    VAR
+      TestCustomer@1006 : Record 18;
+      TestItem@1005 : Record 27;
+      TestSalesHeader@1003 : Record 36;
+      SalesQuote@1002 : TestPage 41;
+    BEGIN
+      Initialize;
+      LibrarySmallBusiness.CreateCustomer(TestCustomer);
+      LibrarySmallBusiness.CreateItem(TestItem);
+      LibrarySmallBusiness.CreateSalesQuoteHeaderWithLines(TestSalesHeader,TestCustomer,TestItem,1,1);
+
+      // open the test sales invoice and add the test dimension
+      SalesQuote.OPENEDIT;
+      SalesQuote.GOTORECORD(TestSalesHeader);
+      SalesQuote.Dimensions.INVOKE;
+    END;
+
+    [Test]
+    [HandlerFunctions(DimensionEntryHandler,ConfirmationHandler,DimensionCheckHandler)]
+    PROCEDURE DimensionsOnPurchaseInvoices@14();
+    VAR
+      TestPurchaseHeader@1005 : Record 38;
+      TestPurchaseLine@1004 : Record 39;
+      TestVendor@1003 : Record 23;
+      TestItem@1006 : Record 27;
+      PurchInvHeader@1000 : Record 122;
+      PurchaseInvoice@1002 : TestPage 51;
+      PostedPurchaseInvoice@1001 : TestPage 138;
+    BEGIN
+      Initialize;
+
+      LibrarySmallBusiness.CreateVendor(TestVendor);
+      LibrarySmallBusiness.CreateItem(TestItem);
+      LibrarySmallBusiness.CreatePurchaseInvoiceHeader(TestPurchaseHeader,TestVendor);
+      LibrarySmallBusiness.CreatePurchaseLine(TestPurchaseLine,TestPurchaseHeader,TestItem,LibraryRandom.RandInt(100));
+
+      // open the test purchase invoice and add the test dimension
+      PurchaseInvoice.OPENEDIT;
+      PurchaseInvoice.GOTORECORD(TestPurchaseHeader);
+      PurchaseInvoice.Dimensions.INVOKE;
+
+      // we need to get the purchase header again, because dimension has been added to it
+      TestPurchaseHeader.GET(TestPurchaseHeader."Document Type",TestPurchaseHeader."No.");
+
+      // post the test purchase invoice
+      LibrarySmallBusiness.PostPurchaseInvoice(TestPurchaseHeader);
+
+      // check that the posted purchase invoice has test dimension
+      PurchInvHeader.SETRANGE("Buy-from Vendor No.",TestVendor."No.");
+      PurchInvHeader.FINDFIRST;
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.GOTORECORD(PurchInvHeader);
+      PostedPurchaseInvoice.Dimensions.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimensionEntryHandler@9(VAR EditDimensionSetEntries@1000 : TestPage 480);
+    BEGIN
+      EditDimensionSetEntries.NEW;
+      EditDimensionSetEntries.FIRST;
+      EditDimensionSetEntries."Dimension Code".SETVALUE(TestDimensionCode);
+      EditDimensionSetEntries.DimensionValueCode.SETVALUE(TestDimensionValue);
+      EditDimensionSetEntries.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DimensionCheckHandler@7(VAR ViewDimensionSetEntries@1000 : TestPage 479);
+    BEGIN
+      ViewDimensionSetEntries.FIRST;
+      Assert.AreEqual(ViewDimensionSetEntries."Dimension Code".VALUE,TestDimensionCode,'Unexpected dimension on posted document.');
+      Assert.AreEqual(ViewDimensionSetEntries.DimensionValueCode.VALUE,TestDimensionValue,'Unexpected dimension value on posted doc.');
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmationHandler@1(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,170 @@
+﻿OBJECT Page 5407563 Webshop Categories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopkategorien;
+               ENU=Webshop Categories];
+    SourceTable=Table5407546;
+    PageType=List;
+    OnNewRecord=VAR
+                  WebshopMgt_LC@50000 : Codeunit 5407541;
+                BEGIN
+                  "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5079221 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079222 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Stammdaten;
+                                 ENU=Master Data] }
+      { 5079223 ;2   ;Action    ;
+                      Name=Translations;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Translations;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                               BEGIN
+                                 WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Webshop Category",
+                                                                            "Webshop Channel Code",
+                                                                            Code,
+                                                                            '',
+                                                                            '',
+                                                                            FALSE,
+                                                                            TRUE,
+                                                                            FIELDNO(Description));
+                                 CALCFIELDS(Description);
+                               END;
+                                }
+      { 50004   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50002   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Function] }
+      { 50003   ;2   ;Action    ;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      RunObject=XMLport 5407544;
+                      Image=XMLFile }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Kategorie auf Webshopkanal kopieren;
+                                 ENU=Copy Categorie to Webshop Channel];
+                      Image=Copy;
+                      OnAction=VAR
+                                 WebshopCategory_LT@5079200 : Record 5407546;
+                                 WebshopMgt_LC@5079201 : Codeunit 5407541;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(WebshopCategory_LT);
+                                 CLEAR(WebshopMgt_LC);
+                                 WebshopMgt_LC.CopyWebshopCategorieToNewWebshopChannel(WebshopCategory_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr=Code }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Description;
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Webshop Category",
+                                                                      "Webshop Channel Code",
+                                                                      Code,
+                                                                      '',
+                                                                      '',
+                                                                      FALSE,
+                                                                      TRUE,
+                                                                      FIELDNO(Description));
+                           CALCFIELDS(Description);
+                         END;
+                          }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Parent Category Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Active }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Path;
+                Visible=FALSE }
+
+    { 50001;2  ;Field     ;
+                SourceExpr=GetCategoryDescriptionPath(Rec);
+                CaptionClass='3,' + FIELDCAPTION(Path) }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Level }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Lowest Level" }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Hidden }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Show Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Assignment Count" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Meta Title" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Meta Description" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Meta Tags" }
+
+    { 5079220;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079219;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079218;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV CLI 18.12.15 Action Export -> XMLport geändert
+    }
+    END.
+  }
+}
+

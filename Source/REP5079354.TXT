@@ -1,0 +1,150 @@
+﻿OBJECT Report 5079354 Stocktaking Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventur Übertragung;
+               ENU=Stocktaking Transfer];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  TransferProtocolIntoJournal;
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1117300002;2;Field  ;
+                  Name=JournalTemplateName;
+                  CaptionML=[DEU=Buch.-Blattvorlagenname;
+                             ENU=Journal Template Name];
+                  SourceExpr=JournalTemplateName_G;
+                  TableRelation="Item Journal Template".Name WHERE (Type=CONST(Phys. Inventory)) }
+
+      { 1117300003;2;Field  ;
+                  Name=JournalBatchName;
+                  CaptionML=[DEU=Buch.-Blattname;
+                             ENU=Journal Batch Name];
+                  SourceExpr=JournalBatchName_G;
+                  OnValidate=BEGIN
+                               ValidateJournalBatchName;
+                             END;
+
+                  OnLookup=BEGIN
+                             ItemJournalBatch_GT.RESET;
+                             ItemJournalBatch_GT.SETRANGE("Journal Template Name",JournalTemplateName_G);
+                             IF PAGE.RUNMODAL(0,ItemJournalBatch_GT) = ACTION::LookupOK THEN
+                               JournalBatchName_G := ItemJournalBatch_GT.Name;
+
+                             ValidateJournalBatchName;
+                           END;
+                            }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JournalTemplateName_G@1117300001 : Code[10];
+      JournalBatchName_G@1117300000 : Code[10];
+      ProtocolNo_G@1117300002 : Code[20];
+      ItemJournalBatch_GT@1117300003 : Record 233;
+
+    PROCEDURE TransferProtocolIntoJournal@1117300003();
+    VAR
+      ItemJournalLine_LT@1117300000 : Record 83;
+      StocktShelfProtocolEntry_LT@1117300001 : Record 5079286;
+      PhysInvRecordingMgt_LC@1117300002 : Codeunit 5079392;
+      Barcode_L@1117300003 : Code[20];
+      Dialog_L@1117300004 : Dialog;
+      Count_L@1117300005 : Integer;
+      Index_L@1117300006 : Integer;
+      StocktShelfProtocolHeader_LT@1117300007 : Record 5079285;
+    BEGIN
+      ValidateJournalBatchName;
+
+      ItemJournalLine_LT.RESET;
+      ItemJournalLine_LT.SETRANGE("Journal Template Name",JournalTemplateName_G);
+      ItemJournalLine_LT.SETRANGE("Journal Batch Name",JournalBatchName_G);
+      ItemJournalLine_LT.SETRANGE("Phys. Inventory",TRUE);
+      IF NOT ItemJournalLine_LT.FINDFIRST THEN BEGIN
+        ItemJournalLine_LT.INIT;
+        ItemJournalLine_LT."Journal Template Name" := JournalTemplateName_G;
+        ItemJournalLine_LT."Journal Batch Name" := JournalBatchName_G;
+        ItemJournalLine_LT."Document No." := FORMAT(WORKDATE,6,'<Closing><Year><Month,2><Day,2>');
+        ItemJournalLine_LT."Posting Date" := WORKDATE;
+      END;
+
+      StocktShelfProtocolEntry_LT.RESET;
+      StocktShelfProtocolEntry_LT.SETRANGE("Document No.",ProtocolNo_G);
+      IF StocktShelfProtocolEntry_LT.FIND('-') THEN BEGIN
+        Count_L := StocktShelfProtocolEntry_LT.COUNT;
+        Dialog_L.OPEN('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+        REPEAT
+          CASE TRUE OF
+            StocktShelfProtocolEntry_LT."Serial No." <> '' :
+              Barcode_L := StocktShelfProtocolEntry_LT."Serial No.";
+            StocktShelfProtocolEntry_LT."Lot No." <> '' :
+              Barcode_L := StocktShelfProtocolEntry_LT."Lot No.";
+            StocktShelfProtocolEntry_LT."EAN-Code" <> '' :
+              Barcode_L := StocktShelfProtocolEntry_LT."EAN-Code";
+            StocktShelfProtocolEntry_LT."Unknown Barcode" <> '' :
+              Barcode_L := StocktShelfProtocolEntry_LT."Unknown Barcode";
+          END;
+          ItemJournalLine_LT."Location Code" := StocktShelfProtocolEntry_LT."Location Code";
+          PhysInvRecordingMgt_LC.RecordIntoItemJournalLine(ItemJournalLine_LT,Barcode_L,StocktShelfProtocolEntry_LT.Quantity);
+          Index_L := Index_L + 1;
+          Dialog_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+        UNTIL StocktShelfProtocolEntry_LT.NEXT = 0;
+      END;
+
+      StocktShelfProtocolHeader_LT.GET(ProtocolNo_G);
+      StocktShelfProtocolHeader_LT.Transferred := TRUE;
+      StocktShelfProtocolHeader_LT."Journal Template Name" := JournalTemplateName_G;
+      StocktShelfProtocolHeader_LT."Journal Batch Name" := JournalBatchName_G;
+      StocktShelfProtocolHeader_LT.MODIFY;
+    END;
+
+    PROCEDURE ValidateJournalBatchName@1117300000();
+    BEGIN
+      ItemJournalBatch_GT.RESET;
+      ItemJournalBatch_GT.SETRANGE("Journal Template Name",JournalTemplateName_G);
+      ItemJournalBatch_GT.SETRANGE(Name,JournalBatchName_G);
+      ItemJournalBatch_GT.FINDFIRST;
+    END;
+
+    PROCEDURE SetReportParameters@1117300001(ProtocolNo_P@1117300007 : Code[20]);
+    BEGIN
+      ProtocolNo_G := ProtocolNo_P;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

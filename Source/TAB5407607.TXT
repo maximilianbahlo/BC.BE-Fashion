@@ -1,0 +1,95 @@
+﻿OBJECT Table 5407607 In-Season Loc. Cont. Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,TRACK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=In-Season Loc. Cont. Matrix;
+               ENU=In-Season Loc. Cont. Matrix];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Colour Code         ;Code35        ;TableRelation=IF (Item No.=FILTER(<>'')) "Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour Code] }
+    { 4   ;   ;Size Run Code       ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run Code] }
+    { 9   ;   ;Brand               ;Text30        ;CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 12  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 14  ;   ;Total Sales Quantity;Decimal       ;CaptionML=[DEU=Abverkaufsmenge;
+                                                              ENU=Total Sales Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 16  ;   ;Total Ending Inventory;Decimal     ;CaptionML=[DEU=Endbestand Gesamt;
+                                                              ENU=Total Ending Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 18  ;   ;Colour Text         ;Text50        ;CaptionML=[DEU=Farbtext;
+                                                              ENU=Colour Text] }
+    { 19  ;   ;Total Stock Turnover;Decimal       ;CaptionML=[DEU=LUG Gesamt;
+                                                              ENU=Total Stock Turnover];
+                                                   BlankZero=Yes }
+    { 23  ;   ;Branch Ending Inventory;Decimal    ;CaptionML=[DEU=Filialendbestand;
+                                                              ENU=Branch Ending Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 53  ;   ;Total Sales Rate    ;Decimal       ;CaptionML=[DEU=Abverkaufsquote Gesamt;
+                                                              ENU=Total Sales Rate] }
+    { 67801;  ;Branch Sales Rate   ;Decimal       ;CaptionML=[DEU=Filialabverkaufsquote;
+                                                              ENU=Branch Sales Rate] }
+    { 67802;  ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   OnValidate=VAR
+                                                                Location_LT@67800 : Record 14;
+                                                              BEGIN
+                                                                IF Location_LT.GET("Location Code") THEN
+                                                                  "Location Name" := Location_LT.Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 67803;  ;Branch Stock Turnover;Decimal      ;CaptionML=[DEU=Filial-LUG;
+                                                              ENU=Branch Stock Turnover];
+                                                   BlankZero=Yes }
+    { 67804;  ;Branch Sales Quantity;Decimal      ;CaptionML=[DEU=Filialabverkaufsmenge;
+                                                              ENU=Branch Sales Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 67805;  ;Location Name       ;Text50        ;CaptionML=[DEU=Lagerortname;
+                                                              ENU=Location Name] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Branch Sales Rate,Location Code          }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna BB GVO 15.11.17 - Feld 67805 "Location Name" hinzugefügt
+                              - Sec.-Key "Branch Sales Rate,Location Code" hinzugefügt
+    }
+    END.
+  }
+}
+

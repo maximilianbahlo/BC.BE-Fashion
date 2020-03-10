@@ -1,0 +1,243 @@
+﻿OBJECT Codeunit 134570 Wizard Test - Pmt. Jnl App.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Workflow] [Approval] [Wizard] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryDocumentApprovals@1000 : Codeunit 131352;
+      LibraryVariableStorage@1001 : Codeunit 131004;
+      LibraryWorkflow@1002 : Codeunit 131101;
+      Assert@1003 : Codeunit 130000;
+      ExitWithoutSavingConfirmMsg@1004 : TextConst 'ENU=Payment Journal Approval has not been set up.';
+
+    [Test]
+    [HandlerFunctions(WizardOpenHandler,ExitWithoutSavingConfirmHandlerYes)]
+    PROCEDURE CreateApprovalWorklfowOpensTheWizardTest@2();
+    VAR
+      ApprovalWorkflowWizard@1001 : Record 1804;
+      PaymentJournal@1000 : TestPage 256;
+    BEGIN
+      // Setup
+      Initialize;
+      COMMIT;
+      PaymentJournal.OPENEDIT;
+
+      ApprovalWorkflowWizard."For All Batches" := FALSE;
+      ApprovalWorkflowWizard."Journal Batch Name" := COPYSTR(PaymentJournal.FILTER.GETFILTER("Journal Batch Name"),
+          1,MAXSTRLEN(ApprovalWorkflowWizard."Journal Batch Name"));
+      ApprovalWorkflowWizard."Journal Template Name" := COPYSTR(PaymentJournal.FILTER.GETFILTER("Journal Template Name"),
+          1,MAXSTRLEN(ApprovalWorkflowWizard."Journal Template Name"));
+      LibraryVariableStorage.Enqueue(ApprovalWorkflowWizard);
+
+      // Execute
+      PaymentJournal.CreateApprovalWorkflow.INVOKE;
+
+      // Verification is done in the handler
+    END;
+
+    [Test]
+    [HandlerFunctions(ExitWithoutSavingConfirmHandlerYes)]
+    PROCEDURE InvalidApproverIdThrowsErrorTest@3();
+    VAR
+      PmtAppWorkflowSetupWzrd@1000 : TestPage 1815;
+    BEGIN
+      // Setup
+      Initialize;
+
+      PmtAppWorkflowSetupWzrd.OPENEDIT;
+      PmtAppWorkflowSetupWzrd.NextPage.INVOKE;
+
+      // Execute & Verify
+      ASSERTERROR PmtAppWorkflowSetupWzrd.NextPage.INVOKE;
+      Assert.ExpectedError('You must select an approver before continuing.');
+    END;
+
+    [Test]
+    [HandlerFunctions(WizardOpenAndFinishHandler,ApprovelUserLookupHandler)]
+    PROCEDURE FinishWizardWithAllBatchesSelectionTest@5();
+    BEGIN
+      FinishWizardAndVerify(TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(WizardOpenAndFinishHandler,ApprovelUserLookupHandler)]
+    PROCEDURE FinishWizardWithCurrentBatchSelectionTest@124();
+    BEGIN
+      FinishWizardAndVerify(FALSE);
+    END;
+
+    PROCEDURE Initialize@1();
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      LibraryWorkflow.DisableAllWorkflows;
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplate.Type::Payments);
+      GenJournalTemplate.FINDFIRST;
+      GenJournalBatch.SETRANGE("Journal Template Name",GenJournalTemplate.Name);
+      GenJournalBatch.MODIFYALL("No. Series",'');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE WizardOpenHandler@7(VAR PmtAppWorkflowSetupWzrd@1000 : TestPage 1815);
+    VAR
+      ApprovalWorkflowWizard@1001 : Record 1804;
+      ApprovalWorkflowWizardVar@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ApprovalWorkflowWizardVar);
+      ApprovalWorkflowWizard := ApprovalWorkflowWizardVar;
+
+      // Ship the first instructional page
+      PmtAppWorkflowSetupWzrd.NextPage.INVOKE;
+
+      Assert.ExpectedMessage(ApprovalWorkflowWizard."Journal Batch Name",PmtAppWorkflowSetupWzrd.CurrentBatchIsLabel.VALUE);
+      IF ApprovalWorkflowWizard."For All Batches" THEN
+        Assert.AreEqual('All Batches',PmtAppWorkflowSetupWzrd.BatchSelection.VALUE,'Current batch selection is not ''All Batches''')
+      ELSE
+        Assert.AreEqual('Current Batch Only',PmtAppWorkflowSetupWzrd.BatchSelection.VALUE,
+          'Current batch selection is not ''Current Batch Only''');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE WizardOpenAndFinishHandler@48(VAR PmtAppWorkflowSetupWzrd@1000 : TestPage 1815);
+    VAR
+      ApprovalWorkflowWizard@1001 : Record 1804;
+      ApprovalWorkflowWizardVar@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ApprovalWorkflowWizardVar);
+      ApprovalWorkflowWizard := ApprovalWorkflowWizardVar;
+
+      // Skip the first instructional page
+      PmtAppWorkflowSetupWzrd.NextPage.INVOKE;
+
+      LibraryVariableStorage.Enqueue := ApprovalWorkflowWizard."Approver ID";
+      PmtAppWorkflowSetupWzrd."Approver ID".LOOKUP;
+      // PmtAppWorkflowSetupWzrd."Approver ID".VALUE := ApprovalWorkflowWizard."Approver ID";
+      // PmtAppWorkflowSetupWzrd."Approver ID".VALUE :
+
+      IF ApprovalWorkflowWizard."For All Batches" THEN
+        PmtAppWorkflowSetupWzrd.BatchSelection.VALUE := PmtAppWorkflowSetupWzrd.BatchSelection.GETOPTION(2)
+      ELSE
+        PmtAppWorkflowSetupWzrd.BatchSelection.VALUE := PmtAppWorkflowSetupWzrd.BatchSelection.GETOPTION(1);
+
+      PmtAppWorkflowSetupWzrd.NextPage.INVOKE;
+      PmtAppWorkflowSetupWzrd.Finish.INVOKE;
+      COMMIT;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ExitWithoutSavingConfirmHandlerYes@18(Message@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Assert.ExpectedMessage(ExitWithoutSavingConfirmMsg,Message);
+      Reply := TRUE;
+    END;
+
+    PROCEDURE FindWorkflowEnabledEntryPoints@29(TableNo@1002 : Integer;EventFilter@1003 : Text;VAR WorkflowDefinition@1001 : Query 1502) : Boolean;
+    BEGIN
+      WorkflowDefinition.SETRANGE(Table_ID,TableNo);
+      WorkflowDefinition.SETRANGE(Entry_Point,TRUE);
+      WorkflowDefinition.SETRANGE(Enabled,TRUE);
+      WorkflowDefinition.SETRANGE(Type,WorkflowDefinition.Type::"Event");
+      WorkflowDefinition.SETFILTER(Function_Name,EventFilter);
+      WorkflowDefinition.OPEN;
+      EXIT(WorkflowDefinition.READ);
+    END;
+
+    PROCEDURE FinishWizardAndVerify@129(ForAllBatches@1009 : Boolean);
+    VAR
+      UserSetup@1000 : Record 91;
+      ApprovalWorkflowWizard@1001 : Record 1804;
+      WorkflowStepArgument@1006 : Record 1523;
+      GenJournalLine@1007 : Record 81;
+      WorkflowStep@1010 : Record 1502;
+      WorkflowEventHandling@1005 : Codeunit 1520;
+      WorkflowResponseHandling@1008 : Codeunit 1521;
+      PaymentJournal@1002 : TestPage 256;
+      WorkflowDefinition@1003 : Query 1502;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryDocumentApprovals.CreateMockupUserSetup(UserSetup);
+      Assert.IsFalse(FindWorkflowEnabledEntryPoints(DATABASE::"Gen. Journal Line",
+          WorkflowEventHandling.RunWorkflowOnSendGeneralJournalLineForApprovalCode,
+          WorkflowDefinition),'Workflow already exists');
+      COMMIT;
+
+      // Execute
+      PaymentJournal.OPENEDIT;
+
+      IF ForAllBatches THEN
+        ApprovalWorkflowWizard."For All Batches" := TRUE
+      ELSE
+        ApprovalWorkflowWizard."For All Batches" := FALSE;
+
+      ApprovalWorkflowWizard."Journal Batch Name" := COPYSTR(PaymentJournal.FILTER.GETFILTER("Journal Batch Name"),
+          1,MAXSTRLEN(ApprovalWorkflowWizard."Journal Batch Name"));
+      ApprovalWorkflowWizard."Journal Template Name" := COPYSTR(PaymentJournal.FILTER.GETFILTER("Journal Template Name"),
+          1,MAXSTRLEN(ApprovalWorkflowWizard."Journal Template Name"));
+      ApprovalWorkflowWizard."Approver ID" := UserSetup."User ID";
+      LibraryVariableStorage.Enqueue(ApprovalWorkflowWizard);
+
+      PaymentJournal.CreateApprovalWorkflow.INVOKE;
+
+      // Verify that the workflow is created
+      Assert.IsTrue(FindWorkflowEnabledEntryPoints(DATABASE::"Gen. Journal Line",
+          WorkflowEventHandling.RunWorkflowOnSendGeneralJournalLineForApprovalCode,
+          WorkflowDefinition),'Workflow is not created');
+
+      // Verify that the evnet conditions are set correctly
+      GenJournalLine.SETRANGE("Journal Template Name",ApprovalWorkflowWizard."Journal Template Name");
+      IF NOT ForAllBatches THEN
+        GenJournalLine.SETRANGE("Journal Batch Name",ApprovalWorkflowWizard."Journal Batch Name");
+      WorkflowStepArgument.GET(WorkflowDefinition.Argument);
+      Assert.ExpectedMessage(GenJournalLine.GETVIEW(FALSE),WorkflowStepArgument.GetEventFilters);
+
+      // Verify that the response options are set correctly
+      WorkflowStep.SETRANGE(Type,WorkflowStep.Type::Response);
+      WorkflowStep.SETRANGE("Workflow Code",WorkflowDefinition.Code);
+      WorkflowStep.SETRANGE("Entry Point",FALSE);
+      WorkflowStep.SETRANGE("Function Name",WorkflowResponseHandling.CreateApprovalRequestsCode);
+
+      Assert.AreEqual(1,WorkflowStep.COUNT,'More than 1 expected response found.');
+
+      WorkflowStep.FINDFIRST;
+
+      WorkflowStepArgument.GET(WorkflowStep.Argument);
+      Assert.AreEqual(WorkflowStepArgument."Approver User ID",ApprovalWorkflowWizard."Approver ID",
+        'Approver id is not set correctly.');
+      Assert.AreEqual(WorkflowStepArgument."Approver Limit Type",WorkflowStepArgument."Approver Limit Type"::"Specific Approver",
+        'Limit type is not set correctly.');
+      Assert.AreEqual(WorkflowStepArgument."Approver Type",WorkflowStepArgument."Approver Type"::Approver,
+        'Type not set correctly.');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApprovelUserLookupHandler@9(VAR ApprovalUserSetup@1000 : TestPage 663);
+    VAR
+      ApprovalUserId@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ApprovalUserId);
+      ApprovalUserSetup.GOTOKEY(ApprovalUserId);
+      ApprovalUserSetup.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1979 @@
+﻿OBJECT Codeunit 137055 SCM Warehouse Pick
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Warehouse] [Pick] [SCM]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      WarehouseJournalBatch@1013 : Record 7310;
+      WarehouseJournalTemplate@1014 : Record 7309;
+      ItemJournalTemplate@1000 : Record 82;
+      ItemJournalBatch@1006 : Record 233;
+      LocationWhite@1008 : Record 14;
+      LocationBlue@1015 : Record 14;
+      LocationYellow@1018 : Record 14;
+      LocationOrange@1016 : Record 14;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibrarySales@1020 : Codeunit 130509;
+      LibraryUtility@1005 : Codeunit 131000;
+      LibraryWarehouse@1009 : Codeunit 132204;
+      LibraryPurchase@1017 : Codeunit 130512;
+      LibraryManufacturing@1003 : Codeunit 132202;
+      LibraryRandom@1001 : Codeunit 130440;
+      Assert@1011 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      GlobalItemNo@1019 : Code[20];
+      isInitialized@1004 : Boolean;
+      LocationError@1022 : TextConst 'ENU=You cannot delete %1 because there are one or more ledger entries on this location.';
+      ValidationError@1025 : TextConst 'ENU=Validation error for Field: %1';
+      TransferMustBeShippedErr@1021 : TextConst 'ENU=Transfer order must be shipped.';
+      QtyMismErr@1010 : TextConst '@@@=%1, %2 - Tables Names.;ENU=Quantities mismatched for %1 and %2.';
+      ActionTypeMustNotBeEditableErr@1027 : TextConst 'ENU="""Action Type"" control must not be editable"';
+      UnitOfMeasureCodeMustNotBeEditableErr@1028 : TextConst 'ENU="""Unit of Measure Code"" control must not be editable"';
+      NoAllowedLocationsErr@1012 : TextConst 'ENU=Internal movement is not possible at any locations where you are a warehouse employee.';
+      UnexpectedLocationCodeErr@1023 : TextConst '@@@="%1 : Actual location code; %2 : expected location code.";ENU=Unexpected location code. Actual -  %1, Expected - %2';
+      LocationCodeMustNotOccurErr@1024 : TextConst '@@@=%1 : occured location code, %2 : expected location code.;ENU=Location code %1 must not occur.  Expected value - %2';
+      SourceDocument@1026 : ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order';
+      ItemLedgEntryDocType@1029 : ' ,Sales Shipment,Sales Invoice,Sales Return Receipt,Sales Credit Memo,Purchase Receipt,Purchase Invoice,Purchase Return Shipment,Purchase Credit Memo,Transfer Shipment,Transfer Receipt,Service Shipment,Service Invoice,Service Credit Memo,Posted Assembly';
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandler)]
+    PROCEDURE PickFromWarehouseShipmentForAlwaysPickLineTrue@2();
+    VAR
+      Item@1004 : Record 27;
+      Zone@1013 : Record 7300;
+      Zone2@1012 : Record 7300;
+      Bin@1011 : Record 7354;
+      Bin2@1008 : Record 7354;
+      SalesHeader@1003 : Record 36;
+      Quantity@1000 : Decimal;
+    BEGIN
+      // Setup: Create Item, Create Partial Put Away and create Partial Pick from Warehouse Shipment for Sales Order.
+      Initialize;
+      UpdateLocationForAlwaysCreatePickLine(LocationWhite,TRUE);  // Make Always  Pick line True is Checked on White Location.
+      Quantity := 100 + LibraryRandom.RandDec(100,2);  // Quantity for large value.
+      CreateItemAndUpdateInventoryWithZone(Item,Zone,Bin,Quantity);
+      CreateItemAndUpdateInventoryWithZone(Item,Zone2,Bin2,Quantity);
+
+      CreatePutAwayForPurchaseOrder(LocationWhite.Code,Item."No.",Quantity / 4);  // Partial Put Away.
+      CreateReleaseAndReserveSalesOrder(SalesHeader,LocationWhite.Code,Item."No.",Quantity / 2 ,TRUE);  // Reserve -True and Reservation on Page handler.
+
+      // Exercise: Create Pick For Warehouse Shipment From Sales Order.
+      CreateWhseShipmentAndPick(SalesHeader);
+
+      // Verify:  Verify Pick has been created.
+      VerifyPick(SalesHeader."No.",Item."No.",LocationWhite.Code,Quantity / 2);  // Partial Pick.
+
+      // Teardown: Make Always True Pick line is Unchecked on White Location.
+      UpdateLocationForAlwaysCreatePickLine(LocationWhite,FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandler)]
+    PROCEDURE PickForAlwaysPickLineTrueWithNewQtyOnActivityLine@80();
+    VAR
+      Item@1009 : Record 27;
+      Zone@1018 : Record 7300;
+      Zone2@1017 : Record 7300;
+      Bin@1016 : Record 7354;
+      Bin2@1014 : Record 7354;
+      WarehouseActivityLine@1004 : Record 5767;
+      SalesHeader@1003 : Record 36;
+      SalesHeader2@1010 : Record 36;
+      Quantity@1000 : Decimal;
+    BEGIN
+      // Setup : Create Item, Create Partial Put Away, Create Partial Pick from Warehouse Shipment for Sales Order and register Pick.
+      Initialize;
+      UpdateLocationForAlwaysCreatePickLine(LocationWhite,TRUE);  // Make Always True Pick line is Checked on White Location.
+      Quantity := 100 + LibraryRandom.RandDec(100,2);  // Quantity for large value.
+      CreateItemAndUpdateInventoryWithZone(Item,Zone,Bin,Quantity);
+      CreateItemAndUpdateInventoryWithZone(Item,Zone2,Bin2,Quantity);
+      CreatePutAwayForPurchaseOrder(LocationWhite.Code,Item."No.",Quantity / 2);  // Partial Quantity.
+      CreateReleaseAndReserveSalesOrder(SalesHeader,LocationWhite.Code,Item."No.",Quantity / 4 ,TRUE);  // Reserve -True and Reservation on Page handler.
+      CreateWhseShipmentAndPick(SalesHeader);
+      UpdateBinOnActivityLine(WarehouseActivityLine,SalesHeader."No.",Bin.Code,WarehouseActivityLine."Action Type"::Take);
+
+      UpdateQuantityToHandleOnActivityLine(WarehouseActivityLine,SalesHeader."No.",LocationWhite.Code,Quantity / 4);  // Update Quantity on Activity Line.
+      RegisterWarehouseActivity(SalesHeader."No.",WarehouseActivityLine."Activity Type"::Pick);
+      CreateSalesOrder(SalesHeader2,LocationWhite.Code,Item."No.",Quantity / 4);  // Partial Quantity.
+      CreateSalesLine(SalesHeader2,Item."No.",LocationWhite.Code,Quantity / 2);  // Partial Quantity.
+      LibrarySales.ReleaseSalesDocument(SalesHeader2);
+
+      // Exercise: Create Pick From Warehouse Shipment For Sales Order Of two Lines.
+      CreateWhseShipmentAndPick(SalesHeader2);
+
+      // Verify: Verify Two Picks Created For two Lines.
+      VerifyPick(SalesHeader2."No.",Item."No.",LocationWhite.Code,Quantity / 4);
+      VerifyPick(SalesHeader2."No.",Item."No.",LocationWhite.Code,Quantity / 2);
+
+      // Teardown: Make Always True Pick line is Unchecked on white Location.
+      UpdateLocationForAlwaysCreatePickLine(LocationWhite,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE MultiplePicksFromWarehouseShipmentReducedQty@50();
+    VAR
+      Item@1000 : Record 27;
+      Zone@1020 : Record 7300;
+      Bin@1018 : Record 7354;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1004 : Record 36;
+      SalesHeader2@1005 : Record 36;
+      WarehouseShipmentHeader@1007 : Record 7320;
+      WarehouseActivityLine@1008 : Record 5767;
+      WarehouseActivityLine2@1024 : Record 5767;
+      SalesHeader3@1013 : Record 36;
+      Quantity@1001 : Decimal;
+      ExpectedQuantity@1017 : Decimal;
+    BEGIN
+      // Setup : Create Item, Create and Release Purchase Order, Create and Post Warehouse Receipt From Purchase order, Register Warehouse receipt,
+      // Create multiple Partial Picks from Warehouse Shipment for Sales Order, Register Pick and update Quantity to Handle on Activity Line.
+      Initialize;
+      LibraryInventory.CreateItem(Item);
+      Quantity := 100 + LibraryRandom.RandDec(100,2);  // Quantity for large value.
+      FindZone(Zone,LocationWhite.Code);
+      LibraryWarehouse.FindBin(Bin,LocationWhite.Code,Zone.Code,3);  // Find Bin for Zone for Index 3.
+      UpdateInventoryUsingWhseAdjustmentPerZone(Item,LocationWhite.Code,Zone.Code,Bin.Code,Quantity);  // For large Quantity.
+
+      CreateAndReleasePurchaseOrder(PurchaseHeader,LocationWhite.Code,Item."No.",Quantity - 1);  // Partial Put Away.
+      CreateAndPostWhseReceiptFromPO(PurchaseHeader);
+      RegisterWarehouseActivity(PurchaseHeader."No.",WarehouseActivityLine."Activity Type"::"Put-away");
+
+      CreateReleaseAndReserveSalesOrder(SalesHeader,LocationWhite.Code,Item."No.",Quantity / 4,FALSE);  // Reserve -False.
+      CreateWhseShipmentAndPick(SalesHeader);
+      RegisterWarehouseActivity(SalesHeader."No.",WarehouseActivityLine."Activity Type"::Pick);
+      FindWarehouseShipmentHeader(WarehouseShipmentHeader,SalesHeader."No.");
+      LibraryWarehouse.PostWhseShipment(WarehouseShipmentHeader,FALSE);
+
+      CreateReleaseAndReserveSalesOrder(SalesHeader2,LocationWhite.Code,Item."No.",Quantity / 4,FALSE);  // Reserve -False.
+      CreateWhseShipmentAndPick(SalesHeader2);
+      UpdateQuantityToHandleOnActivityLine(WarehouseActivityLine2,SalesHeader2."No.",LocationWhite.Code,Quantity / 4);  // Update Quantity on Activity Line.
+      RegisterWarehouseActivity(SalesHeader2."No.",WarehouseActivityLine2."Activity Type"::Pick);
+
+      CreateReleaseAndReserveSalesOrder(SalesHeader3,LocationWhite.Code,Item."No.",Quantity / 4,FALSE);  // Reserve -False.
+
+      // Exercise: Create Pick From Warehouse Shipment For Sales Order.
+      CreateWhseShipmentAndPick(SalesHeader3);
+
+      // Verify: Verify Pick has been created for Remaining Quantity Available only.
+      ExpectedQuantity := Quantity - (Quantity / 4 + Quantity / 4 + Quantity / 4);  // Quantity calculated for Remaining Pick.
+      VerifyRemainingQunatityOnPick(SalesHeader3."No.",Item."No.",LocationWhite.Code,ExpectedQuantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(PhysInvtItemSelectionPageHandler,CalculatePhysInvtCountingPageHandler)]
+    PROCEDURE CalculateCountingPeriodForItem@30();
+    VAR
+      Item@1000 : Record 27;
+      ItemJournalLine@1004 : Record 83;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Setup: Create Item with Physical Inventory Counting Period, create and post Purchase order, create blank Item Journal Line.
+      Initialize;
+      LibraryInventory.CreateItem(Item);
+      Quantity := LibraryRandom.RandDec(100,2);  // Using Random value.
+      UpdateItemForPhysicalInventoryCountingPeriod(Item);
+      CreateAndPostPurchaseOrder(Item."No.",Quantity);
+      GlobalItemNo := Item."No.";  // Asssign value to global variable.
+
+      // Create Blank Item Journal Line.
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",'',0.0);
+      COMMIT;
+
+      // Exercise: Calculate Counting Period.
+      LibraryInventory.CalculateCountingPeriod(ItemJournalLine);
+
+      // Verify: Verify calculated Quantity for Item in Item Journal Line.
+      VerifyItemJournalLine(GlobalItemNo,Quantity);
+    END;
+
+    [Test]
+    PROCEDURE WarehouseShipmentWithMoreThanInventory@17();
+    VAR
+      Item@1003 : Record 27;
+      SalesHeader@1000 : Record 36;
+      WarehouseShipmentLine@1002 : Record 7321;
+      Quantity@1005 : Decimal;
+    BEGIN
+      // Setup: Create Item, Update inventory, Create Sales Order and release Sales Order.
+      Initialize;
+      Quantity := LibraryRandom.RandDec(100,2);
+      LibraryInventory.CreateItem(Item);
+      UpdateItemInventory(Item."No.",LocationYellow.Code,'',Quantity);
+      CreateSalesOrder(SalesHeader,LocationYellow.Code,Item."No.",Quantity + 100);  // Quantity more than available in Inventory.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // Exercise: Create Whse Shipment from Sales Order.
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+      // Verify: Verify the values on Whse Shipment created.
+      FilterWarehouseShipmentLine(WarehouseShipmentLine,SalesHeader."No.");
+      WarehouseShipmentLine.FINDFIRST;
+      VerifyWarehouseShipmentLine(WarehouseShipmentLine,Item."No.",Quantity + 100);
+    END;
+
+    [Test]
+    PROCEDURE DeleteLocationWithOpenInventory@63();
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      // Setup: Create Item, update Inventory for Item.
+      Initialize;
+      LibraryInventory.CreateItem(Item);
+      UpdateItemInventory(Item."No.",LocationBlue.Code,'',LibraryRandom.RandDec(100,2));
+
+      // Exercise: Delete Location.
+      ASSERTERROR LocationBlue.DELETE(TRUE);
+
+      // Verify: Verify that Location cannot be deleted if it has already open Item Ledger Entry.
+      Assert.ExpectedError(STRSUBSTNO(LocationError,LocationBlue.Code));
+    END;
+
+    [Test]
+    PROCEDURE WhseInternalMovementWithMoreThanBinQuantity@32();
+    VAR
+      Item@1000 : Record 27;
+      Bin@1002 : Record 7354;
+      InternalMovementHeader@1004 : Record 7346;
+      InternalMovementLine@1005 : Record 7347;
+      InternalMovement@1006 : TestPage 7399;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Setup: Create Item, update inventory, create an Internal Movement.
+      Initialize;
+      LibraryInventory.CreateItem(Item);
+      Quantity := LibraryRandom.RandDec(100,2);
+      LibraryWarehouse.FindBin(Bin,LocationOrange.Code,'',2);
+      UpdateItemInventory(Item."No.",LocationOrange.Code,Bin.Code,Quantity);
+      CreateInternalMovement(InternalMovementHeader,LocationOrange.Code,Item."No.",Bin.Code,Quantity);
+      OpenInternalMovementPage(InternalMovement,InternalMovementHeader."No.");
+
+      // Exercise: Create Internal Movement Line for more than Quantity available in Inventory for Bin.
+      ASSERTERROR InternalMovement.InternalMovementLines.Quantity.SETVALUE(Quantity + 100);
+
+      // Verify: Verify the error for the available Quantity.
+      Assert.ExpectedError(STRSUBSTNO(ValidationError,InternalMovementLine.FIELDCAPTION(Quantity)));
+    END;
+
+    [Test]
+    PROCEDURE ItemJournalLineAfterWhseAdjustmentForMultipleItems@1();
+    VAR
+      Item@1000 : Record 27;
+      Item2@1004 : Record 27;
+      Zone@1001 : Record 7300;
+      Bin@1002 : Record 7354;
+    BEGIN
+      // Setup: Create multiple Items.
+      Initialize;
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItem(Item2);
+
+      // Create Warehouse Journal Lines and Calculate Warehouse Adjustment for both Items.
+      FindZone(Zone,LocationWhite.Code);
+      LibraryWarehouse.FindBin(Bin,LocationWhite.Code,Zone.Code,2);  // Value required for Bin on the selected Zone.
+      CreateWhseJournal(Item,LocationWhite.Code,Zone.Code,Bin.Code);
+      CreateWhseJournal(Item2,LocationWhite.Code,Zone.Code,Bin.Code);
+      LibraryWarehouse.RegisterWhseJournalLine(
+        WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,LocationWhite.Code,TRUE);
+      CalculateWhseAdjustmentForMultipleItems(ItemJournalBatch,Item."No.",Item2."No.");
+
+      // Exercise: Post Item Journal Line For first Item only.
+      PostItemJournalLine(Item."No.",LocationWhite.Code);
+
+      // Verify: Verify after posting of first Item, second Item is still present on same Item Journal Worksheet.
+      VerifyItemJournalLineBatchAndTemplateForItem(
+        Item2."No.",LocationWhite.Code,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(CreateWhsePutAwayPickHandler,MessageHandler)]
+    PROCEDURE PickFromTransferOrderContainingEmptyLineCanBePosted@3();
+    VAR
+      Item@1001 : Record 27;
+      PickLocation@1000 : Record 14;
+      InTransitLocation@1005 : Record 14;
+      TransferHeader@1003 : Record 5740;
+      WhseActivLine@1007 : Record 5767;
+      Quantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Transfer] [Inventory Pick]
+      // [SCENARIO 362740] Inventory pick created from a transfer order containing a comment line (line without item no.) can be posted
+
+      Initialize;
+
+      LibraryInventory.CreateItem(Item);
+      // [GIVEN] Location "L" with "Require Pick" = TRUE
+      LibraryWarehouse.CreateLocationWMS(PickLocation,FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateInTransitLocation(InTransitLocation);
+      Quantity := LibraryRandom.RandDec(100,2);
+      UpdateItemInventory(Item."No.",PickLocation.Code,'',Quantity);
+
+      // [GIVEN] Transfer order, transfer from location "L", one line with item, another one - comment only
+      CreateTransferOrderWithEmptyLine(TransferHeader,PickLocation.Code,LocationBlue.Code,InTransitLocation.Code,Item."No.",Quantity);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Create inventory pick from transfer
+      COMMIT;
+      TransferHeader.CreateInvtPutAwayPick;
+
+      FindWhseActivityLine(
+        WhseActivLine,WhseActivLine."Activity Type"::"Invt. Pick",WhseActivLine."Action Type"::" ",
+        PickLocation.Code,TransferHeader."No.");
+      WhseActivLine.VALIDATE("Qty. to Handle",Quantity);
+      WhseActivLine.MODIFY(TRUE);
+
+      // [WHEN] Post inventory pick
+      PostInventoryActivity(WhseActivLine."Activity Type",WhseActivLine."No.");
+
+      // [THEN] Inventory pick is successfully posted
+      VerifyTransferShipmentPosted(TransferHeader."No.",Item."No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,WhseSourceCreateDocumentOKHandler)]
+    PROCEDURE WhseActivityPickLocationNotRequirePickProductionOrder@254();
+    VAR
+      Location@1000 : Record 14;
+      ProductionOrder@1006 : Record 5405;
+      WarehouseActivityLine@1007 : Record 5767;
+    BEGIN
+      // [FEATURE] [Production Order]
+      // [SCENARIO 380898] For Production Order it's possible to create pick even if Location."Require Pick" is FALSE.
+      Initialize;
+
+      // [GIVEN] Location "L" with bins and "Require Pick" disabled.
+      CreateLocationNotRequirePick(Location);
+
+      // [GIVEN] Refreshed Production Order.
+      CreateRefreshedProductionOrder(ProductionOrder,Location);
+
+      // [WHEN] Create Pick
+      ProductionOrder.CreatePick(USERID,0,FALSE,FALSE,FALSE);
+
+      // [THEN] Corresponded Whse. Activity Line is created.
+      FindWhseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Activity Type"::Pick,
+        WarehouseActivityLine."Action Type"::Place,Location.Code,ProductionOrder."No.");
+
+      Assert.AreEqual(
+        ProductionOrder.Quantity,WarehouseActivityLine.Quantity,
+        STRSUBSTNO(QtyMismErr,ProductionOrder.TABLENAME,WarehouseActivityLine.TABLENAME));
+    END;
+
+    [Test]
+    [HandlerFunctions(WhseChangeUnitOfMeasureRequestPageHandler)]
+    PROCEDURE ActionTypeNotEditableInChangeUoMRequestPage@49();
+    VAR
+      Item@1000 : Record 27;
+      Zone@1001 : Record 7300;
+      Bin@1002 : Record 7354;
+      SalesHeader@1003 : Record 36;
+      WarehouseActivityLine@1004 : Record 5767;
+      Qty@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Change Unit Of Measure]
+      // [SCENARIO 202744] Fields "Action Type" and "Unit Of Measure Code" in the request page of the report 7314 "Whse. Change Unit of Measure" should not be editable
+
+      Initialize;
+
+      // [GIVEN] Post some stock of item "I" on a location "L" with "Directed Put-away and Pick" enabled
+      LibraryInventory.CreateItem(Item);
+      FindZone(Zone,LocationWhite.Code);
+      LibraryWarehouse.CreateBin(Bin,LocationWhite.Code,'',Zone.Code,LibraryWarehouse.SelectBinType(FALSE,FALSE,TRUE,TRUE));
+      Qty := LibraryRandom.RandDec(100,2);
+      UpdateInventoryUsingWhseAdjustmentPerZone(Item,LocationWhite.Code,Zone.Code,Bin.Code,Qty);
+      // [GIVEN] Create a sales order for item "I" on location "L". Create warehouse shipment, then pick
+      CreateReleaseAndReserveSalesOrder(SalesHeader,Bin."Location Code",Item."No.",Qty,FALSE);
+      CreateWhseShipmentAndPick(SalesHeader);
+
+      WITH WarehouseActivityLine DO
+        FindWhseActivityLine(WarehouseActivityLine,"Activity Type"::Pick,"Action Type"::Take,LocationWhite.Code,SalesHeader."No.");
+
+      // [WHEN] Run "Change Unit Of Measure" on the pick document
+      LibraryWarehouse.ChangeUnitOfMeasure(WarehouseActivityLine);
+
+      // [THEN] "Action Type" and "Quantity to Handle" are not editable
+      // Verified in WhseChangeUnitOfMeasureRequestPageHandler
+    END;
+
+    [Test]
+    PROCEDURE OpenWhseInternalMovementForUndefaultLocation@10();
+    VAR
+      Location@1005 : Record 14;
+      InternalMovementHeader@1003 : Record 7346;
+      WMSManagement@1001 : Codeunit 7302;
+      DefaultLocationCode@1000 : Code[10];
+    BEGIN
+      // [FEATURE] [Internal Movement]
+      // [SCENARIO 381770]  If user is warehouse employee to more then one locations and default location has "Directed Put-away and Pick" enabled, then not default location is used when Internal Movement Card opens.
+      Initialize;
+
+      // [GIVEN] Default Location "DL" with "Directed Put-away and Pick" enabled.
+      DefaultLocationCode := WMSManagement.GetDefaultLocation;
+
+      // [GIVEN] There are other locations with "Directed Put-away and Pick" disabled and "Bin Mandatory" enabled to which current user is warehouse employee.
+      CreateLocationNotRequirePick(Location);
+
+      // [WHEN] Internal Movement Card "IMC" opens
+      InternalMovementHeader.INIT;
+      InternalMovementHeader.OpenInternalMovementHeader(InternalMovementHeader);
+
+      // [THEN] "IMC"."Location Code" field value is not equal to "DL"."Code" field.
+      InternalMovementHeader.FILTERGROUP := 2;
+      Assert.AreNotEqual(DefaultLocationCode,InternalMovementHeader.GETFILTER("Location Code"),
+        STRSUBSTNO(UnexpectedLocationCodeErr,InternalMovementHeader.GETFILTER("Location Code"),DefaultLocationCode));
+    END;
+
+    [Test]
+    PROCEDURE OpenWhseInternalMovementForDefaultLocation@44();
+    VAR
+      InternalMovementHeader@1004 : Record 7346;
+      WarehouseEmployee@1005 : Record 7301;
+      WMSManagement@1001 : Codeunit 7302;
+      DefaultLocationCode@1000 : Code[10];
+    BEGIN
+      // [FEATURE] [Internal Movement]
+      // [SCENARIO 381770] If user is warehouse employee to more then one locations and default location has "Directed Put-away and Pick" disabled, "Bin Mandatory" enabled then default location is used when Internal Movement Card opens.
+      Initialize;
+
+      // [GIVEN] Default Location "DL" with "Directed Put-away and Pick" disabled, "Bin Mandatory" enabled.
+      // [GIVEN] There are other locations with "Directed Put-away and Pick" disabled and "Bin Mandatory" enabled to which current user is warehouse employee.
+      WarehouseEmployee.DELETEALL(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,TRUE);
+      DefaultLocationCode := WMSManagement.GetDefaultLocation;
+
+      // [WHEN] Internal Movement Card "IMC" opens
+      InternalMovementHeader.INIT;
+      InternalMovementHeader.OpenInternalMovementHeader(InternalMovementHeader);
+
+      // [THEN] "IMC"."Location Code" field value is equal to "DL"."Code" field.
+      InternalMovementHeader.FILTERGROUP := 2;
+      Assert.AreEqual(DefaultLocationCode,InternalMovementHeader.GETFILTER("Location Code"),
+        STRSUBSTNO(LocationCodeMustNotOccurErr,InternalMovementHeader.GETFILTER("Location Code"),DefaultLocationCode));
+
+      // Tear down.
+      WarehouseEmployee.RESET;
+      WarehouseEmployee.DELETEALL(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE GetErrorWhenOpenWhseInternalMovementAndNoAllowedLocations@54();
+    VAR
+      InternalMovementHeader@1004 : Record 7346;
+      WarehouseEmployee@1005 : Record 7301;
+      WMSManagement@1003 : Codeunit 7302;
+      SavedBinMandatory@1002 : Boolean;
+      SavedDirectedPutAwayAndPick@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [Internal Movement]
+      // [SCENARIO 381770] If user is warehouse employee for only one location with "Directed Put-away and Pick" enabled error "No locations with allowed internal movements with permissions for you." occurs.
+      Initialize;
+
+      // [GIVEN] Default Location "DL" with "Directed Put-away and Pick" enabled.
+      // [GIVEN] There are no other locations to which current user is warehouse employee.
+      WarehouseEmployee.DELETEALL(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,TRUE);
+
+      // Save to tear down.
+      GetSetDirectedBinMandatoryAndPutAwayAndPickOnLocation(
+        SavedBinMandatory,SavedDirectedPutAwayAndPick,WMSManagement.GetDefaultLocation,TRUE,TRUE);
+
+      // [WHEN] Internal Movement Card "IMC" opens
+      InternalMovementHeader.INIT;
+      ASSERTERROR InternalMovementHeader.OpenInternalMovementHeader(InternalMovementHeader);
+
+      // [THEN] Error "No locations with allowed internal movements with permissions for you." occurs.
+      Assert.ExpectedError(NoAllowedLocationsErr);
+
+      // Tear down.
+      WarehouseEmployee.RESET;
+      WarehouseEmployee.DELETEALL(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE CompletePartiallyRegisteredPickOfATOComponent@304();
+    VAR
+      Zone@1001 : Record 7300;
+      Bin@1005 : Record 7354;
+      AsmItem@1000 : Record 27;
+      CompItem@1004 : Record 27;
+      BOMComponent@1006 : Record 90;
+      SalesHeader@1002 : Record 36;
+      WarehouseActivityHeader@1008 : Record 5766;
+      WarehouseActivityLine@1007 : Record 5767;
+      RegisteredWhseActivityHdr@1003 : Record 5772;
+      AsmToOrderNo@1010 : Code[20];
+      Qty@1009 : Decimal;
+    BEGIN
+      // [FEATURE] [Assemble-to-Order]
+      // [SCENARIO 261798] A pick of assemble-to-order component can be registered in two steps.
+      Initialize;
+
+      // [GIVEN] Assemble-to-order item "I".
+      LibraryInventory.CreateItem(AsmItem);
+      AsmItem.VALIDATE("Replenishment System",AsmItem."Replenishment System"::Assembly);
+      AsmItem.VALIDATE("Assembly Policy",AsmItem."Assembly Policy"::"Assemble-to-Order");
+      AsmItem.MODIFY(TRUE);
+
+      // [GIVEN] Purchased item "C" which is a component of "I".
+      LibraryInventory.CreateItem(CompItem);
+      LibraryManufacturing.CreateBOMComponent(
+        BOMComponent,AsmItem."No.",BOMComponent.Type::Item,CompItem."No.",1,CompItem."Base Unit of Measure");
+
+      // [GIVEN] Post the positive adjustment for "Q" pcs of item "C" on location set up for directed put-away and pick.
+      LibraryWarehouse.FindZone(Zone,LocationWhite.Code,LibraryWarehouse.SelectBinType(FALSE,FALSE,TRUE,TRUE),FALSE);
+      LibraryWarehouse.FindBin(Bin,LocationWhite.Code,Zone.Code,1);
+      Qty := LibraryRandom.RandIntInRange(20,40);
+      UpdateInventoryUsingWhseAdjustmentPerZone(CompItem,LocationWhite.Code,Zone.Code,Bin.Code,Qty);
+
+      // [GIVEN] Released sales order for "Q" pcs of assembled item "I".
+      CreateSalesOrder(SalesHeader,LocationWhite.Code,AsmItem."No.",Qty);
+      AsmToOrderNo := FindAssemblyToOrderNo(AsmItem."No.");
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] Create shipment and pick for the sales order.
+      // [GIVEN] Update "Qty. to Handle" to register half a quantity first ("Q" / 2).
+      // [GIVEN] Register the pick.
+      CreateWhseShipmentAndPick(SalesHeader);
+      UpdateQuantityToHandleOnActivityLine(WarehouseActivityLine,AsmToOrderNo,LocationWhite.Code,Qty DIV 2);
+      WarehouseActivityHeader.GET(WarehouseActivityHeader.Type::Pick,WarehouseActivityLine."No.");
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+
+      // [GIVEN] Update "Qty. to Handle" in order to complete the pick.
+      LibraryWarehouse.AutoFillQtyInventoryActivity(WarehouseActivityHeader);
+
+      // [WHEN] Register the pick.
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+
+      // [THEN] The pick is registered in full.
+      Assert.RecordIsEmpty(WarehouseActivityLine);
+
+      // [THEN] Two registered picks are in the database.
+      RegisteredWhseActivityHdr.SETRANGE("Whse. Activity No.",WarehouseActivityHeader."No.");
+      Assert.RecordCount(RegisteredWhseActivityHdr,2);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromSalesOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@108();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Sales Shipment Line when Inventory Pick is created from Sales Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location with Require Pick enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(TRUE,FALSE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PCS'
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,LocationCode,'',Quantity);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Released Sales Order with with 1 'PACK'
+      CreateSalesDocWithItemLocationQtyAndUoM(SalesHeader,SalesHeader."Document Type"::Order,ItemNo,LocationCode,Quantity,UoM);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromSalesDoc(WarehouseActivityHeader,SalesHeader,SourceDocument::"Sales Order");
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = -0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Sales Shipment",LocationCode,-QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Posted Sales Shipment Line has Quantity (Base) = Qty. Invoiced (Base) = 0.99999
+      VerifySalesShipmentBaseQty(SalesHeader."Sell-to Customer No.",QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromPurchOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@119();
+    VAR
+      PurchaseHeader@1007 : Record 38;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Purchase Receipt Line when Inventory Put-Away is created from Purchase Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location with Require Put-Away enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(FALSE,TRUE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Released Purchase Order with with 1 'PACK'
+      CreatePurchaseDocWithItemLocationQtyAndUoM(
+        PurchaseHeader,PurchaseHeader."Document Type"::Order,ItemNo,LocationCode,Quantity,UoM);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromPurchDoc(WarehouseActivityHeader,PurchaseHeader,SourceDocument::"Purchase Order");
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = 0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Purchase Receipt",LocationCode,QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Posted Purchase Receipt Line has Quantity (Base) = Qty. Invoiced (Base) = 0.99999
+      VerifyPurchRcptLineBaseQty(PurchaseHeader."Buy-from Vendor No.",QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromSalesReturnOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@135();
+    VAR
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Return Receipt Line when Inventory Put-Away is created from Return Sales Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location with Require Put-Away enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(FALSE,TRUE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Released Sales Return Order with with 1 'PACK'
+      CreateSalesDocWithItemLocationQtyAndUoM(
+        SalesHeader,SalesHeader."Document Type"::"Return Order",ItemNo,LocationCode,Quantity,UoM);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromSalesDoc(WarehouseActivityHeader,SalesHeader,SourceDocument::"Sales Return Order");
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = 0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Sales Return Receipt",LocationCode,QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Return Receipt Line has Quantity (Base) = Qty. Invoiced (Base) = 0.99999
+      VerifyReturnReceiptLineBaseQty(SalesHeader."Sell-to Customer No.",QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromPurchReturnOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@147();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      PurchaseHeader@1007 : Record 38;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Return Shipment Line when Inventory Pick is created from Purchase Return Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location with Require Pick enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(TRUE,FALSE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted Purchase Item Journal Line with 1 'PACK'
+      CreateItemJournalLineWithLocationQtyAndUoM(ItemJournalLine,ItemNo,LocationCode,Quantity,UoM);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Released Purchase Return Order with with 1 'PACK'
+      CreatePurchaseDocWithItemLocationQtyAndUoM(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",ItemNo,LocationCode,Quantity,UoM);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromPurchDoc(WarehouseActivityHeader,PurchaseHeader,SourceDocument::"Purchase Return Order");
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = -0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Purchase Return Shipment",LocationCode,-QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Return Shipment Line has Quantity (Base) = Qty. Invoiced (Base) = 0.99999
+      VerifyReturnShipmentLineBaseQty(PurchaseHeader."Buy-from Vendor No.",QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromTransferOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@181();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      TransferHeader@1007 : Record 5740;
+      WarehouseActivityHeader@1009 : Record 5766;
+      FromLocationCode@1000 : Code[10];
+      ToLocationCode@1002 : Code[10];
+      InTransitLocationCode@1010 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Transfer Shipment Line when Inventory Pick is created from Transfer Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location SILVER with Require Pick enabled
+      CreateTransferLocationsWithRequirePickPutAway(FromLocationCode,ToLocationCode,InTransitLocationCode);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PCS' in SILVER Location
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,FromLocationCode,'',Quantity);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Transfer Order from Location SILVER having In-Transit Location RED and 1 'PACK' was released
+      CreateTransferOrderWithItemLocationQtyAndUoM(
+        TransferHeader,ItemNo,FromLocationCode,ToLocationCode,InTransitLocationCode,Quantity,UoM);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromTrasferOrder(WarehouseActivityHeader,TransferHeader."No.",SourceDocument::"Outbound Transfer",FALSE,TRUE);
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Transfer Shipment Item Ledger Entry for Location SILVER has Quantity = -0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Shipment",FromLocationCode,-QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Transfer Shipment Item Ledger Entry for Location RED has Quantity = 0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Shipment",InTransitLocationCode,QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Posted Transfer Shipment Line has Quantity (Base) = 0.99999
+      VerifyTransferShipmentLineBaseQty(FromLocationCode,ToLocationCode,QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromTransferOrderWhenDiffUoMAndQtyToHandleUpdatedInWHActivityLine@98();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      TransferHeader@1007 : Record 5740;
+      WarehouseActivityHeader@1009 : Record 5766;
+      FromLocationCode@1000 : Code[10];
+      ToLocationCode@1002 : Code[10];
+      InTransitLocationCode@1010 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+      QtyToHandle@1012 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Transfer Receipt Line when Inventory Put-Away is created from Transfer Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+      QtyToHandle := ROUND(Quantity / QtyPerBaseUoM,GetQtyRoundingPrecision);
+
+      // [GIVEN] Location RED with Require Put-Away enabled
+      CreateTransferLocationsWithRequirePickPutAway(FromLocationCode,ToLocationCode,InTransitLocationCode);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PACK' in SILVER Location
+      CreateItemJournalLineWithLocationQtyAndUoM(ItemJournalLine,ItemNo,FromLocationCode,Quantity,UoM);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Posted Transfer Order from Location SILVER to Location RED with In-Transit Location XXX and 1 'PACK' was posted
+      CreateTransferOrderWithItemLocationQtyAndUoM(
+        TransferHeader,ItemNo,FromLocationCode,ToLocationCode,InTransitLocationCode,Quantity,UoM);
+      LibraryWarehouse.PostTransferOrder(TransferHeader,TRUE,FALSE);
+
+      // [GIVEN] Released incoming Transfer Order from Location SILVER to Location RED
+      FindTransferHeaderByFromToLocation(TransferHeader,FromLocationCode,ToLocationCode);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle = 0.33333
+      CreateInvtPutPickFromTrasferOrder(WarehouseActivityHeader,TransferHeader."No.",SourceDocument::"Inbound Transfer",TRUE,FALSE);
+      UpdateQtyToHandleInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",QtyToHandle);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Transfer Receipt Item Ledger Entry for Location SILVER has Quantity = 0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Receipt",ToLocationCode,QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Transfer Receipt Item Ledger Entry for Location XXX has Quantity = -0.99999
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Receipt",InTransitLocationCode,-QtyPerBaseUoM * QtyToHandle);
+
+      // [THEN] Posted Transfer Receipt Line has Quantity (Base) = 0.99999
+      VerifyTransferReceiptLineBaseQty(FromLocationCode,ToLocationCode,QtyPerBaseUoM * QtyToHandle);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromSalesOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@20();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Sales Shipment Line when Inventory Pick is created from Sales Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location with Require Pick enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(TRUE,FALSE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PCS'
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,LocationCode,'',Quantity);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Released Sales Order with with 1 'PACK'
+      CreateSalesDocWithItemLocationQtyAndUoM(SalesHeader,SalesHeader."Document Type"::Order,ItemNo,LocationCode,Quantity,UoM);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromSalesDoc(WarehouseActivityHeader,SalesHeader,SourceDocument::"Sales Order");
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = -1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Sales Shipment",LocationCode,-Quantity);
+
+      // [THEN] Posted Sales Shipment Line has Quantity (Base) = Qty. Invoiced (Base) = 1
+      VerifySalesShipmentBaseQty(SalesHeader."Sell-to Customer No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromPurchOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@93();
+    VAR
+      PurchaseHeader@1007 : Record 38;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Purchase Receipt Line when Inventory Put-Away is created from Purchase Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location with Require Put-Away enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(FALSE,TRUE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Released Purchase Order with with 1 'PACK'
+      CreatePurchaseDocWithItemLocationQtyAndUoM(
+        PurchaseHeader,PurchaseHeader."Document Type"::Order,ItemNo,LocationCode,Quantity,UoM);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromPurchDoc(WarehouseActivityHeader,PurchaseHeader,SourceDocument::"Purchase Order");
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = 1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Purchase Receipt",LocationCode,Quantity);
+
+      // [THEN] Posted Purchase Receipt Line has Quantity (Base) = Qty. Invoiced (Base) = 1
+      VerifyPurchRcptLineBaseQty(PurchaseHeader."Buy-from Vendor No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromSalesReturnOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@164();
+    VAR
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Return Receipt Line when Inventory Put-Away is created from Return Sales Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location with Require Put-Away enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(FALSE,TRUE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Released Sales Return Order with with 1 'PACK'
+      CreateSalesDocWithItemLocationQtyAndUoM(
+        SalesHeader,SalesHeader."Document Type"::"Return Order",ItemNo,LocationCode,Quantity,UoM);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromSalesDoc(WarehouseActivityHeader,SalesHeader,SourceDocument::"Sales Return Order");
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = 1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Sales Return Receipt",LocationCode,Quantity);
+
+      // [THEN] Return Receipt Line has Quantity (Base) = Qty. Invoiced (Base) = 1
+      VerifyReturnReceiptLineBaseQty(SalesHeader."Sell-to Customer No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromPurchReturnOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@167();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      PurchaseHeader@1007 : Record 38;
+      WarehouseActivityHeader@1009 : Record 5766;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Return Shipment Line when Inventory Pick is created from Purchase Return Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location with Require Pick enabled
+      LocationCode := CreateLocationWithRequirePickPutAway(TRUE,FALSE);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted Purchase Item Journal Line with 1 'PACK'
+      CreateItemJournalLineWithLocationQtyAndUoM(ItemJournalLine,ItemNo,LocationCode,Quantity,UoM);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Released Purchase Return Order with with 1 'PACK'
+      CreatePurchaseDocWithItemLocationQtyAndUoM(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",ItemNo,LocationCode,Quantity,UoM);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromPurchDoc(WarehouseActivityHeader,PurchaseHeader,SourceDocument::"Purchase Return Order");
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry has Quantity = -1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Purchase Return Shipment",LocationCode,-Quantity);
+
+      // [THEN] Return Shipment Line has Quantity (Base) = Qty. Invoiced (Base) = 1
+      VerifyReturnShipmentLineBaseQty(PurchaseHeader."Buy-from Vendor No.",Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPickCreatedFromTransferOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@90();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      TransferHeader@1007 : Record 5740;
+      WarehouseActivityHeader@1009 : Record 5766;
+      FromLocationCode@1000 : Code[10];
+      ToLocationCode@1002 : Code[10];
+      InTransitLocationCode@1010 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Transfer Shipment Line when Inventory Pick is created from Transfer Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location SILVER with Require Pick enabled
+      CreateTransferLocationsWithRequirePickPutAway(FromLocationCode,ToLocationCode,InTransitLocationCode);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PCS' in SILVER Location
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,FromLocationCode,'',Quantity);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Transfer Order from Location SILVER having In-Transit Location RED and 1 'PACK' was released
+      CreateTransferOrderWithItemLocationQtyAndUoM(
+        TransferHeader,ItemNo,FromLocationCode,ToLocationCode,InTransitLocationCode,Quantity,UoM);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Created Inventory Pick with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromTrasferOrder(WarehouseActivityHeader,TransferHeader."No.",SourceDocument::"Outbound Transfer",FALSE,TRUE);
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Pick
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Item Ledger Entry for Location SILVER has Quantity = -1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Shipment",FromLocationCode,-Quantity);
+
+      // [THEN] Item Ledger Entry for Location RED has Quantity = 1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Shipment",InTransitLocationCode,Quantity);
+
+      // [THEN] Posted Transfer Shipment Line has Quantity (Base) = 1
+      VerifyTransferShipmentLineBaseQty(FromLocationCode,ToLocationCode,Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE PostPutAwayCreatedFromTransferOrderWhenDiffUoMAndQtyToHandleBaseUpdatedInWHActivityLine@125();
+    VAR
+      ItemJournalLine@1004 : Record 83;
+      TransferHeader@1007 : Record 5740;
+      WarehouseActivityHeader@1009 : Record 5766;
+      FromLocationCode@1000 : Code[10];
+      ToLocationCode@1002 : Code[10];
+      InTransitLocationCode@1010 : Code[10];
+      ItemNo@1001 : Code[20];
+      UoM@1003 : Code[10];
+      QtyPerBaseUoM@1005 : Integer;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [SCENARIO 297875] Base Quantities in Item Ledger Entry and Transfer Receipt Line when Inventory Put-Away is created from Transfer Order and posted
+      // [SCENARIO 297875] in case UoMs differ and Qty. to Handle (Base) is updated in Warehouse Activity Line
+      Initialize;
+      Quantity := 1;
+      QtyPerBaseUoM := 3;
+
+      // [GIVEN] Location RED with Require Put-Away enabled
+      CreateTransferLocationsWithRequirePickPutAway(FromLocationCode,ToLocationCode,InTransitLocationCode);
+
+      // [GIVEN] Item with Base UoM 'PCS' and other UoM 'PACK' = 3 'PCS'
+      CreateItemWithUoM(ItemNo,UoM,QtyPerBaseUoM);
+
+      // [GIVEN] Posted purchase Item Journal Line with 1 'PACK' in SILVER Location
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,FromLocationCode,'',Quantity);
+      ItemJournalLine.VALIDATE("Unit of Measure Code",UoM);
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Posted Transfer Order from Location SILVER to Location RED with In-Transit Location XXX and 1 'PACK' was posted
+      CreateTransferOrderWithItemLocationQtyAndUoM(
+        TransferHeader,ItemNo,FromLocationCode,ToLocationCode,InTransitLocationCode,Quantity,UoM);
+      LibraryWarehouse.PostTransferOrder(TransferHeader,TRUE,FALSE);
+
+      // [GIVEN] Released incoming Transfer Order from Location SILVER to Location RED
+      FindTransferHeaderByFromToLocation(TransferHeader,FromLocationCode,ToLocationCode);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Created Inventory Put-Away with Qty. to Handle (Base) = 1
+      CreateInvtPutPickFromTrasferOrder(WarehouseActivityHeader,TransferHeader."No.",SourceDocument::"Inbound Transfer",TRUE,FALSE);
+      UpdateQtyToHandleBaseInWhseActivityLine(WarehouseActivityHeader.Type,WarehouseActivityHeader."No.",Quantity);
+
+      // [WHEN] Post Inventory Put-Away
+      LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader,TRUE);
+
+      // [THEN] Transfer Receipt Item Ledger Entry for Location SILVER has Quantity = 1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Receipt",ToLocationCode,Quantity);
+
+      // [THEN] Transfer Receipt Item Ledger Entry for Location XXX has Quantity = -1
+      VerifyItemLedgerEntryQty(ItemNo,ItemLedgEntryDocType::"Transfer Receipt",InTransitLocationCode,-Quantity);
+
+      // [THEN] Posted Transfer Receipt Line has Quantity (Base) = 1
+      VerifyTransferReceiptLineBaseQty(FromLocationCode,ToLocationCode,Quantity);
+    END;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      WarehouseActivityLine@1001 : Record 5767;
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Warehouse Pick");
+      WarehouseActivityLine.DELETEALL;
+      CLEAR(GlobalItemNo);
+      LibraryVariableStorage.Clear;
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Warehouse Pick");
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.CreateVATData;
+      NoSeriesSetup;
+      CreateLocationSetup;
+      ItemJournalSetup;
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Warehouse Pick");
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLineWithLocationQtyAndUoM@99(VAR ItemJournalLine@1000 : Record 83;ItemNo@1003 : Code[20];LocationCode@1004 : Code[10];Quantity@1001 : Decimal;UoM@1002 : Code[10]);
+    BEGIN
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ItemNo,LocationCode,'',Quantity);
+      ItemJournalLine.VALIDATE("Unit of Measure Code",UoM);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateInvtPutPickFromSalesDoc@73(VAR WarehouseActivityHeader@1000 : Record 5766;SalesHeader@1001 : Record 36;SourceDocument@1002 : Integer);
+    BEGIN
+      LibraryWarehouse.CreateInvtPutPickSalesOrder(SalesHeader);
+      FindWhseActivityHeaderBySourceDocAndNo(WarehouseActivityHeader,SourceDocument,SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateInvtPutPickFromPurchDoc@79(VAR WarehouseActivityHeader@1000 : Record 5766;PurchaseHeader@1001 : Record 38;SourceDocument@1002 : Integer);
+    BEGIN
+      LibraryWarehouse.CreateInvtPutPickPurchaseOrder(PurchaseHeader);
+      FindWhseActivityHeaderBySourceDocAndNo(WarehouseActivityHeader,SourceDocument,PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateInvtPutPickFromTrasferOrder@129(VAR WarehouseActivityHeader@1000 : Record 5766;SourceNo@1001 : Code[20];SourceDocument@1002 : Integer;PutAway@1003 : Boolean;Pick@1004 : Boolean);
+    BEGIN
+      LibraryWarehouse.CreateInvtPutPickMovement(SourceDocument,SourceNo,PutAway,Pick,FALSE);
+      FindWhseActivityHeaderBySourceDocAndNo(WarehouseActivityHeader,SourceDocument,SourceNo);
+    END;
+
+    LOCAL PROCEDURE CreateTransferOrderWithItemLocationQtyAndUoM@48(VAR TransferHeader@1000 : Record 5740;ItemNo@1002 : Code[20];FromLocationCode@1005 : Code[10];ToLocationCode@1004 : Code[10];InTransitLocationCode@1003 : Code[10];Quantity@1006 : Decimal;UoM@1007 : Code[10]);
+    VAR
+      TransferLine@1001 : Record 5741;
+    BEGIN
+      LibraryWarehouse.CreateTransferHeader(TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode);
+      LibraryWarehouse.CreateTransferLine(TransferHeader,TransferLine,ItemNo,Quantity);
+      TransferLine.VALIDATE("Unit of Measure Code",UoM);
+      TransferLine.MODIFY(TRUE);
+      TransferLine.TESTFIELD(Quantity,1);
+      TransferLine.TESTFIELD("Quantity (Base)",3);
+    END;
+
+    LOCAL PROCEDURE CreateTransferLocationsWithRequirePickPutAway@40(VAR FromLocationCode@1000 : Code[10];VAR ToLocationCode@1001 : Code[10];VAR InTransitLocation@1002 : Code[10]);
+    VAR
+      Location@1003 : Record 14;
+    BEGIN
+      FromLocationCode := CreateLocationWithRequirePickPutAway(TRUE,FALSE);
+      ToLocationCode := CreateLocationWithRequirePickPutAway(FALSE,TRUE);
+      LibraryWarehouse.CreateInTransitLocation(Location);
+      InTransitLocation := Location.Code;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithUoM@41(VAR ItemNo@1000 : Code[20];VAR UoM@1003 : Code[10];QtyPerBaseUoM@1004 : Integer);
+    VAR
+      Item@1001 : Record 27;
+      UnitOfMeasure@1005 : Record 204;
+      ItemUnitOfMeasure@1006 : Record 5404;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      ItemNo := Item."No.";
+
+      LibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure);
+      UoM := UnitOfMeasure.Code;
+      LibraryInventory.CreateItemUnitOfMeasure(ItemUnitOfMeasure,ItemNo,UoM,QtyPerBaseUoM);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocWithItemLocationQtyAndUoM@57(VAR SalesHeader@1000 : Record 36;DocType@1006 : Integer;ItemNo@1001 : Code[20];LocationCode@1002 : Code[10];Quantity@1003 : Decimal;UoM@1004 : Code[10]);
+    VAR
+      SalesLine@1005 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocType,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSimpleItemSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item);
+      SalesLine.VALIDATE("No.",ItemNo);
+      SalesLine.VALIDATE("Location Code",LocationCode);
+      SalesLine.VALIDATE(Quantity,Quantity);
+      SalesLine.VALIDATE("Unit of Measure Code",UoM);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocWithItemLocationQtyAndUoM@96(VAR PurchaseHeader@1000 : Record 38;DocType@1006 : Integer;ItemNo@1004 : Code[20];LocationCode@1003 : Code[10];Quantity@1002 : Decimal;UoM@1001 : Code[10]);
+    VAR
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocType,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLineSimple(PurchaseLine,PurchaseHeader);
+      PurchaseLine.VALIDATE(Type,PurchaseLine.Type::Item);
+      PurchaseLine.VALIDATE("No.",ItemNo);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.VALIDATE(Quantity,Quantity);
+      PurchaseLine.VALIDATE("Unit of Measure Code",UoM);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE NoSeriesSetup@31();
+    VAR
+      PurchasesPayablesSetup@1005 : Record 312;
+      SalesSetup@1004 : Record 311;
+      WarehouseSetup@1002 : Record 5769;
+    BEGIN
+      LibraryWarehouse.NoSeriesSetup(WarehouseSetup);
+
+      SalesSetup.GET;
+      SalesSetup.VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      SalesSetup.VALIDATE("Posted Shipment Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      SalesSetup.MODIFY(TRUE);
+
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup.VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      PurchasesPayablesSetup.VALIDATE("Posted Receipt Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      PurchasesPayablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ItemJournalSetup@75();
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type::Item,ItemJournalTemplate.Name);
+      ItemJournalBatch.VALIDATE("No. Series",LibraryUtility.GetGlobalNoSeriesCode);
+      ItemJournalBatch.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateLocationSetup@92();
+    VAR
+      WarehouseEmployee@1000 : Record 7301;
+    BEGIN
+      WarehouseEmployee.DELETEALL(TRUE);
+      CreateFullWarehouseSetup(LocationWhite);  // Location: White.
+      LibraryWarehouse.CreateLocationWMS(LocationBlue,FALSE,FALSE,FALSE,FALSE,FALSE);  // Location: Blue.
+      LibraryWarehouse.CreateLocationWMS(LocationYellow,FALSE,FALSE,TRUE,FALSE,TRUE);  // Location: Yellow. Require Shipment TRUE and Require Pick TRUE.
+      LibraryWarehouse.CreateLocationWMS(LocationOrange,TRUE,TRUE,TRUE,TRUE,TRUE);  // Location: Orange. Bin Mandatory True.
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,FALSE);
+
+      LibraryWarehouse.CreateNumberOfBins(LocationOrange.Code,'','',LibraryRandom.RandInt(5) + 3,FALSE);  // Value Required.
+    END;
+
+    LOCAL PROCEDURE CreateLocationNotRequirePick@238(VAR Location@1000 : Record 14);
+    VAR
+      WarehouseEmployee@1002 : Record 7301;
+    BEGIN
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+      Location.VALIDATE("Bin Mandatory",TRUE);
+      Location.VALIDATE("Require Receive",TRUE);
+      Location.VALIDATE("Require Shipment",TRUE);
+      Location.VALIDATE("Require Pick",FALSE);
+      Location.MODIFY(TRUE);
+
+      Location.VALIDATE("Open Shop Floor Bin Code",CreateBinCode(Location.Code));
+      Location.VALIDATE("To-Production Bin Code",CreateBinCode(Location.Code));
+      Location.VALIDATE("From-Production Bin Code",CreateBinCode(Location.Code));
+      Location.VALIDATE("Receipt Bin Code",CreateBinCode(Location.Code));
+      Location.VALIDATE("Shipment Bin Code",CreateBinCode(Location.Code));
+
+      Location.MODIFY(TRUE);
+
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location.Code,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateLocationWithRequirePickPutAway@34(RequirePick@1001 : Boolean;RequirePutAway@1002 : Boolean) : Code[10];
+    VAR
+      Location@1000 : Record 14;
+    BEGIN
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+      Location.VALIDATE("Require Pick",RequirePick);
+      Location.VALIDATE("Require Put-away",RequirePutAway);
+      Location.MODIFY(TRUE);
+      EXIT(Location.Code);
+    END;
+
+    LOCAL PROCEDURE CreateBinCode@111(LocationCode@1000 : Code[10]) : Code[20];
+    VAR
+      Bin@1001 : Record 7354;
+    BEGIN
+      LibraryWarehouse.CreateBin(Bin,LocationCode,LibraryUtility.GenerateGUID,'','');
+      EXIT(Bin.Code);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateFullWarehouseSetup@60(VAR Location@1000 : Record 14);
+    BEGIN
+      LibraryWarehouse.CreateFullWMSLocation(Location,2);  // Value used for number of bin per zone.
+    END;
+
+    LOCAL PROCEDURE UpdateQtyToHandleBaseInWhseActivityLine@43(WarehouseActivityHeaderType@1000 : Integer;WarehouseActivityHeaderNo@1001 : Code[20];Quantity@1002 : Decimal);
+    VAR
+      WarehouseActivityLine@1003 : Record 5767;
+    BEGIN
+      FindWhseActivityLineByActivityHeader(WarehouseActivityLine,WarehouseActivityHeaderType,WarehouseActivityHeaderNo);
+      WarehouseActivityLine.VALIDATE("Qty. to Handle (Base)",Quantity);
+      WarehouseActivityLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateQtyToHandleInWhseActivityLine@110(WarehouseActivityHeaderType@1000 : Integer;WarehouseActivityHeaderNo@1001 : Code[20];Quantity@1002 : Decimal);
+    VAR
+      WarehouseActivityLine@1003 : Record 5767;
+    BEGIN
+      FindWhseActivityLineByActivityHeader(WarehouseActivityLine,WarehouseActivityHeaderType,WarehouseActivityHeaderNo);
+      WarehouseActivityLine.VALIDATE("Qty. to Handle",Quantity);
+      WarehouseActivityLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateLocationForAlwaysCreatePickLine@14(VAR Location@1200 : Record 14;AlwaysCreatePickLine@1000 : Boolean);
+    BEGIN
+      Location.VALIDATE("Always Create Pick Line",AlwaysCreatePickLine);
+      Location.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateInventoryUsingWhseAdjustmentPerZone@94(Item@1002 : Record 27;LocationCode@1000 : Code[10];ZoneCode@1004 : Code[10];BinCode@1007 : Code[20];Quantity@1003 : Decimal);
+    VAR
+      WarehouseJournalLine@1001 : Record 7311;
+    BEGIN
+      LibraryWarehouse.WarehouseJournalSetup(LocationCode,WarehouseJournalTemplate,WarehouseJournalBatch);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+      LibraryWarehouse.CreateWhseJournalLine(
+        WarehouseJournalLine,WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,LocationCode,ZoneCode,BinCode,
+        WarehouseJournalLine."Entry Type"::"Positive Adjmt.",Item."No.",Quantity);
+      CalculateAndPostWhseAdjustment(Item,LocationCode);
+    END;
+
+    LOCAL PROCEDURE CreateItemAndUpdateInventoryWithZone@19(VAR Item@1000 : Record 27;VAR Zone@1001 : Record 7300;VAR Bin@1003 : Record 7354;Quantity@1006 : Decimal);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      FindZone(Zone,LocationWhite.Code);
+      LibraryWarehouse.FindBin(Bin,LocationWhite.Code,Zone.Code,2);  // Find Bin of Index 2 in the Zone.
+      UpdateInventoryUsingWhseAdjustmentPerZone(Item,LocationWhite.Code,Zone.Code,Bin.Code,Quantity);  // For large Quantity.
+    END;
+
+    LOCAL PROCEDURE CreateEmptyTransferLine@16(TransferHeader@1000 : Record 5740);
+    VAR
+      TransferLine@1001 : Record 5741;
+      RecRef@1002 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(TransferLine);
+      WITH TransferLine DO BEGIN
+        VALIDATE("Document No.",TransferHeader."No.");
+        VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,FIELDNO("Line No.")));
+        VALIDATE(Description,LibraryUtility.GenerateGUID);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder@27(VAR PurchaseHeader@1006 : Record 38;LocationCode@1003 : Code[10];ItemNo@1004 : Code[20];Quantity@1000 : Decimal);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'',ItemNo,Quantity,LocationCode,0D);
+    END;
+
+    LOCAL PROCEDURE CreateAndReleasePurchaseOrder@105(VAR PurchaseHeader@1002 : Record 38;LocationCode@1003 : Code[10];ItemNo@1004 : Code[20];Quantity@1000 : Decimal);
+    BEGIN
+      CreatePurchaseOrder(PurchaseHeader,LocationCode,ItemNo,Quantity);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostWhseReceiptFromPO@116(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      WarehouseReceiptLine@1001 : Record 7317;
+    BEGIN
+      LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+      PostWarehouseReceipt(WarehouseReceiptLine."Source Document"::"Purchase Order",PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseOrder@76(ItemNo@1001 : Code[20];Quantity@1002 : Decimal);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      CreatePurchaseOrder(PurchaseHeader,'',ItemNo,Quantity);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePutAwayForPurchaseOrder@11(LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];Quantity@1004 : Decimal);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      CreateAndReleasePurchaseOrder(PurchaseHeader,LocationCode,ItemNo,Quantity);
+      CreateAndPostWhseReceiptFromPO(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@22(VAR SalesHeader@1001 : Record 36;LocationCode@1002 : Code[10];ItemNo@1004 : Code[20];Quantity@1003 : Decimal);
+    BEGIN
+      // Random values used are not important for test.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      CreateSalesLine(SalesHeader,ItemNo,LocationCode,Quantity)
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@37(SalesHeader@1000 : Record 36;ItemNo@1002 : Code[20];LocationCode@1004 : Code[10];Quantity@1003 : Decimal);
+    VAR
+      SalesLine@1175 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      SalesLine.VALIDATE("Location Code",LocationCode);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReleaseAndReserveSalesOrder@53(VAR SalesHeader@1004 : Record 36;LocationCode@1140 : Code[10];ItemNo@1001 : Code[20];Quantity@1000 : Decimal;Reserve@1005 : Boolean);
+    BEGIN
+      CreateSalesOrder(SalesHeader,LocationCode,ItemNo,Quantity);
+      IF Reserve THEN
+        ReserveFromSalesOrder(SalesHeader."No.");
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateTransferOrderWithEmptyLine@7(VAR TransferHeader@1000 : Record 5740;FromLocationCode@1001 : Code[10];ToLocationCode@1002 : Code[10];InTransitLocationCode@1003 : Code[10];ItemNo@1004 : Code[20];Quantity@1005 : Decimal);
+    VAR
+      TransferLine@1006 : Record 5741;
+    BEGIN
+      LibraryWarehouse.CreateTransferHeader(TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode);
+      LibraryWarehouse.CreateTransferLine(TransferHeader,TransferLine,ItemNo,Quantity);
+      CreateEmptyTransferLine(TransferHeader);
+    END;
+
+    LOCAL PROCEDURE CreateRefreshedProductionOrder@263(VAR ProductionOrder@1003 : Record 5405;Location@1004 : Record 14);
+    VAR
+      ParentItem@1005 : Record 27;
+      ChildItem@1019 : Record 27;
+      ProductionBOMHeader@1015 : Record 99000771;
+      Quantity@1000 : Decimal;
+    BEGIN
+      LibraryInventory.CreateItem(ParentItem);
+      LibraryInventory.CreateItem(ChildItem);
+      Quantity := LibraryRandom.RandInt(10);
+      UpdateItemInventory(ChildItem."No.",Location.Code,Location."Receipt Bin Code",Quantity);
+
+      LibraryManufacturing.CreateCertifiedProductionBOM(ProductionBOMHeader,ChildItem."No.",Quantity);
+      ParentItem.VALIDATE("Production BOM No.",ProductionBOMHeader."No.");
+      ParentItem.MODIFY(TRUE);
+      CreateAndRefreshProdOrder(ProductionOrder,ProductionOrder."Source Type"::Item,ParentItem."No.",Location.Code,Quantity);
+    END;
+
+    LOCAL PROCEDURE CreateAndRefreshProdOrder@29(VAR ProductionOrder@1000 : Record 5405;SourceType@1006 : Option;SourceNo@1001 : Code[20];LocationCode@1002 : Code[10];Quantity@1005 : Decimal);
+    BEGIN
+      CreateProdOrder(ProductionOrder,ProductionOrder.Status::Released,SourceType,SourceNo,LocationCode,Quantity);
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateProdOrder@33(VAR ProductionOrder@1000 : Record 5405;Status@1004 : Option;SourceType@1006 : Option;SourceNo@1001 : Code[20];LocationCode@1002 : Code[10];Quantity@1005 : Decimal);
+    BEGIN
+      LibraryManufacturing.CreateProductionOrder(ProductionOrder,Status,SourceType,SourceNo,Quantity);
+      ProductionOrder.VALIDATE("Location Code",LocationCode);
+      ProductionOrder.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetQtyRoundingPrecision@115() : Decimal;
+    VAR
+      UnitOfMeasureManagement@1000 : Codeunit 5402;
+    BEGIN
+      EXIT(UnitOfMeasureManagement.QtyRndPrecision);
+    END;
+
+    LOCAL PROCEDURE FindWhseActivityHeaderBySourceDocAndNo@42(VAR WarehouseActivityHeader@1000 : Record 5766;SourceDoc@1001 : Integer;SourceNo@1002 : Code[20]);
+    BEGIN
+      WarehouseActivityHeader.SETRANGE("Source Document",SourceDoc);
+      WarehouseActivityHeader.SETRANGE("Source No.",SourceNo);
+      WarehouseActivityHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWhseActivityLineByActivityHeader@173(VAR WarehouseActivityLine@1000 : Record 5767;WarehouseActivityHeaderType@1002 : Integer;WarehouseActivityHeaderNo@1001 : Code[20]);
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Activity Type",WarehouseActivityHeaderType);
+      WarehouseActivityLine.SETRANGE("No.",WarehouseActivityHeaderNo);
+      WarehouseActivityLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindTransferHeaderByFromToLocation@133(VAR TransferHeader@1000 : Record 5740;FromLocationCode@1001 : Code[10];ToLocationCode@1002 : Code[10]);
+    BEGIN
+      TransferHeader.SETRANGE("Transfer-from Code",FromLocationCode);
+      TransferHeader.SETRANGE("Transfer-to Code",ToLocationCode);
+      TransferHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FilterOnWhseActivityLine@21(SourceNo@1004 : Code[20];ActionType@1001 : Option);
+    VAR
+      WarehouseActivityLine@1003 : Record 5767;
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Source No.",SourceNo);
+      WarehouseActivityLine.SETRANGE("Action Type",ActionType);
+      WarehouseActivityLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindAssemblyToOrderNo@66(ItemNo@1001 : Code[20]) : Code[20];
+    VAR
+      AssemblyHeader@1000 : Record 900;
+    BEGIN
+      AssemblyHeader.SETRANGE("Item No.",ItemNo);
+      AssemblyHeader.FINDFIRST;
+      EXIT(AssemblyHeader."No.");
+    END;
+
+    LOCAL PROCEDURE FindWhseActivityLine@74(VAR WarehouseActivityLine@1001 : Record 5767;ActivityType@1000 : Option;ActionType@1004 : Option;LocationCode@1002 : Code[10];SourceNo@1003 : Code[20]);
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Activity Type",ActivityType);
+      WarehouseActivityLine.SETRANGE("Location Code",LocationCode);
+      WarehouseActivityLine.SETRANGE("No.",FindWarehouseActivityNo(SourceNo,ActivityType));
+      WarehouseActivityLine.SETRANGE("Action Type",ActionType);
+      WarehouseActivityLine.FINDSET;
+    END;
+
+    LOCAL PROCEDURE ReserveFromSalesOrder@9(No@1000 : Code[20]);
+    VAR
+      SalesOrder@1001 : TestPage 42;
+    BEGIN
+      SalesOrder.OPENEDIT;
+      SalesOrder.FILTER.SETFILTER("No.",No);
+      SalesOrder.SalesLines.Reserve.INVOKE;  // Open Page - Reservation on ReservationPageHandler.
+      SalesOrder.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FilterWarehouseShipmentLine@102(VAR WarehouseShipmentLine@1000 : Record 7321;SourceNo@1001 : Code[20]);
+    BEGIN
+      WarehouseShipmentLine.SETRANGE("Source Document",WarehouseShipmentLine."Source Document"::"Sales Order");
+      WarehouseShipmentLine.SETRANGE("Source No.",SourceNo);
+      WarehouseShipmentLine.SETRANGE("Source Type",DATABASE::"Sales Line");
+    END;
+
+    LOCAL PROCEDURE FindWarehouseShipmentHeader@107(VAR WarehouseShipmentHeader@1000 : Record 7320;SourceNo@1002 : Code[20]);
+    VAR
+      WarehouseShipmentLine@1001 : Record 7321;
+    BEGIN
+      FilterWarehouseShipmentLine(WarehouseShipmentLine,SourceNo);
+      WarehouseShipmentLine.FINDFIRST;
+      WarehouseShipmentHeader.GET(WarehouseShipmentLine."No.");
+    END;
+
+    LOCAL PROCEDURE PostWarehouseReceipt@5(SourceDocument@1000 : Option;SourceNo@1001 : Code[20]);
+    VAR
+      WarehouseReceiptHeader@1002 : Record 7316;
+    BEGIN
+      WarehouseReceiptHeader.GET(FindWarehouseReceiptNo(SourceDocument,SourceNo));
+      LibraryWarehouse.PostWhseReceipt(WarehouseReceiptHeader);
+    END;
+
+    LOCAL PROCEDURE FindWarehouseActivityNo@8(SourceNo@1002 : Code[20];ActivityType@1003 : Option) : Code[20];
+    VAR
+      WarehouseActivityLine@1004 : Record 5767;
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Source No.",SourceNo);
+      WarehouseActivityLine.SETRANGE("Activity Type",ActivityType);
+      WarehouseActivityLine.FINDFIRST;
+      EXIT(WarehouseActivityLine."No.");
+    END;
+
+    LOCAL PROCEDURE FindWarehouseReceiptNo@56(SourceDocument@1002 : Option;SourceNo@1003 : Code[20]) : Code[20];
+    VAR
+      WarehouseReceiptLine@1004 : Record 7317;
+    BEGIN
+      WarehouseReceiptLine.SETRANGE("Source Document",SourceDocument);
+      WarehouseReceiptLine.SETRANGE("Source No.",SourceNo);
+      WarehouseReceiptLine.FINDFIRST;
+      EXIT(WarehouseReceiptLine."No.");
+    END;
+
+    LOCAL PROCEDURE FindZone@52(VAR Zone@1001 : Record 7300;LocationCode@1000 : Code[10]);
+    BEGIN
+      Zone.SETRANGE("Location Code",LocationCode);
+      Zone.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE UpdateQuantityToHandleOnActivityLine@151(VAR WarehouseActivityLine@1000 : Record 5767;SourceNo@1003 : Code[20];LocationCode@1500 : Code[10];QtyToHandle@1004 : Decimal);
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Activity Type",WarehouseActivityLine."Activity Type"::Pick);
+      WarehouseActivityLine.SETRANGE("Location Code",LocationCode);
+      WarehouseActivityLine.SETRANGE("No.",FindWarehouseActivityNo(SourceNo,WarehouseActivityLine."Activity Type"::Pick));
+      WarehouseActivityLine.FINDSET;
+      REPEAT
+        WarehouseActivityLine.VALIDATE("Qty. to Handle",QtyToHandle);
+        WarehouseActivityLine.MODIFY(TRUE);
+      UNTIL WarehouseActivityLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateItemInventory@6(ItemNo@1003 : Code[20];LocationCode@1002 : Code[10];BinCode@1004 : Code[20];Quantity@1000 : Decimal);
+    VAR
+      ItemJournalLine@1001 : Record 83;
+    BEGIN
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",ItemNo,Quantity);
+      ItemJournalLine.VALIDATE("Location Code",LocationCode);
+      ItemJournalLine.VALIDATE("Bin Code",BinCode);
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE UpdateItemForPhysicalInventoryCountingPeriod@68(VAR Item@1000 : Record 27);
+    VAR
+      PhysInvtCountingPeriod@1001 : Record 7381;
+    BEGIN
+      LibraryInventory.CreatePhysicalInventoryCountingPeriod(PhysInvtCountingPeriod);
+      Item.VALIDATE("Phys Invt Counting Period Code",PhysInvtCountingPeriod.Code);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CalculateAndPostWhseAdjustment@18(Item@1000 : Record 27;LocationCode@1001 : Code[10]);
+    BEGIN
+      LibraryWarehouse.RegisterWhseJournalLine(
+        WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,LocationCode,TRUE);
+      LibraryWarehouse.CalculateWhseAdjustment(Item,ItemJournalBatch);
+      LibraryInventory.PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE UpdateBinOnActivityLine@55(VAR WarehouseActivityLine@1000 : Record 5767;SourceNo@1001 : Code[20];BinCode@1002 : Code[20];ActionType@1003 : Option);
+    BEGIN
+      FindWhseActivityLine(WarehouseActivityLine,WarehouseActivityLine."Activity Type"::Pick,ActionType,LocationWhite.Code,SourceNo);
+      WarehouseActivityLine.VALIDATE("Bin Code",BinCode);
+      WarehouseActivityLine.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE RegisterWarehouseActivity@46(SourceNo@1002 : Code[20];Type@1000 : Option);
+    VAR
+      WarehouseActivityHeader@1003 : Record 5766;
+    BEGIN
+      WarehouseActivityHeader.SETRANGE(Type,Type);
+      WarehouseActivityHeader.SETRANGE("No.",FindWarehouseActivityNo(SourceNo,Type));
+      WarehouseActivityHeader.FINDFIRST;
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+    END;
+
+    LOCAL PROCEDURE OpenInternalMovementPage@51(VAR InternalMovement@1000 : TestPage 7399;No@1001 : Code[20]);
+    BEGIN
+      InternalMovement.OPENEDIT;
+      InternalMovement.FILTER.SETFILTER("No.",No);
+    END;
+
+    LOCAL PROCEDURE CreateWhseShipmentAndPick@36(VAR SalesHeader@1000 : Record 36);
+    VAR
+      WarehouseShipmentHeader@1001 : Record 7320;
+    BEGIN
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+      FindWarehouseShipmentHeader(WarehouseShipmentHeader,SalesHeader."No.");
+      LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+    END;
+
+    LOCAL PROCEDURE CreateInternalMovement@88(VAR InternalMovementHeader@1000 : Record 7346;LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];BinCode@1004 : Code[20];Quantity@1005 : Decimal);
+    VAR
+      InternalMovementLine@1001 : Record 7347;
+    BEGIN
+      LibraryWarehouse.CreateInternalMovementHeader(InternalMovementHeader,LocationCode,'');
+      LibraryWarehouse.CreateInternalMovementLine(InternalMovementHeader,InternalMovementLine ,ItemNo,BinCode,'',Quantity);
+    END;
+
+    LOCAL PROCEDURE SelectItemJournalLineForLocation@39(VAR ItemJournalLine@1000 : Record 83;ItemNo@1001 : Code[20];LocationCode@1002 : Code[10]);
+    BEGIN
+      ItemJournalLine.SETRANGE("Item No.",ItemNo);
+      ItemJournalLine.SETRANGE("Location Code",LocationCode);
+      ItemJournalLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE PostInventoryActivity@12(ActivityType@1001 : Option;ActivityNo@1002 : Code[20]);
+    VAR
+      WhseActivHeader@1000 : Record 5766;
+    BEGIN
+      WhseActivHeader.GET(ActivityType,ActivityNo);
+      LibraryWarehouse.PostInventoryActivity(WhseActivHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE PostItemJournalLine@38(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10]);
+    VAR
+      ItemJournalLine@1002 : Record 83;
+    BEGIN
+      SelectItemJournalLineForLocation(ItemJournalLine,ItemNo,LocationCode);
+      CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch",ItemJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateWhseJournal@24(Item@1004 : Record 27;LocationCode@1003 : Code[10];ZoneCode@1002 : Code[10];BinCode@1001 : Code[20]);
+    VAR
+      WarehouseJournalLine@1000 : Record 7311;
+    BEGIN
+      LibraryWarehouse.WarehouseJournalSetup(LocationCode,WarehouseJournalTemplate,WarehouseJournalBatch);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+      LibraryWarehouse.CreateWhseJournalLine(
+        WarehouseJournalLine,WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,LocationCode,ZoneCode,BinCode,
+        WarehouseJournalLine."Entry Type"::"Positive Adjmt.",Item."No.",LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CalculateWhseAdjustmentForMultipleItems@25(ItemJournalBatch@1003 : Record 233;ItemNo@1001 : Code[20];ItemNo2@1002 : Code[20]);
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      Item.SETFILTER("No.",'%1|%2',ItemNo,ItemNo2);
+      LibraryWarehouse.CalculateWhseAdjustment(Item,ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE GetSetDirectedBinMandatoryAndPutAwayAndPickOnLocation@26(VAR BinMandatoryOldValue@1002 : Boolean;VAR DirectedPutAwayAndPickOldValue@1000 : Boolean;LocationCode@1005 : Code[10];BinMandatoryNewValue@1004 : Boolean;DirectedPutAwayAndPickNewValue@1003 : Boolean);
+    VAR
+      Location@1001 : Record 14;
+    BEGIN
+      Location.GET(LocationCode);
+      BinMandatoryOldValue := Location."Bin Mandatory";
+      DirectedPutAwayAndPickOldValue := Location."Directed Put-away and Pick";
+      Location.VALIDATE("Bin Mandatory",BinMandatoryNewValue);
+      Location.VALIDATE("Directed Put-away and Pick",DirectedPutAwayAndPickNewValue);
+      Location.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyItemLedgerEntryQty@62(ItemNo@1000 : Code[20];DocType@1001 : Integer;LocationCode@1004 : Code[10];Quantity@1002 : Decimal);
+    VAR
+      ItemLedgerEntry@1003 : Record 32;
+    BEGIN
+      ItemLedgerEntry.SETRANGE("Item No.",ItemNo);
+      ItemLedgerEntry.SETRANGE("Document Type",DocType);
+      ItemLedgerEntry.SETRANGE("Location Code",LocationCode);
+      ItemLedgerEntry.FINDLAST;
+      ItemLedgerEntry.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifySalesShipmentBaseQty@67(CustNo@1000 : Code[20];QtyBase@1001 : Decimal);
+    VAR
+      SalesShipmentLine@1002 : Record 111;
+    BEGIN
+      SalesShipmentLine.SETRANGE("Sell-to Customer No.",CustNo);
+      SalesShipmentLine.FINDFIRST;
+      SalesShipmentLine.TESTFIELD("Quantity (Base)",QtyBase);
+      SalesShipmentLine.TESTFIELD("Qty. Invoiced (Base)",QtyBase);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchRcptLineBaseQty@86(VendorNo@1000 : Code[20];QtyBase@1001 : Decimal);
+    VAR
+      PurchRcptLine@1002 : Record 121;
+    BEGIN
+      PurchRcptLine.SETRANGE("Buy-from Vendor No.",VendorNo);
+      PurchRcptLine.FINDFIRST;
+      PurchRcptLine.TESTFIELD("Quantity (Base)",QtyBase);
+      PurchRcptLine.TESTFIELD("Qty. Invoiced (Base)",QtyBase);
+    END;
+
+    LOCAL PROCEDURE VerifyReturnShipmentLineBaseQty@103(VendorNo@1001 : Code[20];QtyBase@1000 : Decimal);
+    VAR
+      ReturnShipmentLine@1002 : Record 6651;
+    BEGIN
+      ReturnShipmentLine.SETRANGE("Buy-from Vendor No.",VendorNo);
+      ReturnShipmentLine.FINDFIRST;
+      ReturnShipmentLine.TESTFIELD("Quantity (Base)",QtyBase);
+      ReturnShipmentLine.TESTFIELD("Qty. Invoiced (Base)",QtyBase);
+    END;
+
+    LOCAL PROCEDURE VerifyReturnReceiptLineBaseQty@95(CustNo@1001 : Code[20];QtyBase@1000 : Decimal);
+    VAR
+      ReturnReceiptLine@1002 : Record 6661;
+    BEGIN
+      ReturnReceiptLine.SETRANGE("Sell-to Customer No.",CustNo);
+      ReturnReceiptLine.FINDFIRST;
+      ReturnReceiptLine.TESTFIELD("Quantity (Base)",QtyBase);
+      ReturnReceiptLine.TESTFIELD("Qty. Invoiced (Base)",QtyBase);
+    END;
+
+    LOCAL PROCEDURE VerifyTransferShipmentLineBaseQty@138(FromLocationCode@1002 : Code[10];ToLocationCode@1001 : Code[10];Quantity@1000 : Decimal);
+    VAR
+      TransferShipmentLine@1003 : Record 5745;
+    BEGIN
+      TransferShipmentLine.SETRANGE("Transfer-from Code",FromLocationCode);
+      TransferShipmentLine.SETRANGE("Transfer-to Code",ToLocationCode);
+      TransferShipmentLine.FINDFIRST;
+      TransferShipmentLine.TESTFIELD("Quantity (Base)",Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyTransferReceiptLineBaseQty@136(FromLocationCode@1001 : Code[10];ToLocationCode@1002 : Code[10];Quantity@1003 : Decimal);
+    VAR
+      TransferReceiptLine@1000 : Record 5747;
+    BEGIN
+      TransferReceiptLine.SETRANGE("Transfer-from Code",FromLocationCode);
+      TransferReceiptLine.SETRANGE("Transfer-to Code",ToLocationCode);
+      TransferReceiptLine.FINDFIRST;
+      TransferReceiptLine.TESTFIELD("Quantity (Base)",Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyPick@15(SourceNo@1000 : Code[20];ItemNo@1001 : Code[20];LocationCode@1002 : Code[10];Quantity@1004 : Decimal);
+    VAR
+      WarehouseActivityLine@1003 : Record 5767;
+    BEGIN
+      FilterOnWhseActivityLine(SourceNo,WarehouseActivityLine."Action Type"::Take);
+      WarehouseActivityLine.SETRANGE(Quantity,Quantity);
+      WarehouseActivityLine.FINDFIRST;
+      WarehouseActivityLine.TESTFIELD("Item No.",ItemNo);
+      WarehouseActivityLine.TESTFIELD("Location Code",LocationCode);
+    END;
+
+    LOCAL PROCEDURE VerifyRemainingQunatityOnPick@70(SourceNo@1004 : Code[20];ItemNo@1003 : Code[20];LocationCode@1002 : Code[10];Quantity@1001 : Decimal);
+    VAR
+      WarehouseActivityLine@1005 : Record 5767;
+    BEGIN
+      FilterOnWhseActivityLine(SourceNo,WarehouseActivityLine."Action Type"::Take);
+      WarehouseActivityLine.FINDFIRST;
+      WarehouseActivityLine.TESTFIELD("Item No.",ItemNo);
+      WarehouseActivityLine.TESTFIELD("Location Code",LocationCode);
+      WarehouseActivityLine.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyItemJournalLine@47(ItemNo@1002 : Code[20];Quantity@1000 : Decimal);
+    VAR
+      ItemJournalLine@1001 : Record 83;
+    BEGIN
+      ItemJournalLine.SETRANGE("Item No.",ItemNo);
+      ItemJournalLine.FINDFIRST;
+      ItemJournalLine.TESTFIELD("Entry Type",ItemJournalLine."Entry Type"::"Positive Adjmt.");
+      ItemJournalLine.TESTFIELD("Qty. (Calculated)",Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyWarehouseShipmentLine@85(WarehouseShipmentLine@1000 : Record 7321;ItemNo@1001 : Code[20];Quantity@1003 : Decimal);
+    BEGIN
+      WarehouseShipmentLine.TESTFIELD("Item No.",ItemNo);
+      WarehouseShipmentLine.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyItemJournalLineBatchAndTemplateForItem@72(ItemNo@1001 : Code[20];LocationCode@1002 : Code[10];JournalTemplateName@1003 : Code[10];JournalBatchName@1004 : Code[10]);
+    VAR
+      ItemJournalLine@1000 : Record 83;
+    BEGIN
+      ItemJournalLine.SETRANGE("Item No.",ItemNo);
+      ItemJournalLine.SETRANGE("Location Code",LocationCode);
+      ItemJournalLine.FINDFIRST;
+      ItemJournalLine.TESTFIELD("Journal Template Name",JournalTemplateName);
+      ItemJournalLine.TESTFIELD("Journal Batch Name",JournalBatchName);
+    END;
+
+    LOCAL PROCEDURE VerifyTransferShipmentPosted@28(TransferOrderNo@1000 : Code[20];ItemNo@1002 : Code[20];ExpectedQuantity@1003 : Decimal);
+    VAR
+      TransferLine@1001 : Record 5741;
+    BEGIN
+      WITH TransferLine DO BEGIN
+        SETRANGE("Document No.",TransferOrderNo);
+        SETRANGE("Item No.",ItemNo);
+        FINDFIRST;
+        Assert.AreEqual(ExpectedQuantity,"Quantity Shipped",TransferMustBeShippedErr);
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandler@13(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Reservation."Reserve from Current Line".INVOKE; // Reserve Current line.
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@83(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@59(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PhysInvtItemSelectionPageHandler@35(VAR PhysInvtItemSelection@1000 : TestPage 7380);
+    BEGIN
+      PhysInvtItemSelection.FILTER.SETFILTER("Item No.",GlobalItemNo);
+      PhysInvtItemSelection.OK.INVOKE;  // Open Report- Calculate Phys.Invt. Counting on CalculatePhysInvtCountingPageHandler.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CalculatePhysInvtCountingPageHandler@61(VAR CalculatePhysInvtCounting@1000 : TestRequestPage 7380);
+    BEGIN
+      CalculatePhysInvtCounting.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CreateWhsePutAwayPickHandler@23(VAR CreateWhsePutAwayPick@1000 : TestRequestPage 7323);
+    BEGIN
+      CreateWhsePutAwayPick.CInvtPick.SETVALUE(TRUE);
+      CreateWhsePutAwayPick.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE WhseSourceCreateDocumentOKHandler@65(VAR WhseSourceCreateDocument@1000 : TestRequestPage 7305);
+    BEGIN
+      WhseSourceCreateDocument.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE WhseChangeUnitOfMeasureRequestPageHandler@45(VAR WhseChangeUnitofMeasure@1001 : TestRequestPage 7314);
+    BEGIN
+      Assert.IsFalse(WhseChangeUnitofMeasure.Control1.EDITABLE,ActionTypeMustNotBeEditableErr);
+      Assert.IsFalse(WhseChangeUnitofMeasure.Control3.EDITABLE,UnitOfMeasureCodeMustNotBeEditableErr);
+
+      WhseChangeUnitofMeasure.CANCEL.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

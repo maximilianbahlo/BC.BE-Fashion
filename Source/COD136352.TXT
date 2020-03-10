@@ -1,0 +1,556 @@
+﻿OBJECT Codeunit 136352 UT T Job Task Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Job] [UT]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Job@1003 : Record 167;
+      JobTask@1002 : Record 1001;
+      JobPlanningLine@1001 : Record 1003;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      Text001@1004 : TextConst 'ENU=Rolling back changes...';
+      LibraryUtility@1006 : Codeunit 131000;
+      LibraryJob@1007 : Codeunit 131920;
+      IsInitialized@1005 : Boolean;
+      CannotModifyJobTaskErr@1008 : TextConst 'ENU=The Job Task cannot be modified because the job has associated job WIP entries.';
+
+    [Test]
+    PROCEDURE TestDeletion@4();
+    VAR
+      JobWIPTotal@1000 : Record 1021;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      // Verify that a Job Task can be deleted and that all Job Planning Lines and Job WIP Totals are deleted as well.
+      JobWIPTotal.INIT;
+      JobWIPTotal."Job No." := Job."No.";
+      JobWIPTotal."Job Task No." := JobTask."Job Task No.";
+      JobWIPTotal.INSERT;
+
+      Assert.IsTrue(JobTask.DELETE(TRUE),'The Job Task could not be deleted.');
+      JobPlanningLine.SETRANGE("Job Task No.",JobTask."Job Task No.");
+      JobWIPTotal.SETRANGE("Job No.",JobTask."Job No.");
+      JobWIPTotal.SETRANGE("Job Task No.",JobTask."Job Task No.");
+      JobWIPTotal.SETRANGE("Posted to G/L",FALSE);
+      Assert.IsFalse(JobPlanningLine.FINDFIRST,'Job Planning Lines still exist after deletion of Record.');
+      Assert.IsFalse(JobWIPTotal.FINDFIRST,'Job WIP Totals still exist after deletion of Record.');
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationNotBlockedByJobWIPEntry@6();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, Job Task can be edit for allowed field.
+      Initialize;
+      SetUp;
+
+      // Verify that a Job Task can be modified:
+      JobTask.Description := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      // Verify that a Job Task can't be modified, when Job WIP Entries exist for the Job.
+      MockWIPEntry(Job."No.");
+      JobTask.Description := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationBlockedByJobWIPEntry_JobTaskType@18();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, "Job Task Type" field cannot be edit.
+      Initialize;
+
+      // Job with Job Task
+      SetUp;
+
+      // Verify that "Job Task Type" can be modified
+      JobTask."Job Task Type" := JobTask."Job Task Type"::"Begin-Total";
+      JobTask.MODIFY;
+
+      // Verify that "Job Task Type" cannot be modified, when the Job WIP Entry exist for the Job.
+      MockWIPEntry(JobTask."Job No.");
+      JobTask."Job Task Type" := JobTask."Job Task Type"::"End-Total";
+      ASSERTERROR JobTask.MODIFY;
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationBlockedByJobWIPEntry_WIPTotal@44();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, "WIP-Total" field cannot be edit.
+      Initialize;
+
+      // Job with Job Task
+      SetUp;
+
+      // Verify that "WIP-Total" can be modified
+      JobTask."WIP-Total" := JobTask."WIP-Total"::Excluded;
+      JobTask.MODIFY;
+
+      // Verify that "WIP-Total" cannot be modified, when the Job WIP Entry exist for the Job.
+      MockWIPEntry(JobTask."Job No.");
+      JobTask."WIP-Total" := JobTask."WIP-Total"::Total;
+      ASSERTERROR JobTask.MODIFY;
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationBlockedByJobWIPEntry_JobPostingGroup@46();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, "Job Posting Group" field cannot be edit.
+      Initialize;
+
+      // Job with Job Task
+      SetUp;
+
+      // Verify that "Job Posting Group" can be modified
+      JobTask."Job Posting Group" := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      // Verify that "Job Posting Group" cannot be modified, when the Job WIP Entry exist for the Job.
+      MockWIPEntry(JobTask."Job No.");
+      JobTask."Job Posting Group" := LibraryUtility.GenerateGUID;
+      ASSERTERROR JobTask.MODIFY;
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationBlockedByJobWIPEntry_WIPMethod@47();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, "WIP Method" field cannot be edit.
+      Initialize;
+
+      // Job with Job Task
+      SetUp;
+
+      // Verify that "WIP Method" can be modified
+      JobTask."WIP Method" := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      // Verify that "WIP Method" cannot be modified, when the Job WIP Entry exist for the Job.
+      MockWIPEntry(JobTask."Job No.");
+      JobTask."WIP Method" := LibraryUtility.GenerateGUID;
+      ASSERTERROR JobTask.MODIFY;
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationBlockedByJobWIPEntry_Totaling@48();
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, "Totaling" field cannot be edit.
+      Initialize;
+
+      // Job with Job Task
+      SetUp;
+
+      // Verify that "Totaling" can be modified
+      JobTask.Totaling := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      // Verify that "Totaling" cannot be modified, when the Job WIP Entry exist for the Job.
+      MockWIPEntry(JobTask."Job No.");
+      JobTask.Totaling := LibraryUtility.GenerateGUID;
+      ASSERTERROR JobTask.MODIFY;
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE ModificationSkippedVerifyJobWIPEntryForTempTable@13();
+    VAR
+      Job@1001 : Record 167;
+      TempJobTask@1000 : TEMPORARY Record 1001;
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, temporary record of "Job Task" can be modified.
+      Initialize;
+
+      // Job with temporary Job Task
+      LibraryJob.CreateJob(Job);
+      TempJobTask."Job No." := Job."No.";
+      TempJobTask."Job Task No." := LibraryUtility.GenerateGUID;
+      TempJobTask.INSERT;
+
+      // Verify that both "Totaling" and "Description" can be modified
+      TempJobTask.Description := LibraryUtility.GenerateGUID;
+      TempJobTask.Totaling := LibraryUtility.GenerateGUID;
+      TempJobTask.MODIFY;
+
+      // Verify that both "Totaling" and "Description" can be modified when the Job WIP Entry exist for the Job.
+      MockWIPEntry(Job."No.");
+      TempJobTask.Description := LibraryUtility.GenerateGUID;
+      TempJobTask.Totaling := LibraryUtility.GenerateGUID;
+      TempJobTask.MODIFY;
+    END;
+
+    [Test]
+    PROCEDURE RenameBlockedByJobWIPEntry@11();
+    VAR
+      Value@1000 : ARRAY [2] OF Code[20];
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, Job Task cannot be renamed.
+      Initialize;
+      SetUp;
+
+      Value[1] := LibraryUtility.GenerateGUID;
+      Value[2] := LibraryUtility.GenerateGUID;
+
+      // Verify that the Job Task can be renamed
+      JobTask.FIND;
+      JobTask.RENAME(Job."No.",Value[1]);
+
+      // WIP Entry created for Job and Job Task
+      MockWIPEntry(Job."No.");
+
+      // Verify that the Job Task can't be renamed when the Job WIP Entry exist for the Job.
+      ASSERTERROR JobTask.RENAME(Job."No.",Value[2]);
+      Assert.ExpectedError(CannotModifyJobTaskErr);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE RenameSkippedVerifyJobWIPEntryForTempTable@14();
+    VAR
+      Job@1002 : Record 167;
+      TempJobTask@1000 : TEMPORARY Record 1001;
+      Value@1001 : ARRAY [2] OF Code[20];
+    BEGIN
+      // [SCENARIO 253648] When Job WIP Entry exists, temporary record of "Job Task" can be renamed.
+      Initialize;
+
+      // Job with temporary Job Task
+      LibraryJob.CreateJob(Job);
+      TempJobTask."Job No." := Job."No.";
+      TempJobTask."Job Task No." := LibraryUtility.GenerateGUID;
+      TempJobTask.INSERT;
+
+      Value[1] := LibraryUtility.GenerateGUID;
+      Value[2] := LibraryUtility.GenerateGUID;
+
+      // Verify that the temporary record "Job Task" can be renamed
+      TempJobTask.RENAME(Job."No.",Value[1]);
+      TempJobTask.TESTFIELD("Job Task No.",Value[1]);
+
+      // WIP Entry created for Job and Job Task
+      MockWIPEntry(Job."No.");
+
+      // Verify that the temporary record "Job Task" can be renamed when the Job WIP Entry exist for the Job.
+      TempJobTask.RENAME(Job."No.",Value[2]);
+      TempJobTask.TESTFIELD("Job Task No.",Value[2]);
+    END;
+
+    [Test]
+    PROCEDURE TestJobTaskType@7();
+    BEGIN
+      Initialize;
+      SetUp;
+
+      WITH JobTask DO BEGIN
+        // Prepare Job Task for later tests.
+        VALIDATE("WIP-Total","WIP-Total"::Excluded);
+        Assert.IsTrue("Job Posting Group" <> '','Job Posting Group is not initalized with a Job Posting Group');
+
+        // Verify that Job Task Type can't be modified when Job Planning Lines exist.
+        ASSERTERROR VALIDATE("Job Task Type","Job Task Type"::Total);
+
+        // Verify that Job Task Type can be modified when no Job Planning Lines / Job Ledger Entries exist.
+        JobPlanningLine.SETRANGE("Job Task No.","Job Task No.");
+        JobPlanningLine.DELETEALL(TRUE);
+        VALIDATE("Job Task Type","Job Task Type"::Total);
+        Assert.AreEqual("Job Task Type"::Total,"Job Task Type",'Job Task Type was not set even if no Job Planning Lines existed.');
+        Assert.IsTrue(
+          "Job Posting Group" = '','Job Posting Group is not blanked when Type is set to something different then Posting');
+        Assert.IsTrue("WIP-Total" = "WIP-Total"::" ",'WIP-Total is not blanked when Type is set to something different then Posting');
+      END;
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE TestFieldWIPTotal@5();
+    VAR
+      JobWIPMethod@1000 : Record 1006;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      // Validate that WIP Method is set correctly when WIP-Total is defined.
+      JobWIPMethod.FINDFIRST;
+      Job."WIP Method" := JobWIPMethod.Code;
+      Job.MODIFY;
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::Total);
+      Assert.AreEqual(JobWIPMethod.Code,JobTask."WIP Method",'WIP Method is not defaulted correctly when WIP Total is set to Total.');
+
+      // Validate that WIP Method is cleared when WIP-Total is set to Excluded.
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::Excluded);
+      Assert.AreEqual('',JobTask."WIP Method",'WIP Method is not cleared when WIP Total is set to Excluded.');
+
+      // Validate that WIP Method is cleared when WIP-Total is cleared.
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::Total);
+      Assert.AreEqual(JobWIPMethod.Code,JobTask."WIP Method",'WIP Method is not defaulted correctly when WIP Total is set to Total.');
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::" ");
+      Assert.AreEqual('',JobTask."WIP Method",'WIP Method is not cleared when WIP Total is cleared.');
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE TestFieldWIPMethod@10();
+    VAR
+      JobWIPMethod@1000 : Record 1006;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      // Verify that WIP Method can be changed when WIP-Total is total.
+      JobWIPMethod.FINDFIRST;
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::Total);
+      JobTask.VALIDATE("WIP Method",JobWIPMethod.Code);
+      Assert.AreEqual(JobWIPMethod.Code,JobTask."WIP Method",'WIP Method cant be changed, even if WIP Total is total.');
+
+      // Verify that WIP Method can't be set when WIP-Total is different from Total.
+      JobWIPMethod.FINDLAST;
+      JobTask.VALIDATE("WIP-Total",JobTask."WIP-Total"::" ");
+      ASSERTERROR JobTask.VALIDATE("WIP Method",JobWIPMethod.Code);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE TestFieldRemainingTotalCost@3();
+    VAR
+      JobPlanningLineSet@1001 : Record 1003;
+      RemainingTotalCost@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      JobPlanningLineSet.SETRANGE("Job No.",Job."No.");
+      JobPlanningLineSet.SETRANGE("Job Task No.",JobTask."Job Task No.");
+      IF JobPlanningLineSet.FINDSET THEN
+        REPEAT
+          RemainingTotalCost += JobPlanningLineSet."Remaining Total Cost (LCY)";
+        UNTIL JobPlanningLineSet.NEXT = 0;
+
+      JobTask.CALCFIELDS("Remaining (Total Cost)");
+      Assert.AreEqual(RemainingTotalCost,JobTask."Remaining (Total Cost)",'Remaining (Total Cost) does not have the correct value.');
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE TestFieldRemainingTotalPrice@12();
+    VAR
+      JobPlanningLineSet@1001 : Record 1003;
+      RemainingTotalPrice@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      JobPlanningLineSet.SETRANGE("Job No.",Job."No.");
+      JobPlanningLineSet.SETRANGE("Job Task No.",JobTask."Job Task No.");
+      IF JobPlanningLineSet.FINDSET THEN
+        REPEAT
+          RemainingTotalPrice += JobPlanningLineSet."Remaining Line Amount (LCY)";
+        UNTIL JobPlanningLineSet.NEXT = 0;
+
+      JobTask.CALCFIELDS("Remaining (Total Price)");
+      Assert.AreEqual(
+        RemainingTotalPrice,JobTask."Remaining (Total Price)",'Remaining (Total Price) does not have the correct value.');
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE TestFunctionInitWIPFields@8();
+    VAR
+      JobWIPMethod@1000 : Record 1006;
+      JobWIPTotal@1001 : Record 1021;
+    BEGIN
+      Initialize;
+      SetUp;
+
+      // Test that InitWIPFields initalizes all fields correctly.
+      JobWIPMethod.FINDFIRST;
+      WITH JobTask DO BEGIN
+        "Recognized Sales Amount" := 1;
+        "Recognized Costs Amount" := 1;
+        MODIFY;
+      END;
+
+      WITH JobWIPTotal DO BEGIN
+        INIT;
+        "Job No." := Job."No.";
+        "Job Task No." := JobTask."Job Task No.";
+        "WIP Posting Date" := WORKDATE;
+        "WIP Method" := JobWIPMethod.Code;
+        "Schedule (Total Cost)" := 1;
+        "Schedule (Total Price)" := 1;
+        "Usage (Total Cost)" := 1;
+        "Usage (Total Price)" := 1;
+        "Contract (Total Cost)" := 1;
+        "Contract (Total Price)" := 1;
+        "Contract (Invoiced Price)" := 1;
+        "Contract (Invoiced Cost)" := 1;
+        "WIP Posting Date Filter" := 'test';
+        "WIP Planning Date Filter" := 'test';
+        "Calc. Recog. Costs Amount" := 1;
+        "Calc. Recog. Sales Amount" := 1;
+        "Cost Completion %" := 1;
+        "Invoiced %" := 1;
+        INSERT;
+      END;
+
+      JobWIPTotal.SETRANGE("Job No.",Job."No.");
+      JobWIPTotal.SETRANGE("Job Task No.",JobTask."Job Task No.");
+      JobWIPTotal.SETRANGE("Posted to G/L",FALSE);
+      Assert.IsTrue(JobWIPTotal.FINDFIRST,'Job WIP Total does not exist for the Job Task Line');
+
+      JobTask.InitWIPFields;
+
+      WITH JobTask DO BEGIN
+        Assert.AreEqual(0,"Recognized Sales Amount",'Field initalized wrongly.');
+        Assert.AreEqual(0,"Recognized Costs Amount",'Field initalized wrongly.');
+      END;
+
+      Assert.IsFalse(JobWIPTotal.FINDFIRST,'Job WIP Total does still exist for the Job Task Line');
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE UT_ApplyPurchLineFilters@16();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      Job@1001 : Record 167;
+      JobTask@1000 : Record 1001;
+    BEGIN
+      // [FEATURE] [UT] [Job Task] [Purchase Line]
+      // [SCENARIO 265274] ApplyPurchLineFilters returns PurchaseLine rec filtered for Order, Job No., Job Task No.
+      Initialize;
+
+      LibraryJob.CreateJob(Job);
+      LibraryJob.CreateJobTask(Job,JobTask);
+
+      JobTask.ApplyPurchaseLineFilters(PurchaseLine,JobTask."Job No.",JobTask."Job Task No.");
+
+      Assert.AreEqual(JobTask."Job No.",PurchaseLine.GETFILTER("Job No."),'Filter for Job No. is expected');
+      Assert.AreEqual(JobTask."Job Task No.",PurchaseLine.GETFILTER("Job Task No."),'Filter for Job Task No. is expected');
+      Assert.AreEqual(
+        FORMAT(PurchaseLine."Document Type"::Order),
+        PurchaseLine.GETFILTER("Document Type"),
+        'Filter for Order Document Type is expected');
+    END;
+
+    [Test]
+    PROCEDURE UT_ApplyPurchLineFilters_Totaling@15();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      Job@1000 : Record 167;
+      JobTask@1001 : Record 1001;
+    BEGIN
+      // [FEATURE] [UT] [Job Task] [Purchase Line]
+      // [SCENARIO 265274] ApplyPurchLineFilters returns PurchaseLine rec filtered for Order, Job No., Job Task No. = JobTask.Totaling
+      Initialize;
+
+      LibraryJob.CreateJob(Job);
+      LibraryJob.CreateJobTask(Job,JobTask);
+      JobTask."Job Task Type" := JobTask."Job Task Type"::"End-Total";
+      JobTask.Totaling := LibraryUtility.GenerateGUID;
+      JobTask.MODIFY;
+
+      JobTask.ApplyPurchaseLineFilters(PurchaseLine,JobTask."Job No.",JobTask."Job Task No.");
+
+      Assert.AreEqual(JobTask."Job No.",PurchaseLine.GETFILTER("Job No."),'Filter for Job No. is expected');
+      Assert.AreEqual(JobTask.Totaling,PurchaseLine.GETFILTER("Job Task No."),'Filter for Totaling is expected');
+      Assert.AreEqual(
+        FORMAT(PurchaseLine."Document Type"::Order),
+        PurchaseLine.GETFILTER("Document Type"),
+        'Filter for Order Document Type is expected');
+    END;
+
+    LOCAL PROCEDURE Initialize@9();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"UT T Job Task Line");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"UT T Job Task Line");
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"UT T Job Task Line");
+    END;
+
+    LOCAL PROCEDURE SetUp@1();
+    VAR
+      LibraryJob@1000 : Codeunit 131920;
+    BEGIN
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE("Apply Usage Link",TRUE);
+      Job.MODIFY;
+
+      LibraryJob.CreateJobTask(Job,JobTask);
+
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+    END;
+
+    LOCAL PROCEDURE TearDown@2();
+    BEGIN
+      CLEAR(Job);
+      CLEAR(JobTask);
+      CLEAR(JobPlanningLine);
+      ASSERTERROR ERROR(Text001);
+      IsInitialized := FALSE;
+    END;
+
+    LOCAL PROCEDURE MockWIPEntry@45(JobNo@1001 : Code[20]);
+    VAR
+      JobWIPEntry@1000 : Record 1004;
+    BEGIN
+      WITH JobWIPEntry DO BEGIN
+        "Entry No." := LibraryUtility.GetNewRecNo(JobWIPEntry,FIELDNO("Entry No."));
+        "Job No." := JobNo;
+        INSERT;
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,115 @@
+﻿OBJECT Page 5407569 Free Text Attributes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Freitextattribute;
+               ENU=Free Text Attributes];
+    SourceTable=Table5407552;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079210 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079211 ;1   ;ActionGroup;
+                      Name=Master Data;
+                      CaptionML=[DEU=Stammdaten;
+                                 ENU=Master Data] }
+      { 5079212 ;2   ;Action    ;
+                      Name=Translations;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Translations;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                               BEGIN
+                                 WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Free Text Attribute",
+                                                                            Code,
+                                                                            '',
+                                                                            '',
+                                                                            '',
+                                                                            FALSE,
+                                                                            TRUE,
+                                                                            FIELDNO(Description));
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50003   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50000   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Function] }
+      { 50001   ;2   ;Action    ;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      RunObject=XMLport 5407546;
+                      Image=XMLFile }
+    }
+  }
+  CONTROLS
+  {
+    { 5079207;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079206;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Description;
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50001 : Codeunit 5407544;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Free Text Attribute",
+                                                                      Code,
+                                                                      '',
+                                                                      '',
+                                                                      '',
+                                                                      FALSE,
+                                                                      TRUE,
+                                                                      FIELDNO(Description));
+
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Sort Order" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV CLI 18.12.15 Action Export -> XMLport geändert
+    }
+    END.
+  }
+}
+

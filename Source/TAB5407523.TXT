@@ -1,0 +1,49 @@
+﻿OBJECT Table 5407523 Item Variant Statistic Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,Search;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelvarianten;
+               ENU=Item Variants];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 3   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 4   ;   ;Temp. Quantity      ;Decimal       ;CaptionML=[DEU=Temp. Menge;
+                                                              ENU=Temp. Quantity] }
+    { 10  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Variant Code,Location Code     ;SumIndexFields=Temp. Quantity;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 17.07.14
+    }
+    END.
+  }
+}
+

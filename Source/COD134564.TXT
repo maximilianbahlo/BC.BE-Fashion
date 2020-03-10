@@ -1,0 +1,976 @@
+﻿OBJECT Codeunit 134564 ERM Insert Std. Purch. Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase] [Standard Lines]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUTUtility@1001 : Codeunit 131008;
+      LibraryVariableStorage@1006 : Codeunit 131004;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryPurchase@1209 : Codeunit 130512;
+      ValueMustExistMsg@1007 : TextConst 'ENU=%1 must exist.';
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      LibraryNotificationMgt@1008 : Codeunit 132222;
+      isInitialized@1009 : Boolean;
+      InvalidNotificationIdMsg@1011 : TextConst 'ENU=Invalid notification ID';
+      RefDocType@1010 : 'Quote,Order,Invoice,Credit Memo';
+      RefMode@1004 : 'Manual,Automatic,Always Ask';
+      FieldNotVisibleErr@1005 : TextConst 'ENU=Field must be visible.';
+
+    [Test]
+    PROCEDURE BuyFromVendNoManualPurchaseQuote@1109();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Quote]
+      // [SCENARIO] Purch lines are not created on quote validate Buy-from Vendor No. when where Insert Rec. Lines On Quotes = Manual
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Quotes = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Quote,RefMode::Manual);
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAutomaticPurchaseQuote@1105();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Quote]
+      // [SCENARIO] Standard codes notification created on quote validate Buy-from Vendor No. when Insert Rec. Lines On Quotes = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Quotes = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Quote,RefMode::Automatic);
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAlwaysAskPurchaseQuote@1000();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Quote]
+      // [SCENARIO] Standard codes notification created on quote validate Buy-from Vendor No. when Insert Rec. Lines On Quotes = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Quotes = "Always Ask"
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Quote,RefMode::"Always Ask");
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoWithoutPurchCodeQuote@1015();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Quote]
+      // [SCENARIO] Purch lines are not created on quote validate Buy-from Vendor No. for vendor without Standard Purchase Codes
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardVendorPurchaseCodesCancelModalPageHandler)]
+    PROCEDURE BuyFromVendNoAutomaticPurchCodesCancelQuote@1018();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      StandardCodesMgt@1001 : Codeunit 170;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Quote]
+      // [SCENARIO] There is no purchase standard codes notification on quote validate Buy-from Vendor No. for vendor with multiple Standard Purchase Codes when Insert Rec. Lines On Quotes = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [GIVEN] Set "Buy-from Vendor No." = VEND
+      UpdatePurchHeaderBuyFromVendorNo(PurchaseHeader,VendorNo);
+
+      // [GIVEN] Create multiple standard purchase codes where Insert Rec. Lines On Quotes = Automatic
+      CreateMultipleStandardVendorPurchaseCodesForVendor(RefDocType::Quote,RefMode::Automatic,VendorNo);
+
+      // [WHEN] Function GetPurchRecurringLines is being run and push Cancel button in the lookup list of standard codes
+      StandardCodesMgt.GetPurchRecurringLines(PurchaseHeader);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardVendorPurchaseCodesCancelModalPageHandler)]
+    PROCEDURE BuyFromVendNoAlwaysAskPurchCodesCancelQuote@1016();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      StandardCodesMgt@1003 : Codeunit 170;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Always Ask mode] [Quote]
+      // [SCENARIO] There is no purchase standard codes notification on quote validate Buy-from Vendor No. for vendor with multiple Standard Purchase Codes when Insert Rec. Lines On Quotes = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+
+      // [GIVEN] Set "Buy-from Vendor No." = VEND
+      UpdatePurchHeaderBuyFromVendorNo(PurchaseHeader,VendorNo);
+
+      // [GIVEN] Create multiple standard purchase codes where Insert Rec. Lines On Quotes = "Always Ask"
+      CreateMultipleStandardVendorPurchaseCodesForVendor(RefDocType::Quote,RefMode::"Always Ask",VendorNo);
+
+      // [WHEN] Function GetPurchRecurringLines is being run and push Cancel button in the lookup list of standard codes
+      StandardCodesMgt.GetPurchRecurringLines(PurchaseHeader);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardVendorPurchaseCodesModalPageHandler)]
+    PROCEDURE BuyFromVendNoAutomaticMultiplePurchCodesQuote@1037();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      StandardCodesMgt@1001 : Codeunit 170;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Quote]
+      // [SCENARIO] Purch lines created by GetPurchRecurringLines for vendor with multiple Standard Purchase Codes when Insert Rec. Lines On Quotes = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+      // [GIVEN] Set "Buy-from Vendor No." = VEND
+      UpdatePurchHeaderBuyFromVendorNo(PurchaseHeader,VendorNo);
+      // [GIVEN] Create multiple standard purchase codes where Insert Rec. Lines On Quotes = Automatic
+      CreateMultipleStandardVendorPurchaseCodesForVendor(RefDocType::Quote,RefMode::Automatic,VendorNo);
+      // [WHEN] StandardCodesMgt.GetPurchRecurringLines is being run
+      StandardCodesMgt.GetPurchRecurringLines(PurchaseHeader);
+
+      // [THEN] Purch line created with Item from standard purchase code
+      VerifyPurchaseLine(PurchaseHeader);
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardVendorPurchaseCodesModalPageHandler)]
+    PROCEDURE BuyFromVendNoAlwaysAskMultiplePurchCodesQuote@1039();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      StandardCodesMgt@1001 : Codeunit 170;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Always Ask mode] [Quote]
+      // [SCENARIO] Purch lines created on quote validate Buy-from Vendor No. for vendor with multiple Standard Purchase Codes when Insert Rec. Lines On Quotes = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch quote
+      CreatePurchQuote(PurchaseHeader);
+      // [GIVEN] Set "Buy-from Vendor No." = VEND
+      UpdatePurchHeaderBuyFromVendorNo(PurchaseHeader,VendorNo);
+      // [GIVEN] Create multiple standard purchase codes where Insert Rec. Lines On Quotes = "Always Ask"
+      CreateMultipleStandardVendorPurchaseCodesForVendor(RefDocType::Quote,RefMode::"Always Ask",VendorNo);
+
+      // [WHEN] StandardCodesMgt.GetPurchRecurringLines is being run
+      StandardCodesMgt.GetPurchRecurringLines(PurchaseHeader);
+
+      // [THEN] Purch line created with Item from standard purchase code
+      VerifyPurchaseLine(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoManualPurchaseOrder@1108();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Order]
+      // [SCENARIO] Purch lines are not created on order validate Buy-from Vendor No. when Insert Rec. Lines On Orders = Manual
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Orders = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Manual);
+      // [GIVEN] Create new purch order
+      CreatePurchOrder(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAutomaticPurchaseOrder@1104();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order]
+      // [SCENARIO] Standard codes notification created on order validate Buy-from Vendor No. when Insert Rec. Lines On Orders = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Orders = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Automatic);
+      // [GIVEN] Create new purch order
+      CreatePurchOrder(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAlwaysAskPurchaseOrder@1001();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Order]
+      // [SCENARIO] Standard codes notification created on order validate Buy-from Vendor No. when Insert Rec. Lines On Orders = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Orders = "Always Ask"
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::"Always Ask");
+      // [GIVEN] Create new purch order
+      CreatePurchOrder(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoWithoutPurchCodeOrder@1011();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order]
+      // [SCENARIO] Purch lines are not created on order validate Buy-from Vendor No. for vendor without Standard Purchase Codes
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch order
+      CreatePurchOrder(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoManualPurchaseInvoice@1107();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Invoice]
+      // [SCENARIO] Purch lines are not created on invoice validate Buy-from Vendor No. when Insert Rec. Lines On Invoices = Manual
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Invoices = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Invoice,RefMode::Manual);
+      // [GIVEN] Create new purch invoice
+      CreatePurchInvoice(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAutomaticPurchaseInvoice@1103();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Invoice]
+      // [SCENARIO] Standard codes notification created on invoice validate Buy-from Vendor No. when Insert Rec. Lines On Invoices = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Invoices = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Invoice,RefMode::Automatic);
+      // [GIVEN] Create new purch invoice
+      CreatePurchInvoice(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAlwaysAskPurchaseInvoice@1002();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Invoice]
+      // [SCENARIO] Standard codes notification created on invoice validate Buy-from Vendor No. when Insert Rec. Lines On Invoices = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Invoices = "Always Ask"
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Invoice,RefMode::"Always Ask");
+      // [GIVEN] Create new purch invoice
+      CreatePurchInvoice(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoWithoutPurchCodeInvoice@1026();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Invoice]
+      // [SCENARIO] Purch lines are not created on invoice validate Buy-from Vendor No. for vendor without Standard Purchase Codes
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch code
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch invoice
+      CreatePurchInvoice(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoManualPurchaseCrMemo@1106();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Credit Memo]
+      // [SCENARIO] Purch lines are not created on cr memo validate Buy-from Vendor No. when Insert Rec. Lines On Cr. Memos = Manual
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Cr. Memos = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::"Credit Memo",RefMode::Manual);
+      // [GIVEN] Create new purch credit memo
+      CreatePurchCrMemo(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAutomatiPurchaseCrMemo@1102();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Credit Memo]
+      // [SCENARIO] Standard codes notification created on cr memo validate Buy-from Vendor No. when Insert Rec. Lines On Cr. Memos = Automatic
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Cr. Memos = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::"Credit Memo",RefMode::Automatic);
+      // [GIVEN] Create new purch credit memo
+      CreatePurchCrMemo(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoAlwaysAskPurchaseCrMemo@1003();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Credit Memo]
+      // [SCENARIO] Standard codes notification created on cr memo validate Buy-from Vendor No. when Insert Rec. Lines On Cr. Memos = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Cr. Memos = "Always Ask"
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::"Credit Memo",RefMode::"Always Ask");
+      // [GIVEN] Create new purch credit memo
+      CreatePurchCrMemo(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification created
+      VerifyPurchStdCodesNotification(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoWithoutPurchCodeCrMemo@1032();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Credit Memo]
+      // [SCENARIO] Purch lines are not created on cr memo validate Buy-from Vendor No. for vendor without Standard Purchase Codes
+      Initialize;
+
+      // [GIVEN] Vendor VEND without standard purch codes
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      // [GIVEN] Create new purch credit memo
+      CreatePurchCrMemo(PurchaseHeader);
+
+      // [WHEN] Set "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] There is no purchase standard codes notification
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdPurchLinesWhenCreateNewPurchaseOrderFromVendorList@1066();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorList@1001 : TestPage 27;
+      PurchaseOrder@1002 : TestPage 50;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Order]
+      // [SCENARIO 211206] Purchase Line from Std. Purchase Codes should be added when new Purchase Order is created from Vendor List
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Orders = Automatic
+      Vendor.GET(GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Automatic));
+
+      // [GIVEN] Vendor List on vendor "V" record
+      VendorList.OPENEDIT;
+      VendorList.GOTORECORD(Vendor);
+
+      // [GIVEN] Perform page action: New Purchase Document -> Purchase Order
+      PurchaseOrder.TRAP;
+      VendorList.NewPurchaseOrder.INVOKE;
+
+      // [WHEN] Activate "Buy-from Vendor No." field
+      PurchaseOrder."Buy-from Vendor No.".ACTIVATE;
+      PurchaseOrder.PurchLines.FIRST;
+
+      // [THEN] Standard purchase code notification created
+      // Verify only notification ID due to test limitations
+      VerifyPurchStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdPurchLinesWhenCreateNewPurchaseInvoiceFromVendorList@1077();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorList@1001 : TestPage 27;
+      PurchaseInvoice@1002 : TestPage 51;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Invoice]
+      // [SCENARIO 211206] Purchase Line from Std. Purchase Codes should be added when new Purchase Invoice is created from Vendor List
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Invoices = Automatic
+      Vendor.GET(GetNewVendNoWithStandardPurchCode(RefDocType::Invoice,RefMode::Automatic));
+
+      // [GIVEN] Vendor List on vendor "V" record
+      VendorList.OPENEDIT;
+      VendorList.GOTORECORD(Vendor);
+
+      // [GIVEN] Perform page action: New Purchase Document -> Purchase Invoice
+      PurchaseInvoice.TRAP;
+      VendorList.NewPurchaseInvoice.INVOKE;
+
+      // [WHEN] Activate "Buy-from Vendor No." field
+      PurchaseInvoice."Buy-from Vendor No.".ACTIVATE;
+
+      // [THEN] Standard purchase code notification created
+      // Verify only notification ID due to test limitations
+      VerifyPurchStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdPurchLinesWhenCreateNewPurchaseQuoteFromVendorList@1078();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorList@1001 : TestPage 27;
+      PurchaseQuote@1002 : TestPage 49;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Quote]
+      // [SCENARIO 211206] Purchase Line from Std. Purchase Codes should be added when new Purchase Quote is created from Vendor List
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Quotes = Automatic
+      Vendor.GET(GetNewVendNoWithStandardPurchCode(RefDocType::Quote,RefMode::Automatic));
+
+      // [GIVEN] Vendor List on vendor "V" record
+      VendorList.OPENEDIT;
+      VendorList.GOTORECORD(Vendor);
+
+      // [GIVEN] Perform page action: New Purchase Document -> Purchase Quote
+      PurchaseQuote.TRAP;
+      VendorList.NewPurchaseQuote.INVOKE;
+
+      // [WHEN] Activate "Buy-from Vendor No." field
+      PurchaseQuote."Buy-from Vendor No.".ACTIVATE;
+
+      // [THEN] Standard purchase code notification created
+      // Verify only notification ID due to test limitations
+      VerifyPurchStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdPurchLinesWhenCreateNewPurchaseCreditMemoFromVendorList@1079();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorList@1001 : TestPage 27;
+      PurchaseCreditMemo@1002 : TestPage 52;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Credit Memo]
+      // [SCENARIO 211206] Purchase Line from Std. Purchase Codes should be added when new Purchase Credit Memo is created from Vendor List
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Cr. Memos = Automatic
+      Vendor.GET(GetNewVendNoWithStandardPurchCode(RefDocType::"Credit Memo",RefMode::Automatic));
+
+      // [GIVEN] Vendor List on vendor "V" record
+      VendorList.OPENEDIT;
+      VendorList.GOTORECORD(Vendor);
+
+      // [GIVEN] Perform page action: New Purchase Document -> Purchase Credit Memo
+      PurchaseCreditMemo.TRAP;
+      VendorList.NewPurchaseCrMemo.INVOKE;
+
+      // [WHEN] Activate "Buy-from Vendor No." field
+      PurchaseCreditMemo."Buy-from Vendor No.".ACTIVATE;
+
+      // [THEN] Standard purchase code notification created
+      // Verify only notification ID due to test limitations
+      VerifyPurchStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE GetRecurringLinesForTempTable@1();
+    VAR
+      TempPurchaseHeader@1001 : TEMPORARY Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Invoice]
+      // [SCENARIO] Standard purchase code notification is not created for temporary Purchase Header table
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purch code where Insert Rec. Lines On Invoices = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Invoice,RefMode::Automatic);
+
+      // [GIVEN] New purchase invoice temporary record
+      CreatePurchInvoice(TempPurchaseHeader);
+
+      // [WHEN] Set Sell-to Vendor No. = CUST
+      TempPurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification is not created
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE StandardVendorPurchaseCodesFieldsVisibleForSuiteAppArea@4();
+    VAR
+      StandardVendorPurchaseCodes@1000 : TestPage 178;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Standard Vendor Purchase Codes new fields are visible for application area #Suite
+
+      // [GIVEN] Enable #suite application area
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      // [WHEN] Open page Standard Vendor Purchase Codes
+      StandardVendorPurchaseCodes.OPENEDIT;
+
+      // [THEN] Fields "Insert Rec Lines On..." are visible
+      Assert.IsTrue(StandardVendorPurchaseCodes."Insert Rec. Lines On Quotes".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardVendorPurchaseCodes."Insert Rec. Lines On Orders".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardVendorPurchaseCodes."Insert Rec. Lines On Invoices".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardVendorPurchaseCodes."Insert Rec. Lines On Cr. Memos".VISIBLE,FieldNotVisibleErr);
+
+      // TearDown
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE BuyFromVendNoAutomaticPurchOrderWhenDocumentNoEmpty@5();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order] [UT]
+      // [SCENARIO] Standard codes notification created on order page validate Buy-from Vendor No. when Insert Rec. Lines On Orders = Automatic and document number is empty
+      // Testpage functionality does not allow to reproduce this scenario, this is why mocking used instead
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purchase code where Insert Rec. Lines On Orders = Automatic
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Automatic);
+
+      // [GIVEN] Create new purchase order with empty document number
+      PurchaseHeader.INIT;
+      PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+
+      // [GIVEN] Specify "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [WHEN] Order is being inserted
+      PurchaseHeader.INSERT(TRUE);
+
+      // [THEN] Standard purchase code notification created
+      Assert.AreEqual(PurchaseHeader."Document Type",LibraryVariableStorage.DequeueInteger,'Unexpected document type');
+      Assert.AreEqual(PurchaseHeader."No.",LibraryVariableStorage.DequeueText,'Unexpected document type');
+
+      LibraryNotificationMgt.RecallNotificationsForRecord(PurchaseHeader);
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoPurchBlanketOrder@9();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      VendorNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Blanket Order] [UT]
+      // [SCENARIO 283678] Standard codes notification is not created for blanket order
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purchase code where Insert Rec. Lines On Orders = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Manual);
+
+      // [GIVEN] Create new purchase blanket order
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Blanket Order");
+
+      // [GIVEN] Specify "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification is not created
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE BuyFromVendNoPurchReturnOrder@19();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      VendorNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Return Order] [UT]
+      // [SCENARIO 283678] Standard codes notification is not created for return order
+      Initialize;
+
+      // [GIVEN] Vendor VEND with standard purchase code where Insert Rec. Lines On Orders = Manual
+      VendorNo := GetNewVendNoWithStandardPurchCode(RefDocType::Order,RefMode::Manual);
+
+      // [GIVEN] Create new purchase return order
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Return Order");
+
+      // [GIVEN] Specify "Buy-from Vendor No." = VEND
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+
+      // [THEN] Standard purchase code notification is not created
+      VerifyNoPurchStdCodesNotification;
+    END;
+
+    LOCAL PROCEDURE Initialize@1019();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+      LibraryNotificationMgt@1001 : Codeunit 132222;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Insert Std. Purch. Lines");
+      LibraryVariableStorage.Clear;
+      LibraryPurchase.DisableWarningOnCloseUnpostedDoc;
+      LibraryNotificationMgt.ClearTemporaryNotificationContext;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Insert Std. Purch. Lines");
+
+      LibraryERMCountryData.CreateVATData;
+      isInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Insert Std. Purch. Lines");
+    END;
+
+    LOCAL PROCEDURE CreateMultipleStandardVendorPurchaseCodesForVendor@1024(DocType@1003 : Option;Mode@1002 : Integer;VendorNo@1001 : Code[20]);
+    VAR
+      i@1004 : Integer;
+    BEGIN
+      FOR i := 1 TO LibraryRandom.RandIntInRange(2,5) DO
+        CreateNewStandardVendorPurhcaseCodeForVendor(DocType,Mode,VendorNo);
+    END;
+
+    LOCAL PROCEDURE CreateNewStandardVendorPurhcaseCodeForVendor@2(DocType@1002 : Option;Mode@1001 : Integer;VendorNo@1003 : Code[20]);
+    VAR
+      StandardVendorPurchaseCode@1004 : Record 175;
+    BEGIN
+      StandardVendorPurchaseCode.INIT;
+      StandardVendorPurchaseCode."Vendor No." := VendorNo;
+      StandardVendorPurchaseCode.Code := CreateStandardPurchaseCodeWithItemLine;
+      CASE DocType OF
+        RefDocType::Quote:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Quotes" := Mode;
+        RefDocType::Order:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Orders" := Mode;
+        RefDocType::Invoice:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Invoices" := Mode;
+        RefDocType::"Credit Memo":
+          StandardVendorPurchaseCode."Insert Rec. Lines On Cr. Memos" := Mode;
+      END;
+      StandardVendorPurchaseCode.INSERT;
+      LibraryVariableStorage.Enqueue(StandardVendorPurchaseCode.Code);  // Enqueue value for StandardVendorPurchaseCodesModalPageHandler or StandardVendorPurchaseCodesCancelModalPageHandler.
+    END;
+
+    LOCAL PROCEDURE CreateStandardPurchaseCode@1042() : Code[10];
+    VAR
+      StandardPurchaseCode@1000 : Record 173;
+    BEGIN
+      LibraryPurchase.CreateStandardPurchaseCode(StandardPurchaseCode);
+      EXIT(StandardPurchaseCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeader@1115(VAR PurchaseHeader@1000 : Record 38;DocumentType@1002 : Option);
+    BEGIN
+      PurchaseHeader."Document Type" := DocumentType;
+      PurchaseHeader."No." := LibraryUTUtility.GetNewCode;
+      PurchaseHeader."Document Date" := WORKDATE;
+      PurchaseHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchQuote@6(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Quote);
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrder@21(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order);
+    END;
+
+    LOCAL PROCEDURE CreatePurchInvoice@3(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice);
+    END;
+
+    LOCAL PROCEDURE CreatePurchCrMemo@17(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo");
+    END;
+
+    LOCAL PROCEDURE CreateStandardPurchaseCodeWithItemLine@1110() : Code[10];
+    VAR
+      StandardPurchaseLine@1000 : Record 174;
+      LibraryInventory@1001 : Codeunit 132201;
+    BEGIN
+      StandardPurchaseLine."Standard Purchase Code" := CreateStandardPurchaseCode;
+      StandardPurchaseLine.Type := StandardPurchaseLine.Type::Item;
+      StandardPurchaseLine."No." := LibraryInventory.CreateItemNo;
+      StandardPurchaseLine.Quantity := LibraryRandom.RandDec(10,2);
+      StandardPurchaseLine.INSERT;
+      EXIT(StandardPurchaseLine."Standard Purchase Code");
+    END;
+
+    LOCAL PROCEDURE FilterOnPurchaseLine@1043(VAR PurchaseLine@1000 : Record 39;PurchaseHeader@1001 : Record 38);
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE FindStandardPurchaseLine@1044(VAR StandardPurchaseLine@1000 : Record 174;VendorNo@1002 : Code[20]);
+    VAR
+      StandardVendorPurchaseCode@1001 : Record 175;
+    BEGIN
+      StandardVendorPurchaseCode.SETRANGE("Vendor No.",VendorNo);
+      StandardVendorPurchaseCode.FINDFIRST;
+      StandardPurchaseLine.SETRANGE("Standard Purchase Code",StandardVendorPurchaseCode.Code);
+      StandardPurchaseLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GetNewVendNoWithStandardPurchCode@1063(DocType@1002 : Option;Mode@1000 : Integer) : Code[20];
+    VAR
+      StandardVendorPurchaseCode@1001 : Record 175;
+    BEGIN
+      StandardVendorPurchaseCode.INIT;
+      StandardVendorPurchaseCode."Vendor No." := LibraryPurchase.CreateVendorNo;
+      StandardVendorPurchaseCode.Code := CreateStandardPurchaseCodeWithItemLine;
+      CASE DocType OF
+        RefDocType::Quote:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Quotes" := Mode;
+        RefDocType::Order:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Orders" := Mode;
+        RefDocType::Invoice:
+          StandardVendorPurchaseCode."Insert Rec. Lines On Invoices" := Mode;
+        RefDocType::"Credit Memo":
+          StandardVendorPurchaseCode."Insert Rec. Lines On Cr. Memos" := Mode;
+      END;
+      StandardVendorPurchaseCode.INSERT;
+
+      LibraryVariableStorage.Enqueue(StandardVendorPurchaseCode.Code);  // Enqueue value for StandardVendorPurchaseCodesPageHandler or StandardVendorPurchaseCodesCancelPageHandler.
+      EXIT(StandardVendorPurchaseCode."Vendor No.")
+    END;
+
+    LOCAL PROCEDURE UpdatePurchHeaderBuyFromVendorNo@28(VAR PurchaseHeader@1000 : Record 38;VendorNo@1001 : Code[20]);
+    BEGIN
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
+      PurchaseHeader.MODIFY;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseLine@1025(PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchaseLine@1002 : Record 39;
+      StandardPurchaseLine@1004 : Record 174;
+    BEGIN
+      FilterOnPurchaseLine(PurchaseLine,PurchaseHeader);
+      Assert.IsTrue(PurchaseLine.FINDFIRST,STRSUBSTNO(ValueMustExistMsg,PurchaseLine.TABLECAPTION));
+      FindStandardPurchaseLine(StandardPurchaseLine,PurchaseLine."Buy-from Vendor No.");
+      PurchaseLine.TESTFIELD("No.",StandardPurchaseLine."No.");
+      PurchaseLine.TESTFIELD(Quantity,StandardPurchaseLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyNoPurchStdCodesNotification@20();
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      StandardCodesMgt@1002 : Codeunit 170;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      TempNotificationContext.SETRANGE("Notification ID",StandardCodesMgt.GetPurchRecurringLinesNotificationId);
+      Assert.RecordIsEmpty(TempNotificationContext);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchStdCodesNotification@13(PurchaseHeader@1000 : Record 38);
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      StandardCodesMgt@1004 : Codeunit 170;
+      NotificationLifecycleMgt@1005 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      TempNotificationContext.SETRANGE("Record ID",PurchaseHeader.RECORDID);
+      Assert.IsTrue(TempNotificationContext.FINDFIRST,'Notification not found');
+      Assert.AreEqual(
+        StandardCodesMgt.GetPurchRecurringLinesNotificationId,
+        TempNotificationContext."Notification ID",
+        InvalidNotificationIdMsg);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchStdCodesNotificationId@36();
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      StandardCodesMgt@1004 : Codeunit 170;
+      NotificationLifecycleMgt@1005 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      Assert.AreEqual(
+        StandardCodesMgt.GetPurchRecurringLinesNotificationId,
+        TempNotificationContext."Notification ID",
+        InvalidNotificationIdMsg);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE StandardVendorPurchaseCodesModalPageHandler@1046(VAR StandardVendorPurchaseCodes@1000 : TestPage 178);
+    VAR
+      Code@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(Code);
+      StandardVendorPurchaseCodes.FILTER.SETFILTER(Code,Code);
+      StandardVendorPurchaseCodes.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE StandardVendorPurchaseCodesCancelModalPageHandler@1130(VAR StandardVendorPurchaseCodes@1000 : TestPage 178);
+    BEGIN
+      StandardVendorPurchaseCodes.CANCEL.INVOKE;
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendNotificationHandler@7(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      EVALUATE(PurchaseHeader."Document Type",Notification.GETDATA(PurchaseHeader.FIELDNAME("Document Type")));
+      PurchaseHeader."No." := Notification.GETDATA(PurchaseHeader.FIELDNAME("No."));
+      LibraryVariableStorage.Enqueue(PurchaseHeader."Document Type");
+      LibraryVariableStorage.Enqueue(PurchaseHeader."No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

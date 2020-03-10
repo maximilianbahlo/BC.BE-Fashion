@@ -1,0 +1,83 @@
+﻿OBJECT Table 5079421 Report PDF Path Storage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EMail;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Report ID");
+             END;
+
+    CaptionML=[DEU=Report PDF Pfad;
+               ENU=Report PDF Path Storage];
+    LookupPageID=Page5232565;
+    DrillDownPageID=Page5232565;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Report ID           ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Report),
+                                                                                           Object ID=FIELD(Report ID));
+                                                   CaptionML=[DEU=Berichts ID;
+                                                              ENU=Report ID];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Report Name         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObj."Object Name" WHERE (Object Type=CONST(Report),
+                                                                                                  Object ID=FIELD(Report ID)));
+                                                   CaptionML=[DEU=Berichtsname;
+                                                              ENU=Report Name];
+                                                   Editable=No }
+    { 3   ;   ;Storage Mask        ;Text250       ;OnValidate=VAR
+                                                                Text001_L@1119402000 : TextConst 'DEU=Das erste Zeichen darf kein "\" sein.;ENU=First character must not be "\".';
+                                                              BEGIN
+                                                                IF "Storage Mask" <> '' THEN BEGIN
+                                                                  CheckStr("Storage Mask");
+
+                                                                  IF STRPOS("Storage Mask",'\') = 1 THEN
+                                                                    ERROR(Text001_L);
+                                                                  IF COPYSTR("Storage Mask",STRLEN("Storage Mask")) <> '\' THEN
+                                                                    "Storage Mask" := "Storage Mask" + '\';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ablagemaske;
+                                                              ENU=Storage Mask] }
+    { 5   ;   ;Filename Mask       ;Text150       ;OnValidate=BEGIN
+                                                                CheckStr("Filename Mask");
+                                                              END;
+
+                                                   CaptionML=[DEU=Dateinamenmaske;
+                                                              ENU=Filename Mask] }
+  }
+  KEYS
+  {
+    {    ;Report ID                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CheckStr@1119402000(StrToCheck_P@1119402000 : Text[250]);
+    VAR
+      Text001_L@1119402001 : TextConst 'DEU=Folgende Zeichen dürfen nicht verwendet werden: "äÄöÖüÜ".;ENU=" Do not use following characters: ""äÄöÖüÜ""."';
+    BEGIN
+      IF (STRPOS(StrToCheck_P,'ä') <> 0) OR
+         (STRPOS(StrToCheck_P,'Ä') <> 0) OR
+         (STRPOS(StrToCheck_P,'ö') <> 0) OR
+         (STRPOS(StrToCheck_P,'Ö') <> 0) OR
+         (STRPOS(StrToCheck_P,'ü') <> 0) OR
+         (STRPOS(StrToCheck_P,'Ü') <> 0)
+      THEN
+        ERROR(Text001_L);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

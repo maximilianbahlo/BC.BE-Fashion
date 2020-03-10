@@ -1,0 +1,25 @@
+﻿OBJECT Codeunit 5407756 T_5065_InteractionLogEntry_EH2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.04.19;
+    Time=14:56:13;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 23.04.19 Objekt angelegt
+    }
+    END.
+  }
+}
+

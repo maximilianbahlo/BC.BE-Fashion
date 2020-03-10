@@ -1,0 +1,489 @@
+﻿OBJECT Table 5407531 Phys. Inventory Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=12:04:41;
+    Version List=FN11.02,INV;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               "Last Modification Date" := WORKDATE;
+               "Last Modification Time" := TIME;
+               "Last Modification by User" := USERID;
+             END;
+
+    OnDelete=VAR
+               ItemJournalBatch_LT@1000000000 : Record 233;
+               InventoryControl_LT@1117300000 : Record 5407533;
+               PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
+             BEGIN
+               IF CurrFieldNo <> 0 THEN BEGIN
+                 TESTFIELD("Phys. Inventory Posted",FALSE);
+               END;
+
+               IF ItemJournalBatch_LT.GET("Journal Template Name","Journal Batch Name") THEN
+                 ItemJournalBatch_LT.DELETE(TRUE);
+
+               InventoryControl_LT.RESET;
+               InventoryControl_LT.SETRANGE("Location Code","Location Code");
+               InventoryControl_LT.SETRANGE("Phys. Inventory Date","Phys. Inventory Date");
+               InventoryControl_LT.SETRANGE("Phys. Inventory Date Precision","Phys. Inventory Date Precision");
+               InventoryControl_LT.SETRANGE("Phys. Inventory Type","Phys. Inventory Type");
+               InventoryControl_LT.DELETEALL;
+
+               //BEDAV SF 29.03.15 ...
+               CLEAR(PhysInventoryMgt_LC);
+               PhysInventoryMgt_LC.DeletePhysInvtOrderByInvtMgt(Rec);
+               //... BEDAV SF 29.03.15
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text004_G);
+
+               TESTFIELD("Phys. Inventory Posted",FALSE);
+               IF "Journal Created" THEN
+                 ERROR(Text003_G,FORMAT(xRec."Phys. Inventory Type"),"Journal Batch Name",xRec."Location Code",xRec."Phys. Inventory Date");
+             END;
+
+    CaptionML=[DEU=Inventurterminverwaltung;
+               ENU=Phys. Inventory Management];
+    Description=FN,INV;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   OnValidate=VAR
+                                                                Location_LT@1000000002 : Record 14;
+                                                              BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                IF Location_LT.GET("Location Code") THEN BEGIN
+                                                                  IF Location_LT."Use As In-Transit" THEN
+                                                                    "In-Transit" := TRUE
+                                                                  ELSE
+                                                                    "In-Transit" := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Location Name       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Location.Name WHERE (Code=FIELD(Location Code)));
+                                                   CaptionML=[DEU=Lagerortname;
+                                                              ENU=Location Name];
+                                                   Description=USC 19.03.15;
+                                                   Editable=No }
+    { 4   ;   ;Phys. Inventory Date;Date          ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurstichtag;
+                                                              ENU=Phys. Inventory Date];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Phys. Inventory Date Precision;Option;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurstichtagspräzision;
+                                                              ENU=Phys. Inventory Date Precision];
+                                                   OptionCaptionML=[DEU=" ,Morgens,Abends";
+                                                                    ENU=" ,Morning,Evening"];
+                                                   OptionString=[ ,Morning,Evening] }
+    { 6   ;   ;Phys. Inventory Type;Option        ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurart;
+                                                              ENU=Phys. Inventory Type];
+                                                   OptionCaptionML=[DEU=Inventur,Bestandsabgleich;
+                                                                    ENU=Phys. Inventory,Inventory Adjustment];
+                                                   OptionString=Phys. Inventory,Inventory Adjustment }
+    { 7   ;   ;Phys. Inventory Posted;Boolean     ;CaptionML=[DEU=Inventur gebucht;
+                                                              ENU=Phys. Inventory Posted];
+                                                   Editable=No }
+    { 9   ;   ;Phys. Inventory Expected;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Journal Line"."Qty. (Calculated)" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                  Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                  Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                  Phys. Inventory=CONST(Yes)));
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurmenge erwartet;
+                                                              ENU=Phys. Inventory Expected];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 10  ;   ;Journal Template Name;Code10       ;TableRelation="Item Journal Template";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   Editable=No }
+    { 11  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 12  ;   ;Journal Created     ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buch.-Blatt errichtet;
+                                                              ENU=Journal Created];
+                                                   Editable=No }
+    { 13  ;   ;Phys. Inventory Date Confirmed;Boolean;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                {
+                                                                IF "Phys. Inventory Date Confirmed" AND
+                                                                   ("Phys. Inventory Type" = "Phys. Inventory Type"::"Inventory Adjustment")
+                                                                THEN BEGIN
+                                                                  TESTFIELD("Brand Filter");
+                                                                END;
+                                                                }
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurstichtag bestätigt;
+                                                              ENU=Phys. Inventory Date Confirmed] }
+    { 14  ;   ;Brand Filter        ;Code10        ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                TESTFIELD("Phys. Inventory Type","Phys. Inventory Type"::"Inventory Adjustment");
+                                                              END;
+
+                                                   CaptionML=[DEU=Markenfilter;
+                                                              ENU=Brand Filter] }
+    { 15  ;   ;Document No.        ;Code20        ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Description=10 -> 20 }
+    { 16  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20 }
+    { 17  ;   ;POS Data imported   ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zählmenge eingetragen;
+                                                              ENU=POS Data imported];
+                                                   Description=BEDAV OL CZ 06.08.14 Caption angepasst }
+    { 18  ;   ;Has Error           ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error];
+                                                   Editable=No }
+    { 19  ;   ;In-Transit          ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Transitlagerort;
+                                                              ENU=In-Transit];
+                                                   Editable=No }
+    { 20  ;   ;Phys. Inventory Actual;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Journal Line"."Qty. (Phys. Inventory)" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                       Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                       Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                       Phys. Inventory=CONST(Yes)));
+                                                   CaptionML=[DEU=Inventurmenge tatsächlich;
+                                                              ENU=Phys. Inventory Actual];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 21  ;   ;Document No. Series ;Code20        ;TableRelation="No. Series";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurbelegnummernserie;
+                                                              ENU=Document No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20 }
+    { 23  ;   ;Phys. Inventory Checked;Boolean    ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                IF "Phys. Inventory Checked" THEN BEGIN
+                                                                  TESTFIELD("Journal Created",TRUE);
+                                                                  IF NOT "POS Data imported" THEN BEGIN
+                                                                    //TESTFIELD("POS Data imported",TRUE);
+                                                                    IF NOT CONFIRM('Achtung Kassendaten wurden noch nicht importiert. Trotzdem fortsetzen?',FALSE) THEN
+                                                                      ERROR('Abbruch durch Benutzer');
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventur geprüft;
+                                                              ENU=Phys. Inventory Checked] }
+    { 24  ;   ;POS Data assigned to Journal;Boolean;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kassendaten an Buchblatt übertragen;
+                                                              ENU=POS Data assigned to Journal] }
+    { 25  ;   ;Qty. In-Transit Calculated;Boolean ;CaptionML=[DEU=Transitmenge berechnet;
+                                                              ENU=Qty. In-Transit Calculated] }
+    { 26  ;   ;Posted Document No. ;Code20        ;CaptionML=[DEU=Geb. Belegnr.;
+                                                              ENU=Posted Document No.];
+                                                   Description=BEDAV SF 22.04.15;
+                                                   Editable=No }
+    { 50  ;   ;Purchasing Area Filter;Code250     ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                TESTFIELD("Phys. Inventory Type","Phys. Inventory Type"::"Inventory Adjustment");
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsbereichsfilter;
+                                                              ENU=Purchasing Area Filter] }
+    { 51  ;   ;Purchasing Group Filter;Code250    ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                TESTFIELD("Phys. Inventory Type","Phys. Inventory Type"::"Inventory Adjustment");
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsgruppenfilter;
+                                                              ENU=Purchasing Group Filter] }
+    { 54  ;   ;Item Filter         ;Code250       ;OnValidate=BEGIN
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                TESTFIELD("Phys. Inventory Type","Phys. Inventory Type"::"Inventory Adjustment");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              ItemList_LF@1119402000 : Page 31;
+                                                            BEGIN
+                                                              CLEAR(ItemList_LF);
+                                                              ItemList_LF.LOOKUPMODE := TRUE;
+                                                              IF ItemList_LF.RUNMODAL = ACTION::LookupOK THEN
+                                                                VALIDATE("Item Filter",ItemList_LF.GetSelectionFilter);
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelfilter;
+                                                              ENU=Item Filter] }
+    { 100 ;   ;Posted Qty. Expected;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                             Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                             Journal Template Name=FIELD(Journal Template Name)));
+                                                   CaptionML=[DEU=Geb. Inventurmenge erwartet;
+                                                              ENU=Posted Qty. Expected];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 101 ;   ;Posted Qty. Actual  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                                  Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                                  Journal Template Name=FIELD(Journal Template Name)));
+                                                   CaptionML=[DEU=Geb. Inventurmenge;
+                                                              ENU=Posted Qty. Actual];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 102 ;   ;Phys. Inventory Loss (Sales);Decimal;
+                                                   CaptionML=[DEU=Inventurverlust (VK);
+                                                              ENU=Phys. Inventory Loss (Sales)];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 103 ;   ;Phys. Inventory Rate (Purch.);Decimal;
+                                                   CaptionML=[DEU=Inventurquote (EK);
+                                                              ENU=Phys. Inventory Rate (Purch.)];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 104 ;   ;Valuation Starting Date;Date       ;CaptionML=[DEU=Bewertungsstartdatum;
+                                                              ENU=Valuation Starting Date];
+                                                   Editable=No }
+    { 105 ;   ;Valuation Ending Date;Date         ;CaptionML=[DEU=Bewertungsenddatum;
+                                                              ENU=Valuation Ending Date];
+                                                   Editable=No }
+    { 106 ;   ;Phys. Inventory Loss (Purch.);Decimal;
+                                                   CaptionML=[DEU=Inventurverlust (EK);
+                                                              ENU=Phys. Inventory Loss (Purch.)];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 107 ;   ;Realized Calculation;Decimal       ;CaptionML=[DEU=Erzielte Kalkulation;
+                                                              ENU=Realized Calculation];
+                                                   Editable=No }
+    { 108 ;   ;Turnover (Cost Amount);Decimal     ;CaptionML=[DEU=Umsatz (EK-Wert);
+                                                              ENU=Turnover (Cost Amount)];
+                                                   Editable=No }
+    { 109 ;   ;Turnover (Gross Sales Amount);Decimal;
+                                                   CaptionML=[DEU=Umsatz (VK-Wert);
+                                                              ENU=Turnover (Gross Sales Amount)];
+                                                   Editable=No }
+    { 110 ;   ;Deviance Amount (Cost Amount);Decimal;
+                                                   CaptionML=[DEU=Differenzbetrag (EK-Wert);
+                                                              ENU=Deviance Amount (Cost Amount)];
+                                                   Editable=No }
+    { 111 ;   ;Deviance Amount (Gross Sales);Decimal;
+                                                   CaptionML=[DEU=Differenzbetrag (VK-Wert);
+                                                              ENU=Deviance Amount (Gross Sales)];
+                                                   Editable=No }
+    { 200 ;   ;To Post by Scheduler;Boolean       ;OnValidate=VAR
+                                                                Text001_L@1119402000 : TextConst 'DEU=Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?';
+                                                              BEGIN
+                                                                UserSetup_GT.GET(USERID);
+                                                                //!!!UserSetup_GT.TESTFIELD("Allow Sched. To Post Phys. Inv",TRUE);
+
+                                                                IF "To Post by Scheduler" AND
+                                                                  ("To Post by Scheduler" <> xRec."To Post by Scheduler")
+                                                                THEN BEGIN
+                                                                  IF NOT CONFIRM(STRSUBSTNO(Text001_L,"Phys. Inventory Type","Location Code","Phys. Inventory Date"),FALSE) THEN BEGIN
+                                                                    "To Post by Scheduler" := FALSE;
+                                                                    EXIT;
+                                                                  END;
+                                                                END;
+
+                                                                TESTFIELD("Phys. Inventory Posted",FALSE);
+                                                                TESTFIELD("Phys. Inventory Date Confirmed",TRUE);
+                                                                TESTFIELD("Journal Created",TRUE);
+                                                                IF NOT "In-Transit" THEN
+                                                                  TESTFIELD("POS Data imported",TRUE)
+                                                                ELSE
+                                                                  TESTFIELD("Qty. In-Transit Calculated",TRUE);
+                                                                TESTFIELD("Phys. Inventory Checked",TRUE);
+                                                                TESTFIELD("Processed by Scheduler",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zu Buchen mit Scheduler;
+                                                              ENU=To Post by Scheduler] }
+    { 201 ;   ;Processed by Scheduler;Boolean     ;CaptionML=[DEU=Von Scheduler verarbeitet;
+                                                              ENU=Processed by Scheduler] }
+    { 202 ;   ;Scheduler Processing Date;Date     ;CaptionML=[DEU=Verarbeitungsdatum Scheduler;
+                                                              ENU=Scheduler Processing Date];
+                                                   Editable=No }
+    { 203 ;   ;Last Modification Date;Date        ;CaptionML=[DEU=Letzte Änderung am;
+                                                              ENU=Last Modification Date];
+                                                   Editable=No }
+    { 204 ;   ;Last Modification Time;Time        ;CaptionML=[DEU=Letzte Änderung um;
+                                                              ENU=Last Modification Time];
+                                                   Editable=No }
+    { 205 ;   ;Last Modification by User;Code50   ;CaptionML=[DEU=Letzte Änderung durch;
+                                                              ENU=Last Modification by User];
+                                                   Description=beterna USC 06.04.18 Code20 => Code50 }
+    { 5079200;;Not Finish Recording exists;Boolean;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Phys. Invt. Record Header" WHERE (Order No.=FIELD(Document No.),
+                                                                                                        Status=FILTER(<>Finished)));
+                                                   CaptionML=[DEU=Erfassungen nicht abgeschlossen vorhanden;
+                                                              ENU=Not Finish Recording exists];
+                                                   Description=BEDAV bg LT 06.02.15;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Location Code,Phys. Inventory Date,Phys. Inventory Date Precision,Phys. Inventory Type;
+                                                   Clustered=Yes }
+    {    ;Journal Template Name,Journal Batch Name,Document No.,Location Code;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      UserSetup_GT@5079201 : Record 91;
+      ItemInventoryBuilt_GC@5079200 : Codeunit 5407530;
+      Text002_G@5079203 : TextConst 'DEU=Wollen Sie wirklich %1 ändern?';
+      Text003_G@5079202 : TextConst 'DEU=%1 %2 in Lagerort %3 am %4 ist bereits errichtet. Sie können den Termin nur durch Löschung und Neuplanung ändern.';
+      Text004_G@5079205 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+
+    PROCEDURE FindFirstAllowedRec@66001(Which@1000 : Text[1024]) : Boolean;
+    VAR
+      PhysInventoryManagement_LT@1001 : Record 5407531;
+      WMSManagement@1002 : Codeunit 7302;
+    BEGIN
+      //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
+      IF FIND(Which) THEN BEGIN
+        PhysInventoryManagement_LT := Rec;
+        WHILE TRUE DO BEGIN
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+            EXIT(TRUE);
+
+          IF NEXT(1) = 0 THEN BEGIN
+            Rec := PhysInventoryManagement_LT;
+            IF FIND(Which) THEN
+              WHILE TRUE DO BEGIN
+                IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+                  EXIT(TRUE);
+
+                IF NEXT(-1) = 0 THEN
+                  EXIT(FALSE);
+              END;
+          END;
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE FindNextAllowedRec@11(Steps@1000 : Integer) : Integer;
+    VAR
+      PhysInventoryManagement_LT@66001 : Record 5407531;
+      WMSManagement@1001 : Codeunit 7302;
+      RealSteps@1003 : Integer;
+      NextSteps@1004 : Integer;
+    BEGIN
+      //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
+      RealSteps := 0;
+      IF Steps <> 0 THEN BEGIN
+        PhysInventoryManagement_LT := Rec;
+        REPEAT
+          NextSteps := NEXT(Steps / ABS(Steps));
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN BEGIN
+            RealSteps := RealSteps + NextSteps;
+            PhysInventoryManagement_LT := Rec;
+          END;
+        UNTIL (NextSteps = 0) OR (RealSteps = Steps);
+        Rec := PhysInventoryManagement_LT;
+        IF NOT FIND THEN;
+      END;
+      EXIT(RealSteps);
+    END;
+
+    PROCEDURE ErrorIfUserIsNotWhseEmployee@13();
+    VAR
+      WhseEmployee@1000 : Record 7301;
+      Text001_L@66000 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 21.03.19...
+      OnBeforeErrorIfUserIsNotWhseEmployee_FN(WhseEmployee,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 21.03.19
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF NOT WhseEmployee.FINDFIRST THEN
+          ERROR(Text001_L,USERID);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeErrorIfUserIsNotWhseEmployee_FN@5079200(VAR WhseEmployee@5079200 : Record 7301;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 19.03.15  Feld 3 Location Name
+      BEDAV SF 29.03.15 Merge
+      BEDAV SF 22.04.15 new field 26
+      Fashion CLI 07.04.16 Prüfung Lagermitarbeiter
+      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
+                                            - FN-Code in COD5079433 ausgelagert
+      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 16 No. Series, Feld 21 Document No. Series
+    }
+    END.
+  }
+}
+

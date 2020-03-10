@@ -1,0 +1,183 @@
+﻿OBJECT Page 5407838 Purchase Component Lines List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einkaufskomponentenzeilen;
+               ENU=Purchase Component Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407831;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Component Buy-from Vendor No.";
+                Visible=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Unit of Measure Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Purchase Quantity" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Component Quantity" }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Quantity Provided" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Canceled Qty. to Provide" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Consumed Quantity" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Quantity Provided not Consumed" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Purchase Outstanding Qty." }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Purchase Quantity (Base)";
+                Visible=false }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Component Quantity (Base)";
+                Visible=false }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Quantity (Base)";
+                Visible=false }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Outstanding Quantity (Base)";
+                Visible=false }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Quantity Provided (Base)";
+                Visible=false }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Cancel. Qty. to Provide (Base)";
+                Visible=false }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Consumed Quantity (Base)";
+                Visible=false }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Qty. Prov. not Consumed (Base)";
+                Visible=false }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Purch. Outstanding Qty. (Base)";
+                Visible=false }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Component Location Code";
+                Visible=false }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Vendor Component Location Code";
+                Visible=false }
+
+    { 5079237;2;Field     ;
+                SourceExpr="In Providing Document" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Unit Cost (LCY)" }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Unit Amount (LCY)" }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Outstanding Unit Amount (LCY)" }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Unit Cost last Invoice (LCY)";
+                Visible=false }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Unit Amount last Invoice (LCY)";
+                Visible=false }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Manual changed" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Manual Created" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Production BOM No.";
+                Visible=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Production BOM Version Code";
+                Visible=false }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Production BOM Line No.";
+                Visible=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

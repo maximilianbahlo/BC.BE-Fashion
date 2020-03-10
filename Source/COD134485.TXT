@@ -1,0 +1,572 @@
+﻿OBJECT Codeunit 134485 ERM Dimension Shortcuts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Dimension] [Shortcuts]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryDimension@1006 : Codeunit 131001;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1005 : Codeunit 130512;
+      LibraryTestInitialize@1004 : Codeunit 132250;
+      LibraryRandom@1007 : Codeunit 130440;
+      LibrarySetupStorage@1003 : Codeunit 131009;
+      IsInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE SalesOrderDimShortcutVisibility@6();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,SalesOrder.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesOrder.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,SalesOrder.SalesLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesOrder.SalesLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesOrder.SalesLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesOrder.SalesLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesOrder.SalesLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesOrder.SalesLines.ShortcutDimCode8.VISIBLE);
+      SalesOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesQuoteDimShortcutVisibility@7();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesQuote@1002 : TestPage 41;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Quote
+      SalesQuote.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,SalesQuote.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesQuote.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,SalesQuote.SalesLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesQuote.SalesLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesQuote.SalesLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesQuote.SalesLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesQuote.SalesLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesQuote.SalesLines.ShortcutDimCode8.VISIBLE);
+      SalesQuote.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceDimShortcutVisibility@8();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Invoice,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,SalesInvoice.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesInvoice.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,SalesInvoice.SalesLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesInvoice.SalesLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesInvoice.SalesLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesInvoice.SalesLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesInvoice.SalesLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesInvoice.SalesLines.ShortcutDimCode8.VISIBLE);
+      SalesInvoice.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesCreditMemoDimShortcutVisibility@9();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesCreditMemo@1000 : TestPage 44;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::"Credit Memo",'','',1,'',0D);
+
+      // [WHEN] Open page Sales Credit Memo
+      SalesCreditMemo.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,SalesCreditMemo.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesCreditMemo.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,SalesCreditMemo.SalesLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesCreditMemo.SalesLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesCreditMemo.SalesLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesCreditMemo.SalesLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesCreditMemo.SalesLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesCreditMemo.SalesLines.ShortcutDimCode8.VISIBLE);
+      SalesCreditMemo.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOrderDimShortcutVisibility@10();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::"Return Order",'','',1,'',0D);
+
+      // [WHEN] Open page Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,SalesReturnOrder.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesReturnOrder.SalesLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,SalesReturnOrder.SalesLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesReturnOrder.SalesLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesReturnOrder.SalesLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesReturnOrder.SalesLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesReturnOrder.SalesLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesReturnOrder.SalesLines.ShortcutDimCode8.VISIBLE);
+      SalesReturnOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderDimShortcutVisibility@12();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      PurchOrder@1002 : TestPage 50;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchHeader,PurchLine,PurchHeader."Document Type"::Order,'','',1,'',0D);
+
+      // [WHEN] Open page Purchase Order
+      PurchOrder.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,PurchOrder.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchOrder.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,PurchOrder.PurchLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchOrder.PurchLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchOrder.PurchLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchOrder.PurchLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchOrder.PurchLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchOrder.PurchLines.ShortcutDimCode8.VISIBLE);
+      PurchOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchQuoteDimShortcutVisibility@11();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      PurchQuote@1002 : TestPage 49;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchHeader,PurchLine,PurchHeader."Document Type"::Quote,'','',1,'',0D);
+
+      // [WHEN] Open page Purchase Quote
+      PurchQuote.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,PurchQuote.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchQuote.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,PurchQuote.PurchLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchQuote.PurchLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchQuote.PurchLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchQuote.PurchLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchQuote.PurchLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchQuote.PurchLines.ShortcutDimCode8.VISIBLE);
+      PurchQuote.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceDimShortcutVisibility@5();
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchInvoice@1000 : TestPage 51;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchHeader,PurchLine,PurchHeader."Document Type"::Invoice,'','',1,'',0D);
+
+      // [WHEN] Open page Purchase Invoice
+      PurchInvoice.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,PurchInvoice.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchInvoice.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,PurchInvoice.PurchLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchInvoice.PurchLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchInvoice.PurchLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchInvoice.PurchLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchInvoice.PurchLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchInvoice.PurchLines.ShortcutDimCode8.VISIBLE);
+      PurchInvoice.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchCreditMemoDimShortcutVisibility@4();
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchCreditMemo@1000 : TestPage 52;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchHeader,PurchLine,PurchHeader."Document Type"::"Credit Memo",'','',1,'',0D);
+
+      // [WHEN] Open page Purchase Credit Memo
+      PurchCreditMemo.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,PurchCreditMemo.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchCreditMemo.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,PurchCreditMemo.PurchLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchCreditMemo.PurchLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchCreditMemo.PurchLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchCreditMemo.PurchLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchCreditMemo.PurchLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchCreditMemo.PurchLines.ShortcutDimCode8.VISIBLE);
+      PurchCreditMemo.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnOrderDimShortcutVisibility@3();
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [GIVEN] Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchHeader,PurchLine,PurchHeader."Document Type"::"Return Order",'','',1,'',0D);
+
+      // [WHEN] Open page Purchase Return Order
+      PurchReturnOrder.OPENNEW;
+
+      // [THEN] Defined Dimension Shortcuts are visible, others are not
+      AssertVisibility(1,PurchReturnOrder.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchReturnOrder.PurchLines."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(3,PurchReturnOrder.PurchLines.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchReturnOrder.PurchLines.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchReturnOrder.PurchLines.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchReturnOrder.PurchLines.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchReturnOrder.PurchLines.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchReturnOrder.PurchLines.ShortcutDimCode8.VISIBLE);
+      PurchReturnOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderDimShortcutVisibilityAll@13();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [GIVEN] All Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+
+      SetGLSetupAllDimensions;
+
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] All Dimension Shortcuts are visible
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode3.VISIBLE,'Dim Shortcut 3 must be visible');
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode4.VISIBLE,'Dim Shortcut 4 must be visible');
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode5.VISIBLE,'Dim Shortcut 5 must be visible');
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode6.VISIBLE,'Dim Shortcut 6 must be visible');
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode7.VISIBLE,'Dim Shortcut 7 must be visible');
+      Assert.IsTrue(SalesOrder.SalesLines.ShortcutDimCode8.VISIBLE,'Dim Shortcut 8 must be visible');
+      SalesOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderDimShortcutVisibilityNone@15();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [GIVEN] None Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+      ClearDimShortcuts;
+
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] None Dimension Shortcuts are visible
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode3.VISIBLE,'Dim Shortcut 3 must not be visible');
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode4.VISIBLE,'Dim Shortcut 4 must not be visible');
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode5.VISIBLE,'Dim Shortcut 5 must not be visible');
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode6.VISIBLE,'Dim Shortcut 6 must not be visible');
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode7.VISIBLE,'Dim Shortcut 7 must not be visible');
+      Assert.IsFalse(SalesOrder.SalesLines.ShortcutDimCode8.VISIBLE,'Dim Shortcut 8 must not be visible');
+      SalesOrder.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderDimShortcutVisibilitySelected@18();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+      DimShortcuts@1004 : ARRAY [6] OF Boolean;
+    BEGIN
+      // [GIVEN] Three random Dimension Shortcuts defined by General Ledger Setup
+      Initialize;
+
+      CLEAR(DimShortcuts);
+      DimShortcuts[LibraryRandom.RandIntInRange(1,6)] := TRUE;
+      DimShortcuts[LibraryRandom.RandIntInRange(1,6)] := TRUE;
+      DimShortcuts[LibraryRandom.RandIntInRange(1,6)] := TRUE;
+      ClearDimShortcuts;
+      AssignGLSetupShortcuts(DimShortcuts);
+
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,'','',1,'',0D);
+
+      // [WHEN] Open page Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] Only 3 defined Dimension Shortcuts are visible, others 3 are not
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode3.VISIBLE,DimShortcuts[1],'Dim Shortcut 3');
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode4.VISIBLE,DimShortcuts[2],'Dim Shortcut 4');
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode5.VISIBLE,DimShortcuts[3],'Dim Shortcut 5');
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode6.VISIBLE,DimShortcuts[4],'Dim Shortcut 6');
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode7.VISIBLE,DimShortcuts[5],'Dim Shortcut 7');
+      Assert.AreEqual(SalesOrder.SalesLines.ShortcutDimCode8.VISIBLE,DimShortcuts[6],'Dim Shortcut 8');
+      SalesOrder.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE SalesQuoteArchiveDimShortcutVisibility@14();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      ArchiveManagement@1002 : Codeunit 5063;
+      SalesQuoteArchive@1003 : TestPage 5162;
+    BEGIN
+      // [SCENARIO 302075] Sales quote archive line dimensions shortcuts displayed properly
+      Initialize;
+
+      // [GIVEN] Set up all 8 dimensions in General Ledger Setup
+      SetGLSetupAllDimensions;
+
+      // [GIVEN] Make sales quote archive
+      LibrarySales.CreateSalesDocumentWithItem(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote,'','',1,'',0D);
+      ArchiveManagement.ArchiveSalesDocument(SalesHeader);
+
+      // [WHEN] Open page Sales Quote Archive
+      SalesQuoteArchive.OPENEDIT;
+      SalesQuoteArchive.FILTER.SETFILTER("No.",SalesHeader."No.");
+
+      // [THEN] All defined Dimension Shortcuts are visible
+      AssertVisibility(1,SalesQuoteArchive.SalesLinesArchive."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,SalesQuoteArchive.SalesLinesArchive."Shortcut Dimension 2 Code".VISIBLE);
+      AssertVisibility(3,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,SalesQuoteArchive.SalesLinesArchive.ShortcutDimCode8.VISIBLE);
+      SalesQuoteArchive.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE PurchQuoteArchiveDimShortcutVisibility@17();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      ArchiveManagement@1002 : Codeunit 5063;
+      PurchaseQuoteArchive@1003 : TestPage 5164;
+    BEGIN
+      // [SCENARIO 302075] Purchase quote archive line dimensions shortcuts displayed properly
+      Initialize;
+
+      // [GIVEN] Set up all 8 dimensions in General Ledger Setup
+      SetGLSetupAllDimensions;
+
+      // [GIVEN] Make purchase quote archive
+      LibraryPurchase.CreatePurchaseDocumentWithItem(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote,'','',1,'',0D);
+      ArchiveManagement.ArchivePurchDocument(PurchaseHeader);
+
+      // [WHEN] Open page Purchase Quote Archive
+      PurchaseQuoteArchive.OPENEDIT;
+      PurchaseQuoteArchive.FILTER.SETFILTER("No.",PurchaseHeader."No.");
+
+      // [THEN] All defined Dimension Shortcuts are visible
+      AssertVisibility(1,PurchaseQuoteArchive.PurchLinesArchive."Shortcut Dimension 1 Code".VISIBLE);
+      AssertVisibility(2,PurchaseQuoteArchive.PurchLinesArchive."Shortcut Dimension 2 Code".VISIBLE);
+      AssertVisibility(3,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode3.VISIBLE);
+      AssertVisibility(4,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode4.VISIBLE);
+      AssertVisibility(5,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode5.VISIBLE);
+      AssertVisibility(6,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode6.VISIBLE);
+      AssertVisibility(7,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode7.VISIBLE);
+      AssertVisibility(8,PurchaseQuoteArchive.PurchLinesArchive.ShortcutDimCode8.VISIBLE);
+      PurchaseQuoteArchive.CLOSE;
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Dimension Shortcuts");
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Dimension Shortcuts");
+
+      IsInitialized := TRUE;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      COMMIT;
+
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Dimension Shortcuts");
+    END;
+
+    LOCAL PROCEDURE AssignGLSetupShortcuts@19(DimShortcuts@1000 : ARRAY [6] OF Boolean);
+    VAR
+      Dimension@1001 : Record 348;
+      GLSetup@1003 : Record 98;
+      DimIndex@1002 : Integer;
+    BEGIN
+      GLSetup.GET;
+      FOR DimIndex := 1 TO 6 DO
+        IF DimShortcuts[DimIndex] THEN BEGIN
+          LibraryDimension.CreateDimension(Dimension);
+          CASE DimIndex OF
+            1:
+              GLSetup.VALIDATE("Shortcut Dimension 3 Code",Dimension.Code);
+            2:
+              GLSetup.VALIDATE("Shortcut Dimension 4 Code",Dimension.Code);
+            3:
+              GLSetup.VALIDATE("Shortcut Dimension 5 Code",Dimension.Code);
+            4:
+              GLSetup.VALIDATE("Shortcut Dimension 6 Code",Dimension.Code);
+            5:
+              GLSetup.VALIDATE("Shortcut Dimension 7 Code",Dimension.Code);
+            6:
+              GLSetup.VALIDATE("Shortcut Dimension 8 Code",Dimension.Code);
+          END;
+        END;
+
+      GLSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE AssertVisibility@2(DimNo@1003 : Integer;ShortcutVisible@1002 : Boolean);
+    VAR
+      GLSetup@1000 : Record 98;
+      UseSetupShortcut@1001 : Boolean;
+    BEGIN
+      GLSetup.GET;
+      CASE DimNo OF
+        1:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 1 Code" <> '';
+        2:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 2 Code" <> '';
+        3:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 3 Code" <> '';
+        4:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 4 Code" <> '';
+        5:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 5 Code" <> '';
+        6:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 6 Code" <> '';
+        7:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 7 Code" <> '';
+        8:
+          UseSetupShortcut := GLSetup."Shortcut Dimension 8 Code" <> '';
+      END;
+      IF UseSetupShortcut THEN
+        Assert.AreEqual(ShortcutVisible,UseSetupShortcut,STRSUBSTNO('Dim Shortcut %1 must be visible',DimNo))
+      ELSE
+        Assert.AreEqual(ShortcutVisible,UseSetupShortcut,STRSUBSTNO('Dim Shortcut %1 must not be visible',DimNo));
+    END;
+
+    LOCAL PROCEDURE ClearDimShortcuts@16();
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      GLSetup.VALIDATE("Shortcut Dimension 3 Code",'');
+      GLSetup.VALIDATE("Shortcut Dimension 4 Code",'');
+      GLSetup.VALIDATE("Shortcut Dimension 5 Code",'');
+      GLSetup.VALIDATE("Shortcut Dimension 6 Code",'');
+      GLSetup.VALIDATE("Shortcut Dimension 7 Code",'');
+      GLSetup.VALIDATE("Shortcut Dimension 8 Code",'');
+      GLSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetGLSetupAllDimensions@20();
+    VAR
+      GLSetup@1000 : Record 98;
+      Dimension@1001 : Record 348;
+    BEGIN
+      GLSetup.GET;
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 3 Code",Dimension.Code);
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 4 Code",Dimension.Code);
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 5 Code",Dimension.Code);
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 6 Code",Dimension.Code);
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 7 Code",Dimension.Code);
+      LibraryDimension.CreateDimension(Dimension);
+      GLSetup.VALIDATE("Shortcut Dimension 8 Code",Dimension.Code);
+      GLSetup.MODIFY;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@21(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@22(Message@1000 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

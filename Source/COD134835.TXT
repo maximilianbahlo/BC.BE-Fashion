@@ -1,0 +1,888 @@
+﻿OBJECT Codeunit 134835 Test Item Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Item] [Find Item] [Description] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1001 : Codeunit 131000;
+      LibraryInventory@1000 : Codeunit 132201;
+      LibrarySales@1003 : Codeunit 130509;
+      LibraryPurchase@1004 : Codeunit 130512;
+      LibraryApplicationArea@1005 : Codeunit 131102;
+      EditableErr@1006 : TextConst 'ENU=%1 should be editable';
+      NotEditableErr@1007 : TextConst 'ENU=%1 should NOT be editable';
+      LibraryERMCountryData@1009 : Codeunit 131305;
+      LibraryWarehouse@1010 : Codeunit 132204;
+      LibraryVariableStorage@1011 : Codeunit 131004;
+      IsInitialized@1008 : Boolean;
+
+    [Test]
+    PROCEDURE TestValidateDescOnSalesLine@1();
+    VAR
+      Item@1006 : Record 27;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1005 : Record 37;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateItem(Item);
+
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      SalesLine.VALIDATE("Document Type",SalesHeader."Document Type");
+      SalesLine.VALIDATE("Document No.",SalesHeader."No.");
+      SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+
+      // Exercise and Verify Existing Item
+      SalesLine.VALIDATE(Description,Item.Description);
+
+      SalesLine.TESTFIELD("No.",Item."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestValidateDescOnNotEmptySalesLineConfirmYes@20();
+    VAR
+      Item@1006 : ARRAY [2] OF Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [FEATURE] [UT] [Sales]
+      // [SCENARIO 308574] Validate Description in Sales Line when "No." <> '' confirmed
+      Initialize;
+
+      // [GIVEN] Item 'A' with Description 'ADescr'
+      CreateItem(Item[1]);
+      // [GIVEN] Item 'B' with Description 'BDescr'
+      CreateItem(Item[2]);
+      // [GIVEN] Sales Line with "No." = 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item[1]."No.",0);
+
+      SalesLine.TESTFIELD("No.",Item[1]."No.");
+
+      // [WHEN] Validate description with 'BDescr'; Confirm = True
+      LibraryVariableStorage.Enqueue(TRUE);
+      SalesLine.VALIDATE(Description,Item[2].Description);
+
+      // [THEN] Sales Line "No." = 'B'
+      SalesLine.TESTFIELD("No.",Item[2]."No.");
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestValidateDescOnNotEmptySalesLineConfirmNo@27();
+    VAR
+      Item@1006 : ARRAY [2] OF Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [FEATURE] [UT] [Sales]
+      // [SCENARIO 308574] Validate Description in Sales Line when "No." <> '' not confirmed
+      Initialize;
+
+      // [GIVEN] Item 'A' with Description 'ADescr'
+      CreateItem(Item[1]);
+      // [GIVEN] Item 'B' with Description 'BDescr'
+      CreateItem(Item[2]);
+      // [GIVEN] Sales Line with "No." = 'A'
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item[1]."No.",0);
+
+      SalesLine.TESTFIELD("No.",Item[1]."No.");
+
+      // [WHEN] Validate description with 'BDescr'; Confirm = True
+      LibraryVariableStorage.Enqueue(FALSE);
+      SalesLine.VALIDATE(Description,Item[2].Description);
+
+      // [THEN] Sales Line "No." = 'A'
+      SalesLine.TESTFIELD("No.",Item[1]."No.");
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler1,ConfigTemplatesModalHandler,ItemCardModalHandler)]
+    PROCEDURE TestAutoCreateItemFromDescriptionOnSalesLine@8();
+    VAR
+      SalesReceivablesSetup@1003 : Record 311;
+      Item@1006 : Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      RandomItemDescription@1002 : Text[50];
+    BEGIN
+      Initialize;
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup."Create Item from Description" := TRUE;
+      SalesReceivablesSetup.MODIFY;
+
+      // Setup
+      RandomItemDescription := COPYSTR(FORMAT(CREATEGUID),1,50);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      SalesLine.VALIDATE("Document Type",SalesHeader."Document Type");
+      SalesLine.VALIDATE("Document No.",SalesHeader."No.");
+      SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+
+      // Exercise
+      SalesLine.VALIDATE(Description,RandomItemDescription);
+
+      // Verify
+      Item.SETRANGE(Description,RandomItemDescription);
+      Assert.AreEqual(1,Item.COUNT,'Item not created correctly from Description');
+
+      // Clean up
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup."Create Item from Description" := FALSE;
+      SalesReceivablesSetup.MODIFY;
+    END;
+
+    [Test]
+    PROCEDURE TestResolvingDescriptionWhenRetypingExistingValueSalesLine@4();
+    VAR
+      Item@1006 : Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateItem(Item);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      SalesLine.VALIDATE("Document Type",SalesHeader."Document Type");
+      SalesLine.VALIDATE("Document No.",SalesHeader."No.");
+      SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+      SalesLine.VALIDATE(Description,Item."No.");
+      Assert.AreEqual(Item.Description,SalesLine.Description,'Description not set correctly on first lookup');
+
+      // Exercise
+      SalesLine.VALIDATE(Description,Item."No.");
+
+      // Verify
+      Assert.AreEqual(Item.Description,SalesLine.Description,'Description not set correctly');
+      Assert.AreEqual(Item."No.",SalesLine."No.",'No. was changed');
+    END;
+
+    [Test]
+    PROCEDURE TestSalesQuoteItemLookupInDescription@13();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesQuote@1001 : TestPage 41;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      SalesQuote.OPENNEW;
+      SalesQuote."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+
+      // Excercise
+      SalesQuote.SalesLines.NEW;
+      SalesQuote.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesQuote.SalesLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      SalesQuote.SalesLines.NEW;
+      SalesQuote.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesQuote.SalesLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(SalesQuote.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(EditableErr,'Unit Price'));
+      Assert.IsTrue(SalesQuote.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(SalesQuote.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      SalesQuote.SalesLines.NEW;
+      SalesQuote.SalesLines.FilteredTypeField.SETVALUE(SalesLine.FormatType);
+      SalesQuote.SalesLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(SalesQuote.SalesLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(SalesQuote.SalesLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(SalesQuote.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit Price'));
+      Assert.IsFalse(SalesQuote.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(SalesQuote.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestSalesInvoiceItemLookupInDescription@24();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesInvoice@1001 : TestPage 43;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      SalesInvoice.OPENNEW;
+      SalesInvoice."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+
+      // Excercise
+      SalesInvoice.SalesLines.NEW;
+      SalesInvoice.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesInvoice.SalesLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      SalesInvoice.SalesLines.NEW;
+      SalesInvoice.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesInvoice.SalesLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(SalesInvoice.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(EditableErr,'Unit Price'));
+      Assert.IsTrue(SalesInvoice.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(SalesInvoice.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      SalesInvoice.SalesLines.NEW;
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(SalesLine.FormatType);
+      SalesInvoice.SalesLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(SalesInvoice.SalesLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(SalesInvoice.SalesLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(SalesInvoice.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit Price'));
+      Assert.IsFalse(SalesInvoice.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(SalesInvoice.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrderItemLookupInDescription@5();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesOrder@1001 : TestPage 42;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      SalesOrder.OPENNEW;
+      SalesOrder."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+
+      // Excercise
+      SalesOrder.SalesLines.NEW;
+      SalesOrder.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesOrder.SalesLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      SalesOrder.SalesLines.NEW;
+      SalesOrder.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesOrder.SalesLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(SalesOrder.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(EditableErr,'Unit Price'));
+      Assert.IsTrue(SalesOrder.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(SalesOrder.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      SalesOrder.SalesLines.NEW;
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(SalesLine.FormatType);
+      SalesOrder.SalesLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(SalesOrder.SalesLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(SalesOrder.SalesLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(SalesOrder.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit Price'));
+      Assert.IsFalse(SalesOrder.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(SalesOrder.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestSalesCreditMemoItemLookupInDescription@25();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesCreditMemo@1001 : TestPage 44;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+
+      // Excercise
+      SalesCreditMemo.SalesLines.NEW;
+      SalesCreditMemo.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesCreditMemo.SalesLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      SalesCreditMemo.SalesLines.NEW;
+      SalesCreditMemo.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(SalesCreditMemo.SalesLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(SalesCreditMemo.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(EditableErr,'Unit Price'));
+      Assert.IsTrue(SalesCreditMemo.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(SalesCreditMemo.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      SalesCreditMemo.SalesLines.NEW;
+      SalesCreditMemo.SalesLines.FilteredTypeField.SETVALUE(SalesLine.FormatType);
+      SalesCreditMemo.SalesLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(SalesCreditMemo.SalesLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(SalesCreditMemo.SalesLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(SalesCreditMemo.SalesLines."Unit Price".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit Price'));
+      Assert.IsFalse(SalesCreditMemo.SalesLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(SalesCreditMemo.SalesLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestSalesQuoteItemLookupOnBlankLines@6();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesQuote@1001 : TestPage 41;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      SalesQuote.OPENNEW;
+      SalesQuote."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+      SalesQuote.SalesLines.NEXT;
+      SalesQuote.SalesLines.NEW;
+      SalesQuote.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      SalesQuote.SalesLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      SalesQuote.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Item));
+      SalesQuote.SalesLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,SalesQuote.SalesLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestSalesInvoiceItemLookupOnBlankLines@9();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesInvoice@1001 : TestPage 43;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      SalesInvoice.OPENNEW;
+      SalesInvoice."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+      SalesInvoice.SalesLines.NEXT;
+      SalesInvoice.SalesLines.NEW;
+      SalesInvoice.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      SalesInvoice.SalesLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Item));
+      SalesInvoice.SalesLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,SalesInvoice.SalesLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrderItemLookupOnBlankLines@11();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesOrder@1001 : TestPage 42;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      SalesOrder.OPENNEW;
+      SalesOrder."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+      SalesOrder.SalesLines.NEXT;
+      SalesOrder.SalesLines.NEW;
+      SalesOrder.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      SalesOrder.SalesLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Item));
+      SalesOrder.SalesLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,SalesOrder.SalesLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestSalesCreditMemoItemLookupOnBlankLines@14();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesCreditMemo@1001 : TestPage 44;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(LibrarySales.CreateCustomerNo);
+      SalesCreditMemo.SalesLines.NEXT;
+      SalesCreditMemo.SalesLines.NEW;
+      SalesCreditMemo.SalesLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      SalesCreditMemo.SalesLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      SalesCreditMemo.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Item));
+      SalesCreditMemo.SalesLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,SalesCreditMemo.SalesLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestValidateDescOnPurchaseLine@7();
+    VAR
+      Item@1006 : Record 27;
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateItem(Item);
+
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      PurchaseLine.VALIDATE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.VALIDATE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.VALIDATE(Type,PurchaseLine.Type::Item);
+
+      // Exercise and Verify Existing Item
+      PurchaseLine.VALIDATE(Description,Item.Description);
+
+      PurchaseLine.TESTFIELD("No.",Item."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestValidateDescOnNotEmptyPurchaseLineConfirmYes@21();
+    VAR
+      Item@1006 : ARRAY [2] OF Record 27;
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      // [FEATURE] [UT] [Purchase]
+      // [SCENARIO 308574] Validate Description in Purchase Line when "No." <> '' confirmed
+      Initialize;
+
+      // [GIVEN] Item 'A' with Description 'ADescr'
+      CreateItem(Item[1]);
+      // [GIVEN] Item 'B' with Description 'BDescr'
+      CreateItem(Item[2]);
+      // [GIVEN] Purchase Line with "No." = 'A'
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item[1]."No.",0);
+      PurchaseLine.TESTFIELD("No.",Item[1]."No.");
+
+      // [WHEN] Validate description with 'BDescr'; Confirm = True
+      LibraryVariableStorage.Enqueue(TRUE);
+      PurchaseLine.VALIDATE(Description,Item[2].Description);
+
+      // [THEN] Purchase Line "No." = 'B'
+      PurchaseLine.TESTFIELD("No.",Item[2]."No.");
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestValidateDescOnNotEmptyPurchaseLineConfirmNo@33();
+    VAR
+      Item@1006 : ARRAY [2] OF Record 27;
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      // [FEATURE] [UT] [Purchase]
+      // [SCENARIO 308574] Validate Description in Purchase Line when "No." <> '' not confirmed
+      Initialize;
+
+      // [GIVEN] Item 'A' with Description 'ADescr'
+      CreateItem(Item[1]);
+      // [GIVEN] Item 'B' with Description 'BDescr'
+      CreateItem(Item[2]);
+      // [GIVEN] Purchase Line with "No." = 'A'
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item[1]."No.",0);
+      PurchaseLine.TESTFIELD("No.",Item[1]."No.");
+
+      // [WHEN] Validate description with 'BDescr'; Confirm = True
+      LibraryVariableStorage.Enqueue(FALSE);
+      PurchaseLine.VALIDATE(Description,Item[2].Description);
+
+      // [THEN] Purchase Line "No." = 'A'
+      PurchaseLine.TESTFIELD("No.",Item[1]."No.");
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    PROCEDURE TestResolvingDescriptionWhenRetypingExistingValuePurchaseLine@3();
+    VAR
+      Item@1006 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Item No. = "X", Description = "Test"
+      CreateItem(Item);
+
+      // [GIVEN] Purchser Invoice
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      PurchaseLine.VALIDATE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.VALIDATE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.VALIDATE(Type,PurchaseLine.Type::Item);
+      PurchaseLine.VALIDATE(Description,Item."No.");
+      Assert.AreEqual(Item.Description,PurchaseLine.Description,'Description not set correctly on first lookup');
+
+      // [WHEN] Validate Description in Purchase Line with "X"
+      PurchaseLine.VALIDATE(Description,Item."No.");
+
+      // [THEN] No. in Purchase Line = "X"
+      // [THEN] Description in Purchase Line = "Test"
+      Assert.AreEqual(Item.Description,PurchaseLine.Description,'Description not set correctly');
+      Assert.AreEqual(Item."No.",PurchaseLine."No.",'"No." not set correctly');
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseInvoiceItemLookupInDescription@46();
+    VAR
+      PurchaseLine@1000 : Record 39;
+      PurchaseInvoice@1001 : TestPage 51;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      PurchaseInvoice.OPENNEW;
+      PurchaseInvoice."Buy-from Vendor Name".SETVALUE(LibraryPurchase.CreateVendorNo);
+
+      // Excercise
+      PurchaseInvoice.PurchLines.NEW;
+      PurchaseInvoice.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(PurchaseInvoice.PurchLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      PurchaseInvoice.PurchLines.NEW;
+      PurchaseInvoice.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(PurchaseInvoice.PurchLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(PurchaseInvoice.PurchLines."Direct Unit Cost".EDITABLE,STRSUBSTNO(EditableErr,'Direct Unit Cost'));
+      Assert.IsTrue(PurchaseInvoice.PurchLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(PurchaseInvoice.PurchLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      PurchaseInvoice.PurchLines.NEW;
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(PurchaseLine.FormatType);
+      PurchaseInvoice.PurchLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(PurchaseInvoice.PurchLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(PurchaseInvoice.PurchLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(PurchaseInvoice.PurchLines."Direct Unit Cost".EDITABLE,STRSUBSTNO(NotEditableErr,'Direct Unit Cost'));
+      Assert.IsFalse(PurchaseInvoice.PurchLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(PurchaseInvoice.PurchLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseCreditMemoItemLookupInDescription@44();
+    VAR
+      PurchaseLine@1000 : Record 39;
+      PurchaseCreditMemo@1001 : TestPage 52;
+      NoneExixtingItemNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // Setup
+      PurchaseCreditMemo.OPENNEW;
+      PurchaseCreditMemo."Buy-from Vendor Name".SETVALUE(LibraryPurchase.CreateVendorNo);
+
+      // Excercise
+      PurchaseCreditMemo.PurchLines.NEW;
+      PurchaseCreditMemo.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(PurchaseCreditMemo.PurchLines.Quantity.EDITABLE,'Quantity should be editable');
+
+      // Excercise
+      PurchaseCreditMemo.PurchLines.NEW;
+      PurchaseCreditMemo.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Verify
+      Assert.IsTrue(PurchaseCreditMemo.PurchLines.Quantity.EDITABLE,STRSUBSTNO(EditableErr,'Quantity'));
+      Assert.IsTrue(PurchaseCreditMemo.PurchLines."Direct Unit Cost".EDITABLE,STRSUBSTNO(EditableErr,'Direct Unit Cost'));
+      Assert.IsTrue(PurchaseCreditMemo.PurchLines."Line Amount".EDITABLE,STRSUBSTNO(EditableErr,'Line Amount'));
+      Assert.IsTrue(PurchaseCreditMemo.PurchLines."Line Discount %".EDITABLE,STRSUBSTNO(EditableErr,'Line Discount %'));
+
+      // Setup nonexisting Item
+      NoneExixtingItemNo := COPYSTR(FORMAT(CREATEGUID),1,20);
+
+      // Excercise
+      PurchaseCreditMemo.PurchLines.NEW;
+      PurchaseCreditMemo.PurchLines.FilteredTypeField.SETVALUE(PurchaseLine.FormatType);
+      PurchaseCreditMemo.PurchLines.Description.SETVALUE(NoneExixtingItemNo);
+
+      // Verify
+      Assert.IsFalse(PurchaseCreditMemo.PurchLines.Quantity.EDITABLE,STRSUBSTNO(NotEditableErr,'Quantity'));
+      Assert.IsFalse(PurchaseCreditMemo.PurchLines."Unit of Measure Code".EDITABLE,STRSUBSTNO(NotEditableErr,'Unit of Measure Code'));
+      Assert.IsFalse(PurchaseCreditMemo.PurchLines."Direct Unit Cost".EDITABLE,STRSUBSTNO(NotEditableErr,'Direct Unit Cost'));
+      Assert.IsFalse(PurchaseCreditMemo.PurchLines."Line Amount".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Amount'));
+      Assert.IsFalse(PurchaseCreditMemo.PurchLines."Line Discount %".EDITABLE,STRSUBSTNO(NotEditableErr,'Line Discount %'));
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseInvoiceItemLookupOnBlankLines@10();
+    VAR
+      PurchaseLine@1000 : Record 39;
+      PurchaseInvoice@1001 : TestPage 51;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      PurchaseInvoice.OPENNEW;
+      PurchaseInvoice."Buy-from Vendor Name".SETVALUE(LibraryPurchase.CreateVendorNo);
+      PurchaseInvoice.PurchLines.NEXT;
+      PurchaseInvoice.PurchLines.NEW;
+      PurchaseInvoice.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      PurchaseInvoice.PurchLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(FORMAT(PurchaseLine.Type::Item));
+      PurchaseInvoice.PurchLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,PurchaseInvoice.PurchLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseCreditMemoItemLookupOnBlankLines@15();
+    VAR
+      PurchaseLine@1000 : Record 39;
+      PurchaseCreditMemo@1001 : TestPage 52;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // I SaaS we rely on Type to be set to "Item" this did not happen when running the MultipleNewLines pattern
+      // Bug 166321:[Ipad tablet] Entering invalid id for an item in an invoice gives weird error message
+
+      Initialize;
+
+      // Setup
+      PurchaseCreditMemo.OPENNEW;
+      PurchaseCreditMemo."Buy-from Vendor Name".SETVALUE(LibraryPurchase.CreateVendorNo);
+      PurchaseCreditMemo.PurchLines.NEXT;
+      PurchaseCreditMemo.PurchLines.NEW;
+      PurchaseCreditMemo.PurchLines.Description.SETVALUE(LibraryInventory.CreateItemNo);
+
+      // Excercise
+      PurchaseCreditMemo.PurchLines.PREV;
+      ItemNo := LibraryInventory.CreateItemNo;
+      PurchaseCreditMemo.PurchLines.FilteredTypeField.SETVALUE(FORMAT(PurchaseLine.Type::Item));
+      PurchaseCreditMemo.PurchLines.Description.SETVALUE(ItemNo);
+
+      // Verify
+      Assert.AreEqual(ItemNo,PurchaseCreditMemo.PurchLines."No.".VALUE,'Item shoud be found');
+    END;
+
+    [Test]
+    PROCEDURE TestTransferLineItemNoLookupInDescription@17();
+    VAR
+      Item@1006 : Record 27;
+      TransferHeader@1001 : Record 5740;
+      TransferLine@1000 : Record 5741;
+      FromLocation@1002 : Record 14;
+      ToLocation@1003 : Record 14;
+      InTransitLocation@1004 : Record 14;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateItem(Item);
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+      LibraryWarehouse.CreateInTransitLocation(InTransitLocation);
+      LibraryWarehouse.CreateTransferHeader(TransferHeader,FromLocation.Code,ToLocation.Code,InTransitLocation.Code);
+      TransferLine.INIT;
+      TransferLine.VALIDATE("Document No.",TransferHeader."No.");
+
+      // Exercise
+      TransferLine.VALIDATE(Description,Item."No.");
+
+      // Verify
+      Assert.AreEqual(Item.Description,TransferLine.Description,'Description not set correctly');
+      Assert.AreEqual(Item."No.",TransferLine."Item No.",'No. not set correctly');
+    END;
+
+    [Test]
+    PROCEDURE TestTransferLineItemNoLookupInDescriptionItemNotFound@16();
+    VAR
+      TransferHeader@1004 : Record 5740;
+      TransferLine@1003 : Record 5741;
+      FromLocation@1002 : Record 14;
+      ToLocation@1001 : Record 14;
+      InTransitLocation@1000 : Record 14;
+      TestGuid@1005 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      TestGuid := CREATEGUID;
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+      LibraryWarehouse.CreateInTransitLocation(InTransitLocation);
+      LibraryWarehouse.CreateTransferHeader(TransferHeader,FromLocation.Code,ToLocation.Code,InTransitLocation.Code);
+      TransferLine.INIT;
+      TransferLine.VALIDATE("Document No.",TransferHeader."No.");
+
+      // Exercise
+      TransferLine.VALIDATE(Description,TestGuid);
+
+      // Verify
+      Assert.AreEqual(TestGuid,TransferLine.Description,'Description not set correctly');
+      Assert.AreEqual('',TransferLine."Item No.",'No. not set correctly');
+    END;
+
+    [Test]
+    PROCEDURE ValidatePurchLineDescriptionWithItemNo@37();
+    VAR
+      Item@1006 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [FEATURE] [UT] [Purchase]
+      // [SCENARIO 232112] Validate Description in Purchase Line with Item "No."
+      Initialize;
+
+      // [GIVEN] Item "A"
+      CreateItem(Item);
+
+      // [GIVEN] Purchase Invoice with item "A"
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",0);
+
+      // [GIVEN] Item "B" with Description = 'B123'
+      CreateItem(Item);
+
+      // [WHEN] Validate Description in Purchase Line with Item "No." = "B"
+      PurchaseLine.VALIDATE(Description,Item."No.");
+
+      // [THEN] Description in Purchase Line = 'B123'
+      // [THEN] "No." in Purchase Line = "B"
+      Assert.AreEqual(Item.Description,PurchaseLine.Description,'Description not set correctly');
+      Assert.AreEqual(Item."No.",PurchaseLine."No.",'"No." not set correctly');
+    END;
+
+    PROCEDURE Initialize@2();
+    VAR
+      Item@1000 : Record 27;
+      LibrarySales@1001 : Codeunit 130509;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Item Lookup");
+      Item.DELETEALL;
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibrarySales.DisableWarningOnCloseUnpostedDoc;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Item Lookup");
+      LibraryERMCountryData.CreateVATData;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Item Lookup");
+    END;
+
+    LOCAL PROCEDURE CreateItem@12(VAR Item@1000 : Record 27);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE(Description,LibraryUtility.GenerateRandomText(MAXSTRLEN(Item.Description)));
+      Item.MODIFY(TRUE);
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler1@18(OptionString@1000 : Text;VAR Choice@1001 : Integer;Instructions@1002 : Text);
+    BEGIN
+      Choice := 1;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ConfigTemplatesModalHandler@23(VAR ConfigTemplates@1000 : TestPage 1340);
+    BEGIN
+      ConfigTemplates.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemCardModalHandler@28(VAR ItemCard@1000 : TestPage 30);
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      ItemCard.Type.SETVALUE(Item.Type::Service);
+      ItemCard.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@68(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := LibraryVariableStorage.DequeueBoolean;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,65 @@
+﻿OBJECT Table 5232713 Shipping Agent Tacking Event
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Trackingnr.Event;
+               ENU=Shipping Agent Tacking No. Event];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilenr.;
+                                                              ENU=Line No.] }
+    { 9010;   ;Event Code          ;Text20        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Ereignis Code;
+                                                              ENU=Event Code] }
+    { 9020;   ;Shipment Number     ;Text30        ;CaptionML=[DEU=Lieferungsnummer;
+                                                              ENU=Shipment Number] }
+    { 9040;   ;Tracking Status     ;Text250       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Status;
+                                                              ENU=Tracking Status] }
+    { 9041;   ;Tracking Date       ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Datum;
+                                                              ENU=Tracking Date] }
+    { 9042;   ;Tracking Time       ;Time          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Zeit;
+                                                              ENU=Tracking Time] }
+    { 9043;   ;Tracking City       ;Text100       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Stadt;
+                                                              ENU=Tracking City] }
+    { 9044;   ;Tracking Country    ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Land;
+                                                              ENU=Tracking Country] }
+    { 9045;   ;Tracking Recipient  ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Empfänger;
+                                                              ENU=Tracking Recipient] }
+    { 9046;   ;Tracking Recipient Descr.;Text100  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Empfänger Beschreibung;
+                                                              ENU=Tracking Recipient Descr.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Line No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna bsf 07.11.18 Objekt erstellt
+    }
+    END.
+  }
+}
+

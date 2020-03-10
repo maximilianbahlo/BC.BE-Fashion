@@ -1,0 +1,168 @@
+﻿OBJECT Query 5407540 Transfer Order Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umlagerungsstatistik;
+               ENU=Transfer Order Statistic];
+  }
+  ELEMENTS
+  {
+    { 5079242; ;DataItem;                    ;
+               DataItemTable=Table5740;
+               DataItemLinkType=Use Default Values if No Match }
+
+    { 5079241;1;Filter  ;No_Filter           ;
+               DataSource=No. }
+
+    { 5079240;1;Filter  ;Transfer_from_Code_Filter;
+               DataSource=Transfer-from Code }
+
+    { 5079239;1;Filter  ;Transfer_to_Code_Filter;
+               DataSource=Transfer-to Code }
+
+    { 5079238;1;Filter  ;Status_Filter       ;
+               DataSource=Status }
+
+    { 5079237;1;Column  ;                    ;
+               DataSource=No. }
+
+    { 5079236;1;Column  ;                    ;
+               DataSource=Transfer-from Code }
+
+    { 5079235;1;Column  ;                    ;
+               DataSource=Transfer-from Name }
+
+    { 5079234;1;Column  ;                    ;
+               DataSource=Transfer-from Name 2 }
+
+    { 5079233;1;Column  ;                    ;
+               DataSource=Transfer-from Address }
+
+    { 5079232;1;Column  ;                    ;
+               DataSource=Transfer-from Address 2 }
+
+    { 5079231;1;Column  ;                    ;
+               DataSource=Transfer-from Post Code }
+
+    { 5079230;1;Column  ;                    ;
+               DataSource=Transfer-from City }
+
+    { 5079229;1;Column  ;                    ;
+               DataSource=Trsf.-from Country/Region Code }
+
+    { 5079228;1;Column  ;                    ;
+               DataSource=Transfer-to Code }
+
+    { 5079227;1;Column  ;                    ;
+               DataSource=Transfer-to Name }
+
+    { 5079226;1;Column  ;                    ;
+               DataSource=Transfer-to Name 2 }
+
+    { 5079225;1;Column  ;                    ;
+               DataSource=Transfer-to Address }
+
+    { 5079224;1;Column  ;                    ;
+               DataSource=Transfer-to Address 2 }
+
+    { 5079223;1;Column  ;                    ;
+               DataSource=Transfer-to Post Code }
+
+    { 5079222;1;Column  ;                    ;
+               DataSource=Transfer-to City }
+
+    { 5079221;1;Column  ;                    ;
+               DataSource=Trsf.-to Country/Region Code }
+
+    { 5079220;1;Column  ;                    ;
+               DataSource=Status }
+
+    { 5079219;1;DataItem;                    ;
+               DataItemTable=Table5741;
+               DataItemTableFilter=Derived From Line No.=CONST(0);
+               DataItemLink=Document No.=Transfer_Header."No." }
+
+    { 5079218;2;Filter  ;ItemNo_Filter       ;
+               DataSource=Item No. }
+
+    { 5079217;2;Filter  ;ItemNo_2_Filter     ;
+               DataSource=Item No. 2 }
+
+    { 5079216;2;Filter  ;Colour_Filter       ;
+               DataSource=Colour }
+
+    { 5079215;2;Filter  ;Size_Run_Filter     ;
+               DataSource=Size Run }
+
+    { 5079214;2;Filter  ;Shipment_Date_Filter;
+               DataSource=Shipment Date }
+
+    { 5079213;2;Filter  ;Receipt_Date_Filter ;
+               DataSource=Receipt Date }
+
+    { 5079212;2;Column  ;ItemNo              ;
+               CaptionML=[DEU=Artikel Nr.;
+                          ENU=Item No.];
+               DataSource=Item No. }
+
+    { 5079211;2;Column  ;ItemNo_2            ;
+               CaptionML=[DEU=Artikel Nr. 2;
+                          ENU=Item No. 2];
+               DataSource=Item No. 2 }
+
+    { 5079210;2;Column  ;                    ;
+               DataSource=Description }
+
+    { 5079209;2;Column  ;                    ;
+               DataSource=Description 2 }
+
+    { 5079208;2;Column  ;                    ;
+               DataSource=Colour }
+
+    { 5079207;2;Column  ;                    ;
+               DataSource=Colour Description }
+
+    { 5079206;2;Column  ;                    ;
+               DataSource=Size Run }
+
+    { 5079205;2;Column  ;                    ;
+               DataSource=Shipment Date }
+
+    { 5079204;2;Column  ;                    ;
+               DataSource=Receipt Date }
+
+    { 5079203;2;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079202;2;Column  ;                    ;
+               DataSource=Outstanding Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079201;2;Column  ;                    ;
+               DataSource=Quantity Shipped;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079200;2;Column  ;                    ;
+               DataSource=Quantity Received;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

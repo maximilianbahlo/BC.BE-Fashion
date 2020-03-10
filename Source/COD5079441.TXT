@@ -1,0 +1,31 @@
+﻿OBJECT Codeunit 5079441 Reg. Whse. Act. Hdr. Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.19;
+    Time=12:02:02;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeInsertEvent_FN@5079200(VAR RegisteredWhseActivityHdr_PT@5079201 : Record 5772);
+    BEGIN
+      RegisteredWhseActivityHdr_PT."Registering Time" := TIME;
+      RegisteredWhseActivityHdr_PT."Registering by User" := USERID;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 26.04.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7307 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=26.07.19;
+    Time=15:00:47;
+    Version List=NAVW114.00,FN14.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,15 @@
     OnOpenPage=BEGIN
                  CopySellToCustomerFilter;
                END;
+
+    OnAfterGetRecord=VAR
+                       SalesHeaderFunctions_LC@5079200 : Codeunit 5079400;
+                     BEGIN
+                       // Fashion...
+                       NoStyle_G := SalesHeaderFunctions_LC.SetNoStyle_FN(Rec);
+                       ShipDateStyle_G := SalesHeaderFunctions_LC.SetShipDateStyle_FN(Rec);
+                       // ...Fashion
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
@@ -72,7 +81,14 @@
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="No." }
+                SourceExpr="No.";
+                StyleExpr=NoStyle_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Block Order" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Attached to Block Order No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -85,6 +101,16 @@
                            ENU=Specifies the name of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer Name" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Order Season" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Shipment Date";
+                StyleExpr=ShipDateStyle_G }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
@@ -242,6 +268,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
+    { 5079200;2;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Outstanding Order Quantity" }
+
+    { 5079202;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Net Outstanding Order Amount" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -268,8 +303,14 @@
   }
   CODE
   {
+    VAR
+      NoStyle_G@5079200 : Text INDATASET;
+      ShipDateStyle_G@5079201 : Text INDATASET;
 
     BEGIN
+    {
+      beterna KWE 26.07.2019 - OnAfterGetRecord() SalesHeaderFunctions_LC verwendet
+    }
     END.
   }
 }

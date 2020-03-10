@@ -1,0 +1,597 @@
+﻿OBJECT Codeunit 134115 ERM Employee Application
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Employee Payments]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryUtility@1023 : Codeunit 131000;
+      LibraryJournals@1022 : Codeunit 131306;
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibraryHumanResource@1003 : Codeunit 131901;
+      Assert@1005 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+      AmountErr@1012 : TextConst 'ENU=%1 must be %2 in %3.';
+      ApplyAmountErr@1017 : TextConst 'ENU=%1 must be %2.';
+      WrongEmployeeNoErr@1020 : TextConst 'ENU=Employee was not found.';
+
+    [Test]
+    [HandlerFunctions(ApplyEmployeePageHandler)]
+    PROCEDURE EmployeePostInvApplyPayment@33();
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // Check Apply Employee Entries Page Fields with Posting Expense and Apply Payment without Currency.
+      Initialize;
+      ApplyEmployeeEntry(GenJournalLine."Document Type"::" ",GenJournalLine."Document Type"::Payment,'','');
+    END;
+
+    LOCAL PROCEDURE ApplyEmployeeEntry@1(DocumentType@1010 : Option;DocumentType2@1011 : Option;CurrencyCode3@1012 : Code[10];CurrencyCode2@1013 : Code[10]);
+    VAR
+      GenJournalBatch@1002 : Record 232;
+      GenJournalLine@1000 : Record 81;
+      Amount@1005 : Decimal;
+      Balance@1001 : Decimal;
+      AppliedAmount@1004 : Decimal;
+      ApplyingAmount@1003 : Decimal;
+    BEGIN
+      // Setup: Create Employee, Create and post General Journal  Line.
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,CreateEmployeeNo,DocumentType,-LibraryRandom.RandDec(100,2),
+        CurrencyCode3,GenJournalLine."Account Type"::Employee);
+      Amount := GenJournalLine.Amount;
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account No.",DocumentType2,-GenJournalLine.Amount / 2,CurrencyCode2,
+        GenJournalLine."Account Type"::Employee);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise.
+      OpenEmployeeLedgerEntryPage(DocumentType2,GenJournalLine."Account No.");
+
+      AppliedAmount := LibraryVariableStorage.DequeueDecimal;
+      ApplyingAmount := LibraryVariableStorage.DequeueDecimal;
+      Balance := LibraryVariableStorage.DequeueDecimal;
+
+      // Verify: Verify Page fields value on Apply Employee Entries Page.
+      Assert.AreEqual(Amount,AppliedAmount,STRSUBSTNO(ApplyAmountErr,'Applied Amount',Amount));
+      Assert.AreEqual(GenJournalLine.Amount,ApplyingAmount,STRSUBSTNO(ApplyAmountErr,'Applying Amount',GenJournalLine.Amount));
+      Assert.AreEqual(Amount + GenJournalLine.Amount,Balance,STRSUBSTNO(ApplyAmountErr,'Balance',Amount + GenJournalLine.Amount));
+      Assert.AreEqual(CurrencyCode2,LibraryVariableStorage.DequeueText,STRSUBSTNO(ApplyAmountErr,'Currency Code',CurrencyCode2));
+    END;
+
+    [Test]
+    [HandlerFunctions(PostAndApplyEmployeePageHandler,PostApplicationPageHandler,MessageHandler)]
+    PROCEDURE EmployeeApplyAndPostPaymentInv@45();
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // Check Employee Ledger Entries for Remaining Amount after Posting and Apply Expense and Payment through Page.
+      Initialize;
+      ApplyAndPostEmployeeEntry(GenJournalLine."Document Type"::" ",GenJournalLine."Document Type"::Payment);
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostEmployeeEntry@46(DocumentType@1010 : Option;DocumentType2@1009 : Option);
+    VAR
+      EmployeeLedgerEntry@1013 : Record 5222;
+      GeneralLedgerSetup@1012 : Record 98;
+      GenJournalBatch@1006 : Record 232;
+      GenJournalLine@1005 : Record 81;
+      GenJournalTemplate@1000 : Record 80;
+    BEGIN
+      // Setup. Post Employee Expense and Partial Payment with Random Amount.
+      GenJournalTemplate.DELETEALL;
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,CreateEmployeeNo,DocumentType,-LibraryRandom.RandDec(100,2),'',
+        GenJournalLine."Account Type"::Employee);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account No.",DocumentType2,-GenJournalLine.Amount / 2,'',
+        GenJournalLine."Account Type"::Employee);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise.
+      OpenEmployeeLedgerEntryPage(DocumentType2,GenJournalLine."Account No.");
+
+      // Verify: Verify Page fields value on Apply Employee Entries Page.
+      GeneralLedgerSetup.GET;
+      LibraryERM.FindEmployeeLedgerEntry(EmployeeLedgerEntry,DocumentType,GenJournalLine."Document No.");
+      EmployeeLedgerEntry.CALCFIELDS("Remaining Amount");
+      Assert.AreNearlyEqual(
+        -GenJournalLine.Amount,EmployeeLedgerEntry."Remaining Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,EmployeeLedgerEntry.FIELDCAPTION("Remaining Amount"),-GenJournalLine.Amount,
+          EmployeeLedgerEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(PostAndApplyEmployeePageHandler,PostApplicationPageHandler,MessageHandler)]
+    PROCEDURE EmployeePostAndApplyEqualAmount@12();
+    VAR
+      GenJournalBatch@1000 : Record 232;
+      GenJournalLine@1001 : Record 81;
+      GeneralLedgerSetup@1002 : Record 98;
+      EmployeeLedgerEntry@1003 : Record 5222;
+    BEGIN
+      // Check Employee Ledger Entries for Amount and Remaining Amount after Applying Expense and Payment of equal amounts
+      // through Page.
+
+      // Setup: Post Employee Expense and Payment with Random Amount.
+      Initialize;
+      SelectGenJournalBatch(GenJournalBatch);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,CreateEmployeeNo,GenJournalLine."Document Type"::" ",
+        -LibraryRandom.RandDec(100,2),'',GenJournalLine."Account Type"::Employee);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,GenJournalLine."Account No.",GenJournalLine."Document Type"::Payment,
+        -GenJournalLine.Amount,'',GenJournalLine."Account Type"::Employee);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise.
+      GeneralLedgerSetup.GET;
+      OpenEmployeeLedgerEntryPage(GenJournalLine."Document Type",GenJournalLine."Account No.");
+
+      // Verify: Verify Amount and Remaining Amount on Employee Ledger Entries.
+      LibraryERM.FindEmployeeLedgerEntry(EmployeeLedgerEntry,GenJournalLine."Document Type",GenJournalLine."Document No.");
+      EmployeeLedgerEntry.CALCFIELDS(Amount,"Remaining Amount");
+      Assert.AreNearlyEqual(
+        GenJournalLine.Amount,EmployeeLedgerEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,EmployeeLedgerEntry.FIELDCAPTION(Amount),GenJournalLine.Amount,
+          EmployeeLedgerEntry.TABLECAPTION));
+      Assert.AreNearlyEqual(
+        0,EmployeeLedgerEntry."Remaining Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,EmployeeLedgerEntry.FIELDCAPTION("Remaining Amount"),0,
+          EmployeeLedgerEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE EmployeeApplyUsingAppliestoDocNoBlankAccNo@66();
+    VAR
+      EmployeeLedgerEntry@1004 : Record 5222;
+      GenJournalTemplate@1000 : Record 80;
+      GenJournalBatch@1003 : Record 232;
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      // Check that it is possible to enter an expense number without having a Employee number.
+      // Setup: Create and post Employee Expense, create Payment and Apply Payment using Applies to Doc. No.
+      Initialize;
+      GenJournalTemplate.DELETEALL;
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,CreateEmployeeNo,GenJournalLine."Document Type"::" ",
+        -LibraryRandom.RandDec(100,2),'',GenJournalLine."Account Type"::Employee);
+      ModifyGenLineBalAccountNo(GenJournalLine);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      // Retrieve the new expense number
+      EmployeeLedgerEntry.FINDLAST;
+      EmployeeLedgerEntry.TESTFIELD("Document Type",EmployeeLedgerEntry."Document Type"::" ");
+
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalBatch."Journal Template Name");
+      CreateGeneralJournalLines(
+        GenJournalLine,GenJournalBatch,'',GenJournalLine."Document Type"::Payment,
+        0,'',GenJournalLine."Account Type");
+      ModifyGenLineBalAccountNo(GenJournalLine);
+      GenJournalLine.VALIDATE("Applies-to Doc. Type",GenJournalLine."Applies-to Doc. Type"::" ");
+      GenJournalLine.TESTFIELD("Applies-to Doc. No.",'');
+      GenJournalLine.TESTFIELD("Account No.",'');
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",EmployeeLedgerEntry."Document No.");
+      // Verify that the employee number was filled in.
+      Assert.AreEqual(EmployeeLedgerEntry."Employee No.",GenJournalLine."Account No.",WrongEmployeeNoErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyEmployeeEntriesPageHandler)]
+    PROCEDURE AppliesToIDOnApplyEmployeeEntriesWithGeneralLine@44();
+    VAR
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      // Check Applies to ID field should be blank on Apply Employee Entries Page.
+      // Verify with ApplyEmployeeEntriesPageHandler.
+      Initialize;
+      CreateGeneralLineAndApplyEntries(GenJournalLine."Account Type"::Employee,CreateEmployeeNo,-LibraryRandom.RandDec(100,2)); // Take Random Amount for General Line.
+    END;
+
+    LOCAL PROCEDURE CreateGeneralLineAndApplyEntries@69(AccountType@1000 : Option;AccountNo@1001 : Code[20];Amount@1008 : Decimal);
+    VAR
+      GenJournalBatch@1003 : Record 232;
+      GenJournalTemplate@1002 : Record 80;
+      GenJournalLine@1004 : Record 81;
+      GeneralJournal@1006 : TestPage 39;
+    BEGIN
+      // Setup: Create and Post General Line for Expense.
+      GenJournalTemplate.DELETEALL;
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      SelectGenJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        AccountType,AccountNo,Amount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Exercise: Create Payment General Line with Zero Amount.
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::Payment,
+        AccountType,AccountNo,0);
+
+      // Verify: Open Apply Entries Page and Check Applies to ID field should be blank.
+      GeneralJournal.OPENVIEW;
+      GeneralJournal.CurrentJnlBatchName.SETVALUE(GenJournalBatch.Name);
+      GeneralJournal."Apply Entries".INVOKE;
+    END;
+
+    [Test]
+    PROCEDURE ApplyEmployeePaymentToThreeExpenses@64();
+    VAR
+      EmployeeLedgerEntry@1001 : Record 5222;
+      EmployeeNo@1000 : Code[20];
+      PaymentNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+
+      // [GIVEN] 3 Employee expenses with Amounts = -10, -20, -30, One payment with Amount = 60
+      EmployeeNo := CreateEmployeeNo;
+      CreateAndPostEmployeeMultipleJnlLines(PaymentNo,EmployeeNo);
+
+      EmployeeLedgerEntry.SETRANGE("Employee No.",EmployeeNo);
+      LibraryERM.SetAppliestoIdEmployee(EmployeeLedgerEntry);
+      LibraryERM.FindEmployeeLedgerEntry(EmployeeLedgerEntry,EmployeeLedgerEntry."Document Type"::Payment,PaymentNo);
+
+      // [WHEN] Apply Payment to three Expenses
+      LibraryERM.PostEmplLedgerApplication(EmployeeLedgerEntry);
+
+      // [THEN] All Employee Ledger Entries are closed
+      EmployeeLedgerEntry.RESET;
+      EmployeeLedgerEntry.SETRANGE("Employee No.",EmployeeNo);
+      EmployeeLedgerEntry.SETRANGE(Open,TRUE);
+      Assert.RecordIsEmpty(EmployeeLedgerEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(EmployeeLedgerEntriesPageHandler,ApplyEmployeeEntriesClearsAppliesToIdPageHandler)]
+    PROCEDURE EmployeeAppliesToIdClearedAfterAmountToApplyIsSetToZero@77();
+    VAR
+      Employee@1001 : Record 5200;
+      EmployeeLedgerEntry@1000 : Record 5222;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Employee with posted expense.
+
+      SetupEmployeeWithTwoPostedDocuments(Employee);
+
+      // [GIVEN] Employee Ledger Entries is opened and "Apply Entries" button is invoked, opening Apply Employee Entries Page.
+      // Handled by EmployeeLedgerEntriesPageHandler
+      EmployeeLedgerEntry.SETRANGE("Employee No.",Employee."No.");
+      PAGE.RUN(PAGE::"Employee Ledger Entries",EmployeeLedgerEntry);
+
+      // The following sequence is executed by ApplyEmployeeEntriesClearsAppliesToIdPageHandler
+      // [GIVEN] Set "Amount to Apply" = 100. "Applies-to ID" is populated.
+      // [WHEN] Set "Amount to Apply" = 0.
+      // [THEN] "Applies-to ID" is cleared.
+    END;
+
+    [Test]
+    [HandlerFunctions(EmployeeLedgerEntriesPageHandler,ApplyEmployeeEntriesPageClearsAmountToApplyPageHandler)]
+    PROCEDURE EmployeeAmountToApplyNotClearedAfterBeingSetToZero@237();
+    VAR
+      Employee@1001 : Record 5200;
+      EmployeeLedgerEntry@1000 : Record 5222;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] Employee with posted expense.
+      SetupEmployeeWithTwoPostedDocuments(Employee);
+
+      // [GIVEN] Employee Ledger Entries is opened and "Apply Entries" button is invoked, opening Apply Employee Entries Page.
+      // Handled by EmployeeLedgerEntriesPageHandler
+      EmployeeLedgerEntry.SETRANGE("Employee No.",Employee."No.");
+      PAGE.RUN(PAGE::"Employee Ledger Entries",EmployeeLedgerEntry);
+
+      // The following sequence is executed by ApplyEmployeeEntriesPageClearsAmountToApplyPageHandler
+      // [GIVEN] Set "Amount to Apply" = 100.
+      // [GIVEN] Set "Amount to Apply" = 0.
+      // [WHEN] Set "Amount to Apply" = 50.
+      // [THEN] "Amount to Apply" is 50.
+    END;
+
+    [Test]
+    PROCEDURE EditFieldsOnEmployeeLedgerEntryPage@2();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      EmployeeLedgerEntry@1005 : Record 5222;
+      PaymentMethod@1003 : Record 289;
+      EmployeeLedgerEntries@1002 : TestPage 5237;
+      EmployeeNo@1000 : Code[20];
+      MsgToRecipient@1004 : Text[140];
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 259566] Update Employee Ledger Entry through Employee Ledger Entries page.
+      Initialize;
+
+      // [GIVEN] Employee with ledger entry
+      EmployeeNo := CreateEmployeeNo;
+      CreateAndPostJournalLine(
+        GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::Employee,EmployeeNo,LibraryRandom.RandDec(100,2));
+      LibraryERM.CreatePaymentMethod(PaymentMethod);
+      MsgToRecipient := LibraryUtility.GenerateGUID;
+
+      // [GIVEN] Employee Ledger Entries page is opened for the Employee
+      // [GIVEN] Only "Payment Method Code" and "Message to Recipient" fields are editable on the page
+      // [WHEN] Set Payment Method as "Pmt", Message To Recipient as "Msg"
+      // [THEN] "Payment Method Code" and "Message to Recipient" are updated with "Pmt" and "Msg" respectively
+
+      WITH EmployeeLedgerEntries DO BEGIN
+        OPENEDIT;
+        FILTER.SETFILTER("Employee No.",EmployeeNo);
+        Assert.IsFalse("Posting Date".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Posting Date"));
+        Assert.IsFalse("Document Type".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Document Type"));
+        Assert.IsFalse("Document No.".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Document No."));
+        Assert.IsFalse("Employee No.".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Employee No."));
+        Assert.IsFalse(Description.EDITABLE,EmployeeLedgerEntry.FIELDCAPTION(Description));
+        Assert.IsFalse(Open.EDITABLE,EmployeeLedgerEntry.FIELDCAPTION(Open));
+        Assert.IsFalse("Entry No.".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Entry No."));
+
+        Assert.IsFalse("Original Amount".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Original Amount"));
+        Assert.IsFalse(Amount.EDITABLE,EmployeeLedgerEntry.FIELDCAPTION(Amount));
+        Assert.IsFalse("Remaining Amount".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Remaining Amount"));
+        Assert.IsFalse("Remaining Amt. (LCY)".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Remaining Amt. (LCY)"));
+
+        Assert.IsTrue("Payment Method Code".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Payment Method Code"));
+        Assert.IsTrue("Message to Recipient".EDITABLE,EmployeeLedgerEntry.FIELDCAPTION("Message to Recipient"));
+        "Payment Method Code".SETVALUE(PaymentMethod.Code);
+        "Message to Recipient".SETVALUE(MsgToRecipient);
+        CLOSE;
+      END;
+
+      EmployeeLedgerEntry.SETRANGE("Employee No.",EmployeeNo);
+      EmployeeLedgerEntry.FINDFIRST;
+      EmployeeLedgerEntry.TESTFIELD("Payment Method Code",PaymentMethod.Code);
+      EmployeeLedgerEntry.TESTFIELD("Message to Recipient",MsgToRecipient);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      EmployeePostingGroup@1000 : Record 5221;
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Employee Application");
+      LibraryVariableStorage.Clear;
+
+      EmployeePostingGroup.DELETEALL;
+      CreateEmployeePostingGroup(LibraryERM.CreateGLAccountNoWithDirectPosting);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Employee Application");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.RemoveBlankGenJournalTemplate;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Employee Application");
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalLines@23(VAR GenJournalLine@1007 : Record 81;GenJournalBatch@1005 : Record 232;AccountNo@1001 : Code[20];DocumentType@1000 : Option;Amount@1003 : Decimal;CurrencyCode@1002 : Code[10];AccountType@1004 : Option);
+    BEGIN
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,DocumentType,AccountType,AccountNo,Amount);
+      GenJournalLine.VALIDATE("Currency Code",CurrencyCode);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateEmployee@9(VAR Employee@1001 : Record 5200);
+    VAR
+      EmployeePostingGroup@1002 : Record 5221;
+    BEGIN
+      LibraryHumanResource.CreateEmployee(Employee);
+      EmployeePostingGroup.FINDFIRST;
+      Employee.VALIDATE("Employee Posting Group",EmployeePostingGroup.Code);
+      Employee.VALIDATE("Application Method",Employee."Application Method"::Manual);
+      Employee.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateEmployeeNo@85() : Code[20];
+    VAR
+      Employee@1001 : Record 5200;
+    BEGIN
+      CreateEmployee(Employee);
+      EXIT(Employee."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostThreeEmployeeExpensesAndOnePayment@73(VAR PaymentNo@1004 : Code[20];AccountType@1006 : Option;AccountNo@1000 : Code[20];Sign@1007 : Integer);
+    VAR
+      GenJournalLine@1002 : Record 81;
+      InvAmount@1005 : Decimal;
+    BEGIN
+      // Create three expenses for employee
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        AccountType,AccountNo,Sign * LibraryRandom.RandDecInRange(100,200,2));
+      InvAmount += GenJournalLine.Amount;
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::" ",
+        AccountType,AccountNo,GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",
+        Sign * LibraryRandom.RandDecInRange(100,200,2));
+      InvAmount += GenJournalLine.Amount;
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::" ",
+        AccountType,AccountNo,GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",
+        Sign * LibraryRandom.RandDecInRange(100,200,2));
+      InvAmount += GenJournalLine.Amount;
+
+      // Now counter all these expenses with a payment
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::Payment,
+        AccountType,AccountNo,GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",
+        -InvAmount);
+      PaymentNo := GenJournalLine."Document No.";
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostEmployeeMultipleJnlLines@67(VAR PaymentNo@1004 : Code[20];EmployeeNo@1000 : Code[20]);
+    VAR
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      CreateAndPostThreeEmployeeExpensesAndOnePayment(PaymentNo,GenJournalLine."Account Type"::Employee,EmployeeNo,-1);
+    END;
+
+    LOCAL PROCEDURE ModifyGenLineBalAccountNo@38(VAR GenJournalLine@1001 : Record 81);
+    VAR
+      GLAccount@1002 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GenJournalLine.VALIDATE("Bal. Account No.",GLAccount."No.");
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE OpenEmployeeLedgerEntryPage@11(DocumentType@1000 : Option;EmployeeNo@1001 : Code[20]);
+    VAR
+      EmployeeLedgerEntries@1002 : TestPage 5237;
+    BEGIN
+      EmployeeLedgerEntries.OPENVIEW;
+      EmployeeLedgerEntries.FILTER.SETFILTER("Document Type",FORMAT(DocumentType));
+      EmployeeLedgerEntries.FILTER.SETFILTER("Employee No.",EmployeeNo);
+      EmployeeLedgerEntries.ActionApplyEntries.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@26(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+      // Select General Journal Batch and clear General Journal Lines to make sure that no line exist before creating
+      // General Journal Lines.
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch)
+    END;
+
+    LOCAL PROCEDURE SetupEmployeeWithTwoPostedDocuments@79(VAR Employee@1000 : Record 5200);
+    VAR
+      GenJournalLine@1001 : Record 81;
+    BEGIN
+      CreateEmployee(Employee);
+      CreateAndPostJournalLine(
+        GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Employee,
+        Employee."No.",LibraryRandom.RandIntInRange(1000,5000));
+      CreateAndPostJournalLine(
+        GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Employee,
+        Employee."No.",LibraryRandom.RandIntInRange(100,500));
+    END;
+
+    LOCAL PROCEDURE CreateAndPostJournalLine@117(DocumentType@1000 : Option;AccountType@1001 : Option;AccountNo@1003 : Code[20];LineAmount@1006 : Decimal);
+    VAR
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,DocumentType,AccountType,AccountNo,LineAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyEmployeeEntriesPageHandler@53(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    BEGIN
+      ApplyEmployeeEntries."Applies-to ID".ASSERTEQUALS('');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyEmployeePageHandler@21(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    BEGIN
+      ApplyEmployeeEntries.ActionSetAppliesToID.INVOKE;
+      LibraryVariableStorage.Enqueue(ApplyEmployeeEntries.AppliedAmount.VALUE);
+      LibraryVariableStorage.Enqueue(ApplyEmployeeEntries.ApplyingAmount.VALUE);
+      LibraryVariableStorage.Enqueue(ApplyEmployeeEntries.ControlBalance.VALUE);
+      LibraryVariableStorage.Enqueue(ApplyEmployeeEntries.ApplnCurrencyCode.VALUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostAndApplyEmployeePageHandler@58(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    BEGIN
+      ApplyEmployeeEntries.ActionSetAppliesToID.INVOKE;
+      ApplyEmployeeEntries.ActionPostApplication.INVOKE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@14(Message@1000 : Text[1024]);
+    BEGIN
+      // Message Handler.
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostApplicationPageHandler@6(VAR PostApplication@1000 : Page 579;VAR Response@1005 : Action);
+    BEGIN
+      // Modal Page Handler.
+      Response := ACTION::OK
+    END;
+
+    [PageHandler]
+    PROCEDURE EmployeeLedgerEntriesPageHandler@93(VAR EmployeeLedgerEntries@1000 : TestPage 5237);
+    BEGIN
+      EmployeeLedgerEntries.LAST;
+      EmployeeLedgerEntries.ActionApplyEntries.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyEmployeeEntriesClearsAppliesToIdPageHandler@78(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    BEGIN
+      ApplyEmployeeEntries."Amount to Apply".SETVALUE := LibraryRandom.RandDec(100,2);
+      ApplyEmployeeEntries."Applies-to ID".ASSERTEQUALS(USERID);
+
+      ApplyEmployeeEntries."Amount to Apply".SETVALUE := 0;
+      ApplyEmployeeEntries."Applies-to ID".ASSERTEQUALS('');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyEmployeeEntriesPageClearsAmountToApplyPageHandler@238(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    VAR
+      AmountToApply@1001 : Decimal;
+    BEGIN
+      AmountToApply := LibraryRandom.RandDecInRange(100,200,2);
+      ApplyEmployeeEntries."Amount to Apply".SETVALUE := AmountToApply;
+      ApplyEmployeeEntries."Amount to Apply".ASSERTEQUALS(AmountToApply);
+
+      ApplyEmployeeEntries."Amount to Apply".SETVALUE := 0;
+      ApplyEmployeeEntries."Amount to Apply".ASSERTEQUALS(0);
+
+      AmountToApply := LibraryRandom.RandDecInRange(1,50,2);
+      ApplyEmployeeEntries."Amount to Apply".SETVALUE := AmountToApply;
+      ApplyEmployeeEntries."Amount to Apply".ASSERTEQUALS(AmountToApply);
+    END;
+
+    LOCAL PROCEDURE CreateEmployeePostingGroup@13(ExpenseAccNo@1001 : Code[20]) : Code[20];
+    VAR
+      EmployeePostingGroup@1000 : Record 5221;
+    BEGIN
+      EmployeePostingGroup.INIT;
+      EmployeePostingGroup.VALIDATE(Code,LibraryUtility.GenerateGUID);
+      EmployeePostingGroup.VALIDATE("Payables Account",ExpenseAccNo);
+      EmployeePostingGroup.INSERT(TRUE);
+      EXIT(EmployeePostingGroup.Code);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

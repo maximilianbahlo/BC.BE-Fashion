@@ -2,14 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Get Semi-Manual Test Codeunits;
-               ENU=Get Semi-Manual Test Codeunits];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -25,14 +23,12 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the object ID number for the object named in the codeunit.;
-                           ENU=Specifies the object ID number for the object named in the codeunit.];
+                ToolTipML=ENU=Specifies the object ID number for the object named in the codeunit.;
                 ApplicationArea=#All;
                 SourceExpr="Object ID" }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the object name in the codeunit.;
-                           ENU=Specifies the object name in the codeunit.];
+                ToolTipML=ENU=Specifies the object name in the codeunit.;
                 ApplicationArea=#All;
                 SourceExpr="Object Name" }
 

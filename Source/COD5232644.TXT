@@ -1,0 +1,52 @@
+﻿OBJECT Codeunit 5232644 T_901_AssemblyLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.08.19;
+    Time=11:29:58;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,901,OnAfterCopyFromItem)]
+    LOCAL PROCEDURE OnAfterCopyFromItem@5079200(VAR AssemblyLine@5079200 : Record 901;Item@5079201 : Record 27;AssemblyHeader@5079202 : Record 900);
+    VAR
+      AssemblyLineFunctions_LC@5079203 : Codeunit 5079418;
+    BEGIN
+      // beterna KWE 22.08.2019
+      AssemblyLineFunctions_LC.OnAfterCopyFromItem_FN(AssemblyLine,Item,AssemblyHeader);
+    END;
+
+    [EventSubscriber(Table,901,OnAfterValidateEvent,"Location Code")]
+    LOCAL PROCEDURE OnAfterValidateLocationCode@5079201(VAR Rec@5079200 : Record 901;VAR xRec@5079201 : Record 901;CurrFieldNo@5079202 : Integer);
+    VAR
+      AssemblyLineFunctions_LC@5079203 : Codeunit 5079418;
+    BEGIN
+      // beterna KWE 22.08.2019
+      AssemblyLineFunctions_LC.OnAfterValidateLocationCode_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,901,OnAfterValidateEvent,"Variant Code")]
+    LOCAL PROCEDURE OnAfterValidateVariantCode@5079202(VAR Rec@5079200 : Record 901;VAR xRec@5079201 : Record 901;CurrFieldNo@5079202 : Integer);
+    VAR
+      AssemblyLineFunctions_LC@5079203 : Codeunit 5079418;
+    BEGIN
+      // beterna KWE 22.08.2019
+      AssemblyLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 22.08.2019 - angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,303 @@
+﻿OBJECT Page 5407530 Get Purch. Return Shipments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rücklieferzeilen holen;
+               ENU=Get Purch. Return Shipments];
+    SourceTable=Table6650;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       CurrencyCodeOnFormat;
+                       DueDateOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1119402040;1 ;ActionGroup;
+                      CaptionML=[DEU=&Lieferung;
+                                 ENU=&Receipt] }
+      { 1119402043;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 136;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=EditLines }
+      { 1119402044;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 399;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1119402045;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=CONST(Receipt),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402029;1 ;Action    ;
+                      CaptionML=[DEU=Übernehmen;
+                                 ENU=Transfer];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectLineToApply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RESET;
+                                 SETRANGE("Pick To Cr. Memo",TRUE);
+                                 IF NOT ISEMPTY THEN BEGIN
+                                   IF CONFIRM(Text001_G,FALSE) THEN
+                                     CreateInvLines;
+                                 END;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 1119402041;1 ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079224;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079223;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Pick To Cr. Memo";
+                Editable=TRUE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Return Order No.";
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Buy-from Vendor No.";
+                Editable=FALSE }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Vendor Shipment No.";
+                Editable=FALSE }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Vendor Authorization No.";
+                Editable=FALSE }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Whse. Receipt No.";
+                Editable=FALSE }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Currency Code";
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=CurrencyCodeAttention_G }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Currency Factor";
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Pay-to Vendor No.";
+                Editable=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Pay-to Name";
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Ship-to Code";
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Document Date";
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Expected Receipt Date";
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Posting Description";
+                Editable=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Qty. Rcd. Not Invoiced" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Quantity in Invoice" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Due Date";
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=DueDateAttention_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Payment Discount %";
+                Editable=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Pmt. Discount Date";
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Purchaser Code";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      PurchCrMemoHeader_GT@5079203 : Record 38;
+      InitialCalled_G@5079202 : Boolean;
+      CurrencyCodeAttention_G@5079201 : Boolean INDATASET;
+      DueDateAttention_G@5079200 : Boolean INDATASET;
+      Text001_G@5079204 : TextConst 'DEU=Wollen Sie wirklich die markierten Rücklieferscheine in die Gutschrift übernehmen?\\(Rücklieferscheine mit abweichender Währung werden nicht übernommen);ENU=Do you really want to transfer marked Return Shipments to Cr Memo? (Return Shipments with different currency will be ignored.)';
+
+    PROCEDURE FillTempRecord@5079205(PurchaseCrMemoHeader_PT@5079200 : Record 38);
+    VAR
+      ReturnShipmentHeader_LT@5079201 : Record 6650;
+      ReturnShipmentLine_LT@5079202 : Record 6651;
+    BEGIN
+      InitialCalled_G := TRUE;
+      PurchaseCrMemoHeader_PT.TESTFIELD("Buy-from Vendor No.");
+      PurchCrMemoHeader_GT := PurchaseCrMemoHeader_PT;
+
+      ReturnShipmentHeader_LT.RESET;
+      IF PurchaseCrMemoHeader_PT."Buy-from Vendor No." = PurchaseCrMemoHeader_PT."Pay-to Vendor No." THEN BEGIN
+        ReturnShipmentHeader_LT.SETCURRENTKEY("Buy-from Vendor No.");
+        ReturnShipmentHeader_LT.SETRANGE("Buy-from Vendor No.",PurchaseCrMemoHeader_PT."Buy-from Vendor No.");
+      END ELSE BEGIN
+        ReturnShipmentHeader_LT.SETCURRENTKEY("Pay-to Vendor No.");
+        ReturnShipmentHeader_LT.SETRANGE("Pay-to Vendor No.",PurchaseCrMemoHeader_PT."Pay-to Vendor No.");
+      END;
+      IF ReturnShipmentHeader_LT.FIND('-') THEN BEGIN
+        REPEAT
+          ReturnShipmentLine_LT.RESET;
+          ReturnShipmentLine_LT.SETRANGE("Document No.",ReturnShipmentHeader_LT."No.");
+          ReturnShipmentLine_LT.SETFILTER("Return Qty. Shipped Not Invd.",'<>%1',0);
+          ReturnShipmentLine_LT.SETRANGE("Complete in Cr. Memo",FALSE);
+          IF NOT ReturnShipmentLine_LT.ISEMPTY THEN BEGIN
+            IF NOT GET(ReturnShipmentHeader_LT."No.") THEN BEGIN
+              TRANSFERFIELDS(ReturnShipmentHeader_LT);
+              INSERT;
+            END;
+          END;
+        UNTIL ReturnShipmentHeader_LT.NEXT = 0;
+        COMMIT;
+      END;
+    END;
+
+    PROCEDURE CreateInvLines@5079204();
+    VAR
+      ReturnShipmentLine_LT@5079204 : Record 6651;
+      PurchCrMemoLines_LT@5079203 : Record 39;
+      DialogMgt_LC@5079202 : Codeunit 5232540;
+      GetReturnShipments_LC@5079201 : Codeunit 6648;
+      FirstRcpt_L@5079200 : Boolean;
+      Text001_L@5079206 : TextConst 'DEU=Initialisierungsfehler.;ENU=Error during Initialize.';
+      Text002_L@5079205 : TextConst 'DEU=Hole Rücklieferscheine.;ENU=Get Purchase Receipts.';
+      Text004_L@5079207 : TextConst 'DEU=Der aktuelle %1 der Gutschrift weicht vom %1 des Rücklieferscheins ab.\\Trotzdem fortsetzen?;ENU=Actual %1 from Cr.Memo  is different to %1 from return shipment. Continue anyway?';
+    BEGIN
+      IF NOT InitialCalled_G THEN
+        ERROR(Text001_L);
+
+      RESET;
+      SETRANGE("Pick To Cr. Memo",TRUE);
+      IF FIND('-') THEN BEGIN
+        DialogMgt_LC.OpenDialog(COUNT,Text002_L);
+        FirstRcpt_L := TRUE;
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+
+          ReturnShipmentLine_LT.RESET;
+          ReturnShipmentLine_LT.SETRANGE("Document No.","No.");
+          ReturnShipmentLine_LT.SETRANGE("Pay-to Vendor No.",PurchCrMemoHeader_GT."Pay-to Vendor No.");
+          ReturnShipmentLine_LT.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
+          ReturnShipmentLine_LT.SETRANGE("Complete in Cr. Memo",FALSE);
+          ReturnShipmentLine_LT.SETRANGE("Currency Code",PurchCrMemoHeader_GT."Currency Code");
+          IF ReturnShipmentLine_LT.FINDSET THEN BEGIN
+            IF FirstRcpt_L THEN BEGIN
+              IF PurchCrMemoHeader_GT."Currency Factor" <> "Currency Factor" THEN BEGIN
+                PurchCrMemoLines_LT.RESET;
+                PurchCrMemoLines_LT.SETRANGE("Document Type",PurchCrMemoHeader_GT."Document Type");
+                PurchCrMemoLines_LT.SETRANGE("Document No.",PurchCrMemoHeader_GT."No.");
+                PurchCrMemoLines_LT.SETFILTER("Receipt No.",'<>%1','');
+                IF PurchCrMemoLines_LT.ISEMPTY THEN BEGIN
+                  PurchCrMemoHeader_GT."Currency Factor" := "Currency Factor";
+                  PurchCrMemoHeader_GT.MODIFY;
+                END;
+              END;
+              FirstRcpt_L := FALSE;
+            END;
+
+            IF PurchCrMemoHeader_GT."Currency Factor" <> "Currency Factor" THEN BEGIN
+              IF NOT CONFIRM(STRSUBSTNO(Text004_L,FIELDCAPTION("Currency Factor")),FALSE) THEN
+                EXIT;
+            END;
+            GetReturnShipments_LC.SetPurchHeader(PurchCrMemoHeader_GT);
+            GetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
+          END;
+        UNTIL NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      RESET;
+      DELETEALL;
+    END;
+
+    LOCAL PROCEDURE CurrencyCodeOnFormat@5079203();
+    BEGIN
+      CurrencyCodeAttention_G := ("Currency Code" <> PurchCrMemoHeader_GT."Currency Code" );
+    END;
+
+    LOCAL PROCEDURE DueDateOnFormat@5079202();
+    BEGIN
+      DueDateAttention_G := ("Due Date" < WORKDATE);
+    END;
+
+    BEGIN
+    {
+      Fashion BEDAV USC 28.01.2015 aus Olymp übernommen
+    }
+    END.
+  }
+}
+

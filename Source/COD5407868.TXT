@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407868 C_5763_WhsePostShipment_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=14:48:09;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5763,OnBeforePostWhseJnlLine)]
+    LOCAL PROCEDURE OnBeforePostWhseJnlLine_FN@5079200(VAR PostedWhseShipmentLine@5079200 : Record 7323;VAR TempTrackingSpecification@5079201 : TEMPORARY Record 336;VAR IsHandled@5079202 : Boolean);
+    VAR
+      WarehouseJournalLineBuffer_LC@5079203 : Codeunit 5079417;
+    BEGIN
+      // beterna SKe 13.06.2019
+      // Nachgelagerte Lagerplatzpostenbuchung
+      WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 13.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

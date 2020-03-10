@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 131103 Library - Report Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,77,OnBeforeSendEmailToCust)]
+    LOCAL PROCEDURE HandleOnBeforeSendEmailToCust@1000(ReportUsage@1000 : Integer;RecordVariant@1001 : Variant;DocNo@1002 : Code[20];DocName@1003 : Text[150];ShowDialog@1004 : Boolean;CustNo@1005 : Code[20];VAR Handled@1006 : Boolean);
+    BEGIN
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,77,OnBeforeSendEmailToVendor)]
+    LOCAL PROCEDURE HandleOnBeforeSendEmailToVendor@1002(ReportUsage@1000 : Integer;RecordVariant@1001 : Variant;DocNo@1002 : Code[20];DocName@1003 : Text[150];ShowDialog@1004 : Boolean;VendorNo@1005 : Code[20];VAR Handled@1006 : Boolean);
+    BEGIN
+      Handled := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=27.08.19;
+    Time=07:49:45;
+    Version List=NAVW114.03,FN14.02,WHS;
   }
   PROPERTIES
   {
@@ -81,16 +81,22 @@
                                                                 IF NOT PhysInvtEntered THEN
                                                                   TESTFIELD("Phys. Inventory",FALSE);
 
-                                                                IF CurrFieldNo = FIELDNO("From Bin Code") THEN
-                                                                  IF "From Bin Code" <> xRec."From Bin Code" THEN
-                                                                    CheckBin("Location Code","From Bin Code",FALSE);
+                                                                // Fashion WHS...
+                                                                // Nachfolgende Standardzeilen auskommentiert --> wenn Posten im Stapel gebucht werden, kann es erst innerhalb dieser Buchung zu dem
+                                                                //                                                notwendigen Bin Content kommen
+                                                                // IF CurrFieldNo = FIELDNO("From Bin Code") THEN
+                                                                  // IF "From Bin Code" <> xRec."From Bin Code" THEN
+                                                                    // CheckBin("Location Code","From Bin Code",FALSE);
+                                                                // ...Fashion WHS
 
                                                                 "From Bin Type Code" :=
                                                                   GetBinType("Location Code","From Bin Code");
 
-                                                                Bin.CALCFIELDS("Adjustment Bin");
-                                                                IF Bin."Adjustment Bin" AND ("Entry Type" <> "Entry Type"::"Positive Adjmt.") THEN
-                                                                  Bin.FIELDERROR("Adjustment Bin");
+                                                                // Fashion WHS... Ausgleichsstellplatz auch buchen können
+                                                                // Bin.CALCFIELDS("Adjustment Bin");
+                                                                // IF Bin."Adjustment Bin" AND ("Entry Type" <> "Entry Type"::"Positive Adjmt.") THEN
+                                                                  // Bin.FIELDERROR("Adjustment Bin");
+                                                                // ...Fashion WHS
 
                                                                 IF "From Bin Code" <> '' THEN
                                                                   "From Zone Code" := Bin."Zone Code";
@@ -114,10 +120,22 @@
                                                                   GetItemUnitOfMeasure;
                                                                   Description := Item.Description;
                                                                   VALIDATE("Unit of Measure Code",ItemUnitOfMeasure.Code);
+
+                                                                  // Fashion WHS...
+                                                                  "Item Category Code" := Item."Item Category Code";
+                                                                  "Item No. 2" := Item."No. 2";
+                                                                  // ...Fashion WHS
+
                                                                 END ELSE BEGIN
                                                                   Description := '';
                                                                   "Variant Code" := '';
                                                                   VALIDATE("Unit of Measure Code",'');
+
+                                                                  // Fashion WHS...
+                                                                  "Item Category Code" := '';
+                                                                  "Item No. 2" := '';
+                                                                  // ...Fashion WHS
+
                                                                 END;
                                                               END;
 
@@ -133,7 +151,10 @@
                                                                     FIELDERROR(Quantity,Text000);
                                                                 END ELSE BEGIN
                                                                   GetLocation("Location Code");
-                                                                  Location.TESTFIELD("Adjustment Bin Code");
+
+                                                                  // Fashion WHS...
+                                                                  // Location.TESTFIELD("Adjustment Bin Code");
+                                                                  // ...Fashion WHS
                                                                 END;
 
                                                                 "Qty. (Base)" := UOMMgt.CalcBaseQty(Quantity,"Qty. per Unit of Measure");
@@ -302,9 +323,11 @@
 
                                                                 GetBin("Location Code","To Bin Code");
 
-                                                                Bin.CALCFIELDS("Adjustment Bin");
-                                                                IF Bin."Adjustment Bin" AND ("Entry Type" <> "Entry Type"::"Negative Adjmt.") THEN
-                                                                  Bin.FIELDERROR("Adjustment Bin");
+                                                                // Fashion WHS... Ausgleichsstellplatz auch buchen können
+                                                                // Bin.CALCFIELDS("Adjustment Bin");
+                                                                // IF Bin."Adjustment Bin" AND ("Entry Type" <> "Entry Type"::"Negative Adjmt.") THEN
+                                                                //  Bin.FIELDERROR("Adjustment Bin");
+                                                                // ...Fashion WHS
 
                                                                 IF "To Bin Code" <> '' THEN
                                                                   "To Zone Code" := Bin."Zone Code";
@@ -413,21 +436,39 @@
     { 5402;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=VAR
                                                                 ItemVariant@1000 : Record 5401;
+                                                                WhseJnlLineFunctions_LC@5079200 : Codeunit 5079412;
                                                               BEGIN
                                                                 IF NOT PhysInvtEntered THEN
                                                                   TESTFIELD("Phys. Inventory",FALSE);
 
                                                                 IF "Variant Code" <> '' THEN BEGIN
-                                                                  ItemVariant.GET("Item No.","Variant Code");
-                                                                  Description := ItemVariant.Description;
+
+                                                                  // Fashion WHS... Keine Beschreibung von der Variante
+                                                                  // ItemVariant.GET("Item No.","Variant Code");
+                                                                  // Description := ItemVariant.Description;
+                                                                  // ...Fashion WHS
+
                                                                 END ELSE
                                                                   GetItem("Item No.",Description);
+
+                                                                // Fashion WHS...
+                                                                WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec,FIELDNO("Variant Code"));
+                                                                // ...Fashion WHS
 
                                                                 IF "Variant Code" <> xRec."Variant Code" THEN BEGIN
                                                                   CheckBin("Location Code","From Bin Code",FALSE);
                                                                   CheckBin("Location Code","To Bin Code",TRUE);
                                                                 END;
                                                               END;
+
+                                                   OnLookup=VAR
+                                                              "---FN WHS---"@5232650 : Integer;
+                                                              WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
+                                                            BEGIN
+                                                              // Fashion WHS...
+                                                              WHSGoodDataMgt_LC.LookUpVariantCodeWhseJnlLine(Rec);
+                                                              // ...Fashion WHS
+                                                            END;
 
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
@@ -507,13 +548,119 @@
                                                                     ENU=" ,Item,SKU"];
                                                    OptionString=[ ,Item,SKU];
                                                    Editable=No }
+    { 5232650;;Vendor Item No.     ;Code35        ;TableRelation=Item."Vendor Item No.";
+                                                   CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN WHS }
+    { 5232651;;EAN                 ;Code20        ;OnValidate=VAR
+                                                                EAN_LT@5079200 : Record 5079220;
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                IF EAN <> '' THEN BEGIN
+                                                                  IF EAN_LT.GET(EAN) THEN BEGIN
+                                                                    VALIDATE("Item No.",EAN_LT."Item No.");
+                                                                    VALIDATE("Variant Code",EAN_LT."Variant Code");
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  VALIDATE("Variant Code",'');
+                                                                  VALIDATE("Item No.",'');
+                                                                END;
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   CaptionML=[DEU=EAN;
+                                                              ENU=EAN];
+                                                   Description=FN WHS }
+    { 5232652;;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategorie Code;
+                                                              ENU=Item Category Code];
+                                                   Description=FN WHS, beterna USC 01.03.18 Code10 => Code20 }
+    { 5232653;;Item Ledger Entry No.;Integer      ;TableRelation="Item Ledger Entry";
+                                                   CaptionML=[DEU=Artikelposten Lfd. Nr.;
+                                                              ENU=Item Ledger Entry No.];
+                                                   Description=FN WHS }
+    { 5232654;;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig!;ENU=No. 2 is not unique!';
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN
+                                                                    VALIDATE("Item No.",Item_LT."No.")
+                                                                  ELSE
+                                                                    ERROR(Text001_L);
+                                                                END;
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion WHS...
+                                                              IF "Item No." <> '' THEN
+                                                                Item_LT.GET("Item No.");
+
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
+                                                              END;
+                                                              // ...Fashion WHS
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikel Nr. 2;
+                                                              ENU=Item No. 2];
+                                                   Description=FN WHS }
+    { 5232660;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                WhseJnlLineFunctions_LC@5079200 : Codeunit 5079412;
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec,FIELDNO("Size Run"));
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run];
+                                                   Description=FN WHS }
+    { 5232661;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   OnValidate=VAR
+                                                                WhseJnlLineFunctions_LC@5079200 : Codeunit 5079412;
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec,FIELDNO(Size));
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN WHS }
+    { 5232662;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                WhseJnlLineFunctions_LC@5079200 : Codeunit 5079412;
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec,FIELDNO(Colour));
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour];
+                                                   Description=FN WHS BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5232670;;From Item Journal Line;Boolean     ;CaptionML=[DEU=Aus Artikel Buch.-Blattzeile;
+                                                              ENU=From Item Journal Line];
+                                                   Description=FN WHS }
+    { 5232671;;Container No.       ;Code20        ;CaptionML=[DEU=Behälter Nr.;
+                                                              ENU=Container No.];
+                                                   Description=FN WHS BEDAV FL 18.02.16 }
   }
   KEYS
   {
     {    ;Journal Template Name,Journal Batch Name,Location Code,Line No.;
                                                    Clustered=Yes }
     {    ;Item No.,Location Code,Entry Type,From Bin Type Code,Variant Code,Unit of Measure Code;
-                                                   SumIndexFields="Qty. (Absolute, Base)";
+                                                   SumIndexFields="Qty. (Absolute, Base)",Qty. (Absolute);
                                                    MaintainSIFTIndex=No }
     {    ;Item No.,From Bin Code,Location Code,Entry Type,Variant Code,Unit of Measure Code,Lot No.,Serial No.;
                                                    SumIndexFields="Qty. (Absolute, Base)",Qty. (Absolute),Cubage,Weight;
@@ -690,7 +837,16 @@
     END;
 
     LOCAL PROCEDURE GetLocation@2(LocationCode@1000 : Code[10]);
+    VAR
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna KWE 26.08.2019 ...
+      IsHandled := FALSE;
+      OnBeforeGetLocation_FN(Location,LocationCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ... beterna KWE 26.08.2019
+
       IF Location.Code <> LocationCode THEN
         Location.GET(LocationCode);
       Location.TESTFIELD("Directed Put-away and Pick");
@@ -764,8 +920,10 @@
       WhseJnlTemplate.GET("Journal Template Name");
       IF WhseJnlTemplate.Type = WhseJnlTemplate.Type::Reclassification THEN
         IF Bin."Bin Type Code" <> '' THEN
-          IF BinType.GET(Bin."Bin Type Code") THEN
-            BinType.TESTFIELD(Receive,FALSE);
+          IF BinType.GET(Bin."Bin Type Code") THEN;
+            // Fashion WHS...
+            // BinType.TESTFIELD(Receive,FALSE);
+            // ...Fashion WHS
 
       EXIT(Bin."Bin Type Code");
     END;
@@ -1092,7 +1250,31 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetLocation_FN@5079200(VAR Location@5079200 : Record 14;VAR LocationCode@5079201 : Code[10];VAR IsHandled@5079202 : Boolean);
     BEGIN
+      // beterna KWE 26.08.2019
+    END;
+
+    BEGIN
+    {
+      Fashion WHS
+
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
+      BEDAV TK 18.04.2016 Standard wieder hergestellt Ticket 554
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeCheckTemplateName_FN und OnBeforeCheckName_FN eingefügt
+                                            - FN-Code in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
+                                            - Fkt. "CheckTemplateName", "FindExistingBatch" und "IsWarehouseEmployeeLocationDirectPutAwayAndPick" aus zukünftigem Release eingefügt
+      beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD5079412 "Whse.-Jnl.-Line Functions" ausgelagert, Funktionsaufrufe angepasst:
+                                                  - VerifyFashionAttributes_FN
+                                                  - GetItemVariant_FN
+                                            - FN-Funktion SetPhysInvtEntered_FN wegen Nichtverwendung gelöscht
+      beterna KWE 26.08.2019 - "OnBeforeGetLocation_FN" angelegt
+      beterna KWE 27.08.2019 - Whse. Document Type - OnValidate() in COD5407786 ausgelagert
+    }
     END.
   }
 }

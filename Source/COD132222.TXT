@@ -1,0 +1,87 @@
+﻿OBJECT Codeunit 132222 Library - Notification Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE RecallNotificationsForRecord@6(RecVarToRecall@1000 : Variant);
+    VAR
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(RecVarToRecall);
+      RecallNotificationsForRecordID(RecRef.RECORDID);
+    END;
+
+    PROCEDURE RecallNotificationsForRecordID@7(RecordIDToRecall@1000 : RecordID);
+    VAR
+      NotificationLifecycleMgt@1002 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.RecallNotificationsForRecord(RecordIDToRecall,FALSE);
+    END;
+
+    [External]
+    PROCEDURE DisableAllNotifications@9();
+    BEGIN
+      DisableImageAnalyzerNotifications;
+    END;
+
+    LOCAL PROCEDURE DisableImageAnalyzerNotifications@2();
+    VAR
+      NAVAppInstalledApp@1001 : Record 2000000153;
+    BEGIN
+      NAVAppInstalledApp.SETRANGE("App ID",'e868ad92-21b8-4e08-af2b-8975a8b06e04'); // IMAGE ANALYZER app ID
+      IF NAVAppInstalledApp.FINDFIRST THEN
+        DisableNotification('e54eb2c9-ebc2-4934-91d9-97af900e89b2',
+          'Image Analysis notification name',
+          'Image Analysis notification description');
+    END;
+
+    LOCAL PROCEDURE DisableNotification@3(NotificationGuid@1000 : GUID;NotificationName@1001 : Text[128];NotificationDescription@1002 : Text);
+    VAR
+      MyNotifications@1003 : Record 1518;
+    BEGIN
+      IF MyNotifications.GET(USERID,NotificationGuid) THEN BEGIN
+        MyNotifications.Enabled := FALSE;
+        MyNotifications.MODIFY(TRUE);
+      END ELSE
+        MyNotifications.InsertDefault(
+          NotificationGuid,
+          NotificationName,
+          NotificationDescription,
+          FALSE);
+    END;
+
+    PROCEDURE DisableMyNotification@11(NotificationID@1001 : GUID);
+    VAR
+      MyNotifications@1000 : Record 1518;
+    BEGIN
+      MyNotifications.InsertDefault(NotificationID,'','',FALSE);
+      MyNotifications.Disable(NotificationID);
+    END;
+
+    PROCEDURE ClearTemporaryNotificationContext@1();
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      TempNotificationContext.RESET;
+      TempNotificationContext.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,48 @@
+﻿OBJECT Codeunit 142087 ERM Misc. DACH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Test]
+    PROCEDURE PhysInvOrderLineProductGroupCodeFieldIsObsolete@1140002();
+    BEGIN
+      // [SCENARIO 297397] Field Product Group Code has ObsoleteState=Pending in Phys Inventory Order Line table
+
+      VerifyFieldIsObsoleteStatePending(5005351,5707);
+    END;
+
+    [Test]
+    PROCEDURE PostedPhysInvOrderLineProductGroupCodeFieldIsObsolete@1140006();
+    BEGIN
+      // [SCENARIO 297397] Field Product Group Code has ObsoleteState=Pending in Posted Phys. Invt. Order Line table
+
+      VerifyFieldIsObsoleteStatePending(5005355,5707);
+    END;
+
+    LOCAL PROCEDURE VerifyFieldIsObsoleteStatePending@1140001(TableNo@1140000 : Integer;FieldNo@1140001 : Integer);
+    VAR
+      Field@1140002 : Record 2000000041;
+    BEGIN
+      Field.GET(TableNo,FieldNo);
+      Field.TESTFIELD(ObsoleteState,Field.ObsoleteState::Pending);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

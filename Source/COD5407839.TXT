@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407839 C_82_SalesPostPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.07.19;
+    Time=11:16:32;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,82,OnBeforeConfirmPost)]
+    LOCAL PROCEDURE OnBeforeConfirmPost_FN@5079201(VAR SalesHeader@5079205 : Record 36;VAR HideDialog@5079204 : Boolean;VAR IsHandled@5079202 : Boolean;VAR SendReportAsEmail@5079201 : Boolean;VAR DefaultOption@5079200 : Integer);
+    VAR
+      SalesPostPrintFN_LC@5079206 : Codeunit 5138680;
+    BEGIN
+      // beterna SKe 12.07.2019
+      // Ersetzt Cronus COD82 Sales-Post + Print
+      SalesPostPrintFN_LC.Code(SalesHeader, HideDialog, IsHandled,SendReportAsEmail,DefaultOption);
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+    }
+    END.
+  }
+}
+

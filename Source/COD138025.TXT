@@ -1,0 +1,1643 @@
+﻿OBJECT Codeunit 138025 O365 Correct Purchase Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Cancelled Document] [Invoice] [Purchase]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryCosting@1005 : Codeunit 132200;
+      LibraryDimension@1006 : Codeunit 131001;
+      LibraryFiscalYear@1008 : Codeunit 131302;
+      LibraryPurchase@1019 : Codeunit 130512;
+      LibraryERM@1007 : Codeunit 131300;
+      LibrarySmallBusiness@1001 : Codeunit 132213;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      LibraryLowerPermissions@1009 : Codeunit 132217;
+      LibrarySetupStorage@1010 : Codeunit 131009;
+      LibraryERMCountryData@1013 : Codeunit 131305;
+      LibraryApplicationArea@1012 : Codeunit 131102;
+      LibraryRandom@1018 : Codeunit 130440;
+      IsInitialized@1002 : Boolean;
+      AmountPurchInvErr@1011 : TextConst 'ENU=Amount must have a value in Purch. Inv. Header';
+      CorrectActionVisibleErr@1015 : TextConst 'ENU=Correct acction must not be visible';
+      CancelActionVisibleErr@1014 : TextConst 'ENU=Cancel acction must not be visible';
+      ShippedQtyReturnedCorrectErr@1017 : TextConst '@@@="%1 = Item no. %2 = Item description.";ENU=You cannot correct this posted purchase invoice because item %1 %2 has already been fully or partially returned.';
+      ShippedQtyReturnedCancelErr@1016 : TextConst '@@@="%1 = Item no. %2 = Item description.";ENU=You cannot cancel this posted purchase invoice because item %1 %2 has already been fully or partially returned.';
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCorrectInvoiceWithServiceItemFromListPage@70();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceFromListPage(Item.Type::Service);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCorrectInvoiceWithInventoryItemFromListPage@69();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceFromListPage(Item.Type::Inventory);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCorrectInvoiceWithServiceItemFromCardPage@53();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceFromCardPage(Item.Type::Service);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCorrectInvoiceWithInventoryItemFromCardPage@52();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceFromCardPage(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CorrectInvoiceFromListPage@10(Type@1004 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PostedPurchaseInvoices@1000 : TestPage 146;
+      PurchaseInvoice@1001 : TestPage 51;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      PostedPurchaseInvoices.OPENVIEW;
+      PostedPurchaseInvoices.GOTORECORD(PurchInvHeader);
+      LibraryVariableStorage.Enqueue(TRUE); // for the confirm handler
+      PurchaseInvoice.TRAP;
+      PostedPurchaseInvoices.CorrectInvoice.INVOKE;
+      PurchaseInvoice.CLOSE;
+
+      // VERIFY
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    LOCAL PROCEDURE CorrectInvoiceFromCardPage@28(Type@1004 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PostedPurchaseInvoice@1000 : TestPage 138;
+      PurchaseInvoice@1001 : TestPage 51;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.GOTORECORD(PurchInvHeader);
+      LibraryVariableStorage.Enqueue(TRUE); // for the confirm handler
+      PurchaseInvoice.TRAP;
+      PostedPurchaseInvoice.CorrectInvoice.INVOKE;
+      PurchaseInvoice.CLOSE;
+
+      // VERIFY
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCancelInvoiceFromListPage@61();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoiceFromListPage(Item.Type::Service);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCancelInvoiceWithInventoryItemFromListPage@44();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoiceFromListPage(Item.Type::Inventory);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCancelInvoiceFromCardPage@60();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoiceFromCardPage(Item.Type::Service);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCancelInvoiceWithInventoryItemFromCardPage@58();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoiceFromCardPage(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CancelInvoiceFromListPage@16(Type@1004 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PostedPurchaseInvoices@1000 : TestPage 146;
+      PostedPurchaseCreditMemo@1001 : TestPage 140;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      PostedPurchaseInvoices.OPENVIEW;
+      PostedPurchaseInvoices.GOTORECORD(PurchInvHeader);
+      LibraryVariableStorage.Enqueue(TRUE); // for the cancel confirm handler
+      LibraryVariableStorage.Enqueue(TRUE); // for the open credit memo confirm handler
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseInvoices.CancelInvoice.INVOKE;
+      PostedPurchaseCreditMemo.CLOSE;
+
+      // VERIFY
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    LOCAL PROCEDURE CancelInvoiceFromCardPage@56(Type@1004 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PostedPurchaseInvoice@1000 : TestPage 138;
+      PostedPurchaseCreditMemo@1001 : TestPage 140;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.GOTORECORD(PurchInvHeader);
+      LibraryVariableStorage.Enqueue(TRUE); // for the cancel confirm handler
+      LibraryVariableStorage.Enqueue(TRUE); // for the open credit memo confirm handler
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseInvoice.CancelInvoice.INVOKE;
+      PostedPurchaseCreditMemo.CLOSE;
+
+      // VERIFY
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceCostReversing@186();
+    VAR
+      Vend@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PurchHeaderCorrection@1009 : Record 38;
+      LastItemLedgEntry@1007 : Record 32;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vend,1,1,PurchInvHeader);
+
+      LastItemLedgEntry.FINDLAST;
+      Assert.AreEqual(1,LastItemLedgEntry."Remaining Quantity",'');
+
+      // EXERCISE
+      TurnOffExactCostReversing;
+      CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchHeaderCorrection);
+
+      // VERIFY: The correction must use Exact Cost reversing
+      LastItemLedgEntry.FIND;
+      Assert.AreEqual(
+        0,LastItemLedgEntry."Remaining Quantity",
+        'The quantity on the receipt item ledger should appear as returned');
+
+      LastItemLedgEntry.SETRANGE("Applies-to Entry",LastItemLedgEntry."Entry No.");
+      Assert.IsTrue(LastItemLedgEntry.FINDFIRST,'');
+
+      CheckEverythingIsReverted(Item,Vend,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCancelServiceInvoice@71();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoice(Item.Type::Service);
+    END;
+
+    [Test]
+    PROCEDURE TestCreateNewCreditMemoFromInvoice@63();
+    VAR
+      Vendor@1005 : Record 23;
+      Item@1004 : Record 27;
+      PurchInvHeader@1003 : Record 122;
+      PurchaseHeaderCorrection@1000 : Record 38;
+      GLEntry@1002 : Record 17;
+      PurchaseLine@1006 : Record 39;
+      CorrectPostedPurchInvoice@1001 : Codeunit 1313;
+      DescText@1007 : Text;
+      ExpectedAmount@1009 : Decimal;
+      StrPosition@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo]
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CreateCreditMemoCopyDocument(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY: New Sales Credit Memo must match Posted Sales Invoice
+
+      // Created customer match Sales Header
+      Assert.AreEqual(Vendor."No.",PurchaseHeaderCorrection."Pay-to Vendor No.",'Wrong Vendor for Credit Memo');
+
+      // 1. Purchase Line expect to be a Document description
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::"Credit Memo");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeaderCorrection."No.");
+
+      PurchaseLine.FINDFIRST;
+      ExpectedAmount := 0;
+      StrPosition := STRPOS(PurchaseLine.Description,PurchInvHeader."No.");
+
+      Assert.AreNotEqual(0,StrPosition,'Wrong invoice number in Description line');
+      Assert.AreEqual(ExpectedAmount,PurchaseLine.Amount,'Wrong amount for Credit Memo Sales Line');
+
+      // Last Purchase Line expect to be the Item created.
+      PurchaseLine.FINDLAST;
+      ExpectedAmount := 1;
+      DescText := Item.Description;
+      Assert.AreEqual(DescText,PurchaseLine.Description,'Wrong description text for Credit Memo Sales Line');
+      Assert.AreEqual(ExpectedAmount,PurchaseLine.Amount,'Wrong amount for Credit Memo Sales Line');
+    END;
+
+    [Test]
+    PROCEDURE TestPageActionCreateNewCreditMemoFromInvoice@6();
+    VAR
+      Vendor@1005 : Record 23;
+      Item@1004 : Record 27;
+      PurchInvHeader@1003 : Record 122;
+      PurchaseHeaderCorrection@1000 : Record 38;
+      GLEntry@1002 : Record 17;
+      PurchaseLine@1006 : Record 39;
+      PostedPurchaseInvoices@1001 : TestPage 146;
+      PurchaseCreditMemo@1010 : TestPage 52;
+      DescText@1007 : Text;
+      ExpectedAmount@1009 : Decimal;
+      StrPosition@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo]
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      PurchaseCreditMemo.TRAP;
+
+      // EXERCISE
+      PostedPurchaseInvoices.OPENVIEW;
+      PostedPurchaseInvoices.GOTORECORD(PurchInvHeader);
+      PostedPurchaseInvoices.CreateCreditMemo.INVOKE;
+
+      PurchaseCreditMemo.CLOSE;
+
+      // VERIFY: New Purchase Credit Memo must match Posted Purchase Invoice
+      PurchaseHeaderCorrection.SETRANGE("Applies-to Doc. No.",PurchInvHeader."No.");
+      PurchaseHeaderCorrection.SETRANGE("Applies-to Doc. Type",PurchaseHeaderCorrection."Applies-to Doc. Type"::Invoice);
+      PurchaseHeaderCorrection.FINDFIRST;
+
+      // Created customer match Sales Header
+      Assert.AreEqual(Vendor."No.",PurchaseHeaderCorrection."Pay-to Vendor No.",'Wrong Vendor for Credit Memo');
+
+      // 1. Purchase Line expect to be a Document description
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::"Credit Memo");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeaderCorrection."No.");
+
+      PurchaseLine.FINDFIRST;
+      ExpectedAmount := 0;
+      StrPosition := STRPOS(PurchaseLine.Description,PurchInvHeader."No.");
+
+      Assert.AreNotEqual(0,StrPosition,'Wrong invoice number in Description line');
+      Assert.AreEqual(ExpectedAmount,PurchaseLine.Amount,'Wrong amount for Credit Memo Sales Line');
+
+      // Last Purchase Line expect to be the Item created.
+      PurchaseLine.FINDLAST;
+      ExpectedAmount := 1;
+      DescText := Item.Description;
+      Assert.AreEqual(DescText,PurchaseLine.Description,'Wrong description text for Credit Memo Sales Line');
+      Assert.AreEqual(ExpectedAmount,PurchaseLine.Amount,'Wrong amount for Credit Memo Sales Line');
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInventoryInvoice@68();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CancelInvoice(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CancelInvoice@51(Type@1001 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      CorrectPostedPurchInvoice@1000 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY: Purchase Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectServiceInvoice@1();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoice(Item.Type::Service);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInventoryInvoice@78();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoice(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CorrectInvoice@77(Type@1000 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PurchaseHeaderCorrection@1009 : Record 38;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY: Purchase Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectServiceInvoiceTwice@82();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceTwice(Item.Type::Service);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInventoryInvoiceTwice@80();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectInvoiceTwice(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CorrectInvoiceTwice@95(Type@1000 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      PurchaseHeaderCorrection@1009 : Record 38;
+      GLEntry@1008 : Record 17;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+      NoOfCancellationsOnSameInvoice@1006 : Integer;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      FOR NoOfCancellationsOnSameInvoice := 1 TO 2 DO
+        IF NoOfCancellationsOnSameInvoice = 1 THEN BEGIN
+          // EXERCISE
+          CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+          CheckEverythingIsReverted(Item,Vendor,GLEntry);
+        END ELSE BEGIN
+          IF GLEntry.FINDLAST THEN;
+          PurchInvHeader.FIND;
+          // VERIFY : It should not be possible to cancel a posted invoice twice
+          ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+          CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+          // VERIFY : It should not be possible to cancel a posted invoice twice
+          ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+          CheckNothingIsCreated(Vendor."No.",GLEntry);
+        END;
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectRecreatedServiceInvoice@36();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectRecreatedInvoice(Item.Type::Service);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectRecreatedInventoryInvoice@87();
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      CorrectRecreatedInvoice(Item.Type::Inventory);
+    END;
+
+    LOCAL PROCEDURE CorrectRecreatedInvoice@86(Type@1000 : 'Inventory,Service');
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      PurchaseHeaderCorrection@1009 : Record 38;
+      GLEntry@1008 : Record 17;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+      NoOfRecreatedInvoices@1006 : Integer;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Type,Vendor,1,1,PurchInvHeader);
+
+      FOR NoOfRecreatedInvoices := 1 TO 2 DO BEGIN
+        // EXERCISE
+        CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+        CheckEverythingIsReverted(Item,Vendor,GLEntry);
+        PurchaseHeaderCorrection.VALIDATE("Vendor Invoice No.",PurchaseHeaderCorrection."Vendor Invoice No." + '-C');
+        PurchaseHeaderCorrection.MODIFY;
+
+        // VERIFY: That invoices created from a correction and also be posted and cancelled
+        PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchaseHeaderCorrection));
+        CheckSomethingIsPosted(Item,Vendor);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TestChangedVendor@14();
+    VAR
+      BuyFromVendor@1002 : Record 23;
+      PayToVendor@1012 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PurchaseHeaderCorrection@1009 : Record 38;
+      CurrencyExchangeRate@1000 : Record 330;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,1);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,PayToVendor);
+
+      PayToVendor.FIND;
+      CurrencyExchangeRate.FINDFIRST;
+      PayToVendor.VALIDATE("Currency Code",CurrencyExchangeRate."Currency Code");
+      PayToVendor.MODIFY(TRUE);
+      COMMIT;
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY: Purchase Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,PayToVendor,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestBuyFromVendorIsBlocked@3();
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      PurchaseHeaderTmp@1008 : Record 38;
+      GLEntry@1009 : Record 17;
+      CorrectPostedPurchInvoice@1006 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,0,1,PurchInvHeader);
+
+      Vendor.GET(Vendor."No.");
+      Vendor.VALIDATE(Blocked,Vendor.Blocked::All);
+      Vendor.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Buy-from Vendor is marked as blocked
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Buy-from Vendor is marked as blocked
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPayToVendorIsBlocked@45();
+    VAR
+      BuyFromVendor@1002 : Record 23;
+      PayToVendor@1010 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      PurchaseHeaderTmp@1008 : Record 38;
+      GLEntry@1009 : Record 17;
+      CorrectPostedPurchInvoice@1006 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,0);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      PayToVendor.GET(PayToVendor."No.");
+      PayToVendor.VALIDATE(Blocked,PayToVendor.Blocked::All);
+      PayToVendor.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Vendor is marked as blocked
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Vendor is marked as blocked
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestBuyFromVendorIsPrivacyBlocked@400();
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      PurchaseHeaderTmp@1008 : Record 38;
+      GLEntry@1009 : Record 17;
+      CorrectPostedPurchInvoice@1006 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,0,1,PurchInvHeader);
+
+      Vendor.GET(Vendor."No.");
+      Vendor.VALIDATE("Privacy Blocked",TRUE);
+      Vendor.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Buy-from Vendor is marked as blocked
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Buy-from Vendor is marked as blocked
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPayToVendorIsPrivacyBlocked@401();
+    VAR
+      BuyFromVendor@1002 : Record 23;
+      PayToVendor@1010 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      PurchaseHeaderTmp@1008 : Record 38;
+      GLEntry@1009 : Record 17;
+      CorrectPostedPurchInvoice@1006 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,0);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      PayToVendor.GET(PayToVendor."No.");
+      PayToVendor.VALIDATE("Privacy Blocked",TRUE);
+      PayToVendor.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Vendor is marked as blocked
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Vendor is marked as blocked
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestItemBlocked@34();
+    VAR
+      Vendor@1009 : Record 23;
+      Item@1014 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      GLEntry@1002 : Record 17;
+      PurchaseHeaderCorrection@1006 : Record 38;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+
+      Item.FIND;
+      Item.VALIDATE(Blocked,TRUE);
+      Item.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestItemGLAccBlocked@62();
+    VAR
+      BuyFromVendor@1009 : Record 23;
+      PayToVendor@1008 : Record 23;
+      Item@1014 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      GLAcc@1004 : Record 15;
+      InvtPostingSetup@1003 : Record 5813;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,1);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      InvtPostingSetup.GET(BuyFromVendor."Location Code",Item."Inventory Posting Group");
+      GLAcc.GET(InvtPostingSetup."Inventory Account");
+      BlockGLAcc(GLAcc);
+
+      CorrectAndCancelWithFailureAndVerificaltion(PurchInvHeader);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    [Test]
+    PROCEDURE TestVendorGLAccBlocked@32();
+    VAR
+      BuyFromVendor@1009 : Record 23;
+      PayToVendor@1008 : Record 23;
+      Item@1014 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      GLAcc@1004 : Record 15;
+      VendorPostingGroup@1003 : Record 93;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,0);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      VendorPostingGroup.GET(PayToVendor."Vendor Posting Group");
+      GLAcc.GET(VendorPostingGroup."Payables Account");
+      BlockGLAcc(GLAcc);
+
+      CorrectAndCancelWithFailureAndVerificaltion(PurchInvHeader);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    [Test]
+    PROCEDURE TestVATGLAccBlocked@35();
+    VAR
+      BuyFromVendor@1009 : Record 23;
+      PayToVendor@1008 : Record 23;
+      Item@1014 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      GLAcc@1004 : Record 15;
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,1);
+
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+
+      VATPostingSetup.GET(PayToVendor."VAT Bus. Posting Group",Item."VAT Prod. Posting Group");
+      GLAcc.GET(VATPostingSetup."Purchase VAT Account");
+
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      // VERIFY: It should not be possible to correct a posted invoice when the VAT account is blocked
+      VerifyCorrectionFailsOnBlockedGLAcc(GLAcc,PayToVendor,PurchInvHeader);
+      VerifyCorrectionFailsOnMandatoryDimGLAcc(GLAcc,PayToVendor,PurchInvHeader);
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseGLAccBlocked@38();
+    VAR
+      BuyFromVendor@1009 : Record 23;
+      PayToVendor@1008 : Record 23;
+      Item@1014 : Record 27;
+      PurchInvHeader@1007 : Record 122;
+      GLAcc@1004 : Record 15;
+      GenPostingSetup@1003 : Record 252;
+      TempGLAcc@1010 : TEMPORARY Record 15;
+    BEGIN
+      Initialize;
+      ClearTable(DATABASE::"Cost Type");
+
+      CreateItemWithCost(Item,Item.Type::Inventory,1);
+      CreateBuyFromWithDifferentPayToVendor(BuyFromVendor,PayToVendor);
+      BuyItem(BuyFromVendor,Item,1,PurchInvHeader);
+
+      GenPostingSetup.GET(PayToVendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+      GLAcc.SETFILTER("No.",'%1|%2|%3|%4',
+        GenPostingSetup."Purch. Credit Memo Account",
+        GenPostingSetup."Direct Cost Applied Account",
+        GenPostingSetup."Purch. Line Disc. Account",
+        GenPostingSetup."Purch. Account");
+      CopyGLAccToGLAcc(GLAcc,TempGLAcc);
+
+      // VERIFY: It should not be possible to correct a posted invoice when the Purchase income statements accounts are blocked
+      // or Dimensions are mandatory
+      TempGLAcc.FINDSET;
+      REPEAT
+        VerifyCorrectionFailsOnBlockedGLAcc(TempGLAcc,PayToVendor,PurchInvHeader);
+        VerifyCorrectionFailsOnMandatoryDimGLAcc(TempGLAcc,PayToVendor,PurchInvHeader);
+      UNTIL TempGLAcc.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE TestCommentLines@5();
+    VAR
+      PurchaseHeader@1011 : Record 38;
+      Vendor@1010 : Record 23;
+      Item@1013 : Record 27;
+      PurchaseLine@1008 : Record 39;
+      PurchInvHeader@1003 : Record 122;
+      PurchaseHeaderTmp@1002 : Record 38;
+      GLEntry@1007 : Record 17;
+      StandardText@1000 : Record 7;
+      CorrectPostedPurchInvoice@1005 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreatePurchaseInvForNewItemAndVendor(Item,Vendor,1,1,PurchaseHeader,PurchaseLine);
+
+      StandardText.FINDFIRST;
+
+      LibrarySmallBusiness.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Item,1);
+      PurchaseLine.VALIDATE(Type,PurchaseLine.Type::" ");
+      PurchaseLine.VALIDATE("No.",StandardText.Code);
+      PurchaseLine.MODIFY(TRUE);
+
+      PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchaseHeader));
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY: Purchase Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceUsingGLAccount@57();
+    VAR
+      GLAcc@1012 : Record 15;
+      Item@1001 : Record 27;
+      Vend@1002 : Record 23;
+      PurchHeader@1003 : Record 38;
+      PurchLine@1000 : Record 39;
+      PurchInvHeader@1005 : Record 122;
+      GLEntry@1006 : Record 17;
+      PurchHeaderTmp@1008 : Record 38;
+      CorrectPostedPurchInvoice@1007 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreatePurchaseInvForNewItemAndVendor(Item,Vend,1,1,PurchHeader,PurchLine);
+
+      LibraryERM.FindGLAccount(GLAcc);
+
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,1);
+      PurchLine.VALIDATE(Type,PurchLine.Type::"G/L Account");
+      PurchLine.VALIDATE("No.",GLAcc."No.");
+      PurchLine.VALIDATE("Direct Unit Cost",1);
+      PurchLine.VALIDATE("VAT Prod. Posting Group",Item."VAT Prod. Posting Group");
+      PurchLine.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,1);
+      PurchLine.VALIDATE(Type,PurchLine.Type::" ");
+      PurchLine.MODIFY(TRUE);
+
+      PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchHeader));
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchHeaderTmp);
+      CheckEverythingIsReverted(Item,Vend,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInvoiceUsingGLAccount@64();
+    VAR
+      GLAcc@1012 : Record 15;
+      Item@1001 : Record 27;
+      Vend@1002 : Record 23;
+      PurchHeader@1003 : Record 38;
+      PurchLine@1000 : Record 39;
+      PurchInvHeader@1005 : Record 122;
+      GLEntry@1006 : Record 17;
+      CorrectPostedPurchInvoice@1007 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreatePurchaseInvForNewItemAndVendor(Item,Vend,1,1,PurchHeader,PurchLine);
+
+      LibraryERM.FindGLAccount(GLAcc);
+
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,1);
+      PurchLine.VALIDATE(Type,PurchLine.Type::" ");
+      PurchLine.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,1);
+      PurchLine.VALIDATE(Type,PurchLine.Type::"G/L Account");
+      PurchLine.VALIDATE("No.",GLAcc."No.");
+      PurchLine.VALIDATE("Direct Unit Cost",1);
+      PurchLine.VALIDATE("VAT Prod. Posting Group",Item."VAT Prod. Posting Group");
+      PurchLine.MODIFY(TRUE);
+
+      PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchHeader));
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      CheckEverythingIsReverted(Item,Vend,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPostingDateBlocked@8();
+    VAR
+      Vendor@1011 : Record 23;
+      Item@1010 : Record 27;
+      PurchInvHeader@1003 : Record 122;
+      PurchaseHeaderTmp@1002 : Record 38;
+      GLSetup@1014 : Record 98;
+      GLEntry@1005 : Record 17;
+      CorrectPostedPurchInvoice@1004 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+
+      GLSetup.GET;
+      GLSetup."Allow Posting To" := CALCDATE('<-1D>',WORKDATE);
+      GLSetup.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      GLSetup.GET;
+      GLSetup."Allow Posting To" := 0D;
+      GLSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestPostingDateInvtBlocked@47();
+    VAR
+      Vend@1012 : Record 23;
+      Item@1011 : Record 27;
+      PurchInvHeader@1005 : Record 122;
+      PurchHeaderTmp@1004 : Record 38;
+      InvtPeriod@1003 : Record 5814;
+      GLEntry@1009 : Record 17;
+      CorrectPostedPurchInvoice@1008 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,0);
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vend,1,1,PurchInvHeader);
+
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      InvtPeriod.INIT;
+      InvtPeriod."Ending Date" := CALCDATE('<+1D>',WORKDATE);
+      InvtPeriod.Closed := TRUE;
+      InvtPeriod.INSERT;
+      COMMIT;
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchHeaderTmp);
+      CheckNothingIsCreated(Vend."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      CheckNothingIsCreated(Vend."No.",GLEntry);
+
+      InvtPeriod.DELETE;
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestInvoiceLineLessThanZero@13();
+    VAR
+      Vendor@1014 : Record 23;
+      Item@1012 : Record 27;
+      PurchInvHeader@1005 : Record 122;
+      PurchaseHeaderTmp@1004 : Record 38;
+      CorrectPostedPurchInvoice@1003 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,0,-1,PurchInvHeader);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderTmp);
+
+      // VERIFY
+      Assert.ExpectedError(AmountPurchInvErr);
+    END;
+
+    [Test]
+    PROCEDURE TestExternalDoc@20();
+    VAR
+      PurchaseHeader@1017 : Record 38;
+      Vendor@1015 : Record 23;
+      Item@1013 : Record 27;
+      PurchaseLine@1011 : Record 39;
+      PurchInvHeader@1006 : Record 122;
+      OldPurchasesPayablesSetup@1007 : Record 312;
+      PurchasesPayablesSetup@1002 : Record 312;
+      GLEntry@1003 : Record 17;
+      PurchaseHeaderCorrection@1005 : Record 38;
+      CorrectPostedPurchInvoice@1004 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,0);
+      LibrarySmallBusiness.CreateVendor(Vendor);
+
+      IF GLEntry.FINDLAST THEN;
+
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup.VALIDATE("Ext. Doc. No. Mandatory",FALSE);
+      PurchasesPayablesSetup.MODIFY(TRUE);
+
+      // Create the invoice and post it
+      LibrarySmallBusiness.CreatePurchaseInvoiceHeader(PurchaseHeader,Vendor);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",'');
+      PurchaseHeader.MODIFY(TRUE);
+      LibrarySmallBusiness.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Item,1);
+      PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchaseHeader));
+
+      PurchasesPayablesSetup.GET;
+      OldPurchasesPayablesSetup := PurchasesPayablesSetup;
+      PurchasesPayablesSetup.VALIDATE("Ext. Doc. No. Mandatory",TRUE);
+      PurchasesPayablesSetup.MODIFY(TRUE);
+      COMMIT;
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      GLEntry.FINDLAST;
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      GLEntry.FINDLAST;
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup.VALIDATE("Ext. Doc. No. Mandatory",OldPurchasesPayablesSetup."Ext. Doc. No. Mandatory");
+      PurchasesPayablesSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestItemLedgEntryApplied@48();
+    VAR
+      Vend@1005 : Record 23;
+      Item@1004 : Record 27;
+      PurchHeader@1007 : Record 38;
+      PurchLine@1008 : Record 39;
+      PurchInvHeader@1003 : Record 122;
+      GLEntry@1002 : Record 17;
+      PurchHeaderCorrection@1001 : Record 38;
+      LastItemLedgEntry@1006 : Record 32;
+      CorrectPostedPurchInvoice@1000 : Codeunit 1313;
+      LibraryPurch@1009 : Codeunit 130512;
+    BEGIN
+      Initialize;
+      // Create an Item and assign a Global Dimension Code to it
+      CreateAndPostPurchaseInvForNewItemAndVendor(Item,Item.Type::Inventory,Vend,1,1,PurchInvHeader);
+
+      LastItemLedgEntry.FINDLAST;
+      Assert.AreEqual(1,LastItemLedgEntry."Remaining Quantity",'');
+
+      LibrarySmallBusiness.CreatePurchaseCrMemoHeader(PurchHeader,Vend);
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,1);
+
+      PurchLine.VALIDATE("Appl.-to Item Entry",LastItemLedgEntry."Entry No.");
+      PurchLine.MODIFY(TRUE);
+      LibraryPurch.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      LastItemLedgEntry.FIND;
+      Assert.AreEqual(0,LastItemLedgEntry."Remaining Quantity",'');
+
+      GLEntry.FINDLAST;
+
+      // CHECK:
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchHeaderCorrection);
+      Assert.ExpectedError(STRSUBSTNO(ShippedQtyReturnedCorrectErr,Item."No.",Item.Description));
+
+      // VERIFY
+      CheckNothingIsCreated(Vend."No.",GLEntry);
+
+      // CHECK:
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      Assert.ExpectedError(STRSUBSTNO(ShippedQtyReturnedCancelErr,Item."No.",Item.Description));
+
+      // VERIFY
+      CheckNothingIsCreated(Vend."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPaymentAlreadyMade@27();
+    VAR
+      Vendor@1010 : Record 23;
+      Item@1009 : Record 27;
+      PurchInvHeader@1003 : Record 122;
+      GLEntry@1005 : Record 17;
+      PurchaseHeaderCorrection@1004 : Record 38;
+      CorrectPostedPurchInvoice@1002 : Codeunit 1313;
+    BEGIN
+      Initialize;
+
+      CreateItemWithCost(Item,Item.Type::Inventory,1);
+
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      SetupVendorToPayInCash(Vendor);
+
+      BuyItem(Vendor,Item,1,PurchInvHeader);
+
+      PurchInvHeader.CALCFIELDS(Closed);
+      Assert.IsTrue(PurchInvHeader.Closed,'Cash Payment should have closed the Posted Invoice');
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Vendor."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchaseInvoiceFoundationSetupDisabled@340();
+    VAR
+      PostedPurchaseInvoice@1000 : TestPage 138;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Purchase] [Invoice]
+      // [SCENARIO 227897] "Correct" and "Cancel" actions are not visible on "Posted Purchase Invoice" page when foundation setup is disabled
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      PostedPurchaseInvoice.OPENVIEW;
+      Assert.IsFalse(PostedPurchaseInvoice.CorrectInvoice.VISIBLE,CorrectActionVisibleErr);
+      Assert.IsFalse(PostedPurchaseInvoice.CancelInvoice.VISIBLE,CancelActionVisibleErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCancelInvoiceBasedOnOrder@17();
+    VAR
+      Vendor@1005 : Record 23;
+      Item@1004 : Record 27;
+      PurchInvHeader@1003 : Record 122;
+      GLEntry@1002 : Record 17;
+      PostedPurchaseInvoice@1001 : TestPage 138;
+    BEGIN
+      // [FEATURE] [UI] [Order] [Cancel Invoice]
+      // [SCENARIO 213632] Stan can cancel posted purchase invoice created from purchase order.
+      Initialize;
+      IF GLEntry.FINDLAST THEN;
+      LibraryVariableStorage.Enqueue(TRUE); // Confirm to cancel invoice
+      LibraryVariableStorage.Enqueue(FALSE); // Do not confirm to open credit memo
+
+      CreateAndPostPurchaseOrderForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      PostedPurchaseInvoice.OPENEDIT;
+      PostedPurchaseInvoice.GOTORECORD(PurchInvHeader);
+      PostedPurchaseInvoice.CancelInvoice.INVOKE;
+
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestCorrectInvoiceBasedOnOrder@15();
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1003 : Record 27;
+      PurchInvHeader@1010 : Record 122;
+      GLEntry@1008 : Record 17;
+      PostedPurchaseInvoice@1000 : TestPage 138;
+      PurchaseInvoice@1001 : TestPage 51;
+    BEGIN
+      // [FEATURE] [UI] [Order] [Correct Invoice]
+      // [SCENARIO 213632] Stan can correct posted purchase invoice created from purchase order.
+      Initialize;
+      IF GLEntry.FINDLAST THEN;
+      LibraryVariableStorage.Enqueue(TRUE); // Confirm to correct invoice
+
+      CreateAndPostPurchaseOrderForNewItemAndVendor(Item,Item.Type::Inventory,Vendor,1,1,PurchInvHeader);
+      CheckSomethingIsPosted(Item,Vendor);
+
+      PurchaseInvoice.TRAP;
+      PostedPurchaseInvoice.OPENEDIT;
+      PostedPurchaseInvoice.GOTORECORD(PurchInvHeader);
+      PostedPurchaseInvoice.CorrectInvoice.INVOKE;
+
+      CheckEverythingIsReverted(Item,Vendor,GLEntry);
+      PurchaseInvoice.CLOSE;
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      PurchasesPayablesSetup@1001 : Record 312;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Correct Purchase Invoice");
+      // Initialize setup.
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibrarySetupStorage.Restore;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Correct Purchase Invoice");
+
+      ClearTable(DATABASE::"Production BOM Line");
+      ClearTable(DATABASE::Resource);
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryERMCountryData.CreateVATData;
+
+      SetNoSeries;
+      PurchasesPayablesSetup.GET;
+      IF PurchasesPayablesSetup."Order Nos." = '' THEN
+        PurchasesPayablesSetup.VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      PurchasesPayablesSetup.VALIDATE("Ext. Doc. No. Mandatory",FALSE);
+      PurchasesPayablesSetup.MODIFY;
+      LibraryPurchase.SetDiscountPosting(PurchasesPayablesSetup."Discount Posting"::"All Discounts");
+
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Correct Purchase Invoice");
+    END;
+
+    LOCAL PROCEDURE VerifyCorrectionFailsOnBlockedGLAcc@30(GLAcc@1000 : Record 15;PayToVendor@1005 : Record 23;PurchInvHeader@1003 : Record 122);
+    VAR
+      GLEntry@1001 : Record 17;
+      PurchaseHeaderCorrection@1004 : Record 38;
+      CorrectPostedPurchInvoice@1002 : Codeunit 1313;
+    BEGIN
+      BlockGLAcc(GLAcc);
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    LOCAL PROCEDURE VerifyCorrectionFailsOnMandatoryDimGLAcc@50(GLAcc@1000 : Record 15;PayToVendor@1005 : Record 23;PurchInvHeader@1003 : Record 122);
+    VAR
+      DefaultDim@1006 : Record 352;
+      GLEntry@1001 : Record 17;
+      PurchaseHeaderCorrection@1004 : Record 38;
+      CorrectPostedPurchInvoice@1002 : Codeunit 1313;
+    BEGIN
+      // Make Dimension Mandatory
+      AddMandatoryDimToAcc(DATABASE::"G/L Account",GLAcc."No.",DefaultDim);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(PayToVendor."No.",GLEntry);
+
+      // Unblock the Dimension
+      DefaultDim.DELETE(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithCost@18(VAR Item@1000 : Record 27;Type@1001 : 'Inventory,Service';UnitCost@1002 : Decimal);
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+      Item.VALIDATE(Type,Type);
+      Item."Last Direct Cost" := UnitCost;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE BuyItem@23(BuyFromVendor@1003 : Record 23;Item@1000 : Record 27;Qty@1005 : Decimal;VAR PurchInvHeader@1001 : Record 122);
+    VAR
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1006 : Record 39;
+    BEGIN
+      CreatePurchaseInvoiceForItem(BuyFromVendor,Item,Qty,PurchaseHeader,PurchaseLine);
+      PurchInvHeader.GET(LibrarySmallBusiness.PostPurchaseInvoice(PurchaseHeader));
+    END;
+
+    LOCAL PROCEDURE CopyGLAccToGLAcc@26(VAR FromGLAcc@1000 : Record 15;VAR ToGLAcc@1001 : Record 15);
+    BEGIN
+      FromGLAcc.FINDSET;
+      REPEAT
+        ToGLAcc := FromGLAcc;
+        IF ToGLAcc.INSERT THEN;
+      UNTIL FromGLAcc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE BlockGLAcc@37(VAR GLAcc@1000 : Record 15);
+    BEGIN
+      GLAcc.FIND;
+      GLAcc.VALIDATE(Blocked,TRUE);
+      GLAcc.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE UnblockGLAcc@41(VAR GLAcc@1000 : Record 15);
+    BEGIN
+      GLAcc.FIND;
+      GLAcc.VALIDATE(Blocked,FALSE);
+      GLAcc.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateBuyFromWithDifferentPayToVendor@43(VAR BuyFromVendor@1000 : Record 23;VAR PayToVendor@1001 : Record 23);
+    BEGIN
+      LibrarySmallBusiness.CreateVendor(BuyFromVendor);
+      LibrarySmallBusiness.CreateVendor(PayToVendor);
+      BuyFromVendor.VALIDATE("Pay-to Vendor No.",PayToVendor."No.");
+      BuyFromVendor.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseInvForNewItemAndVendor@24(VAR Item@1000 : Record 27;Type@1005 : 'Inventory,Service';VAR Vendor@1001 : Record 23;UnitCost@1002 : Decimal;Qty@1003 : Decimal;VAR PurchInvHeader@1004 : Record 122);
+    BEGIN
+      CreateItemWithCost(Item,Type,UnitCost);
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      BuyItem(Vendor,Item,Qty,PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvForNewItemAndVendor@42(VAR Item@1000 : Record 27;VAR Vendor@1001 : Record 23;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR PurchaseHeader@1004 : Record 38;VAR PurchaseLine@1006 : Record 39);
+    BEGIN
+      CreateItemWithCost(Item,Item.Type::Inventory,UnitPrice);
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      CreatePurchaseInvoiceForItem(Vendor,Item,Qty,PurchaseHeader,PurchaseLine);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoiceForItem@19(Vendor@1002 : Record 23;Item@1000 : Record 27;Qty@1005 : Decimal;VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1006 : Record 39);
+    BEGIN
+      LibrarySmallBusiness.CreatePurchaseInvoiceHeader(PurchaseHeader,Vendor);
+      LibrarySmallBusiness.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Item,Qty);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseOrderForNewItemAndVendor@22(VAR Item@1000 : Record 27;Type@1006 : 'Inventory,Service';VAR Vendor@1001 : Record 23;UnitCost@1002 : Decimal;Qty@1003 : Decimal;VAR PurchInvHeader@1004 : Record 122);
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1007 : Record 39;
+    BEGIN
+      CreateItemWithCost(Item,Type,UnitCost);
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",Qty);
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDecInRange(100,200,2));
+      PurchaseLine.MODIFY(TRUE);
+      PurchInvHeader.GET(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE CorrectAndCancelWithFailureAndVerificaltion@11(PurchInvHeader@1000 : Record 122);
+    VAR
+      PurchaseHeaderCorrection@1001 : Record 38;
+      GLEntry@1002 : Record 17;
+      CorrectPostedPurchInvoice@1004 : Codeunit 1313;
+    BEGIN
+      IF GLEntry.FINDLAST THEN;
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoiceStartNewInvoice(PurchInvHeader,PurchaseHeaderCorrection);
+      CheckNothingIsCreated(PurchInvHeader."Pay-to Vendor No.",GLEntry);
+      ASSERTERROR CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      CheckNothingIsCreated(PurchInvHeader."Pay-to Vendor No.",GLEntry);
+    END;
+
+    LOCAL PROCEDURE SetupVendorToPayInCash@55(VAR Vendor@1001 : Record 23);
+    VAR
+      PaymentMethod@1000 : Record 289;
+    BEGIN
+      // Get a Cash Payment method
+      PaymentMethod.SETRANGE("Bal. Account Type",PaymentMethod."Bal. Account Type"::"G/L Account");
+      PaymentMethod.SETFILTER("Bal. Account No.",'<>%1','');
+      IF NOT PaymentMethod.FINDFIRST THEN BEGIN
+        LibraryERM.CreatePaymentMethod(PaymentMethod);
+        PaymentMethod.VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+        PaymentMethod.MODIFY(TRUE);
+      END;
+
+      // Setup the Vendor to alway pay in cash
+      Vendor.VALIDATE("Application Method",Vendor."Application Method"::"Apply to Oldest");
+      Vendor.VALIDATE("Payment Method Code",PaymentMethod.Code);
+      Vendor.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE AddMandatoryDimToAcc@72(TableID@1000 : Integer;No@1001 : Code[20];VAR DefaultDim@1002 : Record 352);
+    VAR
+      DimValue@1003 : Record 349;
+      Dimension@1004 : Record 348;
+    BEGIN
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimValue,Dimension.Code);
+
+      WITH DefaultDim DO BEGIN
+        VALIDATE("Table ID",TableID);
+        VALIDATE("No.",No);
+        VALIDATE("Dimension Code",DimValue."Dimension Code");
+        VALIDATE("Dimension Value Code",DimValue.Code);
+        VALIDATE("Value Posting","Value Posting"::"Code Mandatory");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE TurnOffExactCostReversing@59();
+    VAR
+      PurchSetup@1000 : Record 312;
+    BEGIN
+      PurchSetup.GET;
+      PurchSetup.VALIDATE("Exact Cost Reversing Mandatory",FALSE);
+      PurchSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CheckSomethingIsPosted@2(Item@1001 : Record 27;Vendor@1000 : Record 23);
+    BEGIN
+      // Inventory should be positive
+      Item.CALCFIELDS(Inventory);
+      Assert.IsTrue(Item.Inventory > 0,'');
+
+      // Vendor balance should be positive
+      Vendor.CALCFIELDS(Balance);
+      Assert.IsTrue(Vendor.Balance > 0,'');
+    END;
+
+    LOCAL PROCEDURE CheckEverythingIsReverted@4(Item@1001 : Record 27;Vendor@1000 : Record 23;LastGLEntry@1002 : Record 17);
+    VAR
+      VendorPostingGroup@1003 : Record 93;
+      GLEntry@1004 : Record 17;
+      ValueEntry@1007 : Record 5802;
+      TotalDebit@1005 : Decimal;
+      TotalCredit@1006 : Decimal;
+      TotalCost@1008 : Decimal;
+      TotalQty@1010 : Decimal;
+    BEGIN
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      ValueEntry.SETRANGE("Source Type",ValueEntry."Source Type"::Vendor);
+      ValueEntry.SETRANGE("Source No.",Vendor."No.");
+      ValueEntry.FINDSET;
+      REPEAT
+        TotalQty += ValueEntry."Item Ledger Entry Quantity";
+        TotalCost += ValueEntry."Cost Amount (Actual)";
+      UNTIL ValueEntry.NEXT = 0;
+      Assert.AreEqual(0,TotalQty,'');
+      Assert.AreEqual(0,TotalCost,'');
+
+      // Vendor balance should go back to zero
+      Vendor.CALCFIELDS(Balance);
+      Assert.AreEqual(0,Vendor.Balance,'');
+
+      VendorPostingGroup.GET(Vendor."Vendor Posting Group");
+      GLEntry.SETFILTER("Entry No.",'>%1',LastGLEntry."Entry No.");
+      GLEntry.FINDSET;
+      REPEAT
+        TotalDebit += GLEntry."Credit Amount";
+        TotalCredit += GLEntry."Debit Amount";
+      UNTIL GLEntry.NEXT = 0;
+
+      Assert.AreEqual(TotalDebit,TotalCredit,'');
+    END;
+
+    LOCAL PROCEDURE CheckNothingIsCreated@39(VendorNo@1001 : Code[20];LastGLEntry@1000 : Record 17);
+    VAR
+      PurchaseHeader@1002 : Record 38;
+    BEGIN
+      Assert.IsTrue(LastGLEntry.NEXT = 0,'No new G/L entries are created');
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::"Credit Memo");
+      PurchaseHeader.SETRANGE("Pay-to Vendor No.",VendorNo);
+      Assert.IsTrue(PurchaseHeader.ISEMPTY,'The Credit Memo should not have been created');
+    END;
+
+    LOCAL PROCEDURE SetNoSeries@9();
+    VAR
+      NoSeriesLine@1000 : Record 309;
+      LastMaxNo@1001 : Code[20];
+    BEGIN
+      WITH NoSeriesLine DO
+        IF FIND('-') THEN
+          REPEAT
+            IF LastMaxNo < "Last No. Used" THEN
+              LastMaxNo := "Last No. Used";
+          UNTIL NEXT = 0;
+
+      WITH NoSeriesLine DO
+        IF FIND('-') THEN
+          REPEAT
+            "Last No. Used" := LastMaxNo;
+            "Ending No." := '';
+            "Warning No." := '';
+            MODIFY(TRUE);
+          UNTIL NEXT = 0;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@12(Question@1001 : Text[1024];VAR Reply@1000 : Boolean);
+    VAR
+      VarReply@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(VarReply);
+      Reply := VarReply;
+    END;
+
+    LOCAL PROCEDURE ClearTable@206(TableID@1000 : Integer);
+    VAR
+      CostType@1009 : Record 1103;
+      ProductionBOMLine@1004 : Record 99000772;
+      Resource@1005 : Record 156;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      CASE TableID OF
+        DATABASE::"Cost Type":
+          CostType.DELETEALL;
+        DATABASE::"Production BOM Line":
+          ProductionBOMLine.DELETEALL;
+        DATABASE::Resource:
+          Resource.DELETEALL;
+      END;
+      LibraryLowerPermissions.SetO365Full;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

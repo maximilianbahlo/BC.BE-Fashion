@@ -1,0 +1,61 @@
+﻿OBJECT Codeunit 5407627 T_231_ReasonCode_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.07.19;
+    Time=11:50:17;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,231,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsertEvent_FN@5079200(VAR Rec@5079200 : Record 231;RunTrigger@5079201 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    [EventSubscriber(Table,231,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079201(VAR Rec@5079200 : Record 231;RunTrigger@5079201 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    [EventSubscriber(Table,231,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyEvent_FN@5079202(VAR Rec@5079200 : Record 231;VAR xRec@5079201 : Record 231;RunTrigger@5079202 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    [EventSubscriber(Table,231,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079203(VAR Rec@5079200 : Record 231;VAR xRec@5079201 : Record 231;RunTrigger@5079202 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    [EventSubscriber(Table,231,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDeleteEvent_FN@5079204(VAR Rec@5079200 : Record 231;RunTrigger@5079201 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    [EventSubscriber(Table,231,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079205(VAR Rec@5079200 : Record 231;RunTrigger@5079201 : Boolean);
+    BEGIN
+      // beterna CLI 30.07.19
+    END;
+
+    BEGIN
+    {
+      beterna CLI 30.07.19 Objekt angelegt
+    }
+    END.
+  }
+}
+
