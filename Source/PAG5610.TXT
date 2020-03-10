@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,12 @@
     SourceTable=Table5611;
     PageType=Card;
     RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 // gbedv FA -------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv FA -------------------------------------------------- END
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -40,6 +46,15 @@
                       RunObject=Page 5609;
                       RunPageLink=Depreciation Book Code=FIELD(Code);
                       Image=JournalSetup }
+      { 5483220 ;2   ;Separator  }
+      { 5483221 ;2   ;Action    ;
+                      Name=OPP FASetup;
+                      CaptionML=[DEU=OPplus Anlagen Setup;
+                                 ENU=OPplus FA Setup];
+                      ApplicationArea=#All;
+                      Visible=OPPFAEnabled;
+                      Enabled=OPPFAEnabled;
+                      Image=Setup }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 40      ;1   ;ActionGroup;
@@ -385,8 +400,24 @@
   }
   CODE
   {
+    VAR
+      OPPFAEnabled@5483220 : Boolean INDATASET;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR DepreciationBook@5157802 : Record 5611);
+    BEGIN
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

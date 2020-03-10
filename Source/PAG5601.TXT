@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,12 @@
     AdditionalSearchTermsML=[DEU=Anlagenliste;
                              ENU=fa list];
     CardPageID=Fixed Asset Card;
+    OnOpenPage=BEGIN
+                 // gbedv FA -------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv FA -------------------------------------------------- END
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -26,6 +32,28 @@
                       CaptionML=[DEU=A&nlage;
                                  ENU=Fixed &Asset];
                       Image=FixedAssets }
+      { 5483220 ;2   ;Action    ;
+                      Name=OPP Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
+                                 ENU=Insert or modify the application fields for OPplus.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5483220 : Codeunit 5158001;
+                                 RecRef@5483221 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=&AfA-Bücher;
                                  ENU=Depreciation &Books];
@@ -428,9 +456,28 @@
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 5483221;1;Part      ;
+                SubPageLink=Table ID=CONST(5600),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled;
+                PartType=Page }
+
+    { 5483222;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(FA No.,Depreciation Book Code);
+                SubPageLink=FA No.=FIELD(No.);
+                PagePartID=Page5483227;
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled;
+                PartType=Page }
+
   }
   CODE
   {
+    VAR
+      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     [External]
     PROCEDURE GetSelectionFilter@6() : Text;
@@ -442,7 +489,21 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForFixedAsset(FixedAsset));
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR FixedAsset@5157802 : Record 5600);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

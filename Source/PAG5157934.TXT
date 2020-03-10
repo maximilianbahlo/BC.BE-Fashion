@@ -1,0 +1,60 @@
+﻿OBJECT Page 5157934 OPP Payment Comment Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comments];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157918;
+    SourceTableView=SORTING(Table Name,No.,Line No.);
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157805;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Geben Sie in dieses Feld eine Bemerkung zu einem Mandat ein.;
+                           ENU=In this field, enter a comment for a company.];
+                ApplicationArea=#All;
+                SourceExpr=Comment }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird von der Anwendung intern genutzt und kann nicht geändert werden. Es wird der Benutzer gespeichert, der die Bemerkung erfasst hat.;
+                           ENU=This field shows the user who has created the comment. This field is used internally by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  06.05.2015   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,529 @@
+﻿OBJECT Page 5157994 OPP Pmt. Imp. Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zlg. Importzeile Archiv;
+               ENU=Pmt. Import Entry Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157824;
+  }
+  CONTROLS
+  {
+    { 5157855;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157854;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157853;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld sehen Sie die Auszugsnr. der Importzeile.;
+                           ENU=This field shows the statement number of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Statement No." }
+
+    { 5157852;2;Field     ;
+                ToolTipML=[DEU=Hier wird die verwendete Bank-ID angezeigt.;
+                           ENU=This field shows the used bank ID.];
+                ApplicationArea=#All;
+                SourceExpr="Bank-ID";
+                Importance=Promoted }
+
+    { 5157851;2;Field     ;
+                ToolTipML=[DEU=Hier wird die verwendete Bankkonto-ID angezeigt.;
+                           ENU=This field shows the used bank account ID.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Account-ID";
+                Importance=Promoted }
+
+    { 5157850;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird das Buchungsdatum der Importzeile angezeigt.;
+                           ENU=This field shows the posting date of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird das Valutadatum der Importzeile angezeigt.;
+                           ENU=This field shows the value date of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Value Date" }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird der Betrag der Importzeile angezeigt.;
+                           ENU=This field shows the amount of the import line.];
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                Importance=Promoted }
+
+    { 5157847;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Währung der Zeile angezeigt.;
+                           ENU=This field shows the currency of the line.];
+                ApplicationArea=#All;
+                SourceExpr="Currency-ID" }
+
+    { 5157846;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Ursprungsbetrag der Importzeile angezeigt.;
+                           ENU=This field shows the original amount of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Origin Amount" }
+
+    { 5157845;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Ursprungswährung der Importzeile angezeigt.;
+                           ENU=This field shows the original currency of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Origin Currency" }
+
+    { 5157844;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Gebührenbetrag der Importzeile angezeigt.;
+                           ENU=This field shows the fee amount of the import line.];
+                ApplicationArea=#All;
+                SourceExpr=Fees }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Gebührenwährungscode der Importzeile angezeigt.;
+                           ENU=This field shows the fee currency code of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Currency Code Fees" }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Stornokennung angezeigt, wenn vorhanden.;
+                           ENU=This field shows the reversal ID, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Reversal-ID" }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Auftraggeber der importierten Zeile angezeigt.;
+                           ENU=This field shows the orderer of the imported line.];
+                ApplicationArea=#All;
+                SourceExpr=Orderer;
+                Importance=Promoted }
+
+    { 5157840;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Auftraggeber der importierten Zeile angezeigt.;
+                           ENU=This field shows the orderer of the imported line.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer 2" }
+
+    { 5157839;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Geschäftsvorfallcode des Importes angezeigt.;
+                           ENU=This field shows the business case code of the import.];
+                ApplicationArea=#All;
+                SourceExpr="Business Case Code" }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird der Buchungstext der Importzeile angezeigt.;
+                           ENU=This field shows the posting text of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Description" }
+
+    { 5157837;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird die Referenz der Importzeile angezeigt.;
+                           ENU=This field shows the reference of the import line.];
+                ApplicationArea=#All;
+                SourceExpr=Reference }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1" }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2" }
+
+    { 5157834;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 3" }
+
+    { 5157833;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 4" }
+
+    { 5157832;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 5" }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 6" }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 7" }
+
+    { 5157820;1;Group     ;
+                CaptionML=[DEU=Verwendungszwecke;
+                           ENU=Purposes] }
+
+    { 5157805;2;Field     ;
+                Name=Reason Row1;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                Importance=Promoted }
+
+    { 5157806;2;Field     ;
+                Name=Reason Row2;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2";
+                Importance=Promoted }
+
+    { 5157807;2;Field     ;
+                Name=Reason Row3;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 3";
+                Importance=Promoted }
+
+    { 5157808;2;Field     ;
+                Name=Reason Row4;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 4";
+                Importance=Promoted }
+
+    { 5157810;2;Field     ;
+                Name=Reason Row5;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 5" }
+
+    { 5157812;2;Field     ;
+                Name=Reason Row6;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 6" }
+
+    { 5157814;2;Field     ;
+                Name=Reason Row7;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 7" }
+
+    { 5157862;2;Field     ;
+                Name=Reason Row8;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 8" }
+
+    { 5157861;2;Field     ;
+                Name=Reason Row9;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 9" }
+
+    { 5157860;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 10" }
+
+    { 5157859;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 11" }
+
+    { 5157858;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 12" }
+
+    { 5157857;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 13" }
+
+    { 5157856;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Verwendungszweck der Importzeile angezeigt.;
+                           ENU=This field shows the purpose of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 14" }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 15" }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 16" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 17" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 18" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 19" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Verwendungszweck der angezeigten Zahlungsimportzeile.;
+                           ENU=This field contains the purpose of the shown payment import line.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 20" }
+
+    { 5157819;1;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Das Feld wurde beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei das Kürzel äMREFô angegeben ist.;
+                           ENU=This field was filled during the statement import by the MT940 and CAMT format if the abbreviation ùMREFù is specified in the file.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID (MREF)" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Das Feld wurde beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei das Kürzel äEREFô angegeben ist.;
+                           ENU=This field was filled during the statement import by the MT940 and CAMT format if the abbreviation ùEREFù is specified in the file.];
+                ApplicationArea=#All;
+                SourceExpr="EndtoEndID (EREF)" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=Das Feld wurde beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei das Kürzel äCREDô angegeben ist.;
+                           ENU=This field was filled during the statement import by the MT940 and CAMT format if the abbreviation ùCREDù is specified in the file.];
+                ApplicationArea=#All;
+                SourceExpr="Creditor ID (CRED)" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Das Feld wurde beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei das Kürzel äDEBTô angegeben ist.;
+                           ENU=This field was filled during the statement import by the MT940 and CAMT format if the abbreviation ùDEBTù is specified in the file.];
+                ApplicationArea=#All;
+                SourceExpr="Debitor ID (DEBT)" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Das Feld wurde beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei eine Rücklastschrift in Kombination mit einem Fehlercode angegeben ist.;
+                           ENU=This field was filled during the statement import by the MT940 and CAMT format if the file contains a specified returned direct debit in combination with an error code.];
+                ApplicationArea=#All;
+                SourceExpr="Sepa Error Code" }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Hier wird der SEPA Rückgabegrund bei Rücklastschriften angezeigt, sofern er übergeben wurde.;
+                           ENU=This field shows the SEPA return reason for returned direct debits, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Sepa Return Reason" }
+
+    { 5157827;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so konnte es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt als separate Gebührenzeile ausgelesen werden.;
+                           ENU=If this field is filled, it was possible to import it into a journal as separate fee line by using the batch job 5157893 "Pmt. Import to Gen. Jnl. Line".];
+                ApplicationArea=#All;
+                SourceExpr="Fee 1 Declared" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so konnte es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt als separate Gebührenzeile ausgelesen werden.;
+                           ENU=If this field is filled, it was possible to import it into a journal as separate fee line by using the batch job 5157893 "Pmt. Import to Gen. Jnl. Line".];
+                ApplicationArea=#All;
+                SourceExpr="Fee 2 Declared" }
+
+    { 5157829;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so konnte es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt als separate Gebührenzeile ausgelesen werden.;
+                           ENU=If this field is filled, it was possible to import it into a journal as separate fee line by using the batch job 5157893 "Pmt. Import to Gen. Jnl. Line".];
+                ApplicationArea=#All;
+                SourceExpr="Fee 3 Declared" }
+
+    { 5157881;1;Group     ;
+                CaptionML=[DEU=Details;
+                           ENU=Details] }
+
+    { 5157880;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird von der Anwendung intern benutzt, um einen als Delcredere gekennzeichneten Abzug korrekt darstellen zu können.;
+                           ENU=This field is used internally for the correct display of a deduction which is marked as provision.];
+                ApplicationArea=#All;
+                SourceExpr="Provisions Declared" }
+
+    { 5157879;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Belegnr. angezeigt, mit der der Beleg gebucht wurde.;
+                           ENU=This field shows the document number which was used to post the document.];
+                ApplicationArea=#All;
+                SourceExpr="Posted Document No." }
+
+    { 5157878;2;Field     ;
+                ToolTipML=DEU=Ist dieses Feld gefüllt, so wurde es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt in das Feld äzu buchender Skontobetragô übertragen.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Declared" }
+
+    { 5157877;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so wurde es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt in das Feld äBetragô übertragen.;
+                           ENU=If this field is filled, it indicates that it has been transferred to the Amount field of a journal during the import via the batch job 5157893 Pmt. Import to Gen. Jnl. Line.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Declared" }
+
+    { 5157876;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so wurde es beim Import über die Stapelverarbeitung 5157893 äZlg. Import in Fibu Buch.-Blattô in ein Buchungsblatt in das Feld äBelegnr.ô übertragen.;
+                           ENU=If this field is filled, it indicates that it has been transferred to the Document No. field of a journal during the import via the batch job 5157893 Pmt. Import to Gen. Jnl. Line.];
+                ApplicationArea=#All;
+                SourceExpr="Document No. Declared" }
+
+    { 5157875;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Buchungsschlüssel der Importzeile angezeigt.;
+                           ENU=This field shows the posting key of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Key" }
+
+    { 5157874;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Primanota angezeigt, wenn vorhanden.;
+                           ENU=This field shows the prima note, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Prima Nota" }
+
+    { 5157873;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird der Text Code der Importzeile angezeigt.;
+                           ENU=This field shows the text code of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Text Code" }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird eine eventuell vorhandene Textschlüsselergänzung der Importzeile angezeigt.;
+                           ENU=This field shows the text code supplement of the import line, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Text Code Supplement" }
+
+    { 5157871;2;Field     ;
+                ToolTipML=[DEU=Hier wird eine eventuell vorhandene Zusatzinfo der Importzeile angezeigt.;
+                           ENU=This field shows the additional info of the import line, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Additional Info";
+                Importance=Promoted }
+
+    { 5157870;2;Field     ;
+                ToolTipML=[DEU=Hier wird eine eventuell vorhandene Zusatzinfo der Importzeile angezeigt.;
+                           ENU=This field shows the additional info of the import line, if available.];
+                ApplicationArea=#All;
+                SourceExpr="Additional Info 2" }
+
+    { 5157869;2;Field     ;
+                Name=Orderer1;
+                ToolTipML=[DEU=In diesem Feld wird der Auftraggeber der importierten Zeile angezeigt.;
+                           ENU=This field shows the orderer of the imported line.];
+                ApplicationArea=#All;
+                SourceExpr=Orderer;
+                Importance=Promoted }
+
+    { 5157868;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Bank des Auftraggebers angezeigt.;
+                           ENU=This field shows the bank of the orderer.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Orderer" }
+
+    { 5157867;2;Field     ;
+                ToolTipML=[DEU=Hier wird das Konto des Auftraggebers angezeigt.;
+                           ENU=This field shows the account of the orderer.];
+                ApplicationArea=#All;
+                SourceExpr="Account Orderer" }
+
+    { 5157866;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Auftragnehmer angezeigt.;
+                           ENU=This field shows the applicant.];
+                ApplicationArea=#All;
+                SourceExpr=Applicant;
+                Importance=Promoted }
+
+    { 5157865;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Auftragnehmer 2 angezeigt.;
+                           ENU=This field shows the applicant 2.];
+                ApplicationArea=#All;
+                SourceExpr="Applicant 2" }
+
+    { 5157864;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Bankreferenz angezeigt.;
+                           ENU=This field shows the bank reference.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Reference" }
+
+    { 5157863;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird ein eventuell vorhandener Infotext angezeigt.;
+                           ENU=This field shows the info text, if available.];
+                ApplicationArea=#All;
+                SourceExpr=Infotext }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird bei einer automatischen Kontierung gefüllt. Es zeigt an, wodurch die Kontierung stattgefunden hat.;
+                           ENU=This field is filled during automatic accounting. It indicates what has been based on to perform accounting.];
+                ApplicationArea=#All;
+                SourceExpr="Accounted by" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Wenn die automatische Kontierung durch eine Kontierungsregel ausgeführt wurde, wird diese hier angezeigt.;
+                           ENU=If you perform automatic accounting by using an accounting rule, the number of the accounting rule will be shown here.];
+                ApplicationArea=#All;
+                SourceExpr="Accounting Rule No." }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Wenn eine automatische Kontierung stattgefunden hat, wird hier angezeigt, durch welchen Begriff diese stattgefunden hat.;
+                           ENU=If you have performed automatic accounting, this field will show the term which has been used to perform accounting.];
+                ApplicationArea=#All;
+                SourceExpr="Accounting Token" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Wenn die Kontierung durch eine Belegnr. stattgefunden hat, wird diese hier angezeigt.;
+                           ENU=If you have performed accounting by using a document number, this field will show the document number.];
+                ApplicationArea=#All;
+                SourceExpr="Accounted by Doc" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,195 @@
+﻿OBJECT Page 5157837 OPP Pmt. Import Directory List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg.-Import-Verzeichnisübersicht;
+               ENU=Pmt. Import Directory List];
+    ApplicationArea=#All;
+    SourceTable=Table5157813;
+    PageType=List;
+    UsageCategory=Administration;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Verzeichnis;
+                                ENU=New,Process,Directory];
+    OnOpenPage=BEGIN
+                 FieldsOK := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FieldsOK := ("File Type" > 0) AND (Path <> '') AND ("Backup Path" <> '');
+
+                       CAMTArchiveEditable := "Unzip CAMT Archive";
+                       CurrPage.UPDATE(FALSE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157809 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157811 ;1   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Alle einlesen;
+                                 ENU=Import All];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPOnPremTools@5157802 : Codeunit 5157825;
+                               BEGIN
+                                 OPPOnPremTools.ImportDirectories(FALSE,0);
+                               END;
+                                }
+      { 5157813 ;1   ;Action    ;
+                      CaptionML=[DEU=Verzeichnis einlesen;
+                                 ENU=Import Directory];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=fieldsOK;
+                      Image=Import;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 OPPOnPremTools@5157802 : Codeunit 5157825;
+                               BEGIN
+                                 OPPOnPremTools.ImportDirectories(FALSE,Rec."No.");
+                               END;
+                                }
+      { 5157812 ;1   ;Action    ;
+                      CaptionML=[DEU=Verzeichnis wiederherstellen;
+                                 ENU=Restore Directory];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=fieldsok;
+                      Image=Refresh;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 OPPOnPremTools@5157802 : Codeunit 5157825;
+                               BEGIN
+                                 OPPOnPremTools.RestoreDirectory(Rec);
+                               END;
+                                }
+      { 5157818 ;1   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal;
+                                 ENU=Pmt. Import Register];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157818;
+                      Promoted=Yes;
+                      Image=PaymentJournal;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Dateiart ausgewählt, die durch die Stapelverarbeitung importiert werden soll.;
+                           ENU=Here you can select the file type to be imported by the batch job.];
+                ApplicationArea=#All;
+                SourceExpr="File Type" }
+
+    { 5157806;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=In diesem Feld wird das zu importierende Verzeichnis eingetragen. Dies muss der komplette Dateipfad sein. Zum einen ist wichtig, dass am Ende des Dateipfades ein Backslash \ steht. Zum anderen muss unbedingt darauf geachtet werden, dass der User bei Verzeichnissen, die auf einem Server liegen, Berechtigungen zum Lesen und Schreiben von Dateien hat.;
+                           ENU=This field is used to specify the directory to be imported. It is required to indicate the complete file path. It is important that the end of the file path has a backslash \ and that the user has read and write permissions for files on directories which are located on the server.];
+                ApplicationArea=#All;
+                SourceExpr=Path;
+                OnAssistEdit=BEGIN
+                               Path := OPPOnPremTools.BrowseFolder(FIELDCAPTION(Path),Path,TRUE);
+                             END;
+                              }
+
+    { 5157807;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Alle eingelesen Dateien werden nach erfolgreicher Verarbeitung in dem hier eingetragenen Verzeichnis gesichert. Zum einen ist wichtig, dass am Ende des Dateipfades ein Backslash \ steht. Zum anderen muss unbedingt darauf geachtet werden, dass der User bei Verzeichnissen, die auf einem Server liegen, Berechtigungen zum Lesen und Schreiben von Dateien hat.;
+                           ENU=This field shows the backup path which is used to save all imported files in the specified directory after successful processing. It is important that the end of the file path has a backslash \ and that the user has read and write permissions for files on directories which are located on the server.];
+                ApplicationArea=#All;
+                SourceExpr="Backup Path";
+                OnAssistEdit=BEGIN
+                               "Backup Path" := OPPOnPremTools.BrowseFolder(FIELDCAPTION("Backup Path"),"Backup Path",TRUE);
+                             END;
+                              }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Sollte ein Verzeichnis mehrere Dateien beinhalten, kann hier ein Filter auf eine Dateiendung gesetzt werden. Dies ist z.B. bei MT940 sinnvoll, da diese immer als eine STA-Datei gespeichert werden. Durch die Eingabe von *.STA werden auch ausschließlich Dateien mit der Endung STA importiert.;
+                           ENU=If a directory contains several files, you can specify a filter on the file extension. This is useful e. g. for MT940 as these are always saved as STA files. By entering *.STA, the system will only import files which have the file extension STA.];
+                ApplicationArea=#All;
+                SourceExpr="File Mask" }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Sofern ein CSV Port zum Import aufgerufen werden soll, so kann hier der vorher eingerichtete CSV Port eingetragen werden. Dieser wird dann für den Import herangezogen.;
+                           ENU=If a CSV port is required for the import, you can enter the previously specified CSV port here which will be used for the import.];
+                ApplicationArea=#All;
+                SourceExpr="CSV Port" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Setzen Sie diesen Haken, wenn im CAMT-Import ZIP Archive geliefert werden. Bitte achten Sie darauf, dass alle ZIP Archive entpackt werden! Ein UNC Pfad ist fⁿr diese Einstellung notwendig.;
+                           ENU=Set up this field if you want to unzip an ZIP archive for CAMT. If you use this, all ZIP archives in the directory will be unzipped! You have to use UNC Paths.];
+                ApplicationArea=#All;
+                SourceExpr="Unzip CAMT Archive";
+                OnValidate=BEGIN
+                             IF NOT "Unzip CAMT Archive" THEN
+                               "CAMT Archive File Mask" := '';
+
+                             CAMTArchiveEditable := "Unzip CAMT Archive";
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Geben Sie hier den Filter der Archivdateien an.;
+                           ENU=In this field, enter the filter of the archive files.];
+                ApplicationArea=#All;
+                SourceExpr="CAMT Archive File Mask";
+                Enabled=CAMTArchiveEditable;
+                Editable=CAMTArchiveEditable }
+
+    { 5157817;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157816;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157815;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FieldsOK@5157802 : Boolean;
+      OPPOnPremTools@5157809 : Codeunit 5157825;
+      CAMTArchiveEditable@5157803 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.11   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,10 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  FAJnlManagement.OpenJournal(CurrentJnlBatchName,Rec);
+
+                 // gbedv FA -------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv FA -------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -188,6 +192,17 @@
                                  ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
+      { 5483223 ;2   ;Action    ;
+                      Name=OPP CreateFAfromTemplate;
+                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
+                                 ENU=Create FA from Template];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPPFAEnabled;
+                      Enabled=OPPFAEnabled;
+                      PromotedIsBig=Yes;
+                      Image=FixedAssets;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -266,11 +281,23 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
+    { 5483220;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Scrapping";
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled }
+
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt eine Beschreibung der Anlage an. ";
                            ENU="Specifies a description of the fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Description }
+
+    { 5483222;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                Visible=OPPFAEnabled;
+                Enabled=OPPFAEnabled }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, aus dem die Buch.-Blattzeile besteht.;
@@ -543,6 +570,7 @@
       DimVisible6@1008 : Boolean;
       DimVisible7@1007 : Boolean;
       DimVisible8@1006 : Boolean;
+      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -575,7 +603,21 @@
     BEGIN
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR FAJournalLine@5157802 : Record 5621);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,79 @@
+﻿OBJECT Codeunit 5483222 OPP FA Setup Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=OPP365.14.04,FA;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5158000=rimd;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      FASetup@5157802 : Record 5483220;
+      SetupRead@5157816 : Boolean;
+      GlobalFAEntry@5157806 : Record 5601;
+
+    PROCEDURE SetSetupRead@5157808();
+    BEGIN
+      SetupRead := FALSE;
+      CLEARALL;
+    END;
+
+    LOCAL PROCEDURE GetSetupInfo@5157802();
+    BEGIN
+      IF SetupRead THEN
+        EXIT;
+      SetupRead := TRUE;
+      IF FASetup.GET THEN;
+    END;
+
+    PROCEDURE IsPmtDiscOnAcquisitionCost@5483222() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(FASetup."Pmt. Disc. Acquisition Cost");
+    END;
+
+    PROCEDURE SetGlobalFAEntry@5157806(VAR _GlobalFAEntry@5157802 : Record 5601);
+    BEGIN
+      // CHG_002241 -
+      GlobalFAEntry := _GlobalFAEntry;
+      // CHG_002241 +
+    END;
+
+    PROCEDURE GetGlobalFAEntry@5157810(VAR _GlobalFAEntry@5157802 : Record 5601);
+    BEGIN
+      // CHG_002241 -
+      _GlobalFAEntry := GlobalFAEntry;
+      // CHG_002241 +
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_002241  22.07.2019  gbedv.ar    Move Allocation from FA and Alt. Sales Account for Disposal to Event
+    }
+    END.
+  }
+}
+

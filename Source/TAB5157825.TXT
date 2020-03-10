@@ -1,0 +1,439 @@
+﻿OBJECT Table 5157825 OPP Advanced Accounting Rule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               AdvAccountingRule@5157802 : Record 5157825;
+               AccRule@5157803 : Record 5157811;
+             BEGIN
+               AdvAccountingRule.SETRANGE("No.","No.");
+               IF AdvAccountingRule.FINDLAST THEN
+                 "Line No." := AdvAccountingRule."Line No." + 1
+               ELSE
+                 "Line No." := 1;
+               AccRule.GET("No.");
+               Catchword := AccRule.Catchword;
+               "Field No." := AccRule."Field No.";
+               "Catchword 2" := AccRule."Catchword 2";
+               "Field Name" := AccRule."Field Name";
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Erweiterte Kontierungsregel;
+               ENU=Advanced Accounting Rule];
+    LookupPageID=Page5157996;
+    DrillDownPageID=Page5157996;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Catchword           ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schlagwort;
+                                                              ENU=Catchword];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Field No.           ;Integer       ;OnValidate=BEGIN
+                                                                IF "Field No." = 0 THEN BEGIN
+                                                                  "Field Name" := '';
+                                                                  EXIT;
+                                                                END;
+                                                                Fields.GET(DATABASE::"OPP Pmt. Import Line","Field No.");
+                                                                IF NOT (Fields.Type IN [Fields.Type::Text,Fields.Type::Code]) THEN
+                                                                  ERROR(Text001);
+                                                                Fields.TESTFIELD(Enabled,TRUE);
+                                                                "Field Name" := Fields."Field Caption";
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              Fields.SETRANGE(TableNo,DATABASE::"OPP Pmt. Import Line");
+                                                              Fields.SETFILTER(Type,'%1|%2',Fields.Type::Text,Fields.Type::Code);
+                                                              Fields.SETRANGE(Enabled,TRUE);
+                                                              IF "Field No." <> 0 THEN BEGIN
+                                                                Fields.GET(DATABASE::"OPP Accounting Rule","Field No.");
+                                                                GeneralInterfaceFields.SETRECORD(Fields);
+                                                              END;
+                                                              GeneralInterfaceFields.SETTABLEVIEW(Fields);
+                                                              GeneralInterfaceFields.SetMinimalView;
+
+                                                              IF GeneralInterfaceFields.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                GeneralInterfaceFields.GETRECORD(Fields);
+                                                                Rec.VALIDATE("Field No.",Fields."No.");
+                                                                "Field Name" := Fields."Field Caption";
+                                                              END;
+                                                              CLEAR(GeneralInterfaceFields);
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=FieldNo];
+                                                   BlankZero=Yes }
+    { 3   ;   ;Posting Description ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 4   ;   ;Catchword 2         ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schlagwort 2;
+                                                              ENU=Catchword 2] }
+    { 5   ;   ;Field Name          ;Text80        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldname;
+                                                              ENU=Fieldname];
+                                                   Editable=No }
+    { 10  ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennummer;
+                                                              ENU=Line No.] }
+    { 22  ;   ;No.                 ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 53  ;   ;Gen. Posting Type   ;Option        ;OnValidate=BEGIN
+                                                                IF "Gen. Posting Type" <> 0 THEN
+                                                                  TESTFIELD("Account Type","Account Type"::"G/L Account");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsart;
+                                                              ENU=Gen. Posting Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
+                                                                    ENU=" ,Purchase,Sale"];
+                                                   OptionString=[ ,Purchase,Sale] }
+    { 54  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF "Gen. Bus. Posting Group" <> '' THEN
+                                                                  TESTFIELD("Account Type","Account Type"::"G/L Account");
+
+                                                                IF xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN
+                                                                  IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN
+                                                                    VALIDATE("VAT Bus. Posting Group",GenBusPostingGrp."Def. VAT Bus. Posting Group");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 55  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF "Gen. Prod. Posting Group" <> '' THEN
+                                                                  TESTFIELD("Account Type","Account Type"::"G/L Account");
+
+                                                                IF xRec."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group" THEN
+                                                                  IF GenProdPostingGrp.ValidateVatProdPostingGroup(GenProdPostingGrp,"Gen. Prod. Posting Group") THEN
+                                                                    VALIDATE("VAT Prod. Posting Group",GenProdPostingGrp."Def. VAT Prod. Posting Group");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 56  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF "VAT Bus. Posting Group" <> '' THEN
+                                                                  TESTFIELD("Account Type","Account Type"::"G/L Account");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 57  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF "VAT Prod. Posting Group" <> '' THEN
+                                                                  TESTFIELD("Account Type","Account Type"::"G/L Account");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group] }
+    { 58  ;   ;Shortcut Dim. 1 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dim. 1 Code];
+                                                   CaptionClass='1,2,1,' }
+    { 59  ;   ;Shortcut Dim. 2 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dim. 2 Code];
+                                                   CaptionClass='1,2,2,' }
+    { 60  ;   ;Shortcut Dim. 3 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(3,"Shortcut Dim. 3 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 3;
+                                                              ENU=Shortcut Dimension 3 Code];
+                                                   CaptionClass='1,2,3,' }
+    { 61  ;   ;Shortcut Dim. 4 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(4,"Shortcut Dim. 4 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 4;
+                                                              ENU=Shortcut Dimension 4 Code];
+                                                   CaptionClass='1,2,4,' }
+    { 62  ;   ;Shortcut Dim. 5 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(5,"Shortcut Dim. 5 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 5;
+                                                              ENU=Shortcut Dimension 5 Code];
+                                                   CaptionClass='1,2,5,' }
+    { 63  ;   ;Shortcut Dim. 6 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(6,"Shortcut Dim. 6 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 6;
+                                                              ENU=Shortcut Dimension 6 Code];
+                                                   CaptionClass='1,2,6,' }
+    { 64  ;   ;Shortcut Dim. 7 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(7,"Shortcut Dim. 7 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 7;
+                                                              ENU=Shortcut Dimension 7 Code];
+                                                   CaptionClass='1,2,7,' }
+    { 65  ;   ;Shortcut Dim. 8 Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                                                               Dimension Value Type=CONST(Standard),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(8,"Shortcut Dim. 8 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 8;
+                                                              ENU=Shortcut Dimension 8 Code];
+                                                   CaptionClass='1,2,8,' }
+    { 66  ;   ;Amount              ;Decimal       ;OnValidate=BEGIN
+                                                                IF Amount <> 0 THEN BEGIN
+                                                                  Percent := 0;
+                                                                  "Calculate Fees from" := "Calculate Fees from"::None;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 67  ;   ;Account Type        ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Account No.",'');
+                                                                VALIDATE("Gen. Posting Type",0);
+                                                                VALIDATE("Gen. Bus. Posting Group",'');
+                                                                VALIDATE("Gen. Prod. Posting Group",'');
+                                                                VALIDATE("VAT Bus. Posting Group",'');
+                                                                VALIDATE("VAT Prod. Posting Group",'');
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 68  ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account";
+                                                   OnValidate=BEGIN
+                                                                CASE "Account Type" OF
+                                                                  "Account Type"::"G/L Account":
+                                                                    BEGIN
+                                                                      IF "Account No." <> '' THEN BEGIN
+                                                                        GLAccount.GET("Account No.");
+                                                                        "Posting Description" := GLAccount.Name;
+                                                                        "Gen. Posting Type" := GLAccount."Gen. Posting Type";
+                                                                        "Gen. Bus. Posting Group" := GLAccount."Gen. Bus. Posting Group";
+                                                                        "Gen. Prod. Posting Group" := GLAccount."Gen. Prod. Posting Group";
+                                                                        "VAT Bus. Posting Group" := GLAccount."VAT Bus. Posting Group";
+                                                                        "VAT Prod. Posting Group" := GLAccount."VAT Prod. Posting Group";
+                                                                      END ELSE BEGIN
+                                                                        "Posting Description" := '';
+                                                                        "Gen. Posting Type" := 0;
+                                                                        "Gen. Bus. Posting Group" := '';
+                                                                        "Gen. Prod. Posting Group" := '';
+                                                                        "VAT Bus. Posting Group" := '';
+                                                                        "VAT Prod. Posting Group" := '';
+                                                                      END;
+                                                                    END;
+                                                                  "Account Type"::Customer:
+                                                                    BEGIN
+                                                                      IF "Account No." <> '' THEN BEGIN
+                                                                        Customer.GET("Account No.");
+                                                                        "Posting Description" := Customer.Name;
+                                                                      END ELSE
+                                                                        "Posting Description" := '';
+                                                                    END;
+                                                                  "Account Type"::Vendor:
+                                                                    BEGIN
+                                                                      IF "Account No." <> '' THEN BEGIN
+                                                                        Vendor.GET("Account No.");
+                                                                        "Posting Description" := Vendor.Name;
+                                                                      END ELSE
+                                                                        "Posting Description" := '';
+                                                                    END;
+                                                                  "Account Type"::"Bank Account":
+                                                                    BEGIN
+                                                                      IF "Account No." <> '' THEN BEGIN
+                                                                        BankAccount.GET("Account No.");
+                                                                        "Posting Description" := BankAccount.Name;
+                                                                      END ELSE
+                                                                        "Posting Description" := '';
+                                                                    END;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+    { 87  ;   ;BC Code Filter      ;Text20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=GV Code Filter;
+                                                              ENU=BC Code Filter] }
+    { 89  ;   ;Document Type       ;Option        ;InitValue=Payment;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 99  ;   ;Percent             ;Decimal       ;OnValidate=BEGIN
+                                                                IF Percent <> 0 THEN BEGIN
+                                                                  Amount := 0;
+                                                                  "Calculate Fees from" := "Calculate Fees from"::None;
+                                                                END;
+                                                                IF (Percent <> 0) AND (xRec.Percent = 0) THEN
+                                                                  "Reduce Amount" := TRUE;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Prozent vom Betrag;
+                                                              ENU=Percent from Amount] }
+    { 102 ;   ;Reduce Amount       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag reduzieren?;
+                                                              ENU=Reduce Amount?] }
+    { 104 ;   ;Basis of Calculation;Option        ;InitValue=Orig. Amount;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Grundlage für Prozentberechnung;
+                                                              ENU=Basis for calculation of percentage];
+                                                   OptionCaptionML=[DEU=Reduzierter Betrag,Ursprungsbetrag;
+                                                                    ENU=Reduced Amount,Orig. Amount];
+                                                   OptionString=Reduced Amount,Orig. Amount }
+    { 110 ;   ;Abbreviations Charges;Text30       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abkürz. Gebühren;
+                                                              ENU=Abbreviations Charges] }
+    { 113 ;   ;Suppress Zero Lines ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nullzeilen unterdrücken;
+                                                              ENU=Suppress Zero Lines] }
+    { 115 ;   ;Document No. Match needed;Boolean  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr. muss gefunden werden;
+                                                              ENU=Document No. Match needed] }
+    { 116 ;   ;Max. Amount         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Betrag;
+                                                              ENU=Max. Amount] }
+    { 117 ;   ;Calculate Fees from ;Option        ;OnValidate=BEGIN
+                                                                IF "Calculate Fees from" <> "Calculate Fees from"::None THEN BEGIN
+                                                                  Amount := 0;
+                                                                  Percent := 0;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gebühren berechnen aus;
+                                                              ENU=Calculate Fees from];
+                                                   OptionCaptionML=[DEU=Keine,Gebühr1+Gebühr2+Gebühr3,Gebühr,Gebühr1,Gebühr2,Gebühr3,Gebühr+Gebühr1+Gebühr2+Gebühr3;
+                                                                    ENU=None,Fee1+Fee2+Fee3,Fee,Fee1,Fee2,Fee3,Fee+Fee1+Fee2+Fee3];
+                                                   OptionString=None,Fee1+Fee2+Fee3,Fee,Fee1,Fee2,Fee3,Fee+Fee1+Fee2+Fee3 }
+    { 135 ;   ;Character to find Fee;Integer      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzahl Zeichen bis Betrag;
+                                                              ENU=Characters to find Fee] }
+    { 139 ;   ;Add. Bal. Account Type;Option      ;OnValidate=BEGIN
+                                                                VALIDATE("Add. Bal. Account No.",'');
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zus. Gegenkontoart;
+                                                              ENU=Add. Bal. Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 140 ;   ;Add. Bal. Account No.;Code20       ;TableRelation=IF (Add. Bal. Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Add. Bal. Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Add. Bal. Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Add. Bal. Account Type=CONST(Bank Account)) "Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zus. Gegenkontonr.;
+                                                              ENU=Add. Bal. Account No.] }
+    { 141 ;   ;Add. Date Formula   ;DateFormula   ;OnValidate=BEGIN
+                                                                IF CALCDATE("Add. Date Formula",TODAY) <> TODAY THEN
+                                                                  TESTFIELD("Add. Bal. Account No.");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsformel zus. Zeile;
+                                                              ENU=Date Formula add. Line] }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;Clustered=Yes }
+    {    ;Catchword,Field No.                      }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Catchword,Catchword 2,Posting Description }
+  }
+  CODE
+  {
+    VAR
+      Text001@5157805 : TextConst 'DEU=Feldtyp muss Text oder Code sein.;ENU=Field type must be text or code.';
+      Fields@5157814 : Record 2000000041;
+      GenProdPostingGrp@5157813 : Record 251;
+      GenBusPostingGrp@5157812 : Record 250;
+      GeneralInterfaceFields@5157811 : Page 5157814;
+      DimMgt@5157809 : Codeunit 408;
+      GLAccount@5157808 : Record 15;
+      Customer@5157807 : Record 18;
+      Vendor@5157803 : Record 23;
+      BankAccount@5157802 : Record 270;
+
+    PROCEDURE ValidateShortcutDimCode@5157802(FieldNumber@5157803 : Integer;VAR ShortcutDimCode@5157802 : Code[20]);
+    BEGIN
+      DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      IF MODIFY THEN;
+    END;
+
+    LOCAL PROCEDURE LookupShortcutDimCode@5157803();
+    BEGIN
+      // No Use
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   29.05.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

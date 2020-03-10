@@ -1,0 +1,1870 @@
+﻿OBJECT Codeunit 5157893 OPP Clearing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 232=d,
+                TableData 287=rm,
+                TableData 288=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157851 : Record 98;
+      PmtImpSetup@5157847 : Record 5157802;
+      GlobalPmtExpSetup@5157815 : Record 5157892;
+      PmtProposal@5157816 : Record 5157895;
+      PmtHead@5157814 : Record 5157896;
+      PmtLine@5157846 : Record 5157897;
+      PmtError@5157823 : Record 5157898;
+      PaymentType@5157841 : Record 5157893;
+      PmtPostingSetup@5157842 : Record 5157899;
+      GenJnlLine@5157817 : Record 81;
+      GenJnlTemplate@5157822 : Record 80;
+      GenJnlBatch@5157828 : Record 232;
+      GenJnlLine2@5157829 : Record 81;
+      GenJnlLine3@5157858 : Record 81;
+      AppLineDetails@5157845 : Record 5157804;
+      BankAcc@5157855 : Record 270;
+      CheckLedgerEntry@5157870 : Record 272;
+      OPPLicInfo@5157891 : Codeunit 5158000;
+      DimMgt@5157830 : Codeunit 408;
+      OPPPmtExpTools@5157839 : Codeunit 5157892;
+      NoSeriesMgt@5157844 : Codeunit 396;
+      AdjustBalance@5157859 : Codeunit 407;
+      SumAmt@5157878 : Decimal;
+      SumAmtLCY@5157879 : Decimal;
+      TestBank@5157852 : Code[20];
+      Text003@5157824 : TextConst 'DEU=Es sind noch Fehler in %1 %2 %3 %4.;ENU=There are Errors in %1 %2 %3 %4.';
+      Text006@5157807 : TextConst 'DEU=Bei der Verarbeitung der Zahlung wurden Fehler festgestellt.;ENU=Errors have been encountered while processing the payment.';
+      Text007@5157809 : TextConst 'DEU=Beim Erstellen der SEPA-%1datei  ist ein Fehler ist aufgetreten.;ENU=An Error occurred creating the SEPA %1  File.';
+      Text009@5157832 : TextConst 'DEU=Wollen Sie die Zahlungen annullieren?;ENU=Do you want to cancel the payments?';
+      Text010@5157831 : TextConst 'DEU=Die Zahlungen wurden annulliert.;ENU=The payments have been canceled.';
+      Text011@5157834 : TextConst 'DEU=Wollen Sie die Zahlungen erzeugen?;ENU=Do you want to create the payments?';
+      Text012@5157833 : TextConst 'DEU=Die Zahlungen wurden erzeugt.;ENU=The payments have been created.';
+      Text013@5157836 : TextConst 'DEU=Wollen Sie die Buchungen erzeugen?;ENU=Do you want to create the postings?';
+      Text014@5157835 : TextConst 'DEU=Die Buchungen wurden erzeugt.;ENU=The postings have been created.';
+      Text015@5157838 : TextConst 'DEU=Wollen Sie die Buchungen annullieren?;ENU=Do you want to cancel the postings?';
+      Text016@5157837 : TextConst 'DEU=Die Buchungen wurden annulliert.;ENU=The postings have been canceled.';
+      Text017@5157840 : TextConst 'DEU=Der Status muss %1, %2 oder %3 sein.;ENU=The status must be %1, %2 or %3.';
+      Text021@5157850 : TextConst 'DEU=Es sind keine Zahlungen freigegeben.;ENU=There are no payments approved.';
+      Text022@5157853 : TextConst 'DEU=In %1 %2 %3 sind verschiedene Auftraggeberbanken angesprochen. Bitte teilen Sie diesen zunächst auf.;ENU=In %1 %2 %3 various Order Bank Accounts are used. Please split first.';
+      Text023@5157854 : TextConst 'DEU=Offen,Bearbeitet,Freigegeben,Bezahlt,Buchung in Bearbeitung,Gebucht;ENU=Open,Finished,Released,Payment Done,Posting in Process,Posted';
+      Text025@5157857 : TextConst 'DEU=Wollen Sie die Zahlung auf die verschiedenen Banken aufteilen?;ENU=Do you want to split the payment onto the bank accounts?';
+      Text026@5157860 : TextConst 'DEU=Zahldatei;ENU=Payment';
+      Indent@5157864 : Boolean;
+      FirstLine@5157877 : Boolean;
+      FileCreated@5157881 : Boolean;
+      IX@5157863 : Integer;
+      CRLF@5157862 : Text[2];
+      Stack@5157861 : ARRAY [30] OF Text[40];
+      Text028@5157865 : TextConst 'DEU=Buchungen erzeugen      #1###### @2@@@@@@@@@@@@@;ENU=Create posting lines         #1###### @2@@@@@@@@@@@@@';
+      ActLineNo@5157868 : Integer;
+      TotalLines@5157867 : Integer;
+      Dlg@5157869 : Dialog;
+      CustomizedPmt@5157899 : Codeunit 5157896;
+      Text032@5157886 : TextConst 'DEU=Soll die Auftraggeberbank auf %1 geändert werden?;ENU=Do you want to change the orderer bank to %1?';
+      Text033@5157887 : TextConst 'DEU=Sollen nun die Avise gedruckt werden?;ENU=Do you want to print payment advices?';
+      Text10000@5157895 : TextConst 'DEU=NOTPROVIDED;ENU=NOTPROVIDED';
+      Text20000@5157896 : TextConst 'DEU=NONE;ENU=NONE';
+      Text30000@5157897 : TextConst 'DEU=UNIQUE;ENU=UNIQUE';
+      Text038@5157903 : TextConst 'DEU=Im Feld "ISO Bank Code" in der Ländertabelle nur zweistellige Codes verwenden  (ISO 3166-1 alpha-2).;ENU=Use only 2-digit codes as "ISO Bank Code" in the country table (ISO 3166-1 alpha-2).';
+      OPPClearingSEPADD@5157909 : Codeunit 5157900;
+      OPPClearingSEPA@5157910 : Codeunit 5157901;
+      TextRepeat@5157802 : TextConst 'DEU=Wollen Sie die Zahlungsdateien erneut erzeugen?;ENU=Do you want to create the payment files again?';
+      COR1RepeatMsg@5157804 : TextConst 'DEU=Bitte beachten Sie, dass COR1 Dateien ab dem 20.11.2016 auf Grund der Einführung von SEPA 3.0 ggf. von der Bank nicht mehr angenommen werden.;ENU=Please note, that SEPA 3.0 is valid from 20th November 2016 and SEPA COR1 is possibly no longer valid.';
+      TextWebService@5157805 : TextConst 'DEU=Wollen Sie die Zahlungen an den Webservice übertragen?;ENU=Do you want to transfer the payments to the webservice?';
+      IsWebService@5157806 : Boolean;
+      ErrorTextApplication@5157808 : TextConst 'DEU=Es sind keine Zahlungen zum Ausgleich markiert. Der Zahlbetrag ist gleich null.;ENU=There are no Lines to pay. The payment amount is equal to zero.';
+      IsFileEncUTF8_16_WS@5157812 : Boolean;
+      AllowFullUnicodeChars@5157810 : Boolean;
+      AllowCHISOchars@5157811 : Boolean;
+      OPPPmtExpSetupInfo@5157803 : Codeunit 5157913;
+
+    PROCEDURE Clearing@5157808(VAR _PmtProposal@5157802 : Record 5157895;AsWebService@5157810 : Boolean);
+    VAR
+      Successful@5157803 : Boolean;
+      Avise@5157805 : Boolean;
+      PaymentAvis@5157804 : Report 5157893;
+      PmtProposal2@5157806 : Record 5157895;
+      PmtLine1@5157807 : Record 5157897;
+      TargetCalendar@5157808 : Record 5157916;
+      TargetDate@5157809 : Date;
+      TextQuestion@5157812 : Text[80];
+      PmtLine_Check@5157811 : Record 5157897;
+      Ask@5157813 : Boolean;
+      IsCustProposal@5157814 : Boolean;
+      IsVendProposal@5157815 : Boolean;
+      Handled@5157817 : Boolean;
+    BEGIN
+      IF _PmtProposal.Status >= _PmtProposal.Status::"Payment Done" THEN
+        ERROR(Text017,
+          SELECTSTR(_PmtProposal.Status::Open + 1,Text023),
+          SELECTSTR(_PmtProposal.Status::Finished + 1,Text023),
+          SELECTSTR(_PmtProposal.Status::Released + 1,Text023));
+
+      IsWebService := AsWebService;
+      IF AsWebService THEN
+        TextQuestion := TextWebService
+      ELSE
+        TextQuestion := Text011;
+      IF GUIALLOWED THEN
+        Ask := CONFIRM(TextQuestion)
+      ELSE
+        Ask := TRUE;
+      IF Ask THEN BEGIN
+        GlobalPmtExpSetup.GET;
+
+        GlobalPmtExpSetup.TESTFIELD("Clearing Sender");
+        OPPPmtExpSetupInfo.CheckDemand4UpdatePayment;
+
+        _PmtProposal.TESTFIELD("Bal. Account No.");
+        // Check Errors
+        PmtLine_Check.SETRANGE("Journal Template Name",_PmtProposal."Journal Template Name");
+        PmtLine_Check.SETRANGE("Journal Batch Name",_PmtProposal."Journal Batch Name");
+        PmtLine_Check.SETRANGE("Allow Application",FALSE);
+        IF NOT PmtLine_Check.FINDFIRST THEN
+          ERROR(ErrorTextApplication);
+        PmtHead.RESET;
+        PmtError.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+        PmtHead.SETFILTER("Payment Type Code",'<>%1',OPPPmtExpTools.GetBlocked);
+        IF _PmtProposal."Execution Date" <> 0D THEN BEGIN
+          IF _PmtProposal."Execution Date" < TODAY THEN
+            _PmtProposal."Execution Date" := TODAY;
+        END;
+        Avise := FALSE;
+        IF PmtHead.FINDSET(FALSE,FALSE) THEN BEGIN
+          TestBank := PmtHead."Bal. Account No.";
+          REPEAT
+            IF PmtHead."Print Payment Advice" THEN
+              Avise := TRUE;
+            PmtError.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+            PmtError.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+            PmtError.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+            PmtError.SETRANGE("Warning Message",FALSE);
+            IF PmtHead."Bal. Account No." <> TestBank THEN
+              ERROR(Text022,PmtHead.TABLECAPTION,PmtHead."Gen. Journal Template",PmtHead."Gen. Journal Batch");
+            IF NOT PmtError.ISEMPTY THEN
+              ERROR(Text003,PmtHead.TABLECAPTION,PmtHead."Gen. Journal Template",
+                PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          UNTIL PmtHead.NEXT = 0;
+          IF TestBank <> _PmtProposal."Bal. Account No." THEN
+            IF GUIALLOWED THEN BEGIN
+              IF CONFIRM(Text032,FALSE,TestBank) THEN
+                _PmtProposal.VALIDATE("Bal. Account No.",TestBank);
+            END ELSE
+              _PmtProposal.VALIDATE("Bal. Account No.");
+
+        END ELSE
+          ERROR(Text021);
+
+        FileCreated := FALSE;
+        IF AsWebService THEN BEGIN
+          GlobalPmtExpSetup.TESTFIELD("Codeunit Webservice");
+          Successful := CODEUNIT.RUN(GlobalPmtExpSetup."Codeunit Webservice",_PmtProposal);
+          IF NOT Successful THEN
+            IF GETLASTERRORTEXT <> '' THEN
+              IF GUIALLOWED THEN
+                MESSAGE(GETLASTERRORTEXT);
+        END ELSE
+          CreateFiles(Successful,_PmtProposal,FALSE);
+
+        IF NOT Successful THEN BEGIN
+          PmtHead.RESET;
+          PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+          PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+          IF PmtHead.FINDSET(TRUE) THEN
+            PmtHead.MODIFYALL("Payment Done",FALSE);
+          IF GUIALLOWED THEN
+            MESSAGE(Text006);
+        END ELSE BEGIN
+          // Set Cheque etc. to payment done
+          IsCustProposal := FALSE;
+          IsVendProposal := FALSE;
+          PmtHead.RESET;
+          PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+          PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+          IF PmtHead.FINDSET(TRUE) THEN
+            REPEAT
+              IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN
+                IsCustProposal := TRUE;
+              IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN
+                IsVendProposal := TRUE;
+              IF PaymentType.Code <> PmtHead."Payment Type Code" THEN
+                PaymentType.GET(PmtHead."Payment Type Code");
+              IF NOT PaymentType."Create File" THEN BEGIN
+                PmtHead.CALCFIELDS("Payment Amount");
+                IF (PmtHead."Payment Amount" <> 0) OR (OPPPmtExpTools.IsApplicationPmtType(PaymentType.Code)) THEN BEGIN
+                  IF OPPPmtExpTools.IsApplicationPmtType(PaymentType.Code) THEN BEGIN
+                    PmtLine1.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+                    PmtLine1.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+                    PmtLine1.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+                    PmtLine1.SETRANGE("Allow Application",FALSE);
+                    IF PmtLine1.FINDFIRST THEN
+                      PmtHead.VALIDATE("Payment Done",TRUE)
+                    ELSE
+                      PmtHead.VALIDATE("Payment Done",FALSE);
+                  END ELSE
+                    PmtHead.VALIDATE("Payment Done",TRUE);
+                  PmtHead.MODIFY;
+                END;
+              END;
+            UNTIL PmtHead.NEXT = 0;
+
+          // Switch Payment Proposal to fully executed
+          _PmtProposal.VALIDATE(Status,_PmtProposal.Status::"Payment Done");
+          _PmtProposal.MODIFY(TRUE);
+
+          // Switch TARGET calendar to executed
+          IF _PmtProposal."Execution Date" <> 0D THEN
+            TargetDate := _PmtProposal."Execution Date"
+          ELSE
+            TargetDate := _PmtProposal."Posting Date";
+
+          TargetCalendar.SETRANGE(Date,TargetDate);
+          IF IsCustProposal THEN BEGIN
+            TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"DD Date");
+            IF TargetCalendar.FINDSET(TRUE) THEN BEGIN
+              TargetCalendar."DD / SCT Accomplished" := TRUE;
+              TargetCalendar.MODIFY;
+            END;
+          END;
+          IF IsVendProposal THEN BEGIN
+            TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"CT Date");
+            IF TargetCalendar.FINDSET(TRUE) THEN BEGIN
+              TargetCalendar."DD / SCT Accomplished" := TRUE;
+              TargetCalendar.MODIFY;
+            END;
+          END;
+
+          IF NOT FileCreated THEN
+            IF GUIALLOWED THEN
+              MESSAGE(Text012);
+          COMMIT;
+          IF GUIALLOWED THEN
+            IF Avise THEN
+              IF CONFIRM(Text033,FALSE) THEN BEGIN
+                // call the integration event
+                OnBeforePrintAdvices(GlobalPmtExpSetup,_PmtProposal,Handled);
+
+                IF NOT Handled THEN BEGIN
+                  IF GlobalPmtExpSetup."Payment Avis Report ID" <> 0 THEN BEGIN
+                    PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+                    PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+                    PmtHead.SETRANGE("Print Payment Advice",TRUE);
+                    REPORT.RUNMODAL(GlobalPmtExpSetup."Payment Avis Report ID",TRUE,FALSE,PmtHead);
+                  END ELSE BEGIN
+                    PmtProposal2.SETRANGE("Journal Template Name",_PmtProposal."Journal Template Name");
+                    PmtProposal2.SETRANGE("Journal Batch Name",_PmtProposal."Journal Batch Name");
+                    PmtHead.SETRANGE("Print Payment Advice",TRUE);
+                    PaymentAvis.SETTABLEVIEW(PmtProposal2);
+                    PaymentAvis.SETTABLEVIEW(PmtHead);
+                    PaymentAvis.RUNMODAL;
+                    CLEAR(PaymentAvis);
+                  END;
+                END;
+              END;
+        END;
+      END;
+    END;
+
+    PROCEDURE RepeatClearing@5157802(VAR _PmtProposal@5157802 : Record 5157895);
+    VAR
+      Successful@5157803 : Boolean;
+      PmtHead2@5157810 : Record 5157896;
+    BEGIN
+      _PmtProposal.TESTFIELD(Status,_PmtProposal.Status::Posted);
+
+      IF _PmtProposal."Execution Date" <> 0D THEN BEGIN
+        IF _PmtProposal."Execution Date" < TODAY THEN
+          _PmtProposal."Execution Date" := TODAY;
+          _PmtProposal.MODIFY;
+      END;
+
+      IF CONFIRM(TextRepeat) THEN BEGIN
+
+        GlobalPmtExpSetup.GET;
+        GlobalPmtExpSetup.TESTFIELD("Clearing Sender");
+
+        CreateFiles(Successful,_PmtProposal,TRUE);
+
+        IF NOT Successful THEN
+          MESSAGE(Text006);
+
+        // call the integration event
+        OnAfterCreateFiles;
+
+        IF _PmtProposal."Execution Date" > 201116D THEN BEGIN
+          PmtHead2.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+          PmtHead2.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+          PmtHead2.SETRANGE("Payment Type Code",OPPPmtExpTools.GetSepaCor1);
+          IF PmtHead2.FINDFIRST THEN
+            MESSAGE(COR1RepeatMsg);
+        END;
+      END;
+    END;
+
+    PROCEDURE PostPayment@5157810(VAR _PmtProposal@5157802 : Record 5157895;Silent@5157812 : Boolean);
+    VAR
+      CurrExchRate@5157810 : Record 330;
+      TempPaymentBuffer@5157807 : TEMPORARY Record 372;
+      PmtHead2@5157808 : Record 5157896;
+      LineNo@5157804 : Integer;
+      DataCounter@5157820 : Integer;
+      splitFile@5157821 : Boolean;
+      makeData@5157823 : Boolean;
+      MaxCounter@5157809 : Integer;
+      FillMyPayment@5157803 : Codeunit 5157897;
+      OnAccountPostings@5157813 : Boolean;
+      HandledwithExtApp@5157805 : Boolean;
+    BEGIN
+      IF GUIALLOWED THEN
+        // Create JnlLines and Post
+        IF NOT Silent THEN
+          IF NOT CONFIRM(Text013,TRUE) THEN
+            EXIT;
+
+      GLSetup.GET;
+      IF OPPLicInfo.IsBasics THEN
+        PmtImpSetup.GET;
+      GlobalPmtExpSetup.GET;
+      _PmtProposal.TESTFIELD(Status,_PmtProposal.Status::"Payment Done");
+      PmtProposal := _PmtProposal;
+      BankAcc.RESET;
+
+      GlobalPmtExpSetup.TESTFIELD("Pmt. File No. Series");
+
+      PmtHead.RESET;
+      PmtHead.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Payment Type Code");
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+      PmtHead.SETRANGE("Payment Type Code",OPPPmtExpTools.GetBlocked);
+      IF NOT PmtHead.ISEMPTY THEN
+        PmtHead.DELETEALL(TRUE);
+
+      PmtHead.SETRANGE("Payment Type Code");
+      PmtHead.SETRANGE("Payment Done",FALSE);
+      IF NOT PmtHead.ISEMPTY THEN
+        PmtHead.DELETEALL(TRUE);
+
+      PmtHead.SETRANGE("Payment Done",TRUE);
+      IF PmtHead.FINDFIRST THEN BEGIN
+        GenJnlTemplate.GET(PmtHead."Gen. Journal Template");
+        IF NOT GenJnlBatch.GET(PmtHead."Gen. Journal Template",PmtHead."Gen. Journal Batch") THEN BEGIN
+          GenJnlBatch.INIT;
+          GenJnlBatch."Journal Template Name" := PmtHead."Gen. Journal Template";
+          GenJnlBatch.Name := PmtHead."Gen. Journal Batch";
+          GenJnlBatch.INSERT;
+        END;
+        GenJnlBatch."Reason Code" := GenJnlTemplate."Reason Code";
+        GenJnlBatch.MODIFY;
+        LineNo := 0;
+        GenJnlLine.RESET;
+        GenJnlLine.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+        GenJnlLine.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+        GenJnlLine.SETRANGE(Amount,0);
+        IF NOT GenJnlLine.ISEMPTY THEN
+          GenJnlLine.DELETEALL(TRUE);
+        GenJnlLine.RESET;
+      END;
+
+      PmtHead.RESET;
+      PmtHead.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Payment Type Code");
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+      IF OPPLicInfo.IsBasics AND NOT _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+        AppLineDetails.RESET;
+        AppLineDetails.SETRANGE("Journal Template Name",_PmtProposal."Journal Template Name");
+        AppLineDetails.SETRANGE("Journal Batch Name",_PmtProposal."Journal Batch Name");
+        AppLineDetails.DELETEALL;
+      END;
+
+      IF GUIALLOWED THEN
+        Dlg.OPEN(Text028);
+      ActLineNo := 0;
+      PmtLine.RESET;
+      PmtLine.SETRANGE("Journal Template Name",PmtProposal."Journal Template Name");
+      PmtLine.SETRANGE("Journal Batch Name",PmtProposal."Journal Batch Name");
+      TotalLines := PmtLine.COUNT;
+
+      PaymentType.RESET;
+      PaymentType.SETRANGE("Journal Template Name Filter",PmtProposal."Journal Template Name");
+      PaymentType.SETRANGE("Journal Batch Name Filter",PmtProposal."Journal Batch Name");
+      PaymentType.SETFILTER("No. of Payment Heads",'>0');
+
+      IF PaymentType.FINDSET THEN
+        REPEAT
+          PmtHead.SETRANGE("Mandate Status");
+          PmtHead.SETRANGE("Pmt. Currency Code");
+          PmtHead.SETRANGE("Payment Type Code",PaymentType.Code);
+          IF PmtHead.FINDFIRST THEN
+            FindPmtPostingSetup(_PmtProposal);
+
+          IF OPPPmtExpTools.IsSepaDDPmtType(PaymentType.Code) THEN BEGIN
+            IF GlobalPmtExpSetup.SepaFilePerBatch THEN BEGIN
+              DataCounter := 0;
+              MaxCounter := 4;
+            END ELSE BEGIN
+              DataCounter := 1;
+              MaxCounter := 1;
+            END;
+          END ELSE BEGIN
+            IF PaymentType."Separate Currency" AND
+               (NOT PmtPostingSetup."One Bal. Acc. per Pmt. Head") AND
+               (NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line")
+            THEN BEGIN
+              DataCounter := 0;
+              PmtHead2.RESET;
+              PmtHead2.SETCURRENTKEY("Gen. Journal Template","Gen. Journal Batch","Payment Type Code");
+              PmtHead2.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+              PmtHead2.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+              PmtHead2.SETRANGE("Payment Type Code",PaymentType.Code);
+              TempPaymentBuffer.RESET;
+              TempPaymentBuffer.DELETEALL;
+              IF PmtHead2.FINDSET(FALSE,FALSE) THEN
+                REPEAT
+                  TempPaymentBuffer.SETRANGE("Currency Code",PmtHead2."Pmt. Currency Code");
+                  IF NOT TempPaymentBuffer.FINDFIRST THEN BEGIN
+                    TempPaymentBuffer."Currency Code" := PmtHead2."Pmt. Currency Code";
+                    TempPaymentBuffer.INSERT;
+                  END;
+                UNTIL PmtHead2.NEXT = 0;
+              TempPaymentBuffer.RESET;
+              MaxCounter := TempPaymentBuffer.COUNT;
+            END ELSE BEGIN
+              DataCounter := 1;
+              MaxCounter := 1;
+            END;
+          END;
+
+          splitFile := DataCounter < 1;
+          REPEAT
+            IF splitFile THEN BEGIN
+              DataCounter += 1;
+              IF OPPPmtExpTools.IsSepaDDPmtType(PaymentType.Code) THEN BEGIN
+                CASE DataCounter OF
+                  1 : BEGIN
+                    PmtHead.SETRANGE("Mandate Status",'FRST');
+                    makeData := NOT PmtHead.ISEMPTY;
+                  END;
+                  2 : BEGIN
+                    PmtHead.SETRANGE("Mandate Status",'RCUR');
+                    makeData := NOT PmtHead.ISEMPTY;
+                  END;
+                  3 : BEGIN
+                    PmtHead.SETRANGE("Mandate Status",'FNAL');
+                    makeData := NOT PmtHead.ISEMPTY;
+                  END;
+                  4 : BEGIN
+                    PmtHead.SETRANGE("Mandate Status",'OOFF');
+                    makeData := NOT PmtHead.ISEMPTY;
+                  END;
+                END;
+              END ELSE BEGIN
+                IF DataCounter = 1 THEN
+                  TempPaymentBuffer.FINDSET
+                ELSE
+                  TempPaymentBuffer.NEXT(1);
+                PmtHead.SETRANGE("Pmt. Currency Code",TempPaymentBuffer."Currency Code");
+                makeData := NOT PmtHead.ISEMPTY;
+              END;
+            END ELSE
+              makeData := TRUE;
+
+            IF makeData THEN BEGIN
+              IF PmtHead.FINDSET THEN BEGIN
+                FindPmtPostingSetup(_PmtProposal);
+
+                IF PmtProposal."Bal. Account Type" = PmtProposal."Bal. Account Type"::"G/L Account" THEN BEGIN
+                  PmtPostingSetup."Posting Account Type" := PmtProposal."Bal. Account Type";
+                  PmtPostingSetup."Posting Account No." := PmtProposal."Bal. Account No.";
+                END;
+
+                PmtPostingSetup.TESTFIELD("Posting Account No.");
+
+                IF OPPPmtExpTools.IsCheckPmtType(PaymentType.Code) THEN
+                  PmtPostingSetup."One Bal. Acc. per Pmt. Head" := TRUE;
+
+                IF NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line" AND NOT
+                       PmtPostingSetup."One Bal. Acc. per Pmt. Head"
+                THEN BEGIN
+                  GenJnlLine2.INIT;
+                  GenJnlLine2."Journal Template Name" := PmtHead."Gen. Journal Template";
+                  GenJnlLine2."Journal Batch Name" := PmtHead."Gen. Journal Batch";
+                  GenJnlLine2."Account Type" := _PmtProposal."Bal. Account Type";
+                  GenJnlLine2."OPP PIP Account Type" := GenJnlLine2."OPP PIP Account Type"::Account;
+                  GenJnlLine2."Source Code" := GenJnlTemplate."Source Code";
+                  GenJnlLine2."Reason Code" := GenJnlBatch."Reason Code";
+                  GenJnlLine2."Document Type" := GenJnlLine2."Document Type"::Payment;
+                  GenJnlLine2."Posting Date" := _PmtProposal."Posting Date";
+                  GenJnlLine2.VALIDATE("Currency Code",PmtHead."Pmt. Currency Code");
+                  GenJnlLine2."Document No." :=
+                    NoSeriesMgt.GetNextNo(GlobalPmtExpSetup."Pmt. File No. Series",_PmtProposal."Posting Date",TRUE);
+                  GenJnlLine2."External Document No." := PmtHead."Gen. Journal Batch";
+                END;
+                REPEAT
+                  IF PmtPostingSetup."One Bal. Acc. per Pmt. Head"
+                  THEN BEGIN
+                    GenJnlLine2.INIT;
+                    GenJnlLine2."Journal Template Name" := PmtHead."Gen. Journal Template";
+                    GenJnlLine2."Journal Batch Name" := PmtHead."Gen. Journal Batch";
+                    GenJnlLine2."OPP PIP Account Type" := GenJnlLine2."OPP PIP Account Type"::Account;
+                    GenJnlLine2."Account Type" := _PmtProposal."Bal. Account Type";
+                    GenJnlLine2."Source Code" := GenJnlTemplate."Source Code";
+                    GenJnlLine2."Reason Code" := GenJnlBatch."Reason Code";
+                    GenJnlLine2."Document Type" := GenJnlLine2."Document Type"::Payment;
+                    GenJnlLine2."Posting Date" := _PmtProposal."Posting Date";
+                    IF OPPPmtExpTools.IsCheckPmtType(PaymentType.Code) THEN BEGIN
+                      IF BankAcc."No." <> _PmtProposal."Bal. Account No." THEN BEGIN
+                        BankAcc.GET(_PmtProposal."Bal. Account No.");
+                        BankAcc.TESTFIELD(Blocked,FALSE);
+                      END;
+                      BankAcc.TESTFIELD("Last Check No.");
+                      BankAcc."Last Check No." := INCSTR(BankAcc."Last Check No.");
+                      BankAcc.MODIFY;
+                      GenJnlLine2."Document No." := BankAcc."Last Check No.";
+                      GenJnlLine2."External Document No." := PmtHead."Gen. Journal Batch";
+                      IF PmtPostingSetup."Posting Account Type" = PmtPostingSetup."Posting Account Type"::"Bank Account" THEN
+                        GenJnlLine2."Bank Payment Type" := GenJnlLine2."Bank Payment Type"::"Computer Check";
+                    END ELSE BEGIN
+                      GenJnlLine2."Document No." :=
+                        NoSeriesMgt.GetNextNo(GlobalPmtExpSetup."Pmt. File No. Series",_PmtProposal."Posting Date",TRUE);
+                      GenJnlLine2."External Document No." := PmtHead."Gen. Journal Batch";
+                    END;
+                  END;
+                  PmtHead.CALCFIELDS("Payment Amount","Pmt. Amount (LCY)");
+                  PmtHead.Posted := TRUE;
+                  PmtHead."Document No." := GenJnlLine2."Document No.";
+                  PmtHead."Posting Date" := _PmtProposal."Posting Date";
+                  PmtHead.MODIFY;
+                  PmtLine.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+                  PmtLine.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+                  PmtLine.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+                  PmtLine.SETRANGE("Posting Applied Amount",0);
+                  PmtLine.SETRANGE("Posting Payment Discount",0);
+                  IF NOT PmtLine.ISEMPTY THEN
+                    PmtLine.DELETEALL;
+                  PmtLine.SETRANGE("Posting Applied Amount");
+                  PmtLine.SETRANGE("Posting Payment Discount");
+                  PmtLine.FINDSET(FALSE,FALSE);
+                  FirstLine := TRUE;
+                  SumAmt := 0;
+                  SumAmtLCY := 0;
+                  OnAccountPostings := FALSE;
+                  IF _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                    PmtLine.SETRANGE("ID Applied-Entry",0);
+                    IF PmtLine.FINDSET(FALSE,FALSE) THEN
+                      OnAccountPostings := TRUE;
+                    PmtLine.SETRANGE("ID Applied-Entry");
+                    PmtLine.FINDSET(FALSE,FALSE);
+                  END;
+                  REPEAT
+                    ActLineNo += 1;
+                    IF GUIALLOWED THEN BEGIN
+                      Dlg.UPDATE(1,ActLineNo);
+                      Dlg.UPDATE(2,ROUND(ActLineNo / TotalLines * 10000,1));
+                    END;
+
+                    IF FirstLine OR NOT _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                      LineNo := LineNo + 10000;
+                      GenJnlLine.INIT;
+                      FirstLine := FALSE;
+                    END;
+                    IF _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                      PmtLine.TESTFIELD("Account Type",PmtHead."Account Type");
+                      PmtLine.TESTFIELD("Account No.",PmtHead."Account No.");
+                      PmtLine.TESTFIELD("Pmt. Currency Code",PmtHead."Pmt. Currency Code");
+                    END;
+                    GenJnlLine."Journal Template Name" := PmtHead."Gen. Journal Template";
+                    GenJnlLine."Journal Batch Name" := PmtHead."Gen. Journal Batch";
+                    GenJnlLine."Line No." := LineNo;
+                    IF _PmtProposal."Summarize Per Pmt. Head" THEN
+                      GenJnlLine."Line No." := 0;
+                    GenJnlLine."Source Code" := GenJnlTemplate."Source Code";
+                    GenJnlLine."Reason Code" := GenJnlBatch."Reason Code";
+                    GenJnlLine."Document Type" := GenJnlLine."Document Type"::Payment;
+                    IF PaymentType."Separate Currency" AND
+                     (NOT PmtPostingSetup."One Bal. Acc. per Pmt. Head") AND
+                     (NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line") THEN
+                      GenJnlLine."Document No." := GenJnlLine2."Document No."
+                    ELSE IF NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line" THEN
+                      GenJnlLine."Document No." := GenJnlLine2."Document No."
+                    ELSE
+                      GenJnlLine."Document No." :=
+                        NoSeriesMgt.GetNextNo(GlobalPmtExpSetup."Pmt. File No. Series",_PmtProposal."Posting Date",TRUE);
+                    GenJnlLine."Account Type" := PmtLine."Account Type";
+                    GenJnlLine.VALIDATE("Posting Date",_PmtProposal."Posting Date");
+                    GenJnlLine.VALIDATE("Account No.",PmtLine."Account No.");
+                    GenJnlLine.VALIDATE("Currency Code",PmtLine."Pmt. Currency Code");
+                    IF _PmtProposal."Summarize Per Pmt. Head" THEN
+                      GenJnlLine."Line No." := LineNo;
+                    GenJnlLine.VALIDATE("VAT Prod. Posting Group");
+                    GenJnlLine.VALIDATE("Payment Terms Code");
+                    GenJnlLine.VALIDATE("Bal. VAT Prod. Posting Group");
+
+                    // call the integration event
+                    OnFillGenJnlLinewithPmtHead(GenJnlLine,PmtHead);
+
+                    IF NOT _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                      GenJnlLine.VALIDATE(Amount,-PmtLine."Posting Applied Amount");
+                      GenJnlLine."Amount (LCY)" := -PmtLine."Pmt. Amount (LCY)";
+                      MyValidateAmountLCY(GenJnlLine);
+                      GenJnlLine."External Document No." := PmtLine."External Document No.";
+                      GenJnlLine."Payment Method Code" := PmtLine."Orig. Payment Method";
+                      HandledwithExtApp := FALSE;
+
+                      // call the integration event
+                      OnFillGenJnlLineApplInfo_NotSummarized(GenJnlLine,PmtLine,HandledwithExtApp);
+
+                      IF NOT HandledwithExtApp THEN BEGIN
+                        IF PmtLine."ID Applied-Entry" > 0 THEN
+                          FillApplicationInfoInEntry(PmtLine,GenJnlLine,OnAccountPostings);
+                        GenJnlLine."Applies-to ID" := COPYSTR(GenJnlLine."Journal Batch Name" + FORMAT(GenJnlLine."Line No."),1,20);
+                        GenJnlLine."Applies-to Doc. Type" := 0;
+                        GenJnlLine."Applies-to Doc. No." := '';
+                      END;
+                    END ELSE BEGIN
+                      SumAmt := SumAmt - PmtLine."Posting Applied Amount";
+                      SumAmtLCY := SumAmtLCY - PmtLine."Pmt. Amount (LCY)";
+                      HandledwithExtApp := FALSE;
+                      // call the integration event
+                      OnFillGenJnlLineApplInfo_Summarized(GenJnlLine,PmtLine,HandledwithExtApp,OnAccountPostings);
+
+                      IF ((PmtLine."ID Applied-Entry" > 0) AND NOT OPPLicInfo.IsBasics) OR
+                        ((PmtLine."ID Applied-Entry" > 0) AND OnAccountPostings) OR
+                        NOT HandledwithExtApp
+                      THEN
+                        FillApplicationInfoInEntry(PmtLine,GenJnlLine,OnAccountPostings)
+
+                    END;
+                    // call the integration event
+                    OnBeforePost_Clearing(GenJnlLine);
+                    GenJnlLine."OPP Application Status" := GenJnlLine."OPP Application Status"::Finished;
+                    IF PmtPostingSetup."One Bal. Acc. per Pmt. Line" THEN BEGIN
+                      GenJnlLine."Bal. Account Type" := PmtPostingSetup."Posting Account Type";
+                      GenJnlLine.VALIDATE("Bal. Account No.",PmtPostingSetup."Posting Account No.");
+                      GenJnlLine."Amount (LCY)" := -PmtLine."Pmt. Amount (LCY)";
+                      MyValidateAmountLCY(GenJnlLine);
+                      GenJnlLine."OPP PIP Account Type" := GenJnlLine."OPP PIP Account Type"::"Bal. Account";
+                    END;
+                    GenJnlLine.Description := PmtLine."Payment Text";
+                    GenJnlLine.CreateDim(
+                      DimMgt.TypeToTableID1(GenJnlLine."Account Type"),GenJnlLine."Account No.",
+                      DimMgt.TypeToTableID1(GenJnlLine."Bal. Account Type"),GenJnlLine."Bal. Account No.",
+                      DATABASE::Job,GenJnlLine."Job No.",
+                      DATABASE::"Salesperson/Purchaser",GenJnlLine."Salespers./Purch. Code",
+                      DATABASE::Campaign,GenJnlLine."Campaign No.");
+                    GenJnlLine."OPP Payment in Process" := TRUE;
+                    IF NOT _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                      IF PmtLine."Shortcut Dimension 1 Code" <> '' THEN
+                        GenJnlLine.VALIDATE("Shortcut Dimension 1 Code",PmtLine."Shortcut Dimension 1 Code");
+                      IF PmtLine."Shortcut Dimension 2 Code" <> '' THEN
+                        GenJnlLine.VALIDATE("Shortcut Dimension 2 Code",PmtLine."Shortcut Dimension 2 Code");
+                      // Payment Head and Payment Line available / Not Summarize per Pmt. Head
+                      FillMyPayment.FillMyGenJnlLineFromPmtHead(GenJnlLine,PmtHead);
+                      FillMyPayment.FillMyGenJnlLineFromPmtLine(GenJnlLine,PmtLine);
+                      MyInsert(GenJnlLine);
+                    END;
+                    // call the integration event
+                    OnAfterFillGenJnlLineFromPmtLine(GenJnlLine,_PmtProposal);
+
+                    IF NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line" THEN BEGIN
+                      GenJnlLine2.Amount := GenJnlLine2.Amount - GenJnlLine.Amount;
+                      GenJnlLine2."Amount (LCY)" := GenJnlLine2."Amount (LCY)" - GenJnlLine."Amount (LCY)";
+                    END;
+                  UNTIL PmtLine.NEXT = 0;
+                  IF _PmtProposal."Summarize Per Pmt. Head" THEN BEGIN
+                    GenJnlLine.VALIDATE(Amount,SumAmt);
+                    GenJnlLine."Amount (LCY)" := SumAmtLCY;
+                    MyValidateAmountLCY(GenJnlLine);
+                    GenJnlLine2.Amount := GenJnlLine2.Amount - GenJnlLine.Amount;
+                    GenJnlLine2."Amount (LCY)" := GenJnlLine2."Amount (LCY)" - GenJnlLine."Amount (LCY)";
+                    HandledwithExtApp := FALSE;
+                    // call the integration event
+                    OnSetAppliesToID(GenJnlLine,HandledwithExtApp);
+                    IF OnAccountPostings THEN
+                      HandledwithExtApp := FALSE;
+                    IF NOT HandledwithExtApp THEN
+                      GenJnlLine."Applies-to ID" := COPYSTR(GenJnlLine."Journal Batch Name" + FORMAT(GenJnlLine."Line No."),1,20);
+                    GenJnlLine.Description := COPYSTR(_PmtProposal.Description + '/' + PaymentType.Code,1,MAXSTRLEN(GenJnlLine.Description));
+                    // Only Payment Head available / Summarize per Pmt. Head
+                    FillMyPayment.FillMyGenJnlLineFromPmtHead(GenJnlLine,PmtHead);
+                    MyInsert(GenJnlLine);
+                  END;
+                  IF PmtPostingSetup."One Bal. Acc. per Pmt. Head" AND NOT
+                      PmtPostingSetup."One Bal. Acc. per Pmt. Line"
+                  THEN BEGIN
+                    GenJnlLine2."Line No." := GenJnlLine."Line No." + 10000;
+                    LineNo := LineNo + 10000;
+                    GenJnlLine2."Account Type" := PmtPostingSetup."Posting Account Type";
+                    GenJnlLine2.VALIDATE("Posting Date");
+                    GenJnlLine2.VALIDATE("Account No.",PmtPostingSetup."Posting Account No.");
+                    GenJnlLine2."OPP PIP Account Type" := GenJnlLine2."OPP PIP Account Type"::Account;
+                    IF GenJnlLine2."Account Type" = GenJnlLine2."Account Type"::"G/L Account" THEN BEGIN
+                      IF _PmtProposal."Summarize Per Pmt. Head" THEN
+                        GenJnlLine2."Line No." := 0;
+                      GenJnlLine2.VALIDATE("Currency Code",PmtHead."Pmt. Currency Code");
+                      IF _PmtProposal."Summarize Per Pmt. Head" THEN
+                        GenJnlLine2."Line No." := LineNo;
+                      GenJnlLine2.VALIDATE(Amount,PmtHead."Payment Amount");
+                      GenJnlLine2."Amount (LCY)" := PmtHead."Pmt. Amount (LCY)";
+                      MyValidateAmountLCY(GenJnlLine2);
+
+                    END ELSE BEGIN
+                      // Convert payment currency into account currency
+                      IF GenJnlLine2."Currency Code" = '' THEN
+                        GenJnlLine2.VALIDATE(Amount,PmtHead."Pmt. Amount (LCY)")
+                      ELSE
+                        GenJnlLine2.VALIDATE(Amount,
+                          CurrExchRate.ExchangeAmtFCYToFCY(GenJnlLine2."Posting Date",
+                            PmtHead."Pmt. Currency Code",
+                            GenJnlLine2."Currency Code",
+                            PmtHead."Payment Amount"));
+                      // validate LCY
+                      GenJnlLine2."Amount (LCY)" := PmtHead."Pmt. Amount (LCY)";
+                      MyValidateAmountLCY(GenJnlLine2);
+                    END;
+
+                    GenJnlLine2.Description := COPYSTR(PmtHead."Account No." + '/' + PmtHead.Name,1,MAXSTRLEN(GenJnlLine2.Description));
+                    GenJnlLine2.VALIDATE("VAT Prod. Posting Group");
+                    GenJnlLine2.VALIDATE("Payment Terms Code");
+                    GenJnlLine2.VALIDATE("Bal. VAT Prod. Posting Group");
+                    GenJnlLine2.CreateDim(
+                      DimMgt.TypeToTableID1(GenJnlLine2."Account Type"),GenJnlLine2."Account No.",
+                      DimMgt.TypeToTableID1(GenJnlLine2."Bal. Account Type"),GenJnlLine2."Bal. Account No.",
+                      DATABASE::Job,GenJnlLine2."Job No.",
+                      DATABASE::"Salesperson/Purchaser",GenJnlLine2."Salespers./Purch. Code",
+                      DATABASE::Campaign,GenJnlLine2."Campaign No.");
+                    GenJnlLine2."OPP Payment in Process" := TRUE;
+                    // Only Payment Head available / One Bal. Acc. per Pmt. Head
+                    FillMyPayment.FillMyGenJnlLineFromPmtHead(GenJnlLine2,PmtHead);
+                    IF (GenJnlLine2.Amount = 0) AND (GenJnlLine2."Amount (LCY)" = 0) THEN
+                      GenJnlLine2."Allow Zero-Amount Posting" := TRUE;
+                    MyInsert(GenJnlLine2);
+                  END;
+                UNTIL PmtHead.NEXT = 0;
+                IF NOT PmtPostingSetup."One Bal. Acc. per Pmt. Line" AND NOT
+                       PmtPostingSetup."One Bal. Acc. per Pmt. Head"
+                THEN BEGIN
+                  GenJnlLine2."Line No." := GenJnlLine."Line No." + 10000;
+                  GenJnlLine3 := GenJnlLine2;
+                  LineNo := LineNo + 10000;
+                  GenJnlLine2."Account Type" := PmtPostingSetup."Posting Account Type";
+                  GenJnlLine2.VALIDATE("Posting Date");
+                  GenJnlLine2.VALIDATE("Account No.",PmtPostingSetup."Posting Account No.");
+                  GenJnlLine2."OPP PIP Account Type" := GenJnlLine2."OPP PIP Account Type"::Account;
+                  IF GenJnlLine2."Account Type" = GenJnlLine2."Account Type"::"G/L Account" THEN BEGIN
+                    GenJnlLine2.VALIDATE("Currency Code",GenJnlLine3."Currency Code");
+                    GenJnlLine2.VALIDATE(Amount,GenJnlLine3.Amount);
+                    GenJnlLine2."Amount (LCY)" := GenJnlLine3."Amount (LCY)";
+                    MyValidateAmountLCY(GenJnlLine2);
+                  END ELSE BEGIN
+                    // convert LCY to payment currencty
+                    IF GenJnlLine2."Currency Code" = '' THEN
+                      GenJnlLine2.VALIDATE(Amount,GenJnlLine3."Amount (LCY)")
+                    ELSE
+                      GenJnlLine2.VALIDATE(Amount,
+                        CurrExchRate.ExchangeAmtFCYToFCY(GenJnlLine2."Posting Date",
+                          GenJnlLine3."Currency Code",
+                          GenJnlLine2."Currency Code",
+                          GenJnlLine3.Amount));
+                    GenJnlLine2."Amount (LCY)" := GenJnlLine3."Amount (LCY)";
+                    MyValidateAmountLCY(GenJnlLine2);
+
+                  END;
+                  GenJnlLine2.Description := COPYSTR(_PmtProposal.Description + '/' + PaymentType.Code,1,MAXSTRLEN(GenJnlLine2.Description));
+                  GenJnlLine2.VALIDATE("VAT Prod. Posting Group");
+                  GenJnlLine2.VALIDATE("Payment Terms Code");
+                  GenJnlLine2.VALIDATE("Bal. VAT Prod. Posting Group");
+                  GenJnlLine2.CreateDim(
+                    DimMgt.TypeToTableID1(GenJnlLine2."Account Type"),GenJnlLine2."Account No.",
+                    DimMgt.TypeToTableID1(GenJnlLine2."Bal. Account Type"),GenJnlLine2."Bal. Account No.",
+                    DATABASE::Job,GenJnlLine2."Job No.",
+                    DATABASE::"Salesperson/Purchaser",GenJnlLine2."Salespers./Purch. Code",
+                    DATABASE::Campaign,GenJnlLine2."Campaign No.");
+                  GenJnlLine2."OPP Payment in Process" := TRUE;
+                  IF (GenJnlLine2.Amount = 0) AND (GenJnlLine2."Amount (LCY)" = 0) THEN
+                    GenJnlLine2."Allow Zero-Amount Posting" := TRUE;
+                  MyInsert(GenJnlLine2);
+                END;
+              END;
+            END;
+          UNTIL DataCounter = MaxCounter;
+        UNTIL PaymentType.NEXT = 0;
+
+      IF GUIALLOWED THEN
+        Dlg.CLOSE();
+      AdjustBalance.RUN(GenJnlLine2);
+
+      _PmtProposal.Status := _PmtProposal.Status::"Posting in Process";
+      _PmtProposal.MODIFY;
+      IF GUIALLOWED THEN
+        IF NOT Silent THEN
+          MESSAGE(Text014);
+    END;
+
+    PROCEDURE CancelPayments@5157809(VAR _PmtProposal@5157802 : Record 5157895);
+    VAR
+      BankAccMandate@5157803 : Record 5157913;
+      BankAccMandateHis@5157804 : Record 5157915;
+      TargetCalendar@5157806 : Record 5157916;
+      TargetDate@5157805 : Date;
+      IsCustProposal@5157808 : Boolean;
+      IsVendProposal@5157807 : Boolean;
+    BEGIN
+      _PmtProposal.TESTFIELD(Status,_PmtProposal.Status::"Payment Done");
+      IF CONFIRM(Text009) THEN BEGIN
+        PmtHead.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+        PmtHead.MODIFYALL("Payment Done",FALSE);
+        PmtHead.MODIFYALL("SHA-256 Hash Value",'');
+        GlobalPmtExpSetup.GET;
+        IF GlobalPmtExpSetup."Release needed" THEN
+          _PmtProposal.Status := _PmtProposal.Status::Released
+        ELSE
+          _PmtProposal.Status := _PmtProposal.Status::Open;
+        _PmtProposal.MODIFY(TRUE);
+
+        IsCustProposal := FALSE;
+        IsVendProposal := FALSE;
+
+        PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+        IF PmtHead.FINDSET(FALSE) THEN
+          REPEAT
+            IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN
+              IsCustProposal := TRUE;
+            IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN
+              IsVendProposal := TRUE;
+            IF PmtHead."Mandate ID" <> '' THEN BEGIN
+              BankAccMandate.GET(PmtHead."Mandate ID");
+              BankAccMandateHis.SETRANGE("Mandate ID",BankAccMandate."Mandate ID");
+              BankAccMandateHis.SETRANGE("Account Type",BankAccMandate."Account Type");
+              BankAccMandateHis.SETRANGE("Account No.",BankAccMandate."Account No.");
+              BankAccMandateHis.SETRANGE(Usage,BankAccMandate.Usage);
+              IF BankAccMandateHis.FINDFIRST THEN BEGIN
+                IF BankAccMandate."Mandate Status" <> BankAccMandateHis."Mandate Status" THEN BEGIN
+                  BankAccMandate.VALIDATE("Mandate Status",BankAccMandateHis."Mandate Status");
+                  BankAccMandate.MODIFY(TRUE);
+                END;
+              END;
+
+              BankAccMandateHis.DELETEALL;
+
+              IF BankAccMandate.Usage > 0 THEN BEGIN
+                BankAccMandate.Usage -= 1;
+                IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"One-off Payment" THEN
+                  BankAccMandate."Mandate Last Used" := 0D;
+                BankAccMandate.MODIFY;
+              END;
+            END;
+          UNTIL PmtHead.NEXT = 0;
+        OPPPmtExpTools.DeleteBankAccMandateUsage(_PmtProposal);
+
+        // Set TARGET Calendar to accomplished = FALSE
+        IF _PmtProposal."Execution Date" <> 0D THEN
+          TargetDate := _PmtProposal."Execution Date"
+        ELSE
+          TargetDate := _PmtProposal."Posting Date";
+
+        TargetCalendar.SETRANGE(Date,TargetDate);
+          IF IsCustProposal THEN BEGIN
+            TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"DD Date");
+            IF TargetCalendar.FINDSET(TRUE) THEN BEGIN
+              TargetCalendar."DD / SCT Accomplished" := FALSE;
+              TargetCalendar.MODIFY;
+            END;
+          END;
+          IF IsVendProposal THEN BEGIN
+            TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"CT Date");
+            IF TargetCalendar.FINDSET(TRUE) THEN BEGIN
+              TargetCalendar."DD / SCT Accomplished" := FALSE;
+              TargetCalendar.MODIFY;
+            END;
+          END;
+
+        MESSAGE(Text010);
+      END;
+    END;
+
+    PROCEDURE CancelPostings@5157811(VAR _PmtProposal@5157802 : Record 5157895);
+    VAR
+      CheckEntryEdit@5157803 : Codeunit 5157903;
+    BEGIN
+      _PmtProposal.TESTFIELD(Status,_PmtProposal.Status::"Posting in Process");
+      IF CONFIRM(Text015) THEN BEGIN
+        GenJnlLine.RESET;
+        GenJnlLine.SETRANGE("Journal Template Name",_PmtProposal."Journal Template Name");
+        GenJnlLine.SETRANGE("Journal Batch Name",_PmtProposal."Journal Batch Name");
+        GenJnlLine.MODIFYALL("OPP Payment in Process",FALSE);
+        GenJnlLine.MODIFYALL("Check Printed",FALSE);
+        GenJnlLine.DELETEALL(TRUE);
+        IF GenJnlBatch.GET(_PmtProposal."Journal Template Name",_PmtProposal."Journal Batch Name") THEN
+          GenJnlBatch.DELETE;
+        _PmtProposal.Status := _PmtProposal.Status::"Payment Done";
+        _PmtProposal.MODIFY(TRUE);
+        PmtLine.RESET;
+        PmtLine.SETRANGE("Journal Template Name",_PmtProposal."Journal Template Name");
+        PmtLine.SETRANGE("Journal Batch Name",_PmtProposal."Journal Batch Name");
+        IF PmtLine.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            PmtLine.CreateAppLineDetail();
+          UNTIL PmtLine.NEXT = 0;
+        PmtHead.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+        PmtHead.MODIFYALL("Document No.",'');
+        PmtHead.MODIFYALL(Posted,FALSE);
+
+        PmtHead.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+        PmtHead.SETFILTER("Check Ledger Entry No.",'<>0');
+        IF PmtHead.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF CheckLedgerEntry.GET(PmtHead."Check Ledger Entry No.") THEN BEGIN
+              CheckLedgerEntry."Entry Status" := CheckLedgerEntry."Entry Status"::Voided;
+              CheckEntryEdit.RUN(CheckLedgerEntry);
+            END;
+          UNTIL PmtHead.NEXT = 0;
+          PmtHead.MODIFYALL("Check Ledger Entry No.",0);
+          PmtHead.RESET;
+        END;
+
+        MESSAGE(Text016);
+      END;
+    END;
+
+    PROCEDURE SplitPayment@5157814(VAR _PmtProposal@5157803 : Record 5157895;IsSilent@5157816 : Boolean);
+    VAR
+      PmtProposal3@5157807 : Record 5157895;
+      PmtHead2@5157802 : Record 5157896;
+      PmtHead3@5157808 : Record 5157896;
+      PmtLine2@5157810 : Record 5157897;
+      PmtLine3@5157809 : Record 5157897;
+      AppLineDetail2@5157812 : Record 5157804;
+      AppLineDetail3@5157813 : Record 5157804;
+      PmtError2@5157814 : Record 5157898;
+      PmtError3@5157815 : Record 5157898;
+      NoSeriesManagement@5157811 : Codeunit 396;
+      FirstBank@5157804 : Code[20];
+      SplitBank@5157805 : Code[20];
+      SplitWanted@5157806 : Boolean;
+      TextStrLen@5157818 : TextConst 'DEU=Die Länge des Nummernkreises für Zahlungsvorschläge ist zu groß. Bitte kürzen Sie die Nummer auf %1 Zeichen.;ENU=The length of the payment number series in the payment setup is too high. Please decrease it to %1 characters.';
+      TextStrZero@5157817 : TextConst 'DEU=Es konnte kein gültiger Nummernkreis für den Zahlungsvorschlag gefunden werden.;ENU=No valid no. series for the payment proposal could be found.';
+      TestNo@5157820 : Text[30];
+    BEGIN
+      IF _PmtProposal.Status >= _PmtProposal.Status::"Payment Done" THEN
+        ERROR(Text017,
+          SELECTSTR(_PmtProposal.Status::Open + 1,Text023),
+          SELECTSTR(_PmtProposal.Status::Finished + 1,Text023),
+          SELECTSTR(_PmtProposal.Status::Released + 1,Text023));
+
+      IF NOT IsSilent THEN
+        IF NOT CONFIRM(Text025,FALSE) THEN
+          EXIT;
+
+      GlobalPmtExpSetup.GET;
+      GlobalPmtExpSetup.TESTFIELD("Pmt. Suggestion No. Series");
+
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+
+      SplitWanted := TRUE;
+
+      WHILE SplitWanted DO BEGIN
+        SplitWanted := FALSE;
+
+        PmtHead.FINDSET(FALSE);
+        FirstBank := PmtHead."Bal. Account No.";
+        IF _PmtProposal."Bal. Account No." <> FirstBank THEN BEGIN
+          _PmtProposal.VALIDATE("Bal. Account No.",FirstBank);
+          _PmtProposal.MODIFY;
+        END;
+        REPEAT
+          IF PmtHead."Bal. Account No." <> FirstBank THEN BEGIN
+            SplitWanted := TRUE;
+            SplitBank := PmtHead."Bal. Account No.";
+          END;
+        UNTIL (PmtHead.NEXT = 0) OR SplitWanted;
+
+        IF SplitWanted THEN BEGIN
+          // Create New Proposal
+          PmtProposal3 := _PmtProposal;
+          IF PmtProposal3."No. Series" <> '' THEN BEGIN
+            TestNo := NoSeriesManagement.TryGetNextNo(PmtProposal3."No. Series",WORKDATE);
+            IF STRLEN(TestNo) >= MAXSTRLEN(PmtProposal3."Journal Batch Name") THEN
+              ERROR(TextStrLen,MAXSTRLEN(PmtProposal3."Journal Batch Name"));
+            IF STRLEN(TestNo) = 0 THEN
+              ERROR(TextStrZero);
+            PmtProposal3."Journal Batch Name" :=
+              NoSeriesManagement.GetNextNo(PmtProposal3."No. Series",WORKDATE,TRUE);
+          END ELSE BEGIN
+            PmtProposal3."Journal Batch Name" := NoSeriesManagement.GetNextNo(
+              GlobalPmtExpSetup."Pmt. Suggestion No. Series",WORKDATE,TRUE) + 'Z';
+          END;
+          PmtProposal3.VALIDATE("Bal. Account No.",SplitBank);
+          PmtProposal3.INSERT;
+
+          PmtHead2.SETRANGE("Gen. Journal Template",_PmtProposal."Journal Template Name");
+          PmtHead2.SETRANGE("Gen. Journal Batch",_PmtProposal."Journal Batch Name");
+          PmtHead2.SETRANGE("Bal. Account No.",SplitBank);
+          IF PmtHead2.FINDSET(TRUE) THEN
+            REPEAT
+              // Create New Head
+              PmtHead3 := PmtHead2;
+              PmtHead3."Gen. Journal Batch" := PmtProposal3."Journal Batch Name";
+              PmtHead3.VALIDATE("Bal. Account No.",SplitBank);
+              PmtHead3.INSERT;
+
+              // Create New Lines
+              PmtLine2.SETRANGE("Journal Template Name",PmtHead2."Gen. Journal Template");
+              PmtLine2.SETRANGE("Journal Batch Name",PmtHead2."Gen. Journal Batch");
+              PmtLine2.SETRANGE("Journal Line No.",PmtHead2."Gen. Journal Line");
+              IF PmtLine2.FINDSET(TRUE) THEN REPEAT
+                PmtLine3 := PmtLine2;
+                PmtLine3."Journal Batch Name" := PmtProposal3."Journal Batch Name";
+                PmtLine3.INSERT;
+                PmtLine2.DELETE;
+              UNTIL PmtLine2.NEXT = 0;
+
+              // Create New Error Lines
+              PmtError2.SETRANGE("Journal Template Name",PmtHead2."Gen. Journal Template");
+              PmtError2.SETRANGE("Journal Batch Name",PmtHead2."Gen. Journal Batch");
+              PmtError2.SETRANGE("Journal Line No.",PmtHead2."Gen. Journal Line");
+              IF PmtError2.FINDSET(TRUE) THEN REPEAT
+                PmtError3 := PmtError2;
+                PmtError3."Journal Batch Name" := PmtProposal3."Journal Batch Name";
+                PmtError3.INSERT;
+                PmtError2.DELETE;
+              UNTIL PmtError2.NEXT = 0;
+
+              // Create New Line Details
+              IF OPPLicInfo.IsBasics THEN BEGIN
+                AppLineDetail2.SETRANGE("Journal Template Name",PmtHead2."Gen. Journal Template");
+                AppLineDetail2.SETRANGE("Journal Batch Name",PmtHead2."Gen. Journal Batch");
+                AppLineDetail2.SETRANGE("Line No.",PmtHead2."Gen. Journal Line");
+                IF AppLineDetail2.FINDSET(TRUE) THEN REPEAT
+                  AppLineDetail3 := AppLineDetail2;
+                  AppLineDetail3."Journal Batch Name" := PmtProposal3."Journal Batch Name";
+                  AppLineDetail3.INSERT;
+                  AppLineDetail2.DELETE;
+                UNTIL AppLineDetail2.NEXT = 0;
+              END;
+
+              // Delete Old Head
+              PmtHead2.DELETE;
+            UNTIL PmtHead2.NEXT = 0;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE Export_SEPA_XML_New@5157815(_PmtProposal@5157809 : Record 5157895;PmtType@5157802 : Code[10];RepeatClearing@5157803 : Boolean;VAR Handled@5157806 : Boolean) : Boolean;
+    VAR
+      OK@5157808 : Boolean;
+      DestFileName@5157810 : Text[250];
+      InvalidPmtTypeText@5157805 : TextConst 'DEU=Ungültige Zahlungsart %1.;ENU=Invalid Payment Type %1.';
+    BEGIN
+      IF PaymentType.PaymentTotalTypeCode(
+           PmtType,_PmtProposal."Journal Template Name",_PmtProposal."Journal Batch Name") = 0
+      THEN
+        EXIT(TRUE);
+
+      IF NOT OPPPmtExpTools.IsSepaOrSepaDDPmtType(PmtType) THEN
+        EXIT(TRUE);
+
+      BankAcc.GET(_PmtProposal."Bal. Account No.");
+      PaymentType.GET(PmtType);
+
+      // to prevent one country from overwriting another
+      DestFileName := OPPPmtExpTools.GetFileName(BankAcc,PaymentType,_PmtProposal."Journal Batch Name",
+        COPYSTR(_PmtProposal."Bank IBAN",1,2) + '_');
+
+      IF NOT Handled THEN BEGIN
+        IF OPPPmtExpTools.IsSepaDDPmtType(PmtType) THEN BEGIN
+          Handled := TRUE;
+          OK := OPPClearingSEPADD.SepaFileDD(_PmtProposal,PmtType,DestFileName,RepeatClearing)
+        END ELSE IF OPPPmtExpTools.IsSepaPmtType(PmtType) THEN BEGIN
+          Handled := TRUE;
+          OK := OPPClearingSEPA.SepaFile(_PmtProposal,PmtType,DestFileName)
+        END ELSE
+          ERROR(InvalidPmtTypeText,PmtType);
+      END;
+
+      IF OK THEN BEGIN
+        FileCreated := TRUE;
+        EXIT(OK);
+      END ELSE
+        MESSAGE(Text007,Text026);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE SepaPstlAdr@5157807(StreamVar@5157809 : OutStream;Orderer@5157808 : Boolean;CompInfo@5157804 : Record 79;PmtHead2@5157807 : Record 5157896;Extd@5157802 : Boolean;_IX@5157805 : Integer;_Indent@5157806 : Boolean);
+    VAR
+      Country@5157803 : Record 9;
+    BEGIN
+      IF Orderer AND (CompInfo."Country/Region Code" + CompInfo.Address + CompInfo."Address 2" + CompInfo."Post Code" + CompInfo.City = '') THEN
+        EXIT;
+      IF NOT Orderer AND (PmtHead2."Country/Region Code" + PmtHead2.Address + PmtHead2."Address 2" + PmtHead2."Post Code" + PmtHead2.City = '') THEN
+        EXIT;
+
+      GlobalPmtExpSetup.GET;
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      IX := _IX;
+      Indent := _Indent;
+
+      OPPPmtExpTools.SetFullUnicodeCharset(AllowFullUnicodeChars);
+      OPPPmtExpTools.SetCHISOcharset(AllowCHISOchars);
+      OPPPmtExpTools.SetFileEncIsUTF8_16_WS(IsFileEncUTF8_16_WS);
+      push(StreamVar,'PstlAdr');
+        IF Orderer THEN BEGIN
+          IF CompInfo."Country/Region Code" <> '' THEN
+            cont(StreamVar,'Ctry',GetISOCountryCode(CompInfo."Country/Region Code"))
+          ELSE BEGIN
+            GlobalPmtExpSetup.TESTFIELD("Default Country/Region Code");
+            cont(StreamVar,'Ctry',GetISOCountryCode(GlobalPmtExpSetup."Default Country/Region Code"));
+          END;
+          IF (CompInfo.Address <> '') OR (CompInfo."Address 2" <> '') THEN
+            cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(CompInfo.Address + ' ' + CompInfo."Address 2",70,Extd));
+          IF CompInfo."Post Code" + CompInfo.City <> '' THEN BEGIN
+            IF CompInfo."Country/Region Code" <> '' THEN BEGIN
+              Country.GET(CompInfo."Country/Region Code");
+              IF Country."Address Format" IN [Country."Address Format"::"Post Code+City",
+                 Country."Address Format"::"Blank Line+Post Code+City"]
+              THEN
+                cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(CompInfo."Post Code" + ' ' + CompInfo.City,70,Extd))
+              ELSE
+               cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(CompInfo.City + ' ' + CompInfo."Post Code",70,Extd));
+            END ELSE BEGIN
+               GLSetup.GET;
+               IF GLSetup."Local Address Format" IN [GLSetup."Local Address Format"::"Post Code+City",
+                  GLSetup."Local Address Format"::"Blank Line+Post Code+City"]
+               THEN
+                 cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(CompInfo."Post Code" + ' ' + CompInfo.City,70,Extd))
+               ELSE
+                 cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(CompInfo.City + ' ' + CompInfo."Post Code",70,Extd));
+            END;
+          END;
+        END ELSE BEGIN
+          IF PmtHead2."Country/Region Code" <> '' THEN
+            cont(StreamVar,'Ctry',PmtHead2."Country/Region Code");
+          IF (PmtHead2.Address <> '') OR (PmtHead2."Address 2" <> '') THEN
+            cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(PmtHead2.Address + ' ' + PmtHead2."Address 2",70,Extd));
+          IF PmtHead2."Post Code" + PmtHead2.City <> '' THEN BEGIN
+            IF PmtHead2."Country/Region Code" <> '' THEN BEGIN
+              Country.GET(GetMappedCountryCode(PmtHead2."Country/Region Code"));
+              IF Country."Address Format" IN [Country."Address Format"::"Post Code+City",
+                 Country."Address Format"::"Blank Line+Post Code+City"]
+              THEN
+                cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(PmtHead2."Post Code" + ' ' + PmtHead2.City,70,Extd))
+              ELSE
+                cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(PmtHead2.City + ' ' + PmtHead2."Post Code",70,Extd));
+            END ELSE
+              cont(StreamVar,'AdrLine',OPPPmtExpTools.SepaText(PmtHead2."Post Code" + ' ' + PmtHead2.City,70,Extd));
+          END;
+        END;
+      pop(StreamVar);
+    END;
+
+    PROCEDURE CreateHash@5157848(Str@5157802 : Text[50]) : Text[50];
+    VAR
+      HashString@5157803 : Text[50];
+      Chr@5157806 : Text[1];
+      Max@5157805 : Integer;
+      i@5157804 : Integer;
+    BEGIN
+      Max := STRLEN(Str);
+      FOR i := 1 TO Max DO BEGIN
+        Chr := COPYSTR(Str,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',Chr) > 0 THEN
+          HashString += Chr;
+      END;
+      EXIT(HashString);
+    END;
+
+    PROCEDURE cont@5157822(Stream@5157804 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + '>' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE contAttrib@5157821(Stream@5157806 : OutStream;Tag@5157802 : Text[30];Text@5157803 : Text[1024];AttribTag@5157804 : Text[30];AttribValue@5157805 : Text[30]);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * (IX + 1)));
+      Stream.WRITETEXT('<' + Tag + ' ' + AttribTag + '="' + AttribValue + '">' + Text + '</' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE push@5157819(Stream@5157803 : OutStream;Tag@5157802 : Text[30]);
+    BEGIN
+      IX += 1;
+      Stack[IX] := Tag;
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('<' + Tag + '>');
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE pop@5157818(Stream@5157802 : OutStream);
+    BEGIN
+      IF Indent THEN
+        Stream.WRITETEXT(PADSTR('',2 * IX));
+      Stream.WRITETEXT('</' + Stack[IX] + '>') ;
+      IX -= 1;
+      Stream.WRITETEXT(CRLF);
+    END;
+
+    PROCEDURE MakeISODateTime@5157817(Date@5157802 : Date) : Text[40];
+    BEGIN
+      EXIT(CONVERTSTR(FORMAT(Date,0,'<year4,4>-<month,2>-<day,2>') +
+        FORMAT(TIME,0,'T<Hours24,2>:<Minutes,2>:<Seconds,2>'),' ','0') +
+        '.000Z');
+    END;
+
+    PROCEDURE SepaStandardScheme@5157839(Version@5157802 : Integer;DirDeb@5157803 : Boolean;Ctry@5157807 : Code[10];VAR nms@5157804 : Text[255];VAR loc@5157806 : Text[255];VAR xsi@5157805 : Text[255]);
+    BEGIN
+      xsi := '"http://www.w3.org/2001/XMLSchema-instance"';
+      loc := '';
+
+      // SDD (SEPA Direct Debit)
+      IF DirDeb THEN BEGIN
+
+        IF Ctry = 'DE' THEN BEGIN
+          CASE Version OF
+            1: BEGIN
+              nms := '"urn:swift:xsd:$pain.008.002.02"';
+              loc := '"urn:swift:xsd:$pain.008.002.02 pain.008.002.02.xsd"';
+            END;
+            2: BEGIN
+              nms := '"urn:iso:std:iso:20022:tech:xsd:pain.008.003.02"';
+              loc := '"urn:iso:std:iso:20022:tech:xsd:pain.008.003.02 pain.008.003.02.xsd"';
+            END;
+            3: BEGIN
+              nms := '"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02"';
+              loc := '"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02 pain.008.001.02.xsd"';
+            END;
+          END;
+        END
+
+        ELSE IF Ctry = 'AT' THEN BEGIN
+          CASE Version OF
+            1: nms := '"APC:STUZZA:payments:ISO:pain:008:001:01:austrian:002"';
+            2: nms := '"APC:STUZZA:payments:ISO:pain:008:001:02:austrian:003"';
+            3: nms := '"APC:STUZZA:payments:ISO:pain:008:001:02:austrian:003"';
+          END;
+        END
+
+        // <include other default countries here>
+
+        ELSE BEGIN
+          CASE Version OF
+            1: nms := '"urn:swift:xsd:$pain.008.001.01"';
+            2: nms := '"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02"';
+            3: nms := '"urn:iso:std:iso:20022:tech:xsd:pain.008.001.02"';
+          END;
+        END;
+
+      // SCT (SEPA Credit Transfer)
+      END ELSE BEGIN
+
+        IF Ctry = 'DE' THEN BEGIN
+          CASE Version OF
+            1:
+              BEGIN
+                nms := '"urn:swift:xsd:$pain.001.002.03"';
+                loc := '"urn:swift:xsd:$pain.001.002.03 pain.001.002.03.xsd"';
+              END;
+            2:
+              BEGIN
+                nms := '"urn:iso:std:iso:20022:tech:xsd:pain.001.003.03"';
+                loc := '"urn:iso:std:iso:20022:tech:xsd:pain.001.003.03 pain.001.003.03.xsd"';
+              END;
+            3:
+              BEGIN
+                nms := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"';
+                loc := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03 pain.001.001.03.xsd"';
+              END;
+          END;
+        END
+
+        ELSE IF Ctry = 'AT' THEN BEGIN
+          CASE Version OF
+            1: nms := '"APC:STUZZA:payments:ISO:pain:001:001:02:austrian:002"';
+            2: nms := '"APC:STUZZA:payments:ISO.pain.001.001.03.austrian.003.xsd"';
+            3: nms := '"APC:STUZZA:payments:ISO.pain.001.001.03.austrian.003.xsd"';
+          END;
+        END
+
+        // <include other default countries here>
+
+        ELSE BEGIN
+          CASE Version OF
+            1: nms := '"urn:swift:xsd:$pain.001.001.02"';
+            2: nms := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"';
+            3: nms := '"urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"';
+          END;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE SepaUserScheme@5157847(Schema@5157807 : Record 5157912;DirDeb@5157802 : Boolean;VAR Nms@5157803 : Text[255];VAR Loc@5157804 : Text[255];VAR Xsi@5157805 : Text[255];VAR Extd@5157806 : Boolean;VAR Prefix@5157809 : Text[30];VAR Batch@5157808 : Boolean;VAR IdOption@5157810 : Code[15];VAR Version@5157811 : Integer;VAR AmendmentVersion@5157812 : Integer);
+    BEGIN
+      // fill XSI and Location only if namespace is defined!
+      IF STRLEN(Schema."Document xmlns") > 10 THEN BEGIN
+        Nms := Schema."Document xmlns";
+        Loc := Schema."xsi:schemaLocation";
+        Xsi := Schema."xmlns:xsi";
+      END;
+      IF Schema."SEPA Extd. Charset" <> Schema."SEPA Extd. Charset"::Default THEN
+        Extd := Schema."SEPA Extd. Charset" = Schema."SEPA Extd. Charset"::Yes;
+      IF Schema.BtchBookg = Schema.BtchBookg::No THEN
+        Batch := FALSE
+      ELSE IF Schema.BtchBookg = Schema.BtchBookg::Yes THEN
+        Batch := TRUE;
+
+      CASE Schema.EndToEndIdOption OF
+        Schema.EndToEndIdOption::Unique:
+        BEGIN
+          IdOption := Text30000;
+          Prefix := DELCHR(Schema.EndToEndTag);
+        END;
+        Schema.EndToEndIdOption::None: IdOption := Text20000;
+        Schema.EndToEndIdOption::Notprovided: IdOption := Text10000;
+      END;
+
+      // SDD (SEPA Direct Debit)
+      IF DirDeb THEN BEGIN
+        CASE Schema."SEPA Version SDD" OF
+          Schema."SEPA Version SDD"::"SEPA 2.7 (2013)": Version := 2;
+          Schema."SEPA Version SDD"::"SEPA 2.6 (2012)": Version := 1;
+          Schema."SEPA Version SDD"::"SEPA 3.0 (2016)": Version := 3;
+        END;
+        CASE Schema."Amendment SMNDA Tag" OF
+          Schema."Amendment SMNDA Tag"::"SEPA 2.7 (2013)": AmendmentVersion := 2;
+          Schema."Amendment SMNDA Tag"::"SEPA 2.6 (2012)": AmendmentVersion := 1;
+          Schema."Amendment SMNDA Tag"::"SEPA 3.0 (2016)": AmendmentVersion := 3;
+        END;
+      // SCT (SEPA Credit Transfer)
+      END ELSE BEGIN
+        CASE Schema."SEPA Version SCT" OF
+          Schema."SEPA Version SCT"::"SEPA 2.7 (2013)": Version := 2;
+          Schema."SEPA Version SCT"::"SEPA 2.6 (2012)": Version := 1;
+          Schema."SEPA Version SCT"::"SEPA 3.0 (2016)": Version := 3;
+        END;
+      END;
+    END;
+
+    PROCEDURE MakeEndToEndId@5157861(Pmt@5157802 : Record 5157896;idOption@5157803 : Code[15];Tag@5157804 : Text[30]) Result : Text[40];
+    BEGIN
+      IF idOption = Text10000 THEN
+        EXIT(idOption);
+
+      IF Tag <> '' THEN
+        Result := Tag + '-' + OPPPmtExpTools.FillZeroBeforeText(FORMAT(Pmt."Gen. Journal Line"),10) + Pmt."Gen. Journal Batch"
+      ELSE
+        Result := OPPPmtExpTools.FillZeroBeforeText(FORMAT(Pmt."Gen. Journal Line"),10) + Pmt."Gen. Journal Batch";
+
+      Result := UPPERCASE(OPPPmtExpTools.SEPA_String(Result));
+
+      // If too long, cut user-tag
+      IF STRLEN(Result) > 35 THEN
+        Result := UPPERCASE(OPPPmtExpTools.FillZeroBeforeText(FORMAT(Pmt."Gen. Journal Line"),10) +
+          OPPPmtExpTools.SEPA_String(Pmt."Gen. Journal Batch"));
+    END;
+
+    PROCEDURE GetISOCountryCode@5157840(CountryRegionCode@5157802 : Code[10]) ISOBankCntryCode : Code[3];
+    VAR
+      Country@5157803 : Record 9;
+    BEGIN
+      Country.GET(CountryRegionCode);
+      Country.TESTFIELD("ISO Code");
+      IF STRLEN(Country."ISO Code") <> 2 THEN
+        ERROR(Text038);
+      EXIT(Country."ISO Code");
+    END;
+
+    PROCEDURE AssignTransactionSchemaValues@5157832(VAR PmtHead@5157804 : Record 5157896;VAR PmtTrSchema@5157813 : Record 5157917;VAR BenBankCodeRequired@5157802 : Boolean;VAR BenBankCodeValue@5157803 : Text[30];VAR BenBankAccountRequired@5157805 : Boolean;VAR BenBankAccountValue@5157806 : Text[30];VAR OrdBankCodeRequired@5157810 : Boolean;VAR OrdBankCodeValue@5157809 : Text[30];VAR OrdBankAccountRequired@5157808 : Boolean;VAR OrdBankAccountValue@5157807 : Text[30];VAR BenRoutingRequired@5157811 : Boolean;VAR BenRoutingOrTransitNoValue@5157812 : Text[30]);
+    BEGIN
+      IF PmtTrSchema."Ben. Bank Code required" = PmtTrSchema."Ben. Bank Code required"::Yes THEN BEGIN
+        BenBankCodeRequired := TRUE;
+        CASE PmtTrSchema."Content Ben. Bank Code" OF
+          PmtTrSchema."Content Ben. Bank Code"::" " :
+            PmtTrSchema.TESTFIELD("Content Ben. Bank Code");
+          PmtTrSchema."Content Ben. Bank Code"::"Bank Branch Code" :
+            BenBankCodeValue := PmtHead."Bank Branch No.";
+          PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC Code" :
+            BenBankCodeValue := PmtHead."Bank BIC Code";
+          PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC if not empty" :
+            BEGIN
+              IF PmtHead."Bank BIC Code" <> '' THEN
+                BenBankCodeValue := PmtHead."Bank BIC Code"
+              ELSE
+                BenBankCodeValue := PmtHead."Bank Branch No.";
+            END;
+        END;
+      END ELSE
+        BenBankCodeRequired := FALSE;
+
+      IF PmtTrSchema."Ben. Bank Account required" = PmtTrSchema."Ben. Bank Account required"::Yes THEN BEGIN
+        BenBankAccountRequired := TRUE;
+        CASE PmtTrSchema."Content Ben. Account No." OF
+          PmtTrSchema."Content Ben. Account No."::" " :
+            PmtTrSchema.TESTFIELD("Content Ben. Account No.");
+          PmtTrSchema."Content Ben. Account No."::"Bank Account No. (BBAN)" :
+            BenBankAccountValue := PmtHead."Bank Account No.";
+          PmtTrSchema."Content Ben. Account No."::IBAN :
+            BenBankAccountValue := PmtHead."Bank IBAN Code";
+          PmtTrSchema."Content Ben. Account No."::"IBAN if not empty" :
+            BEGIN
+              IF PmtHead."Bank IBAN Code" <> '' THEN
+                BenBankAccountValue := PmtHead."Bank IBAN Code"
+              ELSE
+                BenBankAccountValue := PmtHead."Bank Account No.";
+            END;
+        END;
+      END ELSE
+        BenBankAccountRequired := FALSE;
+
+      IF PmtTrSchema."Ord. Bank Code required" = PmtTrSchema."Ord. Bank Code required"::Yes THEN BEGIN
+        OrdBankCodeRequired := TRUE;
+        CASE PmtTrSchema."Content Ord. Bank Code" OF
+          PmtTrSchema."Content Ord. Bank Code"::" ":
+            PmtTrSchema.TESTFIELD("Content Ord. Bank Code");
+          PmtTrSchema."Content Ord. Bank Code"::"Bank Branch Code":
+            OrdBankCodeValue := PmtHead."Orderer Bank Branch No.";
+          PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC Code":
+            OrdBankCodeValue := PmtHead."Orderer Bank BIC Code";
+          PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC if not empty":
+            BEGIN
+              IF PmtHead."Orderer Bank BIC Code" <> '' THEN
+                OrdBankCodeValue := PmtHead."Orderer Bank BIC Code"
+              ELSE
+                OrdBankCodeValue := PmtHead."Orderer Bank Branch No.";
+            END;
+        END;
+      END ELSE
+        OrdBankCodeRequired := FALSE;
+
+      IF PmtTrSchema."Ord. Bank Account required" = PmtTrSchema."Ord. Bank Account required"::Yes THEN BEGIN
+        OrdBankAccountRequired := TRUE;
+        CASE PmtTrSchema."Content Ord. Account No." OF
+          PmtTrSchema."Content Ord. Account No."::" " :
+            PmtTrSchema.TESTFIELD("Content Ord. Account No.");
+          PmtTrSchema."Content Ord. Account No."::"Bank Account No. (BBAN)" :
+            OrdBankAccountValue := PmtHead."Orderer Bank Account No.";
+          PmtTrSchema."Content Ord. Account No."::IBAN :
+            OrdBankAccountValue := PmtHead."Orderer Bank IBAN Code";
+          PmtTrSchema."Content Ord. Account No."::"IBAN if not empty" :
+            BEGIN
+              IF PmtHead."Orderer Bank IBAN Code" <> '' THEN
+                OrdBankAccountValue := PmtHead."Orderer Bank IBAN Code"
+              ELSE
+                OrdBankAccountValue := PmtHead."Orderer Bank Account No.";
+           END;
+        END;
+      END ELSE
+        OrdBankAccountRequired := FALSE;
+
+      IF PmtTrSchema."Ben. Routing No. required" = PmtTrSchema."Ben. Routing No. required"::Yes THEN BEGIN
+        BenRoutingRequired := TRUE;
+        CASE PmtTrSchema."Ben. Routing No. required" OF
+          PmtTrSchema."Ben. Routing No. required"::" " :
+            PmtTrSchema.TESTFIELD("Content Ben. Routing No.");
+          PmtTrSchema."Content Ben. Routing No."::"Transit No." :
+            BenRoutingOrTransitNoValue := PmtHead."Transit No.";
+          PmtTrSchema."Content Ben. Routing No."::"Routing No." :
+             BenRoutingOrTransitNoValue := PmtHead."Routing No.";
+          PmtTrSchema."Content Ben. Routing No."::"Routing No. if not empty" :
+            BEGIN
+              IF PmtHead."Routing No." <> '' THEN
+                BenRoutingOrTransitNoValue := PmtHead."Routing No."
+              ELSE
+                BenRoutingOrTransitNoValue := PmtHead."Transit No.";
+            END;
+        END;
+      END ELSE
+        BenRoutingRequired := FALSE;
+    END;
+
+    PROCEDURE AssignTransactionSchemaUsages@5157845(VAR PmtTrSchema@5157802 : Record 5157917;VAR UseBenBIC@5157803 : Boolean;VAR UseBenBranchCode@5157804 : Boolean;VAR UseBenIBAN@5157805 : Boolean;VAR UseBenBBAN@5157806 : Boolean;VAR UseOrdBIC@5157810 : Boolean;VAR UseOrdBranchCode@5157809 : Boolean;VAR UseOrdIBAN@5157808 : Boolean;VAR UseOrdBBAN@5157807 : Boolean;VAR UseRoutingNo@5157811 : Boolean;VAR UseTransitNo@5157812 : Boolean;VAR VerifyClearingSystem@5157813 : Boolean);
+    BEGIN
+      IF PmtTrSchema."Ben. Bank Code required" = PmtTrSchema."Ben. Bank Code required"::Yes THEN BEGIN
+        UseBenBranchCode :=
+          PmtTrSchema."Content Ben. Bank Code" = PmtTrSchema."Content Ben. Bank Code"::"Bank Branch Code";
+        UseBenBIC := NOT UseBenBranchCode;
+      END;
+
+      IF PmtTrSchema."Ben. Bank Account required" = PmtTrSchema."Ben. Bank Account required"::Yes THEN BEGIN
+        UseBenBBAN :=
+          PmtTrSchema."Content Ben. Account No." = PmtTrSchema."Content Ben. Account No."::"Bank Account No. (BBAN)";
+        UseBenIBAN := NOT UseBenBBAN;
+      END;
+
+      IF PmtTrSchema."Ord. Bank Code required" = PmtTrSchema."Ord. Bank Code required"::Yes THEN BEGIN
+        UseOrdBranchCode :=
+          PmtTrSchema."Content Ord. Bank Code" = PmtTrSchema."Content Ord. Bank Code"::"Bank Branch Code";
+        UseOrdBIC := NOT UseOrdBranchCode;
+      END;
+
+      IF PmtTrSchema."Ord. Bank Account required" = PmtTrSchema."Ord. Bank Account required"::Yes THEN BEGIN
+        UseOrdBBAN :=
+          PmtTrSchema."Content Ord. Account No." = PmtTrSchema."Content Ord. Account No."::"Bank Account No. (BBAN)";
+        UseOrdIBAN := NOT UseOrdBBAN;
+      END;
+
+      IF PmtTrSchema."Ben. Routing No. required" = PmtTrSchema."Ben. Routing No. required"::Yes THEN BEGIN
+        UseTransitNo :=
+          PmtTrSchema."Content Ben. Routing No." = PmtTrSchema."Content Ben. Routing No."::"Transit No.";
+        UseRoutingNo := NOT UseTransitNo;
+      END;
+
+      IF PmtTrSchema."Verify Clearing System Code" = PmtTrSchema."Verify Clearing System Code"::Yes THEN
+        VerifyClearingSystem := TRUE
+      ELSE
+        VerifyClearingSystem := FALSE;
+    END;
+
+    PROCEDURE VerifyClearingSystemInPmtInfo@5157852(ClearingSystemID@5157802 : Text[5]) : Boolean;
+    VAR
+      PaymentInformationCode@5157803 : Record 5157894;
+    BEGIN
+      // ATBLZ Austrian Bankleitzahl
+      // AUBSB Australian Bank State Branch Code
+      // CACPA Canadian Payments Association Payment Routing Number
+      // CHBCC Swiss Clearing Code (BC Code)
+      // CHSIC Swiss Clearing Code (SIC Code)
+      // CNAPS CNAPS Identifier China
+      // DEBLZ German BankleitzahlBank Branch code
+      // ESNCC Spanish Domestic Interbanking Code
+      // GBDSC UK Domestic Sort Code
+      // GRBIC Helenic Bank Identification Code
+      // HKNCC Hong Kong Bank Code
+      // IENCC Irish National Clearing Code
+      // INFSC Indian Financial System Code
+      // ITNCC Italian Domestic Identification Code
+      // JPZGN Japan Zengin Clearing CodeBank Bra
+      // NZNCC New Zealand National Clearing Code
+      // PLKNR Polish National Clearing Code
+      // PTNCC Portuguese National Clearing Code
+      // RUCBC Russian Central Bank Identification
+      // SESBA Sweden Bankgiro Clearing Code
+      // SGIBG IBG Sort Code Singapore
+      // THCBC Thai Central Bank Identification Code
+      // TWNCC Financial Institution Code
+      // USABA United States Routing Number (Fedwire)
+      // USPID CHIPS Participant Identifier
+      // ZANCC South African National Clearing Code
+
+      PaymentInformationCode.SETRANGE(Type,PaymentInformationCode.Type::"Clearing System");
+      PaymentInformationCode.SETRANGE(Code,ClearingSystemID);
+      IF NOT PaymentInformationCode.ISEMPTY THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE RemoveClrSysIDinRoutingNo@5157850(RoutingID@5157804 : Text[20];VerifyClearingSystemID@5157802 : Boolean) MemberID : Text[20];
+    BEGIN
+      IF VerifyClearingSystemID THEN
+        IF VerifyClearingSystemInPmtInfo(COPYSTR(RoutingID,1,5)) THEN
+          EXIT(DELCHR(COPYSTR(RoutingID,6)));
+      EXIT(RoutingID);
+    END;
+
+    PROCEDURE ExtractClrSysIDinRoutingNo@5157849(RoutingID@5157804 : Text[20];VerifyClearingSystemID@5157802 : Boolean) ClearingSystemID : Text[5];
+    BEGIN
+      IF VerifyClearingSystemID THEN
+        IF VerifyClearingSystemInPmtInfo(COPYSTR(RoutingID,1,5)) THEN
+          EXIT(COPYSTR(RoutingID,1,5));
+      EXIT('');
+    END;
+
+    PROCEDURE FormatCurrencyAmount@5157888(CcyAmount@5157805 : Decimal;Ccy@5157806 : Code[10]) FormattedAmountText : Text;
+    VAR
+      Currency@5157802 : Record 4;
+      CurrencyFormatting@5157803 : Text[50];
+      FormattedCcyAmount@5157804 : Text;
+    BEGIN
+      Currency.GET(Ccy);
+      Currency.TESTFIELD("Amount Decimal Places");
+      CurrencyFormatting := STRSUBSTNO('<Precision,%1><Standard Format,2>',Currency."Amount Decimal Places");
+      FormattedCcyAmount := FORMAT(CcyAmount,0,CurrencyFormatting);
+      EXIT(FormattedCcyAmount);
+    END;
+
+    PROCEDURE GetMappedCountryCode@5157851(ISOCountryCode@5157802 : Code[10]) CountryCode : Code[10];
+    BEGIN
+      ISOCountryCode := GlobalPmtExpSetup.GetPmtCountry(ISOCountryCode);
+      EXIT(ISOCountryCode);
+    END;
+
+    PROCEDURE CreateFiles@5157804(VAR Successful@5157802 : Boolean;VAR _PmtProposal@5157803 : Record 5157895;RepeatClearing@5157804 : Boolean);
+    VAR
+      PmtTypeCode@5157805 : Record 5157893;
+      Handled@5157806 : Boolean;
+      PmtFailed@5157807 : Boolean;
+    BEGIN
+      PmtFailed := FALSE;
+
+      //PmtTypeCode.SETRANGE("Create File",TRUE);
+      IF PmtTypeCode.FINDSET THEN
+        REPEAT
+          IF PmtTypeCode.PaymentTotalTypeCode(
+               PmtTypeCode.Code,_PmtProposal."Journal Template Name",_PmtProposal."Journal Batch Name") <> 0
+          THEN BEGIN
+            IF NOT PmtTypeCode."Create File" THEN
+              Successful := TRUE
+            ELSE BEGIN
+              Handled := FALSE;
+              Successful := Export_SEPA_XML_New(_PmtProposal,PmtTypeCode.Code,RepeatClearing,Handled);
+
+              // call remaining pmt. files per event subscriber
+              IF NOT Handled THEN
+                IF Successful THEN
+                  OnCreatePmtFiles(_PmtProposal,FileCreated,Successful,Handled,PmtTypeCode.Code);
+              IF NOT Successful THEN
+                PmtFailed := TRUE;
+            END;
+          END;
+        UNTIL PmtTypeCode.NEXT = 0;
+
+      // call customer created pmt. files
+      IF Successful THEN
+        Successful := CustomizedPmt.Create_Pmt(_PmtProposal,TRUE);
+
+      // call the integration events
+      OnAfterCreateFiles;
+      IF PmtFailed THEN
+        Successful := FALSE;
+    END;
+
+    PROCEDURE MyValidateAmountLCY@5157854(VAR _GenJnlLine@5157802 : Record 81);
+    BEGIN
+      IF _GenJnlLine."Currency Code" <> '' THEN
+        IF (_GenJnlLine."Amount (LCY)" <> 0) AND (_GenJnlLine.Amount <> 0) THEN
+          _GenJnlLine."Currency Factor" := _GenJnlLine.Amount / _GenJnlLine."Amount (LCY)";
+
+      CASE TRUE OF
+        (_GenJnlLine."Account No." <> '') AND (_GenJnlLine."Bal. Account No." <> ''):
+          _GenJnlLine."Balance (LCY)" := 0;
+        _GenJnlLine."Bal. Account No." <> '':
+          _GenJnlLine."Balance (LCY)" := -_GenJnlLine."Amount (LCY)";
+        ELSE
+          _GenJnlLine."Balance (LCY)" := _GenJnlLine."Amount (LCY)";
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPmtPostingSetup@5157816(PmtProposal@5157806 : Record 5157895);
+    VAR
+      TextnotFound@5157804 : TextConst 'DEU=Für die %1: %2 wurde keine gültige %3 gefunden.;ENU=No valid %3 found for %1: %2.';
+      PmtPostingSetupOK@5157805 : Boolean;
+    BEGIN
+      // check Pmt. Type and Bank Account
+      PmtPostingSetupOK := FALSE;
+      PmtPostingSetup.SETRANGE("Payment Type Code",PaymentType.Code);
+      PmtPostingSetup.SETRANGE("Bank Account",PmtProposal."Bal. Account No.");
+      PmtPostingSetupOK := PmtPostingSetup.FINDFIRST;
+      // search combinations for Bank Accounts
+      IF NOT PmtPostingSetupOK THEN BEGIN
+        // search for just Payment Type
+        IF NOT PmtPostingSetupOK THEN BEGIN
+          PmtPostingSetup.SETRANGE("Bank Account",'');
+          PmtPostingSetupOK := PmtPostingSetup.FINDFIRST;
+        END;
+      END;
+      // search for a general setup
+      IF NOT PmtPostingSetupOK THEN BEGIN
+        PmtPostingSetup.SETRANGE("Bank Account",'');
+        PmtPostingSetup.SETRANGE("Payment Type Code",'');
+        PmtPostingSetupOK := PmtPostingSetup.FINDFIRST;
+      END;
+      IF NOT PmtPostingSetupOK THEN
+        ERROR(TextnotFound,PaymentType.TABLECAPTION,PaymentType.Code,
+          PmtPostingSetup.TABLECAPTION);
+    END;
+
+    LOCAL PROCEDURE MyInsert@5157803(VAR _GenJnlLine@5157802 : Record 81);
+    BEGIN
+      _GenJnlLine."Check Printed" := FALSE;
+      _GenJnlLine.ValidateShortcutDimCode(1,_GenJnlLine."Shortcut Dimension 1 Code");
+      _GenJnlLine.ValidateShortcutDimCode(2,_GenJnlLine."Shortcut Dimension 2 Code");
+      _GenJnlLine.INSERT;
+    END;
+
+    PROCEDURE SetWebService@5157867(Flag@5157802 : Boolean);
+    BEGIN
+      IsWebService := Flag;
+    END;
+
+    PROCEDURE SetFileEncIsUTF8_16_WS@5157951(NewFileEncIsUTF8_16_WS@5157802 : Boolean);
+    BEGIN
+      IsFileEncUTF8_16_WS := NewFileEncIsUTF8_16_WS;
+    END;
+
+    PROCEDURE SetFullUnicodeCharset@5157950(NewAllowFullUnicodeChars@5157802 : Boolean);
+    BEGIN
+      AllowFullUnicodeChars := NewAllowFullUnicodeChars;
+    END;
+
+    PROCEDURE SetCHISOcharset@5157956(NewAllowCHISOchars@5157802 : Boolean);
+    BEGIN
+      AllowCHISOchars := NewAllowCHISOchars;
+    END;
+
+    LOCAL PROCEDURE FillApplicationInfoInEntry@5157820(PmtLine@5157802 : Record 5157897;GenJnlLine@5157809 : Record 81;OnAccountPostings@5157810 : Boolean);
+    VAR
+      CustEntry@5157803 : Record 21;
+      VendEntry@5157804 : Record 25;
+      CurrExchRate@5157805 : Record 330;
+      TextMeanwhileApplied@5157806 : TextConst 'DEU=Der Beleg %1 %2 ist mittlerweile durch einen anderen Posten ausgeglichen worden.;ENU=Meanwhile %1 %2 was applied by another entry.';
+      CustEntryEdit@5157807 : Codeunit 103;
+      VendEntryEdit@5157808 : Codeunit 113;
+      EmplEntry@5157812 : Record 5222;
+      EmplEntryEdit@5157811 : Codeunit 114;
+    BEGIN
+      PmtLine.CheckSummarizePerPmtHead(TRUE,OnAccountPostings);
+      IF PmtLine."Account Type" = PmtLine."Account Type"::Customer THEN BEGIN
+        CustEntry.GET(PmtLine."ID Applied-Entry");
+        IF NOT CustEntry.Open THEN
+          ERROR(TextMeanwhileApplied,CustEntry."Document Type",CustEntry."Document No.");
+        CustEntry."Amount to Apply" := PmtLine."Posting Applied Amount" + PmtLine."Posting Payment Discount";
+        IF PmtLine."Pmt. Currency Code" <> CustEntry."Currency Code" THEN BEGIN
+          CustEntry.CALCFIELDS("Remaining Amount");
+          IF PmtLine.CalculatedRemAmount = 0 THEN
+            CustEntry."Amount to Apply" := CustEntry."Remaining Amount"
+          ELSE
+            CustEntry."Amount to Apply" := ROUND(CurrExchRate.ExchangeAmtFCYToFCY(PmtLine."Pmt. Posting Date",
+                                                                          PmtLine."Pmt. Currency Code",
+                                                                          CustEntry."Currency Code",
+                                                                          CustEntry."Amount to Apply"));
+        END;
+        CustEntry."Applies-to ID" := COPYSTR(GenJnlLine."Journal Batch Name" + FORMAT(GenJnlLine."Line No."),1,20);
+        CustEntry."Remaining Pmt. Disc. Possible" := PmtLine."Posting Payment Discount";
+        IF CustEntry."Pmt. Discount Date" < GenJnlLine."Posting Date" THEN
+          CustEntry."Pmt. Discount Date" := GenJnlLine."Posting Date" + 1;
+        IF CustEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+          CustEntry."Pmt. Discount Date" := 0D;
+        CustEntryEdit.RUN(CustEntry);
+      END ELSE IF PmtLine."Account Type" = PmtLine."Account Type"::Vendor THEN BEGIN
+        VendEntry.GET(PmtLine."ID Applied-Entry");
+        IF NOT VendEntry.Open THEN
+          ERROR(TextMeanwhileApplied,VendEntry."Document Type",VendEntry."Document No.");
+        VendEntry."Amount to Apply" := PmtLine."Posting Applied Amount" + PmtLine."Posting Payment Discount";
+        IF PmtLine."Pmt. Currency Code" <> VendEntry."Currency Code" THEN BEGIN
+          VendEntry.CALCFIELDS("Remaining Amount");
+          IF PmtLine.CalculatedRemAmount = 0 THEN
+            VendEntry."Amount to Apply" := VendEntry."Remaining Amount"
+          ELSE
+            VendEntry."Amount to Apply" := ROUND(CurrExchRate.ExchangeAmtFCYToFCY(PmtLine."Pmt. Posting Date",
+                                                                          PmtLine."Pmt. Currency Code",
+                                                                          VendEntry."Currency Code",
+                                                                          VendEntry."Amount to Apply"));
+        END;
+        VendEntry."Applies-to ID" := COPYSTR(GenJnlLine."Journal Batch Name" + FORMAT(GenJnlLine."Line No."),1,20);
+        VendEntry."Remaining Pmt. Disc. Possible" := PmtLine."Posting Payment Discount";
+        IF VendEntry."Pmt. Discount Date" < GenJnlLine."Posting Date" THEN
+          VendEntry."Pmt. Discount Date" := GenJnlLine."Posting Date" + 1;
+        IF VendEntry."Remaining Pmt. Disc. Possible" = 0 THEN
+          VendEntry."Pmt. Discount Date" := 0D;
+        VendEntryEdit.RUN(VendEntry);
+      END ELSE IF PmtLine."Account Type" = PmtLine."Account Type"::Employee THEN BEGIN
+        EmplEntry.GET(PmtLine."ID Applied-Entry");
+        IF NOT EmplEntry.Open THEN
+          ERROR(TextMeanwhileApplied,EmplEntry."Document Type",EmplEntry."Document No.");
+        EmplEntry."Amount to Apply" := PmtLine."Posting Applied Amount";
+        IF PmtLine."Pmt. Currency Code" <> EmplEntry."Currency Code" THEN BEGIN
+          EmplEntry.CALCFIELDS("Remaining Amount");
+          IF PmtLine.CalculatedRemAmount = 0 THEN
+            EmplEntry."Amount to Apply" := EmplEntry."Remaining Amount"
+          ELSE
+            EmplEntry."Amount to Apply" := ROUND(CurrExchRate.ExchangeAmtFCYToFCY(PmtLine."Pmt. Posting Date",
+                                                                          PmtLine."Pmt. Currency Code",
+                                                                          EmplEntry."Currency Code",
+                                                                          EmplEntry."Amount to Apply"));
+        END;
+        EmplEntry."Applies-to ID" := COPYSTR(GenJnlLine."Journal Batch Name" + FORMAT(GenJnlLine."Line No."),1,20);
+        EmplEntryEdit.RUN(EmplEntry);
+      END;
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157813();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePmtFiles@5157805(VAR _PmtProposal@5157803 : Record 5157895;VAR FileCreated@5157802 : Boolean;VAR Successful@5157804 : Boolean;VAR Handled@5157805 : Boolean;PmtType@5157806 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintAdvices@5157812(PmtExpSetup@5157802 : Record 5157892;PmtProposal@5157805 : Record 5157895;VAR Handled@5157804 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateFiles@5157806();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillGenJnlLineFromPmtLine@5157825(VAR GenJnlLine@5157802 : Record 81;PmtProposal@5157803 : Record 5157895);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillGenJnlLinewithPmtHead@5157823(VAR GenJnlLine@5157802 : Record 81;PmtHead@5157803 : Record 5157896);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillGenJnlLineApplInfo_NotSummarized@5157826(VAR GenJnlLine@5157802 : Record 81;PmtLine@5157803 : Record 5157897;VAR HandledwithExtApp@5157804 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillGenJnlLineApplInfo_Summarized@5157828(VAR GenJnlLine@5157802 : Record 81;PmtLine@5157803 : Record 5157897;VAR HandledwithExtApp@5157804 : Boolean;OnAccountPostings@5157805 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetAppliesToID@5157827(VAR GenJnlLine@5157802 : Record 81;VAR HandledWithExtApp@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePost_Clearing@5157829(VAR GenJournalLine@5157802 : Record 81);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,20 @@
                                                               ENU=County Name] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5157892;;OPP Default Length Branch Code;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
+                                                              ENU=Default Length Branch Code];
+                                                   Description=PMT }
+    { 5157893;;OPP Default Length Account No.;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge Kontonummer;
+                                                              ENU=Default Length Account No.];
+                                                   Description=PMT }
+    { 5157895;;OPP Default Length IBAN;Integer    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Länge IBAN;
+                                                              ENU=Default Length IBAN];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -225,6 +239,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.13   OPplus Granule
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

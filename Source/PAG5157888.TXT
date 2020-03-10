@@ -1,0 +1,126 @@
+﻿OBJECT Page 5157888 OPP G/L Account Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontengruppen;
+               ENU=G/L Account Groups];
+    ApplicationArea=#All;
+    SourceTable=Table5157884;
+    PageType=List;
+    UsageCategory=Lists;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Hier wird der Code der Kontengruppe angegeben.;
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=Hier wird der Name der Kontengruppe angegeben.;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Acc. Sched. Line Grouping" }
+
+    { 5157809;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157807;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157806;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@5157802() : Code[80];
+    VAR
+      GLAccGroup@5157802 : Record 5157884;
+      FirstAcc@5157803 : Text[20];
+      LastAcc@5157804 : Text[20];
+      SelectionFilter@5157805 : Code[80];
+      GLAccGroupCount@5157806 : Integer;
+      More@5157807 : Boolean;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(GLAccGroup);
+      GLAccGroup.SETCURRENTKEY(Code);
+      GLAccGroupCount := GLAccGroup.COUNT;
+      IF GLAccGroupCount > 0 THEN BEGIN
+        GLAccGroup.FINDSET;
+        WHILE GLAccGroupCount > 0 DO BEGIN
+          GLAccGroupCount := GLAccGroupCount - 1;
+          GLAccGroup.MARKEDONLY(FALSE);
+          FirstAcc := GLAccGroup.Code;
+          LastAcc := FirstAcc;
+          More := GLAccGroupCount > 0;
+          WHILE More DO
+            IF GLAccGroup.NEXT = 0 THEN
+              More := FALSE
+            ELSE
+              IF NOT GLAccGroup.MARK THEN
+                More := FALSE
+              ELSE BEGIN
+                LastAcc := GLAccGroup.Code;
+                GLAccGroupCount := GLAccGroupCount - 1;
+                IF GLAccGroupCount = 0 THEN
+                  More := FALSE;
+              END;
+          IF SelectionFilter <> '' THEN
+            SelectionFilter := SelectionFilter + '|';
+          IF FirstAcc = LastAcc THEN
+            SelectionFilter := SelectionFilter + FirstAcc
+          ELSE
+            SelectionFilter := SelectionFilter + FirstAcc + '..' + LastAcc;
+          IF GLAccGroupCount > 0 THEN BEGIN
+            GLAccGroup.MARKEDONLY(TRUE);
+            GLAccGroup.NEXT;
+          END;
+        END;
+      END;
+      EXIT(SelectionFilter);
+    END;
+
+    PROCEDURE SetSelection@5157804(VAR GLAccGroup@5157802 : Record 5157884);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(GLAccGroup);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

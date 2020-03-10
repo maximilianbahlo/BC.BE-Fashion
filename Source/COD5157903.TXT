@@ -1,0 +1,43 @@
+﻿OBJECT Codeunit 5157903 OPP Check Entry-Edit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=272;
+    Permissions=TableData 272=rm;
+    OnRun=BEGIN
+            CheckLedgerEntry := Rec;
+            CheckLedgerEntry.LOCKTABLE;
+            CheckLedgerEntry.FIND;
+            // gbedv PMT ------------------------------------------------- BEGIN
+            CheckLedgerEntry."Entry Status" := "Entry Status";
+            // gbedv PMT ------------------------------------------------- END
+            CheckLedgerEntry.MODIFY;
+            Rec := CheckLedgerEntry;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CheckLedgerEntry@5157802 : Record 272;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.02.16   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
