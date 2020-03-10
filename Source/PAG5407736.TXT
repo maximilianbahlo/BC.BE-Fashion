@@ -1,0 +1,79 @@
+﻿OBJECT Page 5407736 Test DB Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TDB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Test DB Aktivitäten;
+               ENU=Test DB Activities];
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                Name=Test Center;
+                ContainerType=ContentArea }
+
+    { 5079200;1;Group     ;
+                CaptionML=DEU=Testcenter Einkauf;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079201 ;    ;Action    ;
+                                  CaptionML=[DEU=Bestellungen erstellen;
+                                             ENU=Whse. Receipt];
+                                  OnAction=BEGIN
+                                             MESSAGE('TBD');
+                                           END;
+                                            }
+                }
+                 }
+
+    { 5079207;1;Group     ;
+                CaptionML=DEU=Testcenter Verkauf;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079202 ;    ;Action    ;
+                                  CaptionML=DEU=Aufträge erstellen;
+                                  OnAction=BEGIN
+                                             MESSAGE('TBD');
+                                           END;
+                                            }
+                  { 5079204 ;    ;Action    ;
+                                  CaptionML=DEU=WEB Auftrag;
+                                  RunObject=Page 5407820 }
+                }
+                 }
+
+    { 5079208;1;Group     ;
+                CaptionML=DEU=Testcenter Bestand / Verkäufe;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079203 ;    ;Action    ;
+                                  CaptionML=DEU=Bestand / Abverkäufe buchen;
+                                  OnAction=BEGIN
+                                             CLEAR(TestFunctions_GT);
+                                             TestFunctions_GT.Post_Random_WithRequestPage(TRUE);
+                                           END;
+                                            }
+                }
+                 }
+
+  }
+  CODE
+  {
+    VAR
+      TestFunctions_GT@5079200 : Codeunit 5407683;
+
+    BEGIN
+    END.
+  }
+}
+

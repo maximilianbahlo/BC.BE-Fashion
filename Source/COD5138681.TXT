@@ -1,0 +1,154 @@
+﻿OBJECT Codeunit 5138681 Undo Purch. Receipt Line Fcts.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.19;
+    Time=13:53:51;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FillFNFieldsInPostItemJnlLine@5079200(VAR ItemJournalLine_PT@5079202 : Record 83;PurchRcptHeader_PT@5079201 : Record 120;PurchRcptLine_PT@5079200 : Record 121);
+    VAR
+      Item_LT@5079203 : Record 27;
+    BEGIN
+      // beterna SKe 12.07.2019
+      // FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine()
+      WITH PurchRcptLine_PT DO BEGIN
+        ItemJournalLine_PT."Item Category Code" := "Item Category Code";
+        //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        ItemJournalLine_PT.Colour := Colour;
+        ItemJournalLine_PT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
+        ItemJournalLine_PT."Size Run" := "Size Run";
+        ItemJournalLine_PT.Size := Size;
+        ItemJournalLine_PT."Ident Numbers Type" := "Ident Numbers Type";
+        ItemJournalLine_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        ItemJournalLine_PT."Label Price (LCY)" := "Label Price (LCY)";
+        ItemJournalLine_PT."EAN-Code" := "EAN-Code";
+        ItemJournalLine_PT.Season := Season;
+        ItemJournalLine_PT."Order Season" := "Order Season";
+        ItemJournalLine_PT.Brand := Brand;
+        ItemJournalLine_PT.Division := Division;
+        ItemJournalLine_PT."Main Waregroup" := "Main Waregroup";
+        ItemJournalLine_PT."Campaign No." := "Campaign No.";
+        ItemJournalLine_PT."Label Type" := "Label Type";
+        ItemJournalLine_PT."Vendor Item No." := "Vendor Item No.";
+        ItemJournalLine_PT."Vendor No." := "Buy-from Vendor No.";
+        ItemJournalLine_PT."Source Document No." := "Document No.";
+        ItemJournalLine_PT."Source Purchaser Code" := "Purchaser Code";
+        ItemJournalLine_PT."Order Type (fix)" := "Order Type (fix)";
+        ItemJournalLine_PT."Order Type (variable)" := "Order Type (variable)";
+        ItemJournalLine_PT."Purchase Type" := "Purchase Type";
+        ItemJournalLine_PT."Sales Zone" := "Sales Zone";
+        ItemJournalLine_PT.FDim1 := FDim1;
+        ItemJournalLine_PT.FDim2 := FDim2;
+        ItemJournalLine_PT.FDim3 := FDim3;
+        ItemJournalLine_PT.FDim4 := FDim4;
+        ItemJournalLine_PT.FDim5 := FDim5;
+        ItemJournalLine_PT.FDim6 := FDim6;
+        ItemJournalLine_PT.FDim7 := FDim7;
+        ItemJournalLine_PT.FDim8 := FDim8;
+        ItemJournalLine_PT.FDim9 := FDim9;
+        ItemJournalLine_PT.FDim10 := FDim10;
+        Item_LT.GET("No.");
+        ItemJournalLine_PT."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertNewReceiptLine@5079201(VAR NewPurchRcptLine_PT@5079201 : Record 121;OldPurchRcptLine_PT@5079200 : Record 121);
+    BEGIN
+      // beterna SKe 12.07.2019
+      // FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
+      WITH OldPurchRcptLine_PT DO BEGIN
+        NewPurchRcptLine_PT.Amount := - Amount;
+        NewPurchRcptLine_PT."Amount (LCY)" := - "Amount (LCY)";
+      END;
+    END;
+
+    PROCEDURE CheckIfUncanceledAdviceExists@5079202(VAR PurchRcptLine_PT@5079203 : Record 121;PostedWhseReceiptLine_PT@5079202 : Record 7319;VAR PostedWhseRcptLineFound_P@5079201 : Boolean;DocLineNo_P@5079200 : Integer);
+    VAR
+      AdviceMgt_LC@5079204 : Codeunit 5079203;
+      Text002_L@5079205 : TextConst 'DEU=Zur Lieferung %1 gehört eine Avis. Bitte verwenden Sie die Stornofunktion am Avis.;ENU=For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.';
+    BEGIN
+      // beterna SKe 15.07.2019
+      // Prüfen, ob nicht stornierte Avise existieren
+      IF PostedWhseRcptLineFound_P THEN BEGIN
+        IF AdviceMgt_LC.CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT) THEN
+          ERROR(Text002_L,PurchRcptLine_PT."Document No.");
+      END;
+    END;
+
+    PROCEDURE UpdateReceivedNotInvoicedOnWhseRecHeader@5079211(VAR PurchRcptLine_PT@5079200 : Record 121);
+    VAR
+      PurchRcptHeader_LTT@5079201 : TEMPORARY Record 120;
+    BEGIN
+      // beterna SKe 15.07.2019
+      // Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile
+      GetCanceledWhseReceiveHeaders(PurchRcptLine_PT, PurchRcptHeader_LTT);
+      ModifyWhseReceiveHeaders(PurchRcptLine_PT, PurchRcptHeader_LTT);
+    END;
+
+    PROCEDURE GetCanceledWhseReceiveHeaders@5079203(VAR PurchRcptLine_PT@5079200 : Record 121;VAR PurchRcptHeader_PTT@5079201 : TEMPORARY Record 120);
+    VAR
+      PurchRcptLine_LT@5079202 : Record 121;
+    BEGIN
+      // beterna SKe 15.07.2019
+      // Einkaufslieferköpfe aus stornierten Einkaufslieferzeilen sammeln.
+      PurchRcptLine_LT.COPYFILTERS(PurchRcptLine_LT);
+      PurchRcptLine_LT.SETRANGE(Correction,TRUE); // beterna SKe 15.07.2019 todo
+      IF PurchRcptLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT PurchRcptHeader_PTT.GET(PurchRcptLine_LT."Document No.") THEN BEGIN
+            PurchRcptHeader_PTT.INIT;
+            PurchRcptHeader_PTT."No." := PurchRcptLine_LT."Document No.";
+            PurchRcptHeader_PTT.INSERT;
+          END;
+        UNTIL PurchRcptLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ModifyWhseReceiveHeaders@5079204(VAR PurchRcptLine_PT@5079200 : Record 121;VAR PurchRcptHeader_PTT@5079201 : TEMPORARY Record 120);
+    VAR
+      PurchRcptHeader_LT@5079202 : Record 120;
+    BEGIN
+      // beterna SKe 15.07.2019
+      // "Received not Invoiced" auf EK-Lieferkopf setzen.
+      PurchRcptHeader_PTT.RESET;
+      IF PurchRcptHeader_PTT.FINDSET THEN BEGIN
+        REPEAT
+          PurchRcptLine_PT.RESET;
+          PurchRcptLine_PT.SETRANGE("Document No.", PurchRcptHeader_PTT."No.");
+          PurchRcptLine_PT.SETFILTER("Qty. Rcd. Not Invoiced",'<>%1',0);
+          IF PurchRcptLine_PT.ISEMPTY THEN BEGIN
+            PurchRcptHeader_LT.GET(PurchRcptHeader_PTT."No.");
+            IF PurchRcptHeader_LT."Received Not Invoiced" THEN BEGIN
+              PurchRcptHeader_LT."Received Not Invoiced" := FALSE;
+              PurchRcptHeader_LT.MODIFY;
+            END;
+          END;
+        UNTIL PurchRcptHeader_PTT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CheckPurchRcptLine_FN@5079205(VAR PurchRcptLine_PT@5079200 : Record 121);
+    BEGIN
+      // beterna SKe 15.07.2019
+      // Fashion Checks
+      PurchRcptLine_PT.TESTFIELD("Quantity in Invoice",0);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 12.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

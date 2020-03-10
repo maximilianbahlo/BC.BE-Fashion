@@ -1,0 +1,70 @@
+﻿OBJECT Codeunit 5407805 C_5079453_WhsePostShpt_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.06.19;
+    Time=15:11:44;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5138662,OnBeforeRun)]
+    LOCAL PROCEDURE OnBeforeRun_FN@5079223(VAR WarehouseShipmentLine@5079200 : Record 7321);
+    VAR
+      WhsePostShipmentFunctions_LC@5079201 : Codeunit 5079445;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Prüfungen vor WA-Buchung
+      WhsePostShipmentFunctions_LC.CheckBeforePosting(WarehouseShipmentLine);
+
+      // "Zu liefern" initialisieren, Frachtkosten berechnen
+      WhsePostShipmentFunctions_LC.PreparePosting_FN(WarehouseShipmentLine);
+    END;
+
+    [EventSubscriber(Codeunit,5138662,OnBeforePostedWhseShptHeaderInsert)]
+    LOCAL PROCEDURE OnBeforePostedWhseShptHeaderInsert_FN@5079200(VAR PostedWhseShipmentHeader@5079200 : Record 7322;WarehouseShipmentHeader@5079201 : Record 7320);
+    VAR
+      WhsePostShipmentFunctions_LC@5079202 : Codeunit 5079445;
+      FashionDocumentMgt_LC@5079203 : Codeunit 5232724;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+      WhsePostShipmentFunctions_LC.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader,WarehouseShipmentHeader);
+
+      // Ext.Dokumente kopieren
+      FashionDocumentMgt_LC.CopyFashionDocuments(DATABASE::"Warehouse Shipment Header",
+                                                 WarehouseShipmentHeader."No.",
+                                                 '',
+                                                 '',
+                                                 '',
+                                                 DATABASE::"Posted Whse. Shipment Header",
+                                                 PostedWhseShipmentHeader."No.",
+                                                 '',
+                                                 '',
+                                                 '',
+                                                 FALSE,
+                                                 TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5138662,OnAfterPostWhseShipment)]
+    LOCAL PROCEDURE OnAfterPostWhseShipment_FN3@5079206(VAR WarehouseShipmentHeader@5079200 : Record 7320);
+    VAR
+      WhsePostShipmentFunctions_LC@5079201 : Codeunit 5079445;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Funktionalität nach WA-Buchung
+      WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

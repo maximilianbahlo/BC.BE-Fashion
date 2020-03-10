@@ -1,0 +1,91 @@
+﻿OBJECT Page 5232632 Posted Doc. Commission Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Belege Provisionszeilen;
+               ENU=Posted Document Commission Lines];
+    SourceTable=Table5079338;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Source Document Type" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Document No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source Document Line No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Agent No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Agent Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Main Agent" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Posted Document Line No." }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Commission Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Commission %" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Manual Commission" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Original Commission %" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Original Commission Code" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Changed by" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Changing Date" }
+
+    { 5079219; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079211;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079206;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

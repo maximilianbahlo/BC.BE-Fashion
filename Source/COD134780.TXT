@@ -1,0 +1,1744 @@
+﻿OBJECT Codeunit 134780 Test OAuth 2.0 UT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [OAuth 2.0] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1002 : Codeunit 131000;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      Assert@1001 : Codeunit 130000;
+      IsInitialized@1000 : Boolean;
+      TheURIIsNotSecureErr@1003 : TextConst 'ENU=The URI is not secure.';
+      AuthRequiredNotificationMsg@1005 : TextConst 'ENU=Choose the Request Authorization Code action to complete the authorization process.';
+      EncryptionIsNotActivatedQst@1006 : TextConst 'ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
+      RefreshSuccessfulTxt@1011 : TextConst 'ENU=Refresh token successful.';
+      RefreshFailedTxt@1010 : TextConst 'ENU=Refresh token failed.';
+      AuthorizationSuccessfulTxt@1009 : TextConst 'ENU=Authorization successful.';
+      AuthorizationFailedTxt@1008 : TextConst 'ENU=Authorization failed.';
+      ReasonTxt@1007 : TextConst 'ENU="Reason: "';
+      RequestAuthCodeTxt@1015 : TextConst '@@@={Locked};ENU=Request authorization code.';
+      RequestAccessTokenTxt@1014 : TextConst '@@@={Locked};ENU=Request access token.';
+      RefreshAccessTokenTxt@1013 : TextConst '@@@={Locked};ENU=Refresh access token.';
+      InvokeRequestTxt@1012 : TextConst '@@@={Locked}, %1 - request type, e.g. GET, POST;ENU=Invoke %1 request.';
+
+    [Test]
+    PROCEDURE VerifyRemovedTokensAfterRecordDelete@7();
+    VAR
+      DummyOAuth20Setup@1000 : Record 1140;
+    BEGIN
+      // [SCENARIO 258181] Verify tokens are removed from IsolatedStorage after delete record 1140 "OAuth 2.0 Setup"
+      Initialize;
+
+      VerifyRemovedTokensAfterRecordDeleteForTokenScope(DummyOAuth20Setup."Token DataScope"::Company);
+      VerifyRemovedTokensAfterRecordDeleteForTokenScope(DummyOAuth20Setup."Token DataScope"::Module);
+      VerifyRemovedTokensAfterRecordDeleteForTokenScope(DummyOAuth20Setup."Token DataScope"::User);
+      VerifyRemovedTokensAfterRecordDeleteForTokenScope(DummyOAuth20Setup."Token DataScope"::UserAndCompany);
+    END;
+
+    [Test]
+    PROCEDURE GetAuthorizationURL@70();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+    BEGIN
+      // [FEATURE] [Authorization]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".GetAuthorizationURL()
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      Assert.AreEqual(
+        GetAuthorizationURLString(OAuth20Setup),
+        OAuth20Mgt.GetAuthorizationURL(OAuth20Setup,OAuth20Setup.GetToken(OAuth20Setup."Client ID")),'');
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Success@24();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with success result
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+
+      Assert.IsTrue(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      Assert.AreEqual(AuthorizationSuccessfulTxt,MessageText,'');
+      Assert.AreEqual('NewTestAccessToken',AccessToken,'');
+      Assert.AreEqual('NewTestRefreshToken',RefreshToken,'');
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_NoReason@119();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (no reason)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      VerifyFailureResponseOnRequestAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_Reason@129();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+      Reason@1005 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (reason)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      Reason := LibraryUtility.GenerateGUID;
+      PrepareResponseOnRequestAccessToken(FALSE,Reason);
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      Assert.AreEqual(STRSUBSTNO('%1\%2%3',AuthorizationFailedTxt,ReasonTxt,Reason),MessageText,''); // Authorization failed. Reason: ...
+      Assert.AreEqual('',AccessToken,'');
+      Assert.AreEqual('',RefreshToken,'');
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_Parsing_Blanked@138();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (parsing blanked response)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      VerifyFailureResponseOnRequestAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_Parsing_Wrong@153();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (parsing wrong response)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','wrong json response');
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      VerifyFailureResponseOnRequestAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_Parsing_Partial_OnlyAccessToken@147();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (parsing partial response, only access token)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','{"access_token":"TestAccessToken"}');
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      VerifyFailureResponseOnRequestAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RequestAccessToken_Failure_Parsing_Partial_OnlyRefreshToken@150();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with failure result (parsing partial response, only refresh token)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','{"refresh_token":"TestRefreshToken"}');
+
+      Assert.IsFalse(OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRequestAccessToken;
+      VerifyFailureResponseOnRequestAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Success@163();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with success result
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+
+      Assert.IsTrue(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      Assert.AreEqual(RefreshSuccessfulTxt,MessageText,'');
+      Assert.AreEqual('NewTestAccessToken',AccessToken,'');
+      Assert.AreEqual('NewTestRefreshToken',RefreshToken,'');
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_NoReason@174();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (no reason)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      VerifyFailureResponseOnRefreshAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_Reason@173();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+      Reason@1005 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (reason)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      Reason := LibraryUtility.GenerateGUID;
+      PrepareResponseOnRequestAccessToken(FALSE,Reason);
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      Assert.AreEqual(STRSUBSTNO('%1\%2%3',RefreshFailedTxt,ReasonTxt,Reason),MessageText,''); // Refresh token failed. Reason: ...
+      Assert.AreEqual('',AccessToken,'');
+      Assert.AreEqual('',RefreshToken,'');
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_Parsing_Blanked@26();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (parsing blanked response)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      VerifyFailureResponseOnRefreshAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_Parsing_Wrong@22();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (parsing wrong response)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','wrong json response');
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      VerifyFailureResponseOnRefreshAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_Parsing_Partial_OnlyAccessToken@20();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (parsing partial response, only access token)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','{"access_token":"TestAccessToken"}');
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      VerifyFailureResponseOnRefreshAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE RefreshAccessToken_Failure_Parsing_Partial_OnlyRefreshToken@9();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with failure result (parsing partial response, only refresh token)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','{"refresh_token":"TestRefreshToken"}');
+
+      Assert.IsFalse(OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken),'');
+
+      VerifyRequestJsonForRefreshAccessToken;
+      VerifyFailureResponseOnRefreshAccessToken(MessageText,AccessToken,RefreshToken);
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_FromCOD_Success@145();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      OriginalRequestJson@1005 : Text;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with success result
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      Assert.IsTrue(OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      VerifyRequestJsonOnInvokeRequest;
+      VerifyResponseJsonOnInvokeRequest(ResponseJson);
+      Assert.AreEqual('',HttpError,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_FromTAB_Success@36();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      OriginalRequestJson@1005 : Text;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] TAB 1140 "OAuth 2.0 Setup".InvokeRequest() with success result
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      Assert.IsTrue(OAuth20Setup.InvokeRequest(OriginalRequestJson,ResponseJson,HttpError,FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      VerifyRequestJsonOnInvokeRequest;
+      VerifyResponseJsonOnInvokeRequest(ResponseJson);
+      Assert.AreEqual('',HttpError,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_Success_BlankedRequest@66();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      JSONMgt@1003 : Codeunit 5459;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with success result, blanked request
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+
+      Assert.IsTrue(OAuth20Mgt.InvokeRequest(OAuth20Setup,'',ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      VerifyResponseJsonOnInvokeRequest(ResponseJson);
+      Assert.IsTrue(JSONMgt.InitializeFromString(GetNameValueBuffer_JsonRequest),'');
+      Assert.AreEqual('',JSONMgt.GetValue('Content'),'');
+      Assert.AreEqual('',HttpError,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_Success_BlankedResponse@103();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      OriginalRequestJson@1005 : Text;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with success result, blanked response
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      Assert.IsTrue(OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      VerifyRequestJsonOnInvokeRequest;
+      Assert.AreEqual('',HttpError,'');
+      Assert.AreEqual('',ResponseJson,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_Success_BlankedRequestAndResponse@47();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with success result, blanked request and response
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+
+      Assert.IsTrue(OAuth20Mgt.InvokeRequest(OAuth20Setup,'',ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      Assert.AreEqual('',HttpError,'');
+      Assert.AreEqual('',ResponseJson,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_Failure@159();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with failure result, blanked error
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(FALSE,'','');
+
+      Assert.IsFalse(OAuth20Mgt.InvokeRequest(OAuth20Setup,'',ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      Assert.AreEqual('',HttpError,'');
+      Assert.AreEqual('',ResponseJson,'');
+    END;
+
+    [Test]
+    PROCEDURE InvokeRequest_Failure_HttpError@168();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1006 : Codeunit 134780;
+      ResponseJson@1007 : Text;
+      HttpError@1008 : Text;
+    BEGIN
+      // [FEATURE] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with failure result, http error
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(FALSE,'TestHttpError','');
+
+      Assert.IsFalse(OAuth20Mgt.InvokeRequest(OAuth20Setup,'',ResponseJson,HttpError,'',FALSE),'');
+
+      VerifyRequestJsonForInvokeRequest;
+      Assert.AreEqual('TestHttpError',HttpError,'');
+      Assert.AreEqual('',ResponseJson,'');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_GetAuthorizationURL@30();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+    BEGIN
+      // [FEATURE] [Http Log] [Authorization]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".GetAuthorizationURL() with a success result in Http Log
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      OAuth20Mgt.GetAuthorizationURL(OAuth20Setup,OAuth20Setup.GetToken(OAuth20Setup."Client ID"));
+
+      VerifyHttpLog(OAuth20Setup,TRUE,RequestAuthCodeTxt,'');
+      VerifyHttpLogWithBlankedDetails(OAuth20Setup);
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_RequestAccessToken_Success@51();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with a success result in Http Log
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+
+      OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,RequestAccessTokenTxt,AuthorizationSuccessfulTxt);
+      VerifyHttpLogWithBlankedDetails(OAuth20Setup);
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_RequestAccessToken_Failure@57();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Request Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RequestAccessToken() with a failure result in Http Log
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+
+      OAuth20Mgt.RequestAccessToken(OAuth20Setup,MessageText,'TestAuthCode','','',AccessToken,RefreshToken);
+
+      VerifyHttpLog(OAuth20Setup,FALSE,RequestAccessTokenTxt,AuthorizationFailedTxt);
+      VerifyHttpLogWithBlankedDetails(OAuth20Setup);
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_RefreshAccessToken_Success@73();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with a success result in Http Log
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+
+      OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,RefreshAccessTokenTxt,RefreshSuccessfulTxt);
+      VerifyHttpLogWithBlankedDetails(OAuth20Setup);
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_RefreshAccessToken_Failure@79();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      MessageText@1002 : Text;
+      AccessToken@1003 : Text;
+      RefreshToken@1004 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Refresh Access Token]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".RefreshAccessToken() with a failure result in Http Log
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+
+      OAuth20Mgt.RefreshAccessToken(OAuth20Setup,MessageText,'','',AccessToken,RefreshToken);
+
+      VerifyHttpLog(OAuth20Setup,FALSE,RefreshAccessTokenTxt,RefreshFailedTxt);
+      VerifyHttpLogWithBlankedDetails(OAuth20Setup);
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Success_RequestAndResponse_POST@83();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a success result in Http Log (POST, request and response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('POST');
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,STRSUBSTNO(InvokeRequestTxt,'POST'),'');
+      VerifyHttpLogWithRequestAndResponseDetails(OAuth20Setup,'POST');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Success_RequestAndResponse_GET@106();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a success result in Http Log (GET, request and response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,STRSUBSTNO(InvokeRequestTxt,'GET'),'');
+      VerifyHttpLogWithRequestAndResponseDetails(OAuth20Setup,'GET');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Success_OnlyRequest@123();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a success result in Http Log (GET, only request details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,STRSUBSTNO(InvokeRequestTxt,'GET'),'');
+      VerifyHttpLogWithOnlyRequestDetails(OAuth20Setup,'GET');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Success_OnlyResponse@126();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a success result in Http Log (GET, only response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'',GetResponseJsonTestString);
+      OriginalRequestJson := '{"Method":"GET"}';
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,STRSUBSTNO(InvokeRequestTxt,'GET'),'');
+      VerifyHttpLogWithOnlyResponseDetails(OAuth20Setup,'GET');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Success_BlankedRequestAndResponse@132();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a success result in Http Log (GET, blanked request and response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(TRUE,'','');
+      OriginalRequestJson := '{"Method":"GET"}';
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,TRUE,STRSUBSTNO(InvokeRequestTxt,'GET'),'');
+      VerifyHttpLogWithBlankedRequestAndResponseDetails(OAuth20Setup,'GET');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Failure_RequestAndResponse_POST@140();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a failure result in Http Log (POST, http error, request and response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(FALSE,'TestHttpError',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('POST');
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,FALSE,STRSUBSTNO(InvokeRequestTxt,'POST'),'TestHttpError');
+      VerifyHttpLogWithRequestAndResponseDetails(OAuth20Setup,'POST');
+    END;
+
+    [Test]
+    PROCEDURE HttpLog_InvokeRequest_Failure_RequestAndResponse_GET@139();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1001 : Codeunit 1140;
+      TestOAuth20UT@1005 : Codeunit 134780;
+      HttpError@1002 : Text;
+      OriginalRequestJson@1006 : Text;
+      ResponseJson@1003 : Text;
+    BEGIN
+      // [FEATURE] [Http Log] [Invoke Request]
+      // [SCENARIO 258181] COD 1140 "OAuth 2.0 Mgt.".InvokeRequest() with a failure result in Http Log (GET, http error, request and response details)
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareCustomResponse(FALSE,'TestHttpError',GetResponseJsonTestString);
+      OriginalRequestJson := GetRequestJsonTestString('GET');
+
+      OAuth20Mgt.InvokeRequest(OAuth20Setup,OriginalRequestJson,ResponseJson,HttpError,'',FALSE);
+
+      VerifyHttpLog(OAuth20Setup,FALSE,STRSUBSTNO(InvokeRequestTxt,'GET'),'TestHttpError');
+      VerifyHttpLogWithRequestAndResponseDetails(OAuth20Setup,'GET');
+    END;
+
+    [Test]
+    PROCEDURE SecureServiceURL@11();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+    BEGIN
+      // [SCENARIO 258181] TAB 1140 "OAuth 2.0 Setup" validation of "Service URL" verifies secure URL
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      ASSERTERROR OAuth20Setup.VALIDATE("Service URL",'http://test');
+
+      Assert.ExpectedErrorCode('Dialog');
+      Assert.ExpectedError(TheURIIsNotSecureErr);
+    END;
+
+    [Test]
+    PROCEDURE AppendPath_Authorization@28();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [SCENARIO 258181] TAB 1140 "OAuth 2.0 Setup" validation of "Authorization URL Path" appends slash
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      OAuth20Setup.VALIDATE("Authorization URL Path",'test1');
+      Assert.AreEqual('/test1',OAuth20Setup."Authorization URL Path",'');
+
+      OAuth20Setup.VALIDATE("Authorization URL Path",'/test2');
+      Assert.AreEqual('/test2',OAuth20Setup."Authorization URL Path",'');
+    END;
+
+    [Test]
+    PROCEDURE AppendPath_AccessToken@35();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [SCENARIO 258181] TAB 1140 "OAuth 2.0 Setup" validation of "Access Token URL Path" appends slash
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      OAuth20Setup.VALIDATE("Access Token URL Path",'test1');
+      Assert.AreEqual('/test1',OAuth20Setup."Access Token URL Path",'');
+
+      OAuth20Setup.VALIDATE("Access Token URL Path",'/test2');
+      Assert.AreEqual('/test2',OAuth20Setup."Access Token URL Path",'');
+    END;
+
+    [Test]
+    PROCEDURE AppendPath_RefreshToken@37();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [SCENARIO 258181] TAB 1140 "OAuth 2.0 Setup" validation of "Refresh Token URL Path" appends slash
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      OAuth20Setup.VALIDATE("Refresh Token URL Path",'test1');
+      Assert.AreEqual('/test1',OAuth20Setup."Refresh Token URL Path",'');
+
+      OAuth20Setup.VALIDATE("Refresh Token URL Path",'/test2');
+      Assert.AreEqual('/test2',OAuth20Setup."Refresh Token URL Path",'');
+    END;
+
+    [Test]
+    PROCEDURE UI_FieldsAndActionsVisibility_OnPrem@3();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [OnPrem]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" fields and actions visibility in case of OnPrem
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      Assert.IsTrue(OAuth20SetupPage."Service URL".VISIBLE,'Service URL should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.Description.VISIBLE,'Description should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage."Redirect URL".VISIBLE,'Redirect URL should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.Scope.VISIBLE,'Scope should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage."Authorization URL Path".VISIBLE,'Authorization URL Path should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage."Access Token URL Path".VISIBLE,'Access Token URL Path should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage."Refresh Token URL Path".VISIBLE,'Refresh Token URL Path should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.EncryptionManagement.VISIBLE,'Encryption Management should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.RequestAuthorizationCode.VISIBLE,'Request Authorization Code should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.RefreshAccessToken.VISIBLE,'Refresh Access Token should be visible for OnPrem');
+      Assert.IsTrue(OAuth20SetupPage.HttpLog.VISIBLE,'Http Log should be visible for OnPrem');
+      OAuth20SetupPage.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE UI_FieldsAndActionsVisibility_SaaS@8();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [SaaS]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" fields and actions visibility in case of SaaS
+      Initialize;
+      EnableSaaS(TRUE);
+
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      Assert.IsTrue(OAuth20SetupPage."Service URL".VISIBLE,'Service URL should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage.Description.VISIBLE,'Description should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage."Redirect URL".VISIBLE,'Redirect URL should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage.Scope.VISIBLE,'Scope should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage."Authorization URL Path".VISIBLE,'Authorization URL Path should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage."Access Token URL Path".VISIBLE,'Access Token URL Path should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage."Refresh Token URL Path".VISIBLE,'Refresh Token URL Path should be visible for SaaS');
+      Assert.IsFalse(OAuth20SetupPage.EncryptionManagement.VISIBLE,'Encryption Management should not be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage.RequestAuthorizationCode.VISIBLE,'Request Authorization Code should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage.RefreshAccessToken.VISIBLE,'Refresh Access Token should be visible for SaaS');
+      Assert.IsTrue(OAuth20SetupPage.HttpLog.VISIBLE,'Http Log should be visible for SaaS');
+      OAuth20SetupPage.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE UI_EnterAuthorizationCodeIsNotVisibleForEnabledSetup@16();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" field "Enter Authorization Code" should not be visible in case of Status = [Enabled, Connected, <blanked>]
+      Initialize;
+
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::" ");
+      VerifyPageFieldEnterAuthorizationCodeIsNotVisible(OAuth20Setup);
+
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Enabled);
+      VerifyPageFieldEnterAuthorizationCodeIsNotVisible(OAuth20Setup);
+
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Connected);
+      VerifyPageFieldEnterAuthorizationCodeIsNotVisible(OAuth20Setup);
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE UI_EnterAuthorizationCodeAndNotificationAreVisibleForDisabledSetup@17();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [FEATURE] [UI] [Notification]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" field "Enter Authorization Code" should be visible in case of Status = Disabled,
+      // [SCENARIO 258181] notification about required authorization is shown
+      Initialize;
+
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Disabled);
+      VerifyPageFieldEnterAuthorizationCodeIsVisible(OAuth20Setup);
+
+      Assert.ExpectedMessage(AuthRequiredNotificationMsg,LibraryVariableStorage.DequeueText); // Notification message
+      Assert.ExpectedMessage(OAuth20Setup.Code,LibraryVariableStorage.DequeueText); // Notification data
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE UI_EnterAuthorizationCodeAndNotificationAreVisibleForErrorSetup@18();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+    BEGIN
+      // [FEATURE] [UI] [Notification]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" field "Enter Authorization Code" should be visible in case of Status = Error,
+      // [SCENARIO 258181] notification about required authorization is shown
+      Initialize;
+
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Error);
+      VerifyPageFieldEnterAuthorizationCodeIsVisible(OAuth20Setup);
+
+      Assert.ExpectedMessage(AuthRequiredNotificationMsg,LibraryVariableStorage.DequeueText); // Notification message
+      Assert.ExpectedMessage(OAuth20Setup.Code,LibraryVariableStorage.DequeueText); // Notification data
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,HyperlinkHandler)]
+    PROCEDURE UI_RequestAuthCodeForEnabledSetup_OnPem_EncryptionConfirmNo@50();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [OnPrem]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Request Authorization Code" for Enabled setup in case of OnPrem
+      // [SCENARIO 258181] suggest to open "Encryption Management" (deny open), shows "Enter Authorization Code", opens hyperlink
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      LibraryVariableStorage.Enqueue(FALSE); // Deny open Encryption Management
+      OAuth20SetupPage.RequestAuthorizationCode.INVOKE;
+
+      Assert.IsTrue(
+        OAuth20SetupPage."Enter Authorization Code".VISIBLE,
+        'Enter Authorization Code should be visible for Enabled setup after invoke Request Authorization Code');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedMessage(EncryptionIsNotActivatedQst,LibraryVariableStorage.DequeueText); // suggest to open "Encryption Management"
+      Assert.ExpectedMessage(GetAuthorizationURLString(OAuth20Setup),LibraryVariableStorage.DequeueText); // hyperlink
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,DataEncryptionManagement_MPH,HyperlinkHandler)]
+    PROCEDURE UI_RequestAuthCodeForEnabledSetup_OnPem_EncryptionConfirmYes@12();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [OnPrem]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Request Authorization Code" for Enabled setup in case of OnPrem
+      // [SCENARIO 258181] suggest to open "Encryption Management" (accept open), shows "Enter Authorization Code", opens hyperlink
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      LibraryVariableStorage.Enqueue(TRUE); // Accept open Encryption Management
+      OAuth20SetupPage.RequestAuthorizationCode.INVOKE;
+
+      Assert.IsTrue(
+        OAuth20SetupPage."Enter Authorization Code".VISIBLE,
+        'Enter Authorization Code should be visible for Enabled setup after invoke Request Authorization Code');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedMessage(EncryptionIsNotActivatedQst,LibraryVariableStorage.DequeueText); // suggest to open "Encryption Management"
+      Assert.ExpectedMessage(GetAuthorizationURLString(OAuth20Setup),LibraryVariableStorage.DequeueText); // hyperlink
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(HyperlinkHandler)]
+    PROCEDURE UI_RequestAuthCodeForEnabledSetup_SaaS@86();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [SaaS]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Request Authorization Code" for Enabled setup in case of SaaS
+      // [SCENARIO 258181] shows "Enter Authorization Code", opens hyperlink
+      Initialize;
+      EnableSaaS(TRUE);
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      OAuth20SetupPage.RequestAuthorizationCode.INVOKE;
+
+      Assert.IsTrue(
+        OAuth20SetupPage."Enter Authorization Code".VISIBLE,
+        'Enter Authorization Code should be visible for Enabled setup after invoke Request Authorization Code');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedMessage(GetAuthorizationURLString(OAuth20Setup),LibraryVariableStorage.DequeueText); // hyperlink
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler,MessageHandler)]
+    PROCEDURE UI_EnterAuthorizationCode_Success@14();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [Request Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" validation of "Enter Authorization Code" with success result
+      Initialize;
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Disabled);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+      OAuth20SetupPage."Enter Authorization Code".SETVALUE('TestAuthCode');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedMessage(AuthRequiredNotificationMsg,LibraryVariableStorage.DequeueText); // Notification message
+      Assert.ExpectedMessage(OAuth20Setup.Code,LibraryVariableStorage.DequeueText); // Notification data
+      Assert.ExpectedMessage(AuthorizationSuccessfulTxt,LibraryVariableStorage.DequeueText); // Authorization successful
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE UI_EnterAuthorizationCode_Failure_NoReason@34();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [Request Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" validation of "Enter Authorization Code" with failure result with no reason
+      Initialize;
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Disabled);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+      ASSERTERROR OAuth20SetupPage."Enter Authorization Code".SETVALUE('TestAuthCode');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedErrorCode('TestValidation');
+      Assert.AreEqual(
+        STRSUBSTNO('Validation error for Field: Enter Authorization Code,  Message = ''%1''',AuthorizationFailedTxt),
+        GETLASTERRORTEXT,''); // Authorization failed.
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE UI_EnterAuthorizationCode_Failure_Reason@117();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+      Reason@1002 : Text;
+    BEGIN
+      // [FEATURE] [UI] [Request Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" validation of "Enter Authorization Code" with failure result with reason
+      Initialize;
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Disabled);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      Reason := LibraryUtility.GenerateGUID;
+      PrepareResponseOnRequestAccessToken(FALSE,Reason);
+      ASSERTERROR OAuth20SetupPage."Enter Authorization Code".SETVALUE('TestAuthCode');
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedErrorCode('TestValidation');
+      Assert.ExpectedError(STRSUBSTNO('%1\%2%3',AuthorizationFailedTxt,ReasonTxt,Reason)); // Authorization failed. Reason: ...
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE UI_RefreshAccessToken_Success@53();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [Refresh Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Refresh Access Token" with success result
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(TRUE,'');
+      OAuth20SetupPage.RefreshAccessToken.INVOKE;
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedMessage(RefreshSuccessfulTxt,LibraryVariableStorage.DequeueText);
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    PROCEDURE UI_RefreshAccessToken_Failure_NoReason@52();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [Refresh Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Refresh Access Token" with failure result with no reason
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      PrepareResponseOnRequestAccessToken(FALSE,'');
+
+      ASSERTERROR OAuth20SetupPage.RefreshAccessToken.INVOKE;
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedErrorCode('Dialog');
+      Assert.AreEqual(RefreshFailedTxt,GETLASTERRORTEXT,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE UI_RefreshAccessToken_Failure_Reason@49();
+    VAR
+      OAuth20Setup@1001 : Record 1140;
+      TestOAuth20UT@1004 : Codeunit 134780;
+      OAuth20SetupPage@1000 : TestPage 1140;
+      Reason@1002 : Text;
+    BEGIN
+      // [FEATURE] [UI] [Refresh Access Token]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Refresh Access Token" with failure result with reason
+      Initialize;
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Disabled);
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      BINDSUBSCRIPTION(TestOAuth20UT);
+      Reason := LibraryUtility.GenerateGUID;
+      PrepareResponseOnRequestAccessToken(FALSE,Reason);
+
+      ASSERTERROR OAuth20SetupPage.RefreshAccessToken.INVOKE;
+      OAuth20SetupPage.CLOSE;
+
+      Assert.ExpectedErrorCode('Dialog');
+      Assert.ExpectedError(STRSUBSTNO('%1\%2%3',RefreshFailedTxt,ReasonTxt,Reason)); // Refresh token failed. Reason: ...
+    END;
+
+    [Test]
+    [HandlerFunctions(HttpLog_MPH)]
+    PROCEDURE UI_HttpLog@45();
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      OAuth20Mgt@1002 : Codeunit 1140;
+      OAuth20SetupPage@1001 : TestPage 1140;
+    BEGIN
+      // [FEATURE] [UI] [Http Log]
+      // [SCENARIO 258181] PAG 1140 "OAuth 2.0 Setup" action "Http Log" opens Activity Log page for the current OAuth Setup
+      Initialize;
+      CreateOAuthSetup(OAuth20Setup);
+      OAuth20Mgt.GetAuthorizationURL(OAuth20Setup,OAuth20Setup.GetToken(OAuth20Setup."Client ID"));
+
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      OAuth20SetupPage.HttpLog.INVOKE;
+      OAuth20SetupPage.CLOSE;
+
+      Assert.AreEqual(FORMAT(OAuth20Setup.RECORDID),LibraryVariableStorage.DequeueText,''); // Record ID filter
+      Assert.AreEqual(STRSUBSTNO('OAuth 2.0 %1',OAuth20Setup.Code),LibraryVariableStorage.DequeueText,''); // Context
+      Assert.AreEqual(RequestAuthCodeTxt,LibraryVariableStorage.DequeueText,''); // Description
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    VAR
+      NameValueBuffer@1000 : Record 823;
+    BEGIN
+      EnableSaaS(FALSE);
+      LibraryVariableStorage.Clear;
+      NameValueBuffer.DELETEALL;
+
+      IF IsInitialized THEN
+        EXIT;
+      IsInitialized := TRUE;
+    END;
+
+    LOCAL PROCEDURE EnableSaaS@89(IsSaaS@1001 : Boolean);
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+    BEGIN
+      PermissionManager.SetTestabilitySoftwareAsAService(IsSaaS);
+    END;
+
+    LOCAL PROCEDURE CreateOAuthSetup@10(VAR OAuth20Setup@1000 : Record 1140);
+    BEGIN
+      CreateCustomOAuthSetup(OAuth20Setup,OAuth20Setup.Status::Enabled);
+    END;
+
+    LOCAL PROCEDURE CreateCustomOAuthSetup@19(VAR OAuth20Setup@1000 : Record 1140;NewStatus@1001 : Option);
+    BEGIN
+      WITH OAuth20Setup DO BEGIN
+        Code := LibraryUtility.GenerateGUID;
+        Status := NewStatus;
+        Description := LibraryUtility.GenerateGUID;
+        "Service URL" := 'https://TestServiceURL';
+        "Redirect URL" := 'https://TestRedirectURL';
+        Scope := LibraryUtility.GenerateGUID;
+        "Authorization URL Path" := '/TestAuthorizationURLPath';
+        "Access Token URL Path" := '/TestAccessTokenURLPath';
+        "Refresh Token URL Path" := '/TestRefreshTokenURLPath';
+        "Authorization Response Type" := LibraryUtility.GenerateGUID;
+        "Token DataScope" := "Token DataScope"::Company;
+        SetOAuthSetupTestTokens(OAuth20Setup);
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomOAuthSetupWithTokenScope@33(VAR OAuth20Setup@1000 : Record 1140;NewTokenDataScope@1001 : Option);
+    BEGIN
+      WITH OAuth20Setup DO BEGIN
+        Code := LibraryUtility.GenerateGUID;
+        "Token DataScope" := NewTokenDataScope;
+        SetOAuthSetupTestTokens(OAuth20Setup);
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateTestRequestJson@2() : Text;
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      JSONMgt.SetValue('ClientID','TestClientID');
+      JSONMgt.SetValue('ClientSecret','TestClientSecret');
+      JSONMgt.SetValue('AccessToken','TestAccessToken');
+      JSONMgt.SetValue('RefreshToken','TestRefreshToken');
+      EXIT(JSONMgt.WriteObjectToString);
+    END;
+
+    LOCAL PROCEDURE CreateAccessTokenResponseJson@42() : Text;
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      JSONMgt.SetValue('access_token','NewTestAccessToken');
+      JSONMgt.SetValue('refresh_token','NewTestRefreshToken');
+      EXIT(JSONMgt.WriteObjectToString);
+    END;
+
+    LOCAL PROCEDURE OpenOAuthSetupPage@62(VAR OAuth20SetupPage@1001 : TestPage 1140;OAuth20Setup@1000 : Record 1140);
+    BEGIN
+      OAuth20SetupPage.TRAP;
+      PAGE.RUN(PAGE::"OAuth 2.0 Setup",OAuth20Setup);
+    END;
+
+    LOCAL PROCEDURE GetAuthorizationURLString@74(OAuth20Setup@1000 : Record 1140) : Text;
+    BEGIN
+      WITH OAuth20Setup DO
+        EXIT(
+          STRSUBSTNO(
+            '%1%2?response_type=%3&client_id=%4&scope=%5&redirect_uri=%6',
+            "Service URL","Authorization URL Path","Authorization Response Type",GetToken("Client ID"),Scope,"Redirect URL"));
+    END;
+
+    LOCAL PROCEDURE PrepareResponseOnRequestAccessToken@56(Result@1001 : Boolean;HttpError@1002 : Text);
+    BEGIN
+      PrepareCustomResponse(Result,HttpError,CreateAccessTokenResponseJson);
+    END;
+
+    LOCAL PROCEDURE PrepareCustomResponse@141(Result@1001 : Boolean;HttpError@1002 : Text;ResponseString@1003 : Text);
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      SetNameValueBuffer_Result(Result);
+      SetNameValueBuffer_HttpError(HttpError);
+      JSONMgt.AddJson('Content',ResponseString);
+      SetNameValueBuffer_JsonResponse(JSONMgt.WriteObjectToString);
+    END;
+
+    LOCAL PROCEDURE ReadHttpLogDetails@111(OAuth20Setup@1000 : Record 1140) : Text;
+    VAR
+      ActivityLog@1001 : Record 710;
+      TempBlob@1002 : Record 99008535;
+    BEGIN
+      OAuth20Setup.FIND;
+      WITH ActivityLog DO BEGIN
+        GET(OAuth20Setup."Activity Log ID");
+        CALCFIELDS("Detailed Info");
+        TempBlob.Blob := "Detailed Info";
+      END;
+      EXIT(TempBlob.ReadAsTextWithCRLFLineSeparator);
+    END;
+
+    LOCAL PROCEDURE SetOAuthSetupTestTokens@44(VAR OAuth20Setup@1000 : Record 1140);
+    BEGIN
+      WITH OAuth20Setup DO BEGIN
+        SetToken("Client ID",'Dummy Test Client ID');
+        SetToken("Client Secret",'Dummy Test Client Secret');
+        SetToken("Access Token",'Dummy Test Access Token');
+        SetToken("Refresh Token",'Dummy Test Refresh Token');
+      END;
+    END;
+
+    LOCAL PROCEDURE SetNameValueBuffer_Result@21(Result@1000 : Boolean);
+    BEGIN
+      SetNameValueBuffer(1,FORMAT(Result));
+    END;
+
+    LOCAL PROCEDURE SetNameValueBuffer_HttpError@23(HttpError@1000 : Text);
+    BEGIN
+      SetNameValueBuffer(2,HttpError);
+    END;
+
+    LOCAL PROCEDURE SetNameValueBuffer_JsonResponse@25(JsonResponse@1000 : Text);
+    BEGIN
+      SetNameValueBuffer(3,JsonResponse);
+    END;
+
+    LOCAL PROCEDURE SetNameValueBuffer_JsonRequest@27(JsonRequest@1000 : Text);
+    BEGIN
+      SetNameValueBuffer(4,JsonRequest);
+    END;
+
+    LOCAL PROCEDURE SetNameValueBuffer@13(NewID@1001 : Integer;NewValue@1002 : Text);
+    VAR
+      NameValueBuffer@1000 : Record 823;
+    BEGIN
+      WITH NameValueBuffer DO BEGIN
+        ID := NewID;
+        SetValueWithoutModifying(NewValue);
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNameValueBuffer_Result@43() : Text;
+    BEGIN
+      EXIT(GetNameValueBuffer(1));
+    END;
+
+    LOCAL PROCEDURE GetNameValueBuffer_HttpError@41() : Text;
+    BEGIN
+      EXIT(GetNameValueBuffer(2));
+    END;
+
+    LOCAL PROCEDURE GetNameValueBuffer_JsonResponse@40() : Text;
+    BEGIN
+      EXIT(GetNameValueBuffer(3));
+    END;
+
+    LOCAL PROCEDURE GetNameValueBuffer_JsonRequest@39() : Text;
+    BEGIN
+      EXIT(GetNameValueBuffer(4));
+    END;
+
+    LOCAL PROCEDURE GetNameValueBuffer@38(RequestedID@1001 : Integer) : Text;
+    VAR
+      NameValueBuffer@1000 : Record 823;
+    BEGIN
+      WITH NameValueBuffer DO BEGIN
+        GET(RequestedID);
+        EXIT(GetValue);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetRequestJsonTestString@148(Method@1000 : Text) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('{"Method":"%1",Content:{"RequestName1":"RequestValue1","RequestName2":"RequestValue2"}}',Method));
+    END;
+
+    LOCAL PROCEDURE GetResponseJsonTestString@149() : Text;
+    BEGIN
+      EXIT('{"ResponseName1":"ResponseValue1","ResponseName2":"ResponseValue2"}');
+    END;
+
+    LOCAL PROCEDURE VerifyRemovedTokensAfterRecordDeleteForTokenScope@55(OAuthSetupTokenDataScope@1002 : Option);
+    VAR
+      OAuth20Setup@1000 : Record 1140;
+      TokenDataScope@1001 : DataScope;
+    BEGIN
+      CreateCustomOAuthSetupWithTokenScope(OAuth20Setup,OAuthSetupTokenDataScope);
+
+      TokenDataScope := OAuth20Setup.GetTokenDataScope;
+      Assert.IsTrue(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Client ID",TokenDataScope),'');
+      Assert.IsTrue(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Client Secret",TokenDataScope),'');
+      Assert.IsTrue(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Access Token",TokenDataScope),'');
+      Assert.IsTrue(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Refresh Token",TokenDataScope),'');
+
+      OAuth20Setup.DELETE(TRUE);
+
+      Assert.IsFalse(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Client ID",TokenDataScope),'');
+      Assert.IsFalse(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Client Secret",TokenDataScope),'');
+      Assert.IsFalse(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Access Token",TokenDataScope),'');
+      Assert.IsFalse(ISOLATEDSTORAGE.CONTAINS(OAuth20Setup."Refresh Token",TokenDataScope),'');
+    END;
+
+    LOCAL PROCEDURE VerifyPageFieldEnterAuthorizationCodeIsNotVisible@31(OAuth20Setup@1001 : Record 1140);
+    VAR
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      Assert.IsFalse(
+        OAuth20SetupPage."Enter Authorization Code".VISIBLE,
+        'Enter Authorization Code should not be visible in case of Status = [Enabled, Connected, <blanked>]');
+      OAuth20SetupPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyPageFieldEnterAuthorizationCodeIsVisible@48(OAuth20Setup@1001 : Record 1140);
+    VAR
+      OAuth20SetupPage@1000 : TestPage 1140;
+    BEGIN
+      OpenOAuthSetupPage(OAuth20SetupPage,OAuth20Setup);
+      Assert.IsTrue(
+        OAuth20SetupPage."Enter Authorization Code".VISIBLE,
+        'Enter Authorization Code should be visible in case of Status = [Disabled, Error]');
+      OAuth20SetupPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyRequestJsonForRequestAccessToken@130();
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(GetNameValueBuffer_JsonRequest),'');
+
+      Assert.AreEqual('https://TestServiceURL',JSONMgt.GetValue('ServiceURL'),'');
+      Assert.AreEqual('POST',JSONMgt.GetValue('Method'),'');
+      Assert.AreEqual('/TestAccessTokenURLPath',JSONMgt.GetValue('URLRequestPath'),'');
+      Assert.AreEqual('application/json',JSONMgt.GetValue('Header.Content-Type'),'');
+
+      Assert.IsTrue(JSONMgt.InitializeFromString(JSONMgt.GetValue('Content')),'');
+      Assert.AreEqual('authorization_code',JSONMgt.GetValue('grant_type'),'');
+      Assert.AreEqual('TestClientID',JSONMgt.GetValue('client_id'),'');
+      Assert.AreEqual('TestClientSecret',JSONMgt.GetValue('client_secret'),'');
+      Assert.AreEqual('https://TestRedirectURL',JSONMgt.GetValue('redirect_uri'),'');
+      Assert.AreEqual('TestAuthCode',JSONMgt.GetValue('code'),'');
+    END;
+
+    LOCAL PROCEDURE VerifyRequestJsonForRefreshAccessToken@166();
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(GetNameValueBuffer_JsonRequest),'');
+
+      Assert.AreEqual('https://TestServiceURL',JSONMgt.GetValue('ServiceURL'),'');
+      Assert.AreEqual('POST',JSONMgt.GetValue('Method'),'');
+      Assert.AreEqual('/TestRefreshTokenURLPath',JSONMgt.GetValue('URLRequestPath'),'');
+      Assert.AreEqual('application/json',JSONMgt.GetValue('Header.Content-Type'),'');
+
+      Assert.IsTrue(JSONMgt.InitializeFromString(JSONMgt.GetValue('Content')),'');
+      Assert.AreEqual('refresh_token',JSONMgt.GetValue('grant_type'),'');
+      Assert.AreEqual('TestClientID',JSONMgt.GetValue('client_id'),'');
+      Assert.AreEqual('TestClientSecret',JSONMgt.GetValue('client_secret'),'');
+    END;
+
+    LOCAL PROCEDURE VerifyRequestJsonForInvokeRequest@54();
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(GetNameValueBuffer_JsonRequest),'');
+      Assert.AreEqual('https://TestServiceURL',JSONMgt.GetValue('ServiceURL'),'');
+      Assert.AreEqual('Bearer TestAccessToken',JSONMgt.GetValue('Header.Authorization'),'');
+    END;
+
+    LOCAL PROCEDURE VerifyFailureResponseOnRequestAccessToken@158(MessageText@1000 : Text;AccessToken@1001 : Text;RefreshToken@1002 : Text);
+    BEGIN
+      Assert.AreEqual(AuthorizationFailedTxt,MessageText,'');
+      Assert.AreEqual('',AccessToken,'');
+      Assert.AreEqual('',RefreshToken,'');
+    END;
+
+    LOCAL PROCEDURE VerifyFailureResponseOnRefreshAccessToken@176(MessageText@1000 : Text;AccessToken@1001 : Text;RefreshToken@1002 : Text);
+    BEGIN
+      Assert.AreEqual(RefreshFailedTxt,MessageText,'');
+      Assert.AreEqual('',AccessToken,'');
+      Assert.AreEqual('',RefreshToken,'');
+    END;
+
+    LOCAL PROCEDURE VerifyRequestJsonOnInvokeRequest@109();
+    VAR
+      JSONMgt@1003 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(GetNameValueBuffer_JsonRequest),'');
+      VerifyRequestJson(JSONMgt.GetValue('Content'));
+    END;
+
+    LOCAL PROCEDURE VerifyResponseJsonOnInvokeRequest@75(ResponseJson@1002 : Text);
+    VAR
+      JSONMgt@1003 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(ResponseJson),'');
+      VerifyResponseJson(JSONMgt.GetValue('Content'));
+    END;
+
+    LOCAL PROCEDURE VerifyRequestJson@97(SourceJsonString@1001 : Text);
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(SourceJsonString),'');
+      Assert.AreEqual('RequestValue1',JSONMgt.GetValue('RequestName1'),'');
+      Assert.AreEqual('RequestValue2',JSONMgt.GetValue('RequestName2'),'');
+    END;
+
+    LOCAL PROCEDURE VerifyResponseJson@98(SourceJsonString@1001 : Text);
+    VAR
+      JSONMgt@1000 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(SourceJsonString),'');
+      Assert.AreEqual('ResponseValue1',JSONMgt.GetValue('ResponseName1'),'');
+      Assert.AreEqual('ResponseValue2',JSONMgt.GetValue('ResponseName2'),'');
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLog@171(OAuth20Setup@1000 : Record 1140;ExpectedStatusBool@1002 : Boolean;ExpectedDescription@1005 : Text[250];ExpectedActivityMessage@1003 : Text[250]);
+    VAR
+      ActivityLog@1001 : Record 710;
+      ExpectedStatusOption@1004 : Option;
+    BEGIN
+      OAuth20Setup.FIND;
+      IF ExpectedStatusBool THEN
+        ExpectedStatusOption := ActivityLog.Status::Success
+      ELSE
+        ExpectedStatusOption := ActivityLog.Status::Failed;
+
+      WITH ActivityLog DO BEGIN
+        GET(OAuth20Setup."Activity Log ID");
+        TESTFIELD(Status,ExpectedStatusOption);
+        TESTFIELD(Context,STRSUBSTNO('OAuth 2.0 %1',OAuth20Setup.Code));
+        TESTFIELD(Description,ExpectedDescription);
+        TESTFIELD("Activity Message",ExpectedActivityMessage);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLogWithBlankedDetails@60(OAuth20Setup@1000 : Record 1140);
+    VAR
+      ActivityLog@1002 : Record 710;
+    BEGIN
+      OAuth20Setup.FIND;
+      WITH ActivityLog DO BEGIN
+        GET(OAuth20Setup."Activity Log ID");
+        CALCFIELDS("Detailed Info");
+        Assert.IsFalse("Detailed Info".HASVALUE,'');
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLogWithRequestAndResponseDetails@91(OAuth20Setup@1000 : Record 1140;ExpectedMethod@1001 : Text);
+    VAR
+      JSONMgt@1004 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(ReadHttpLogDetails(OAuth20Setup)),'');
+      Assert.AreEqual(ExpectedMethod,JSONMgt.GetValue('Request.Method'),'');
+      VerifyRequestJson(JSONMgt.GetValue('Request.Content'));
+      VerifyResponseJson(JSONMgt.GetValue('Response.Content'));
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLogWithOnlyRequestDetails@114(OAuth20Setup@1000 : Record 1140;ExpectedMethod@1001 : Text);
+    VAR
+      JSONMgt@1004 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(ReadHttpLogDetails(OAuth20Setup)),'');
+      Assert.AreEqual(ExpectedMethod,JSONMgt.GetValue('Request.Method'),'');
+      Assert.AreEqual('',JSONMgt.GetValue('Response.Content'),'');
+      VerifyRequestJson(JSONMgt.GetValue('Request.Content'));
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLogWithOnlyResponseDetails@115(OAuth20Setup@1000 : Record 1140;ExpectedMethod@1001 : Text);
+    VAR
+      JSONMgt@1004 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(ReadHttpLogDetails(OAuth20Setup)),'');
+      Assert.AreEqual(ExpectedMethod,JSONMgt.GetValue('Request.Method'),'');
+      Assert.AreEqual('',JSONMgt.GetValue('Request.Content'),'');
+      VerifyResponseJson(JSONMgt.GetValue('Response.Content'));
+    END;
+
+    LOCAL PROCEDURE VerifyHttpLogWithBlankedRequestAndResponseDetails@134(OAuth20Setup@1000 : Record 1140;ExpectedMethod@1001 : Text);
+    VAR
+      JSONMgt@1004 : Codeunit 5459;
+    BEGIN
+      Assert.IsTrue(JSONMgt.InitializeFromString(ReadHttpLogDetails(OAuth20Setup)),'');
+      Assert.AreEqual(ExpectedMethod,JSONMgt.GetValue('Request.Method'),'');
+      Assert.AreEqual('',JSONMgt.GetValue('Request.Content'),'');
+      Assert.AreEqual('',JSONMgt.GetValue('Response.Content'),'');
+    END;
+
+    [EventSubscriber(Codeunit,1140,OnBeforeCreateJsonRequest)]
+    LOCAL PROCEDURE OnBeforeCreateJsonRequest@5(VAR RequestJson@1000 : Text);
+    VAR
+      JSONMgt@1001 : Codeunit 5459;
+    BEGIN
+      JSONMgt.InitializeObject(RequestJson);
+      JSONMgt.AddJson('Test',CreateTestRequestJson);
+      RequestJson := JSONMgt.WriteObjectToString;
+    END;
+
+    [EventSubscriber(Codeunit,1297,OnBeforeInvokeTestJSONRequest)]
+    LOCAL PROCEDURE OnBeforeInvokeTestJSONRequest@6(VAR Result@1000 : Boolean;RequestJson@1001 : Text;VAR ResponseJson@1002 : Text;VAR HttpError@1003 : Text);
+    BEGIN
+      SetNameValueBuffer_JsonRequest(RequestJson);
+      EVALUATE(Result,GetNameValueBuffer_Result);
+      HttpError := GetNameValueBuffer_HttpError;
+      ResponseJson := GetNameValueBuffer_JsonResponse;
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendNotificationHandler@4(VAR TheNotification@1000 : Notification) : Boolean;
+    VAR
+      DummyOAuth20Setup@1001 : Record 1140;
+    BEGIN
+      LibraryVariableStorage.Enqueue(TheNotification.MESSAGE);
+      LibraryVariableStorage.Enqueue(TheNotification.GETDATA(DummyOAuth20Setup.FIELDNAME(Code)));
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@46(Message@1000 : Text[1024]);
+    BEGIN
+      LibraryVariableStorage.Enqueue(Message);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@15(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := LibraryVariableStorage.DequeueBoolean;
+      LibraryVariableStorage.Enqueue(Question);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DataEncryptionManagement_MPH@29(VAR DataEncryptionMgt@1000 : TestPage 9905);
+    BEGIN
+    END;
+
+    [HyperlinkHandler]
+    PROCEDURE HyperlinkHandler@32(Message@1000 : Text[1024]);
+    BEGIN
+      LibraryVariableStorage.Enqueue(Message);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE HttpLog_MPH@59(VAR ActivityLog@1000 : TestPage 710);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ActivityLog.FILTER.GETFILTER("Record ID"));
+      LibraryVariableStorage.Enqueue(ActivityLog.Context.VALUE);
+      LibraryVariableStorage.Enqueue(ActivityLog.Description.VALUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

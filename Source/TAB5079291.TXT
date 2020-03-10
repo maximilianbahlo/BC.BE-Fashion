@@ -1,0 +1,1494 @@
+﻿OBJECT Table 5079291 Distribution Header Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=08:46:36;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Allocation Type,No.,Item No.,Item Description;
+    OnInsert=VAR
+               SalesHeader_LT@1117300000 : Record 36;
+             BEGIN
+               FashionSetup_GT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD(FashionSetup_GT."Sales Distribution");
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Sales Distribution",xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               "Distribution Option" := FashionSetup_GT."Default Distribution Option";
+
+               IF SalesHeader_LT.GET("Document Type","Document No.") AND (SalesHeader_LT."Location Code" <> '') THEN
+                 "Distribute from Location Code" := SalesHeader_LT."Location Code"
+               ELSE
+                 IF "Allocation Type" IN ["Allocation Type"::Inventory,"Allocation Type"::Receivable] THEN
+                   "Distribute from Location Code" := FashionSetup_GT."Central Warehouse Retail";
+
+               IF ("Sell-to Customer No." = '') AND SalesHeader_LT.GET("Document Type","Document No.") THEN
+                 "Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
+             END;
+
+    OnDelete=VAR
+               DistributionLineSale_LT@1119402001 : Record 5079292;
+               SalesHead_LT@1119402002 : Record 36;
+               ExistOrders_L@1119402000 : Boolean;
+               Text001_L@1119402003 : TextConst 'DEU=Löschung nicht möglich, da  Aufträge erstellt wurden.;ENU=Modify not allowed, orders are created.';
+             BEGIN
+               ExistOrders_L := FALSE;
+               SalesHead_LT.RESET;
+               SalesHead_LT.SETRANGE("Document Type",SalesHead_LT."Document Type"::Order);
+               DistributionLineSale_LT.RESET;
+               DistributionLineSale_LT.SETRANGE("Distribution No.","No.");
+               DistributionLineSale_LT.SETRANGE("Order Created",TRUE);
+               IF DistributionLineSale_LT.FINDSET THEN REPEAT
+                 SalesHead_LT.SETRANGE(SalesHead_LT."No.",DistributionLineSale_LT."Order No.");
+                 IF NOT SalesHead_LT.ISEMPTY THEN
+                   ExistOrders_L := TRUE;
+               UNTIL ExistOrders_L OR (DistributionLineSale_LT.NEXT = 0);
+               IF ExistOrders_L THEN
+                 ERROR(Text001_L);
+
+               DistributionLine_GT.SETRANGE("Distribution No.","No.");
+               DistributionLine_GT.DELETEALL;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079201_G);
+             END;
+
+    CaptionML=[DEU=Verteilungskopf Verkauf;
+               ENU=Distribution Header Sale];
+    LookupPageID=Page5079291;
+    DrillDownPageID=Page5079291;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Allocation Type     ;Option        ;CaptionML=[DEU=Verteilungsart;
+                                                              ENU=Allocation Type];
+                                                   OptionCaptionML=[DEU=Bestand,Verkauf;
+                                                                    ENU=Inventory,Receivable];
+                                                   OptionString=Inventory,Receivable;
+                                                   Editable=No }
+    { 2   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Distributions);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                SizeRunAssi_LT@1000 : Record 5079206;
+                                                                ColourAssi_LT@1001 : Record 5079216;
+                                                              BEGIN
+                                                                IF ("Item No." <> '') AND
+                                                                  ("Allocation Type" IN  ["Allocation Type"::Inventory,"Allocation Type"::Receivable])
+                                                                THEN BEGIN
+                                                                  Item_GT.GET("Item No.");
+                                                                  SizeRunAssi_LT.RESET;
+                                                                  SizeRunAssi_LT.SETRANGE("Item No.","Item No.");
+                                                                  IF SizeRunAssi_LT.FIND('-') AND (SizeRunAssi_LT.NEXT = 0) THEN
+                                                                    VALIDATE("Size Run",SizeRunAssi_LT."Size Run");
+                                                                  ColourAssi_LT.RESET;
+                                                                  ColourAssi_LT.SETRANGE("Item No.","Item No.");
+                                                                  IF ColourAssi_LT.FIND('-') AND (ColourAssi_LT.NEXT = 0) THEN
+                                                                    VALIDATE(Colour,ColourAssi_LT."Colour Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   Editable=No }
+    { 5   ;   ;Distribute %        ;Decimal       ;InitValue=100;
+                                                   OnValidate=BEGIN
+                                                                IF "Distribute %" <> xRec."Distribute %" THEN BEGIN
+                                                                  CASE "Allocation Type" OF
+                                                                    "Allocation Type"::Inventory : DistributionLine_GT.CreateInventoryLine(Rec);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verteilen %;
+                                                              ENU=Distribute %] }
+    { 6   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Editable=No }
+    { 7   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35;
+                                                   Editable=No }
+    { 8   ;   ;Distribute from Location Code;Code10;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Zu verteilen aus Lagerortcode;
+                                                              ENU=Distribute from Location Code];
+                                                   Editable=No }
+    { 9   ;   ;Inventory Filter    ;Text250       ;CaptionML=[DEU=Lagerfilter;
+                                                              ENU=Inventory Filter] }
+    { 10  ;   ;Shipment Date       ;Date          ;OnValidate=BEGIN
+                                                                CheckIfOrdersCreated(Rec);
+
+                                                                UpdateDistributionLines(FIELDCAPTION("Shipment Date"),FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Warenausgangsdatum;
+                                                              ENU=Shipment Date] }
+    { 21  ;   ;Qty. of Proposal Lines;Integer     ;InitValue=2;
+                                                   CaptionML=[DEU=Anzahl Mengenvorschlagszeilen;
+                                                              ENU=Qty. Of Proposal Lines] }
+    { 23  ;   ;Distribution Option ;Option        ;InitValue=Ranking;
+                                                   OnValidate=BEGIN
+                                                                CASE "Distribution Option" OF
+                                                                  "Distribution Option"::Proposal :
+                                                                    BEGIN
+                                                                      "Qty. of Proposal Lines" := 2;
+                                                                    END;
+                                                                  "Distribution Option"::"Packing Unit" :
+                                                                    BEGIN
+                                                                      "Qty. of Proposal Lines" := 0;
+                                                                    END;
+                                                                  "Distribution Option"::Ranking :
+                                                                    BEGIN
+                                                                      "Qty. of Proposal Lines" := 0;
+                                                                    END;
+                                                                END;
+
+                                                                IF "Distribution Option" <> xRec."Distribution Option" THEN BEGIN
+                                                                  CASE "Allocation Type" OF
+                                                                    "Allocation Type"::Inventory : DistributionLine_GT.CreateInventoryLine(Rec);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verteiloption;
+                                                              ENU=Distribution Option];
+                                                   OptionCaptionML=[DEU=Mengenvorschlag,Packungseinheit,Wichtung;
+                                                                    ENU=Proposal,Packing Unit,Ranking];
+                                                   OptionString=Proposal,Packing Unit,Ranking }
+    { 25  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbezeichnung;
+                                                              ENU=Item Description];
+                                                   Description=BEDAV USC 22.07.15 Text30 => Text50;
+                                                   Editable=No }
+    { 26  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 66  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 100 ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Editable=No }
+    { 101 ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   OnValidate=VAR
+                                                                SalesHeader_LT@1117300000 : Record 36;
+                                                              BEGIN
+                                                                IF ("Document No." <> '') AND (NOT SalesHeader_LT.GET("Document Type","Document No.")) THEN
+                                                                  ERROR(Text5079206_G,FORMAT("Document Type"),"Document No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 102 ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
+                                                                SalesHeader_LT@1117300000 : Record 36;
+                                                              BEGIN
+                                                                IF "Sell-to Customer No." <> '' THEN BEGIN
+                                                                  SalesHeader_LT.GET("Document Type","Document No.");
+                                                                  SalesHeader_LT.TESTFIELD("Sell-to Customer No.","Sell-to Customer No.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.];
+                                                   Editable=No }
+    { 103 ;   ;Item Allocation Type;Option        ;OnValidate=VAR
+                                                                LotHead_LT@1119402000 : Record 5079211;
+                                                              BEGIN
+                                                                IF "Item Allocation Type" = "Item Allocation Type"::Lot THEN BEGIN
+                                                                  LotHead_LT.RESET;
+                                                                  LotHead_LT.SETRANGE("Item No.","Item No.");
+                                                                  IF LotHead_LT.ISEMPTY THEN
+                                                                    ERROR(Text5079210_G,"Item No.");
+                                                                END;
+
+                                                                IF "Item Allocation Type" <> xRec."Item Allocation Type" THEN BEGIN
+                                                                  CheckIfOrdersCreated(Rec);
+                                                                  DelLinesOtherItemAllocType(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelverteilungsart;
+                                                              ENU=Item Allocation Type];
+                                                   OptionCaptionML=[DEU=Größe,Lot;
+                                                                    ENU=Size,Lot];
+                                                   OptionString=Size,Lot,Branch }
+    { 104 ;   ;Contract Quantity   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Vorgabemenge beachten;
+                                                              ENU=Contract Quantity] }
+    { 106 ;   ;Item No. 2          ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."No. 2" WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2];
+                                                   Editable=No }
+    { 107 ;   ;Orders created      ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Distribution Line Sale" WHERE (Allocation Type=FIELD(Allocation Type),
+                                                                                                     Distribution No.=FIELD(No.),
+                                                                                                     Order Created=FILTER(Yes)));
+                                                   CaptionML=[DEU=Aufträge erstellt;
+                                                              ENU=Orders created];
+                                                   Editable=No }
+    { 108 ;   ;Sell-to Customer Name;Text50       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Verk. an Deb. Name;
+                                                              ENU=Sell-to Customer Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Allocation Type,Document Type,Document No.,Item No.,Colour,Size Run }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      DistributionHeader_GT@1117300000 : Record 5079291;
+      DistributionLine_GT@1117300001 : Record 5079292;
+      FashionSetup_GT@1117300002 : Record 5079200;
+      Item_GT@1007 : Record 27;
+      DistribHeader_GT@1117300013 : Record 5079291;
+      TempItem_GT@1117300006 : TEMPORARY Record 27;
+      TempSizeRun_GT@1117300008 : TEMPORARY Record 5079206;
+      TempColour_GT@1117300009 : TEMPORARY Record 5079216;
+      TempSize_GT@1117300010 : TEMPORARY Record 5079208;
+      SizeCode_G@1117300011 : ARRAY [30] OF Code[10];
+      NextLineNo_G@1117300012 : Integer;
+      InventoryQty_G@1117300014 : ARRAY [3,30] OF Decimal;
+      AssignedTo_G@1117300015 : Integer;
+      LotCode_G@1117300019 : ARRAY [30] OF Code[10];
+      NoSeriesMgmt_GC@1002 : Codeunit 396;
+      Text5079201_G@1004 : TextConst 'DEU=Umbenennen nicht möglich.;ENU=Rename not allowed.';
+      Text5079204_G@1117300004 : TextConst 'DEU=Sie haben das Feld %1 geändert.\\;ENU=You have modified %1.\\';
+      Text5079205_G@1117300003 : TextConst 'DEU=Möchten Sie die Zeilen aktualisieren?;ENU=Do you want to update the lines?';
+      Text5079206_G@1117300005 : TextConst 'DEU=Den Verkaufsbeleg %1 %2 gibt es nicht.;ENU=Sales Document %1 %2 does not exist.';
+      Text5079208_G@1117300017 : TextConst 'DEU=Aufträge anlegen \ Filiale #1#### Zeile #2######;ENU=Create Orders \ Branch #1#### Line #2######';
+      Text5079210_G@1119402000 : TextConst 'DEU=Artikel %1 hat keine Lots.;ENU=Item %1 does not have lots.';
+
+    PROCEDURE AssistEdit@5079200(OldDistributionHeader_PT@1000 : Record 5079291) : Boolean;
+    BEGIN
+      WITH DistributionHeader_GT DO BEGIN
+        DistributionHeader_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD(Distributions);
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions,OldDistributionHeader_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD(Distributions);
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := DistributionHeader_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE DistributionLinesExist@3() : Boolean;
+    VAR
+      DistributionLine_LT@1117300000 : Record 5079292;
+    BEGIN
+      DistributionLine_LT.RESET;
+      DistributionLine_LT.SETRANGE("Allocation Type","Allocation Type");
+      DistributionLine_LT.SETRANGE("Distribution No.","No.");
+      EXIT(DistributionLine_LT.FIND('-'));
+    END;
+
+    PROCEDURE UpdateDistributionLines@15(ChangedFieldName_P@1000 : Text[100];AskQuestion_P@1001 : Boolean);
+    VAR
+      DistributionLine_LT@1117300000 : Record 5079292;
+      Question_L@1002 : Text[250];
+      UpdateLines_L@1003 : Boolean;
+    BEGIN
+      IF DistributionLinesExist AND AskQuestion_P THEN BEGIN
+        Question_L := STRSUBSTNO(
+          Text5079204_G +
+          Text5079205_G,ChangedFieldName_P);
+        IF NOT DIALOG.CONFIRM(Question_L,TRUE) THEN
+          EXIT
+        ELSE
+          UpdateLines_L := TRUE;
+      END;
+      IF DistributionLinesExist THEN BEGIN
+        DistributionLine_LT.LOCKTABLE;
+        MODIFY;
+
+        DistributionLine_LT.RESET;
+        DistributionLine_LT.SETRANGE("Allocation Type","Allocation Type");
+        DistributionLine_LT.SETRANGE("Distribution No.","No.");
+        IF DistributionLine_LT.FIND('-') THEN
+          REPEAT
+            CASE ChangedFieldName_P OF
+              FIELDCAPTION("Shipment Date") :
+                IF DistributionLine_LT."Item No." <> '' THEN
+                  DistributionLine_LT.VALIDATE("Shipment Date","Shipment Date");
+            END;
+            DistributionLine_LT.MODIFY(FALSE);
+          UNTIL DistributionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateDistributionTypeSize@1117300001(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      DistributionLine_LT@1117300002 : Record 5079292;
+    BEGIN
+      AssignedTo_G := 0;
+      DistribHeader_GT := DistribHead_PT;  // keine Änderung an Variable "DistribHeader_GT" vornehmen, nur zum Vergleich
+      DeleteLine(DistribHead_PT);
+      GetItem(DistribHead_PT);
+      IF TempItem_GT.FIND('-') THEN REPEAT
+        // Create Item Line
+        PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Item);
+        DistributionLine_LT.Description := '';
+        DistributionLine_LT."Size Run" := '';
+        DistributionLine_LT.Colour := '';
+        DistributionLine_LT.MODIFY;
+
+        IF TempSizeRun_GT.FIND('-') THEN REPEAT
+          AssignedTo_G += 1;
+          FillSizeRun(TempSizeRun_GT);
+
+          // Größengangzeile errichten
+          PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::"Size Run");
+          DistributionLine_LT.Colour := '';
+          DistributionLine_LT.MODIFY;
+          FillSizeRunLine(DistributionLine_LT);
+
+          // Ausgangsblock errichten (Bestand, Verteilen, Zurückhalten, Restmenge)
+          FillOutboundLine(DistribHead_PT);
+
+          // FillialenZeilen errichten
+          FillBranchLine(DistribHead_PT);
+        UNTIL TempSizeRun_GT.NEXT = 0;
+      UNTIL TempItem_GT.NEXT = 0;
+    END;
+
+    PROCEDURE GetItem@1117300002(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      SalesHeader_LT@1117300003 : Record 36;
+      SalesLine_LT@1117300001 : Record 37;
+      Item_LT@1117300002 : Record 27;
+      SizeRun_LT@1117300004 : Record 5079206;
+      Colours_LT@1117300005 : Record 5079216;
+    BEGIN
+      CLEAR(TempItem_GT);
+      TempItem_GT.DELETEALL;
+      IF Item_LT.GET(DistribHead_PT."Item No.") THEN BEGIN
+        TempItem_GT := Item_LT;
+        TempItem_GT.INSERT;
+      END;
+
+      CLEAR(TempColour_GT);
+      TempColour_GT.DELETEALL;
+      IF Colours_LT.GET(DistribHead_PT."Item No.",DistribHead_PT.Colour) THEN BEGIN
+        TempColour_GT := Colours_LT;
+        TempColour_GT.INSERT;
+      END;
+
+      CASE DistribHead_PT."Allocation Type" OF
+        DistribHead_PT."Allocation Type"::Inventory:
+        BEGIN
+          CLEAR(TempSizeRun_GT);
+          TempSizeRun_GT.DELETEALL;
+          IF SizeRun_LT.GET(DistribHead_PT."Size Run",DistribHead_PT."Item No.") THEN BEGIN
+            TempSizeRun_GT := SizeRun_LT;
+            TempSizeRun_GT.INSERT;
+          END;
+        END;
+        DistribHead_PT."Allocation Type"::Receivable:
+        BEGIN
+          IF SalesHeader_LT.GET(DistribHead_PT."Document Type",DistribHead_PT."Document No.") THEN BEGIN
+            CLEAR(TempSizeRun_GT);
+            TempSizeRun_GT.DELETEALL;
+
+            SalesLine_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+            SalesLine_LT.SETRANGE("Document No.",SalesHeader_LT."No.");
+            SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+            SalesLine_LT.SETRANGE("No.",DistribHead_PT."Item No.");
+            IF SalesLine_LT.FIND('-') THEN
+              REPEAT
+                IF SizeRun_LT.GET(SalesLine_LT."Size Run",SalesLine_LT."No.") THEN BEGIN
+                  TempSizeRun_GT := SizeRun_LT;
+                  IF TempSizeRun_GT.INSERT THEN;
+                END;
+              UNTIL SalesLine_LT.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillSizeRunLine@1117300003(VAR DistribLine_PT@1117300000 : Record 5079292);
+    VAR
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+      i_L@1117300001 : Integer;
+      k_L@1119402000 : Integer;
+    BEGIN
+      DistribLine_PT.SETRECFILTER;
+      CLEAR(RecRef_LTR);
+      RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+      RecRef_LTR.GETTABLE(DistribLine_PT);
+      RecRef_LTR.FIND('-');
+      k_L := 0;
+      FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                 DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+      DO BEGIN
+        k_L := k_L + 1;
+        FieldRef_L := RecRef_LTR.FIELD(i_L);
+        FieldRef_L.VALUE(FORMAT(SizeCode_G[k_L]));
+      END;
+
+      RecRef_LTR.MODIFY;
+      RecRef_LTR.CLOSE;
+      DistribLine_PT.RESET;
+    END;
+
+    PROCEDURE FillLotLine@1117300010(VAR DistribLine_PT@1117300000 : Record 5079292);
+    VAR
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+      i_L@1117300001 : Integer;
+      k_L@1119402000 : Integer;
+    BEGIN
+      DistribLine_PT.SETRECFILTER;
+      CLEAR(RecRef_LTR);
+      RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+      RecRef_LTR.GETTABLE(DistribLine_PT);
+      RecRef_LTR.FIND('-');
+      k_L := 0;
+      FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                 DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+      DO BEGIN
+        k_L := k_L + 1;
+        FieldRef_L := RecRef_LTR.FIELD(i_L);
+        FieldRef_L.VALUE(FORMAT(LotCode_G[k_L]));
+      END;
+
+      RecRef_LTR.MODIFY;
+      RecRef_LTR.CLOSE;
+      DistribLine_PT.RESET;
+    END;
+
+    PROCEDURE FillOutboundLine@1117300013(DistribHead_PT@1119402004 : Record 5079291);
+    VAR
+      DistributionLine_LT@1117300001 : Record 5079292;
+      Text001_L@1119402000 : TextConst 'DEU=Blockauftragsmenge;ENU=Block Order Qty.';
+      Text002_L@1119402001 : TextConst 'DEU=Abrufmenge;ENU=Called Qty.';
+      Text003_L@1119402003 : TextConst 'DEU=Blockauftrags-Lotmenge;ENU=Order Qty. /Lots';
+      Text004_L@1119402002 : TextConst 'DEU=AbrufLotmenge;ENU=Called Lot Qty.';
+    BEGIN
+      // für die Zeilenart: Bestand, Verteilen, Zurückhalten, Restmenge
+
+      // Bestand Zeile errichten
+      PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Inventory);
+      IF DistribHead_PT."Item Allocation Type" <> DistribHead_PT."Item Allocation Type"::Lot THEN
+        DistributionLine_LT.Description := Text001_L
+      ELSE
+        DistributionLine_LT.Description := Text003_L;
+
+      DistributionLine_LT.MODIFY;
+      FillInventoryLine(DistributionLine_LT);
+
+      // Verteilen Zeile errichten
+      PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Distribute);
+      IF DistribHead_PT."Item Allocation Type" <> DistribHead_PT."Item Allocation Type"::Lot THEN
+        DistributionLine_LT.Description := Text002_L
+      ELSE
+        DistributionLine_LT.Description := Text004_L;
+      DistributionLine_LT.MODIFY;
+      FillDistribQtyLine(DistributionLine_LT);
+
+      // Restmenge Zeile errichten
+      PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Rest);
+      FillDistribQtyLine(DistributionLine_LT);
+
+      // Leere Zeile errichten
+      PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::" ");
+    END;
+
+    PROCEDURE FillInventoryLine@1117300007(VAR DistribLine_PT@1117300000 : Record 5079292);
+    VAR
+      SalesLine_LT@1117300001 : Record 37;
+      Item_LT@1117300005 : Record 27;
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldRef_L@1117300004 : FieldRef;
+      i_L@1117300002 : Integer;
+      k_L@1119402000 : Integer;
+    BEGIN
+      CASE DistribHeader_GT."Allocation Type" OF
+        DistribHeader_GT."Allocation Type"::Inventory:
+          IF (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Size) OR
+          (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch)
+          THEN BEGIN
+            CLEAR(RecRef_LTR);
+            RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+            RecRef_LTR.GETTABLE(DistribLine_PT);
+            RecRef_LTR.FIND('-');
+            Item_LT.RESET;
+            IF Item_LT.GET(DistribHeader_GT."Item No.") THEN BEGIN
+              Item_LT.SETRANGE("Location Filter",DistribHeader_GT."Distribute from Location Code");
+              Item_LT.SETRANGE("Size Run Filter",DistribHeader_GT."Size Run");
+              Item_LT.SETRANGE("Colour Filter",DistribHeader_GT.Colour);
+              FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                         DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+              DO BEGIN
+                FieldRef_L := RecRef_LTR.FIELD(i_L);
+                Item_LT.SETRANGE("Sizes Filter",SizeCode_G[i_L]);
+                Item_LT.CALCFIELDS(Inventory);
+                IF Item_LT.Inventory <> 0 THEN
+                  FieldRef_L.VALUE(FORMAT(Item_LT.Inventory));
+                InventoryQty_G[1,i_L] := Item_LT.Inventory;
+              END;
+            END;
+            RecRef_LTR.MODIFY;
+            RecRef_LTR.CLOSE;
+            DistribLine_PT.RESET;
+          END ELSE BEGIN
+            // MengenBestand Lot ermitteln
+            CLEAR(RecRef_LTR);
+            RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+            RecRef_LTR.GETTABLE(DistribLine_PT);
+            RecRef_LTR.FIND('-');
+            Item_LT.RESET;
+            IF Item_LT.GET(DistribHeader_GT."Item No.") THEN BEGIN
+              Item_LT.SETRANGE("Location Filter",DistribHeader_GT."Distribute from Location Code");
+              Item_LT.SETRANGE("Size Run Filter",DistribHeader_GT."Size Run");
+              Item_LT.SETRANGE("Colour Filter",DistribHeader_GT.Colour);
+
+              FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                         DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+              DO BEGIN
+                FieldRef_L := RecRef_LTR.FIELD(i_L);
+                Item_LT.SETRANGE("Sizes Filter",SizeCode_G[i_L]);
+                Item_LT.CALCFIELDS(Inventory);
+                IF Item_LT.Inventory <> 0 THEN
+                  FieldRef_L.VALUE(FORMAT(Item_LT.Inventory));
+                InventoryQty_G[1,i_L] := Item_LT.Inventory;
+              END;
+            END;
+            RecRef_LTR.MODIFY;
+            RecRef_LTR.CLOSE;
+            DistribLine_PT.RESET;
+          END;
+        DistribHeader_GT."Allocation Type"::Receivable:
+          IF (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Size) OR
+          (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch)
+          THEN BEGIN
+            CLEAR(SalesLine_LT);
+            CLEAR(InventoryQty_G);
+            DistribLine_PT.SETRECFILTER;
+            CLEAR(RecRef_LTR);
+            RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+            RecRef_LTR.GETTABLE(DistribLine_PT);
+            RecRef_LTR.FIND('-');
+
+            SalesLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,Colour,"Lot Code",
+                                       "Location Code","Shipment Date");
+            SalesLine_LT.SETRANGE("Document Type",DistribHeader_GT."Document Type");
+            SalesLine_LT.SETRANGE("Document No.",DistribHeader_GT."Document No.");
+            SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+            SalesLine_LT.SETRANGE("No.",TempItem_GT."No.");
+            SalesLine_LT.SETRANGE("Size Run",TempSizeRun_GT."Size Run");
+            SalesLine_LT.SETRANGE(Colour,TempColour_GT."Colour Code");
+            k_L := 0;
+            FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                       DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+            DO BEGIN
+              k_L := k_L + 1;
+              SalesLine_LT.SETRANGE(Size,SizeCode_G[k_L]);
+              IF SalesLine_LT.FIND('-') THEN BEGIN
+                REPEAT
+                  InventoryQty_G[1,k_L] += SalesLine_LT.Quantity;
+                UNTIL SalesLine_LT.NEXT = 0;
+
+                FieldRef_L := RecRef_LTR.FIELD(i_L);
+                IF InventoryQty_G[1,k_L] <> 0 THEN
+                  FieldRef_L.VALUE(FORMAT(InventoryQty_G[1,k_L]));
+              END;
+            END;
+            RecRef_LTR.MODIFY;
+            RecRef_LTR.CLOSE;
+            DistribLine_PT.RESET;
+          END ELSE BEGIN
+            // Mengenbestand Lot ermitteln
+            CLEAR(SalesLine_LT);
+            CLEAR(InventoryQty_G);
+            DistribLine_PT.SETRECFILTER;
+            CLEAR(RecRef_LTR);
+            RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+            RecRef_LTR.GETTABLE(DistribLine_PT);
+            RecRef_LTR.FIND('-');
+
+            SalesLine_LT.SETCURRENTKEY("Document Type",Type,"No.","Size Run",Colour,"Shipment Date","Document No.");
+            SalesLine_LT.SETRANGE("Document Type",DistribHeader_GT."Document Type");
+            SalesLine_LT.SETRANGE("Document No.",DistribHeader_GT."Document No.");
+            SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+            SalesLine_LT.SETRANGE("No.",TempItem_GT."No.");
+            k_L := 0;
+            FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                       DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+            DO BEGIN
+              k_L := k_L + 1;
+              SalesLine_LT.SETRANGE("Lot Code",LotCode_G[k_L]);
+              IF SalesLine_LT.FIND('-') THEN BEGIN
+                InventoryQty_G[1,k_L] := SalesLine_LT."Lot Quantity";
+                FieldRef_L := RecRef_LTR.FIELD(i_L);
+                IF InventoryQty_G[1,k_L] <> 0 THEN
+                  FieldRef_L.VALUE(FORMAT(InventoryQty_G[1,k_L]));
+              END;
+            END;
+            RecRef_LTR.MODIFY;
+            RecRef_LTR.CLOSE;
+            DistribLine_PT.RESET;
+          END;
+      END;
+    END;
+
+    PROCEDURE FillDistribQtyLine@1117300020(VAR DistribLine_PT@1117300000 : Record 5079292);
+    VAR
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+      i_L@1117300001 : Integer;
+      k_L@1119402000 : Integer;
+    BEGIN
+      DistribLine_PT.SETRECFILTER;
+      CLEAR(RecRef_LTR);
+      RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+      RecRef_LTR.GETTABLE(DistribLine_PT);
+      RecRef_LTR.FIND('-');
+      k_L := 0;
+      IF DistribHeader_GT."Distribute %" = 0 THEN
+        DistribHeader_GT."Distribute %" := 100;
+      FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                 DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+      DO BEGIN
+        k_L := k_L + 1;
+        InventoryQty_G[2,k_L] := ROUND(InventoryQty_G[1,k_L]*DistribHeader_GT."Distribute %"/100,1);
+        IF InventoryQty_G[2,k_L] <> 0 THEN BEGIN
+          FieldRef_L := RecRef_LTR.FIELD(i_L);
+          FieldRef_L.VALUE(FORMAT(InventoryQty_G[2,k_L]));
+        END;
+      END;
+      RecRef_LTR.MODIFY;
+      RecRef_LTR.CLOSE;
+      DistribLine_PT.RESET;
+    END;
+
+    PROCEDURE FillRestQtyLine@1117300021(VAR DistribLine_PT@1117300000 : Record 5079292);
+    VAR
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+      i_L@1117300001 : Integer;
+      k_L@1119402000 : Integer;
+    BEGIN
+      DistribLine_PT.SETRECFILTER;
+      CLEAR(RecRef_LTR);
+      RecRef_LTR.OPEN(DATABASE::"Distribution Line Sale");
+      RecRef_LTR.GETTABLE(DistribLine_PT);
+      RecRef_LTR.FIND('-');
+      k_L := 0;
+      FOR i_L := DistribLine_PT.FIELDNO(DistribLine_PT."Field 1") TO
+                 DistribLine_PT.FIELDNO(DistribLine_PT."Field 30")
+      DO BEGIN
+        k_L := k_L + 1;
+        InventoryQty_G[3,k_L] := InventoryQty_G[1,k_L] - InventoryQty_G[2,k_L];
+        IF InventoryQty_G[3,k_L] <> 0 THEN BEGIN
+          FieldRef_L := RecRef_LTR.FIELD(i_L);
+          FieldRef_L.VALUE(FORMAT(InventoryQty_G[3,k_L]));
+        END;
+      END;
+      RecRef_LTR.MODIFY;
+      RecRef_LTR.CLOSE;
+      DistribLine_PT.RESET;
+    END;
+
+    PROCEDURE FillBranchLine@1117300024(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      CustHeadquarter_LT@1117300001 : Record 18;
+      CustBranch_LT@1117300002 : Record 18;
+      DistributionLine_LT@1117300003 : Record 5079292;
+      Text001_L@1119402000 : TextConst 'DEU=Filialnr:;ENU=Branch No.:';
+    BEGIN
+      // BEDAV DAN #790 ..
+      //IF CustHeadquarter_LT.GET(DistribHead_PT."Sell-to Customer No.") THEN
+      //  CustHeadquarter_LT.TESTFIELD("No.",CustHeadquarter_LT."Head Establishment");
+      CustHeadquarter_LT.GET(DistribHead_PT."Sell-to Customer No.");
+      IF CustHeadquarter_LT."Head Establishment" = '' THEN BEGIN
+        PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Branch);
+        DistributionLine_LT."Branch No." := CustHeadquarter_LT."No.";
+        DistributionLine_LT.Description := CustHeadquarter_LT.Name + ',  ' + CustHeadquarter_LT.City;
+        IF CustHeadquarter_LT."Branch No." <> '' THEN
+          DistributionLine_LT."Description 2" := Text001_L + ' '+ FORMAT(CustHeadquarter_LT."Branch No.") + ' ' + CustHeadquarter_LT."Name 2"
+        ELSE
+          DistributionLine_LT."Description 2" := CustHeadquarter_LT."Name 2";
+        DistributionLine_LT.MODIFY;
+      END ELSE BEGIN
+      // ..BEDAV DAN #790
+        CustHeadquarter_LT.TESTFIELD("No.",CustHeadquarter_LT."Head Establishment");
+
+        CustBranch_LT.RESET;
+        CustBranch_LT.SETCURRENTKEY("Head Establishment","Branch No.");
+        CustBranch_LT.SETRANGE("Head Establishment",CustHeadquarter_LT."No.");
+        IF CustBranch_LT.FIND('-') THEN
+          REPEAT
+            IF CustBranch_LT."No." <> CustHeadquarter_LT."No." THEN BEGIN
+              PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Branch);
+              DistributionLine_LT."Branch No." := CustBranch_LT."No.";
+              DistributionLine_LT.Description := CustBranch_LT.Name + ',  ' + CustBranch_LT.City;
+              DistributionLine_LT."Description 2" := Text001_L + ' '+ FORMAT(CustBranch_LT."Branch No.") + ' ' + CustBranch_LT."Name 2";
+
+              DistributionLine_LT.MODIFY;
+            END;
+          UNTIL CustBranch_LT.NEXT = 0;
+      END;    //BEDAV DAN #790
+
+      // Leere Zeile einfügen
+      PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::" ");
+    END;
+
+    PROCEDURE DeleteLine@1117300004(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      DistributionLine_LT@1117300001 : Record 5079292;
+    BEGIN
+      DistributionLine_LT.RESET;
+      DistributionLine_LT.SETRANGE("Allocation Type",DistribHead_PT."Allocation Type");
+      DistributionLine_LT.SETRANGE("Distribution No.",DistribHead_PT."No.");
+      DistributionLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE FillSizeRun@1117300016(SizeRun_PT@1117300000 : Record 5079206);
+    VAR
+      SizeAss_LT@1117300001 : Record 5079208;
+      i_L@1117300002 : Integer;
+    BEGIN
+      CLEAR(SizeCode_G);
+      i_L := 1;
+      CLEAR(TempSize_GT);
+      TempSize_GT.DELETEALL;
+      SizeAss_LT.RESET;
+      SizeAss_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+      SizeAss_LT.SETRANGE("Size Run",SizeRun_PT."Size Run");
+      IF SizeAss_LT.FIND('-') THEN REPEAT
+        TempSize_GT := SizeAss_LT;
+        TempSize_GT.INSERT;
+        IF i_L < 30 THEN
+          SizeCode_G[i_L] := SizeAss_LT.Size;
+        i_L += 1;
+      UNTIL SizeAss_LT.NEXT = 0;
+    END;
+
+    PROCEDURE FillLot@1117300006(Item_PT@1117300000 : Record 27);
+    VAR
+      LotHeader_LT@1117300001 : Record 5079211;
+      i_L@1117300002 : Integer;
+    BEGIN
+      CLEAR(LotHeader_LT);
+      i_L := 1;
+      LotHeader_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF LotHeader_LT.FIND('-') THEN REPEAT
+        LotCode_G[i_L] := LotHeader_LT."Lot Code";
+        i_L += 1;
+      UNTIL (LotHeader_LT.NEXT = 0) OR (i_L >= 30);
+    END;
+
+    PROCEDURE PreFillDistribLine@1117300009(VAR DistribLine_PT@1117300000 : Record 5079292;LineType_P@1117300002 : 'Grösse,Bestand,Verteilen,Lot,Zurückhalten,Restmenge,Filiale,Vorschlagsmengen, ,Artikel,Größengang,Farbe');
+    BEGIN
+      CLEAR(DistribLine_PT);
+      DistribLine_PT.INIT;
+      DistribLine_PT."Allocation Type" := DistribHeader_GT."Allocation Type";
+      DistribLine_PT."Distribution No." := DistribHeader_GT."No.";
+      DistribLine_PT."Line No." := NextLineNo_G;
+      NextLineNo_G += 1000;
+      DistribLine_PT."Line Type" := LineType_P;
+      DistribLine_PT.Description := FORMAT(LineType_P);
+      DistribLine_PT."Location Code" := DistribHeader_GT."Distribute from Location Code";
+      DistribLine_PT."Item No." := TempItem_GT."No.";
+      DistribLine_PT."Size Run" := TempSizeRun_GT."Size Run";
+      DistribLine_PT.Colour := TempColour_GT."Colour Code";
+      DistribLine_PT."Shipment Date" := DistribHeader_GT."Shipment Date";
+      DistribLine_PT."Document Type" := DistribHeader_GT."Document Type";
+      DistribLine_PT."Document No." := DistribHeader_GT."Document No.";
+      DistribLine_PT."Sell-to Customer No." := DistribHeader_GT."Sell-to Customer No.";
+      IF DistribLine_PT."Line Type" <> DistribLine_PT."Line Type"::" " THEN
+        DistribLine_PT."Attached to" := AssignedTo_G;
+      DistribLine_PT."Item Allocation Type" := DistribHeader_GT."Item Allocation Type";
+      DistribLine_PT.INSERT;
+    END;
+
+    PROCEDURE CreateOrders@1117300005(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      DistribLineSizRun_LT@1117300010 : Record 5079292;
+      DistribLineBranch_LT@1117300001 : Record 5079292;
+      DistribLineBranchTmp_LT@1117300005 : Record 5079292;
+      DistributionLineRest_LT@1119402000 : Record 5079292;
+      SalesHeader_LT@1117300003 : Record 36;
+      SizeRunLine_LRR@1117300002 : RecordRef;
+      BranchLine_LRR@1117300008 : RecordRef;
+      RestLine_LRR@1119402001 : RecordRef;
+      SizeRunLine_LFR@1117300007 : FieldRef;
+      BranchLine_LFR@1117300009 : FieldRef;
+      TmpCode_L@1117300014 : Code[20];
+      TmpDec_L@1117300015 : Decimal;
+      TmpInt_L@1119402009 : Integer;
+      i_L@1119402010 : Integer;
+      k_L@1119402002 : Integer;
+      DecimalBuffer_L@1119402004 : Decimal;
+      Text001_L@1119402003 : TextConst 'DEU=Restmenge ist kleiner null.;ENU=Rest quantity < 0.';
+      NegativeRestExists_L@1119402005 : Boolean;
+      Text002_L@1119402006 : TextConst 'DEU=Es existieren negative Restmengen. Soll Blockodermenge erhöht werden?;ENU=Negative Qty. exists. Increase Block Order Qty.?';
+      CreateHeaderYN_L@1119402007 : Boolean;
+      Window_L@1119402008 : Dialog;
+    BEGIN
+      NegativeRestExists_L := FALSE;
+      // Prüfung negative Reste
+      CLEAR(DistributionLineRest_LT);
+      DistributionLineRest_LT.RESET;
+      DistributionLineRest_LT.SETRANGE("Distribution No.",DistribHead_PT."No.");
+      DistributionLineRest_LT.SETRANGE("Line Type",DistributionLineRest_LT."Line Type"::Rest);
+      DistributionLineRest_LT.FINDFIRST;
+      RestLine_LRR.GETTABLE(DistributionLineRest_LT);
+      FOR i_L := DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 1") TO
+                 DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 30")
+      DO BEGIN
+        DecimalBuffer_L := 0;
+        IF EVALUATE(DecimalBuffer_L,FORMAT(RestLine_LRR.FIELD(i_L))) THEN;
+        IF DecimalBuffer_L < 0 THEN
+          NegativeRestExists_L := TRUE;
+      END;
+
+      // Blockmenge erhöhen oder Fehlerabbruch
+      IF NegativeRestExists_L  THEN BEGIN
+        IF NOT CONFIRM(Text002_L) THEN
+          ERROR(Text001_L);
+        ChangeNegRestQty(DistribHead_PT);
+      END;
+
+      Window_L.OPEN(Text5079208_G);
+      IF (DistribHead_PT."Item Allocation Type" = DistribHead_PT."Item Allocation Type"::Size) OR
+      (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch)
+      THEN BEGIN
+        CLEAR(SizeRunLine_LRR);
+        SizeRunLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+        CLEAR(DistribLineSizRun_LT);
+        DistribLineSizRun_LT.SETRANGE("Distribution No.",DistribHead_PT."No.");
+        DistribLineSizRun_LT.SETRANGE("Line Type",DistribLineSizRun_LT."Line Type"::"Size Run");
+        SizeRunLine_LRR.GETTABLE(DistribLineSizRun_LT);
+
+        CLEAR(BranchLine_LRR);
+        BranchLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+
+        IF SizeRunLine_LRR.FIND('-') THEN REPEAT
+          CLEAR(DistribLineBranch_LT);
+          DistribLineBranch_LT.SETRANGE("Line Type",DistribLineBranch_LT."Line Type"::Branch);
+
+          DistribLineBranch_LT.SETRANGE("Order Created",FALSE);
+
+          SizeRunLine_LFR := SizeRunLine_LRR.FIELD(DistribLineSizRun_LT.FIELDNO("Attached to"));
+          TmpInt_L := SizeRunLine_LFR.VALUE;
+          DistribLineBranch_LT.SETRANGE("Attached to",TmpInt_L);
+
+          SizeRunLine_LFR := SizeRunLine_LRR.FIELD(DistribLineSizRun_LT.FIELDNO("Distribution No."));
+          TmpCode_L := SizeRunLine_LFR.VALUE;
+          DistribLineBranch_LT.SETRANGE("Distribution No.",TmpCode_L);
+
+          IF DistribLineBranch_LT.FIND('-') THEN REPEAT
+
+            Window_L.UPDATE(1,DistribLineBranch_LT."Branch No.");
+
+            CreateHeaderYN_L := TRUE;
+            CLEAR(DistribLineBranchTmp_LT);
+            DistribLineBranchTmp_LT := DistribLineBranch_LT;
+            DistribLineBranchTmp_LT.SETRECFILTER;
+            BranchLine_LRR.GETTABLE(DistribLineBranchTmp_LT);
+            BranchLine_LRR.FIND('-');
+            k_L := 0;
+            FOR i_L := DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 1") TO
+                       DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 30")
+            DO BEGIN
+              k_L := k_L + 1;
+              Window_L.UPDATE(2,k_L);
+
+              BranchLine_LFR := BranchLine_LRR.FIELD(i_L);
+              TmpCode_L := BranchLine_LFR.VALUE;
+
+              IF EVALUATE(TmpDec_L,TmpCode_L) THEN BEGIN
+
+                IF CreateHeaderYN_L THEN BEGIN
+                  CreateSalesHeader(SalesHeader_LT,DistribLineBranch_LT,DistribHead_PT);
+                  CreateHeaderYN_L := FALSE;
+                END;
+
+                SizeRunLine_LFR := SizeRunLine_LRR.FIELD(i_L);
+                TmpCode_L := SizeRunLine_LFR.VALUE;
+                CreateSalesLine(DistribHead_PT,DistribLineBranch_LT,SalesHeader_LT,TmpDec_L,TmpCode_L);
+
+              END;
+            END;
+          UNTIL DistribLineBranch_LT.NEXT = 0;
+        UNTIL SizeRunLine_LRR.NEXT = 0;
+      END ELSE BEGIN
+        // Lot-Orders erstellen
+        CLEAR(SizeRunLine_LRR);
+        SizeRunLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+        CLEAR(DistribLineSizRun_LT);
+        DistribLineSizRun_LT.SETRANGE("Distribution No.",DistribHead_PT."No.");
+        DistribLineSizRun_LT.SETRANGE("Line Type",DistribLineSizRun_LT."Line Type"::"Size Run");
+        SizeRunLine_LRR.GETTABLE(DistribLineSizRun_LT);
+
+        CLEAR(BranchLine_LRR);
+        BranchLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+
+        IF SizeRunLine_LRR.FIND('-') THEN REPEAT
+          CLEAR(DistribLineBranch_LT);
+          DistribLineBranch_LT.SETRANGE("Line Type",DistribLineBranch_LT."Line Type"::Branch);
+          SizeRunLine_LFR := SizeRunLine_LRR.FIELD(DistribLineSizRun_LT.FIELDNO("Attached to"));
+          TmpInt_L := SizeRunLine_LFR.VALUE;
+          DistribLineBranch_LT.SETRANGE("Attached to",TmpInt_L);
+
+          SizeRunLine_LFR := SizeRunLine_LRR.FIELD(DistribLineSizRun_LT.FIELDNO("Distribution No."));
+          TmpCode_L := SizeRunLine_LFR.VALUE;
+          DistribLineBranch_LT.SETRANGE("Distribution No.",TmpCode_L);
+
+          IF DistribLineBranch_LT.FIND('-') THEN REPEAT
+
+            Window_L.UPDATE(1,DistribLineBranch_LT."Branch No.");
+
+            CreateHeaderYN_L := TRUE;
+            CLEAR(DistribLineBranchTmp_LT);
+            DistribLineBranchTmp_LT := DistribLineBranch_LT;
+            DistribLineBranchTmp_LT.SETRECFILTER;
+            BranchLine_LRR.GETTABLE(DistribLineBranchTmp_LT);
+            BranchLine_LRR.FIND('-');
+            k_L := 0;
+
+            FOR i_L := DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 1") TO
+                       DistributionLineRest_LT.FIELDNO(DistributionLineRest_LT."Field 30")
+            DO BEGIN
+              k_L := k_L + 1;
+              Window_L.UPDATE(2,k_L);
+
+              BranchLine_LFR := BranchLine_LRR.FIELD(i_L);
+              TmpCode_L := BranchLine_LFR.VALUE;
+
+              IF EVALUATE(TmpDec_L,TmpCode_L) THEN BEGIN
+
+                IF CreateHeaderYN_L THEN BEGIN
+                  CreateSalesHeader(SalesHeader_LT,DistribLineBranch_LT,DistribHead_PT);
+                  CreateHeaderYN_L := FALSE;
+                END;
+
+                SizeRunLine_LFR := SizeRunLine_LRR.FIELD(i_L);
+                TmpCode_L := SizeRunLine_LFR.VALUE;
+                CreateSalesLine(DistribHead_PT,DistribLineBranch_LT,SalesHeader_LT,TmpDec_L,TmpCode_L);
+
+              END;
+            END;
+          UNTIL DistribLineBranch_LT.NEXT = 0;
+        UNTIL SizeRunLine_LRR.NEXT = 0;
+      END;
+      Window_L.CLOSE;
+    END;
+
+    PROCEDURE CreateSalesHeader@1117300014(VAR SalesHeader_PT@1117300000 : Record 36;DistribLineBranch_PT@1117300001 : Record 5079292;DistributionHeader_PT@1117300002 : Record 5079291);
+    VAR
+      SalesLine_LT@1117300003 : Record 37;
+      SourceSalesHeader_LT@1119402000 : Record 36;
+      SalesCommentLineSource_LT@1119402001 : Record 44;
+      SalesCommentLine_LT@1119402002 : Record 44;
+    BEGIN
+      SourceSalesHeader_LT.GET(DistributionHeader_PT."Document Type",DistributionHeader_PT."Document No.");
+      CLEAR(SalesHeader_PT);
+      SalesHeader_PT.SETRANGE("Document Type",SalesHeader_PT."Document Type"::Order);
+      SalesHeader_PT.SETRANGE("Sell-to Customer No.",DistribLineBranch_PT."Branch No.");
+      SalesHeader_PT.SETRANGE("Attached to Block Order No.",DistribLineBranch_PT."Document No.");
+      SalesHeader_PT.SETRANGE("Shipment Date",DistribLineBranch_PT."Shipment Date");
+      SalesHeader_PT.SETRANGE("Order Type (variable)",SourceSalesHeader_LT."Order Type (variable)");
+      SalesHeader_PT.SETRANGE("Order Season",SourceSalesHeader_LT."Order Season");
+      SalesHeader_PT.SETRANGE(Status,SalesHeader_PT.Status::Open);
+
+      IF SalesHeader_PT.FIND('-') THEN BEGIN
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+        IF SalesLine_LT.FIND('+') THEN
+          NextLineNo_G := SalesLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_G := 10000;
+      END ELSE BEGIN
+        SalesHeader_PT.RESET;
+        SalesHeader_PT.INIT;
+        SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::Order;
+        SalesHeader_PT."No." := '';
+        SalesHeader_PT.INSERT(TRUE);
+
+        SalesHeader_PT.VALIDATE("Order Date",SourceSalesHeader_LT."Order Date");
+        SalesHeader_PT.VALIDATE("Sell-to Customer No.",DistribLineBranch_PT."Branch No.");
+        SalesHeader_PT.VALIDATE("Shipment Date",DistribLineBranch_PT."Shipment Date");
+        SalesHeader_PT."Attached to Block Order No." := DistributionHeader_PT."Document No.";
+
+        SalesHeader_PT."Order Type (variable)" := SourceSalesHeader_LT."Order Type (variable)";
+        SalesHeader_PT."Order Season" := SourceSalesHeader_LT."Order Season";
+        SalesHeader_PT."Salesperson Code" := SourceSalesHeader_LT."Salesperson Code";
+        SalesHeader_PT."External Document No." := SourceSalesHeader_LT."External Document No.";
+        SalesHeader_PT."Agent No." := SourceSalesHeader_LT."Agent No.";
+        SalesHeader_PT.MODIFY;
+        NextLineNo_G := 10000;
+
+        SalesCommentLineSource_LT.RESET;
+        SalesCommentLineSource_LT.SETRANGE("Document Type",SourceSalesHeader_LT."Document Type");
+        SalesCommentLineSource_LT.SETRANGE("No.",SourceSalesHeader_LT."No.");
+        SalesCommentLineSource_LT.SETRANGE("Document Line No.",0);
+        IF SalesCommentLineSource_LT.FIND('-') THEN BEGIN
+          REPEAT
+            SalesCommentLine_LT.INIT;
+            SalesCommentLine_LT.TRANSFERFIELDS(SalesCommentLineSource_LT);
+            SalesCommentLine_LT."Document Type" := SalesHeader_PT."Document Type";
+            SalesCommentLine_LT."No." := SalesHeader_PT."No.";
+            SalesCommentLine_LT.INSERT;
+          UNTIL SalesCommentLineSource_LT.NEXT = 0;
+        END;
+
+      END;
+
+      DistribLineBranch_PT."Order Created" := TRUE;
+      DistribLineBranch_PT."Order No." := SalesHeader_PT."No.";
+      DistribLineBranch_PT.MODIFY;
+    END;
+
+    PROCEDURE CreateSalesLine@1117300015(DistributionHeader_PT@1119402003 : Record 5079291;DistribLineBranch_PT@1117300003 : Record 5079292;SalesHeader_PT@1117300000 : Record 36;Quant_P@1117300004 : Decimal;SizeCode_P@1117300005 : Code[10]);
+    VAR
+      SalesLine_LT@1117300001 : Record 37;
+      BlockOrderLine_LT@1117300006 : Record 37;
+      TmpQty_L@1117300007 : Decimal;
+      SourceBlockOrderLine_LT@1119402000 : Record 37;
+      SalesCommentLineSource_LT@1119402001 : Record 44;
+      SalesCommentLine_LT@1119402002 : Record 44;
+      SalesLineFunctions_LC@5079200 : Codeunit 5079401;
+    BEGIN
+      IF DistribLineBranch_PT."Order Created" = FALSE THEN BEGIN
+
+        // Hole Blockorder
+        BlockOrderLine_LT.RESET;
+        BlockOrderLine_LT.SETRANGE("Document Type",BlockOrderLine_LT."Document Type"::Order);
+        BlockOrderLine_LT.SETRANGE("Document No.",SalesHeader_PT."Attached to Block Order No.");
+        BlockOrderLine_LT.SETRANGE(Type,BlockOrderLine_LT.Type::Item);
+        BlockOrderLine_LT.SETRANGE("No.",DistribLineBranch_PT."Item No.");
+
+        CASE DistributionHeader_PT."Item Allocation Type" OF
+          DistributionHeader_PT."Item Allocation Type"::Size,DistributionHeader_PT."Item Allocation Type"::Branch:
+            BEGIN
+              BlockOrderLine_LT.SETRANGE("Size Run",DistribLineBranch_PT."Size Run");
+              BlockOrderLine_LT.SETRANGE(Size,SizeCode_P);
+              BlockOrderLine_LT.SETRANGE(Colour,DistribLineBranch_PT.Colour);
+            END;
+          DistributionHeader_PT."Item Allocation Type"::Lot:
+            BEGIN
+              BlockOrderLine_LT.SETRANGE("Lot Code",SizeCode_P);
+            END;
+        END;
+        BlockOrderLine_LT.FIND('-');
+
+        // Abtragen der Blockmengen
+        SourceBlockOrderLine_LT := BlockOrderLine_LT;
+        TmpQty_L := BlockOrderLine_LT."Block Order Quantity";
+        CASE DistributionHeader_PT."Item Allocation Type" OF
+          DistributionHeader_PT."Item Allocation Type"::Size,DistributionHeader_PT."Item Allocation Type"::Branch:
+            BEGIN
+              IF (BlockOrderLine_LT.Quantity - Quant_P) < 0 THEN
+                BlockOrderLine_LT.VALIDATE(Quantity,0)
+              ELSE
+                BlockOrderLine_LT.VALIDATE(Quantity,(BlockOrderLine_LT.Quantity - Quant_P));
+            END;
+          DistributionHeader_PT."Item Allocation Type"::Lot:
+            BEGIN
+              IF (BlockOrderLine_LT."Lot Quantity" - Quant_P) < 0 THEN
+                BlockOrderLine_LT.VALIDATE("Lot Quantity",0)
+              ELSE
+                BlockOrderLine_LT.VALIDATE("Lot Quantity",(BlockOrderLine_LT."Lot Quantity" - Quant_P));
+            END;
+        END;
+
+        // Konditionen erhalten
+        IF BlockOrderLine_LT."Unit Price" <> SourceBlockOrderLine_LT."Unit Price" THEN
+          BlockOrderLine_LT.VALIDATE("Unit Price",SourceBlockOrderLine_LT."Unit Price");
+        IF BlockOrderLine_LT."Line Discount %" <> SourceBlockOrderLine_LT."Line Discount %" THEN
+          BlockOrderLine_LT.VALIDATE("Line Discount %",SourceBlockOrderLine_LT."Line Discount %");
+        IF BlockOrderLine_LT."Block Order Quantity" = 0 THEN
+          BlockOrderLine_LT."Block Order Quantity" := SourceBlockOrderLine_LT."Outstanding Quantity";
+        BlockOrderLine_LT.MODIFY;
+
+        // Lotzeilen aktualisieren
+        IF DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot THEN
+          SalesLineFunctions_LC.UpdateLotQuantity_FN(BlockOrderLine_LT);
+
+        // Sales Line errichten
+        CLEAR(SalesLine_LT);
+        SalesLine_LT.RESET;
+        SalesLine_LT.INIT;
+        SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
+        SalesLine_LT."Document No." := SalesHeader_PT."No.";
+        SalesLine_LT."Line No." := NextLineNo_G;
+        NextLineNo_G += 10000;
+
+        SalesLine_LT.VALIDATE("Sell-to Customer No.",DistribLineBranch_PT."Branch No.");
+        SalesLine_LT.VALIDATE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.VALIDATE("No.",DistribLineBranch_PT."Item No.");
+        SalesLine_LT.VALIDATE("Location Code",DistribLineBranch_PT."Location Code");
+        SalesLine_LT.VALIDATE("Shipment Date",DistribLineBranch_PT."Shipment Date");
+        SalesLine_LT."Attached to Block Order No." := SalesHeader_PT."Attached to Block Order No.";
+
+        CASE DistributionHeader_PT."Item Allocation Type" OF
+          DistributionHeader_PT."Item Allocation Type"::Size,DistributionHeader_PT."Item Allocation Type"::Branch:
+            BEGIN
+              SalesLine_LT.VALIDATE("Size Run",DistribLineBranch_PT."Size Run");
+              SalesLine_LT.VALIDATE(Size,SizeCode_P);
+              SalesLine_LT.VALIDATE(Colour,DistribLineBranch_PT.Colour);
+              SalesLine_LT.VALIDATE(Quantity,Quant_P);
+            END;
+          DistributionHeader_PT."Item Allocation Type"::Lot:
+            BEGIN
+              SalesLine_LT.VALIDATE("Lot Code",SizeCode_P);
+              SalesLine_LT.VALIDATE("Lot Quantity",Quant_P);
+            END;
+        END;
+
+        SalesLine_LT."Attached to Block Order Line" := BlockOrderLine_LT."Line No.";
+        SalesLine_LT.VALIDATE("Unit Price",BlockOrderLine_LT."Unit Price");
+        SalesLine_LT.VALIDATE("Line Discount %",BlockOrderLine_LT."Line Discount %");
+        IF SalesLine_LT."Commission Code" <> SourceBlockOrderLine_LT."Commission Code" THEN
+          SalesLine_LT."Commission Code" := SourceBlockOrderLine_LT."Commission Code";
+        SalesLine_LT.INSERT;
+
+        // Lotzeilen aktualisieren
+        IF DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot THEN
+          SalesLineFunctions_LC.UpdateLotQuantity_FN(SalesLine_LT);
+
+        // Bemerkungen von Ursprungsauftrag übertragen
+        SalesCommentLineSource_LT.RESET;
+        SalesCommentLineSource_LT.SETRANGE("Document Type",BlockOrderLine_LT."Document Type");
+        SalesCommentLineSource_LT.SETRANGE("No.",BlockOrderLine_LT."Document No.");
+        SalesCommentLineSource_LT.SETRANGE("Document Line No.",BlockOrderLine_LT."Line No.");
+        IF SalesCommentLineSource_LT.FIND('-') THEN BEGIN
+          REPEAT
+            SalesCommentLine_LT.INIT;
+            SalesCommentLine_LT.TRANSFERFIELDS(SalesCommentLineSource_LT);
+            SalesCommentLine_LT."Document Type" := SalesLine_LT."Document Type";
+            SalesCommentLine_LT."No." := SalesLine_LT."Document No.";
+            SalesCommentLine_LT."Document Line No." := SalesLine_LT."Line No.";
+            IF SalesCommentLine_LT.INSERT THEN;
+          UNTIL SalesCommentLineSource_LT.NEXT = 0;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE CreateDistributionTypeLot@1000000000(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      DistributionLine_LT@1117300002 : Record 5079292;
+      Text001_L@1119402000 : TextConst 'DEU=Lot Code;ENU=Lot Code';
+    BEGIN
+      AssignedTo_G := 0;
+      DistribHeader_GT := DistribHead_PT;
+      DeleteLine(DistribHead_PT);
+      GetItem2(DistribHead_PT);
+      IF TempItem_GT.FIND('-') THEN REPEAT
+        // Artikelzeile errichten
+        PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::Item);
+        DistributionLine_LT.Description := '';
+        DistributionLine_LT."Size Run" := '';
+        DistributionLine_LT.Colour := '';
+        DistributionLine_LT.MODIFY;
+
+        FillLot(TempItem_GT);
+        // Lotzeile auf Größengangzeile errichten
+        PreFillDistribLine(DistributionLine_LT,DistributionLine_LT."Line Type"::"Size Run");
+        DistributionLine_LT.Colour := '';
+        DistributionLine_LT.Description := Text001_L;
+        DistributionLine_LT.MODIFY;
+        FillLotLine(DistributionLine_LT);
+        // Ausgangsblock errichten (Bestand, Verteilen, Zurückhalten, Restmenge)
+        FillOutboundLine(DistribHead_PT);
+        // FillialenZeilen errichten
+        FillBranchLine(DistribHead_PT);
+
+      UNTIL TempItem_GT.NEXT = 0;
+    END;
+
+    PROCEDURE GetItem2@1117300008(DistribHead_PT@1117300000 : Record 5079291);
+    VAR
+      Item_LT@1117300002 : Record 27;
+    BEGIN
+      CLEAR(TempItem_GT);
+      TempItem_GT.DELETEALL;
+      IF Item_LT.GET(DistribHead_PT."Item No.") THEN BEGIN
+        TempItem_GT := Item_LT;
+        TempItem_GT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CheckIfOrdersCreated@1119402000(DistributionHeaderSale_PT@1119402000 : Record 5079291);
+    VAR
+      DistributionLineSale_LT@1119402001 : Record 5079292;
+      Text001_L@1119402002 : TextConst 'DEU=Änderung nicht möglich, da bereits Aufträge erstellt wurden.;ENU=Modify not allowed, orders are created.';
+    BEGIN
+      DistributionLineSale_LT.RESET;
+      DistributionLineSale_LT.SETRANGE("Distribution No.",DistributionHeaderSale_PT."No.");
+      DistributionLineSale_LT.SETRANGE("Order Created",TRUE);
+      IF NOT DistributionLineSale_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE "###6.01###"@1119402002();
+    BEGIN
+    END;
+
+    PROCEDURE DelLinesOtherItemAllocType@1119402001(DistributionHeaderSale_PT@1119402000 : Record 5079291);
+    VAR
+      DistributionLineSale_LT@1119402001 : Record 5079292;
+    BEGIN
+      // Wurde im Kopf der "Item Allocation Type" geändert, Prüfung ob andere Zeilen existieren.
+      // Diese werden dann gelöscht
+      DistributionLineSale_LT.RESET;
+      DistributionLineSale_LT.SETRANGE("Distribution No.",DistributionHeaderSale_PT."No.");
+      DistributionLineSale_LT.SETFILTER("Item Allocation Type",'<>%1',DistributionHeaderSale_PT."Item Allocation Type");
+      IF NOT DistributionLineSale_LT.ISEMPTY THEN
+        DistributionLineSale_LT.DELETEALL;
+    END;
+
+    PROCEDURE ChangeNegRestQty@1119402004(DistributionHeaderSale_PT@1119402000 : Record 5079291);
+    VAR
+      DistribLineBlock_LT@1119402011 : Record 5079292;
+      DistribLineRest_LT@1119402003 : Record 5079292;
+      DistribLineCalled_LT@1119402002 : Record 5079292;
+      DistribLineSizRun_LT@1119402001 : Record 5079292;
+      SalesLine_LT@1119402016 : Record 37;
+      SizeLine_LRR@1119402010 : RecordRef;
+      BlockLine_LRR@1119402008 : RecordRef;
+      CalledLine_LRR@1119402006 : RecordRef;
+      RestLine_LRR@1119402013 : RecordRef;
+      RestLine_LFR@1119402012 : FieldRef;
+      CalledLine_LFR@1119402005 : FieldRef;
+      BlockLine_LFR@1119402007 : FieldRef;
+      SizeCode_L@1119402009 : Code[10];
+      j_L@1119402004 : Integer;
+      DecimalBuffer_L@1119402014 : Decimal;
+      TempDec_L@1119402015 : Decimal;
+    BEGIN
+      // Die negativen Mengen werden in der Verteilzeile geändert
+
+      // Größen holen
+      DistribLineSizRun_LT.RESET;
+      DistribLineSizRun_LT.SETRANGE("Distribution No.",DistributionHeaderSale_PT."No.");
+      DistribLineSizRun_LT.SETRANGE("Line Type",DistribLineSizRun_LT."Line Type"::"Size Run");
+      DistribLineSizRun_LT.FINDFIRST;
+      CLEAR(SizeLine_LRR);
+      SizeLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+      SizeLine_LRR.GETTABLE(DistribLineSizRun_LT);
+
+      // Auftragsmengen holen
+      DistribLineBlock_LT.RESET;
+      DistribLineBlock_LT.SETRANGE("Distribution No.","No.");
+      DistribLineBlock_LT.SETRANGE("Line Type",DistribLineBlock_LT."Line Type"::Inventory);
+      DistribLineBlock_LT.FINDFIRST;
+      CLEAR(BlockLine_LRR);
+      BlockLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+      BlockLine_LRR.GETTABLE(DistribLineBlock_LT);
+
+      // Abrufmengemengen holen
+      DistribLineCalled_LT.RESET;
+      DistribLineCalled_LT.SETRANGE("Distribution No.","No.");
+      DistribLineCalled_LT.SETRANGE("Line Type",DistribLineCalled_LT."Line Type"::Distribute);
+      DistribLineCalled_LT.FINDFIRST;
+      CLEAR(CalledLine_LRR);
+      CalledLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+      CalledLine_LRR.GETTABLE(DistribLineCalled_LT);
+
+      // Reste holen
+      DistribLineRest_LT.RESET;
+      DistribLineRest_LT.SETRANGE("Distribution No.",DistributionHeaderSale_PT."No.");
+      DistribLineRest_LT.SETRANGE("Line Type",DistribLineRest_LT."Line Type"::Rest);
+      DistribLineRest_LT.FINDFIRST;
+      CLEAR(RestLine_LRR);
+      RestLine_LRR.OPEN(DATABASE::"Distribution Line Sale");
+      RestLine_LRR.GETTABLE(DistribLineRest_LT);
+
+
+      FOR j_L := DistribLineRest_LT.FIELDNO(DistribLineRest_LT."Field 1") TO
+                 DistribLineRest_LT.FIELDNO(DistribLineRest_LT."Field 30")
+      DO BEGIN
+        RestLine_LFR := RestLine_LRR.FIELD(j_L);
+        BlockLine_LFR := BlockLine_LRR.FIELD(j_L);
+        CalledLine_LFR := CalledLine_LRR.FIELD(j_L);
+
+        DecimalBuffer_L := 0;
+        IF EVALUATE(DecimalBuffer_L,FORMAT(RestLine_LRR.FIELD(j_L))) THEN;
+        IF DecimalBuffer_L < 0 THEN BEGIN
+          SizeCode_L := FORMAT(SizeLine_LRR.FIELD(j_L));
+          IF DistributionHeaderSale_PT."Item Allocation Type" <> DistributionHeaderSale_PT."Item Allocation Type"::Lot THEN
+            IncreaseBlockQtyTypeSize(DistributionHeaderSale_PT,SizeCode_L,DecimalBuffer_L*-1)
+          ELSE
+            // Lot
+            IncreaseBlockQtyTypeLot(DistributionHeaderSale_PT,SizeCode_L,DecimalBuffer_L*-1);
+
+          IF NOT EVALUATE(TempDec_L,FORMAT(BlockLine_LFR.VALUE)) THEN
+            TempDec_L := 0;
+          BlockLine_LFR.VALUE(FORMAT(TempDec_L + DecimalBuffer_L * -1));
+
+          IF NOT EVALUATE(TempDec_L,FORMAT(CalledLine_LFR.VALUE)) THEN
+            TempDec_L := 0;
+
+          CalledLine_LFR.VALUE(FORMAT(TempDec_L + DecimalBuffer_L * -1));
+          RestLine_LFR.VALUE('0');
+        END;
+        BlockLine_LRR.MODIFY;
+        CalledLine_LRR.MODIFY;
+        RestLine_LRR.MODIFY;
+      END;
+
+      // Zeilen ohne Größe bzw. Lotcode (z.B. die Initialzeile) löschen
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",DistributionHeaderSale_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",DistributionHeaderSale_PT."Document No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETRANGE("No.",DistributionHeaderSale_PT."Item No.");
+      SalesLine_LT.SETRANGE(Colour,DistributionHeaderSale_PT.Colour);
+      SalesLine_LT.SETRANGE("Size Run",DistributionHeaderSale_PT."Size Run");
+      IF DistributionHeaderSale_PT."Item Allocation Type" <> DistributionHeaderSale_PT."Item Allocation Type"::Lot THEN
+        SalesLine_LT.SETRANGE(Size,'')
+      ELSE
+        // Lot
+        SalesLine_LT.SETRANGE("Lot Code",'');
+
+      IF NOT SalesLine_LT.ISEMPTY THEN
+        SalesLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE IncreaseBlockQtyTypeSize@1119402003(DistributionHeaderSale_PT@1119402000 : Record 5079291;SizeCode_P@1117300001 : Code[10];UsedQty_P@1117300000 : Decimal);
+    VAR
+      SalesLine_LT@1119402001 : Record 37;
+      SalesLine2_LT@1119402002 : Record 37;
+      LineNo_L@1119402003 : Integer;
+    BEGIN
+      // Größenverteilung: Bei negativen Restmengen wird Blockmenge erhöht
+      IF UsedQty_P > 0 THEN BEGIN
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETRANGE("Document Type",DistributionHeaderSale_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",DistributionHeaderSale_PT."Document No.");
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.",DistributionHeaderSale_PT."Item No.");
+        SalesLine_LT.SETRANGE(Colour,DistributionHeaderSale_PT.Colour);
+        SalesLine_LT.SETRANGE("Size Run",DistributionHeaderSale_PT."Size Run");
+        SalesLine_LT.SETRANGE(Size,SizeCode_P);
+        IF SalesLine_LT.FIND('-') THEN BEGIN
+          SalesLine_LT.VALIDATE(Quantity,SalesLine_LT.Quantity + UsedQty_P);
+          SalesLine_LT.MODIFY;
+        END ELSE BEGIN
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETRANGE("Document Type",DistributionHeaderSale_PT."Document Type");
+          SalesLine_LT.SETRANGE("Document No.",DistributionHeaderSale_PT."Document No.");
+          IF SalesLine_LT.FIND('+') THEN
+            LineNo_L := SalesLine_LT."Line No.";
+          LineNo_L := LineNo_L +10000;
+          SalesLine2_LT.INIT;
+          SalesLine2_LT.VALIDATE("Document Type",DistributionHeaderSale_PT."Document Type");
+          SalesLine2_LT.VALIDATE("Document No.",DistributionHeaderSale_PT."Document No.");
+          SalesLine2_LT.VALIDATE("Line No.",LineNo_L);
+          SalesLine2_LT.VALIDATE("Sell-to Customer No.",DistributionHeaderSale_PT."Sell-to Customer No.");
+          SalesLine2_LT.VALIDATE(Type,SalesLine2_LT.Type::Item);
+          SalesLine2_LT.VALIDATE("No.",DistributionHeaderSale_PT."Item No.");
+          SalesLine2_LT.VALIDATE(Colour,DistributionHeaderSale_PT.Colour);
+          SalesLine2_LT.VALIDATE("Size Run",DistributionHeaderSale_PT."Size Run");
+          SalesLine2_LT.VALIDATE(Size,SizeCode_P);
+          SalesLine2_LT.VALIDATE(Quantity,UsedQty_P);
+          SalesLine2_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE IncreaseBlockQtyTypeLot@1117300000(DistributionHeaderSale_PT@1119402000 : Record 5079291;Lotcode_P@1117300000 : Code[10];LotQty_P@1117300001 : Decimal);
+    VAR
+      LotHead_LT@1119402001 : Record 5079211;
+      SalesLine_LT@1119402002 : Record 37;
+      SalesLine2_LT@1119402003 : Record 37;
+      SalesLineFunctions_LC@5079200 : Codeunit 5079401;
+      LineNo_L@1119402004 : Integer;
+    BEGIN
+      // noch nicht getestet!!!
+      IF LotQty_P > 0 THEN BEGIN
+        LotHead_LT.RESET;
+        LotHead_LT.GET(DistributionHeaderSale_PT."Item No.",Lotcode_P);
+
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETRANGE("Document Type",DistributionHeaderSale_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",DistributionHeaderSale_PT."Document No.");
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.",DistributionHeaderSale_PT."Item No.");
+        SalesLine_LT.SETRANGE("Lot Code",Lotcode_P);
+        IF SalesLine_LT.FIND('-') THEN BEGIN
+          SalesLine_LT.VALIDATE("Lot Quantity",SalesLine_LT."Lot Quantity" + LotQty_P);
+          SalesLine_LT.MODIFY;
+          SalesLineFunctions_LC.UpdateLotQuantity_FN(SalesLine_LT);
+        END ELSE BEGIN
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETRANGE("Document Type",DistributionHeaderSale_PT."Document Type");
+          SalesLine_LT.SETRANGE("Document No.",DistributionHeaderSale_PT."Document No.");
+          IF SalesLine_LT.FIND('+') THEN
+            LineNo_L := SalesLine_LT."Line No.";
+          LineNo_L := LineNo_L +10000;
+          SalesLine2_LT.INIT;
+          SalesLine2_LT.VALIDATE("Document Type",DistributionHeaderSale_PT."Document Type");
+          SalesLine2_LT.VALIDATE("Document No.",DistributionHeaderSale_PT."Document No.");
+          SalesLine2_LT.VALIDATE("Line No.",LineNo_L);
+          SalesLine2_LT.VALIDATE("Sell-to Customer No.",DistributionHeaderSale_PT."Sell-to Customer No.");
+          SalesLine2_LT.VALIDATE(Type,SalesLine2_LT.Type::Item);
+          SalesLine2_LT.VALIDATE("No.",DistributionHeaderSale_PT."Item No.");
+          SalesLine2_LT.VALIDATE("Lot Code",Lotcode_P);
+          SalesLine2_LT.VALIDATE("Lot Quantity",LotQty_P);
+          SalesLine2_LT.INSERT;
+          SalesLineFunctions_LC.UpdateLotQuantity_FN(SalesLine2_LT);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 22.07.15 Item Description: Text30 => Text50
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV DAN #790 13.12.2016 Optimierung Modul
+      beterna KWE 05.08.2019 - SalesLineFunctions_LC verwendet
+    }
+    END.
+  }
+}
+

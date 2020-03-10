@@ -1,0 +1,131 @@
+﻿OBJECT Table 5232667 Shipping Agent Service Option
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zustellertransportart Option;
+               ENU=Shipping Agent Service Option];
+    LookupPageID=Page5232696;
+    DrillDownPageID=Page5232696;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code10        ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipping Agent Services".Description WHERE (Shipping Agent Code=FIELD(Shipping Agent Code),
+                                                                                                                   Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 10  ;   ;Insurance Amount    ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Transportversicherungsbetrag;
+                                                              ENU=Insurance Amount];
+                                                   BlankZero=Yes }
+    { 20  ;   ;Return Label Code   ;Code10        ;TableRelation="Shipping Agent Service Option".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Retourenlabel Code;
+                                                              ENU=Return Label Code] }
+    { 21  ;   ;Is Return Label     ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Retourenlabel;
+                                                              ENU=Is Return Label] }
+    { 1000;   ;DHL Express Service Type;Text1     ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Service Type;
+                                                              ENU=DHL Express Service Type];
+                                                   Description=DHL Express }
+    { 1010;   ;DHL Ex. Transport Insurance;Boolean;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Transportversicherung;
+                                                              ENU=DHL Express Transport Insurance];
+                                                   Description=II }
+    { 1020;   ;DHL Ex. Early Delivery before8;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Frühzustellung vor 8:00;
+                                                              ENU=DHL Express Early Delivery before 8:00am];
+                                                   Description=TB }
+    { 1030;   ;DHL Ex. Evening Delivery 17-22;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Abendzustellung 17:00-22:00;
+                                                              ENU=DHL Express Evening Delivery 17:00-22:00];
+                                                   Description=TD }
+    { 1040;   ;DHL Ex. Saturday deliv. natio.;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Samstagszustellung national;
+                                                              ENU=DHL Express Saturday Delivery national];
+                                                   Description=AG }
+    { 1041;   ;DHL Ex. Saturday deliv. inter.;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Samstagszustellung international;
+                                                              ENU=DHL Express Saturday Delivery international];
+                                                   Description=AA }
+    { 1050;   ;DHL Ex.Sundays/Holidays Deliv.;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Sonn- und Feiertagszustellung;
+                                                              ENU=DHL Express Sundays and Holidays Delivery];
+                                                   Description=AC }
+    { 1060;   ;DHL Ex. Late Pickup ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Spätabholung;
+                                                              ENU=DHL Express Late Pickup];
+                                                   Description=QD }
+    { 1070;   ;DHL Ex. Saturday Pickup;Boolean    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Samstagsabholung;
+                                                              ENU=DHL Express Saturday Pickup];
+                                                   Description=AB }
+    { 1080;   ;DHL Ex. Hold for Collection;Boolean;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Selbstabholung Empfänger;
+                                                              ENU=DHL Express Hold for Collection];
+                                                   Description=LX }
+    { 1090;   ;DHL Ex. Neutral Delivery;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Neutrale Lieferung;
+                                                              ENU=DHL Express Neutral Delivery];
+                                                   Description=NN }
+    { 1100;   ;DHL Ex. Duties and Taxes Paid;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Gebühren und Steuern bezahlt;
+                                                              ENU=DHL Express Duties and Taxes Paid];
+                                                   Description=DD }
+    { 1110;   ;DHL Ex. Import Billing;Boolean     ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Frachtkosten zahlt Empfänger;
+                                                              ENU=DHL Express Duties and Taxes Paid];
+                                                   Description=DT }
+    { 1120;   ;DHL Ex. Deliv. on Appointment;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Terminzustellung;
+                                                              ENU=DHL Express Delivery on Appointment];
+                                                   Description=TE }
+    { 1130;   ;DHL Ex. Data Staging;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DHL Express Data Staging;
+                                                              ENU=DHL Express Data Staging];
+                                                   OptionCaptionML=[DEU=" ,3 Monate,6 Monate,12 Monate,24 Monate";
+                                                                    ENU=" ,3 Months,6 Months,12 Months,24 Months"];
+                                                   OptionString=[ ,3 Months,6 Months,12 Months,24 Months];
+                                                   Description=PT,PU,PV,PW }
+  }
+  KEYS
+  {
+    {    ;Shipping Agent Code,Code                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna bsf 29.10.2018 Objekt angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,337 @@
+﻿OBJECT Page 5079321 Printjob
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.06.19;
+    Time=10:44:41;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Druckauftrag;
+               ENU=Printjob];
+    SourceTable=Table5079320;
+    DataCaptionFields=No.;
+    PageType=Document;
+    OnInit=BEGIN
+             "Price StartdateEditable" := TRUE;
+             "Currency CodeEditable" := TRUE;
+             "Sales TypeEditable" := TRUE;
+             "Sales CodeEditable" := TRUE;
+             "Source Document No.Editable" := TRUE;
+             "Document TypeEditable" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 SETRANGE("Ident Numbers Filter");
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "No." <> xRec."No." THEN;
+
+                       IF Status = Status::Open THEN BEGIN
+                         "Document TypeEditable" := TRUE;
+                         "Source Document No.Editable" := TRUE;
+                       END ELSE BEGIN
+                         "Document TypeEditable" := FALSE;
+                         "Source Document No.Editable" := FALSE;
+                       END;
+
+                       IF "Document Type" <> "Document Type"::" " THEN BEGIN
+                         "Sales CodeEditable" := FALSE;
+                         "Sales TypeEditable" := FALSE;
+                         "Currency CodeEditable" := FALSE;
+                         "Price StartdateEditable" := FALSE;
+                       END ELSE BEGIN
+                         "Sales CodeEditable" := TRUE;
+                         "Sales TypeEditable" := TRUE;
+                         "Currency CodeEditable" := TRUE;
+                         "Price StartdateEditable" := TRUE;
+                       END;
+                       SETRANGE("No.");
+                     END;
+
+    OnNewRecord=BEGIN
+                  "Sales Type" := "Sales Type"::"All Customers";
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Dru&ckauftrag;
+                                 ENU=&Printjob] }
+      { 1119402010;2 ;Action    ;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      RunObject=Page 5079323;
+                      RunPageView=SORTING(Document No.,Entry No.);
+                      RunPageLink=Document No.=FIELD(No.);
+                      Image=PostPrint }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=&Druckauftrag vorbereiten;
+                                 ENU=Prepare Printjob];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CreatePrintjob_LC@1117300001 : Codeunit 5079245;
+                                 PurchHeader_LT@1119402001 : Record 38;
+                                 WhsRecHeader_LT@1119402002 : Record 7316;
+                                 WhsShipHeader_LT@1119402003 : Record 7320;
+                               BEGIN
+                                 CASE "Document Type" OF
+                                   "Document Type"::"Purchase Order" : BEGIN
+                                     TESTFIELD("Source Document No.");
+                                     PurchHeader_LT.GET(PurchHeader_LT."Document Type"::Order,"Source Document No.");
+                                     CreatePrintjob_LC.PrintjobFromPurchOrder(Rec,PurchHeader_LT);
+                                   END;
+                                   "Document Type"::"Whs. Receipt" : BEGIN
+                                     TESTFIELD("Source Document No.");
+                                     WhsRecHeader_LT.GET("Source Document No.");
+                                     CreatePrintjob_LC.PrintjobFromWhsReceipt(Rec,WhsRecHeader_LT);
+                                   END;
+                                   "Document Type"::"Whs. Shipment" : BEGIN
+                                     TESTFIELD("Source Document No.");
+                                     WhsShipHeader_LT.GET("Source Document No.");
+                                     CreatePrintjob_LC.PrintjobFromWhsShipment(Rec,WhsShipHeader_LT);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1119402015;2 ;Action    ;
+                      CaptionML=[DEU=Artikel hinzufügen;
+                                 ENU=Insert item];
+                      Promoted=Yes;
+                      Image=NewItem;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SelectItemPrintjob_LR@1119402001 : Report 5079410;
+                               BEGIN
+                                 CLEAR(SelectItemPrintjob_LR);
+                                 SelectItemPrintjob_LR.SetPrintjob(Rec);
+                                 SelectItemPrintjob_LR.RUNMODAL;
+                               END;
+                                }
+      { 1119402012;2 ;Action    ;
+                      CaptionML=[DEU=Status zurücksetzen;
+                                 ENU=Reset Status];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ResetStatus(Rec);
+                               END;
+                                }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 42      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Beispielliste Drucken;
+                                 ENU=Print &Excample];
+                      Visible=FALSE;
+                      Image=List;
+                      OnAction=VAR
+                                 PrintjobEntries_LT@1000 : Record 5079322;
+                               BEGIN
+                                 PrintjobEntries_LT.RESET;
+                                 PrintjobEntries_LT.SETRANGE("Document No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Print Labels",TRUE,FALSE,PrintjobEntries_LT);
+                               END;
+                                }
+      { 38      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Abrechnung;
+                                 ENU=Print &Costs];
+                      Visible=FALSE;
+                      Image=Document;
+                      OnAction=VAR
+                                 PrintjobItems_LT@1000 : Record 5079321;
+                               BEGIN
+                                 PrintjobItems_LT.SETRANGE("Document No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Employee Weighting Labels",TRUE,FALSE,PrintjobItems_LT);
+                               END;
+                                }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=Dru&cken;
+                                 ENU=P&rint];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PrintjobEntry_LT@50000 : Record 5079322;
+                               BEGIN
+                                 PrintjobEntry_LT.SETRANGE("Document No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Print Labels",TRUE,FALSE,PrintjobEntry_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 34  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Group   }
+
+    { 2   ;3   ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                QuickEntry=false }
+
+    { 22  ;3   ;Field     ;
+                SourceExpr=Status;
+                Editable=FALSE;
+                QuickEntry=false }
+
+    { 16  ;3   ;Field     ;
+                SourceExpr="No. of Labels";
+                QuickEntry=false }
+
+    { 18  ;3   ;Field     ;
+                SourceExpr="Yet To Print";
+                QuickEntry=false }
+
+    { 39  ;3   ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                SourceExpr="Fashion Date";
+                QuickEntry=false }
+
+    { 1117300000;2;Group   }
+
+    { 30  ;3   ;Field     ;
+                SourceExpr="Document Type";
+                Editable="Document TypeEditable";
+                QuickEntry=false }
+
+    { 32  ;3   ;Field     ;
+                SourceExpr="Source Document No.";
+                Editable="Source Document No.Editable";
+                QuickEntry=false }
+
+    { 1119402008;3;Field  ;
+                SourceExpr="Location Code";
+                QuickEntry=false }
+
+    { 1119402000;3;Field  ;
+                SourceExpr="Sales Code";
+                Editable="Sales CodeEditable";
+                QuickEntry=false }
+
+    { 1119402002;3;Field  ;
+                SourceExpr="Sales Type";
+                Editable="Sales TypeEditable";
+                QuickEntry=false }
+
+    { 1119402004;3;Field  ;
+                SourceExpr="Currency Code";
+                Editable="Currency CodeEditable";
+                QuickEntry=false }
+
+    { 1119402006;3;Field  ;
+                SourceExpr="Price Startdate";
+                Editable="Price StartdateEditable";
+                QuickEntry=false }
+
+    { 11  ;3   ;Field     ;
+                SourceExpr="Label Type";
+                QuickEntry=false }
+
+    { 1119402017;3;Field  ;
+                SourceExpr=Printers;
+                QuickEntry=false }
+
+    { 9   ;1   ;Part      ;
+                Name=DrJobSubForm;
+                SubPageView=SORTING(Document No.,Item No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079322 }
+
+    { 5079205;1;Group     ;
+                CaptionML=[DEU=Artikel Scan;
+                           ENU=Item];
+                GroupType=Group }
+
+    { 1119402013;2;Field  ;
+                CaptionML=[DEU=Barcode;
+                           ENU=Barcode];
+                SourceExpr=Barcode_G;
+                Style=Strong;
+                StyleExpr=TRUE;
+                OnValidate=VAR
+                             CreatePrintJob_LC@1140000 : Codeunit 5079245;
+                           BEGIN
+                             IF Barcode_G = '' THEN
+                               EXIT;
+
+                             IF Barcode_G <> '' THEN BEGIN
+                               CLEAR(CreatePrintJob_LC);
+                               MODIFY(TRUE);
+                               CreatePrintJob_LC.PrintjobFromBarcode(Rec,Barcode_G,1);
+                               CLEAR(Barcode_G);
+                             END;
+
+                             BarcodeGOnAfterValidate;
+                           END;
+                            }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Barcode_G@1119402000 : Code[20];
+      "Document TypeEditable"@19007804 : Boolean INDATASET;
+      "Source Document No.Editable"@19003019 : Boolean INDATASET;
+      "Sales CodeEditable"@19031640 : Boolean INDATASET;
+      "Sales TypeEditable"@19068440 : Boolean INDATASET;
+      "Currency CodeEditable"@19053147 : Boolean INDATASET;
+      "Price StartdateEditable"@19030765 : Boolean INDATASET;
+      Text19014325@19076246 : TextConst 'DEU=Preisfindung;ENU=Sales Price';
+
+    LOCAL PROCEDURE BarcodeGOnAfterValidate@19048601();
+    BEGIN
+      CurrPage.SAVERECORD;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      beterna USC 30.06.2017 Aktualisierung Controlladdin FocusHandler (#950)
+      beterna USC 03.07.2017 Aktionen (Funktionen) in den Action-Bereich verschoben und Images hinterlegt (#948)
+      beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
+      beterna KWE 05.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer Scanfield)
+    }
+    END.
+  }
+}
+

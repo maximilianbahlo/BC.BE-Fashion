@@ -1,0 +1,358 @@
+﻿OBJECT Codeunit 134030 ERM VAT 2010
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [VAT] [EU Service]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1001 : Codeunit 131300;
+      LibrarySales@1004 : Codeunit 130509;
+      LibraryService@1003 : Codeunit 131902;
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibraryRandom@1005 : Codeunit 130440;
+      isInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE TestCustomerInvoice@22();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      EUService@1000 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Invoice General Journal Line for Customer, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data
+      Initialize;
+
+      // [WHEN] Create and Post an Invoice General Journal Line for a Customer with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::Invoice,
+          GenJournalLine."Account Type"::Customer,LibrarySales.CreateCustomerNo,
+          LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Sale,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerCreditMemo@20();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Credit Memo General Journal Line for Customer, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data and VAT Posting Setup
+      Initialize;
+
+      // [WHEN] Create and Post a Credit Memo General Journal Line for a Customer with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::"Credit Memo",
+          GenJournalLine."Account Type"::Customer,LibrarySales.CreateCustomerNo,
+          -LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Sale,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE TestVendorInvoice@21();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Invoice General Journal Line for Vendor, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data and VAT Posting Setup
+      Initialize;
+
+      // [WHEN] Create an Invoice General Journal Line for a Vendor with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::Invoice,
+          GenJournalLine."Account Type"::Vendor,LibraryPurchase.CreateVendorNo,
+          -LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Purchase,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE TestVendorCreditMemo@23();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Credit Memo General Journal Line for Vendor, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data and VAT Posting Setup
+      Initialize;
+
+      // [WHEN] Create and Post a Credit Memo General Journal Line for a Vendor with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::"Credit Memo",
+          GenJournalLine."Account Type"::Vendor,LibraryPurchase.CreateVendorNo,
+          LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Purchase,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE TestGLInvoice@24();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Invoice General Journal Line for G/L Account, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data and VAT Posting Setup
+      Initialize;
+
+      // [WHEN] Create and Post an Invoice General Journal Line for a Vendor with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::Invoice,
+          GenJournalLine."Account Type"::"G/L Account",LibraryERM.CreateGLAccountNoWithDirectPosting,
+          LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Sale,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE TestGLCreditMemo@25();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO] Create an Credit Memo General Journal Line for G/L Account, Post and Validate VAT Ledger Entry
+      // --------------------------------------------------------------------------------------------------------------------------
+
+      // [GIVEN] Setup: Setup Demonstration Data and VAT Posting Setup
+      Initialize;
+
+      // [WHEN] Create an Invoice General Journal Line for a Vendor with Random Amount.
+      EUService := CreatePostGeneralJournal(GenJournalLine,GenJournalLine."Document Type"::"Credit Memo",
+          GenJournalLine."Account Type"::"G/L Account",LibraryERM.CreateGLAccountNoWithDirectPosting,
+          LibraryRandom.RandInt(10000),GenJournalLine."Bal. Gen. Posting Type"::Purchase,TRUE);
+
+      // [THEN] Verify that VAT Entry has EU Service = Yes. Rollback VAT Posting Setup.
+      ValidateVATEntry(GenJournalLine."Document No.",EUService);
+    END;
+
+    [Test]
+    PROCEDURE ServiceOrderEUService@48();
+    VAR
+      ServiceHeader@1009 : Record 5900;
+      ServiceItem@1000 : Record 5940;
+      ServiceItemLine@1008 : Record 5901;
+      VATPostingSetup@1002 : Record 325;
+      EUService@1001 : Boolean;
+    BEGIN
+      // [SCENARIO 145131] Check that value of EU Service Field is TRUE after Posting Service Order.
+
+      // [GIVEN] Setup: Update VAT Posting Setup, Create Service Order, Service Item, Service Item Line for the Customer.
+      Initialize;
+      EUService := SetupAndCreateServiceHeader(ServiceHeader,VATPostingSetup,ServiceHeader."Document Type"::Order);
+      LibraryService.CreateServiceItem(ServiceItem,ServiceHeader."Customer No.");
+      LibraryService.CreateServiceItemLine(ServiceItemLine,ServiceHeader,ServiceItem."No.");
+
+      // [WHEN] Post Service Order
+      // [THEN] Verify VAT Entries. Roll back VAT Posting Setup.
+      PostAndVerifyVATEntry(ServiceHeader,VATPostingSetup,EUService,ServiceItemLine."Line No.");
+    END;
+
+    [Test]
+    PROCEDURE ServiceCreditMemoEUService@39();
+    VAR
+      VATPostingSetup@1011 : Record 325;
+      ServiceHeader@1010 : Record 5900;
+      EUService@1002 : Boolean;
+    BEGIN
+      // [SCENARIO 145132] Check that value of EU Service Field is TRUE after Posting Service Credit Memo.
+
+      // [GIVEN] Setup:  Update VAT Posting Setup, Create Service Credit Memo.
+      Initialize;
+      EUService := SetupAndCreateServiceHeader(ServiceHeader,VATPostingSetup,ServiceHeader."Document Type"::"Credit Memo");
+
+      // [WHEN] Post Service Credit Memo
+      // [THEN] Verify VAT Entries. Roll back VAT Posting Setup.
+      PostAndVerifyVATEntry(ServiceHeader,VATPostingSetup,EUService,0);
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM VAT 2010");
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM VAT 2010");
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateVATPostingSetup;
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM VAT 2010");
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateServiceLine@26(VAR ServiceHeader@1003 : Record 5900;Type@1004 : Option;ServiceItemLineNo@1000 : Integer;No@1001 : Code[20]);
+    VAR
+      ServiceLine@1002 : Record 5902;
+    BEGIN
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,Type,No);
+      UpdateServiceLine(ServiceLine,ServiceItemLineNo);
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@16(VATBusPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      CountryRegion@1002 : Record 9;
+      Customer@1001 : Record 18;
+    BEGIN
+      CountryRegion.SETFILTER("Intrastat Code",'<>''''');
+      CountryRegion.FINDFIRST;
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer.VALIDATE("Country/Region Code",CountryRegion.Code);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournal@40(VAR GenJournalLine@1006 : Record 81;JournalTemplateName@1005 : Code[10];JournalBatchName@1004 : Code[10];DocumentType@1003 : Option;AccountType@1002 : Option;AccountNo@1001 : Code[20];Amount@1000 : Decimal;BalGenPostingType@1011 : Option;EUService@1007 : Boolean) EUServiceOld : Boolean;
+    VAR
+      VATPostingSetup@1012 : Record 325;
+    BEGIN
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,JournalTemplateName,JournalBatchName,DocumentType,AccountType,AccountNo,Amount);
+
+      // Setup EU Service VAT Posting Setup
+      EUServiceOld := UpdateVATPostSetup(VATPostingSetup,EUService);
+
+      // Set's the VAT Bus/Prod Posting Group from the EU Service VAT Posting Setup
+      GenJournalLine.VALIDATE("Bal. VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      GenJournalLine.VALIDATE("Bal. VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      GenJournalLine.VALIDATE("Bal. Gen. Posting Type",BalGenPostingType);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@12(VATProdPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+      TariffNumber@1003 : Record 260;
+      LibraryInventory@1002 : Codeunit 132201;
+    BEGIN
+      TariffNumber.FINDFIRST;
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Tariff No.",TariffNumber."No.");
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePostGeneralJournal@2(VAR GenJournalLine@1000 : Record 81;DocumentType@1002 : Option;AccountType@1007 : Option;AccountNo@1004 : Code[20];Amount@1006 : Decimal;BalGenPostingType@1003 : Option;EUService@1005 : Boolean) EUServiceOld : Boolean;
+    VAR
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      // Select Journal Batch Name and Template Name.
+      GenJournalBatch.INIT;
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+
+      // Create General Journal Line.
+      WITH GenJournalBatch DO
+        EUServiceOld :=
+          CreateGeneralJournal(
+            GenJournalLine,"Journal Template Name",Name,DocumentType,AccountType,AccountNo,Amount,BalGenPostingType,EUService);
+
+      // Post General Journal Line
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE FindVATLedgerEntry@6(VAR VATEntry@1002 : Record 254;DocumentNo@1000 : Code[20]);
+    BEGIN
+      // Finds the matching VAT Ledger Entry from a General Journal Line
+      WITH VATEntry DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostAndVerifyVATEntry@29(ServiceHeader@1002 : Record 5900;VATPostingSetup@1001 : Record 325;EUService@1005 : Boolean;LineNo@1003 : Integer);
+    VAR
+      GLAccount@1007 : Record 15;
+      ServiceLine@1006 : Record 5902;
+      NoSeriesManagement@1004 : Codeunit 396;
+      PostedDocumentNo@1000 : Code[20];
+    BEGIN
+      // Store Posted Document No. and Create Service Lines of Item and GL Account Type.
+      PostedDocumentNo := NoSeriesManagement.GetNextNo(ServiceHeader."Posting No. Series",WORKDATE,FALSE);
+      CreateAndUpdateServiceLine(
+        ServiceHeader,ServiceLine.Type::Item,LineNo,CreateItem(VATPostingSetup."VAT Prod. Posting Group"));
+      CreateAndUpdateServiceLine(ServiceHeader,ServiceLine.Type::"G/L Account",LineNo,
+        LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+
+      // Exercise: Post the Service Document.
+      LibraryService.PostServiceOrder(ServiceHeader,TRUE,FALSE,TRUE);
+
+      // Verify: Check that value of EU Service Field = Yes in VAT Entry.
+      ValidateVATEntry(PostedDocumentNo,EUService);
+    END;
+
+    LOCAL PROCEDURE SetupAndCreateServiceHeader@30(VAR ServiceHeader@1000 : Record 5900;VAR VATPostingSetup@1001 : Record 325;DocumentType@1002 : Option) EUService : Boolean;
+    BEGIN
+      EUService := UpdateVATPostSetup(VATPostingSetup,TRUE);
+      LibraryService.CreateServiceHeader(ServiceHeader,DocumentType,CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+    END;
+
+    LOCAL PROCEDURE UpdateServiceLine@14(ServiceLine@1003 : Record 5902;ServiceItemLineNo@1002 : Integer);
+    BEGIN
+      ServiceLine.VALIDATE("Service Item Line No.",ServiceItemLineNo);
+      ServiceLine.VALIDATE(Quantity,LibraryRandom.RandInt(10));
+      ServiceLine.VALIDATE("Unit Price",10 + LibraryRandom.RandInt(100));
+      ServiceLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostSetup@1(VAR VATPostingSetup@1000 : Record 325;EUService@1001 : Boolean) EUServiceOld : Boolean;
+    BEGIN
+      // Find a VAT Posting Setup combination that have VAT% >0 and VAT Calculation Type = Reverse Charge VAT
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT");
+      EUServiceOld := VATPostingSetup."EU Service";
+      VATPostingSetup.VALIDATE("EU Service",EUService);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ValidateVATEntry@3(DocumentNo@1000 : Code[20];EUService@1001 : Boolean);
+    VAR
+      VATEntry@1002 : Record 254;
+      VATPostingSetup@1003 : Record 325;
+    BEGIN
+      // Find the last VAT LEdger Entry
+      FindVATLedgerEntry(VATEntry,DocumentNo);
+
+      // Validate that EU Service is = Yes
+      Assert.IsTrue(VATEntry."EU Service",'EU Service should be Yes on VAT Entry');
+
+      // Tear Down: Roll back VAT Posting Setup.
+      UpdateVATPostSetup(VATPostingSetup,EUService);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

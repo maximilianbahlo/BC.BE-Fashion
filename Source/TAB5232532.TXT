@@ -1,0 +1,146 @@
+﻿OBJECT Table 5232532 IN REMADV Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDISetup_LT@1117300000 : Record 5079440;
+               NoSeriesMgt_LC@1117300001 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 EDISetup_LT.GET;
+                 EDISetup_LT.TESTFIELD("IN REMADV-Nos.");
+                 NoSeriesMgt_LC.InitSeries(EDISetup_LT."IN REMADV-Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               INREMADVLine_LT@1117300000 : Record 5232533;
+               RecRef_LTR@1117300001 : RecordRef;
+               EDIMgt_LC@1117300002 : Codeunit 5079459;
+             BEGIN
+               RecRef_LTR.GETTABLE(Rec);
+               EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
+
+               INREMADVLine_LT.RESET;
+               INREMADVLine_LT.SETRANGE("Document No.","No.");
+               INREMADVLine_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=IN REMADV Kopf;
+               ENU=IN REMADV Header];
+    LookupPageID=Page5232594;
+    DrillDownPageID=Page5232594;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 6   ;   ;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created] }
+    { 8   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 9   ;   ;Document Creation Date;Date        ;CaptionML=[DEU=Beleg Errichtungsdatum;
+                                                              ENU=Document Creation Date] }
+    { 10  ;   ;Import Date         ;Date          ;CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Document Creation Time;Time        ;CaptionML=[DEU=Beleg Errichtungszeit;
+                                                              ENU=Document Creation Time] }
+    { 15  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Importzeit;
+                                                              ENU=Import Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#BTEREM }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name];
+                                                   Description=REMADV }
+    { 1003;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1004;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 2001;   ;Record Key 2        ;Text6         ;CaptionML=[DEU=Satzschlüssel 2;
+                                                              ENU=Record Key 2];
+                                                   Description=#REMKOP }
+    { 2002;   ;Payment Advice No.  ;Text35        ;CaptionML=[DEU=Zahlungsavisnummer;
+                                                              ENU=Payment Advice No.] }
+    { 2003;   ;Payment Advice Date ;Text8         ;CaptionML=[DEU=Datum des Zahlungsavis;
+                                                              ENU=Payment Advice Date] }
+    { 2004;   ;Payment Period      ;Text17        ;CaptionML=[DEU=Abrechnungszeitraum;
+                                                              ENU=Payment Period] }
+    { 2005;   ;ILN Payee           ;Text13        ;CaptionML=[DEU=ILN Zahlungsempfänger;
+                                                              ENU=ILN Payee] }
+    { 2006;   ;ILN Payer           ;Text13        ;CaptionML=[DEU=ILN Zahlender;
+                                                              ENU=ILN Payer] }
+    { 2007;   ;Vendor No. Association;Text35      ;CaptionML=[DEU=Lieferantennummer beim Verband;
+                                                              ENU=Vendor No. Association] }
+    { 2008;   ;Currency Code       ;Text3         ;CaptionML=[DEU=Währung, codiert;
+                                                              ENU=Currency Code] }
+    { 2009;   ;Payment Advice Date (internal);Date;CaptionML=[DEU=Datum des Zahlungsavis (intern);
+                                                              ENU=Payment Advice Date (internal)];
+                                                   Description=BEDAV TSC 04.04.12 }
+    { 2010;   ;Currency Code (internal);Code10    ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währung, codiert (intern);
+                                                              ENU=Currency Code (internal)];
+                                                   Description=BEDAV TSC 04.04.12 }
+    { 3001;   ;Record Key 3        ;Text6         ;CaptionML=[DEU=Satzschlüssel 3;
+                                                              ENU=Record Key 3];
+                                                   Description=#REMSUM }
+    { 3002;   ;Amount Remitted     ;Text18        ;CaptionML=[DEU=Überwiesener Betrag;
+                                                              ENU=Amount Remitted] }
+    { 3003;   ;Total Discount Amount;Text18       ;CaptionML=[DEU=Gesamt-Skontobetrag;
+                                                              ENU=Total Discount Amount] }
+    { 3004;   ;Total Commission Amount;Text18     ;CaptionML=[DEU=Gesamt-Provisionsbetrag;
+                                                              ENU=Total Commission Amount] }
+    { 3005;   ;Amount Remitted (internal);Decimal ;CaptionML=[DEU=Überwiesener Betrag (intern);
+                                                              ENU=Amount Remitted (internal)];
+                                                   Description=BEDAV TSC 04.04.12 }
+    { 3006;   ;Total Disc. Amount (internal);Decimal;
+                                                   CaptionML=[DEU=Gesamt-Skontobetrag (intern);
+                                                              ENU=Total Discount Amount (internal)];
+                                                   Description=BEDAV TSC 04.04.12 }
+    { 3007;   ;Total Com. Amount (internal);Decimal;
+                                                   CaptionML=[DEU=Gesamt-Provisionsbetrag (intern);
+                                                              ENU=Total Commission Amount (internal)];
+                                                   Description=BEDAV TSC 04.04.12 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FLB 29.03.11 Objekt angelegt
+      BEDAV TSC 04.04.12 neue Felder 2009,2010,3005..3007
+      BEDAV USC 27.05.13 in NAV 2013 eingebaut
+    }
+    END.
+  }
+}
+

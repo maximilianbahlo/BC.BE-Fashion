@@ -1,0 +1,101 @@
+﻿OBJECT Table 5079256 Posted Price Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,TRACK;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.GET;
+                 FashionSetup_GT.TESTFIELD("Posted Retail Price Reductions");
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Posted Retail Price Reductions",xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               "Posting Date" := WORKDATE;
+             END;
+
+    CaptionML=[DEU=Geb. Preisverwaltung;
+               ENU=Posted Price Management];
+    LookupPageID=Page5232621;
+    DrillDownPageID=Page5232621;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Reduction Date      ;Date          ;CaptionML=[DEU=Abschriftendatum;
+                                                              ENU=Reduction Date] }
+    { 4   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 6   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 10  ;   ;Expected Reduction Amount;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pstd. Price Mgt. Detail Line"."Exp. Reduction Amount" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Erwarteter Abschriftsbetrag;
+                                                              ENU=Expected Reduction Amount];
+                                                   Editable=No }
+    { 11  ;   ;Reduction Amount    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pstd. Price Mgt. Detail Line"."Reduction Amount" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Abschriftsbetrag;
+                                                              ENU=Reduction Amount];
+                                                   Editable=No }
+    { 12  ;   ;Expected Inventory Sales Value;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pstd. Price Mgt. Detail Line"."Exp. Inventory Sales Value" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Erwarteter Bruttowert vor Abschrift;
+                                                              ENU=Inventory Sales Value];
+                                                   Editable=No }
+    { 13  ;   ;Inventory Sales Value;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pstd. Price Mgt. Detail Line"."Inventory Sales Value" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bruttowert vor Abschrift;
+                                                              ENU=Gross Sales Amount before Reduction];
+                                                   Editable=No }
+    { 15  ;   ;Created by User     ;Code50        ;CaptionML=[DEU=Errichtet durch Benutzer;
+                                                              ENU=Created by User] }
+    { 16  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 17  ;   ;Default Reduction % ;Decimal       ;CaptionML=[DEU=Vorgabereduzierung %;
+                                                              ENU=Default Reduction %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 18  ;   ;Use Rounded Prices  ;Boolean       ;CaptionML=[DEU=Eckpreise verwenden;
+                                                              ENU=Use Rounded Prices] }
+    { 19  ;   ;Default Customer Price Group;Code10;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Vorgabe Debitorenpreisgruppe;
+                                                              ENU=Default Customer Price Group] }
+    { 20  ;   ;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
+                                                              ENU=Source Document No.] }
+    { 21  ;   ;From In-Season Controlling;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Aus In-Season Controlling;
+                                                              ENU=From In-Season Controlling];
+                                                   Description=beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079201 : Record 5079200;
+      NoSeriesMgmt_GC@5079200 : Codeunit 396;
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+      beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung
+    }
+    END.
+  }
+}
+

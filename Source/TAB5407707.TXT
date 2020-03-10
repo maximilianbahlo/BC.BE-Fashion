@@ -1,0 +1,85 @@
+﻿OBJECT Table 5407707 EDI Partner Order Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR('Verboten!');
+             END;
+
+    CaptionML=[DEU=EDI Partner zugeordnete Auftragsarten;
+               ENU=EDI Partner Assigned Order Type];
+    LookupPageID=Page71605;
+  }
+  FIELDS
+  {
+    { 1   ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code;
+                                                              ESP="Código socio EDI ";
+                                                              FRA=EDI code partenaire;
+                                                              HUN=EDI partner kód;
+                                                              ITA=EDI codice partner;
+                                                              NLD=EDI Partnercode] }
+    { 2   ;   ;Order Type          ;Option        ;CaptionML=[DEU=Auftragsart;
+                                                              ENU=Order Type;
+                                                              ESP=Tipo orden;
+                                                              FRA=Type de commande;
+                                                              HUN=Megrendelésfajta;
+                                                              ITA=Tipo ordine;
+                                                              NLD=Ordersoort];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf;
+                                                                    ENU=Purchase,Sale;
+                                                                    ESP=Compra,venta;
+                                                                    FRA=achat, vente;
+                                                                    HUN=Beszerzés,Értékesítés;
+                                                                    ITA=Acquisto,vendita;
+                                                                    NLD=Inkoop,Verkoop];
+                                                   OptionString=Purchase,Sale }
+    { 3   ;   ;Order Code          ;Code10        ;TableRelation="Order Type".Code WHERE (Type=FIELD(Order Type));
+                                                   CaptionML=[DEU=Auftrags Code;
+                                                              ENU=Code;
+                                                              ESP=Código de pedido;
+                                                              FRA=code d'ordre;
+                                                              HUN=Megrendelés kód;
+                                                              ITA=Codice incarico;
+                                                              NLD=Opdrachtcode];
+                                                   NotBlank=Yes }
+    { 5   ;   ;OUT ORDERS Code     ;Code3         ;CaptionML=[DEU=Auftragsart OUT ORDERS;
+                                                              ENU=OUT ORDERS Code] }
+    { 6   ;   ;Create OUT ORDRSP   ;Option        ;CaptionML=[DEU=Errichte OUT ORDRSP bei;
+                                                              ENU=Create OUT ORDRSP];
+                                                   OptionCaptionML=[DEU=" ,Auftragsfreigabe,Warenausgangsfreigabe";
+                                                                    ENU=" ,Sales Order Release,Whse. Shipment Release"];
+                                                   OptionString=[ ,Sales Order Release,Whse. Shipment Creation] }
+    { 7   ;   ;Create OUT PRICAT   ;Option        ;CaptionML=[DEU=Errichte OUT PRICAT bei;
+                                                              ENU=Create OUT PRICAT];
+                                                   OptionCaptionML=[DEU=" ,Auftragsfreigabe,Warenausgangsbuchung";
+                                                                    ENU=" ,Sales Order Release,Whse. Shipment Post"];
+                                                   OptionString=[ ,Sales Order Release,Whse. Shipment Post] }
+    { 8   ;   ;Create OUT ORDER    ;Option        ;CaptionML=[DEU=Errichte OUT ORDERS bei;
+                                                              ENU=Create OUT ORDERS];
+                                                   OptionCaptionML=[DEU=Manuell,Freigabe EK-Bestellung;
+                                                                    ENU=Manual,Purchase Order Release];
+                                                   OptionString=Manual,Purchase Order Release }
+  }
+  KEYS
+  {
+    {    ;EDI Partner Code,Order Type,Order Code  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

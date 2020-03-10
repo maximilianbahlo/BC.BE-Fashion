@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=12.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,FN12.00,KONSI,WHS;
   }
   PROPERTIES
   {
@@ -208,7 +208,14 @@
       SuppressCommit@1000 : Boolean;
 
     LOCAL PROCEDURE PostItem@24(VAR TransferLine@1002 : Record 5741;TransShptHeader2@1001 : Record 5744;TransShptLine2@1000 : Record 5745;WhseShip@1003 : Boolean;WhseShptHeader2@1004 : Record 7320);
+    VAR
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 24.07.19...
+      OnBeforePostItem_FN(TransShptHeader2,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 24.07.19
       CreateItemJnlLine(ItemJnlLine,TransferLine,TransShptHeader2,TransShptLine2);
       ReserveItemJnlLine(ItemJnlLine,TransferLine,WhseShip,WhseShptHeader2);
 
@@ -321,7 +328,14 @@
     VAR
       TableIDArr@1002 : ARRAY [10] OF Integer;
       NumberArr@1003 : ARRAY [10] OF Code[20];
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 17.07.19...
+      OnBeforeCheckDimValuePosting(TransferHeader,TransferLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 17.07.19
+
       TableIDArr[1] := DATABASE::Item;
       NumberArr[1] := TransferLine."Item No.";
       IF TransferLine."Line No." = 0 THEN
@@ -721,6 +735,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDimValuePosting@41(TransferHeader@1001 : Record 5740;TransferLine@1000 : Record 5741;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCopyTransLines@136(TransferHeader@1000 : Record 5740);
     BEGIN
     END;
@@ -751,11 +770,40 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostItem_FN@5079204(VAR TransferShipmentHeader@5079200 : Record 5744;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnInsertTransShptLineOnAfterCreatePostedShptLine@36(VAR WarehouseShipmentLine@1000 : Record 7321;VAR PostedWhseShipmentLine@1001 : Record 7323);
     BEGIN
     END;
 
     BEGIN
+    {
+      Fashion KONSI
+      Fashion WHS PSB - Warehouse Entries im Stapel buchen
+
+      BEDAV FL 29.09.14 DIM vom Lagerort
+      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
+      BEDAV TK 30.06.2015 Ticket 459 Source Felder durchbuchen
+      BEDAV CZ 12.02.16 Konsignation
+      BEDAV SF 30.05.16 Source Felder auf Köpfe
+      BEDAV TJ 13.02.17 Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen
+      beterna PhK 20.04.18 #1040 wie im Ticket beschrieben MOD CheckDimValuePosting
+      beterna CLI 29.11.18 Code aus Funktion "OnRun" im Zuge Upgrade auf BC 130 CU1 in Fkt. ausgelagert:
+                - InsertTransShptHeader
+                - InsertTransShptLine
+      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
+      beterna CLI 28.06.2019 - Code-Isolierung: FN-Code ausgelagert/auskommentiert
+                             - Event "OnBeforeCheckDimValuePosting_FN" erstellt
+                             - Funktion "FinalizePosting" aus zukünftigem Release eingefügt
+                             - Event "OnBeforeCopyTransLines" aus zukünftigem Release eingefügt
+      beterna CLI 02.07.2019 - VAR-Parameter in Event "OnBeforeCheckDimValuePosting_FN" gesetzt
+      beterna CLI 17.07.2019 FN-Event OnBeforeCheckDimValuePosting_FN durch Standard-Event aus zukünftigem Release ersetzt
+      beterna CLI 24.07.2019 - Code-Isolierung: FN-Code gelöscht/ausgelagert
+                             - FN-Event "OnBeforePostItem_FN" eingefügt
+    }
     END.
   }
 }

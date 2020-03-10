@@ -1,0 +1,112 @@
+﻿OBJECT Codeunit 5079236 Post Whse. Receipt Quality
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.07.19;
+    Time=15:56:04;
+    Version List=FN14.00,QS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE PostNegAdjustments@1119402004(VAR QualityCheckHeader_PT@1119402000 : Record 5407590);
+    VAR
+      QualityCheckLine_LT@1119402001 : Record 5407591;
+      QualityCheckLine2_LT@1119402008 : Record 5407591;
+      ItemJnlLine_LT@1119402007 : Record 83;
+      Item_LT@5079201 : Record 27;
+      ItemJnlPostLine_LC@1119402006 : Codeunit 22;
+      DialogMgt_LC@5079200 : Codeunit 5232540;
+      Total_L@1119402004 : Integer;
+      Text001_L@1119402005 : TextConst 'DEU=Buche Abgänge';
+      Text002_L@1119402009 : TextConst 'DEU=Es gibt nichts zu buchen.';
+    BEGIN
+      QualityCheckHeader_PT.TESTFIELD(Finished,FALSE);
+
+      QualityCheckLine_LT.RESET;
+      QualityCheckLine_LT.SETRANGE("Document No.",QualityCheckHeader_PT."No.");
+      QualityCheckLine_LT.SETRANGE("Post Neg. Adjustment",TRUE);
+      QualityCheckLine_LT.SETFILTER("Qty. Neg. Adjustment",'>%1',0);
+      IF QualityCheckLine_LT.FINDSET THEN BEGIN
+        Total_L := QualityCheckLine_LT.COUNT;
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(Total_L,Text001_L);
+        CLEAR(ItemJnlPostLine_LC);
+        REPEAT
+          QualityCheckLine_LT.TESTFIELD("Neg. Adj. Reason Code");
+          CreateItemJnlLineNegAdj(ItemJnlLine_LT,QualityCheckLine_LT);
+          ItemJnlPostLine_LC.RUN(ItemJnlLine_LT);
+
+          //Zeile aktualisieren
+          QualityCheckLine2_LT.RESET;
+          QualityCheckLine2_LT.LOCKTABLE;
+          QualityCheckLine2_LT.GET(QualityCheckLine_LT."Document No.",QualityCheckLine_LT."Line No.");
+          QualityCheckLine2_LT."Post Neg. Adjustment" := FALSE;
+          QualityCheckLine2_LT."Neg. Adjustment Posted" := TRUE;
+          QualityCheckLine2_LT."Neg. Adjmt. Posting Date" := WORKDATE;
+          QualityCheckLine2_LT.MODIFY;
+
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL QualityCheckLine_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END ELSE
+        ERROR(Text002_L);
+    END;
+
+    LOCAL PROCEDURE CreateItemJnlLineNegAdj@1119402001(VAR ItemJnlLine_PT@1119402001 : Record 83;QualityCheckLine_PT@1119402000 : Record 5407591);
+    VAR
+      Item_LT@5079200 : Record 27;
+      QualityCheckSetup_LT@73100 : Record 5407592;
+    BEGIN
+      CLEAR(ItemJnlLine_PT);
+      ItemJnlLine_PT.RESET;
+
+      ItemJnlLine_PT.INIT;
+      ItemJnlLine_PT.VALIDATE("Entry Type",ItemJnlLine_PT."Entry Type"::"Negative Adjmt.");
+      ItemJnlLine_PT.VALIDATE("Posting Date",WORKDATE);
+      ItemJnlLine_PT.VALIDATE("Document No.",QualityCheckLine_PT."Document No.");
+      ItemJnlLine_PT.VALIDATE("Item No.",QualityCheckLine_PT."Item No.");
+      ItemJnlLine_PT.VALIDATE("Location Code",QualityCheckLine_PT."QM Location Code");
+      ItemJnlLine_PT.VALIDATE("Variant Code",QualityCheckLine_PT."Variant Code");
+      ItemJnlLine_PT.VALIDATE("Reason Code",QualityCheckLine_PT."Neg. Adj. Reason Code");
+      ItemJnlLine_PT.VALIDATE(Quantity,QualityCheckLine_PT."Qty. Neg. Adjustment");
+      ItemJnlLine_PT."Document Line No." := QualityCheckLine_PT."Line No.";
+      ItemJnlLine_PT."Origin Purch. Order No." := QualityCheckLine_PT."Order No.";
+
+      IF Item_LT.GET(QualityCheckLine_PT."Item No.") THEN
+        ItemJnlLine_PT.VALIDATE("Shortcut Dimension 1 Code",Item_LT."Global Dimension 1 Code");
+
+      QualityCheckSetup_LT.GET;
+      QualityCheckSetup_LT.TESTFIELD("Quality Check Doc.PostingGroup");
+      ItemJnlLine_PT.VALIDATE("Gen. Bus. Posting Group",QualityCheckSetup_LT."Quality Check Doc.PostingGroup");
+
+      ItemJnlLine_PT.TESTFIELD("Location Code");
+    END;
+
+    PROCEDURE PostTransferOrder@5079200(TransferHeader_PT@5079200 : Record 5740);
+    VAR
+      TransferOrderWithoutTransfer_LC@5079202 : Codeunit 5079345;
+      TransferOrderPostShipment_LC@5079201 : Codeunit 5704;
+    BEGIN
+      IF TransferHeader_PT."In-Transit Code" = '' THEN
+        TransferOrderWithoutTransfer_LC.RUN(TransferHeader_PT)
+      ELSE BEGIN
+        TransferOrderPostShipment_LC.SetSuppressCommit(TRUE);  // beterna CLI 02.07.2019
+        TransferOrderPostShipment_LC.RUN(TransferHeader_PT);
+      END;  // beterna CLI 02.07.2019
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.07.2019 Code-Isolierung: setzen SuppressCommit vor Ausführung von COD5704 TransferOrder-Post Shipment
+    }
+    END.
+  }
+}
+

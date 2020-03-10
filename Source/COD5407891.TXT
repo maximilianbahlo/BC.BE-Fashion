@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407891 C_242_ItemJnl.-Post+Print_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.07.19;
+    Time=11:07:39;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,242,OnAfterPostJournalBatch_FN)]
+    LOCAL PROCEDURE OnAfterPostJournalBatch_FN@5079200(VAR ItemJournalLine@5079200 : Record 83);
+    VAR
+      ItemJnlPostLineFunctions_LC@5079201 : Codeunit 5079443;
+    BEGIN
+      // beterna KWE 19.07.2019
+      // Commit nach Buchung setzen
+      ItemJnlPostLineFunctions_LC.SetCommit_FN;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 19.07.2019 - angelegt
+    }
+    END.
+  }
+}
+

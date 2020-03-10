@@ -1,0 +1,79 @@
+﻿OBJECT Page 5079204 Size List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=10:54:05;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Größenübersicht;
+               ENU=Size List];
+    SourceTable=Table5079207;
+    DataCaptionFields=Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Sequence }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Transfer To Cash Reg." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1117300000;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@5079201() : Text;
+    VAR
+      SizesTotal_LT@5079201 : Record 5079207;
+      SelectionFilterManagement_LC@5079200 : Codeunit 5079425;
+    BEGIN
+      // BEDAV USC 23.07.14..
+      CurrPage.SETSELECTIONFILTER(SizesTotal_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForSize_FN(SizesTotal_LT));
+      // ..BEDAV USC 23.07.14
+    END;
+
+    PROCEDURE SetSelection@5079200(VAR SizesTotal_PT@5079200 : Record 5079207);
+    BEGIN
+      // BEDAV USC 23.07.14
+      CurrPage.SETSELECTIONFILTER(SizesTotal_PT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
+      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
+    }
+    END.
+  }
+}
+

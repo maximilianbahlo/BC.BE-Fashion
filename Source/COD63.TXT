@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=08.08.19;
+    Time=13:34:51;
+    Version List=NAVW114.03,FN8.02;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
 
             CALCFIELDS("Reserved Qty. (Base)");
             TESTFIELD("Reserved Qty. (Base)",0);
+
             ReservMgt.SetSalesLine(Rec);
             ReservMgt.SetItemTrackingHandling(1);
             ReservMgt.DeleteReservEntries(TRUE,0);
@@ -39,6 +40,7 @@
             SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
 
             FromBOMComp.SETRANGE("Parent Item No.","No.");
+            OnAfterFromBOMCompSetfilter_FN(FromBOMComp, Rec); // beterna SKe 08.08.2019 FN Event
             NoOfBOMComp := FromBOMComp.COUNT;
 
             OnBeforeConfirmExplosion(Rec,Selection,HideDialog);
@@ -59,9 +61,11 @@
               ToSalesLine := Rec;
               FromBOMComp.SETRANGE(Type,FromBOMComp.Type::Item);
               FromBOMComp.SETFILTER("No.",'<>%1','');
+              OnAfterFromBOMCompSetfilter_FN(FromBOMComp, Rec); // beterna SKe 08.08.2019 FN Event
               IF FromBOMComp.FINDSET THEN
                 REPEAT
                   FromBOMComp.TESTFIELD(Type,FromBOMComp.Type::Item);
+                  OnBeforeCopyFromBOM_FN(ToSalesLine, FromBOMComp); // beterna SKe 08.08.2019 FN Event
                   Item.GET(FromBOMComp."No.");
                   ToSalesLine."Line No." := 0;
                   ToSalesLine."No." := FromBOMComp."No.";
@@ -148,6 +152,7 @@
 
         FromBOMComp.RESET;
         FromBOMComp.SETRANGE("Parent Item No.","No.");
+        OnAfterFromBOMCompSetfilter_FN(FromBOMComp, SalesLine); // beterna SKe 08.08.2019 FN Event
         FromBOMComp.FINDSET;
         REPEAT
           ToSalesLine.INIT;
@@ -266,7 +271,25 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterFromBOMCompSetfilter_FN@5079201(VAR BOMComponent@5079200 : Record 90;SalesLine@5079201 : Record 37);
     BEGIN
+      // beterna SKe 08.08.2019 FN Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyFromBOM_FN@5079211(SalesLine@5079200 : Record 37;BOMComponent@5079201 : Record 90);
+    BEGIN
+      // beterna SKe 08.08.2019
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV USC 27.07.15 diverse Anpassungen für Fashion-Felder (aus BrandsFashion ⁿbernommen)
+      BEDAV USC 13.07.16 fehlenden Variantenfilter eingebaut (Ticket 722)
+      beterna CLI 30.11.18 Anpassung im Zuge Upgrade auf BC 130 CU1
+    }
     END.
   }
 }

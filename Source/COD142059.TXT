@@ -1,0 +1,949 @@
+﻿OBJECT Codeunit 142059 UT REP FIXEDASSET
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryReportDataset@114003 : Codeunit 131007;
+      LibraryUTUtility@114002 : Codeunit 131008;
+      Assert@114001 : Codeunit 130000;
+      LibraryVariableStorage@114000 : Codeunit 131004;
+      LibraryRandom@114005 : Codeunit 130440;
+      GroupCodeNameTxt@114007 : TextConst 'ENU=Group Totals: %1';
+      GroupCodeNameCap@114004 : TextConst 'ENU=GroupCodeName';
+      GroupFieldIndexCap@114006 : TextConst 'ENU=GroupFieldIndex';
+      LibraryFixedAsset@114009 : Codeunit 131330;
+      LibraryERM@114008 : Codeunit 131300;
+      LibraryUtility@114010 : Codeunit 131000;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAPostingGroupReportHandler)]
+    PROCEDURE OnPreDataItemGroupTotalsPostingGroupFABookValue03@114296();
+    VAR
+      FixedAsset@114001 : Record 5600;
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of FA Posting Group with FixedAssetBookValue03FAPostingGroupReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+
+      // Exercise.
+      COMMIT;  // Commit required for explicit commit used in SetFAPostingGroup function of Codeunit ID: 5626 - FA General Report.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Code Name and Group Field Index after running Fixed Asset Book Value 03 Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(GroupCodeNameCap,STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("FA Posting Group")));
+      LibraryReportDataset.AssertElementWithValueExists(GroupFieldIndexCap,7);  // Group Field Index for FA Posting Group.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03MainAssetReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsMainAssetFABookValue03@114047();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of Main Asset with FixedAssetBookValue03MainAssetReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("Main Asset/Component")),4);  // Group Field Index for Main Asset / Component.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03Dimension2ReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsGlobalDim2FABookValue03@114369();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of Global Dimension 2 Code with FixedAssetBookValue03Dimension2ReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("Global Dimension 2 Code")),6);  // Group Field Index for Global Dimension 2 Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03Dimension1ReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsGlobalDim1FABookValue03@114347();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of Global Dimension 1 Code with FixedAssetBookValue03Dimension1ReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("Global Dimension 1 Code")),5);  // Group Field Index for Global Dimension 1 Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FALocationReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsLocationFABookValue03@114317();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of FA Location Code with FixedAssetBookValue03FALocationReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("FA Location Code")),3);  // Group Field Index for FA Location Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FASubClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsSubclassCodeFABookValue03@114308();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of FA Subclass Code with FixedAssetBookValue03FASubClassReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("FA Subclass Code")),2);  // Group Field Index for FA Subclass Code.
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemGroupTotalsClassCodeFABookValue03@114265();
+    VAR
+      FixedAsset@114001 : Record 5600;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Group Totals of FA Class Code with FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      OnPreDataItemGroupTotalsFABookValue03(STRSUBSTNO(GroupCodeNameTxt,FixedAsset.FIELDCAPTION("FA Class Code")),1);  // Group Field Index for FA Class Code.
+    END;
+
+    LOCAL PROCEDURE OnPreDataItemGroupTotalsFABookValue03@114188(GroupCodeName@114009 : Text[50];GroupFieldIndex@114008 : Integer);
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Create Fixed Asset with Depreciation Book.
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Code Name and Group Field Index after running Fixed Asset Book Value 03 Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(GroupCodeNameCap,GroupCodeName);
+      LibraryReportDataset.AssertElementWithValueExists(GroupFieldIndexCap,GroupFieldIndex);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03PrintDetailsReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemPrintDetailsFABookValue03@114358();
+    VAR
+      FixedAsset@114001 : Record 5600;
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Purpose of the test is to validate the OnPreDataItem trigger of Fixed Asset Book Value 03 Report for Print Details option with FixedAssetBookValue03PrintDetailsReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the FA No and FA Description after running Fixed Asset Book Value 03 Report.
+      VerifyFixedAssetNameAndDescription(FixedAsset.FIELDCAPTION("No."),FixedAsset.FIELDCAPTION(Description))
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03BlankEndingDateReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportBlankEndingDateFABookValue03Error@114217();
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of Fixed Asset Book Value 03 Report for Starting Date and Ending Date with FixedAssetBookValue03BlankEndingDateReportHandler.
+      // Setup.
+      Initialize;
+      OnPreReportValidateDatesFABookValue03Error;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03StartingDateReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportStartingDateFABookValue03Error@114216();
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of Fixed Asset Book Value 03 Report for later Starting Date than Ending Date with FixedAssetBookValue03StartingDateReportHandler.
+      // Setup.
+      Initialize;
+      OnPreReportValidateDatesFABookValue03Error;
+    END;
+
+    LOCAL PROCEDURE OnPreReportValidateDatesFABookValue03Error@114008();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Create Fixed Asset with Depreciation Book.
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+
+      // Exercise.
+      ASSERTERROR RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Error Code, Actual Errors - You must specify the Starting Date and the Ending Date and the Starting Date is later than the Ending Date.
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03WithBudgetReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportBudgetOptionFABookValue03@114270();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of Fixed Asset Book Value 03 Report for Budget Report Head Line Text with FixedAssetBookValue03WithBudgetReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Main Head Line Text after running Fixed Asset Book Value 03 Report. Verify the FA No and FA Description as blank.
+      VerifyFixedAssetNameAndDescription('','');
+      LibraryReportDataset.AssertElementWithValueExists('MainHeadLineText','Fixed Asset - Book Value 03 (Budget Report)');
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03WithBudgetReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportCustomDepreciationFABookValue03Error@114000();
+    VAR
+      DepreciationBook@114000 : Record 5611;
+      FADepreciationBook@114006 : Record 5612;
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of Fixed Asset Book Value 03 Report for Budget Report Custom 1 Depreciation error with FixedAssetBookValue03WithBudgetReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      DepreciationBook.GET(FADepreciationBook."Depreciation Book Code");
+      DepreciationBook."Use Custom 1 Depreciation" := TRUE;
+      DepreciationBook.MODIFY;
+
+      // Exercise.
+      ASSERTERROR RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Error Code, Actual Error - In a budget report, Use Custom 1 Depreciation must be No in Depreciation Book.
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordReclassificationAmountFABookValue03@114034();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+      FALedgerEntry@114002 : Record 5601;
+      FALedgerEntryAmount@114003 : Decimal;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Reclassification Amount with FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      FALedgerEntryAmount := CreateFALedgerEntry(FADepreciationBook."FA No.",FADepreciationBook."Depreciation Book Code",FALedgerEntry."FA Posting Type"::"Acquisition Cost");
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Reclassification Amount and Total Reclassification Amount after running Fixed Asset Book Value 03 Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('NetChangeAmounts_1',FALedgerEntryAmount);
+      LibraryReportDataset.AssertElementWithValueExists('TotalNetChangeAmounts_1',FALedgerEntryAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordBookValueEndingDateFABookValue03@114371();
+    VAR
+      FALedgerEntry@114004 : Record 5601;
+      FADepreciationBook@114006 : Record 5612;
+      FALedgerEntryAmount@114002 : Decimal;
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Disposal Date with FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      FADepreciationBook."Disposal Date" := CALCDATE('<' + FORMAT(LibraryRandom.RandInt(5)) + 'Y>',WORKDATE);
+      FADepreciationBook.MODIFY;
+      FALedgerEntryAmount := CreateFALedgerEntry(FADepreciationBook."FA No.",FADepreciationBook."Depreciation Book Code",FALedgerEntry."FA Posting Type"::Depreciation);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Book Value At Starting Date and Book Value At Ending Date after running Fixed Asset Book Value 03 Report. Verify the FA No and FA Description as blank.
+      VerifyFixedAssetNameAndDescription('','');
+      LibraryReportDataset.AssertElementWithValueExists('BookValueAtStartingDate',0);  // Zero Book Value At Starting Date.
+      LibraryReportDataset.AssertElementWithValueExists('BookValueAtEndingDate',FALedgerEntryAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordNetChangeAppClassFABookValue03@114006();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Appreciation and FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordNetChangeFABookValue03;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FASubClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordNetChangeAppSubClassFABookValue03@114007();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Appreciation and FixedAssetBookValue03FASubClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordNetChangeFABookValue03;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetRecordNetChangeFABookValue03@114005();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+      FALedgerEntry@114002 : Record 5601;
+      FALedgerEntryAmount@114003 : Decimal;
+    BEGIN
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      FALedgerEntryAmount := CreateFALedgerEntry(FADepreciationBook."FA No.",FADepreciationBook."Depreciation Book Code",FALedgerEntry."FA Posting Type"::Appreciation);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Net Change Amount and Total Net Change Amount after running Fixed Asset Book Value 03 Report.
+      VerifyFixedAssetGroupAndTotalNetChangeAmount(FALedgerEntryAmount,FALedgerEntryAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordNetChangeCustomClassFABookValue03@114017();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Custom 1 and FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordNetChangeCustom1FABookValue03;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FASubClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordNetChangeCustomSubClassFABookValue03@114016();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Custom 1 and FixedAssetBookValue03FASubClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordNetChangeCustom1FABookValue03;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetRecordNetChangeCustom1FABookValue03@114014();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+      FALedgerEntry@114002 : Record 5601;
+      FALedgerEntryAmount@114003 : Decimal;
+    BEGIN
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      FALedgerEntryAmount := CreateFALedgerEntry(FADepreciationBook."FA No.",FADepreciationBook."Depreciation Book Code",FALedgerEntry."FA Posting Type"::"Custom 1");
+      FilterFALedgerEntry(FALedgerEntry,FADepreciationBook."Depreciation Book Code",FADepreciationBook."FA No.");
+      FALedgerEntry."FA Posting Date" := CALCDATE('<-' + FORMAT(LibraryRandom.RandInt(5)) + 'D>',WORKDATE);
+      FALedgerEntry.MODIFY;
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Net Change Amount, Total Net Change Amount as zero and Book Value at Starting Date after running Fixed Asset Book Value 03 Report.
+      VerifyFixedAssetGroupAndTotalNetChangeAmount(0,0);
+      LibraryReportDataset.AssertElementWithValueExists('BookValueAtStartingDate',FALedgerEntryAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FAClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordDisposalClassDepFABookValue03@114073();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Depreciation and FixedAssetBookValue03FAClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordDepreciationFABookValue03;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FASubClassReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordDisposalSubClassDepFABookValue03@114072();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Depreciation and FixedAssetBookValue03FASubClassReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordDepreciationFABookValue03;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03FALocationReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordDisposalLocationDepFABookValue03@114165();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Depreciation and FixedAssetBookValue03FALocationReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordDepreciationFABookValue03;
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03WithBudgetReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordDisposalBudgetDepFABookValue03@114164();
+    BEGIN
+      // Purpose of the test is to validate the Fixed Asset - OnAfterGetRecord trigger of Fixed Asset Book Value 03 Report for Group, Total Net Change with FA Posting Type Depreciation and FixedAssetBookValue03WithBudgetReportHandler.
+      // Setup.
+      Initialize;
+      OnAfterGetRecordDepreciationFABookValue03;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetRecordDepreciationFABookValue03@114071();
+    VAR
+      FADepreciationBook@114006 : Record 5612;
+      FALedgerEntry@114002 : Record 5601;
+      FALedgerEntryAmount@114003 : Decimal;
+    BEGIN
+      CreateFixedAssetWithDepreciationBookSetup(FADepreciationBook);
+      FALedgerEntryAmount := CreateFALedgerEntry(FADepreciationBook."FA No.",FADepreciationBook."Depreciation Book Code",FALedgerEntry."FA Posting Type"::Depreciation);
+
+      // Exercise.
+      RunFixedAssetBookValue03Report(FADepreciationBook."FA No.");
+
+      // Verify: Verify the Group Net Change Amount and Total Net Change Amount as zero after running Fixed Asset Book Value 03 Report. Verify the Group and Total Disposal and Net Change Amount.
+      VerifyFixedAssetGroupAndTotalNetChangeAmount(0,0);
+      LibraryReportDataset.AssertElementWithValueExists('GroupDisposalAmounts_2_',-FALedgerEntryAmount);
+      LibraryReportDataset.AssertElementWithValueExists('TotalDisposalAmounts_2_',-FALedgerEntryAmount);
+      LibraryReportDataset.AssertElementWithValueExists('GroupNetChangeAmounts_2_',FALedgerEntryAmount);
+      LibraryReportDataset.AssertElementWithValueExists('TotalNetChangeAmounts_2_',FALedgerEntryAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03PrintDetailsReportHandler)]
+    PROCEDURE ReportFABookValue03WithPostingFAReclassJournal@114002();
+    VAR
+      FANo@114003 : Code[20];
+      FANo2@114004 : Code[20];
+      AcqCostAmount@114005 : Decimal;
+      AcqCostPercent@114006 : Decimal;
+    BEGIN
+      // Setup: Create 2 Fixed Assets, Create FA Depreciation Books, Create and Post FA G/L Journal Lines with FA Posting Type
+      // Acquisition cost for first Fixed Asset, create and Post Reclassify Journal.
+      // Exercise: Run Fixed Asset Book Value 03 Report.
+      AcqCostAmount := LibraryRandom.RandInt(1000);
+      AcqCostPercent := LibraryRandom.RandInt(100) / 100;
+      InitalSetupForReportFABookValue03(FANo,FANo2,FALSE,AcqCostAmount,0,AcqCostPercent);
+
+      // Verify: Verify values of Fixed Asset Book Value 03 Report.
+      VerifyValuesOfReportFABookValue03(
+        FANo,AcqCostAmount,0,-AcqCostAmount * AcqCostPercent,AcqCostAmount * (1 - AcqCostPercent));
+      VerifyValuesOfReportFABookValue03(
+        FANo2,0,0,AcqCostAmount * AcqCostPercent,AcqCostAmount * AcqCostPercent);
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03PrintDetailsReportHandler)]
+    PROCEDURE ReportFABookValue03WithPostingFAReclassJnlAndDisposal@1140001();
+    VAR
+      FANo@114003 : Code[20];
+      AcqCostAmount@114005 : Decimal;
+      AcqCostPercent@114006 : Decimal;
+    BEGIN
+      // Setup: Create 2 Fixed Assets, Create FA Depreciation Books, Create and Post FA G/L Journal Lines with FA Posting Type
+      // Acquisition cost for first Fixed Asset, create and Post Reclassify Journal.
+      // Exercise: Run Fixed Asset Book Value 03 Report.
+      AcqCostAmount := LibraryRandom.RandInt(1000);
+      AcqCostPercent := LibraryRandom.RandInt(100) / 100;
+      InitalSetupForReportFABookValue03WithDisposal(FANo,AcqCostAmount,AcqCostPercent);
+
+      // Verify: Verify values of Fixed Asset Book Value 03 Report.
+      VerifyValuesOfReportFABookValue03WithDisposal(
+        FANo,AcqCostAmount,-AcqCostAmount * AcqCostPercent,AcqCostAmount * (1 - AcqCostPercent));
+    END;
+
+    [Test]
+    [HandlerFunctions(FixedAssetBookValue03PrintDetailsReportHandler)]
+    PROCEDURE ReportFABookValue03WithDepreciationAndReclass@114197();
+    VAR
+      FANo@114003 : Code[20];
+      FANo2@114004 : Code[20];
+      AcqCostAmount@114005 : Decimal;
+      AcqCostPercent@114006 : Decimal;
+      DepreciationAmount@114007 : Decimal;
+    BEGIN
+      // Setup: Create 2 Fixed Assets, Create FA Depreciation Books, Create and Post FA G/L Journal Lines with FA Posting Type
+      // Acquisition cost and Depreciation for first Fixed Asset, create and Post Reclassify Journal.
+      // Exercise: Run Fixed Asset Book Value 03 Report.
+      AcqCostAmount := LibraryRandom.RandIntInRange(500,1000);
+      DepreciationAmount := LibraryRandom.RandInt(100);
+      AcqCostPercent := LibraryRandom.RandInt(100) / 100;
+      InitalSetupForReportFABookValue03(FANo,FANo2,TRUE,AcqCostAmount,DepreciationAmount,AcqCostPercent);
+
+      // Verify: Verify values of Fixed Asset Book Value 03 Report.
+      VerifyValuesOfReportFABookValue03(
+        FANo,AcqCostAmount,DepreciationAmount * (AcqCostPercent - 1),
+        -AcqCostAmount * AcqCostPercent,(AcqCostAmount - DepreciationAmount) * (1 - AcqCostPercent));
+      VerifyValuesOfReportFABookValue03(
+        FANo2,0,-DepreciationAmount * AcqCostPercent,AcqCostAmount * AcqCostPercent,
+        (AcqCostAmount - DepreciationAmount) * AcqCostPercent);
+    END;
+
+    LOCAL PROCEDURE Initialize@114238();
+    BEGIN
+      LibraryVariableStorage.Clear;
+    END;
+
+    LOCAL PROCEDURE InitalSetupForReportFABookValue03@114198(VAR FANo@114002 : Code[20];VAR FANo2@114003 : Code[20];HasDepreciation@114000 : Boolean;AcqCostAmount@114012 : Decimal;DepreciationAmount@114013 : Decimal;AcqCostPercent@114015 : Decimal);
+    VAR
+      FASetup@114001 : Record 5603;
+      GenJournalLine@114004 : Record 81;
+    BEGIN
+      Initialize;
+      FASetup.GET;
+      FANo := CreateFAWithDepreciationBookSetup(FASetup."Default Depr. Book");
+      FANo2 := CreateFAWithDepreciationBookSetup(FASetup."Default Depr. Book");
+
+      CreateAndPostFAGLJournal(FANo,GenJournalLine."FA Posting Type"::"Acquisition Cost",AcqCostAmount);
+      IF HasDepreciation THEN
+        CreateAndPostFAGLJournal(FANo,GenJournalLine."FA Posting Type"::Depreciation,-DepreciationAmount);
+      CreateAndPostFAReclassJournal(FASetup."Default Depr. Book",FANo,FANo2,AcqCostPercent);
+
+      LibraryVariableStorage.Enqueue(FASetup."Default Depr. Book");
+      RunFixedAssetBookValue03Report(STRSUBSTNO('%1|%2',FANo,FANo2));
+      LibraryReportDataset.LoadDataSetFile;
+    END;
+
+    LOCAL PROCEDURE InitalSetupForReportFABookValue03WithDisposal@1140002(VAR FANo@114002 : Code[20];AcqCostAmount@114012 : Decimal;AcqCostPercent@114015 : Decimal);
+    VAR
+      FASetup@114001 : Record 5603;
+      GenJournalLine@114004 : Record 81;
+    BEGIN
+      Initialize;
+      FASetup.GET;
+      FANo := CreateFAWithDepreciationBookSetup(FASetup."Default Depr. Book");
+
+      CreateAndPostFAGLJournal(FANo,GenJournalLine."FA Posting Type"::"Acquisition Cost",AcqCostAmount);
+      CreateAndPostFAReclassJournal(
+        FASetup."Default Depr. Book",FANo,CreateFAWithDepreciationBookSetup(FASetup."Default Depr. Book"),AcqCostPercent);
+      CreateAndPostFAGLJournal(FANo,GenJournalLine."FA Posting Type"::Disposal,-LibraryRandom.RandInt(200));
+
+      LibraryVariableStorage.Enqueue(FASetup."Default Depr. Book");
+      RunFixedAssetBookValue03Report(FANo);
+      LibraryReportDataset.LoadDataSetFile;
+    END;
+
+    LOCAL PROCEDURE CreateDepreciationBook@114219(VAR DepreciationBook@114000 : Record 5611);
+    VAR
+      FAPostingTypeSetup@114001 : Record 5604;
+    BEGIN
+      DepreciationBook.Code := LibraryUTUtility.GetNewCode10;
+      DepreciationBook.INSERT;
+      CreateFAPostingTypeSetup(DepreciationBook.Code,FAPostingTypeSetup."FA Posting Type"::Appreciation);
+      CreateFAPostingTypeSetup(DepreciationBook.Code,FAPostingTypeSetup."FA Posting Type"::"Write-Down");
+      CreateFAPostingTypeSetup(DepreciationBook.Code,FAPostingTypeSetup."FA Posting Type"::"Custom 2");
+      CreateFAPostingTypeSetup(DepreciationBook.Code,FAPostingTypeSetup."FA Posting Type"::"Custom 1");
+      LibraryVariableStorage.Enqueue(DepreciationBook.Code);  // Enqueue value for use in UpdateFixedAssetBookValue03ReportRequestPage.
+    END;
+
+    LOCAL PROCEDURE CreateFixedAsset@114087(VAR FixedAsset@114000 : Record 5600);
+    BEGIN
+      FixedAsset."No." := LibraryUTUtility.GetNewCode;
+      FixedAsset."FA Class Code" := LibraryUTUtility.GetNewCode10;
+      FixedAsset."FA Subclass Code" := LibraryUTUtility.GetNewCode10;
+      FixedAsset."Global Dimension 1 Code" := LibraryUTUtility.GetNewCode;
+      FixedAsset."Global Dimension 2 Code" := LibraryUTUtility.GetNewCode;
+      FixedAsset."FA Posting Group" := LibraryUTUtility.GetNewCode10;
+      FixedAsset.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateFADepreciationBook@114011(VAR FADepreciationBook@114000 : Record 5612;DepreciationBookCode@114001 : Code[10];FANo@114002 : Code[20];FAPostingGroup@114003 : Code[20]);
+    BEGIN
+      FADepreciationBook."Depreciation Book Code" := DepreciationBookCode;
+      FADepreciationBook."FA No." := FANo;
+      FADepreciationBook."FA Posting Group" := FAPostingGroup;
+      FADepreciationBook."Depreciation Starting Date" := WORKDATE;
+
+      // Depreciation Ending Date greater than Depreciation Starting Date.
+      FADepreciationBook."Depreciation Ending Date" := CALCDATE('<' + FORMAT(LibraryRandom.RandInt(5)) + 'Y>',WORKDATE);
+      FADepreciationBook."Acquisition Date" := WORKDATE;
+      FADepreciationBook."Disposal Date" := WORKDATE;
+      FADepreciationBook.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateFADepreciationBook@114004(VAR FADepreciationBook@114001 : Record 5612;FANo@114002 : Code[20];FAPostingGroup@114003 : Code[20];DepreciationBookCode@114004 : Code[10]);
+    BEGIN
+      LibraryFixedAsset.CreateFADepreciationBook(FADepreciationBook,FANo,DepreciationBookCode);
+      WITH FADepreciationBook DO BEGIN
+        VALIDATE("FA Posting Group",FAPostingGroup);
+        VALIDATE("Depreciation Starting Date",WORKDATE);
+        VALIDATE(
+          "Depreciation Ending Date",CALCDATE('<' + FORMAT(LibraryRandom.RandInt(5)) + 'Y>',WORKDATE));
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateFALedgerEntry@114119(FANo@114002 : Code[20];DepreciationBookCode@114003 : Code[10];FAPostingType@114005 : Option) : Decimal;
+    VAR
+      FALedgerEntry@114001 : Record 5601;
+      FALedgerEntry2@114000 : Record 5601;
+    BEGIN
+      FALedgerEntry2.FINDLAST;
+      FALedgerEntry."Entry No." := FALedgerEntry2."Entry No." + 1;
+      FALedgerEntry."FA No." := FANo;
+      FALedgerEntry."Depreciation Book Code" := DepreciationBookCode;
+      FALedgerEntry."FA Posting Date" := WORKDATE;
+      FALedgerEntry."FA Posting Type" := FAPostingType;
+      FALedgerEntry."Part of Book Value" := TRUE;
+      FALedgerEntry.Amount := 1;
+      FALedgerEntry.INSERT;
+      EXIT(FALedgerEntry.Amount);
+    END;
+
+    LOCAL PROCEDURE CreateFAPostingTypeSetup@114015(DepreciationBookCode@114001 : Code[10];FAPostingType@114002 : Option);
+    VAR
+      FAPostingTypeSetup@114000 : Record 5604;
+    BEGIN
+      FAPostingTypeSetup."Depreciation Book Code" := DepreciationBookCode;
+      FAPostingTypeSetup."FA Posting Type" := FAPostingType;
+      FAPostingTypeSetup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateFAWithPostingGroup@114009(VAR FixedAsset@114001 : Record 5600);
+    VAR
+      FAPostingGroup@114002 : Record 5606;
+    BEGIN
+      LibraryFixedAsset.CreateFAPostingGroup(FAPostingGroup);
+      UpdateFAPostingGroup(FAPostingGroup);
+      LibraryFixedAsset.CreateFixedAsset(FixedAsset);
+      FixedAsset.VALIDATE("FA Posting Group",FAPostingGroup.Code);
+      FixedAsset.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateFixedAssetWithDepreciationBookSetup@114001(VAR FADepreciationBook@114000 : Record 5612);
+    VAR
+      FixedAsset@114001 : Record 5600;
+      DepreciationBook@114002 : Record 5611;
+    BEGIN
+      CreateDepreciationBook(DepreciationBook);
+      CreateFixedAsset(FixedAsset);
+      CreateFADepreciationBook(FADepreciationBook,DepreciationBook.Code,FixedAsset."No.",FixedAsset."FA Posting Group");
+    END;
+
+    LOCAL PROCEDURE CreateFAWithDepreciationBookSetup@114003(DepreciationBookCode@114001 : Code[10]) : Code[20];
+    VAR
+      FADepreciationBook@114002 : Record 5612;
+      FixedAsset@114003 : Record 5600;
+    BEGIN
+      CreateFAWithPostingGroup(FixedAsset);
+      CreateAndUpdateFADepreciationBook(FADepreciationBook,FixedAsset."No.",FixedAsset."FA Posting Group",DepreciationBookCode);
+      EXIT(FixedAsset."No.");
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalBatch@114012(VAR GenJournalBatch@114000 : Record 232;TemplateType@114001 : Option);
+    VAR
+      GenJournalTemplate@114002 : Record 80;
+    BEGIN
+      CreateGeneralJournalTemplate(GenJournalTemplate,TemplateType);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalTemplate@114013(VAR GenJournalTemplate@114001 : Record 80;Type@114002 : Option);
+    BEGIN
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      GenJournalTemplate.VALIDATE(Type,Type);
+      GenJournalTemplate.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostFAGLJournal@114018(FANo@114000 : Code[20];FAPostingType@114001 : Option;Amount@114002 : Decimal);
+    VAR
+      GenJournalLine@114003 : Record 81;
+      GenJournalBatch@114005 : Record 232;
+      GenJournalTemplate@114004 : Record 80;
+    BEGIN
+      CreateGeneralJournalBatch(GenJournalBatch,GenJournalTemplate.Type::Assets);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"Fixed Asset",FANo,Amount);
+      UpdateFAGLJournalLine(GenJournalLine,FAPostingType);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostFAReclassJournal@114019(DepreciationBookCode@114000 : Code[10];FixedAssetNo@114001 : Code[20];FixedAssetNo2@114002 : Code[20];AcqCostPercent@114003 : Decimal);
+    VAR
+      FAReclassJournalLine@114006 : Record 5624;
+      FAReclassJournalBatch@114005 : Record 5623;
+      FAReclassJournalTemplate@114007 : Record 5622;
+    BEGIN
+      FAReclassJournalTemplate.FINDFIRST;
+      LibraryFixedAsset.CreateFAReclassJournalBatch(FAReclassJournalBatch,FAReclassJournalTemplate.Name);
+      LibraryFixedAsset.CreateFAReclassJournal(
+        FAReclassJournalLine,FAReclassJournalBatch."Journal Template Name",FAReclassJournalBatch.Name);
+      UpdateFAReclassJournalLine(FAReclassJournalLine,FixedAssetNo,FixedAssetNo2,AcqCostPercent * 100);
+      CODEUNIT.RUN(CODEUNIT::"FA Reclass. Transfer Batch",FAReclassJournalLine);
+      UpdateAndPostGLJournalLine(DepreciationBookCode);
+    END;
+
+    LOCAL PROCEDURE FilterFALedgerEntry@114104(VAR FALedgerEntry@114000 : Record 5601;DepreciationBookCode@114001 : Code[10];FANo@114002 : Code[20]);
+    BEGIN
+      FALedgerEntry.SETRANGE("Depreciation Book Code",DepreciationBookCode);
+      FALedgerEntry.SETRANGE("FA No.",FANo);
+      FALedgerEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE RunFixedAssetBookValue03Report@114010(NoFilter@114002 : Text);
+    VAR
+      FixedAsset@114000 : Record 5600;
+      FixedAssetBookValue03@114001 : Report 11011;
+    BEGIN
+      FixedAsset.SETFILTER("No.",NoFilter);
+      FixedAssetBookValue03.SETTABLEVIEW(FixedAsset);
+      FixedAssetBookValue03.RUN;  // Invokes handlers through UpdateFixedAssetBookValue03ReportRequestPage.
+    END;
+
+    LOCAL PROCEDURE UpdateAndPostGLJournalLine@114020(DepreciationBookCode@114000 : Code[10]);
+    VAR
+      FAJournalSetup@114001 : Record 5605;
+      GenJournalBatch@114002 : Record 232;
+      GenJournalLine@114003 : Record 81;
+      NoSeriesManagement@114004 : Codeunit 396;
+      DocumentNo@114005 : Code[20];
+    BEGIN
+      FAJournalSetup.SETRANGE("Depreciation Book Code",DepreciationBookCode);
+      FAJournalSetup.FINDFIRST;
+      GenJournalBatch.GET(FAJournalSetup."Gen. Jnl. Template Name",FAJournalSetup."Gen. Jnl. Batch Name");
+      DocumentNo := NoSeriesManagement.GetNextNo(GenJournalBatch."No. Series",WORKDATE,FALSE);
+      WITH GenJournalLine DO BEGIN
+        SETRANGE("Journal Template Name",FAJournalSetup."Gen. Jnl. Template Name");
+        SETRANGE("Journal Batch Name",FAJournalSetup."Gen. Jnl. Batch Name");
+        FINDSET;
+        REPEAT
+          GenJournalLine.VALIDATE("Document No.",DocumentNo);
+          GenJournalLine.MODIFY(TRUE);
+        UNTIL GenJournalLine.NEXT = 0;
+      END;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE UpdateFAGLJournalLine@114021(VAR GenJournalLine@114000 : Record 81;FAPostingType@114003 : Option);
+    VAR
+      GLAccount@114001 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      WITH GenJournalLine DO BEGIN
+        VALIDATE("Document No.","Account No.");
+        VALIDATE("FA Posting Type",FAPostingType);
+        VALIDATE("Bal. Account Type","Bal. Account Type"::"G/L Account");
+        VALIDATE("Bal. Account No.",GLAccount."No.");
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateFAPostingGroup@114022(VAR FAPostingGroup@114000 : Record 5606);
+    VAR
+      FAPostingGroup2@114003 : Record 5606;
+      RecRef@114002 : RecordRef;
+    BEGIN
+      FAPostingGroup2.INIT;
+      FAPostingGroup2.SETFILTER("Acquisition Cost Account",'<>''''');
+      RecRef.GETTABLE(FAPostingGroup2);
+      LibraryUtility.FindRecord(RecRef);
+      RecRef.SETTABLE(FAPostingGroup2);
+      FAPostingGroup.TRANSFERFIELDS(FAPostingGroup2,FALSE);
+      FAPostingGroup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateFAReclassJournalLine@114023(VAR FAReclassJournalLine@114000 : Record 5624;FANo@114001 : Code[20];NewFANo@114002 : Code[20];AcqCostPercent@114003 : Decimal);
+    BEGIN
+      FAReclassJournalLine.VALIDATE("FA Posting Date",WORKDATE);
+      FAReclassJournalLine.VALIDATE(
+        "Document No.",
+        COPYSTR(
+          LibraryUtility.GenerateRandomCode(FAReclassJournalLine.FIELDNO("Document No."),DATABASE::"FA Reclass. Journal Line"),
+          1,
+          LibraryUtility.GetFieldLength(DATABASE::"FA Reclass. Journal Line",FAReclassJournalLine.FIELDNO("Document No."))));
+      WITH FAReclassJournalLine DO BEGIN
+        VALIDATE("FA No.",FANo);
+        VALIDATE("New FA No.",NewFANo);
+        VALIDATE("Reclassify Acq. Cost %",AcqCostPercent);
+        VALIDATE("Reclassify Acquisition Cost",TRUE);
+        VALIDATE("Reclassify Depreciation",TRUE);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyFixedAssetNameAndDescription@114285(FANo@114000 : Variant;FADescription@114001 : Variant);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('FANo',FANo);
+      LibraryReportDataset.AssertElementWithValueExists('FADescription',FADescription);
+    END;
+
+    LOCAL PROCEDURE VerifyFixedAssetGroupAndTotalNetChangeAmount@114161(GroupNetChangeAmounts@114001 : Variant;TotalNetChangeAmounts@114000 : Variant);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('GroupNetChangeAmounts_4_',GroupNetChangeAmounts);
+      LibraryReportDataset.AssertElementWithValueExists('TotalNetChangeAmounts_4_',TotalNetChangeAmounts);
+    END;
+
+    LOCAL PROCEDURE VerifyValuesOfReportFABookValue03@114024(FANo@114001 : Code[20];NetChangeAmounts@114002 : Decimal;DepreciationAmounts@114004 : Decimal;ReclassAmount@114000 : Decimal;BookValueAtEndingDate@114003 : Decimal);
+    BEGIN
+      LibraryReportDataset.SetRange('Fixed_Asset__No__',FANo);
+      LibraryReportDataset.AssertElementWithValueExists('NetChangeAmounts_1',NetChangeAmounts);
+      LibraryReportDataset.AssertElementWithValueExists('NetChangeAmounts_2_',DepreciationAmounts);
+      LibraryReportDataset.AssertElementWithValueExists('ReclassAmount',ReclassAmount);
+      LibraryReportDataset.AssertElementWithValueExists('BookValueAtEndingDate',BookValueAtEndingDate);
+    END;
+
+    LOCAL PROCEDURE VerifyValuesOfReportFABookValue03WithDisposal@1140010(FANo@114001 : Code[20];NetChangeAmounts@114002 : Decimal;ReclassAmount@114000 : Decimal;BookValueAtEndingDate@114003 : Decimal);
+    BEGIN
+      LibraryReportDataset.SetRange('Fixed_Asset__No__',FANo);
+      LibraryReportDataset.AssertElementWithValueExists('NetChangeAmounts_1',NetChangeAmounts);
+      LibraryReportDataset.AssertElementWithValueExists('ReclassAmount',ReclassAmount);
+      LibraryReportDataset.AssertElementWithValueExists('BookValueAtEndingDate',0);
+      LibraryReportDataset.AssertElementWithValueExists('DisposalAmounts_1_',-BookValueAtEndingDate);
+    END;
+
+    LOCAL PROCEDURE UpdateFixedAssetBookValue03ReportRequestPage@114025(FixedAssetBookValue03@114000 : TestRequestPage 11011;StartingDate@114001 : Date;EndingDate@114002 : Date;GroupTotals@114003 : Option;BudgetReport@114004 : Boolean;PrintPerFixedAsset@114005 : Boolean);
+    VAR
+      DepreciationBookCode@114006 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DepreciationBookCode);
+      FixedAssetBookValue03.DepreciationBook.SETVALUE(DepreciationBookCode);
+      FixedAssetBookValue03.StartingDate.SETVALUE(StartingDate);
+      FixedAssetBookValue03.EndingDate.SETVALUE(EndingDate);
+      FixedAssetBookValue03.GroupTotals.SETVALUE(GroupTotals);
+      FixedAssetBookValue03.PrintPerFixedAsset.SETVALUE(PrintPerFixedAsset);
+      FixedAssetBookValue03.BudgetReport.SETVALUE(BudgetReport);
+      FixedAssetBookValue03.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03FAClassReportHandler@114203(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"FA Class",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03FASubClassReportHandler@114224(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"FA Subclass",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03FALocationReportHandler@114225(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"FA Location",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03Dimension1ReportHandler@114348(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"Global Dimension 1",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03Dimension2ReportHandler@114354(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"Global Dimension 2",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03FAPostingGroupReportHandler@114108(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"FA Posting Group",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03MainAssetReportHandler@114043(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"Main Asset",FALSE,FALSE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03WithBudgetReportHandler@114089(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals::"FA Class",TRUE,FALSE);  // TRUE for Budget Report.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03PrintDetailsReportHandler@114329(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,WORKDATE,GroupTotals,FALSE,TRUE);  // TRUE for Print Details.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03StartingDateReportHandler@114232(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(
+        FixedAssetBookValue03,CALCDATE('<' + FORMAT(LibraryRandom.RandInt(5)) + 'M>',WORKDATE),WORKDATE,GroupTotals,FALSE,FALSE);  // Starting Date later than Ending Date.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE FixedAssetBookValue03BlankEndingDateReportHandler@114259(VAR FixedAssetBookValue03@114000 : TestRequestPage 11011);
+    VAR
+      GroupTotals@114001 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      UpdateFixedAssetBookValue03ReportRequestPage(FixedAssetBookValue03,WORKDATE,0D,GroupTotals,FALSE,FALSE);  // Blank Ending Date.
+    END;
+
+    BEGIN
+    {
+      1. Verify values on Fixed Asset Book Value 03 Report after posting FA Reclass. Journal.
+      2. Verify values on Fixed Asset Book Value 03 Report after posting FA Reclass. Journal With Depreciation.
+
+      Cover Test Case for DACH - 353966
+      -----------------------------------------------------------------------------------------------------------
+      Test Function Name                                                                                   TFS ID
+      -----------------------------------------------------------------------------------------------------------
+      ReportFABookValue03WithPostingFAReclassJournal                                                       353966
+
+      Cover Test Case for Merge bug
+      -----------------------------------------------------------------------------------------------------------
+      Test Function Name                                                                                   TFS ID
+      -----------------------------------------------------------------------------------------------------------
+      ReportFABookValue03WithDepreciationAndReclass                                                        90877
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,105 @@
+﻿OBJECT Table 99509 Client
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.09.04;
+    Time=12:00:00;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               TESTFIELD(Configured,FALSE);
+             END;
+
+    LookupPageID=Page99518;
+    DrillDownPageID=Page99518;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Session No.         ;Integer       ;TableRelation=Session;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=ENU=Session No.;
+                                                   MinValue=0;
+                                                   MaxValue=1000 }
+    { 2   ;   ;User Profile No.    ;Code20        ;TableRelation="User Profile";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Configured,FALSE);
+                                                                CALCFIELDS(Description);
+                                                              END;
+
+                                                   CaptionML=ENU=User Profile No. }
+    { 3   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("User Profile".Description WHERE (No.=FIELD(User Profile No.)));
+                                                   CaptionML=ENU=Description }
+    { 4   ;   ;Random Profile No.  ;Code20        ;TableRelation="Random Profile";
+                                                   CaptionML=ENU=Random Profile No. }
+    { 5   ;   ;Test Profile No.    ;Code20        ;TableRelation="Test Profile";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Configured,FALSE);
+                                                                SetLogProcess;
+                                                              END;
+
+                                                   CaptionML=ENU=Test Profile No. }
+    { 6   ;   ;Session Available   ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist(Session WHERE (Connection ID=FIELD(Session No.))) }
+    { 10  ;   ;Duration in minutes ;Decimal       ;CaptionML=ENU=Duration in minutes;
+                                                   DecimalPlaces=0:1 }
+    { 11  ;   ;Start Delay (sec)   ;Integer       ;CaptionML=ENU=Start Delay (sec) }
+    { 12  ;   ;Starting Workdate   ;Date          ;CaptionML=ENU=Starting Workdate }
+    { 13  ;   ;Ending Workdate     ;Date          ;CaptionML=ENU=Ending Workdate }
+    { 14  ;   ;Ending Time         ;Time          ;CaptionML=ENU=Ending Time }
+    { 15  ;   ;Log Process         ;Boolean       ;CaptionML=ENU=Log Process;
+                                                   Editable=No }
+    { 16  ;   ;Terminate Client during Run;Boolean;CaptionML=ENU=Terminate Client during Run }
+    { 17  ;   ;Next Change Of Workdate;Time       ;CaptionML=ENU=Next Change Of Workdate }
+    { 20  ;   ;Configured          ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("User Profile No.");
+                                                                TESTFIELD("Random Profile No.");
+                                                                TESTFIELD(Started,FALSE);
+                                                                IF (Configured = TRUE) AND ("Test Profile No." <> '') THEN BEGIN
+                                                                  TestProfile.GET("Test Profile No.");
+                                                                  TestProfile.TESTFIELD(Status,1);
+                                                                  SetLogProcess
+                                                                END
+                                                              END;
+
+                                                   CaptionML=ENU=Configured }
+    { 21  ;   ;Started             ;Boolean       ;CaptionML=ENU=Started;
+                                                   Editable=No }
+    { 22  ;   ;Display Runtime Errors;Boolean     ;CaptionML=ENU=Display Runtime Errors }
+  }
+  KEYS
+  {
+    {    ;Session No.                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ClientLogEntry@1000 : Record 99510;
+      TestProfile@1001 : Record 99501;
+      ClientRec@1002 : Record 99509;
+      ClientRecTemp@1003 : TEMPORARY Record 99509;
+      window@1004 : Dialog;
+
+    PROCEDURE CheckTestSetup@1();
+    BEGIN
+    END;
+
+    PROCEDURE SetLogProcess@10();
+    BEGIN
+      IF "Test Profile No." <> '' THEN
+        "Log Process" := TRUE
+      ELSE
+        "Log Process" := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

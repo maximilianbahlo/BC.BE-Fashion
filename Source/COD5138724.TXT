@@ -1,0 +1,105 @@
+﻿OBJECT Codeunit 5138724 Phys. Invt. Order Header Func.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.19;
+    Time=11:47:26;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FindFirstAllowedRec_FN@5079200(VAR PhysInvtOrderHeader_PT@5079203 : Record 5875;Which_P@5079200 : Text[1024]) : Boolean;
+    VAR
+      PhysInventoryOrderHeader_LT@5079201 : Record 5875;
+      WMSManagement_LC@5079202 : Codeunit 7302;
+    BEGIN
+      // beterna CLI 01.08.19 aus TAB5875 Phys. Invt. Order Header
+      // Fashion ... copy from Whse. Shipment Header
+      IF PhysInvtOrderHeader_PT.FIND(Which_P) THEN BEGIN
+        PhysInventoryOrderHeader_LT := PhysInvtOrderHeader_PT;
+        WHILE TRUE DO BEGIN
+          IF WMSManagement_LC.LocationIsAllowedToView(PhysInvtOrderHeader_PT."Location Code") THEN
+            EXIT(TRUE);
+
+          IF PhysInvtOrderHeader_PT.NEXT(1) = 0 THEN BEGIN
+            PhysInvtOrderHeader_PT := PhysInventoryOrderHeader_LT;
+            IF PhysInvtOrderHeader_PT.FIND(Which_P) THEN
+              WHILE TRUE DO BEGIN
+                IF WMSManagement_LC.LocationIsAllowedToView(PhysInvtOrderHeader_PT."Location Code") THEN
+                  EXIT(TRUE);
+
+                IF PhysInvtOrderHeader_PT.NEXT(-1) = 0 THEN
+                  EXIT(FALSE);
+              END;
+          END;
+        END;
+      END;
+      EXIT(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE FindNextAllowedRec_FN@5079201(VAR PhysInvtOrderHeader_PT@5079205 : Record 5875;Steps_P@5079200 : Integer) : Integer;
+    VAR
+      PhysInventoryOrderHeader_LT@5079201 : Record 5875;
+      WMSManagement_LC@5079202 : Codeunit 7302;
+      RealSteps_L@5079203 : Integer;
+      NextSteps_L@5079204 : Integer;
+    BEGIN
+      // beterna CLI 01.08.19 aus TAB5875 Phys. Invt. Order Header
+      // Fashion... copy from Whse. Shipment Header
+      RealSteps_L := 0;
+      IF Steps_P <> 0 THEN BEGIN
+        PhysInventoryOrderHeader_LT := PhysInvtOrderHeader_PT;
+        REPEAT
+          NextSteps_L := PhysInvtOrderHeader_PT.NEXT(Steps_P / ABS(Steps_P));
+          IF WMSManagement_LC.LocationIsAllowedToView(PhysInvtOrderHeader_PT."Location Code") THEN BEGIN
+            RealSteps_L := RealSteps_L + NextSteps_L;
+            PhysInventoryOrderHeader_LT := PhysInvtOrderHeader_PT;
+          END;
+        UNTIL (NextSteps_L = 0) OR (RealSteps_L = Steps_P);
+        PhysInvtOrderHeader_PT := PhysInventoryOrderHeader_LT;
+        IF NOT PhysInvtOrderHeader_PT.FIND THEN;
+      END;
+      EXIT(RealSteps_L);
+      // ...Fashion
+    END;
+
+    PROCEDURE ErrorIfUserIsNotWhseEmployee_FN@5079202();
+    VAR
+      WhseEmployee_LT@5079200 : Record 7301;
+      Text001_L@5079201 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+      IsHandled_L@5079203 : Boolean;
+    BEGIN
+      // beterna CLI 01.08.19 aus TAB5875 Phys. Invt. Order Header
+      // Fashion ..
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee_LT.SETRANGE("User ID",USERID);
+        IF NOT WhseEmployee_LT.FINDFIRST THEN
+          ERROR(Text001_L,USERID);
+      END;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5875 "Phys. Invt. Order Header" ausgelagert:
+                                                                  - FindFirstAllowedRec_FN
+                                                                  - FindNextAllowedRec_FN
+                                                                  - ErrorIfUserIsNotWhseEmployee_FN
+                                                                  - OnBeforeErrorIfUserIsNotWhseEmployee_FN
+    }
+    END.
+  }
+}
+

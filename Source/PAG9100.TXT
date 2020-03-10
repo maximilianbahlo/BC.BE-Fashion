@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,FN14.00;
   }
   PROPERTIES
   {
@@ -118,10 +118,13 @@
     LOCAL PROCEDURE ShowDetails@17();
     VAR
       Item@1000 : Record 27;
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
     BEGIN
       IF Type = Type::Item THEN BEGIN
         Item.GET("No.");
-        PAGE.RUN(PAGE::"Item Card",Item);
+        // PAGE.RUN(PAGE::"Item Card",Item);
+        // beterna KWE 22.07.2019 - Aufruf angepasst
+        ItemFunctions_LC.OpenItemDetailsPage(Item);
       END;
     END;
 
@@ -140,6 +143,9 @@
     END;
 
     BEGIN
+    {
+      beterna KWE 22.07.2019 - ShowDetails() Aufruf angepasst
+    }
     END.
   }
 }

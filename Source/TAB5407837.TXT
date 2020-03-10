@@ -1,0 +1,185 @@
+﻿OBJECT Table 5407837 Collective Invoice List Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,RSL;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               NoSeriesMgt_LC@71000 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.GET;
+                 FashionSetup_GT.TESTFIELD("Collective Invoice Nos.");
+                 NoSeriesMgt_LC.InitSeries(FashionSetup_GT."Collective Invoice Nos.",xRec."No. Series",0D,"No.","No. Series")
+               END;
+
+               "Document Date" := WORKDATE;
+             END;
+
+    OnModify=VAR
+               Text001_L@5079200 : TextConst 'DEU=Änderung nicht zulässig! %1;ENU=Modify not allowed! %1';
+               ErrorText_L@5079201 : Text;
+             BEGIN
+               IF NOT CheckIfModifyAllowed(Rec,ErrorText_L) THEN
+                 ERROR(Text001_L,ErrorText_L);
+             END;
+
+    OnDelete=VAR
+               InvoiceListLine_LT@5079200 : Record 5407838;
+             BEGIN
+               TESTFIELD(Status,Status::Open);
+
+               InvoiceListLine_LT.RESET;
+               InvoiceListLine_LT.SETRANGE("Document No.","No.");
+               IF NOT InvoiceListLine_LT.ISEMPTY THEN
+                 InvoiceListLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Rechnungslistenkopf;
+               ENU=Invoice List Header];
+    LookupPageID=Page5407839;
+    DrillDownPageID=Page5407839;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  FashionSetup_GT.TESTFIELD("Collective Invoice Nos.");
+                                                                  NoSeriesManagement_GC.TestManual(FashionSetup_GT."Collective Invoice Nos.");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Association No.     ;Code20        ;TableRelation="OPP Association".No. WHERE (Type=CONST(Customer));
+                                                   OnValidate=BEGIN
+                                                                CheckIfLineExists(Rec,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbandsnr.;
+                                                              ENU=Association No.] }
+    { 4   ;   ;Date Filter         ;Text30        ;OnValidate=VAR
+                                                                Date_LT@5079200 : Record 2000000007;
+                                                                TextManagement_LC@5079201 : Codeunit 41;
+                                                              BEGIN
+                                                                CheckIfLineExists(Rec,TRUE);
+
+                                                                TextManagement_LC.MakeDateFilter("Date Filter");  //beterna CLI 07.12.18
+                                                                Date_LT.SETRANGE("Period Type",Date_LT."Period Type"::Date);
+                                                                Date_LT.SETFILTER("Period Start","Date Filter");
+                                                                "Date Filter" := Date_LT.GETFILTER("Period Start");
+                                                              END;
+
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 5   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 6   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.] }
+    { 10  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 100 ;   ;Canceled            ;Boolean       ;OnValidate=BEGIN
+                                                                IF Canceled THEN BEGIN
+                                                                  "Cancel DateTime" := CURRENTDATETIME;
+                                                                  "Cancel User ID" := USERID;
+                                                                END ELSE BEGIN
+                                                                  "Cancel DateTime" := 0DT;
+                                                                  "Cancel User ID" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Storniert;
+                                                              ENU=Canceled] }
+    { 101 ;   ;Cancel DateTime     ;DateTime      ;CaptionML=[DEU=Storno Datum/Zeit;
+                                                              ENU=Cancel DateTime] }
+    { 102 ;   ;Cancel User ID      ;Code50        ;CaptionML=[DEU=Storno Benutzer;
+                                                              ENU=Cancel User ID] }
+    { 150 ;   ;Status              ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079201 : Record 5079200;
+      NoSeriesManagement_GC@5079200 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079202(OldInvoiceListHeader_PT@5079200 : Record 5407837) : Boolean;
+    VAR
+      InvoiceListHeader_LT@5079201 : Record 5407837;
+    BEGIN
+      InvoiceListHeader_LT := Rec;
+      FashionSetup_GT.GET;
+      FashionSetup_GT.TESTFIELD("Collective Invoice Nos.");
+      IF NoSeriesManagement_GC.SelectSeries(FashionSetup_GT."Collective Invoice Nos.",OldInvoiceListHeader_PT."No. Series",InvoiceListHeader_LT."No. Series") THEN BEGIN
+        NoSeriesManagement_GC.SetSeries(InvoiceListHeader_LT."No.");
+        Rec := InvoiceListHeader_LT;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckIfModifyAllowed@5079201(VAR InvoiceListHeader_PT@5079202 : Record 5407837;VAR ErrorText_P@5079200 : Text) : Boolean;
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Es wurden bereits OUT INVOIC errichtet!;ENU=There is already an OUT INVOIC created!';
+      InvoiceListLine_LT@5079201 : Record 5407838;
+    BEGIN
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      InvoiceListLine_LT.SETRANGE("OUT INVOIC Created",TRUE);
+      IF NOT InvoiceListLine_LT.ISEMPTY THEN BEGIN
+        ErrorText_P := Text001_L;
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckIfLineExists@5079200(InvoiceListHeader_PT@5079200 : Record 5407837;ShowError_P@5079203 : Boolean) : Boolean;
+    VAR
+      InvoiceListLine_LT@5079201 : Record 5407838;
+      Text001_L@5079202 : TextConst 'DEU=Es existieren bereits Zeilen für Beleg %1.;ENU=There are existing lines in the document %1.';
+    BEGIN
+      //tests if lines existing for Header-No.
+      InvoiceListLine_LT.RESET;
+      InvoiceListLine_LT.SETRANGE("Document No.",InvoiceListHeader_PT."No.");
+      IF NOT InvoiceListLine_LT.ISEMPTY THEN BEGIN
+        IF ShowError_P THEN
+          ERROR(Text001_L,InvoiceListHeader_PT."No.");
+
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      beterna MTH 08.10.18 Objekt erstellt aus BB
+      beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
+      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+    }
+    END.
+  }
+}
+

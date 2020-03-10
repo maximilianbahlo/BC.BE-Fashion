@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=09.08.19;
+    Time=14:12:56;
+    Version List=NAVW114.03,FN11.00;
   }
   PROPERTIES
   {
@@ -53,7 +53,13 @@
     VAR
       SalesHeader@1005 : Record 36;
       ErrorOccured@1003 : Boolean;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 09.08.19...
+      OnBeforeCopy(ProdOrder2,Direction,VariantCode,LetDueDateDecrease,ErrorOccured,IsHandled);
+      IF IsHandled THEN
+        EXIT(ErrorOccured);
+      // ...beterna CLI 09.08.19
       MfgSetup.GET;
 
       ProdOrder2.TESTFIELD("Source No.");
@@ -187,7 +193,7 @@
 
           IF Location.GET(ProdOrderLine."Location Code") AND NOT Location."Require Pick" AND (SalesLine."Bin Code" <> '') THEN
             ProdOrderLine."Bin Code" := SalesLine."Bin Code";
-
+            
           ProdOrderLine."Due Date" := SalesLine."Shipment Date";
           ProdOrderLine."Ending Date" :=
             LeadTimeMgt.PlannedEndingDate(ProdOrderLine."Item No.",ProdOrderLine."Location Code",'',ProdOrderLine."Due Date",'',2);
@@ -570,6 +576,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCopy@32(VAR ProductionOrder@1000 : Record 5405;Direction@1001 : 'Forward,Backward';VariantCode@1002 : Code[10];LetDueDateDecrease@1003 : Boolean;VAR ErrorOccured@1004 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCopyFromSalesOrder@30(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;ProductionOrder@1002 : Record 5405);
     BEGIN
     END;
@@ -650,6 +661,12 @@
     END;
 
     BEGIN
+    {
+      beterna CLI 26.07.19 Code-Isolierung: - Event "OnBeforeCopy_FN" eingefügt
+                                            - FN-Funktionen gelöscht
+                                            - Codeunit kopiert in COD5138713 Create Prod. Order Lines Func.
+      beterna CLI 09.08.19 Code-Isolierung: - FN-Event "OnBeforeCopy_FN" durch Standard-Event "OnBeforeCopy" aus zukünftigem Update ersetzt
+    }
     END.
   }
 }

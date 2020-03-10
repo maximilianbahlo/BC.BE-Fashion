@@ -1,0 +1,159 @@
+﻿OBJECT Table 5407655 Posted Log. Correction Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,LKB;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               NoSeriesMgt_LC@63000 : Codeunit 396;
+             BEGIN
+               "Posted Date" := WORKDATE;
+               "Posted Time" := TIME;
+               "Posted by User" := USERID;
+             END;
+
+    OnDelete=VAR
+               PostedLogCorrectionLine_LT@63000 : Record 5407656;
+             BEGIN
+               PostedLogCorrectionLine_LT.RESET;
+               PostedLogCorrectionLine_LT.SETRANGE("Document No.","No.");
+               PostedLogCorrectionLine_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=geb. Lagerkorrekturbeleg;
+               ENU=Posted Logistic Correction Header];
+    LookupPageID=Page5407660;
+    DrillDownPageID=Page5407660;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Active=CONST(Yes));
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location Code] }
+    { 5   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 6   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Zugang,Abgang;
+                                                                    ENU=Positive Adjmt.,Negative Adjmt.];
+                                                   OptionString=Positive Adjmt.,Negative Adjmt. }
+    { 7   ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 8   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 9   ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Errichtungszeit;
+                                                              ENU=Creation Time] }
+    { 10  ;   ;Created by User     ;Code50        ;CaptionML=DEU=Errichtet von }
+    { 11  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 12  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20 }
+    { 13  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 14  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 15  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 50  ;   ;Qty. Positive Adjustment;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Log. Correction Line".Quantity WHERE (Document No.=FIELD(No.),
+                                                                                                                 Entry Type=CONST(Positive Adjmt.)));
+                                                   CaptionML=[DEU=Menge Zugang;
+                                                              ENU=Qty. Positive Adjustment];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 51  ;   ;Qty. Negative Adjustment;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Posted Log. Correction Line".Quantity WHERE (Document No.=FIELD(No.),
+                                                                                                                 Entry Type=CONST(Negative Adjmt.)));
+                                                   CaptionML=[DEU=Menge Abgang;
+                                                              ENU=Qty. Negative Adjustment];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 100 ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type;
+                                                              ITA=Tipo origine];
+                                                   Editable=No }
+    { 101 ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype;
+                                                              ITA=SottoTipo Origine];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ITA=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Editable=No }
+    { 102 ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.;
+                                                              ITA=Nr. Origine];
+                                                   Editable=No }
+    { 900 ;   ;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
+                                                              ENU=Source Document No.] }
+    { 901 ;   ;Source No. Series   ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Herkunftsnummernserie;
+                                                              ENU=Source No. Series];
+                                                   Editable=No }
+    { 902 ;   ;Posted Date         ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posted Date] }
+    { 903 ;   ;Posted Time         ;Time          ;CaptionML=[DEU=Buchungsszeit;
+                                                              ENU=Posted Time] }
+    { 904 ;   ;Posted by User      ;Code50        ;CaptionML=[DEU=Gebucht von;
+                                                              ENU=Posted by User] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ShowDimensions@1();
+    VAR
+      DimMgt_LC@71800 : Codeunit 408;
+    BEGIN
+      DimMgt_LC.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"No."));
+    END;
+
+    PROCEDURE Navigate@2();
+    VAR
+      NavigateForm@1000 : Page 344;
+    BEGIN
+      NavigateForm.SetDoc("Posting Date","No.");
+      NavigateForm.RUN;
+    END;
+
+    BEGIN
+    {
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,96 @@
+﻿OBJECT Codeunit 5138673 ICInboxOutboxMgt Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=11:06:42;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE DisableCreateOutboxSalesInvTrans@5079200(VAR SalesInvHdr@5079201 : Record 112;VAR IsHandled@5079200 : Boolean);
+    VAR
+      ICSetup_LT@5079202 : Record 5232605;
+    BEGIN
+      // beterna SKe 27.06.2019
+      // CreateOutboxSalesInvTrans() deaktivieren
+      IF ICSetup_LT.GET THEN BEGIN
+        IsHandled := ICSetup_LT."Use Fashion IC";
+      END ELSE BEGIN
+        IsHandled := FALSE;
+      END;
+    END;
+
+    PROCEDURE DisableCreateOutboxSalesCrMemoTrans@5079203(VAR SalesCrMemoHdr@5079203 : Record 114;VAR IsHandled@5079200 : Boolean);
+    VAR
+      ICSetup_LT@5079202 : Record 5232605;
+    BEGIN
+      // beterna SKe 27.06.2019
+      // CreateOutboxSalesCrMemoTrans() deaktivieren
+      IF ICSetup_LT.GET THEN BEGIN
+        IsHandled := ICSetup_LT."Use Fashion IC";
+      END ELSE BEGIN
+        IsHandled := FALSE;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInOutboxTransToInbox@5079201(ICOutboxTrans_PT@5079201 : Record 414;VAR ICInboxTrans_PT@5079200 : Record 418);
+    BEGIN
+      // beterna SKe 27.06.2019
+      // FN-Felder in OutboxTransToInbox() füllen
+      ICInboxTrans_PT."Delete Sales Order No." := ICOutboxTrans_PT."Delete Sales Order No.";
+      ICInboxTrans_PT."Undo Return Shipment No." := ICOutboxTrans_PT."Undo Return Shipment No.";
+      ICInboxTrans_PT.Park := ICOutboxTrans_PT.Park;
+      ICInboxTrans_PT."Delete Purch. Order No." := ICOutboxTrans_PT."Delete Purch. Order No.";
+    END;
+
+    PROCEDURE MoveItemChargeOutboxToInbox@5079204(ICOutboxTransaction_PT@5079202 : Record 414);
+    VAR
+      ICOutboxItemChargeAs_LT@5079200 : Record 5079302;
+      ICInboxItemChargeAs_LT@5079201 : Record 5079303;
+      ICPartner_LT@5079203 : Record 413;
+    BEGIN
+      // BEDAV THK 17.02.17
+      // IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
+      IF NOT ICPartner_LT.GET(ICOutboxTransaction_PT."IC Partner Code") THEN
+        EXIT;
+
+      IF (ICPartner_LT."Inbox Type" <> ICPartner_LT."Inbox Type"::Database) OR (ICPartner_LT."Inbox Details" = '') THEN
+        EXIT;
+
+      ICInboxItemChargeAs_LT.LOCKTABLE;
+      ICInboxItemChargeAs_LT.RESET;
+      ICInboxItemChargeAs_LT.CHANGECOMPANY(ICPartner_LT."Inbox Details");
+      ICOutboxItemChargeAs_LT.RESET;
+      ICOutboxItemChargeAs_LT.SETRANGE("IC Transaction No.",ICOutboxTransaction_PT."Transaction No.");
+      IF ICOutboxItemChargeAs_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          ICInboxItemChargeAs_LT.INIT;
+          ICInboxItemChargeAs_LT.TRANSFERFIELDS(ICOutboxItemChargeAs_LT);
+          CASE ICOutboxItemChargeAs_LT.Type OF
+            ICOutboxItemChargeAs_LT.Type::Purchase: ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Sale;
+            ICOutboxItemChargeAs_LT.Type::Sale: ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Purchase;
+          END;
+          ICInboxItemChargeAs_LT.INSERT;
+
+          ICOutboxItemChargeAs_LT.Handled := TRUE;
+          ICOutboxItemChargeAs_LT.MODIFY;
+        UNTIL ICOutboxItemChargeAs_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 27.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

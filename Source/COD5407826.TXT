@@ -1,0 +1,97 @@
+﻿OBJECT Codeunit 5407826 T_37_SalesLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.08.19;
+    Time=15:42:59;
+    Version List=FN11.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,37,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079204(VAR Rec@5079200 : Record 37;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+    BEGIN
+      // beterna MTH 12.03.18...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+      END;
+      // ...beterna MTH 12.03.18
+    END;
+
+    [EventSubscriber(Table,37,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079203(VAR Rec@5079200 : Record 37;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+    BEGIN
+      // beterna MTH 12.03.18...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.DeleteSalesDocCommissionLines(Rec);
+      END;
+      // ...beterna MTH 12.03.18
+    END;
+
+    [EventSubscriber(Table,37,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE OnAfterValidateQuantityEvent_FN@5079201(VAR Rec@5079200 : Record 37;VAR xRec@5079201 : Record 37;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      // beterna OST 12.01.18
+      WebshopCheckChangeDocumentQuantity(Rec);
+    END;
+
+    LOCAL PROCEDURE WebshopCheckChangeDocumentQuantity@5079202(VAR Rec@5079200 : Record 37);
+    VAR
+      ItemVariant_LT@5079201 : Record 5401;
+      WebshopAvailabilityMgt_LC@5079202 : Codeunit 5407549;
+    BEGIN
+      // beterna OST 12.01.18
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF (Rec."Document Type" = Rec."Document Type"::Order) AND (Rec.Type = Rec.Type::Item) AND (Rec."Variant Code" <> '') THEN BEGIN
+        IF ItemVariant_LT.GET(Rec."No.",Rec."Variant Code") THEN BEGIN
+          CLEAR(WebshopAvailabilityMgt_LC);
+          WebshopAvailabilityMgt_LC.CheckChangeDocumentQuantity(Rec."Location Code",ItemVariant_LT);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,37,OnAfterAssignHeaderValues)]
+    LOCAL PROCEDURE OnAfterAssignHeaderValues_FN@5079200(VAR SalesLine@5079200 : Record 37;SalesHeader@5079201 : Record 36);
+    VAR
+      SalesLineFunctions_LC@5079202 : Codeunit 5079401;
+    BEGIN
+      // beterna USC 01.02.18 Auslagerung aus T37
+      SalesLineFunctions_LC.AfterAssignHeaderValues_FN(SalesLine,SalesHeader);
+    END;
+
+    [EventSubscriber(Table,37,OnAfterValidateEvent,"Shipment Date")]
+    PROCEDURE OnAfterValidateShipmentDate_FN@5079205(VAR Rec@5079200 : Record 37;VAR xRec@5079201 : Record 37;CurrFieldNo@5079202 : Integer);
+    VAR
+      SalesLineFunctions_LC@5079203 : Codeunit 5079401;
+    BEGIN
+      // beterna SKe 06.08.2019
+      // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+      SalesLineFunctions_LC.CalcUnitPriceOnChangedShipmentDate(Rec,xRec,CurrFieldNo);
+    END;
+
+    BEGIN
+    {
+      beterna OST 12.01.18 Objekt angelegt
+      beterna USC 01.02.18 Auslagerung aus T37
+      beterna MTH 12.03.18 Provisionsfunktionen
+    }
+    END.
+  }
+}
+

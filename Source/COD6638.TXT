@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
+    Date=09.08.19;
+    Time=13:49:35;
     Version List=NAVW114.03;
   }
   PROPERTIES
@@ -18,6 +18,7 @@
             ReturnRcptLine.SETRANGE("Bill-to Customer No.",SalesHeader."Bill-to Customer No.");
             ReturnRcptLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
             ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
+            OnRunOnAfterSetReturnRcptLineFilters(ReturnRcptLine,SalesHeader); // beterna SKe 09.08.2019 NAVW114.04 Event
 
             GetReturnRcptLines.SETTABLEVIEW(ReturnRcptLine);
             GetReturnRcptLines.LOOKUPMODE := TRUE;
@@ -187,6 +188,12 @@
     [Integration]
     LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@3(VAR ReturnReceiptHeader@1000 : Record 6660;VAR ReturnReceiptLine@1001 : Record 6661;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
     BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunOnAfterSetReturnRcptLineFilters@5(VAR ReturnReceiptLine@1000 : Record 6661;SalesHeader@1001 : Record 36);
+    BEGIN
+      // beterna SKe 09.08.2019 NAVW114.04
     END;
 
     BEGIN

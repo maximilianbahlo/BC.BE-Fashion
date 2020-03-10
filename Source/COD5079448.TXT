@@ -1,0 +1,95 @@
+﻿OBJECT Codeunit 5079448 Document Print Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.19;
+    Time=08:46:30;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna CLI 10.05.19
+      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);
+    END;
+
+    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
+    VAR
+      ReportSelection_LT@1001 : Record 77;
+      DocName_L@5079203 : Text[10];
+      QuoteTxt_L@5079202 : TextConst 'DEU=Angebot;ENU=Quote';
+      OrderTxt_L@5079201 : TextConst 'DEU=Auftrag;ENU=Order';
+    BEGIN
+      // beterna CLI 10.05.19
+      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
+      CalcPurchDisc(PurchHeader_PT);
+      IF SendAsEmail_P THEN BEGIN
+        CASE PurchHeader_PT."Document Type" OF
+          PurchHeader_PT."Document Type"::Quote:
+            DocName_L := QuoteTxt_L;
+          PurchHeader_PT."Document Type"::"Blanket Order":
+            DocName_L := '';
+          PurchHeader_PT."Document Type"::Order:
+            DocName_L := OrderTxt_L;
+          PurchHeader_PT."Document Type"::"Return Order":
+            DocName_L := '';
+        END;
+        ReportSelection_LT.SendEmailToVendor(
+          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
+      END ELSE
+        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT.FIELDNO("Buy-from Vendor No."));
+    END;
+
+    LOCAL PROCEDURE GetPurchDocTypeUsage@13(PurchHeader_PT@1000 : Record 38) : Integer;
+    VAR
+      ReportSelections_LT@1001 : Record 77;
+    BEGIN
+      // beterna CLI 10.05.19 aus COD229 kopiert
+      CASE PurchHeader_PT."Document Type" OF
+        PurchHeader_PT."Document Type"::Quote:
+          EXIT(ReportSelections_LT.Usage::"P.Quote");
+        PurchHeader_PT."Document Type"::"Blanket Order":
+          EXIT(ReportSelections_LT.Usage::"P.Blanket");
+        PurchHeader_PT."Document Type"::Order:
+          EXIT(ReportSelections_LT.Usage::"P.Order");
+        PurchHeader_PT."Document Type"::"Return Order":
+          EXIT(ReportSelections_LT.Usage::"P.Return");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcPurchDisc@28(VAR PurchHeader_PT@1000 : Record 38);
+    VAR
+      PurchLine_LT@1003 : Record 39;
+      PurchSetup_LT@5079200 : Record 312;
+    BEGIN
+      // beterna CLI 10.05.19 aus COD229 kopiert
+      PurchSetup_LT.GET;
+      IF PurchSetup_LT."Calc. Inv. Discount" THEN BEGIN
+        PurchLine_LT.RESET;
+        PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+        PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+        PurchLine_LT.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine_LT);
+        PurchHeader_PT.GET(PurchHeader_PT."Document Type",PurchHeader_PT."No.");
+        COMMIT;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 10.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD229 ausgelagert
+    }
+    END.
+  }
+}
+

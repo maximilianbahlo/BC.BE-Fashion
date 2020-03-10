@@ -1,0 +1,76 @@
+﻿OBJECT Page 5232628 Price Management Locations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01,PREV;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Preisverwaltung Lagerorte;
+               ENU=Price Management Locations];
+    SourceTable=Table5079279;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079213;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079212;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Location Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Inventory }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Transfer Inventory" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Current Gross Sales Price" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="New Gross Sales Price" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+    }
+    END.
+  }
+}
+

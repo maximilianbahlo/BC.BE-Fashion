@@ -1,0 +1,155 @@
+﻿OBJECT Page 5079424 OUT SLSRPT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT SLSRPT;
+               ENU=OUT SLSRPT];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079462;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300019;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300021;2 ;Action    ;
+                      CaptionML=[DEU=&Exportiere in Datei;
+                                 ENU=&Export to file];
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1117300001 : TextConst 'DEU=Soll OUT SLSRPT %1 als Datei exportiert werden?;ENU=Should OUT INVOIC %1 be exported to file?';
+                                 OUTSLSRPTMgt_LC@1117300002 : Codeunit 5079469;
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,"No.") THEN BEGIN
+                                   OUTSLSRPTMgt_LC.AddSLSRPTToGlobalTempRec(Rec);
+                                   OUTSLSRPTMgt_LC.ExportGlobalTempRecToFile(TRUE);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Creation Time" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="File created" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="File Creation Date" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Creation Time" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Message Version" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Message Release" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 6   ;1   ;Part      ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079425;
+                Editable=FALSE }
+
+    { 1904555601;1;Group  ;
+                CaptionML=[DEU=Kopfdaten;
+                           ENU=Header Data] }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Record Key 2" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Salesreport No." }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Document Date" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Sales Period Beginning" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Sales Period End" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="GLN Sender/Seller" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="GLN Receiver/Supplier" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Purchasing Department" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

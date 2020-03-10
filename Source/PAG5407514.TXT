@@ -1,0 +1,192 @@
+﻿OBJECT Page 5407514 Scanpage Pack. Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,Scan;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scanpage Paket Statistik;
+               ENU=Scanpage Pack. Statistic];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2000000026;
+    SourceTableView=WHERE(Number=CONST(1));
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 ActionEnabled_G := FALSE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402003;1 ;Action    ;
+                      CaptionML=[DEU=&Details;
+                                 ENU=&Details];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ScanformPackStatisticDet_LF@1119402000 : Page 5407515;
+                               BEGIN
+                                 ScanformPackStatisticDet_LF.SetPackageHeader(PackageHeader_GT);
+                                 ScanformPackStatisticDet_LF.CreateLines(PackageHeader_GT);
+                                 ScanformPackStatisticDet_LF.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                Name=ScanFrame_N;
+                CaptionML=[DEU=Statistik;
+                           ENU=Statistic] }
+
+    { 1000000004;2;Field  ;
+                Name=InputPack_N;
+                CaptionML=[DEU=Eingabe Paketnr.;
+                           ENU=Input Packagenno.];
+                SourceExpr=PackageHeader_GT."No.";
+                TableRelation="Package Header";
+                OnValidate=BEGIN
+                             IF NOT ActionEnabled_G THEN
+                               ActionEnabled_G := TRUE;
+
+                             PackageHeader_GT.FIND();
+                             CalculateValues;
+                           END;
+                            }
+
+    { 1117300000;1;Group  ;
+                Name=InfoFrame;
+                CaptionML=[DEU=Information;
+                           ENU=Information];
+                GroupType=Group }
+
+    { 1117300001;2;Group  ;
+                GroupType=Group }
+
+    { 1000000006;3;Field  ;
+                Name=CustNo_N;
+                CaptionML=[DEU=Deb. Nr.;
+                           ENU=Customer No.];
+                SourceExpr=Customer_GT."No.";
+                Editable=FALSE }
+
+    { 1000000007;3;Field  ;
+                Name=CustName_N;
+                CaptionML=[DEU=Deb. Name;
+                           ENU=Customer Name];
+                SourceExpr=Customer_GT.Name;
+                Editable=FALSE }
+
+    { 1000000009;3;Field  ;
+                Name=PackageWeight_N;
+                CaptionML=[DEU=Paketgewicht;
+                           ENU=Packageweight];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=PWeight_G;
+                Editable=FALSE }
+
+    { 1000000011;3;Field  ;
+                Name=TotalQuantity_N;
+                CaptionML=[DEU=Gesamtmenge;
+                           ENU=Total Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=PQuantity_G;
+                Editable=FALSE }
+
+    { 1000000003;3;Field  ;
+                Name=NumberPackge_N;
+                CaptionML=[DEU=Gesamtanzahl Pakete zum WA;
+                           ENU=Total Number of Packages WS];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=NumberOfPackage_G;
+                Editable=FALSE }
+
+    { 5079200;3;Field     ;
+                CaptionML=[DEU=Tracking ID;
+                           ENU=Tracking ID];
+                SourceExpr=PackageHeader_GT."Tracking ID";
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      WarehouseShipmentHeader_GT@5079217 : Record 7320;
+      WarehouseShipmentLine_GT@5079216 : Record 7321;
+      Customer_GT@5079215 : Record 18;
+      PackageHeader_GT@5079214 : Record 5079415;
+      PackageHeader2_GT@5079213 : Record 5079415;
+      PackageLine_GT@5079212 : Record 5079416;
+      LogisticMgt_GC@5079211 : Codeunit 5407507;
+      CustNo_G@5079210 : Code[20];
+      CustFromCompany_G@5079209 : Text[30];
+      NumberOfLines_G@5079208 : Integer;
+      NumberOfPackage_G@5079207 : Integer;
+      TotalWeight_G@5079206 : Decimal;
+      TotalWSQuantity_G@5079205 : Decimal;
+      TotalPQuantity_G@5079204 : Decimal;
+      Details_G@5079203 : 'True,False';
+      PQuantity_G@5079202 : Decimal;
+      PWeight_G@5079201 : Decimal;
+      ActionEnabled_G@5079200 : Boolean INDATASET;
+
+    PROCEDURE SetPackage@1117300000(PackageNo_P@1117300000 : Code[20]);
+    BEGIN
+      PackageHeader_GT.GET(PackageNo_P);
+    END;
+
+    PROCEDURE CalculateValues@62300();
+    BEGIN
+      PackageLine_GT.RESET;
+      PackageLine_GT.SETRANGE("Document No.",PackageHeader_GT."No.");
+      PackageLine_GT.CALCSUMS(Quantity);
+      PQuantity_G := PackageLine_GT.Quantity;
+      PWeight_G := PackageHeader_GT.Weight;
+      NumberOfLines_G := PackageLine_GT.COUNT;
+
+      WarehouseShipmentHeader_GT.GET(PackageHeader_GT."Shipment No.");
+      LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT,CustNo_G,CustFromCompany_G);
+      CLEAR(Customer_GT);
+      Customer_GT.CHANGECOMPANY(CustFromCompany_G);
+      IF Customer_GT.GET(CustNo_G) THEN;
+
+      NumberOfPackage_G := 0;
+      TotalWeight_G := 0;
+      TotalPQuantity_G := 0;
+
+      PackageHeader2_GT.SETRANGE("Shipment No.",WarehouseShipmentHeader_GT."No.");
+      IF PackageHeader2_GT.FINDSET THEN BEGIN
+        REPEAT
+          NumberOfPackage_G := NumberOfPackage_G + 1;
+          TotalWeight_G := TotalWeight_G + PackageHeader2_GT.Weight;
+          PackageLine_GT.RESET;
+          PackageLine_GT.SETRANGE("Document No.",PackageHeader2_GT."No.");
+          PackageLine_GT.CALCSUMS(Quantity);
+          TotalPQuantity_G := TotalPQuantity_G + PackageLine_GT.Quantity;
+        UNTIL PackageHeader2_GT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      FN Action erst nach Eingabe eines Paketes auf Enable True stellen, sonst ist beim Start der Page der Cursor auf der Action und nicht im Scanfeld
+    }
+    END.
+  }
+}
+

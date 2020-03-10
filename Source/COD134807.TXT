@@ -1,0 +1,1276 @@
+﻿OBJECT Codeunit 134807 RED Test Unit for Doc With Inv
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Revenue Expense Deferral]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ChangedInvDiscountAmountErr@1046 : TextConst 'ENU=Invoice Discount Amount must not be changed';
+      Currency@1000 : Record 4;
+      LibraryERM@1003 : Codeunit 131300;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryPurchase@1006 : Codeunit 130512;
+      LibrarySetupStorage@1014 : Codeunit 131009;
+      LibraryRandom@1013 : Codeunit 130440;
+      LibraryVariableStorage@1012 : Codeunit 131004;
+      LibraryInventory@1011 : Codeunit 132201;
+      LibraryUtility@1001 : Codeunit 131000;
+      Assert@1016 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1008 : Boolean;
+      CalcMethod@1018 : 'Straight-Line,Equal per Period,Days per Period,User-Defined';
+      StartDate@1017 : 'Posting Date,Beginning of Period,End of Period,Beginning of Next Period';
+      DeferralDocType@1002 : 'Purchase,Sales,G/L';
+
+    [Test]
+    PROCEDURE TestSalesOrderInvoiceDiscount@184();
+    VAR
+      SalesHeader@1000 : Record 36;
+      InvoiceDiscountAmount@1001 : Decimal;
+      DeferralPercent@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [Invoice Discount Amount]
+      // [SCENARIO] Set Invoice Discount Amount for SO in LCY with multiple lines
+
+      // [GIVEN] LCY Sales Order with multiple lines
+      Initialize;
+      InitializeSalesMultipleLinesEqualAmountsScenario(
+        SalesHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(15,WORKDATE));
+
+      // [WHEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify the invoice discount amount
+      VerifySalesOrderInvoiceDiscountAmount(SalesHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify Deferrals do not include the Invoice Discount Amount
+      VerifySalesLineDeferralAmounts(SalesHeader,2,DeferralPercent);
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseOrderInvoiceDiscount@185();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      InvoiceDiscountAmount@1000 : Decimal;
+      DeferralPercent@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Invoice Discount Amount]
+      // [SCENARIO] Set Invoice Discount Amount for PO in LCY with multiple lines
+
+      // [GIVEN] LCY Purchase Order with multiple lines
+      Initialize;
+      InitializePurchaseMultipleLinesEqualAmountsScenario(
+        PurchaseHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(15,WORKDATE));
+
+      // [WHEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify the invoice discount amount
+      VerifyPurchaseOrderInvoiceDiscountAmount(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify Deferrals do not include the Invoice Discount Amount
+      VerifyPurchLineDeferralAmounts(PurchaseHeader,2,DeferralPercent);
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrderInvoiceDiscountFCY@135();
+    VAR
+      SalesHeader@1000 : Record 36;
+      InvoiceDiscountAmount@1001 : Decimal;
+      DeferralPercent@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [Invoice Discount Amount]
+      // [SCENARIO] Set Invoice Discount Amount for SO in FCY with multiple lines
+
+      // [GIVEN] FCY Sales Order with multiple lines
+      Initialize;
+      InitializeSalesMultipleLinesEqualAmountsScenario(
+        SalesHeader,InvoiceDiscountAmount,CreateCurrency,DeferralPercent,SetDateDay(1,WORKDATE));
+
+      // [WHEN] set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify the invoice discount amount
+      VerifySalesOrderInvoiceDiscountAmount(SalesHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify Deferrals do not include the Invoice Discount Amount
+      VerifySalesLineDeferralAmounts(SalesHeader,2,DeferralPercent);
+    END;
+
+    [Test]
+    PROCEDURE TestPurchaseOrderInvoiceDiscountFCY@134();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      InvoiceDiscountAmount@1000 : Decimal;
+      DeferralPercent@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Invoice Discount Amount]
+      // [SCENARIO] Set Invoice Discount Amount for PO in FCY with multiple lines
+
+      // [GIVEN] FCY Purchase Order with multiple
+      Initialize;
+      InitializePurchaseMultipleLinesEqualAmountsScenario(
+        PurchaseHeader,InvoiceDiscountAmount,CreateCurrency,DeferralPercent,SetDateDay(1,WORKDATE));
+
+      // [WHEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify the invoice discount amount
+      VerifyPurchaseOrderInvoiceDiscountAmount(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [THEN] Verify Deferrals do not include the Invoice Discount Amount
+      VerifyPurchLineDeferralAmounts(PurchaseHeader,2,DeferralPercent);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostSalesOrderInvoiceDiscount@10();
+    VAR
+      SalesHeader@1000 : Record 36;
+      InvoiceDiscountAmount@1001 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Invoice Discount Amount and VAT for SO
+      // [GIVEN] LCY Sales Order with multiple lines
+      Initialize;
+      InitializeSalesMultipleLinesEqualAmountsScenario(
+        SalesHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(1,WORKDATE));
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,InvoiceDiscountAmount);
+      AccNo := GetDeferralTemplateAccountForSalesLine(SalesHeader);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [WHEN] Post the Invoice
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Sales,AccNo,PostingDate,PeriodDate(PostingDate,2),3,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostPurchaseOrderInvoiceDiscount@7();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      InvoiceDiscountAmount@1000 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Invoice Discount Amount and VAT for PO
+      // [GIVEN] LCY Purchase Order with multiple lines
+      Initialize;
+      InitializePurchaseMultipleLinesEqualAmountsScenario(
+        PurchaseHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(1,WORKDATE));
+      AccNo := GetDeferralTemplateAccountForPurchLine(PurchaseHeader);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [WHEN] Post the Invoice
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The deferrals were posted to GL in 3 periods which should then balance to 0
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Purchase,AccNo,PostingDate,PeriodDate(PostingDate,2),3,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostSalesOrderLineInvoiceDiscount@22();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1006 : Record 37;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount and VAT for SO
+      // [GIVEN] LCY Sales Order with line with Line Discount %
+      Initialize;
+      CreateSalesDocWithLineInvoiceDisc(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForSalesLine(SalesHeader);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [WHEN] Post the Order
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Sales,AccNo,PostingDate,PeriodDate(PostingDate,3),5,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostPurchaseOrderLineInvoiceDiscount@14();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1007 : Record 39;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount and VAT for PO
+      // [GIVEN] LCY Purchase Order with line with Line Discount %
+      Initialize;
+      CreatePurchaseDocWithLineInvoiceDisc(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForPurchLine(PurchaseHeader);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [WHEN] Post the Order
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The deferrals were posted to GL in 4 periods which should then balance to 0
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Purchase,AccNo,PostingDate,PeriodDate(PostingDate,3),5,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostSalesOrderLineInvoiceDiscountWithInvDisc@11();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1006 : Record 37;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount, Invoice Disc Amount and VAT for SO
+      // [GIVEN] LCY Sales Order with line with Line Discount %
+      Initialize;
+      CreateSalesDocWithLineInvoiceDisc(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForSalesLine(SalesHeader);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,LibraryRandom.RandDec(10,2));
+
+      // [WHEN] Post the Order
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Sales,AccNo,PostingDate,PeriodDate(PostingDate,3),5,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostPurchaseOrderLineInvoiceDiscountWithInvDisc@2();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1007 : Record 39;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount, Invoice Disc Amount and VAT for PO
+      // [GIVEN] LCY Purchase Order with line with Line Discount %
+      Initialize;
+      CreatePurchaseDocWithLineInvoiceDisc(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForPurchLine(PurchaseHeader);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,LibraryRandom.RandDec(10,2));
+
+      // [WHEN] Post the Order
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Purchase,AccNo,PostingDate,PeriodDate(PostingDate,3),5,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostSalesOrderInvoiceDiscountMultipleVATPercent@34();
+    VAR
+      SalesHeader@1000 : Record 36;
+      InvoiceDiscountAmount@1001 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      Line1AccNo@1004 : Code[20];
+      Line2AccNo@1006 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Invoice Discount Amount and different VAT% per line for SO
+      // [GIVEN] LCY Sales Order with two lines each with different VAT %
+      Initialize;
+      InitializeSalesMultipleLinesMultiplelVATPercentScenario(
+        SalesHeader,InvoiceDiscountAmount,'',DeferralPercent,Line1AccNo,Line2AccNo);
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,InvoiceDiscountAmount);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [WHEN] Post the Invoice
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyTwoLinesAndVAT(DocNo,DeferralDocType::Sales,PostingDate,
+        Line1AccNo,PeriodDate(PostingDate,3),5,
+        Line2AccNo,PeriodDate(PostingDate,2),4);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostPurchaseOrderInvoiceDiscountMultipleVATPercent@33();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      InvoiceDiscountAmount@1000 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      Line1AccNo@1007 : Code[20];
+      Line2AccNo@1006 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Invoice Discount Amount and different VAT% per line for PO
+      // [GIVEN] LCY Purchase Order with two lines each with different VAT %
+      Initialize;
+      InitializePurchaseMultipleLinesMultipleVATPercentScenario(
+        PurchaseHeader,InvoiceDiscountAmount,'',DeferralPercent,Line1AccNo,Line2AccNo);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [WHEN] Post the Invoice
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount
+      VerifyTwoLinesAndVAT(DocNo,DeferralDocType::Purchase,PostingDate,
+        Line1AccNo,PeriodDate(PostingDate,3),5,
+        Line2AccNo,PeriodDate(PostingDate,2),4);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostSalesOrderSalesTaxWithLineInvoiceDiscount@30();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1006 : Record 37;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount and Sales Tax for SO
+      // [GIVEN] Sales Order with line with Line Discount % and Sales Tax
+      Initialize;
+      CreateSalesDocWithSalesTax(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForSalesLine(SalesHeader);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [WHEN] Post the Order
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount for Sales Tax
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Sales,AccNo,PostingDate,PeriodDate(PostingDate,2),4,0);
+    END;
+
+    [Test]
+    PROCEDURE TestVATEntryOnPostPurchaseOrderSalesTaxWithLineInvoiceDiscount@29();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1007 : Record 39;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [VAT Entry]
+      // [SCENARIO 160355] Post doc with Line Discount Amount and Sales Tax for PO
+      // [GIVEN] Purchase Order with line with Line Discount % and Sales Tax
+      Initialize;
+      CreatePurchaseDocWithSalesTax(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,DeferralPercent);
+      AccNo := GetDeferralTemplateAccountForPurchLine(PurchaseHeader);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [WHEN] Post the Order
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The VAT Entry record reflects the VAT Base Amount and VAT Amount for Sales Tax
+      VerifyDeferralAndVAT(DocNo,DeferralDocType::Purchase,AccNo,PostingDate,PeriodDate(PostingDate,2),4,0);
+    END;
+
+    [Test]
+    PROCEDURE TestPostSalesOrderInvoiceDiscount@6();
+    VAR
+      SalesHeader@1000 : Record 36;
+      InvoiceDiscountAmount@1001 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1002 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [Post] [Invoice Discount Amount]
+      // [SCENARIO 137128] Post doc with Invoice Discount Amount for SO
+      // [GIVEN] LCY Sales Order with multiple lines
+      Initialize;
+      InitializeSalesMultipleLinesEqualAmountsScenario(
+        SalesHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(15,WORKDATE));
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnSalesOrder(SalesHeader,InvoiceDiscountAmount);
+      AccNo := GetDeferralTemplateAccountForSalesLine(SalesHeader);
+      PostingDate := SalesHeader."Posting Date";
+
+      // [WHEN] Post the Invoice
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The deferrals were posted to GL in 3 periods which should then balance to 0
+      ValidateGL(DocNo,AccNo,PostingDate,PeriodDate(PostingDate,2),4,0);
+    END;
+
+    [Test]
+    PROCEDURE TestPostPurchaseOrderInvoiceDiscount@5();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      InvoiceDiscountAmount@1000 : Decimal;
+      DeferralPercent@1003 : Decimal;
+      DocNo@1001 : Code[20];
+      AccNo@1004 : Code[20];
+      PostingDate@1005 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [Post] [Invoice Discount Amount]
+      // [SCENARIO 137128] Post doc with Invoice Discount Amount for PO
+      // [GIVEN] FCY Purchase Order with multiple lines
+      Initialize;
+      InitializePurchaseMultipleLinesEqualAmountsScenario(
+        PurchaseHeader,InvoiceDiscountAmount,'',DeferralPercent,SetDateDay(15,WORKDATE));
+      AccNo := GetDeferralTemplateAccountForPurchLine(PurchaseHeader);
+      PostingDate := PurchaseHeader."Posting Date";
+
+      // [GIVEN] Set Invoice Discount Amount
+      UpdateInvDiscAmtOnPurchaseOrder(PurchaseHeader,InvoiceDiscountAmount);
+
+      // [WHEN] Post the Invoice
+      DocNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The deferrals were posted to GL in 3 periods which should then balance to 0
+      ValidateGL(DocNo,AccNo,PostingDate,PeriodDate(PostingDate,2),4,0);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"RED Test Unit for Doc With Inv");
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"RED Test Unit for Doc With Inv");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"RED Test Unit for Doc With Inv");
+    END;
+
+    LOCAL PROCEDURE CreateDeferralCode@49(CalcMethod@1004 : 'Straight-Line,Equal per Period,Days per Period,User-Defined';StartDate@1003 : 'Posting Date,Beginning of Period,End of Period,Beginning of Next Period';NumOfPeriods@1002 : Integer;VAR DeferralPercent@1001 : Decimal) : Code[10];
+    VAR
+      DeferralTemplate@1000 : Record 1700;
+    BEGIN
+      LibraryERM.CreateDeferralTemplate(DeferralTemplate,CalcMethod,StartDate,NumOfPeriods);
+      DeferralTemplate."Deferral %" := LibraryRandom.RandDecInRange(10,99,2);
+      DeferralPercent := DeferralTemplate."Deferral %";
+      DeferralTemplate."Period Description" := 'Deferral Revenue for %4';
+      DeferralTemplate.MODIFY;
+      EXIT(DeferralTemplate."Deferral Code");
+    END;
+
+    LOCAL PROCEDURE UpdateInvDiscAmtOnSalesOrder@100(VAR SalesHeader@1002 : Record 36;NewInvoiceDiscountAmount@1000 : Decimal);
+    VAR
+      TempVATAmountLine@1005 : TEMPORARY Record 290;
+      SalesLine@1001 : Record 37;
+      UpdateType@1003 : Integer;
+    BEGIN
+      UpdateType := 0; // 0 means General update
+      GetSalesVATAmountLine(SalesHeader,TempVATAmountLine,UpdateType);
+      TempVATAmountLine.SetInvoiceDiscountAmount(
+        NewInvoiceDiscountAmount,SalesHeader."Currency Code",
+        SalesHeader."Prices Including VAT",SalesHeader."VAT Base Discount %");
+      SalesLine.UpdateVATOnLines(UpdateType,SalesHeader,SalesLine,TempVATAmountLine);
+    END;
+
+    LOCAL PROCEDURE GetSalesVATAmountLine@103(SalesHeader@1006 : Record 36;VAR VATAmountLine@1002 : Record 290;UpdateType@1000 : Integer);
+    VAR
+      TempSalesLine@1004 : TEMPORARY Record 37;
+      SalesPost@1003 : Codeunit 80;
+    BEGIN
+      SalesPost.GetSalesLines(SalesHeader,TempSalesLine,UpdateType);
+      TempSalesLine.CalcVATAmountLines(UpdateType,SalesHeader,TempSalesLine,VATAmountLine);
+      IF (NOT VATAmountLine.Positive) AND (VATAmountLine."Invoice Discount Amount" = 0) THEN
+        VATAmountLine.FINDLAST;
+    END;
+
+    LOCAL PROCEDURE InitializeSalesMultipleLinesEqualAmountsScenario@187(VAR SalesHeader@1000 : Record 36;VAR InvoiceDiscountAmount@1007 : Decimal;CurrencyCode@1009 : Code[10];VAR DeferralPercent@1006 : Decimal;PostingDate@1005 : Date);
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      SalesLine@1001 : Record 37;
+      Customer@1010 : Record 18;
+      ItemNo@1003 : Code[20];
+      Index@1004 : Integer;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+
+      Customer.GET(CreateCustomerWithVAT(VATPostingSetup."VAT Bus. Posting Group"));
+      SetupCustomerInvoiceRoundingAccount(Customer."Customer Posting Group",VATPostingSetup);
+
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.MODIFY(TRUE);
+
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent,'');
+      FOR Index := 1 TO LibraryRandom.RandIntInRange(3,10) DO
+        CreateSalesLine(SalesHeader,SalesLine,ItemNo,LibraryRandom.RandDec(100,2),LibraryRandom.RandDec(100,2),0);
+
+      Currency.Initialize(CurrencyCode);
+      InvoiceDiscountAmount := LibraryRandom.RandDec(100,2);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetup@113(VAR VATPostingSetup@1000 : Record 325;VATPercent@1001 : Decimal);
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATPercent);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetupForSalesTax@12(VAR VATPostingSetup@1002 : Record 325;VATBusPostingGroup@1001 : Code[20]);
+    VAR
+      VATProdPostingGroup@1000 : Record 324;
+    BEGIN
+      LibraryERM.CreateVATProductPostingGroup(VATProdPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup,VATBusPostingGroup,VATProdPostingGroup.Code);
+      VATPostingSetup.VALIDATE("VAT Calculation Type",VATPostingSetup."VAT Calculation Type"::"Sales Tax");
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithVAT@107(VATBusPostingGroupCode@1000 : Code[20]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      WITH Customer DO BEGIN
+        VALIDATE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE SetupCustomerInvoiceRoundingAccount@142(CustomerPostingGroupCode@1002 : Code[20];VATPostingSetup@1001 : Record 325);
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+      GLAccount@1003 : Record 15;
+    BEGIN
+      WITH CustomerPostingGroup DO BEGIN
+        GET(CustomerPostingGroupCode);
+        VALIDATE(
+          "Invoice Rounding Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItemVATWithDeferral@108(AllowInvDisc@1003 : Boolean;VATProdPostingGroup@1005 : Code[20];VAR DeferralPercent@1002 : Decimal;TaxGroupCode@1004 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+      DefaultDeferralCode@1000 : Code[10];
+    BEGIN
+      // Create an Item with Invoice Discount, Unit Price
+      DefaultDeferralCode := CreateDeferralCode(CalcMethod::"Straight-Line",StartDate::"Posting Date",2,DeferralPercent);
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Allow Invoice Disc.",AllowInvDisc);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Unit Price",10 + LibraryRandom.RandInt(100));
+      Item.VALIDATE("Last Direct Cost",Item."Unit Price");
+      Item.VALIDATE("Default Deferral Template Code",DefaultDeferralCode);
+      IF TaxGroupCode <> '' THEN
+        Item.VALIDATE("Tax Group Code",TaxGroupCode);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE InitializePurchaseMultipleLinesEqualAmountsScenario@179(VAR PurchaseHeader@1003 : Record 38;VAR InvoiceDiscountAmount@1008 : Decimal;CurrencyCode@1001 : Code[10];VAR DeferralPercent@1000 : Decimal;PostingDate@1004 : Date);
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      PurchaseLine@1007 : Record 39;
+      Vendor@1010 : Record 23;
+      ItemNo@1006 : Code[20];
+      Index@1005 : Integer;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+
+      Vendor.GET(CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group"));
+      SetupVendorInvoiceRoundingAccount(Vendor."Vendor Posting Group",VATPostingSetup);
+
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.VALIDATE("Posting Date",PostingDate);
+      PurchaseHeader.MODIFY(TRUE);
+
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent,'');
+      FOR Index := 1 TO LibraryRandom.RandIntInRange(3,10) DO
+        CreatePurchaseLine(PurchaseHeader,PurchaseLine,ItemNo,LibraryRandom.RandDec(100,2),LibraryRandom.RandDec(100,2),0);
+
+      Currency.Initialize(CurrencyCode);
+      InvoiceDiscountAmount := LibraryRandom.RandDec(100,2);
+    END;
+
+    LOCAL PROCEDURE VerifySalesOrderInvoiceDiscountAmount@122(VAR SalesHeader@1002 : Record 36;InvoiceDiscountAmount@1000 : Decimal);
+    VAR
+      TempVATAmountLine@1005 : TEMPORARY Record 290;
+    BEGIN
+      GetSalesVATAmountLine(SalesHeader,TempVATAmountLine,0); // 0 means General update
+
+      Assert.AreEqual(InvoiceDiscountAmount,TempVATAmountLine."Invoice Discount Amount",ChangedInvDiscountAmountErr);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseOrderInvoiceDiscountAmount@120(VAR PurchaseHeader@1002 : Record 38;InvoiceDiscountAmount@1000 : Decimal);
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+    BEGIN
+      GetPurchaseVATAmountLine(PurchaseHeader,TempVATAmountLine,0); // 0 means General update
+
+      Assert.AreEqual(InvoiceDiscountAmount,TempVATAmountLine."Invoice Discount Amount",ChangedInvDiscountAmountErr);
+    END;
+
+    LOCAL PROCEDURE UpdateInvDiscAmtOnPurchaseOrder@1(VAR PurchaseHeader@1002 : Record 38;NewInvoiceDiscountAmount@1000 : Decimal);
+    VAR
+      TempVATAmountLine@1001 : TEMPORARY Record 290;
+      PurchaseLine@1006 : Record 39;
+      UpdateType@1003 : Integer;
+    BEGIN
+      UpdateType := 0; // 0 means General update
+      GetPurchaseVATAmountLine(PurchaseHeader,TempVATAmountLine,UpdateType);
+      TempVATAmountLine.SetInvoiceDiscountAmount(
+        NewInvoiceDiscountAmount,PurchaseHeader."Currency Code",
+        PurchaseHeader."Prices Including VAT",PurchaseHeader."VAT Base Discount %");
+      PurchaseLine.UpdateVATOnLines(UpdateType,PurchaseHeader,PurchaseLine,TempVATAmountLine);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@82(VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1000 : Record 39;ItemNo@1002 : Code[20];ItemCost@1004 : Decimal;Quantity@1003 : Decimal;LineDiscountPercent@1005 : Integer);
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Quantity);
+      UpdatePurchaseLine(PurchaseLine,ItemCost,LineDiscountPercent);
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseLine@42(VAR PurchaseLine@1000 : Record 39;ItemCost@1004 : Decimal;LineDiscountPercent@1001 : Integer);
+    BEGIN
+      PurchaseLine.VALIDATE("Direct Unit Cost",ItemCost);
+      PurchaseLine.VALIDATE("Line Discount %",LineDiscountPercent);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@83(VAR SalesHeader@1003 : Record 36;VAR SalesLine@1002 : Record 37;ItemNo@1001 : Code[20];ItemCost@1004 : Decimal;Quantity@1000 : Decimal;LineDiscountPercent@1005 : Integer);
+    BEGIN
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      UpdateSalesLine(SalesLine,ItemCost,LineDiscountPercent);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesLine@45(VAR SalesLine@1002 : Record 37;UnitPrice@1004 : Decimal;LineDiscountPercent@1000 : Integer);
+    BEGIN
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.VALIDATE("Line Discount %",LineDiscountPercent);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithVATBusPostingGroup@181(VATBusPostingGroupCode@1000 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      WITH Vendor DO BEGIN
+        LibraryPurchase.CreateVendor(Vendor);
+        VALIDATE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE SetupVendorInvoiceRoundingAccount@141(VendorPostingGroupCode@1000 : Code[20];VATPostingSetup@1001 : Record 325);
+    VAR
+      VendorPostingGroup@1002 : Record 93;
+      GLAccount@1003 : Record 15;
+    BEGIN
+      WITH VendorPostingGroup DO BEGIN
+        GET(VendorPostingGroupCode);
+        VALIDATE(
+          "Invoice Rounding Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Purchase));
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPurchaseVATAmountLine@96(PurchaseHeader@1000 : Record 38;VAR VATAmountLine@1008 : Record 290;UpdateType@1007 : Integer);
+    VAR
+      TempPurchaseLine@1005 : TEMPORARY Record 39;
+      PurchPost@1003 : Codeunit 90;
+    BEGIN
+      PurchPost.GetPurchLines(PurchaseHeader,TempPurchaseLine,UpdateType);
+      TempPurchaseLine.CalcVATAmountLines(UpdateType,PurchaseHeader,TempPurchaseLine,VATAmountLine);
+    END;
+
+    LOCAL PROCEDURE VerifySalesLineDeferralAmounts@3(VAR SalesHeader@1000 : Record 36;NoOfPeriods@1002 : Integer;DeferralPercent@1006 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+      DeferralHeader@1003 : Record 1701;
+      DeferralLine@1004 : Record 1702;
+      DeferralUtilities@1005 : Codeunit 1720;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDSET;
+      REPEAT
+        // The deferral schedule was created
+        ValidateDeferralSchedule(DeferralHeader,DeferralLine,DeferralUtilities.GetSalesDeferralDocType,
+          SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",
+          SalesLine."Deferral Code",SalesHeader."Posting Date",
+          SalesLine.GetDeferralAmount,NoOfPeriods,DeferralPercent);
+      UNTIL SalesLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchLineDeferralAmounts@4(VAR PurchHeader@1001 : Record 38;NoOfPeriods@1000 : Integer;DeferralPercent@1006 : Decimal);
+    VAR
+      PurchLine@1002 : Record 39;
+      DeferralHeader@1004 : Record 1701;
+      DeferralLine@1003 : Record 1702;
+      DeferralUtilities@1005 : Codeunit 1720;
+    BEGIN
+      PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+      PurchLine.FINDSET;
+      REPEAT
+        // The deferral schedule was created
+        ValidateDeferralSchedule(DeferralHeader,DeferralLine,DeferralUtilities.GetPurchDeferralDocType,
+          PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.",
+          PurchLine."Deferral Code",PurchHeader."Posting Date",PurchLine.GetDeferralAmount,NoOfPeriods,DeferralPercent);
+      UNTIL PurchLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ValidateDeferralSchedule@19(VAR DeferralHeader@1004 : Record 1701;VAR DeferralLine@1003 : Record 1702;DeferralDocType@1008 : Integer;DocType@1002 : Integer;DocNo@1001 : Code[20];LineNo@1000 : Integer;DeferralTemplateCode@1005 : Code[10];HeaderPostingDate@1006 : Date;HeaderAmountToDefer@1007 : Decimal;NoOfPeriods@1009 : Integer;DeferralPercent@1010 : Decimal);
+    VAR
+      Period@1011 : Integer;
+      DeferralAmount@1012 : Decimal;
+      PostingDate@1013 : Date;
+    BEGIN
+      DeferralHeader.GET(DeferralDocType,'','',DocType,DocNo,LineNo);
+      DeferralHeader.TESTFIELD("Deferral Code",DeferralTemplateCode);
+      DeferralHeader.TESTFIELD("Start Date",HeaderPostingDate);
+      DeferralHeader.TESTFIELD("Amount to Defer",
+        ROUND(HeaderAmountToDefer * (DeferralPercent / 100),Currency."Amount Rounding Precision"));
+      DeferralHeader.TESTFIELD("No. of Periods",NoOfPeriods);
+
+      DeferralLineSetRange(DeferralLine,DeferralDocType,DocType,DocNo,LineNo);
+      CLEAR(DeferralAmount);
+      Period := 0;
+      IF DeferralLine.FINDSET THEN BEGIN
+        REPEAT
+          IF Period = 0 THEN
+            PostingDate := HeaderPostingDate
+          ELSE
+            PostingDate := SetDateDay(1,HeaderPostingDate);
+          PostingDate := PeriodDate(PostingDate,Period);
+          DeferralLine.TESTFIELD("Posting Date",PostingDate);
+          DeferralAmount := DeferralAmount + DeferralLine.Amount;
+          Period := Period + 1;
+        UNTIL DeferralLine.NEXT = 0;
+      END;
+      DeferralHeader.TESTFIELD("Amount to Defer",DeferralAmount);
+    END;
+
+    LOCAL PROCEDURE DeferralLineSetRange@18(VAR DeferralLine@1000 : Record 1702;DeferralDocType@1004 : Integer;DocType@1001 : Integer;DocNo@1002 : Code[20];LineNo@1003 : Integer);
+    BEGIN
+      DeferralLine.SETRANGE("Deferral Doc. Type",DeferralDocType);
+      DeferralLine.SETRANGE("Gen. Jnl. Template Name",'');
+      DeferralLine.SETRANGE("Gen. Jnl. Batch Name",'');
+      DeferralLine.SETRANGE("Document Type",DocType);
+      DeferralLine.SETRANGE("Document No.",DocNo);
+      DeferralLine.SETRANGE("Line No.",LineNo);
+    END;
+
+    LOCAL PROCEDURE SetDateDay@16(Day@1000 : Integer;StartDate@1001 : Date) : Date;
+    BEGIN
+      // Use the workdate but set to a specific day of that month
+      EXIT(DMY2DATE(Day,DATE2DMY(StartDate,2),DATE2DMY(StartDate,3)));
+    END;
+
+    LOCAL PROCEDURE PeriodDate@60(PostingDate@1000 : Date;Period@1001 : Integer) : Date;
+    VAR
+      Expr@1002 : Text[50];
+    BEGIN
+      // Expr := '<' + FORMAT(Period) + 'M>';
+      // EXIT(CALCDATE(Expr,PostingDate));
+      Expr := FORMAT(Period);
+      EXIT(CALCDATE('<' + Expr + 'M>',PostingDate));
+    END;
+
+    LOCAL PROCEDURE ValidateGL@41(DocNo@1000 : Code[20];AccNo@1001 : Code[20];PostingDate@1002 : Date;PeriodDate@1003 : Date;DeferralCount@1005 : Integer;DeferralSum@1006 : Decimal);
+    VAR
+      GLSum@1007 : Decimal;
+      NonDeferralAmt@1004 : Decimal;
+      GLCount@1008 : Integer;
+    BEGIN
+      GLCalcSum(DocNo,AccNo,PostingDate,PeriodDate,GLCount,GLSum,NonDeferralAmt);
+      ValidateAccounts(DeferralCount,DeferralSum,GLCount,GLSum);
+    END;
+
+    LOCAL PROCEDURE GLCalcSum@61(DocNo@1000 : Code[20];AccNo@1005 : Code[20];StartPostDate@1001 : Date;EndPostDate@1004 : Date;VAR RecCount@1002 : Integer;VAR AccAmt@1003 : Decimal;VAR NonDeferralAmt@1007 : Decimal) : Integer;
+    VAR
+      GLEntry@1006 : Record 17;
+    BEGIN
+      CLEAR(AccAmt);
+      CLEAR(GLEntry);
+      GLEntry.SETRANGE("Document No.",DocNo);
+      GLEntry.SETRANGE("G/L Account No.",AccNo);
+      GLEntry.SETRANGE("Posting Date",StartPostDate,EndPostDate);
+      RecCount := GLEntry.COUNT;
+      GLEntry.CALCSUMS(Amount);
+      AccAmt := GLEntry.Amount;
+      IF GLEntry.FINDFIRST THEN BEGIN
+        NonDeferralAmt := GLEntry.Amount;
+        EXIT(GLEntry."Transaction No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDeferralTemplateAccountForSalesLine@59(SalesHeader@1002 : Record 36) : Code[20];
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      EXIT(GetDeferralTemplateAccount(SalesLine."Deferral Code"));
+    END;
+
+    LOCAL PROCEDURE GetDeferralTemplateAccountForPurchLine@9(PurchaseHeader@1003 : Record 38) : Code[20];
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      EXIT(GetDeferralTemplateAccount(PurchaseLine."Deferral Code"));
+    END;
+
+    LOCAL PROCEDURE ValidateAccounts@110(DeferralCount@1003 : Integer;DeferralAmount@1002 : Decimal;GLCount@1000 : Integer;GLAmt@1001 : Decimal);
+    BEGIN
+      Assert.AreEqual(DeferralCount,GLCount,'An incorrect number of lines was posted');
+      Assert.AreEqual(DeferralAmount,GLAmt,'An incorrect Amount was posted for purchase');
+    END;
+
+    LOCAL PROCEDURE VerifyDeferralAndVAT@15(DocNo@1000 : Code[20];DeferralDocType@1012 : 'Purchase,Sales,G/L';AccNo@1001 : Code[20];PostingDate@1002 : Date;PeriodDate@1003 : Date;DeferralCount@1005 : Integer;DeferralSum@1006 : Decimal);
+    VAR
+      NonDeferralAmt@1010 : Decimal;
+      GLSum@1009 : Decimal;
+      LineAmtExcVAT@1011 : Decimal;
+      LineAmt@1004 : Decimal;
+      GLCount@1008 : Integer;
+      TransactionNo@1007 : Integer;
+    BEGIN
+      TransactionNo := GLCalcSum(DocNo,AccNo,PostingDate,PeriodDate,GLCount,GLSum,NonDeferralAmt);
+      ValidateAccounts(DeferralCount,DeferralSum,GLCount,GLSum);
+      CASE DeferralDocType OF
+        DeferralDocType::Sales:
+          SalesIvcLineCalcSum(DocNo,LineAmtExcVAT,LineAmt);
+        DeferralDocType::Purchase:
+          PurchaseIvcLineCalcSum(DocNo,LineAmtExcVAT,LineAmt);
+      END;
+      VerifyVAT(TransactionNo,LineAmtExcVAT,LineAmt);
+      VerifyGLEntryAmount(TransactionNo,LineAmtExcVAT,LineAmt);
+    END;
+
+    LOCAL PROCEDURE VerifyTwoLinesAndVAT@28(DocNo@1000 : Code[20];DeferralDocType@1006 : 'Purchase,Sales,G/L';PostingDate@1002 : Date;Line1AccNo@1001 : Code[20];Line1PeriodDate@1003 : Date;Line1DeferralCount@1005 : Integer;Line2AccNo@1014 : Code[20];Line2PeriodDate@1013 : Date;Line2DeferralCount@1012 : Integer);
+    VAR
+      NonDeferralAmt@1010 : Decimal;
+      GLSum@1009 : Decimal;
+      LineAmtExcVAT@1011 : Decimal;
+      LineAmt@1004 : Decimal;
+      GLCount@1008 : Integer;
+      TransactionNo@1007 : Integer;
+    BEGIN
+      TransactionNo := GLCalcSum(DocNo,Line1AccNo,PostingDate,Line1PeriodDate,GLCount,GLSum,NonDeferralAmt);
+      ValidateAccounts(Line1DeferralCount,0,GLCount,GLSum);
+      TransactionNo := GLCalcSum(DocNo,Line2AccNo,PostingDate,Line2PeriodDate,GLCount,GLSum,NonDeferralAmt);
+      ValidateAccounts(Line2DeferralCount,0,GLCount,GLSum);
+      CASE DeferralDocType OF
+        DeferralDocType::Sales:
+          SalesIvcLineCalcSum(DocNo,LineAmtExcVAT,LineAmt);
+        DeferralDocType::Purchase:
+          PurchaseIvcLineCalcSum(DocNo,LineAmtExcVAT,LineAmt);
+      END;
+      VerifyVAT(TransactionNo,LineAmtExcVAT,LineAmt);
+      VerifyGLEntryAmount(TransactionNo,LineAmtExcVAT,LineAmt);
+    END;
+
+    LOCAL PROCEDURE VerifyVAT@20(TransactionNo@1000 : Integer;LineAmtExcVAT@1004 : Decimal;LineAmt@1003 : Decimal);
+    VAR
+      VATEntry@1005 : Record 254;
+    BEGIN
+      VATEntry.SETCURRENTKEY("Transaction No.");
+      VATEntry.SETRANGE("Transaction No.",TransactionNo);
+      VATEntry.CALCSUMS(Amount,Base);
+      Assert.AreEqual(ABS(VATEntry.Base),LineAmtExcVAT,'VAT Base Amount is not correct for the Discount');
+      Assert.AreEqual(ABS(VATEntry.Amount),LineAmt,'VAT Amount is not correct for the Discount');
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryAmount@43(TransactionNo@1002 : Integer;ExpectedAmount@1001 : Decimal;ExpectedVATAmount@1000 : Decimal);
+    VAR
+      GLEntry@1003 : Record 17;
+    BEGIN
+      WITH GLEntry DO BEGIN
+        SETRANGE("Transaction No.",TransactionNo);
+        SETFILTER("Gen. Posting Type",'<>%1',"Gen. Posting Type"::" ");
+        CALCSUMS(Amount,"VAT Amount");
+        Assert.AreEqual(ExpectedAmount,ABS(Amount),FIELDCAPTION(Amount));
+        Assert.AreEqual(ExpectedVATAmount,ABS("VAT Amount"),FIELDCAPTION("VAT Amount"));
+      END;
+    END;
+
+    LOCAL PROCEDURE SalesIvcLineCalcSum@17(DocNo@1000 : Code[20];VAR SalesLineAmtExcVAT@1003 : Decimal;VAR SalesLineAmt@1002 : Decimal);
+    VAR
+      SalesInvLine@1006 : Record 113;
+    BEGIN
+      CLEAR(SalesInvLine);
+      SalesInvLine.SETRANGE("Document No.",DocNo);
+      SalesInvLine.CALCSUMS(Amount,"Amount Including VAT");
+      SalesLineAmtExcVAT := SalesInvLine.Amount;
+      SalesLineAmt := SalesInvLine."Amount Including VAT" - SalesInvLine.Amount;
+    END;
+
+    LOCAL PROCEDURE PurchaseIvcLineCalcSum@21(DocNo@1000 : Code[20];VAR PurchLineAmtExcVAT@1003 : Decimal;VAR PurchLineAmt@1007 : Decimal);
+    VAR
+      PurchInvLine@1002 : Record 123;
+    BEGIN
+      CLEAR(PurchInvLine);
+      PurchInvLine.SETRANGE("Document No.",DocNo);
+      PurchInvLine.CALCSUMS(Amount,"Amount Including VAT");
+      PurchLineAmtExcVAT := PurchInvLine.Amount;
+      PurchLineAmt := PurchInvLine."Amount Including VAT" - PurchInvLine.Amount;
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocWithLineInvoiceDisc@23(VAR SalesHeader@1002 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1004 : Option;VAR DeferralPercent@1003 : Decimal);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GLAccount@1006 : Record 15;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CreateCustomerWithVAT(VATPostingSetup."VAT Bus. Posting Group"));
+      SalesHeader.VALIDATE("Posting Date",SetDateDay(15,WORKDATE));
+      SalesHeader.MODIFY;
+
+      CreateGLAccount(GLAccount,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccount."No.",20);
+      SalesLine.VALIDATE("Allow Invoice Disc.",TRUE);
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(1000,2));
+      SalesLine.VALIDATE("Line Discount %",LibraryRandom.RandIntInRange(10,39));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocWithLineInvoiceDisc@26(VAR PurchHeader@1002 : Record 38;VAR PurchLine@1001 : Record 39;DocumentType@1004 : Option;VAR DeferralPercent@1003 : Decimal);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      GLAccount@1006 : Record 15;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+      LibraryPurchase.CreatePurchHeader(
+        PurchHeader,DocumentType,CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group"));
+      PurchHeader.VALIDATE("Posting Date",SetDateDay(15,WORKDATE));
+      PurchHeader.MODIFY;
+
+      CreateGLAccount(GLAccount,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent);
+
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::"G/L Account",GLAccount."No.",20);
+      PurchLine.VALIDATE("Allow Invoice Disc.",TRUE);
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(1000,2));
+      PurchLine.VALIDATE("Line Discount %",LibraryRandom.RandIntInRange(10,39));
+      PurchLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@27(VAR GLAccount@1001 : Record 15;VATProdPostingGroup@1000 : Code[20];VAR DeferralPercent@1003 : Decimal);
+    BEGIN
+      GLAccount.GET(LibraryERM.CreateGLAccountWithSalesSetup);
+      GLAccount.VALIDATE(
+        "Default Deferral Template Code",CreateDeferralCode(CalcMethod::"Straight-Line",StartDate::"Posting Date",3,DeferralPercent));
+      GLAccount.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      GLAccount.MODIFY;
+    END;
+
+    LOCAL PROCEDURE InitializeSalesMultipleLinesMultiplelVATPercentScenario@13(VAR SalesHeader@1000 : Record 36;VAR InvoiceDiscountAmount@1007 : Decimal;CurrencyCode@1009 : Code[10];VAR DeferralPercent@1006 : Decimal;VAR Line1AccNo@1008 : Code[20];VAR Line2AccNo@1011 : Code[20]);
+    VAR
+      VATPostingSetup@1002 : ARRAY [2] OF Record 325;
+      SalesLine@1001 : Record 37;
+      Customer@1010 : Record 18;
+      GLAccount@1005 : Record 15;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      CreateTwoVATPostingSetups(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+
+      Customer.GET(CreateCustomerWithVAT(VATPostingSetup[1]."VAT Bus. Posting Group"));
+      SetupCustomerInvoiceRoundingAccount(Customer."Customer Posting Group",VATPostingSetup[1]);
+
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.VALIDATE("Posting Date",SetDateDay(13,WORKDATE));
+      SalesHeader.MODIFY(TRUE);
+
+      CreateGLAccount(GLAccount,VATPostingSetup[1]."VAT Prod. Posting Group",DeferralPercent);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccount."No.",2);
+      UpdateSalesLine(SalesLine,LibraryRandom.RandDec(1000,2),LibraryRandom.RandIntInRange(10,99));
+      Line1AccNo := GetDeferralTemplateAccount(SalesLine."Deferral Code");
+
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup[2]."VAT Prod. Posting Group",DeferralPercent,'');
+      CreateSalesLine(SalesHeader,SalesLine,ItemNo,LibraryRandom.RandDec(100,2),LibraryRandom.RandDec(100,2),0);
+      Line2AccNo := GetDeferralTemplateAccount(SalesLine."Deferral Code");
+
+      Currency.Initialize(CurrencyCode);
+      InvoiceDiscountAmount := LibraryRandom.RandDec(100,2);
+    END;
+
+    LOCAL PROCEDURE InitializePurchaseMultipleLinesMultipleVATPercentScenario@37(VAR PurchHeader@1003 : Record 38;VAR InvoiceDiscountAmount@1008 : Decimal;CurrencyCode@1001 : Code[10];VAR DeferralPercent@1000 : Decimal;VAR Line1AccNo@1009 : Code[20];VAR Line2AccNo@1004 : Code[20]);
+    VAR
+      VATPostingSetup@1002 : ARRAY [2] OF Record 325;
+      PurchLine@1007 : Record 39;
+      Vendor@1010 : Record 23;
+      GLAccount@1011 : Record 15;
+      ItemNo@1006 : Code[20];
+    BEGIN
+      CreateTwoVATPostingSetups(VATPostingSetup,LibraryRandom.RandDecInRange(10,20,2));
+
+      Vendor.GET(CreateVendorWithVATBusPostingGroup(VATPostingSetup[1]."VAT Bus. Posting Group"));
+      SetupVendorInvoiceRoundingAccount(Vendor."Vendor Posting Group",VATPostingSetup[1]);
+
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,Vendor."No.");
+      PurchHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchHeader.VALIDATE("Posting Date",SetDateDay(13,WORKDATE));
+      PurchHeader.MODIFY(TRUE);
+
+      CreateGLAccount(GLAccount,VATPostingSetup[1]."VAT Prod. Posting Group",DeferralPercent);
+
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::"G/L Account",GLAccount."No.",2);
+      UpdatePurchaseLine(PurchLine,LibraryRandom.RandDec(1000,2),LibraryRandom.RandIntInRange(10,99));
+      Line1AccNo := GetDeferralTemplateAccount(PurchLine."Deferral Code");
+
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup[2]."VAT Prod. Posting Group",DeferralPercent,'');
+      CreatePurchaseLine(PurchHeader,PurchLine,ItemNo,LibraryRandom.RandDec(100,2),LibraryRandom.RandDec(100,2),0);
+      Line2AccNo := GetDeferralTemplateAccount(PurchLine."Deferral Code");
+
+      Currency.Initialize(CurrencyCode);
+      InvoiceDiscountAmount := LibraryRandom.RandDec(100,2);
+    END;
+
+    LOCAL PROCEDURE CreateTwoVATPostingSetups@24(VAR VATPostingSetup@1000 : ARRAY [2] OF Record 325;VATRate@1001 : Decimal);
+    VAR
+      DummyGLAccount@1003 : Record 15;
+      i@1004 : Integer;
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup[1],VATPostingSetup[1]."VAT Calculation Type"::"Normal VAT",VATRate);
+
+      DummyGLAccount."VAT Bus. Posting Group" := VATPostingSetup[1]."VAT Bus. Posting Group";
+      DummyGLAccount."VAT Prod. Posting Group" := VATPostingSetup[1]."VAT Prod. Posting Group";
+      VATPostingSetup[2].GET(VATPostingSetup[1]."VAT Bus. Posting Group",LibraryERM.CreateRelatedVATPostingSetup(DummyGLAccount));
+      VATPostingSetup[2].VALIDATE("VAT Identifier",LibraryUtility.GenerateGUID);
+      VATPostingSetup[2].VALIDATE("VAT %",LibraryRandom.RandDec(100,2));
+      VATPostingSetup[2].MODIFY(TRUE);
+
+      FOR i := 1 TO ARRAYLEN(VATPostingSetup) DO
+        UpdateVATPostingSetupAccounts(VATPostingSetup[i]);
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostingSetupAccounts@25(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+      WITH VATPostingSetup DO BEGIN
+        VALIDATE("Sales VAT Account",LibraryERM.CreateGLAccountWithSalesSetup);
+        VALIDATE("Purchase VAT Account",LibraryERM.CreateGLAccountWithPurchSetup);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDeferralTemplateAccount@32(DeferralCode@1001 : Code[10]) : Code[20];
+    VAR
+      DeferralTemplate@1000 : Record 1700;
+    BEGIN
+      DeferralTemplate.GET(DeferralCode);
+      EXIT(DeferralTemplate."Deferral Account");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocWithSalesTax@35(VAR SalesHeader@1002 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1004 : Option;VAR DeferralPercent@1003 : Decimal);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      Customer@1005 : Record 18;
+      TaxDetail@1009 : Record 322;
+      TaxJurisdiction@1008 : Record 320;
+      ItemNo@1011 : Code[20];
+      TaxGroupCode@1006 : Code[20];
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Tax Area Code",CreateTaxArea);
+      Customer.VALIDATE("Tax Liable",TRUE);
+      Customer.VALIDATE("Prices Including VAT",FALSE);
+      Customer.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,Customer."No.");
+      SalesHeader.VALIDATE("Posting Date",SetDateDay(15,WORKDATE));
+      SalesHeader.MODIFY;
+
+      // Create Posting Setup for Sales Tax.
+      CreateVATPostingSetupForSalesTax(VATPostingSetup,SalesHeader."VAT Bus. Posting Group");
+      SetupSalesTax(
+        TaxDetail,TaxJurisdiction,Customer."Tax Area Code",TaxGroupCode,TaxDetail."Tax Type"::"Sales Tax",
+        1000,SetDateDay(15,WORKDATE));
+
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent,TaxGroupCode);
+
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,10 + LibraryRandom.RandInt(10));
+      UpdateSalesLine(SalesLine,LibraryRandom.RandDec(100,2),LibraryRandom.RandIntInRange(10,39));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocWithSalesTax@31(VAR PurchHeader@1002 : Record 38;VAR PurchLine@1001 : Record 39;DocumentType@1004 : Option;VAR DeferralPercent@1003 : Decimal);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      Vendor@1007 : Record 23;
+      TaxDetail@1010 : Record 322;
+      TaxJurisdiction@1011 : Record 320;
+      ItemNo@1008 : Code[20];
+      TaxGroupCode@1005 : Code[20];
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Tax Area Code",CreateTaxArea);
+      Vendor.VALIDATE("Tax Liable",TRUE);
+      Vendor.VALIDATE("Prices Including VAT",FALSE);
+      Vendor.MODIFY(TRUE);
+
+      LibraryPurchase.CreatePurchHeader(PurchHeader,DocumentType,Vendor."No.");
+      PurchHeader.VALIDATE("Tax Area Code",Vendor."Tax Area Code");
+      PurchHeader.VALIDATE("Tax Liable",TRUE);
+      PurchHeader.VALIDATE("Posting Date",SetDateDay(15,WORKDATE));
+      PurchHeader.MODIFY;
+
+      CreateVATPostingSetupForSalesTax(VATPostingSetup,PurchHeader."VAT Bus. Posting Group");
+      SetupSalesTax(
+        TaxDetail,TaxJurisdiction,Vendor."Tax Area Code",TaxGroupCode,TaxDetail."Tax Type"::"Sales Tax",
+        1000,SetDateDay(15,WORKDATE));
+      ItemNo := CreateItemVATWithDeferral(TRUE,VATPostingSetup."VAT Prod. Posting Group",DeferralPercent,TaxGroupCode);
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchLine,PurchHeader,PurchLine.Type::Item,ItemNo,10 + LibraryRandom.RandInt(10));
+      UpdatePurchaseLine(PurchLine,LibraryRandom.RandDec(100,2),LibraryRandom.RandIntInRange(10,39));
+    END;
+
+    LOCAL PROCEDURE SetupSalesTax@124(VAR TaxDetail@1001 : Record 322;VAR TaxJurisdiction@1000 : Record 320;TaxAreaCode@1005 : Code[20];VAR TaxGroupCode@1006 : Code[20];TaxType@1003 : Option;MaxAmountQty@1004 : Decimal;EffectiveDate@1002 : Date);
+    BEGIN
+      TaxGroupCode := CreateTaxGroup;
+      CreateTaxJurisdiction(TaxJurisdiction);
+      CreateTaxAreaLine(TaxAreaCode,TaxJurisdiction.Code);
+      CreateTaxDetail(TaxDetail,TaxJurisdiction.Code,TaxGroupCode,TaxType,EffectiveDate,FALSE);
+      TaxDetail.VALIDATE("Maximum Amount/Qty.",MaxAmountQty);
+      IF MaxAmountQty = 0 THEN
+        TaxDetail.VALIDATE("Tax Above Maximum",0);
+      TaxDetail.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxArea@40() : Code[20];
+    VAR
+      TaxArea@1000 : Record 318;
+    BEGIN
+      LibraryERM.CreateTaxArea(TaxArea);
+      EXIT(TaxArea.Code);
+    END;
+
+    LOCAL PROCEDURE CreateTaxAreaLine@50(TaxArea@1000 : Code[20];TaxJurisdiction@1001 : Code[10]);
+    VAR
+      TaxAreaLine@1003 : Record 319;
+    BEGIN
+      LibraryERM.CreateTaxAreaLine(TaxAreaLine,TaxArea,TaxJurisdiction);
+      TaxAreaLine.VALIDATE("Calculation Order",GetNextCalcOrdTaxAreaLine(TaxArea));
+      TaxAreaLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxDetail@57(VAR TaxDetail@1006 : Record 322;TaxJurisdictionCode@1000 : Code[10];TaxGroupCode@1001 : Code[20];TaxType@1002 : Option;EffectiveDate@1003 : Date;CalcTaxonTax@1005 : Boolean);
+    BEGIN
+      LibraryERM.CreateTaxDetail(TaxDetail,TaxJurisdictionCode,TaxGroupCode,TaxType,EffectiveDate);
+      TaxDetail.VALIDATE("Maximum Amount/Qty.",100 * LibraryRandom.RandDec(100,2));
+      TaxDetail.VALIDATE("Tax Below Maximum",LibraryRandom.RandInt(5));
+      TaxDetail.VALIDATE("Tax Above Maximum",LibraryRandom.RandIntInRange(TaxDetail."Tax Below Maximum",10));
+      TaxDetail.VALIDATE("Calculate Tax on Tax",CalcTaxonTax);
+      TaxDetail.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxGroup@39() : Code[10];
+    VAR
+      TaxGroup@1000 : Record 321;
+    BEGIN
+      LibraryERM.CreateTaxGroup(TaxGroup);
+      EXIT(TaxGroup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateTaxJurisdiction@38(VAR TaxJurisdiction@1002 : Record 320);
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount."Income/Balance" := GLAccount."Income/Balance"::"Balance Sheet";
+      GLAccount.MODIFY;
+      LibraryERM.CreateTaxJurisdiction(TaxJurisdiction);
+      TaxJurisdiction.VALIDATE("Tax Account (Sales)",GLAccount."No.");
+      TaxJurisdiction.VALIDATE("Tax Account (Purchases)",GLAccount."No.");
+      TaxJurisdiction.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetNextCalcOrdTaxAreaLine@36(TaxArea@1001 : Code[20]) : Integer;
+    VAR
+      TaxAreaLine@1000 : Record 319;
+    BEGIN
+      TaxAreaLine.SETFILTER("Tax Area",TaxArea);
+      TaxAreaLine.SETCURRENTKEY("Tax Area","Calculation Order");
+      TaxAreaLine.FINDLAST;
+      EXIT(TaxAreaLine."Calculation Order" + 1);
+    END;
+
+    LOCAL PROCEDURE CreateCurrency@76() : Code[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.CreateRandomExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

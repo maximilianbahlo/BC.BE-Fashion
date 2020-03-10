@@ -1,0 +1,87 @@
+﻿OBJECT Table 5138647 Planning Doc. Date Reference
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungsbeleg Datumsreferenz;
+               ENU=Planning Doc. Date Reference];
+    LookupPageID=Page5138642;
+    DrillDownPageID=Page5138642;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Planning Document No.;Code20       ;TableRelation="Planning Document";
+                                                   CaptionML=[DEU=Planungsbelegnummer;
+                                                              ENU=Planning Document No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 3   ;   ;Reference Date      ;Date          ;CaptionML=[DEU=Vgl.-Datum;
+                                                              ENU=Reference Date] }
+    { 1003;   ;Percentage          ;Decimal       ;CaptionML=[DEU=Prozent;
+                                                              ENU=Percentage] }
+    { 1005;   ;Weight              ;Decimal       ;OnValidate=BEGIN
+                                                                CheckPercentage();
+                                                              END;
+
+                                                   CaptionML=[DEU=Gewichtung;
+                                                              ENU=Weight] }
+  }
+  KEYS
+  {
+    {    ;Planning Document No.,Date              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CheckPercentage@1117300000();
+    VAR
+      PlanDocDateRef_LT@1117300000 : Record 5138647;
+      WeightTotal_L@1119402001 : Decimal;
+      PercentTotal_L@1119402000 : Decimal;
+    BEGIN
+      PlanDocDateRef_LT.RESET;
+      PlanDocDateRef_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      PlanDocDateRef_LT.SETFILTER(Date, '<>%1', Date);
+
+      WeightTotal_L := 0;
+
+      IF PlanDocDateRef_LT.FIND('-') THEN BEGIN
+        REPEAT
+          WeightTotal_L += PlanDocDateRef_LT.Weight;
+        UNTIL PlanDocDateRef_LT.NEXT = 0;
+      END;
+      WeightTotal_L += Weight;
+
+      PercentTotal_L := 0;
+
+      IF PlanDocDateRef_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF WeightTotal_L = 0 THEN
+            PlanDocDateRef_LT.Percentage := 0
+          ELSE
+            PlanDocDateRef_LT.Percentage := PlanDocDateRef_LT.Weight / WeightTotal_L * 100;
+          PlanDocDateRef_LT.MODIFY;
+          PercentTotal_L += PlanDocDateRef_LT.Percentage;
+        UNTIL PlanDocDateRef_LT.NEXT = 0;
+      END;
+
+      IF (WeightTotal_L + Weight) = 0 THEN
+        Percentage := 0
+      ELSE
+        Percentage := 100 - PercentTotal_L;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

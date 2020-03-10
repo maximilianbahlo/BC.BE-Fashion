@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=19.07.19;
+    Time=11:27:56;
+    Version List=NAVW114.00,FN14.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,8 @@
 
         CODEUNIT.RUN(CODEUNIT::"Res. Jnl.-Post Batch",ResJnlLine);
 
+        OnAfterPostJournalBatch_FN(ResJnlLine);
+
         IF ResReg.GET("Line No.") THEN BEGIN
           ResReg.SETRECFILTER;
           REPORT.RUN(ResJnlTemplate."Posting Report ID",FALSE,FALSE,ResReg);
@@ -82,7 +84,16 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostJournalBatch_FN@5079200(VAR ResJournalLine@1000 : Record 207);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      BEDAV TK 16.10.2016 Ticket 559
+      beterna KWE 19.07.2019 - Event "OnAfterPostJournalBatch_FN" angelegt
+    }
     END.
   }
 }

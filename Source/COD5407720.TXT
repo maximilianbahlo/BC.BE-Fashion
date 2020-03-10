@@ -1,0 +1,419 @@
+﻿OBJECT Codeunit 5407720 File Transfer Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=08:39:34;
+    Version List=FN14.00,FT;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "--- FT Doc."@1117300001();
+    BEGIN
+    END;
+
+    PROCEDURE InitFileTransferHeader@1117300006(VAR FileTransferHeader_PT@1117300000 : Record 5407798;xFileTransferHeader_PT@1117300002 : Record 5407798);
+    VAR
+      FileTransferSetup_LT@1117300001 : Record 5407801;
+      NoSeriesManagement_LC@1117300003 : Codeunit 396;
+    BEGIN
+      FileTransferSetup_LT.GET;
+      IF FileTransferHeader_PT."No." = '' THEN BEGIN
+        FileTransferSetup_LT.TESTFIELD("File Transfer Nos.");
+        NoSeriesManagement_LC.InitSeries(FileTransferSetup_LT."File Transfer Nos.",xFileTransferHeader_PT."No. Series",WORKDATE,FileTransferHeader_PT."No.",FileTransferHeader_PT."No. Series");
+      END ELSE BEGIN
+        IF FileTransferHeader_PT."No." <> xFileTransferHeader_PT."No." THEN BEGIN
+          NoSeriesManagement_LC.TestManual(FileTransferSetup_LT."File Transfer Nos.");
+          FileTransferHeader_PT."No. Series" := '';
+        END;
+      END;
+
+      FileTransferHeader_PT."Sleep Time Between Files" := FileTransferSetup_LT."Default Sleep Time Betw. Files";
+      FileTransferHeader_PT."Max. No. of Filetransfers" := FileTransferSetup_LT."Default Max. No. of Filetrans.";
+      FileTransferHeader_PT."Deactivate MD5 Check" := FileTransferSetup_LT."Default Deactivate MD5 Check";
+      FileTransferHeader_PT.Sequence := GetLastSequenceNo();
+    END;
+
+    PROCEDURE DeleteFileTransferLines@1117300009(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    VAR
+      FileTransferLine_LT@1117300001 : Record 5407799;
+    BEGIN
+      FileTransferLine_LT.RESET;
+      FileTransferLine_LT.SETRANGE("Document No.",FileTransferHeader_PT."No.");
+      FileTransferLine_LT.LOCKTABLE;
+      IF NOT FileTransferLine_LT.ISEMPTY THEN
+        FileTransferLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE ShowErrorMessage@8(VAR FileTransferHeader_PT@1117300001 : Record 5407798);
+    VAR
+      Message_L@1000 : Text;
+      Text001_L@1117300000 : TextConst 'DEU=Keine Fehlermeldung vorhanden.;ENU=There is no error message.';
+    BEGIN
+      Message_L := GetLastErrorMessage(FileTransferHeader_PT);
+      IF Message_L = '' THEN
+        Message_L := Text001_L;
+      MESSAGE('%1',Message_L);
+    END;
+
+    LOCAL PROCEDURE GetLastErrorMessage@1(VAR FileTransferHeader_PT@1117300001 : Record 5407798) : Text;
+    VAR
+      FileTransferJournal_LT@1117300000 : Record 5407800;
+    BEGIN
+      FileTransferJournal_LT.RESET;
+      FileTransferJournal_LT.SETCURRENTKEY("Source No.","Source Line No.","Event Date","Has Error");
+      FileTransferJournal_LT.SETRANGE("Source No.",FileTransferHeader_PT."No.");
+      FileTransferJournal_LT.SETRANGE("Has Error",TRUE);
+      FileTransferJournal_LT.ASCENDING(FALSE);
+      IF FileTransferJournal_LT.FINDSET THEN
+        EXIT(FileTransferJournal_LT."Error Text");
+    END;
+
+    PROCEDURE OnHold@5(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    BEGIN
+      SetStatus(FileTransferHeader_PT,FileTransferHeader_PT.Status::"On Hold");
+    END;
+
+    PROCEDURE Restart@1117300002(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    BEGIN
+      SetStatus(FileTransferHeader_PT,FileTransferHeader_PT.Status::"On Hold");
+      SetStatus(FileTransferHeader_PT,FileTransferHeader_PT.Status::Ready);
+    END;
+
+    LOCAL PROCEDURE SetStatus@3(VAR FileTransferHeader_PT@1117300001 : Record 5407798;NewStatus_P@1000 : Integer);
+    BEGIN
+      IF NewStatus_P = FileTransferHeader_PT.Status THEN
+        EXIT;
+      FileTransferHeader_PT.LOCKTABLE;
+      SetStatusValue(FileTransferHeader_PT,NewStatus_P);
+    END;
+
+    LOCAL PROCEDURE SetStatusValue@14(VAR FileTransferHeader_PT@1117300000 : Record 5407798;NewStatus_P@1000 : Integer);
+    VAR
+      JobQueueDispatcher@1001 : Codeunit 448;
+    BEGIN
+      FileTransferHeader_PT.Status := NewStatus_P;
+      FileTransferHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE TestStatusOnHold@1117300011(FileTransferNo_P@1117300000 : Code[20]);
+    VAR
+      FileTransferHeader_LT@1117300001 : Record 5407798;
+    BEGIN
+      FileTransferHeader_LT.GET(FileTransferNo_P);
+      FileTransferHeader_LT.TESTFIELD(Status,FileTransferHeader_LT.Status::"On Hold");
+    END;
+
+    PROCEDURE SetUserModified@73702(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    VAR
+      DateFilterCalc_LC@73700 : Codeunit 358;
+    BEGIN
+      FileTransferHeader_PT."Last Modification Date" := TODAY;
+      FileTransferHeader_PT."Last Modification Time" := TIME;
+      FileTransferHeader_PT."Last DateTime Modified" := DateFilterCalc_LC.ConvertToUtcDateTime(CURRENTDATETIME);
+      FileTransferHeader_PT."Last Modification User ID" := USERID;
+    END;
+
+    PROCEDURE SetUserModifiedLine@1117300005(VAR FileTransferLine_PT@1117300000 : Record 5407799);
+    VAR
+      DateFilterCalc_LC@73700 : Codeunit 358;
+    BEGIN
+      FileTransferLine_PT."Last Modification Date" := TODAY;
+      FileTransferLine_PT."Last Modification Time" := TIME;
+      FileTransferLine_PT."Last DateTime Modified" := DateFilterCalc_LC.ConvertToUtcDateTime(CURRENTDATETIME);
+      FileTransferLine_PT."Last Modification User ID" := USERID;
+    END;
+
+    PROCEDURE CheckFileTransfer@1117300003(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    VAR
+      FileTransferLine_LT@1117300001 : Record 5407799;
+      Text001_L@1117300002 : TextConst 'DEU=%1 in %2 %3 nicht unterstützt.;ENU=%1 in %2 %3 not supported.';
+    BEGIN
+      FileTransferLine_LT.RESET;
+      FileTransferLine_LT.SETRANGE("Document No.",FileTransferHeader_PT."No.");
+      IF FileTransferLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          FileTransferLine_LT.TESTFIELD("Local Folder");
+          FileTransferLine_LT.TESTFIELD("Remote Folder");
+          FileTransferLine_LT.TESTFIELD("File Filter");
+        UNTIL FileTransferLine_LT.NEXT = 0;
+      END;
+
+      CASE FileTransferHeader_PT."Transfer Type" OF
+        FileTransferHeader_PT."Transfer Type"::" " :
+          BEGIN
+            ERROR(Text001_L,FileTransferHeader_PT.FIELDCAPTION("Transfer Type"),FileTransferHeader_PT.TABLECAPTION,FileTransferHeader_PT."No.");
+          END;
+        FileTransferHeader_PT."Transfer Type"::"FTPS Transfer", FileTransferHeader_PT."Transfer Type"::"SFTP Transfer", FileTransferHeader_PT."Transfer Type"::"FTPS Transfer" :
+          BEGIN
+            FileTransferHeader_PT.TESTFIELD(Server);
+            FileTransferHeader_PT.TESTFIELD(Port);
+            FileTransferHeader_PT.TESTFIELD(Username);
+            FileTransferHeader_PT.TESTFIELD(Password);
+            FileTransferHeader_PT.TESTFIELD(Server);
+          END;
+        ELSE
+          ERROR(Text001_L,FileTransferHeader_PT.FIELDCAPTION("Transfer Type"),FileTransferHeader_PT.TABLECAPTION,FileTransferHeader_PT."No.");
+      END;
+    END;
+
+    PROCEDURE InitFileTransferLine@1117300010(VAR FileTransferLine_PT@1117300001 : Record 5407799);
+    VAR
+      FileTransferHeader_LT@1117300002 : Record 5407798;
+      Text001_L@1117300003 : TextConst 'DEU=Vorhandene Zeilen aktualisieren?;ENU=Update Lines?';
+      Text002_L@1117300004 : TextConst 'DEU=Abbruch.;ENU=Cancel.';
+      FileTransferLine_LT@1117300005 : Record 5407799;
+    BEGIN
+      FileTransferHeader_LT.GET(FileTransferLine_PT."Document No.");
+      IF FileTransferLine_PT."Line No." = 0 THEN BEGIN
+        FileTransferLine_LT.RESET;
+        FileTransferLine_LT.SETRANGE("Document No.",FileTransferLine_PT."Document No.");
+        FileTransferLine_LT.LOCKTABLE;
+        IF FileTransferLine_LT.FINDLAST THEN
+          FileTransferLine_PT."Line No." := 10000
+        ELSE
+          FileTransferLine_PT."Line No." := FileTransferLine_LT."Line No." + 10000;
+      END;
+      FileTransferLine_PT."Transfer Type" := FileTransferHeader_LT."Transfer Type";
+      FileTransferLine_PT.Server := FileTransferHeader_LT.Server;
+      FileTransferLine_PT.Port := FileTransferHeader_LT.Port;
+      FileTransferLine_PT."COMMIT After Transfer" := FileTransferHeader_LT."COMMIT After Transfer";
+      FileTransferLine_PT."COMMIT Before Transfer" := FileTransferHeader_LT."COMMIT Before Transfer";
+      FileTransferLine_PT."Deactivate MD5 Check" := FileTransferHeader_LT."Deactivate MD5 Check";
+      FileTransferLine_PT."Sleep Time Between Files" := FileTransferHeader_LT."Sleep Time Between Files";
+      FileTransferLine_PT."Max. No. of Filetransfers" := FileTransferHeader_LT."Max. No. of Filetransfers";
+    END;
+
+    PROCEDURE UpdateFileTransferLine@1117300004(VAR FileTransferHeader_PT@1117300001 : Record 5407798;FieldNo_P@1117300000 : Integer);
+    VAR
+      FileTransferLine_LT@1117300002 : Record 5407799;
+      Text001_L@1117300003 : TextConst 'DEU=Vorhandene Zeilen aktualisieren?;ENU=Update Lines?';
+      Text002_L@1117300004 : TextConst 'DEU=Abbruch.;ENU=Cancel.';
+    BEGIN
+      FileTransferLine_LT.RESET;
+      FileTransferLine_LT.SETRANGE("Document No.",FileTransferHeader_PT."No.");
+      IF FileTransferLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        IF (FieldNo_P IN [FileTransferHeader_PT.FIELDNO("Transfer Type"),
+                            FileTransferHeader_PT.FIELDNO(Server),
+                            FileTransferHeader_PT.FIELDNO(Port),
+                            FileTransferHeader_PT.FIELDNO("COMMIT Before Transfer"),
+                            FileTransferHeader_PT.FIELDNO("COMMIT After Transfer"),
+                            FileTransferHeader_PT.FIELDNO("Deactivate MD5 Check"),
+                            FileTransferHeader_PT.FIELDNO("Sleep Time Between Files"),
+                            FileTransferHeader_PT.FIELDNO("Max. No. of Filetransfers")]) THEN
+        BEGIN
+          IF GUIALLOWED THEN
+            IF NOT CONFIRM(Text001_L,TRUE) THEN
+              ERROR(Text002_L);
+          CASE FieldNo_P OF
+            FileTransferHeader_PT.FIELDNO("Transfer Type"): FileTransferLine_LT.MODIFYALL("Transfer Type",FileTransferHeader_PT."Transfer Type",TRUE);
+            FileTransferHeader_PT.FIELDNO(Server): FileTransferLine_LT.MODIFYALL(Server,FileTransferHeader_PT.Server,TRUE);
+            FileTransferHeader_PT.FIELDNO(Port): FileTransferLine_LT.MODIFYALL(Port,FileTransferHeader_PT.Port,TRUE);
+            FileTransferHeader_PT.FIELDNO("COMMIT After Transfer") : FileTransferLine_LT.MODIFYALL("COMMIT After Transfer",FileTransferHeader_PT."COMMIT After Transfer",TRUE);
+            FileTransferHeader_PT.FIELDNO("COMMIT Before Transfer") : FileTransferLine_LT.MODIFYALL("COMMIT Before Transfer",FileTransferHeader_PT."COMMIT Before Transfer",TRUE);
+            FileTransferHeader_PT.FIELDNO("Deactivate MD5 Check") : FileTransferLine_LT.MODIFYALL("Deactivate MD5 Check",FileTransferHeader_PT."Deactivate MD5 Check",TRUE);
+            FileTransferHeader_PT.FIELDNO("Sleep Time Between Files") : FileTransferLine_LT.MODIFYALL("Sleep Time Between Files",FileTransferHeader_PT."Sleep Time Between Files",TRUE);
+            FileTransferHeader_PT.FIELDNO("Max. No. of Filetransfers") : FileTransferLine_LT.MODIFYALL("Max. No. of Filetransfers",FileTransferHeader_PT."Max. No. of Filetransfers",TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetLastSequenceNo@1117300008() : Integer;
+    VAR
+      FileTransferHeader_LT@73700 : Record 5407798;
+    BEGIN
+      FileTransferHeader_LT.RESET;
+      FileTransferHeader_LT.SETCURRENTKEY(Sequence);
+      FileTransferHeader_LT.LOCKTABLE;
+      IF FileTransferHeader_LT.FINDLAST THEN
+        EXIT(FileTransferHeader_LT.Sequence + 1)
+      ELSE
+        EXIT(1);
+    END;
+
+    PROCEDURE ShowOrCreateJobQueueEntryFromFileTransferHeader@1117300012(FileTransferHeader_PT@1117300000 : Record 5407798);
+    VAR
+      JobQueueEntry_LT@1117300001 : Record 472;
+      Object_LT@1117300002 : Record 2000000001;
+    BEGIN
+      Object_LT.RESET;
+      Object_LT.SETCURRENTKEY(Type,Name);
+      Object_LT.SETRANGE(Type,Object_LT.Type::Codeunit);
+      Object_LT.SETRANGE(Name,'Batch File Transfer Job Runner');
+      Object_LT.FINDSET;
+
+      JobQueueEntry_LT.RESET;
+      JobQueueEntry_LT.SETRANGE("Object Type to Run",JobQueueEntry_LT."Object Type to Run"::Codeunit);
+      JobQueueEntry_LT.SETRANGE("Object ID to Run",Object_LT.ID);
+      JobQueueEntry_LT.SETRANGE("Parameter String",FORMAT(FileTransferHeader_PT."Source Table No."));
+      JobQueueEntry_LT.LOCKTABLE;
+      IF NOT JobQueueEntry_LT.FINDFIRST THEN BEGIN
+        JobQueueEntry_LT.INIT;
+        JobQueueEntry_LT.INSERT(TRUE);
+        JobQueueEntry_LT.VALIDATE("Object Type to Run",JobQueueEntry_LT."Object Type to Run"::Codeunit);
+        JobQueueEntry_LT."Object ID to Run" := Object_LT.ID;
+        JobQueueEntry_LT."Parameter String" := FORMAT(FileTransferHeader_PT."Source Table No.");
+        JobQueueEntry_LT.Status := JobQueueEntry_LT.Status::"On Hold";
+        JobQueueEntry_LT.Description := FileTransferHeader_PT.Description;
+        JobQueueEntry_LT.MODIFY;
+      END;
+      IF GUIALLOWED THEN
+        PAGE.RUN(0,JobQueueEntry_LT);
+    END;
+
+    LOCAL PROCEDURE "--- FT Log Entry"@1117300007();
+    BEGIN
+    END;
+
+    PROCEDURE GetLastEntryNo@73701() : Integer;
+    VAR
+      FileTransferJournal_LT@73700 : Record 5407800;
+    BEGIN
+      FileTransferJournal_LT.RESET;
+      FileTransferJournal_LT.LOCKTABLE;
+      IF FileTransferJournal_LT.FINDLAST THEN
+        EXIT(FileTransferJournal_LT."Entry No." + 1)
+      ELSE
+        EXIT(1);
+    END;
+
+    PROCEDURE GetLastEventNo@1117300000() : Integer;
+    VAR
+      FileTransferJournal_LT@1117300000 : Record 5407800;
+    BEGIN
+      FileTransferJournal_LT.RESET;
+      FileTransferJournal_LT.SETCURRENTKEY("Event No.","Event Date");
+      FileTransferJournal_LT.LOCKTABLE;
+      IF FileTransferJournal_LT.FINDLAST THEN
+        EXIT(FileTransferJournal_LT."Entry No." + 1)
+      ELSE
+        EXIT(1);
+    END;
+
+    LOCAL PROCEDURE "--- Process"@1117300015();
+    BEGIN
+    END;
+
+    PROCEDURE InitFileTransferLogEntry@1117300013(FileTransferDocNo_P@1117300005 : Code[20];FileTransferLineNo_P@1117300006 : Integer;VAR FileTransferLogEntry_PT@1117300001 : Record 5407800;VAR EventEntryNo_P@1117300004 : Integer;FileName_P@1117300007 : Text[250]);
+    VAR
+      FileTransferHeader_LT@1117300003 : Record 5407798;
+      FileTransferLine_LT@1117300000 : Record 5407799;
+      FileTransferMgt_LC@1117300002 : Codeunit 5407720;
+    BEGIN
+      FileTransferHeader_LT.GET(FileTransferDocNo_P);
+      FileTransferLine_LT.GET(FileTransferDocNo_P,FileTransferLineNo_P);
+
+      FileTransferLogEntry_PT.INIT;
+      FileTransferLogEntry_PT."Entry No." := FileTransferMgt_LC.GetLastEntryNo();
+      FileTransferLogEntry_PT."Event No." := EventEntryNo_P;
+      FileTransferLogEntry_PT."Transfer Type" := FileTransferLine_LT."Transfer Type";
+      FileTransferLogEntry_PT."Source No." := FileTransferLine_LT."Document No.";
+      FileTransferLogEntry_PT."Source Line No." := FileTransferLine_LT."Line No.";
+      FileTransferLogEntry_PT.Server := FileTransferLine_LT.Server;
+      FileTransferLogEntry_PT.Port := FileTransferLine_LT.Port;
+      FileTransferLogEntry_PT."Local Folder" := FileTransferLine_LT."Local Folder";
+      FileTransferLogEntry_PT.Filename := FileName_P;
+      FileTransferLogEntry_PT."Remote Folder" := FileTransferLine_LT."Remote Folder";
+      FileTransferLogEntry_PT."File Moved" := FileTransferLine_LT."Move Files";
+      FileTransferLogEntry_PT."Event Date" := TODAY;
+      FileTransferLogEntry_PT."Event Time" := TIME;
+      FileTransferLogEntry_PT."Transfered by User ID" := USERID;
+      FileTransferLogEntry_PT."Target Type" := FileTransferHeader_LT."Target Type";
+      FileTransferLogEntry_PT."Target Subtype" := FileTransferHeader_LT."Target Subtype";
+      FileTransferLogEntry_PT."Target No." := FileTransferHeader_LT."Target No.";
+      FileTransferLogEntry_PT.Type := FileTransferLine_LT.Type;
+      FileTransferLogEntry_PT."Overwrite Allowed" := FileTransferLine_LT."Overwrite Allowed";
+      FileTransferLogEntry_PT.INSERT;
+    END;
+
+    PROCEDURE GetRemoteServerDirectoryFilesList@64(VAR NameValueBuffer_PTT@1000 : TEMPORARY Record 823;DirectoryPath_P@1001 : Text;Username_P@5079202 : Text;Password_P@5079203 : Text);
+    VAR
+      FtpManagement_LC@5079200 : Codeunit 5407595;
+      FileManagement_LC@1117300001 : Codeunit 419;
+      DotNet_Regex_LC@5079205 : Codeunit 3001;
+      DotNet_Array_LC@5079204 : Codeunit 3000;
+      I_L@1003 : Integer;
+      FileName_L@1117300002 : Text;
+      ResponseText_L@5079201 : Text;
+    BEGIN
+      NameValueBuffer_PTT.RESET;
+      NameValueBuffer_PTT.DELETEALL;
+
+      FtpManagement_LC.ListDirectory(ResponseText_L,DirectoryPath_P,'',Username_P,Password_P);
+      DotNet_Regex_LC.Split(ResponseText_L,'\r\n',DotNet_Array_LC);
+      FOR I_L := 1 TO DotNet_Array_LC.Length DO BEGIN
+        NameValueBuffer_PTT.ID := I_L;
+        EVALUATE(FileName_L,DotNet_Array_LC.GetValueAsText(I_L - 1));
+        NameValueBuffer_PTT.Name := FileName_L; // COPYSTR(FileName_L,1,STRLEN(DirectoryPath_P) + 1);
+        // NameValueBuffer_PTT.Value := COPYSTR(FileManagement_LC.GetFileNameWithoutExtension(NameValueBuffer.Name),1,250);
+        NameValueBuffer_PTT.Value := DirectoryPath_P + '/' + FileName_L; // COPYSTR(FileTransfer_PDNET.GetMD5Checksum(DirectoryPath_P + '/' + NameValueBuffer_PTT.Name,TRUE),1,MAXSTRLEN(NameValueBuffer_PTT.Value));
+        NameValueBuffer_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetLocalServerDirectoryFilesList@1117300018(VAR NameValueBuffer_PTT@1117300001 : TEMPORARY Record 823;DirectoryPath_P@1117300000 : Text);
+    VAR
+      DotNet_Array_LC@5079200 : Codeunit 3000;
+      DotNetDirectory_LDNET@1117300006 : DotNet "'mscorlib'.System.IO.Directory";
+      FileManagement_LC@5079201 : Codeunit 419;
+      I_L@1117300003 : Integer;
+      FileName_L@1117300002 : Text;
+    BEGIN
+      NameValueBuffer_PTT.RESET;
+      NameValueBuffer_PTT.DELETEALL;
+
+      DotNet_Array_LC.SetArray(DotNetDirectory_LDNET.GetFiles(DirectoryPath_P));
+      FOR I_L := 1 TO DotNet_Array_LC.Length DO BEGIN
+        NameValueBuffer_PTT.ID := I_L;
+        EVALUATE(FileName_L,DotNet_Array_LC.GetValueAsText(I_L - 1));
+        NameValueBuffer_PTT.Name := COPYSTR(FileName_L,STRLEN(DirectoryPath_P) + 1,MAXSTRLEN(NameValueBuffer_PTT.Name));
+        NameValueBuffer_PTT.Value := FileName_L;// COPYSTR(GetFileNameWithoutExtension(NameValueBuffer.Name),1,250);
+        NameValueBuffer_PTT.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetLocalServerFileProperties@53(FullFileName_P@1000 : Text;VAR ModifyDate_P@1001 : Date;VAR ModifyTime_P@1002 : Time;VAR Size_P@1003 : BigInteger);
+    VAR
+      FileManagement_LC@5079200 : Codeunit 419;
+    BEGIN
+      FileManagement_LC.GetServerFileProperties(FullFileName_P,ModifyDate_P,ModifyTime_P,Size_P);
+    END;
+
+    PROCEDURE GetRemoteServerFileProperties@1117300019(Directory_P@1000 : Text;Filename_P@5079204 : Text;VAR ModifyDate_P@1001 : Date;VAR ModifyTime_P@1002 : Time;Username_P@5079200 : Text;Password_P@5079201 : Text);
+    VAR
+      FtpManagement_LC@5079202 : Codeunit 5407595;
+      ModifyDateTime_L@1005 : DateTime;
+      ResponseText_L@5079203 : Text;
+    BEGIN
+      FtpManagement_LC.GetDateTimestamp(ResponseText_L,Directory_P,Filename_P,Username_P,Password_P);
+      EVALUATE(ModifyDateTime_L,ResponseText_L);
+      ModifyDate_P := DT2DATE(ModifyDateTime_L);
+      ModifyTime_P := DT2TIME(ModifyDateTime_L);
+    END;
+
+    PROCEDURE GetLocalMD5Checksum@1117300017(VAR InStream_P@5079201 : InStream;FullFileName_P@1117300000 : Text[1024]) : Text[250];
+    VAR
+      FtpManagement_LC@1117300001 : Codeunit 5407595;
+      Text_L@5079200 : Text;
+    BEGIN
+      Text_L := DELCHR(FullFileName_P,':','');
+      EXIT(COPYSTR(FtpManagement_LC.GetMD5Checksum(InStream_P),1,250));
+    END;
+
+    BEGIN
+    {
+      beterna StK 12.10.17 - Erstellt
+      beterna KWE 11.07.19 - Beterna.NavAddins isoliert
+    }
+    END.
+  }
+}
+

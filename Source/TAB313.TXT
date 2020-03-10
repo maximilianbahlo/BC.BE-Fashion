@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.03,NAVDACH14.03,FN7.04;
   }
   PROPERTIES
   {
@@ -199,6 +199,12 @@
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Nummern der gebuchten physischen Inventuraufträge;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
+    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
+                                                              ENU=Logo Position on Documents];
+                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
+                                                                    ENU=No Logo,Left,Center,Right];
+                                                   OptionString=No Logo,Left,Center,Right;
+                                                   Description=FN }
   }
   KEYS
   {

@@ -1,0 +1,70 @@
+﻿OBJECT Table 5232602 Advanced Text Mgt. Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,TB;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               AdvTextMgtTableCatAss_LT@5079200 : Record 5232604;
+             BEGIN
+               AdvTextMgtTableCatAss_LT.RESET;
+               AdvTextMgtTableCatAss_LT.SETRANGE("Source Table","Table No.");
+               IF NOT AdvTextMgtTableCatAss_LT.ISEMPTY THEN
+                 AdvTextMgtTableCatAss_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Textverwaltung Tabelle;
+               ENU=Text Management Table];
+    LookupPageID=Page5232640;
+    DrillDownPageID=Page5232640;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabelle;
+                                                              ENU=Table];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 2   ;   ;Sale                ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT Sale THEN
+                                                                  AdvancedTextMgt_GC.CheckSelectedFields("Table No.",FIELDNO(Sale));
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkauf;
+                                                              ENU=Sale] }
+    { 3   ;   ;Purchase            ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT Purchase THEN
+                                                                  AdvancedTextMgt_GC.CheckSelectedFields("Table No.",FIELDNO(Purchase));
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkauf;
+                                                              ENU=Purchase] }
+    { 4   ;   ;Service             ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT Service THEN
+                                                                  AdvancedTextMgt_GC.CheckSelectedFields("Table No.",FIELDNO(Service));
+                                                              END;
+
+                                                   CaptionML=[DEU=Service;
+                                                              ENU=Service] }
+  }
+  KEYS
+  {
+    {    ;Table No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AdvancedTextMgt_GC@5079200 : Codeunit 5232600;
+
+    BEGIN
+    END.
+  }
+}
+

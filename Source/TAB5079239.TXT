@@ -1,0 +1,97 @@
+﻿OBJECT Table 5079239 Agent
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,PROV;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Vertreter;
+               ENU=Agent];
+    LookupPageID=Page5079239;
+    DrillDownPageID=Page5079239;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Commission %        ;Decimal       ;OnValidate=BEGIN
+                                                                "Commission Code" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Provision %;
+                                                              ENU=Commission %];
+                                                   BlankZero=Yes }
+    { 4   ;   ;Commission Code     ;Code20        ;TableRelation=Commission;
+                                                   OnValidate=BEGIN
+                                                                "Commission %" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Provisionscode;
+                                                              ENU=Commission Code] }
+    { 7   ;   ;Accounting Type     ;Option        ;OnValidate=BEGIN
+                                                                "Assigned No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsart;
+                                                              ENU=Accounting Type];
+                                                   OptionCaptionML=[DEU=,Einkaufsrechnung,Verkaufsgutschrift;
+                                                                    ENU=,Purchase Invoice,Sales Credit Memo];
+                                                   OptionString=,Purchase Invoice,Sales Credit Memo;
+                                                   BlankZero=Yes }
+    { 8   ;   ;Assigned No.        ;Code20        ;TableRelation=IF (Accounting Type=CONST(Purchase Invoice)) Vendor
+                                                                 ELSE IF (Accounting Type=CONST(Sales Credit Memo)) Customer;
+                                                   CaptionML=[DEU=Zugeordnete Nr.;
+                                                              ENU=Assigned No.] }
+    { 9   ;   ;No. of Sub Agents   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Agents Assigned" WHERE (Main Agent No.=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Untervertreter;
+                                                              ENU=No. of Sub Agents];
+                                                   Editable=No }
+    { 10  ;   ;G/L Account Commission;Code20      ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Sachkonto Provision;
+                                                              ENU=G/L Account Commission] }
+    { 11  ;   ;Personal Accounting ;Boolean       ;CaptionML=[DEU=Abrechung per Lohnbuchaltung;
+                                                              ENU=Personal Accounting];
+                                                   Description=Fashion PROV }
+    { 12  ;   ;Regard Cash Discount;Boolean       ;CaptionML=[DEU=Skonto-Zahlungen berücksichtigen;
+                                                              ENU=Regard Cash Discount];
+                                                   Description=Fashion PROV }
+    { 13  ;   ;No Commission       ;Boolean       ;CaptionML=[DEU=Keine Provision;
+                                                              ENU=No Commission];
+                                                   Description=beterna MTH 07.03.18 }
+    { 14  ;   ;Only Paid Documents ;Boolean       ;CaptionML=[DEU=Nur bezahlte Belege;
+                                                              ENU=Only Paid Documents];
+                                                   Description=beterna MTH 07.03.18 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Assigned No.                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300003 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+
+    BEGIN
+    {
+      Fashion PROV
+      beterna MTH 07.03.18 Felder 13..14
+    }
+    END.
+  }
+}
+

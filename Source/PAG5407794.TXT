@@ -1,0 +1,67 @@
+﻿OBJECT Page 5407794 Admeas. Prod. Recording List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Maßtabelle Produktüberwachung Erfassungsübersicht;
+               ENU=Admeas. Prod. Recording List];
+    SourceTable=Table5407729;
+    PageType=List;
+    CardPageID=Admeas. Prod. Recording;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Admeas. Prod. Dev. Doc. No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Recording No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Sample Type" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Status }
+
+    { 5079209;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079211;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079210;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

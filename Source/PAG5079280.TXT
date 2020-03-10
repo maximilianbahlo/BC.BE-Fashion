@@ -1,0 +1,280 @@
+﻿OBJECT Page 5079280 Warehouse Receipt Line Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Wareneingangszeile Matrix;
+               ENU=Warehouse Receipt Line Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table7317;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 WhseReceiptLineMatrixMgmt_GC.GetSizesAndOrders(Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CLEAR("Location Filter");
+                       CLEAR("Date Filter");
+                       CLEAR("Document No. Filter");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300023;2 ;Action    ;
+                      ShortCutKey=Ctrl+B;
+                      CaptionML=[DEU=Bestellmengen übernehmen;
+                                 ENU=Transfer Order Quantity];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.SetOrderQuantities();
+                               END;
+                                }
+      { 1117300003;2 ;Action    ;
+                      ShortCutKey=Ctrl+N;
+                      CaptionML=[DEU=Liefermengen auf Null setzen;
+                                 ENU=Set Shipping Qty. to &Zero];
+                      Promoted=Yes;
+                      Image=ReturnReceipt;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.SetShipZero();
+                               END;
+                                }
+      { 1117300004;2 ;Action    ;
+                      ShortCutKey=Ctrl+E;
+                      CaptionML=[DEU=Ersten Termin komplett liefern;
+                                 ENU=Ship First Date &Complete];
+                      Promoted=Yes;
+                      Image=ReleaseShipment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.SetFirstComplete();
+                               END;
+                                }
+      { 1000000005;2 ;Action    ;
+                      CaptionML=[DEU=Alle Mengen verteilen;
+                                 ENU=Distribute all];
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.SetAllQuantities();
+                               END;
+                                }
+      { 1117300006;2 ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=&Übertrage Zeilen;
+                                 ENU=&Transfer Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.LineDisband(Rec);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300027;2;Group   }
+
+    { 1000000001;3;Field  ;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 1117300009;3;Field  ;
+                SourceExpr="Vendor No.";
+                Editable=FALSE }
+
+    { 1117300013;3;Field  ;
+                CaptionML=[DEU=Kred.-Lieferungsnr.;
+                           ENU=Vendor Shipment No.];
+                SourceExpr=WRH_R_G."Vendor Shipment No.";
+                Editable=FALSE }
+
+    { 1117300007;3;Field  ;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE }
+
+    { 1117300028;2;Group   }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="Item No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1000000003;3;Field  ;
+                SourceExpr=Description;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1000000009;3;Field  ;
+                SourceExpr="Size Run";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300015;3;Field  ;
+                SourceExpr=Colour;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300011;3;Field  ;
+                SourceExpr="Colour Description";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1000000012;1;Part   ;
+                Name=SubForm;
+                SubPageView=SORTING(Warehouse Receipt No.,Line No.)
+                            WHERE(Line Type=FILTER(<>Size));
+                SubPageLink=Warehouse Receipt No.=FIELD(No.),
+                            Item No.=FIELD(Item No.),
+                            Size Run=FIELD(Size Run);
+                PagePartID=Page5079281 }
+
+    { 1904176901;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 1117300026;2;Group   }
+
+    { 1117300024;3;Field  ;
+                CaptionML=[DEU=Belegnr.-Filter;
+                           ENU=Document No. Filter];
+                SourceExpr=DocumentNoFilter_G;
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             DocumentNoFilterGOnAfterValida;
+                           END;
+
+                OnLookup=VAR
+                           PurchHeader_LT@1117300000 : Record 38;
+                         BEGIN
+                           PurchHeader_LT.RESET;
+                           PurchHeader_LT.SETRANGE("Document Type",PurchHeader_LT."Document Type"::Order);
+                           IF PAGE.RUNMODAL(0,PurchHeader_LT) = ACTION::LookupOK THEN BEGIN
+                             DocumentNoFilter_G := PurchHeader_LT."No.";
+                             SETFILTER("Document No. Filter",DocumentNoFilter_G);
+                             UpdateFilters();
+                           END;
+                         END;
+                          }
+
+    { 1117300017;3;Field  ;
+                CaptionML=[DEU=Lagerortfilter;
+                           ENU=Location Filter];
+                SourceExpr=LocationFilter_G;
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             LocationFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           LocationList_LP@1117300000 : Page 15;
+                         BEGIN
+                           LocationList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (LocationList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := LocationList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1117300019;3;Field  ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter];
+                SourceExpr=DateFilter_G;
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             DateFilterGOnAfterValidate;
+                           END;
+                            }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WhseReceiptLineMatrixMgmt_GC@1117300000 : Codeunit 5079205;
+      WRH_R_G@1117300001 : Record 7316;
+      DocumentNoFilter_G@1117300004 : Code[20];
+      LocationFilter_G@1117300005 : Code[10];
+      DateFilter_G@1117300006 : Text[30];
+
+    PROCEDURE SetRecord@1117300000(DocNo_L@1117300000 : Code[20];LineNo_L@1117300001 : Integer);
+    BEGIN
+      FILTERGROUP := 2;
+      SETRANGE("No.",DocNo_L);
+      SETRANGE("Line No.",LineNo_L);
+      FILTERGROUP := 0;
+      FIND('-');
+      WRH_R_G.GET(DocNo_L);
+    END;
+
+    PROCEDURE UpdateFilters@1117300001();
+    BEGIN
+      CurrPage.SubForm.PAGE.SetFilters(Rec,
+                                       GETFILTER("Location Filter"),
+                                       GETFILTER("Document No. Filter"),
+                                       GETFILTER("Date Filter"));
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE DateFilterGOnAfterValidate@19034968();
+    BEGIN
+      SETFILTER("Date Filter",DateFilter_G);
+      UpdateFilters();
+    END;
+
+    LOCAL PROCEDURE LocationFilterGOnAfterValidate@19027667();
+    BEGIN
+      SETFILTER("Location Filter",LocationFilter_G);
+      UpdateFilters();
+    END;
+
+    LOCAL PROCEDURE DocumentNoFilterGOnAfterValida@19003741();
+    BEGIN
+      SETFILTER("Document No. Filter",DocumentNoFilter_G);
+      UpdateFilters();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

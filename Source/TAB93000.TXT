@@ -1,0 +1,222 @@
+﻿OBJECT Table 93000 Event Subscription Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.06.19;
+    Time=09:57:08;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ereignisabonnements Buffer;
+               ENU=Event Subscription Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              FRA=N° séquence] }
+    { 2   ;   ;Indentation Level   ;Integer       ;CaptionML=[DEU=Einrückungsebene;
+                                                              ENU=Indentation Level] }
+    { 3   ;   ;Publisher Object Type;Option       ;CaptionML=[DEU=Publisher Objekttyp;
+                                                              ENU=Publisher Object Type];
+                                                   OptionCaptionML=[DEU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System,FieldNumber;
+                                                                    ENU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System,FieldNumber];
+                                                   OptionString=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System,FieldNumber }
+    { 4   ;   ;Publisher Object ID ;Integer       ;CaptionML=[DEU=Publisher Objekt ID;
+                                                              ENU=Publisher Object ID] }
+    { 5   ;   ;Published Function  ;Text250       ;CaptionML=[DEU=Published Function;
+                                                              ENU=Published Function] }
+    { 6   ;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 7   ;   ;Error Information   ;Text250       ;CaptionML=[DEU=Fehlerinformation;
+                                                              ENU=Error Information] }
+    { 8   ;   ;Subscriber Codeunit ID;Integer     ;CaptionML=[DEU=Subscriber Codeunit ID;
+                                                              ENU=Subscriber Codeunit ID] }
+    { 9   ;   ;Subscriber Function ;Text250       ;CaptionML=[DEU=Subscriberfunktion;
+                                                              ENU=Subscriber Function] }
+    { 10  ;   ;Event Type          ;Option        ;CaptionML=[DEU=Eventart;
+                                                              ENU=Event Type];
+                                                   OptionCaptionML=[DEU=" ,Trigger,Business,Integration";
+                                                                    ENU=" ,Trigger,Business,Integration"];
+                                                   OptionString=[ ,Trigger,Business,Integration] }
+    { 11  ;   ;Number of Calls     ;Integer       ;CaptionML=[DEU=Anzahl Aufrufe;
+                                                              ENU=Number of Calls] }
+    { 12  ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionString=Object,Publisher,Subscriber }
+    { 13  ;   ;Publisher Object Name;Text249      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=FIELD(Publisher Object Type),
+                                                                                                                Object ID=FIELD(Publisher Object ID)));
+                                                   CaptionML=[DEU=Publisher Objektname;
+                                                              ENU=Publisher Object Name];
+                                                   Editable=No }
+    { 14  ;   ;Subscriber Object Name;Text249     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Name" WHERE (Object Type=CONST(Codeunit),
+                                                                                                             Object ID=FIELD(Subscriber Codeunit ID)));
+                                                   CaptionML=[DEU=Subscriber Objektname;
+                                                              ENU=Subscriber Object Name];
+                                                   Editable=No }
+    { 15  ;   ;No. of Publishers   ;Integer       ;CaptionML=[DEU=Anzahl Publisher;
+                                                              ENU=No. of Publishers] }
+    { 16  ;   ;No. of Subscribers  ;Integer       ;CaptionML=[DEU=Anzahl Subscriber;
+                                                              ENU=No. of Subscribers] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Create@73703(VAR EventSubscriptionBuffer_PTT@73701 : TEMPORARY Record 93000);
+    VAR
+      EventSubscription_LT@73700 : Record 2000000140;
+      NextEntryNo_L@73702 : Integer;
+      DialogMgt_LC@73703 : Codeunit 5232540;
+    BEGIN
+      EventSubscriptionBuffer_PTT.RESET;
+      EventSubscriptionBuffer_PTT.DELETEALL;
+
+      EventSubscription_LT.RESET;
+      IF EventSubscription_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(EventSubscription_LT.COUNT,EventSubscription_LT.TABLECAPTION);
+        NextEntryNo_L := 1;
+        REPEAT
+          DialogMgt_LC.UpdateDialog(0);
+
+          //1. Ebene - Alle Publisher Objekte
+          EventSubscriptionBuffer_PTT.RESET;
+          EventSubscriptionBuffer_PTT.SETRANGE("Publisher Object ID",EventSubscription_LT."Publisher Object ID");
+          EventSubscriptionBuffer_PTT.SETRANGE("Publisher Object Type",EventSubscription_LT."Publisher Object Type");
+          IF EventSubscriptionBuffer_PTT.ISEMPTY THEN BEGIN
+            EventSubscriptionBuffer_PTT.INIT;
+            EventSubscriptionBuffer_PTT."Entry No." := NextEntryNo_L;
+            EventSubscriptionBuffer_PTT."Line Type" := EventSubscriptionBuffer_PTT."Line Type"::Object;
+            EventSubscriptionBuffer_PTT."Indentation Level" := 0;
+            EventSubscriptionBuffer_PTT."Publisher Object ID" := EventSubscription_LT."Publisher Object ID";
+            EventSubscriptionBuffer_PTT."Publisher Object Type" := EventSubscription_LT."Publisher Object Type";
+
+            EventSubscriptionBuffer_PTT.INSERT;
+            NextEntryNo_L := NextEntryNo_L + 1;
+
+            //2. Ebene - Alle Events für ein Objekt
+            InsertAllPublishers(EventSubscriptionBuffer_PTT,NextEntryNo_L);
+
+          END;
+
+        UNTIL EventSubscription_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      EventSubscriptionBuffer_PTT.RESET;
+      EventSubscriptionBuffer_PTT.SETCURRENTKEY("Publisher Object Type", "Publisher Object ID");
+    END;
+
+    LOCAL PROCEDURE InsertAllPublishers@73706(VAR EventSubscriptionBuffer_PTT@73700 : TEMPORARY Record 93000;VAR NextEntryNo_P@73702 : Integer);
+    VAR
+      EventSubscription_LT@73701 : Record 2000000140;
+      EntryNoToModify_L@73703 : Integer;
+      NoOfPublishers_L@73704 : Integer;
+    BEGIN
+      //2. Ebene - Alle Publisher eines Objektes
+
+      EntryNoToModify_L := EventSubscriptionBuffer_PTT."Entry No.";
+
+      EventSubscription_LT.RESET;
+      EventSubscription_LT.SETRANGE("Publisher Object ID",EventSubscriptionBuffer_PTT."Publisher Object ID");
+      EventSubscription_LT.SETRANGE("Publisher Object Type",EventSubscriptionBuffer_PTT."Publisher Object Type");
+      IF EventSubscription_LT.FINDSET THEN BEGIN
+        REPEAT
+
+            EventSubscriptionBuffer_PTT.RESET;
+            EventSubscriptionBuffer_PTT.SETRANGE("Publisher Object ID",EventSubscription_LT."Publisher Object ID");
+            EventSubscriptionBuffer_PTT.SETRANGE("Publisher Object Type",EventSubscription_LT."Publisher Object Type");
+            EventSubscriptionBuffer_PTT.SETRANGE("Published Function",EventSubscription_LT."Published Function");
+            IF EventSubscriptionBuffer_PTT.ISEMPTY THEN BEGIN
+              EventSubscriptionBuffer_PTT.INIT;
+              EventSubscriptionBuffer_PTT."Entry No." := NextEntryNo_P;
+              EventSubscriptionBuffer_PTT."Line Type" := EventSubscriptionBuffer_PTT."Line Type"::Publisher;
+              EventSubscriptionBuffer_PTT."Indentation Level" := 1;
+              EventSubscriptionBuffer_PTT."Publisher Object ID" := EventSubscription_LT."Publisher Object ID";
+              EventSubscriptionBuffer_PTT."Publisher Object Type" := EventSubscription_LT."Publisher Object Type";
+
+              EventSubscriptionBuffer_PTT."Event Type" := GetEventType(EventSubscription_LT);
+              EventSubscriptionBuffer_PTT."Published Function" := EventSubscription_LT."Published Function";
+              EventSubscriptionBuffer_PTT."Number of Calls" := EventSubscription_LT."Number of Calls"; // ?
+
+              EventSubscriptionBuffer_PTT.INSERT;
+              NextEntryNo_P := NextEntryNo_P + 1;
+              NoOfPublishers_L := NoOfPublishers_L + 1;
+
+              InsertAllSubscribers(EventSubscriptionBuffer_PTT, NextEntryNo_P);
+
+            END;
+
+        UNTIL EventSubscription_LT.NEXT = 0;
+      END;
+
+      EventSubscriptionBuffer_PTT.GET(EntryNoToModify_L);
+      EventSubscriptionBuffer_PTT."No. of Publishers" := NoOfPublishers_L;
+      EventSubscriptionBuffer_PTT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE InsertAllSubscribers@73701(VAR EventSubscriptionBuffer_PTT@73701 : TEMPORARY Record 93000;VAR NextEntryNo_P@73700 : Integer);
+    VAR
+      EventSubscription_LT@73702 : Record 2000000140;
+      NoOfSubscribers_L@73703 : Integer;
+    BEGIN
+      //3. Ebene - Alle Subscriber für einen Publisher
+
+      EventSubscription_LT.RESET;
+      EventSubscription_LT.SETRANGE("Publisher Object ID",EventSubscriptionBuffer_PTT."Publisher Object ID");
+      EventSubscription_LT.SETRANGE("Publisher Object Type",EventSubscriptionBuffer_PTT."Publisher Object Type");
+      EventSubscription_LT.SETRANGE("Published Function",EventSubscriptionBuffer_PTT."Published Function");
+      IF EventSubscription_LT.FINDSET THEN BEGIN
+        EventSubscriptionBuffer_PTT."No. of Subscribers" := EventSubscription_LT.COUNT;
+        EventSubscriptionBuffer_PTT.MODIFY;
+        REPEAT
+
+          EventSubscriptionBuffer_PTT.INIT;
+          EventSubscriptionBuffer_PTT."Entry No." := NextEntryNo_P;
+          EventSubscriptionBuffer_PTT."Line Type" := EventSubscriptionBuffer_PTT."Line Type"::Subscriber;
+          EventSubscriptionBuffer_PTT."Indentation Level" := 2;
+          EventSubscriptionBuffer_PTT."Publisher Object ID" := EventSubscription_LT."Publisher Object ID";
+          EventSubscriptionBuffer_PTT."Publisher Object Type" := EventSubscription_LT."Publisher Object Type";
+
+          EventSubscriptionBuffer_PTT."Event Type" := GetEventType(EventSubscription_LT);
+          EventSubscriptionBuffer_PTT."Published Function" := EventSubscription_LT."Published Function";
+          EventSubscriptionBuffer_PTT."Number of Calls" := EventSubscription_LT."Number of Calls"; // ?
+          EventSubscriptionBuffer_PTT."Subscriber Codeunit ID" := EventSubscription_LT."Subscriber Codeunit ID";
+          EventSubscriptionBuffer_PTT."Subscriber Function" := EventSubscription_LT."Subscriber Function";
+          EventSubscriptionBuffer_PTT.Active := EventSubscription_LT.Active;
+
+          EventSubscriptionBuffer_PTT.INSERT;
+          NextEntryNo_P := NextEntryNo_P + 1;
+
+        UNTIL EventSubscription_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetEventType@73705(VAR EventSubscription_PT@73701 : Record 2000000140) : Integer;
+    VAR
+      EventSubscriptionBuffer_LT@73700 : TEMPORARY Record 93000;
+    BEGIN
+      CASE EventSubscription_PT."Event Type" OF
+        EventSubscription_PT."Event Type"::Business : EXIT(EventSubscriptionBuffer_LT."Event Type"::Business);
+        EventSubscription_PT."Event Type"::Integration : EXIT(EventSubscriptionBuffer_LT."Event Type"::Integration);
+        EventSubscription_PT."Event Type"::Trigger : EXIT(EventSubscriptionBuffer_LT."Event Type"::Trigger);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna ZN SKe 29.03.2017 erstellt für DEV.
+    }
+    END.
+  }
+}
+

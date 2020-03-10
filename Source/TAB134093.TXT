@@ -1,0 +1,33 @@
+﻿OBJECT Table 134093 Table With Link To G/L Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page134093;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata }
+    { 2   ;   ;Account No.         ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=12.08.19;
     Time=12:00:00;
     Version List=NAVW114.01;
   }
@@ -29,9 +29,11 @@
       TransferPostReceipt@1003 : Codeunit 5705;
       DefaultNumber@1001 : Integer;
       Selection@1004 : ' ,Shipment,Receipt';
+      IsHandled@1005 : Boolean;
     BEGIN
-      OnBeforePost(TransHeader);
-
+      OnBeforePost(TransHeader,IsHandled);  // beterna CLI 12.08.19
+      IF IsHandled THEN
+        EXIT;
       WITH TransHeader DO BEGIN
         TransLine.SETRANGE("Document No.","No.");
         IF TransLine.FIND('-') THEN
@@ -72,11 +74,15 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePost@3(VAR TransHeader@1000 : Record 5740);
+    LOCAL PROCEDURE OnBeforePost@3(VAR TransHeader@1000 : Record 5740;VAR IsHandled@5079200 : Boolean);
     BEGIN
+      // beterna CLI 12.08.19 Parameter IsHandled ergΣnzt
     END;
 
     BEGIN
+    {
+      beterna CLI 12.08.19 Parameter IsHandled in Event OnBeforePost ergΣnzt
+    }
     END.
   }
 }

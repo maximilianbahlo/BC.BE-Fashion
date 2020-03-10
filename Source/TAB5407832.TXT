@@ -1,0 +1,163 @@
+﻿OBJECT Table 5407832 Component Providing Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               NoSeriesManagement_LC@5079200 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 TestNoSeries;
+                 NoSeriesManagement_LC.InitSeries(GetNoSeriesCode,xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               ComponentProvidingLine_LT@5079200 : Record 5407833;
+             BEGIN
+               TESTFIELD("Providing Registered",FALSE);
+
+               ComponentProvidingLine_LT.RESET;
+               ComponentProvidingLine_LT.SETRANGE("Document No.","No.");
+               IF NOT ComponentProvidingLine_LT.ISEMPTY THEN
+                 ComponentProvidingLine_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Komponente Bereitstellungskopf;
+               ENU=Component Providing Header];
+    LookupPageID=Page5407833;
+    DrillDownPageID=Page5407833;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=VAR
+                                                                NoSeriesManagement_LC@5079200 : Codeunit 396;
+                                                              BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesManagement_LC.TestManual(GetNoSeriesCode);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=PK }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=VAR
+                                                                Vendor_LT@5079200 : Record 23;
+                                                              BEGIN
+                                                                TESTFIELD("Providing Registered",FALSE);
+
+                                                                IF "Vendor No." <> xRec."Vendor No." THEN
+                                                                  ErrorIfLinesExists(FIELDCAPTION("Vendor No."));
+
+                                                                IF "Vendor No." <> '' THEN BEGIN
+                                                                  Vendor_LT.GET("Vendor No.");
+                                                                  Vendor_LT.TESTFIELD("Prod. Component Location Code");
+                                                                  "Vendor Component Location Code" := Vendor_LT."Prod. Component Location Code";
+                                                                END ELSE BEGIN
+                                                                  "Vendor Component Location Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 11  ;   ;Vendor Component Location Code;Code10;
+                                                   TableRelation=Location;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kreditor Komponenten Lagerortcode;
+                                                              ENU=Vendor Component Location Code] }
+    { 21  ;   ;Shipment Date       ;Date          ;OnValidate=BEGIN
+                                                                TESTFIELD("Providing Registered", FALSE);
+
+                                                                IF "Initial Shipment Date" = 0D THEN
+                                                                  "Initial Shipment Date" := "Shipment Date";
+                                                              END;
+
+                                                   CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 22  ;   ;Initial Shipment Date;Date         ;CaptionML=[DEU=urspr. Warenausg.-Datum;
+                                                              ENU=Initial Shipment Date] }
+    { 50  ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 100 ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 200 ;   ;Providing Registered;Boolean       ;OnValidate=VAR
+                                                                ComponentProvidingLine_LT@71800 : Record 5407833;
+                                                              BEGIN
+                                                                ComponentProvidingLine_LT.RESET;
+                                                                ComponentProvidingLine_LT.SETRANGE("Document No.", "No.");
+                                                                ComponentProvidingLine_LT.MODIFYALL("Providing Registered","Providing Registered");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bereitstellung registriert;
+                                                              ENU=Providing Registered] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE AssistEdit@2() : Boolean;
+    VAR
+      NoSeriesMgt_LC@5079200 : Codeunit 396;
+    BEGIN
+      TestNoSeries;
+      IF NoSeriesMgt_LC.SelectSeries(GetNoSeriesCode,xRec."No. Series","No. Series") THEN BEGIN
+        NoSeriesMgt_LC.SetSeries("No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE TestNoSeries@6() : Boolean;
+    VAR
+      ProvidingSetup_LT@63000 : Record 5407830;
+    BEGIN
+      ProvidingSetup_LT.GET;
+      ProvidingSetup_LT.TESTFIELD("Component Providing Nos.");
+    END;
+
+    LOCAL PROCEDURE GetNoSeriesCode@9() : Code[10];
+    VAR
+      ProvidingSetup_LT@5079200 : Record 5407830;
+    BEGIN
+      ProvidingSetup_LT.GET;
+      EXIT(ProvidingSetup_LT."Component Providing Nos.");
+    END;
+
+    LOCAL PROCEDURE ErrorIfLinesExists@71800(ChangedFieldName_P@5079200 : Text[100]);
+    VAR
+      ComponentProvidingLine_LT@71800 : Record 5407833;
+      Text001_L@71802 : TextConst 'DEU=Sie können %1 nicht ändern, da bereits Zeilen existieren.;ENU=You must not change %1. Lines already existing.';
+    BEGIN
+      ComponentProvidingLine_LT.RESET;
+      ComponentProvidingLine_LT.SETRANGE("Document No.","No.");
+      IF NOT ComponentProvidingLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,ChangedFieldName_P);
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
+    }
+    END.
+  }
+}
+

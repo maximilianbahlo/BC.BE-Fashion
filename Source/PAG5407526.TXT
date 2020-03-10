@@ -1,0 +1,480 @@
+﻿OBJECT Page 5407526 Customer Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,Search;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorensuche;
+               ENU=Customer Search];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407526;
+    DataCaptionExpr=Text001_G;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Suchen,Debitor;
+                                ENU=New,Process,Report,Find,Customer];
+    OnOpenPage=BEGIN
+                 RESET;
+                 DELETEALL;
+
+                 MaxNoOfEntries_G := 50;
+                 CLEAR(NoOfCust_G);
+                 ParaTallSmall_G := '@';
+                 SearchOption_G := 2;
+                 CalcItem_G := FALSE;
+                 CalcOrder_G := FALSE;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF CalcOrder_G THEN
+                             CurrPage.RelatedSalesOrder_Ctrl.PAGE.CallTempTableCreationFromCust(Rec);
+                           IF CalcItem_G THEN
+                             CurrPage.RelatedItems_Ctrl.PAGE.CallTempTableCreation(Rec);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079238 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079237 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Debitor;
+                                 ENU=Customer] }
+      { 5079236 ;2   ;Action    ;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 21;
+                      RunPageLink=No.=FIELD(Customer No.);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category5 }
+      { 5079235 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079234 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Suchen;
+                                 ENU=Find] }
+      { 5079233 ;2   ;Action    ;
+                      CaptionML=[DEU=Suchen;
+                                 ENU=Search];
+                      Promoted=Yes;
+                      Image=Find;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CopyFiltersFromPage;
+                                 CallSearch;
+                               END;
+                                }
+      { 5079232 ;2   ;Action    ;
+                      CaptionML=[DEU=Filter zurücksetzen;
+                                 ENU=Clear Filters];
+                      Promoted=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ReleaseFilters;
+                               END;
+                                }
+      { 5079209 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions] }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=Neuer Verkaufsauftrag;
+                                 ENU=New Sales Order];
+                      RunObject=Page 5079400;
+                      RunPageLink=Sell-to Customer No.=FIELD(Customer No.);
+                      Promoted=Yes;
+                      Image=Document;
+                      PromotedCategory=New;
+                      RunPageMode=Create }
+    }
+  }
+  CONTROLS
+  {
+    { 5079231; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079230;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079229;2;Field     ;
+                Name=CustomerSearch_GT."Customer No. Filter";
+                CaptionML=[DEU=Debitorennr. Filter;
+                           ENU=Customer No. Filter];
+                SourceExpr=CustomerSearch_GT."Customer No. Filter";
+                OnLookup=VAR
+                           CustomerList_LP@5079200 : Page 22;
+                         BEGIN
+                           CustomerList_LP.LOOKUPMODE(TRUE);
+                           IF CustomerList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := CustomerList_LP.GetSelectionFilter;
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079228;2;Field     ;
+                Name=CustomerSearch_GT."Name Filter";
+                CaptionML=[DEU=Debitorenname Filter;
+                           ENU=Customer Name Filter];
+                SourceExpr=CustomerSearch_GT."Name Filter" }
+
+    { 5079226;2;Field     ;
+                Name=CustomerSearch_GT."Address Filter";
+                CaptionML=[DEU=Debitorenadddresse Filter;
+                           ENU=Customer Address Filter];
+                SourceExpr=CustomerSearch_GT."Address Filter" }
+
+    { 5079225;2;Field     ;
+                Name=CustomerSearch_GT."Post Code Filter";
+                CaptionML=[DEU=PLZ Filter;
+                           ENU=Post Code Filter];
+                SourceExpr=CustomerSearch_GT."Post Code Filter";
+                OnLookup=VAR
+                           PostCode_LT@50001 : Record 225;
+                           City_L@50003 : Text[30];
+                           PostCode_L@50002 : Code[20];
+                           PostCodes_LP@5079201 : Page 367;
+                         BEGIN
+                           //BEDAV CLI 17.12.15 ...
+                           {
+                           // BEDAV USC 28.07.15 korrigiert
+                           IF PAGE.RUNMODAL(0,PostCode_LT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(Text,'..') <> 0) OR
+                                (STRPOS(Text,'|') <> 0) OR
+                                (STRPOS(Text,'&') <> 0)
+                             THEN
+                               CustomerSearch_GT."Post Code Filter" := Text + PostCode_LT.Code
+                             ELSE
+                               CustomerSearch_GT."Post Code Filter" := PostCode_LT.Code;
+                           END;
+                           }
+
+                           PostCodes_LP.LOOKUPMODE(TRUE);
+                           IF PostCodes_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := PostCodes_LP.GetSelectionFilterPostCode_FN;
+                             EXIT(TRUE);
+                           END;
+                           //... BEDAV CLI 17.12.15
+                         END;
+                          }
+
+    { 5079224;2;Field     ;
+                Name=CustomerSearch_GT."City Filter";
+                CaptionML=[DEU=Stadt Filter;
+                           ENU=City Filter];
+                SourceExpr=CustomerSearch_GT."City Filter";
+                OnValidate=VAR
+                             PostCode_LT@50000 : Record 225;
+                           BEGIN
+                           END;
+
+                OnLookup=VAR
+                           PostCode_LT@5079201 : Record 225;
+                           PostCodes_LP@5079202 : Page 367;
+                         BEGIN
+                           //BEDAV CLI 17.12.15 ...
+                           {
+                           // BEDAV USC 28.07.15 korrigiert
+                           IF PAGE.RUNMODAL(0,PostCode_LT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(Text,'..') <> 0) OR
+                                (STRPOS(Text,'|') <> 0) OR
+                                (STRPOS(Text,'&') <> 0)
+                             THEN
+                               CustomerSearch_GT."City Filter" := Text + PostCode_LT.City
+                             ELSE
+                               CustomerSearch_GT."City Filter" := PostCode_LT.City;
+                           END;
+                           }
+
+                           PostCodes_LP.LOOKUPMODE(TRUE);
+                           IF PostCodes_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := PostCodes_LP.GetSelectionFilterCity_FN;
+                             EXIT(TRUE);
+                           END;
+                           //... BEDAV CLI 17.12.15
+                         END;
+                          }
+
+    { 5079223;2;Field     ;
+                Name=CustomerSearch_GT."Country/Region Filter";
+                CaptionML=[DEU=Land Filter;
+                           ENU=Country Filter];
+                SourceExpr=CustomerSearch_GT."Country/Region Filter";
+                OnValidate=VAR
+                             PostCode_LT@50002 : Record 225;
+                             City_L@50001 : Text[30];
+                             PostCode_L@50000 : Code[20];
+                           BEGIN
+                           END;
+
+                OnLookup=VAR
+                           Country_LT@5079201 : Record 9;
+                           CountriesRegions_LP@5079202 : Page 10;
+                         BEGIN
+                           //BEDAV CLI 17.12.15 ...
+                           {
+                           // BEDAV USC 28.07.15 korrigiert
+                           IF PAGE.RUNMODAL(0,Country_LT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(Text,'..') <> 0) OR
+                                (STRPOS(Text,'|') <> 0) OR
+                                (STRPOS(Text,'&') <> 0)
+                             THEN
+                               CustomerSearch_GT."Country/Region Filter" := Text + Country_LT.Code
+                             ELSE
+                               CustomerSearch_GT."Country/Region Filter" := Country_LT.Code;
+                           END;
+
+                           SetFlowFilters(FIELDNO("Country/Region Filter"),CustomerSearch_GT."Country/Region Filter");
+                           }
+
+                           CountriesRegions_LP.LOOKUPMODE(TRUE);
+                           IF CountriesRegions_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := CountriesRegions_LP.GetSelectionFilter_FN;
+                             EXIT(TRUE);
+                           END;
+                           //... BEDAV CLI 17.12.15
+                         END;
+                          }
+
+    { 5079222;2;Field     ;
+                Name=CustomerSearch_GT."Season Filter";
+                CaptionML=[DEU=Saison Filter;
+                           ENU=Season Filter];
+                SourceExpr=CustomerSearch_GT."Season Filter";
+                OnLookup=VAR
+                           Season_LT@5079201 : Record 5079230;
+                           Season_LP@5079202 : Page 5079230;
+                         BEGIN
+                           //BEDAV CLI 17.12.15 ...
+                           {
+                           //BEDAV USC 28.07.15 korrigiert
+                           IF PAGE.RUNMODAL(0,Season_LT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(Text,'..') <> 0) OR
+                                (STRPOS(Text,'|') <> 0) OR
+                                (STRPOS(Text,'&') <> 0)
+                             THEN
+                               CustomerSearch_GT."Season Filter" := Text + Season_LT.Code
+                             ELSE
+                               CustomerSearch_GT."Season Filter" := Season_LT.Code;
+                           END;
+                           }
+
+                           Season_LP.LOOKUPMODE(TRUE);
+                           IF Season_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := Season_LP.GetSelectionFilter_FN;
+                             EXIT(TRUE);
+                           END;
+                           //... BEDAV CLI 17.12.15
+                         END;
+                          }
+
+    { 5079221;2;Field     ;
+                Name=CustomerSearch_GT."Item No. Filter";
+                CaptionML=[DEU=Artikelnr. Filter;
+                           ENU=Item No. Filter];
+                SourceExpr=CustomerSearch_GT."Item No. Filter";
+                OnLookup=VAR
+                           ItemList_LP@5079200 : Page 31;
+                         BEGIN
+                           ItemList_LP.LOOKUPMODE(TRUE);
+                           IF ItemList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := ItemList_LP.GetSelectionFilter;
+                             EXIT(TRUE);
+                           END;
+                         END;
+
+                OnAssistEdit=VAR
+                               ItemSearch_LP@50000 : Page 5407520;
+                             BEGIN
+                               ItemSearch_LP.LOOKUPMODE(TRUE);
+                               IF ItemSearch_LP.RUNMODAL = ACTION::LookupOK THEN
+                                 CustomerSearch_GT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                              }
+
+    { 5079220;2;Field     ;
+                Name=CalcOrder_G;
+                CaptionML=[DEU=Berechne Aufträge;
+                           ENU=Calculate Sales Orders];
+                SourceExpr=CalcOrder_G }
+
+    { 5079219;2;Field     ;
+                Name=CalcItem_G;
+                CaptionML=[DEU=Berechne Artikel;
+                           ENU=Calculate Items];
+                SourceExpr=CalcItem_G }
+
+    { 5079218;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Customer No." }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Name }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Name 2" }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Address }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Address 2";
+                Visible=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Post Code" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=City }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Country/Region Code" }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=Suchkriterien;
+                           ENU=Search Criteria];
+                GroupType=Group }
+
+    { 5079207;2;Field     ;
+                Name=SearchOption_G;
+                CaptionML=[DEU=Suche nach;
+                           ENU=Match];
+                OptionCaptionML=[DEU=Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen;
+                                 ENU=Whole Field,Beginning of Field,Any Part of Field];
+                SourceExpr=SearchOption_G }
+
+    { 5079206;2;Field     ;
+                Name=RespectTallSmall_G;
+                CaptionML=[DEU=Groß-Kleinschreibung beachten;
+                           ENU=Match Case];
+                SourceExpr=RespectTallSmall_G;
+                OnValidate=BEGIN
+                             IF RespectTallSmall_G THEN
+                               ParaTallSmall_G := ''
+                             ELSE
+                               ParaTallSmall_G := '@';
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                Name=MaxNoOfEntries_G;
+                CaptionML=[DEU=Max. Anzahl;
+                           ENU=Max. No. of Entries];
+                SourceExpr=MaxNoOfEntries_G }
+
+    { 5079203;2;Field     ;
+                Name=NoOfCust_G;
+                CaptionML=[DEU=Anzahl Debitoren;
+                           ENU=No. of Customers];
+                SourceExpr=NoOfCust_G;
+                Importance=Promoted }
+
+    { 5079202; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Name=RelatedSalesOrder_Ctrl;
+                CaptionML=[DEU=Zugeordnete Aufträge;
+                           ENU=Assigned Sales Order];
+                SubPageLink=Sell-to Customer No.=FIELD(Customer No.);
+                PagePartID=Page5407528;
+                PartType=Page }
+
+    { 5079200;1;Part      ;
+                Name=RelatedItems_Ctrl;
+                CaptionML=[DEU=Zugehörige Artikel;
+                           ENU=Assigned Items];
+                SubPageLink=Customer No.=FIELD(Customer No.);
+                PagePartID=Page5407527;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      CustomerSearch_GT@50000 : Record 5407526;
+      SearchMgt_GC@5079200 : Codeunit 5407520;
+      CalcOrder_G@50001 : Boolean;
+      CalcItem_G@50002 : Boolean;
+      SearchOption_G@50004 : 'Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen';
+      RespectTallSmall_G@50005 : Boolean;
+      MaxNoOfEntries_G@50007 : Integer;
+      ParaTallSmall_G@50009 : Code[10];
+      NoOfCust_G@50012 : Integer;
+      Text001_G@5079201 : TextConst 'DEU=Debitorensuche';
+
+    LOCAL PROCEDURE CopyFiltersFromPage@5079200();
+    BEGIN
+      SetFlowFilters(FIELDNO("Customer No. Filter"),CustomerSearch_GT."Customer No. Filter");
+      SetFlowFilters(FIELDNO("Name Filter"),CustomerSearch_GT."Name Filter");
+      SetFlowFilters(FIELDNO("Address Filter"),CustomerSearch_GT."Address Filter");
+      SetFlowFilters(FIELDNO("Post Code Filter"),CustomerSearch_GT."Post Code Filter");
+      SetFlowFilters(FIELDNO("City Filter"),CustomerSearch_GT."City Filter");
+      SetFlowFilters(FIELDNO("Country/Region Filter"),CustomerSearch_GT."Country/Region Filter");
+      SetFlowFilters(FIELDNO("Season Filter"),CustomerSearch_GT."Season Filter");
+      SetFlowFilters(FIELDNO("Item No. Filter"),CustomerSearch_GT."Item No. Filter");
+    END;
+
+    LOCAL PROCEDURE SetFlowFilters@5079204(FieldNo_P@1117300000 : Integer;FilterText_P@1117300001 : Text);
+    VAR
+      RecRef_LRR@1117300002 : RecordRef;
+      FieldRef_LFR@1117300003 : FieldRef;
+    BEGIN
+      RecRef_LRR.GETTABLE(Rec);
+      FieldRef_LFR := RecRef_LRR.FIELD(FieldNo_P);
+      FieldRef_LFR.SETFILTER(FilterText_P);
+      RecRef_LRR.SETTABLE(Rec);
+    END;
+
+    LOCAL PROCEDURE CallSearch@5079206();
+    BEGIN
+      CLEAR(SearchMgt_GC);
+      SearchMgt_GC.SetSearchOptions(SearchOption_G,ParaTallSmall_G,MaxNoOfEntries_G);
+      SearchMgt_GC.CustomerSearch(Rec);
+      NoOfCust_G := COUNT;
+
+      RESET;
+      IF FINDFIRST THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ReleaseFilters@5079205();
+    VAR
+      FashionSetup_LT@1117300000 : Record 5079200;
+    BEGIN
+      RESET;
+      DELETEALL;
+      CLEAR(CustomerSearch_GT);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE "###ExternalCall###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE GetSelectedCustomerNo@5079202() : Code[20];
+    BEGIN
+      EXIT("Customer No.");
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 23.07.14
+      BEDAV USC 28.07.15 - OnLookUp-Trigger korrigiert (Fehler ID 452)
+      BEDAV USC 17.09.15 - Action: Neuer Verkaufsauftrag eingebaut
+      BEDAV CLI 17.12.15 - OnLookUp-Trigger erweitert
+    }
+    END.
+  }
+}
+

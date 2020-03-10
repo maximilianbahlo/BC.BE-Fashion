@@ -1,0 +1,1895 @@
+﻿OBJECT Codeunit 137831 SCM - Warehouse UT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Warehouse] [SCM]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryUtility@1000 : Codeunit 131000;
+      NothingToHandleErr@1002 : TextConst 'ENU=Nothing to handle.';
+      LibraryInventory@1003 : Codeunit 132201;
+      LibraryWarehouse@1004 : Codeunit 132204;
+      TransferRouteErr@1005 : TextConst 'ENU=You must specify a Transfer Route';
+      LibraryRandom@1006 : Codeunit 130440;
+      CannotDeleteLocSKUExistErr@1007 : TextConst '@@@=%1: Field(Code);ENU=You cannot delete %1 because one or more stockkeeping units exist at this location.';
+
+    [Test]
+    PROCEDURE BWTestNoPickCreatedWithSalesLotNotAvailableOtherLotAvailable@11();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseRequest@1006 : Record 5765;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 10 of Lot1, Sell 2 (2 of Lot2)
+      CreateInventoryForLot(BinContent,Lot1Code,10,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",2);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot2Code,2);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : No pick is made
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      Assert.IsTrue(WhseActivityLine.ISEMPTY,'No inventory pick to be made.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestFullPickCreatedWithSalesLotParialAvailableOtherLotAvailable@2();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseRequest@1006 : Record 5765;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 5 (2 of Lot)
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",5);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,2);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Full pick is made but 1 line with qty 2 and lot 1 and another without lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'3 PCS of unspecified lot was asked for.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotNotAvailableOtherLotAvailable@5();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseRequest@1006 : Record 5765;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot1, Sell 7 (3 of Lot2)
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot2Code,3);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'3 PCS of specified lot was asked for but not available.');
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of available inventory lot was not asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(4,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotPartialAvailableOtherLotPartialAvailable@13();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseRequest@1006 : Record 5765;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 1 of Lot1 & 3 of Lot2, Sell 7 (3 of Lot1)
+      CreateInventoryForLot(BinContent,Lot1Code,1,0D);
+      CreateInventoryForLot(BinContent,Lot2Code,3,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,3);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(1,WhseActivityLine.Quantity,'3 PCS of specified lot was asked for but 1 available.');
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of available inventory lot was not asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for but 3 available');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotAvailablePartialReservedOnInventory@15();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseRequest@1005 : Record 5765;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 4 of Lot, Sell 5 of Lot - 3 reserved against purchase)
+      CreateInventoryForLot(BinContent,Lot1Code,4,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",5);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",3,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of unspecified lot was asked for, but 2 available.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotPartialAvailablePartialReservedOnInventory@7();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseRequest@1005 : Record 5765;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 9 (5 of Lot - 3 reserved against purchase))
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",3,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 3 available.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotPartialAvailablePartialReservedTwiceOnInventory@8();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseRequest@1005 : Record 5765;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 9 (5 of Lot - 4 reserved against 2 purchases))
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",1,Lot1Code);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",2,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 {5 - (1 + 2)} PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 3 available.');
+    END;
+
+    [Test]
+    PROCEDURE BWTestPartialPickCreatedWithSalesLotsPartialAvailablePartialReservedTwiceOnInventory@19();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseRequest@1005 : Record 5765;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotBW(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory (2 of Lot1, 3 of Lot2), Sell 9 (2 of Lot1 with 1 reserved, 3 of Lot2 with 1 reserved)
+      CreateInventoryForLot(BinContent,Lot1Code,2,0D);
+      CreateInventoryForLot(BinContent,Lot2Code,3,0D);
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot1Code,2);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",Lot2Code,3);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",1,Lot2Code);
+      CreateSalesReservationAgainstPurchase(WarehouseRequest."Source No.",1,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(1,WhseActivityLine.Quantity,'1 {2 - 1} PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 {3 - 1} PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 2 available.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestNoPickCreatedWithSalesLotNotAvailableOtherLotAvailable@16();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseShipmentLine@1006 : Record 7321;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 27137
+      // SETUP : Create items, inventory, sales shipment
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 10 of Lot1, Sell 2 (2 of Lot2)
+      CreateInventoryForLot(BinContent,Lot1Code,10,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",2);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot2Code,2);
+
+      // EXERCISE : Create the pick
+      ASSERTERROR CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Nothing to handle error
+      Assert.ExpectedError(NothingToHandleErr);
+    END;
+
+    [Test]
+    PROCEDURE WMSTestFullPickCreatedWithSalesLotParialAvailableOtherLotAvailable@62();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseShipmentLine@1006 : Record 7321;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 5 (2 of Lot)
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",5);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,2);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Full pick is made but 1 line with qty 2 and lot 1 and another without lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'3 PCS of unspecified lot was asked for.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotNotAvailableOtherLotAvailable@67();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseShipmentLine@1006 : Record 7321;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot1, Sell 7 (3 of Lot2)
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot2Code,3);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'3 PCS of specified lot was asked for but not available.');
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of available inventory lot was not asked for.');
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(4,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotPartialAvailableOtherLotPartialAvailable@70();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseShipmentLine@1006 : Record 7321;
+      WhseActivityLine@1005 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1001 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 1 of Lot1 & 3 of Lot2, Sell 7 (3 of Lot1)
+      CreateInventoryForLot(BinContent,Lot1Code,1,0D);
+      CreateInventoryForLot(BinContent,Lot2Code,3,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,3);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(1,WhseActivityLine.Quantity,'3 PCS of specified lot was asked for but 1 available.');
+      WhseActivityLine.SETRANGE("Action Type");
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of available inventory lot was not asked for.');
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for but 3 available');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotAvailablePartialReservedOnInventory@85();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseShipmentLine@1005 : Record 7321;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 4 of Lot, Sell 5 of Lot - 3 reserved against purchase)
+      CreateInventoryForLot(BinContent,Lot1Code,4,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",5);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",3,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'0 PCS of unspecified lot was asked for, but 2 available.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotPartialAvailablePartialReservedOnInventory@96();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseShipmentLine@1005 : Record 7321;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 9 (5 of Lot - 4 reserved against 2 purchases))
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",3,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 3 available.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotPartialAvailablePartialReservedTwiceOnInventory@22();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseShipmentLine@1005 : Record 7321;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+
+      // Inventory 5 of Lot, Sell 9 (5 of Lot - 3 reserved against purchase))
+      CreateInventoryForLot(BinContent,Lot1Code,5,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,5);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",2,Lot1Code);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",1,Lot1Code);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS {5 - (2 + 1)} of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 3 available.');
+    END;
+
+    [Test]
+    PROCEDURE WMSTestPartialPickCreatedWithSalesLotsPartialAvailablePartialReservedTwiceOnInventory@24();
+    VAR
+      BinContent@1006 : Record 7302;
+      WarehouseShipmentLine@1005 : Record 7321;
+      WhseActivityLine@1003 : Record 5767;
+      Lot1Code@1002 : Code[10];
+      Lot2Code@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 6788
+      // SETUP : Create items, inventory and sales order
+      CreateSetupForLotWMS(BinContent);
+
+      Lot1Code := LibraryUtility.GenerateGUID;
+      Lot2Code := LibraryUtility.GenerateGUID;
+
+      // Inventory (2 of Lot1, 3 of Lot2), Sell 9 (2 of Lot1 with 1 reserved, 3 of Lot2 with 1 reserved))
+      CreateInventoryForLot(BinContent,Lot1Code,2,0D);
+      CreateInventoryForLot(BinContent,Lot2Code,3,0D);
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",9);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot1Code,2);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",Lot2Code,3);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",1,Lot1Code);
+      CreateSalesReservationAgainstPurchase(WarehouseShipmentLine."Source No.",1,Lot2Code);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made only for unspecified lot
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",Lot1Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(1,WhseActivityLine.Quantity,'1 PCS {2 - 1} of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",Lot2Code);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'2 PCS {3 - 1} of specified lot was asked for.');
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(2,WhseActivityLine.Quantity,'4 PCS of unspecified lot was asked for, but 2 available.');
+    END;
+
+    [Test]
+    PROCEDURE BWPickCreatedForLaterExpiryLotIfFirstExpiryLotIsReservedSecondSalesQtyLess@20();
+    VAR
+      BinContent@1004 : Record 7302;
+      WarehouseRequest@1003 : Record 5765;
+      WhseActivityLine@1002 : Record 5767;
+      Item@1007 : Record 27;
+      Location@1006 : Record 14;
+      Bin@1005 : Record 7354;
+      OlderLot@1001 : Code[10];
+      NewerLot@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 27491
+      // SETUP : Create items, inventory and sales order
+      CreateItemWithLotTracking(Item);
+      CreateInventoryPickLocation(Location);
+      Location."Pick According to FEFO" := TRUE;
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+
+      OlderLot := LibraryUtility.GenerateGUID;
+      NewerLot := LibraryUtility.GenerateGUID;
+
+      // Inventory (20 of older, 10 of newer)
+      CreateInventoryForLot(BinContent,OlderLot,7,CALCDATE('<1M>',WORKDATE));
+      CreateInventoryForLot(BinContent,NewerLot,3,CALCDATE('<2M>',WORKDATE));
+
+      // Create sales of 20 for older lot. Reserve against it.
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",OlderLot,7);
+      CreateSalesReservationAgainstILE(WarehouseRequest."Source No.",7,OlderLot);
+
+      // Create new sales for 10 PCS- no lot assigned.
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",3);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made for newer lot only
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Although no lot has been asked for, FEFO should assign lot.');
+      WhseActivityLine.SETRANGE("Lot No.",OlderLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Older lot is already reserved. Should not make a pick.');
+      WhseActivityLine.SETRANGE("Lot No.",NewerLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'FEFO should determine the newer lot for pick.');
+    END;
+
+    [Test]
+    PROCEDURE BWPickCreatedForLaterExpiryLotIfFirstExpiryLotIsReservedSecondSalesQtyMore@23();
+    VAR
+      BinContent@1004 : Record 7302;
+      WarehouseRequest@1003 : Record 5765;
+      WhseActivityLine@1002 : Record 5767;
+      Item@1007 : Record 27;
+      Location@1006 : Record 14;
+      Bin@1005 : Record 7354;
+      OlderLot@1001 : Code[10];
+      NewerLot@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 27491
+      // SETUP : Create items, inventory and sales order
+      CreateItemWithLotTracking(Item);
+      CreateInventoryPickLocation(Location);
+      Location."Pick According to FEFO" := TRUE;
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+
+      OlderLot := LibraryUtility.GenerateGUID;
+      NewerLot := LibraryUtility.GenerateGUID;
+
+      // Inventory (20 of older, 10 of newer)
+      CreateInventoryForLot(BinContent,OlderLot,7,CALCDATE('<1M>',WORKDATE));
+      CreateInventoryForLot(BinContent,NewerLot,3,CALCDATE('<2M>',WORKDATE));
+
+      // Create sales of 20 for older lot. Reserve against it.
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",3);
+      CreateSalesItemTracking(WarehouseRequest."Source No.",OlderLot,3);
+      CreateSalesReservationAgainstILE(WarehouseRequest."Source No.",3,OlderLot);
+
+      // Create new sales for 10 PCS- no lot assigned.
+      CreateSales(WarehouseRequest,BinContent."Item No.",BinContent."Location Code",7);
+
+      // EXERCISE : Create the pick
+      CreateInventoryPickFromWarehouseRequest(WarehouseRequest);
+
+      // VERIFY : Pick is made for newer lot only
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Although no lot has been asked for, FEFO should assign lot.');
+      WhseActivityLine.SETRANGE("Lot No.",OlderLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      ASSERTERROR Assert.AreEqual(4,WhseActivityLine.Quantity,'Older lot of 7 has 3 reserved. Rest should appear as per FEFO.');
+      Assert.ExpectedError('Assert.AreEqual'); // Due to Sicily 27491.
+      WhseActivityLine.SETRANGE("Lot No.",NewerLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      ASSERTERROR Assert.AreEqual(3,WhseActivityLine.Quantity,'FEFO should determine the newer lot for pick.');
+      Assert.ExpectedError('Assert.AreEqual'); // Due to Sicily 27491.
+    END;
+
+    [Test]
+    PROCEDURE WMSPickCreatedForLaterExpiryLotIfFirstExpiryLotIsReservedSecondSalesQtyLess@28();
+    VAR
+      BinContent@1004 : Record 7302;
+      WarehouseShipmentLine@1003 : Record 7321;
+      WhseActivityLine@1002 : Record 5767;
+      Item@1007 : Record 27;
+      Location@1006 : Record 14;
+      Bin@1005 : Record 7354;
+      OlderLot@1001 : Code[10];
+      NewerLot@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 27491
+      // SETUP : Create items, inventory and sales order
+      CreateItemWithLotTracking(Item);
+      CreateWarehousePickLocation(Location);
+      Location."Pick According to FEFO" := TRUE;
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+
+      OlderLot := LibraryUtility.GenerateGUID;
+      NewerLot := LibraryUtility.GenerateGUID;
+
+      // Inventory (20 of older, 10 of newer)
+      CreateInventoryForLot(BinContent,OlderLot,7,CALCDATE('<1M>',WORKDATE));
+      CreateInventoryForLot(BinContent,NewerLot,3,CALCDATE('<2M>',WORKDATE));
+
+      // Create sales of 20 for older lot. Reserve against it.
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",7);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",OlderLot,7);
+      CreateSalesReservationAgainstILE(WarehouseShipmentLine."Source No.",7,OlderLot);
+
+      // Create new sales for 10 PCS- no lot assigned.
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",3);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made for newer lot only
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Although no lot has been asked for, FEFO should assign lot.');
+      WhseActivityLine.SETRANGE("Lot No.",OlderLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Older lot is already reserved. Should not make a pick.');
+      WhseActivityLine.SETRANGE("Lot No.",NewerLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'FEFO should determine the newer lot for pick.');
+    END;
+
+    [Test]
+    PROCEDURE WMSPickCreatedForLaterExpiryLotIfFirstExpiryLotIsReservedSecondSalesQtyMore@27();
+    VAR
+      BinContent@1004 : Record 7302;
+      WarehouseShipmentLine@1003 : Record 7321;
+      WhseActivityLine@1002 : Record 5767;
+      Item@1007 : Record 27;
+      Location@1006 : Record 14;
+      Bin@1005 : Record 7354;
+      OlderLot@1001 : Code[10];
+      NewerLot@1000 : Code[10];
+    BEGIN
+      // Refer to VSTF SICILY 27491
+      // SETUP : Create items, inventory and sales order
+      CreateItemWithLotTracking(Item);
+      CreateWarehousePickLocation(Location);
+      Location."Pick According to FEFO" := TRUE;
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+
+      OlderLot := LibraryUtility.GenerateGUID;
+      NewerLot := LibraryUtility.GenerateGUID;
+
+      // Inventory (20 of older, 10 of newer)
+      CreateInventoryForLot(BinContent,OlderLot,7,CALCDATE('<1M>',WORKDATE));
+      CreateInventoryForLot(BinContent,NewerLot,3,CALCDATE('<2M>',WORKDATE));
+
+      // Create sales of 20 for older lot. Reserve against it.
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",3);
+      CreateSalesItemTracking(WarehouseShipmentLine."Source No.",OlderLot,3);
+      CreateSalesReservationAgainstILE(WarehouseShipmentLine."Source No.",3,OlderLot);
+
+      // Create new sales for 10 PCS- no lot assigned.
+      CreateSalesShipment(WarehouseShipmentLine,BinContent."Item No.",BinContent."Location Code",7);
+
+      // EXERCISE : Create the pick
+      CreateWarehousePickFromShipment(WarehouseShipmentLine);
+
+      // VERIFY : Pick is made for newer lot only
+      WhseActivityLine.RESET;
+      WhseActivityLine.SETRANGE("Activity Type",WhseActivityLine."Activity Type"::Pick);
+      WhseActivityLine.SETRANGE("Action Type",WhseActivityLine."Action Type"::Take);
+      WhseActivityLine.SETRANGE("Item No.",BinContent."Item No.");
+      WhseActivityLine.SETRANGE("Lot No.",'');
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(0,WhseActivityLine.Quantity,'Although no lot has been asked for, FEFO should assign lot.');
+      WhseActivityLine.SETRANGE("Lot No.",OlderLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(4,WhseActivityLine.Quantity,'Older lot of 7 has 3 reserved. Rest should appear as per FEFO.');
+      WhseActivityLine.SETRANGE("Lot No.",NewerLot);
+      WhseActivityLine.CALCSUMS(Quantity);
+      Assert.AreEqual(3,WhseActivityLine.Quantity,'FEFO should determine the newer lot for pick.');
+    END;
+
+    [Test]
+    PROCEDURE UpdateSKULocationWithTransferError@29();
+    VAR
+      Location1@1001 : Record 14;
+      Location2@1002 : Record 14;
+      StockkeepingUnit@1004 : Record 5700;
+      TransferRoute@1003 : Record 5742;
+      Item@1000 : Record 27;
+    BEGIN
+      // [FEATURE] [Stockkeeping Unit] [Transfer Replenishment]
+      // [SCENARIO 127315] Verify error message appears when validating "Location Code" to value from "Transfer-from Code".
+
+      // [GIVEN] Stockkeeping Units with "Location Code" = "X" and "Transfer-from Code" = "Y".
+      LibraryWarehouse.CreateLocation(Location1);
+      LibraryWarehouse.CreateLocation(Location2);
+
+      Item.INIT;
+      Item."No." := LibraryUtility.GenerateGUID;
+      Item.INSERT;
+
+      LibraryWarehouse.CreateTransferRoute(TransferRoute,Location2.Code,Location1.Code);
+      LibraryInventory.CreateStockkeepingUnitForLocationAndVariant(StockkeepingUnit,Location1.Code,Item."No.",'');
+      StockkeepingUnit.VALIDATE("Transfer-from Code",Location2.Code);
+      StockkeepingUnit.MODIFY(TRUE);
+
+      // [WHEN] Validate "Location Code" with "Y"
+      ASSERTERROR StockkeepingUnit.VALIDATE("Location Code",Location2.Code);
+
+      // [THEN] Error message appears.
+      Assert.ExpectedError(TransferRouteErr);
+    END;
+
+    [Test]
+    PROCEDURE QtyPerUOMIsCopiedToReversedWhseEntryFromOriginalEntry@31();
+    VAR
+      ItemJournalLine@1001 : Record 83;
+      WarehouseEntry@1002 : Record 7312;
+      WarehouseJournalLine@1005 : Record 7311;
+      WhseUndoQuantity@1003 : Codeunit 7320;
+      LocationCode@1000 : Code[10];
+      BinCode@1006 : Code[20];
+      NextLineNo@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Warehouse Entry] [UT]
+      // [SCENARIO 381994] Function InsertTempWhseJnlLine in codeunit 7320 creates reversed Warehouse Journal Line to Warehouse Entry keeping absolute values of its quantity and base quantity.
+
+      // [GIVEN] WMS Location set up for directed put-away and pick.
+      // [GIVEN] Warehouse Entry "WE" with Quantity "Q", Quantity (base) "QB" and Qty. per Unit of Measure "QUOM".
+      MockWMSLocation(LocationCode,BinCode);
+      MockWhseEntry(WarehouseEntry,LocationCode,BinCode);
+      MockItemJnlLine(ItemJournalLine,LocationCode,BinCode);
+
+      // [WHEN] Call InsertTempWhseJnlLine function in codeunit 7320.
+      WhseUndoQuantity.InsertTempWhseJnlLine(
+        ItemJournalLine,WarehouseEntry."Source Type",WarehouseEntry."Source Subtype",
+        WarehouseEntry."Source No.",WarehouseEntry."Source Line No.",0,WarehouseJournalLine,NextLineNo);
+
+      // [THEN] New warehouse journal line has "Qty. per Unit of Measure" = "QUOM".
+      // [THEN] Quantity = -"Q".
+      // [THEN] Quantity (Base) = -"QB".
+      WarehouseJournalLine.TESTFIELD("Qty. per Unit of Measure",WarehouseEntry."Qty. per Unit of Measure");
+      WarehouseJournalLine.TESTFIELD(Quantity,-WarehouseEntry.Quantity);
+      WarehouseJournalLine.TESTFIELD("Qty. (Base)",-WarehouseEntry."Qty. (Base)");
+    END;
+
+    [Test]
+    PROCEDURE LocationCannotBeDeletedIfSKUExists@34();
+    VAR
+      Location@1000 : Record 14;
+    BEGIN
+      // [FEATURE] [Stockkeeping Unit] [Location] [UT]
+      // [SCENARIO 215496] Location cannot be deleted if a stockkeeping unit exists on it.
+
+      // [GIVEN] Location "L" and stockkeeping unit on it.
+      MockLocation(Location);
+      MockSKU(Location.Code);
+
+      // [WHEN] Delete "L".
+      ASSERTERROR Location.DELETE(TRUE);
+
+      // [THEN] Error is thrown.
+      Assert.ExpectedError(STRSUBSTNO(CannotDeleteLocSKUExistErr,Location.Code));
+    END;
+
+    [Test]
+    PROCEDURE EmptyBinContentDeletedOnEraseBinCodeOnPutAwayLineWithActionTypePlace@139();
+    VAR
+      WarehouseActivityLine@1000 : Record 5767;
+      BinContent@1003 : Record 7302;
+      LocationCode@1001 : Code[10];
+      BinCode@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Put-away] [Bin Content] [UT]
+      // [SCENARIO 229915] When you erase "Bin Code" on a put-away line, empty Bin Content for this bin is deleted.
+
+      // [GIVEN] Location with directed put-away and pick.
+      MockWMSLocation(LocationCode,BinCode);
+
+      // [GIVEN] Empty bin content "BC" for bin "B" at the location.
+      CreateBinContent(BinContent,LocationCode,BinCode,LibraryInventory.CreateItemNo);
+
+      WITH WarehouseActivityLine DO BEGIN
+        // [GIVEN] Put-away line with "Bin Code" = "B".
+        MockWhseActivityLine(
+          WarehouseActivityLine,"Activity Type"::"Put-away","Action Type"::Place,LocationCode,BinCode,BinContent."Item No.");
+
+        // [WHEN] Clear "Bin Code" on the put-away line.
+        VALIDATE("Bin Code",'');
+
+        // [THEN] Bin Content "BC" is deleted.
+        BinContent.SETRANGE("Item No.","Item No.");
+        Assert.RecordIsEmpty(BinContent);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE EmptyBinContentWithMinQtySettingIsNotDeleted@39();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseActivityLine@1003 : Record 5767;
+      LocationCode@1001 : Code[10];
+      BinCode@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Bin Content] [UT]
+      // [SCENARIO 235027] Empty Bin Content with defined "Min. Qty." setting is not deleted with "DeleteBinContent" function in Warehouse Activity Line.
+
+      MockWMSLocation(LocationCode,BinCode);
+
+      CreateBinContent(BinContent,LocationCode,BinCode,LibraryInventory.CreateItemNo);
+      BinContent."Min. Qty." := LibraryRandom.RandInt(10);
+      BinContent.MODIFY;
+
+      WITH WarehouseActivityLine DO BEGIN
+        MockWhseActivityLine(
+          WarehouseActivityLine,"Activity Type"::"Put-away","Action Type"::Place,LocationCode,BinCode,BinContent."Item No.");
+        DeleteBinContent("Action Type"::Place);
+      END;
+
+      BinContent.SETRECFILTER;
+      Assert.RecordIsNotEmpty(BinContent);
+    END;
+
+    [Test]
+    PROCEDURE EmptyBinContentWithMaxQtySettingIsNotDeleted@56();
+    VAR
+      BinContent@1000 : Record 7302;
+      WarehouseActivityLine@1003 : Record 5767;
+      LocationCode@1001 : Code[10];
+      BinCode@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Bin Content] [UT]
+      // [SCENARIO 235027] Empty Bin Content with defined "Max. Qty." setting is not deleted with "DeleteBinContent" function in Warehouse Activity Line.
+
+      MockWMSLocation(LocationCode,BinCode);
+
+      CreateBinContent(BinContent,LocationCode,BinCode,LibraryInventory.CreateItemNo);
+      BinContent."Max. Qty." := LibraryRandom.RandInt(10);
+      BinContent.MODIFY;
+
+      WITH WarehouseActivityLine DO BEGIN
+        MockWhseActivityLine(
+          WarehouseActivityLine,"Activity Type"::"Put-away","Action Type"::Place,LocationCode,BinCode,BinContent."Item No.");
+        DeleteBinContent("Action Type"::Place);
+      END;
+
+      BinContent.SETRECFILTER;
+      Assert.RecordIsNotEmpty(BinContent);
+    END;
+
+    [Test]
+    PROCEDURE QtyBaseIsUpdatedBeforeOutstandingQtyOnWhseReceiptLine@40();
+    VAR
+      WarehouseReceiptLine@1000 : Record 7317;
+    BEGIN
+      // [FEATURE] [Warehouse Receipt] [UT]
+      // [SCENARIO 252129] When you validate Quantity on warehouse receipt line, the program calculates "Qty. (Base)" before it does "Qty. Outstanding (Base)".
+
+      WITH WarehouseReceiptLine DO BEGIN
+        INIT;
+        "Qty. per Unit of Measure" := LibraryRandom.RandIntInRange(2,5);
+        Quantity := LibraryRandom.RandInt(10);
+        "Qty. (Base)" := Quantity * "Qty. per Unit of Measure";
+        "Qty. Outstanding" := Quantity;
+        "Qty. Outstanding (Base)" := "Qty. (Base)";
+
+        VALIDATE(Quantity,Quantity * 2);
+
+        TESTFIELD("Qty. (Base)","Qty. Outstanding (Base)");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE QtyBaseIsUpdatedBeforeOutstandingQtyOnWhseShipmentLine@42();
+    VAR
+      SalesLine@1002 : Record 37;
+      WarehouseShipmentHeader@1000 : Record 7320;
+      WarehouseShipmentLine@1001 : Record 7321;
+    BEGIN
+      // [FEATURE] [Warehouse Shipment] [UT]
+      // [SCENARIO 252129] When you validate Quantity on warehouse shipment line, the program calculates "Qty. (Base)" before it does "Qty. Outstanding (Base)".
+
+      MockSalesLine(SalesLine);
+
+      MockWhseShipmentHeader(WarehouseShipmentHeader);
+
+      WITH WarehouseShipmentLine DO BEGIN
+        INIT;
+        "No." := WarehouseShipmentHeader."No.";
+        "Source Type" := DATABASE::"Sales Line";
+        "Source Subtype" := SalesLine."Document Type";
+        "Source No." := SalesLine."Document No.";
+        "Qty. per Unit of Measure" := SalesLine."Qty. per Unit of Measure";
+        Quantity := SalesLine."Outstanding Quantity";
+        "Qty. (Base)" := Quantity * "Qty. per Unit of Measure";
+        "Qty. Outstanding" := Quantity;
+        "Qty. Outstanding (Base)" := "Qty. (Base)";
+
+        VALIDATE(Quantity,Quantity * 2);
+
+        TESTFIELD("Qty. (Base)","Qty. Outstanding (Base)");
+      END;
+    END;
+
+    [Test]
+    PROCEDURE ItemJnlLineFromTransLineNotReservedWhenNoReservEntriesExistForTransLine@46();
+    VAR
+      Item@1008 : Record 27;
+      TransferLine@1007 : Record 5741;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      WarehouseEntry@1003 : Record 7312;
+      ReservationEntry@1002 : Record 337;
+      TransferLineReserve@1001 : Codeunit 99000836;
+    BEGIN
+      // [FEATURE] [Transfer] [Warehouse Shipment] [Reservation] [UT]
+      // [SCENARIO 253142] Item journal line generated to post whse. shipment from transfer is not reserved if no reservation entries exist for transfer line.
+
+      MockItem(Item);
+      MockTransferLine(TransferLine,Item."No.",LibraryRandom.RandIntInRange(51,100));
+      MockItemJournalLine(
+        ItemJournalLine,
+        ItemJournalLine."Entry Type"::Transfer,TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockWarehouseShipment(
+        WarehouseShipmentHeader,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockWarehouseEntry(
+        WarehouseEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",WarehouseEntry."Whse. Document Type"::Shipment,
+        WarehouseShipmentHeader."No.",WarehouseShipmentHeader."Bin Code",LibraryRandom.RandInt(50));
+
+      TransferLineReserve.TransferWhseShipmentToItemJnlLine(
+        TransferLine,ItemJournalLine,WarehouseShipmentHeader,LibraryRandom.RandInt(10));
+
+      WITH ReservationEntry DO BEGIN
+        INIT;
+        SETRANGE("Source Type",DATABASE::"Item Journal Line");
+        SETRANGE("Item No.",Item."No.");
+        Assert.RecordIsEmpty(ReservationEntry);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE ItemJnlLineFromTransLineMustHaveSameLocationItemAndVariantCode@45();
+    VAR
+      Item@1008 : Record 27;
+      TransferLine@1007 : Record 5741;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      ReservationEntry@1002 : Record 337;
+      TransferLineReserve@1001 : Codeunit 99000836;
+      Qty@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Transfer] [Warehouse Shipment] [Reservation] [UT]
+      // [SCENARIO 253142] Item journal line generated to post whse. shipment from transfer must have the same item, location and variant code as the transfer line.
+
+      Qty := LibraryRandom.RandInt(10);
+
+      MockItem(Item);
+      MockTransferLine(TransferLine,Item."No.",LibraryRandom.RandIntInRange(51,100));
+      MockItemJournalLine(
+        ItemJournalLine,
+        ItemJournalLine."Entry Type"::Transfer,LibraryUtility.GenerateGUID,LibraryUtility.GenerateGUID,
+        LibraryUtility.GenerateGUID,TransferLine.Quantity);
+      MockReservationEntry(
+        ReservationEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",-Qty);
+
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Location Code');
+
+      ItemJournalLine."Location Code" := TransferLine."Transfer-from Code";
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Item No.');
+
+      ItemJournalLine."Item No." := TransferLine."Item No.";
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Variant Code');
+    END;
+
+    [Test]
+    PROCEDURE ReservEntryRelatedToTransLineMustHaveSameLocationItemAndVariantCode@49();
+    VAR
+      Item@1008 : Record 27;
+      TransferLine@1007 : Record 5741;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      ReservationEntry@1002 : Record 337;
+      TransferLineReserve@1001 : Codeunit 99000836;
+      Qty@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Transfer] [Warehouse Shipment] [Reservation] [UT]
+      // [SCENARIO 253142] Reservation entries on transfer line must have the same item, location and variant code as the transfer line.
+
+      Qty := LibraryRandom.RandInt(10);
+
+      MockItem(Item);
+      MockTransferLine(TransferLine,Item."No.",LibraryRandom.RandIntInRange(51,100));
+      MockItemJournalLine(
+        ItemJournalLine,
+        ItemJournalLine."Entry Type"::Transfer,TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockReservationEntry(
+        ReservationEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",LibraryUtility.GenerateGUID,LibraryUtility.GenerateGUID,
+        LibraryUtility.GenerateGUID,-Qty);
+      MockWarehouseShipment(
+        WarehouseShipmentHeader,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Item No.');
+
+      ReservationEntry."Item No." := TransferLine."Item No.";
+      ReservationEntry.MODIFY;
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Variant Code');
+
+      ReservationEntry."Variant Code" := TransferLine."Variant Code";
+      ReservationEntry.MODIFY;
+      COMMIT;
+      ASSERTERROR TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+      Assert.ExpectedError('Location Code');
+    END;
+
+    [Test]
+    PROCEDURE ItemJnlLineFromTransLineNotReservedWhenItemNotPicked@43();
+    VAR
+      Item@1008 : Record 27;
+      TransferLine@1007 : Record 5741;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      ReservationEntry@1002 : Record 337;
+      TransferLineReserve@1001 : Codeunit 99000836;
+      Qty@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Transfer] [Warehouse Shipment] [Reservation] [UT]
+      // [SCENARIO 253142] Item journal line generated to post whse. shipment from transfer is not reserved if the quantity has not been picked.
+
+      Qty := LibraryRandom.RandInt(10);
+
+      MockItem(Item);
+      MockTransferLine(TransferLine,Item."No.",LibraryRandom.RandIntInRange(51,100));
+      MockItemJournalLine(
+        ItemJournalLine,
+        ItemJournalLine."Entry Type"::Transfer,TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockReservationEntry(
+        ReservationEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",-Qty);
+      MockWarehouseShipment(
+        WarehouseShipmentHeader,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+
+      TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,Qty);
+
+      CLEAR(ReservationEntry);
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Source Type",DATABASE::"Item Journal Line");
+        SETRANGE("Item No.",Item."No.");
+        Assert.RecordIsEmpty(ReservationEntry);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE ReservedQtyOnItemJnlLineFromTransLineDoesNotExceedQtyToHandleOnItemTracking@48();
+    VAR
+      Item@1008 : Record 27;
+      TransferLine@1007 : Record 5741;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      WarehouseEntry@1003 : Record 7312;
+      ReservationEntry@1002 : Record 337;
+      TransferLineReserve@1001 : Codeunit 99000836;
+      Qty@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Transfer] [Warehouse Shipment] [Reservation] [UT]
+      // [SCENARIO 253142] Reserved quantity on item journal line generated to post whse. shipment from transfer does not exceed quantity to handle defined on item tracking.
+
+      Qty := LibraryRandom.RandInt(10);
+
+      MockItem(Item);
+      MockTransferLine(TransferLine,Item."No.",LibraryRandom.RandIntInRange(51,100));
+      MockItemJournalLine(
+        ItemJournalLine,
+        ItemJournalLine."Entry Type"::Transfer,TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockReservationEntry(
+        ReservationEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",-Qty);
+      MockWarehouseShipment(
+        WarehouseShipmentHeader,
+        DATABASE::"Transfer Line",TransferLine."Document No.",TransferLine."Item No.",TransferLine."Variant Code",
+        TransferLine."Transfer-from Code",TransferLine.Quantity);
+      MockWarehouseEntry(
+        WarehouseEntry,
+        DATABASE::"Transfer Line",TransferLine."Document No.",WarehouseEntry."Whse. Document Type"::Shipment,
+        WarehouseShipmentHeader."No.",WarehouseShipmentHeader."Bin Code",LibraryRandom.RandInt(50));
+
+      TransferLineReserve.TransferWhseShipmentToItemJnlLine(TransferLine,ItemJournalLine,WarehouseShipmentHeader,2 * Qty);
+
+      CLEAR(ReservationEntry);
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Source Type",DATABASE::"Item Journal Line");
+        SETRANGE("Item No.",Item."No.");
+        FINDFIRST;
+        TESTFIELD("Quantity (Base)",-Qty);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE BinContentsPageOpensFilteredByLocationSetUpForEmployee@50();
+    VAR
+      Location@1000 : ARRAY [2] OF Record 14;
+      Bin@1002 : ARRAY [2] OF Record 7354;
+      BinContent@1003 : Record 7302;
+      WarehouseEmployee@1004 : Record 7301;
+      BinContents@1005 : TestPage 7374;
+    BEGIN
+      // [FEATURE] [Bin Content] [Warehouse Employee] [UI]
+      // [SCENARIO 295019] Bin Contents page shows bins only on locations a warehouse employee has an access to.
+
+      // [GIVEN] Location "L1" with bin "B1".
+      LibraryWarehouse.CreateLocationWMS(Location[1],TRUE,FALSE,FALSE,FALSE,FALSE);
+      CreateBin(Bin[1],Location[1].Code);
+      CreateBinContent(BinContent,Location[1].Code,Bin[1].Code,LibraryInventory.CreateItemNo);
+
+      // [GIVEN] Location "L2" with bin "B2".
+      // [GIVEN] A user has been set as a warehouse employee only on location "L2".
+      LibraryWarehouse.CreateLocationWMS(Location[2],TRUE,FALSE,FALSE,FALSE,FALSE);
+      CreateBin(Bin[2],Location[2].Code);
+      CreateBinContent(BinContent,Location[2].Code,Bin[2].Code,LibraryInventory.CreateItemNo);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location[2].Code,FALSE);
+
+      // [WHEN] Open Bin Contents page.
+      BinContents.OPENVIEW;
+
+      // [THEN] Bin "B1" is not found on the page.
+      BinContents.FILTER.SETFILTER("Bin Code",Bin[1].Code);
+      Assert.IsFalse(BinContents.FIRST,'');
+
+      // [THEN] Bin "B2" is shown on the page.
+      BinContents.FILTER.SETFILTER("Bin Code",Bin[2].Code);
+      Assert.IsTrue(BinContents.FIRST,'');
+
+      BinContents.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE ValidateSerialNoWhseActivityLineWhenTwoSimilarLinesHaveDifferentVariants@52();
+    VAR
+      WarehouseActivityLine1@1000 : Record 5767;
+      WarehouseActivityLine2@1001 : Record 5767;
+    BEGIN
+      // [FEATURE] [Item Variant]
+      // [SCENARIO 307728] No error on validate "Serial No." in Warehouse Activity Line when other similar line with other Variant Code presents
+
+      // [GIVEN] Warehouse Activity Line 1 had Variant Code = "V1" and Serial No = "S1"
+      WITH WarehouseActivityLine1 DO BEGIN
+        INIT;
+        "Activity Type" := "Activity Type"::Pick;
+        "No." := LibraryUtility.GenerateGUID;
+        "Line No." := LibraryUtility.GetNewRecNo(WarehouseActivityLine1,FIELDNO("Line No."));
+        "Item No." := CreateItemWithSNWhseTracking;
+        "Serial No." := LibraryUtility.GenerateGUID;
+        "Variant Code" := LibraryUtility.GenerateGUID;
+        INSERT;
+      END;
+
+      // [GIVEN] Warehouse Activity Line 2 copied from Line 1 had Variant Code = "V2"
+      WarehouseActivityLine2 := WarehouseActivityLine1;
+      WITH WarehouseActivityLine2 DO BEGIN
+        "Line No." := LibraryUtility.GetNewRecNo(WarehouseActivityLine2,FIELDNO("Line No."));
+        "Variant Code" := LibraryUtility.GenerateGUID;
+        INSERT;
+      END;
+
+      // [WHEN] Validate "Serial No." = "S1" in Warehouse Activity Line 2
+      WarehouseActivityLine2.VALIDATE("Serial No.",WarehouseActivityLine1."Serial No.");
+
+      // [THEN] Warehouse Activity Line 2 has "Serial No." = "S1"
+      WarehouseActivityLine2.TESTFIELD("Serial No.",WarehouseActivityLine1."Serial No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithSNWhseTracking@57() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+      ItemTrackingCode@1001 : Record 6502;
+    BEGIN
+      LibraryInventory.CreateItemTrackingCode(ItemTrackingCode);
+      ItemTrackingCode.VALIDATE("SN Specific Tracking",TRUE);
+      ItemTrackingCode.VALIDATE("SN Warehouse Tracking",TRUE);
+      ItemTrackingCode.MODIFY(TRUE);
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Item Tracking Code",ItemTrackingCode.Code);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithLotTracking@21(VAR Item@1001 : Record 27);
+    VAR
+      ItemTrackingCode@1000 : Record 6502;
+    BEGIN
+      ItemTrackingCode.INIT;
+      ItemTrackingCode.Code := LibraryUtility.GenerateGUID;
+      ItemTrackingCode."Lot Specific Tracking" := TRUE;
+      ItemTrackingCode."Lot Warehouse Tracking" := TRUE;
+      ItemTrackingCode.INSERT;
+
+      CLEAR(Item);
+      Item."No." := LibraryUtility.GenerateGUID;
+      Item."Item Tracking Code" := ItemTrackingCode.Code;
+      Item.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSetupForLotBW@1(VAR BinContent@1004 : Record 7302);
+    VAR
+      Item@1000 : Record 27;
+      Location@1002 : Record 14;
+      Bin@1003 : Record 7354;
+    BEGIN
+      CreateItemWithLotTracking(Item);
+      CreateInventoryPickLocation(Location);
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSetupForLotWMS@26(VAR BinContent@1004 : Record 7302);
+    VAR
+      Item@1000 : Record 27;
+      Location@1002 : Record 14;
+      Bin@1003 : Record 7354;
+    BEGIN
+      CreateItemWithLotTracking(Item);
+      CreateWarehousePickLocation(Location);
+      Location.INSERT;
+      CreateBin(Bin,Location.Code);
+      CreateBinContent(BinContent,Location.Code,Bin.Code,Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateBasicLocation@18(VAR Location@1000 : Record 14);
+    BEGIN
+      CLEAR(Location);
+      Location.Code := LibraryUtility.GenerateGUID;
+      Location."Bin Mandatory" := TRUE;
+    END;
+
+    LOCAL PROCEDURE CreateInventoryPickLocation@3(VAR Location@1000 : Record 14);
+    BEGIN
+      CreateBasicLocation(Location);
+      Location."Require Pick" := TRUE;
+    END;
+
+    LOCAL PROCEDURE CreateWarehousePickLocation@17(VAR Location@1000 : Record 14);
+    BEGIN
+      CreateBasicLocation(Location);
+      Location."Require Shipment" := TRUE;
+      Location."Require Pick" := TRUE;
+    END;
+
+    LOCAL PROCEDURE CreateBin@4(VAR Bin@1000 : Record 7354;LocationCode@1001 : Code[10]);
+    BEGIN
+      CLEAR(Bin);
+      Bin."Location Code" := LocationCode;
+      Bin.Code := LibraryUtility.GenerateGUID;
+      Bin.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateZone@38(LocationCode@1001 : Code[10]) : Code[10];
+    VAR
+      Zone@1002 : Record 7300;
+    BEGIN
+      WITH Zone DO BEGIN
+        INIT;
+        "Location Code" := LocationCode;
+        Code := LibraryUtility.GenerateGUID;
+        INSERT;
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateBinContent@6(VAR BinContent@1000 : Record 7302;LocationCode@1001 : Code[10];BinCode@1002 : Code[20];ItemNo@1003 : Code[20]);
+    BEGIN
+      CLEAR(BinContent);
+      BinContent."Location Code" := LocationCode;
+      BinContent."Bin Code" := BinCode;
+      BinContent."Item No." := ItemNo;
+      BinContent.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateInventoryForLot@9(BinContent@1000 : Record 7302;LotNo@1002 : Code[10];Quantity@1001 : Decimal;ExpirationDate@1007 : Date);
+    VAR
+      WarehouseEntry@1003 : Record 7312;
+      WarehouseEntry2@1004 : Record 7312;
+      ItemLedgerEntry@1006 : Record 32;
+      ItemLedgerEntry2@1005 : Record 32;
+    BEGIN
+      WarehouseEntry2.FINDLAST;
+      WarehouseEntry.INIT;
+      WarehouseEntry."Entry No." := WarehouseEntry2."Entry No." + 1;
+      WarehouseEntry."Location Code" := BinContent."Location Code";
+      WarehouseEntry."Bin Code" := BinContent."Bin Code";
+      WarehouseEntry."Item No." := BinContent."Item No.";
+      WarehouseEntry."Lot No." := LotNo;
+      WarehouseEntry.Quantity := Quantity;
+      WarehouseEntry."Qty. (Base)" := Quantity;
+      WarehouseEntry."Expiration Date" := ExpirationDate;
+      WarehouseEntry.INSERT;
+
+      ItemLedgerEntry2.FINDLAST;
+      ItemLedgerEntry.INIT;
+      ItemLedgerEntry."Entry No." := ItemLedgerEntry2."Entry No." + 1;
+      ItemLedgerEntry."Item No." := BinContent."Item No.";
+      ItemLedgerEntry."Location Code" := BinContent."Location Code";
+      ItemLedgerEntry."Lot No." := LotNo;
+      ItemLedgerEntry.Quantity := Quantity;
+      ItemLedgerEntry.Positive := ItemLedgerEntry.Quantity > 0;
+      ItemLedgerEntry."Expiration Date" := ExpirationDate;
+      ItemLedgerEntry.Open := TRUE;
+      ItemLedgerEntry."Remaining Quantity" := ItemLedgerEntry.Quantity;
+      ItemLedgerEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateItemTrackingEntry@41(VAR SalesLine@1002 : Record 37;LotCode@1001 : Code[10];LotQtyToShip@1000 : Decimal);
+    VAR
+      ReservationEntry@1004 : Record 337;
+      ReservationEntry2@1003 : Record 337;
+    BEGIN
+      IF ReservationEntry2.FINDLAST THEN;
+      ReservationEntry.INIT;
+      ReservationEntry."Entry No." := ReservationEntry2."Entry No." + 1;
+      ReservationEntry.Positive := FALSE;
+      ReservationEntry."Source Type" := DATABASE::"Sales Line";
+      ReservationEntry."Source Subtype" := SalesLine."Document Type";
+      ReservationEntry."Source ID" := SalesLine."Document No.";
+      ReservationEntry."Source Ref. No." := SalesLine."Line No.";
+      ReservationEntry."Item No." := SalesLine."No.";
+      ReservationEntry."Location Code" := SalesLine."Location Code";
+      ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Surplus;
+      ReservationEntry."Lot No." := LotCode;
+      ReservationEntry."Quantity (Base)" := -LotQtyToShip;
+      ReservationEntry.Quantity := -LotQtyToShip;
+      ReservationEntry."Qty. to Handle (Base)" := -LotQtyToShip;
+      ReservationEntry."Shipment Date" := WORKDATE;
+      ReservationEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateReservationEntry@10(VAR SalesLine@1002 : Record 37;LotCode@1005 : Code[10];LotQtyToShip@1004 : Decimal;ResvAgainstSourceType@1007 : Integer;ResvAgainstSourceSubtype@1008 : Option;ResvAgainstSourceID@1009 : Code[20];ResvAgainstSourceRefNo@1010 : Integer);
+    VAR
+      ReservationEntry@1001 : Record 337;
+    BEGIN
+      CreateItemTrackingEntry(SalesLine,LotCode,LotQtyToShip);
+      ReservationEntry.FINDLAST;
+      ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Reservation;
+      ReservationEntry."Expected Receipt Date" := ReservationEntry."Shipment Date";
+      ReservationEntry.MODIFY;
+
+      ReservationEntry.Positive := TRUE;
+      ReservationEntry."Source Type" := ResvAgainstSourceType;
+      ReservationEntry."Source Subtype" := ResvAgainstSourceSubtype;
+      ReservationEntry."Source ID" := ResvAgainstSourceID;
+      ReservationEntry."Source Ref. No." := ResvAgainstSourceRefNo;
+      ReservationEntry."Quantity (Base)" := LotQtyToShip;
+      ReservationEntry.Quantity := LotQtyToShip;
+      ReservationEntry."Qty. to Handle (Base)" := LotQtyToShip;
+      ReservationEntry."Shipment Date" := ReservationEntry."Expected Receipt Date";
+      ReservationEntry."Expected Receipt Date" := ReservationEntry."Shipment Date";
+      ReservationEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSales@12(VAR WarehouseRequest@1007 : Record 5765;ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];QtyToShip@1002 : Decimal);
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+      SalesHeader."No." := LibraryUtility.GenerateGUID;
+      SalesHeader.INSERT;
+
+      SalesLine."Document Type" := SalesHeader."Document Type";
+      SalesLine."Document No." := SalesHeader."No.";
+      SalesLine.Type := SalesLine.Type::Item;
+      SalesLine."No." := ItemNo;
+      SalesLine."Location Code" := LocationCode;
+      SalesLine.Quantity := QtyToShip;
+      SalesLine."Outstanding Quantity" := QtyToShip;
+      SalesLine."Qty. to Ship" := QtyToShip;
+      SalesLine."Quantity (Base)" := QtyToShip;
+      SalesLine."Outstanding Qty. (Base)" := QtyToShip;
+      SalesLine."Qty. to Ship (Base)" := QtyToShip;
+      SalesLine.INSERT;
+
+      CLEAR(WarehouseRequest);
+      WarehouseRequest.Type := WarehouseRequest.Type::Outbound;
+      WarehouseRequest."Location Code" := LocationCode;
+      WarehouseRequest."Source Type" := DATABASE::"Sales Line";
+      WarehouseRequest."Source Subtype" := SalesLine."Document Type";
+      WarehouseRequest."Source No." := SalesLine."Document No.";
+      WarehouseRequest."Source Document" := WarehouseRequest."Source Document"::"Sales Order";
+      WarehouseRequest.INSERT;
+    END;
+
+    LOCAL PROCEDURE FindSalesLine@55(VAR SalesLine@1000 : Record 37;SalesNo@1001 : Code[20]);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",SalesNo);
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE CreateSalesItemTracking@54(SalesNo@1002 : Code[20];LotCode@1001 : Code[10];QtyToTrack@1000 : Decimal);
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      FindSalesLine(SalesLine,SalesNo);
+      CreateItemTrackingEntry(SalesLine,LotCode,QtyToTrack);
+    END;
+
+    LOCAL PROCEDURE ReduceOrDeleteQtyOnReservationEntry@33(VAR SalesLine@1004 : Record 37;QtyToReserve@1001 : Decimal;LotCode@1000 : Code[10]);
+    VAR
+      ReservationEntry@1003 : Record 337;
+    BEGIN
+      // Before creating reservation, reduce the quantity in the Reservation Entries so that a new reservation pair can be made.
+      IF LotCode <> '' THEN BEGIN
+        ReservationEntry.SETRANGE("Reservation Status",ReservationEntry."Reservation Status"::Surplus);
+        ReservationEntry.SETRANGE(Positive,FALSE);
+        ReservationEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
+        ReservationEntry.SETRANGE("Source Subtype",SalesLine."Document Type"::Order);
+        ReservationEntry.SETRANGE("Source ID",SalesLine."Document No.");
+        ReservationEntry.SETRANGE("Lot No.",LotCode);
+        ReservationEntry.FINDFIRST;
+        Assert.IsTrue(ABS(ReservationEntry.Quantity) >= QtyToReserve,'Enough quantity of the lot must be already tracked.');
+        ReservationEntry."Quantity (Base)" += QtyToReserve;
+        ReservationEntry.Quantity += QtyToReserve;
+        ReservationEntry."Qty. to Handle (Base)" += QtyToReserve;
+        IF ABS(ReservationEntry."Quantity (Base)") <= 0 THEN
+          ReservationEntry.DELETE
+        ELSE
+          ReservationEntry.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesReservationAgainstPurchase@14(SalesNo@1005 : Code[20];QtyToReserve@1003 : Decimal;LotCode@1002 : Code[10]);
+    VAR
+      SalesLine@1000 : Record 37;
+      PurchaseLine@1004 : Record 39;
+    BEGIN
+      FindSalesLine(SalesLine,SalesNo);
+      ReduceOrDeleteQtyOnReservationEntry(SalesLine,QtyToReserve,LotCode);
+
+      CreateReservationEntry(SalesLine,LotCode,QtyToReserve,
+        DATABASE::"Purchase Line",PurchaseLine."Document Type"::Order,'',0);
+    END;
+
+    LOCAL PROCEDURE CreateSalesReservationAgainstILE@25(SalesNo@1005 : Code[20];QtyToReserve@1003 : Decimal;LotCode@1002 : Code[10]);
+    VAR
+      SalesLine@1000 : Record 37;
+      ItemLedgerEntry@1004 : Record 32;
+    BEGIN
+      FindSalesLine(SalesLine,SalesNo);
+      ReduceOrDeleteQtyOnReservationEntry(SalesLine,QtyToReserve,LotCode);
+
+      ItemLedgerEntry.SETRANGE("Lot No.",LotCode);
+      ItemLedgerEntry.FINDFIRST;
+      CreateReservationEntry(SalesLine,LotCode,QtyToReserve,
+        DATABASE::"Item Ledger Entry",0,'',ItemLedgerEntry."Entry No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesShipment@30(VAR WarehouseShipmentLine@1007 : Record 7321;ItemNo@1004 : Code[20];LocationCode@1003 : Code[10];QtyToShip@1002 : Decimal);
+    VAR
+      WarehouseShipmentHeader@1006 : Record 7320;
+      WarehouseRequest@1005 : Record 5765;
+      ShipmentBin@1008 : Record 7354;
+    BEGIN
+      CreateSales(WarehouseRequest,ItemNo,LocationCode,QtyToShip);
+
+      WarehouseShipmentHeader.INIT;
+      WarehouseShipmentHeader."No." := LibraryUtility.GenerateGUID;
+      WarehouseShipmentHeader."Location Code" := LocationCode;
+      WarehouseShipmentHeader.INSERT;
+
+      WarehouseShipmentLine.INIT;
+      WarehouseShipmentLine."No." := WarehouseShipmentHeader."No.";
+      WarehouseShipmentLine."Source Type" := WarehouseRequest."Source Type";
+      WarehouseShipmentLine."Source Subtype" := WarehouseRequest."Source Subtype";
+      WarehouseShipmentLine."Source No." := WarehouseRequest."Source No.";
+      WarehouseShipmentLine."Source Document" := WarehouseRequest."Source Document";
+      WarehouseShipmentLine."Location Code" := LocationCode;
+      CreateBin(ShipmentBin,LocationCode);
+      WarehouseShipmentLine."Bin Code" := ShipmentBin.Code;
+      WarehouseShipmentLine."Item No." := ItemNo;
+      WarehouseShipmentLine.Quantity := QtyToShip;
+      WarehouseShipmentLine."Qty. (Base)" := QtyToShip;
+      WarehouseShipmentLine."Qty. Outstanding" := QtyToShip;
+      WarehouseShipmentLine."Qty. Outstanding (Base)" := QtyToShip;
+      WarehouseShipmentLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateInventoryPickFromWarehouseRequest@77(WarehouseRequest@1000 : Record 5765);
+    VAR
+      WhseActivityHeader@1001 : Record 5766;
+      CreateInventoryPickMovement@1002 : Codeunit 7322;
+    BEGIN
+      WhseActivityHeader.Type := WhseActivityHeader.Type::"Invt. Pick";
+      WhseActivityHeader."Location Code" := WarehouseRequest."Location Code";
+
+      CreateInventoryPickMovement.SetWhseRequest(WarehouseRequest,TRUE);
+      CreateInventoryPickMovement.CheckSourceDoc(WarehouseRequest);
+      CreateInventoryPickMovement.AutoCreatePickOrMove(WhseActivityHeader);
+    END;
+
+    LOCAL PROCEDURE CreateWarehousePickFromShipment@51(WarehouseShipmentLine@1000 : Record 7321) WhsePickNo : Code[20];
+    VAR
+      WhseWkshLine@1002 : Record 7326;
+      ItemTrackingMgt@1001 : Codeunit 6500;
+      CreatePick@1003 : Codeunit 7312;
+      FirstWhseDocNo@1005 : Code[20];
+    BEGIN
+      WITH WarehouseShipmentLine DO BEGIN
+        ItemTrackingMgt.InitItemTrkgForTempWkshLine(
+          WhseWkshLine."Whse. Document Type"::Shipment,"No.","Line No.",
+          "Source Type","Source Subtype","Source No.","Source Line No.",0);
+        CreatePick.SetValues('',1,0,1,0,0,FALSE,FALSE,FALSE,FALSE);
+        CreatePick.SetWhseShipment(WarehouseShipmentLine,1,'','','');
+        CreatePick.SetTempWhseItemTrkgLine("No.",DATABASE::"Warehouse Shipment Line",'',0,"Line No.","Location Code");
+        CreatePick.CreateTempLine("Location Code","Item No.",'','','',"Bin Code",1,Quantity,"Qty. (Base)");
+        CreatePick.CreateWhseDocument(FirstWhseDocNo,WhsePickNo,TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE MockLocation@35(VAR Location@1000 : Record 14);
+    BEGIN
+      Location.INIT;
+      Location.Code := LibraryUtility.GenerateGUID;
+      Location.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockWMSLocation@37(VAR LocationCode@1003 : Code[10];VAR BinCode@1004 : Code[20]);
+    VAR
+      Location@1002 : Record 14;
+      Bin@1000 : Record 7354;
+      ZoneCode@1001 : Code[10];
+    BEGIN
+      CreateBasicLocation(Location);
+      ZoneCode := CreateZone(Location.Code);
+      CreateBin(Bin,Location.Code);
+      Bin."Zone Code" := ZoneCode;
+      Bin.MODIFY;
+
+      Location."Directed Put-away and Pick" := TRUE;
+      Location."Adjustment Bin Code" := Bin.Code;
+      Location.INSERT;
+
+      LocationCode := Location.Code;
+      BinCode := Bin.Code;
+    END;
+
+    LOCAL PROCEDURE MockSKU@36(LocationCode@1001 : Code[10]);
+    VAR
+      StockkeepingUnit@1000 : Record 5700;
+    BEGIN
+      StockkeepingUnit.INIT;
+      StockkeepingUnit."Location Code" := LocationCode;
+      StockkeepingUnit.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockItemJnlLine@44(VAR ItemJournalLine@1001 : Record 83;LocationCode@1000 : Code[10];BinCode@1002 : Code[20]);
+    BEGIN
+      WITH ItemJournalLine DO BEGIN
+        INIT;
+        "Location Code" := LocationCode;
+        "Bin Code" := BinCode;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockSalesLine@64(VAR SalesLine@1000 : Record 37);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        INIT;
+        "Document Type" := "Document Type"::Order;
+        "Document No." := LibraryUtility.GenerateGUID;
+        "Outstanding Quantity" := LibraryRandom.RandInt(10);
+        "Qty. per Unit of Measure" := LibraryRandom.RandIntInRange(2,5);
+        "Outstanding Qty. (Base)" := "Outstanding Quantity" * "Qty. per Unit of Measure";
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockWhseShipmentHeader@74(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+      WITH WarehouseShipmentHeader DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateGUID;
+        Status := Status::Open;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockWhseEntry@32(VAR WarehouseEntry@1000 : Record 7312;LocationCode@1001 : Code[10];BinCode@1002 : Code[20]);
+    BEGIN
+      WITH WarehouseEntry DO BEGIN
+        INIT;
+        "Entry No." := LibraryUtility.GetNewRecNo(WarehouseEntry,FIELDNO("Entry No."));
+        "Entry Type" := "Entry Type"::"Negative Adjmt.";
+        "Source Type" := DATABASE::"Sales Line";
+        "Source Subtype" := 1;
+        "Location Code" := LocationCode;
+        "Bin Code" := BinCode;
+        Quantity := -LibraryRandom.RandInt(10);
+        "Qty. per Unit of Measure" := LibraryRandom.RandIntInRange(2,5);
+        "Qty. (Base)" := Quantity * "Qty. per Unit of Measure";
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockWhseActivityLine@47(VAR WarehouseActivityLine@1000 : Record 5767;ActivityType@1001 : Option;ActionType@1002 : Option;LocationCode@1003 : Code[10];BinCode@1004 : Code[20];ItemNo@1005 : Code[20]);
+    BEGIN
+      WITH WarehouseActivityLine DO BEGIN
+        INIT;
+        "Activity Type" := ActivityType;
+        "No." := LibraryUtility.GenerateGUID;
+        "Action Type" := ActionType;
+        "Location Code" := LocationCode;
+        "Bin Code" := BinCode;
+        "Item No." := ItemNo;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockItem@66(VAR Item@1000 : Record 27);
+    BEGIN
+      WITH Item DO BEGIN
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockTransferLine@68(VAR TransferLine@1000 : Record 5741;ItemNo@1001 : Code[20];Qty@1002 : Decimal);
+    BEGIN
+      WITH TransferLine DO BEGIN
+        INIT;
+        "Document No." := LibraryUtility.GenerateGUID;
+        "Transfer-from Code" := LibraryUtility.GenerateGUID;
+        "Item No." := ItemNo;
+        "Variant Code" := LibraryUtility.GenerateGUID;
+        Quantity := Qty;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockItemJournalLine@69(VAR ItemJournalLine@1000 : Record 83;EntryType@1001 : Option;ItemNo@1002 : Code[20];VariantCode@1003 : Code[10];LocationCode@1004 : Code[10];Qty@1005 : Decimal);
+    BEGIN
+      WITH ItemJournalLine DO BEGIN
+        INIT;
+        "Entry Type" := EntryType;
+        "Item No." := ItemNo;
+        "Variant Code" := VariantCode;
+        "Location Code" := LocationCode;
+        Quantity := Qty;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockReservationEntry@71(VAR ReservationEntry@1000 : Record 337;SourceType@1001 : Integer;SourceID@1002 : Code[20];ItemNo@1003 : Code[20];VariantCode@1004 : Code[10];LocationCode@1005 : Code[10];Qty@1006 : Decimal);
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        INIT;
+        "Source Type" := SourceType;
+        "Source ID" := SourceID;
+        "Item No." := ItemNo;
+        "Variant Code" := VariantCode;
+        "Location Code" := LocationCode;
+        "Quantity (Base)" := Qty;
+        "Qty. to Handle (Base)" := Qty;
+        "Qty. to Invoice (Base)" := Qty;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockWarehouseShipment@72(VAR WarehouseShipmentHeader@1000 : Record 7320;SourceType@1007 : Integer;SourceNo@1006 : Code[20];ItemNo@1005 : Code[20];VariantCode@1004 : Code[10];LocationCode@1003 : Code[10];Qty@1002 : Decimal);
+    VAR
+      WarehouseShipmentLine@1001 : Record 7321;
+    BEGIN
+      WITH WarehouseShipmentHeader DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateGUID;
+        "Location Code" := LocationCode;
+        "Bin Code" := LibraryUtility.GenerateGUID;
+        INSERT;
+      END;
+
+      WITH WarehouseShipmentLine DO BEGIN
+        INIT;
+        "No." := WarehouseShipmentHeader."No.";
+        "Source Type" := SourceType;
+        "Source No." := SourceNo;
+        "Item No." := ItemNo;
+        "Variant Code" := VariantCode;
+        Quantity := Qty;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockWarehouseEntry@73(VAR WarehouseEntry@1000 : Record 7312;SourceType@1001 : Integer;SourceNo@1002 : Code[20];WhseDocType@1003 : Option;WhseDocNo@1004 : Code[20];BinCode@1005 : Code[20];Qty@1006 : Decimal);
+    BEGIN
+      WITH WarehouseEntry DO BEGIN
+        INIT;
+        "Entry No." := LibraryUtility.GetNewRecNo(WarehouseEntry,FIELDNO("Entry No."));
+        "Source Type" := SourceType;
+        "Source No." := SourceNo;
+        "Whse. Document Type" := WhseDocType;
+        "Whse. Document No." := WhseDocNo;
+        "Bin Code" := BinCode;
+        "Qty. (Base)" := Qty;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

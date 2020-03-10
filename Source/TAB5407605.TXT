@@ -1,0 +1,125 @@
+﻿OBJECT Table 5407605 In-Season Item Tracking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,TRACK;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR('Umbenennen nicht erlaubt.');
+             END;
+
+    CaptionML=[DEU=Artikelverfolgung;
+               ENU=In-Season Item Tracking];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Colour Code         ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour Code];
+                                                   Description=beterna FD 04.09.18 Code10 => Code35 }
+    { 4   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 5   ;   ;Is Branch           ;Boolean       ;CaptionML=[DEU=Filiale;
+                                                              ENU=Is Branch] }
+    { 6   ;   ;Year                ;Integer       ;CaptionML=[DEU=Jahr;
+                                                              ENU=Year];
+                                                   MinValue=0 }
+    { 7   ;   ;Calendar Week       ;Integer       ;CaptionML=[DEU=Kalenderwoche;
+                                                              ENU=Calendar Week];
+                                                   MinValue=1 }
+    { 8   ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 9   ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 10  ;   ;Inventory Modification;Decimal     ;CaptionML=[DEU=Bestandsveränderung;
+                                                              ENU=Inventory Modification];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 12  ;   ;Sales Quantity      ;Decimal       ;CaptionML=[DEU=Menge VK;
+                                                              ENU=Sales Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 18  ;   ;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Price (LCY)] }
+    { 19  ;   ;Purchase Quantity   ;Decimal       ;CaptionML=[DEU=Menge EK;
+                                                              ENU=Purchase Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 20  ;   ;Pos. Adjmt. Quantity;Decimal       ;CaptionML=[DEU=Menge Zugang;
+                                                              ENU=Pos. Adjmt. Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 21  ;   ;Neg. Adjmt. Quantity;Decimal       ;CaptionML=[DEU=Menge Abgang;
+                                                              ENU=Neg. Adjmt. Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 23  ;   ;Swimming Goods      ;Boolean       ;CaptionML=[DEU=Schwimmende Ware;
+                                                              ENU=Swimming Goods] }
+    { 24  ;   ;Transfer Receipt Qty.;Decimal      ;CaptionML=[DEU=Umlagerungszugänge;
+                                                              ENU=Transfer Receipt Qty.];
+                                                   DecimalPlaces=0:5 }
+    { 25  ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategorie;
+                                                              ENU=Item Category Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20 }
+    { 26  ;   ;Sales Quantity (IC) ;Decimal       ;CaptionML=[DEU=Menge VK (IC);
+                                                              ENU=Sales Quantity (IC)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=beterna FD 04.09.18 }
+    { 27  ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name];
+                                                   Description=beterna FD 04.09.18 }
+  }
+  KEYS
+  {
+    {    ;Item No.,Colour Code,Year,Calendar Week,Location Code,Company Name;
+                                                   SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Item No.,Colour Code,Year,Calendar Week,To Date,Is Branch;
+                                                   SumIndexFields=Sales Quantity,Sales Quantity (IC),Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Colour Code,Location Code,To Date;
+                                                   SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No;
+                                                   SQLIndex=Location Code,Item No.,Colour Code,To Date }
+    {    ;Item Category Code,Item No.,Colour Code,Year,Calendar Week,To Date,Is Branch;
+                                                   SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No;
+                                                   SQLIndex=Item No.,Item Category Code,Colour Code,Year,Calendar Week,To Date,Is Branch }
+    {    ;Item Category Code,Item No.,Year,Calendar Week,To Date,Is Branch;
+                                                   SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No;
+                                                   SQLIndex=Item No.,Item Category Code,Year,Calendar Week,To Date,Is Branch }
+    {    ;Item Category Code,Year,Calendar Week,To Date,Is Branch;
+                                                   SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Colour Code,To Date            ;SumIndexFields=Sales Quantity,Inventory Modification,Purchase Quantity,Pos. Adjmt. Quantity,Neg. Adjmt. Quantity,Transfer Receipt Qty.;
+                                                   KeyGroups=ML CZ 10.01.13 ArtBeo;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+      beterna FD 04.09.2018  - Merge JF/ML-Erweiterungen aus NAV2017
+                             - DataPerCompany wieder aktiviert
+    }
+    END.
+  }
+}
+

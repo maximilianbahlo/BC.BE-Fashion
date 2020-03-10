@@ -1,0 +1,185 @@
+﻿OBJECT Page 5232661 OUT RECADV
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT RECADV;
+               ENU=OUT RECADV];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5232662;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 5079243 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079242 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079241 ;2   ;Action    ;
+                      CaptionML=[DEU=&Exportiere in Datei;
+                                 ENU=&Export to file];
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OUTRECADVMgt_LC@5079200 : Codeunit 5232661;
+                                 Text001_L@5079201 : TextConst 'DEU=Soll OUT RECADV %1 als Datei exportiert werden?;ENU=Should OUT RECADV %1 be exported to file?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,"No.") THEN BEGIN
+                                   OUTRECADVMgt_LC.AddRECADVToGlobalTempRec(Rec);
+                                   OUTRECADVMgt_LC.ExportGlobalTempRecToFile;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079237;2;Group     ;
+                GroupType=Group }
+
+    { 5079202;3;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;3;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;3;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Creation Time" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="File created" }
+
+    { 5079207;3;Field     ;
+                SourceExpr="File Creation Date" }
+
+    { 5079208;3;Field     ;
+                SourceExpr="File Creation Time" }
+
+    { 5079209;3;Field     ;
+                SourceExpr="File Name" }
+
+    { 5079210;3;Field     ;
+                SourceExpr="Event No." }
+
+    { 5079236;2;Group     ;
+                GroupType=Group }
+
+    { 5079211;3;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Source No." }
+
+    { 5079213;3;Field     ;
+                SourceExpr="Record Key" }
+
+    { 5079214;3;Field     ;
+                SourceExpr="Message Name" }
+
+    { 5079215;3;Field     ;
+                SourceExpr="Message Version" }
+
+    { 5079216;3;Field     ;
+                SourceExpr="Message Release" }
+
+    { 5079217;3;Field     ;
+                SourceExpr="ID Receiver" }
+
+    { 5079218;3;Field     ;
+                SourceExpr="ID Sender" }
+
+    { 5079219;3;Field     ;
+                SourceExpr="Difference in Quantity" }
+
+    { 5079235;2;Group     ;
+                GroupType=Group }
+
+    { 5079220;1;Group     ;
+                Name=Header Data 1;
+                CaptionML=[DEU=Kopfdaten 1;
+                           ENU=Header Data 1];
+                GroupType=Group }
+
+    { 5079238;2;Group     ;
+                GroupType=Group }
+
+    { 5079221;3;Field     ;
+                SourceExpr="Receipt Date" }
+
+    { 5079222;3;Field     ;
+                SourceExpr="Shipment No." }
+
+    { 5079223;3;Field     ;
+                SourceExpr="Despatch Advice Date" }
+
+    { 5079224;3;Field     ;
+                SourceExpr="Order No." }
+
+    { 5079225;3;Field     ;
+                SourceExpr="Order Date" }
+
+    { 5079226;3;Field     ;
+                SourceExpr="Purchasing Dept. Code" }
+
+    { 5079227;3;Field     ;
+                SourceExpr="Contact Customer" }
+
+    { 5079239;2;Group     ;
+                GroupType=Group }
+
+    { 5079228;3;Field     ;
+                SourceExpr="ILN Vendor" }
+
+    { 5079229;3;Field     ;
+                SourceExpr="ILN Customer" }
+
+    { 5079230;3;Field     ;
+                SourceExpr="ILN Invoice Recipient" }
+
+    { 5079231;3;Field     ;
+                SourceExpr="ILN Consignee" }
+
+    { 5079232;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079233;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079234;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 20.03.15 aus Pohland übernommen
+    }
+    END.
+  }
+}
+

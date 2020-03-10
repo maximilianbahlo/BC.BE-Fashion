@@ -1,0 +1,23 @@
+﻿OBJECT Page 5407851 P5407851 SAL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table2000000026;
+  }
+  CONTROLS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

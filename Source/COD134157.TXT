@@ -1,0 +1,291 @@
+﻿OBJECT Codeunit 134157 ERM Posting Rounding
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Posting] [Rounding]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1003 : Codeunit 131300;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryPurchase@1002 : Codeunit 130512;
+      LibraryTestInitialize@1001 : Codeunit 132250;
+      Assert@1004 : Codeunit 130000;
+      IsInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE NOVATFCYPurchaseInvoiceWithPositiveAndNegativeLineAmounts@3();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      GLEntry@1001 : Record 17;
+      GLAccountNo@1002 : ARRAY [4] OF Code[20];
+      DocumentNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO 268735] Posting of a purchase invoice with NO VAT, currency, several G/L Accounts with positive and negative lines having zero balance on one of the G/L Accounts
+      Initialize;
+
+      // [GIVEN] Purchase invoice with NO VAT, currency, several G/L Accounts with positive and negative lines having zero balance on GLAccount "A"
+      CreatePurchaseInvoice_TFS268735(PurchaseHeader,GLAccountNo);
+
+      // [WHEN] Post the document
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The document has been posted and GLEntry.Amount = 0 for the "A" GLAccount
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      Assert.RecordCount(GLEntry,5);
+
+      VerifyGLEntry(DocumentNo,GLAccountNo[1],19645.33);
+      VerifyGLEntry(DocumentNo,GLAccountNo[2],10025.89);
+      VerifyGLEntry(DocumentNo,GLAccountNo[3],0);
+      VerifyGLEntry(DocumentNo,GLAccountNo[4],5477.46);
+      VerifyGLEntry(DocumentNo,GetVendorPayablesAccountNo(PurchaseHeader."Vendor Posting Group"),-35148.68);
+    END;
+
+    [Test]
+    PROCEDURE NOVATFCYSalesInvoiceWithPositiveAndNegativeLineAmounts@2();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLEntry@1001 : Record 17;
+      GLAccountNo@1002 : ARRAY [4] OF Code[20];
+      DocumentNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO 268735] Posting of a sales invoice with NO VAT, currency, several G/L Accounts with positive and negative lines having zero balance on one of the G/L Accounts
+      Initialize;
+
+      // [GIVEN] Sales invoice with NO VAT, currency, several G/L Accounts with positive and negative lines having zero balance on GLAccount "A"
+      CreateSalesInvoice_TFS268735(SalesHeader,GLAccountNo);
+
+      // [WHEN] Post the document
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] The document has been posted and GLEntry.Amount = 0 for the "A" GLAccount
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      Assert.RecordCount(GLEntry,5);
+
+      VerifyGLEntry(DocumentNo,GLAccountNo[1],-19645.33);
+      VerifyGLEntry(DocumentNo,GLAccountNo[2],-10025.89);
+      VerifyGLEntry(DocumentNo,GLAccountNo[3],0);
+      VerifyGLEntry(DocumentNo,GLAccountNo[4],-5477.46);
+      VerifyGLEntry(DocumentNo,GetCustomerReceivablesAccountNo(SalesHeader."Customer Posting Group"),35148.68);
+    END;
+
+    [Test]
+    PROCEDURE InvoicePostBuffer_Update_ZeroRounding@9();
+    VAR
+      TempInvoicePostBuffer@1000 : TEMPORARY Record 49;
+      TempInvoicePostBuffer2@1003 : TEMPORARY Record 49;
+      InvDefLineNo@1002 : Integer;
+      DeferralLineNo@1001 : Integer;
+    BEGIN
+      // [FEATURE] [UT] [Invoice Post. Buffer]
+      // [SCENARIO 268735] TAB 49 "Invoice Post. Buffer".Update() in case of zero rounding for the paired field (i.e. "Amount" = 0, "Amount (ACY)" <> 0)
+      MockTempInvoicePostBuffer(TempInvoicePostBuffer,0,0,0,0,0,0);
+
+      MockTempInvoicePostBuffer(TempInvoicePostBuffer2,1,0,1,0,1,0);
+      TempInvoicePostBuffer.Update(TempInvoicePostBuffer2,InvDefLineNo,DeferralLineNo);
+      VerifyInvoicePostBufferZeroAmounts(TempInvoicePostBuffer);
+
+      TempInvoicePostBuffer2.DELETE;
+      MockTempInvoicePostBuffer(TempInvoicePostBuffer2,0,1,0,1,0,1);
+      TempInvoicePostBuffer.Update(TempInvoicePostBuffer2,InvDefLineNo,DeferralLineNo);
+      VerifyInvoicePostBufferZeroAmounts(TempInvoicePostBuffer);
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Posting Rounding");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Posting Rounding");
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+
+      IsInitialized := TRUE;
+      COMMIT;
+
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Posting Rounding");
+    END;
+
+    LOCAL PROCEDURE PrepareAmounts_TFS268735@4(VAR Amounts@1000 : ARRAY [9] OF Decimal;VAR CurrencyExchRate@1001 : Decimal);
+    BEGIN
+      Amounts[1] := 5075;
+      Amounts[2] := 2590;
+      Amounts[3] := 1415;
+      Amounts[4] := -5075;
+      Amounts[5] := -2590;
+      Amounts[6] := -1415;
+      Amounts[7] := 5075;
+      Amounts[8] := 2590;
+      Amounts[9] := 1415;
+      CurrencyExchRate := 0.25833118;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoice_TFS268735@17(VAR PurchaseHeader@1000 : Record 38;VAR GLAccountNo@1002 : ARRAY [4] OF Code[20]);
+    VAR
+      VATPostingSetup@1003 : Record 325;
+      VendorNo@1001 : Code[20];
+      CurrencyCode@1005 : Code[10];
+      CurrExchRate@1007 : Decimal;
+      Amounts@1006 : ARRAY [9] OF Decimal;
+      i@1004 : Integer;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,0);
+      VendorNo := LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group");
+      FOR i := 1 TO ARRAYLEN(GLAccountNo) DO
+        GLAccountNo[i] := LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,0);
+      PrepareAmounts_TFS268735(Amounts,CurrExchRate);
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(WORKDATE,CurrExchRate,1);
+
+      CreatePurchaseHeader(PurchaseHeader,VendorNo,CurrencyCode);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[1],Amounts[1]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[2],Amounts[2]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[3],Amounts[3]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[1],Amounts[4]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[2],Amounts[5]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[3],Amounts[6]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[1],Amounts[7]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[2],Amounts[8]);
+      CreatePurchaseLine(PurchaseHeader,GLAccountNo[4],Amounts[9]);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoice_TFS268735@5(VAR SalesHeader@1000 : Record 36;VAR GLAccountNo@1002 : ARRAY [4] OF Code[20]);
+    VAR
+      VATPostingSetup@1003 : Record 325;
+      CustomerNo@1001 : Code[20];
+      CurrencyCode@1005 : Code[10];
+      CurrExchRate@1007 : Decimal;
+      Amounts@1006 : ARRAY [9] OF Decimal;
+      i@1004 : Integer;
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup,0);
+      CustomerNo := LibrarySales.CreateCustomerWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group");
+      FOR i := 1 TO ARRAYLEN(GLAccountNo) DO
+        GLAccountNo[i] := LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,0);
+      PrepareAmounts_TFS268735(Amounts,CurrExchRate);
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(WORKDATE,CurrExchRate,1);
+
+      CreateSalesHeader(SalesHeader,CustomerNo,CurrencyCode);
+      CreateSalesLine(SalesHeader,GLAccountNo[1],Amounts[1]);
+      CreateSalesLine(SalesHeader,GLAccountNo[2],Amounts[2]);
+      CreateSalesLine(SalesHeader,GLAccountNo[3],Amounts[3]);
+      CreateSalesLine(SalesHeader,GLAccountNo[1],Amounts[4]);
+      CreateSalesLine(SalesHeader,GLAccountNo[2],Amounts[5]);
+      CreateSalesLine(SalesHeader,GLAccountNo[3],Amounts[6]);
+      CreateSalesLine(SalesHeader,GLAccountNo[1],Amounts[7]);
+      CreateSalesLine(SalesHeader,GLAccountNo[2],Amounts[8]);
+      CreateSalesLine(SalesHeader,GLAccountNo[4],Amounts[9]);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetup@23(VAR VATPostingSetup@1000 : Record 325;VATRate@1001 : Decimal);
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATRate);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeader@7(VAR PurchaseHeader@1000 : Record 38;VendorNo@1001 : Code[20];CurrencyCode@1002 : Code[10]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,VendorNo);
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@10(PurchaseHeader@1000 : Record 38;GLAccountNo@1002 : Code[20];DirectUnitCost@1003 : Decimal);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccountNo,1);
+      PurchaseLine.VALIDATE("Direct Unit Cost",DirectUnitCost);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@8(VAR SalesHeader@1000 : Record 36;CustomerNo@1001 : Code[20];CurrencyCode@1002 : Code[10]);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CustomerNo);
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@6(SalesHeader@1000 : Record 36;GLAccountNo@1002 : Code[20];UnitPrice@1003 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccountNo,1);
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE MockTempInvoicePostBuffer@19(VAR TempInvoicePostBuffer@1000 : TEMPORARY Record 49;NewAmount@1001 : Decimal;NewAmountACY@1002 : Decimal;NewVATAmount@1003 : Decimal;NewVATAmountACY@1004 : Decimal;NewVATBaseAmount@1005 : Decimal;NewVATBaseAmountACY@1006 : Decimal);
+    BEGIN
+      WITH TempInvoicePostBuffer DO BEGIN
+        INIT;
+        Amount := NewAmount;
+        "Amount (ACY)" := NewAmountACY;
+        "VAT Amount" := NewVATAmount;
+        "VAT Amount (ACY)" := NewVATAmountACY;
+        "VAT Base Amount" := NewVATBaseAmount;
+        "VAT Base Amount (ACY)" := NewVATBaseAmountACY;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetVendorPayablesAccountNo@53(VendorPostingGroupCode@1001 : Code[20]) : Code[20];
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+    BEGIN
+      VendorPostingGroup.GET(VendorPostingGroupCode);
+      EXIT(VendorPostingGroup."Payables Account");
+    END;
+
+    LOCAL PROCEDURE GetCustomerReceivablesAccountNo@12(CustomerPostingGroupCode@1001 : Code[20]) : Code[20];
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      CustomerPostingGroup.GET(CustomerPostingGroupCode);
+      EXIT(CustomerPostingGroup."Receivables Account");
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@34(DocumentNo@1001 : Code[20];GLAccountNo@1002 : Code[20];ExpectedAmount@1003 : Decimal);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      WITH GLEntry DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        SETRANGE("G/L Account No.",GLAccountNo);
+        FINDFIRST;
+        TESTFIELD(Amount,ExpectedAmount);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyInvoicePostBufferZeroAmounts@15(InvoicePostBuffer@1000 : Record 49);
+    BEGIN
+      WITH InvoicePostBuffer DO BEGIN
+        TESTFIELD(Amount,0);
+        TESTFIELD("Amount (ACY)",0);
+        TESTFIELD("VAT Amount",0);
+        TESTFIELD("VAT Amount (ACY)",0);
+        TESTFIELD("VAT Base Amount",0);
+        TESTFIELD("VAT Base Amount (ACY)",0);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

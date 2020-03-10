@@ -1,0 +1,155 @@
+﻿OBJECT Codeunit 5138710 BOM Component Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.08.19;
+    Time=12:51:19;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE VerifyFashionAttributes_FN@5079201(VAR BOMComponent_PT@5079200 : Record 90;CalledByFieldNo_P@5079201 : Integer);
+    VAR
+      ItemVariant_LT@5079202 : Record 5401;
+      ColoursAssigned_LT@5079203 : Record 5079216;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB90
+
+      // Fashion BEDAV USC 27.07.15...
+      CASE TRUE OF
+        // Component Item
+        CalledByFieldNo_P IN [BOMComponent_PT.FIELDNO("Variant Code")] : BEGIN
+          IF BOMComponent_PT."Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET(BOMComponent_PT."No.",BOMComponent_PT."Variant Code");
+            BOMComponent_PT."Comp. Size Run":= ItemVariant_LT."Size Run";
+            BOMComponent_PT."Comp. Size":= ItemVariant_LT.Size;
+            BOMComponent_PT."Comp. Colour" := ItemVariant_LT.Colour;
+          END ELSE BEGIN
+            BOMComponent_PT.VALIDATE("Comp. Size Run",'');
+            BOMComponent_PT.VALIDATE("Comp. Size",'');
+            BOMComponent_PT.VALIDATE("Comp. Colour",'');
+          END;
+        END;
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Comp. Size Run")) OR
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Comp. Size")) OR
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Comp. Colour")) : BEGIN
+          IF (BOMComponent_PT."Comp. Size Run" <> '') AND (BOMComponent_PT."Comp. Size" <> '') AND (BOMComponent_PT."Comp. Colour" <> '') THEN BEGIN
+            GetItemVariant_FN(ItemVariant_LT,
+                              BOMComponent_PT."No.",
+                              BOMComponent_PT."Comp. Size Run",
+                              BOMComponent_PT."Comp. Size",
+                              BOMComponent_PT."Comp. Colour",
+                              TRUE);
+            IF ItemVariant_LT.Code <> BOMComponent_PT."Variant Code" THEN
+              BOMComponent_PT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF BOMComponent_PT."Variant Code" <> '' THEN
+              BOMComponent_PT.VALIDATE("Variant Code",'');
+
+          IF CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Comp. Colour") THEN BEGIN
+            IF BOMComponent_PT."Comp. Colour" <> '' THEN BEGIN
+              ColoursAssigned_LT.GET(BOMComponent_PT."No.",BOMComponent_PT."Comp. Colour");
+              // BOMComponent_PT."Colour Description" := ColoursAssigned_LT."Colour Text";
+            END ELSE BEGIN
+              // BOMComponent_PT."Colour Description" := '';
+            END;
+          END;
+        END;
+
+        // Source Item
+        CalledByFieldNo_P IN [BOMComponent_PT.FIELDNO("Parent Variant Code")] : BEGIN
+          IF BOMComponent_PT."Parent Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET(BOMComponent_PT."Parent Item No.",BOMComponent_PT."Parent Variant Code");
+            BOMComponent_PT."Parent Size Run" := ItemVariant_LT."Size Run";
+            BOMComponent_PT."Parent Size" := ItemVariant_LT.Size;
+            BOMComponent_PT."Parent Colour" := ItemVariant_LT.Colour;
+          END ELSE BEGIN
+            BOMComponent_PT.VALIDATE("Parent Size Run",'');
+            BOMComponent_PT.VALIDATE("Parent Size",'');
+            BOMComponent_PT.VALIDATE("Parent Colour",'');
+          END;
+        END;
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Parent Size Run")) OR
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Parent Size")) OR
+        (CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Parent Colour")) : BEGIN
+          IF (BOMComponent_PT."Parent Size Run" <> '') AND (BOMComponent_PT."Parent Size" <> '') AND (BOMComponent_PT."Parent Colour" <> '') THEN BEGIN
+            GetItemVariant_FN(ItemVariant_LT,
+                              BOMComponent_PT."Parent Item No.",
+                              BOMComponent_PT."Parent Size Run",
+                              BOMComponent_PT."Parent Size",
+                              BOMComponent_PT."Parent Colour",
+                              TRUE);
+            IF ItemVariant_LT.Code <> BOMComponent_PT."Parent Variant Code" THEN
+              BOMComponent_PT.VALIDATE("Parent Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF BOMComponent_PT."Parent Variant Code" <> '' THEN
+              BOMComponent_PT.VALIDATE("Parent Variant Code",'');
+
+          IF CalledByFieldNo_P = BOMComponent_PT.FIELDNO("Parent Colour") THEN BEGIN
+            IF BOMComponent_PT."Parent Colour" <> '' THEN BEGIN
+              ColoursAssigned_LT.GET(BOMComponent_PT."Parent Item No.",BOMComponent_PT."Parent Colour");
+              // BOMComponent_PT."Parent Colour Description" := ColoursAssigned_LT."Colour Text";
+            END ELSE BEGIN
+              // BOMComponent_PT."Parent Colour Description" := '';
+            END;
+          END;
+        END;
+      END;
+      // ...Fashion BEDAV USC 27.07.15
+    END;
+
+    PROCEDURE GetItemVariant_FN@5079202(VAR ItemVariant_PT@5079204 : Record 5401;ItemNo_P@5079200 : Code[20];SizeRunCode_P@5079201 : Code[10];SizeCode_P@5079203 : Code[10];ColourCode_P@5079202 : Code[35];ThrowError_P@5079205 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB90
+
+      // Fashion BEDAV USC 27.07.15...
+      // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+      // ...Fashion BEDAV USC 27.07.15
+    END;
+
+    PROCEDURE SetBOMComponent_FN@5079200(VAR BOMComponent_PT@5079200 : Record 90;Item_PT@5079201 : Record 27);
+    BEGIN
+      // beterna KWE 08.08.2019
+      // Übernommen aus TAB90 CopyFromItem().
+      BOMComponent_PT."No. 2" := Item_PT."No. 2";  // Fashion BEDAV USC 27.07.15
+    END;
+
+    BEGIN
+    {
+      beterna KWE 26.07.2019 - angelegt
+      beterna KWE 08.08.2019 - SetBOMComponent_FN() angelegt
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,FN11.02,NOS,TB,EWB;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     UsageCategory=Lists;
     AdditionalSearchTermsML=[DEU=Produkt,Fertigerzeugnisse,Komponente,Rohmaterial,Montageartikel;
                              ENU=product,finished good,component,raw material,assembly item];
-    CardPageID=Item Card;
+    CardPageID=Fashion Item Card;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und Rabatte,Genehmigung anfordern,Periodische Aktivitäten,Lager,Attribute;
                                 ENU=New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes];
@@ -35,6 +35,7 @@
                    SocialListeningSetupVisible := GET AND "Show on Customers" AND "Accept License Agreement" AND ("Solution ID" <> '');
                  IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
                  SetWorkflowManagementEnabledState;
+                 CurrPage.AttachmentPreviewPart.PAGE.SetFlowFilterMode(TRUE); // Fashion beterna DAN 27.07.17
                  IsOnPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                END;
 
@@ -88,6 +89,11 @@
 
                            SetWorkflowManagementEnabledState;
 
+                           // Fashion beterna DAN 27.07.17..
+                           CALCFIELDS("No. of Colours");
+                           ShowColourPicture_G := "No. of Colours" <> 0;
+                           // ..Fashion beterna DAN 27.07.17
+
                            // Contextual Power BI FactBox: send data to filter the report in the FactBox
                            CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE,PowerBIVisible);
                          END;
@@ -100,6 +106,24 @@
                       CaptionML=[DEU=Artikel;
                                  ENU=Item];
                       Image=DataEntry }
+      { 5079300 ;2   ;Action    ;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Fashion...
+                                 CASE "Item Type" OF
+                                   "Item Type"::Production :
+                                     PAGE.RUN(PAGE::"Model Card",Rec);
+                                 ELSE
+                                   PAGE.RUN(PAGE::"Fashion Item Card",Rec);
+                                 END;
+                                 // ...Fashion
+                               END;
+                                }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=&Einheiten;
                                  ENU=&Units of Measure];
@@ -205,6 +229,35 @@
                       RunObject=Page 5401;
                       RunPageLink=Item No.=FIELD(No.);
                       Image=ItemVariant }
+      { 5079200 ;2   ;Action    ;
+                      Name=AdvancedTexts;
+                      CaptionML=[DEU=Textbausteine;
+                                 ENU=Advanced Texts];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=Text;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079200 : RecordRef;
+                                 AdvancedTextMgt_LC@5079201 : Codeunit 5232600;
+                               BEGIN
+                                 // Fashion TB
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR,TRUE);
+                               END;
+                                }
+      { 5079233 ;2   ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      RunObject=Page 346;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=Picture }
       { 500     ;2   ;Action    ;
                       CaptionML=[DEU=Ersat&zartikel;
                                  ENU=Substituti&ons];
@@ -248,6 +301,7 @@
                       RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
                       RunPageLink=Table Name=CONST(Item),
                                   No.=FIELD(No.);
+                      Visible=FALSE;
                       Image=Text;
                       Scope=Repeater }
       { 27      ;2   ;Action    ;
@@ -355,6 +409,80 @@
                       Image=PhysicalInventoryLedger;
                       PromotedCategory=Category5;
                       Scope=Repeater }
+      { 5079221 ;3   ;Action    ;
+                      CaptionML=[DEU=&Reservierungsposten;
+                                 ENU=&Reservation Entries];
+                      RunObject=Page 497;
+                      RunPageView=SORTING(Item No.,Variant Code,Location Code,Reservation Status);
+                      RunPageLink=Reservation Status=CONST(Reservation),
+                                  Item No.=FIELD(No.);
+                      Image=ReservationLedger }
+      { 5079219 ;3   ;Action    ;
+                      CaptionML=[DEU=&Inventurposten;
+                                 ENU=&Phys. Inventory Ledger Entries];
+                      RunObject=Page 390;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=PhysicalInventoryLedger }
+      { 5079217 ;3   ;Action    ;
+                      CaptionML=[DEU=&Wertposten;
+                                 ENU=&Value Entries];
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 5079213 ;3   ;Action    ;
+                      CaptionML=[DEU=VK-Lagerwertposten;
+                                 ENU=Stock Value Entry];
+                      Description=FN;
+                      RunObject=Page 5232589;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=CostLedger }
+      { 5079212 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel&verfolgungsposten;
+                                 ENU=Item &Tracking Entries];
+                      Image=ItemTrackingLedger;
+                      OnAction=VAR
+                                 ItemTrackingDocMgt@1000 : Codeunit 6503;
+                               BEGIN
+                                 ItemTrackingDocMgt.ShowItemTrackingForMasterData(3,'',"No.",'','','','');
+                               END;
+                                }
+      { 5079211 ;3   ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      RunObject=Page 7318;
+                      RunPageView=SORTING(Item No.,Bin Code,Location Code,Variant Code,Unit of Measure Code,Lot No.,Serial No.,Entry Type,Dedicated);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=BinLedger }
+      { 5079210 ;3   ;Action    ;
+                      CaptionML=[DEU=Abschriftenposten;
+                                 ENU=Deducer Entries];
+                      RunObject=Page 5232624;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 5079209 ;3   ;Action    ;
+                      CaptionML=[DEU=Prämienposten;
+                                 ENU=Sales Bonus Entries];
+                      RunObject=Page 5079349;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=EntriesList }
+      { 5079207 ;3   ;Action    ;
+                      CaptionML=[DEU=Korrekturposten;
+                                 ENU=Correction Entries];
+                      RunObject=Page 5232556;
+                      RunPageView=SORTING(Item No.,Correction Done);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=EntriesList }
+      { 5079201 ;3   ;Action    ;
+                      CaptionML=[DEU=NOS Abverkaufsposten zum Nachsortieren;
+                                 ENU=NOS Sales Entry to Replenish];
+                      RunObject=Page 5079365;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=EntriesList }
       { 77      ;3   ;Action    ;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
@@ -661,6 +789,17 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 794;
                       Image=AdjustItemCost }
+      { 5079237 ;1   ;Action    ;
+                      CaptionML=[DEU=Manuelle Umschichtung;
+                                 ENU=Manual Restocking];
+                      Image=TransferToLines;
+                      OnAction=VAR
+                                 InventoryMatrixRestacking_LP@5079200 : Page 5407804;
+                               BEGIN
+                                 InventoryMatrixRestacking_LP.SETRECORD(Rec);
+                                 InventoryMatrixRestacking_LP.RUN;
+                               END;
+                                }
       { 147     ;1   ;Action    ;
                       Name=ApplyTemplate;
                       Ellipsis=Yes;
@@ -1057,7 +1196,12 @@
                       CaptionML=[DEU=Verfügbarkeit;
                                  ENU=Availability];
                       Image=Item }
-      { 73      ;2   ;Action    ;
+      { 5079301 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Bestand;
+                                 ENU=Inventory];
+                      Description=FN;
+                      Image=Inventory }
+      { 73      ;3   ;Action    ;
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=&Artikel nach Lagerort;
                                  ENU=Items b&y Location];
@@ -1067,6 +1211,35 @@
                       Image=ItemAvailbyLoc;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"Items by Location",Rec);
+                               END;
+                                }
+      { 5079302 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel nach Farben und Größen;
+                                 ENU=Items b&y colours and sizes];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=ItemTrackingLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 InventoryMatrix_LP@1119402000 : Page 5079316;
+                               BEGIN
+                                 CLEAR(InventoryMatrix_LP);
+                                 InventoryMatrix_LP.SetItemNoFilter("No.");
+                                 InventoryMatrix_LP.RUNMODAL;
+                               END;
+                                }
+      { 5079229 ;3   ;Action    ;
+                      CaptionML=[DEU=Erweiterte Bestandsauskunft;
+                                 ENU=Advanced Inventory Information];
+                      Promoted=Yes;
+                      Image=ItemTracing;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AdvancedInventoryInformation_LP@5079200 : Page 5232691;
+                               BEGIN
+                                 CLEAR(AdvancedInventoryInformation_LP);
+                                 AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                                 AdvancedInventoryInformation_LP.RUN;
                                END;
                                 }
       { 79      ;2   ;ActionGroup;
@@ -1098,7 +1271,7 @@
                                   Location Filter=FIELD(Location Filter),
                                   Drop Shipment Filter=FIELD(Drop Shipment Filter),
                                   Variant Filter=FIELD(Variant Filter);
-                      Image=Period }
+                      Image=ItemAvailabilitybyPeriod }
       { 80      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
@@ -1112,7 +1285,7 @@
                                   Location Filter=FIELD(Location Filter),
                                   Drop Shipment Filter=FIELD(Drop Shipment Filter),
                                   Variant Filter=FIELD(Variant Filter);
-                      Image=ItemVariant }
+                      Image=ItemAvailability }
       { 78      ;3   ;Action    ;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
@@ -1126,7 +1299,7 @@
                                   Location Filter=FIELD(Location Filter),
                                   Drop Shipment Filter=FIELD(Drop Shipment Filter),
                                   Variant Filter=FIELD(Variant Filter);
-                      Image=Warehouse }
+                      Image=ItemAvailbyLoc }
       { 13      ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
@@ -1147,6 +1320,27 @@
                       Image=Timeline;
                       OnAction=BEGIN
                                  ShowTimelineFromItem(Rec);
+                               END;
+                                }
+      { 5079303 ;3   ;Action    ;
+                      CaptionML=[DEU=Kalkuliert;
+                                 ENU=Calculated];
+                      Description=FN;
+                      RunObject=Page 5079307;
+                      RunPageView=SORTING(Item No.,Colour Code);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ItemAvailability }
+      { 5079304 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikelverfügbarkeitsmatrix;
+                                 ENU=Item Availibilitymatrix];
+                      Description=FN;
+                      Image=Reconcile;
+                      OnAction=VAR
+                                 ItemAvailabilityMatrix_LP@1119402000 : Page 5232545;
+                               BEGIN
+                                 CLEAR(ItemAvailabilityMatrix_LP);
+                                 ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                                 ItemAvailabilityMatrix_LP.RUNMODAL;
                                END;
                                 }
       { 83      ;1   ;ActionGroup;
@@ -1368,6 +1562,38 @@
                                  CalculateStdCost.CalcItem("No.",FALSE);
                                END;
                                 }
+      { 5079235 ;3   ;Action    ;
+                      CaptionML=[DEU=&Reservierungsposten;
+                                 ENU=&Reservation Entries];
+                      RunObject=Page 497;
+                      RunPageView=SORTING(Item No.,Variant Code,Location Code,Reservation Status);
+                      RunPageLink=Reservation Status=CONST(Reservation),
+                                  Item No.=FIELD(No.);
+                      Image=ReservationLedger }
+      { 5079234 ;3   ;Action    ;
+                      CaptionML=[DEU=&Wertposten;
+                                 ENU=&Value Entries];
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 5079232 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel&verfolgungsposten;
+                                 ENU=Item &Tracking Entries];
+                      Image=ItemTrackingLedger;
+                      OnAction=VAR
+                                 ItemTrackingDocMgt@1000 : Codeunit 6503;
+                               BEGIN
+                                 ItemTrackingDocMgt.ShowItemTrackingForMasterData(3,'',"No.",'','','','');
+                               END;
+                                }
+      { 5079230 ;3   ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      RunObject=Page 7318;
+                      RunPageView=SORTING(Item No.,Bin Code,Location Code,Variant Code,Unit of Measure Code,Lot No.,Serial No.,Entry Type,Dedicated);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=BinLedger }
       { 85      ;2   ;ActionGroup;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
@@ -1379,7 +1605,9 @@
                       ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Statistics;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  ItemStatistics@1001 : Page 5827;
                                BEGIN
@@ -1699,13 +1927,18 @@
                 Name=Control1;
                 CaptionML=[DEU=Artikel;
                            ENU=Item];
-                GroupType=Repeater }
+                GroupType=Repeater;
+                FreezeColumnID=Description }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
                            ENU=Specifies the number of the item.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
+
+    { 5079251;2;Field     ;
+                SourceExpr="No. 2";
+                Visible=false }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
@@ -1760,37 +1993,12 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Production BOM No." }
 
-    { 101 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Produktionsbestellung an, in der der Artikel verwendet wird.;
-                           ENU=Specifies the number of the production routing that the item is used in.];
-                ApplicationArea=#Manufacturing;
-                SourceExpr="Routing No." }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Basiseinheit an, in der der Artikel gemessen wird, beispielsweise Stück, Kiste oder Palette. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
-                           ENU=Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Base Unit of Measure" }
-
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wo der Artikel im Lager zu finden ist. Dies dient nur Informationszwecken.;
                            ENU=Specifies where to find the item in the warehouse. This is informational only.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
-
-    { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie der Kostenfluss des Artikels erfasst ist und ob ein tatsächlicher oder budgetierter Wert gebucht und in der Kostenberechnung verwendet wird.;
-                           ENU=Specifies how the item's cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Costing Method";
-                Visible=FALSE }
-
-    { 122 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Einstandspreis des Artikels automatisch oder manuell reguliert wurde.;
-                           ENU=Specifies whether the item's unit cost has been adjusted, either automatically or manually.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Cost is Adjusted" }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandspreis an, der als Schätzung verwendet und zu einem späteren Zeitpunkt mit Abweichung angepasst wird. Er wird in der Regel in Montage oder Fertigung verwendet, wenn Kosten abweichen können.;
@@ -1832,52 +2040,11 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Unit Price" }
 
-    { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Verknüpfungen zwischen den Geschäftstransaktionen, die für den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um Beträge für diese Artikelart zu gruppieren.;
-                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Inventory Posting Group";
-                Visible=FALSE }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
-                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
-                ApplicationArea=#Suite;
-                SourceExpr="Gen. Prod. Posting Group";
-                Visible=FALSE }
-
-    { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an. Verknüpft Geschäftstransaktionen für den Artikel, die Ressource oder den Betrag im Hauptbuch mit der Finanzbuchhaltung, um die MwSt.-Beträge zu erfassen, die sich aus dem Handel mit dem betreffenden Datensatz ergeben.;
-                           ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE }
-
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Artikelgruppencode an, der als Kriterium verwendet werden kann, um einen Rabatt zu gewähren, wenn der Artikel an einen bestimmten Debitor verkauft wird.;
                            ENU=Specifies an item group code that can be used as a criterion to grant a discount when the item is sold to a certain customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Disc. Group";
-                Visible=FALSE }
-
-    { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Kreditors an, der diesen Artikel standardmäßig liefert.;
-                           ENU=Specifies the vendor code of who supplies this item by default.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Vendor No." }
-
-    { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
-                           ENU=Specifies the number that the vendor uses for this item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Vendor Item No.";
-                Visible=FALSE }
-
-    { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für die Zollposition des Artikels an.;
-                           ENU=Specifies a code for the item's tariff number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Tariff No.";
                 Visible=FALSE }
 
     { 71  ;2   ;Field     ;
@@ -1900,12 +2067,73 @@
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
-    { 1102601000;2;Field  ;
-                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
-                           ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
+    { 101 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Produktionsbestellung an, in der der Artikel verwendet wird.;
+                           ENU=Specifies the number of the production routing that the item is used in.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Routing No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Basiseinheit an, in der der Artikel gemessen wird, beispielsweise Stück, Kiste oder Palette. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Base Unit of Measure" }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Kostenfluss des Artikels erfasst ist und ob ein tatsächlicher oder budgetierter Wert gebucht und in der Kostenberechnung verwendet wird.;
+                           ENU=Specifies how the item's cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Item Category Code";
+                SourceExpr="Costing Method";
                 Visible=FALSE }
+
+    { 122 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Einstandspreis des Artikels automatisch oder manuell reguliert wurde.;
+                           ENU=Specifies whether the item's unit cost has been adjusted, either automatically or manually.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cost is Adjusted" }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Verknüpfungen zwischen den Geschäftstransaktionen, die für den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um Beträge für diese Artikelart zu gruppieren.;
+                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inventory Posting Group";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an. Verknüpft Geschäftstransaktionen für den Artikel, die Ressource oder den Betrag im Hauptbuch mit der Finanzbuchhaltung, um die MwSt.-Beträge zu erfassen, die sich aus dem Handel mit dem betreffenden Datensatz ergeben.;
+                           ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Zollposition des Artikels an.;
+                           ENU=Specifies a code for the item's tariff number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tariff No.";
+                Visible=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Country/Region of Origin Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Country/Region Purchased Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Gross Weight" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Net Weight" }
+
+    { 5079236;2;Field     ;
+                SourceExpr="No Check Unit Cost necessary" }
 
     { 1102601004;2;Field  ;
                 ToolTipML=[DEU=Gibt an, dass Transaktionen mit dem Artikel nicht gebucht werden können, z. B. weil sich der Artikel in Quarantäne befindet.;
@@ -1986,8 +2214,107 @@
                 SourceExpr="Default Deferral Template Code";
                 Importance=Additional }
 
+    { 5079231;2;Field     ;
+                SourceExpr="Description 2";
+                Visible=false }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Model Status";
+                Visible=false }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Division Description" }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Division }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Main Waregroup" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Main Waregroup Description" }
+
+    { 1102601000;2;Field  ;
+                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
+                           ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Category Code";
+                Visible=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Item Category Description" }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Kreditors an, der diesen Artikel standardmäßig liefert.;
+                           ENU=Specifies the vendor code of who supplies this item by default.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Vendor Name" }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE }
+
+    { 5079228;2;Field     ;
+                SourceExpr=Brand }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Brand Description" }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Collection }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Collection Description" }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Season }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 5079260;1;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5232583;
+                Visible=(NOT ShowColourPicture_G);
+                PartType=Page }
+
+    { 5079208;1;Part      ;
+                Name=AttachmentPreviewPart;
+                CaptionML=[DEU=Vorschaubild;
+                           ENU=Preview];
+                SubPageLink=Item Filter=FIELD(Item No.),
+                            Colour Filter=FIELD(Colour Code);
+                PagePartID=Page5232588;
+                ProviderID=5079206;
+                Visible=ShowColourPicture_G;
+                PartType=Page }
+
+    { 5079261;1;Part      ;
+                SubPageLink=No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Filter=FIELD(Global Dimension 1 Filter),
+                            Location Filter=FIELD(Location Filter),
+                            Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                            Bin Filter=FIELD(Bin Filter),
+                            Variant Filter=FIELD(Variant Filter),
+                            Lot No. Filter=FIELD(Lot No. Filter),
+                            Serial No. Filter=FIELD(Serial No. Filter);
+                PagePartID=Page5232584;
+                PartType=Page }
+
+    { 5079206;1;Part      ;
+                SubPageLink=Item No.=FIELD(No.);
+                PagePartID=Page5232579;
+                Visible=TRUE;
+                PartType=Page }
 
     { 140 ;1   ;Part      ;
                 Name=Power BI Report FactBox;
@@ -2117,6 +2444,7 @@
       IsOnPhone@1002 : Boolean;
       RunOnTempRec@1027 : Boolean;
       EventFilter@1001 : Text;
+      ShowColourPicture_G@5079200 : Boolean;
       PowerBIVisible@1017 : Boolean;
       CanRequestApprovalForFlow@1019 : Boolean;
       CanCancelApprovalForFlow@1023 : Boolean;
@@ -2194,6 +2522,28 @@
       EnabledApprovalWorkflowsExist := WorkflowManagement.EnabledWorkflowExist(DATABASE::Item,EventFilter);
     END;
 
+    PROCEDURE GetSelectionFilterItemNo2_FN@5079200() : Text;
+    VAR
+      Item@5079201 : Record 27;
+      SelectionFilterManagement@5079202 : Codeunit 5079425;
+    BEGIN
+      // Fashion...
+      CurrPage.SETSELECTIONFILTER(Item);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForItemNo2_FN(Item));
+      // ...Fashion
+    END;
+
+    PROCEDURE GetSelectionFilterVendorItemNo_FN@5079201() : Text;
+    VAR
+      Item@5079201 : Record 27;
+      SelectionFilterManagement@5079202 : Codeunit 5079425;
+    BEGIN
+      // Fashion...
+      CurrPage.SETSELECTIONFILTER(Item);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForVendorItemNo_FN(Item));
+      // ...Fashion
+    END;
+
     LOCAL PROCEDURE ClearAttributesFilter@5();
     BEGIN
       CLEARMARKS;
@@ -2242,6 +2592,17 @@
     END;
 
     BEGIN
+    {
+      Fashion NOS (Page Action: NOS Abverkaufsposten zum Nachsortieren)
+      Fashion TB (Textbausteine)
+      BEDAV SF 20.03.15 Felder ein/aus
+      BEDAV LT 26.03.15 GetSelectionFilterItemNo2_FN
+      BEDAV CLI 17.12.15 GetSelectionFilterForVendorItemNo_FN
+      beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
+      beterna USC 04.09.17 #992 PageAction sortiert
+      beterna SFI 08.06.18 Ticket 1118 Feld eingeblendet "No Check Unit Cost necessary" Ticket 118
+      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement in Fkt. "GetSelectionFilterItemNo2_FN" und "GetSelectionFilterVendorItemNo_FN" geändert (COD46 -> COD5079425)
+    }
     END.
   }
 }

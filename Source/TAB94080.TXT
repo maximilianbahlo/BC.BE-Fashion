@@ -1,0 +1,49 @@
+﻿OBJECT Table 94080 UPG Gen.Jnl.Tempate OPplus 14
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP14.00,Upgrade Tool;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG Sachkonto OPplus 11;
+               ENU=UPG G/L Account OPplus 11];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Name                ;Code10        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   NotBlank=Yes }
+    { 5157803;;OPP No Batch Incrementing;Boolean  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Buchblatt nicht hochzählen;
+                                                              ENU=No Batch Incrementing];
+                                                   Description=EA }
+  }
+  KEYS
+  {
+    {    ;Name                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   All Modules
+                      - Update Functions
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

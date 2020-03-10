@@ -1,0 +1,41 @@
+﻿OBJECT XMLport 5138635 PLANUNG FREIER XML-PORT 2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5,FREI;
+  }
+  PROPERTIES
+  {
+    Format=Variable Text;
+    FileName=Planning_FSE;
+  }
+  ELEMENTS
+  {
+    { [{8EC109CB-137B-469C-997A-1E880913575E}];  ;Root                ;Element ;Text     }
+
+    { [{E9A693E0-36BB-496D-9592-3AE1F8DC1813}];1 ;StatisticEntry      ;Element ;Table   ;
+                                                  SourceTable=Table5138632 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

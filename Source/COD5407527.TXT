@@ -1,0 +1,369 @@
+﻿OBJECT Codeunit 5407527 Prepayment FN Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.07.19;
+    Time=11:37:16;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CalculateandPostPrepaymentsSO@1119402001(VAR WarehouseShipmentHeader_PT@1119402000 : Record 7320;AskQuestion_P@1119402001 : Boolean);
+    VAR
+      Text001_L@1119402002 : TextConst 'DEU=Vorauszahlung zu %1 % für Warenausgang %2 erstellen?;ENU=Post Prepayment %1 % for Whse. Document %2?';
+      Text002_L@1119402003 : TextConst 'DEU=Beleg wird erstellt...;ENU=Creation document...';
+      WarehouseShipmentHeader_LT@1119402019 : Record 7320;
+      PurchaseHeader_LT@1119402014 : Record 38;
+      SalesHeader_LT@1119402004 : Record 36;
+      SalesLine_LT@1119402007 : Record 37;
+      SalesLine2_LT@1119402008 : Record 37;
+      SalesLine3_LT@1119402013 : Record 37;
+      WarehouseShipmentLine_LT@1119402005 : Record 7321;
+      ReleaseSalesDocument_LC@1119402006 : Codeunit 414;
+      Text003_L@1119402009 : TextConst 'DEU=Der Warenausgang enthält mehrere VK-Belege. Dies ist nur für einen Warenausgang möglich!;ENU=Whse. Document contains more then one document. Prepayment only for one document possible!';
+      SalesPostPrepayments_LC@1119402015 : Codeunit 442;
+      ApprovalsMgmt_LC@5079200 : Codeunit 1535;
+      CommissionMgt_LC@5079203 : Codeunit 5079326;
+      CopyDocumentMgtFunctions_LC@5079202 : Codeunit 5138687;
+      ReleaseDocument_L@1119402010 : Boolean;
+      nextCounter_L@1119402012 : Integer;
+      Text005_L@1119402021 : TextConst 'DEU=Eine weitere Anzahlung zu diesem Beleg nicht möglich, da keine 100% Anzahlung zuvor erfolgte!;ENU=Prepayment not allowed!';
+      Window_L@5079201 : Dialog;
+      Selection_L@5079204 : Integer;
+      Text006_L@5079205 : TextConst 'DEU=&Buchen,Buchen und &drucken;ENU=&Post,Post and &Print';
+      Print_L@5079206 : Boolean;
+    BEGIN
+      WarehouseShipmentHeader_PT.TESTFIELD("Prepayment Necessary",TRUE);
+      WarehouseShipmentHeader_PT.TESTFIELD("Prepayment Invoice Posted",FALSE);
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+      WarehouseShipmentLine_LT.FINDFIRST;
+      WarehouseShipmentLine_LT.SETRANGE("Source Type",WarehouseShipmentLine_LT."Source Type");
+      WarehouseShipmentLine_LT.SETRANGE("Source Subtype",WarehouseShipmentLine_LT."Source Subtype");
+      WarehouseShipmentLine_LT.SETFILTER("Source No.",'<>%1',WarehouseShipmentLine_LT."Source No.");
+      IF NOT WarehouseShipmentLine_LT.ISEMPTY THEN
+        ERROR(Text003_L);
+
+      SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,WarehouseShipmentLine_LT."Source No.");
+      SalesHeader_LT.TESTFIELD("Prepayment %");
+      SalesHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      SalesHeader_LT.MODIFY;
+
+
+      IF AskQuestion_P THEN BEGIN
+        Selection_L := STRMENU(Text006_L,2);
+        IF Selection_L = 0 THEN
+          EXIT;
+
+        Print_L := Selection_L IN [2];
+      END;
+
+      //IF NOT CONFIRM(Text001_L,FALSE,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+      //  EXIT;
+
+      IF SalesHeader_LT.Status <> SalesHeader_LT.Status::Open THEN BEGIN
+        ReleaseDocument_L := TRUE;
+        ReleaseSalesDocument_LC.Reopen(SalesHeader_LT);
+      END ELSE
+        ReleaseDocument_L := FALSE;
+
+      Window_L.OPEN(Text002_L);
+
+      //Prepayment im kompletten Beleg zurücksetzen
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_LT."No.");
+      IF SalesLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IF SalesLine_LT."Prepayment %" <> 0 THEN BEGIN
+            IF SalesLine_LT."Prepmt. Amt. Inv." = 0 THEN BEGIN
+              SalesLine_LT.VALIDATE("Prepayment %",0);
+              SalesLine_LT.MODIFY;
+            END ELSE BEGIN
+              IF SalesLine_LT."Prepmt. Line Amount" <> SalesLine_LT."Prepmt. Amt. Inv." THEN
+                ERROR(Text005_L);
+            END;
+          END;
+        UNTIL SalesLine_LT.NEXT = 0;
+        nextCounter_L := SalesLine_LT."Line No." + 10000;
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+      IF WarehouseShipmentLine_LT.FIND('-') THEN
+        REPEAT
+          SalesLine_LT.GET(WarehouseShipmentLine_LT."Source Subtype",WarehouseShipmentLine_LT."Source No.",
+                           WarehouseShipmentLine_LT."Source Line No.");
+
+          IF SalesLine_LT."Outstanding Quantity" <> WarehouseShipmentLine_LT."Qty. Outstanding" THEN BEGIN
+            //Bei Teillieferung splitten
+            //neue Zeile mit Restmenge in Auftrag schreiben
+            SalesLine2_LT.INIT;
+            SalesLine2_LT.VALIDATE("Document Type",SalesLine_LT."Document Type");
+            SalesLine2_LT.VALIDATE("Document No.",SalesLine_LT."Document No.");
+            SalesLine2_LT."Line No." := nextCounter_L;
+            nextCounter_L += 10000;
+            SalesLine2_LT.VALIDATE(Type,SalesLine_LT.Type);
+            SalesLine2_LT.VALIDATE("No.",SalesLine_LT."No.");
+            SalesLine2_LT.VALIDATE("Variant Code",SalesLine_LT."Variant Code");
+            SalesLine2_LT.VALIDATE("Location Code",SalesLine_LT."Location Code");
+            SalesLine2_LT.VALIDATE("Unit of Measure Code",SalesLine_LT."Unit of Measure Code");
+            SalesLine2_LT.VALIDATE("Shipment Date",SalesLine_LT."Shipment Date");
+            SalesLine2_LT.VALIDATE(Quantity,SalesLine_LT."Outstanding Quantity" - WarehouseShipmentLine_LT."Qty. Outstanding");
+
+            SalesLine2_LT.VALIDATE("Unit Price",SalesLine_LT."Unit Price");
+            SalesLine2_LT.VALIDATE("Line Discount %",SalesLine_LT."Line Discount %");
+            SalesLine2_LT.VALIDATE("Prepayment %",0);
+
+            //Dimensionen mitnehmen
+            SalesLine2_LT."Dimension Set ID" :=SalesLine_LT."Dimension Set ID";
+            SalesLine2_LT."Shortcut Dimension 1 Code" := SalesLine_LT."Shortcut Dimension 1 Code";
+            SalesLine2_LT."Shortcut Dimension 2 Code"  := SalesLine_LT."Shortcut Dimension 2 Code";
+
+            //Beschreibung 1+2 mitnehmen
+            SalesLine2_LT.Description := SalesLine_LT.Description;
+            SalesLine2_LT."Description 2" :=SalesLine_LT."Description 2";
+
+            SalesLine2_LT.INSERT(TRUE);
+
+            //Zeilenbemerkungen mitnehmen
+            CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(SalesLine_LT."Document No.",SalesLine_LT."Line No.",SalesLine_LT."Document Type",
+                                                    SalesLine2_LT."Document No.",SalesLine2_LT."Line No.",SalesLine2_LT."Document Type");
+
+            //Vertreterkonditionen mitnehmen
+            CommissionMgt_LC.DeleteSalesDocCommissionLines(SalesLine2_LT);
+            CommissionMgt_LC.CopySalesDocCommToDocComm(SalesLine_LT,SalesLine2_LT);
+
+            //Konditionen auf abgetragener SalesLine behalten
+            SalesLine3_LT := SalesLine_LT;
+            SalesLine_LT.VALIDATE(Quantity,WarehouseShipmentLine_LT."Qty. Outstanding");
+            SalesLine_LT.VALIDATE("Unit Price",SalesLine3_LT."Unit Price");
+            SalesLine_LT.VALIDATE("Line Discount %",SalesLine3_LT."Line Discount %");
+
+          END;
+
+          SalesLine_LT.VALIDATE("Prepayment %",SalesHeader_LT."Prepayment %");
+          SalesLine_LT.MODIFY;
+        UNTIL WarehouseShipmentLine_LT.NEXT = 0;
+
+      IF ReleaseDocument_L THEN BEGIN
+        ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);
+      END;
+
+      Window_L.CLOSE;
+
+      // BEDAV DP 07.06.16..
+      IF ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) THEN BEGIN
+        //statt
+        //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) THEN BEGIN
+        // ..BEDAV DP 07.06.16
+        SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
+        SalesHeader_LT.MODIFY;
+        SalesPostPrepayments_LC.Invoice(SalesHeader_LT);
+        IF Print_L THEN
+          GetReport(SalesHeader_LT,0);
+
+        WarehouseShipmentHeader_LT := WarehouseShipmentHeader_PT;
+        WarehouseShipmentHeader_LT."Prepayment Invoice Posted" := TRUE;
+        WarehouseShipmentHeader_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CalculatePostPrepaymentsCRMemo@1119402003(VAR WarehouseShipmentHeader_PT@1119402000 : Record 7320;AskQuestion_P@1119402001 : Boolean);
+    VAR
+      Text001_L@1119402002 : TextConst 'DEU=Vorauszahlungsgutschrift zu %1 % für Warenausgang %2 erstellen?;ENU=Post Cr. Memo Prepayment %1 % for Whse. Document %2?';
+      Text002_L@1119402003 : TextConst 'DEU=Beleg wird erstellt...;ENU=Creation document...';
+      WarehouseShipmentHeader_LT@1119402019 : Record 7320;
+      PurchaseHeader_LT@1119402014 : Record 38;
+      SalesHeader_LT@1119402004 : Record 36;
+      WarehouseShipmentLine_LT@1119402005 : Record 7321;
+      Text003_L@1119402009 : TextConst 'DEU=Der Warenausgang enthält mehrere VK-Belege. Dies ist nur für einen Warenausgang möglich!;ENU=Whse. Document contains more then one document. Prepayment only for one document possible!';
+      SalesPostPrepayments_LC@1119402015 : Codeunit 442;
+      ApprovalsMgmt_LC@5079200 : Codeunit 1535;
+      ReleaseDocument_L@1119402010 : Boolean;
+      Window_L@1119402011 : Dialog;
+      nextCounter_L@1119402012 : Integer;
+      Text005_L@1119402021 : TextConst 'DEU=Eine weitere Anzahlung zu diesem Beleg nicht möglich, da keine 100% Anzahlung zuvor erfolgte!;ENU=Prepayment not allowed!';
+      Print_L@5079201 : Boolean;
+      Selection_L@5079202 : Integer;
+      Text006_L@5079203 : TextConst 'DEU=&Buchen,Buchen und &drucken;ENU=&Post,Post and &Print';
+    BEGIN
+      WarehouseShipmentHeader_PT.TESTFIELD("Prepayment Necessary",TRUE);
+      WarehouseShipmentHeader_PT.TESTFIELD("Prepayment Invoice Posted",TRUE);
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+      WarehouseShipmentLine_LT.FINDFIRST;
+      WarehouseShipmentLine_LT.SETRANGE("Source Type",WarehouseShipmentLine_LT."Source Type");
+      WarehouseShipmentLine_LT.SETRANGE("Source Subtype",WarehouseShipmentLine_LT."Source Subtype");
+      WarehouseShipmentLine_LT.SETFILTER("Source No.",'<>%1',WarehouseShipmentLine_LT."Source No.");
+      IF NOT WarehouseShipmentLine_LT.ISEMPTY THEN
+        ERROR(Text003_L);
+
+      SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,WarehouseShipmentLine_LT."Source No.");
+      SalesHeader_LT.TESTFIELD("Prepayment %");
+      SalesHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      SalesHeader_LT.MODIFY;
+
+      IF AskQuestion_P THEN BEGIN
+        Selection_L := STRMENU(Text006_L,2);
+        IF Selection_L = 0 THEN
+          EXIT;
+
+        Print_L := Selection_L IN [2];
+      END;
+
+      //IF NOT CONFIRM(Text001_L,FALSE,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+      //  EXIT;
+
+      Window_L.OPEN(Text002_L);
+
+      //ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);
+
+      Window_L.CLOSE;
+
+      // BEDAV DP 07.06.16..
+      IF ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) THEN BEGIN
+        //statt
+        //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) THEN BEGIN
+        // ..BEDAV DP 07.06.16
+        SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
+        SalesPostPrepayments_LC.CreditMemo(SalesHeader_LT);
+
+        IF Print_L THEN
+          GetReport(SalesHeader_LT,1);
+
+        WarehouseShipmentHeader_LT := WarehouseShipmentHeader_PT;
+        WarehouseShipmentHeader_LT."Prepayment Cr. Memo Posted" := TRUE;
+        WarehouseShipmentHeader_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CheckAllowDeleteWhseShipment@5079200(WarehouseShipmentHeader_PT@5079200 : Record 7320) : Boolean;
+    BEGIN
+      IF NOT WarehouseShipmentHeader_PT."Prepayment Necessary" THEN
+        EXIT(TRUE);
+
+      IF WarehouseShipmentHeader_PT."Prepayment Invoice Posted" AND
+         NOT WarehouseShipmentHeader_PT."Prepayment Cr. Memo Posted"
+      THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckSETAdvancePrepayments@5079201(WarehouseShipmentHeader_PT@5079201 : Record 7320) : Boolean;
+    VAR
+      SalesHeader_LT@5079200 : Record 36;
+      PrepaymentMgt_LC@5079203 : Codeunit 441;
+    BEGIN
+      //Prüfung ob Kennzeichen gesetzt werden darf.
+      IF NOT WarehouseShipmentHeader_PT."Prepayment Necessary" THEN
+        EXIT(TRUE);
+
+      IF WarehouseShipmentHeader_PT."Source Type" <> DATABASE:: "Sales Line" THEN
+        EXIT(TRUE);
+
+      //Wenn unbezahlte Vorauszahlungen exitieren, dann false zurückgeben
+      SalesHeader_LT.GET(WarehouseShipmentHeader_PT."Source Document",WarehouseShipmentHeader_PT."Source No.");
+      IF PrepaymentMgt_LC.TestSalesPayment(SalesHeader_LT) THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ReleaseWhseShipment@5079207(VAR WarehouseShipmentHeader_PT@5079200 : Record 7320);
+    VAR
+      WhseShipmentRelease_LC@5079201 : Codeunit 7310;
+    BEGIN
+      WarehouseShipmentHeader_PT.TESTFIELD("Prepayment Necessary",TRUE);
+      WarehouseShipmentHeader_PT.TESTFIELD("Advance Prepayments",TRUE);
+
+      IF WarehouseShipmentHeader_PT.Status = WarehouseShipmentHeader_PT.Status :: Open THEN BEGIN
+        CLEAR(WhseShipmentRelease_LC);
+        WhseShipmentRelease_LC.SetSuppressCommit_FN(TRUE);
+        WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_PT);
+      END;
+    END;
+
+    PROCEDURE FindAndSetWhsShipFromCustLedgerEntry@5079202(CustLedgerEntryNo_P@5079200 : Integer);
+    VAR
+      SalesInvoiceHeader_LT@5079201 : Record 112;
+      DetailedCustLedgEntry_LT@5079202 : Record 379;
+      WarehouseShipmentHeader_LT@5079203 : Record 7320;
+      CustLedgerEntry_LT@5079204 : Record 21;
+    BEGIN
+      //Vom Deb.Posten schauen, ob es sich um eine geb. Vorauszahlungsrechnung handelt und dabei schauen, um welchen WA es geht.
+      //Ist der Restbetrag der Rechnung = 0, kann der WA freigegeben werden (Achtung, Freigabe erfolgt nur, wenn der Ausgleich mit einem Zahlungseingang erfolgt ist!
+
+      IF NOT CustLedgerEntry_LT.GET(CustLedgerEntryNo_P) THEN
+        EXIT;
+
+      IF CustLedgerEntry_LT."Document Type" <> CustLedgerEntry_LT."Document Type" :: Invoice THEN
+        EXIT;
+
+      IF NOT SalesInvoiceHeader_LT.GET(CustLedgerEntry_LT."Document No.") THEN
+        EXIT;
+
+      IF SalesInvoiceHeader_LT."Prepayment for Whse.Shipm." = '' THEN
+        EXIT;
+
+      IF NOT WarehouseShipmentHeader_LT.GET(SalesInvoiceHeader_LT."Prepayment for Whse.Shipm.") THEN
+        EXIT;
+
+      DetailedCustLedgEntry_LT.RESET;
+      DetailedCustLedgEntry_LT.SETCURRENTKEY("Cust. Ledger Entry No.","Posting Date");
+      DetailedCustLedgEntry_LT.SETRANGE("Cust. Ledger Entry No.",CustLedgerEntry_LT."Entry No.");
+      DetailedCustLedgEntry_LT.SETRANGE("Entry Type",DetailedCustLedgEntry_LT."Entry Type" :: Application);
+      DetailedCustLedgEntry_LT.SETFILTER("Document Type",'%1|%2',DetailedCustLedgEntry_LT."Document Type"::" ",DetailedCustLedgEntry_LT."Document Type"::Payment);
+      IF DetailedCustLedgEntry_LT.ISEMPTY THEN
+        EXIT;
+
+      //Prüfung ob noch Restmengen vorhanden falls N Anzahlungen!!
+      IF NOT CheckSETAdvancePrepayments(WarehouseShipmentHeader_LT) THEN
+        EXIT;
+
+      WarehouseShipmentHeader_LT.VALIDATE("Advance Prepayments",TRUE);
+      WarehouseShipmentHeader_LT.MODIFY;
+    END;
+
+    PROCEDURE GetReport@4(VAR SalesHeader_PT@1000 : Record 36;DocumentType_P@1001 : 'Invoice,Credit Memo');
+    VAR
+      SalesInvHeader_LT@5079201 : Record 112;
+      SalesCrMemoHeader_LT@5079200 : Record 114;
+    BEGIN
+      // beterna SKe 18.07.2019
+      // Analog COD 443 Sales-Post Prepayment (Yes/No)
+      WITH SalesHeader_PT DO
+        CASE DocumentType_P OF
+          DocumentType_P::Invoice:
+            BEGIN
+              SalesInvHeader_LT."No." := "Last Prepayment No.";
+              SalesInvHeader_LT.SETRECFILTER;
+              SalesInvHeader_LT.PrintRecords(FALSE);
+            END;
+          DocumentType_P::"Credit Memo":
+            BEGIN
+              SalesCrMemoHeader_LT."No." := "Last Prepmt. Cr. Memo No.";
+              SalesCrMemoHeader_LT.SETRECFILTER;
+              SalesCrMemoHeader_LT.PrintRecords(FALSE);
+            END;
+        END;
+    END;
+
+    BEGIN
+    {
+       BEDAV DP 07.06.16  Approvals Management (CU 439 ex. nicht mehr) durch Approvals Mgmt. ersetzt
+    }
+    END.
+  }
+}
+

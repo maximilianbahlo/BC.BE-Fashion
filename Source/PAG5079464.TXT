@@ -1,0 +1,49 @@
+﻿OBJECT Page 5079464 Country Size Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,SRT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ländergrößen;
+               ENU=Size Run Country Translation];
+    SourceTable=Table5079499;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Country Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Reference Size" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,91 @@
+﻿OBJECT Codeunit 5407561 DotNet_ImageFormat_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.03.19;
+    Time=12:48:14;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetImageFormat@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Imaging.ImageFormat";
+
+    PROCEDURE GetImageFormat@5079201(VAR DotNetImageFormat2@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Imaging.ImageFormat");
+    BEGIN
+      DotNetImageFormat2 := DotNetImageFormat;
+    END;
+
+    PROCEDURE SetImageFormat@5079202(DotNetImageFormat2@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Imaging.ImageFormat");
+    BEGIN
+      DotNetImageFormat := DotNetImageFormat2;
+    END;
+
+    [External]
+    PROCEDURE Bmp@5079203();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Bmp);
+    END;
+
+    [External]
+    PROCEDURE Emf@5079208();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Emf);
+    END;
+
+    [External]
+    PROCEDURE Exif@5079209();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Exif);
+    END;
+
+    [External]
+    PROCEDURE Gif@5079204();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Gif);
+    END;
+
+    [External]
+    PROCEDURE Icon@5079210();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Icon);
+    END;
+
+    [External]
+    PROCEDURE Jpeg@5079205();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Jpeg);
+    END;
+
+    [External]
+    PROCEDURE Png@5079206();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Png);
+    END;
+
+    [External]
+    PROCEDURE Tiff@5079207();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Tiff);
+    END;
+
+    [External]
+    PROCEDURE Wmf@5079211();
+    BEGIN
+      SetImageFormat(DotNetImageFormat.Wmf);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 22.03.2019 - angelegt
+    }
+    END.
+  }
+}
+

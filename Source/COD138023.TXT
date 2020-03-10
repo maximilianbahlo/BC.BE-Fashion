@@ -1,0 +1,567 @@
+﻿OBJECT Codeunit 138023 O365 Generic Chart Page Tests
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Chart] [SMB]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1000 : Codeunit 131004;
+      TopTenCustomerChartNameTxt@1003 : TextConst 'ENU=Top Ten Customers by Sales Value';
+      TopfiveCustomerChartNameTxt@1020 : TextConst 'ENU=Top Five Customers by Sales Value';
+      TopTenCustomerChartXCaptionTxt@1005 : TextConst 'ENU=Customer Name';
+      XIncomeAndExpenseChartNameTxt@1014 : TextConst 'ENU=Income & Expense';
+      XCashFlowChartNameTxt@1018 : TextConst 'ENU=Cash Flow';
+      XCashCycleChartNameTxt@1017 : TextConst 'ENU=Cash Cycle';
+      TopTenCustomerChartDescriptionTxt@1007 : TextConst 'ENU=This chart shows the ten customers with the highest total sales value. The last column shows the sum of sales values of all other customers.';
+      TopFiveCustomerChartDescriptionTxt@1021 : TextConst 'ENU=This Pie chart shows the five customers with the highest total sales value.';
+      WrongChartMsg@1008 : TextConst 'ENU=Unexpected chart selected.';
+      AgedAccReceivableNameTxt@1012 : TextConst 'ENU=Aged Accounts Receivable';
+      AgedAccPayableNameTxt@1013 : TextConst 'ENU=Aged Accounts Payable';
+      AgedAccReceivableDescriptionTxt@1010 : TextConst 'ENU=Shows customers'' pending payment amounts summed for a period that you select.';
+      AgedAccPayableDescriptionTxt@1009 : TextConst 'ENU=Shows pending payment amounts to vendors summed for a period that you select.';
+      OverdueTxt@1011 : TextConst 'ENU=Overdue';
+      SalesByCustomerGroupNameTxt@1015 : TextConst 'ENU=Sales Trends by Customer Groups';
+      ViewByTxt@1016 : TextConst 'ENU=View by';
+      LibrarySmallBusiness@1019 : Codeunit 132213;
+      UnexpectedPeriodLengthMsg@1022 : TextConst 'ENU=Unexpected period length set.';
+      StatusShouldContainTxt@1023 : TextConst 'ENU="Status text should contain: "';
+      StatusShouldNotContainTxt@1024 : TextConst 'ENU="Status text should not contain: "';
+      SelectedCustomerExpectedMsg@1025 : TextConst 'ENU=Customer Card with a selected customer expected.';
+      LibraryFiscalYear@1026 : Codeunit 131302;
+      LibraryRandom@1028 : Codeunit 130440;
+      isInitialized@1027 : Boolean;
+
+    [Test]
+    PROCEDURE PopulateChartTest@14();
+    VAR
+      ChartDefinition@1001 : Record 1310;
+      ChartMgt@1000 : Codeunit 1315;
+    BEGIN
+      ChartDefinition.DELETEALL;
+      ChartMgt.PopulateChartDefinitionTable;
+      Assert.RecordCount(ChartDefinition,8);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE SelectChartTest@1();
+    VAR
+      ChartDefinition@1001 : Record 1310;
+      BusinessChartBuffer@1000 : Record 485;
+      BusChartUserSetup@1003 : Record 487;
+      CustPostingGroup@1004 : Record 92;
+      ChartMgt@1002 : Codeunit 1315;
+    BEGIN
+      Initialize;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+
+      ChartDefinition.GET(CODEUNIT::"Top Ten Customers Chart Mgt.",TopTenCustomerChartNameTxt);
+      LibraryVariableStorage.Enqueue(TopTenCustomerChartNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      Assert.AreEqual(TopTenCustomerChartXCaptionTxt,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+      Assert.AreEqual(TopTenCustomerChartDescriptionTxt,ChartMgt.ChartDescription(ChartDefinition),WrongChartMsg);
+
+      ChartDefinition.GET(CODEUNIT::"Top Five Customers Chart Mgt.",TopfiveCustomerChartNameTxt);
+      LibraryVariableStorage.Enqueue(TopfiveCustomerChartNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      Assert.AreEqual(TopTenCustomerChartXCaptionTxt,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+      Assert.AreEqual(TopFiveCustomerChartDescriptionTxt,ChartMgt.ChartDescription(ChartDefinition),WrongChartMsg);
+
+      ChartDefinition.GET(CODEUNIT::"Aged Acc. Receivable",AgedAccReceivableNameTxt);
+      LibraryVariableStorage.Enqueue(AgedAccReceivableNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      Assert.AreEqual(OverdueTxt,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+      Assert.AreEqual(
+        1,STRPOS(ChartMgt.ChartDescription(ChartDefinition),AgedAccReceivableDescriptionTxt),WrongChartMsg);
+      Assert.IsTrue(
+        BusChartUserSetup.GET(USERID,BusChartUserSetup."Object Type"::Codeunit,CODEUNIT::"Aged Acc. Receivable"),
+        'Chart Setup is not initialized');
+      Assert.AreEqual(
+        BusChartUserSetup."Period Length"::Week,BusChartUserSetup."Period Length",'Wrong default period length');
+      IF CustPostingGroup.FINDFIRST THEN
+        CustPostingGroup.TESTFIELD(Code,BusinessChartBuffer.GetMeasureName(0));
+
+      ChartDefinition.GET(CODEUNIT::"Aged Acc. Payable",AgedAccPayableNameTxt);
+      LibraryVariableStorage.Enqueue(AgedAccPayableNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      Assert.AreEqual(OverdueTxt,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+      Assert.AreEqual(
+        1,STRPOS(ChartMgt.ChartDescription(ChartDefinition),AgedAccPayableDescriptionTxt),WrongChartMsg);
+      Assert.IsTrue(
+        BusChartUserSetup.GET(USERID,BusChartUserSetup."Object Type"::Codeunit,CODEUNIT::"Aged Acc. Payable"),
+        'Chart Setup is not initialized');
+      BusChartUserSetup.TESTFIELD("Period Length",BusChartUserSetup."Period Length"::Week);
+    END;
+
+    [Test]
+    PROCEDURE SetPeriodLengthTest@24();
+    VAR
+      ChartDefinition@1002 : Record 1310;
+      BusinessChartBuffer@1001 : Record 485;
+      SalesByCustGrpChartMgt@1005 : Codeunit 1319;
+      ChartMgt@1000 : Codeunit 1315;
+      PeriodLength@1003 : Option;
+    BEGIN
+      Initialize;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+
+      ChartDefinition.GET(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
+      ChartMgt.SetPeriodLength(ChartDefinition,BusinessChartBuffer,BusinessChartBuffer."Period Length"::Day,TRUE);
+      PeriodLength := BusinessChartBuffer."Period Length";
+      Assert.AreEqual(BusinessChartBuffer."Period Length"::Day,PeriodLength,UnexpectedPeriodLengthMsg);
+
+      ChartDefinition.GET(CODEUNIT::"Aged Acc. Payable",AgedAccPayableNameTxt);
+      ChartMgt.SetPeriodLength(ChartDefinition,BusinessChartBuffer,BusinessChartBuffer."Period Length"::Month,TRUE);
+      PeriodLength := BusinessChartBuffer."Period Length";
+      Assert.AreEqual(BusinessChartBuffer."Period Length"::Month,PeriodLength,UnexpectedPeriodLengthMsg);
+
+      SalesByCustGrpChartMgt.OnInitPage;
+      ChartDefinition.GET(CODEUNIT::"Sales by Cust. Grp. Chart Mgt.",SalesByCustomerGroupNameTxt);
+      ChartMgt.SetPeriodLength(ChartDefinition,BusinessChartBuffer,BusinessChartBuffer."Period Length"::Year,TRUE);
+      PeriodLength := BusinessChartBuffer."Period Length";
+      Assert.AreEqual(BusinessChartBuffer."Period Length"::Month,PeriodLength,UnexpectedPeriodLengthMsg);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE SetPeriodLengthAccSchedChartTest@15();
+    VAR
+      BusinessChartBuffer@1000 : Record 485;
+      AccountSchedulesChartSetup@1001 : Record 762;
+    BEGIN
+      Initialize;
+      // Look back
+      AccountSchedulesChartSetup.GET('',XIncomeAndExpenseChartNameTxt);
+      IF AccountSchedulesChartSetup."Look Ahead" THEN BEGIN
+        AccountSchedulesChartSetup."Look Ahead" := FALSE;
+        AccountSchedulesChartSetup.MODIFY;
+      END;
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Day,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Week,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Month,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Quarter,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Year,FALSE);
+
+      // Look Ahead
+      AccountSchedulesChartSetup.GET('',XIncomeAndExpenseChartNameTxt);
+      AccountSchedulesChartSetup."Look Ahead" := TRUE;
+      AccountSchedulesChartSetup.MODIFY;
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Day,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Week,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Month,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Quarter,FALSE);
+      VerifyPeriodLengthAccSchedChart(BusinessChartBuffer."Period Length"::Year,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE StatusTextTest@16();
+    VAR
+      ChartDefinition@1003 : Record 1310;
+      BusinessChartBuffer@1002 : Record 485;
+      AccountSchedulesChartSetup@1004 : Record 762;
+      ChartMgt@1000 : Codeunit 1315;
+      StatusText@1001 : Text;
+      StartDate@1005 : Text;
+    BEGIN
+      Initialize;
+      // Acc Schedule Chart. X-Axis Period - status text = chart name + view by
+      ChartDefinition.GET(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
+      ChartMgt.UpdateStatusText(ChartDefinition,BusinessChartBuffer,StatusText);
+      Assert.AreNotEqual(
+        0,STRPOS(StatusText,XIncomeAndExpenseChartNameTxt),StatusShouldContainTxt + XIncomeAndExpenseChartNameTxt);
+      Assert.AreNotEqual(0,STRPOS(StatusText,ViewByTxt),StatusShouldContainTxt + ViewByTxt);
+
+      // Acc Schedule Chart. X-Axis Column/Line - status text = chart name + start date
+      AccountSchedulesChartSetup.GET('',XIncomeAndExpenseChartNameTxt);
+      AccountSchedulesChartSetup."Base X-Axis on" := AccountSchedulesChartSetup."Base X-Axis on"::"Acc. Sched. Column";
+      AccountSchedulesChartSetup.MODIFY;
+      ChartDefinition.GET(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
+      ChartMgt.SetPeriodLength(ChartDefinition,BusinessChartBuffer,BusinessChartBuffer."Period Length",TRUE);
+      BusinessChartBuffer."Period Filter Start Date" := WORKDATE;
+      StartDate := FORMAT(BusinessChartBuffer."Period Filter Start Date");
+      ChartMgt.UpdateStatusText(ChartDefinition,BusinessChartBuffer,StatusText);
+      Assert.IsTrue(
+        STRPOS(StatusText,XIncomeAndExpenseChartNameTxt) > 0,StatusShouldContainTxt + XIncomeAndExpenseChartNameTxt);
+      Assert.AreEqual(0,STRPOS(StatusText,ViewByTxt),StatusShouldNotContainTxt + ViewByTxt);
+      Assert.AreNotEqual(0,STRPOS(StatusText,StartDate),StatusShouldContainTxt + StartDate);
+
+      // Top 10 Customers - status text = chart name
+      ChartDefinition.GET(CODEUNIT::"Top Ten Customers Chart Mgt.",TopTenCustomerChartNameTxt);
+      ChartMgt.UpdateStatusText(ChartDefinition,BusinessChartBuffer,StatusText);
+      Assert.AreNotEqual(
+        0,STRPOS(StatusText,TopTenCustomerChartNameTxt),StatusShouldContainTxt + TopTenCustomerChartNameTxt);
+      Assert.AreEqual(0,STRPOS(StatusText,ViewByTxt),StatusShouldNotContainTxt + ViewByTxt);
+    END;
+
+    [Test]
+    [HandlerFunctions(SelectDisabledChartPageHandler)]
+    PROCEDURE SelectDisabledChartTest@3();
+    VAR
+      ChartDefinition@1005 : Record 1310;
+      BusinessChartBuffer@1004 : Record 485;
+      ChartMgt@1003 : Codeunit 1315;
+      XCaptionPriorToSelectingDisabledChart@1001 : Text;
+    BEGIN
+      Initialize;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      XCaptionPriorToSelectingDisabledChart := BusinessChartBuffer.GetXCaption;
+
+      ChartDefinition.GET(CODEUNIT::"Top Ten Customers Chart Mgt.",TopTenCustomerChartNameTxt);
+      LibraryVariableStorage.Enqueue(TopTenCustomerChartNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      // no change should happen, because we selected a disabled chart and clicked Cancel
+      Assert.AreEqual(XCaptionPriorToSelectingDisabledChart,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+    END;
+
+    [Test]
+    PROCEDURE LastUsedChartTest@2();
+    VAR
+      ChartDefinition@1001 : Record 1310;
+      BusinessChartBuffer@1000 : Record 485;
+      ChartMgt@1002 : Codeunit 1315;
+      XCaptionAfterChange@1005 : Text;
+    BEGIN
+      Initialize;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+
+      // Verify that when you reopen the Generic Chart page, you get the chart that was used last time
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      XCaptionAfterChange := BusinessChartBuffer.GetXCaption;
+      Assert.AreEqual(TopTenCustomerChartXCaptionTxt,XCaptionAfterChange,WrongChartMsg);
+    END;
+
+    [Test]
+    PROCEDURE LastUsedChartGotDisabledTest@8();
+    VAR
+      ChartDefinition@1001 : Record 1310;
+      BusinessChartBuffer@1000 : Record 485;
+      ChartMgt@1002 : Codeunit 1315;
+    BEGIN
+      Initialize;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+
+      // disable the last used chart
+      ChartDefinition.GET(CODEUNIT::"Top Five Customers Chart Mgt.",TopfiveCustomerChartNameTxt);
+      ChartDefinition.Enabled := FALSE;
+      ChartDefinition.MODIFY(TRUE);
+
+      // Verify that when you reopen the Generic Chart page, you get some other chart, because the last used chart is disabled
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      Assert.AreNotEqual(TopTenCustomerChartXCaptionTxt,BusinessChartBuffer.GetXCaption,WrongChartMsg);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE Top10CustPointClickedTest@20();
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+      CustomerCard@1001 : TestPage 21;
+    BEGIN
+      Initialize;
+      CreateCustomer;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      CustomerCard.TRAP;
+      DatapointClicked(
+        CODEUNIT::"Top Ten Customers Chart Mgt.",TopTenCustomerChartNameTxt,BusinessChartBuffer);
+      Assert.AreNotEqual('',CustomerCard."No.".VALUE,SelectedCustomerExpectedMsg);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE Top5CustPointClickedTest@25();
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+      CustomerCard@1001 : TestPage 21;
+    BEGIN
+      Initialize;
+      CreateCustomer;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      CustomerCard.TRAP;
+      DatapointClicked(
+        CODEUNIT::"Top Five Customers Chart Mgt.",TopfiveCustomerChartNameTxt,BusinessChartBuffer);
+      Assert.AreNotEqual('',CustomerCard."No.".VALUE,SelectedCustomerExpectedMsg);
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE AgedRecePointClickedTest@21();
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+      CustLedgEntries@1001 : TestPage 25;
+    BEGIN
+      Initialize;
+      CreateCustLedgEntry;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      CustLedgEntries.TRAP;
+      DatapointClicked(
+        CODEUNIT::"Aged Acc. Receivable",AgedAccReceivableNameTxt,BusinessChartBuffer);
+      Assert.AreNotEqual(
+        0,STRPOS(CustLedgEntries.FILTER.GETFILTER("Due Date"),FORMAT(WORKDATE)),
+        'Working Date should be part of the filter on Due Date for Cust. Ledger Entries.');
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler)]
+    PROCEDURE AgedPayaPointClickedTest@22();
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+      VendLedgEntries@1001 : TestPage 29;
+    BEGIN
+      Initialize;
+      CreateVendLedgEntry;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      VendLedgEntries.TRAP;
+      DatapointClicked(
+        CODEUNIT::"Aged Acc. Payable",AgedAccPayableNameTxt,BusinessChartBuffer);
+      Assert.AreNotEqual(
+        0,STRPOS(VendLedgEntries.FILTER.GETFILTER("Due Date"),FORMAT(WORKDATE)),
+        'Working Date should be part of the filter on Due Date for Vend. Ledger Entries.');
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListPageHandler,CustListPageHndl)]
+    PROCEDURE SalesByGrpPointClickedTest@23();
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+    BEGIN
+      Initialize;
+      CreateCustomer;
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      DatapointClicked(
+        CODEUNIT::"Sales by Cust. Grp. Chart Mgt.",SalesByCustomerGroupNameTxt,BusinessChartBuffer);
+      // Verification in Modal PageHandler for  Cust. List
+    END;
+
+    [Test]
+    [HandlerFunctions(ChartListModalPageHandler)]
+    PROCEDURE BusinessManagerRCRestoreSelectedChart@12();
+    VAR
+      LastUsedChart@1000 : Record 1311;
+      SavedLastUsedChart@1002 : Record 1311;
+      RestoreLastUsedChart@1003 : Record 1311;
+      BusinessManagerRoleCenter@1001 : TestPage 9022;
+      Restore@1004 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Business Manager] [Role Center]
+      // [SCENARIO] System must restore selected chart when chart is reopened / reinitialized by the same user
+
+      Initialize;
+      LibraryVariableStorage.AssertEmpty;
+
+      IF LastUsedChart.GET(USERID) THEN BEGIN
+        RestoreLastUsedChart := LastUsedChart;
+        Restore := TRUE;
+        LastUsedChart.DELETE;
+      END;
+
+      // [GIVEN] Cassie selected chart type "Cash Flow" on Business Assistance part of "Business Manager" role center
+      BusinessManagerRoleCenter.OPENVIEW;
+      BusinessManagerRoleCenter."Help And Chart Wrapper"."Select Chart".INVOKE;
+      BusinessManagerRoleCenter.CLOSE;
+
+      // [GIVEN] "Last Used Chart" entry for "UID" = "Cassie" has "Chart Name" = "Cash Flow" and "Code Unit ID" = 762
+      SavedLastUsedChart.GET(USERID);
+      SavedLastUsedChart.TESTFIELD("Chart Name",LibraryVariableStorage.DequeueText);
+      SavedLastUsedChart.TESTFIELD("Code Unit ID",LibraryVariableStorage.DequeueInteger);
+
+      // [WHEN] When Cassie reopens role center
+      BusinessManagerRoleCenter.OPENVIEW;
+
+      // [THEN] "Last Used Chart" entry for "UID" = "Cassie" remains unchanged and has "Chart Name" = "Cash Flow" and "Code Unit ID" = 762
+      LastUsedChart.GET(USERID);
+      LastUsedChart.TESTFIELD("Chart Name",SavedLastUsedChart."Chart Name");
+      LastUsedChart.TESTFIELD("Code Unit ID",SavedLastUsedChart."Code Unit ID");
+
+      LastUsedChart.DELETE;
+      IF Restore THEN
+        RestoreLastUsedChart.INSERT;
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      ChartDefinition@1000 : Record 1310;
+      LastUsedChart@1003 : Record 1311;
+      LibraryApplicationArea@1002 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Generic Chart Page Tests");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      IF ChartDefinition.FINDSET(TRUE) THEN
+        REPEAT
+          ChartDefinition.Enabled := TRUE;
+          ChartDefinition.MODIFY;
+        UNTIL ChartDefinition.NEXT = 0;
+
+      LastUsedChart.DELETEALL;
+
+      CreateAccScheduleChart(XIncomeAndExpenseChartNameTxt);
+      CreateAccScheduleChart(XCashFlowChartNameTxt);
+      CreateAccScheduleChart(XCashCycleChartNameTxt);
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Generic Chart Page Tests");
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Generic Chart Page Tests");
+    END;
+
+    LOCAL PROCEDURE CreateAccScheduleChart@17(Name@1000 : Text[30]);
+    VAR
+      AccountSchedulesChartSetup@1001 : Record 762;
+    BEGIN
+      IF AccountSchedulesChartSetup.GET('',Name) THEN
+        EXIT;
+      AccountSchedulesChartSetup.Name := Name;
+      AccountSchedulesChartSetup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@11();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(Customer);
+    END;
+
+    LOCAL PROCEDURE CreateCustLedgEntry@9();
+    VAR
+      CustLedgEntry@1000 : Record 21;
+      CustPostingGroup@1001 : Record 92;
+      EntryNo@1002 : Integer;
+    BEGIN
+      EntryNo := 1;
+      IF CustLedgEntry.FINDLAST THEN
+        EntryNo := CustLedgEntry."Entry No." + 1;
+
+      CustLedgEntry.INIT;
+      CustLedgEntry."Entry No." := EntryNo;
+      CustLedgEntry."Due Date" := WORKDATE;
+      CustLedgEntry."Amount (LCY)" := 100;
+      CustLedgEntry.Open := TRUE;
+      IF CustPostingGroup.FINDFIRST THEN
+        CustLedgEntry."Customer Posting Group" := CustPostingGroup.Code;
+      CustLedgEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateVendLedgEntry@10();
+    VAR
+      VendLedgEntry@1000 : Record 25;
+      EntryNo@1002 : Integer;
+    BEGIN
+      EntryNo := 1;
+      IF VendLedgEntry.FINDLAST THEN
+        EntryNo := VendLedgEntry."Entry No." + 1;
+
+      VendLedgEntry.INIT;
+      VendLedgEntry."Entry No." := EntryNo;
+      VendLedgEntry."Due Date" := WORKDATE;
+      VendLedgEntry."Amount (LCY)" := 100;
+      VendLedgEntry.Open := TRUE;
+      VendLedgEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE DatapointClicked@19(CUId@1000 : Integer;Name@1001 : Text;BusinessChartBuffer@1003 : Record 485);
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      ChartMgt@1002 : Codeunit 1315;
+    BEGIN
+      ChartDefinition.GET(CUId,Name);
+      LibraryVariableStorage.Enqueue(Name);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+      ChartMgt.DataPointClicked(BusinessChartBuffer,ChartDefinition);
+    END;
+
+    LOCAL PROCEDURE VerifyPeriodLengthAccSchedChart@18(Period@1005 : Option;InitState@1006 : Boolean);
+    VAR
+      ChartDefinition@1004 : Record 1310;
+      BusinessChartBuffer@1003 : Record 485;
+      ChartMgt@1000 : Codeunit 1315;
+    BEGIN
+      ChartMgt.AddinReady(ChartDefinition,BusinessChartBuffer);
+      ChartDefinition.GET(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
+      LibraryVariableStorage.Enqueue(XIncomeAndExpenseChartNameTxt);
+      ChartMgt.SelectChart(BusinessChartBuffer,ChartDefinition);
+
+      BusinessChartBuffer."Period Length" := Period;
+      ChartMgt.SetPeriodLength(
+        ChartDefinition,BusinessChartBuffer,BusinessChartBuffer."Period Length",InitState);
+
+      Assert.AreEqual(Period,BusinessChartBuffer."Period Length",UnexpectedPeriodLengthMsg);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ChartListPageHandler@4(VAR ChartList@1000 : TestPage 1391);
+    BEGIN
+      ChartList.FINDFIRSTFIELD(ChartList."Chart Name",LibraryVariableStorage.DequeueText);
+      ChartList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SelectDisabledChartPageHandler@6(VAR ChartList@1000 : TestPage 1391);
+    BEGIN
+      ChartList.FINDFIRSTFIELD(ChartList."Chart Name",LibraryVariableStorage.DequeueText);
+      ChartList.Enabled.SETVALUE(FALSE);
+      ChartList.CANCEL.INVOKE;
+    END;
+
+    [PageHandler]
+    PROCEDURE CustListPageHndl@13(VAR CustomerList@1000 : TestPage 22);
+    BEGIN
+      Assert.AreNotEqual(
+        0,STRPOS(CustomerList.FILTER.GETFILTER("Date Filter"),FORMAT(WORKDATE)),
+        'Working Date should be part of the filter on Date Filter in Customer List.');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ChartListModalPageHandler@26(VAR ChartList@1000 : TestPage 1391);
+    VAR
+      ChartDefinition@1001 : Record 1310;
+    BEGIN
+      ChartDefinition.FINDSET;
+      ChartDefinition.NEXT(LibraryRandom.RandInt(ChartDefinition.COUNT));
+
+      LibraryVariableStorage.Enqueue(ChartDefinition."Chart Name");
+      LibraryVariableStorage.Enqueue(ChartDefinition."Code Unit ID");
+
+      ChartList.GOTORECORD(ChartDefinition);
+      ChartList.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

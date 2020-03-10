@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=31.07.19;
+    Time=11:42:46;
+    Version List=NAVW114.00,FN14.00,INV;
   }
   PROPERTIES
   {
@@ -12,10 +12,40 @@
     CaptionML=[DEU=Geb. Inventurerfassungsübersicht;
                ENU=Posted Phys. Invt. Rec. List];
     ApplicationArea=#Warehouse;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5881;
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Phys. Invt. Recording;
+    OnOpenPage=VAR
+                 PstdPhysInvtRecHdrFc_LC@5079200 : Codeunit 5138719;
+               BEGIN
+                 // beterna CLI 31.07.19...
+                 // ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+                 PstdPhysInvtRecHdrFc_LC.ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+                 // ..beterna CLI 31.07.19
+               END;
+
+    OnFindRecord=VAR
+                   PstdPhysInvtRecHdrFc_LC@5079201 : Codeunit 5138719;
+                 BEGIN
+                   // beterna CLI 31.07.19...
+                   // EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                   EXIT(PstdPhysInvtRecHdrFc_LC.FindFirstAllowedRec_FN(Rec,Which));  // Fashion
+                   // ..beterna CLI 31.07.19
+                 END;
+
+    OnNextRecord=VAR
+                   PstdPhysInvtRecHdrFc_LC@5079201 : Codeunit 5138719;
+                 BEGIN
+                   // beterna CLI 31.07.19...
+                   // EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                   EXIT(PstdPhysInvtRecHdrFc_LC.FindNextAllowedRec_FN(Rec,Steps));  // Fashion
+                   // ..beterna CLI 31.07.19
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000006;0 ;ActionContainer;
@@ -92,6 +122,11 @@
   {
 
     BEGIN
+    {
+      Fashion INV
+      beterna CLI 24.05.19 Upgrade BC140RTM
+      beterna CLI 31.07.19 Code-Isolierung: Funktionsaufrufe angepasst
+    }
     END.
   }
 }

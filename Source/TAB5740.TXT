@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=02.08.19;
+    Time=12:52:30;
+    Version List=NAVW114.03,FN12.00,BC,NOS,WHS;
   }
   PROPERTIES
   {
@@ -574,10 +574,124 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 5079250;;From Replenishment Doc.-No.;Code20 ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Aus Nachsortier-Belegnr.;
+                                                              ENU=From Replenishment Doc.-No.];
+                                                   Description=FN NOS;
+                                                   Editable=No }
+    { 5232651;;Creation From User  ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer;
+                                                              ENU=Created From User];
+                                                   Description=FN WHS }
+    { 5232652;;Creation Date       ;Date          ;CaptionML=[DEU=Errichtet am;
+                                                              ENU=Creation Date];
+                                                   Description=FN WHS }
+    { 5232653;;Creation Time       ;Time          ;CaptionML=[DEU=Errichtet um;
+                                                              ENU=Creation Time];
+                                                   Description=FN WHS }
+    { 5232654;;Picking Status      ;Option        ;CaptionML=[DEU=Scan Status;
+                                                              ENU=Picking Status];
+                                                   OptionCaptionML=[DEU=Bereit,In Übergabe,Eingelagert;
+                                                                    ENU=Ready,In Transit,Binned];
+                                                   OptionString=Ready,In Transit,Binned;
+                                                   Description=FN WHS }
+    { 5232655;;Completed           ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
+                                                              ENU=Completed];
+                                                   Description=FN WHS }
+    { 5232656;;DontPostFashWhsePostingInC80;Boolean;
+                                                   CaptionML=[DEU=DontPostFashWhsePostingInC80;
+                                                              ENU=DontPostFashWhsePostingInC80];
+                                                   Description=FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder }
+    { 5232657;;Shipping No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
+                                                              ENU=Shipping No.];
+                                                   Description=FN WHS }
+    { 5232658;;Receiving No.       ;Code20        ;CaptionML=[DEU=Liefernr.;
+                                                              ENU=Receiving No.];
+                                                   Description=FN WHS }
+    { 5232659;;Quantity Received   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Transfer Line"."Quantity Received" WHERE (Document No.=FIELD(No.),
+                                                                                                              Derived From Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Bereits gelief. Menge;
+                                                              ENU=Quantity Received];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232660;;Outstanding Quantity;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Transfer Line"."Outstanding Quantity" WHERE (Document No.=FIELD(No.),
+                                                                                                                 Derived From Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Restauftragsmenge;
+                                                              ENU=Outstanding Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232661;;Quantity Shipped    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Transfer Line"."Quantity Shipped" WHERE (Document No.=FIELD(No.),
+                                                                                                             Derived From Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Menge geliefert;
+                                                              ENU=Quantity Shipped];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232662;;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Transfer Line".Quantity WHERE (Document No.=FIELD(No.),
+                                                                                                   Derived From Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232663;;Transfer-from Zone Code;Code10     ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-from Code));
+                                                   CaptionML=[DEU=Umlag. von Zonencode;
+                                                              ENU=Transfer-from Zone Code];
+                                                   Description=FN WHS,wird durch Freigabe gefüllt }
+    { 5232664;;Transfer-to Zone Code;Code10       ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-to Code));
+                                                   CaptionML=[DEU=Umlag. an Zonencode;
+                                                              ENU=Transfer-to Zone Code];
+                                                   Description=FN WHS,wird durch Freigabe gefüllt }
+    { 5232665;;Sequence Scan-Form  ;Integer       ;CaptionML=[DEU=Reihenfolge für Scan-Form;
+                                                              ENU=Sequence Scan-Form];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS }
+    { 5232666;;Ignore Transfer From Bin;Boolean   ;CaptionML=[DEU=Ignoriere Umlagerung von Stellplatz;
+                                                              ENU=Ignore Transfer From Bin];
+                                                   Description=FN WHS }
+    { 5232667;;Gen. Bus. Posting Group;Code10     ;OnValidate=BEGIN
+                                                                TESTFIELD(Status,Status::Open);
+                                                                UpdateTransLines(Rec,FIELDNO("Gen. Bus. Posting Group"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group];
+                                                   Description=FN BEDAV CZ 22.04.15 }
+    { 5232668;;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
+                                                   CaptionML=[DEU=Reklamationsgrundcode;
+                                                              ENU=Return Reason Code];
+                                                   Description=FN BEDAV 08.02.17 }
+    { 5407541;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN BE.Commerce,NOS;
+                                                   Editable=No }
+    { 5407542;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN BE.Commerce,NOS;
+                                                   Editable=No }
+    { 5407543;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN BE.Commerce;
+                                                   Editable=No }
+    { 5407544;;Post as Sales       ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=DEU=Buchen als VK;
+                                                   Description=beterna CLI 24.07.19 }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
+    {    ;Transfer-from Code,Transfer-to Code     ;MaintainSIFTIndex=No }
+    {    ;From Replenishment Doc.-No.,Transfer-from Code,Transfer-to Code,Status;
+                                                   MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -753,6 +867,10 @@
               TransferLine.VALIDATE("Inbound Whse. Handling Time",TransferHeader."Inbound Whse. Handling Time");
             FIELDNO(Status):
               TransferLine.VALIDATE(Status,TransferHeader.Status);
+            // Fashion BEDAV CZ 22.04.15 ...
+            FIELDNO("Gen. Bus. Posting Group"):
+              TransferLine.VALIDATE("Gen. Bus. Posting Group",TransferHeader."Gen. Bus. Posting Group");  // beterna USC 01.02.2018 TransferHeader. ergänzt
+            // ... Fashion BEDAV CZ 22.04.15
             FIELDNO("Direct Transfer"):
               BEGIN
                 TransferLine.VALIDATE("In-Transit Code",TransferHeader."In-Transit Code");
@@ -768,17 +886,29 @@
 
     [External]
     PROCEDURE ShouldDeleteOneTransferOrder@11(VAR TransLine2@1000 : Record 5741) : Boolean;
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
+      FashionSetup_LT.GET;  // Fashion
+
       IF TransLine2.FIND('-') THEN
         REPEAT
-          IF (TransLine2.Quantity <> TransLine2."Quantity Shipped") OR
-             (TransLine2.Quantity <> TransLine2."Quantity Received") OR
-             (TransLine2."Quantity (Base)" <> TransLine2."Qty. Shipped (Base)") OR
-             (TransLine2."Quantity (Base)" <> TransLine2."Qty. Received (Base)") OR
-             (TransLine2."Quantity Shipped" <> TransLine2."Quantity Received") OR
-             (TransLine2."Qty. Shipped (Base)" <> TransLine2."Qty. Received (Base)")
-          THEN
-            EXIT(FALSE);
+          // Fashion...
+          IF FashionSetup_LT."Complete Transfer Order" THEN BEGIN //BEterna TK #1143 28.05.18 BEGIN ergänzt
+            IF (TransLine2."Quantity Shipped" <> TransLine2."Quantity Received") OR
+               (TransLine2."Qty. Shipped (Base)" <> TransLine2."Qty. Received (Base)")
+            THEN
+              EXIT(FALSE)
+          END ELSE //BEterna TK #1143 28.05.18 END ergänzt
+          // ...Fashion
+            IF (TransLine2.Quantity <> TransLine2."Quantity Shipped") OR
+               (TransLine2.Quantity <> TransLine2."Quantity Received") OR
+               (TransLine2."Quantity (Base)" <> TransLine2."Qty. Shipped (Base)") OR
+               (TransLine2."Quantity (Base)" <> TransLine2."Qty. Received (Base)") OR
+               (TransLine2."Quantity Shipped" <> TransLine2."Quantity Received") OR
+               (TransLine2."Qty. Shipped (Base)" <> TransLine2."Qty. Received (Base)")
+            THEN
+              EXIT(FALSE);
         UNTIL TransLine2.NEXT = 0;
 
       EXIT(TRUE);
@@ -790,6 +920,7 @@
       ItemChargeAssgntPurch@1002 : Record 5805;
       WhseRequest@1003 : Record 5765;
       InvtCommentLine@1004 : Record 5748;
+      TransferHeader_LT@5079201 : Record 5740;
       No@1007 : Code[20];
     BEGIN
       No := TransHeader2."No.";
@@ -814,9 +945,16 @@
       IF TransLine2.FIND('-') THEN
         TransLine2.DELETEALL;
 
-      TransHeader2.DELETE;
-      IF NOT HideValidationDialog THEN
-        MESSAGE(TransferOrderPostedMsg1,No);
+      // Fashion...
+      // instead of: TransHeader2.DELETE;
+      TransferHeader_LT.GET(TransHeader2."No.");
+      TransferHeader_LT.DELETE;
+      // ...Fashion
+
+      // Fashion commented out...
+      // IF NOT HideValidationDialog THEN
+      //  MESSAGE(TransferOrderPostedMsg1,No);
+      // ...Fashion
     END;
 
     LOCAL PROCEDURE TestStatusOpen@37();
@@ -1090,6 +1228,36 @@
     END;
 
     BEGIN
+    {
+      Fashion Keys:  Transfer-from Code,Transfer-to Code
+                     From Replenishment Doc.-No.,Transfer-from Code,Transfer-to Code,Status  => Nachsortierung
+
+      Fashion BC (neue Felder 5407541..5407543)
+      Fashion NOS (Feld 5079250 umbenannt)
+      Fashion WHS
+
+      BEDAV USC 14.11.14 nur bei stellplatzgeführten Lagerorten muss keine Prüfung auf "Transfer-from Location" <> "Transfer-to Location" erfolgen
+      BEDAV SF 20.03.15 new fkt GetLastScannInformation
+      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe aus Fashion Setup
+      BEDAV SF 27.04.15 new fkt GetCompletlyInventory, GetAvailableQuantityWithItemFilter,InsertTransferLineFromItemNo2
+      BEDAV SF 28.04.15 Anp. 27.04.15
+      BEDAV TK 02.09.2015 Ticket 254
+      BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
+      FN BEDAV TJ 08.02.17 new field 5232668
+
+      BE.Terna FN FL 20.03.17 Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
+      beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
+      BEterna TK #1143 28.05.18 BEGIN END ergänzt
+      beterna CLI 12.11.2018 #1238 Filter auf Typ Lagerbestand in Fkt. GetCompletlyInventory_FN ergänzt
+      beterna CLI 24.07.2019 Neues Feld 5407544 Post as Sales.
+      beterna CLI 02.08.19 Code-Isolierung: Funktionsaufrufe angepasst
+      beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionenin COD5079405 "Transfer Header Functions" ausgelagert:
+                                                        - GetLastScannInformation_FN
+                                                        - GetCompletlyInventory_FN
+                                                        - GetAvailableQuantityWithItemFilter_FN
+                                                        - InsertTransferLineFromItemNo2_FN
+                                            - FN-Funktion "PrintRecords_FN" aufgrund Nichtverwendung gelöscht
+    }
     END.
   }
 }

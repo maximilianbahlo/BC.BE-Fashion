@@ -1,0 +1,164 @@
+﻿OBJECT Codeunit 136908 Report Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Object Options] [Report]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      LibraryUtility@1001 : Codeunit 131000;
+      TestReportID@1003 : Integer;
+      PageAction@1006 : 'OK,Cancel';
+      IsInitialized@1000 : Boolean;
+      ObjectOptionsInsertedErr@1005 : TextConst 'ENU=Object Options inserted.';
+
+    [Test]
+    [HandlerFunctions(PickReportPageModalHandler)]
+    PROCEDURE CancelOnPickReport@4();
+    VAR
+      ObjectOptions@1001 : Record 2000000196;
+      ReportSettings@1000 : TestPage 1560;
+    BEGIN
+      // [FEATURE]
+      // [SCENARIO 176067] If Cancel is pressed in 'Pick Report' page, no Object Options is inserted.
+      Initialize;
+
+      // [GIVEN] Open 'Report Settings', press 'New' action. 'Pick Report' is opened.
+      ReportSettings.OPENEDIT;
+
+      // [WHEN] On 'Pick Report' press 'Cancel'.
+      LibraryVariableStorage.Enqueue(PageAction::Cancel); // for PickReportPageModalHandler
+
+      ReportSettings.NewSettings.INVOKE;
+
+      // [THEN] No 'Object Options' is inserted.
+      Assert.IsTrue(ObjectOptions.ISEMPTY,ObjectOptionsInsertedErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(PickReportPageModalHandler,TestReportRequestPageModalHandler)]
+    PROCEDURE CancelOnReportRequestPage@2();
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+      ReportSettings@1001 : TestPage 1560;
+    BEGIN
+      // [FEATURE]
+      // [SCENARIO 176067] If Cancel is pressed in RequestPage for report settings, no Object Options is inserted.
+      Initialize;
+
+      // [GIVEN] Open 'Report Settings', press 'New' action. 'Pick Report' is opened.
+      ReportSettings.OPENEDIT;
+
+      // [GIVEN] On 'Pick Report' set 'Name', set 'Report ID' and press 'OK'. RequestPage is opened.
+      LibraryVariableStorage.Enqueue(PageAction::OK); // for PickReportPageModalHandler
+      LibraryVariableStorage.Enqueue(LibraryUtility.GenerateGUID); // for PickReportPageModalHandler
+
+      // [WHEN] On RequestPage press 'Cancel'.
+      LibraryVariableStorage.Enqueue(PageAction::Cancel); // for TestReportRequestPageModalHandler
+
+      ReportSettings.NewSettings.INVOKE;
+
+      // [THEN] No 'Object Options' is inserted.
+      Assert.IsTrue(ObjectOptions.ISEMPTY,ObjectOptionsInsertedErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(PickReportPageModalHandler,TestReportRequestPageModalHandler)]
+    PROCEDURE OkOnReportRequestPage@3();
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+      ReportSettings@1001 : TestPage 1560;
+      ParameterName@1002 : Text;
+    BEGIN
+      // [FEATURE]
+      // [SCENARIO 176067] If OK is pressed in RequestPage for report settings, Object Options is inserted for given report.
+      Initialize;
+
+      // [GIVEN] Open 'Report Settings', press 'New' action. 'Pick Report' is opened.
+      ParameterName := LibraryUtility.GenerateGUID;
+      ReportSettings.OPENEDIT;
+
+      // [GIVEN] On 'Pick Report' set 'Name', set 'Report ID' and press 'OK'. RequestPage is opened.
+      LibraryVariableStorage.Enqueue(PageAction::OK); // for PickReportPageModalHandler
+      LibraryVariableStorage.Enqueue(ParameterName); // for PickReportPageModalHandler
+
+      // [WHEN] On RequestPage press 'OK'.
+      LibraryVariableStorage.Enqueue(PageAction::OK); // for TestReportRequestPageModalHandler
+      ReportSettings.NewSettings.INVOKE;
+
+      // [THEN] 'Object Options' is inserted successfully.
+      ObjectOptions.GET(
+        ParameterName,TestReportID,ObjectOptions."Object Type"::Report,USERID,COMPANYNAME);
+      ObjectOptions.TESTFIELD("Created By",USERID);
+    END;
+
+    LOCAL PROCEDURE Initialize@42();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Report Settings");
+      LibraryVariableStorage.Clear;
+      ClearObjectOptions;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Report Settings");
+
+      TestReportID := REPORT::"Customer - Top 10 List";
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Report Settings");
+    END;
+
+    LOCAL PROCEDURE ClearObjectOptions@23();
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+    BEGIN
+      ObjectOptions.DELETEALL;
+      COMMIT;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PickReportPageModalHandler@16(VAR PickReport@1000 : TestPage 1561);
+    BEGIN
+      CASE LibraryVariableStorage.DequeueInteger OF
+        PageAction::Cancel:
+          PickReport.CANCEL.INVOKE;
+        PageAction::OK:
+          BEGIN
+            PickReport.Name.SETVALUE(LibraryVariableStorage.DequeueText);
+            PickReport."Report ID".SETVALUE(TestReportID);
+            COMMIT;
+            PickReport.OK.INVOKE;
+          END;
+      END;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE TestReportRequestPageModalHandler@29(VAR CustomerTop10List@1000 : TestRequestPage 111);
+    BEGIN
+      CASE LibraryVariableStorage.DequeueInteger OF
+        PageAction::Cancel:
+          CustomerTop10List.CANCEL.INVOKE;
+        PageAction::OK:
+          CustomerTop10List.OK.INVOKE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

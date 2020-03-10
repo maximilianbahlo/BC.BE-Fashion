@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Date=07.08.19;
+    Time=12:42:31;
+    Version List=NAVW114.03,OPP365.14.00,FN14.00,PROV;
   }
   PROPERTIES
   {
@@ -153,6 +153,18 @@
                                  GetReturnShipment;
                                END;
                                 }
+      { 5079305 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matri&xerfassung;
+                                 ENU=Matri&x Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=VAR
+                                 PurchaseLineFunctions_LC@5079200 : Codeunit 5079403;
+                               BEGIN
+                                 PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);  // Fashion    // beterna CLI 07.08.19
+                               END;
+                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -254,6 +266,17 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      Description=FN PROV;
+                      RunObject=Page 5232630;
+                      RunPageLink=Type=CONST(Purchase),
+                                  Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      RunPageMode=View }
       { 985     ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -334,6 +357,9 @@
 
                 ShowMandatory=NOT IsCommentLine }
 
+    { 5079205;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
                            ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
@@ -386,6 +412,10 @@
                            END;
                             }
 
+    { 5079206;2;Field     ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE }
+
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -430,6 +460,15 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem sich die Artikel in der Zeile befinden.;
@@ -1163,6 +1202,19 @@
       SendLineInvoiceDiscountResetNotification;
     END;
 
+    PROCEDURE "####Fashion####"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079202();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
     LOCAL PROCEDURE UpdateEditableOnRow@19();
     BEGIN
       IF Type <> Type::" " THEN
@@ -1230,6 +1282,8 @@
 
     BEGIN
     {
+      Fashion PROV
+      Fashion BEDAV USC 28.01.2015 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
       -----------------------------------------------------
       (c) gbedv, OPplus, All rights reserved
 
@@ -1237,6 +1291,9 @@
       -----------------------------------------------------
       FA   24.11.17   Fixed Asset
       -----------------------------------------------------
+
+      beterna KWE 25.07.2019 - Fkt. "GetReturnShipmentHeaders" in COD5138689 ausgelagert
+      beterna CLI 07.08.19 Code-Isolierung: Funktionsaufruf angepasst
     }
     END.
   }

@@ -1,0 +1,112 @@
+﻿OBJECT Codeunit 139319 O365 Integration Record UT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Graph] [Integration Record] [Integration Management]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+
+    [Test]
+    PROCEDURE EntityTablesAreNotEmpty@42();
+    BEGIN
+      // this test must run in O365 buckets only and because it verifies demo data of O365 copmany
+      VerifySalesQuoteEntityTable;
+      VerifySalesInvoiceEntityTable;
+      VerifySalesOrderEntityTable;
+      VerifyPurchaseInvoiceEntityTable;
+    END;
+
+    LOCAL PROCEDURE VerifySalesQuoteEntityTable@43();
+    VAR
+      SalesQuoteEntityBuffer@1003 : Record 5505;
+      SalesHeader@1000 : Record 36;
+      IntegrationRecord@1001 : Record 5151;
+    BEGIN
+      SalesQuoteEntityBuffer.SETRANGE("Document Type",SalesQuoteEntityBuffer."Document Type"::Quote);
+      SalesQuoteEntityBuffer.FINDSET;
+      REPEAT
+        SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
+        SalesHeader.SETRANGE("No.",SalesQuoteEntityBuffer."No.");
+        SalesHeader.SETRANGE(Id,SalesQuoteEntityBuffer.Id);
+        Assert.RecordIsNotEmpty(SalesHeader);
+
+        IntegrationRecord.GET(SalesQuoteEntityBuffer.Id);
+        IntegrationRecord.TESTFIELD("Table ID",DATABASE::"Sales Header");
+      UNTIL SalesQuoteEntityBuffer.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifySalesInvoiceEntityTable@44();
+    VAR
+      SalesInvoiceEntityAggregate@1001 : Record 5475;
+      SalesHeader@1002 : Record 36;
+      IntegrationRecord@1000 : Record 5151;
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
+      SalesHeader.FINDSET;
+      REPEAT
+        SalesInvoiceEntityAggregate.SETRANGE("Document Type",SalesInvoiceEntityAggregate."Document Type"::Invoice);
+        SalesInvoiceEntityAggregate.SETRANGE("No.",SalesHeader."No.");
+        SalesInvoiceEntityAggregate.SETRANGE(Id,SalesHeader.Id);
+        Assert.RecordIsNotEmpty(SalesInvoiceEntityAggregate);
+
+        IntegrationRecord.GET(SalesHeader.Id);
+        IntegrationRecord.TESTFIELD("Table ID",DATABASE::"Sales Header");
+      UNTIL SalesHeader.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifySalesOrderEntityTable@45();
+    VAR
+      SalesOrderEntityBuffer@1002 : Record 5495;
+      SalesHeader@1001 : Record 36;
+      IntegrationRecord@1000 : Record 5151;
+    BEGIN
+      SalesOrderEntityBuffer.FINDSET;
+      REPEAT
+        SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+        SalesHeader.SETRANGE("No.",SalesOrderEntityBuffer."No.");
+        SalesHeader.SETRANGE(Id,SalesOrderEntityBuffer.Id);
+        Assert.RecordIsNotEmpty(SalesHeader);
+
+        IntegrationRecord.GET(SalesOrderEntityBuffer.Id);
+        IntegrationRecord.TESTFIELD("Table ID",DATABASE::"Sales Header");
+      UNTIL SalesOrderEntityBuffer.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseInvoiceEntityTable@46();
+    VAR
+      PurchInvEntityAggregate@1000 : Record 5477;
+      PurchaseHeader@1001 : Record 38;
+      IntegrationRecord@1002 : Record 5151;
+    BEGIN
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Invoice);
+      PurchaseHeader.FINDSET;
+      REPEAT
+        PurchInvEntityAggregate.SETRANGE("Document Type",PurchInvEntityAggregate."Document Type"::Invoice);
+        PurchInvEntityAggregate.SETRANGE("No.",PurchaseHeader."No.");
+        PurchInvEntityAggregate.SETRANGE(Id,PurchaseHeader.Id);
+        Assert.RecordIsNotEmpty(PurchInvEntityAggregate);
+
+        IntegrationRecord.GET(PurchaseHeader.Id);
+        IntegrationRecord.TESTFIELD("Table ID",DATABASE::"Purchase Header");
+      UNTIL PurchaseHeader.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,119 @@
+﻿OBJECT Codeunit 5138728 Assembly Header Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=16:46:52;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE VerifyFashionAttributes_FN@5079201(VAR AssemblyHeader_PT@5079200 : Record 900;CalledByFieldNo_P@5079201 : Integer);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+      ColoursAssigned_LT@5079204 : Record 5079216;
+    BEGIN
+      // beterna CLI 05.08.19 aus TAB900 Assembly Header
+      // Fashion...
+      CASE TRUE OF
+        CalledByFieldNo_P IN [AssemblyHeader_PT.FIELDNO("Variant Code")] :BEGIN
+          IF AssemblyHeader_PT."Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET(AssemblyHeader_PT."Item No.",AssemblyHeader_PT."Variant Code");
+            AssemblyHeader_PT."Size Run" := ItemVariant_LT."Size Run";
+            AssemblyHeader_PT.Size := ItemVariant_LT.Size;
+            AssemblyHeader_PT.Colour := ItemVariant_LT.Colour;
+            AssemblyHeader_PT.VALIDATE("Size Run");
+            AssemblyHeader_PT.VALIDATE(Size);
+            AssemblyHeader_PT.VALIDATE(Colour);
+          END ELSE BEGIN
+            AssemblyHeader_PT.VALIDATE("Size Run",'');
+            AssemblyHeader_PT.VALIDATE(Size,'');
+            AssemblyHeader_PT.VALIDATE(Colour,'');
+          END;
+        END;
+        (CalledByFieldNo_P = AssemblyHeader_PT.FIELDNO("Size Run")) OR
+        (CalledByFieldNo_P = AssemblyHeader_PT.FIELDNO(Size)) OR
+        (CalledByFieldNo_P = AssemblyHeader_PT.FIELDNO(Colour)) : BEGIN
+          IF (AssemblyHeader_PT."Size Run" <> '') AND (AssemblyHeader_PT.Size <> '') AND (AssemblyHeader_PT.Colour <> '') THEN BEGIN
+            GetItemVariant_FN(ItemVariant_LT,
+                              AssemblyHeader_PT."Item No.",
+                              AssemblyHeader_PT."Size Run",
+                              AssemblyHeader_PT.Size,
+                              AssemblyHeader_PT.Colour,
+                              TRUE);
+
+            IF ItemVariant_LT.Code <> AssemblyHeader_PT."Variant Code" THEN
+              AssemblyHeader_PT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF AssemblyHeader_PT."Variant Code" <> '' THEN
+              AssemblyHeader_PT.VALIDATE("Variant Code",'');
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetItemVariant_FN@5079202(VAR ItemVariant_PT@5079200 : Record 5401;ItemNo_P@5079201 : Code[20];SizeRunCode_P@5079202 : Code[10];SizeCode_P@5079203 : Code[10];ColourCode_P@5079204 : Code[35];ThrowError_P@5079205 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      // beterna CLI 05.08.19 aus TAB900 Assembly Header
+      // Fashion...
+      // BEDAV USC 15.10.15 Colour_P Code10 => Code35
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetEAN_FN@5079203(VAR AssemblyHeader_PT@5079200 : Record 900);
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      // beterna CLI 05.08.19 aus TAB900 Assembly Header
+      // Fashion...
+      IF (AssemblyHeader_PT."Variant Code" = '') OR ( AssemblyHeader_PT."Item No." = '') THEN
+        EXIT;
+
+      EAN_LT.RESET;
+      EAN_LT.SETCURRENTKEY("Item No.","Variant Code");
+      EAN_LT.SETRANGE("Item No.",AssemblyHeader_PT."Item No.");
+      EAN_LT.SETRANGE("Variant Code",AssemblyHeader_PT."Variant Code");
+      IF EAN_LT.FIND('-') AND (EAN_LT.NEXT = 0) THEN
+        AssemblyHeader_PT."EAN-Code" := EAN_LT.Code
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB900 "Assembly Header" ausgelagert:
+                                                                      - VerifyFashionAttributes_FN
+                                                                      - GetItemVariant_FN
+                                                                      - GetEAN_FN
+    }
+    END.
+  }
+}
+

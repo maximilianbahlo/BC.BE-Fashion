@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,FN14.00;
   }
   PROPERTIES
   {
@@ -477,6 +477,8 @@
           PurchOrderLine."Requested Receipt Date" := PurchOrderLine."Planned Receipt Date";
         END;
       END;
+
+      OnAfterInitPurchOrderLine_FN(PurchOrderLine,RequisitionLine); // beterna KWE 15.07.2019
     END;
 
     [External]
@@ -1164,11 +1166,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitPurchOrderLine_FN@5079200(VAR PurchOrderLine@5079200 : Record 39;RequisitionLine@5079201 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnFinalizeOrderHeaderOnAfterSetFiltersForRecurringReqLine@45(VAR RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38);
     BEGIN
     END;
 
     BEGIN
+    {
+      Fashion
+
+      beterna CLI 30.11.18 Code aus Fkt. "InsertPurchOrderLine" in Fkt. "InsertPurchOrderLine" ausgelagert
+      beterna KWE 15.07.2019 - Event OnAfterInitPurchOrderLine_FN angelegt
+    }
     END.
   }
 }

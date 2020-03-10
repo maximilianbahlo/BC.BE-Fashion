@@ -1,0 +1,126 @@
+﻿OBJECT Codeunit 5407510 Top Five Items Chart Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,Charts;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemXCaptionTxt_G@1002 : TextConst 'DEU=Artikelname;ENU=Item Name';
+      SalesLCYYCaptionTxt_G@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
+      AllOtherItemsTxt_G@1000 : TextConst 'DEU=Alle anderen Artikel;ENU=All Other Items';
+
+    PROCEDURE UpdateChart@3(VAR BusChartBuf_PT@1000 : Record 485);
+    VAR
+      ColumnIndex@1003 : Integer;
+      ItemDescription@1002 : ARRAY [11] OF Text[50];
+      SalesLCY@1001 : ARRAY [11] OF Decimal;
+    BEGIN
+      WITH BusChartBuf_PT DO BEGIN
+        Initialize;
+        AddMeasure(SalesLCYYCaptionTxt_G,1,"Data Type"::Decimal,"Chart Type"::Pie);
+        SetXAxis(ItemXCaptionTxt_G,"Data Type"::String);
+        CalcTopFiveSalesItems(ItemDescription,SalesLCY);
+        FOR ColumnIndex := 1 TO 6 DO BEGIN
+          AddColumn(ItemDescription[ColumnIndex]);
+          SetValueByIndex(0,ColumnIndex - 1,SalesLCY[ColumnIndex]);
+        END;
+      END;
+    END;
+
+    PROCEDURE DrillDown@5(VAR BusChartBuf_PT@1000 : Record 485);
+    VAR
+      ItemDescription_L@1001 : Variant;
+    BEGIN
+      BusChartBuf_PT.GetXValue(BusChartBuf_PT."Drill-Down X Index",ItemDescription_L);
+      // drill down only for top 5 items
+      // for the 6th column "all other items", it drills down to item list of all other items
+      IF (BusChartBuf_PT."Drill-Down Measure Index" = 0) AND (BusChartBuf_PT."Drill-Down X Index" < 5) THEN
+        DrillDownItems(FORMAT(ItemDescription_L));
+      IF (BusChartBuf_PT."Drill-Down Measure Index" = 0) AND (BusChartBuf_PT."Drill-Down X Index" = 5) THEN
+        DrillDownOtherItemList;
+    END;
+
+    LOCAL PROCEDURE CalcTopFiveSalesItems@9(VAR ItemDescription_P@1002 : ARRAY [6] OF Text[50];VAR SalesLCY_P@1000 : ARRAY [6] OF Decimal);
+    VAR
+      Item_LT@1003 : Record 27;
+      ColumnIndex_L@1001 : Integer;
+    BEGIN
+      ColumnIndex_L := 1;
+      Item_LT.CALCFIELDS("Sales (LCY)");
+      Item_LT.SETCURRENTKEY("Sales (LCY)");
+      Item_LT.ASCENDING(FALSE);
+      WITH Item_LT DO BEGIN
+        IF FIND('-') THEN
+          REPEAT
+            // Return Sales (LCY) for top 5 items, and as 6th measure - the sum of Sales (LCY) for all other items
+            IF ColumnIndex_L <= 5 THEN BEGIN
+              ItemDescription_P[ColumnIndex_L] := Description;
+              SalesLCY_P[ColumnIndex_L] := "Sales (LCY)";
+            END ELSE
+              SalesLCY_P[6] += "Sales (LCY)";
+            ColumnIndex_L := ColumnIndex_L + 1;
+          UNTIL NEXT = 0;
+        ItemDescription_P[6] := AllOtherItemsTxt_G;
+      END;
+    END;
+
+    LOCAL PROCEDURE DrillDownItems@1(DrillDownName_P@1000 : Text[50]);
+    VAR
+      Item_LT@1001 : Record 27;
+    BEGIN
+      Item_LT.SETRANGE(Description,DrillDownName_P);
+      Item_LT.FINDFIRST;
+      PAGE.RUN(PAGE::"Fashion Item Card",Item_LT);
+    END;
+
+    LOCAL PROCEDURE DrillDownOtherItemList@8();
+    VAR
+      Item_LT@1001 : Record 27;
+    BEGIN
+      Item_LT.SETFILTER("No.",GetFilterToExcludeTopFiveItems);
+      Item_LT.SETCURRENTKEY(Description);
+      Item_LT.ASCENDING(TRUE);
+      PAGE.RUN(0,Item_LT);
+    END;
+
+    LOCAL PROCEDURE GetFilterToExcludeTopFiveItems@11() : Text;
+    VAR
+      Item_LT@1002 : Record 27;
+      ItemCounter_L@1001 : Integer;
+      FilterToExcludeTopFiveItems_L@1000 : Text;
+    BEGIN
+      ItemCounter_L := 1;
+      Item_LT.CALCFIELDS("Sales (LCY)");
+      Item_LT.SETCURRENTKEY("Sales (LCY)");
+      Item_LT.ASCENDING(FALSE);
+      WITH Item_LT DO BEGIN
+        IF FIND('-') THEN
+          REPEAT
+            IF ItemCounter_L = 1 THEN
+              FilterToExcludeTopFiveItems_L := STRSUBSTNO('<>%1',"No.")
+            ELSE
+              FilterToExcludeTopFiveItems_L += STRSUBSTNO('&<>%1',"No.");
+            ItemCounter_L := ItemCounter_L + 1;
+          UNTIL (NEXT = 0) OR (ItemCounter_L = 6);
+      END;
+      EXIT(FilterToExcludeTopFiveItems_L);
+    END;
+
+    BEGIN
+    {
+      BEDAV FD 16.03.16 New object to display top 5 items by sale pie chart
+    }
+    END.
+  }
+}
+

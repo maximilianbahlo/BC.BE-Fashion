@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5138670 User Setup Mgt. Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.07.19;
+    Time=13:28:52;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckUserLocationCentralWhseWholeSale_FN@5079200(UserCode_P@5079207 : Code[50];VAR UserLocation_P@5079206 : Code[10];VAR SalesUserRespCenter_P@5079204 : Code[10];VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      UserSetup_LT@5079201 : Record 91;
+      CompanyInformation_LT@5079202 : Record 79;
+      FashionSetup_LT@5079205 : Record 5079200;
+    BEGIN
+      // beterna LCI 20.05.19
+      FashionSetup_LT.GET;
+      IF NOT FashionSetup_LT."Centr. Whse. Def. Loc. In SO" THEN
+        EXIT;
+
+      IF FashionSetup_LT."Central Warehouse Whole Sale" <> '' THEN BEGIN
+        UserLocation_P := FashionSetup_LT."Central Warehouse Whole Sale";
+        IF UserSetup_LT.GET(UserCode_P) AND (UserCode_P <> '') THEN
+          IF UserSetup_LT."Sales Resp. Ctr. Filter" <> '' THEN
+            SalesUserRespCenter_P := UserSetup_LT."Sales Resp. Ctr. Filter";
+        IsHandled_P := TRUE;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 20.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD5700 ausgelagert
+    }
+    END.
+  }
+}
+

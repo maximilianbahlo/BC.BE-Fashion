@@ -1,0 +1,147 @@
+﻿OBJECT Codeunit 5079393 Substitute Order Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.06.19;
+    Time=11:21:27;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CreateSubstOrderFromReturnOrd@1140000(SalesHeader_PT@1140000 : Record 36;VAR SalesLine_PT@1140001 : Record 37);
+    VAR
+      SalesHeaderCreated_LTT@1140002 : TEMPORARY Record 36;
+      NewSalesHeader_LT@1140003 : Record 36;
+      NewSalesLine_LT@1140004 : Record 37;
+      ReleaseSalesDoc_LC@1140009 : Codeunit 414;
+      Window_L@1140005 : Dialog;
+      Index_L@1140006 : Integer;
+      Count_L@1140007 : Integer;
+      Text001_L@1140008 : TextConst 'DEU=Erstelle Ersatzaufträge @1@@@@@@@@@@@@@@@@;ENU=Create Substitute Orders @1@@@@@@@@@@@@@@@';
+      NoOfSalesOrderCreated_L@1140010 : Integer;
+      Text003_L@1140012 : TextConst 'DEU=Wollen Sie für die ausgewählten Zeilen (Anzahl Zeilen: %1) Ersatzaufräge erstellen?;ENU=Would you like to create for the selected lines (no of lines: %1) substitute orders?';
+    BEGIN
+      SalesLine_PT.SETFILTER("Substitute Order No.",'=%1', '');
+      SalesLine_PT.SETFILTER("Substitute Order Line No.",'=%1',0);
+      IF SalesLine_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+        Count_L := SalesLine_PT.COUNT;
+
+        IF NOT CONFIRM(STRSUBSTNO(Text003_L,Count_L)) THEN
+          EXIT;
+
+        Window_L.OPEN(Text001_L);
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,ROUND(Index_L / Count_L* 10000,1));
+          CreateSalesOrderHeader(SalesHeader_PT,NewSalesHeader_LT);
+
+          IF NOT SalesHeaderCreated_LTT.GET(NewSalesHeader_LT."Document Type",NewSalesHeader_LT."No.") THEN BEGIN
+            SalesHeaderCreated_LTT.INIT;
+            SalesHeaderCreated_LTT."Document Type" := NewSalesHeader_LT."Document Type";
+            SalesHeaderCreated_LTT."No." := NewSalesHeader_LT."No.";
+            SalesHeaderCreated_LTT.INSERT;
+            NoOfSalesOrderCreated_L := NoOfSalesOrderCreated_L + 1;
+          END;
+
+          NewSalesLine_LT.RESET;
+          CLEAR(NewSalesLine_LT);
+          CreateSalesOrderLine(NewSalesHeader_LT,NewSalesLine_LT,SalesLine_PT);
+
+          SalesLine_PT."Substitute Order No." := NewSalesLine_LT."Document No.";
+          SalesLine_PT."Substitute Order Line No." := NewSalesLine_LT."Line No.";
+          SalesLine_PT.MODIFY;
+        UNTIL SalesLine_PT.NEXT = 0;
+        Window_L.CLOSE;
+
+        SalesHeaderCreated_LTT.RESET;
+        IF SalesHeaderCreated_LTT.FIND('-') THEN BEGIN
+          REPEAT
+            NewSalesHeader_LT.RESET;
+            NewSalesHeader_LT.GET(SalesHeaderCreated_LTT."Document Type",SalesHeaderCreated_LTT."No.");
+            CLEAR(ReleaseSalesDoc_LC);
+            ReleaseSalesDoc_LC.PerformManualRelease(NewSalesHeader_LT);
+          UNTIL SalesHeaderCreated_LTT.NEXT = 0;
+
+          NewSalesHeader_LT.GET(NewSalesHeader_LT."Document Type",NewSalesHeader_LT."No.");
+          PAGE.RUN(PAGE::"Fashion Sales Order",NewSalesHeader_LT);  // BEDAV LT 23.06.16 Fashion Sales Order statt Sales Order
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateSalesOrderHeader@1140004(SalesHeader_PT@1140000 : Record 36;VAR NewSalesHeader_PT@1140001 : Record 36);
+    VAR
+      FashionSetup_LT@1140003 : Record 5079200;
+    BEGIN
+      NewSalesHeader_PT.RESET;
+      NewSalesHeader_PT.SETRANGE("Document Type",NewSalesHeader_PT."Document Type"::Order);
+      NewSalesHeader_PT.SETRANGE("Substitute Order",TRUE);
+      NewSalesHeader_PT.SETRANGE("From Return Order No.",SalesHeader_PT."No.");
+      IF NewSalesHeader_PT.FINDFIRST THEN
+        EXIT;
+
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Sales Reorder Order Type");
+
+      NewSalesHeader_PT.INIT;
+      NewSalesHeader_PT."Document Type" := NewSalesHeader_PT."Document Type"::Order;
+      NewSalesHeader_PT."No." := '';
+      NewSalesHeader_PT.INSERT(TRUE);
+
+      NewSalesHeader_PT.VALIDATE("Sell-to Customer No.",SalesHeader_PT."Sell-to Customer No.");
+      NewSalesHeader_PT.VALIDATE("Ship-to Code",SalesHeader_PT."Ship-to Code");
+      NewSalesHeader_PT.VALIDATE("Currency Code",SalesHeader_PT."Currency Code");
+
+      NewSalesHeader_PT."Order Type (variable)" := FashionSetup_LT."Sales Reorder Order Type";
+
+      NewSalesHeader_PT."Substitute Order" := TRUE;
+      NewSalesHeader_PT."From Return Order No." := SalesHeader_PT."No.";
+      NewSalesHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE CreateSalesOrderLine@1140001(SalesHeader_PT@1140000 : Record 36;VAR SalesLine_PT@1140001 : Record 37;SourceSalesLine_PT@1140003 : Record 37);
+    VAR
+      NextLineNo_L@1140002 : Integer;
+    BEGIN
+      SalesLine_PT.RESET;
+      SalesLine_PT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_PT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      IF SalesLine_PT.FINDLAST THEN
+        NextLineNo_L := SalesLine_PT."Line No." + 10000
+      ELSE
+        NextLineNo_L := 10000;
+
+      SalesLine_PT.INIT;
+      SalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
+      SalesLine_PT."Document No." := SalesHeader_PT."No.";
+      SalesLine_PT."Line No." := NextLineNo_L;
+      SalesLine_PT.INSERT(TRUE);
+
+      SalesLine_PT.VALIDATE(Type,SalesLine_PT.Type::Item);
+      SalesLine_PT.VALIDATE("No.",SourceSalesLine_PT."No.");
+
+      SalesLine_PT.VALIDATE("Variant Code",SourceSalesLine_PT."Variant Code");
+      SalesLine_PT.VALIDATE(Quantity,SourceSalesLine_PT.Quantity);
+      SalesLine_PT.VALIDATE("Unit Price",SourceSalesLine_PT."Unit Price");
+      SalesLine_PT.VALIDATE("Line Discount %",SourceSalesLine_PT."Line Discount %");
+
+      SalesLine_PT."From Return Order No." := SourceSalesLine_PT."Document No.";
+      SalesLine_PT."From Return Order Line No." := SourceSalesLine_PT."Line No.";
+
+      SalesLine_PT.MODIFY;
+    END;
+
+    BEGIN
+    {
+       BEDAV LT 23.06.16 Fashion Sales Order statt Sales Order aufrufen
+    }
+    END.
+  }
+}
+

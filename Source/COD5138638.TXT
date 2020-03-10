@@ -1,0 +1,266 @@
+﻿OBJECT Codeunit 5138638 Export Planning Result
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Exportiere Plandaten\@1@@@@@@@@@@@@@@@@@@';
+      Text002@1117300001 : TextConst 'DEU=Planungsbelegebene für Cube-Eintrag %1 nicht gefunden.';
+
+    PROCEDURE ExportDocument@1117300003(PlanDoc_PT@1117300004 : Record 5138642);
+    VAR
+      PlanSetup_LT@1117300007 : Record 5138637;
+      PlanCube_LTT@1117300001 : TEMPORARY Record 5138650;
+      PlanCube_LT@1117300006 : Record 5138650;
+      PlanDocLevel_LT@1117300002 : Record 5138643;
+      PlanDocLevel2_LT@1117300014 : Record 5138643;
+      OTBPlanEntry_LT@1117300012 : Record 5138634;
+      RR_L@1117300000 : RecordRef;
+      Window_L@1117300008 : Dialog;
+      Total_L@1117300009 : Integer;
+      Counter_L@1117300010 : Integer;
+      Found_L@1117300011 : Boolean;
+      LastEntry_L@1117300013 : Integer;
+    BEGIN
+      Window_L.OPEN(Text001);
+
+      OTBPlanEntry_LT.RESET;
+      OTBPlanEntry_LT.LOCKTABLE;
+      IF OTBPlanEntry_LT.FINDLAST THEN
+        LastEntry_L := OTBPlanEntry_LT."Entry No."
+      ELSE
+        LastEntry_L := 0;
+
+      PlanSetup_LT.FINDFIRST;
+      PlanSetup_LT.TESTFIELD("Export Table No.");
+
+      RR_L.OPEN(PlanSetup_LT."Export Table No.");
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level Index");
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+
+      PlanCube_LT.RESET;
+      PlanCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanCube_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+
+      //### BEDAV LINK 110331...
+      IF PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" THEN BEGIN
+        PlanCube_LT.SETRANGE("Line Type", PlanCube_LT."Line Type"::Plan);
+      END;
+      //### ...BEDAV LINK 110331
+
+      Total_L := PlanCube_LT.COUNT;
+      Counter_L := 0;
+
+      // ---------- Schleife über Cube-Entries
+      IF PlanCube_LT.FINDSET THEN REPEAT
+        Counter_L := Counter_L + 1;
+        Window_L.UPDATE(1,ROUND(Counter_L / Total_L * 10000,1));
+
+        Found_L := FALSE;
+        PlanDocLevel2_LT.RESET;
+        IF PlanDocLevel_LT.FIND('+') THEN REPEAT
+          IF (PlanDocLevel_LT."Activate Date Level" = (PlanCube_LT.Date <> 0D)) THEN BEGIN
+            PlanDocLevel2_LT.GET(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
+            Found_L := TRUE;
+          END;
+        UNTIL Found_L OR (PlanDocLevel_LT.NEXT(-1) = 0);
+        IF NOT Found_L THEN
+          ERROR(Text002, PlanCube_LT."Entry No.");
+
+        // ---------- Setze Indexfilter
+        SetFilters(PlanCube_LT, PlanDocLevel2_LT, RR_L);
+
+        // ---------- Prüfe, ob bereits Entry in Exporttabelle existiert
+        IF RR_L.FINDFIRST THEN BEGIN
+
+          // ---------- Übertrage Werte
+          TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
+          RR_L.MODIFY;
+        END ELSE BEGIN
+          // ---------- Erzeuge neuen Entry
+          RR_L.INIT;
+          LastEntry_L := LastEntry_L + 1;
+          TransferIndexToEntry(PlanCube_LT, PlanDocLevel2_LT, RR_L, LastEntry_L);
+          TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
+          RR_L.INSERT;
+        END;
+      UNTIL PlanCube_LT.NEXT = 0;
+      Window_L.CLOSE;
+    END;
+
+    PROCEDURE SetFilters@1117300005(PlanCube_PT@1117300000 : Record 5138650;PlanDocLevel_PT@1117300002 : Record 5138643;VAR RREntry_P@1117300001 : RecordRef);
+    VAR
+      PlanDoc_LT@1117300012 : Record 5138642;
+      PlanSetup_LT@1117300011 : Record 5138637;
+      PlanLevel_LT@1117300008 : Record 5138641;
+      PL_Functions_LC@1117300014 : Codeunit 5138647;
+      RRCube_L@1117300003 : RecordRef;
+      RRLevel_L@1117300004 : RecordRef;
+      FREntry_L@1117300005 : FieldRef;
+      FRCube_L@1117300006 : FieldRef;
+      FRLevel_L@1117300007 : FieldRef;
+      Count_L@1117300009 : Integer;
+      FilterText_L@1117300010 : Text[1024];
+    BEGIN
+      // ---------- Übertrage Index auf Setview
+      RRCube_L.GETTABLE(PlanCube_PT);
+      RRLevel_L.GETTABLE(PlanDocLevel_PT);
+      FOR Count_L := 1 TO PL_Functions_LC.GetMaxNoOfLevels() DO BEGIN
+        FRCube_L := RRCube_L.FIELD(Count_L);
+        FRLevel_L := RRLevel_L.FIELD(Count_L * 10 + 1000);
+
+        // ---------- Prüfe, ob Index belegt ist
+        IF (FORMAT(FRLevel_L.VALUE) <> '') AND
+           (PlanLevel_LT.GET(FORMAT(FRLevel_L.VALUE))) AND
+           (PlanLevel_LT."Export Field No." <> 0) THEN BEGIN
+          FREntry_L := RREntry_P.FIELD(PlanLevel_LT."Export Field No.");
+
+          // ---------- Setze Indexfilter
+          IF FORMAT(FRCube_L.VALUE) <> '' THEN BEGIN
+
+              FilterText_L := FilterText_L + FREntry_L.CAPTION + '=FILTER(' + FORMAT(FRCube_L.VALUE) + '),';
+          END ELSE
+            FilterText_L := FilterText_L + FREntry_L.CAPTION + '=CONST(''''),';
+        END;
+      END;
+      PlanSetup_LT.FINDFIRST;
+      PlanSetup_LT.TESTFIELD("Date Field in Export Table");
+
+      // ---------- Datumsfeld
+      FREntry_L := RREntry_P.FIELD(PlanSetup_LT."Date Field in Export Table");
+      FRCube_L := RRCube_L.FIELD(PlanCube_PT.FIELDNO(PlanCube_PT.Date));
+      IF FORMAT(FRCube_L.VALUE) <> '' THEN
+        FilterText_L := FilterText_L + FREntry_L.CAPTION + '=FILTER(' + FORMAT(FRCube_L.VALUE) + '),'
+      ELSE
+        FilterText_L := FilterText_L + FREntry_L.CAPTION + '=FILTER(=''''),';
+
+      // ---------- Saison
+      IF PlanSetup_LT."Export Season" THEN BEGIN
+        PlanSetup_LT.TESTFIELD("Season Field in Export Table");
+        FREntry_L := RREntry_P.FIELD(PlanSetup_LT."Season Field in Export Table");
+        PlanDoc_LT.GET(PlanCube_PT."Planning Document No.");
+        IF PlanDoc_LT."Planning Season" <> '' THEN
+          FilterText_L := FilterText_L + FREntry_L.CAPTION + '=FILTER(' + PlanDoc_LT."Planning Season" + '),'
+        ELSE
+          FilterText_L := FilterText_L + FREntry_L.CAPTION + '=FILTER(=''''),';
+      END;
+      FilterText_L := DELCHR(FilterText_L, '>', ',');
+
+      RREntry_P.SETVIEW('WHERE(' + FilterText_L + ')' );
+    END;
+
+    PROCEDURE TransferIndexToEntry@1117300010(PlanCube_PT@1117300000 : Record 5138650;PlanDocLevel_PT@1117300002 : Record 5138643;VAR RREntry_P@1117300001 : RecordRef;EntryNo_P@1117300011 : Integer);
+    VAR
+      PlanDoc_LT@1117300012 : Record 5138642;
+      PlanSetup_LT@1117300010 : Record 5138637;
+      PlanLevel_LT@1117300008 : Record 5138641;
+      PlanFunctions_LC@1117300014 : Codeunit 5138647;
+      RRCube_L@1117300003 : RecordRef;
+      RRLevel_L@1117300004 : RecordRef;
+      FREntry_L@1117300005 : FieldRef;
+      FRCube_L@1117300006 : FieldRef;
+      FRLevel_L@1117300007 : FieldRef;
+      Count_L@1117300009 : Integer;
+    BEGIN
+      // ---------- Übertrage Indexfelder
+      RRCube_L.GETTABLE(PlanCube_PT);
+      RRLevel_L.GETTABLE(PlanDocLevel_PT);
+      FOR Count_L := 1 TO PlanFunctions_LC.GetMaxNoOfLevels() DO BEGIN
+        FRCube_L := RRCube_L.FIELD(Count_L);
+        FRLevel_L := RRLevel_L.FIELD(Count_L * 10 + 1000);
+        // ---------- Prüfe, ob Index belegt ist
+        IF (FORMAT(FRLevel_L.VALUE) <> '') AND
+           (PlanLevel_LT.GET(FORMAT(FRLevel_L.VALUE))) AND
+           (PlanLevel_LT."Export Field No." <> 0) THEN BEGIN
+          FREntry_L := RREntry_P.FIELD(PlanLevel_LT."Export Field No.");
+          FREntry_L.VALUE(FRCube_L.VALUE);
+        END;
+      END;
+      PlanSetup_LT.FINDFIRST;
+      PlanSetup_LT.TESTFIELD("Date Field in Export Table");
+
+      // ---------- Datumsfeld
+      FREntry_L := RREntry_P.FIELD(PlanSetup_LT."Date Field in Export Table");
+      FRCube_L := RRCube_L.FIELD(PlanCube_PT.FIELDNO(PlanCube_PT.Date));
+      FREntry_L.VALUE := FRCube_L.VALUE;
+
+      // ---------- Saison
+      IF PlanSetup_LT."Export Season" THEN BEGIN
+        PlanSetup_LT.TESTFIELD("Season Field in Export Table");
+        FREntry_L := RREntry_P.FIELD(PlanSetup_LT."Season Field in Export Table");
+        PlanDoc_LT.GET(PlanCube_PT."Planning Document No.");
+        FREntry_L.VALUE(PlanDoc_LT."Planning Season");
+      END;
+
+      // ---------- Primärschlüsselfeld
+      FREntry_L := RREntry_P.FIELD(PlanSetup_LT."PK Field in Export Table");
+      FREntry_L.VALUE(EntryNo_P);
+    END;
+
+    PROCEDURE TransferValuesToEntry@1117300004(PlanCube_PT@1117300000 : Record 5138650;VAR RREntry_P@1117300001 : RecordRef;PlanDoc_PT@5079200 : Record 5138642);
+    VAR
+      PlanSetup_LT@1117300002 : Record 5138637;
+      ExportFieldref_LT@1117300010 : Record 5138640;
+      RRCube_L@1117300003 : RecordRef;
+      FREntry_L@1117300005 : FieldRef;
+      FRCube_L@1117300006 : FieldRef;
+      LastField_L@1117300011 : Integer;
+      Temp1_L@1117300012 : Decimal;
+      Temp2_L@1117300013 : Decimal;
+    BEGIN
+      // ---------- Übertrage Wertefelder
+      RRCube_L.GETTABLE(PlanCube_PT);
+      ExportFieldref_LT.RESET;
+      LastField_L := 0;
+      IF ExportFieldref_LT.FIND ('-') THEN REPEAT
+        // ---------- Hole Feldzuweisung
+        FREntry_L := RREntry_P.FIELD(ExportFieldref_LT."Export Field No.");
+        FRCube_L := RRCube_L.FIELD(ExportFieldref_LT."Cube Field No.");
+        // ---------- Leere Feld vor erster Zuweisung
+        IF LastField_L <> ExportFieldref_LT."Export Field No." THEN
+          FREntry_L.VALUE(0);
+        Temp1_L := FREntry_L.VALUE;
+        Temp2_L := FRCube_L.VALUE;
+        // ---------- Addition/Subtraktion bei mehrfacher Zuweisung
+        IF ExportFieldref_LT."Reverse Sign" THEN
+          FREntry_L.VALUE(Temp1_L - Temp2_L)
+        ELSE
+          FREntry_L.VALUE(Temp1_L + Temp2_L);
+        LastField_L := ExportFieldref_LT."Export Field No.";
+      UNTIL ExportFieldref_LT.NEXT = 0;
+      PlanSetup_LT.FINDFIRST;
+      PlanSetup_LT.TESTFIELD("Doc. No. Field in Export Table");
+      // ---------- Planungsbelegnr. Speichern
+      FREntry_L := RREntry_P.FIELD(PlanSetup_LT."Doc. No. Field in Export Table");
+      FRCube_L := RRCube_L.FIELD(PlanCube_PT.FIELDNO(PlanCube_PT."Planning Document No."));
+      FREntry_L.VALUE(FRCube_L.VALUE);
+
+      //### Geschäftsjahr speichern:
+      FREntry_L := RREntry_P.FIELD(15);
+      FREntry_L.VALUE(PlanDoc_PT."Financial Year");
+    END;
+
+    BEGIN
+    {
+      //### 070802 : Filter in Hochkommas setzen, wegen Sonderzeichen! (Bsp.: Marken mit '(' !)
+      //### 090702 : Marken mit Hochkomma (Levi's !) gesondert behandeln
+
+      BEDAV LINK 110331 : bei Export eines Kontrollbeleges nur die Planzeilen exportieren!
+    }
+    END.
+  }
+}
+

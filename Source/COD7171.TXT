@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,FN14.00;
   }
   PROPERTIES
   {
@@ -162,7 +162,16 @@
 
     [External]
     PROCEDURE LookupItem@7(VAR SalesLine@1000 : Record 37);
+    VAR
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna KWE 22.07.2019 ...
+      IsHandled_L := FALSE;
+      OnBeforeLookupItem_FN(SalesLine,Item,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ... beterna KWE 22.07.2019
+
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
       SalesLine.TESTFIELD("No.");
       GetItem(SalesLine);
@@ -211,11 +220,19 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeLookupItem_FN@5079202(VAR SalesLine@5079200 : Record 37;Item@5079201 : Record 27;VAR IsHandled@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcAvailability@3(VAR Item@1000 : Record 27;VAR SalesLine@1001 : Record 37;VAR AvailableQuantity@1002 : Decimal;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
     BEGIN
+    {
+      beterna KWE 22.07.2019 - Event "OnBeforeLookupItem_FN" angelegt
+    }
     END.
   }
 }

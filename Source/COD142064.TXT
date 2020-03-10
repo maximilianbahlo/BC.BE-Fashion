@@ -1,0 +1,521 @@
+﻿OBJECT Codeunit 142064 UT REP VATSTAT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryReportDataset@114004 : Codeunit 131007;
+      LibraryUTUtility@114001 : Codeunit 131008;
+      Assert@114003 : Codeunit 130000;
+      HeaderTextMsg@114005 : TextConst 'ENU=All amounts are in %1';
+      LibraryVariableStorage@114006 : Codeunit 131004;
+
+    [Test]
+    [HandlerFunctions(GLVATReconciliationReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemLCYCodeGLVATReconciliation@114149();
+    VAR
+      VATStatementLine@114000 : Record 256;
+      GeneralLedgerSetup@114003 : Record 98;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Name - OnPreDataItem trigger of GLVATReconciliation Report for LCY Code.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the LCY Code on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      GeneralLedgerSetup.GET;
+      LibraryReportDataset.AssertElementWithValueExists('HeaderText',STRSUBSTNO(HeaderTextMsg,GeneralLedgerSetup."LCY Code"));
+    END;
+
+    [Test]
+    [HandlerFunctions(GLVATReconciliationReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportNoOfEntriesGLVATReconciliation@114123();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of GLVATReconciliation Report for Period Selection.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Period Selection and No of Lines on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Header','VAT entries before and within the period');
+      LibraryReportDataset.AssertElementWithValueExists('Number',1);
+    END;
+
+    [Test]
+    [HandlerFunctions(GLVATReconciliationSelectionReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportSelectionAllGLVATReconciliation@114095();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of GLVATReconciliation Report for Selection as Open and Closed.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Selection as Open and Closed on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Header2','The report includes all VAT entries.');
+    END;
+
+    [Test]
+    [HandlerFunctions(GLVATReconciliationClosedEntryReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreReportSelectionClosedGLVATReconciliation@114079();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the OnPreReport trigger of GLVATReconciliation Report for Selection as Closed.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Selection as Closed on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Header2','The report includes only closed VAT entries.');
+    END;
+
+    [Test]
+    [HandlerFunctions(AddCurrencyVATAdvNotAccProofReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemAddCurrencyGLVATReconciliation@114016();
+    VAR
+      VATStatementLine@114000 : Record 256;
+      GeneralLedgerSetup@114003 : Record 98;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Name - OnPreDataItem trigger of GLVATReconciliation Report for Additional Reporting Currency.
+      // Setup.
+      Initialize;
+      UpdateGeneralLedgerSetup;  // Update Additional Reporting Currency on General Ledger Setup.
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Additional Reporting Currency on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      GeneralLedgerSetup.GET;
+      LibraryReportDataset.AssertElementWithValueExists('HeaderText',
+        STRSUBSTNO(HeaderTextMsg,GeneralLedgerSetup."Additional Reporting Currency"));
+    END;
+
+    [Test]
+    [HandlerFunctions(AddCurrencyVATAdvNotAccProofReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordAddCurrencyGLVATReconciliation@114570();
+    VAR
+      VATStatementLine@114000 : Record 256;
+      GLAccount@114004 : Record 15;
+    BEGIN
+      // Purpose of the test is to validate the G/L Account - OnAfterGetRecord trigger of GLVATReconciliation Report for Additional-Currency Net Change.
+      // Setup.
+      Initialize;
+      UpdateGeneralLedgerSetup;  // Update Additional Reporting Currency on General Ledger Setup.
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type"::Amount);
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Total Amount on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      GLAccount.GET(VATStatementLine."Account Totaling");
+      GLAccount.CALCFIELDS("Additional-Currency Net Change");
+      LibraryReportDataset.AssertElementWithValueExists('TotalAmount',GLAccount."Additional-Currency Net Change");
+    END;
+
+    [Test]
+    [HandlerFunctions(GLVATReconciliationClosedEntryReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordTotalAmountGLVATReconciliation@114129();
+    VAR
+      VATStatementLine@114000 : Record 256;
+      GLAccount@114004 : Record 15;
+    BEGIN
+      // Purpose of the test is to validate the G/L Account - OnAfterGetRecord trigger of GLVATReconciliation Report for Net Change.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type"::Amount);
+
+      // Exercise.
+      RunGLVATReconciliationReport(VATStatementLine);
+
+      // Verify: Verify the Total Amount on GLVATReconciliation Report.
+      LibraryReportDataset.LoadDataSetFile;
+      GLAccount.GET(VATStatementLine."Account Totaling");
+      GLAccount.CALCFIELDS("Net Change");
+      LibraryReportDataset.AssertElementWithValueExists('TotalAmount',GLAccount."Net Change");
+    END;
+
+    [Test]
+    [HandlerFunctions(VATStatementReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordVATStatementReportError@114388();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Line - OnAfterGetRecord trigger of VAT Statement Report.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"VAT Entry Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      ASSERTERROR RunVATStatementReport(VATStatementLine);
+
+      // Verify: Verify the Error Code, Actual Error - Amount Type must not be blank, after running VAT Statement Report.
+      Assert.ExpectedErrorCode('TestField');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE CalcLineTotalVATStatementReportError@114002();
+    VAR
+      VATStatementLine@114000 : Record 256;
+      VATStatement@114001 : Report 12;
+      TotalAmount@114002 : Decimal;
+    BEGIN
+      // Purpose of the test is to validate the CalcLineTotal function of VAT Statement Report.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"VAT Entry Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      TotalAmount := 0;  // Assignment required as the parameter is passed by Reference in CalcLineTotal function of VAT Statement Report.
+      ASSERTERROR VATStatement.CalcLineTotal(VATStatementLine,TotalAmount,0);  // Zero Level.
+
+      // Verify: Verify the Error Code, Actual Error - Amount Type must not be blank, after calling Calculate Line Total function of VAT Statement Report.
+      Assert.ExpectedErrorCode('TestField');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATStatementScheduleReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordRowTotalingVATStatementSchedule@114017();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Line - OnAfterGetRecord trigger of VAT Statement Schedule Report for VAT Statement Line Type of Row Totaling.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Row Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunVATStatementScheduleReport(VATStatementLine);
+
+      // Verify: Verify the VAT Statement Line Type after running VAT Statement Schedule Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Totaling',VATStatementLine."Row Totaling");
+    END;
+
+    [Test]
+    [HandlerFunctions(VATStatementScheduleReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordAccTotalingVATStatementSchedule@114029();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Line - OnAfterGetRecord trigger of VAT Statement Schedule Report for VAT Statement Line Type of Account Totaling.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Account Totaling",VATStatementLine."Amount Type");
+
+      // Exercise.
+      RunVATStatementScheduleReport(VATStatementLine);
+
+      // Verify: Verify the VAT Statement Line Type after running VAT Statement Schedule Report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Totaling',VATStatementLine."Account Totaling");
+    END;
+
+    [Test]
+    [HandlerFunctions(VATStatementScheduleReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordBlankTotalingVATStatementSchedule@114041();
+    VAR
+      VATStatementLine@114000 : Record 256;
+    BEGIN
+      // Purpose of the test is to validate the VAT Statement Line - OnAfterGetRecord trigger of VAT Statement Schedule Report for blank VAT Statement Line Type.
+      // Setup.
+      Initialize;
+      CreateVATStatementLine(VATStatementLine,VATStatementLine.Type::"Row Totaling",VATStatementLine."Amount Type");
+      VATStatementLine."Account Totaling" := '';
+      VATStatementLine.MODIFY;
+
+      // Exercise.
+      RunVATStatementScheduleReport(VATStatementLine);
+
+      // Verify: Verify the VAT Statement Line Type after running VAT Statement Schedule Report. Verify blank Totaling as Account Totaling is blank.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Totaling','');
+    END;
+
+    [Test]
+    [HandlerFunctions(UpdateVATStatementTemplateBlankReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnAfterGetRecordBlankTemplUpdateVATStatTemplError@114000();
+    VAR
+      VATStatementTemplate@114001 : Record 255;
+    BEGIN
+      // Purpose of the test is to validate Integer - OnAfterGetRecord of Update VAT Statement Template Report for blank VAT Statement Template Name.
+      // Setup.
+      Initialize;
+      CreateVATStatementTemplate(VATStatementTemplate);
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"Update VAT Statement Template");
+
+      // Verify: Verify the Error Code, Error - Please specify a VAT Statement Template Name in Report Update VAT Statement Template.
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    [HandlerFunctions(UpdateVATStatementTemplateReportHandler,ConfirmHandlerTRUE,MessageHandler)]
+    PROCEDURE OnAfterGetRecordWithTemplateUpdateVATStatTemplate@114178();
+    VAR
+      VATStatementTemplate@114001 : Record 255;
+    BEGIN
+      // Purpose of the test is to validate Integer - OnAfterGetRecord of Update VAT Statement Template Report for blank VAT Statement Description.
+      // Setup.
+      Initialize;
+      CreateVATStatementTemplate(VATStatementTemplate);
+      LibraryVariableStorage.Enqueue(VATStatementTemplate.Name);  // Enqueue VAT Statement Template Name for use in UpdateVATStatementTemplateReportHandler.
+
+      // Exercise.
+      COMMIT;  // Commit required as the explicit Commit used in Update function of Codeunit ID: 11110 - Update VAT AT.
+      REPORT.RUN(REPORT::"Update VAT Statement Template");
+
+      // Verify: Verify the VAT Statement Template after running Update VAT Statement Template Report.
+      VerifyVATStatementTemplate(VATStatementTemplate.Name);
+    END;
+
+    LOCAL PROCEDURE Initialize@114238();
+    VAR
+      PermissionManager@114000 : Codeunit 9002;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      PermissionManager.SetTestabilitySoftwareAsAService(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateVATStatementLine@114197(VAR VATStatementLine@114001 : Record 256;Type@114002 : Option;AmountType@114003 : Option);
+    VAR
+      VATStatementName@114000 : Record 257;
+    BEGIN
+      VATStatementName."Statement Template Name" := LibraryUTUtility.GetNewCode10;
+      VATStatementName.Name := LibraryUTUtility.GetNewCode10;
+      VATStatementName.INSERT;
+
+      VATStatementLine."Statement Template Name" := VATStatementName."Statement Template Name";
+      VATStatementLine."Statement Name" := VATStatementName.Name;
+      VATStatementLine."Line No." := 1;
+      VATStatementLine."Account Totaling" := CreateGLAccount;
+      VATStatementLine.Type := Type;
+      VATStatementLine."Amount Type" := AmountType;
+      VATStatementLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@114198() : Code[20];
+    VAR
+      GLAccount@114000 : Record 15;
+    BEGIN
+      GLAccount."No." := LibraryUTUtility.GetNewCode;
+      GLAccount.Totaling := '<>''''';  // Non blank Totaling GL Account.
+      GLAccount.INSERT;
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithExchangeRate@114105() : Code[10];
+    VAR
+      CurrencyExchangeRate@114001 : Record 330;
+      Currency@114000 : Record 4;
+    BEGIN
+      Currency.Code := LibraryUTUtility.GetNewCode10;
+      Currency.INSERT;
+      CurrencyExchangeRate."Currency Code" := Currency.Code;
+      CurrencyExchangeRate."Starting Date" := WORKDATE;
+      CurrencyExchangeRate."Exchange Rate Amount" := 1;
+      CurrencyExchangeRate."Relational Exch. Rate Amount" := 1;
+      CurrencyExchangeRate.INSERT;
+      EXIT(CurrencyExchangeRate."Currency Code");
+    END;
+
+    LOCAL PROCEDURE CreateVATStatementTemplate@114089(VAR VATStatementTemplate@114000 : Record 255);
+    BEGIN
+      VATStatementTemplate.Name := LibraryUTUtility.GetNewCode10;
+      VATStatementTemplate.Description := LibraryUTUtility.GetNewCode;
+      VATStatementTemplate.INSERT;
+    END;
+
+    LOCAL PROCEDURE RunGLVATReconciliationReport@114058(VATStatementLine@114000 : Record 256);
+    VAR
+      GlVatReconciliation@114001 : Report 11;
+    BEGIN
+      VATStatementLine.SETRANGE("Statement Name",VATStatementLine."Statement Name");
+      GlVatReconciliation.SETTABLEVIEW(VATStatementLine);
+      GlVatReconciliation.RUN;  // Invokes GLVATReconciliationReportHandler, AddCurrencyVATAdvNotAccProofReportHandler and GLVATReconciliationSelectionReportHandler.
+    END;
+
+    LOCAL PROCEDURE RunVATStatementScheduleReport@114080(VATStatementLine@114001 : Record 256);
+    VAR
+      VATStatementSchedule@114000 : Report 11010;
+    BEGIN
+      VATStatementLine.SETRANGE("Statement Name",VATStatementLine."Statement Name");
+      VATStatementSchedule.SETTABLEVIEW(VATStatementLine);
+      VATStatementSchedule.RUN;  // Invokes VATStatementScheduleReportHandler.
+    END;
+
+    LOCAL PROCEDURE RunVATStatementReport@114495(VATStatementLine@114001 : Record 256);
+    VAR
+      VATStatement@114000 : Report 12;
+    BEGIN
+      VATStatementLine.SETRANGE("Statement Name",VATStatementLine."Statement Name");
+      VATStatement.SETTABLEVIEW(VATStatementLine);
+      VATStatement.RUN;  // Invokes VATStatementReportHandler.
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralLedgerSetup@114004();
+    VAR
+      GeneralLedgerSetup@114002 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Additional Reporting Currency" := CreateCurrencyWithExchangeRate;
+      GeneralLedgerSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE VerifyVATStatementTemplate@114107(VATStatementTemplateName@114001 : Code[10]);
+    VAR
+      VATStatementTemplate@114000 : Record 255;
+    BEGIN
+      VATStatementTemplate.GET(VATStatementTemplateName);
+      VATStatementTemplate.TESTFIELD(Name,VATStatementTemplateName);
+      VATStatementTemplate.TESTFIELD("VAT Statement Report ID",REPORT::"VAT Statement AT");
+      VATStatementTemplate.TESTFIELD("Page ID",PAGE::"VAT Statement");
+    END;
+
+    LOCAL PROCEDURE UpdateGLVATReconciliationReportRequestPage@114101(GLVATReconciliation@114000 : TestRequestPage 11;PeriodSelection@114001 : Option;EntrySelection@114002 : Option;UseAmtsInAddCurr@114003 : Boolean);
+    BEGIN
+      GLVATReconciliation.StartDate.SETVALUE(WORKDATE);
+      GLVATReconciliation.EndDateReq.SETVALUE(WORKDATE);
+      GLVATReconciliation.UseAmtsInAddCurr.SETVALUE(UseAmtsInAddCurr);
+      GLVATReconciliation.PeriodSelection.SETVALUE(PeriodSelection);
+      GLVATReconciliation.Selection.SETVALUE(EntrySelection);
+      GLVATReconciliation.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    LOCAL PROCEDURE UpdateVATStatementTemplateReportRequestPage@114040(UpdateVATStatementTemplate@114000 : TestRequestPage 11112;VATStatementTemplateName@114001 : Code[10]);
+    BEGIN
+      UpdateVATStatementTemplate.VATStatementTemplateName.SETVALUE(VATStatementTemplateName);
+      UpdateVATStatementTemplate.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VATStatementScheduleReportHandler@114027(VAR VATStatementSchedule@114000 : TestRequestPage 11010);
+    BEGIN
+      VATStatementSchedule.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VATStatementReportHandler@114409(VAR VATStatement@114000 : TestRequestPage 12);
+    BEGIN
+      VATStatement.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GLVATReconciliationReportHandler@114046(VAR GLVATReconciliation@114000 : TestRequestPage 11);
+    VAR
+      PeriodSelection@114003 : 'Before and Within Period,Within Period';
+      EntrySelection@114002 : 'Open,Closed,Open and Closed';
+    BEGIN
+      UpdateGLVATReconciliationReportRequestPage(GLVATReconciliation,PeriodSelection::"Before and Within Period",EntrySelection,FALSE);  // Use Additional Reporting Currency - FALSE.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AddCurrencyVATAdvNotAccProofReportHandler@114053(VAR GLVATReconciliation@114000 : TestRequestPage 11);
+    VAR
+      PeriodSelection@114002 : 'Before and Within Period,Within Period';
+      EntrySelection@114001 : 'Open,Closed,Open and Closed';
+    BEGIN
+      UpdateGLVATReconciliationReportRequestPage(GLVATReconciliation,PeriodSelection,EntrySelection,TRUE);  // Use Additional Reporting Currency - TRUE.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GLVATReconciliationClosedEntryReportHandler@114231(VAR GLVATReconciliation@114000 : TestRequestPage 11);
+    VAR
+      PeriodSelection@114002 : 'Before and Within Period,Within Period';
+      EntrySelection@114001 : 'Open,Closed,Open and Closed';
+    BEGIN
+      UpdateGLVATReconciliationReportRequestPage(GLVATReconciliation,PeriodSelection::"Within Period",EntrySelection::Closed,FALSE);  // Use Additional Reporting Currency - FALSE.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GLVATReconciliationSelectionReportHandler@114522(VAR GLVATReconciliation@114000 : TestRequestPage 11);
+    VAR
+      PeriodSelection@114002 : 'Before and Within Period,Within Period';
+      EntrySelection@114001 : 'Open,Closed,Open and Closed';
+    BEGIN
+      UpdateGLVATReconciliationReportRequestPage(GLVATReconciliation,PeriodSelection,EntrySelection::"Open and Closed",FALSE);  // Use Additional Reporting Currency - FALSE.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE UpdateVATStatementTemplateBlankReportHandler@114142(VAR UpdateVATStatementTemplate@114000 : TestRequestPage 11112);
+    BEGIN
+      UpdateVATStatementTemplateReportRequestPage(UpdateVATStatementTemplate,'');  // Blank VAT Statement Template.
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE UpdateVATStatementTemplateReportHandler@114195(VAR UpdateVATStatementTemplate@114000 : TestRequestPage 11112);
+    VAR
+      VATStatementTemplateName@114002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(VATStatementTemplateName);
+      UpdateVATStatementTemplateReportRequestPage(UpdateVATStatementTemplate,VATStatementTemplateName);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@114037(Message@114000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTRUE@114020(Question@114000 : Text[1024];VAR Reply@114001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    {
+      // [FEATURE] [VAT Statement]
+    }
+    END.
+  }
+}
+

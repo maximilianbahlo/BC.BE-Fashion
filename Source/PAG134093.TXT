@@ -1,0 +1,39 @@
+﻿OBJECT Page 134093 Table With Link To G/L Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table134093;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

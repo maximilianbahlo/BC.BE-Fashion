@@ -1,0 +1,57 @@
+﻿OBJECT Codeunit 5079453 SalesPost Prepayment Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.07.19;
+    Time=09:56:31;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnFillInvLineBuffer_FN@5079200(VAR PrepmtInvLineBuf_PT@5079200 : Record 461;SalesHeader_PT@5079201 : Record 36;SalesLine_PT@5079202 : Record 37);
+    BEGIN
+      // beterna CLI 16.05.19
+      // Fashion BEDAV SF 15.03.16...
+      IF NOT SalesHeader_PT."Compress Prepayment" THEN BEGIN
+        PrepmtInvLineBuf_PT."Source Document No." := SalesLine_PT."Document No.";
+        PrepmtInvLineBuf_PT."Source Document Line No." := SalesLine_PT."Line No.";
+      END;
+      // ...Fashion BEDAV SF 15.03.16
+    END;
+
+    PROCEDURE OnBeforeInvoice_FN@5079207(VAR SalesHeader@5079200 : Record 36;VAR Handled@5079201 : Boolean);
+    VAR
+      SalesPostPrepayments_LC@5079202 : Codeunit 442;
+    BEGIN
+      // beterna CLI 17.05.19
+      SalesPostPrepayments_LC.SetSuppressCommit(TRUE);
+      SalesPostPrepayments_LC.Invoice(SalesHeader);
+      Handled := TRUE;
+    END;
+
+    PROCEDURE OnBeforeCreditMemo_FN@5079208(VAR SalesHeader@5079200 : Record 36;VAR Handled@5079201 : Boolean);
+    VAR
+      SalesPostPrepayments_LC@5079202 : Codeunit 442;
+    BEGIN
+      // beterna CLI 17.05.19
+      SalesPostPrepayments_LC.SetSuppressCommit(TRUE);
+      SalesPostPrepayments_LC.CreditMemo(SalesHeader);
+      Handled := TRUE;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD442 ausgelagert
+      beterna CLI 17.05.19 Code-Isolierung: Aufruf COD442 mit unterdrücktem COMMIT
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,94 @@
+﻿OBJECT Table 5407799 File Transfer Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dateiübertragungszeile;
+               ENU=File Transfer Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Senden,Empfangen;
+                                                                    ENU=Send,Receive];
+                                                   OptionString=Send,Receive }
+    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Warten,Bereit,In Bearbeitung,Fehler,Beendet;
+                                                                    ENU=On Hold,Ready,In Process,Error,Finished];
+                                                   OptionString=On Hold,Ready,In Process,Error,Finished;
+                                                   Editable=No }
+    { 5   ;   ;Server              ;Text30        ;CaptionML=[DEU=Server;
+                                                              ENU=Server] }
+    { 6   ;   ;Port                ;Integer       ;CaptionML=[DEU=Port;
+                                                              ENU=Port];
+                                                   MinValue=0;
+                                                   MaxValue=65535 }
+    { 9   ;   ;Local Folder        ;Text250       ;CaptionML=[DEU=Lokales Verzeichnis;
+                                                              ENU=Local Folder] }
+    { 10  ;   ;Remote Folder       ;Text250       ;CaptionML=[DEU=Entferntes Verzeichnis;
+                                                              ENU=Remote Folder] }
+    { 12  ;   ;Sleep Time Between Files;Integer   ;CaptionML=[DEU=Pause zwischen Dateiübertragung (ms);
+                                                              ENU=Sleep time between filetransfers (ms)];
+                                                   BlankZero=Yes }
+    { 13  ;   ;Max. No. of Filetransfers;Integer  ;CaptionML=[DEU=Max. Anzahl Dateiübertragung pro Session;
+                                                              ENU=Max. No. of Filetransfers] }
+    { 14  ;   ;Deactivate MD5 Check;Boolean       ;CaptionML=[DEU=Deaktiviere MD5-Überprüfung;
+                                                              ENU=Deactivate MD5 check] }
+    { 15  ;   ;Last Modification User ID;Code50   ;CaptionML=[DEU=Letzte Änderung Benutzer;
+                                                              ENU=Last Modification User ID];
+                                                   Editable=No }
+    { 16  ;   ;Last Modification Date;Date        ;CaptionML=[DEU=Letzte Änderung Datum;
+                                                              ENU=Last Modification Date];
+                                                   Editable=No }
+    { 17  ;   ;Last Modification Time;Time        ;CaptionML=[DEU=Letzte Änderung Uhrzeit;
+                                                              ENU=Last Modification Time];
+                                                   Editable=No }
+    { 18  ;   ;File Filter         ;Text20        ;InitValue=*;
+                                                   CaptionML=[DEU=Dateifilter;
+                                                              ENU=Source File Name] }
+    { 19  ;   ;Overwrite Allowed   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Überschreiben erlaubt;
+                                                              ENU=Overwrite Allowed] }
+    { 20  ;   ;Transfer Type       ;Option        ;CaptionML=[DEU=Übertragungsart;
+                                                              ENU=Transfer Type];
+                                                   OptionCaptionML=[DEU=" ,Lokal,FTP,FTPS,SFTP";
+                                                                    ENU=" ,Local,FTP,FTPS,SFTP"];
+                                                   OptionString=[ ,Local,FTP,FTPS,SFTP] }
+    { 21  ;   ;Move Files          ;Boolean       ;CaptionML=[DEU=Verschiebe Dateien;
+                                                              ENU=Move Files] }
+    { 22  ;   ;COMMIT Before Transfer;Boolean     ;CaptionML=[DEU=COMMIT vor Übertragung;
+                                                              ENU=COMMIT before transfer] }
+    { 23  ;   ;COMMIT After Transfer;Boolean      ;CaptionML=[DEU=COMMIT nach Übertragung;
+                                                              ENU=COMMIT after transfer] }
+    { 24  ;   ;Last DateTime Modified;DateTime    ;CaptionML=[DEU=Letzte Änderung Datumsstempel;
+                                                              ENU=Last DateTime Modified] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

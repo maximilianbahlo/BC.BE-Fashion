@@ -1,0 +1,234 @@
+﻿OBJECT Codeunit 134070 ERM Delete Posting Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Posting Group]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1003 : Codeunit 130000;
+      LibraryERM@1004 : Codeunit 131300;
+      LibraryInventory@1006 : Codeunit 132201;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1002 : Codeunit 130512;
+      LibraryRandom@1005 : Codeunit 130440;
+      LibraryTestInitialize@1008 : Codeunit 132250;
+      IsInitialized@1000 : Boolean;
+      YouCannotDeleteErr@1007 : TextConst 'ENU=You cannot delete %1 %2.';
+
+    [Test]
+    PROCEDURE DeleteCustomerPostingGroupWithCustomers@5();
+    VAR
+      Customer@1003 : Record 18;
+      CustomerPostingGroup@1002 : Record 92;
+    BEGIN
+      // [FEATURE] [Customer]
+      Initialize;
+
+      LibrarySales.CreateCustomerPostingGroup(CustomerPostingGroup);
+      LibrarySales.CreateCustomer(Customer);
+      Customer."Customer Posting Group" := CustomerPostingGroup.Code;
+      Customer.MODIFY(TRUE);
+
+      ASSERTERROR CustomerPostingGroup.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE DeleteCustomerPostingGroupWithLedgerEntries@2();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      Customer@1001 : Record 18;
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      // [FEATURE] [Customer]
+      Initialize;
+
+      LibrarySales.CreateCustomerPostingGroup(CustomerPostingGroup);
+      LibrarySales.CreateCustomer(Customer);
+      Customer."Customer Posting Group" := CustomerPostingGroup.Code;
+      Customer.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Invoice,Customer."No.",'',LibraryRandom.RandInt(10),'',0D);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      ASSERTERROR CustomerPostingGroup.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE DeleteVendorPostingGroupWithCustomers@6();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorPostingGroup@1001 : Record 93;
+    BEGIN
+      // [FEATURE] [Vendor]
+      Initialize;
+
+      LibraryPurchase.CreateVendorPostingGroup(VendorPostingGroup);
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor."Vendor Posting Group" := VendorPostingGroup.Code;
+      Vendor.MODIFY(TRUE);
+
+      ASSERTERROR VendorPostingGroup.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE DeleteVendorPostingGroupWithLedgerEntries@3();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorPostingGroup@1001 : Record 93;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      // [FEATURE] [Vendor]
+      Initialize;
+
+      LibraryPurchase.CreateVendorPostingGroup(VendorPostingGroup);
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor."Vendor Posting Group" := VendorPostingGroup.Code;
+      Vendor.MODIFY(TRUE);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Invoice,Vendor."No.",'',LibraryRandom.RandInt(10),'',0D);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      ASSERTERROR VendorPostingGroup.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE DeleteInvtPostingGroupWithItems@11();
+    VAR
+      Item@1000 : Record 27;
+      InventoryPostingGroup@1001 : Record 94;
+    BEGIN
+      // [FEATURE] [Inventory]
+      Initialize;
+
+      LibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup);
+      LibraryInventory.CreateItem(Item);
+      Item."Inventory Posting Group" := InventoryPostingGroup.Code;
+      Item.MODIFY(TRUE);
+
+      ASSERTERROR InventoryPostingGroup.DELETE(TRUE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DeleteInvtPostingSetupWithValueEntries@15();
+    VAR
+      InventoryPostingSetup@1000 : Record 5813;
+      InventoryPostingGroup@1004 : Record 94;
+      Location@1002 : Record 14;
+      ValueEntry@1001 : Record 5802;
+    BEGIN
+      // [FEATURE] [Inventory]
+      // [GIVEN] new Inventory Posting Setup, where "Location" = 'A',"Inv. Posting Group Code" = 'B'
+      Location.Code := COPYSTR(LibraryRandom.RandText(10),1,MAXSTRLEN(Location.Code));
+      Location.INSERT;
+      LibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup);
+      LibraryInventory.CreateInventoryPostingSetup(InventoryPostingSetup,Location.Code,InventoryPostingGroup.Code);
+
+      // [GIVEN] Posted a G/L Entry, where "Location" = 'A',"Inv. Posting Group Code" = 'B'
+      IF ValueEntry.FINDLAST THEN;
+      ValueEntry."Entry No." += 1;
+      ValueEntry."Location Code" := Location.Code;
+      ValueEntry."Inventory Posting Group" := InventoryPostingGroup.Code;
+      ValueEntry.INSERT;
+
+      // [WHEN] Delete General Posting Setup
+      ASSERTERROR InventoryPostingSetup.DELETE(TRUE);
+      // [THEN] Error: 'You cannot delete A B'
+      Assert.ExpectedError(
+        STRSUBSTNO(YouCannotDeleteErr,Location.Code,InventoryPostingGroup.Code));
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DeleteGenPostingSetupWithLedgerEntries@4();
+    VAR
+      GenBusinessPostingGroup@1002 : Record 250;
+      GenProductPostingGroup@1003 : Record 251;
+      GeneralPostingSetup@1000 : Record 252;
+      GLEntry@1001 : Record 17;
+    BEGIN
+      // [FEATURE] [General Ledger]
+      // [GIVEN] new General Posting Setup, where "Gen. Bus. Posting Group" = 'A',"Gen. Prod. Posting Group" = 'B'
+      LibraryERM.CreateGenBusPostingGroup(GenBusinessPostingGroup);
+      LibraryERM.CreateGenProdPostingGroup(GenProductPostingGroup);
+      LibraryERM.CreateGeneralPostingSetup(
+        GeneralPostingSetup,GenBusinessPostingGroup.Code,GenProductPostingGroup.Code);
+
+      // [GIVEN] Posted a G/L Entry, where "Gen. Bus. Posting Group" = 'A',"Gen. Prod. Posting Group" = 'B'
+      IF GLEntry.FINDLAST THEN;
+      GLEntry."Entry No." += 1;
+      GLEntry."Gen. Bus. Posting Group" := GeneralPostingSetup."Gen. Bus. Posting Group";
+      GLEntry."Gen. Prod. Posting Group" := GeneralPostingSetup."Gen. Prod. Posting Group";
+      GLEntry.INSERT;
+
+      // [WHEN] Delete General Posting Setup
+      ASSERTERROR GeneralPostingSetup.DELETE(TRUE);
+      // [THEN] Error: 'You cannot delete A B'
+      Assert.ExpectedError(
+        STRSUBSTNO(YouCannotDeleteErr,GenBusinessPostingGroup.Code,GenProductPostingGroup.Code));
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DeleteVATPostingSetupWithLedgerEntries@7();
+    VAR
+      VATBusinessPostingGroup@1001 : Record 323;
+      VATProductPostingGroup@1002 : Record 324;
+      VATPostingSetup@1000 : Record 325;
+      GLEntry@1003 : Record 17;
+    BEGIN
+      // [FEATURE] [VAT]
+      // [GIVEN] new VAT Posting Setup, where "VAT Bus. Posting Group" = 'A',"VAT Prod. Posting Group" = 'B'
+      LibraryERM.CreateVATBusinessPostingGroup(VATBusinessPostingGroup);
+      LibraryERM.CreateVATProductPostingGroup(VATProductPostingGroup);
+      LibraryERM.CreateVATPostingSetup(
+        VATPostingSetup,VATBusinessPostingGroup.Code,VATProductPostingGroup.Code);
+
+      // [GIVEN] Posted a G/L Entry, where "VAT Bus. Posting Group" = 'A',"VAT Prod. Posting Group" = 'B'
+      IF GLEntry.FINDLAST THEN;
+      GLEntry."Entry No." += 1;
+      GLEntry."VAT Bus. Posting Group" := VATPostingSetup."VAT Bus. Posting Group";
+      GLEntry."VAT Prod. Posting Group" := VATPostingSetup."VAT Prod. Posting Group";
+      GLEntry.INSERT;
+
+      // [WHEN] Delete VAT Posting Setup
+      ASSERTERROR VATPostingSetup.DELETE(TRUE);
+      // [THEN] Error: 'You cannot delete A B'
+      Assert.ExpectedError(
+        STRSUBSTNO(YouCannotDeleteErr,VATBusinessPostingGroup.Code,VATProductPostingGroup.Code));
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Delete Posting Groups");
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Delete Posting Groups");
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Delete Posting Groups");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

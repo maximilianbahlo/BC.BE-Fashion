@@ -1,0 +1,236 @@
+﻿OBJECT Codeunit 134550 ERM Cash Flow Simplifications
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Cash Flow] [Forecast] [Simplification]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryCashFlow@1002 : Codeunit 131331;
+      LibraryERM@1003 : Codeunit 131300;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryRandom@1005 : Codeunit 130440;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      DefaultTxt@1001 : TextConst 'ENU=Default';
+      IsInitialized@1006 : Boolean;
+
+    LOCAL PROCEDURE Initialize@5();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Cash Flow Simplifications");
+      DeleteCashFlowSetup;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Cash Flow Simplifications");
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Cash Flow Simplifications");
+    END;
+
+    LOCAL PROCEDURE DeleteCashFlowSetup@18();
+    VAR
+      CashFlowForecast@1000 : Record 840;
+      CashFlowAccount@1001 : Record 841;
+      CashFlowAccountComment@1004 : Record 842;
+      CashFlowSetup@1002 : Record 843;
+      CashFlowWorksheetLine@1003 : Record 846;
+      CashFlowForecastEntry@1005 : Record 847;
+      CashFlowManualRevenue@1006 : Record 849;
+      CashFlowManualExpense@1007 : Record 850;
+      CashFlowReportSelection@1008 : Record 856;
+      CashFlowChartSetup@1009 : Record 869;
+    BEGIN
+      CashFlowSetup.DELETEALL;
+      CashFlowChartSetup.DELETEALL;
+      CashFlowForecast.DELETEALL;
+      CashFlowAccount.DELETEALL;
+      CashFlowAccountComment.DELETEALL;
+      CashFlowForecastEntry.DELETEALL;
+      CashFlowWorksheetLine.DELETEALL;
+      CashFlowManualRevenue.DELETEALL;
+      CashFlowManualExpense.DELETEALL;
+      CashFlowReportSelection.DELETEALL;
+    END;
+
+    [Test]
+    PROCEDURE TestCashFlowSetupAfterSimpleSetUpRun@11();
+    VAR
+      CashFlowForecast@1007 : Record 840;
+      CashFlowAccount@1006 : Record 841;
+      CashFlowSetup@1005 : Record 843;
+      CashFlowForecastEntry@1001 : Record 847;
+      CashFlowChartSetup@1000 : Record 869;
+      CashFlowManagement@1002 : Codeunit 841;
+    BEGIN
+      // [SCENARIO 168420] The simplified Cash Flow Forecast Setup is functional
+      Initialize;
+
+      // [GIVEN] A newly setup company without any cash flow forecast setup
+      Assert.RecordIsEmpty(CashFlowSetup);
+      Assert.RecordIsEmpty(CashFlowChartSetup);
+      Assert.RecordIsEmpty(CashFlowForecast);
+      Assert.RecordIsEmpty(CashFlowAccount);
+      Assert.RecordIsEmpty(CashFlowForecastEntry);
+
+      // [GIVEN] Mock customer ledger entry
+      LibraryCashFlow.MockCashFlowCustOverdueData;
+
+      // [WHEN] The Cash Flow Forecast is set up using the simplified setup functionality
+      CashFlowManagement.SetupCashFlow(COPYSTR(CashFlowManagement.GetCashAccountFilter,1,250));
+      CashFlowSetup.GET;
+      CashFlowManagement.UpdateCashFlowForecast(CashFlowSetup."Cortana Intelligence Enabled");
+
+      // [THEN] Cash Flow Forecast is set up and data is available for the chart to be consumed
+      Assert.RecordIsNotEmpty(CashFlowSetup);
+      Assert.RecordIsNotEmpty(CashFlowChartSetup);
+      Assert.RecordIsNotEmpty(CashFlowForecast);
+      Assert.RecordIsNotEmpty(CashFlowAccount);
+      Assert.RecordIsNotEmpty(CashFlowForecastEntry);
+
+      Assert.IsTrue(CashFlowForecast.GET(DefaultTxt),'No DEFAULT Cash Flow Forecast exists');
+      Assert.IsTrue(
+        CashFlowForecast."Overdue CF Dates to Work Date",'Move Overdue Cash Flow Dates to Work Date is not enabled by default');
+      Assert.IsTrue(CashFlowForecast.GetShowInChart,'DEFAULT Cash Flow Forecast is not set to be shown in chart on role center');
+
+      Assert.IsTrue(CashFlowAccount.COUNT >= 12,'There should be at least 12 Cash Flow Accounts');
+    END;
+
+    [Test]
+    PROCEDURE TestMoveOverdueCashFlowDatesToWorkDate@120();
+    VAR
+      CashFlowSetup@1001 : Record 843;
+      CashFlowForecast@1002 : Record 840;
+      CashFlowForecastEntry@1003 : Record 847;
+      CashFlowManagement@1000 : Codeunit 841;
+      CashFlowForecastEntryCount@1004 : Integer;
+    BEGIN
+      // [SCENARIO 168420] Enabling the "Move Overdue Cash Flow Dates to Work Date" moves all overdue cash flow dates to workdate
+      Initialize;
+
+      // [GIVEN] A working cash flow forecast setup where "Move Overdue Cash Flow Dates to Work Date" is enabled (default)
+      CashFlowManagement.SetupCashFlow(COPYSTR(CashFlowManagement.GetCashAccountFilter,1,250));
+
+      // [GIVEN] Mock overdue customer entry
+      LibraryCashFlow.MockCashFlowCustOverdueData;
+
+      // [WHEN] The Cash Flow Forecast is updated
+      CashFlowSetup.GET;
+      CashFlowManagement.UpdateCashFlowForecast(CashFlowSetup."Cortana Intelligence Enabled");
+
+      // [THEN] Cash Flow Forecast Entries are created
+      CashFlowForecastEntryCount := CashFlowForecastEntry.COUNT;
+      Assert.AreNotEqual(0,CashFlowForecastEntryCount,'There are no Cash Flow Forecast Entries for the test.');
+
+      // [THEN] No Cash Flow Forecast Entries with Cash Flow Date prior to workdate exist
+      CashFlowForecastEntry.SETFILTER("Cash Flow Date",'<%1',WORKDATE);
+      Assert.RecordIsEmpty(CashFlowForecastEntry);
+
+      // [THEN] Cash Flow Forecast Entries with the overdue flag exist
+      CashFlowForecastEntry.RESET;
+      CashFlowForecastEntry.SETRANGE(Overdue,TRUE);
+      Assert.RecordIsNotEmpty(CashFlowForecastEntry);
+
+      // [WHEN] "Move Overdue Cash Flow Dates to Work Date" is disabled
+      CashFlowForecast.FINDFIRST;
+      CashFlowForecast.VALIDATE("Overdue CF Dates to Work Date",FALSE);
+      CashFlowForecast.MODIFY;
+
+      // [WHEN] The Cash Flow Forecast is updated
+      CashFlowManagement.UpdateCashFlowForecast(FALSE);
+
+      // [THEN] Cash Flow Forecast Entries with Cash Flow Date prior to workdate do exist
+      CashFlowForecastEntry.RESET;
+      CashFlowForecastEntry.SETFILTER("Cash Flow Date",'<%1',WORKDATE);
+      Assert.RecordIsNotEmpty(CashFlowForecastEntry);
+
+      // [THEN] The number of cash flow forecast entries is the same as when "Move Overdue Cash Flow Dates to Work Date" was enabled
+      CashFlowForecastEntry.RESET;
+      Assert.AreEqual(CashFlowForecastEntryCount,CashFlowForecastEntry.COUNT,
+        'The number of cash flow forecast entires has changed during test.');
+    END;
+
+    [Test]
+    PROCEDURE CashFlowForecastRecalculateUsesDefaultGLBudget@1();
+    VAR
+      GLAccount@1005 : Record 15;
+      CashFlowForecast@1001 : Record 840;
+      GLBudgetName@1004 : Record 95;
+      CashFlowManagement@1003 : Codeunit 841;
+    BEGIN
+      // [SCENARIO 216343] Cash Flow Forecast Entry created with G/L Budget equal "Default G/L Budget" of Cash Flow Forecast after running "Recalculate Forecast"
+
+      Initialize;
+
+      // [GIVEN] Cash Flow Forecast with "Default G/L Budget Name" = "X"
+      CashFlowManagement.SetupCashFlow(COPYSTR(CashFlowManagement.GetCashAccountFilter,1,250));
+      CashFlowForecast.GET(DefaultTxt);
+      LibraryERM.CreateGLBudgetName(GLBudgetName);
+      CashFlowForecast.VALIDATE("Default G/L Budget Name",GLBudgetName.Name);
+      CashFlowForecast.MODIFY(TRUE);
+      LibraryERM.CreateGLAccount(GLAccount);
+
+      // [GIVEN] Cash Flow Account with integration to G/L Account "1000"
+      CreateCashFlowAccountForGLBudgetIntegration(GLAccount."No.");
+
+      // [GIVEN] G/L Budget Entry for Budget "X" and "G/L Account" = "1000"
+      MockGLBudgetEntryWithGLAcc(CashFlowForecast."Default G/L Budget Name",GLAccount."No.",CashFlowForecast."G/L Budget From");
+
+      // [WHEN] Recalculate Cash Flow Forecast
+      CashFlowManagement.UpdateCashFlowForecast(FALSE);
+
+      // [THEN] Cash Flow Forecast Entry with "Source Type" = "G/L Budget" and "G/L Budget Name" = "X" for Cash Flow Forecast is created
+      VerifyGLBudgetNameInCFForecastEntry(CashFlowForecast."No.",CashFlowForecast."Default G/L Budget Name");
+    END;
+
+    LOCAL PROCEDURE CreateCashFlowAccountForGLBudgetIntegration@16(GLAccNo@1000 : Code[20]);
+    VAR
+      CashFlowAccount@1001 : Record 841;
+    BEGIN
+      LibraryCashFlow.CreateCashFlowAccount(CashFlowAccount,CashFlowAccount."Account Type"::Entry);
+      CashFlowAccount.VALIDATE("G/L Integration",CashFlowAccount."G/L Integration"::Both);
+      CashFlowAccount.VALIDATE("G/L Account Filter",GLAccNo);
+      CashFlowAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE MockGLBudgetEntryWithGLAcc@10(BudgetName@1003 : Code[10];GLAccNo@1000 : Code[20];EntryDate@1001 : Date);
+    VAR
+      GLBudgetEntry@1002 : Record 96;
+    BEGIN
+      WITH GLBudgetEntry DO BEGIN
+        INIT;
+        "Entry No." := LibraryUtility.GetNewRecNo(GLBudgetEntry,FIELDNO("Entry No."));
+        "Budget Name" := BudgetName;
+        "G/L Account No." := GLAccNo;
+        Date := EntryDate;
+        Amount := LibraryRandom.RandDec(100,2);
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyGLBudgetNameInCFForecastEntry@23(CFNo@1000 : Code[20];GLBudgetName@1001 : Code[10]);
+    VAR
+      CashFlowForecastEntry@1002 : Record 847;
+    BEGIN
+      CashFlowForecastEntry.SETRANGE("Source Type",CashFlowForecastEntry."Source Type"::"G/L Budget");
+      CashFlowForecastEntry.SETRANGE("Cash Flow Forecast No.",CFNo);
+      CashFlowForecastEntry.FINDFIRST;
+      CashFlowForecastEntry.TESTFIELD("G/L Budget Name",GLBudgetName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

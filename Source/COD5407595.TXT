@@ -1,0 +1,349 @@
+﻿OBJECT Codeunit 5407595 Ftp Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=08:10:09;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000_G@1117300001 : TextConst 'DEU=Der Verzeichnisname darf nicht leer sein.;ENU=The directory name must not be empty.';
+      Text001_G@1117300000 : TextConst 'DEU=Der Dateiname darf nicht leer sein.;ENU=The filename must not be empty.';
+      Text002_G@5079200 : TextConst 'DEU=Der Dateiupload ist fehlgeschlagen.;ENU=Fileupload failed.';
+
+    PROCEDURE AppendFile@50000(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300004 : Text;Filename_P@1117300002 : Text;Text_P@50000 : Text;Username_P@1117300005 : Text;Password_P@1117300006 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300003 : Codeunit 5407596;
+      Uri_L@1117300000 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('APPE');
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.AddBodyAsText(Text_P);
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE DeleteFile@50010(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300001 : Text;Filename_P@1117300000 : Text;Username_P@1117300004 : Text;Password_P@1117300005 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300006 : Codeunit 5407596;
+      Uri_L@1117300003 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('DELE');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE DownloadFile@50017(VAR ResponseText_P@1117300014 : Text;WorkingDirectory_P@1117300009 : Text;Filename_P@1117300000 : Text;DownloadDirectory_P@1117300013 : Text;Username_P@1117300011 : Text;Password_P@1117300012 : Text);
+    VAR
+      TempBlob_LTT@5079200 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@1117300010 : Codeunit 5407596;
+      OutStream_L@1117300002 : OutStream;
+      InStream_L@1117300004 : InStream;
+      Uri_L@5079201 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('RETR');
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.SetKeepAlive(TRUE);
+      TempBlob_LTT.INIT;
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+      FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
+      TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      COPYSTREAM(OutStream_L,InStream_L);
+
+      Filename_P := DownloadDirectory_P + Filename_P;
+      TempBlob_LTT.Blob.EXPORT(Filename_P);
+    END;
+
+    PROCEDURE DownloadFileToStream@5079201(VAR ResponseText_P@5079205 : Text;VAR OutStream_P@5079202 : OutStream;Directory_P@5079204 : Text;Filename_P@5079203 : Text;Username_P@5079201 : Text;Password_P@5079200 : Text);
+    VAR
+      TempBlob_LTT@5079208 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@5079207 : Codeunit 5407596;
+      InStream_L@5079209 : InStream;
+      Uri_L@5079206 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF Directory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := Directory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('RETR');
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.SetKeepAlive(TRUE);
+      TempBlob_LTT.INIT;
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+      FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
+      COPYSTREAM(OutStream_P,InStream_L);
+    END;
+
+    PROCEDURE GetDateTimestamp@5079202(VAR ResponseText_P@5079205 : Text;Directory_P@5079203 : Text;Filename_P@5079202 : Text;Username_P@5079201 : Text;Password_P@5079200 : Text);
+    VAR
+      FtpWebRequestMgt_LC@5079207 : Codeunit 5407596;
+      Uri_L@5079204 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF Directory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := Directory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('MDTM');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE GetFileSize@5079206(VAR ResponseText_P@5079204 : Text;Directory_P@5079203 : Text;Filename_P@5079202 : Text;Username_P@5079201 : Text;Password_P@5079200 : Text);
+    VAR
+      FtpWebRequestMgt_LC@5079206 : Codeunit 5407596;
+      Uri_L@5079205 : Text;
+    BEGIN
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      IF Directory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := Directory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('SIZE');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE ListDirectory@50002(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300003 : Text;Directory_P@1117300000 : Text;Username_P@1117300005 : Text;Password_P@1117300006 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300004 : Codeunit 5407596;
+      Uri_L@1117300001 : Text;
+    BEGIN
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Directory_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('NLST');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE ListDirectoryDetails@1117300004(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300003 : Text;Directory_P@1117300000 : Text;Username_P@1117300004 : Text;Password_P@1117300005 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300006 : Codeunit 5407596;
+      Uri_L@1117300001 : Text;
+    BEGIN
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Directory_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('LIST');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE MakeDirectory@50013(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300003 : Text;Directory_P@1117300000 : Text;Username_P@1117300004 : Text;Password_P@1117300005 : Text);
+    VAR
+      TempBlob_LTT@5079200 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@1117300006 : Codeunit 5407596;
+      InStream_L@5079201 : InStream;
+      Uri_L@1117300001 : Text;
+    BEGIN
+      IF (Directory_P = '') OR (WorkingDirectory_P = '') THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Directory_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('MKD');
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+      FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
+    END;
+
+    PROCEDURE RemoveDirectory@50011(VAR ResponseText_P@1117300007 : Text;WorkingDirectory_P@1117300003 : Text;Directory_P@1117300000 : Text;Username_P@1117300004 : Text;Password_P@1117300005 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300006 : Codeunit 5407596;
+      Uri_L@1117300001 : Text;
+    BEGIN
+      IF (Directory_P = '') OR (WorkingDirectory_P = '') THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + Directory_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('RMD');
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE RenameFile@1117300013(VAR ResponseText_P@1117300008 : Text;WorkingDirectory_P@1117300004 : Text;OldFilename_P@1117300000 : Text;NewFilename_P@1117300001 : Text;Username_P@1117300005 : Text;Password_P@1117300006 : Text);
+    VAR
+      FtpWebRequestMgt_LC@1117300007 : Codeunit 5407596;
+      Uri_L@1117300002 : Text;
+    BEGIN
+      IF (OldFilename_P = '') OR (NewFilename_P = '') THEN
+        ERROR(Text001_G);
+
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + OldFilename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('RENAME');
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.SetUsePassive(TRUE);
+      FtpWebRequestMgt_LC.SetRenameTo(NewFilename_P);
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE UploadFile@50001(VAR ResponseText_P@1117300013 : Text;WorkingDirectory_P@1117300009 : Text;UploadDirectory_P@1117300014 : Text;UploadFile_P@1117300016 : Text;Username_P@1117300011 : Text;Password_P@1117300012 : Text);
+    VAR
+      TempBlob_LTT@5079200 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@1117300010 : Codeunit 5407596;
+      InStream_L@5079202 : InStream;
+      OutStream_L@5079201 : OutStream;
+      Uri_L@1117300000 : Text;
+    BEGIN
+      IF WorkingDirectory_P = '' THEN
+        ERROR(Text000_G);
+
+      Uri_L := WorkingDirectory_P + UploadFile_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('STOR');
+      FtpWebRequestMgt_LC.SetKeepAlive(TRUE);
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.SetUsePassive(TRUE);
+      TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      COPYSTREAM(OutStream_L,InStream_L);
+
+      FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    PROCEDURE UploadFileDialog@1117300002(VAR ResponseText_P@1117300000 : Text;WorkingDirectory_P@1117300001 : Text;UploadDirectory_P@1117300002 : Text;UploadFile_P@1117300003 : Text;Username_P@1117300004 : Text;Password_P@1117300005 : Text);
+    VAR
+      TempBlob_LTT@5079200 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@1117300006 : Codeunit 5407596;
+      InStream_L@5079202 : InStream;
+      OutStream_L@5079201 : OutStream;
+      Uri_L@1117300007 : Text;
+      DialogTitle_L@1117300008 : Text;
+      FromFolder_L@1117300009 : Text;
+      FromFilter_L@1117300010 : Text;
+      FromFile_L@1117300011 : Text;
+    BEGIN
+      // DialogTitle_L not supported in WebClient
+      DialogTitle_L := 'Import';
+      // FromFolder_L not supported in WebClient
+      FromFolder_L := '';
+      // FromFile_L not supported in WebClient
+      FromFilter_L := ' All Files (*.*)|*.*';
+
+      // not supported in iOS
+      IF UPLOADINTOSTREAM(DialogTitle_L,FromFolder_L, FromFilter_L,FromFile_L,InStream_L) THEN BEGIN
+        FromFile_L := GetFileName(FromFile_L);
+        Uri_L := WorkingDirectory_P + FromFile_L;
+        FtpWebRequestMgt_LC.Create(Uri_L);
+        FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+        FtpWebRequestMgt_LC.SetMethod('STOR');
+        FtpWebRequestMgt_LC.SetKeepAlive(TRUE);
+        FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+        FtpWebRequestMgt_LC.SetUsePassive(TRUE);
+        TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        COPYSTREAM(OutStream_L,InStream_L);
+        FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+        FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+      END ELSE
+        ERROR(Text002_G);
+    END;
+
+    PROCEDURE UploadFileFromStream@5079200(VAR ResponseText_P@5079200 : Text;InStream_P@5079201 : InStream;Directory_P@5079204 : Text;Filename_P@5079205 : Text;Username_P@5079202 : Text;Password_P@5079203 : Text);
+    VAR
+      TempBlob_LTT@5079208 : TEMPORARY Record 99008535;
+      FtpWebRequestMgt_LC@5079207 : Codeunit 5407596;
+      OutStream_L@5079209 : OutStream;
+      Uri_L@5079206 : Text;
+    BEGIN
+      IF Directory_P = '' THEN
+        ERROR(Text000_G);
+
+      IF Filename_P = '' THEN
+        ERROR(Text001_G);
+
+      Uri_L := Directory_P + Filename_P;
+      FtpWebRequestMgt_LC.Create(Uri_L);
+      FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P,Password_P);
+      FtpWebRequestMgt_LC.SetMethod('STOR');
+      FtpWebRequestMgt_LC.SetKeepAlive(TRUE);
+      FtpWebRequestMgt_LC.SetUseBinary(TRUE);
+      FtpWebRequestMgt_LC.SetUsePassive(TRUE);
+      TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      COPYSTREAM(OutStream_L,InStream_P);
+
+      FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+      FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
+    END;
+
+    LOCAL PROCEDURE GetFileName@5079208(PathAndFileTxt@5079200 : Text) : Text;
+    VAR
+      FileTxt@5079201 : Text;
+    BEGIN
+      FileTxt := PathAndFileTxt;
+      WHILE STRPOS(FileTxt, '\') <> 0 DO
+        FileTxt := COPYSTR(FileTxt, 1 + STRPOS(FileTxt, '\'));
+      EXIT(FileTxt);
+    END;
+
+    PROCEDURE GetMD5Checksum@5079203(VAR InStream_P@5079202 : InStream) : Text;
+    VAR
+      EncryptionManagement_LC@5079201 : Codeunit 1266;
+      HashAlgorithmType@5079200 : 'MD5,SHA1,SHA256,SHA384,SHA512';
+    BEGIN
+      EXIT(EncryptionManagement_LC.GenerateHashFromStream(InStream_P,HashAlgorithmType::MD5));
+    END;
+
+    BEGIN
+    {
+      beterna KWE 11.07.19 - angelegt
+    }
+    END.
+  }
+}
+

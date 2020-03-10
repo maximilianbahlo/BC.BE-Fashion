@@ -1,0 +1,67 @@
+﻿OBJECT Page 5407591 Webshop Payment IDs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopzahlungs-IDs;
+               ENU=Webshop Payment IDs];
+    SourceTable=Table5407565;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079210;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079209;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Payment ID" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Payment ID necessary" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Payment Methode Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Cost Type" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Payment Cost No." }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

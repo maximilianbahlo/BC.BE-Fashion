@@ -1,0 +1,154 @@
+﻿OBJECT Codeunit 134774 G/L Report UT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [G/L Register] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryVariableStorage@1001 : Codeunit 131004;
+      LibraryReportDataset@1002 : Codeunit 131007;
+      Assert@1003 : Codeunit 130000;
+      LibraryERM@1004 : Codeunit 131300;
+
+    [Test]
+    [HandlerFunctions(GLRgisterRequestPageHandler)]
+    PROCEDURE TestGLRegisterRepShowDetails@84();
+    BEGIN
+      GLRegisterReportTest(TRUE)
+    END;
+
+    [Test]
+    [HandlerFunctions(GLRgisterRequestPageHandler)]
+    PROCEDURE TestGLRegisterRepHideDetails@85();
+    BEGIN
+      GLRegisterReportTest(FALSE)
+    END;
+
+    LOCAL PROCEDURE GLRegisterReportTest@1047(ShowDetails@1001 : Boolean);
+    VAR
+      GLEntry@1200 : Record 17;
+      GLRegister@1006 : Record 45;
+      Customer@1000 : Record 18;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      VATPostingGroup@1004 : Code[20];
+      PostedDoc@1005 : Code[20];
+      FirstEntry@1007 : Integer;
+      LastEntry@1008 : Integer;
+      ExpectedNoOfRows@1009 : Integer;
+      ShowDetailsTxt@1010 : Text;
+    BEGIN
+      // [SCENARIO] G/L Register can show and Compact all the lines that are posted against a G/L account based on the options.
+
+      CreateCustomer(Customer);
+      CreateSalesInvoiceHeader(SalesHeader,Customer);
+      VATPostingGroup := CreateNoVATPostingGLAccount(Customer."VAT Bus. Posting Group");
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",VATPostingGroup,1);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",VATPostingGroup,1);
+      PostedDoc := PostSalesInvoice(SalesHeader);
+
+      GLEntry.SETRANGE("Document No.",PostedDoc);
+      GLEntry.FINDFIRST;
+      FirstEntry := GLEntry."Entry No.";
+      GLEntry.FINDLAST;
+      LastEntry := GLEntry."Entry No.";
+
+      GLRegister.SETRANGE("From Entry No.",FirstEntry);
+      GLRegister.SETRANGE("To Entry No.",LastEntry);
+      GLRegister.FINDFIRST;
+
+      IF ShowDetails THEN BEGIN
+        ShowDetailsTxt := 'Yes';
+        ExpectedNoOfRows := 3;
+      END ELSE BEGIN
+        ShowDetailsTxt := 'No';
+        ExpectedNoOfRows := 2;
+      END;
+
+      LibraryVariableStorage.Enqueue(FORMAT(GLRegister."No."));
+      LibraryVariableStorage.Enqueue(ShowDetailsTxt);
+      REPORT.RUN(REPORT::"G/L Register");
+      LibraryReportDataset.LoadDataSetFile;
+      Assert.AreEqual(LibraryReportDataset.RowCount,ExpectedNoOfRows,'Expected that there are 3 rows');
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GLRgisterRequestPageHandler@1076(VAR GLRegister@1340 : TestRequestPage 3);
+    VAR
+      DocumentNo@1352 : Variant;
+      ShowDetailsVar@1353 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DocumentNo);
+      LibraryVariableStorage.Dequeue(ShowDetailsVar);
+      GLRegister."G/L Register".SETFILTER("No.",DocumentNo);
+      GLRegister.ShowDetails.VALUE(ShowDetailsVar);
+      GLRegister.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    PROCEDURE CreateCustomer@100(VAR Customer@1000 : Record 18);
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+    END;
+
+    PROCEDURE CreateSalesInvoiceHeader@102(VAR SalesHeader@1000 : Record 36;Customer@1001 : Record 18);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateNoVATPostingGLAccount@108(VATBusPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+      VATPostingSetup@1003 : Record 325;
+    BEGIN
+      VATPostingSetup."VAT Bus. Posting Group" := VATBusPostingGroup;
+      VATPostingSetup."VAT Prod. Posting Group" := FindNoVATPostingSetup(VATBusPostingGroup);
+      EXIT(LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+    END;
+
+    PROCEDURE PostSalesInvoice@104(VAR SalesHeader@1000 : Record 36) : Code[20];
+    BEGIN
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE));
+    END;
+
+    PROCEDURE CreateGLAccount@105() : Code[20];
+    BEGIN
+      EXIT(LibraryERM.CreateGLAccountNo);
+    END;
+
+    LOCAL PROCEDURE FindNoVATPostingSetup@109(VATBusPostingGroup@1001 : Code[20]) : Code[10];
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      WITH VATPostingSetup DO BEGIN
+        SETRANGE("VAT %",0);
+        SETRANGE("VAT Bus. Posting Group",VATBusPostingGroup);
+        SETRANGE("VAT Calculation Type","VAT Calculation Type"::"Normal VAT");
+        FINDFIRST;
+        IF "Sales VAT Account" = '' THEN
+          VALIDATE("Sales VAT Account",LibraryERM.CreateGLAccountNo);
+        IF "Purchase VAT Account" = '' THEN
+          VALIDATE("Purchase VAT Account",LibraryERM.CreateGLAccountNo);
+        MODIFY(TRUE);
+        EXIT("VAT Prod. Posting Group");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

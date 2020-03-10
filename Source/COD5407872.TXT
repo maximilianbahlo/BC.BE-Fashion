@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 5407872 T_5741_TransferLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.06.19;
+    Time=07:57:10;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5741,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsertEvent@5079200(VAR Rec@5079200 : Record 5741;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5741,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyEvent@5079201(VAR Rec@5079200 : Record 5741;VAR xRec@5079201 : Record 5741;RunTrigger@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5741,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDeleteEvent@5079202(VAR Rec@5079200 : Record 5741;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5741,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent@5079203(VAR Rec@5079200 : Record 5741;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5741,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent@5079204(VAR Rec@5079200 : Record 5741;VAR xRec@5079201 : Record 5741;RunTrigger@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5741,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent@5079205(VAR Rec@5079200 : Record 5741;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna CLI 18.06.19 Objekt angelegt
+    }
+    END.
+  }
+}
+

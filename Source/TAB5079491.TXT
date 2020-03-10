@@ -1,0 +1,409 @@
+﻿OBJECT Table 5079491 EDI Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Stapel;
+               ENU=EDI Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;PK                  ;Code10        ;CaptionML=[DEU=PK;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 3   ;   ;Item Journal Template Filter;Code10;FieldClass=FlowFilter;
+                                                   TableRelation="Item Journal Template";
+                                                   CaptionML=[DEU=Buchblattvorlage Filter;
+                                                              ENU=Item Journal Template Filter] }
+    { 4   ;   ;Journal Batch Filter;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Item Journal Template Filter));
+                                                   CaptionML=[DEU=Buchblattname Filter;
+                                                              ENU=Journal Batch Filter] }
+    { 10  ;   ;EDI IN PRICAT       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN PRICAT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN PRICAT;
+                                                              ENU=EDI IN PRICAT];
+                                                   Editable=No }
+    { 11  ;   ;EDI IN PRICAT Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN PRICAT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=In PRICAT fehlerhaft;
+                                                              ENU=EDI IN PRICAT Error];
+                                                   Editable=No }
+    { 12  ;   ;EDI IN ORDRSP       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDRSP Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN ORDRSP;
+                                                              ENU=EDI IN ORDRSP];
+                                                   Editable=No }
+    { 13  ;   ;EDI IN ORDRSP Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDRSP Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN ORSRSP fehlerhaft;
+                                                              ENU=EDI IN ORDRSP Error];
+                                                   Editable=No }
+    { 14  ;   ;EDI IN DESADV       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN DESADV Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN DESADV;
+                                                              ENU=EDI IN DESADV];
+                                                   Editable=No }
+    { 15  ;   ;EDI IN DESADV Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN DESADV Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN DESADV fehlerhaft;
+                                                              ENU=EDI IN DESADV Error];
+                                                   Editable=No }
+    { 16  ;   ;EDI IN INVOIC       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVOIC Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN INVOIC;
+                                                              ENU=EDI IN INVOIC];
+                                                   Editable=No }
+    { 17  ;   ;EDI IN INVOIC Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVOIC Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN INVOIC fehlerhaft;
+                                                              ENU=EDI IN INVOIC Error];
+                                                   Editable=No }
+    { 18  ;   ;EDI IN SLSRPT       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN SLSRPT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN SLSRPT;
+                                                              ENU=EDI IN SLSRPT];
+                                                   Editable=No }
+    { 19  ;   ;EDI IN SLSRPT Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN SLSRPT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN SLSRPT fehlerhaft;
+                                                              ENU=EDI IN SLSRPT Error];
+                                                   Editable=No }
+    { 20  ;   ;EDI IN INVRPT       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVRPT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN INVRPT;
+                                                              ENU=EDI IN INVRPT];
+                                                   Editable=No }
+    { 21  ;   ;EDI IN INVRPT Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVRPT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN INVRPT fehlerhaft;
+                                                              ENU=EDI IN INVRPT Error];
+                                                   Editable=No }
+    { 22  ;   ;EDI IN ORDERS       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDERS Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN ORDERS;
+                                                              ENU=EDI IN ORDERS];
+                                                   Editable=No }
+    { 23  ;   ;EDI IN ORDERS Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDERS Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=IN ORDERS fehlerhaft;
+                                                              ENU=EDI IN ORDERS Error];
+                                                   Editable=No }
+    { 26  ;   ;EDI IN ORDRSP Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDRSP Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN ORSRSP verarbeitet;
+                                                              ENU=EDI IN ORDRSP Error];
+                                                   Editable=No }
+    { 27  ;   ;EDI IN ORDRSP To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDRSP Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN ORSRSP zu verarbeiten;
+                                                              ENU=EDI IN ORDRSP Error];
+                                                   Editable=No }
+    { 28  ;   ;EDI IN DESADV Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN DESADV Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN DESADV verarbeitet;
+                                                              ENU=EDI IN DESADV Error];
+                                                   Editable=No }
+    { 29  ;   ;EDI IN DESADV To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN DESADV Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN DESADV zu verarbeiten;
+                                                              ENU=EDI IN DESADV Error];
+                                                   Editable=No }
+    { 30  ;   ;EDI IN INVOIC Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVOIC Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN INVOIC verarbeitet;
+                                                              ENU=EDI IN INVOIC Error];
+                                                   Editable=No }
+    { 31  ;   ;EDI IN INVOIC To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVOIC Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN INVOIC zu verarbeiten;
+                                                              ENU=EDI IN INVOIC Error];
+                                                   Editable=No }
+    { 32  ;   ;EDI IN SLSRPT Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN SLSRPT Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN SLSRPT verarbeitet;
+                                                              ENU=EDI IN SLSRPT Error];
+                                                   Editable=No }
+    { 33  ;   ;EDI IN SLSRPT To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN SLSRPT Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN SLSRPT zu verarbeiten;
+                                                              ENU=EDI IN SLSRPT Error];
+                                                   Editable=No }
+    { 34  ;   ;EDI IN INVRPT Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVRPT Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN INVRPT verarbeitet;
+                                                              ENU=EDI IN INVRPT Error];
+                                                   Editable=No }
+    { 35  ;   ;EDI IN INVRPT To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVRPT Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN INVRPT zu verarbeiten;
+                                                              ENU=EDI IN INVRPT Error];
+                                                   Editable=No }
+    { 36  ;   ;EDI IN ORDERS Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDERS Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN ORDERS verarbeitet;
+                                                              ENU=EDI IN ORDERS Error];
+                                                   Editable=No }
+    { 37  ;   ;EDI IN ORDERS To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN ORDERS Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN ORDERS zu verarbeiten;
+                                                              ENU=EDI IN ORDERS Error];
+                                                   Editable=No }
+    { 40  ;   ;EDI OUT ORDERS      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDERS Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT ORDERS;
+                                                              ENU=EDI OUT ORDERS];
+                                                   Editable=No }
+    { 41  ;   ;EDI OUT ORDERS Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDERS Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT ORDERS fehlerhaft;
+                                                              ENU=EDI OUT ORDERS Error];
+                                                   Editable=No }
+    { 42  ;   ;EDI OUT PRICAT      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT PRICAT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT PRICAT;
+                                                              ENU=EDI OUT PRICAT];
+                                                   Editable=No }
+    { 43  ;   ;EDI OUT PRICAT Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT PRICAT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT PRICAT fehlerhaft;
+                                                              ENU=EDI OUT PRICAT Error];
+                                                   Editable=No }
+    { 44  ;   ;EDI OUT SLSRPT      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT SLSRPT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT SLSRPT;
+                                                              ENU=EDI OUT SLSRPT];
+                                                   Editable=No }
+    { 45  ;   ;EDI OUT SLSRPT Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT SLSRPT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT SLSRPT fehlerhaft;
+                                                              ENU=EDI OUT SLSRPT Error];
+                                                   Editable=No }
+    { 46  ;   ;EDI OUT INVRPT      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVRPT Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT INVRPT;
+                                                              ENU=EDI OUT INVRPT];
+                                                   Editable=No }
+    { 47  ;   ;EDI OUT INVRPT Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVRPT Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT INVRPT fehlerhaft;
+                                                              ENU=EDI OUT INVRPT Error];
+                                                   Editable=No }
+    { 48  ;   ;EDI OUT ORDRSP      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDRSP Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT ORDRSP;
+                                                              ENU=EDI OUT ORDRSP];
+                                                   Editable=No }
+    { 49  ;   ;EDI OUT ORDRSP Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDRSP Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT ORDRSP fehlerhaft;
+                                                              ENU=EDI OUT ORDRSP Error];
+                                                   Editable=No }
+    { 50  ;   ;EDI OUT INVOICE     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVOIC Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT INVOICE;
+                                                              ENU=EDI OUT INVOICE];
+                                                   Editable=No }
+    { 51  ;   ;EDI OUT INVOICE Error;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVOIC Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT INVOICE fehlerhaft;
+                                                              ENU=EDI OUT INVOICE Error];
+                                                   Editable=No }
+    { 52  ;   ;EDI OUT DESADV      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT DESADV Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT DESADV;
+                                                              ENU=EDI OUT DESADV];
+                                                   Editable=No }
+    { 53  ;   ;EDI OUT DESADV Error;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT DESADV Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT DESADV fehlerhaft;
+                                                              ENU=EDI OUT DESADV Error];
+                                                   Editable=No }
+    { 54  ;   ;EDI OUT ORDERS Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDERS Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT ORDERS exportiert;
+                                                              ENU=EDI OUT ORDERS Exported];
+                                                   Editable=No }
+    { 55  ;   ;EDI OUT ORDERS To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDERS Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT ORDERS zu exportieren;
+                                                              ENU=EDI OUT ORDERS Error];
+                                                   Editable=No }
+    { 56  ;   ;EDI OUT PRICAT Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT PRICAT Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT PRICAT exportiert;
+                                                              ENU=EDI OUT PRICAT Exported];
+                                                   Editable=No }
+    { 57  ;   ;EDI OUT PRICAT To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT PRICAT Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT PRICAT zu exportieren;
+                                                              ENU=EDI OUT PRICAT Error];
+                                                   Editable=No }
+    { 58  ;   ;EDI OUT SLSRPT Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT SLSRPT Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT SLSRPT exportiert;
+                                                              ENU=EDI OUT SLSRPT Exported];
+                                                   Editable=No }
+    { 59  ;   ;EDI OUT SLSRPT To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT SLSRPT Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT SLSRPT zu exportieren;
+                                                              ENU=EDI OUT SLSRPT Error];
+                                                   Editable=No }
+    { 60  ;   ;EDI OUT INVRPT Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVRPT Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT INVRPT exportiert;
+                                                              ENU=EDI OUT INVRPT Exported];
+                                                   Editable=No }
+    { 61  ;   ;EDI OUT INVRPT To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVRPT Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT INVRPT zu exportieren;
+                                                              ENU=EDI OUT INVRPT Error];
+                                                   Editable=No }
+    { 62  ;   ;EDI OUT ORDRSP Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDRSP Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT ORDRSP exportiert;
+                                                              ENU=EDI OUT ORDRSP Exported];
+                                                   Editable=No }
+    { 63  ;   ;EDI OUT ORDRSP To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT ORDRSP Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT ORDRSP zu exportieren;
+                                                              ENU=EDI OUT ORDRSP Error];
+                                                   Editable=No }
+    { 64  ;   ;EDI OUT INVOICE Exported;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVOIC Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT INVOICE exportiert;
+                                                              ENU=EDI OUT INVOICE Exported];
+                                                   Editable=No }
+    { 65  ;   ;EDI OUT INVOICE To Export;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT INVOIC Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT INVOICE zu exportieren;
+                                                              ENU=EDI OUT INVOICE Error];
+                                                   Editable=No }
+    { 66  ;   ;EDI OUT DESADV Exported;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT DESADV Header" WHERE (File created=CONST(Yes)));
+                                                   CaptionML=[DEU=OUT DESADV exportiert;
+                                                              ENU=EDI OUT DESADV Exported];
+                                                   Editable=No }
+    { 67  ;   ;EDI OUT DESADV To Export;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OUT DESADV Header" WHERE (File created=CONST(No),
+                                                                                                Has Error=CONST(No)));
+                                                   CaptionML=[DEU=OUT DESADV zu exportieren;
+                                                              ENU=EDI OUT DESADV Error];
+                                                   Editable=No }
+    { 70  ;   ;EDI IN DESADV Processed Arch.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("IN DESADV Header Archive" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN DESADV verarbeitet im Archiv;
+                                                              ENU=EDI IN DESADV Error];
+                                                   Editable=No }
+    { 71  ;   ;EDI IN PRICAT Line Archiv;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN PRICAT Line Archive" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=IN PRICAT Zeilen archiviert;
+                                                              ENU=EDI IN PRICAT Line Archiv];
+                                                   Editable=No }
+    { 72  ;   ;EDI IN INVOIC Processed Arch.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("IN INVOIC Header Archive" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN INVOIC verarbeitet und archiviert;
+                                                              ENU=EDI IN INVOIC Error];
+                                                   Editable=No }
+    { 100 ;   ;POS New Journal Lines;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Item Journal Line" WHERE (Journal Template Name=FIELD(FILTER(Item Journal Template Filter)),
+                                                                                                Journal Batch Name=FIELD(FILTER(Journal Batch Filter))));
+                                                   CaptionML=[DEU=Unverbuchte Kassenzeilen;
+                                                              ENU=POS New Journal Lines];
+                                                   Editable=No }
+    { 101 ;   ;EDI IN PRICAT Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN PRICAT Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=IN PRICAT verarbeitet;
+                                                              ENU=EDI IN PRICAT Processed];
+                                                   Editable=No }
+    { 102 ;   ;EDI IN REMADV       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN REMADV Header" WHERE (Has Error=CONST(No)));
+                                                   CaptionML=[DEU=EDI IN REMADV;
+                                                              ENU=EDI IN REMADV];
+                                                   Editable=No }
+    { 103 ;   ;EDI IN REMADV Error ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN REMADV Header" WHERE (Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=EDI IN REMADV fehlerhaft;
+                                                              ENU=EDI IN REMADV Error];
+                                                   Editable=No }
+    { 104 ;   ;EDI IN REMADV Processed;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN REMADV Header" WHERE (Document created=CONST(Yes)));
+                                                   CaptionML=[DEU=EDI IN REMADV verarbeitet;
+                                                              ENU=EDI IN REMADV Processed];
+                                                   Editable=No }
+    { 105 ;   ;EDI IN REMADV To Process;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("IN REMADV Header" WHERE (Document created=CONST(No),
+                                                                                               Has Error=CONST(No)));
+                                                   CaptionML=[DEU=EDI IN REM zu verarbeiten;
+                                                              ENU=EDI IN REMADV To Process];
+                                                   Editable=No }
+    { 5407700;;EDI Export Cont. To Export;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("EDI Export Handler" WHERE (Status=CONST(Export),
+                                                                                                 Has Error=CONST(No)));
+                                                   CaptionML=[DEU=Export Container zu exportieren ohne Fehler;
+                                                              ENU=Export Container zu exportieren without Error];
+                                                   Editable=No }
+    { 5407701;;EDI Export Cont. To Create;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("EDI Export Handler" WHERE (Status=CONST(Create),
+                                                                                                 Has Error=CONST(No)));
+                                                   CaptionML=[DEU=Export Container zu erstellen;
+                                                              ENU=Export Container to Create];
+                                                   Editable=No }
+    { 5407702;;EDI Event Journal Error;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("EDI Event Journal" WHERE (Error Text=FILTER(<>''),
+                                                                                                Finished=CONST(No)));
+                                                   Editable=No }
+    { 5407703;;EDI Export Con To Export Error;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("EDI Export Handler" WHERE (Status=CONST(Export),
+                                                                                                 Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=Export Container zu exportieren mit Fehlern;
+                                                              ENU=Export Container zu exportieren with Errors];
+                                                   Editable=No }
+    { 5407704;;EDI Export Con To Create Error;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("EDI Export Handler" WHERE (Status=CONST(Create),
+                                                                                                 Has Error=CONST(Yes)));
+                                                   CaptionML=[DEU=Export Container zu erstellen mit Fehlern;
+                                                              ENU=Export Container to Create with Error];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;PK                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 07.03.18 - Feld 5407700 EDI Export Cont. To Export Filter ergänzt um Has Error = No
+    }
+    END.
+  }
+}
+

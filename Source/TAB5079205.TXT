@@ -1,0 +1,76 @@
+﻿OBJECT Table 5079205 Size Runs Total
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code;
+    OnDelete=VAR
+               SizesAssigned_LT@1117300000 : Record 5079208;
+             BEGIN
+               SizesAssigned_LT.RESET;
+               SizesAssigned_LT.SETRANGE("Size Run",Code);
+               SizesAssigned_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Größengänge gesamt;
+               ENU=Size Runs Total];
+    LookupPageID=Page5079205;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;No. of Sizes        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sizes Assigned" WHERE (Size Run=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Größen;
+                                                              ENU=No. of Sizes];
+                                                   Editable=No }
+    { 5   ;   ;Size Run Group      ;Code10        ;TableRelation="Size Run Group";
+                                                   OnValidate=VAR
+                                                                SizeRunGroup_LT@1117300000 : Record 5079213;
+                                                                SizesAssignedTemp_LTT@1117300001 : TEMPORARY Record 5079208;
+                                                              BEGIN
+                                                                IF "Size Run Group" <> '' THEN BEGIN
+                                                                  SizeRunGroup_LT.GET("Size Run Group");
+                                                                  SizeRunGroup_LT.CreateSizesAssignedComp(SizesAssignedTemp_LTT,Code);
+                                                                  SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT,SizesAssignedTemp_LTT);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengang Gruppe;
+                                                              ENU=Size Run Group] }
+    { 6   ;   ;Short Description   ;Text30        ;CaptionML=[DEU=Kurzbeschreibung;
+                                                              ENU=Short Description];
+                                                   Description=BEDAV USC 11.06.13 }
+    { 7   ;   ;Size Run Group Sequence;Integer    ;CaptionML=[DEU=Größenganggruppe Reihenfolge;
+                                                              ENU=Size Run Group Sequence];
+                                                   MinValue=0;
+                                                   Description=BEDAV USC 11.06.13 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Size Run Group,Size Run Group Sequence   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 11.06.13 Felder 6..7 angelegt
+    }
+    END.
+  }
+}
+

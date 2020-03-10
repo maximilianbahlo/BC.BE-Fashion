@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=09.08.19;
+    Time=14:07:31;
+    Version List=NAVW114.03,FN11.00;
   }
   PROPERTIES
   {
@@ -263,7 +263,7 @@
         ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
         ProdOrderComp.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
         ProdOrderComp.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
-
+        OnTransferBOMProcessItemOnBeforeGetPlanningParameters(ProdOrderComp,ProdBOMLine[Level]);  // beterna CLI 09.08.19
         GetPlanningParameters.AtSKU(
           ComponentSKU,ProdOrderComp."Item No.",ProdOrderComp."Variant Code",ProdOrderComp."Location Code");
 
@@ -950,7 +950,17 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMProcessItemOnBeforeGetPlanningParameters@45(VAR ProdOrderComponent@1000 : Record 5407;ProductionBOMLine@1001 : Record 99000772);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna CLI 25.07.19 Code-Isolierung: FN-Code ausgelagert
+      beterna CLI 26.07.19 Code-Isolierung: Event "OnInitProdOrderComp_FN" angelegt, Code ausgelagert
+      beterna CLI 09.08.19 Code-Isolierung: FN-Event "OnInitProdOrderComp_FN" durch Event "OnTransferBOMProcessItemOnBeforeGetPlanningParameters" aus zukünftigem Release ersetzt
+    }
     END.
   }
 }

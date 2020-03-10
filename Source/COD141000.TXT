@@ -1,0 +1,67 @@
+﻿OBJECT Codeunit 141000 Report Layout - Local
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      isInitialized@1100000 : Boolean;
+
+    [Test]
+    [HandlerFunctions(RHFixedAssetsListAT)]
+    PROCEDURE TestFixedAssetsListAT@63();
+    BEGIN
+      Initialize;
+      REPORT.RUN(REPORT::"Fixed Assets - List AT");
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      SalesSetup@1001 : Record 311;
+    BEGIN
+      IF isInitialized THEN
+        EXIT;
+
+      // Setup logo to be printed by default
+      SalesSetup.VALIDATE("Logo Position on Documents",SalesSetup."Logo Position on Documents"::Center);
+      SalesSetup.MODIFY(TRUE);
+
+      isInitialized := TRUE;
+      COMMIT
+    END;
+
+    LOCAL PROCEDURE FomatFileName@9(ReportCaption@1000 : Text) ReportFileName : Text;
+    BEGIN
+      ReportFileName := DELCHR(ReportCaption,'=','/') + '.pdf'
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RHFixedAssetsListAT@64(VAR FixedAssetsListAT@1000 : TestRequestPage 11100);
+    VAR
+      GroupTotals@1140000 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
+    BEGIN
+      FixedAssetsListAT.StartDate.SETVALUE(WORKDATE);
+      FixedAssetsListAT.EndDate.SETVALUE(CALCDATE('<+10Y>',WORKDATE));
+      FixedAssetsListAT.GroupTotals.SETVALUE(GroupTotals::"FA Subclass");
+      FixedAssetsListAT.PrintDetails.SETVALUE(TRUE);
+      FixedAssetsListAT.SAVEASPDF(FomatFileName(FixedAssetsListAT.CAPTION));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

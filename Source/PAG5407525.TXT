@@ -1,0 +1,778 @@
+﻿OBJECT Page 5407525 Document Search FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,Search,Scan;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Belegsuche;
+               ENU=Document Search FN];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5407524;
+    DataCaptionExpr=Text001_G;
+    PageType=Document;
+    SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Suchen,Beleg;
+                                ENU=New,Process,Report,Search,Document];
+    OnOpenPage=BEGIN
+                 RESET;
+                 DELETEALL;
+
+                 CLEAR(NoOfDocuments_G);
+                 ParaTallSmall_G := '@';
+                 SearchOption_G := 2;
+
+                 IF CalledFromExternal_G THEN BEGIN
+                   SETFILTER("Item No. Filter",ItemFilter_G);
+                   SETFILTER("Customer No. Filter",CustFilter_G);
+                   SETFILTER("Vendor No. Filter",VendFilter_G);
+                   SETFILTER("Season Filter",SeasonFilter_G);
+                   SETFILTER("Location Filter",LocationFilter_G);
+                   SETFILTER("Document No. Filter",DocNoFilter_G);
+
+                   CallSearch();
+                 END;
+
+                 SearchArea_G := SearchArea_G::Sales;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       DescriptionIndent := 0;
+                       DocumentSearchBuffer_GTT.RESET;
+
+                       CurrPage.CAPTION := Text001_G;
+
+                       DescriptionOnFormat;
+                       SourceNoOnFormat;
+                       DestinationNoOnFormat;
+                       DestinationNameOnFormat;
+
+
+                       Style_G := GetForeColor;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5079235 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079234 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Beleg;
+                                 ENU=Document] }
+      { 5079233 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg &öffnen;
+                                 ENU=Open Document];
+                      Promoted=Yes;
+                      Image=ViewOrder;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 OpenSourceDocument(Rec);
+                               END;
+                                }
+      { 5079232 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079231 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079230 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=&Suchen;
+                                 ENU=&Search];
+                      Promoted=Yes;
+                      Image=Find;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CallSearch();
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+F9;
+                      CaptionML=[DEU=Filter &lösen;
+                                 ENU=Clear Filter];
+                      Promoted=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ReleaseFilters();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079228;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079227;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079226;2;Group     ;
+                GroupType=Group }
+
+    { 5079225;3;Field     ;
+                CaptionML=[DEU=Suchbereich;
+                           ENU=Search Area];
+                OptionCaptionML=DEU=Verkauf,Einkauf;
+                SourceExpr=SearchArea_G }
+
+    { 5079224;3;Field     ;
+                Name=SearchLevel_Ctrl;
+                CaptionML=[DEU=Startebene VK;
+                           ENU=Starting Level];
+                OptionCaptionML=[DEU=" ,Auftrag,Warenausgang,Geb. Warenausgang,Rechnung,Geb. Rechnung,Reklamation,Geb. Reklamation,Gutschrift,Geb. Gutschrift";
+                                 ENU=" ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo"];
+                SourceExpr=SearchLevel_G;
+                Editable=SearchArea_G = SearchArea_G::Sales }
+
+    { 5079223;3;Field     ;
+                Name=Document No. Filter;
+                CaptionML=[DEU=Belegnr. Filter;
+                           ENU=Document No. Filter];
+                SourceExpr=DocumentSearch_GTT."Document No. Filter";
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Document No. Filter"),DocumentSearch_GTT."Document No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079222;3;Field     ;
+                Name=Item No. Filter;
+                Lookup=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=Artikel Filter;
+                           ENU=Item No. Filter];
+                SourceExpr=DocumentSearch_GTT."Item No. Filter";
+                TableRelation=Item;
+                LookupPageID=Item List;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Item No. Filter"),DocumentSearch_GTT."Item No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+
+                OnAssistEdit=VAR
+                               ItemSearch_LP@50000 : Page 5407520;
+                             BEGIN
+                               CLEAR(ItemSearch_LP);
+                               //TODO ItemSearch_LP.SetCalledFromExternal();
+                               ItemSearch_LP.RUNMODAL;
+                               DocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo;
+                               SetFlowFilters(FIELDNO("Item No. Filter"),DocumentSearch_GTT."Item No. Filter");
+                             END;
+                              }
+
+    { 5079221;3;Field     ;
+                Name=Document Date Filter;
+                CaptionML=[DEU=Belegdatum Filter;
+                           ENU=Document Date Filter];
+                SourceExpr=DocumentSearch_GTT."Document Date Filter";
+                OnValidate=VAR
+                             TextManagement_LC@71000 : Codeunit 41;
+                           BEGIN
+                             TextManagement_LC.MakeDateFilter(DocumentSearch_GTT."Document Date Filter"); //HB AxS 09.01.14  // beterna CLI 07.12.18
+
+                             SetFlowFilters(FIELDNO("Document Date Filter"),FORMAT(DocumentSearch_GTT."Document Date Filter"));
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079220;3;Field     ;
+                Name=Season Filter;
+                Lookup=Yes;
+                CaptionML=[DEU=Saison Filter;
+                           ENU=Season Filter];
+                SourceExpr=DocumentSearch_GTT."Season Filter";
+                TableRelation=Season.Code;
+                LookupPageID=Season;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Season Filter"),DocumentSearch_GTT."Season Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079219;3;Field     ;
+                Name=Location Filter;
+                Lookup=Yes;
+                CaptionML=[DEU=Lagerort Filter;
+                           ENU=Location Filter];
+                SourceExpr=DocumentSearch_GTT."Location Filter";
+                TableRelation=Location;
+                LookupPageID=Location List;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Location Filter"),DocumentSearch_GTT."Location Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079218;2;Group     ;
+                GroupType=Group }
+
+    { 5079217;3;Field     ;
+                Name=Customer No. Filter;
+                Lookup=Yes;
+                CaptionML=[DEU=Debitornr. Filter;
+                           ENU=Customer No. Filter];
+                SourceExpr=DocumentSearch_GTT."Customer No. Filter";
+                TableRelation=Customer;
+                LookupPageID=Customer List;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Customer No. Filter"),DocumentSearch_GTT."Customer No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+
+                OnAssistEdit=VAR
+                               CustomerSearch_LP@50000 : Page 5407526;
+                             BEGIN
+                               CLEAR(CustomerSearch_LP);
+                               CustomerSearch_LP.RUNMODAL;
+                               DocumentSearch_GTT."Customer No. Filter" := CustomerSearch_LP.GetSelectedCustomerNo;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                              }
+
+    { 5079216;3;Field     ;
+                Name=Vendor No. Filter;
+                Lookup=Yes;
+                CaptionML=[DEU=Kreditornr. Filter;
+                           ENU=Vendor No. Filter];
+                SourceExpr=DocumentSearch_GTT."Vendor No. Filter";
+                TableRelation=Vendor;
+                LookupPageID=Vendor List;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Vendor No. Filter"),DocumentSearch_GTT."Vendor No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079215;3;Field     ;
+                Name=Vendor Shipment No. Filter;
+                CaptionML=[DEU=Kred.-Lieferungsnr. Filter;
+                           ENU=Vendor Shipment No. Filter];
+                SourceExpr=DocumentSearch_GTT."Vendor Shipment No. Filter";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Vendor Shipment No. Filter"),DocumentSearch_GTT."Vendor Shipment No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079214;3;Field     ;
+                Name=Vendor Invoice No. Filter;
+                CaptionML=[DEU=Kred.-Rechnungsnr. Filter;
+                           ENU=Vendor Invoice No. Filter];
+                SourceExpr=DocumentSearch_GTT."Vendor Invoice No. Filter";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("Vendor Invoice No. Filter"),DocumentSearch_GTT."Vendor Invoice No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079213;3;Field     ;
+                Name=External Document No. Filter;
+                CaptionML=[DEU=Externe Belegnr. Filter;
+                           ENU=External Document No. Filter];
+                SourceExpr=DocumentSearch_GTT."External Document No. Filter";
+                OnValidate=BEGIN
+                             SetFlowFilters(FIELDNO("External Document No. Filter"),DocumentSearch_GTT."External Document No. Filter");
+                             FilterOnAfterValidate;
+                           END;
+                            }
+
+    { 5079212;3;Field     ;
+                CaptionML=[DEU=Inkl. Archiv;
+                           ENU=Incl. Archiv];
+                SourceExpr=InclArchiv_G }
+
+    { 5079211;3;Field     ;
+                CaptionML=DEU=Ursprungssuche;
+                SourceExpr=ShowOnlyOriginallyRoot_G;
+                OnValidate=BEGIN
+                             //ShowOnlyOriginallyRootGOnAfterValidate;
+                             //BB FD 31.07.15...
+                             IF ShowOnlyOriginallyRoot_G THEN
+                               SETRANGE("Originally Searched",TRUE)
+                             ELSE
+                               SETRANGE("Originally Searched");
+                             IF NOT ISEMPTY THEN
+                               CurrPage.UPDATE(FALSE);
+                             //...BB FD 31.07.15
+                           END;
+                            }
+
+    { 5079210;1;Group     ;
+                Editable=false;
+                IndentationColumnName=Indentation;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE;
+                StyleExpr=Style_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Source No.";
+                Editable=FALSE;
+                StyleExpr=Style_G }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Destination No.";
+                Editable=FALSE;
+                StyleExpr=Style_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Destination Name";
+                Editable=FALSE;
+                StyleExpr=Style_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                StyleExpr=Style_G }
+
+    { 5079204;1;Group     ;
+                CaptionML=DEU=Suchkriterien;
+                GroupType=Group }
+
+    { 5079203;2;Field     ;
+                CaptionML=[DEU=S&uchen nach;
+                           ENU=Find &What];
+                OptionCaptionML=[DEU=Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen;
+                                 ENU=Whole Field,Beginning of Field,Any Part of Field];
+                SourceExpr=SearchOption_G }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Während Eingabe suchen;
+                           ENU=Search While Input];
+                SourceExpr=DirectSearch_G }
+
+    { 5079201;2;Field     ;
+                CaptionML=[DEU=Max. Anzahl;
+                           ENU=Max. No of Entries];
+                BlankZero=Yes;
+                SourceExpr=MaxNoOfEntries_G }
+
+    { 5079200;2;Field     ;
+                CaptionML=[DEU=Groß- Kleinschreibung beachten;
+                           ENU=Match &Case];
+                SourceExpr=RespectTallSmall_G;
+                OnValidate=BEGIN
+                             IF RespectTallSmall_G THEN
+                               ParaTallSmall_G := ''
+                             ELSE
+                               ParaTallSmall_G := '@';
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      SearchMgt_GC@5079229 : Codeunit 5407520;
+      SearchOption_G@5079228 : 'Nur ganzes Feld suchen,Am Beginn des Feldes,Teil des Feldinhaltes suchen';
+      ParaTallSmall_G@5079227 : Code[10];
+      RespectTallSmall_G@5079226 : Boolean;
+      MaxNoOfEntries_G@5079225 : Integer;
+      NoOfDocuments_G@5079224 : Integer;
+      SearchArea_G@5079223 : 'Sales,Purchases';
+      SearchLevel_G@5079222 : ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
+      CalledFromExternal_G@5079221 : Boolean;
+      ItemFilter_G@5079220 : Text[1024];
+      CustFilter_G@5079219 : Text[1024];
+      VendFilter_G@5079218 : Text[1024];
+      SeasonFilter_G@5079217 : Text[1024];
+      LocationFilter_G@5079216 : Text[1024];
+      DocNoFilter_G@5079215 : Text[1024];
+      ActualExpansionStatus_G@5079214 : Integer;
+      DocumentSearchBuffer_GTT@5079213 : TEMPORARY Record 5407524;
+      ShowOnlyOriginallyRoot_G@5079212 : Boolean;
+      InclArchiv_G@5079211 : Boolean;
+      DescriptionIndent@5079210 : Integer INDATASET;
+      "####ML###"@5079209 : Integer;
+      DocumentSearch_GTT@5079208 : TEMPORARY Record 5407524;
+      Season_GT@5079207 : Record 5079230;
+      Location_GT@5079206 : Record 14;
+      Item_GT@5079205 : Record 27;
+      Customer_GT@5079204 : Record 18;
+      Vendor_GT@5079203 : Record 23;
+      Style_G@5079202 : Text;
+      "###HB####"@5079201 : Integer;
+      DirectSearch_G@5079200 : Boolean;
+      Text001_G@5079230 : TextConst 'DEU=Belegsuche;ENU=Document Search';
+
+    LOCAL PROCEDURE ReleaseFilters@1000000000();
+    BEGIN
+      DocumentSearch_GTT.RESET;
+      DocumentSearch_GTT.DELETEALL;
+      DocumentSearch_GTT.INIT;
+      RESET;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CallSearch@1000000002();
+    BEGIN
+      CLEAR(SearchMgt_GC);
+      SearchMgt_GC.SetSearchOptions(SearchOption_G,ParaTallSmall_G,MaxNoOfEntries_G);
+      SearchMgt_GC.SetInclArchiv(InclArchiv_G);
+      "Starting Level" := SearchLevel_G;
+      SearchMgt_GC.DocumentSearch(Rec,SearchArea_G);
+      FillTempTable();
+      NoOfDocuments_G := COUNT;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE OpenSourceDocument@1117300008(VAR DocumentSearch_PT@1117300000 : Record 5407524);
+    VAR
+      SalesHeader_LT@1117300001 : Record 36;
+      PurchHeader_LT@1117300008 : Record 38;
+      SalesHeaderArchive_LT@1117300002 : Record 5107;
+      PurchHeaderArchive_LT@1117300009 : Record 5109;
+      SalesInvoiceHeader_LT@1117300003 : Record 112;
+      PurchInvoiceHeader_LT@1117300010 : Record 122;
+      SalesCrMemoHeader_LT@1117300004 : Record 114;
+      PurchCrMemoHeader_LT@1117300011 : Record 124;
+      SalesShptHeader_LT@1117300007 : Record 110;
+      PurchRcptHeader_LT@1117300012 : Record 120;
+      WhseShptHeader_LT@1117300005 : Record 7320;
+      WhseRcptHeader_LT@1117300013 : Record 7316;
+      PostedWhseShptHeader_LT@1117300006 : Record 7322;
+      PostedWhseRcptHeader_LT@1117300014 : Record 7318;
+      AdviceHeader_LT@1117300015 : Record 5079418;
+      PostedAdviceHeader_LT@1117300016 : Record 5079419;
+      PackageHeaderArchive_LT@5079200 : Record 5079423;
+      ReturnReceiptHeader_LT@5079201 : Record 6660;
+      ReturnShipmentHeader_LT@5079202 : Record 6650;
+    BEGIN
+      CASE "Source Type" OF
+        DATABASE::"Sales Header":
+          BEGIN
+            SalesHeader_LT.RESET;
+            IF SalesHeader_LT.GET(DocumentSearch_PT."Source Subtype",DocumentSearch_PT."Source No.") THEN BEGIN
+              SalesHeader_LT.SETRECFILTER;
+              CASE SalesHeader_LT."Document Type" OF
+                SalesHeader_LT."Document Type"::Order:         PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader_LT);
+                SalesHeader_LT."Document Type"::Invoice:       PAGE.RUN(PAGE::"Sales Invoice",SalesHeader_LT);
+                SalesHeader_LT."Document Type"::"Credit Memo": PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader_LT);
+                SalesHeader_LT."Document Type"::"Return Order": PAGE.RUN(PAGE::"Sales Return Order",SalesHeader_LT);
+              END;
+            END;
+          END;
+        DATABASE::"Purchase Header":
+          BEGIN
+            PurchHeader_LT.RESET;
+            IF PurchHeader_LT.GET(DocumentSearch_PT."Source Subtype",DocumentSearch_PT."Source No.") THEN BEGIN
+              PurchHeader_LT.SETRECFILTER;
+              CASE PurchHeader_LT."Document Type" OF
+                PurchHeader_LT."Document Type"::Order:         PAGE.RUN(PAGE::"Fashion Purchase Order",PurchHeader_LT);
+                PurchHeader_LT."Document Type"::Invoice:       PAGE.RUN(PAGE::"Purchase Invoice",PurchHeader_LT);
+                PurchHeader_LT."Document Type"::"Credit Memo": PAGE.RUN(PAGE::"Purchase Credit Memo",PurchHeader_LT);
+                PurchHeader_LT."Document Type"::"Return Order": PAGE.RUN(PAGE::"Purchase Return Order",PurchHeader_LT);
+              END;
+            END;
+          END;
+        DATABASE::"Sales Header Archive":
+          BEGIN
+            SalesHeaderArchive_LT.RESET;
+            SalesHeaderArchive_LT.SETRANGE("Document Type",DocumentSearch_PT."Source Subtype");
+            SalesHeaderArchive_LT.SETRANGE("No.",DocumentSearch_PT."Source No.");
+            IF SalesHeaderArchive_LT.FINDFIRST THEN BEGIN
+              PAGE.RUN(0,SalesHeaderArchive_LT);
+            END;
+          END;
+        DATABASE::"Purchase Header Archive":
+          BEGIN
+            PurchHeaderArchive_LT.RESET;
+            PurchHeaderArchive_LT.SETRANGE("Document Type",DocumentSearch_PT."Source Subtype");
+            PurchHeaderArchive_LT.SETRANGE("No.",DocumentSearch_PT."Source No.");
+            IF PurchHeaderArchive_LT.FINDFIRST THEN BEGIN
+              PAGE.RUN(0,PurchHeaderArchive_LT);
+            END;
+          END;
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            SalesInvoiceHeader_LT.RESET;
+            IF SalesInvoiceHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              SalesInvoiceHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Sales Invoice",SalesInvoiceHeader_LT);
+            END;
+          END;
+        DATABASE::"Purch. Inv. Header":
+          BEGIN
+            PurchInvoiceHeader_LT.RESET;
+            IF PurchInvoiceHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PurchInvoiceHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Purchase Invoice",PurchInvoiceHeader_LT);
+            END;
+          END;
+        DATABASE::"Sales Cr.Memo Header":
+          BEGIN
+            SalesCrMemoHeader_LT.RESET;
+            IF SalesCrMemoHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              SalesCrMemoHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Sales Credit Memo",SalesCrMemoHeader_LT);
+            END;
+          END;
+
+
+        DATABASE::"Return Receipt Header":
+          BEGIN
+            ReturnReceiptHeader_LT.RESET;
+            IF ReturnReceiptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PackageHeaderArchive_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Return Receipt",ReturnReceiptHeader_LT);
+            END;
+          END;
+
+        DATABASE::"Purch. Cr. Memo Hdr.":
+          BEGIN
+            PurchCrMemoHeader_LT.RESET;
+            IF PurchCrMemoHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PurchCrMemoHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHeader_LT);
+            END;
+          END;
+
+        DATABASE::"Return Shipment Header":
+          BEGIN
+            ReturnShipmentHeader_LT.RESET;
+            IF ReturnShipmentHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              ReturnShipmentHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Return Shipment",ReturnShipmentHeader_LT);
+            END;
+          END;
+
+        DATABASE::"Sales Shipment Header":
+          BEGIN
+            SalesShptHeader_LT.RESET;
+            IF SalesShptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              SalesShptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Sales Shipment",SalesShptHeader_LT);
+            END;
+          END;
+        DATABASE::"Purch. Rcpt. Header":
+          BEGIN
+            PurchRcptHeader_LT.RESET;
+            IF PurchRcptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PurchRcptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader_LT);
+            END;
+          END;
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            WhseShptHeader_LT.RESET;
+            IF WhseShptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              WhseShptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Warehouse Shipment",WhseShptHeader_LT);
+            END;
+          END;
+        DATABASE::"Warehouse Receipt Header":
+          BEGIN
+            WhseRcptHeader_LT.RESET;
+            IF WhseRcptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              WhseRcptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Warehouse Receipt",WhseRcptHeader_LT);
+            END;
+          END;
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            PostedWhseShptHeader_LT.RESET;
+            IF PostedWhseShptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PostedWhseShptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Whse. Shipment",PostedWhseShptHeader_LT);
+            END;
+          END;
+        DATABASE::"Posted Whse. Receipt Header":
+          BEGIN
+            PostedWhseRcptHeader_LT.RESET;
+            IF PostedWhseRcptHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PostedWhseRcptHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Whse. Receipt",PostedWhseRcptHeader_LT);
+            END;
+          END;
+        DATABASE::"Advice Header":
+          BEGIN
+            AdviceHeader_LT.RESET;
+            IF AdviceHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              AdviceHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::Advice,AdviceHeader_LT);
+            END;
+          END;
+        DATABASE::"Posted Advice Header":
+          BEGIN
+            PostedAdviceHeader_LT.RESET;
+            IF PostedAdviceHeader_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PostedAdviceHeader_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Posted Advice",PostedAdviceHeader_LT);
+            END;
+          END;
+
+        DATABASE::"Package Header Archive":
+          BEGIN
+            PackageHeaderArchive_LT.RESET;
+            IF PackageHeaderArchive_LT.GET(DocumentSearch_PT."Source No.") THEN BEGIN
+              PackageHeaderArchive_LT.SETRECFILTER;
+              PAGE.RUN(PAGE::"Package Archive",PackageHeaderArchive_LT);
+            END;
+          END;
+
+      END;
+    END;
+
+    PROCEDURE "###ExternalCall###"@1119402008();
+    BEGIN
+    END;
+
+    PROCEDURE SetCalledFromExternal@1119402012();
+    BEGIN
+      CalledFromExternal_G := TRUE;
+    END;
+
+    PROCEDURE SetItemFilter@1119402007(ItemFilter_P@1119402000 : Text[1024]);
+    BEGIN
+      ItemFilter_G := ItemFilter_P;
+    END;
+
+    PROCEDURE SetCustFilter@1119402009(CustFilter_P@1119402000 : Text[1024]);
+    BEGIN
+      CustFilter_G := CustFilter_P;
+    END;
+
+    PROCEDURE SetVendFilter@1119402015(VendFilter_P@1119402000 : Text[1024]);
+    BEGIN
+      VendFilter_G := VendFilter_P
+    END;
+
+    PROCEDURE SetSeasonFilter@1117300039(SeasonFilter_P@1117300000 : Text[1024]);
+    BEGIN
+      SeasonFilter_G := SeasonFilter_P;
+    END;
+
+    PROCEDURE SetLocationFilter@1117300040(LocationFilter_P@1117300000 : Text[1024]);
+    BEGIN
+      LocationFilter_G := LocationFilter_P;
+    END;
+
+    PROCEDURE SetDocNoFilter@1117300041(DocNoFilter_P@1117300000 : Text[1024]);
+    BEGIN
+      DocNoFilter_G := DocNoFilter_P;
+    END;
+
+    PROCEDURE SetSearchArea@1117300010(SearchArea_P@1117300001 : 'Sales,Purchases');
+    BEGIN
+      SearchArea_G := SearchArea_P;
+    END;
+
+    LOCAL PROCEDURE "###Foldaway Function###"@1117300006();
+    BEGIN
+    END;
+
+    PROCEDURE FillTempTable@1117300007();
+    BEGIN
+      DocumentSearchBuffer_GTT.RESET;
+      DocumentSearchBuffer_GTT.DELETEALL;
+
+      IF FINDSET THEN BEGIN
+        REPEAT
+          DocumentSearchBuffer_GTT.INIT;
+          DocumentSearchBuffer_GTT := Rec;
+          DocumentSearchBuffer_GTT.INSERT;
+        UNTIL NEXT = 0;
+      END;
+
+      IF FINDFIRST THEN;
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    BEGIN
+      DescriptionIndent := Indentation;
+      //CurrPage.Description.UPDATEFORECOLOR(GetForeColor());
+    END;
+
+    LOCAL PROCEDURE SourceNoOnFormat@19031101();
+    BEGIN
+      //CurrPage."Source No.".UPDATEFORECOLOR(GetForeColor());
+    END;
+
+    LOCAL PROCEDURE DestinationNoOnFormat@19029865();
+    BEGIN
+      //CurrPage."Destination No.".UPDATEFORECOLOR(GetForeColor());
+    END;
+
+    LOCAL PROCEDURE DestinationNameOnFormat@19024202();
+    BEGIN
+      //CurrPage."Destination Name".UPDATEFORECOLOR(GetForeColor());
+    END;
+
+    PROCEDURE "###ML###"@1117300012();
+    BEGIN
+    END;
+
+    PROCEDURE SetFlowFilters@1117300013(FieldNo_P@1117300000 : Integer;FilterText_P@1117300001 : Text);
+    VAR
+      RecRef_LRR@1117300002 : RecordRef;
+      FieldRef_LFR@1117300003 : FieldRef;
+    BEGIN
+      RecRef_LRR.GETTABLE(Rec);
+      FieldRef_LFR := RecRef_LRR.FIELD(FieldNo_P);
+      FieldRef_LFR.SETFILTER(FilterText_P);
+      RecRef_LRR.SETTABLE(Rec);
+    END;
+
+    LOCAL PROCEDURE GetForeColor@50008() : Text;
+    BEGIN
+      CASE "Source Type" OF
+        DATABASE::"Sales Header",
+        DATABASE::"Purchase Header":
+          BEGIN
+            CASE "Source Subtype" OF
+              "Source Subtype"::"1":              EXIT('Standard');        //schwarz Auftrag
+              "Source Subtype"::"2":              EXIT('Attention');      //rot     ungeb. Rechnung
+              "Source Subtype"::"3":              EXIT('Ambiguous');    //gelb    ungeb. Gutschrift
+            END;
+          END;
+        DATABASE::"Sales Header Archive",
+        DATABASE::"Purchase Header Archive":      EXIT('Subordinate');  //grau
+        DATABASE::"Sales Invoice Header",
+        DATABASE::"Purch. Inv. Header":           EXIT('AttentionAccent'); //violett
+        DATABASE::"Sales Cr.Memo Header",
+        DATABASE::"Purch. Cr. Memo Hdr.":         EXIT('Ambiguous');    //orange
+        DATABASE::"Sales Shipment Header",
+        DATABASE::"Purch. Rcpt. Header":          EXIT('Strong');    //dunkelgrün
+        DATABASE::"Warehouse Shipment Header",
+        DATABASE::"Warehouse Receipt Header":     EXIT('Favorable');  //grün
+        DATABASE::"Posted Whse. Shipment Header",
+        DATABASE::"Posted Whse. Receipt Header":  EXIT('Favorable');  //grün
+        DATABASE::"Advice Header":                EXIT('StandardAccent'); //blau
+        DATABASE::"Posted Advice Header":         EXIT('StrongAccent'); //blau-violett
+      END;
+    END;
+
+    PROCEDURE "###HB###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE FilterOnAfterValidate@19009808();
+    BEGIN
+      IF DirectSearch_G THEN
+        CallSearch();
+    END;
+
+    BEGIN
+    {
+      beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
+    }
+    END.
+  }
+}
+

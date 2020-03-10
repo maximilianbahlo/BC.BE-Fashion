@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5407651 Block Code-Isolierung EH 142
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.07.19;
+    Time=08:13:52;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
