@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -291,7 +291,13 @@
       RecordRef@1001 : RecordRef;
       ErrorMessageID@1005 : Integer;
       TableNumber@1006 : Integer;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeLogMessage(RecRelatedVariant,FieldNumber,MessageType,NewDescription,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF RecRelatedVariant.ISINTEGER THEN
         TableNumber := RecRelatedVariant
       ELSE BEGIN
@@ -670,6 +676,11 @@
     BEGIN
       DataTypeManagement.GetRecordRef(RecordVariant,RecordRef);
       SETRANGE("Record ID",RecordRef.RECORDID);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLogMessage@40(RecRelatedVariant@1003 : Variant;FieldNumber@1002 : Integer;MessageType@1001 : Option;NewDescription@1000 : Text;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     BEGIN

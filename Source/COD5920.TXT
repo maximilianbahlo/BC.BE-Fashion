@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -177,6 +177,24 @@
       END;
     END;
 
+    LOCAL PROCEDURE InsertServItemComponent@13(VAR ServiceItemComponent@1000 : Record 5941;BOMComponent@1004 : Record 90;BOMComponent2@1001 : Record 90;SalesHeader@1002 : Record 36;SalesShipmentLine@1003 : Record 111);
+    BEGIN
+      WITH ServiceItemComponent DO BEGIN
+        INIT;
+        Active := TRUE;
+        "Parent Service Item No." := ServItem."No.";
+        "Line No." := NextLineNo;
+        Type := Type::Item;
+        "No." := BOMComponent2."No.";
+        "Date Installed" := SalesHeader."Posting Date";
+        Description := BOMComponent2.Description;
+        "Serial No." := '';
+        "Variant Code" := BOMComponent2."Variant Code";
+        OnBeforeInsertServItemComponent(ServiceItemComponent,ServItem,SalesHeader,SalesShipmentLine,BOMComponent,BOMComponent2);
+        INSERT;
+      END;
+    END;
+
     [External]
     PROCEDURE CreateServItemOnSalesLineShpt@3(SalesHeader@1000 : Record 36;SalesLine@1003 : Record 37;SalesShipmentLine@1008 : Record 111);
     VAR
@@ -184,10 +202,18 @@
       ItemTrackingCode@1005 : Record 6502;
       BOMComp@1001 : Record 90;
       BOMComp2@1002 : Record 90;
+      PurchaseHeader@1012 : Record 38;
       TrackingLinesExist@1006 : Boolean;
       x@1007 : Integer;
       ServItemWithSerialNoExist@1009 : Boolean;
+      IsHandled@1010 : Boolean;
+      WarrantyStartDate@1011 : Date;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateServItemOnSalesLineShpt(SalesHeader,SalesLine,SalesShipmentLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT (SalesHeader."Document Type" IN [SalesHeader."Document Type"::Order,SalesHeader."Document Type"::Invoice]) THEN
         EXIT;
 
@@ -273,20 +299,17 @@
             ServItem."Installation Date" := SalesHeader."Posting Date";
             ServItem."Warranty % (Parts)" := ServMgtSetup."Warranty Disc. % (Parts)";
             ServItem."Warranty % (Labor)" := ServMgtSetup."Warranty Disc. % (Labor)";
-            ServItem."Warranty Starting Date (Parts)" := SalesHeader."Posting Date";
-            IF FORMAT(ItemTrackingCode."Warranty Date Formula") <> '' THEN
-              ServItem."Warranty Ending Date (Parts)" :=
-                CALCDATE(ItemTrackingCode."Warranty Date Formula",SalesHeader."Posting Date")
-            ELSE
-              ServItem."Warranty Ending Date (Parts)" :=
-                CALCDATE(
-                  ServMgtSetup."Default Warranty Duration",
-                  SalesHeader."Posting Date");
-            ServItem."Warranty Starting Date (Labor)" := SalesHeader."Posting Date";
-            ServItem."Warranty Ending Date (Labor)" :=
-              CALCDATE(
-                ServMgtSetup."Default Warranty Duration",
-                SalesHeader."Posting Date");
+
+            IF TrackingLinesExist AND (TempReservEntry."Warranty Date" <> 0D) THEN
+              WarrantyStartDate := TempReservEntry."Warranty Date"
+            ELSE BEGIN
+              WarrantyStartDate := SalesHeader."Posting Date";
+              IF (WarrantyStartDate = 0D) AND SalesLine."Drop Shipment" THEN
+                IF PurchaseHeader.GET(PurchaseHeader."Document Type"::Order,SalesLine."Purchase Order No.") THEN
+                  WarrantyStartDate := PurchaseHeader."Posting Date";
+            END;
+            CalcServiceItemWarrantyDates(
+              ServItem,WarrantyStartDate,ItemTrackingCode."Warranty Date Formula",ServMgtSetup."Default Warranty Duration");
 
             OnCreateServItemOnSalesLineShpt(ServItem,SalesHeader,SalesLine);
 
@@ -311,18 +334,7 @@
                     REPEAT
                       FOR Index := 1 TO ROUND(BOMComp2."Quantity per",1) DO BEGIN
                         NextLineNo := NextLineNo + 10000;
-                        ServItemComponent.INIT;
-                        ServItemComponent.Active := TRUE;
-                        ServItemComponent."Parent Service Item No." := ServItem."No.";
-                        ServItemComponent."Line No." := NextLineNo;
-                        ServItemComponent.Type := ServItemComponent.Type::Item;
-                        ServItemComponent."No." := BOMComp2."No.";
-                        ServItemComponent."Date Installed" := SalesHeader."Posting Date";
-                        ServItemComponent.Description := BOMComp2.Description;
-                        ServItemComponent."Serial No." := '';
-                        ServItemComponent."Variant Code" := BOMComp2."Variant Code";
-                        OnBeforeInsertServItemComponent(ServItemComponent,ServItem,SalesHeader,SalesShipmentLine,BOMComp,BOMComp2);
-                        ServItemComponent.INSERT;
+                        InsertServItemComponent(ServItemComponent,BOMComp,BOMComp2,SalesHeader,SalesShipmentLine);
                         CLEAR(ServiceItemCompTEMP);
                         ServiceItemCompTEMP := ServItemComponent;
                         ServiceItemCompTEMP.INSERT;
@@ -336,6 +348,17 @@
           END;
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE CalcServiceItemWarrantyDates@17(VAR ServiceItem@1000 : Record 5940;StartingWarrantyDate@1001 : Date;ItemTrackingWarrantyDateFormula@1002 : DateFormula;ServMgtSetupDefaultWarrantyDuration@1003 : DateFormula);
+    BEGIN
+      ServiceItem."Warranty Starting Date (Parts)" := StartingWarrantyDate;
+      ServiceItem."Warranty Starting Date (Labor)" := StartingWarrantyDate;
+      IF FORMAT(ItemTrackingWarrantyDateFormula) <> '' THEN
+        ServiceItem."Warranty Ending Date (Parts)" := CALCDATE(ItemTrackingWarrantyDateFormula,StartingWarrantyDate)
+      ELSE
+        ServiceItem."Warranty Ending Date (Parts)" := CALCDATE(ServMgtSetupDefaultWarrantyDuration,StartingWarrantyDate);
+      ServiceItem."Warranty Ending Date (Labor)" := CALCDATE(ServMgtSetupDefaultWarrantyDuration,StartingWarrantyDate);
     END;
 
     [External]
@@ -390,6 +413,8 @@
                  TABLECAPTION,ServItem.TABLECAPTION),TRUE)
           THEN
             ServItem."Service Price Group Code" := "Service Price Group Code";
+
+        OnCreateServItemOnServItemLineOnBeforeServItemModify(ServItem,ServHeader,ServItemLine);
         ServItem.MODIFY;
         ResSkillMgt.AssignServItemResSkills(ServItem);
         CLEAR(ServLogMgt);
@@ -563,7 +588,6 @@
       ReservEntry.SETRANGE("Source Ref. No.",SalesLine."Line No.");
       ReservEntry.SETRANGE("Source Batch Name",'');
       ReservEntry.SETRANGE("Source Prod. Order Line",0);
-      ReservEntry.SETFILTER("Serial No.",'<>%1','');
       ReservEntry.SETFILTER("Qty. to Handle (Base)",'<>%1',0);
 
       IF ReservEntry.FINDSET THEN
@@ -591,6 +615,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCreateServItemOnSalesLineShpt@12(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;SalesShipmentLine@1002 : Record 111;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertServItemComponent@9(VAR ServiceItemComponent@1000 : Record 5941;ServiceItem@1001 : Record 5940;SalesHeader@1002 : Record 36;SalesShipmentLine@1003 : Record 111;BOMComponent@1004 : Record 90;BOMComponent2@1005 : Record 90);
     BEGIN
     END;
@@ -612,6 +641,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreateServItemOnServItemLine@289(VAR ServiceItem@1000 : Record 5940;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateServItemOnServItemLineOnBeforeServItemModify@14(VAR ServiceItem@1000 : Record 5940;ServiceHeader@1002 : Record 5900;ServiceItemLine@1001 : Record 5901);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -430,6 +430,19 @@
                       RunObject=Page 1340;
                       RunPageLink=Table ID=CONST(27);
                       Image=Template }
+      { 219     ;2   ;Action    ;
+                      Name=CopyItem;
+                      AccessByPermission=TableData 27=I;
+                      CaptionML=[DEU=Artikel kopieren;
+                                 ENU=Copy Item];
+                      ToolTipML=[DEU=Erstellen Sie eine Kopie des aktuellen Artikels.;
+                                 ENU=Create a copy of the current item.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Copy;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Copy Item",Rec);
+                               END;
+                                }
       { 242     ;2   ;Action    ;
                       Name=ApplyTemplate;
                       Ellipsis=Yes;
@@ -443,24 +456,6 @@
                                  ItemTemplate@1002 : Record 1301;
                                BEGIN
                                  ItemTemplate.UpdateItemFromTemplate(Rec);
-                               END;
-                                }
-      { 1150000 ;2   ;Action    ;
-                      Name=CopyItem;
-                      CaptionML=[DEU=Artikel k&opieren;
-                                 ENU=C&opy Item];
-                      ToolTipML=[DEU=Die Informationen von einer anderen Artikelkarte auf diese Artikelkarte kopieren.;
-                                 ENU=Copy the information on another item card to this item card.];
-                      ApplicationArea=#Basic,#Suite;
-                      OnAction=VAR
-                                 CopyItem@1000002 : Report 11511;
-                                 ReturnItem@1000001 : Record 27;
-                               BEGIN
-                                 CopyItem.ItemDef(Rec);
-                                 CopyItem.RUNMODAL;
-                                 IF CopyItem.ItemReturn(ReturnItem) THEN
-                                   IF CONFIRM(Text11500,TRUE) THEN
-                                     Rec := ReturnItem;
                                END;
                                 }
       { 179     ;2   ;Action    ;
@@ -1873,8 +1868,8 @@
                 SourceExpr="Sales Unit of Measure" }
 
     { 214 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Artikel nicht in Verkaufsbelegen oder Buch.-Blättern eingegeben werden kann.;
-                           ENU=Specifies that the item cannot be entered on sales documents and journals.];
+                ToolTipML=[DEU=Gibt an, dass der Artikel in Verkaufsbelegen (außer Reklamationen und Gutschriften) und Buch.-Blätter nicht eingegeben werden kann.;
+                           ENU=Specifies that the item cannot be entered on sales documents, except return orders and credit memos, and journals.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales Blocked" }
 
@@ -1932,8 +1927,8 @@
                 SourceExpr="Purch. Unit of Measure" }
 
     { 216 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Artikel nicht in Einkaufsbelegen oder Buch.-Blättern eingegeben werden kann.;
-                           ENU=Specifies that the item cannot be entered on purchase documents and journals.];
+                ToolTipML=[DEU=Gibt an, dass der Artikel in Einkaufsbelegen (außer Reklamationen und Gutschriften) und Buch.-Blätter nicht eingegeben werden kann.;
+                           ENU=Specifies that the item cannot be entered on purchase documents, except return orders and credit memos, and journals.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Purchasing Blocked" }
 
@@ -2400,7 +2395,6 @@
       OverflowLevelEnable@7090 : Boolean INDATASET;
       StandardCostEnable@1224 : Boolean INDATASET;
       UnitCostEnable@8240 : Boolean INDATASET;
-      Text11500@1000000 : TextConst 'DEU=Möchten Sie den neuen Artikel bearbeiten?;ENU=Do you want to edit the new item?';
       SocialListeningSetupVisible@1008 : Boolean INDATASET;
       SocialListeningVisible@1007 : Boolean INDATASET;
       CRMIntegrationEnabled@1010 : Boolean;

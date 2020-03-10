@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -157,7 +157,7 @@
         Calendar."Period End" := AccountingPeriodMgt.GetDefaultPeriodEndingDate(Calendar."Period Start")
       ELSE
         IF AccountingPeriod.NEXT = 0 THEN
-          Calendar."Period End" := DMY2DATE(31,12,9999)
+          Calendar."Period End" := DMY2DATE(31,12,9998)
         ELSE
           Calendar."Period End" := AccountingPeriod."Starting Date" - 1;
     END;

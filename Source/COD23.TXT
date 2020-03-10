@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=kann nicht %1 Zeichen überschreiten;ENU=cannot exceed %1 characters';
       Text001@1001 : TextConst 'DEU=Buch.-Blattname       #1##########\\;ENU=Journal Batch Name    #1##########\\';
       Text002@1002 : TextConst 'DEU=Zeilen prüfen         #2######\;ENU=Checking lines        #2######\';
       Text003@1003 : TextConst 'DEU=Zeilen buchen         #3###### @4@@@@@@@@@@@@@\;ENU=Posting lines         #3###### @4@@@@@@@@@@@@@\';
@@ -87,10 +86,8 @@
 
         ItemJnlTemplate.GET("Journal Template Name");
         ItemJnlBatch.GET("Journal Template Name","Journal Batch Name");
-        RaiseError := STRLEN(INCSTR(ItemJnlBatch.Name)) > MAXSTRLEN(ItemJnlBatch.Name);
+
         OnBeforeRaiseExceedLengthError(ItemJnlBatch,RaiseError);
-        IF RaiseError THEN
-          ItemJnlBatch.FIELDERROR(Name,STRSUBSTNO(Text000,MAXSTRLEN(ItemJnlBatch.Name)));
 
         IF ItemJnlTemplate.Recurring THEN BEGIN
           SETRANGE("Posting Date",0D,WORKDATE);
@@ -298,6 +295,8 @@
           END;
         UNTIL NEXT = 0;
       END;
+
+      OnAfterPostLines(ItemJnlLine,ItemRegNo);
     END;
 
     LOCAL PROCEDURE HandleRecurringLine@15(VAR ItemJnlLine@1000 : Record 83);
@@ -319,6 +318,7 @@
           ItemJnlLine2.Quantity := 0;
           ItemJnlLine2."Invoiced Quantity" := 0;
           ItemJnlLine2.Amount := 0;
+          OnHandleRecurringLineOnBeforeModify(ItemJnlLine2);
         END;
         ItemJnlLine2.MODIFY;
       UNTIL ItemJnlLine2.NEXT = 0;
@@ -353,6 +353,8 @@
             END;
           END;
 
+        OnHandleNonRecurringLineOnInsertNewLine(ItemJnlLine3);
+
         ItemJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
         IF (ItemJnlBatch."No. Series" = '') AND NOT ItemJnlLine3.FINDLAST AND
            NOT (ItemJnlLine2."Entry Type" IN [ItemJnlLine2."Entry Type"::Consumption,ItemJnlLine2."Entry Type"::Output])
@@ -370,7 +372,7 @@
 
     LOCAL PROCEDURE ConstructPostingNumber@13(VAR ItemJnlLine@1000 : Record 83);
     BEGIN
-      WITH ItemJnlLine DO BEGIN
+      WITH ItemJnlLine DO
         IF "Posting No. Series" = '' THEN
           "Posting No. Series" := ItemJnlBatch."No. Series"
         ELSE
@@ -393,14 +395,15 @@
               "Document No." := NoSeriesMgt2[PostingNoSeriesNo].GetNextNo("Posting No. Series","Posting Date",FALSE);
               LastPostedDocNo := "Document No.";
             END;
-      END;
+
+      OnAfterConstructPostingNumber(ItemJnlLine);
     END;
 
     LOCAL PROCEDURE CheckRecurringLine@1(VAR ItemJnlLine2@1000 : Record 83);
     VAR
       NULDF@1001 : DateFormula;
     BEGIN
-      WITH ItemJnlLine2 DO BEGIN
+      WITH ItemJnlLine2 DO
         IF "Item No." <> '' THEN
           IF ItemJnlTemplate.Recurring THEN BEGIN
             TESTFIELD("Recurring Method");
@@ -412,12 +415,11 @@
             TESTFIELD("Recurring Method",0);
             TESTFIELD("Recurring Frequency",NULDF);
           END;
-      END;
     END;
 
     LOCAL PROCEDURE MakeRecurringTexts@2(VAR ItemJnlLine2@1000 : Record 83);
     BEGIN
-      WITH ItemJnlLine2 DO BEGIN
+      WITH ItemJnlLine2 DO
         IF ("Item No." <> '') AND ("Recurring Method" <> 0) THEN BEGIN // Not recurring
           Day := DATE2DMY("Posting Date",1);
           Week := DATE2DWY("Posting Date",2);
@@ -439,7 +441,6 @@
                 MAXSTRLEN(Description)),
               '>');
         END;
-      END;
     END;
 
     LOCAL PROCEDURE ItemJnlPostSumLine@5800(ItemJnlLine4@1000 : Record 83);
@@ -548,6 +549,7 @@
                           GLSetup."Amount Rounding Precision");
                     END ELSE
                       ItemJnlLine4."Applied Amount" := 0;
+                    OnBeforeItemJnlPostSumLine(ItemJnlLine4,ItemLedgEntry4);
                     ItemJnlPostLine.RunWithCheck(ItemJnlLine4);
                   END;
                 END ELSE BEGIN
@@ -727,7 +729,13 @@
       ItemJnlLine2@1005 : Record 83;
       QtyinItemJnlLine@1002 : Decimal;
       AvailableQty@1004 : Decimal;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckItemAvailabilityHandled(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ItemJnlLine2.COPYFILTERS(ItemJnlLine);
       IF ItemJnlLine2.FINDSET THEN
         REPEAT
@@ -851,7 +859,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterConstructPostingNumber@37(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterItemJnlPostSumLine@26(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostLines@35(VAR ItemJournalLine@1000 : Record 83;VAR ItemRegNo@1001 : Integer);
     BEGIN
     END;
 
@@ -876,6 +894,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemAvailabilityHandled@36(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCheckLines@29(VAR ItemJnlLine@1000 : Record 83);
     BEGIN
     END;
@@ -896,7 +919,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeItemJnlPostSumLine@127(VAR ItemJournalLine@1000 : Record 83;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdateDeleteLines@30(VAR ItemJournalLine@1000 : Record 83;ItemRegNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnHandleRecurringLineOnBeforeModify@39(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnHandleNonRecurringLineOnInsertNewLine@41(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
 

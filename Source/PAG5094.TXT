@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -396,8 +396,10 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Autodiscovery E-Mail Address";
                 OnValidate=BEGIN
-                             IF "Autodiscovery E-Mail Address" <> xRec."Autodiscovery E-Mail Address" THEN
-                               ExchangeWebServicesClient.InvalidateService;
+                             IF "Autodiscovery E-Mail Address" <> xRec."Autodiscovery E-Mail Address" THEN BEGIN
+                               OnAfterMarketingSetupEmailLoggingUsed;
+                               ExchangeWebServicesClient.InvalidateService
+                             END;
                            END;
                             }
 
@@ -407,8 +409,10 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Exchange Service URL";
                 OnValidate=BEGIN
-                             IF "Exchange Service URL" <> xRec."Exchange Service URL" THEN
-                               ExchangeWebServicesClient.InvalidateService;
+                             IF "Exchange Service URL" <> xRec."Exchange Service URL" THEN BEGIN
+                               OnAfterMarketingSetupEmailLoggingUsed;
+                               ExchangeWebServicesClient.InvalidateService
+                             END;
                            END;
                             }
 
@@ -418,8 +422,10 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Exchange Account User Name";
                 OnValidate=BEGIN
-                             IF "Exchange Account User Name" <> xRec."Exchange Account User Name" THEN
+                             IF "Exchange Account User Name" <> xRec."Exchange Account User Name" THEN BEGIN
+                               OnAfterMarketingSetupEmailLoggingUsed;
                                ExchangeWebServicesClient.InvalidateService;
+                             END;
                            END;
                             }
 
@@ -432,6 +438,7 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=ExchangeAccountPasswordTemp;
                 OnValidate=BEGIN
+                             OnAfterMarketingSetupEmailLoggingUsed;
                              SetExchangeAccountPassword(ExchangeAccountPasswordTemp);
                              COMMIT;
                              ExchangeWebServicesClient.InvalidateService;
@@ -442,7 +449,11 @@
                 ToolTipML=[DEU=Gibt die Anzahl der E-Mail-Nachrichten an, die Sie in einer Aufgabenwarteschlange bearbeiten wollen, die zur E-Mail-Protokollierung eingerichtet wurde. Standardmäßig ist die Anzahl zu verarbeitenden Nachrichten 0, d. h., dass E-Mail-Nachrichten nicht als Stapel verarbeitet werden. Dieser Wert kann bei der Optimierung des Prozesses geändert werden, sodass die Ausführung einer Aufgabenwarteschlange nicht zu lange dauert. Jede E-Mail-Nachricht, die nicht in einem bestimmten Durchgang protokolliert wurde, wird in einem folgenden geplanten Durchgang bearbeitet.;
                            ENU=Specifies the number of email messages that you want to process in one run of a job queue that has been set up to handle email logging. By default, the number of messages to process is 0, which means that email messages are not batched together. You can modify this value when you are fine tuning your process so that the execution of a job queue does not take too long. Any email message that is not logged in any particular run will be handled in a subsequent run that has been scheduled.];
                 ApplicationArea=#RelationshipMgmt;
-                SourceExpr="Email Batch Size" }
+                SourceExpr="Email Batch Size";
+                OnValidate=BEGIN
+                             OnAfterMarketingSetupEmailLoggingUsed;
+                           END;
+                            }
 
     { 5   ;2   ;Group     ;
                 GroupType=Group }
@@ -654,7 +665,18 @@
       CLEAR(ErrorMsg);
       MarketingSetup.MODIFY;
 
+      OnAfterMarketingSetupEmailLoggingCompleted;
       EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMarketingSetupEmailLoggingUsed@7();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMarketingSetupEmailLoggingCompleted@9();
+    BEGIN
     END;
 
     BEGIN

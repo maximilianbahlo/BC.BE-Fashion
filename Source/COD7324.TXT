@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -74,6 +74,8 @@
       Selection@1004 : ' ,Shipment,Receipt';
       ForceDelete@1005 : Boolean;
     BEGIN
+      OnBeforeCode(WhseActivLine);
+
       PostingReference := WhseSetup.GetNextReference;
 
       WITH WhseActivHeader DO BEGIN
@@ -213,7 +215,11 @@
               TransferOrderPostPrint.PrintReport(TransHeader,Selection::Shipment);
           END;
 
+        OnAfterCode(WhseActivLine);
+
         COMMIT;
+        OnAfterPostWhseActivHeader(WhseActivHeader);
+
         CLEAR(WhseJnlRegisterLine);
       END;
     END;
@@ -232,6 +238,7 @@
         END ELSE BEGIN
           TempWhseActivLine.INIT;
           TempWhseActivLine := WhseActivLine;
+          OnBeforeTempWhseActivLineInsert(TempWhseActivLine,WhseActivLine);
           TempWhseActivLine.INSERT;
           IF ItemTrackingRequired AND
              ("Activity Type" IN ["Activity Type"::"Invt. Pick","Activity Type"::"Invt. Put-away"])
@@ -270,6 +277,7 @@
 
               IF (PurchHeader."Posting Date" <> "Posting Date") AND ("Posting Date" <> 0D) THEN BEGIN
                 PurchRelease.Reopen(PurchHeader);
+                PurchRelease.SetSkipCheckReleaseRestrictions;
                 PurchHeader.SetHideValidationDialog(TRUE);
                 PurchHeader.VALIDATE("Posting Date","Posting Date");
                 PurchRelease.RUN(PurchHeader);
@@ -309,6 +317,7 @@
 
               IF (SalesHeader."Posting Date" <> "Posting Date") AND ("Posting Date" <> 0D) THEN BEGIN
                 SalesRelease.Reopen(SalesHeader);
+                SalesRelease.SetSkipCheckReleaseRestrictions;
                 SalesHeader.SetHideValidationDialog(TRUE);
                 SalesHeader.VALIDATE("Posting Date","Posting Date");
                 SalesRelease.RUN(SalesHeader);
@@ -444,6 +453,7 @@
               VALIDATE("Qty. to Receive","Qty. in Transit");
             IF "Outstanding Quantity" <> 0 THEN
               VALIDATE("Qty. to Ship","Outstanding Quantity");
+            OnBeforeUnhandledTransLineModify(TransLine);
             MODIFY;
           UNTIL NEXT = 0;
       END;
@@ -528,7 +538,12 @@
     VAR
       TempWhseJnlLine@1001 : TEMPORARY Record 7311;
       WMSMgt@1002 : Codeunit 7302;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforePostWhseJnlLine(WhseActivLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CreateWhseJnlLine(TempWhseJnlLine,WhseActivLine);
       IF TempWhseJnlLine."Entry Type" = TempWhseJnlLine."Entry Type"::"Negative Adjmt." THEN
         WMSMgt.CheckWhseJnlLine(TempWhseJnlLine,4,TempWhseJnlLine."Qty. (Base)",FALSE); // 4 = Whse. Journal
@@ -672,12 +687,14 @@
         PostedInvtPutAwayLine.TRANSFERFIELDS(WhseActivLine);
         PostedInvtPutAwayLine."No." := PostedInvtPutAwayHdr."No.";
         PostedInvtPutAwayLine.VALIDATE(Quantity,WhseActivLine."Qty. to Handle");
+        OnBeforePostedInvtPutAwayLineInsert(PostedInvtPutAwayLine,WhseActivLine);
         PostedInvtPutAwayLine.INSERT;
       END ELSE BEGIN
         PostedInvtPickLine.INIT;
         PostedInvtPickLine.TRANSFERFIELDS(WhseActivLine);
         PostedInvtPickLine."No." := PostedInvtPickHdr."No.";
         PostedInvtPickLine.VALIDATE(Quantity,WhseActivLine."Qty. to Handle");
+        OnBeforePostedInvtPickLineInsert(PostedInvtPickLine,WhseActivLine);
         PostedInvtPickLine.INSERT;
       END;
     END;
@@ -746,8 +763,8 @@
         ItemJnlLine."Gen. Bus. Posting Group" := ProdOrder."Gen. Bus. Posting Group";
         GetItem("Item No.");
         ItemJnlLine."Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
-        OnPostConsumptionLineOnAfterCreateItemJnlLine(ItemJnlLine,ProdOrderLine);
-        ReserveProdOrderComp.TransferPOCompToItemJnlLine(ProdOrderComp,ItemJnlLine,ItemJnlLine."Quantity (Base)");
+        OnPostConsumptionLineOnAfterCreateItemJnlLine(ItemJnlLine,ProdOrderLine,WhseActivLine);
+        ReserveProdOrderComp.TransferPOCompToItemJnlLineCheckILE(ProdOrderComp,ItemJnlLine,ItemJnlLine."Quantity (Base)",TRUE);
         ItemJnlPostLine.SetCalledFromInvtPutawayPick(TRUE);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
         ReserveProdOrderComp.UpdateItemTrackingAfterPosting(ProdOrderComp);
@@ -799,6 +816,7 @@
         ItemJnlLine.VALIDATE("Output Quantity","Qty. to Handle");
         ItemJnlLine."Source Code" := SourceCodeSetup."Output Journal";
         ItemJnlLine."Dimension Set ID" := ProdOrderLine."Dimension Set ID";
+        OnPostOutputLineOnAfterCreateItemJnlLine(ItemJnlLine,ProdOrderLine,TempWhseActivLine);
         ReservProdOrderLine.TransferPOLineToItemJnlLine(
           ProdOrderLine,ItemJnlLine,ItemJnlLine."Quantity (Base)");
         ItemJnlPostLine.SetCalledFromInvtPutawayPick(TRUE);
@@ -865,7 +883,13 @@
     VAR
       SNRequired@1001 : Boolean;
       LNRequired@1000 : Boolean;
+      Result@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
+      OnBeforeCheckItemTracking(WhseActivLine2,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       WITH WhseActivLine2 DO BEGIN
         ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
         IF SNRequired THEN
@@ -875,6 +899,11 @@
       END;
 
       EXIT(SNRequired OR LNRequired);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@38(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
     END;
 
     [Integration]
@@ -889,6 +918,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSalesLineModify@1001(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostWhseActivHeader@45(WhseActivHeader@1000 : Record 5766);
     BEGIN
     END;
 
@@ -913,6 +947,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCode@37(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertTempWhseActivLine@23(VAR WhseActivLine@1001 : Record 5767;ItemTrackingRequired@1000 : Boolean);
     BEGIN
     END;
@@ -928,7 +967,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemTracking@44(VAR WarehouseActivityLine@1000 : Record 5767;VAR Result@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedInvtPickLineInsert@42(VAR PostedInvtPickLine@1000 : Record 7343;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedInvtPutAwayLineInsert@40(VAR PostedInvtPutAwayLine@1000 : Record 7341;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostWhseJnlLine@47(VAR WarehouseActivityLine@1000 : Record 5767;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdateSourceDocument@35(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseActivLineInsert@39(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUnhandledTransLineModify@41(VAR TransferLine@1000 : Record 5741);
     BEGIN
     END;
 
@@ -938,7 +1007,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostConsumptionLineOnAfterCreateItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406);
+    LOCAL PROCEDURE OnPostConsumptionLineOnAfterCreateItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406;WarehouseActivityLine@1002 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostOutputLineOnAfterCreateItemJnlLine@43(VAR ItemJournalLine@1000 : Record 83;ProdOrderLine@1001 : Record 5406;WarehouseActivityLine@1002 : Record 5767);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -83,8 +83,6 @@
                                                    Editable=No }
     { 8   ;   ;Template Code       ;Code10        ;TableRelation="Config. Template Header";
                                                    OnValidate=VAR
-                                                                ConfigTemplateHeader@1000 : Record 8618;
-                                                                ConfigTemplateHeader2@1001 : Record 8618;
                                                                 ConfigTemplateLine@1003 : Record 8619;
                                                                 ConfigTemplateMgt@1002 : Codeunit 8612;
                                                               BEGIN
@@ -93,11 +91,6 @@
 
                                                                 IF "Template Code" = "Data Template Code" THEN
                                                                   ERROR(Text000);
-
-                                                                IF ConfigTemplateHeader.GET("Template Code") THEN
-                                                                  IF ConfigTemplateHeader2.GET("Data Template Code") THEN
-                                                                    IF ConfigTemplateHeader."Table ID" <> ConfigTemplateHeader2."Table ID" THEN
-                                                                      ERROR(Text002,ConfigTemplateHeader.Code,ConfigTemplateHeader2."Table ID");
 
                                                                 ConfigTemplateMgt.TestHierarchy(Rec);
 
@@ -114,12 +107,6 @@
                                                               IF Type = Type::Field THEN
                                                                 EXIT;
 
-                                                              ConfigTemplateHeader.GET("Data Template Code");
-                                                              IF ConfigTemplateHeader."Table ID" = 0 THEN
-                                                                EXIT;
-
-                                                              ConfigTemplateHeader.SETRANGE("Table ID",ConfigTemplateHeader."Table ID");
-                                                              ConfigTemplateList.SETTABLEVIEW(ConfigTemplateHeader);
                                                               ConfigTemplateList.LOOKUPMODE := TRUE;
                                                               ConfigTemplateList.EDITABLE := FALSE;
                                                               IF ConfigTemplateList.RUNMODAL = ACTION::LookupOK THEN BEGIN
@@ -213,7 +200,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Eine Vorlage kann nicht mit sich selbst verknüpft sein. Geben Sie eine andere Vorlage an.;ENU=A template cannot relate to itself. Specify a different template.';
-      Text002@1002 : TextConst 'DEU=Die Vorlage %1 bezieht sich nicht auf Tabelle %2.;ENU=The template %1 does not relate to table %2.';
       Text003@1003 : TextConst 'DEU=Die Vorlage %1 ist bereits in dieser Hierarchie vorhanden.;ENU=The template %1 is already in this hierarchy.';
       Text004@1004 : TextConst 'DEU=Feld %1 ist bereits in der Vorlage vorhanden.;ENU=Field %1 is already in the template.';
       Text005@1005 : TextConst 'DEU=Die Vorlagenzeile kann im Zeilentyp ''Feld'' nicht bearbeitet werden.;ENU=The template line cannot be edited if type is Field.';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -57,10 +57,12 @@
       WhseCommentLine.SETRANGE(Date,WORKDATE);
       IF WhseCommentLine.ISEMPTY THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,WhseCommentLine);
     END;
 
     [External]
-    PROCEDURE FormCaption@2() : Text[250];
+    PROCEDURE FormCaption@2() : Text;
     BEGIN
       IF ("Table Name" = "Table Name"::"Whse. Activity Header") OR
          ("Table Name" = "Table Name"::"Rgstrd. Whse. Activity Header")
@@ -68,6 +70,11 @@
         EXIT(FORMAT(Type) + ' ' + "No.");
 
       EXIT(FORMAT("Table Name") + ' ' + "No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR WarehouseCommentLineRec@1000 : Record 5770;VAR WarehouseCommentLineFilter@1001 : Record 5770);
+    BEGIN
     END;
 
     BEGIN

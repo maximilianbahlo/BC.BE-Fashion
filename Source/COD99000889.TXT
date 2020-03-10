@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       ServLine@1009 : Record 5902;
       JobPlanningLine@1010 : Record 1003;
       AvailToPromise@1006 : Codeunit 5790;
+      UOMMgt@1013 : Codeunit 5402;
       CaptionText@1007 : Text[80];
       HasGotCompanyInfo@1008 : Boolean;
 
@@ -119,9 +120,9 @@
         IF "Qty. per Unit of Measure" = 0 THEN
           "Qty. per Unit of Measure" := 1;
         "Unavailable Quantity" :=
-          ROUND("Unavailable Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+          ROUND("Unavailable Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         "Required Quantity" :=
-          ROUND("Required Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+          ROUND("Required Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         OnBeforeOrderPromisingLineInsert(OrderPromisingLine);
         INSERT;
       END;

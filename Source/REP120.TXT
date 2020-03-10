@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -34,18 +34,10 @@
   }
   DATASET
   {
-    { 6836;    ;DataItem;Customer            ;
-               DataItemTable=Table18;
-               OnAfterGetRecord=BEGIN
-                                  IF NewPagePercustomer THEN
-                                    PageGroupNo += 1;
-                                  TempCurrency.RESET;
-                                  TempCurrency.DELETEALL;
-                                  TempCustLedgEntry.RESET;
-                                  TempCustLedgEntry.DELETEALL;
-                                END;
-
-               ReqFilterFields=No. }
+    { 8   ;    ;DataItem;Header              ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1)) }
 
     { 3   ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=TodayFormatted }
@@ -92,6 +84,42 @@
     { 131 ;1   ;Column  ;PrintDetails        ;
                SourceExpr=PrintDetails }
 
+    { 2   ;1   ;Column  ;AgedAccReceivableCptn;
+               SourceExpr=AgedAccReceivableCptnLbl }
+
+    { 6   ;1   ;Column  ;CurrReportPageNoCptn;
+               SourceExpr=CurrReportPageNoCptnLbl }
+
+    { 111 ;1   ;Column  ;AllAmtinLCYCptn     ;
+               SourceExpr=AllAmtinLCYCptnLbl }
+
+    { 54  ;1   ;Column  ;AgedOverdueAmtCptn  ;
+               SourceExpr=AgedOverdueAmtCptnLbl }
+
+    { 75  ;1   ;Column  ;CLEEndDateAmtLCYCptn;
+               SourceExpr=CLEEndDateAmtLCYCptnLbl }
+
+    { 76  ;1   ;Column  ;CLEEndDateDueDateCptn;
+               SourceExpr=CLEEndDateDueDateCptnLbl }
+
+    { 77  ;1   ;Column  ;CLEEndDateDocNoCptn ;
+               SourceExpr=CLEEndDateDocNoCptnLbl }
+
+    { 78  ;1   ;Column  ;CLEEndDatePstngDateCptn;
+               SourceExpr=CLEEndDatePstngDateCptnLbl }
+
+    { 79  ;1   ;Column  ;CLEEndDateDocTypeCptn;
+               SourceExpr=CLEEndDateDocTypeCptnLbl }
+
+    { 41  ;1   ;Column  ;OriginalAmtCptn     ;
+               SourceExpr=OriginalAmtCptnLbl }
+
+    { 55  ;1   ;Column  ;TotalLCYCptn        ;
+               SourceExpr=TotalLCYCptnLbl }
+
+    { 5   ;1   ;Column  ;NewPagePercustomer  ;
+               SourceExpr=NewPagePercustomer }
+
     { 42  ;1   ;Column  ;GrandTotalCLE5RemAmt;
                SourceExpr=GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
@@ -131,46 +159,72 @@
     { 52  ;1   ;Column  ;GrandTotalCLE5CustRemAmtLCY;
                SourceExpr=Pct(GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
 
-    { 2   ;1   ;Column  ;AgedAccReceivableCptn;
-               SourceExpr=AgedAccReceivableCptnLbl }
+    { 1011;1   ;Column  ;GrandTotalCLE1AmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[1]."Amount (LCY)";
+               AutoFormatType=1 }
 
-    { 6   ;1   ;Column  ;CurrReportPageNoCptn;
-               SourceExpr=CurrReportPageNoCptnLbl }
+    { 1021;1   ;Column  ;GrandTotalCLE5PctRemAmtLCY;
+               SourceExpr=Pct(GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
 
-    { 111 ;1   ;Column  ;AllAmtinLCYCptn     ;
-               SourceExpr=AllAmtinLCYCptnLbl }
+    { 1019;1   ;Column  ;GrandTotalCLE3PctRemAmtLCY;
+               SourceExpr=Pct(GrandTotalCustLedgEntry[3]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
 
-    { 54  ;1   ;Column  ;AgedOverdueAmtCptn  ;
-               SourceExpr=AgedOverdueAmtCptnLbl }
+    { 1018;1   ;Column  ;GrandTotalCLE2PctRemAmtLCY;
+               SourceExpr=Pct(GrandTotalCustLedgEntry[2]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
 
-    { 75  ;1   ;Column  ;CLEEndDateAmtLCYCptn;
-               SourceExpr=CLEEndDateAmtLCYCptnLbl }
+    { 1017;1   ;Column  ;GrandTotalCLE1PctRemAmtLCY;
+               SourceExpr=Pct(GrandTotalCustLedgEntry[1]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
 
-    { 76  ;1   ;Column  ;CLEEndDateDueDateCptn;
-               SourceExpr=CLEEndDateDueDateCptnLbl }
+    { 1016;1   ;Column  ;GrandTotalCLE5RemAmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)";
+               AutoFormatType=1 }
 
-    { 77  ;1   ;Column  ;CLEEndDateDocNoCptn ;
-               SourceExpr=CLEEndDateDocNoCptnLbl }
+    { 1015;1   ;Column  ;GrandTotalCLE4RemAmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[4]."Remaining Amt. (LCY)";
+               AutoFormatType=1 }
 
-    { 78  ;1   ;Column  ;CLEEndDatePstngDateCptn;
-               SourceExpr=CLEEndDatePstngDateCptnLbl }
+    { 1014;1   ;Column  ;GrandTotalCLE3RemAmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[3]."Remaining Amt. (LCY)";
+               AutoFormatType=1 }
 
-    { 79  ;1   ;Column  ;CLEEndDateDocTypeCptn;
-               SourceExpr=CLEEndDateDocTypeCptnLbl }
+    { 1013;1   ;Column  ;GrandTotalCLE2RemAmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[2]."Remaining Amt. (LCY)";
+               AutoFormatType=1 }
 
-    { 41  ;1   ;Column  ;OriginalAmtCptn     ;
-               SourceExpr=OriginalAmtCptnLbl }
+    { 1012;1   ;Column  ;GrandTotalCLE1RemAmtLCY;
+               SourceExpr=GrandTotalCustLedgEntry[1]."Remaining Amt. (LCY)";
+               AutoFormatType=1 }
 
-    { 55  ;1   ;Column  ;TotalLCYCptn        ;
-               SourceExpr=TotalLCYCptnLbl }
+    { 6836;1   ;DataItem;Customer            ;
+               DataItemTable=Table18;
+               OnPreDataItem=BEGIN
+                               CustomersWithLedgerEntriesList := CustomersWithLedgerEntriesList.List;
 
-    { 5   ;1   ;Column  ;NewPagePercustomer  ;
-               SourceExpr=NewPagePercustomer }
+                               NumCustLedgEntriesperCust.SETFILTER(Customer_No,GETFILTER("No."));
+                               IF NumCustLedgEntriesperCust.OPEN THEN
+                                 WHILE NumCustLedgEntriesperCust.READ DO
+                                   IF NOT CustomersWithLedgerEntriesList.Contains(NumCustLedgEntriesperCust.Customer_No) THEN
+                                     CustomersWithLedgerEntriesList.Add(NumCustLedgEntriesperCust.Customer_No);
+                             END;
 
-    { 7   ;1   ;Column  ;PageGroupNo         ;
+               OnAfterGetRecord=BEGIN
+                                  IF NewPagePercustomer THEN
+                                    PageGroupNo += 1;
+                                  TempCurrency.RESET;
+                                  TempCurrency.DELETEALL;
+                                  TempCustLedgEntry.RESET;
+                                  TempCustLedgEntry.DELETEALL;
+
+                                  IF NOT CustomersWithLedgerEntriesList.Contains("No.") THEN
+                                    CurrReport.SKIP;
+                                END;
+
+               ReqFilterFields=No. }
+
+    { 7   ;2   ;Column  ;PageGroupNo         ;
                SourceExpr=PageGroupNo }
 
-    { 8503;1   ;DataItem;                    ;
+    { 8503;2   ;DataItem;                    ;
                DataItemTable=Table21;
                DataItemTableView=SORTING(Customer No.,Posting Date,Currency Code);
                OnPreDataItem=BEGIN
@@ -182,21 +236,16 @@
                                   CustLedgEntry@1000 : Record 21;
                                 BEGIN
                                   CustLedgEntry.SETCURRENTKEY("Closed by Entry No.");
-                                  CustLedgEntry.SETRANGE("Closed by Entry No.","Entry No.");
+                                  IF "Closed by Entry No." <> 0 THEN
+                                    CustLedgEntry.SETFILTER("Closed by Entry No.",'%1|%2',"Entry No.","Closed by Entry No.")
+                                  ELSE
+                                    CustLedgEntry.SETRANGE("Closed by Entry No.","Entry No.");
                                   CustLedgEntry.SETRANGE("Posting Date",0D,EndingDate);
                                   CopyDimFiltersFromCustomer(CustLedgEntry);
                                   IF CustLedgEntry.FINDSET(FALSE,FALSE) THEN
                                     REPEAT
                                       InsertTemp(CustLedgEntry);
                                     UNTIL CustLedgEntry.NEXT = 0;
-
-                                  IF "Closed by Entry No." <> 0 THEN BEGIN
-                                    CustLedgEntry.SETRANGE("Closed by Entry No.","Closed by Entry No.");
-                                    IF CustLedgEntry.FINDSET(FALSE,FALSE) THEN
-                                      REPEAT
-                                        InsertTemp(CustLedgEntry);
-                                      UNTIL CustLedgEntry.NEXT = 0;
-                                  END;
 
                                   CustLedgEntry.RESET;
                                   CustLedgEntry.SETRANGE("Entry No.","Closed by Entry No.");
@@ -211,31 +260,27 @@
 
                DataItemLink=Customer No.=FIELD(No.) }
 
-    { 1473;1   ;DataItem;OpenCustLedgEntry   ;
+    { 1473;2   ;DataItem;OpenCustLedgEntry   ;
                DataItemTable=Table21;
                DataItemTableView=SORTING(Customer No.,Open,Positive,Due Date,Currency Code);
                OnPreDataItem=BEGIN
                                IF AgingBy = AgingBy::"Posting Date" THEN BEGIN
                                  SETRANGE("Posting Date",0D,EndingDate);
                                  SETRANGE("Date Filter",0D,EndingDate);
+                                 SETAUTOCALCFIELDS("Remaining Amt. (LCY)");
+                                 SETFILTER("Remaining Amt. (LCY)",'<>0');
                                END;
                                CopyDimFiltersFromCustomer(OpenCustLedgEntry);
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF AgingBy = AgingBy::"Posting Date" THEN BEGIN
-                                    CALCFIELDS("Remaining Amt. (LCY)");
-                                    IF "Remaining Amt. (LCY)" = 0 THEN
-                                      CurrReport.SKIP;
-                                  END;
-
                                   InsertTemp(OpenCustLedgEntry);
                                   CurrReport.SKIP;
                                 END;
 
                DataItemLink=Customer No.=FIELD(No.) }
 
-    { 6523;1   ;DataItem;CurrencyLoop        ;
+    { 6523;2   ;DataItem;CurrencyLoop        ;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
@@ -263,7 +308,7 @@
                                 END;
                                  }
 
-    { 7725;2   ;DataItem;TempCustLedgEntryLoop;
+    { 7725;3   ;DataItem;TempCustLedgEntryLoop;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
@@ -380,185 +425,149 @@
                               END;
                                }
 
-    { 80  ;3   ;Column  ;Name1_Cust          ;
+    { 80  ;4   ;Column  ;Name1_Cust          ;
                IncludeCaption=Yes;
                SourceExpr=Customer.Name }
 
-    { 81  ;3   ;Column  ;No_Cust             ;
+    { 81  ;4   ;Column  ;No_Cust             ;
                IncludeCaption=Yes;
                SourceExpr=Customer."No." }
 
-    { 58  ;3   ;Column  ;CLEEndDateRemAmtLCY ;
+    { 58  ;4   ;Column  ;CLEEndDateRemAmtLCY ;
                SourceExpr=CustLedgEntryEndingDate."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 59  ;3   ;Column  ;AgedCLE1RemAmtLCY   ;
+    { 59  ;4   ;Column  ;AgedCLE1RemAmtLCY   ;
                SourceExpr=AgedCustLedgEntry[1]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 60  ;3   ;Column  ;AgedCLE2RemAmtLCY   ;
+    { 60  ;4   ;Column  ;AgedCLE2RemAmtLCY   ;
                SourceExpr=AgedCustLedgEntry[2]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 61  ;3   ;Column  ;AgedCLE3RemAmtLCY   ;
+    { 61  ;4   ;Column  ;AgedCLE3RemAmtLCY   ;
                SourceExpr=AgedCustLedgEntry[3]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 62  ;3   ;Column  ;AgedCLE4RemAmtLCY   ;
+    { 62  ;4   ;Column  ;AgedCLE4RemAmtLCY   ;
                SourceExpr=AgedCustLedgEntry[4]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 63  ;3   ;Column  ;AgedCLE5RemAmtLCY   ;
+    { 63  ;4   ;Column  ;AgedCLE5RemAmtLCY   ;
                SourceExpr=AgedCustLedgEntry[5]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 65  ;3   ;Column  ;CLEEndDateAmtLCY    ;
+    { 65  ;4   ;Column  ;CLEEndDateAmtLCY    ;
                SourceExpr=CustLedgEntryEndingDate."Amount (LCY)";
                AutoFormatType=1 }
 
-    { 66  ;3   ;Column  ;CLEEndDueDate       ;
+    { 66  ;4   ;Column  ;CLEEndDueDate       ;
                SourceExpr=FORMAT(CustLedgEntryEndingDate."Due Date") }
 
-    { 67  ;3   ;Column  ;CLEEndDateDocNo     ;
+    { 67  ;4   ;Column  ;CLEEndDateDocNo     ;
                SourceExpr=CustLedgEntryEndingDate."Document No." }
 
-    { 68  ;3   ;Column  ;CLEDocType          ;
+    { 68  ;4   ;Column  ;CLEDocType          ;
                SourceExpr=FORMAT(CustLedgEntryEndingDate."Document Type") }
 
-    { 69  ;3   ;Column  ;CLEPostingDate      ;
+    { 69  ;4   ;Column  ;CLEPostingDate      ;
                SourceExpr=FORMAT(CustLedgEntryEndingDate."Posting Date") }
 
-    { 89  ;3   ;Column  ;AgedCLE5TempRemAmt  ;
+    { 89  ;4   ;Column  ;AgedCLE5TempRemAmt  ;
                SourceExpr=AgedCustLedgEntry[5]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 90  ;3   ;Column  ;AgedCLE4TempRemAmt  ;
+    { 90  ;4   ;Column  ;AgedCLE4TempRemAmt  ;
                SourceExpr=AgedCustLedgEntry[4]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 91  ;3   ;Column  ;AgedCLE3TempRemAmt  ;
+    { 91  ;4   ;Column  ;AgedCLE3TempRemAmt  ;
                SourceExpr=AgedCustLedgEntry[3]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 92  ;3   ;Column  ;AgedCLE2TempRemAmt  ;
+    { 92  ;4   ;Column  ;AgedCLE2TempRemAmt  ;
                SourceExpr=AgedCustLedgEntry[2]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 93  ;3   ;Column  ;AgedCLE1TempRemAmt  ;
+    { 93  ;4   ;Column  ;AgedCLE1TempRemAmt  ;
                SourceExpr=AgedCustLedgEntry[1]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 94  ;3   ;Column  ;RemAmt_CLEEndDate   ;
+    { 94  ;4   ;Column  ;RemAmt_CLEEndDate   ;
                SourceExpr=CustLedgEntryEndingDate."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 95  ;3   ;Column  ;CLEEndDate          ;
+    { 95  ;4   ;Column  ;CLEEndDate          ;
                SourceExpr=CustLedgEntryEndingDate.Amount;
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 82  ;3   ;Column  ;Name_Cust           ;
+    { 82  ;4   ;Column  ;Name_Cust           ;
                SourceExpr=STRSUBSTNO(Text005,Customer.Name) }
 
-    { 83  ;3   ;Column  ;TotalCLE1AmtLCY     ;
+    { 83  ;4   ;Column  ;TotalCLE1AmtLCY     ;
                SourceExpr=TotalCustLedgEntry[1]."Amount (LCY)";
                AutoFormatType=1 }
 
-    { 84  ;3   ;Column  ;TotalCLE1RemAmtLCY  ;
+    { 84  ;4   ;Column  ;TotalCLE1RemAmtLCY  ;
                SourceExpr=TotalCustLedgEntry[1]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 85  ;3   ;Column  ;TotalCLE2RemAmtLCY  ;
+    { 85  ;4   ;Column  ;TotalCLE2RemAmtLCY  ;
                SourceExpr=TotalCustLedgEntry[2]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 86  ;3   ;Column  ;TotalCLE3RemAmtLCY  ;
+    { 86  ;4   ;Column  ;TotalCLE3RemAmtLCY  ;
                SourceExpr=TotalCustLedgEntry[3]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 87  ;3   ;Column  ;TotalCLE4RemAmtLCY  ;
+    { 87  ;4   ;Column  ;TotalCLE4RemAmtLCY  ;
                SourceExpr=TotalCustLedgEntry[4]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 88  ;3   ;Column  ;TotalCLE5RemAmtLCY  ;
+    { 88  ;4   ;Column  ;TotalCLE5RemAmtLCY  ;
                SourceExpr=TotalCustLedgEntry[5]."Remaining Amt. (LCY)";
                AutoFormatType=1 }
 
-    { 100 ;3   ;Column  ;CurrrencyCode       ;
+    { 100 ;4   ;Column  ;CurrrencyCode       ;
                SourceExpr=CurrencyCode;
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 102 ;3   ;Column  ;TotalCLE5RemAmt     ;
+    { 102 ;4   ;Column  ;TotalCLE5RemAmt     ;
                SourceExpr=TotalCustLedgEntry[5]."Remaining Amount";
                AutoFormatType=1 }
 
-    { 103 ;3   ;Column  ;TotalCLE4RemAmt     ;
+    { 103 ;4   ;Column  ;TotalCLE4RemAmt     ;
                SourceExpr=TotalCustLedgEntry[4]."Remaining Amount";
                AutoFormatType=1 }
 
-    { 104 ;3   ;Column  ;TotalCLE3RemAmt     ;
+    { 104 ;4   ;Column  ;TotalCLE3RemAmt     ;
                SourceExpr=TotalCustLedgEntry[3]."Remaining Amount";
                AutoFormatType=1 }
 
-    { 105 ;3   ;Column  ;TotalCLE2RemAmt     ;
+    { 105 ;4   ;Column  ;TotalCLE2RemAmt     ;
                SourceExpr=TotalCustLedgEntry[2]."Remaining Amount";
                AutoFormatType=1 }
 
-    { 106 ;3   ;Column  ;TotalCLE1RemAmt     ;
+    { 106 ;4   ;Column  ;TotalCLE1RemAmt     ;
                SourceExpr=TotalCustLedgEntry[1]."Remaining Amount";
                AutoFormatType=1 }
 
-    { 107 ;3   ;Column  ;TotalCLE1Amt        ;
+    { 107 ;4   ;Column  ;TotalCLE1Amt        ;
                SourceExpr=TotalCustLedgEntry[1].Amount;
                AutoFormatType=1 }
 
-    { 1010;3   ;Column  ;TotalCheck          ;
+    { 1010;4   ;Column  ;TotalCheck          ;
                SourceExpr=CustFilterCheck }
 
-    { 1011;3   ;Column  ;GrandTotalCLE1AmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[1]."Amount (LCY)";
-               AutoFormatType=1 }
-
-    { 1021;3   ;Column  ;GrandTotalCLE5PctRemAmtLCY;
-               SourceExpr=Pct(GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
-
-    { 1019;3   ;Column  ;GrandTotalCLE3PctRemAmtLCY;
-               SourceExpr=Pct(GrandTotalCustLedgEntry[3]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
-
-    { 1018;3   ;Column  ;GrandTotalCLE2PctRemAmtLCY;
-               SourceExpr=Pct(GrandTotalCustLedgEntry[2]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
-
-    { 1017;3   ;Column  ;GrandTotalCLE1PctRemAmtLCY;
-               SourceExpr=Pct(GrandTotalCustLedgEntry[1]."Remaining Amt. (LCY)",GrandTotalCustLedgEntry[1]."Amount (LCY)") }
-
-    { 1016;3   ;Column  ;GrandTotalCLE5RemAmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[5]."Remaining Amt. (LCY)";
-               AutoFormatType=1 }
-
-    { 1015;3   ;Column  ;GrandTotalCLE4RemAmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[4]."Remaining Amt. (LCY)";
-               AutoFormatType=1 }
-
-    { 1014;3   ;Column  ;GrandTotalCLE3RemAmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[3]."Remaining Amt. (LCY)";
-               AutoFormatType=1 }
-
-    { 1013;3   ;Column  ;GrandTotalCLE2RemAmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[2]."Remaining Amt. (LCY)";
-               AutoFormatType=1 }
-
-    { 1012;3   ;Column  ;GrandTotalCLE1RemAmtLCY;
-               SourceExpr=GrandTotalCustLedgEntry[1]."Remaining Amt. (LCY)";
-               AutoFormatType=1 }
-
-    { 8052;    ;DataItem;CurrencyTotals      ;
+    { 8052;1   ;DataItem;CurrencyTotals      ;
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
@@ -583,45 +592,45 @@
                                 END;
                                  }
 
-    { 132 ;1   ;Column  ;CurrNo              ;
+    { 132 ;2   ;Column  ;CurrNo              ;
                SourceExpr=Number = 1 }
 
-    { 117 ;1   ;Column  ;TempCurrCode        ;
+    { 117 ;2   ;Column  ;TempCurrCode        ;
                SourceExpr=TempCurrency2.Code;
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 119 ;1   ;Column  ;AgedCLE6RemAmt      ;
+    { 119 ;2   ;Column  ;AgedCLE6RemAmt      ;
                SourceExpr=AgedCustLedgEntry[6]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 120 ;1   ;Column  ;AgedCLE1RemAmt      ;
+    { 120 ;2   ;Column  ;AgedCLE1RemAmt      ;
                SourceExpr=AgedCustLedgEntry[1]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 121 ;1   ;Column  ;AgedCLE2RemAmt      ;
+    { 121 ;2   ;Column  ;AgedCLE2RemAmt      ;
                SourceExpr=AgedCustLedgEntry[2]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 122 ;1   ;Column  ;AgedCLE3RemAmt      ;
+    { 122 ;2   ;Column  ;AgedCLE3RemAmt      ;
                SourceExpr=AgedCustLedgEntry[3]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 123 ;1   ;Column  ;AgedCLE4RemAmt      ;
+    { 123 ;2   ;Column  ;AgedCLE4RemAmt      ;
                SourceExpr=AgedCustLedgEntry[4]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 124 ;1   ;Column  ;AgedCLE5RemAmt      ;
+    { 124 ;2   ;Column  ;AgedCLE5RemAmt      ;
                SourceExpr=AgedCustLedgEntry[5]."Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr=CurrencyCode }
 
-    { 125 ;1   ;Column  ;CurrSpecificationCptn;
+    { 125 ;2   ;Column  ;CurrSpecificationCptn;
                SourceExpr=CurrSpecificationCptnLbl }
 
   }
@@ -735,6 +744,8 @@
       TempCurrencyAmount@1029 : TEMPORARY Record 264;
       DetailedCustomerLedgerEntry@1102601000 : Record 379;
       TypeHelper@1033 : Codeunit 10;
+      NumCustLedgEntriesperCust@1050 : Query 1312;
+      CustomersWithLedgerEntriesList@1081 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
       CustFilter@1000 : Text;
       PrintAmountInLCY@1012 : Boolean;
       EndingDate@1001 : Date;

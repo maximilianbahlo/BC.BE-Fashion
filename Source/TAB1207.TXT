@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
     { 7   ;   ;To Bank Account No. ;Code20        ;TableRelation="Bank Account";
                                                    CaptionML=[DEU=An Bankkontonummer;
                                                               ENU=To Bank Account No.] }
-    { 8   ;   ;To Bank Account Name;Text50        ;FieldClass=FlowField;
+    { 8   ;   ;To Bank Account Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Bank Account".Name WHERE (No.=FIELD(To Bank Account No.)));
                                                    CaptionML=[DEU=An Bankkontoname;
                                                               ENU=To Bank Account Name] }

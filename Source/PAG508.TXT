@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -368,16 +368,6 @@
                                  InsertExtendedText(TRUE);
                                END;
                                 }
-      { 5079201 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matri&xerfassung;
-                                 ENU=Matri&x Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -419,6 +409,7 @@
                 Visible=FALSE;
                 OnValidate=BEGIN
                              CrossReferenceNoOnAfterValidat;
+                             DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
@@ -435,7 +426,8 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 OnValidate=BEGIN
-                             VariantCodeOnAfterValidate
+                             VariantCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -444,7 +436,11 @@
                            ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Rahmenauftrags an.;
@@ -462,7 +458,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Location Code";
                 OnValidate=BEGIN
-                             LocationCodeOnAfterValidate
+                             LocationCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -651,7 +648,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible3;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                             ValidateShortcutDimension(3);
                            END;
                             }
 
@@ -664,7 +661,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible4;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                             ValidateShortcutDimension(4);
                            END;
                             }
 
@@ -677,7 +674,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible5;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                             ValidateShortcutDimension(5);
                            END;
                             }
 
@@ -690,7 +687,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible6;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                             ValidateShortcutDimension(6);
                            END;
                             }
 
@@ -703,7 +700,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible7;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                             ValidateShortcutDimension(7);
                            END;
                             }
 
@@ -716,7 +713,7 @@
                                                             Blocked=CONST(No));
                 Visible=DimVisible8;
                 OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                             ValidateShortcutDimension(8);
                            END;
                             }
 
@@ -912,6 +909,8 @@
     LOCAL PROCEDURE DeltaUpdateTotals@1();
     BEGIN
       DocumentTotals.SalesDeltaUpdateTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      CurrPage.SAVERECORD;
+      SendLineInvoiceDiscountResetNotification;
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@8();
@@ -1106,6 +1105,21 @@
       CLEAR(DimMgt);
     END;
 
+    LOCAL PROCEDURE ValidateShortcutDimension@25(DimIndex@1000 : Integer);
+    VAR
+      AssembleToOrderLink@1001 : Record 904;
+    BEGIN
+      ValidateShortcutDimCode(DimIndex,ShortcutDimCode[DimIndex]);
+      AssembleToOrderLink.UpdateAsmDimFromSalesLine(Rec);
+
+      OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,DimIndex);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@27(VAR SalesLine@1000 : Record 37;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertExtendedText@18(VAR SalesLine@1000 : Record 37);
     BEGIN
@@ -1117,9 +1131,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

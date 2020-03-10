@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -94,6 +94,8 @@
           UNTIL AccScheduleLine.NEXT = 0;
       UNTIL AccSchedKPIWebSrvLine.NEXT = 0;
 
+      OnInitSetupDataAnAfterTempAccScheduleLineInsert(TempAccScheduleLine,NoOfActiveAccSchedLines);
+
       WITH ColumnLayout DO BEGIN
         // Net Change Actual
         InsertTempColumn("Column Type"::"Net Change","Ledger Entry Type"::Entries,FALSE);
@@ -177,6 +179,8 @@
       TempColumnLayout.FINDSET;
       REPEAT
         CalculatedValue := AccSchedManagement.CalcCell(TempAccScheduleLine,TempColumnLayout,FALSE);
+        OnCalcValuesOnAfterCalculateValue(TempAccScheduleLine,TempColumnLayout,CalculatedValue);
+
         ColNo += 1;
         CASE ColNo OF
           1:
@@ -215,6 +219,16 @@
           AccSchedKPIBuffer."Balance at Date Forecast" := AccSchedKPIBuffer."Balance at Date Actual"; // Balance at Date Actual
         END;
       AccSchedKPIBuffer.INSERT;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcValuesOnAfterCalculateValue@3(VAR TempAccScheduleLine@1000 : TEMPORARY Record 85;VAR TempColumnLayout@1001 : TEMPORARY Record 334;VAR CalculatedValue@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitSetupDataAnAfterTempAccScheduleLineInsert@4(VAR TempAccScheduleLine@1000 : TEMPORARY Record 85;VAR NoOfLines@1001 : Integer);
+    BEGIN
     END;
 
     BEGIN

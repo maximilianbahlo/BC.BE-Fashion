@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -100,6 +100,22 @@
             INSERT;
           END;
         UNTIL AggregatePermissionSet.NEXT = 0;
+    END;
+
+    PROCEDURE RenameTenantPermissionSet@11();
+    VAR
+      TenantPermissionSet@1001 : Record 2000000165;
+      PermissionPagesMgt@1000 : Codeunit 9001;
+    BEGIN
+      IF xRec."Role ID" = '' THEN
+        EXIT;
+      IF xRec."Role ID" = "Role ID" THEN
+        EXIT;
+      PermissionPagesMgt.DisallowEditingPermissionSetsForNonAdminUsers;
+      IF Type = Type::"User-Defined" THEN BEGIN
+        TenantPermissionSet.GET(xRec."App ID",xRec."Role ID");
+        TenantPermissionSet.RENAME(xRec."App ID","Role ID");
+      END;
     END;
 
     BEGIN

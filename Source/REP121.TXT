@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -316,7 +316,7 @@
                              ENU=Ending Date];
                   ToolTipML=[DEU=Gibt das letzte Datum an, bis zu dem im Bericht Informationen angezeigt werden. Wenn das Feld leer bleibt, zeigt der Bericht Informationen bis zum aktuellen Zeitpunkt an.;
                              ENU=Specifies the last date until which information in the report is shown. If left blank, the report shows information until the present time.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=MaxDate }
 
       { 1   ;2   ;Field     ;
@@ -324,7 +324,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
                              ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintAmountInLCY }
 
       { 2   ;2   ;Field     ;
@@ -332,7 +332,7 @@
                              ENU=New Page per Customer];
                   ToolTipML=[DEU=Gibt an, ob jeder Debitorensaldo auf einer getrennten Seite ausgedruckt wird, sofern zwei oder mehr Debitoren im Bericht enthalten sind.;
                              ENU=Specifies if each customer balance is printed on a separate page, in case two or more customers are included in the report.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintOnePrPage }
 
       { 4   ;2   ;Field     ;
@@ -340,7 +340,7 @@
                              ENU=Include Unapplied Entries];
                   ToolTipML=[DEU=Gibt an, ob nicht ausgeglichene Posten im Bericht enthalten sind.;
                              ENU=Specifies if unapplied entries are included in the report.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintUnappliedEntries }
 
       { 5   ;2   ;Field     ;
@@ -349,7 +349,7 @@
                              ENU=Show Entries with Zero Balance];
                   ToolTipML=[DEU=Gibt an, ob der Bericht Posten mit dem Saldo 0 berücksichtigen soll. Standardmäßig enthält der Bericht nur Posten mit positivem oder negativem Saldo.;
                              ENU=Specifies if the report must include entries with a balance of 0. By default, the report only includes entries with a positive or negative balance.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowEntriesWithZeroBalance }
 
     }

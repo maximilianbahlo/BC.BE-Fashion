@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -815,10 +815,13 @@
                 Enabled=OrganizationalLevelCodeEnable }
 
     { 26  ;2   ;Field     ;
+                Name=Last Date Modified;
+                CaptionML=[DEU=DateTime der letzten Änderung;
+                           ENU=Last DateTime Modified];
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Kontaktkarte zuletzt geändert wurde. Dieses Feld kann nicht bearbeitet werden.;
-                           ENU=Specifies the date when the contact card was last modified. This field is not editable.];
+                           ENU=Specifies the date and time when the contact card was last modified. This field is not editable.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Last Date Modified";
+                SourceExpr=GetLastDateTimeModified;
                 Importance=Additional }
 
     { 28  ;2   ;Field     ;

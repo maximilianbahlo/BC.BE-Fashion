@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -265,27 +265,7 @@
                                                                 IF "Customer No." <> '' THEN BEGIN
                                                                   Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
                                                                   Cust.TESTFIELD("Gen. Bus. Posting Group");
-                                                                  Name := Cust.Name;
-                                                                  "Name 2" := Cust."Name 2";
-                                                                  Address := Cust.Address;
-                                                                  "Address 2" := Cust."Address 2";
-                                                                  City := Cust.City;
-                                                                  "Post Code" := Cust."Post Code";
-                                                                  County := Cust.County;
-                                                                  "Country/Region Code" := Cust."Country/Region Code";
-                                                                  IF NOT SkipContact THEN BEGIN
-                                                                    "Contact Name" := Cust.Contact;
-                                                                    "Phone No." := Cust."Phone No.";
-                                                                    "E-Mail" := Cust."E-Mail";
-                                                                  END;
-                                                                  "Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
-                                                                  "VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
-                                                                  "Tax Area Code" := Cust."Tax Area Code";
-                                                                  "Tax Liable" := Cust."Tax Liable";
-                                                                  "VAT Registration No." := Cust."VAT Registration No.";
-                                                                  "Shipping Advice" := Cust."Shipping Advice";
-                                                                  "Responsibility Center" := UserSetupMgt.GetRespCenter(2,Cust."Responsibility Center");
-                                                                  VALIDATE("Location Code",UserSetupMgt.GetLocation(2,Cust."Location Code","Responsibility Center"));
+                                                                  CopyCustomerFields(Cust);
                                                                 END;
 
                                                                 IF "Customer No." = xRec."Customer No." THEN
@@ -325,7 +305,6 @@
                                                               ENU=No.] }
     { 4   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
                                                    OnValidate=VAR
-                                                                PaymentTerms@1001 : Record 3;
                                                                 CustCheckCrLimit@1000 : Codeunit 312;
                                                                 ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
@@ -366,42 +345,8 @@
                                                                 THEN
                                                                   CustCheckCrLimit.ServiceHeaderCheck(Rec);
 
-                                                                "Bill-to Name" := Cust.Name;
-                                                                "Bill-to Name 2" := Cust."Name 2";
-                                                                "Bill-to Address" := Cust.Address;
-                                                                "Bill-to Address 2" := Cust."Address 2";
-                                                                "Bill-to City" := Cust.City;
-                                                                "Bill-to Post Code" := Cust."Post Code";
-                                                                "Bill-to County" := Cust.County;
-                                                                "Bill-to Country/Region Code" := Cust."Country/Region Code";
-                                                                IF NOT SkipBillToContact THEN
-                                                                  "Bill-to Contact" := Cust.Contact;
-                                                                "Payment Terms Code" := Cust."Payment Terms Code";
+                                                                CopyBillToCustomerFields(Cust);
 
-                                                                IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
-                                                                  "Payment Method Code" := '';
-                                                                  IF PaymentTerms.GET("Payment Terms Code") THEN
-                                                                    IF PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN
-                                                                      "Payment Method Code" := Cust."Payment Method Code"
-                                                                END ELSE
-                                                                  "Payment Method Code" := Cust."Payment Method Code";
-                                                                GLSetup.GET;
-                                                                IF GLSetup."Bill-to/Sell-to VAT Calc." = GLSetup."Bill-to/Sell-to VAT Calc."::"Bill-to/Pay-to No." THEN BEGIN
-                                                                  "VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
-                                                                  "VAT Registration No." := Cust."VAT Registration No.";
-                                                                  "VAT Country/Region Code" := Cust."Country/Region Code";
-                                                                  "Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
-                                                                END;
-                                                                "Customer Posting Group" := Cust."Customer Posting Group";
-                                                                "Currency Code" := Cust."Currency Code";
-                                                                "Customer Price Group" := Cust."Customer Price Group";
-                                                                "Prices Including VAT" := Cust."Prices Including VAT";
-                                                                "Allow Line Disc." := Cust."Allow Line Disc.";
-                                                                "Invoice Disc. Code" := Cust."Invoice Disc. Code";
-                                                                "Customer Disc. Group" := Cust."Customer Disc. Group";
-                                                                "Language Code" := Cust."Language Code";
-                                                                SetSalespersonCode(Cust."Salesperson Code","Salesperson Code");
-                                                                Reserve := Cust.Reserve;
                                                                 ValidateServPriceGrOnServItem;
 
                                                                 IF "Bill-to Customer No." = xRec."Bill-to Customer No." THEN
@@ -2169,31 +2114,6 @@
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;OPP Payment Bank Code;Code20       ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "OPP Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                                Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                OPPPmtExpTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                OPPPmtExpTools.ValidateMandate("OPP Mandate ID","Posting Date",0,"OPP Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2354,6 +2274,8 @@
           Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",ContractDimensionSetID,DATABASE::"Service Contract Header");
 
+      OnCreateDimOnBeforeUpdateLines(Rec);
+
       IF ("Dimension Set ID" <> OldDimSetID) AND (ServItemLineExists OR ServLineExists) THEN BEGIN
         MODIFY;
         UpdateAllLineDim("Dimension Set ID",OldDimSetID);
@@ -2365,8 +2287,13 @@
     VAR
       ConfirmManagement@1003 : Codeunit 27;
       NewDimSetID@1002 : Integer;
+      IsHandled@1004 : Boolean;
     BEGIN
-      // Update all lines with changed dimensions.
+      IsHandled := FALSE;
+      OnBeforeUpdateAllLineDim(Rec,NewParentDimSetID,OldParentDimSetID,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NewParentDimSetID = OldParentDimSetID THEN
         EXIT;
       IF NOT ConfirmManagement.ConfirmProcess(Text061,TRUE) THEN
@@ -2437,8 +2364,11 @@
           END ELSE
             RevertCurrencyCodeAndPostingDate;
         END;
-      END ELSE
+      END ELSE BEGIN
         "Currency Factor" := 0;
+        IF "Currency Code" <> xRec."Currency Code" THEN
+          RecreateServLines(FIELDCAPTION("Currency Code"));
+      END;
     END;
 
     LOCAL PROCEDURE RecreateServLines@2(ChangedFieldName@1000 : Text[100]);
@@ -2619,7 +2549,7 @@
                   ServLine.MODIFY(TRUE);
                 END;
               ELSE
-                OnUpdateServLineByChangedFieldName(ServHeader,ServLine,Field."Field Caption");
+                OnUpdateServLineByChangedFieldName(Rec,ServLine,Field."Field Caption");
             END;
           UNTIL ServLine.NEXT = 0;
       END;
@@ -3057,11 +2987,22 @@
         ServLogMgt.ServHeaderContractNoChanged(Rec,OldServHeader);
     END;
 
-    LOCAL PROCEDURE GetPostingNoSeriesCode@39() : Code[20];
+    LOCAL PROCEDURE GetPostingNoSeriesCode@39() PostingNos : Code[20];
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      ServSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeGetPostingNoSeriesCode(Rec,ServSetup,PostingNos,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF "Document Type" IN ["Document Type"::"Credit Memo"] THEN
-        EXIT(ServSetup."Posted Serv. Credit Memo Nos.");
-      EXIT(ServSetup."Posted Service Invoice Nos.");
+        PostingNos := ServSetup."Posted Serv. Credit Memo Nos."
+      ELSE
+        PostingNos := ServSetup."Posted Service Invoice Nos.";
+
+      OnAfterGetPostingNoSeriesCode(Rec,PostingNos);
     END;
 
     [External]
@@ -3521,7 +3462,7 @@
           END;
           "Link Service to Service Item" := TempLinkToServItem;
 
-          OnBeforeInsertServLineOnServLineRecreation(ServLine);
+          OnBeforeInsertServLineOnServLineRecreation(ServLine,TempServLine);
           ServLine.INSERT;
           ExtendedTextAdded := FALSE;
         END ELSE
@@ -3599,6 +3540,76 @@
         SETFILTER("Customer No.",CustomerFilter);
         FILTERGROUP(0)
       END;
+    END;
+
+    LOCAL PROCEDURE CopyCustomerFields@68(Cust@1000 : Record 18);
+    BEGIN
+      Name := Cust.Name;
+      "Name 2" := Cust."Name 2";
+      Address := Cust.Address;
+      "Address 2" := Cust."Address 2";
+      City := Cust.City;
+      "Post Code" := Cust."Post Code";
+      County := Cust.County;
+      "Country/Region Code" := Cust."Country/Region Code";
+      IF NOT SkipContact THEN BEGIN
+        "Contact Name" := Cust.Contact;
+        "Phone No." := Cust."Phone No.";
+        "E-Mail" := Cust."E-Mail";
+      END;
+      "Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
+      "VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
+      "Tax Area Code" := Cust."Tax Area Code";
+      "Tax Liable" := Cust."Tax Liable";
+      "VAT Registration No." := Cust."VAT Registration No.";
+      "Shipping Advice" := Cust."Shipping Advice";
+      "Responsibility Center" := UserSetupMgt.GetRespCenter(2,Cust."Responsibility Center");
+      VALIDATE("Location Code",UserSetupMgt.GetLocation(2,Cust."Location Code","Responsibility Center"));
+
+      OnAfterCopyCustomerFields(Rec,Cust);
+    END;
+
+    LOCAL PROCEDURE CopyBillToCustomerFields@67(Cust@1000 : Record 18);
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      "Bill-to Name" := Cust.Name;
+      "Bill-to Name 2" := Cust."Name 2";
+      "Bill-to Address" := Cust.Address;
+      "Bill-to Address 2" := Cust."Address 2";
+      "Bill-to City" := Cust.City;
+      "Bill-to Post Code" := Cust."Post Code";
+      "Bill-to County" := Cust.County;
+      "Bill-to Country/Region Code" := Cust."Country/Region Code";
+      IF NOT SkipBillToContact THEN
+        "Bill-to Contact" := Cust.Contact;
+      "Payment Terms Code" := Cust."Payment Terms Code";
+      IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
+        "Payment Method Code" := '';
+        IF PaymentTerms.GET("Payment Terms Code") THEN
+          IF PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN
+            "Payment Method Code" := Cust."Payment Method Code"
+      END ELSE
+        "Payment Method Code" := Cust."Payment Method Code";
+      GLSetup.GET;
+      IF GLSetup."Bill-to/Sell-to VAT Calc." = GLSetup."Bill-to/Sell-to VAT Calc."::"Bill-to/Pay-to No." THEN BEGIN
+        "VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
+        "VAT Registration No." := Cust."VAT Registration No.";
+        "VAT Country/Region Code" := Cust."Country/Region Code";
+        "Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
+      END;
+      "Customer Posting Group" := Cust."Customer Posting Group";
+      "Currency Code" := Cust."Currency Code";
+      "Customer Price Group" := Cust."Customer Price Group";
+      "Prices Including VAT" := Cust."Prices Including VAT";
+      "Allow Line Disc." := Cust."Allow Line Disc.";
+      "Invoice Disc. Code" := Cust."Invoice Disc. Code";
+      "Customer Disc. Group" := Cust."Customer Disc. Group";
+      "Language Code" := Cust."Language Code";
+      SetSalespersonCode(Cust."Salesperson Code","Salesperson Code");
+      Reserve := Cust.Reserve;
+
+      OnAfterCopyBillToCustomerFields(Rec,Cust);
     END;
 
     LOCAL PROCEDURE ShipToAddressModified@55() : Boolean;
@@ -3688,6 +3699,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyCustomerFields@71(VAR ServiceHeader@1000 : Record 5900;Customer@1001 : Record 18);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyBillToCustomerFields@70(VAR ServiceHeader@1000 : Record 5900;Customer@1001 : Record 18);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetPostingNoSeriesCode@61(VAR ServiceHeader@1000 : Record 5900;VAR PostingNos@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInitRecord@34(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
@@ -3733,7 +3759,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertServLineOnServLineRecreation@35(VAR ServiceLine@1000 : Record 5902);
+    LOCAL PROCEDURE OnBeforeGetPostingNoSeriesCode@65(VAR ServiceHeader@1000 : Record 5900;ServiceMgtSetup@1001 : Record 5911;VAR PostingNos@1002 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertServLineOnServLineRecreation@35(VAR ServiceLine@1000 : Record 5902;VAR TempServiceLine@1001 : TEMPORARY Record 5902);
     BEGIN
     END;
 
@@ -3752,17 +3783,17 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAllLineDim@236(VAR ServiceHeader@1000 : Record 5900;NewParentDimSetID@1002 : Integer;OldParentDimSetID@1001 : Integer;VAR IsHandled@1003 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnCreateDimOnBeforeUpdateLines@66(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

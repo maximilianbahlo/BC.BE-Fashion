@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.02,IC;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -17,11 +17,7 @@
             ReturnShptLine.SETCURRENTKEY("Pay-to Vendor No.");
             ReturnShptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             ReturnShptLine.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
-
-            // Fashion...
-            // statt: ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
-            ReturnShptLine.SETRANGE("Currency Code Normal",PurchHeader."Currency Code");
-            // ...Fashion
+            ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
 
             GetReturnShptLines.SETTABLEVIEW(ReturnShptLine);
             GetReturnShptLines.LOOKUPMODE := TRUE;
@@ -38,6 +34,7 @@
       PurchLine@1002 : Record 39;
       ReturnShptHeader@1003 : Record 6650;
       ReturnShptLine@1004 : Record 6651;
+      UOMMgt@1006 : Codeunit 5402;
       GetReturnShptLines@1005 : Page 6648;
 
     [External]
@@ -77,6 +74,8 @@
           UNTIL NEXT = 0;
         END;
       END;
+
+      OnAfterCreateInvLines(PurchHeader);
     END;
 
     [External]
@@ -128,7 +127,8 @@
           REPEAT
             IF ItemChargeAssgntPurch."Qty. to Assign" <> 0 THEN BEGIN
               ItemChargeAssgntPurch2 := ItemChargeAssgntPurch;
-              ItemChargeAssgntPurch2."Qty. to Assign" := ROUND(QtyFactor * ItemChargeAssgntPurch2."Qty. to Assign",0.00001);
+              ItemChargeAssgntPurch2."Qty. to Assign" :=
+                ROUND(QtyFactor * ItemChargeAssgntPurch2."Qty. to Assign",UOMMgt.QtyRndPrecision);
               PurchLine2.SETRANGE("Return Shipment No.",ReturnShptLine."Document No.");
               PurchLine2.SETRANGE("Return Shipment Line No.",ReturnShptLine."Line No.");
               IF PurchLine2.FIND('-') THEN
@@ -157,7 +157,7 @@
                   ReturnShptLine2.SETCURRENTKEY("Return Order No.","Return Order Line No.");
                   ReturnShptLine2.SETRANGE("Return Order No.",ItemChargeAssgntPurch."Applies-to Doc. No.");
                   ReturnShptLine2.SETRANGE("Return Order Line No.",ItemChargeAssgntPurch."Applies-to Doc. Line No.");
-                  ReturnShptLine2.SETRANGE("Document No.",ReturnShptLine."Document No.");
+                  ReturnShptLine2.SETFILTER(Quantity,'<>0');
                   IF ReturnShptLine2.FINDFIRST THEN BEGIN
                     PurchLine2.SETCURRENTKEY("Document Type","Receipt No.","Receipt Line No.");
                     PurchLine2.SETRANGE("Document Type",PurchLine2."Document Type"::"Credit Memo");
@@ -181,22 +181,17 @@
       END;
     END;
 
-    PROCEDURE GetSinglePurchLine@5079201(VAR PurchLine_PT@5079200 : Record 39);
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInvLines@4(PurchaseHeader@1000 : Record 38);
     BEGIN
-      // Fashion IC
-      CLEAR(PurchLine_PT);
-      IF PurchLine_PT.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeTransferLineToPurchaseDoc@3(ReturnShipmentHeader@1000 : Record 6650;ReturnShipmentLine@1001 : Record 6651;VAR PurchaseHeader@1002 : Record 38;VAR TransferLine@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeTransferLineToPurchaseDoc@3(VAR ReturnShipmentHeader@1000 : Record 6650;VAR ReturnShipmentLine@1001 : Record 6651;VAR PurchaseHeader@1002 : Record 38;VAR TransferLine@1003 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

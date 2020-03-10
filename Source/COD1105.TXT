@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -187,6 +187,7 @@
       TempCostJnlLine."G/L Entry No." := GLEntry."Entry No.";
       TempCostJnlLine."System-Created Entry" := TRUE;
       TempCostJnlLine.INSERT;
+      OnAfterInsertCostJournalLine(TempCostJnlLine);
 
       NoOfJnlLines := NoOfJnlLines + 1;
       MaintainTotals(GLEntry.Amount);
@@ -287,6 +288,11 @@
     BEGIN
       CostObjectCode := CostAccMgt.GetCostObjectCodeFromDimSet(DimSetID);
       EXIT(CostObjectCode <> '');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertCostJournalLine@6(VAR TempCostJnlLine@1000 : TEMPORARY Record 1101);
+    BEGIN
     END;
 
     BEGIN

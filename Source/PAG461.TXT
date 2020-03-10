@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN7.05;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -201,9 +201,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prevent Negative Inventory" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Logo Position on Documents" }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob eine Meldung zur Erstellung einer neuen Artikelkarte angezeigt wird, wenn Sie eine Artikelnummer eingeben, die nicht vorhanden ist.;
                            ENU=Specifies if a message about creating a new item card appears when you enter an item number that does not exist.];
@@ -357,10 +354,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BSF 26.01.2015 - neues Feld "Logo Position on Documents"
-    }
     END.
   }
 }

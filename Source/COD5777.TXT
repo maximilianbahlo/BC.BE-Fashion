@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -160,7 +160,7 @@
         VerifyFieldNotChanged(NewRecRef,OldRecRef,FIELDNO("Qty. to Receive"));
       END;
 
-      OnAfterPurchaseLineVerifyChange(NewPurchLine,OldPurchLine);
+      OnAfterPurchaseLineVerifyChange(NewPurchLine,OldPurchLine,NewRecRef,OldRecRef);
     END;
 
     [External]
@@ -195,6 +195,8 @@
     END;
 
     LOCAL PROCEDURE TransLineCommonVerification@19(VAR NewTransLine@1001 : Record 5741;VAR OldTransLine@1000 : Record 5741);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH NewTransLine DO BEGIN
         IF "Item No." <> OldTransLine."Item No." THEN
@@ -206,8 +208,11 @@
         IF "Unit of Measure Code" <> OldTransLine."Unit of Measure Code" THEN
           FIELDERROR("Unit of Measure Code",STRSUBSTNO(Text000,TableCaptionValue,TABLECAPTION));
 
-        IF Quantity <> OldTransLine.Quantity THEN
-          FIELDERROR(Quantity,STRSUBSTNO(Text000,TableCaptionValue,TABLECAPTION));
+        IsHandled := FALSE;
+        OnTransLineCommonVerificationOnBeforeQuantityCheck(NewTransLine,OldTransLine,IsHandled);
+        IF NOT IsHandled THEN
+          IF Quantity <> OldTransLine.Quantity THEN
+            FIELDERROR(Quantity,STRSUBSTNO(Text000,TableCaptionValue,TABLECAPTION));
       END;
     END;
 
@@ -229,6 +234,7 @@
     VAR
       WhseRcptLine@1006 : Record 7317;
       WhseShptLine@1005 : Record 7321;
+      WhseManagement@1008 : Codeunit 5775;
     BEGIN
       IF NOT WhseRcptLine.READPERMISSION THEN
         EXIT;
@@ -238,7 +244,7 @@
          ((SourceType = DATABASE::"Sales Line") AND (SourceSubType = 5) AND (SourceQty >= 0)) OR
          ((SourceType = DATABASE::"Transfer Line") AND (SourceSubType = 1))
       THEN BEGIN
-        WhseRcptLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
+        WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine,SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
         IF NOT WhseRcptLine.ISEMPTY THEN BEGIN
           TableCaptionValue := WhseRcptLine.TABLECAPTION;
           EXIT(TRUE);
@@ -442,7 +448,7 @@
         VerifyFieldNotChanged(NewRecRef,OldRecRef,FIELDNO(Quantity));
       END;
 
-      OnAfterProdOrderLineVerifyChange(NewProdOrderLine,OldProdOrderLine);
+      OnAfterProdOrderLineVerifyChange(NewProdOrderLine,OldProdOrderLine,NewRecRef,OldRecRef);
     END;
 
     [External]
@@ -547,7 +553,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPurchaseLineVerifyChange@21(VAR NewPurchLine@1000 : Record 39;VAR OldPurchLine@1001 : Record 39);
+    LOCAL PROCEDURE OnAfterPurchaseLineVerifyChange@21(VAR NewPurchLine@1000 : Record 39;VAR OldPurchLine@1001 : Record 39;VAR NewRecRef@1003 : RecordRef;VAR OldRecRef@1002 : RecordRef);
     BEGIN
     END;
 
@@ -557,7 +563,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterProdOrderLineVerifyChange@23(VAR NewProdOrderLine@1000 : Record 5406;VAR OldProdOrderLine@1001 : Record 5406);
+    LOCAL PROCEDURE OnAfterProdOrderLineVerifyChange@23(VAR NewProdOrderLine@1000 : Record 5406;VAR OldProdOrderLine@1001 : Record 5406;VAR NewRecRef@1003 : RecordRef;VAR OldRecRef@1002 : RecordRef);
     BEGIN
     END;
 
@@ -613,6 +619,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeVerifyFieldNotChanged@28(NewRecRef@1002 : RecordRef;OldRecRef@1001 : RecordRef;FieldNumber@1000 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransLineCommonVerificationOnBeforeQuantityCheck@31(VAR OldTransferLine@1000 : Record 5741;VAR NewTransferLine@1001 : Record 5741;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

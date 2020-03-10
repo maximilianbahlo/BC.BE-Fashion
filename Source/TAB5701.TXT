@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -49,14 +49,21 @@
     [External]
     PROCEDURE SetUpNewLine@1();
     VAR
-      stockkeepingcommentline@1000 : Record 5701;
+      StockkeepingUnitCommentLine@1000 : Record 5701;
     BEGIN
-      stockkeepingcommentline.SETRANGE("Item No.","Item No.");
-      stockkeepingcommentline.SETRANGE("Variant Code","Variant Code");
-      stockkeepingcommentline.SETRANGE("Location Code","Location Code");
-      stockkeepingcommentline.SETRANGE(Date,WORKDATE);
-      IF NOT stockkeepingcommentline.FINDFIRST THEN
+      StockkeepingUnitCommentLine.SETRANGE("Item No.","Item No.");
+      StockkeepingUnitCommentLine.SETRANGE("Variant Code","Variant Code");
+      StockkeepingUnitCommentLine.SETRANGE("Location Code","Location Code");
+      StockkeepingUnitCommentLine.SETRANGE(Date,WORKDATE);
+      IF NOT StockkeepingUnitCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,StockkeepingUnitCommentLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR StockkeepingUnitCommentLineRec@1000 : Record 5701;VAR StockkeepingUnitCommentLineFilter@1001 : Record 5701);
+    BEGIN
     END;
 
     BEGIN

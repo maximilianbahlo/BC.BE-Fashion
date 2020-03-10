@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -59,23 +59,21 @@
     [External]
     PROCEDURE GetSalesFilter2@6(UserCode@1000 : Code[50]) : Code[10];
     VAR
-      FashionSetup_LT@5079200 : Record 5079200;
+      IsHandled@1001 : Boolean;
     BEGIN
       IF NOT HasGotSalesUserSetup THEN BEGIN
+        IsHandled := FALSE;
+        OnBeforeGetSalesFilter2(UserCode,UserLocation,SalesUserRespCenter,IsHandled);
+        IF IsHandled THEN
+          EXIT(SalesUserRespCenter);
+
         CompanyInfo.GET;
         SalesUserRespCenter := CompanyInfo."Responsibility Center";
-
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <>'' THEN
-          UserLocation := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-        // ...Fashion
-
         UserLocation := CompanyInfo."Location Code";
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Sales Resp. Ctr. Filter" <> '' THEN
             SalesUserRespCenter := UserSetup."Sales Resp. Ctr. Filter";
+        OnAfterGetSalesFilter2(UserSetup,SalesUserRespCenter);
         HasGotSalesUserSetup := TRUE;
       END;
       EXIT(SalesUserRespCenter);
@@ -91,6 +89,7 @@
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Purchase Resp. Ctr. Filter" <> '' THEN
             PurchUserRespCenter := UserSetup."Purchase Resp. Ctr. Filter";
+        OnAfterGetPurchFilter2(UserSetup,PurchUserRespCenter);
         HasGotPurchUserSetup := TRUE;
       END;
       EXIT(PurchUserRespCenter);
@@ -106,6 +105,7 @@
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Service Resp. Ctr. Filter" <> '' THEN
             ServUserRespCenter := UserSetup."Service Resp. Ctr. Filter";
+        OnAfterGetServiceFilter2(UserSetup,ServUserRespCenter);
         HasGotServUserSetup := TRUE;
       END;
       EXIT(ServUserRespCenter);
@@ -278,6 +278,26 @@
         EXIT(FALSE);
 
       EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetPurchFilter2@16(VAR UserSetup@1000 : Record 91;VAR UserRespCenter@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSalesFilter2@15(VAR UserSetup@1000 : Record 91;VAR UserRespCenter@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetServiceFilter2@14(VAR UserSetup@1000 : Record 91;VAR UserRespCenter@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSalesFilter2@18(UserCode@1000 : Code[50];VAR UserLocation@1002 : Code[10];VAR UserRespCenter@1001 : Code[10];VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

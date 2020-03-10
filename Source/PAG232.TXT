@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -52,15 +52,21 @@
                      EXIT(FALSE);
                    END;
 
-    OnQueryClosePage=BEGIN
+    OnQueryClosePage=VAR
+                       RaiseError@1001 : Boolean;
+                     BEGIN
                        IF CloseAction = ACTION::LookupOK THEN
                          LookupOKOnPush;
                        IF ApplnType = ApplnType::"Applies-to Doc. No." THEN BEGIN
-                         IF OK AND (ApplyingCustLedgEntry."Posting Date" < "Posting Date") THEN BEGIN
-                           OK := FALSE;
-                           ERROR(
-                             EarlierPostingDateErr,ApplyingCustLedgEntry."Document Type",ApplyingCustLedgEntry."Document No.",
-                             "Document Type","Document No.");
+                         IF OK THEN BEGIN
+                           RaiseError := ApplyingCustLedgEntry."Posting Date" < "Posting Date";
+                           OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError);
+                           IF RaiseError THEN BEGIN
+                             OK := FALSE;
+                             ERROR(
+                               EarlierPostingDateErr,ApplyingCustLedgEntry."Document Type",ApplyingCustLedgEntry."Document No.",
+                               "Document Type","Document No.");
+                           END;
                          END;
                          IF OK THEN BEGIN
                            IF "Amount to Apply" = 0 THEN
@@ -876,6 +882,8 @@
     VAR
       Customer@1001 : Record 18;
     BEGIN
+      OnBeforeSetApplyingCustLedgEntry(AppliedCustLedgEntry,GenJnlLine);
+
       CASE CalcType OF
         CalcType::SalesHeader:
           BEGIN
@@ -962,11 +970,17 @@
 
     [External]
     PROCEDURE SetCustApplId@11(CurrentRec@1000 : Boolean);
+    VAR
+      RaiseError@1001 : Boolean;
     BEGIN
-      IF (CalcType = CalcType::GenJnlLine) AND (ApplyingCustLedgEntry."Posting Date" < "Posting Date") THEN
-        ERROR(
-          EarlierPostingDateErr,ApplyingCustLedgEntry."Document Type",ApplyingCustLedgEntry."Document No.",
-          "Document Type","Document No.");
+      IF CalcType = CalcType::GenJnlLine THEN BEGIN
+        RaiseError := ApplyingCustLedgEntry."Posting Date" < "Posting Date";
+        OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError);
+        IF RaiseError THEN
+          ERROR(
+            EarlierPostingDateErr,ApplyingCustLedgEntry."Document Type",ApplyingCustLedgEntry."Document No.",
+            "Document Type","Document No.");
+      END;
 
       IF ApplyingCustLedgEntry."Entry No." <> 0 THEN
         GenJnlApply.CheckAgainstApplnCurrency(
@@ -999,6 +1013,8 @@
     [External]
     PROCEDURE CalcApplnAmount@4();
     BEGIN
+      OnBeforeCalcApplnAmount(Rec,GenJnlLine);
+
       AppliedAmount := 0;
       PmtDiscAmount := 0;
       DifferentCurrenciesInAppln := FALSE;
@@ -1462,8 +1478,23 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcApplnAmount@22(VAR CustLedgerEntry@1000 : Record 21;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnBeforeHandledChosenEntries@23(Type@1003 : 'Direct,GenJnlLine,SalesHeader';CurrentAmount@1002 : Decimal;CurrencyCode@1001 : Code[10];PostingDate@1000 : Date;VAR AppliedCustLedgerEntry@1004 : Record 21;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEarlierPostingDateError@19(ApplyingCustLedgerEntry@1000 : Record 21;CustLedgerEntry@1001 : Record 21;VAR RaiseError@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetApplyingCustLedgEntry@26(VAR ApplyingCustLedgEntry@1000 : Record 21;GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 

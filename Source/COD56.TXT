@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -27,7 +27,6 @@
   {
     VAR
       InvDiscBaseAmountIsZeroErr@1000 : TextConst 'DEU=Es gibt keinen Betrag, auf den Sie einen Rechnungsrabatt anwenden können.;ENU=There is no amount that you can apply an invoice discount to.';
-      AmountInvDiscErr@1002 : TextConst '@@@=%1 will be "Invoice Discount Amount";DEU=%1 (manuell) ist nicht zulässig.;ENU=Manual %1 is not allowed.';
       CalcInvoiceDiscountOnSalesLine@1001 : Boolean;
 
     [External]
@@ -57,9 +56,6 @@
       InvDiscBaseAmount@1003 : Decimal;
     BEGIN
       WITH SalesHeader DO BEGIN
-        IF NOT InvoiceDiscIsAllowed("Invoice Disc. Code") THEN
-          ERROR(AmountInvDiscErr,FIELDCAPTION("Invoice Discount Amount"));
-
         SalesLine.SETRANGE("Document No.","No.");
         SalesLine.SETRANGE("Document Type","Document Type");
 

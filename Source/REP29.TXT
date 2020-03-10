@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -59,6 +59,16 @@
                                   EnterFilterInCell(
                                     RowNo,AccSchedLine.GETFILTER("Cost Budget Filter"),AccSchedLine.FIELDCAPTION("Cost Budget Filter"),
                                     '',TempExcelBuffer."Cell Type"::Text);
+                                  EnterFilterInCell(
+                                    RowNo,AccSchedLine.GETFILTER("Cost Center Filter"),AccSchedLine.FIELDCAPTION("Cost Center Filter"),
+                                    '',TempExcelBuffer."Cell Type"::Text);
+                                  EnterFilterInCell(
+                                    RowNo,AccSchedLine.GETFILTER("Cost Object Filter"),AccSchedLine.FIELDCAPTION("Cost Object Filter"),
+                                    '',TempExcelBuffer."Cell Type"::Text);
+                                  EnterFilterInCell(
+                                    RowNo,AccSchedLine.GETFILTER("Cash Flow Forecast Filter"),AccSchedLine.FIELDCAPTION("Cash Flow Forecast Filter"),
+                                    '',TempExcelBuffer."Cell Type"::Text);
+
                                   IF ((AccSchedName."Analysis View Name" = '') AND (GLSetup."Global Dimension 1 Code" <> '')) OR
                                      ((AccSchedName."Analysis View Name" <> '') AND (AnalysisView."Dimension 1 Code" <> ''))
                                   THEN

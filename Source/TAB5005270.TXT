@@ -2,32 +2,35 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.03;
   }
   PROPERTIES
   {
     DataCaptionFields=No.,Name;
-    OnInsert=BEGIN
+    OnInsert=VAR
+               IsHandled@1140000 : Boolean;
+             BEGIN
                PurchSetup.GET;
-               OnBeforeInsert(Rec);
-               IF "No." = '' THEN BEGIN
-                 PurchSetup.TESTFIELD("Delivery Reminder Nos.");
-                 PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
-                 NoSeriesMgt.InitSeries(
-                   PurchSetup."Delivery Reminder Nos.",xRec."No. Series","Posting Date",
-                   "No.","No. Series");
+               IsHandled := FALSE;
+               OnBeforeInsert(Rec,IsHandled);
+               IF NOT IsHandled THEN BEGIN
+                 IF "No." = '' THEN BEGIN
+                   PurchSetup.TESTFIELD("Delivery Reminder Nos.");
+                   PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
+                   NoSeriesMgt.InitSeries(
+                     PurchSetup."Delivery Reminder Nos.",xRec."No. Series","Posting Date",
+                     "No.","No. Series");
+                 END;
+                 "Posting Description" := STRSUBSTNO(Text1140000,"No.");
+                 IF ("No. Series" <> '') AND
+                    (PurchSetup."Delivery Reminder Nos." = PurchSetup."Issued Delivery Reminder Nos.")
+                 THEN
+                   "Issuing No. Series" := "No. Series"
+                 ELSE
+                   NoSeriesMgt.SetDefaultSeries("Issuing No. Series",PurchSetup."Issued Delivery Reminder Nos.");
                END;
-
-               "Posting Description" := STRSUBSTNO(Text1140000,"No.");
-               IF ("No. Series" <> '') AND
-                  (PurchSetup."Delivery Reminder Nos." = PurchSetup."Issued Delivery Reminder Nos.")
-               THEN
-                 "Issuing No. Series" := "No. Series"
-               ELSE
-                 NoSeriesMgt.SetDefaultSeries("Issuing No. Series",PurchSetup."Issued Delivery Reminder Nos.");
-
                IF "Posting Date" = 0D THEN
                  "Posting Date" := WORKDATE;
                "Document Date" := WORKDATE;
@@ -285,7 +288,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsert@1140003(VAR DeliveryReminderHeader@1140000 : Record 5005270);
+    LOCAL PROCEDURE OnBeforeInsert@1140003(VAR DeliveryReminderHeader@1140000 : Record 5005270;VAR IsHandled@1140001 : Boolean);
     BEGIN
     END;
 

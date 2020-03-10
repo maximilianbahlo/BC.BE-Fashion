@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Standardverkaufszeilen;
-               ENU=Standard Sales Lines];
+    CaptionML=[DEU=Wiederkehrende Verkaufszeilen;
+               ENU=Recurring Sales Lines];
     ApplicationArea=#Suite;
     InsertAllowed=No;
     ModifyAllowed=No;

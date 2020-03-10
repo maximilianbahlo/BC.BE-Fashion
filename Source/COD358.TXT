@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -32,17 +32,17 @@
     END;
 
     [External]
-    PROCEDURE ConvertToUtcDateTime@5(LocalDateTime@1000 : DateTime) : DateTime;
+    PROCEDURE ConvertToUtcDateTime@5(DateTimeSource@1000 : DateTime) : DateTime;
     VAR
-      DotNetDateTimeOffset@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTimeOffset";
-      DotNetDateTimeOffsetNow@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTimeOffset";
+      DotNetDateTimeOffsetSource@1002 : DotNet "'mscorlib'.System.DateTimeOffset";
+      DotNetDateTimeOffsetNow@1001 : DotNet "'mscorlib'.System.DateTimeOffset";
     BEGIN
-      IF LocalDateTime = CREATEDATETIME(0D,0T) THEN
+      IF DateTimeSource = CREATEDATETIME(0D,0T) THEN
         EXIT(CREATEDATETIME(0D,0T));
 
-      DotNetDateTimeOffset := DotNetDateTimeOffset.DateTimeOffset(LocalDateTime);
-      DotNetDateTimeOffsetNow := DotNetDateTimeOffset.Now;
-      EXIT(DotNetDateTimeOffset.LocalDateTime - DotNetDateTimeOffsetNow.Offset);
+      DotNetDateTimeOffsetSource := DotNetDateTimeOffsetSource.DateTimeOffset(DateTimeSource);
+      DotNetDateTimeOffsetNow := DotNetDateTimeOffsetNow.Now;
+      EXIT(DotNetDateTimeOffsetSource.LocalDateTime - DotNetDateTimeOffsetNow.Offset);
     END;
 
     LOCAL PROCEDURE CreateAccountingDateFilter@1(VAR Filter@1000 : Text[30];VAR Name@1001 : Text[30];FiscalYear@1002 : Boolean;Date@1003 : Date;NextStep@1004 : Integer);

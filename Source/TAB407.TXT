@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -49,6 +49,8 @@
       AuthFailErr@1001 : TextConst 'DEU=Authentifizierung beim Senden der E-Mail nicht möglich.;ENU=Could not authenticate while sending mail.';
       NotEnabledErr@1004 : TextConst 'DEU=Nicht aktiviert.;ENU=Not enabled.';
       TestEmailSubjectTxt@1005 : TextConst 'DEU=Test-E-Mail;ENU=Test Email';
+      MissingEmailMsg@1011 : TextConst 'DEU=Anscheinend ist für Ihr Konto keine E-Mail-Adresse eingerichtet.\Fügen Sie in den Einstellungen eine Einrichtung hinzu, oder versuchen Sie es später erneut, falls dies bereits geschehen ist.;ENU=It looks like you don''t have an email address set up for your account.\Go to Settings and add it, or try again later if you already have added it.';
+      UserInfoFailedErr@1012 : TextConst '@@@={Locked};DEU=Failed to set the user info.;ENU=Failed to set the user info.';
 
     PROCEDURE IsEnabled@4() : Boolean;
     VAR
@@ -194,7 +196,7 @@
     END;
 
     [Internal]
-    PROCEDURE Initialize@11();
+    PROCEDURE Initialize@11(ShowDialogs@1002 : Boolean) : Boolean;
     VAR
       AzureKeyVaultManagement@1015 : Codeunit 2200;
       AzureADMgt@1000 : Codeunit 6300;
@@ -217,11 +219,20 @@
       SetRefreshToken(TokenCacheState);
       VALIDATE("Expires On",CREATEDATETIME(TODAY + 14,TIME));
 
-      SetUserFields(Token);
+      IF NOT SetUserFields(Token) THEN BEGIN
+        IF GUIALLOWED AND ShowDialogs THEN
+          MESSAGE(MissingEmailMsg);
+        INIT; // clean the rec
+        SENDTRACETAG('00007IB',GraphMailCategoryTxt,VERBOSITY::Warning,UserInfoFailedErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
       SENDTRACETAG('00001QO',GraphMailCategoryTxt,VERBOSITY::Normal,GraphMailSetupFinishMsg,DATACLASSIFICATION::SystemMetadata);
+
+      EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE SetUserFields@8(Token@1000 : Text);
+    LOCAL PROCEDURE SetUserFields@8(Token@1000 : Text) : Boolean;
     VAR
       TempBlob@1001 : TEMPORARY Record 99008535;
       HttpWebRequestMgt@1003 : Codeunit 1297;
@@ -255,7 +266,10 @@
       JSONManagement.GetPropertyValueFromJObjectByName(JsonObject,'id',JsonResult);
       VALIDATE("Sender AAD ID",JsonResult);
 
-      TESTFIELD("Sender Email");
+      IF "Sender Email" = '' THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
     END;
 
     BEGIN

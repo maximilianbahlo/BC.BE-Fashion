@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -44,15 +44,13 @@
     BEGIN
       IF SetFromType = 0 THEN
         ERROR(Text005);
+
       JobPlanningLine.TESTFIELD(Type,JobPlanningLine.Type::Item);
       JobPlanningLine.TESTFIELD("No.");
       JobPlanningLine.TESTFIELD("Planning Date");
 
       JobPlanningLine.CALCFIELDS("Reserved Qty. (Base)");
-      IF ABS(JobPlanningLine."Remaining Qty. (Base)") < ABS(JobPlanningLine."Reserved Qty. (Base)") + QuantityBase THEN
-        ERROR(
-          Text000,
-          ABS(JobPlanningLine."Remaining Qty. (Base)") - ABS(JobPlanningLine."Reserved Qty. (Base)"));
+      CheckReservedQtyBase(JobPlanningLine,QuantityBase);
 
       JobPlanningLine.TESTFIELD("Variant Code",SetFromVariantCode);
       JobPlanningLine.TESTFIELD("Location Code",SetFromLocationCode);
@@ -103,6 +101,21 @@
       END;
     END;
 
+    LOCAL PROCEDURE CheckReservedQtyBase@13(JobPlanningLine@1000 : Record 1003;QuantityBase@1002 : Decimal);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckReservedQtyBase(JobPlanningLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF ABS(JobPlanningLine."Remaining Qty. (Base)") < ABS(JobPlanningLine."Reserved Qty. (Base)") + QuantityBase THEN
+        ERROR(
+          Text000,
+          ABS(JobPlanningLine."Remaining Qty. (Base)") - ABS(JobPlanningLine."Reserved Qty. (Base)"));
+    END;
+
     [External]
     PROCEDURE SetBinding@8(Binding@1000 : ' ,Order-to-Order');
     BEGIN
@@ -130,6 +143,8 @@
             QtyToReserveBase := JobPlanningLine."Remaining Qty. (Base)";
           END;
       END;
+
+      OnAfterReservQuantity(JobPlanningLine,QtyToReserve,QtyToReserveBase);
     END;
 
     [External]
@@ -387,6 +402,16 @@
         ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(JobPlanningLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReservQuantity@11(JobPlanningLine@1000 : Record 1003;VAR QtyToReserve@1001 : Decimal;VAR QtyToReserveBase@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckReservedQtyBase@14(JobPlanningLine@1000 : Record 1003;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

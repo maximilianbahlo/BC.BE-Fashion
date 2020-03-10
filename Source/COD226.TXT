@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -45,8 +45,6 @@
       RunOptionPreview@1007 : 'Apply,Unapply';
       RunOptionPreviewContext@1009 : 'Apply,Unapply';
       PreviewMode@1002 : Boolean;
-      OPPLicInfo@5157804 : Codeunit 5158000;
-      OPPPmtImportSetupInfo@5157802 : Codeunit 5157832;
 
     [External]
     PROCEDURE Apply@17(CustLedgEntry@1000 : Record 21;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date) : Boolean;
@@ -125,7 +123,7 @@
 
         OnBeforePostApplyCustLedgEntry(GenJnlLine,CustLedgEntry);
         GenJnlPostLine.CustPostApplyCustLedgEntry(GenJnlLine,CustLedgEntry);
-        OnAfterPostApplyCustLedgEntry(GenJnlLine,CustLedgEntry);
+        OnAfterPostApplyCustLedgEntry(GenJnlLine,CustLedgEntry,GenJnlPostLine);
 
         EntryNoAfterApplication := FindLastApplDtldCustLedgEntry;
         IF EntryNoAfterApplication = EntryNoBeforeApplication THEN
@@ -161,11 +159,7 @@
         SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
         SETRANGE("Entry Type","Entry Type"::Application);
         SETRANGE(Unapplied,FALSE);
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF OPPLicInfo.IsBasics THEN
-          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
-            SETRANGE("OPP Unapply this Block",TRUE);
-        // gbedv EA -------------------------------------------------- END
+        OnFindLastApplEntryOnAfterSetFilters(DtldCustLedgEntry);
         ApplicationEntryNo := 0;
         IF FIND('-') THEN
           REPEAT
@@ -232,11 +226,6 @@
       WITH DtldCustLedgEntry DO BEGIN
         TESTFIELD("Entry Type","Entry Type"::Application);
         TESTFIELD(Unapplied,FALSE);
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF OPPLicInfo.IsBasics THEN
-          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
-            UnapplyCustEntries.SetUnapplySpecificPayment(TRUE);
-        // gbedv EA -------------------------------------------------- END
         UnapplyCustEntries.SetDtldCustLedgEntry("Entry No.");
         UnapplyCustEntries.LOOKUPMODE(TRUE);
         UnapplyCustEntries.RUNMODAL;
@@ -258,6 +247,8 @@
       GenJnlLine@1016 : Record 81;
       DtldCustLedgEntry@1014 : Record 379;
       DateComprReg@1005 : Record 87;
+      TempCustLedgerEntry@1010 : TEMPORARY Record 21;
+      AdjustExchangeRates@1009 : Report 595;
       GenJnlPostLine@1002 : Codeunit 12;
       GenJnlPostPreview@1008 : Codeunit 19;
       Window@1012 : Dialog;
@@ -283,11 +274,7 @@
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
       DtldCustLedgEntry.SETFILTER("Entry Type",'<>%1',DtldCustLedgEntry."Entry Type"::"Initial Entry");
       DtldCustLedgEntry.SETRANGE(Unapplied,FALSE);
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF OPPLicInfo.IsBasics THEN
-        IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
-          DtldCustLedgEntry.SETRANGE("OPP Unapply this Block",TRUE);
-      // gbedv EA -------------------------------------------------- END
+      OnPostUnApplyCustomerCommitOnAfterSetFilters(DtldCustLedgEntry,DtldCustLedgEntry2);
       IF DtldCustLedgEntry.FIND('-') THEN
         REPEAT
           IF NOT AddCurrChecked THEN BEGIN
@@ -325,7 +312,9 @@
         Window.OPEN(UnapplyingMsg);
 
         OnBeforePostUnapplyCustLedgEntry(GenJnlLine,CustLedgEntry,DtldCustLedgEntry2);
+        CollectAffectedLedgerEntries(TempCustLedgerEntry,DtldCustLedgEntry2);
         GenJnlPostLine.UnapplyCustLedgEntry(GenJnlLine,DtldCustLedgEntry2);
+        AdjustExchangeRates.AdjustExchRateCust(GenJnlLine,TempCustLedgerEntry);
         OnAfterPostUnapplyCustLedgEntry(GenJnlLine,CustLedgEntry,DtldCustLedgEntry2);
 
         IF PreviewMode THEN
@@ -409,6 +398,30 @@
       END;
     END;
 
+    LOCAL PROCEDURE CollectAffectedLedgerEntries@31(VAR TempCustLedgerEntry@1000 : TEMPORARY Record 21;DetailedCustLedgEntry2@1001 : Record 379);
+    VAR
+      DetailedCustLedgEntry@1002 : Record 379;
+    BEGIN
+      TempCustLedgerEntry.DELETEALL;
+      WITH DetailedCustLedgEntry DO BEGIN
+        IF DetailedCustLedgEntry2."Transaction No." = 0 THEN BEGIN
+          SETCURRENTKEY("Application No.","Customer No.","Entry Type");
+          SETRANGE("Application No.",DetailedCustLedgEntry2."Application No.");
+        END ELSE BEGIN
+          SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+          SETRANGE("Transaction No.",DetailedCustLedgEntry2."Transaction No.");
+        END;
+        SETRANGE("Customer No.",DetailedCustLedgEntry2."Customer No.");
+        SETRANGE(Unapplied,FALSE);
+        SETFILTER("Entry Type",'<>%1',"Entry Type"::"Initial Entry");
+        IF FINDSET THEN
+          REPEAT
+            TempCustLedgerEntry."Entry No." := "Cust. Ledger Entry No.";
+            IF TempCustLedgerEntry.INSERT THEN;
+          UNTIL NEXT = 0;
+      END;
+    END;
+
     LOCAL PROCEDURE FindLastApplTransactionEntry@11(CustLedgEntryNo@1000 : Integer) : Integer;
     VAR
       DtldCustLedgEntry@1001 : Record 379;
@@ -481,7 +494,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostApplyCustLedgEntry@23(GenJournalLine@1000 : Record 81;CustLedgerEntry@1001 : Record 21);
+    LOCAL PROCEDURE OnAfterPostApplyCustLedgEntry@23(GenJournalLine@1000 : Record 81;CustLedgerEntry@1001 : Record 21;VAR GenJnlPostLine@1002 : Codeunit 12);
     BEGIN
     END;
 
@@ -500,86 +513,17 @@
     BEGIN
     END;
 
-    PROCEDURE PostUnApplyCustomerBatch@5157802(DtldCustLedgEntry2@5157805 : Record 379;DocNo@5157804 : Code[20];PostingDate@5157803 : Date);
-    VAR
-      GLEntry@5157815 : Record 17;
-      CustLedgEntry@5157814 : Record 21;
-      SourceCodeSetup@5157813 : Record 242;
-      GenJnlLine@5157812 : Record 81;
-      DtldCustLedgEntry@5157811 : Record 379;
-      GenJnlPostLine@5157810 : Codeunit 12;
-      DateComprReg@5157809 : Record 87;
-      LastTransactionNo@5157807 : Integer;
-      MaxPostingDate@5157802 : Date;
+    [Integration]
+    LOCAL PROCEDURE OnFindLastApplEntryOnAfterSetFilters@26(VAR DetailedCustLedgEntry@1000 : Record 379);
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      MaxPostingDate := 0D;
-      GLEntry.LOCKTABLE;
-      DtldCustLedgEntry.LOCKTABLE;
-      CustLedgEntry.LOCKTABLE;
-      CustLedgEntry.GET(DtldCustLedgEntry2."Cust. Ledger Entry No.");
-      CheckPostingDate(PostingDate,MaxPostingDate);
-      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
-      DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
-      DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
-      DtldCustLedgEntry.SETRANGE("OPP Unapply this Block",TRUE);
-      IF DtldCustLedgEntry.FIND('-') THEN
-        REPEAT
-          IF (DtldCustLedgEntry."Entry Type" <> DtldCustLedgEntry."Entry Type"::"Initial Entry") AND
-             NOT DtldCustLedgEntry.Unapplied
-          THEN BEGIN
-            CheckReversal(DtldCustLedgEntry."Cust. Ledger Entry No.");
-            IF DtldCustLedgEntry."Entry Type" = DtldCustLedgEntry."Entry Type"::Application THEN BEGIN
-              LastTransactionNo :=
-                FindLastApplTransactionEntry(DtldCustLedgEntry."Cust. Ledger Entry No.");
-              IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
-                ERROR(UnapplyAllPostedAfterThisEntryErr,CustLedgEntry.TABLECAPTION,DtldCustLedgEntry."Cust. Ledger Entry No.");
-            END;
-            LastTransactionNo := FindLastTransactionNo(DtldCustLedgEntry."Cust. Ledger Entry No.");
-            IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
-              ERROR(UnapplyAllPostedAfterThisEntryErr,DtldCustLedgEntry."Cust. Ledger Entry No.");
-          END;
-        UNTIL DtldCustLedgEntry.NEXT = 0;
+    END;
 
-      DateComprReg.CheckMaxDateCompressed(MaxPostingDate,0);
-
-      WITH DtldCustLedgEntry2 DO BEGIN
-        SourceCodeSetup.GET;
-        CustLedgEntry.GET("Cust. Ledger Entry No.");
-        GenJnlLine."Document No." := DocNo;
-        GenJnlLine."Posting Date" := PostingDate;
-        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
-        GenJnlLine."Account No." := "Customer No.";
-        GenJnlLine.Correction := TRUE;
-        GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
-        GenJnlLine.Description := CustLedgEntry.Description;
-        GenJnlLine."Shortcut Dimension 1 Code" := CustLedgEntry."Global Dimension 1 Code";
-        GenJnlLine."Shortcut Dimension 2 Code" := CustLedgEntry."Global Dimension 2 Code";
-        GenJnlLine."Posting Group" := CustLedgEntry."Customer Posting Group";
-        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
-        GenJnlLine."Source No." := "Customer No.";
-        GenJnlLine."Source Code" := SourceCodeSetup."Unapplied Sales Entry Appln.";
-        GenJnlLine."System-Created Entry" := TRUE;
-        GenJnlLine."OPP Payback" := TRUE;
-        OPPPmtImportSetupInfo.SetUnapplySpecificPayment(TRUE);
-        GenJnlPostLine.UnapplyCustLedgEntry(GenJnlLine,DtldCustLedgEntry2);
-        DocNo := '';
-        PostingDate := 0D;
-      END;
-      // gbedv EA -------------------------------------------------- END
+    [Integration]
+    LOCAL PROCEDURE OnPostUnApplyCustomerCommitOnAfterSetFilters@25(VAR DetailedCustLedgEntry@1000 : Record 379;DetailedCustLedgEntry2@1001 : Record 379);
+    BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   29.04.10   Extended Application
-                      - New Function
-      -----------------------------------------------------
-    }
     END.
   }
 }

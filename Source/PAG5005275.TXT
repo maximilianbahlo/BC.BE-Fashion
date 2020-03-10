@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -30,8 +30,23 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 344;
                       Promoted=Yes;
+                      Visible=FALSE;
                       Image=Navigate;
                       PromotedCategory=Process }
+      { 1140004 ;1   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=Navigieren;
+                                 ENU=Navigate];
+                      ToolTipML=[DEU=Alle Posten und Belege suchen, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
       { 1140002 ;1   ;Action    ;
                       Name=PrintReport;
                       Ellipsis=Yes;
@@ -94,6 +109,14 @@
   }
   CODE
   {
+
+    LOCAL PROCEDURE Navigate@1140000();
+    VAR
+      NavigateForm@1140000 : Page 344;
+    BEGIN
+      NavigateForm.SetDoc("Posting Date","No.");
+      NavigateForm.RUN;
+    END;
 
     BEGIN
     END.

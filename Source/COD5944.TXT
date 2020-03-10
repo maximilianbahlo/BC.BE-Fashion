@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
       Text022@1009 : TextConst 'DEU=Das Feld %1 ist in einer oder mehreren Servicevertragszeilen leer. Es können somit nicht automatisch Serviceaufträge erstellt werden. Soll der Vorgang fortgesetzt werden?;ENU=The %1 field is empty on one or more service contract lines, and service orders cannot be created automatically. Do you want to continue?';
       Text023@1010 : TextConst 'DEU=Sie können einen Servicevertrag nicht unterzeichnen, falls sein %1 nicht mit dem Wert %2 übereinstimmt.;ENU=You cannot sign a service contract if its %1 is not equal to the %2 value.';
       Text024@1011 : TextConst 'DEU=Sie können keinen stornierten Servicevertrag unterzeichnen.;ENU=You cannot sign a canceled service contract.';
+      ContinueSigning@1002 : Boolean;
 
     [External]
     PROCEDURE SignContractQuote@2(FromServContractHeader@1000 : Record 5965);
@@ -151,6 +152,7 @@
          InvoiceNow
       THEN BEGIN
         ToServContractHeader.VALIDATE("Last Invoice Date",InvoiceTo);
+        OnSignContractQuoteOnBeforeToServContractHeaderModify(ToServContractHeader);
         ToServContractHeader.MODIFY;
       END;
 
@@ -191,6 +193,8 @@
       IF NOT HideDialog THEN
         IF ServHeaderNo <> '' THEN
           MESSAGE(Text016,ServHeaderNo);
+
+      OnAfterSignContractQuote(FromServContractHeader,ToServContractHeader);
     END;
 
     [External]
@@ -213,7 +217,11 @@
           EXIT;
 
       ServContractHeader.GET(FromServContractHeader."Contract Type",FromServContractHeader."Contract No.");
+      ContinueSigning := TRUE;
       CheckServContract(ServContractHeader);
+
+      IF NOT ContinueSigning THEN
+        EXIT;
 
       IF ServContractHeader.Status = ServContractHeader.Status::Signed THEN BEGIN
         LockOpenServContract.LockServContract(ServContractHeader);
@@ -478,8 +486,10 @@
           UNTIL ServContractLine.NEXT = 0;
       END;
 
-      IF InvoiceNow THEN
+      IF InvoiceNow THEN BEGIN
+        OnAddendumToContractOnBeforeCreateServiceLinesLedgerEntries(FromServContractHeader);
         CreateServiceLinesLedgerEntries(FromServContractHeader,TRUE);
+      END;
 
       IF InvoicePrepaid AND FromServContractHeader.Prepaid THEN BEGIN
         ServContractMgt.InitCodeUnit;
@@ -652,6 +662,8 @@
     VAR
       ServItem@1001 : Record 5940;
     BEGIN
+      OnBeforeCheckServContractQuote(FromServContractHeader);
+
       FromServContractHeader.TESTFIELD("Serv. Contract Acc. Gr. Code");
       FromServContractHeader.TESTFIELD("Service Period");
       FromServContractHeader.CALCFIELDS("Calcd. Annual Amount");
@@ -712,6 +724,8 @@
         UNTIL FromServContractLine.NEXT = 0;
 
       ServContractMgt.CopyCheckSCDimToTempSCDim(FromServContractHeader);
+
+      OnAfterCheckServContractQuote(FromServContractHeader);
     END;
 
     [External]
@@ -766,7 +780,7 @@
       ServContractMgt.CopyCheckSCDimToTempSCDim(ServContractHeader);
 
       IF NOT HideDialog THEN
-        CheckServContractNextPlannedServiceDate(ServContractHeader);
+        ContinueSigning := CheckServContractNextPlannedServiceDate(ServContractHeader);
     END;
 
     LOCAL PROCEDURE CheckServContractNextInvoiceDate@22(ServContractHeader@1000 : Record 5965);
@@ -997,6 +1011,31 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSignContractQuote@7(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSignContractQuote@19(VAR SourceServiceContractHeader@1000 : Record 5965;VAR DestServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSignContractQuoteOnBeforeToServContractHeaderModify@25(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAddendumToContractOnBeforeCreateServiceLinesLedgerEntries@29(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckServContractQuote@21(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckServContractQuote@27(VAR ServiceContractHeader@1000 : Record 5965);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -462,13 +462,20 @@
                     Text014:
                       IF DummyBudgetBuf."G/L Account No." <> '' THEN BEGIN
                         BudgetBuf := DummyBudgetBuf;
-                        EVALUATE(BudgetBuf."Dimension Value Code 1",GLBudgetEntry.GETFILTER("Global Dimension 1 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 2",GLBudgetEntry.GETFILTER("Global Dimension 2 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 3",GLBudgetEntry.GETFILTER("Budget Dimension 1 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 4",GLBudgetEntry.GETFILTER("Budget Dimension 2 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 5",GLBudgetEntry.GETFILTER("Budget Dimension 3 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 6",GLBudgetEntry.GETFILTER("Budget Dimension 4 Code"));
-                        EVALUATE(BudgetBuf."Dimension Value Code 7",GLBudgetEntry.GETFILTER("Business Unit Code"));
+                        IF GLBudgetEntry.GETFILTER("Global Dimension 1 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 1",GLBudgetEntry.GETFILTER("Global Dimension 1 Code"));
+                        IF GLBudgetEntry.GETFILTER("Global Dimension 2 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 2",GLBudgetEntry.GETFILTER("Global Dimension 2 Code"));
+                        IF GLBudgetEntry.GETFILTER("Budget Dimension 1 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 3",GLBudgetEntry.GETFILTER("Budget Dimension 1 Code"));
+                        IF GLBudgetEntry.GETFILTER("Budget Dimension 2 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 4",GLBudgetEntry.GETFILTER("Budget Dimension 2 Code"));
+                        IF GLBudgetEntry.GETFILTER("Budget Dimension 3 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 5",GLBudgetEntry.GETFILTER("Budget Dimension 3 Code"));
+                        IF GLBudgetEntry.GETFILTER("Budget Dimension 4 Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 6",GLBudgetEntry.GETFILTER("Budget Dimension 4 Code"));
+                        IF GLBudgetEntry.GETFILTER("Business Unit Code") <> '' THEN
+                          EVALUATE(BudgetBuf."Dimension Value Code 7",GLBudgetEntry.GETFILTER("Business Unit Code"));
                         EVALUATE(BudgetBuf.Date,TempExcelBuf."Cell Value as Text");
                         EVALUATE(BudgetBuf.Amount,ExcelBuf."Cell Value as Text");
                         IF NOT BudgetBuf.FIND('=') THEN

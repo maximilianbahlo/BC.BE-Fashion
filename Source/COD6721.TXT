@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
     VAR
       BookingItem@1001 : Record 6707;
       BookingSync@1004 : Record 6702;
-      DateFilterCalc@1002 : Codeunit 358;
+      DotNet_DateTimeOffset@1002 : Codeunit 3006;
       Now@1003 : DateTime;
     BEGIN
       IF NOT BookingSync.IsSetup THEN
@@ -39,7 +39,7 @@
 
       BookingItem.SETRANGE("Invoice Status",BookingItem."Invoice Status"::draft);
       BookingItem.SETFILTER("Invoice No.",'=''''');
-      Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+      Now := DotNet_DateTimeOffset.ConvertToUtcDateTime(CURRENTDATETIME);
       IF TryFindAppointments(BookingItem) THEN
         REPEAT
           TempBookingItem.INIT;

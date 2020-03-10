@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -87,6 +87,8 @@
           CheckVendor(VATRegNo,Number);
         DATABASE::Contact:
           CheckContact(VATRegNo,Number);
+        ELSE
+          OnTestTable(VATRegNo,CountryCode,Number,TableID);
       END;
       EXIT(TRUE);
     END;
@@ -247,6 +249,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTest@10(VATRegNo@1003 : Text[20];CountryCode@1002 : Code[10];Number@1001 : Code[20];TableID@1000 : Option;Check@1005 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTestTable@11(VATRegNo@1003 : Text[20];CountryCode@1002 : Code[10];Number@1001 : Code[20];TableID@1000 : Option);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,13 +24,20 @@
 
     OnAfterGetRecord=VAR
                        UserPersonalization@1001 : Record 2000000073;
+                       LanguageManagement@1003 : Codeunit 43;
                        CultureInfo@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+                       DefaultLanguageId@1002 : Integer;
                      BEGIN
                        CultureInfo := CultureInfo.CultureInfo("Language ID");
                        LanguageCode := CultureInfo.Name;
+
                        Default := FALSE;
-                       UserPersonalization.GET(USERSECURITYID);
-                       IF UserPersonalization."Language ID" = "Language ID" THEN
+                       DefaultLanguageId := LanguageManagement.ApplicationLanguage;
+
+                       IF UserPersonalization.GET(USERSECURITYID) AND (UserPersonalization."Language ID" > 0) THEN
+                         DefaultLanguageId := UserPersonalization."Language ID";
+
+                       IF "Language ID" = DefaultLanguageId THEN
                          Default := TRUE;
                      END;
 

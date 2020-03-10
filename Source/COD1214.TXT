@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -123,6 +123,7 @@
         IntermediateDataImport.VALIDATE("Parent Record No.",ParentLineNo);
       END;
 
+      OnBeforeIntermediateDataImportInsert(DataExchField,DataExchLineDef,TempNameValueBuffer,IntermediateDataImport);
       IntermediateDataImport.INSERT(TRUE);
     END;
 
@@ -140,6 +141,11 @@
       TempNameValueBuffer.Name := NodeID;
       TempNameValueBuffer.Value := FORMAT(LineNo);
       TempNameValueBuffer.INSERT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIntermediateDataImportInsert@1000(DataExchField@1000 : Record 1221;DataExchLineDef@1001 : Record 1227;VAR TempNameValueBuffer@1002 : TEMPORARY Record 823;VAR IntermediateDataImport@1003 : Record 1214);
+    BEGIN
     END;
 
     BEGIN

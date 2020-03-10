@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
                                                                 ProdBOMHeader@1000 : Record 99000771;
                                                                 PlanningAssignment@1001 : Record 99000850;
                                                                 ProdBOMCheck@1002 : Codeunit 99000769;
+                                                                SkipCommit@1003 : Boolean;
                                                               BEGIN
                                                                 IF (Status <> xRec.Status) AND (Status = Status::Certified) THEN BEGIN
                                                                   ProdBOMCheck.ProdBOMLineCheck("Production BOM No.","Version Code");
@@ -85,7 +86,10 @@
                                                                 END;
                                                                 OnValidateStatusBeforeModify(Rec,xRec,CurrFieldNo);
                                                                 MODIFY(TRUE);
-                                                                COMMIT;
+                                                                SkipCommit := FALSE;
+                                                                OnValidateStatusBeforeCommit(Rec,SkipCommit);
+                                                                IF NOT SkipCommit THEN
+                                                                  COMMIT;
                                                               END;
 
                                                    CaptionML=[DEU=Status;
@@ -147,6 +151,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnValidateStatusBeforeModify@3(VAR ProductionBOMVersion@1000 : Record 99000779;VAR xProductionBOMVersion@1001 : Record 99000779;CallingFieldNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateStatusBeforeCommit@4(VAR ProductionBOMVersion@1000 : Record 99000779;VAR SkipCommit@1001 : Boolean);
     BEGIN
     END;
 

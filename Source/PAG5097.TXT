@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -356,7 +356,7 @@
 
     { 3   ;2   ;Field     ;
                 Name=Location;
-                CaptionML=[DEU=Lagerort;
+                CaptionML=[DEU=Ort;
                            ENU=Location];
                 ToolTipML=[DEU=Gibt den Ort an, an dem die Besprechung stattfindet.;
                            ENU=Specifies the Location where the Meeting will take place.];

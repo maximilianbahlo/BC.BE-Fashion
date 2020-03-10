@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -117,8 +117,7 @@
     { 5407;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code];
                                                    Editable=No }
-    { 5790;   ;Requested Delivery Date;Date       ;AccessByPermission=TableData 99000880=R;
-                                                   CaptionML=[DEU=Gewünschtes Lieferdatum;
+    { 5790;   ;Requested Delivery Date;Date       ;CaptionML=[DEU=Gewünschtes Lieferdatum;
                                                               ENU=Requested Delivery Date];
                                                    Editable=No }
     { 5791;   ;Promised Delivery Date;Date        ;CaptionML=[DEU=Zugesagtes Lieferdatum;

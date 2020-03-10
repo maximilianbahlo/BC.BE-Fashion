@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -171,7 +171,7 @@
     VAR
       CompanyInformation@1002 : Record 79;
       GraphBusinessProfile@1005 : Record 5456;
-      DateFilterCalc@1010 : Codeunit 358;
+      DotNet_DateTimeOffset@1010 : Codeunit 3006;
       JSONManagement@1003 : Codeunit 5459;
       JObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       DateVariant@1006 : Variant;
@@ -186,7 +186,8 @@
         JSONManagement.GetJSONObject(JObject);
         JSONManagement.GetPropertyValueFromJObjectByName(JObject,'lastModifiedDate',DateVariant);
         IF EVALUATE(LastModifiedDateTime,FORMAT(DateVariant)) THEN
-          IF LastModifiedDateTime > DateFilterCalc.ConvertToUtcDateTime(CompanyInformation."Picture - Last Mod. Date Time") THEN BEGIN
+          IF LastModifiedDateTime > DotNet_DateTimeOffset.ConvertToUtcDateTime(CompanyInformation."Picture - Last Mod. Date Time")
+          THEN BEGIN
             // Need to update picture from graph;
             GraphBusinessProfile.CALCFIELDS(LogoContent);
             CompanyInformation.VALIDATE(Picture,GraphBusinessProfile.LogoContent);

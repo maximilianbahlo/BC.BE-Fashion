@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -426,7 +426,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=OCRPendingAmount;
                            ENU=OCRPendingAmount];
-                ToolTipML=[DEU=Gibt die Anzahl der eingehenden Belegdatensätze an, deren Erstellung durch den OCR-Dienst ausstehend ist.;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze für eingehende Belege an, deren Erstellung durch den OCR-Dienst ausstehend ist.;
                            ENU=Specifies the number of incoming document records whose creation by the OCR service is pending.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=OCRPendingAmount }
@@ -436,7 +436,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=OCRPendingStyle;
                            ENU=OCRPendingStyle];
-                ToolTipML=[DEU=Gibt die Anzahl der eingehenden Belegdatensätze an, deren Erstellung durch den OCR-Dienst ausstehend ist.;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze für eingehende Belege an, deren Erstellung durch den OCR-Dienst ausstehend ist.;
                            ENU=Specifies the number of incoming document records whose creation by the OCR service is pending.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=OCRPendingStyle }
@@ -453,7 +453,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=OCRCompletedAmount;
                            ENU=OCRCompletedAmount];
-                ToolTipML=[DEU=Gibt an, dass eingehende Belegdatensätze durch den OCR-Dienst erstellt wurden.;
+                ToolTipML=[DEU=Gibt an, dass Datensätze für eingehende Belege durch den OCR-Dienst erstellt wurden.;
                            ENU=Specifies that incoming document records that have been created by the OCR service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=OCRCompletedAmount }
@@ -463,7 +463,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=OCRCompletedStyle;
                            ENU=OCRCompletedStyle];
-                ToolTipML=[DEU=Gibt an, dass eingehende Belegdatensätze durch den OCR-Dienst erstellt wurden.;
+                ToolTipML=[DEU=Gibt an, dass Datensätze für eingehende Belege durch den OCR-Dienst erstellt wurden.;
                            ENU=Specifies that incoming document records that have been created by the OCR service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=OCRCompletedStyle }

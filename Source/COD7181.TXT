@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -25,9 +25,11 @@
       AvailableToPromise@1001 : Codeunit 5790;
       GrossRequirement@1002 : Decimal;
       ScheduledReceipt@1003 : Decimal;
+      AvailableQuantity@1009 : Decimal;
       PeriodType@1006 : 'Day,Week,Month,Quarter,Year';
       AvailabilityDate@1004 : Date;
       LookaheadDateformula@1005 : DateFormula;
+      IsHandled@1007 : Boolean;
     BEGIN
       IF GetItem(PurchLine) THEN BEGIN
         IF PurchLine."Expected Receipt Date" <> 0D THEN
@@ -40,6 +42,11 @@
         Item.SETRANGE("Variant Filter",PurchLine."Variant Code");
         Item.SETRANGE("Location Filter",PurchLine."Location Code");
         Item.SETRANGE("Drop Shipment Filter",FALSE);
+
+        IsHandled := FALSE;
+        OnBeforeCalcAvailability(Item,PurchLine,AvailableQuantity,IsHandled);
+        IF IsHandled THEN
+          EXIT(AvailableQuantity);
 
         EXIT(
           AvailableToPromise.QtyAvailabletoPromise(
@@ -88,6 +95,11 @@
          (PurchLine."Document No." <> PurchHeader."No.")
       THEN
         PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcAvailability@1(VAR Item@1000 : Record 27;PurchaseLine@1001 : Record 39;VAR AvailableQuantity@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

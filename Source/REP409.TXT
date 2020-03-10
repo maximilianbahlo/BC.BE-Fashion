@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -78,7 +78,7 @@
                                     IF "Qty. per Unit of Measure" = 0 THEN
                                       "Qty. per Unit of Measure" := 1;
                                     VALIDATE("Qty. to Receive",
-                                      ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",0.00001));
+                                      ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
                                     MODIFY;
                                     OnAfterPurchLineModify("Purchase Line");
                                   END;
@@ -324,6 +324,7 @@
       ReservEntry@1002 : Record 337;
       ReservEngineMgt@1003 : Codeunit 99000831;
       ReservePurchLine@1004 : Codeunit 99000834;
+      UOMMgt@1005 : Codeunit 5402;
       ShowPurchLines@1007 : Boolean;
       ShowReservationEntries@1008 : Boolean;
       ModifyQtyToShip@1009 : Boolean;

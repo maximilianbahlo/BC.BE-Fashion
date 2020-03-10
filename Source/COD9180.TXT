@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -438,19 +438,33 @@
 
     PROCEDURE GetQueryColumnList@37(VAR TempGenericChartQueryColumn@1000 : TEMPORARY Record 9183;ObjID@1017 : Integer;ColFilter@1020 : Integer;FilteringLookup@1001 : Boolean);
     VAR
+      NAVAppObjectMetadata@1002 : Record 2000000150;
       ObjectMetadata@1013 : Record 2000000071;
+      AllObj@1003 : Record 2000000038;
       metaData@1016 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";
       inStream@1014 : InStream;
     BEGIN
       // Colfilter: = 0: All, 1: Only text etc (X- and Z-Axis), 2: Only decimal and integer (Y-axis)
       CLEAR(TempGenericChartQueryColumn);
       TempGenericChartQueryColumn.DELETEALL;
-      IF NOT ObjectMetadata.GET(ObjectMetadata."Object Type"::Query,ObjID) THEN
-        EXIT;
-      IF NOT ObjectMetadata.Metadata.HASVALUE THEN
-        EXIT;
-      ObjectMetadata.CALCFIELDS(Metadata);
-      ObjectMetadata.Metadata.CREATEINSTREAM(inStream);
+
+      IF AllObj.GET(AllObj."Object Type"::Query,ObjID) AND NOT ISNULLGUID(AllObj."App Package ID") THEN BEGIN
+        IF NOT NAVAppObjectMetadata.GET(AllObj."App Package ID",NAVAppObjectMetadata."Object Type"::Query,ObjID) THEN
+          EXIT;
+        IF NOT NAVAppObjectMetadata.Metadata.HASVALUE THEN
+          EXIT;
+        NAVAppObjectMetadata.CALCFIELDS(Metadata);
+        NAVAppObjectMetadata.Metadata.CREATEINSTREAM(inStream);
+      END ELSE BEGIN
+        // Fall back to ObjectMetadata table
+        IF NOT ObjectMetadata.GET(ObjectMetadata."Object Type"::Query,ObjID) THEN
+          EXIT;
+        IF NOT ObjectMetadata.Metadata.HASVALUE THEN
+          EXIT;
+        ObjectMetadata.CALCFIELDS(Metadata);
+        ObjectMetadata.Metadata.CREATEINSTREAM(inStream);
+      END;
+
       // Load into Query Metadata Reader and retrieve values
       metaData := metaData.FromStream(inStream);
       LoadQueryColumns(metaData,TempGenericChartQueryColumn,ObjID,ColFilter,FilteringLookup);

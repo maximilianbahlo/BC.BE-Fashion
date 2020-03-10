@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=17.05.19;
-    Time=08:19:27;
-    Version List=NAVW114.00,FN13.01;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -86,7 +86,7 @@
         Code(SalesHeader,1);
     END;
 
-    PROCEDURE Code@2(VAR SalesHeader2@1013 : Record 36;DocumentType@1022 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE Code@2(VAR SalesHeader2@1013 : Record 36;DocumentType@1022 : 'Invoice,Credit Memo');
     VAR
       SourceCodeSetup@1027 : Record 242;
       SalesHeader@1000 : Record 36;
@@ -115,14 +115,7 @@
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
-      WindowsLanguage_L@5079202 : Integer;
-      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
-      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
-      SalesInvLine_LT@5079200 : Record 113;
-      SalesCrMemoLine_LT@5079205 : Record 115;
-      Language_LT@5079201 : Record 8;
     BEGIN
-      // beterna CLI 17.05.19 Fkt. global gesetzt
       OnBeforePostPrepayments(SalesHeader2,DocumentType,SuppressCommit);
 
       SalesHeader := SalesHeader2;
@@ -614,7 +607,7 @@
     BEGIN
       WITH PrepmtInvLineBuf DO BEGIN
         INIT;
-        OnFillInvLineBuffer_FN(PrepmtInvLineBuf,SalesHeader,SalesLine);  // beterna CLI 16.05.19
+        OnBeforeFillInvLineBuffer(PrepmtInvLineBuf,SalesHeader,SalesLine);
         "G/L Account No." := GetPrepmtAccNo(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
 
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
@@ -1449,6 +1442,18 @@
     END;
 
     [External]
+    PROCEDURE GetPreviewMode@77() : Boolean;
+    BEGIN
+      EXIT(PreviewMode);
+    END;
+
+    [External]
+    PROCEDURE GetSuppressCommit@78() : Boolean;
+    BEGIN
+      EXIT(SuppressCommit);
+    END;
+
+    [External]
     PROCEDURE SetSuppressCommit@63(NewSuppressCommit@1000 : Boolean);
     BEGIN
       SuppressCommit := NewSuppressCommit;
@@ -1545,6 +1550,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeFillInvLineBuffer@34(VAR PrepaymentInvLineBuffer@1000 : Record 461;SalesHeader@1001 : Record 36;SalesLine@1002 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostPrepayments@52(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo';CommitIsSuppressed@1002 : Boolean);
     BEGIN
     END;
@@ -1584,23 +1594,7 @@
     BEGIN
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnFillInvLineBuffer_FN@5079200(VAR PrepmtInvLineBuf@5079200 : Record 461;SalesHeader@5079202 : Record 36;SalesLine@5079201 : Record 37);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
-      BEDAV LT 17.03.16 Commit auskommentiert
-      beterna CLI 16.05.19 Code-Isolierung: - FN-Code nach COD5079453 ausgelagert
-                                            - nicht benötigte Variablen gelöscht
-                                            - auskommentierte COMMITs in Fkt. UpdateDocNos einkommentiert
-                                            - FN-Event "OnFillInvLineBuffer_FN" eingefügt
-      beterna CLI 17.05.19 Code-Isolierung: - Fkt. Code auf global gesetzt
-    }
     END.
   }
 }

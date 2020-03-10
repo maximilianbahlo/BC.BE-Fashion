@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -38,8 +38,8 @@
       IncomingDocumentApprWorkflowDescTxt@1081 : TextConst 'DEU=Genehmigungsworkflow eingehender Beleg;ENU=Incoming Document Approval Workflow';
       PurchInvoiceApprWorkflowDescTxt@1007 : TextConst 'DEU=Workflow Einkaufsrechnungsgenehmigung;ENU=Purchase Invoice Approval Workflow';
       PurchReturnOrderApprWorkflowDescTxt@1014 : TextConst 'DEU=Genehmigungsworkflow Einkaufsreklamation;ENU=Purchase Return Order Approval Workflow';
-      PurchQuoteApprWorkflowDescTxt@1023 : TextConst 'DEU=Workflow Anfragegenehmigung;ENU=Purchase Quote Approval Workflow';
-      PurchOrderApprWorkflowDescTxt@1022 : TextConst 'DEU=Workflow Bestellungsgenehmigung;ENU=Purchase Order Approval Workflow';
+      PurchQuoteApprWorkflowDescTxt@1023 : TextConst 'DEU=Genehmigungsworkflow Anfrage;ENU=Purchase Quote Approval Workflow';
+      PurchOrderApprWorkflowDescTxt@1022 : TextConst 'DEU=Genehmigungsworkflow Bestellung;ENU=Purchase Order Approval Workflow';
       PurchCreditMemoApprWorkflowDescTxt@1025 : TextConst 'DEU=Genehmigungsworkflow Einkaufsgutschrift;ENU=Purchase Credit Memo Approval Workflow';
       PurchBlanketOrderApprWorkflowDescTxt@1024 : TextConst 'DEU=Genehmigungsworkflow Rahmenbestellung;ENU=Blanket Purchase Order Approval Workflow';
       PendingApprovalsCondnTxt@1017 : TextConst '@@@={Locked};DEU="<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes""?><ReportParameters><DataItems><DataItem name=""Approval Entry"">%1</DataItem></DataItems></ReportParameters>";ENU="<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes""?><ReportParameters><DataItems><DataItem name=""Approval Entry"">%1</DataItem></DataItems></ReportParameters>"';
@@ -70,18 +70,18 @@
       SalesQuoteCrLimitApprWorkflowCodeTxt@1042 : TextConst '@@@={Locked};DEU=SQCLAPW;ENU=SQCLAPW';
       SalesCrMemoCrLimitApprWorkflowCodeTxt@1041 : TextConst '@@@={Locked};DEU=SCMCLAPW;ENU=SCMCLAPW';
       SalesBlanketOrderCrLimitApprWorkflowCodeTxt@1040 : TextConst '@@@={Locked};DEU=BSOCLAPW;ENU=BSOCLAPW';
-      SalesInvoiceApprWorkflowDescTxt@1028 : TextConst 'DEU=Workflow Verkaufsrechnungsgenehmigung;ENU=Sales Invoice Approval Workflow';
+      SalesInvoiceApprWorkflowDescTxt@1028 : TextConst 'DEU=Genehmigungsworkflow Verkaufsrechnung?;ENU=Sales Invoice Approval Workflow';
       SalesReturnOrderApprWorkflowDescTxt@1027 : TextConst 'DEU=Genehmigungsworkflow Verkaufsreklamation;ENU=Sales Return Order Approval Workflow';
-      SalesQuoteApprWorkflowDescTxt@1021 : TextConst 'DEU=Workflow Verkaufsanfrage;ENU=Sales Quote Approval Workflow';
-      SalesOrderApprWorkflowDescTxt@1015 : TextConst 'DEU=Workflow Verkaufsauftragsgenehmigung;ENU=Sales Order Approval Workflow';
+      SalesQuoteApprWorkflowDescTxt@1021 : TextConst 'DEU=Genehmigungsworkflow Verkaufsanfrage?;ENU=Sales Quote Approval Workflow';
+      SalesOrderApprWorkflowDescTxt@1015 : TextConst 'DEU=Genehmigungsworkflow Verkaufsauftrag?;ENU=Sales Order Approval Workflow';
       SalesCreditMemoApprWorkflowDescTxt@1013 : TextConst 'DEU=Genehmigungsworkflow Verkaufsgutschrift;ENU=Sales Credit Memo Approval Workflow';
       SalesBlanketOrderApprWorkflowDescTxt@1010 : TextConst 'DEU=Genehmigungsworkflow Rahmenauftrag;ENU=Blanket Sales Order Approval Workflow';
-      SalesInvoiceCreditLimitApprWorkflowDescTxt@1038 : TextConst 'DEU=Workflow der Verkaufsrechnungs-Kreditlimitgenehmigung;ENU=Sales Invoice Credit Limit Approval Workflow';
-      SalesOrderCreditLimitApprWorkflowDescTxt@1039 : TextConst 'DEU=Workflow der Verkaufsauftrags-Kreditlimitgenehmigung;ENU=Sales Order Credit Limit Approval Workflow';
-      SalesRetOrderCrLimitApprWorkflowDescTxt@1047 : TextConst 'DEU=Workflow der Verkaufsreklamationsauftrags-Kreditlimitgenehmigung;ENU=Sales Return Order Credit Limit Approval Workflow';
-      SalesQuoteCrLimitApprWorkflowDescTxt@1046 : TextConst 'DEU=Workflow der Verkaufsangebots-Kreditlimitgenehmigung;ENU=Sales Quote Credit Limit Approval Workflow';
-      SalesCrMemoCrLimitApprWorkflowDescTxt@1045 : TextConst 'DEU=Workflow der Verkaufsgutschrift-Kreditlimitgenehmigung;ENU=Sales Credit Memo Credit Limit Approval Workflow';
-      SalesBlanketOrderCrLimitApprWorkflowDescTxt@1044 : TextConst 'DEU=Workflow der Rahmenauftrags-Kreditlimitgenehmigung;ENU=Blanket Sales Order Credit Limit Approval Workflow';
+      SalesInvoiceCreditLimitApprWorkflowDescTxt@1038 : TextConst 'DEU=Genehmigungsworkflow Verkaufsauftragskreditlimit?;ENU=Sales Invoice Credit Limit Approval Workflow';
+      SalesOrderCreditLimitApprWorkflowDescTxt@1039 : TextConst 'DEU=Genehmigungsworkflow Verkaufsauftragskreditlimit?;ENU=Sales Order Credit Limit Approval Workflow';
+      SalesRetOrderCrLimitApprWorkflowDescTxt@1047 : TextConst 'DEU=Genehmigungsworkflow Verkaufsreklamationsauftrags-Kreditlimit;ENU=Sales Return Order Credit Limit Approval Workflow';
+      SalesQuoteCrLimitApprWorkflowDescTxt@1046 : TextConst 'DEU=Genehmigungsworkflow Verkaufsangebotskreditlimit;ENU=Sales Quote Credit Limit Approval Workflow';
+      SalesCrMemoCrLimitApprWorkflowDescTxt@1045 : TextConst 'DEU=Genehmigungsworkflow Verkaufsgutschriftkreditlimit;ENU=Sales Credit Memo Credit Limit Approval Workflow';
+      SalesBlanketOrderCrLimitApprWorkflowDescTxt@1044 : TextConst 'DEU=Genehmigungsworkflow Rahmenauftragskreditlimit;ENU=Blanket Sales Order Credit Limit Approval Workflow';
       CustomerApprWorkflowCodeTxt@1148 : TextConst '@@@={Locked};DEU=CUSTAPW;ENU=CUSTAPW';
       CustomerApprWorkflowDescTxt@1108 : TextConst 'DEU=Debitorengenehmigungsworkflow;ENU=Customer Approval Workflow';
       CustomerCredLmtChangeApprWorkflowCodeTxt@1070 : TextConst '@@@={Locked};DEU=CCLCAPW;ENU=CCLCAPW';

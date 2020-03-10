@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Invoice));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,In Rechnung stellen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,Rechnung;
                                 ENU=New,Process,Report,Posting,Invoice];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
@@ -22,9 +22,6 @@
                    DocumentIsPosted := (NOT GET("Document Type","No."));
 
                  ActivateFields;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 PmtEnabled := OPPLicInfo.IsPmt;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -614,18 +611,6 @@
                              END;
                               }
 
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Payment Bank Code";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
-
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
                            ENU=Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.];
@@ -836,8 +821,6 @@
       IsBillToCountyVisible@1005 : Boolean;
       IsSellToCountyVisible@1006 : Boolean;
       IsShipToCountyVisible@1008 : Boolean;
-      OPPLicInfo@5157803 : Codeunit 5158000;
-      PmtEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@5();
     BEGIN
@@ -909,17 +892,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   OPplus Modules
-                      - New Fields on Register OPplus added
-                      - OnOpenForm
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -129,7 +129,7 @@
 
       Company.LOCKTABLE;
       IF Company.GET(Rec.CURRENTCOMPANY) THEN
-        IF (Company."Display Name" <> Rec.Name) AND (Rec.Name <> '') THEN BEGIN
+        IF (Company."Display Name" <> Rec.Name) AND (Rec.Name <> '') AND (xRec.Name <> Rec.Name) THEN BEGIN
           Company.VALIDATE("Display Name",Rec.Name);
           Company.MODIFY(TRUE);
         END;

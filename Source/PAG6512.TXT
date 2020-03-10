@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -115,7 +115,7 @@
                            ENU=SN Warehouse Tracking];
                 ToolTipML=[DEU=Gibt an, dass Logistikbelegzeilen Seriennummern benötigen.;
                            ENU=Specifies that warehouse document lines require serial numbers.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#ItemTracking;
                 SourceExpr="SN Warehouse Tracking" }
 
     { 18  ;3   ;Field     ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN8.02;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -105,7 +105,7 @@
                                                    Editable=No }
     { 29  ;   ;Qty. per Unit of Measure;Decimal   ;InitValue=1;
                                                    OnValidate=BEGIN
-                                                                Quantity := ROUND("Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
+                                                                Quantity := ROUND("Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                               END;
 
                                                    CaptionML=[DEU=Menge pro Einheit;
@@ -181,30 +181,13 @@
                                                    Editable=No }
     { 6511;   ;Untracked Surplus   ;Boolean       ;CaptionML=[DEU=Überschuss ohne Bedarfsverursacher;
                                                               ENU=Untracked Surplus] }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Total";
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079315;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
-                                                              ENU=Gross Sales Price (LCY)];
-                                                   Description=FN }
-    { 5079340;;Printed             ;Integer       ;CaptionML=[DEU=Gedruckt;
-                                                              ENU=Printed];
-                                                   Description=FN }
   }
   KEYS
   {
     {    ;Entry No.,Positive                      ;Clustered=Yes }
     {    ;Source ID,Source Ref. No.,Source Type,Source Subtype,Source Batch Name,Source Prod. Order Line,Reservation Status,Shipment Date,Expected Receipt Date;
-                                                   SumIndexFields=Quantity (Base),Quantity,Qty. to Handle (Base),Qty. to Invoice (Base) }
+                                                   SumIndexFields=Quantity (Base),Quantity,Qty. to Handle (Base),Qty. to Invoice (Base);
+                                                   MaintainSIFTIndex=No }
     {    ;Item No.,Variant Code,Location Code     ;MaintainSIFTIndex=No }
     {    ;Item No.,Variant Code,Location Code,Reservation Status,Shipment Date,Expected Receipt Date,Serial No.,Lot No.;
                                                    SumIndexFields=Quantity (Base);
@@ -220,10 +203,6 @@
     { No ;Lot No.                                  }
     { No ;Serial No.                               }
     {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No. }
-    {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date }
-    {    ;Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date }
-    {    ;Lot No.,Serial No.                       }
-    {    ;Reservation Status,Item No.,Variant Code,Location Code }
   }
   FIELDGROUPS
   {
@@ -233,6 +212,7 @@
   {
     VAR
       Text001@1000 : TextConst 'DEU=Zeile;ENU=Line';
+      UOMMgt@1001 : Codeunit 5402;
 
     [External]
     PROCEDURE TextCaption@1() : Text[255];
@@ -287,7 +267,15 @@
 
     [External]
     PROCEDURE SummEntryNo@3() : Integer;
+    VAR
+      ReturnValue@1000 : Integer;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSummEntryNo(Rec,ReturnValue,IsHandled);
+      IF IsHandled THEN
+        EXIT(ReturnValue);
+
       CASE "Source Type" OF
         DATABASE::"Item Ledger Entry":
           EXIT(1);
@@ -592,7 +580,7 @@
       ReservEntry.SETRANGE("Reservation Status","Reservation Status"::Reservation);
       ReservEntry.CALCSUMS("Quantity (Base)",Quantity);
       EXIT(
-        ROUND((ReservEntry."Quantity (Base)" + "Quantity (Base)") / "Qty. per Unit of Measure",0.00001) -
+        ROUND((ReservEntry."Quantity (Base)" + "Quantity (Base)") / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision) -
         ReservEntry.Quantity);
     END;
 
@@ -717,15 +705,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSummEntryNo@40(ReservationEntry@1000 : Record 337;VAR ReturnValue@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
-    {
-      Fashion Keys:  Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date  => CU 5079304
-                     Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date  => CU 5079303
-                     Lot No.,Serial No.
-                     Reservation Status,Item No.,Variant Code,Location Code
+    END;
 
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
+    BEGIN
     END.
   }
 }

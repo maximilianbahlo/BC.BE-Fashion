@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -140,6 +140,8 @@
 
     [External]
     PROCEDURE GetConditionalCardPageID@3(RecordRef@1001 : RecordRef) : Integer;
+    VAR
+      CardPageID@1000 : Integer;
     BEGIN
       CASE RecordRef.NUMBER OF
         DATABASE::"Gen. Journal Template":
@@ -184,6 +186,10 @@
           EXIT(PAGE::"Cash Flow Setup");
         DATABASE::"Production Order":
           EXIT(GetProductionOrderPageID(RecordRef));
+        ELSE BEGIN
+          OnConditionalCardPageIDNotFound(RecordRef,CardPageID);
+          EXIT(CardPageID);
+        END;
       END;
       EXIT(0);
     END;
@@ -480,6 +486,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetDefaultLookupPageID@24(TableID@1000 : Integer;VAR PageID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnConditionalCardPageIDNotFound@25(RecordRef@1000 : RecordRef;VAR CardPageID@1001 : Integer);
     BEGIN
     END;
 

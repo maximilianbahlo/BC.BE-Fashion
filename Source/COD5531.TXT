@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
       CalcItemAvailability@1001 : Codeunit 5530;
       RecRef@1010 : RecordRef;
       PageLineNo@1000 : Integer;
-      Text0000@1002 : TextConst 'DEU="Unzulässige Einheitenherkunftsart = %1, Herkunftsunterart = %2.";ENU="Illegal Entity Source Type = %1, Source Subtype = %2."';
+      UnsupportedEntitySourceErr@1002 : TextConst '@@@="%1 = source type, %2 = source subtype";DEU="Nicht unterstützte Einheitenherkunftsart = %1, Herkunftsunterart = %2.";ENU="Unsupported Entity Source Type = %1, Source Subtype = %2."';
       Text0032@1013 : TextConst 'DEU=Aktueller Lagerbestand;ENU=Current Qty. on Hand';
       Text0036@1012 : TextConst 'DEU=Verkauf %1;ENU=Sales %1';
       Text0038@1011 : TextConst 'DEU=Einkauf %1;ENU=Purchase %1';
@@ -122,6 +122,7 @@
       SourceBatchName@1004 : Code[10];
       SourceProdOrderLine@1003 : Integer;
       SourceRefNo@1002 : Integer;
+      IsHandled@1008 : Boolean;
     BEGIN
       InventoryPageData.INIT;
 
@@ -165,8 +166,11 @@
             TransferAssemblyHeader(FromInvtEventBuf,InventoryPageData,SourceSubtype,SourceID);
           DATABASE::"Assembly Line":
             TransferAssemblyLine(FromInvtEventBuf,InventoryPageData,SourceSubtype,SourceID,SourceRefNo);
-          ELSE
-            ERROR(Text0000,SourceType,SourceSubtype);
+          ELSE BEGIN
+            OnTransferToPeriodDetailsElseCase(InventoryPageData,FromInvtEventBuf,IsHandled);
+            IF NOT IsHandled THEN
+              ERROR(UnsupportedEntitySourceErr,SourceType,SourceSubtype);
+          END;
         END;
       END;
     END;
@@ -218,7 +222,7 @@
               InventoryPageData."Reserved Receipt" := "Reserved Quantity (Base)";
             END;
           ELSE
-            ERROR(Text0000,SourceType,SourceSubtype);
+            ERROR(UnsupportedEntitySourceErr,SourceType,SourceSubtype);
         END;
       END;
     END;
@@ -252,7 +256,7 @@
               InventoryPageData."Reserved Requirement" := "Reserved Quantity (Base)";
             END;
           ELSE
-            ERROR(Text0000,SourceType,SourceSubtype);
+            ERROR(UnsupportedEntitySourceErr,SourceType,SourceSubtype);
         END;
       END;
     END;
@@ -297,7 +301,7 @@
               InventoryPageData."Reserved Receipt" := "Reserved Quantity (Base)";
             END;
           ELSE
-            ERROR(Text0000,SourceType,SourceSubtype);
+            ERROR(UnsupportedEntitySourceErr,SourceType,SourceSubtype);
         END;
       END;
     END;
@@ -485,6 +489,8 @@
         PeriodInvtPageData."Remaining Forecast" += "Remaining Forecast";
         PeriodInvtPageData."Action Message Qty." += "Action Message Qty.";
       END;
+
+      OnAfterUpdatePeriodTotals(PeriodInvtPageData,DetailInvtPageData);
     END;
 
     LOCAL PROCEDURE UpdateInventory@25(VAR InvtPageData@1001 : Record 5531;VAR InvtEventBuf@1000 : Record 5530);
@@ -525,7 +531,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdatePeriodTotals@14(VAR PeriodInvtPageData@1000 : Record 5531;DetailInvtPageData@1001 : Record 5531);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnDetailsForPeriodEntryOnBeforeInvtPageDataInsert@11(VAR InventoryPageData@1000 : Record 5531;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferToPeriodDetailsElseCase@26(VAR InventoryPageData@1000 : Record 5531;InventoryEventBuffer@1001 : Record 5530;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

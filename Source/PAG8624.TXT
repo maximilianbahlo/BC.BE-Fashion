@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
                            ConfigPackageManagement@1000 : Codeunit 8611;
                          BEGIN
                            ChangeTableRelationEnabled := ConfigPackageManagement.IsFieldMultiRelation("Table ID","Field ID");
+                           IF ChangeTableRelationEnabled AND NOT CurrPage.EDITABLE THEN
+                             ChangeTableRelationEnabled := CurrPage.EDITABLE;
                          END;
 
     ActionList=ACTIONS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN7.04;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -150,12 +150,12 @@
                                                    NotBlank=Yes }
     { 5875;   ;Phys. Invt. Order Nos.;Code20      ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5875=R;
-                                                   CaptionML=[DEU=Inventurauftrag Nummern;
+                                                   CaptionML=[DEU=Nummern für physischen Lagerauftrag;
                                                               ENU=Phys. Invt. Order Nos.] }
     { 5876;   ;Posted Phys. Invt. Order Nos.;Code20;
                                                    TableRelation="No. Series";
                                                    AccessByPermission=TableData 5875=R;
-                                                   CaptionML=[DEU=Geb. Inventurauftrag Nummern;
+                                                   CaptionML=[DEU=Nummern für gebuchten physischen Lagerauftrag;
                                                               ENU=Posted Phys. Invt. Order Nos.] }
     { 7101;   ;Item Group Dimension Code;Code20   ;TableRelation=Dimension;
                                                    CaptionML=[DEU=Artikelgruppen-Dimensionscode;
@@ -192,19 +192,13 @@
     { 5005350;;Phys. Inv. Order Nos.;Code20       ;TableRelation="No. Series";
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
-                                                   CaptionML=[DEU=Inventurauftrag Nummern;
+                                                   CaptionML=[DEU=Nummern physischer Inventuraufträge;
                                                               ENU=Phys. Inv. Order Nos.] }
     { 5005352;;Posted Phys. Inv. Order Nos.;Code20;TableRelation="No. Series";
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
-                                                   CaptionML=[DEU=Geb. Inventurauftrag Nummern;
+                                                   CaptionML=[DEU=Nummern der gebuchten physischen Inventuraufträge;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
-    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
-                                                              ENU=Logo Position on Documents];
-                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
-                                                                    ENU=No Logo,Left,Center,Right];
-                                                   OptionString=No Logo,Left,Center,Right;
-                                                   Description=FN }
   }
   KEYS
   {

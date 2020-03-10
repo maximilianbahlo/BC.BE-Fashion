@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -268,6 +268,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Processing Order";
                 Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Dimensionen in Spalten angezeigt werden sollen. Bei Auswahl von "Nein" werden die Dimensionen in keinem Format angezeigt.;
+                           ENU=Specifies whether dimensions should be displayed in columns. If you select No, then the dimensions are not displayed in any format.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Dimensions as Columns" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Codeunit-Trigger, die sich auf Tabellen beziehen, während des Konfigurationsprozesses übersprungen werden sollen.;

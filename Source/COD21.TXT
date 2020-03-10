@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.04.19;
-    Time=10:55:46;
-    Version List=NAVW114.00,FN11.02;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
       Item@1001 : Record 27;
       GenJnlPostPreview@1002 : Codeunit 19;
       UserSetupManagement@1003 : Codeunit 5700;
+      IsHandled@1006 : Boolean;
     BEGIN
       GLSetup.GET;
       InvtSetup.GET;
@@ -78,22 +79,25 @@
 
         TESTFIELD("Gen. Prod. Posting Group");
 
-        IF InvtSetup."Location Mandatory" AND
-           ("Value Entry Type" = "Value Entry Type"::"Direct Cost") AND
-           (Quantity <> 0) AND
-           NOT Adjustment
-        THEN BEGIN
-          IF (Type <> Type::Resource) AND (Item.Type = Item.Type::Inventory) AND
-             (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Shipment"))
-          THEN
-            TESTFIELD("Location Code");
-          IF ("Entry Type" = "Entry Type"::Transfer) AND
-             (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Receipt"))
-          THEN
-            TESTFIELD("New Location Code")
-          ELSE
-            TESTFIELD("New Location Code",'');
-        END;
+        IsHandled := FALSE;
+        OnBeforeCheckLocation(ItemJnlLine,IsHandled);
+        IF NOT IsHandled THEN
+          IF InvtSetup."Location Mandatory" AND
+             ("Value Entry Type" = "Value Entry Type"::"Direct Cost") AND
+             (Quantity <> 0) AND
+             NOT Adjustment
+          THEN BEGIN
+            IF (Type <> Type::Resource) AND (Item.Type = Item.Type::Inventory) AND
+               (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Shipment"))
+            THEN
+              TESTFIELD("Location Code");
+            IF ("Entry Type" = "Entry Type"::Transfer) AND
+               (NOT "Direct Transfer" OR ("Document Type" = "Document Type"::"Transfer Receipt"))
+            THEN
+              TESTFIELD("New Location Code")
+            ELSE
+              TESTFIELD("New Location Code",'');
+          END;
 
         IF (("Entry Type" <> "Entry Type"::Transfer) OR ("Order Type" <> "Order Type"::Transfer)) AND
            NOT Adjustment
@@ -396,14 +400,12 @@
     VAR
       TableID@1002 : ARRAY [10] OF Integer;
       No@1001 : ARRAY [10] OF Code[20];
-      "##FN"@5079200 : Integer;
-      CheckDone@5079201 : Boolean;
+      IsHandled@1003 : Boolean;
     BEGIN
-      // beterna SKe 15.04.2019 ... FN Event
-      OnBeforeCheckDimensions(ItemJnlLine,CalledFromAdjustment,CheckDone);
-      IF CheckDone THEN
+      IsHandled := FALSE;
+      OnBeforeCheckDimensions(ItemJnlLine,CalledFromAdjustment,IsHandled);
+      IF IsHandled THEN
         EXIT;
-      // ... beterna SKe 15.04.2019
 
       WITH ItemJnlLine DO
         IF NOT IsValueEntryForDeletedItem AND NOT Correction AND NOT CalledFromAdjustment THEN BEGIN
@@ -490,17 +492,18 @@
     BEGIN
     END;
 
-    LOCAL PROCEDURE "## FN"@5079201();
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeCheckDimensions@17(VAR ItemJournalLine@1001 : Record 83;CalledFromAdjustment@5079200 : Boolean;VAR CheckDone@1000 : Boolean);
-    BEGIN
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckBins@13(VAR ItemJournalLine@1001 : Record 83;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDimensions@12(VAR ItemJournalLine@1000 : Record 83;CalledFromAdjustment@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckLocation@14(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -510,13 +513,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
-      beterna PhK 20.04.18 #1040 wie im Ticket vermerkt. MOD CheckDimensions
-      beterna SKe 03.04.2019 #11588 #11587 Fashion Check Mgt. in Event ausgelagert.
-      beterna SKe 09.04.2019 KONSI-Code entfernt (EPIC #12679).
-    }
     END.
   }
 }

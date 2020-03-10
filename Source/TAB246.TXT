@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN8.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -94,7 +94,12 @@
                                                                     ENU=" ,G/L Account,Item"];
                                                    OptionString=[ ,G/L Account,Item] }
     { 5   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(G/L Account)) "G/L Account"
-                                                                 ELSE IF (Type=CONST(Item)) Item WHERE (Type=CONST(Inventory));
+                                                                 ELSE IF (Type=CONST(Item),
+                                                                          Worksheet Template Name=FILTER(<>''),
+                                                                          Journal Batch Name=FILTER(<>'')) Item WHERE (Type=CONST(Inventory))
+                                                                          ELSE IF (Type=CONST(Item),
+                                                                                   Worksheet Template Name=CONST(''),
+                                                                                   Journal Batch Name=CONST('')) Item;
                                                    OnValidate=BEGIN
                                                                 CheckActionMessageNew;
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
@@ -307,6 +312,7 @@
     { 17  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    OnValidate=VAR
                                                                 ItemVend@1001 : Record 99;
+                                                                ShouldGetDefaultBin@1000 : Boolean;
                                                               BEGIN
                                                                 ValidateLocationChange;
                                                                 CheckActionMessageNew;
@@ -318,7 +324,9 @@
                                                                   IF "Location Code" <> xRec."Location Code" THEN
                                                                     IF ("Location Code" <> '') AND ("No." <> '') AND NOT IsDropShipment THEN BEGIN
                                                                       GetLocation("Location Code");
-                                                                      IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
+                                                                      ShouldGetDefaultBin := Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick";
+                                                                      OnValidateLocationCodeOnBeforeGetDefaultBin(Rec,ShouldGetDefaultBin);
+                                                                      IF ShouldGetDefaultBin THEN
                                                                         WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code");
                                                                     END;
                                                                   IF ItemVend.GET("Vendor No.","No.","Variant Code") THEN
@@ -350,13 +358,8 @@
 
                                                    CaptionML=[DEU=Bestelldatum;
                                                               ENU=Order Date] }
-    { 22  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 22  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 23  ;   ;Sales Order No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
                                                    OnValidate=BEGIN
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
@@ -484,7 +487,7 @@
     { 5402;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
                                                    OnValidate=VAR
                                                                 ItemVend@1001 : Record 99;
-                                                                ItemVariant_LT@1117300000 : Record 5401;
+                                                                ShouldGetDefaultBin@1000 : Boolean;
                                                               BEGIN
                                                                 IF "Variant Code" <> '' THEN
                                                                   TESTFIELD(Type,Type::Item);
@@ -502,22 +505,14 @@
                                                                     "Bin Code" := '';
                                                                     IF ("Location Code" <> '') AND ("No." <> '') THEN BEGIN
                                                                       GetLocation("Location Code");
-                                                                      IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
-                                                                        WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code")
+                                                                      ShouldGetDefaultBin := Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick";
+                                                                      OnBeforeGetDefaultBin(Rec,ShouldGetDefaultBin);
+                                                                      IF ShouldGetDefaultBin THEN
+                                                                        WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code");
                                                                     END;
                                                                   END;
                                                                   IF ItemVend.GET("Vendor No.","No.","Variant Code") THEN
                                                                     "Vendor Item No." := ItemVend."Vendor Item No.";
-
-                                                                // Fashion...
-                                                                ItemVariant_LT.GET("No.","Variant Code");
-                                                                VALIDATE(Colour,ItemVariant_LT.Colour);
-                                                                VALIDATE("Size Run",ItemVariant_LT."Size Run");
-                                                                VALIDATE(Size,ItemVariant_LT.Size);
-                                                                IF ("Ident Numbers Type" = "Ident Numbers Type"::EAN) AND ("EAN-Code" = '') THEN
-                                                                  GetEANCode_FN();
-                                                                // ...Fashion
-
                                                                 END ELSE
                                                                   VALIDATE("No.");
                                                               END;
@@ -566,7 +561,7 @@
                                                                   "Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code");
                                                                   IF "Unit of Measure Code" <> '' THEN BEGIN
                                                                     "Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code");
-                                                                    "Unit Cost" := ROUND(Item."Unit Cost" * "Qty. per Unit of Measure",0.00001);
+                                                                    "Unit Cost" := ROUND(Item."Unit Cost" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                                   END ELSE
                                                                     "Qty. per Unit of Measure" := 1;
                                                                 END ELSE
@@ -605,7 +600,7 @@
                                                               ENU=Reserved Qty. (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
+    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Bedarfsart;
                                                               ENU=Demand Type];
                                                    Editable=No }
@@ -769,84 +764,6 @@
                                                    CaptionML=[DEU=Rahmenbestellung vorhanden;
                                                               ENU=Blanket Purch. Order Exists];
                                                    Editable=No }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF ("No."<>'') THEN BEGIN
-                                                                  GetItem();
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079205;;Size Run            ;Code10        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) "Size Runs Total";
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) Colour;
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079217;;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(No.));
-                                                   CaptionML=[DEU=Lotcode;
-                                                              ENU=Lot Code];
-                                                   Description=FN }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation="Item Identifier".Code WHERE (Item No.=FIELD(No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN }
     { 99000750;;Routing No.        ;Code20        ;TableRelation="Routing Header";
                                                    OnValidate=VAR
                                                                 RoutingHeader@1001 : Record 99000763;
@@ -1428,7 +1345,7 @@
     BEGIN
       IF "Prod. Order No." = '' THEN
         TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CopyFromGLAcc@73();
@@ -1442,9 +1359,6 @@
     END;
 
     LOCAL PROCEDURE CopyFromItem@78();
-    VAR
-      SizeRunAssi_LT@5079201 : Record 5079206;
-      ColourAssi_LT@5079200 : Record 5079216;
     BEGIN
       GetItem;
       OnBeforeCopyFromItem(Rec,Item,xRec,CurrFieldNo);
@@ -1470,20 +1384,6 @@
       "Accept Action Message" := TRUE;
       GetDirectCost(FIELDNO("No."));
       SetFromBinCode;
-      // beterna CLI 22.05.19...
-      // Fashion...
-      VALIDATE("Ident Numbers Type",Item."Ident Numbers Type");
-      "Item Category Code":=Item."Item Category Code";
-      SizeRunAssi_LT.RESET;
-      SizeRunAssi_LT.SETRANGE("Item No.","No.");
-      IF SizeRunAssi_LT.FIND('-') AND (SizeRunAssi_LT.NEXT = 0) THEN
-        VALIDATE("Size Run",SizeRunAssi_LT."Size Run");
-      ColourAssi_LT.RESET;
-      ColourAssi_LT.SETRANGE("Item No.","No.");
-      IF ColourAssi_LT.FIND('-') AND (ColourAssi_LT.NEXT = 0) THEN
-        VALIDATE(Colour,ColourAssi_LT."Colour Code");
-      // ...Fashion
-      // ...beterna CLI 22.05.19
 
       OnAfterCopyFromItem(Rec,Item);
     END;
@@ -1610,15 +1510,18 @@
         GetItem;
         Description := Item.Description;
         "Description 2" := Item."Description 2";
+        OnUpdateDescriptionFromItem(Rec,Item);
       END ELSE BEGIN
         ItemVariant.GET("No.","Variant Code");
         Description := ItemVariant.Description;
         "Description 2" := ItemVariant."Description 2";
+        OnUpdateDescriptionFromItemVariant(Rec,ItemVariant);
       END;
 
       IF SalesLine.GET(SalesLine."Document Type"::Order,"Sales Order No.","Sales Order Line No.") THEN BEGIN
         Description := SalesLine.Description;
         "Description 2" := SalesLine."Description 2";
+        OnUpdateDescriptionFromSalesLine(Rec,SalesLine);
       END;
 
       IF "Vendor No." <> '' THEN
@@ -1631,6 +1534,7 @@
             IF ItemTranslation.GET("No.","Variant Code",Vend."Language Code") THEN BEGIN
               Description := ItemTranslation.Description;
               "Description 2" := ItemTranslation."Description 2";
+              OnUpdateDescriptionFromItemTranslation(Rec,ItemTranslation);
             END;
         END;
     END;
@@ -2340,6 +2244,7 @@
           BEGIN
             IF RoutingLineExists THEN
               EXIT;
+
             IF LeadTime = '' THEN
               LeadTime := LeadTimeMgt.ManufacturingLeadTime("No.","Location Code","Variant Code");
           END;
@@ -2494,14 +2399,14 @@
       IF "Qty. per Unit of Measure" = 0 THEN
         "Qty. per Unit of Measure" := 1;
 
-      "Demand Quantity" := ROUND(DemandQtyBase / "Qty. per Unit of Measure",0.00001);
+      "Demand Quantity" := ROUND(DemandQtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       "Demand Quantity (Base)" := DemandQtyBase;
-      "Needed Quantity" := ROUND(NeededQtyBase / "Qty. per Unit of Measure",0.00001);
+      "Needed Quantity" := ROUND(NeededQtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       IF "Needed Quantity" < NeededQtyBase / "Qty. per Unit of Measure" THEN
-        "Needed Quantity" := ROUND(NeededQtyBase / "Qty. per Unit of Measure",0.00001,'>');
+        "Needed Quantity" := ROUND(NeededQtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision,'>');
       "Needed Quantity (Base)" := NeededQtyBase;
       "Demand Qty. Available" :=
-        ROUND((DemandQtyBase - NeededQtyBase) / "Qty. per Unit of Measure",0.00001);
+        ROUND((DemandQtyBase - NeededQtyBase) / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       VALIDATE(Quantity,"Needed Quantity");
     END;
 
@@ -2771,7 +2676,15 @@
     END;
 
     LOCAL PROCEDURE SetFromBinCode@62();
+    VAR
+      IsHandled@1000 : Boolean;
+      ShouldGetDefaultBin@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetFromBinCode(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF ("Location Code" <> '') AND ("No." <> '') THEN BEGIN
         GetLocation("Location Code");
         CASE "Ref. Order Type" OF
@@ -2786,8 +2699,10 @@
             IF "Bin Code" = '' THEN
               "Bin Code" := Location."From-Assembly Bin Code";
         END;
-        IF ("Bin Code" = '') AND Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
-          WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code")
+        ShouldGetDefaultBin := ("Bin Code" = '') AND Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick";
+        OnBeforeGetDefaultBin(Rec,ShouldGetDefaultBin);
+        IF ShouldGetDefaultBin THEN
+          WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code");
       END;
     END;
 
@@ -2797,7 +2712,8 @@
       SourceDropShipment := NewDropShipment;
     END;
 
-    LOCAL PROCEDURE IsDropShipment@59() : Boolean;
+    [External]
+    PROCEDURE IsDropShipment@59() : Boolean;
     VAR
       SalesLine@1000 : Record 37;
     BEGIN
@@ -2813,16 +2729,22 @@
     LOCAL PROCEDURE GetLocationCode@75();
     VAR
       Vend@1000 : Record 23;
+      IsHandled@1001 : Boolean;
     BEGIN
-      IF IsLocationCodeAlterable THEN BEGIN
-        IF NOT IsDropShipmentOrSpecialOrder THEN
-          IF "Vendor No." <> '' THEN BEGIN
-            Vend.GET("Vendor No.");
-            IF Vend."Location Code" <> '' THEN
-              "Location Code" := Vend."Location Code";
-          END ELSE
-            "Location Code" := '';
-      END;
+      IF NOT IsLocationCodeAlterable OR IsDropShipmentOrSpecialOrder THEN
+        EXIT;
+
+      IsHandled := FALSE;
+      OnGetLocationCodeOnBeforeUpdate(Rec,CurrFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF "Vendor No." <> '' THEN BEGIN
+        Vend.GET("Vendor No.");
+        IF Vend."Location Code" <> '' THEN
+          "Location Code" := Vend."Location Code";
+      END ELSE
+        "Location Code" := '';
     END;
 
     LOCAL PROCEDURE IsDropShipmentOrSpecialOrder@76() : Boolean;
@@ -2873,89 +2795,6 @@
       END;
 
       EXIT(FALSE);
-    END;
-
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE GetVariant_FN@5079201(VAR ReqLine_PT@5079203 : Record 246);
-    VAR
-      Variant_LT@5079200 : Record 5401;
-    BEGIN
-      // Fashion...
-      IF (ReqLine_PT."Ident Numbers Type" <> ReqLine_PT."Ident Numbers Type"::Default) THEN BEGIN
-        IF ReqLine_PT."No." <> '' THEN
-          IF (ReqLine_PT.Colour = '') OR (ReqLine_PT."Size Run" = '') OR (ReqLine_PT.Size = '') THEN BEGIN
-            IF ReqLine_PT."Variant Code" <> '' THEN
-              ReqLine_PT."Variant Code" := '';
-          END ELSE BEGIN
-            IF ReqLine_PT."Variant Code" <> '' THEN BEGIN
-              Variant_LT.GET("No.",ReqLine_PT."Variant Code");
-              ReqLine_PT.TESTFIELD(Colour,Variant_LT.Colour);
-              ReqLine_PT.TESTFIELD("Size Run",Variant_LT."Size Run");
-              ReqLine_PT.TESTFIELD(Size,Variant_LT.Size);
-            END ELSE BEGIN
-              Variant_LT.SETRANGE("Item No.",ReqLine_PT."No.");
-              Variant_LT.SETRANGE(Colour,ReqLine_PT.Colour);
-              Variant_LT.SETRANGE("Size Run",ReqLine_PT."Size Run");
-              Variant_LT.SETRANGE(Size,ReqLine_PT.Size);
-              Variant_LT.FINDFIRST;
-              ReqLine_PT."Variant Code" := Variant_LT.Code;
-            END;
-          END;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckChangeOK_FN@5079202();
-    VAR
-      Text001_L@5079200 : TextConst 'DEU=Änderung der Attribute ist nicht mehr erlaubt.;ENU=Changing Attributes not allowed.';
-    BEGIN
-      // Fashion...
-      IF ("Finished Quantity"<>0) THEN BEGIN
-        IF (Colour <> xRec.Colour) OR ("Size Run" <> xRec."Size Run") OR (Size <> xRec.Size) THEN
-          ERROR(Text001_L);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetEANValues_FN@5079203(EANNo_P@5079200 : Code[20];VAR ReqLine_PT@5079204 : Record 246);
-    VAR
-      EANCard_LT@5079203 : Record 5079220;
-    BEGIN
-      // Fashion...
-      IF EANCard_LT.GET(EANNo_P) THEN BEGIN
-        WITH ReqLine_PT DO BEGIN
-          "No." := EANCard_LT."Item No.";
-          VALIDATE("No.");
-          "EAN-Code" := EANNo_P;
-          Colour := EANCard_LT."Colour Code";  // BEDAV USC 15.10.15
-          "Size Run" := EANCard_LT."Size Run";
-          Size := EANCard_LT.Size     ;
-          "Unit Cost" := EANCard_LT."Unit Cost (LCY)";
-          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-        END;
-        VALIDATE(Size);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetEANCode_FN@5079204();
-    VAR
-      EAN_LT@5079200 : Record 5079220;
-    BEGIN
-      // Fashion...
-      EAN_LT.SETCURRENTKEY("Item No.");
-      EAN_LT.SETRANGE("Item No.","No.");
-      EAN_LT.SETRANGE("Size Run","Size Run");
-      EAN_LT.SETRANGE(Size,Size);
-      EAN_LT.SETRANGE("Colour Code",Colour);  // BEDAV USC 15.10.15
-      EAN_LT.SETRANGE("Vendor No.","Vendor No.");
-      IF EAN_LT.FINDFIRST THEN BEGIN
-        "EAN-Code" := EAN_LT.Code;
-      END;
-      // ...Fashion
     END;
 
     LOCAL PROCEDURE SetReplenishmentSystemFromPurchase@79(StockkeepingUnit@1000 : Record 5700);
@@ -3172,6 +3011,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetDefaultBin@103(VAR RequisitionLine@1000 : Record 246;VAR ShouldGetDefaultBin@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetDirectCost@3(VAR ReqLine@1000 : Record 246;xReqLine@1001 : Record 246;CalledByFieldNo@1002 : Integer;FieldNo@1003 : Integer;Subcontracting@1005 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
@@ -3182,16 +3026,46 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSetFromBinCode@100(VAR RequisitionLine@1000 : Record 246;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetLocationCodeOnBeforeUpdate@102(VAR RequisitionLine@1000 : Record 246;CurrentFieldNo@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateDescriptionFromItem@97(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateDescriptionFromItemVariant@98(VAR RequisitionLine@1000 : Record 246;ItemVariant@1001 : Record 5401);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateDescriptionFromItemTranslation@101(VAR RequisitionLine@1000 : Record 246;ItemTranslation@1001 : Record 30);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateDescriptionFromSalesLine@99(VAR RequisitionLine@1000 : Record 246;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateLocationCodeOnBeforeGetDefaultBin@95(RequisitionLine@1000 : Record 246;VAR ShouldGetDefaultBin@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnValidateQuantityOnBeforeUnitCost@82(VAR RequisitionLine@1000 : Record 246;CallingFieldNo@1001 : Integer);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      beterna CLI 22.05.19 Upgrade BC140RTM: - Code aus Validate-Trigger von Feld "No." in Fkt. CopyFromItem ausgelagert
-    }
     END.
   }
 }

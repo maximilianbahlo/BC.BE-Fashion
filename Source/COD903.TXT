@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -33,7 +33,8 @@
               AssemblyLine.SETRANGE(Type,AssemblyLine.Type::Item);
               IF AssemblyLine.FINDSET THEN
                 REPEAT
-                  AssemblyLine.TESTFIELD("Location Code");
+                  IF AssemblyLine.IsInventoriableItem THEN
+                    AssemblyLine.TESTFIELD("Location Code");
                 UNTIL AssemblyLine.NEXT = 0;
             END;
 

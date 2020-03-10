@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -155,6 +155,8 @@
             COPYSTREAM(OutStr,InStr);
             CustomReportLayout.SetLayoutBlob(TempBlob);
           END;
+        ELSE
+          OnInitBuiltInLayout(CustomReportLayout,ReportID,LayoutType);
       END;
 
       CustomReportLayout.SetDefaultCustomXmlPart;
@@ -227,6 +229,7 @@
       Description := COPYSTR(STRSUBSTNO(CopyOfTxt,Description),1,MAXSTRLEN(Description));
       Code := GetDefaultCode("Report ID");
       "Built-In" := FALSE;
+      OnCopyRecordOnBeforeInsertLayout(Rec,CustomReportLayout);
       INSERT(TRUE);
 
       IF CustomReportLayout."Built-In" THEN BEGIN
@@ -267,6 +270,8 @@
             FileFilterTxt := FileFilterRdlcTxt;
           END;
       END;
+
+      OnImportLayoutSetFileFilter(Rec,FileFilterTxt);
       FileName := FileMgt.BLOBImportWithFilter(TempBlob,ImportTxt,DefaultFileName,FileFilterTxt,FileFilterTxt);
       IF FileName = '' THEN
         EXIT;
@@ -308,6 +313,8 @@
             ErrorMessage := DocumentReportMgt.TryUpdateRdlcLayout("Report ID",DocumentInStream,DocumentOutStream,'',XmlPart,FALSE);
           END;
       END;
+
+      OnImportLayoutBlob(Rec,TempBlob,FileExtension,XmlPart,DocumentOutStream);
 
       SetLayoutBlob(OutputTempBlob);
 
@@ -477,13 +484,15 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetFileExtension@12() : Text[4];
+    LOCAL PROCEDURE GetFileExtension@12() FileExt : Text[4];
     BEGIN
       CASE Type OF
         Type::Word:
-          EXIT('docx');
+          FileExt := 'docx';
         Type::RDLC:
-          EXIT('rdl');
+          FileExt := 'rdl';
+        ELSE
+          OnGetFileExtension(Rec,FileExt);
       END;
     END;
 
@@ -931,6 +940,31 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterReportGetCustomRdlc@27(ReportId@1001 : Integer;VAR RdlcText@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyRecordOnBeforeInsertLayout@43(VAR ToCustomReportLayout@1000 : Record 9650;FromCustomReportLayout@1001 : Record 9650);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetFileExtension@31(CustomReportLayout@1000 : Record 9650;VAR FileExt@1001 : Text[4]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnImportLayoutBlob@41(CustomReportLayout@1002 : Record 9650;VAR TempBlob@1000 : TEMPORARY Record 99008535;FileExtension@1001 : Text[30];XmlPart@1003 : Text;DocumentOutStream@1004 : OutStream);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnImportLayoutSetFileFilter@36(CustomReportLayout@1000 : Record 9650;VAR FileFilterTxt@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitBuiltInLayout@38(VAR CustomReportLayout@1000 : Record 9650;ReportID@1001 : Integer;LayoutType@1002 : Option);
     BEGIN
     END;
 

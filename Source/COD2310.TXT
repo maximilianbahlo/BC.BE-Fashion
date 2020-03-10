@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -88,8 +88,8 @@
       IF UserInput = '' THEN
         EXIT('');
 
-      IF CountryRegion.GET(COPYSTR(UPPERCASE(UserInput),1,10)) THEN
-        EXIT(COPYSTR(UPPERCASE(UserInput),1,10));
+      IF CountryRegion.GET(COPYSTR(UPPERCASE(UserInput),1,MAXSTRLEN(CountryRegion.Code))) THEN
+        EXIT(CountryRegion.Code);
 
       CountryRegion.SETFILTER(
         Name,
@@ -289,6 +289,7 @@
         IF (SalesHeader."Sell-to Customer No." <> '') AND Customer.WRITEPERMISSION THEN
           IF Customer.GET(SalesHeader."Sell-to Customer No.") THEN
             IF CustomerEmail <> Customer."E-Mail" THEN BEGIN
+              Customer.SetForceUpdateContact(TRUE);
               Customer."E-Mail" := CustomerEmail;
               Customer.MODIFY(TRUE);
             END;
@@ -304,6 +305,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer.Address = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer.Address := Address;
             Customer.MODIFY(TRUE);
           END;
@@ -319,6 +321,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer."Address 2" = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer."Address 2" := Address2;
             Customer.MODIFY(TRUE);
           END;
@@ -334,6 +337,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer.City = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer.City := City;
             Customer.MODIFY(TRUE);
           END;
@@ -349,6 +353,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer."Post Code" = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer."Post Code" := PostCode;
             Customer.MODIFY(TRUE);
           END;
@@ -364,6 +369,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer.County = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer.County := County;
             Customer.MODIFY(TRUE);
           END;
@@ -379,6 +385,7 @@
         Customer.LOCKTABLE;
         IF Customer.WRITEPERMISSION AND Customer.GET(CustomerNo) THEN
           IF Customer."Country/Region Code" = '' THEN BEGIN
+            Customer.SetForceUpdateContact(TRUE);
             Customer."Country/Region Code" := CountryCode;
             Customer.MODIFY(TRUE);
           END;
@@ -826,8 +833,12 @@
     BEGIN
       TempUOM.CreateListInCurrentLanguage(TempUOM);
       IF NOT TryFindUnitOfMeasure(TempUOM,SalesLine."Unit of Measure") THEN BEGIN
-        CreateUnitOfMeasure(SalesLine."Unit of Measure Code",SalesLine."Unit of Measure");
-        TempUOM.Code := SalesLine."Unit of Measure Code";
+        TempUOM.Code := CreateUnitOfMeasure(
+            COPYSTR(SalesLine."Unit of Measure",1,MAXSTRLEN(SalesLine."Unit of Measure Code")),
+            SalesLine."Unit of Measure");
+
+        IF TempUOM.Code = '' THEN
+          ERROR('');
       END;
 
       IF Item.WRITEPERMISSION THEN
@@ -847,17 +858,19 @@
     END;
 
     [External]
-    PROCEDURE CreateUnitOfMeasure@32(CodeToSet@1000 : Code[10];DescriptionToSet@1001 : Text[50]);
+    PROCEDURE CreateUnitOfMeasure@32(CodeToSet@1000 : Code[10];DescriptionToSet@1001 : Text[50]) : Code[10];
     VAR
       UOM@1002 : Record 204;
     BEGIN
       IF UOM.GET(CodeToSet) THEN
-        EXIT;
+        EXIT(UOM.Code);
 
       UOM.INIT;
       UOM.VALIDATE(Code,CodeToSet);
       UOM.VALIDATE(Description,DescriptionToSet);
       UOM.INSERT(TRUE);
+
+      EXIT(UOM.Code);
     END;
 
     [TryFunction]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -21,6 +21,11 @@
       CreateWrkBkFailedErr@1002 : TextConst 'DEU=Die Excel-Arbeitsmappe konnte nicht erstellt werden.;ENU=Could not create the Excel workbook.';
       OpenWrkBkFailedErr@1003 : TextConst 'DEU=Die Excel-Arbeitsmappe konnte nicht geöffnet werden.;ENU=Could not open the Excel workbook.';
       MissingXMLMapErr@1005 : TextConst 'DEU=Die Excel-Arbeitsmappe muss eine XML-Zuordnung enthalten.;ENU=The Excel workbook must contain an XML map.';
+      VmlShapeAnchorTxt@1007 : TextConst '@@@={Locked};DEU=%1,15,%2,10,%3,31,%4,9;ENU=%1,15,%2,10,%3,31,%4,9';
+      CommentVmlShapeXmlTxt@1006 : TextConst
+        '@@@={Locked}',
+        'DEU="<v:shape id=""%1"" type=""#_x0000_t202"" style=''position:absolute;  margin-left:59.25pt;margin-top:1.5pt;width:96pt;height:55.5pt;z-index:1;  visibility:hidden'' fillcolor=""#ffffe1"" o:insetmode=""auto""><v:fill color2=""#ffffe1""/><v:shadow color=""black"" obscured=""t""/><v:path o:connecttype=""none""/><v:textbox style=''mso-direction-alt:auto''><div style=''text-align:left''/></v:textbox><x:ClientData ObjectType=""Note""><x:MoveWithCells/><x:SizeWithCells/><x:Anchor>%2</x:Anchor><x:AutoFill>False</x:AutoFill><x:Row>%3</x:Row><x:Column>%4</x:Column></x:ClientData></v:shape>"',
+        'ENU="<v:shape id=""%1"" type=""#_x0000_t202"" style=''position:absolute;  margin-left:59.25pt;margin-top:1.5pt;width:96pt;height:55.5pt;z-index:1;  visibility:hidden'' fillcolor=""#ffffe1"" o:insetmode=""auto""><v:fill color2=""#ffffe1""/><v:shadow color=""black"" obscured=""t""/><v:path o:connecttype=""none""/><v:textbox style=''mso-direction-alt:auto''><div style=''text-align:left''/></v:textbox><x:ClientData ObjectType=""Note""><x:MoveWithCells/><x:SizeWithCells/><x:Anchor>%2</x:Anchor><x:AutoFill>False</x:AutoFill><x:Row>%3</x:Row><x:Column>%4</x:Column></x:ClientData></v:shape>"';
 
     PROCEDURE AddAndInitializeCommentsPart@45(WorksheetWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";VAR VmlDrawingPart@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.VmlDrawingPart");
     VAR
@@ -544,6 +549,23 @@
             RowsCount + 4,GetXLColumnID(ColumnsCount + 1),DataRow.Item(ColumnsCount),
             WrkShtWriter.DefaultCellDecorator);
       END;
+    END;
+
+    PROCEDURE CreateCommentVmlShapeXml@57(ColId@1000 : Integer;RowId@1001 : Integer) CommentShape : Text;
+    VAR
+      Guid@1002 : GUID;
+      Anchor@1003 : Text;
+    BEGIN
+      Guid := CREATEGUID;
+
+      Anchor := CreateCommentVmlAnchor(ColId,RowId);
+
+      CommentShape := STRSUBSTNO(CommentVmlShapeXmlTxt,Guid,Anchor,RowId - 1,ColId - 1);
+    END;
+
+    LOCAL PROCEDURE CreateCommentVmlAnchor@14(ColId@1000 : Integer;RowId@1001 : Integer) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO(VmlShapeAnchorTxt,ColId,RowId - 2,ColId + 2,RowId + 5));
     END;
 
     BEGIN

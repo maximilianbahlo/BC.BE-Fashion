@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -149,6 +149,8 @@
                                                                 GetLine;
                                                                 IF (ProdOrderLine."Routing Type" = ProdOrderLine."Routing Type"::Serial) OR (xRec."No." <> '') THEN
                                                                   CalcStartingEndingDates(Direction::Forward);
+
+                                                                OnAfterValidateNo(Rec,xRec,ProdOrderLine);
                                                               END;
 
                                                    CaptionML=[DEU=Nr.;
@@ -544,24 +546,21 @@
   KEYS
   {
     {    ;Status,Prod. Order No.,Routing Reference No.,Routing No.,Operation No.;
-                                                   SumIndexFields=Expected Operation Cost Amt.,Expected Capacity Need,Expected Capacity Ovhd. Cost;
                                                    Clustered=Yes }
-    {    ;Prod. Order No.,Routing Reference No.,Status,Routing No.,Operation No.;
-                                                   MaintainSIFTIndex=No }
+    {    ;Prod. Order No.,Routing Reference No.,Status,Routing No.,Operation No. }
     {    ;Status,Prod. Order No.,Routing Reference No.,Routing No.,Sequence No. (Forward) }
     {    ;Status,Prod. Order No.,Routing Reference No.,Routing No.,Sequence No. (Backward) }
-    {    ;Status,Prod. Order No.,Routing Reference No.,Routing No.,Sequence No. (Actual) }
+    {    ;Status,Prod. Order No.,Routing Reference No.,Routing No.,Sequence No. (Actual);
+                                                   SumIndexFields=Expected Operation Cost Amt. }
     {    ;Work Center No.                         ;SumIndexFields=Expected Operation Cost Amt.;
                                                    MaintainSIFTIndex=No }
     {    ;Type,No.,Starting Date                  ;SumIndexFields=Expected Operation Cost Amt.;
                                                    MaintainSIFTIndex=No }
-    {    ;Status,Work Center No.                   }
+    {    ;Status,Work Center No.                  ;SumIndexFields=Expected Operation Cost Amt. }
     {    ;Prod. Order No.,Status,Flushing Method   }
-    {    ;Starting Date,Starting Time,Routing Status;
-                                                   MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
-    {    ;Ending Date,Ending Time,Routing Status  ;MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
+    {    ;Starting Date,Starting Time,Routing Status }
+    {    ;Ending Date,Ending Time,Routing Status   }
+    {    ;Type,No.,Status                         ;SumIndexFields=Expected Operation Cost Amt. }
   }
   FIELDGROUPS
   {
@@ -711,6 +710,8 @@
 
     LOCAL PROCEDURE DeleteRelations@3();
     BEGIN
+      OnBeforeDeleteRelations(Rec);
+
       ProdOrderRoutTool.SETRANGE(Status,Status);
       ProdOrderRoutTool.SETRANGE("Prod. Order No.","Prod. Order No.");
       ProdOrderRoutTool.SETRANGE("Routing Reference No.","Routing Reference No.");
@@ -798,6 +799,8 @@
     [External]
     PROCEDURE FillDefaultLocationAndBins@8();
     BEGIN
+      OnBeforeFillDefaultLocationAndBins(Rec);
+
       GetLine;
       "Location Code" := ProdOrderLine."Location Code";
       CASE Type OF
@@ -832,6 +835,8 @@
             END;
           END;
       END;
+
+      OnAfterFillDefaultLocationAndBins(Rec);
     END;
 
     [External]
@@ -864,6 +869,8 @@
         ShiftTimeForwardOnParentProdOrderLines(ProdOrderLine);
 
       ReservationCheckDateConfl.ProdOrderLineCheck(ProdOrderLine,TRUE);
+
+      OnAfterCalcStartingEndingDates(Rec,xRec,ProdOrderLine,CurrFieldNo);
     END;
 
     [External]
@@ -1042,6 +1049,8 @@
         "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time")
       ELSE
         "Ending Date-Time" := 0DT;
+
+      OnAfterUpdateDateTime(Rec,xRec,CurrFieldNo);
     END;
 
     [External]
@@ -1293,6 +1302,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcStartingEndingDates@39(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;VAR ProdOrderLine@1002 : Record 5406;CallingFieldNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterWorkCenterTransferFields@22(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754);
     BEGIN
     END;
@@ -1328,7 +1342,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateDateTime@38(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;CallingFieldNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateNo@41(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;ProdOrderLine@1002 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcStartingEndingDates@35(VAR ProdOrderRoutingLine@1000 : Record 5409;Direction@1001 : 'Forward,Backward');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteRelations@37(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFillDefaultLocationAndBins@42(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillDefaultLocationAndBins@43(VAR ProdOrderRoutingLine@1000 : Record 5409);
     BEGIN
     END;
 

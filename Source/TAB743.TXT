@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
+    Version List=NAVW114.01,NAVDACH14.01,NAVDE14.01;
   }
   PROPERTIES
   {
@@ -26,7 +26,9 @@
                                                               ENU=VAT Return Period No. Series] }
     { 21  ;   ;Report Version      ;Code10        ;CaptionML=[DEU=Berichtsversion;
                                                               ENU=Report Version] }
-    { 22  ;   ;Period Reminder Time;Integer       ;CaptionML=[DEU=Zeit für den Mahnungszeitraum;
+    { 22  ;   ;Period Reminder Time;Integer       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Redesigned to a new field "Period Reminder Calculation";
+                                                   CaptionML=[DEU=Zeit für den Mahnungszeitraum;
                                                               ENU=Period Reminder Time];
                                                    MinValue=0 }
     { 23  ;   ;Update Period Job Frequency;Option ;CaptionML=[DEU=Zeitraum der Auftragshäufigkeit aktualisieren;
@@ -64,6 +66,14 @@
                                                    CaptionML=[DEU=Übermittelte Rückgabe-CU-Obergrenze empfangen;
                                                               ENU=Receive Submitted Return CUCap];
                                                    Editable=No }
+    { 30  ;   ;Period Reminder Calculation;DateFormula;
+                                                   OnValidate=BEGIN
+                                                                IF NOT CheckPositivePeriodReminderCalculation THEN
+                                                                  ERROR(PositivePeriodReminderCalcErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Mahnungszeitraumberechnung;
+                                                              ENU=Period Reminder Calculation] }
     { 11000;  ;Source Identifier   ;Text11        ;CaptionML=[DEU=Quellenbezeichner;
                                                               ENU=Source Identifier] }
     { 11001;  ;Transmission Process ID;Text3      ;CaptionML=[DEU=Übertragungsprozess-ID;
@@ -95,6 +105,24 @@
   }
   CODE
   {
+    VAR
+      PositivePeriodReminderCalcErr@1000 : TextConst 'DEU=Die Mahnungszeitraumberechnung muss eine positive Formel sein. Beispielsweise sollte "1M" anstelle von "-1M" verwendet werden.;ENU=The Period Reminder Calculation should be a positive formula. For example, "1M" should be used instead of "-1M".';
+
+    [External]
+    PROCEDURE IsPeriodReminderCalculation@1() : Boolean;
+    VAR
+      DummyDateFormula@1000 : DateFormula;
+    BEGIN
+      EXIT("Period Reminder Calculation" <> DummyDateFormula);
+    END;
+
+    LOCAL PROCEDURE CheckPositivePeriodReminderCalculation@2() : Boolean;
+    BEGIN
+      IF NOT IsPeriodReminderCalculation THEN
+        EXIT(TRUE);
+
+      EXIT(CALCDATE("Period Reminder Calculation",WORKDATE) - WORKDATE >= 0);
+    END;
 
     BEGIN
     END.

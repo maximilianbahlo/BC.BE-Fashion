@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -241,6 +241,8 @@
     VAR
       OldReservEntry@1004 : Record 337;
     BEGIN
+      OnBeforeTransferPOLineToPOLine(OldProdOrderLine,NewProdOrderLine);
+
       IF NOT FindReservEntry(OldProdOrderLine,OldReservEntry) THEN
         EXIT;
 
@@ -363,6 +365,7 @@
       WITH ProdOrderLine DO BEGIN
         ReservMgt.SetProdOrderLine(ProdOrderLine);
         ReservMgt.DeleteReservEntries(TRUE,0);
+        OnDeleteLineOnAfterDeleteReservEntries(ProdOrderLine);
         ReservMgt.ClearActionMessageReferences;
         CALCFIELDS("Reserved Qty. (Base)");
         AssignForPlanning(ProdOrderLine);
@@ -405,6 +408,8 @@
         ItemTrackingLines.SetInbound(ProdOrderLine.IsInbound);
         ItemTrackingLines.RUNMODAL;
       END;
+
+      OnAfterCallItemTracking(ProdOrderLine);
     END;
 
     [External]
@@ -417,6 +422,21 @@
       ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",-1,TRUE);
       ReservEntry.SetSourceFilter2('',ProdOrderLine."Line No.");
       CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCallItemTracking@22(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferPOLineToPOLine@13(VAR OldProdOrderLine@1000 : Record 5406;VAR NewProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteLineOnAfterDeleteReservEntries@23(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
     END;
 
     [Integration]

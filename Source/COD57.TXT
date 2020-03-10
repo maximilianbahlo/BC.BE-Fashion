@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
       TotalSalesLine2.RESET;
       TotalSalesLine2.SETRANGE("Document Type",TotalSalesHeader."Document Type");
       TotalSalesLine2.SETRANGE("Document No.",TotalSalesHeader."No.");
+      OnCalculateSalesSubPageTotalsOnAfterSetFilters(TotalSalesLine2,TotalSalesHeader);
 
       IF SalesSetup."Calc. Inv. Discount" AND (TotalSalesHeader."No." <> '') AND
          (TotalSalesHeader."Customer Posting Group" <> '')
@@ -302,7 +303,6 @@
     BEGIN
       WITH SalesHeader DO
         IF GET(TempSalesLine."Document Type",TempSalesLine."Document No.") THEN BEGIN
-          TESTFIELD(Status,Status::Open);
           CALCFIELDS("Recalculate Invoice Disc.");
           IF "Recalculate Invoice Disc." THEN
             CODEUNIT.RUN(CODEUNIT::"Sales - Calc Discount By Type",TempSalesLine);
@@ -861,6 +861,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePurchUpdateTotalsControls@40(VAR PurchaseHeader@1000 : Record 38;VAR InvDiscAmountEditable@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateSalesSubPageTotalsOnAfterSetFilters@59(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
     BEGIN
     END;
 

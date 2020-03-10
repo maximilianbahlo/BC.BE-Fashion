@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDE14.00;
+    Version List=NAVW114.01,NAVDE14.01;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
                                VATFile.CREATE(FileName);
 
                                CompanyInfo.GET;
+                               GeneralLedgerSetup.GET;
                                VATRegNo := CONVERTSTR(CompanyInfo."VAT Registration No.",Text001,'    ');
                                VATFile.WRITE('#v' + FileVersion);
                                VATFile.WRITE('#ve' + FileVersion2);
@@ -181,6 +182,7 @@
       CompanyInfo@1005 : Record 79;
       Country@1006 : Record 9;
       Cust@1007 : Record 18;
+      GeneralLedgerSetup@1017 : Record 98;
       FileManagement@1000 : Codeunit 419;
       VATFile@1008 : File;
       TotalValueofServiceSuppliesTot@1021 : Decimal;
@@ -217,7 +219,7 @@
         END;
 
         IF NOT SkipCustomerDataCheck THEN BEGIN
-          Cust.GET("Bill-to/Pay-to No.");
+          Cust.GET(GetCustomerNoToCheck("VAT Entry"));
           Cust.TESTFIELD("Country/Region Code");
           Country.GET(Cust."Country/Region Code");
           Cust.TESTFIELD("VAT Registration No.");
@@ -235,6 +237,23 @@
           WriteLineToFile(-TotalValueofServiceSupplies,'S');
         IF HasEU3Party THEN
           WriteLineToFile(-(EU3PartyItemTradeAmt + EU3PartyServiceTradeAmt),'D');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCustomerNoToCheck@8(VATEntry@1000 : Record 254) : Code[20];
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      IF GeneralLedgerSetup."Bill-to/Sell-to VAT Calc." = GeneralLedgerSetup."Bill-to/Sell-to VAT Calc."::"Bill-to/Pay-to No." THEN
+        EXIT(VATEntry."Bill-to/Pay-to No.");
+
+      WITH CustLedgerEntry DO BEGIN
+        SETRANGE("Customer No.",VATEntry."Bill-to/Pay-to No.");
+        SETRANGE("Document Type",VATEntry."Document Type");
+        SETRANGE("Document No.",VATEntry."Document No.");
+        SETRANGE("Posting Date",VATEntry."Posting Date");
+        FINDFIRST;
+        EXIT("Sell-to Customer No.");
       END;
     END;
 

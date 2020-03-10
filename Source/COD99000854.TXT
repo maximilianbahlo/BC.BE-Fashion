@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       LeadTimeMgt@1014 : Codeunit 5404;
       PlngLnMgt@1031 : Codeunit 99000809;
       PlanningTransparency@1034 : Codeunit 99000856;
+      UOMMgt@1052 : Codeunit 5402;
       BucketSize@1041 : DateFormula;
       ExcludeForecastBefore@1006 : Date;
       ScheduleDirection@1025 : 'Forward,Backward';
@@ -82,11 +83,13 @@
       InitVariables(InventoryProfile[1],ManufacturingSetup2,Item,TemplateName,WorksheetName,MRPPlanning);
       DemandToInvtProfile(InventoryProfile[1],Item,ToDate);
       OrderDate := ForecastConsumption(InventoryProfile[1],Item,OrderDate,ToDate);
+      OnCalculatePlanFromWorksheetOnAfterForecastConsumption(InventoryProfile[1],Item,OrderDate,ToDate,LineNo);
       BlanketOrderConsump(InventoryProfile[1],Item,ToDate);
       SupplytoInvProfile(InventoryProfile[1],Item,ToDate);
       UnfoldItemTracking(InventoryProfile[1],InventoryProfile[2]);
       FindCombination(InventoryProfile[1],InventoryProfile[2],Item);
       PlanItem(InventoryProfile[1],InventoryProfile[2],OrderDate,ToDate,RespectPlanningParm);
+      OnCalculatePlanFromWorksheetOnAfterPlanItem(CurrTemplateName,CurrWorksheetName,Item,ReqLine,TempTrkgReservEntry);
       CommitTracking;
 
       OnAfterCalculatePlanFromWorksheet(Item);
@@ -205,29 +208,38 @@
     LOCAL PROCEDURE TransSalesLineToProfile@55(VAR InventoryProfile@1001 : Record 99000853;VAR Item@1000 : Record 27);
     VAR
       SalesLine@1007 : Record 37;
+      IsHandled@1002 : Boolean;
     BEGIN
       IF SalesLine.FindLinesWithItemToPlan(Item,SalesLine."Document Type"::Order) THEN
         REPEAT
           IF SalesLine."Shipment Date" <> 0D THEN BEGIN
-            InventoryProfile.INIT;
-            InventoryProfile."Line No." := NextLineNo;
-            InventoryProfile.TransferFromSalesLine(SalesLine,TempItemTrkgEntry);
-            IF InventoryProfile.IsSupply THEN
-              InventoryProfile.ChangeSign;
-            InventoryProfile."MPS Order" := TRUE;
-            InventoryProfile.INSERT;
+            IsHandled := FALSE;
+            OnAfterFindLinesWithItemToPlan(SalesLine,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              InventoryProfile.INIT;
+              InventoryProfile."Line No." := NextLineNo;
+              InventoryProfile.TransferFromSalesLine(SalesLine,TempItemTrkgEntry);
+              IF InventoryProfile.IsSupply THEN
+                InventoryProfile.ChangeSign;
+              InventoryProfile."MPS Order" := TRUE;
+              InventoryProfile.INSERT;
+            END;
           END;
         UNTIL SalesLine.NEXT = 0;
 
       IF SalesLine.FindLinesWithItemToPlan(Item,SalesLine."Document Type"::"Return Order") THEN
         REPEAT
           IF SalesLine."Shipment Date" <> 0D THEN BEGIN
-            InventoryProfile.INIT;
-            InventoryProfile."Line No." := NextLineNo;
-            InventoryProfile.TransferFromSalesLine(SalesLine,TempItemTrkgEntry);
-            IF InventoryProfile.IsSupply THEN
-              InventoryProfile.ChangeSign;
-            InventoryProfile.INSERT;
+            IsHandled := FALSE;
+            OnAfterFindLinesWithItemToPlan(SalesLine,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              InventoryProfile.INIT;
+              InventoryProfile."Line No." := NextLineNo;
+              InventoryProfile.TransferFromSalesLine(SalesLine,TempItemTrkgEntry);
+              IF InventoryProfile.IsSupply THEN
+                InventoryProfile.ChangeSign;
+              InventoryProfile.INSERT;
+            END;
           END;
         UNTIL SalesLine.NEXT = 0;
     END;
@@ -550,7 +562,7 @@
       InventoryProfile."Line No." := NextLineNo;
       InventoryProfile.TransferFromAsmLine(AsmLine,TempItemTrkgEntry);
       IF RemRatio <> 1 THEN BEGIN
-        InventoryProfile."Untracked Quantity" := ROUND(InventoryProfile."Untracked Quantity" * RemRatio,0.00001);
+        InventoryProfile."Untracked Quantity" := ROUND(InventoryProfile."Untracked Quantity" * RemRatio,UOMMgt.QtyRndPrecision);
         InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
       END;
       IF InventoryProfile.IsSupply THEN
@@ -689,6 +701,7 @@
                     '%1|%2',
                     DATABASE::"Sales Line",
                     DATABASE::"Service Line");
+                OnForecastConsumptionOnBeforeFindDemandInvtProfile(DemandInvtProfile,ComponentForecast);
                 IF DemandInvtProfile.FIND('-') THEN
                   REPEAT
                     IF NOT (DemandInvtProfile.IsSupply OR DemandInvtProfile."Derived from Blanket Order")
@@ -730,45 +743,18 @@
         OnBeforeBlanketOrderConsumpFind(BlanketSalesLine);
         IF FIND('-') THEN
           REPEAT
-            QtyReleased += CalcInventoryProfileRemainingQty(InventoryProfile,"Document No.");
-            SETRANGE("Document No.","Document No.");
-            BlanketSalesOrderLinesToProfile(InventoryProfile,BlanketSalesLine,QtyReleased);
-            SETRANGE("Document No.");
+            QtyReleased := CalcInventoryProfileRemainingQty(InventoryProfile,"Document No.","Line No.");
+            IF "Quantity (Base)" <> "Qty. to Asm. to Order (Base)" THEN
+              IF "Outstanding Qty. (Base)" - "Qty. to Asm. to Order (Base)" > QtyReleased THEN BEGIN
+                InventoryProfile.INIT;
+                InventoryProfile."Line No." := NextLineNo;
+                InventoryProfile.TransferFromSalesLine(BlanketSalesLine,TempItemTrkgEntry);
+                InventoryProfile."Untracked Quantity" := "Outstanding Qty. (Base)" - QtyReleased;
+                InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
+                InventoryProfile.INSERT;
+              END;
           UNTIL NEXT = 0;
       END;
-    END;
-
-    LOCAL PROCEDURE BlanketSalesOrderLinesToProfile@128(VAR InventoryProfile@1000 : Record 99000853;VAR BlanketSalesLine@1002 : Record 37;VAR QtyReleased@1001 : Decimal);
-    VAR
-      IsSalesOrderLineCreated@1003 : Boolean;
-    BEGIN
-      WITH BlanketSalesLine DO
-        FOR IsSalesOrderLineCreated := TRUE DOWNTO FALSE DO BEGIN
-          FIND('-');
-          REPEAT
-            IF "Quantity (Base)" <> "Qty. to Asm. to Order (Base)" THEN
-              IF DoProcessBlanketLine("Document No.","Line No.",IsSalesOrderLineCreated) THEN
-                IF "Outstanding Qty. (Base)" - "Qty. to Asm. to Order (Base)" > QtyReleased THEN BEGIN
-                  InventoryProfile.INIT;
-                  InventoryProfile."Line No." := NextLineNo;
-                  InventoryProfile.TransferFromSalesLine(BlanketSalesLine,TempItemTrkgEntry);
-                  InventoryProfile."Untracked Quantity" := "Outstanding Qty. (Base)" - QtyReleased;
-                  InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
-                  QtyReleased := 0;
-                  InventoryProfile.INSERT;
-                END ELSE
-                  QtyReleased -= "Outstanding Qty. (Base)";
-          UNTIL NEXT = 0;
-        END;
-    END;
-
-    LOCAL PROCEDURE DoProcessBlanketLine@130(BlanketOrderNo@1000 : Code[20];BlanketOrderLineNo@1001 : Integer;IsSalesOrderLineCreated@1002 : Boolean) : Boolean;
-    VAR
-      SalesLine@1003 : Record 37;
-    BEGIN
-      SalesLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
-      SalesLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-      EXIT(NOT SalesLine.ISEMPTY = IsSalesOrderLineCreated)
     END;
 
     LOCAL PROCEDURE CheckForecastExist@36(VAR ForecastEntry@1000 : Record 99000852;OrderDate@1001 : Date;ToDate@1002 : Date) : Boolean;
@@ -815,6 +801,7 @@
       Item.COPYFILTER("Variant Filter",SKU."Variant Code");
       SKU.SETRANGE("Replenishment System",Item."Replenishment System"::Purchase,Item."Replenishment System"::"Prod. Order");
       SKU.SETFILTER("Reordering Policy",'<>%1',SKU."Reordering Policy"::" ");
+      OnFindReplishmentLocationOnBeforeFindSKU(SKU);
       IF SKU.FIND('-') THEN
         IF SKU.NEXT = 0 THEN
           ReplenishmentLocation := SKU."Location Code";
@@ -1198,12 +1185,12 @@
       IF SupplyInvtProfile.FINDSET THEN
         REPEAT
           IF SupplyInvtProfile."Untracked Quantity" > 0 THEN BEGIN
-            IF DecreaseQty(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity") THEN BEGIN
+            IF DecreaseQty(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity",FALSE) THEN BEGIN
               // Assertion: New specific Supply shall match the Demand exactly and must not update
               // the Planning Line again since that will double the derived demand in case of transfers
               IF SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::New THEN
                 SupplyInvtProfile.FIELDERROR("Action Message");
-              MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward)
+              MaintainPlanningLine(SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward)
             END ELSE BEGIN
               // Evaluate excess supply
               IF TempSKU."Include Inventory" THEN BEGIN
@@ -1249,10 +1236,8 @@
 
     LOCAL PROCEDURE PlanItem@41(VAR DemandInvtProfile@1000 : Record 99000853;VAR SupplyInvtProfile@1001 : Record 99000853;PlanningStartDate@1002 : Date;ToDate@1003 : Date;RespectPlanningParm@1019 : Boolean);
     VAR
-      InvChangeReminder@1004 : TEMPORARY Record 99000853;
+      TempReminderInvtProfile@1004 : TEMPORARY Record 99000853;
       PlanningGetParameters@1020 : Codeunit 99000855;
-      OriginalSupplyDate@1014 : Date;
-      NewSupplyDate@1013 : Date;
       LatestBucketStartDate@1012 : Date;
       LastProjectedInventory@1005 : Decimal;
       LastAvailableInventory@1007 : Decimal;
@@ -1264,10 +1249,10 @@
       NewSupplyHasTakenOver@1026 : Boolean;
       WeAreSureThatDatesMatch@1027 : Boolean;
       IsReorderPointPlanning@1033 : Boolean;
-      IsExceptionOrder@1006 : Boolean;
       SupplyAvailableWithinLeadTime@1016 : Decimal;
       NeedOfPublishSurplus@1018 : Boolean;
       InitialProjectedInventory@1021 : Decimal;
+      IsHandled@1011 : Boolean;
     BEGIN
       ReqLine.RESET;
       ReqLine.SETRANGE("Worksheet Template Name",CurrTemplateName);
@@ -1278,28 +1263,15 @@
       IF PlanningResilicency THEN
         ReqLine.SetResiliencyOn(CurrTemplateName,CurrWorksheetName,TempSKU."Item No.");
 
-      DemandInvtProfile.RESET;
-      SupplyInvtProfile.RESET;
-      DemandInvtProfile.SETRANGE(IsSupply,FALSE);
-      SupplyInvtProfile.SETRANGE(IsSupply,TRUE);
+      PlanItemSetInvtProfileFilters(DemandInvtProfile,SupplyInvtProfile);
+
+      TempReminderInvtProfile.SETCURRENTKEY("Item No.","Variant Code","Location Code","Due Date");
+
+      ExceedROPqty := 0.000000001;
 
       UpdateTempSKUTransferLevels;
 
       TempSKU.SETCURRENTKEY("Item No.","Transfer-Level Code");
-      DemandInvtProfile.SETCURRENTKEY(
-        "Item No.","Variant Code","Location Code","Due Date","Attribute Priority","Order Priority");
-      SupplyInvtProfile.SETCURRENTKEY(
-        "Item No.","Variant Code","Location Code","Due Date","Attribute Priority","Order Priority");
-      InvChangeReminder.SETCURRENTKEY(
-        "Item No.","Variant Code","Location Code","Due Date");
-
-      SupplyInvtProfile.SETRANGE("Drop Shipment",FALSE);
-      SupplyInvtProfile.SETRANGE("Special Order",FALSE);
-      DemandInvtProfile.SETRANGE("Drop Shipment",FALSE);
-      DemandInvtProfile.SETRANGE("Special Order",FALSE);
-
-      ExceedROPqty := 0.000000001;
-
       IF TempSKU.FIND('-') THEN
         REPEAT
           IsReorderPointPlanning :=
@@ -1351,8 +1323,12 @@
 
             OnBeforePrePlanDateDemandProc(SupplyInvtProfile,DemandInvtProfile,SupplyExists,DemandExists);
             WHILE DemandExists DO BEGIN
-              LastProjectedInventory -= DemandInvtProfile."Remaining Quantity (Base)";
-              LastAvailableInventory -= DemandInvtProfile."Untracked Quantity";
+              IsHandled := FALSE;
+              OnPlanItemOnBeforeSumDemandInvtProfile(DemandInvtProfile,IsHandled);
+              IF NOT IsHandled THEN BEGIN
+                LastProjectedInventory -= DemandInvtProfile."Remaining Quantity (Base)";
+                LastAvailableInventory -= DemandInvtProfile."Untracked Quantity";
+              END;
               DemandInvtProfile."Untracked Quantity" := 0;
               DemandInvtProfile.MODIFY;
               DemandExists := DemandInvtProfile.NEXT <> 0;
@@ -1360,8 +1336,12 @@
 
             OnBeforePrePlanDateSupplyProc(SupplyInvtProfile,DemandInvtProfile,SupplyExists,DemandExists);
             WHILE SupplyExists DO BEGIN
-              LastProjectedInventory += SupplyInvtProfile."Remaining Quantity (Base)";
-              LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
+              IsHandled := FALSE;
+              OnPlanItemOnBeforeSumSupplyInvtProfile(SupplyInvtProfile,IsHandled);
+              IF NOT IsHandled THEN BEGIN
+                LastProjectedInventory += SupplyInvtProfile."Remaining Quantity (Base)";
+                LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
+              END;
               SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
               SupplyInvtProfile.MODIFY;
               SupplyExists := SupplyInvtProfile.NEXT <> 0;
@@ -1373,7 +1353,7 @@
               InitSupply(SupplyInvtProfile,-LastAvailableInventory,PlanningStartDate - 1);
               SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
               SupplyInvtProfile.INSERT;
-              MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward);
+              MaintainPlanningLine(SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward);
               Track(SupplyInvtProfile,DemandInvtProfile,TRUE,FALSE,SupplyInvtProfile.Binding::" ");
               LastProjectedInventory += SupplyInvtProfile."Remaining Quantity (Base)";
               LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
@@ -1410,7 +1390,8 @@
               IF LastProjectedInventory + SupplyWithinLeadtime <= TempSKU."Reorder Point" THEN BEGIN
                 InitSupply(SupplyInvtProfile,0,0D);
                 CreateSupplyForward(
-                  SupplyInvtProfile,PlanningStartDate,LastProjectedInventory,NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
+                  SupplyInvtProfile,DemandInvtProfile,PlanningStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
+                  DemandInvtProfile."Due Date");
 
                 NeedOfPublishSurplus := SupplyInvtProfile."Due Date" > ToDate;
               END;
@@ -1451,264 +1432,43 @@
             WHILE PlanThisSKU DO
               CASE NextState OF
                 NextState::StartOver:
-                  BEGIN
-                    IF DemandExists AND (DemandInvtProfile."Source Type" = DATABASE::"Transfer Line") THEN
-                      WHILE CancelTransfer(SupplyInvtProfile,DemandInvtProfile,DemandExists) DO
-                        DemandExists := DemandInvtProfile.NEXT <> 0;
-
-                    OnBeforePlanStepSettingOnStartOver(SupplyInvtProfile,DemandInvtProfile,SupplyExists,DemandExists);
-
-                    IF DemandExists THEN
-                      IF DemandInvtProfile."Untracked Quantity" = 0 THEN
-                        NextState := NextState::CloseDemand
-                      ELSE
-                        IF SupplyExists THEN
-                          NextState := NextState::MatchDates
-                        ELSE
-                          NextState := NextState::CreateSupply
-                    ELSE
-                      IF SupplyExists THEN
-                        NextState := NextState::ReduceSupply
-                      ELSE
-                        NextState := NextState::CloseLoop;
-                  END;
+                  PlanItemNextStateStartOver(
+                    DemandInvtProfile,SupplyInvtProfile,DemandExists,SupplyExists);
                 NextState::MatchDates:
-                  BEGIN
-                    OriginalSupplyDate := SupplyInvtProfile."Due Date";
-                    NewSupplyDate := SupplyInvtProfile."Due Date";
-                    WeAreSureThatDatesMatch := FALSE;
-
-                    IF DemandInvtProfile."Due Date" < SupplyInvtProfile."Due Date" THEN BEGIN
-                      IF CheckScheduleIn(SupplyInvtProfile,DemandInvtProfile."Due Date",NewSupplyDate,TRUE) THEN
-                        WeAreSureThatDatesMatch := TRUE
-                      ELSE
-                        NextState := NextState::CreateSupply;
-                    END ELSE
-                      IF DemandInvtProfile."Due Date" > SupplyInvtProfile."Due Date" THEN BEGIN
-                        IF CheckScheduleOut(SupplyInvtProfile,DemandInvtProfile."Due Date",NewSupplyDate,TRUE) THEN
-                          WeAreSureThatDatesMatch := NOT ScheduleAllOutChangesSequence(SupplyInvtProfile,NewSupplyDate)
-                        ELSE
-                          NextState := NextState::ReduceSupply;
-                      END ELSE
-                        WeAreSureThatDatesMatch := TRUE;
-
-                    IF WeAreSureThatDatesMatch AND IsReorderPointPlanning THEN BEGIN
-                      // Now we know the final position on the timeline of the SupplyInvtProfile.
-                      MaintainProjectedInv(
-                        InvChangeReminder,NewSupplyDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
-                      IF ROPHasBeenCrossed THEN BEGIN
-                        CreateSupplyForward(SupplyInvtProfile,LatestBucketStartDate,
-                          LastProjectedInventory,NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
-                        IF NewSupplyHasTakenOver THEN BEGIN
-                          WeAreSureThatDatesMatch := FALSE;
-                          NextState := NextState::MatchDates;
-                        END;
-                      END;
-                    END;
-
-                    IF WeAreSureThatDatesMatch THEN BEGIN
-                      IF NewSupplyDate <> OriginalSupplyDate THEN
-                        Reschedule(SupplyInvtProfile,NewSupplyDate,0T);
-                      SupplyInvtProfile.TESTFIELD("Due Date",NewSupplyDate);
-                      SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date"; // We note the latest possible date on the SupplyInvtProfile.
-                      NextState := NextState::MatchQty;
-                    END;
-                  END;
+                  PlanItemNextStateMatchDates(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,WeAreSureThatDatesMatch,IsReorderPointPlanning,
+                    LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed,NewSupplyHasTakenOver);
                 NextState::MatchQty:
                   PlanItemNextStateMatchQty(
                     DemandInvtProfile,SupplyInvtProfile,LastProjectedInventory,IsReorderPointPlanning,RespectPlanningParm);
                 NextState::CreateSupply:
-                  BEGIN
-                    WeAreSureThatDatesMatch := TRUE; // We assume this is true at this point.....
-                    IF FromLotAccumulationPeriodStartDate(LotAccumulationPeriodStartDate,DemandInvtProfile."Due Date") THEN
-                      NewSupplyDate := LotAccumulationPeriodStartDate
-                    ELSE BEGIN
-                      NewSupplyDate := DemandInvtProfile."Due Date";
-                      LotAccumulationPeriodStartDate := 0D;
-                    END;
-                    IF (NewSupplyDate >= LatestBucketStartDate) AND IsReorderPointPlanning THEN
-                      MaintainProjectedInv(
-                        InvChangeReminder,NewSupplyDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
-                    IF ROPHasBeenCrossed THEN BEGIN
-                      CreateSupplyForward(SupplyInvtProfile,LatestBucketStartDate,LastProjectedInventory,
-                        NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
-                      IF NewSupplyHasTakenOver THEN BEGIN
-                        SupplyExists := TRUE;
-                        WeAreSureThatDatesMatch := FALSE;
-                        NextState := NextState::MatchDates;
-                      END;
-                    END;
-
-                    IF WeAreSureThatDatesMatch THEN BEGIN
-                      IsExceptionOrder := IsReorderPointPlanning;
-                      CreateSupply(SupplyInvtProfile,DemandInvtProfile,
-                        LastProjectedInventory +
-                        QtyFromPendingReminders(InvChangeReminder,DemandInvtProfile."Due Date",LatestBucketStartDate) -
-                        DemandInvtProfile."Remaining Quantity (Base)",
-                        IsExceptionOrder,RespectPlanningParm);
-                      SupplyInvtProfile."Due Date" := NewSupplyDate;
-                      SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date"; // We note the latest possible date on the SupplyInvtProfile.
-                      SupplyExists := TRUE;
-                      IF IsExceptionOrder THEN BEGIN
-                        DummyInventoryProfileTrackBuffer."Warning Level" :=
-                          DummyInventoryProfileTrackBuffer."Warning Level"::Exception;
-                        PlanningTransparency.LogWarning(
-                          SupplyInvtProfile."Line No.",ReqLine,DummyInventoryProfileTrackBuffer."Warning Level",
-                          STRSUBSTNO(Text007,DummyInventoryProfileTrackBuffer."Warning Level",
-                            TempSKU.FIELDCAPTION("Safety Stock Quantity"),TempSKU."Safety Stock Quantity",
-                            DemandInvtProfile."Due Date"));
-                      END;
-                      NextState := NextState::MatchQty;
-                    END;
-                  END;
+                  PlanItemNextStateCreateSupply(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,WeAreSureThatDatesMatch,IsReorderPointPlanning,
+                    LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed,NewSupplyHasTakenOver,SupplyExists,
+                    RespectPlanningParm);
                 NextState::ReduceSupply:
-                  BEGIN
-                    IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
-                      MaintainProjectedInv(
-                        InvChangeReminder,SupplyInvtProfile."Due Date",LastProjectedInventory,LatestBucketStartDate,
-                        ROPHasBeenCrossed);
-                    NewSupplyHasTakenOver := FALSE;
-                    IF ROPHasBeenCrossed THEN BEGIN
-                      CreateSupplyForward(
-                        SupplyInvtProfile,LatestBucketStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
-                        SupplyInvtProfile."Due Date");
-                      IF NewSupplyHasTakenOver THEN BEGIN
-                        IF DemandExists THEN
-                          NextState := NextState::MatchDates
-                        ELSE
-                          NextState := NextState::CloseSupply;
-                      END;
-                    END;
-
-                    IF NOT NewSupplyHasTakenOver THEN
-                      IF DecreaseQty(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity") THEN
-                        NextState := NextState::CloseSupply
-                      ELSE BEGIN
-                        SupplyInvtProfile."Max. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
-                        IF DemandExists THEN
-                          NextState := NextState::MatchQty
-                        ELSE
-                          NextState := NextState::CloseSupply;
-                      END;
-                  END;
+                  PlanItemNextStateReduceSupply(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,IsReorderPointPlanning,
+                    LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed,NewSupplyHasTakenOver,DemandExists);
                 NextState::CloseDemand:
-                  BEGIN
-                    IF DemandInvtProfile."Due Date" < PlanningStartDate THEN
-                      ERROR(Text001,DemandInvtProfile.FIELDCAPTION("Due Date"));
-
-                    IF DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock" THEN BEGIN
-                      AllocateSafetystock(SupplyInvtProfile,DemandInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date");
-                      IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
-                        PostInvChgReminder(InvChangeReminder,SupplyInvtProfile,TRUE);
-                    END ELSE BEGIN
-                      IF IsReorderPointPlanning THEN
-                        PostInvChgReminder(InvChangeReminder,DemandInvtProfile,FALSE);
-
-                      IF DemandInvtProfile."Untracked Quantity" <> 0 THEN BEGIN
-                        SupplyInvtProfile."Untracked Quantity" -= DemandInvtProfile."Untracked Quantity";
-
-                        IF SupplyInvtProfile."Untracked Quantity" < SupplyInvtProfile."Safety Stock Quantity" THEN
-                          SupplyInvtProfile."Safety Stock Quantity" := SupplyInvtProfile."Untracked Quantity";
-
-                        IF SupplyInvtProfile."Action Message" <> SupplyInvtProfile."Action Message"::" " THEN
-                          MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::"Line Created",ScheduleDirection::Backward);
-                        SupplyInvtProfile.MODIFY;
-
-                        IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
-                          PostInvChgReminder(InvChangeReminder,SupplyInvtProfile,TRUE);
-
-                        CheckSupplyAndTrack(DemandInvtProfile,SupplyInvtProfile);
-                        SurplusType := PlanningTransparency.FindReason(DemandInvtProfile);
-                        IF SurplusType <> SurplusType::None THEN
-                          PlanningTransparency.LogSurplus(
-                            SupplyInvtProfile."Line No.",DemandInvtProfile."Line No.",
-                            DemandInvtProfile."Source Type",DemandInvtProfile."Source ID",
-                            DemandInvtProfile."Untracked Quantity",SurplusType);
-                      END;
-                    END;
-
-                    DemandInvtProfile.DELETE;
-
-                    // If just handled demand was safetystock
-                    IF DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock" THEN
-                      SupplyExists := SupplyInvtProfile.FINDSET(TRUE); // We assume that next profile is NOT safety stock
-
-                    DemandExists := DemandInvtProfile.NEXT <> 0;
-                    NextState := NextState::StartOver;
-                  END;
+                  PlanItemNextStateCloseDemand(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,IsReorderPointPlanning,
+                    LatestBucketStartDate,DemandExists,SupplyExists,PlanningStartDate);
                 NextState::CloseSupply:
-                  BEGIN
-                    IF DemandExists AND (SupplyInvtProfile."Untracked Quantity" > 0) THEN BEGIN
-                      DemandInvtProfile."Untracked Quantity" -= SupplyInvtProfile."Untracked Quantity";
-                      DemandInvtProfile.MODIFY;
-                    END;
-
-                    IF DemandExists AND
-                       (DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock")
-                    THEN BEGIN
-                      AllocateSafetystock(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date");
-                      IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
-                        PostInvChgReminder(InvChangeReminder,SupplyInvtProfile,TRUE);
-                    END ELSE BEGIN
-                      IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
-                        PostInvChgReminder(InvChangeReminder,SupplyInvtProfile,FALSE);
-
-                      IF SupplyInvtProfile."Action Message" <> SupplyInvtProfile."Action Message"::" " THEN
-                        MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward)
-                      ELSE
-                        SupplyInvtProfile.TESTFIELD("Planning Line No.",0);
-
-                      IF (SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::New) OR
-                         (SupplyInvtProfile."Due Date" <= ToDate)
-                      THEN
-                        IF DemandExists THEN
-                          Track(SupplyInvtProfile,DemandInvtProfile,FALSE,FALSE,SupplyInvtProfile.Binding)
-                        ELSE
-                          Track(SupplyInvtProfile,DemandInvtProfile,TRUE,FALSE,SupplyInvtProfile.Binding::" ");
-                      SupplyInvtProfile.DELETE;
-
-                      // Planning Transparency
-                      IF DemandExists THEN BEGIN
-                        SurplusType := PlanningTransparency.FindReason(DemandInvtProfile);
-                        IF SurplusType <> SurplusType::None THEN
-                          PlanningTransparency.LogSurplus(SupplyInvtProfile."Line No.",DemandInvtProfile."Line No.",
-                            DemandInvtProfile."Source Type",DemandInvtProfile."Source ID",
-                            SupplyInvtProfile."Untracked Quantity",SurplusType);
-                      END;
-                      IF SupplyInvtProfile."Planning Line No." <> 0 THEN BEGIN
-                        IF SupplyInvtProfile."Safety Stock Quantity" > 0 THEN
-                          PlanningTransparency.LogSurplus(SupplyInvtProfile."Line No.",SupplyInvtProfile."Line No.",0,'',
-                            SupplyInvtProfile."Safety Stock Quantity",SurplusType::SafetyStock);
-                        IF SupplyInvtProfile."Planning Line No." <> ReqLine."Line No." THEN
-                          ReqLine.GET(CurrTemplateName,CurrWorksheetName,SupplyInvtProfile."Planning Line No.");
-                        PlanningTransparency.PublishSurplus(SupplyInvtProfile,TempSKU,ReqLine,TempTrkgReservEntry);
-                      END ELSE
-                        PlanningTransparency.CleanLog(SupplyInvtProfile."Line No.");
-                    END;
-                    IF TempSKU."Maximum Order Quantity" > 0 THEN
-                      CheckSupplyRemQtyAndUntrackQty(SupplyInvtProfile);
-                    SupplyExists := SupplyInvtProfile.NEXT <> 0;
-                    NextState := NextState::StartOver;
-                  END;
+                  PlanItemNextStateCloseSupply(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,IsReorderPointPlanning,
+                    LatestBucketStartDate,DemandExists,SupplyExists,ToDate);
                 NextState::CloseLoop:
-                  BEGIN
-                    IF IsReorderPointPlanning THEN
-                      MaintainProjectedInv(
-                        InvChangeReminder,ToDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
-                    IF ROPHasBeenCrossed THEN BEGIN
-                      CreateSupplyForward(
-                        SupplyInvtProfile,LatestBucketStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
-                        DemandInvtProfile."Due Date");
-                      SupplyExists := TRUE;
-                      NextState := NextState::StartOver;
-                    END ELSE
-                      PlanThisSKU := FALSE;
-                  END;
+                  PlanItemNextStateCloseLoop(
+                    DemandInvtProfile,SupplyInvtProfile,TempReminderInvtProfile,IsReorderPointPlanning,
+                    LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed,NewSupplyHasTakenOver,SupplyExists,
+                    ToDate,PlanThisSKU);
                 ELSE
                   ERROR(Text001,SELECTSTR(NextState + 1,NextStateTxt));
               END;
           END;
         UNTIL TempSKU.NEXT = 0;
+
       SetAcceptAction(TempSKU."Item No.");
     END;
 
@@ -1742,6 +1502,215 @@
       END;
     END;
 
+    LOCAL PROCEDURE PlanItemNextStateCloseDemand@184(VAR DemandInvtProfile@1010 : Record 99000853;VAR SupplyInvtProfile@1009 : Record 99000853;VAR TempReminderInvtProfile@1008 : TEMPORARY Record 99000853;IsReorderPointPlanning@1006 : Boolean;LatestBucketStartDate@1004 : Date;VAR DemandExists@1000 : Boolean;VAR SupplyExists@1001 : Boolean;PlanningStartDate@1011 : Date);
+    BEGIN
+      IF DemandInvtProfile."Due Date" < PlanningStartDate THEN
+        ERROR(Text001,DemandInvtProfile.FIELDCAPTION("Due Date"));
+
+      IF DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock" THEN BEGIN
+        AllocateSafetystock(SupplyInvtProfile,DemandInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date");
+        IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
+          PostInvChgReminder(TempReminderInvtProfile,SupplyInvtProfile,TRUE);
+      END ELSE BEGIN
+        IF IsReorderPointPlanning THEN
+          PostInvChgReminder(TempReminderInvtProfile,DemandInvtProfile,FALSE);
+        IF DemandInvtProfile."Untracked Quantity" <> 0 THEN BEGIN
+          SupplyInvtProfile."Untracked Quantity" -= DemandInvtProfile."Untracked Quantity";
+          IF SupplyInvtProfile."Untracked Quantity" < SupplyInvtProfile."Safety Stock Quantity" THEN
+            SupplyInvtProfile."Safety Stock Quantity" := SupplyInvtProfile."Untracked Quantity";
+          IF SupplyInvtProfile."Action Message" <> SupplyInvtProfile."Action Message"::" " THEN
+            MaintainPlanningLine(
+              SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::"Line Created",ScheduleDirection::Backward);
+          SupplyInvtProfile.MODIFY;
+          IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
+            PostInvChgReminder(TempReminderInvtProfile,SupplyInvtProfile,TRUE);
+          CheckSupplyAndTrack(DemandInvtProfile,SupplyInvtProfile);
+          SurplusType := PlanningTransparency.FindReason(DemandInvtProfile);
+          IF SurplusType <> SurplusType::None THEN
+            PlanningTransparency.LogSurplus(
+              SupplyInvtProfile."Line No.",DemandInvtProfile."Line No.",
+              DemandInvtProfile."Source Type",DemandInvtProfile."Source ID",
+              DemandInvtProfile."Untracked Quantity",SurplusType);
+        END;
+      END;
+
+      DemandInvtProfile.DELETE;
+
+      // If just handled demand was safetystock
+      IF DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock" THEN
+        SupplyExists := SupplyInvtProfile.FINDSET(TRUE); // We assume that next profile is NOT safety stock
+
+      DemandExists := DemandInvtProfile.NEXT <> 0;
+      NextState := NextState::StartOver;
+
+      OnAfterPlanItemNextStateCloseDemand(SupplyInvtProfile,SupplyExists);
+    END;
+
+    LOCAL PROCEDURE PlanItemNextStateCloseLoop@192(VAR DemandInvtProfile@1012 : Record 99000853;VAR SupplyInvtProfile@1011 : Record 99000853;VAR TempReminderInvtProfile@1010 : TEMPORARY Record 99000853;IsReorderPointPlanning@1008 : Boolean;VAR LastProjectedInventory@1007 : Decimal;VAR LatestBucketStartDate@1006 : Date;VAR ROPHasBeenCrossed@1005 : Boolean;VAR NewSupplyHasTakenOver@1004 : Boolean;VAR SupplyExists@1002 : Boolean;ToDate@1000 : Date;VAR PlanThisSKU@1013 : Boolean);
+    BEGIN
+      IF IsReorderPointPlanning THEN
+        MaintainProjectedInventory(
+          TempReminderInvtProfile,ToDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
+      IF ROPHasBeenCrossed THEN BEGIN
+        CreateSupplyForward(
+          SupplyInvtProfile,DemandInvtProfile,LatestBucketStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
+          DemandInvtProfile."Due Date");
+        SupplyExists := TRUE;
+        NextState := NextState::StartOver;
+      END ELSE
+        PlanThisSKU := FALSE;
+    END;
+
+    LOCAL PROCEDURE PlanItemNextStateCloseSupply@187(VAR DemandInvtProfile@1011 : Record 99000853;VAR SupplyInvtProfile@1010 : Record 99000853;VAR TempReminderInvtProfile@1009 : TEMPORARY Record 99000853;IsReorderPointPlanning@1007 : Boolean;LatestBucketStartDate@1005 : Date;DemandExists@1002 : Boolean;VAR SupplyExists@1001 : Boolean;ToDate@1012 : Date);
+    BEGIN
+      IF DemandExists AND (SupplyInvtProfile."Untracked Quantity" > 0) THEN BEGIN
+        DemandInvtProfile."Untracked Quantity" -= SupplyInvtProfile."Untracked Quantity";
+        DemandInvtProfile.MODIFY;
+      END;
+
+      IF DemandExists AND
+         (DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock")
+      THEN BEGIN
+        AllocateSafetystock(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date");
+        IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
+          PostInvChgReminder(TempReminderInvtProfile,SupplyInvtProfile,TRUE);
+      END ELSE BEGIN
+        IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
+          PostInvChgReminder(TempReminderInvtProfile,SupplyInvtProfile,FALSE);
+
+        IF SupplyInvtProfile."Action Message" <> SupplyInvtProfile."Action Message"::" " THEN
+          MaintainPlanningLine(
+            SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward)
+        ELSE
+          SupplyInvtProfile.TESTFIELD("Planning Line No.",0);
+
+        IF (SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::New) OR
+           (SupplyInvtProfile."Due Date" <= ToDate)
+        THEN
+          IF DemandExists THEN
+            Track(SupplyInvtProfile,DemandInvtProfile,FALSE,FALSE,SupplyInvtProfile.Binding)
+          ELSE
+            Track(SupplyInvtProfile,DemandInvtProfile,TRUE,FALSE,SupplyInvtProfile.Binding::" ");
+        SupplyInvtProfile.DELETE;
+
+        // Planning Transparency
+        IF DemandExists THEN BEGIN
+          SurplusType := PlanningTransparency.FindReason(DemandInvtProfile);
+          IF SurplusType <> SurplusType::None THEN
+            PlanningTransparency.LogSurplus(SupplyInvtProfile."Line No.",DemandInvtProfile."Line No.",
+              DemandInvtProfile."Source Type",DemandInvtProfile."Source ID",
+              SupplyInvtProfile."Untracked Quantity",SurplusType);
+        END;
+        IF SupplyInvtProfile."Planning Line No." <> 0 THEN BEGIN
+          IF SupplyInvtProfile."Safety Stock Quantity" > 0 THEN
+            PlanningTransparency.LogSurplus(SupplyInvtProfile."Line No.",SupplyInvtProfile."Line No.",0,'',
+              SupplyInvtProfile."Safety Stock Quantity",SurplusType::SafetyStock);
+          IF SupplyInvtProfile."Planning Line No." <> ReqLine."Line No." THEN
+            ReqLine.GET(CurrTemplateName,CurrWorksheetName,SupplyInvtProfile."Planning Line No.");
+          PlanningTransparency.PublishSurplus(SupplyInvtProfile,TempSKU,ReqLine,TempTrkgReservEntry);
+        END ELSE
+          PlanningTransparency.CleanLog(SupplyInvtProfile."Line No.");
+      END;
+      IF TempSKU."Maximum Order Quantity" > 0 THEN
+        CheckSupplyRemQtyAndUntrackQty(SupplyInvtProfile);
+      SupplyExists := SupplyInvtProfile.NEXT <> 0;
+      NextState := NextState::StartOver;
+    END;
+
+    LOCAL PROCEDURE PlanItemNextStateCreateSupply@177(VAR DemandInvtProfile@1001 : Record 99000853;VAR SupplyInvtProfile@1000 : Record 99000853;VAR TempReminderInvtProfile@1006 : TEMPORARY Record 99000853;VAR WeAreSureThatDatesMatch@1008 : Boolean;IsReorderPointPlanning@1007 : Boolean;VAR LastProjectedInventory@1005 : Decimal;VAR LatestBucketStartDate@1004 : Date;VAR ROPHasBeenCrossed@1002 : Boolean;VAR NewSupplyHasTakenOver@1009 : Boolean;VAR SupplyExists@1010 : Boolean;RespectPlanningParm@1012 : Boolean);
+    VAR
+      NewSupplyDate@1003 : Date;
+      IsExceptionOrder@1011 : Boolean;
+    BEGIN
+      WeAreSureThatDatesMatch := TRUE; // We assume this is true at this point.....
+      IF FromLotAccumulationPeriodStartDate(LotAccumulationPeriodStartDate,DemandInvtProfile."Due Date") THEN
+        NewSupplyDate := LotAccumulationPeriodStartDate
+      ELSE BEGIN
+        NewSupplyDate := DemandInvtProfile."Due Date";
+        LotAccumulationPeriodStartDate := 0D;
+      END;
+      IF (NewSupplyDate >= LatestBucketStartDate) AND IsReorderPointPlanning THEN
+        MaintainProjectedInventory(
+          TempReminderInvtProfile,NewSupplyDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
+      IF ROPHasBeenCrossed THEN BEGIN
+        CreateSupplyForward(SupplyInvtProfile,DemandInvtProfile,LatestBucketStartDate,LastProjectedInventory,
+          NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
+        IF NewSupplyHasTakenOver THEN BEGIN
+          SupplyExists := TRUE;
+          WeAreSureThatDatesMatch := FALSE;
+          NextState := NextState::MatchDates;
+        END;
+      END;
+
+      IF WeAreSureThatDatesMatch THEN BEGIN
+        IsExceptionOrder := IsReorderPointPlanning;
+        CreateSupply(SupplyInvtProfile,DemandInvtProfile,
+          LastProjectedInventory +
+          QtyFromPendingReminders(TempReminderInvtProfile,DemandInvtProfile."Due Date",LatestBucketStartDate) -
+          DemandInvtProfile."Remaining Quantity (Base)",
+          IsExceptionOrder,RespectPlanningParm);
+        SupplyInvtProfile."Due Date" := NewSupplyDate;
+        SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date"; // We note the latest possible date on the SupplyInvtProfile.
+        SupplyExists := TRUE;
+        IF IsExceptionOrder THEN BEGIN
+          DummyInventoryProfileTrackBuffer."Warning Level" :=
+            DummyInventoryProfileTrackBuffer."Warning Level"::Exception;
+          PlanningTransparency.LogWarning(
+            SupplyInvtProfile."Line No.",ReqLine,DummyInventoryProfileTrackBuffer."Warning Level",
+            STRSUBSTNO(Text007,DummyInventoryProfileTrackBuffer."Warning Level",
+              TempSKU.FIELDCAPTION("Safety Stock Quantity"),TempSKU."Safety Stock Quantity",
+              DemandInvtProfile."Due Date"));
+        END;
+        NextState := NextState::MatchQty;
+      END;
+    END;
+
+    LOCAL PROCEDURE PlanItemNextStateMatchDates@174(VAR DemandInvtProfile@1000 : Record 99000853;VAR SupplyInvtProfile@1001 : Record 99000853;VAR TempReminderInvtProfile@1006 : TEMPORARY Record 99000853;VAR WeAreSureThatDatesMatch@1004 : Boolean;IsReorderPointPlanning@1005 : Boolean;VAR LastProjectedInventory@1007 : Decimal;VAR LatestBucketStartDate@1008 : Date;VAR ROPHasBeenCrossed@1009 : Boolean;VAR NewSupplyHasTakenOver@1010 : Boolean);
+    VAR
+      OriginalSupplyDate@1002 : Date;
+      NewSupplyDate@1003 : Date;
+    BEGIN
+      OriginalSupplyDate := SupplyInvtProfile."Due Date";
+      NewSupplyDate := SupplyInvtProfile."Due Date";
+      WeAreSureThatDatesMatch := FALSE;
+
+      IF DemandInvtProfile."Due Date" < SupplyInvtProfile."Due Date" THEN BEGIN
+        IF CheckScheduleIn(SupplyInvtProfile,DemandInvtProfile."Due Date",NewSupplyDate,TRUE) THEN
+          WeAreSureThatDatesMatch := TRUE
+        ELSE
+          NextState := NextState::CreateSupply;
+      END ELSE
+        IF DemandInvtProfile."Due Date" > SupplyInvtProfile."Due Date" THEN BEGIN
+          IF CheckScheduleOut(SupplyInvtProfile,DemandInvtProfile."Due Date",NewSupplyDate,TRUE) THEN
+            WeAreSureThatDatesMatch := NOT ScheduleAllOutChangesSequence(SupplyInvtProfile,NewSupplyDate)
+          ELSE
+            NextState := NextState::ReduceSupply;
+        END ELSE
+          WeAreSureThatDatesMatch := TRUE;
+
+      IF WeAreSureThatDatesMatch AND IsReorderPointPlanning THEN BEGIN
+        // Now we know the final position on the timeline of the SupplyInvtProfile.
+        MaintainProjectedInventory(
+          TempReminderInvtProfile,NewSupplyDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
+        IF ROPHasBeenCrossed THEN BEGIN
+          CreateSupplyForward(SupplyInvtProfile,DemandInvtProfile,LatestBucketStartDate,
+            LastProjectedInventory,NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
+          IF NewSupplyHasTakenOver THEN BEGIN
+            WeAreSureThatDatesMatch := FALSE;
+            NextState := NextState::MatchDates;
+          END;
+        END;
+      END;
+
+      IF WeAreSureThatDatesMatch THEN BEGIN
+        IF NewSupplyDate <> OriginalSupplyDate THEN
+          Reschedule(SupplyInvtProfile,NewSupplyDate,0T);
+        SupplyInvtProfile.TESTFIELD("Due Date",NewSupplyDate);
+        SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date"; // We note the latest possible date on the SupplyInvtProfile.
+        NextState := NextState::MatchQty;
+      END;
+    END;
+
     LOCAL PROCEDURE PlanItemNextStateMatchQty@139(VAR DemandInventoryProfile@1001 : Record 99000853;VAR SupplyInventoryProfile@1000 : Record 99000853;VAR LastProjectedInventory@1004 : Decimal;IsReorderPointPlanning@1002 : Boolean;RespectPlanningParm@1003 : Boolean);
     BEGIN
       CASE TRUE OF
@@ -1749,9 +1718,7 @@
           NextState := NextState::CloseDemand;
         ShallSupplyBeClosed(SupplyInventoryProfile,DemandInventoryProfile."Due Date",IsReorderPointPlanning):
           NextState := NextState::CloseSupply;
-        IncreaseQtyToMeetDemand(
-          SupplyInventoryProfile,DemandInventoryProfile,TRUE,RespectPlanningParm,
-          NOT SKURequiresLotAccumulation(TempSKU)):
+        IncreaseQtyToMeetDemand(SupplyInventoryProfile,DemandInventoryProfile,TRUE,RespectPlanningParm,TRUE):
           BEGIN
             NextState := NextState::CloseDemand;
             // initial Safety Stock can be changed to normal, if we can increase qty for normal demand
@@ -1770,6 +1737,79 @@
       END;
     END;
 
+    LOCAL PROCEDURE PlanItemNextStateReduceSupply@180(VAR DemandInvtProfile@1008 : Record 99000853;VAR SupplyInvtProfile@1007 : Record 99000853;VAR TempReminderInvtProfile@1006 : TEMPORARY Record 99000853;IsReorderPointPlanning@1004 : Boolean;VAR LastProjectedInventory@1003 : Decimal;VAR LatestBucketStartDate@1002 : Date;VAR ROPHasBeenCrossed@1001 : Boolean;VAR NewSupplyHasTakenOver@1000 : Boolean;DemandExists@1005 : Boolean);
+    BEGIN
+      IF IsReorderPointPlanning AND (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) THEN
+        MaintainProjectedInventory(
+          TempReminderInvtProfile,SupplyInvtProfile."Due Date",LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed);
+      NewSupplyHasTakenOver := FALSE;
+      IF ROPHasBeenCrossed THEN BEGIN
+        CreateSupplyForward(
+          SupplyInvtProfile,DemandInvtProfile,LatestBucketStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
+          SupplyInvtProfile."Due Date");
+        IF NewSupplyHasTakenOver THEN BEGIN
+          IF DemandExists THEN
+            NextState := NextState::MatchDates
+          ELSE
+            NextState := NextState::CloseSupply;
+        END;
+      END;
+
+      IF NOT NewSupplyHasTakenOver THEN
+        IF DecreaseQty(SupplyInvtProfile,SupplyInvtProfile."Untracked Quantity",TRUE) THEN
+          NextState := NextState::CloseSupply
+        ELSE BEGIN
+          SupplyInvtProfile."Max. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
+          IF DemandExists THEN
+            NextState := NextState::MatchQty
+          ELSE
+            NextState := NextState::CloseSupply;
+        END;
+    END;
+
+    LOCAL PROCEDURE PlanItemNextStateStartOver@170(VAR DemandInvtProfile@1000 : Record 99000853;VAR SupplyInvtProfile@1001 : Record 99000853;VAR DemandExists@1002 : Boolean;VAR SupplyExists@1003 : Boolean);
+    VAR
+      IsHandled@1004 : Boolean;
+    BEGIN
+      IF DemandExists AND (DemandInvtProfile."Source Type" = DATABASE::"Transfer Line") THEN
+        WHILE CancelTransfer(SupplyInvtProfile,DemandInvtProfile,DemandExists) DO
+          DemandExists := DemandInvtProfile.NEXT <> 0;
+
+      IsHandled := FALSE;
+      OnBeforePlanStepSettingOnStartOver(
+        SupplyInvtProfile,DemandInvtProfile,SupplyExists,DemandExists,NextState,IsHandled);
+      IF NOT IsHandled THEN
+        IF DemandExists THEN
+          IF DemandInvtProfile."Untracked Quantity" = 0 THEN
+            NextState := NextState::CloseDemand
+          ELSE
+            IF SupplyExists THEN
+              NextState := NextState::MatchDates
+            ELSE
+              NextState := NextState::CreateSupply
+        ELSE
+          IF SupplyExists THEN
+            NextState := NextState::ReduceSupply
+          ELSE
+            NextState := NextState::CloseLoop;
+    END;
+
+    LOCAL PROCEDURE PlanItemSetInvtProfileFilters@173(VAR DemandInvtProfile@1000 : Record 99000853;VAR SupplyInvtProfile@1001 : Record 99000853);
+    BEGIN
+      DemandInvtProfile.RESET;
+      SupplyInvtProfile.RESET;
+      DemandInvtProfile.SETRANGE(IsSupply,FALSE);
+      SupplyInvtProfile.SETRANGE(IsSupply,TRUE);
+
+      DemandInvtProfile.SETCURRENTKEY("Item No.","Variant Code","Location Code","Due Date","Attribute Priority","Order Priority");
+      SupplyInvtProfile.SETCURRENTKEY("Item No.","Variant Code","Location Code","Due Date","Attribute Priority","Order Priority");
+
+      SupplyInvtProfile.SETRANGE("Drop Shipment",FALSE);
+      SupplyInvtProfile.SETRANGE("Special Order",FALSE);
+      DemandInvtProfile.SETRANGE("Drop Shipment",FALSE);
+      DemandInvtProfile.SETRANGE("Special Order",FALSE);
+    END;
+
     LOCAL PROCEDURE FilterDemandSupplyRelatedToSKU@23(VAR InventoryProfile@1000 : Record 99000853);
     BEGIN
       InventoryProfile.SETRANGE("Item No.",TempSKU."Item No.");
@@ -1777,10 +1817,10 @@
       InventoryProfile.SETRANGE("Location Code",TempSKU."Location Code");
     END;
 
-    LOCAL PROCEDURE ScheduleForward@33(VAR SupplyInvtProfile@1000 : Record 99000853;StartingDate@1001 : Date);
+    LOCAL PROCEDURE ScheduleForward@33(VAR SupplyInvtProfile@1000 : Record 99000853;DemandInvtProfile@1002 : Record 99000853;StartingDate@1001 : Date);
     BEGIN
       SupplyInvtProfile."Starting Date" := StartingDate;
-      MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::"Routing Created",ScheduleDirection::Forward);
+      MaintainPlanningLine(SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::"Routing Created",ScheduleDirection::Forward);
       IF (SupplyInvtProfile."Fixed Date" > 0D) AND
          (SupplyInvtProfile."Fixed Date" < SupplyInvtProfile."Due Date")
       THEN
@@ -1798,7 +1838,8 @@
 
       IF CheckSourceType THEN
         IF (DemandInvtProfile."Source Type" = DATABASE::"Planning Component") AND
-           (SupplyInvtProfile."Source Type" = DATABASE::"Prod. Order Line")
+           (SupplyInvtProfile."Source Type" = DATABASE::"Prod. Order Line") AND
+           (DemandInvtProfile.Binding = DemandInvtProfile.Binding::"Order-to-Order")
         THEN
           EXIT(FALSE);
 
@@ -1858,7 +1899,7 @@
       SupplyInvtProfile.MODIFY;
     END;
 
-    LOCAL PROCEDURE DecreaseQty@63(VAR SupplyInvtProfile@1000 : Record 99000853;ReduceQty@1001 : Decimal) : Boolean;
+    LOCAL PROCEDURE DecreaseQty@63(VAR SupplyInvtProfile@1000 : Record 99000853;ReduceQty@1001 : Decimal;RespectPlanningParm@1003 : Boolean) : Boolean;
     VAR
       TempQty@1002 : Decimal;
     BEGIN
@@ -1874,11 +1915,14 @@
       IF ReduceQty > 0 THEN BEGIN
         TempQty := SupplyInvtProfile."Remaining Quantity (Base)";
 
-        SupplyInvtProfile."Remaining Quantity (Base)" :=
-          SupplyInvtProfile."Remaining Quantity (Base)" - ReduceQty +
-          AdjustReorderQty(
-            SupplyInvtProfile."Remaining Quantity (Base)" - ReduceQty,TempSKU,SupplyInvtProfile."Line No.",
-            SupplyInvtProfile."Min. Quantity");
+        IF RespectPlanningParm THEN
+          SupplyInvtProfile."Remaining Quantity (Base)" :=
+            SupplyInvtProfile."Remaining Quantity (Base)" - ReduceQty +
+            AdjustReorderQty(
+              SupplyInvtProfile."Remaining Quantity (Base)" - ReduceQty,TempSKU,SupplyInvtProfile."Line No.",
+              SupplyInvtProfile."Min. Quantity")
+        ELSE
+          SupplyInvtProfile."Remaining Quantity (Base)" -= ReduceQty;
 
         IF TempSKU."Maximum Order Quantity" > 0 THEN
           IF SupplyInvtProfile."Remaining Quantity (Base)" > TempSKU."Maximum Order Quantity" THEN
@@ -2074,9 +2118,13 @@
                     TrkgReservEntryArray[3]."Quantity (Base)" := SplitQty;
                   END;
                   TrkgReservEntryArray[1].Quantity :=
-                    ROUND(TrkgReservEntryArray[1]."Quantity (Base)" / TrkgReservEntryArray[1]."Qty. per Unit of Measure",0.00001);
+                    ROUND(
+                      TrkgReservEntryArray[1]."Quantity (Base)" / TrkgReservEntryArray[1]."Qty. per Unit of Measure",
+                      UOMMgt.QtyRndPrecision);
                   TrkgReservEntryArray[3].Quantity :=
-                    ROUND(TrkgReservEntryArray[3]."Quantity (Base)" / TrkgReservEntryArray[3]."Qty. per Unit of Measure",0.00001);
+                    ROUND(
+                      TrkgReservEntryArray[3]."Quantity (Base)" / TrkgReservEntryArray[3]."Qty. per Unit of Measure",
+                      UOMMgt.QtyRndPrecision);
                 END ELSE BEGIN
                   FromProfile.TransferToTrackingEntry(TrkgReservEntryArray[1],FALSE);
                   ReqLine.TransferToTrackingEntry(TrkgReservEntryArray[1],TRUE);
@@ -2116,7 +2164,9 @@
               FromProfile.TransferToTrackingEntry(TrkgReservEntryArray[6],TRUE);
             TrkgReservEntryArray[5]."Quantity (Base)" := SplitQty2;
             TrkgReservEntryArray[5].Quantity :=
-              ROUND(TrkgReservEntryArray[5]."Quantity (Base)" / TrkgReservEntryArray[5]."Qty. per Unit of Measure",0.00001);
+              ROUND(
+                TrkgReservEntryArray[5]."Quantity (Base)" / TrkgReservEntryArray[5]."Qty. per Unit of Measure",
+                UOMMgt.QtyRndPrecision);
             FromProfile."Untracked Quantity" := FromProfile."Untracked Quantity" - SplitQty2;
             TrackQty := TrackQty - SplitQty2;
             SplitQty := SplitQty - SplitQty2;
@@ -2136,9 +2186,13 @@
               TrkgReservEntryArray[2]."Quantity (Base)" := TrackQty - SplitQty;
               TrkgReservEntryArray[3]."Quantity (Base)" := SplitQty;
               TrkgReservEntryArray[2].Quantity :=
-                ROUND(TrkgReservEntryArray[2]."Quantity (Base)" / TrkgReservEntryArray[2]."Qty. per Unit of Measure",0.00001);
+                ROUND(
+                  TrkgReservEntryArray[2]."Quantity (Base)" / TrkgReservEntryArray[2]."Qty. per Unit of Measure",
+                  UOMMgt.QtyRndPrecision);
               TrkgReservEntryArray[3].Quantity :=
-                ROUND(TrkgReservEntryArray[3]."Quantity (Base)" / TrkgReservEntryArray[3]."Qty. per Unit of Measure",0.00001);
+                ROUND(
+                  TrkgReservEntryArray[3]."Quantity (Base)" / TrkgReservEntryArray[3]."Qty. per Unit of Measure",
+                  UOMMgt.QtyRndPrecision);
             END ELSE BEGIN
               ToProfile.TransferToTrackingEntry(TrkgReservEntryArray[2],FALSE);
               ReqLine.TransferToTrackingEntry(TrkgReservEntryArray[2],TRUE);
@@ -2177,7 +2231,7 @@
       IF NOT IsSurplus THEN BEGIN
         ToTrkgReservEntry."Quantity (Base)" := -FromTrkgReservEntry."Quantity (Base)";
         ToTrkgReservEntry.Quantity :=
-          ROUND(ToTrkgReservEntry."Quantity (Base)" / ToTrkgReservEntry."Qty. per Unit of Measure",0.00001);
+          ROUND(ToTrkgReservEntry."Quantity (Base)" / ToTrkgReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       END ELSE
         ToTrkgReservEntry."Suppressed Action Msg." := NOT IssueActionMessage;
 
@@ -2252,17 +2306,15 @@
     END;
 
     LOCAL PROCEDURE SetQtyToHandle@51(VAR TrkgReservEntry@1000 : Record 337);
-    VAR
-      PickedQty@1001 : Decimal;
     BEGIN
       IF NOT TrkgReservEntry.TrackingExists THEN
         EXIT;
 
-      PickedQty := QtyPickedForSourceDocument(TrkgReservEntry);
-
-      IF PickedQty <> 0 THEN BEGIN
-        TrkgReservEntry."Qty. to Handle (Base)" := PickedQty;
-        TrkgReservEntry."Qty. to Invoice (Base)" := PickedQty;
+      IF (TrkgReservEntry."Reservation Status" = TrkgReservEntry."Reservation Status"::Tracking) AND
+         (TrkgReservEntry."Source Type" = DATABASE::"Sales Line") AND NOT TrkgReservEntry.Positive
+      THEN BEGIN
+        TrkgReservEntry."Qty. to Handle (Base)" := 0;
+        TrkgReservEntry."Qty. to Invoice (Base)" := 0;
       END ELSE BEGIN
         TrkgReservEntry."Qty. to Handle (Base)" := TrkgReservEntry."Quantity (Base)";
         TrkgReservEntry."Qty. to Invoice (Base)" := TrkgReservEntry."Quantity (Base)";
@@ -2293,13 +2345,13 @@
       CLEAR(TempTrkgReservEntry);
     END;
 
-    LOCAL PROCEDURE MaintainPlanningLine@27(VAR SupplyInvtProfile@1000 : Record 99000853;NewPhase@1001 : ' ,Line Created,Routing Created,Exploded,Obsolete';Direction@1002 : 'Forward,Backward');
+    LOCAL PROCEDURE MaintainPlanningLine@27(VAR SupplyInvtProfile@1000 : Record 99000853;DemandInvtProfile@1010 : Record 99000853;NewPhase@1001 : ' ,Line Created,Routing Created,Exploded,Obsolete';Direction@1002 : 'Forward,Backward');
     VAR
       PurchaseLine@1003 : Record 39;
       ProdOrderLine@1004 : Record 5406;
       AsmHeader@1008 : Record 900;
       TransLine@1007 : Record 5741;
-      CrntSupplyInvtProfile@1005 : Record 99000853;
+      CurrentSupplyInvtProfile@1005 : Record 99000853;
       PlanLineNo@1006 : Integer;
       RecalculationRequired@1009 : Boolean;
     BEGIN
@@ -2357,12 +2409,14 @@
                 DATABASE::"Transfer Line":
                   SetTransfer(TransLine,SupplyInvtProfile);
               END;
+            OnMaintainPlanningLineOnBeforeAdjustPlanLine(ReqLine,SupplyInvtProfile,TempSKU);
             AdjustPlanLine(SupplyInvtProfile);
             "Accept Action Message" := TRUE;
             "Routing Reference No." := "Line No.";
             UpdateDatetime;
             "MPS Order" := SupplyInvtProfile."MPS Order";
-            OnMaintainPlanningLineOnBeforeReqLineInsert(ReqLine,SupplyInvtProfile,PlanToDate,CurrForecast,NewPhase,Direction);
+            OnMaintainPlanningLineOnBeforeReqLineInsert(
+              ReqLine,SupplyInvtProfile,PlanToDate,CurrForecast,NewPhase,Direction,DemandInvtProfile);
             INSERT;
             OnMaintainPlanningLineOnAfterReqLineInsert(ReqLine);
             SupplyInvtProfile."Planning Line No." := "Line No.";
@@ -2376,6 +2430,8 @@
           IF NewPhase = NewPhase::"Line Created" THEN
             ReqLine.MODIFY;
         END;
+
+      OnMaintainPlanningLineOnAfterLineCreated(SupplyInvtProfile,ReqLine);
 
       IF (NewPhase = NewPhase::"Routing Created") OR
          ((NewPhase > NewPhase::"Routing Created") AND
@@ -2421,18 +2477,19 @@
         THEN BEGIN
           AdjustTransferDates(ReqLine);
           IF ReqLine."Action Message" = ReqLine."Action Message"::New THEN BEGIN
-            CrntSupplyInvtProfile.COPY(SupplyInvtProfile);
+            CurrentSupplyInvtProfile.COPY(SupplyInvtProfile);
             SupplyInvtProfile.INIT;
             SupplyInvtProfile."Line No." := NextLineNo;
             SupplyInvtProfile."Item No." := ReqLine."No.";
             SupplyInvtProfile.TransferFromOutboundTransfPlan(ReqLine,TempItemTrkgEntry);
-            SupplyInvtProfile."Lot No." := CrntSupplyInvtProfile."Lot No.";
-            SupplyInvtProfile."Serial No." := CrntSupplyInvtProfile."Serial No.";
+            SupplyInvtProfile."Lot No." := CurrentSupplyInvtProfile."Lot No.";
+            SupplyInvtProfile."Serial No." := CurrentSupplyInvtProfile."Serial No.";
             IF SupplyInvtProfile.IsSupply THEN
               SupplyInvtProfile.ChangeSign;
+            OnMaintainPlanningLineOnBeforeSupplyInvtProfileInsert(SupplyInvtProfile,CurrentSupplyInvtProfile);
             SupplyInvtProfile.INSERT;
 
-            SupplyInvtProfile.COPY(CrntSupplyInvtProfile);
+            SupplyInvtProfile.COPY(CurrentSupplyInvtProfile);
           END ELSE
             SynchronizeTransferProfiles(SupplyInvtProfile,ReqLine);
         END;
@@ -2499,13 +2556,21 @@
       EXIT(DeltaQty);
     END;
 
-    LOCAL PROCEDURE CalcInventoryProfileRemainingQty@109(VAR InventoryProfile@1000 : Record 99000853;DocumentNo@1001 : Code[20]) : Decimal;
+    LOCAL PROCEDURE CalcInventoryProfileRemainingQty@109(VAR InventoryProfile@1000 : Record 99000853;DocumentNo@1001 : Code[20];LineNo@1003 : Integer) RemQty : Decimal;
+    VAR
+      SalesLine@1002 : Record 37;
     BEGIN
+      RemQty := 0;
+
       WITH InventoryProfile DO BEGIN
         SETRANGE("Source Type",DATABASE::"Sales Line");
         SETRANGE("Ref. Blanket Order No.",DocumentNo);
-        CALCSUMS("Remaining Quantity (Base)");
-        EXIT("Remaining Quantity (Base)");
+        IF FINDSET THEN
+          REPEAT
+            SalesLine.GET(SalesLine."Document Type"::Order,"Source ID","Source Ref. No.");
+            IF (SalesLine."Blanket Order No." = DocumentNo) AND (SalesLine."Blanket Order Line No." = LineNo) THEN
+              RemQty += "Remaining Quantity (Base)";
+          UNTIL NEXT = 0;
       END;
     END;
 
@@ -2619,7 +2684,7 @@
             "Qty. per Unit of Measure" := 1;
           ReqLine.VALIDATE(
             Quantity,
-            ROUND("Remaining Quantity (Base)" / "Qty. per Unit of Measure",0.00001));
+            ROUND("Remaining Quantity (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
           ReqLine."Original Quantity" := "Original Quantity";
           ReqLine."Net Quantity (Base)" :=
             (ReqLine."Remaining Quantity" - ReqLine."Original Quantity") *
@@ -2903,7 +2968,7 @@
             SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Change Qty.";
           SupplyInvtProfile.MODIFY;
 
-          MaintainPlanningLine(SupplyInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward);
+          MaintainPlanningLine(SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward);
           Track(SupplyInvtProfile,DemandInvtProfile,TRUE,FALSE,SupplyInvtProfile.Binding::" ");
           SupplyInvtProfile.DELETE;
 
@@ -2922,70 +2987,76 @@
       SupplyInvtProfile.COPY(xSupply2);
     END;
 
-    LOCAL PROCEDURE PostInvChgReminder@43(VAR InvChangeReminder@1000 : Record 99000853;InvProfile@1001 : Record 99000853;PostOnlyMinimum@1002 : Boolean);
+    LOCAL PROCEDURE PostInvChgReminder@43(VAR TempReminderInvtProfile@1000 : TEMPORARY Record 99000853;InvProfile@1001 : Record 99000853;PostOnlyMinimum@1002 : Boolean);
     BEGIN
       // Update information on changes in the Projected Inventory over time
       // Only the quantity that is known for sure should be posted
 
-      OnBeforePostInvChgReminder(InvChangeReminder,InvProfile,PostOnlyMinimum);
-      InvChangeReminder := InvProfile;
+      OnBeforePostInvChgReminder(TempReminderInvtProfile,InvProfile,PostOnlyMinimum);
+      TempReminderInvtProfile := InvProfile;
 
       IF PostOnlyMinimum THEN BEGIN
-        InvChangeReminder."Remaining Quantity (Base)" -= InvProfile."Untracked Quantity";
-        InvChangeReminder."Remaining Quantity (Base)" += InvProfile."Safety Stock Quantity";
+        TempReminderInvtProfile."Remaining Quantity (Base)" -= InvProfile."Untracked Quantity";
+        TempReminderInvtProfile."Remaining Quantity (Base)" += InvProfile."Safety Stock Quantity";
       END;
 
-      IF NOT InvChangeReminder.INSERT THEN
-        InvChangeReminder.MODIFY;
-      OnAfterPostInvChgReminder(InvChangeReminder,InvProfile,PostOnlyMinimum);
+      IF NOT TempReminderInvtProfile.INSERT THEN
+        TempReminderInvtProfile.MODIFY;
+      OnAfterPostInvChgReminder(TempReminderInvtProfile,InvProfile,PostOnlyMinimum);
     END;
 
-    LOCAL PROCEDURE QtyFromPendingReminders@31(VAR InvChangeReminder@1002 : Record 99000853;AtDate@1001 : Date;LatestBucketStartDate@1000 : Date) PendingQty : Decimal;
+    LOCAL PROCEDURE QtyFromPendingReminders@31(VAR TempReminderInvtProfile@1002 : TEMPORARY Record 99000853;AtDate@1001 : Date;LatestBucketStartDate@1000 : Date) PendingQty : Decimal;
     VAR
-      xInvChangeReminder@1003 : Record 99000853;
+      xReminderInvtProfile@1003 : Record 99000853;
     BEGIN
       // Calculates the sum of queued up adjustments to the projected inventory level
-      xInvChangeReminder.COPY(InvChangeReminder);
+      xReminderInvtProfile.COPY(TempReminderInvtProfile);
 
-      InvChangeReminder.SETRANGE("Due Date",LatestBucketStartDate,AtDate);
-      IF InvChangeReminder.FINDSET THEN
+      TempReminderInvtProfile.SETRANGE("Due Date",LatestBucketStartDate,AtDate);
+      IF TempReminderInvtProfile.FINDSET THEN
         REPEAT
-          IF InvChangeReminder.IsSupply THEN
-            PendingQty += InvChangeReminder."Remaining Quantity (Base)"
+          IF TempReminderInvtProfile.IsSupply THEN
+            PendingQty += TempReminderInvtProfile."Remaining Quantity (Base)"
           ELSE
-            PendingQty -= InvChangeReminder."Remaining Quantity (Base)";
-        UNTIL InvChangeReminder.NEXT = 0;
+            PendingQty -= TempReminderInvtProfile."Remaining Quantity (Base)";
+        UNTIL TempReminderInvtProfile.NEXT = 0;
 
-      InvChangeReminder.COPY(xInvChangeReminder);
+      TempReminderInvtProfile.COPY(xReminderInvtProfile);
     END;
 
-    LOCAL PROCEDURE MaintainProjectedInv@44(VAR InvChangeReminder@1000 : Record 99000853;AtDate@1001 : Date;VAR LastProjectedInventory@1002 : Decimal;VAR LatestBucketStartDate@1003 : Date;VAR ROPHasBeenCrossed@1005 : Boolean);
+    LOCAL PROCEDURE MaintainProjectedInventory@44(VAR TempReminderInvtProfile@1000 : TEMPORARY Record 99000853;AtDate@1001 : Date;VAR LastProjectedInventory@1002 : Decimal;VAR LatestBucketStartDate@1003 : Date;VAR ROPHasBeenCrossed@1005 : Boolean);
     VAR
       NextBucketEndDate@1004 : Date;
       NewProjectedInv@1006 : Decimal;
       SupplyIncrementQty@1007 : Decimal;
       DemandIncrementQty@1008 : Decimal;
+      IsHandled@1009 : Boolean;
     BEGIN
       // Updates information about projected inventory up until AtDate or until reorder point is crossed.
       // The check is performed within time buckets.
+      IsHandled := FALSE;
+      OnBeforeMaintainProjectedInventory(
+        TempReminderInvtProfile,AtDate,LastProjectedInventory,LatestBucketStartDate,ROPHasBeenCrossed,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       ROPHasBeenCrossed := FALSE;
-      LatestBucketStartDate := FindNextBucketStartDate(InvChangeReminder,AtDate,LatestBucketStartDate);
+      LatestBucketStartDate := FindNextBucketStartDate(TempReminderInvtProfile,AtDate,LatestBucketStartDate);
       NextBucketEndDate := LatestBucketStartDate + BucketSizeInDays - 1;
 
       WHILE (NextBucketEndDate < AtDate) AND NOT ROPHasBeenCrossed DO BEGIN
-        InvChangeReminder.SETFILTER("Due Date",'%1..%2',LatestBucketStartDate,NextBucketEndDate);
+        TempReminderInvtProfile.SETFILTER("Due Date",'%1..%2',LatestBucketStartDate,NextBucketEndDate);
         SupplyIncrementQty := 0;
         DemandIncrementQty := 0;
-        IF InvChangeReminder.FINDSET THEN
+        IF TempReminderInvtProfile.FINDSET THEN
           REPEAT
-            IF InvChangeReminder.IsSupply THEN BEGIN
-              IF InvChangeReminder."Order Relation" <> InvChangeReminder."Order Relation"::"Safety Stock" THEN
-                SupplyIncrementQty += InvChangeReminder."Remaining Quantity (Base)";
+            IF TempReminderInvtProfile.IsSupply THEN BEGIN
+              IF TempReminderInvtProfile."Order Relation" <> TempReminderInvtProfile."Order Relation"::"Safety Stock" THEN
+                SupplyIncrementQty += TempReminderInvtProfile."Remaining Quantity (Base)";
             END ELSE
-              DemandIncrementQty -= InvChangeReminder."Remaining Quantity (Base)";
-            InvChangeReminder.DELETE;
-          UNTIL InvChangeReminder.NEXT = 0;
+              DemandIncrementQty -= TempReminderInvtProfile."Remaining Quantity (Base)";
+            TempReminderInvtProfile.DELETE;
+          UNTIL TempReminderInvtProfile.NEXT = 0;
 
         NewProjectedInv := LastProjectedInventory + SupplyIncrementQty + DemandIncrementQty;
         IF FutureSupplyWithinLeadtime > SupplyIncrementQty THEN
@@ -3000,21 +3071,21 @@
         IF ROPHasBeenCrossed THEN
           LatestBucketStartDate := NextBucketEndDate + 1
         ELSE
-          LatestBucketStartDate := FindNextBucketStartDate(InvChangeReminder,AtDate,LatestBucketStartDate);
+          LatestBucketStartDate := FindNextBucketStartDate(TempReminderInvtProfile,AtDate,LatestBucketStartDate);
         NextBucketEndDate := LatestBucketStartDate + BucketSizeInDays - 1;
       END;
     END;
 
-    LOCAL PROCEDURE FindNextBucketStartDate@18(VAR InvChangeReminder@1000 : Record 99000853;AtDate@1001 : Date;LatestBucketStartDate@1003 : Date) NextBucketStartDate : Date;
+    LOCAL PROCEDURE FindNextBucketStartDate@18(VAR TempReminderInvtProfile@1000 : TEMPORARY Record 99000853;AtDate@1001 : Date;LatestBucketStartDate@1003 : Date) NextBucketStartDate : Date;
     VAR
       NumberOfDaysToNextReminder@1005 : Integer;
     BEGIN
       IF AtDate = 0D THEN
         EXIT(LatestBucketStartDate);
 
-      InvChangeReminder.SETFILTER("Due Date",'%1..%2',LatestBucketStartDate,AtDate);
-      IF InvChangeReminder.FINDFIRST THEN
-        AtDate := InvChangeReminder."Due Date";
+      TempReminderInvtProfile.SETFILTER("Due Date",'%1..%2',LatestBucketStartDate,AtDate);
+      IF TempReminderInvtProfile.FINDFIRST THEN
+        AtDate := TempReminderInvtProfile."Due Date";
 
       NumberOfDaysToNextReminder := AtDate - LatestBucketStartDate;
       NextBucketStartDate := AtDate - (NumberOfDaysToNextReminder MOD BucketSizeInDays);
@@ -3100,7 +3171,7 @@
                 IF OverflowQty > 0 THEN BEGIN
                   OriginalSupplyQty := SupplyInvtProfile."Quantity (Base)";
                   SupplyInvtProfile."Min. Quantity" := 0;
-                  DecreaseQty(SupplyInvtProfile,OverflowQty);
+                  DecreaseQty(SupplyInvtProfile,OverflowQty,TRUE);
 
                   // If the supply has not been decreased as planned, try to cancel it.
                   DecreasedSupplyQty := SupplyInvtProfile."Quantity (Base)";
@@ -3108,7 +3179,7 @@
                      (SupplyInvtProfile."Order Priority" < 1000)
                   THEN
                     IF CanDecreaseSupply(SupplyInvtProfile,OverflowQty) THEN
-                      DecreaseQty(SupplyInvtProfile,DecreasedSupplyQty);
+                      DecreaseQty(SupplyInvtProfile,DecreasedSupplyQty,TRUE);
 
                   IF OriginalSupplyQty <> SupplyInvtProfile."Quantity (Base)" THEN BEGIN
                     DummyInventoryProfileTrackBuffer."Warning Level" := DummyInventoryProfileTrackBuffer."Warning Level"::Attention;
@@ -3170,7 +3241,7 @@
             IF QtyToDecrease > SupplyInvtProfile."Remaining Quantity (Base)" THEN
               QtyToDecrease := SupplyInvtProfile."Remaining Quantity (Base)";
 
-            DecreaseQty(SupplyInvtProfile,QtyToDecrease);
+            DecreaseQty(SupplyInvtProfile,QtyToDecrease,TRUE);
 
             PlanningTransparency.LogWarning(
               SupplyInvtProfile."Line No.",ReqLine,DummyInventoryProfileTrackBuffer."Warning Level",
@@ -3260,7 +3331,7 @@
       IF InventoryProfile.GET(InventoryProfile."Line No.") THEN;
     END;
 
-    LOCAL PROCEDURE CreateSupplyForward@68(VAR SupplyInvtProfile@1000 : Record 99000853;AtDate@1001 : Date;ProjectedInventory@1003 : Decimal;VAR NewSupplyHasTakenOver@1005 : Boolean;CurrDueDate@1012 : Date);
+    LOCAL PROCEDURE CreateSupplyForward@68(VAR SupplyInvtProfile@1000 : Record 99000853;DemandInvtProfile@1014 : Record 99000853;AtDate@1001 : Date;ProjectedInventory@1003 : Decimal;VAR NewSupplyHasTakenOver@1005 : Boolean;CurrDueDate@1012 : Date);
     VAR
       TempSupplyInvtProfile@1006 : TEMPORARY Record 99000853;
       CurrSupplyInvtProfile@1008 : Record 99000853;
@@ -3286,7 +3357,7 @@
       // Use new supplyprofile to determine lead-time
       UpdateQty(TempSupplyInvtProfile,QtyToOrder + AdjustReorderQty(QtyToOrder,TempSKU,TempSupplyInvtProfile."Line No.",0));
       TempSupplyInvtProfile.INSERT;
-      ScheduleForward(TempSupplyInvtProfile,AtDate);
+      ScheduleForward(TempSupplyInvtProfile,DemandInvtProfile,AtDate);
       LeadTimeEndDate := TempSupplyInvtProfile."Due Date";
 
       // Find supply within leadtime, returns a qty
@@ -3296,7 +3367,7 @@
       // If found supply + projinvlevel covers ROP then the situation has already been taken care of: roll back and (exit)
       IF SupplyWithinLeadtime + ProjectedInventory > TempSKU."Reorder Point" THEN BEGIN
         // Delete obsolete Planning Line
-        MaintainPlanningLine(TempSupplyInvtProfile,PlanningLineStage::Obsolete,ScheduleDirection::Backward);
+        MaintainPlanningLine(TempSupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Obsolete,ScheduleDirection::Backward);
         PlanningTransparency.CleanLog(TempSupplyInvtProfile."Line No.");
         EXIT;
       END;
@@ -3337,12 +3408,12 @@
           QtyToOrderThisLine := QtyToOrder + AdjustReorderQty(QtyToOrder,TempSKU,TempSupplyInvtProfile."Line No.",0);
           UpdateQty(TempSupplyInvtProfile,QtyToOrderThisLine);
           TempSupplyInvtProfile.INSERT;
-          ScheduleForward(TempSupplyInvtProfile,AtDate);
+          ScheduleForward(TempSupplyInvtProfile,DemandInvtProfile,AtDate);
         END ELSE BEGIN
           QtyToOrderThisLine := QtyToOrder + AdjustReorderQty(QtyToOrder,TempSKU,TempSupplyInvtProfile."Line No.",0);
           IF QtyToOrderThisLine <> TempSupplyInvtProfile."Remaining Quantity (Base)" THEN BEGIN
             UpdateQty(TempSupplyInvtProfile,QtyToOrderThisLine);
-            ScheduleForward(TempSupplyInvtProfile,AtDate);
+            ScheduleForward(TempSupplyInvtProfile,DemandInvtProfile,AtDate);
           END;
           HasLooped := TRUE;
         END;
@@ -3524,7 +3595,7 @@
       IF ToInvProfile.TrackingExists THEN
         ToInvProfile."Planning Flexibility" := ToInvProfile."Planning Flexibility"::None;
 
-      OnAfterTransferAttributes(ToInvProfile,FromInvProfile,TempSKU);
+      OnAfterTransferAttributes(ToInvProfile,FromInvProfile,TempSKU,SpecificLotTracking,SpecificSNTracking);
     END;
 
     LOCAL PROCEDURE AllocateSafetystock@77(VAR SupplyInvtProfile@1000 : Record 99000853;QtyToAllocate@1001 : Decimal;AtDate@1003 : Date);
@@ -3998,6 +4069,7 @@
                 PlanRoutingLine.TransferFromProdOrderRouting(ProdOrderRoutingLine);
                 PlanRoutingLine.INSERT;
               UNTIL ProdOrderRoutingLine.NEXT = 0;
+            OnAfterGetRoutingFromProdOrder(ReqLine);
           END;
       END;
     END;
@@ -4072,6 +4144,7 @@
           ReqLine,Direction,RefreshRouting,
           ("Action Message" = "Action Message"::New) AND
           ("Ref. Order Type" IN ["Ref. Order Type"::"Prod. Order","Ref. Order Type"::Assembly]),-1);
+        OnAfterRecalculateReqLine(ReqLine);
         IF "Action Message" = "Action Message"::New THEN
           PlngLnMgt.GetPlanningCompList(TempPlanningCompList);
       END;
@@ -4395,9 +4468,9 @@
 
       IF ActionMessage <> ActionMessage::" " THEN
         IF OpenInvtProfile.IsSupply THEN
-          MaintainPlanningLine(OpenInvtProfile,PlanningStageToMaintain,ScheduleDirection::Backward)
+          MaintainPlanningLine(OpenInvtProfile,ClosedInvtProfile,PlanningStageToMaintain,ScheduleDirection::Backward)
         ELSE
-          MaintainPlanningLine(ClosedInvtProfile,PlanningStageToMaintain,ScheduleDirection::Backward);
+          MaintainPlanningLine(ClosedInvtProfile,ClosedInvtProfile,PlanningStageToMaintain,ScheduleDirection::Backward);
 
       Track(ClosedInvtProfile,OpenInvtProfile,FALSE,FALSE,OpenInvtProfile.Binding);
 
@@ -4420,21 +4493,6 @@
     BEGIN
       CloseInventoryProfile(SupplyInvtProfile,DemandInvtProfile,SupplyInvtProfile."Action Message");
       EXIT(SupplyInvtProfile.NEXT <> 0);
-    END;
-
-    LOCAL PROCEDURE QtyPickedForSourceDocument@113(TrkgReservEntry@1001 : Record 337) : Decimal;
-    VAR
-      WhseEntry@1000 : Record 7312;
-    BEGIN
-      WhseEntry.SETRANGE("Item No.",TrkgReservEntry."Item No.");
-      WhseEntry.SetSourceFilter(
-        TrkgReservEntry."Source Type",TrkgReservEntry."Source Subtype",TrkgReservEntry."Source ID",
-        TrkgReservEntry."Source Ref. No.",FALSE);
-      WhseEntry.SETRANGE("Lot No.",TrkgReservEntry."Lot No.");
-      WhseEntry.SETRANGE("Serial No.",TrkgReservEntry."Serial No.");
-      WhseEntry.SETFILTER("Qty. (Base)",'<0');
-      WhseEntry.CALCSUMS("Qty. (Base)");
-      EXIT(WhseEntry."Qty. (Base)");
     END;
 
     LOCAL PROCEDURE CreateTempSKUForComponentsLocation@112(VAR Item@1001 : Record 27);
@@ -4517,18 +4575,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE SKURequiresLotAccumulation@131(VAR StockkeepingUnit@1000 : Record 5700) : Boolean;
-    VAR
-      BlankPeriod@1001 : DateFormula;
-    BEGIN
-      WITH StockkeepingUnit DO
-        IF "Reordering Policy" = "Reordering Policy"::"Lot-for-Lot" THEN BEGIN
-          EVALUATE(BlankPeriod,'');
-          EXIT("Lot Accumulation Period" <> BlankPeriod);
-        END;
-      EXIT(FALSE);
-    END;
-
     LOCAL PROCEDURE FromLotAccumulationPeriodStartDate@138(LotAccumulationPeriodStartDate@1000 : Date;DemandDueDate@1001 : Date) : Boolean;
     BEGIN
       IF LotAccumulationPeriodStartDate > 0D THEN
@@ -4537,6 +4583,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalculatePlanFromWorksheet@155(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRoutingFromProdOrder@176(VAR RequisitionLine@1000 : Record 246);
     BEGIN
     END;
 
@@ -4571,7 +4622,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterTransferAttributes@162(VAR ToInventoryProfile@1001 : Record 99000853;VAR FromInventoryProfile@1000 : Record 99000853;VAR TempSKU@1002 : TEMPORARY Record 5700);
+    LOCAL PROCEDURE OnAfterTransferAttributes@162(VAR ToInventoryProfile@1001 : Record 99000853;VAR FromInventoryProfile@1000 : Record 99000853;VAR TempSKU@1002 : TEMPORARY Record 5700;SpecificLotTracking@1003 : Boolean;SpecificSNTracking@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindLinesWithItemToPlan@171(VAR SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -4646,7 +4702,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePlanStepSettingOnStartOver@146(VAR SupplyInventoryProfile@1002 : Record 99000853;VAR DemandInventoryProfile@1001 : Record 99000853;VAR SupplyExists@1000 : Boolean;VAR DemandExists@1003 : Boolean);
+    LOCAL PROCEDURE OnAfterRecalculateReqLine@375(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePlanStepSettingOnStartOver@146(VAR SupplyInventoryProfile@1002 : Record 99000853;VAR DemandInventoryProfile@1001 : Record 99000853;VAR SupplyExists@1000 : Boolean;VAR DemandExists@1003 : Boolean;VAR NextState@1004 : Option;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 
@@ -4671,6 +4732,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPlanItemNextStateCloseDemand@175(VAR SupplyInventoryProfile@1000 : Record 99000853;VAR SupplyExists@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostInvChgReminder@159(VAR InventoryProfileChangeReminder@1002 : Record 99000853;VAR InventoryProfile@1001 : Record 99000853;PostOnlyMinimum@1000 : Boolean);
     BEGIN
     END;
@@ -4686,7 +4752,57 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnMaintainPlanningLineOnBeforeReqLineInsert@165(VAR RequisitionLine@1000 : Record 246;VAR SupplyInvtProfile@1003 : Record 99000853;PlanToDate@1004 : Date;CurrentForecast@1005 : Code[10];NewPhase@1002 : ' ,Line Created,Routing Created,Exploded,Obsolete';Direction@1001 : 'Forward,Backward');
+    LOCAL PROCEDURE OnMaintainPlanningLineOnBeforeReqLineInsert@165(VAR RequisitionLine@1000 : Record 246;VAR SupplyInvtProfile@1003 : Record 99000853;PlanToDate@1004 : Date;CurrentForecast@1005 : Code[10];NewPhase@1002 : ' ,Line Created,Routing Created,Exploded,Obsolete';Direction@1001 : 'Forward,Backward';DemandInvtProfile@1006 : Record 99000853);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPlanItemOnBeforeSumDemandInvtProfile@131(DemandInvtProfile@1000 : Record 99000853;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPlanItemOnBeforeSumSupplyInvtProfile@167(SupplyInvtProfile@1000 : Record 99000853;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMaintainProjectedInventory@166(VAR ReminderInvtProfile@1004 : Record 99000853;AtDate@1003 : Date;VAR LastProjectedInventory@1002 : Decimal;VAR LatestBucketStartDate@1001 : Date;VAR ROPHasBeenCrossed@1000 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMaintainPlanningLineOnAfterLineCreated@168(VAR SupplyInvtProfile@1000 : Record 99000853;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMaintainPlanningLineOnBeforeSupplyInvtProfileInsert@172(VAR SupplyInventoryProfile@1000 : Record 99000853;CurrentSupplyInvtProfile@1001 : Record 99000853);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculatePlanFromWorksheetOnAfterPlanItem@169(CurrTemplateName@1001 : Code[10];CurrWorksheetName@1000 : Code[10];VAR Item@1002 : Record 27;VAR RequisitionLine@1003 : Record 246;VAR TrackingReservEntry@1004 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculatePlanFromWorksheetOnAfterForecastConsumption@277(VAR InventoryProfile@1000 : Record 99000853;VAR Item@1001 : Record 27;VAR OrderDate@1002 : Date;VAR ToDate@1003 : Date;VAR LineNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnForecastConsumptionOnBeforeFindDemandInvtProfile@276(VAR DemandInventoryProfile@1000 : Record 99000853;ComponentForecast@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindReplishmentLocationOnBeforeFindSKU@272(VAR StockkeepingUnit@1000 : Record 5700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMaintainPlanningLineOnBeforeAdjustPlanLine@275(VAR RequisitionLine@1000 : Record 246;InventoryProfile@1001 : Record 99000853;StockkeepingUnit@1002 : Record 5700);
     BEGIN
     END;
 

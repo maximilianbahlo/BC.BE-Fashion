@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN12.00,BC,IC,KBS,PROV;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       TempAsmLine@1053 : TEMPORARY Record 901;
       TempSalesInvLine@1056 : TEMPORARY Record 113;
       SalespersonPurchaser@1972 : Record 13;
+      GLSetup@1073 : Record 98;
       LanguageManagement@1031 : Codeunit 43;
       CustCheckCreditLimit@1006 : Codeunit 312;
       ItemCheckAvail@1005 : Codeunit 311;
@@ -37,6 +38,7 @@
       TransferOldExtLines@1004 : Codeunit 379;
       ItemTrackingDocMgt@1060 : Codeunit 6503;
       DeferralUtilities@1063 : Codeunit 1720;
+      UOMMgt@1075 : Codeunit 5402;
       Window@1043 : Dialog;
       WindowUpdateDateTime@1044 : DateTime;
       InsertCancellationLine@1066 : Boolean;
@@ -86,7 +88,6 @@
       LinesApplied@1062 : Boolean;
       DiffPostDateOrderQst@1065 : TextConst 'DEU=Das Buchungsdatum des kopierten Belegs stimmt nicht mit dem Buchungsdatum des Originalbelegs überein. Die Buchungsnummer des Originalbelegs basiert auf einer chronologischen Nummernfolge. Wenn Sie den kopierten Beleg buchen, wird möglicherweise das falsche Datum in den gebuchten Belegen aufgeführt.\Möchten Sie fortfahren?;ENU=The Posting Date of the copied document is different from the Posting Date of the original document. The original document already has a Posting No. based on a number series with date order. When you post the copied document, you may have the wrong date order in the posted documents.\Do you want to continue?';
       CopyPostedDeferral@1064 : Boolean;
-      CopyOnlyHeader_G@5079201 : Boolean;
       CrMemoCancellationMsg@1067 : TextConst '@@@="%1 = Document No.";DEU=Stornierung der Gutschrift %1.;ENU=Cancellation of credit memo %1.';
       CopyExtText@1068 : Boolean;
       CopyJobData@1069 : Boolean;
@@ -169,6 +170,8 @@
     PROCEDURE CopySalesDocForInvoiceCancelling@98(FromDocNo@1000 : Code[20];VAR ToSalesHeader@1001 : Record 36);
     BEGIN
       CopyJobData := TRUE;
+      OnBeforeCopySalesDocForInvoiceCancelling(ToSalesHeader,FromDocNo);
+
       CopySalesDoc(SalesDocType::"Posted Invoice",FromDocNo,ToSalesHeader);
     END;
 
@@ -176,6 +179,8 @@
     PROCEDURE CopySalesDocForCrMemoCancelling@71(FromDocNo@1000 : Code[20];VAR ToSalesHeader@1001 : Record 36);
     BEGIN
       InsertCancellationLine := TRUE;
+      OnBeforeCopySalesDocForCrMemoCancelling(ToSalesHeader,FromDocNo);
+
       CopySalesDoc(SalesDocType::"Posted Credit Memo",FromDocNo,ToSalesHeader);
       InsertCancellationLine := FALSE;
     END;
@@ -183,16 +188,13 @@
     [External]
     PROCEDURE CopySalesDoc@16(FromDocType@1007 : Option;FromDocNo@1006 : Code[20];VAR ToSalesHeader@1008 : Record 36);
     VAR
-      PaymentTerms@1009 : Record 3;
       ToSalesLine@1025 : Record 37;
-      OldSalesHeader@1024 : Record 36;
       FromSalesHeader@1023 : Record 36;
       FromSalesShptHeader@1021 : Record 110;
       FromSalesInvHeader@1019 : Record 112;
       FromReturnRcptHeader@1017 : Record 6660;
       FromSalesCrMemoHeader@1015 : Record 114;
       FromSalesHeaderArchive@1011 : Record 5107;
-      GLSetup@1010 : Record 98;
       ReleaseSalesDocument@1001 : Codeunit 414;
       ConfirmManagement@1002 : Codeunit 27;
       NextLineNo@1003 : Integer;
@@ -243,164 +245,67 @@
         ELSE
           NextLineNo := 0;
 
-        IF IncludeHeader THEN BEGIN
-          CheckCustomer(FromSalesHeader,ToSalesHeader);
-          OldSalesHeader := ToSalesHeader;
-          CASE FromDocType OF
-            SalesDocType::Quote,
-            SalesDocType::"Blanket Order",
-            SalesDocType::Order,
-            SalesDocType::Invoice,
-            SalesDocType::"Return Order",
-            SalesDocType::"Credit Memo":
-              BEGIN
-                FromSalesHeader.CALCFIELDS("Work Description");
-                TRANSFERFIELDS(FromSalesHeader,FALSE);
-                UpdateSalesHeaderWhenCopyFromSalesHeader(ToSalesHeader,OldSalesHeader,FromDocType);
-                OnAfterCopySalesHeader(ToSalesHeader,OldSalesHeader);
-              END;
-            SalesDocType::"Posted Shipment":
-              BEGIN
-                VALIDATE("Sell-to Customer No.",FromSalesShptHeader."Sell-to Customer No.");
-                TRANSFERFIELDS(FromSalesShptHeader,FALSE);
-              END;
-            SalesDocType::"Posted Invoice":
-              BEGIN
-                FromSalesInvHeader.CALCFIELDS("Work Description");
-                VALIDATE("Sell-to Customer No.",FromSalesInvHeader."Sell-to Customer No.");
-                TRANSFERFIELDS(FromSalesInvHeader,FALSE);
-              END;
-            SalesDocType::"Posted Return Receipt":
-              BEGIN
-                VALIDATE("Sell-to Customer No.",FromReturnRcptHeader."Sell-to Customer No.");
-                TRANSFERFIELDS(FromReturnRcptHeader,FALSE);
-              END;
-            SalesDocType::"Posted Credit Memo":
-              TransferFieldsFromCrMemoToInv(ToSalesHeader,FromSalesCrMemoHeader);
-            SalesDocType::"Arch. Quote",
-            SalesDocType::"Arch. Order",
-            SalesDocType::"Arch. Blanket Order",
-            SalesDocType::"Arch. Return Order":
-              BEGIN
-                VALIDATE("Sell-to Customer No.",FromSalesHeaderArchive."Sell-to Customer No.");
-                TRANSFERFIELDS(FromSalesHeaderArchive,FALSE);
-                UpdateSalesHeaderWhenCopyFromSalesHeaderArchive(ToSalesHeader);
-                CopyFromArchSalesDocDimToHdr(ToSalesHeader,FromSalesHeaderArchive);
-              END;
-          END;
-          Invoice := FALSE;
-          Ship := FALSE;
-          IF Status = Status::Released THEN BEGIN
-            Status := Status::Open;
-            ReleaseDocument := TRUE;
-          END;
-          IF MoveNegLines OR IncludeHeader THEN
-            VALIDATE("Location Code");
-          CopyShiptoCodeFromInvToCrMemo(ToSalesHeader,FromSalesInvHeader,FromDocType);
-          CopyFieldsFromOldSalesHeader(ToSalesHeader,OldSalesHeader);
-          OnAfterCopyFieldsFromOldSalesHeader(ToSalesHeader,OldSalesHeader,MoveNegLines,IncludeHeader);
-          IF RecalculateLines THEN
-            CreateDim(
-              DATABASE::"Responsibility Center","Responsibility Center",
-              DATABASE::Customer,"Bill-to Customer No.",
-              DATABASE::"Salesperson/Purchaser","Salesperson Code",
-              DATABASE::Campaign,"Campaign No.",
-              DATABASE::"Customer Template","Bill-to Customer Template Code");
-          "No. Printed" := 0;
-          "Applies-to Doc. Type" := "Applies-to Doc. Type"::" ";
-          "Applies-to Doc. No." := '';
-          "Applies-to ID" := '';
-          "Opportunity No." := '';
-          "Quote No." := '';
+        IF IncludeHeader THEN
+          CopySalesDocUpdateHeader(
+            FromDocType,FromDocNo,ToSalesHeader,FromSalesHeader,
+            FromSalesShptHeader,FromSalesInvHeader,FromReturnRcptHeader,FromSalesCrMemoHeader,FromSalesHeaderArchive,ReleaseDocument)
+        ELSE
+          OnCopySalesDocWithoutHeader(ToSalesHeader,FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo);
 
-          // Fashion...
-          ClearSalesHeadFashionFields_FN(ToSalesHeader);
-          CopySalesHeaderComment_FN(FromDocNo,DeferralTypeForSalesDoc(FromDocType),ToSalesHeader."No.",ToSalesHeader."Document Type");  // BEDAV SF 18.02.16
-          // ...Fashion
-
-          IF ((FromDocType = SalesDocType::"Posted Invoice") AND
-              ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
-             ((FromDocType = SalesDocType::"Posted Credit Memo") AND
-              NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]))
-          THEN
-            UpdateCustLedgEntry(ToSalesHeader,FromDocType,FromDocNo);
-
-          HandleZeroAmountPostedInvoices(FromSalesInvHeader,ToSalesHeader,FromDocType,FromDocNo);
-
-          IF "Document Type" IN ["Document Type"::"Blanket Order","Document Type"::Quote] THEN
-            "Posting Date" := 0D;
-
-          Correction := FALSE;
-          IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN BEGIN
-            "Shipment Date" := 0D;
-            GLSetup.GET;
-            Correction := GLSetup."Mark Cr. Memos as Corrections";
-            IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN
-              PaymentTerms.GET("Payment Terms Code")
-            ELSE
-              CLEAR(PaymentTerms);
-            IF NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
-              "Payment Terms Code" := '';
-              "Payment Discount %" := 0;
-              "Pmt. Discount Date" := 0D;
+        LinesNotCopied := 0;
+        CASE FromDocType OF
+          SalesDocType::Quote,
+          SalesDocType::"Blanket Order",
+          SalesDocType::Order,
+          SalesDocType::Invoice,
+          SalesDocType::"Return Order",
+          SalesDocType::"Credit Memo":
+            CopySalesDocSalesLine(FromSalesHeader,ToSalesHeader,LinesNotCopied,NextLineNo);
+          SalesDocType::"Posted Shipment":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesShptHeader);
+              OnCopySalesDocOnBeforeCopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader);
+              CopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
             END;
-          END;
-
-          OnBeforeModifySalesHeader(ToSalesHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
-
-          IF CreateToHeader THEN BEGIN
-            VALIDATE("Payment Terms Code");
-            MODIFY(TRUE);
-          END ELSE
-            MODIFY;
-          OnCopySalesDocWithHeader(FromDocType,FromDocNo,ToSalesHeader,FromDocOccurrenceNo,FromDocVersionNo);
-        END;
-
-        IF NOT CopyOnlyHeader_G THEN BEGIN  // Fashion
-          LinesNotCopied := 0;
-          CASE FromDocType OF
-            SalesDocType::Quote,
-            SalesDocType::"Blanket Order",
-            SalesDocType::Order,
-            SalesDocType::Invoice,
-            SalesDocType::"Return Order",
-            SalesDocType::"Credit Memo":
-              CopySalesDocSalesLine(FromSalesHeader,ToSalesHeader,LinesNotCopied,NextLineNo);
-            SalesDocType::"Posted Shipment":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesShptHeader);
-                CopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Invoice":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesInvHeader);
-                CopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Return Receipt":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromReturnRcptHeader);
-                CopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Credit Memo":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
-                CopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Arch. Quote",
-            SalesDocType::"Arch. Order",
-            SalesDocType::"Arch. Blanket Order",
-            SalesDocType::"Arch. Return Order":
-              CopySalesDocSalesLineArchive(FromSalesHeaderArchive,ToSalesHeader,LinesNotCopied,NextLineNo);
-          END;
+          SalesDocType::"Posted Invoice":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesInvHeader);
+              OnCopySalesDocOnBeforeCopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader);
+              CopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Posted Return Receipt":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromReturnRcptHeader);
+              OnCopySalesDocOnBeforeCopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader);
+              CopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Posted Credit Memo":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
+              OnCopySalesDocOnBeforeCopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader);
+              CopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Arch. Quote",
+          SalesDocType::"Arch. Order",
+          SalesDocType::"Arch. Blanket Order",
+          SalesDocType::"Arch. Return Order":
+            CopySalesDocSalesLineArchive(FromSalesHeaderArchive,ToSalesHeader,LinesNotCopied,NextLineNo);
         END;
       END;
+
+      OnCopySalesDocOnBeforeUpdateSalesInvoiceDiscountValue(
+        ToSalesHeader,FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo,RecalculateLines);
 
       UpdateSalesInvoiceDiscountValue(ToSalesHeader);
 
       IF MoveNegLines THEN BEGIN
+        OnBeforeDeleteNegSalesLines(FromDocType,FromDocNo,ToSalesHeader);
         DeleteSalesLinesWithNegQty(FromSalesHeader,FALSE);
         LinkJobPlanningLine(ToSalesHeader);
       END;
+
+      OnCopySalesDocOnAfterCopySalesDocLines(
+        FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo,FromSalesHeader,IncludeHeader,ToSalesHeader);
 
       IF ReleaseDocument THEN BEGIN
         ToSalesHeader.Status := ToSalesHeader.Status::Released;
@@ -428,7 +333,8 @@
           MESSAGE(Text004);
       END;
 
-      OnAfterCopySalesDocument(FromDocType,FromDocNo,ToSalesHeader,FromDocOccurrenceNo,FromDocVersionNo,IncludeHeader);
+      OnAfterCopySalesDocument(
+        FromDocType,FromDocNo,ToSalesHeader,FromDocOccurrenceNo,FromDocVersionNo,IncludeHeader,RecalculateLines,MoveNegLines);
     END;
 
     LOCAL PROCEDURE CopySalesDocSalesLine@169(FromSalesHeader@1008 : Record 36;VAR ToSalesHeader@1000 : Record 36;VAR LinesNotCopied@1001 : Integer;NextLineNo@1007 : Integer);
@@ -477,6 +383,8 @@
                   CopyFromSalesDocAssgntToLine(
                     ToSalesLine,FromSalesLine."Document Type",FromSalesLine."Document No.",FromSalesLine."Line No.",
                     ItemChargeAssgntNextLineNo);
+                OnAfterCopySalesLineFromSalesDocSalesLine(
+                  ToSalesHeader,ToSalesLine,FromSalesLine,IncludeHeader,RecalculateLines);
               END;
             END;
           UNTIL FromSalesLine.NEXT = 0;
@@ -492,6 +400,7 @@
         FromSalesShptLine.SETRANGE("Document No.",FromSalesShptHeader."No.");
         IF MoveNegLines THEN
           FromSalesShptLine.SETFILTER(Quantity,'<=0');
+        OnCopySalesDocShptLineOnAfterSetFilters(ToSalesHeader,FromSalesShptHeader,FromSalesShptLine);
         CopySalesShptLinesToDoc(ToSalesHeader,FromSalesShptLine,LinesNotCopied,MissingExCostRevLink);
       END;
     END;
@@ -505,6 +414,7 @@
         FromSalesInvLine.SETRANGE("Document No.",FromSalesInvHeader."No.");
         IF MoveNegLines THEN
           FromSalesInvLine.SETFILTER(Quantity,'<=0');
+        OnCopySalesDocInvLineOnAfterSetFilters(ToSalesHeader,FromSalesInvHeader,FromSalesInvLine);
         CopySalesInvLinesToDoc(ToSalesHeader,FromSalesInvLine,LinesNotCopied,MissingExCostRevLink);
       END;
     END;
@@ -518,6 +428,7 @@
         FromSalesCrMemoLine.SETRANGE("Document No.",FromSalesCrMemoHeader."No.");
         IF MoveNegLines THEN
           FromSalesCrMemoLine.SETFILTER(Quantity,'<=0');
+        OnCopySalesDocCrMemoLineOnAfterSetFilters(ToSalesHeader,FromSalesCrMemoHeader,FromSalesCrMemoLine);
         CopySalesCrMemoLinesToDoc(ToSalesHeader,FromSalesCrMemoLine,LinesNotCopied,MissingExCostRevLink);
       END;
     END;
@@ -531,6 +442,7 @@
         FromReturnRcptLine.SETRANGE("Document No.",FromReturnRcptHeader."No.");
         IF MoveNegLines THEN
           FromReturnRcptLine.SETFILTER(Quantity,'<=0');
+        OnCopySalesDocReturnRcptLineOnAfterSetFilters(ToSalesHeader,FromReturnRcptHeader,FromReturnRcptLine);
         CopySalesReturnRcptLinesToDoc(ToSalesHeader,FromReturnRcptLine,LinesNotCopied,MissingExCostRevLink);
       END;
     END;
@@ -562,8 +474,121 @@
                 CopyFromSalesDocAssgntToLine(
                   ToSalesLine,FromSalesLineArchive."Document Type",FromSalesLineArchive."Document No.",FromSalesLineArchive."Line No.",
                   ItemChargeAssgntNextLineNo);
+              OnAfterCopyArchSalesLine(ToSalesHeader,ToSalesLine,FromSalesLineArchive,IncludeHeader,RecalculateLines);
             END;
           UNTIL FromSalesLineArchive.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopySalesDocUpdateHeader@321(FromDocType@1004 : Option;FromDocNo@1003 : Code[20];VAR ToSalesHeader@1000 : Record 36;FromSalesHeader@1001 : Record 36;FromSalesShptHeader@1009 : Record 110;FromSalesInvHeader@1008 : Record 112;FromReturnRcptHeader@1007 : Record 6660;FromSalesCrMemoHeader@1006 : Record 114;FromSalesHeaderArchive@1005 : Record 5107;VAR ReleaseDocument@1010 : Boolean);
+    VAR
+      OldSalesHeader@1002 : Record 36;
+    BEGIN
+      WITH ToSalesHeader DO BEGIN
+        CheckCustomer(FromSalesHeader,ToSalesHeader);
+        OldSalesHeader := ToSalesHeader;
+        CASE FromDocType OF
+          SalesDocType::Quote,
+          SalesDocType::"Blanket Order",
+          SalesDocType::Order,
+          SalesDocType::Invoice,
+          SalesDocType::"Return Order",
+          SalesDocType::"Credit Memo":
+            BEGIN
+              FromSalesHeader.CALCFIELDS("Work Description");
+              TRANSFERFIELDS(FromSalesHeader,FALSE);
+              UpdateSalesHeaderWhenCopyFromSalesHeader(ToSalesHeader,OldSalesHeader,FromDocType);
+              OnAfterCopySalesHeader(ToSalesHeader,OldSalesHeader,FromSalesHeader);
+            END;
+          SalesDocType::"Posted Shipment":
+            BEGIN
+              VALIDATE("Sell-to Customer No.",FromSalesShptHeader."Sell-to Customer No.");
+              OnCopySalesDocOnBeforeTransferPostedShipmentFields(ToSalesHeader,FromSalesShptHeader);
+              TRANSFERFIELDS(FromSalesShptHeader,FALSE);
+              OnAfterCopyPostedShipment(ToSalesHeader,OldSalesHeader,FromSalesShptHeader);
+            END;
+          SalesDocType::"Posted Invoice":
+            BEGIN
+              FromSalesInvHeader.CALCFIELDS("Work Description");
+              VALIDATE("Sell-to Customer No.",FromSalesInvHeader."Sell-to Customer No.");
+              OnCopySalesDocOnBeforeTransferPostedInvoiceFields(ToSalesHeader,FromSalesInvHeader);
+              TRANSFERFIELDS(FromSalesInvHeader,FALSE);
+              OnCopySalesDocOnAfterTransferPostedInvoiceFields(ToSalesHeader,FromSalesInvHeader,OldSalesHeader);
+            END;
+          SalesDocType::"Posted Return Receipt":
+            BEGIN
+              VALIDATE("Sell-to Customer No.",FromReturnRcptHeader."Sell-to Customer No.");
+              OnCopySalesDocOnBeforeTransferPostedReturnReceiptFields(ToSalesHeader,FromReturnRcptHeader);
+              TRANSFERFIELDS(FromReturnRcptHeader,FALSE);
+              OnAfterCopyPostedReturnReceipt(ToSalesHeader,OldSalesHeader,FromReturnRcptHeader);
+            END;
+          SalesDocType::"Posted Credit Memo":
+            TransferFieldsFromCrMemoToInv(ToSalesHeader,FromSalesCrMemoHeader);
+          SalesDocType::"Arch. Quote",
+          SalesDocType::"Arch. Order",
+          SalesDocType::"Arch. Blanket Order",
+          SalesDocType::"Arch. Return Order":
+            BEGIN
+              VALIDATE("Sell-to Customer No.",FromSalesHeaderArchive."Sell-to Customer No.");
+              TRANSFERFIELDS(FromSalesHeaderArchive,FALSE);
+              OnCopySalesDocOnAfterTransferArchSalesHeaderFields(ToSalesHeader,FromSalesHeaderArchive);
+              UpdateSalesHeaderWhenCopyFromSalesHeaderArchive(ToSalesHeader);
+              CopyFromArchSalesDocDimToHdr(ToSalesHeader,FromSalesHeaderArchive);
+              OnAfterCopySalesHeaderArchive(ToSalesHeader,OldSalesHeader,FromSalesHeaderArchive)
+            END;
+        END;
+        OnAfterCopySalesHeaderDone(
+          ToSalesHeader,OldSalesHeader,FromSalesHeader,FromSalesShptHeader,FromSalesInvHeader,
+          FromReturnRcptHeader,FromSalesCrMemoHeader,FromSalesHeaderArchive);
+
+        Invoice := FALSE;
+        Ship := FALSE;
+        IF Status = Status::Released THEN BEGIN
+          Status := Status::Open;
+          ReleaseDocument := TRUE;
+        END;
+        IF MoveNegLines OR IncludeHeader THEN
+          VALIDATE("Location Code");
+        CopyShiptoCodeFromInvToCrMemo(ToSalesHeader,FromSalesInvHeader,FromDocType);
+        CopyFieldsFromOldSalesHeader(ToSalesHeader,OldSalesHeader);
+        OnAfterCopyFieldsFromOldSalesHeader(ToSalesHeader,OldSalesHeader,MoveNegLines,IncludeHeader);
+        IF RecalculateLines THEN
+          CreateDim(
+            DATABASE::"Responsibility Center","Responsibility Center",
+            DATABASE::Customer,"Bill-to Customer No.",
+            DATABASE::"Salesperson/Purchaser","Salesperson Code",
+            DATABASE::Campaign,"Campaign No.",
+            DATABASE::"Customer Template","Bill-to Customer Template Code");
+        "No. Printed" := 0;
+        "Applies-to Doc. Type" := "Applies-to Doc. Type"::" ";
+        "Applies-to Doc. No." := '';
+        "Applies-to ID" := '';
+        "Opportunity No." := '';
+        "Quote No." := '';
+        IF ((FromDocType = SalesDocType::"Posted Invoice") AND
+            ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
+           ((FromDocType = SalesDocType::"Posted Credit Memo") AND
+            NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]))
+        THEN
+          UpdateCustLedgEntry(ToSalesHeader,FromDocType,FromDocNo);
+
+        HandleZeroAmountPostedInvoices(FromSalesInvHeader,ToSalesHeader,FromDocType,FromDocNo);
+
+        IF "Document Type" IN ["Document Type"::"Blanket Order","Document Type"::Quote] THEN
+          "Posting Date" := 0D;
+
+        Correction := FALSE;
+        IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN
+          UpdateSalesCreditMemoHeader(ToSalesHeader);
+
+        OnBeforeModifySalesHeader(ToSalesHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
+
+        IF CreateToHeader THEN BEGIN
+          VALIDATE("Payment Terms Code");
+          MODIFY(TRUE);
+        END ELSE
+          MODIFY;
+        OnCopySalesDocWithHeader(FromDocType,FromDocNo,ToSalesHeader,FromDocOccurrenceNo,FromDocVersionNo);
       END;
     END;
 
@@ -575,6 +600,20 @@
         Cust.CheckBlockedCustOnDocs(Cust,ToSalesHeader."Document Type",FALSE,FALSE);
       IF Cust.GET(FromSalesHeader."Bill-to Customer No.") THEN
         Cust.CheckBlockedCustOnDocs(Cust,ToSalesHeader."Document Type",FALSE,FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckAsmHdrExistsForFromDocLine@324(ToSalesHeader@1003 : Record 36;FromSalesLine2@1001 : Record 37;VAR BufferCount@1000 : Integer;LineCountsEqual@1002 : Boolean);
+    BEGIN
+      BufferCount += 1;
+      AsmHdrExistsForFromDocLine := RetrieveSalesInvLine(FromSalesLine2,BufferCount,LineCountsEqual);
+      InitAsmCopyHandling(TRUE);
+      IF AsmHdrExistsForFromDocLine THEN BEGIN
+        AsmHdrExistsForFromDocLine := GetAsmDataFromSalesInvLine(ToSalesHeader."Document Type");
+        IF AsmHdrExistsForFromDocLine THEN BEGIN
+          QtyToAsmToOrder := TempSalesInvLine.Quantity;
+          QtyToAsmToOrderBase := TempSalesInvLine.Quantity * TempSalesInvLine."Qty. per Unit of Measure";
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE HandleZeroAmountPostedInvoices@166(VAR FromSalesInvHeader@1000 : Record 112;VAR ToSalesHeader@1001 : Record 36;FromDocType@1002 : Option;FromDocNo@1003 : Code[20]);
@@ -593,6 +632,8 @@
     [External]
     PROCEDURE CopyPurchaseDocForInvoiceCancelling@104(FromDocNo@1000 : Code[20];VAR ToPurchaseHeader@1001 : Record 38);
     BEGIN
+      OnBeforeCopyPurchaseDocForInvoiceCancelling(ToPurchaseHeader,FromDocNo);
+
       CopyPurchDoc(PurchDocType::"Posted Invoice",FromDocNo,ToPurchaseHeader);
     END;
 
@@ -600,6 +641,8 @@
     PROCEDURE CopyPurchDocForCrMemoCancelling@136(FromDocNo@1001 : Code[20];VAR ToPurchaseHeader@1000 : Record 38);
     BEGIN
       InsertCancellationLine := TRUE;
+      OnBeforeCopyPurchaseDocForCrMemoCancelling(ToPurchaseHeader,FromDocNo);
+
       CopyPurchDoc(SalesDocType::"Posted Credit Memo",FromDocNo,ToPurchaseHeader);
       InsertCancellationLine := FALSE;
     END;
@@ -607,17 +650,13 @@
     [External]
     PROCEDURE CopyPurchDoc@22(FromDocType@1005 : Option;FromDocNo@1004 : Code[20];VAR ToPurchHeader@1017 : Record 38);
     VAR
-      PaymentTerms@1022 : Record 3;
       ToPurchLine@1015 : Record 39;
-      OldPurchHeader@1014 : Record 38;
       FromPurchHeader@1013 : Record 38;
       FromPurchRcptHeader@1011 : Record 120;
       FromPurchInvHeader@1009 : Record 122;
       FromReturnShptHeader@1002 : Record 6650;
       FromPurchCrMemoHeader@1007 : Record 124;
       FromPurchHeaderArchive@1019 : Record 5109;
-      GLSetup@1023 : Record 98;
-      Vend@1024 : Record 23;
       ReleasePurchaseDocument@1000 : Codeunit 415;
       ConfirmManagement@1001 : Codeunit 27;
       NextLineNo@1020 : Integer;
@@ -669,120 +708,12 @@
         ELSE
           NextLineNo := 0;
 
-        IF IncludeHeader THEN BEGIN
-          IF Vend.GET(FromPurchHeader."Buy-from Vendor No.") THEN
-            Vend.CheckBlockedVendOnDocs(Vend,FALSE);
-          IF Vend.GET(FromPurchHeader."Pay-to Vendor No.") THEN
-            Vend.CheckBlockedVendOnDocs(Vend,FALSE);
-          OldPurchHeader := ToPurchHeader;
-          CASE FromDocType OF
-            PurchDocType::Quote,
-            PurchDocType::"Blanket Order",
-            PurchDocType::Order,
-            PurchDocType::Invoice,
-            PurchDocType::"Return Order",
-            PurchDocType::"Credit Memo":
-              BEGIN
-                TRANSFERFIELDS(FromPurchHeader,FALSE);
-                UpdatePurchHeaderWhenCopyFromPurchHeader(ToPurchHeader,OldPurchHeader,FromDocType);
-                OnAfterCopyPurchaseHeader(ToPurchHeader,OldPurchHeader);
-              END;
-            PurchDocType::"Posted Receipt":
-              BEGIN
-                VALIDATE("Buy-from Vendor No.",FromPurchRcptHeader."Buy-from Vendor No.");
-                TRANSFERFIELDS(FromPurchRcptHeader,FALSE);
-              END;
-            PurchDocType::"Posted Invoice":
-              BEGIN
-                VALIDATE("Buy-from Vendor No.",FromPurchInvHeader."Buy-from Vendor No.");
-                TRANSFERFIELDS(FromPurchInvHeader,FALSE);
-              END;
-            PurchDocType::"Posted Return Shipment":
-              BEGIN
-                VALIDATE("Buy-from Vendor No.",FromReturnShptHeader."Buy-from Vendor No.");
-                TRANSFERFIELDS(FromReturnShptHeader,FALSE);
-              END;
-            PurchDocType::"Posted Credit Memo":
-              BEGIN
-                VALIDATE("Buy-from Vendor No.",FromPurchCrMemoHeader."Buy-from Vendor No.");
-                TRANSFERFIELDS(FromPurchCrMemoHeader,FALSE);
-              END;
-            PurchDocType::"Arch. Order",
-            PurchDocType::"Arch. Quote",
-            PurchDocType::"Arch. Blanket Order",
-            PurchDocType::"Arch. Return Order":
-              BEGIN
-                VALIDATE("Buy-from Vendor No.",FromPurchHeaderArchive."Buy-from Vendor No.");
-                TRANSFERFIELDS(FromPurchHeaderArchive,FALSE);
-                UpdatePurchHeaderWhenCopyFromPurchHeaderArchive(ToPurchHeader);
-                CopyFromArchPurchDocDimToHdr(ToPurchHeader,FromPurchHeaderArchive);
-              END;
-          END;
-          Invoice := FALSE;
-          Receive := FALSE;
-          IF Status = Status::Released THEN BEGIN
-            Status := Status::Open;
-            ReleaseDocument := TRUE;
-          END;
-          IF MoveNegLines OR IncludeHeader THEN BEGIN
-            VALIDATE("Location Code");
-            CopyShippingInfoPurchOrder(ToPurchHeader,FromPurchHeader);
-          END;
-          IF MoveNegLines THEN
-            VALIDATE("Order Address Code");
-
-          CopyFieldsFromOldPurchHeader(ToPurchHeader,OldPurchHeader);
-          OnAfterCopyFieldsFromOldPurchHeader(ToPurchHeader,OldPurchHeader,MoveNegLines,IncludeHeader);
-          IF RecalculateLines THEN
-            CreateDim(
-              DATABASE::Vendor,"Pay-to Vendor No.",
-              DATABASE::"Salesperson/Purchaser","Purchaser Code",
-              DATABASE::Campaign,"Campaign No.",
-              DATABASE::"Responsibility Center","Responsibility Center");
-          "No. Printed" := 0;
-          "Applies-to Doc. Type" := "Applies-to Doc. Type"::" ";
-          "Applies-to Doc. No." := '';
-          "Applies-to ID" := '';
-          "Quote No." := '';
-          // Fashion...
-          ClearPurchHeadFashionFields_FN(ToPurchHeader);
-          // ...Fashion
-          IF ((FromDocType = PurchDocType::"Posted Invoice") AND
-              ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
-             ((FromDocType = PurchDocType::"Posted Credit Memo") AND
-              NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]))
-          THEN
-            UpdateVendLedgEntry(ToPurchHeader,FromDocType,FromDocNo);
-
-          IF "Document Type" IN ["Document Type"::"Blanket Order","Document Type"::Quote] THEN
-            "Posting Date" := 0D;
-
-          Correction := FALSE;
-          IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN BEGIN
-            "Expected Receipt Date" := 0D;
-            GLSetup.GET;
-            Correction := GLSetup."Mark Cr. Memos as Corrections";
-            IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN
-              PaymentTerms.GET("Payment Terms Code")
-            ELSE
-              CLEAR(PaymentTerms);
-            IF NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
-              "Payment Terms Code" := '';
-              "Payment Discount %" := 0;
-              "Pmt. Discount Date" := 0D;
-            END;
-          END;
-
-          OnBeforeModifyPurchHeader(ToPurchHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
-
-          IF CreateToHeader THEN BEGIN
-            VALIDATE("Payment Terms Code");
-            MODIFY(TRUE);
-          END ELSE
-            MODIFY;
-
-          OnCopyPurchDocWithHeader(FromDocType,FromDocNo,ToPurchHeader,FromDocOccurrenceNo,FromDocVersionNo);
-        END;
+        IF IncludeHeader THEN
+          CopyPurchDocUpdateHeader(
+            FromDocType,FromDocNo,ToPurchHeader,FromPurchHeader,
+            FromPurchRcptHeader,FromPurchInvHeader,FromReturnShptHeader,FromPurchCrMemoHeader,FromPurchHeaderArchive,ReleaseDocument)
+        ELSE
+          OnCopyPurchDocWithoutHeader(ToPurchHeader,FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo);
 
         LinesNotCopied := 0;
         CASE FromDocType OF
@@ -796,21 +727,25 @@
           PurchDocType::"Posted Receipt":
             BEGIN
               FromPurchHeader.TRANSFERFIELDS(FromPurchRcptHeader);
+              OnCopyPurchDocOnBeforeCopyPurchDocRcptLine(FromPurchRcptHeader,ToPurchHeader);
               CopyPurchDocRcptLine(FromPurchRcptHeader,ToPurchHeader,LinesNotCopied,MissingExCostRevLink);
             END;
           PurchDocType::"Posted Invoice":
             BEGIN
               FromPurchHeader.TRANSFERFIELDS(FromPurchInvHeader);
+              OnCopyPurchDocOnBeforeCopyPurchDocInvLine(FromPurchInvHeader,ToPurchHeader);
               CopyPurchDocInvLine(FromPurchInvHeader,ToPurchHeader,LinesNotCopied,MissingExCostRevLink);
             END;
           PurchDocType::"Posted Return Shipment":
             BEGIN
               FromPurchHeader.TRANSFERFIELDS(FromReturnShptHeader);
+              OnCopyPurchDocOnBeforeCopyPurchDocReturnShptLine(FromReturnShptHeader,ToPurchHeader);
               CopyPurchDocReturnShptLine(FromReturnShptHeader,ToPurchHeader,LinesNotCopied,MissingExCostRevLink);
             END;
           PurchDocType::"Posted Credit Memo":
             BEGIN
               FromPurchHeader.TRANSFERFIELDS(FromPurchCrMemoHeader);
+              OnCopyPurchDocOnBeforeCopyPurchDocCrMemoLine(FromPurchCrMemoHeader,ToPurchHeader);
               CopyPurchDocCrMemoLine(FromPurchCrMemoHeader,ToPurchHeader,LinesNotCopied,MissingExCostRevLink);
             END;
           PurchDocType::"Arch. Order",
@@ -821,10 +756,15 @@
         END;
       END;
 
+      OnCopyPurchDocOnBeforeUpdatePurchInvoiceDiscountValue(
+        ToPurchHeader,FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo,RecalculateLines);
+
       UpdatePurchaseInvoiceDiscountValue(ToPurchHeader);
 
       IF MoveNegLines THEN
         DeletePurchLinesWithNegQty(FromPurchHeader,FALSE);
+
+      OnCopyPurchDocOnAfterCopyPurchDocLines(FromDocType,FromDocNo,FromPurchHeader,IncludeHeader,ToPurchHeader);
 
       IF ReleaseDocument THEN BEGIN
         ToPurchHeader.Status := ToPurchHeader.Status::Released;
@@ -853,7 +793,8 @@
           MESSAGE(Text004);
       END;
 
-      OnAfterCopyPurchaseDocument(FromDocType,FromDocNo,ToPurchHeader,FromDocOccurrenceNo,FromDocVersionNo,IncludeHeader);
+      OnAfterCopyPurchaseDocument(
+        FromDocType,FromDocNo,ToPurchHeader,FromDocOccurrenceNo,FromDocVersionNo,IncludeHeader,RecalculateLines,MoveNegLines);
     END;
 
     LOCAL PROCEDURE CopyPurchDocPurchLine@196(FromPurchHeader@1000 : Record 38;ToPurchHeader@1001 : Record 38;VAR LinesNotCopied@1005 : Integer;NextLineNo@1006 : Integer);
@@ -965,8 +906,124 @@
                 CopyFromPurchDocAssgntToLine(
                   ToPurchLine,FromPurchLineArchive."Document Type",FromPurchLineArchive."Document No.",FromPurchLineArchive."Line No.",
                   ItemChargeAssgntNextLineNo);
+              OnAfterCopyArchPurchLine(ToPurchHeader,ToPurchLine,FromPurchLineArchive,IncludeHeader,RecalculateLines);
             END;
           UNTIL FromPurchLineArchive.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyPurchDocUpdateHeader@338(FromDocType@1002 : Option;FromDocNo@1001 : Code[20];VAR ToPurchHeader@1000 : Record 38;FromPurchHeader@1010 : Record 38;FromPurchRcptHeader@1007 : Record 120;FromPurchInvHeader@1006 : Record 122;FromReturnShptHeader@1005 : Record 6650;FromPurchCrMemoHeader@1004 : Record 124;FromPurchHeaderArchive@1003 : Record 5109;VAR ReleaseDocument@1008 : Boolean);
+    VAR
+      Vend@1009 : Record 23;
+      OldPurchHeader@1011 : Record 38;
+    BEGIN
+      WITH ToPurchHeader DO BEGIN
+        IF Vend.GET(FromPurchHeader."Buy-from Vendor No.") THEN
+          Vend.CheckBlockedVendOnDocs(Vend,FALSE);
+        IF Vend.GET(FromPurchHeader."Pay-to Vendor No.") THEN
+          Vend.CheckBlockedVendOnDocs(Vend,FALSE);
+        OldPurchHeader := ToPurchHeader;
+
+        CASE FromDocType OF
+          PurchDocType::Quote,
+          PurchDocType::"Blanket Order",
+          PurchDocType::Order,
+          PurchDocType::Invoice,
+          PurchDocType::"Return Order",
+          PurchDocType::"Credit Memo":
+            BEGIN
+              TRANSFERFIELDS(FromPurchHeader,FALSE);
+              UpdatePurchHeaderWhenCopyFromPurchHeader(ToPurchHeader,OldPurchHeader,FromDocType);
+              OnAfterCopyPurchaseHeader(ToPurchHeader,OldPurchHeader);
+            END;
+          PurchDocType::"Posted Receipt":
+            BEGIN
+              VALIDATE("Buy-from Vendor No.",FromPurchRcptHeader."Buy-from Vendor No.");
+              TRANSFERFIELDS(FromPurchRcptHeader,FALSE);
+              OnAfterCopyPostedReceipt(ToPurchHeader,OldPurchHeader,FromPurchRcptHeader);
+            END;
+          PurchDocType::"Posted Invoice":
+            BEGIN
+              VALIDATE("Buy-from Vendor No.",FromPurchInvHeader."Buy-from Vendor No.");
+              TRANSFERFIELDS(FromPurchInvHeader,FALSE);
+              OnAfterCopyPostedPurchInvoice(ToPurchHeader,OldPurchHeader,FromPurchInvHeader);
+            END;
+          PurchDocType::"Posted Return Shipment":
+            BEGIN
+              VALIDATE("Buy-from Vendor No.",FromReturnShptHeader."Buy-from Vendor No.");
+              TRANSFERFIELDS(FromReturnShptHeader,FALSE);
+              OnAfterCopyPostedReturnShipment(ToPurchHeader,OldPurchHeader,FromReturnShptHeader);
+            END;
+          PurchDocType::"Posted Credit Memo":
+            BEGIN
+              VALIDATE("Buy-from Vendor No.",FromPurchCrMemoHeader."Buy-from Vendor No.");
+              TRANSFERFIELDS(FromPurchCrMemoHeader,FALSE);
+            END;
+          PurchDocType::"Arch. Order",
+          PurchDocType::"Arch. Quote",
+          PurchDocType::"Arch. Blanket Order",
+          PurchDocType::"Arch. Return Order":
+            BEGIN
+              VALIDATE("Buy-from Vendor No.",FromPurchHeaderArchive."Buy-from Vendor No.");
+              TRANSFERFIELDS(FromPurchHeaderArchive,FALSE);
+              UpdatePurchHeaderWhenCopyFromPurchHeaderArchive(ToPurchHeader);
+              CopyFromArchPurchDocDimToHdr(ToPurchHeader,FromPurchHeaderArchive);
+              OnAfterCopyPurchHeaderArchive(ToPurchHeader,OldPurchHeader,FromPurchHeaderArchive)
+            END;
+        END;
+        OnAfterCopyPurchHeaderDone(
+          ToPurchHeader,OldPurchHeader,FromPurchHeader,FromPurchRcptHeader,FromPurchInvHeader,
+          FromReturnShptHeader,FromPurchCrMemoHeader,FromPurchHeaderArchive);
+
+        Invoice := FALSE;
+        Receive := FALSE;
+        IF Status = Status::Released THEN BEGIN
+          Status := Status::Open;
+          ReleaseDocument := TRUE;
+        END;
+        IF MoveNegLines OR IncludeHeader THEN BEGIN
+          VALIDATE("Location Code");
+          CopyShippingInfoPurchOrder(ToPurchHeader,FromPurchHeader);
+        END;
+        IF MoveNegLines THEN
+          VALIDATE("Order Address Code");
+
+        CopyFieldsFromOldPurchHeader(ToPurchHeader,OldPurchHeader);
+        OnAfterCopyFieldsFromOldPurchHeader(ToPurchHeader,OldPurchHeader,MoveNegLines,IncludeHeader);
+        IF RecalculateLines THEN
+          CreateDim(
+            DATABASE::Vendor,"Pay-to Vendor No.",
+            DATABASE::"Salesperson/Purchaser","Purchaser Code",
+            DATABASE::Campaign,"Campaign No.",
+            DATABASE::"Responsibility Center","Responsibility Center");
+        "No. Printed" := 0;
+        "Applies-to Doc. Type" := "Applies-to Doc. Type"::" ";
+        "Applies-to Doc. No." := '';
+        "Applies-to ID" := '';
+        "Quote No." := '';
+        IF ((FromDocType = PurchDocType::"Posted Invoice") AND
+            ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
+           ((FromDocType = PurchDocType::"Posted Credit Memo") AND
+            NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]))
+        THEN
+          UpdateVendLedgEntry(ToPurchHeader,FromDocType,FromDocNo);
+
+        IF "Document Type" IN ["Document Type"::"Blanket Order","Document Type"::Quote] THEN
+          "Posting Date" := 0D;
+
+        Correction := FALSE;
+        IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN
+          UpdatePurchCreditMemoHeader(ToPurchHeader);
+
+        OnBeforeModifyPurchHeader(ToPurchHeader,FromDocType,FromDocNo,IncludeHeader,FromDocOccurrenceNo,FromDocVersionNo);
+
+        IF CreateToHeader THEN BEGIN
+          VALIDATE("Payment Terms Code");
+          MODIFY(TRUE);
+        END ELSE
+          MODIFY;
+
+        OnCopyPurchDocWithHeader(FromDocType,FromDocNo,ToPurchHeader,FromDocOccurrenceNo,FromDocVersionNo);
       END;
     END;
 
@@ -1014,11 +1071,13 @@
 
       WITH ToPurchLine DO BEGIN
         LOCKTABLE;
+        OnCopyFromSalesToPurchDocOnBeforePurchaseHeaderInsert(ToPurchHeader,FromSalesHeader);
         ToPurchHeader.INSERT(TRUE);
         ToPurchHeader.VALIDATE("Buy-from Vendor No.",VendorNo);
         ToPurchHeader.MODIFY(TRUE);
         FromSalesLine.SETRANGE("Document Type",FromSalesHeader."Document Type");
         FromSalesLine.SETRANGE("Document No.",FromSalesHeader."No.");
+        OnCopyFromSalesToPurchDocOnAfterSetFilters(FromSalesLine,FromSalesHeader);
         IF NOT FromSalesLine.FIND('-') THEN
           ERROR(Text012);
         REPEAT
@@ -1041,11 +1100,15 @@
           OnAfterCopySalesToPurchDoc(ToPurchLine,FromSalesLine);
         UNTIL FromSalesLine.NEXT = 0;
       END;
+
+      OnAfterCopyFromSalesToPurchDoc(FromSalesHeader,ToPurchHeader);
     END;
 
     [External]
     PROCEDURE TransfldsFromSalesToPurchLine@3(VAR FromSalesLine@1000 : Record 37;VAR ToPurchLine@1001 : Record 39);
     BEGIN
+      OnBeforeTransfldsFromSalesToPurchLine(FromSalesLine,ToPurchLine);
+
       WITH ToPurchLine DO BEGIN
         VALIDATE(Type,FromSalesLine.Type);
         VALIDATE("No.",FromSalesLine."No.");
@@ -1066,8 +1129,9 @@
         VALIDATE("Direct Unit Cost");
         Description := FromSalesLine.Description;
         "Description 2" := FromSalesLine."Description 2";
-        OnAfterTransfldsFromSalesToPurchLine(FromSalesLine,ToPurchLine);
       END;
+
+      OnAfterTransfldsFromSalesToPurchLine(FromSalesLine,ToPurchLine);
     END;
 
     LOCAL PROCEDURE DeleteSalesLinesWithNegQty@12(FromSalesHeader@1001 : Record 36;OnlyTest@1002 : Boolean);
@@ -1116,13 +1180,13 @@
 
     LOCAL PROCEDURE CopySalesLine@7(VAR ToSalesHeader@1004 : Record 36;VAR ToSalesLine@1001 : Record 37;VAR FromSalesHeader@1005 : Record 36;VAR FromSalesLine@1002 : Record 37;VAR NextLineNo@1003 : Integer;VAR LinesNotCopied@1006 : Integer;RecalculateAmount@1008 : Boolean;FromSalesDocType@1007 : Option;VAR CopyPostedDeferral@1014 : Boolean;DocLineNo@1011 : Integer) : Boolean;
     VAR
-      ToSalesLine2@1009 : Record 37;
       RoundingLineInserted@1013 : Boolean;
       CopyThisLine@1000 : Boolean;
+      CheckVATBusGroup@1010 : Boolean;
       InvDiscountAmount@1020 : Decimal;
     BEGIN
       CopyThisLine := TRUE;
-      OnBeforeCopySalesLine(ToSalesHeader,FromSalesHeader,FromSalesLine,RecalculateLines,CopyThisLine);
+      OnBeforeCopySalesLine(ToSalesHeader,FromSalesHeader,FromSalesLine,RecalculateLines,CopyThisLine,MoveNegLines);
       IF NOT CopyThisLine THEN BEGIN
         LinesNotCopied := LinesNotCopied + 1;
         EXIT(FALSE);
@@ -1143,6 +1207,7 @@
         CheckSalesLineIsBlocked(FromSalesLine);
         ToSalesLine := FromSalesLine;
         ToSalesLine."Returns Deferral Start Date" := 0D;
+        OnCopySalesLineOnAfterTransferFieldsToSalesLine(ToSalesLine,FromSalesLine);
         IF ToSalesHeader."Document Type" IN [ToSalesHeader."Document Type"::Quote,ToSalesHeader."Document Type"::"Blanket Order"] THEN
           ToSalesLine."Deferral Code" := '';
         IF MoveNegLines AND (ToSalesLine.Type <> ToSalesLine.Type::" ") THEN BEGIN
@@ -1151,7 +1216,9 @@
         END
       END;
 
-      IF (NOT RecalculateLines) AND (ToSalesLine."No." <> '') THEN
+      CheckVATBusGroup := (NOT RecalculateLines) AND (ToSalesLine."No." <> '');
+      OnCopySalesLineOnBeforeCheckVATBusGroup(ToSalesLine,CheckVATBusGroup);
+      IF CheckVATBusGroup THEN
         ToSalesLine.TESTFIELD("VAT Bus. Posting Group",ToSalesHeader."VAT Bus. Posting Group");
 
       NextLineNo := NextLineNo + 10000;
@@ -1215,41 +1282,26 @@
         ToSalesLine."Job Contract Entry No." := FromSalesLine."Job Contract Entry No.";
       END;
 
-      IF CopyJobData THEN BEGIN
-        ToSalesLine."Job No." := FromSalesLine."Job No.";
-        ToSalesLine."Job Task No." := FromSalesLine."Job Task No.";
-        IF ToSalesHeader."Document Type" = ToSalesHeader."Document Type"::Invoice THEN
-          ToSalesLine."Job Contract Entry No." :=
-            CreateJobPlanningLine(ToSalesHeader,ToSalesLine,FromSalesLine."Job Contract Entry No.")
-        ELSE
-          ToSalesLine."Job Contract Entry No." := FromSalesLine."Job Contract Entry No.";
-      END;
+      IF CopyJobData THEN
+        CopySalesJobFields(ToSalesLine,ToSalesHeader,FromSalesLine);
 
-      IF (ToSalesHeader."Language Code" <> FromSalesHeader."Language Code") OR RecalculateLines OR CopyExtText THEN BEGIN
-        IF TransferExtendedText.SalesCheckIfAnyExtText(ToSalesLine,FALSE) THEN BEGIN
-          TransferExtendedText.InsertSalesExtText(ToSalesLine);
-          ToSalesLine2.SETRANGE("Document Type",ToSalesLine."Document Type");
-          ToSalesLine2.SETRANGE("Document No.",ToSalesLine."Document No.");
-          ToSalesLine2.FINDLAST;
-          NextLineNo := ToSalesLine2."Line No.";
-        END;
-      END ELSE
-        ToSalesLine."Attached to Line No." :=
-          TransferOldExtLines.TransferExtendedText(DocLineNo,NextLineNo,FromSalesLine."Attached to Line No.");
+      CopySalesLineExtText(ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLine,DocLineNo,NextLineNo);
 
       IF NOT RecalculateLines THEN BEGIN
         ToSalesLine."Dimension Set ID" := FromSalesLine."Dimension Set ID";
         ToSalesLine."Shortcut Dimension 1 Code" := FromSalesLine."Shortcut Dimension 1 Code";
         ToSalesLine."Shortcut Dimension 2 Code" := FromSalesLine."Shortcut Dimension 2 Code";
+        OnCopySalesLineOnAfterSetDimensions(ToSalesLine,FromSalesLine);
       END;
 
       IF CopyThisLine THEN BEGIN
-        OnBeforeInsertToSalesLine(ToSalesLine,FromSalesLine,FromSalesDocType,RecalculateLines,ToSalesHeader);
+        OnBeforeInsertToSalesLine(
+          ToSalesLine,FromSalesLine,FromSalesDocType,RecalculateLines,ToSalesHeader,DocLineNo,NextLineNo);
         ToSalesLine.INSERT;
         HandleAsmAttachedToSalesLine(ToSalesLine);
         IF ToSalesLine.Reserve = ToSalesLine.Reserve::Always THEN
           ToSalesLine.AutoReserve;
-        OnAfterInsertToSalesLine(ToSalesLine,FromSalesLine);
+        OnAfterInsertToSalesLine(ToSalesLine,FromSalesLine,RecalculateLines);
       END ELSE
         LinesNotCopied := LinesNotCopied + 1;
 
@@ -1295,7 +1347,6 @@
     LOCAL PROCEDURE UpdateSalesLine@132(VAR ToSalesHeader@1005 : Record 36;VAR ToSalesLine@1000 : Record 37;VAR FromSalesHeader@1001 : Record 36;VAR FromSalesLine@1002 : Record 37;VAR CopyThisLine@1004 : Boolean;RecalculateAmount@1006 : Boolean;FromSalesDocType@1008 : Option;VAR CopyPostedDeferral@1009 : Boolean);
     VAR
       VATPostingSetup@1007 : Record 325;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
       DeferralDocType@1010 : Integer;
     BEGIN
       OnBeforeUpdateSalesLine(
@@ -1353,13 +1404,6 @@
             ELSE
               ToSalesLine."Shipment Date" := WORKDATE;
         END;
-
-        // Fashion PROV ...
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CopySalesDocCommToDocComm(FromSalesLine,ToSalesLine);
-        // ... Fashion PROV
-        CopySalesLineComment_FN(FromSalesLine."Document No.",FromSalesLine."Line No.",FromSalesDocType,ToSalesLine."Document No.",ToSalesLine."Line No.",ToSalesLine."Document Type");   // Fashion BEDAV SF 18.02.16
-
       END;
 
       OnAfterUpdateSalesLine(
@@ -1387,8 +1431,7 @@
             ToSalesLine.VALIDATE("No.",FromSalesLine."No.");
         END ELSE
           ToSalesLine.VALIDATE("No.",FromSalesLine."No.");
-        IF FromSalesLine."Variant Code" <> '' THEN  // Fashion
-          ToSalesLine.VALIDATE("Variant Code",FromSalesLine."Variant Code");
+        ToSalesLine.VALIDATE("Variant Code",FromSalesLine."Variant Code");
         ToSalesLine.VALIDATE("Location Code",FromSalesLine."Location Code");
         ToSalesLine.VALIDATE("Unit of Measure",FromSalesLine."Unit of Measure");
         ToSalesLine.VALIDATE("Unit of Measure Code",FromSalesLine."Unit of Measure Code");
@@ -1415,7 +1458,6 @@
       END;
       IF (FromSalesLine.Type = FromSalesLine.Type::" ") AND (FromSalesLine."No." <> '') THEN
         ToSalesLine.VALIDATE("No.",FromSalesLine."No.");
-      ToSalesLine.VALIDATE("Agent No.");  // Fashion PROV
 
       OnAfterRecalculateSalesLine(ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLine,CopyThisLine);
     END;
@@ -1448,13 +1490,15 @@
 
     LOCAL PROCEDURE CopyPurchLine@20(VAR ToPurchHeader@1011 : Record 38;VAR ToPurchLine@1001 : Record 39;VAR FromPurchHeader@1012 : Record 38;VAR FromPurchLine@1003 : Record 39;VAR NextLineNo@1006 : Integer;VAR LinesNotCopied@1005 : Integer;RecalculateAmount@1004 : Boolean;FromPurchDocType@1008 : Option;VAR CopyPostedDeferral@1002 : Boolean;DocLineNo@1009 : Integer) : Boolean;
     VAR
-      ToPurchLine2@1007 : Record 39;
       RoundingLineInserted@1013 : Boolean;
       CopyThisLine@1000 : Boolean;
+      CheckVATBusGroup@1010 : Boolean;
       InvDiscountAmount@1020 : Decimal;
     BEGIN
       CopyThisLine := TRUE;
-      OnBeforeCopyPurchLine(ToPurchHeader,FromPurchHeader,FromPurchLine,RecalculateLines,CopyThisLine);
+      OnBeforeCopyPurchLine(
+        ToPurchHeader,FromPurchHeader,FromPurchLine,RecalculateLines,CopyThisLine,ToPurchLine,MoveNegLines,
+        RoundingLineInserted);
       IF NOT CopyThisLine THEN BEGIN
         LinesNotCopied := LinesNotCopied + 1;
         EXIT(FALSE);
@@ -1483,7 +1527,9 @@
         END
       END;
 
-      IF (NOT RecalculateLines) AND (ToPurchLine."No." <> '') THEN
+      CheckVATBusGroup := (NOT RecalculateLines) AND (ToPurchLine."No." <> '');
+      OnCopyPurchLineOnBeforeCheckVATBusGroup(ToPurchLine,CheckVATBusGroup);
+      IF CheckVATBusGroup THEN
         ToPurchLine.TESTFIELD("VAT Bus. Posting Group",ToPurchHeader."VAT Bus. Posting Group");
 
       NextLineNo := NextLineNo + 10000;
@@ -1505,6 +1551,7 @@
       UpdatePurchLine(
         ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLine,
         CopyThisLine,RecalculateAmount,FromPurchDocType,CopyPostedDeferral);
+
       ToPurchLine.CheckLocationOnWMS;
 
       IF ExactCostRevMandatory AND
@@ -1537,34 +1584,22 @@
         ToPurchLine."Appl.-to Item Entry" := FromPurchLine."Appl.-to Item Entry"
       END;
 
-      IF (ToPurchHeader."Language Code" <> FromPurchHeader."Language Code") OR RecalculateLines OR CopyExtText THEN BEGIN
-        IF TransferExtendedText.PurchCheckIfAnyExtText(ToPurchLine,FALSE) THEN BEGIN
-          TransferExtendedText.InsertPurchExtText(ToPurchLine);
-          ToPurchLine2.SETRANGE("Document Type",ToPurchLine."Document Type");
-          ToPurchLine2.SETRANGE("Document No.",ToPurchLine."Document No.");
-          ToPurchLine2.FINDLAST;
-          NextLineNo := ToPurchLine2."Line No.";
-        END;
-      END ELSE
-        ToPurchLine."Attached to Line No." :=
-          TransferOldExtLines.TransferExtendedText(DocLineNo,NextLineNo,FromPurchLine."Attached to Line No.");
+      CopyPurchLineExtText(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLine,DocLineNo,NextLineNo);
 
-      IF FromPurchLine."Job No." <> '' THEN BEGIN
-        ToPurchLine.VALIDATE("Job No.",FromPurchLine."Job No.");
-        ToPurchLine.VALIDATE("Job Task No.",FromPurchLine."Job Task No.");
-        ToPurchLine.VALIDATE("Job Line Type",FromPurchLine."Job Line Type");
-      END;
+      IF FromPurchLine."Job No." <> '' THEN
+        CopyPurchaseJobFields(ToPurchLine,FromPurchLine);
 
       IF NOT RecalculateLines THEN BEGIN
         ToPurchLine."Dimension Set ID" := FromPurchLine."Dimension Set ID";
         ToPurchLine."Shortcut Dimension 1 Code" := FromPurchLine."Shortcut Dimension 1 Code";
         ToPurchLine."Shortcut Dimension 2 Code" := FromPurchLine."Shortcut Dimension 2 Code";
+        OnCopyPurchLineOnAfterSetDimensions(ToPurchLine,FromPurchLine);
       END;
 
       IF CopyThisLine THEN BEGIN
         OnBeforeInsertToPurchLine(ToPurchLine,FromPurchLine,FromPurchDocType,RecalculateLines,ToPurchHeader);
         ToPurchLine.INSERT;
-        OnAfterInsertToPurchLine(ToPurchLine,FromPurchLine);
+        OnAfterInsertToPurchLine(ToPurchLine,FromPurchLine,RecalculateLines);
       END ELSE
         LinesNotCopied := LinesNotCopied + 1;
 
@@ -1608,7 +1643,6 @@
     LOCAL PROCEDURE UpdatePurchLine@135(VAR ToPurchHeader@1000 : Record 38;VAR ToPurchLine@1001 : Record 39;VAR FromPurchHeader@1005 : Record 38;VAR FromPurchLine@1002 : Record 39;VAR CopyThisLine@1004 : Boolean;RecalculateAmount@1006 : Boolean;FromPurchDocType@1008 : Option;VAR CopyPostedDeferral@1009 : Boolean);
     VAR
       VATPostingSetup@1007 : Record 325;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
       DeferralDocType@1010 : Integer;
     BEGIN
       OnBeforeUpdatePurchLine(
@@ -1647,10 +1681,6 @@
 
         ToPurchLine.UpdateWithWarehouseReceive;
         ToPurchLine."Pay-to Vendor No." := ToPurchHeader."Pay-to Vendor No.";
-        // Fashion PROV ...
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CopyPurchDocCommToDocComm(FromPurchLine,ToPurchLine);
-        // ... Fashion PROV
       END;
       ToPurchLine.VALIDATE("Order No.",FromPurchLine."Order No.");
       ToPurchLine.VALIDATE("Order Line No.",FromPurchLine."Order Line No.");
@@ -1697,7 +1727,6 @@
       END;
       IF (FromPurchLine.Type = FromPurchLine.Type::" ") AND (FromPurchLine."No." <> '') THEN
         ToPurchLine.VALIDATE("No.",FromPurchLine."No.");
-        ToPurchLine.VALIDATE("Agent No.");    // Fashion PROV
     END;
 
     LOCAL PROCEDURE CheckPurchRounding@8(FromPurchLine@1000 : Record 39;VAR RoundingLineInserted@1002 : Boolean);
@@ -1743,23 +1772,30 @@
       FromItemChargeAssgntSales@1002 : Record 5809;
       ToItemChargeAssgntSales@1003 : Record 5809;
       ItemChargeAssgntSales@1004 : Codeunit 5807;
+      IsHandled@1008 : Boolean;
     BEGIN
       FromItemChargeAssgntSales.RESET;
       FromItemChargeAssgntSales.SETRANGE("Document Type",FromDocType);
       FromItemChargeAssgntSales.SETRANGE("Document No.",FromDocNo);
       FromItemChargeAssgntSales.SETRANGE("Document Line No.",FromLineNo);
       FromItemChargeAssgntSales.SETFILTER("Applies-to Doc. Type",'<>%1',FromDocType);
+      OnCopyFromSalesDocAssgntToLineOnAfterSetFilters(FromItemChargeAssgntSales,RecalculateLines);
       IF FromItemChargeAssgntSales.FIND('-') THEN
         REPEAT
           ToItemChargeAssgntSales.COPY(FromItemChargeAssgntSales);
           ToItemChargeAssgntSales."Document Type" := ToSalesLine."Document Type";
           ToItemChargeAssgntSales."Document No." := ToSalesLine."Document No.";
           ToItemChargeAssgntSales."Document Line No." := ToSalesLine."Line No.";
-          ItemChargeAssgntSales.InsertItemChargeAssgnt(
-            ToItemChargeAssgntSales,ToItemChargeAssgntSales."Applies-to Doc. Type",
-            ToItemChargeAssgntSales."Applies-to Doc. No.",ToItemChargeAssgntSales."Applies-to Doc. Line No.",
-            ToItemChargeAssgntSales."Item No.",ToItemChargeAssgntSales.Description,ItemChargeAssgntNextLineNo);
+          IsHandled := FALSE;
+          OnCopyFromSalesDocAssgntToLineOnBeforeInsert(FromItemChargeAssgntSales,RecalculateLines,IsHandled);
+          IF NOT IsHandled THEN
+            ItemChargeAssgntSales.InsertItemChargeAssgnt(
+              ToItemChargeAssgntSales,ToItemChargeAssgntSales."Applies-to Doc. Type",
+              ToItemChargeAssgntSales."Applies-to Doc. No.",ToItemChargeAssgntSales."Applies-to Doc. Line No.",
+              ToItemChargeAssgntSales."Item No.",ToItemChargeAssgntSales.Description,ItemChargeAssgntNextLineNo);
         UNTIL FromItemChargeAssgntSales.NEXT = 0;
+
+      OnAfterCopyFromSalesDocAssgntToLine(ToSalesLine,RecalculateLines);
     END;
 
     LOCAL PROCEDURE CopyFromPurchDocAssgntToLine@4(VAR ToPurchLine@1008 : Record 39;FromDocType@1006 : Option;FromDocNo@1005 : Code[20];FromLineNo@1000 : Integer;VAR ItemChargeAssgntNextLineNo@1001 : Integer);
@@ -1767,23 +1803,30 @@
       FromItemChargeAssgntPurch@1002 : Record 5805;
       ToItemChargeAssgntPurch@1003 : Record 5805;
       ItemChargeAssgntPurch@1004 : Codeunit 5805;
+      IsHandled@1007 : Boolean;
     BEGIN
       FromItemChargeAssgntPurch.RESET;
       FromItemChargeAssgntPurch.SETRANGE("Document Type",FromDocType);
       FromItemChargeAssgntPurch.SETRANGE("Document No.",FromDocNo);
       FromItemChargeAssgntPurch.SETRANGE("Document Line No.",FromLineNo);
       FromItemChargeAssgntPurch.SETFILTER("Applies-to Doc. Type",'<>%1',FromDocType);
+      OnCopyFromPurchDocAssgntToLineOnAfterSetFilters(FromItemChargeAssgntPurch,RecalculateLines);
       IF FromItemChargeAssgntPurch.FIND('-') THEN
         REPEAT
           ToItemChargeAssgntPurch.COPY(FromItemChargeAssgntPurch);
           ToItemChargeAssgntPurch."Document Type" := ToPurchLine."Document Type";
           ToItemChargeAssgntPurch."Document No." := ToPurchLine."Document No.";
           ToItemChargeAssgntPurch."Document Line No." := ToPurchLine."Line No.";
-          ItemChargeAssgntPurch.InsertItemChargeAssgnt(
-            ToItemChargeAssgntPurch,ToItemChargeAssgntPurch."Applies-to Doc. Type",
-            ToItemChargeAssgntPurch."Applies-to Doc. No.",ToItemChargeAssgntPurch."Applies-to Doc. Line No.",
-            ToItemChargeAssgntPurch."Item No.",ToItemChargeAssgntPurch.Description,ItemChargeAssgntNextLineNo);
+          IsHandled := FALSE;
+          OnCopyFromPurchDocAssgntToLineOnBeforeInsert(FromItemChargeAssgntPurch,RecalculateLines,IsHandled);
+          IF NOT IsHandled THEN
+            ItemChargeAssgntPurch.InsertItemChargeAssgnt(
+              ToItemChargeAssgntPurch,ToItemChargeAssgntPurch."Applies-to Doc. Type",
+              ToItemChargeAssgntPurch."Applies-to Doc. No.",ToItemChargeAssgntPurch."Applies-to Doc. Line No.",
+              ToItemChargeAssgntPurch."Item No.",ToItemChargeAssgntPurch.Description,ItemChargeAssgntNextLineNo);
         UNTIL FromItemChargeAssgntPurch.NEXT = 0;
+
+      OnAfterCopyFromPurchDocAssgntToLine(ToPurchLine,RecalculateLines);
     END;
 
     LOCAL PROCEDURE CopyFromPurchLineItemChargeAssign@159(FromPurchLine@1000 : Record 39;ToPurchLine@1001 : Record 39;FromPurchHeader@1014 : Record 38;VAR ItemChargeAssgntNextLineNo@1006 : Integer);
@@ -1928,13 +1971,15 @@
 
     LOCAL PROCEDURE AddRemainingQtyToPurchItemCharge@188(VAR ItemChargeAssignmentPurch@1000 : Record 5805;RemainingQty@1001 : Decimal);
     BEGIN
-      ItemChargeAssignmentPurch.VALIDATE("Qty. to Assign",ROUND(ItemChargeAssignmentPurch."Qty. to Assign" + RemainingQty,0.00001));
+      ItemChargeAssignmentPurch.VALIDATE(
+        "Qty. to Assign",ROUND(ItemChargeAssignmentPurch."Qty. to Assign" + RemainingQty,UOMMgt.QtyRndPrecision));
       ItemChargeAssignmentPurch.MODIFY(TRUE);
     END;
 
     LOCAL PROCEDURE AddRemainingQtyToSalesItemCharge@164(VAR ItemChargeAssignmentSales@1000 : Record 5809;RemainingQty@1001 : Decimal);
     BEGIN
-      ItemChargeAssignmentSales.VALIDATE("Qty. to Assign",ROUND(ItemChargeAssignmentSales."Qty. to Assign" + RemainingQty,0.00001));
+      ItemChargeAssignmentSales.VALIDATE(
+        "Qty. to Assign",ROUND(ItemChargeAssignmentSales."Qty. to Assign" + RemainingQty,UOMMgt.QtyRndPrecision));
       ItemChargeAssignmentSales.MODIFY(TRUE);
     END;
 
@@ -2044,6 +2089,8 @@
                 ToSalesLine."Qty. to Assemble to Order" := 0;
                 ToSalesLine."Drop Shipment" := FromSalesLine."Drop Shipment";
                 CheckItemAvailability(ToSalesHeader,ToSalesLine);
+                OnCheckCopyFromSalesHeaderAvailOnAfterCheckItemAvailability(
+                  ToSalesHeader,ToSalesLine,FromSalesHeader,IncludeHeader);
 
                 IF "Document Type" = "Document Type"::Order THEN BEGIN
                   ToSalesLine."Outstanding Quantity" := FromSalesLine.Quantity;
@@ -2085,6 +2132,8 @@
               "Qty. to Assemble to Order" := 0;
               "Drop Shipment" := FromSalesShptLine."Drop Shipment";
               CheckItemAvailability(ToSalesHeader,ToSalesLine);
+              OnCheckCopyFromSalesShptAvailOnAfterCheckItemAvailability(
+                ToSalesHeader,ToSalesLine,FromSalesShptHeader,IncludeHeader);
 
               IF "Document Type" = "Document Type"::Order THEN
                 IF FromSalesShptLine.AsmToShipmentExists(FromPostedAsmHeader) THEN BEGIN
@@ -2121,6 +2170,8 @@
               "Outstanding Quantity" := FromSalesInvLine.Quantity;
               "Drop Shipment" := FromSalesInvLine."Drop Shipment";
               CheckItemAvailability(ToSalesHeader,ToSalesLine);
+              OnCheckCopyFromSalesInvoiceAvailOnAfterCheckItemAvailability(
+                ToSalesHeader,ToSalesLine,FromSalesInvHeader,IncludeHeader);
             END;
           UNTIL FromSalesInvLine.NEXT = 0;
       END;
@@ -2150,6 +2201,8 @@
               "Outstanding Quantity" := FromReturnRcptLine.Quantity;
               "Drop Shipment" := FALSE;
               CheckItemAvailability(ToSalesHeader,ToSalesLine);
+              OnCheckCopyFromSalesRetRcptAvailOnAfterCheckItemAvailability(
+                ToSalesHeader,ToSalesLine,FromReturnRcptHeader,IncludeHeader);
             END;
           UNTIL FromReturnRcptLine.NEXT = 0;
       END;
@@ -2180,6 +2233,8 @@
               "Outstanding Quantity" := FromSalesCrMemoLine.Quantity;
               "Drop Shipment" := FALSE;
               CheckItemAvailability(ToSalesHeader,ToSalesLine);
+              OnCheckCopyFromSalesCrMemoAvailOnAfterCheckItemAvailability(
+                ToSalesHeader,ToSalesLine,FromSalesCrMemoHeader,IncludeHeader);
             END;
           UNTIL FromSalesCrMemoLine.NEXT = 0;
       END;
@@ -2327,6 +2382,8 @@
       ToServContractLine.Credited := FALSE;
       ToServContractLine.SetupNewLine;
       ToServContractLine.INSERT(TRUE);
+
+      OnAfterProcessServContractLine(ToServContractLine,FromServContractLine);
       EXIT(TRUE);
     END;
 
@@ -2353,11 +2410,12 @@
       FillExactCostRevLink@1015 : Boolean;
       CopyLine@1024 : Boolean;
       InsertDocNoLine@1025 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToSalesHeader."Currency Code");
       OpenWindow;
+
+      OnBeforeCopySalesShptLinesToDoc(TempDocSalesLine,ToSalesHeader,FromSalesShptLine);
 
       WITH FromSalesShptLine DO
         IF FINDSET THEN
@@ -2377,15 +2435,12 @@
             FromSalesLine."Appl.-from Item Entry" := 0;
             FromSalesLine."Copied From Posted Doc." := TRUE;
 
-            // Fashion BC SF 17.04.15...
-            FromSalesLine."Returned Sales Order No.":= FromSalesShptLine."Order No.";
-            FromSalesLine."Returned Sales Order Line No.":= FromSalesShptLine."Order Line No.";
-            // ...Fashion BC SF 17.04.15
-
             IF "Document No." <> OldDocNo THEN BEGIN
               OldDocNo := "Document No.";
               InsertDocNoLine := TRUE;
             END;
+
+            OnBeforeCopySalesShptLinesToBuffer(FromSalesLine,FromSalesShptLine,ToSalesHeader);
 
             SplitLine := TRUE;
             FilterPstdDocLnItemLedgEntries(ItemLedgEntry);
@@ -2425,11 +2480,14 @@
                 ToLineCounter := ToLineCounter + 1;
                 IF IsTimeForUpdate THEN
                   Window.UPDATE(2,ToLineCounter);
+
+                OnCopySalesShptLinesToDocOnBeforeCopySalesLine(ToSalesHeader,FromSalesLineBuf);
+
                 IF CopySalesLine(
                      ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLineBuf,NextLineNo,LinesNotCopied,
                      FALSE,DeferralTypeForSalesDoc(SalesDocType::"Posted Shipment"),CopyPostedDeferral,
                      FromSalesLineBuf."Line No.")
-                THEN
+                THEN BEGIN
                   IF CopyItemTrkg THEN BEGIN
                     IF SplitLine THEN
                       ItemTrackingDocMgt.CollectItemTrkgPerPostedDocLine(
@@ -2442,16 +2500,10 @@
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromSalesHeader."Prices Including VAT",ToSalesHeader."Prices Including VAT",TRUE);
                   END;
-
-                  // Fashion PROV ...
-                  IF NOT RecalculateLines THEN BEGIN
-                    CLEAR(CommissionMgt_LC);
-                    CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine."Document No.",FromSalesShptLine."Line No.",ToSalesLine);
-                  END;
-                  // ... Fashion PROV
-                  CopySalesLineComment_FN(FromSalesShptLine."Document No.",FromSalesShptLine."Line No.",6,ToSalesLine."Document No.",ToSalesLine."Line No.",ToSalesLine."Document Type");  // Fashion BEDAV SF 18.02.16
-
-                UNTIL FromSalesLineBuf.NEXT = 0;
+                  OnAfterCopySalesLineFromSalesShptLineBuffer(
+                    ToSalesLine,FromSalesShptLine,IncludeHeader,RecalculateLines,TempDocSalesLine,ToSalesHeader,FromSalesLineBuf);
+                END;
+              UNTIL FromSalesLineBuf.NEXT = 0;
             END;
           UNTIL NEXT = 0;
 
@@ -2485,7 +2537,6 @@
       SalesLineCount@1041 : Integer;
       BufferCount@1042 : Integer;
       FirstLineShipped@1016 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
       FirstLineText@1017 : Boolean;
       ItemChargeAssgntNextLineNo@1027 : Integer;
     BEGIN
@@ -2527,11 +2578,7 @@
             FromSalesLine."Return Receipt Line No." := "Line No.";
             FromSalesLine."Copied From Posted Doc." := TRUE;
 
-            // Fashion BEDAV BC SF 17.04.15...
-            FromSalesLine."Returned Sales Order No.":= FromSalesInvLine."Order No.";
-            FromSalesLine."Returned Sales Order Line No.":= FromSalesInvLine."Order Line No.";
-            // ...Fashion BEDAV BC SF 17.04.15
-            OnBeforeCopySalesInvLinesToBuffer(FromSalesLine,FromSalesInvLine);
+            OnBeforeCopySalesInvLinesToBuffer(FromSalesLine,FromSalesInvLine,ToSalesHeader);
 
             SplitLine := TRUE;
             GetItemLedgEntries(ItemLedgEntryBuf,TRUE);
@@ -2594,19 +2641,13 @@
               OldBufDocNo := GetSalesDocNo(TempDocSalesLine,"Line No.");
               TransferOldExtLines.ClearLineNumbers;
             END;
+
+            OnCopySalesInvLinesToDocOnBeforeCopySalesLine(ToSalesHeader,FromSalesLine2);
+
             AsmHdrExistsForFromDocLine := FALSE;
-            IF Type = Type::Item THEN BEGIN
-              BufferCount += 1;
-              AsmHdrExistsForFromDocLine := RetrieveSalesInvLine(FromSalesLine2,BufferCount,SalesLineCount = SalesInvLineCount);
-              InitAsmCopyHandling(TRUE);
-              IF AsmHdrExistsForFromDocLine THEN BEGIN
-                AsmHdrExistsForFromDocLine := GetAsmDataFromSalesInvLine(ToSalesHeader."Document Type");
-                IF AsmHdrExistsForFromDocLine THEN BEGIN
-                  QtyToAsmToOrder := TempSalesInvLine.Quantity;
-                  QtyToAsmToOrderBase := TempSalesInvLine.Quantity * TempSalesInvLine."Qty. per Unit of Measure";
-                END;
-              END;
-            END;
+            IF Type = Type::Item THEN
+              CheckAsmHdrExistsForFromDocLine(ToSalesHeader,FromSalesLine2,BufferCount,SalesLineCount = SalesInvLineCount);
+
             IF CopySalesLine(ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLine2,NextLineNo,LinesNotCopied,
                  "Return Receipt No." = '',DeferralTypeForSalesDoc(SalesDocType::"Posted Invoice"),CopyPostedDeferral,
                  GetSalesLineNo(TempDocSalesLine,FromSalesLine2."Line No."))
@@ -2633,13 +2674,6 @@
                   CopyItemLedgEntryTrackingToSalesLine(
                     ItemLedgEntryBuf,TempItemTrkgEntry,TempSalesLineBuf,ToSalesLine,ToSalesHeader."Prices Including VAT",
                     FromSalesHeader."Prices Including VAT",FillExactCostRevLink,MissingExCostRevLink);
-                // Fashion PROV ...
-                IF NOT RecalculateLines THEN BEGIN
-                  CLEAR(CommissionMgt_LC);
-                  CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine."Document No.",FromSalesInvLine."Line No.",ToSalesLine);
-                END;
-                // ... Fashion PROV
-                CopySalesLineComment_FN(FromSalesInvLine."Document No.",FromSalesInvLine."Line No.",7,ToSalesLine."Document No.",ToSalesLine."Line No.",ToSalesLine."Document Type");  // Fashion BEDAV SF 18.02.16
               END;
 
               OnAfterCopySalesLineFromSalesLineBuffer(
@@ -2676,7 +2710,6 @@
       CopyItemTrkg@1004 : Boolean;
       SplitLine@1021 : Boolean;
       FillExactCostRevLink@1013 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToSalesHeader."Currency Code");
@@ -2685,6 +2718,8 @@
       TempItemTrkgEntry.RESET;
       TempItemTrkgEntry.DELETEALL;
       OpenWindow;
+
+      OnBeforeCopySalesCrMemoLinesToDoc(TempDocSalesLine,ToSalesHeader,FromSalesCrMemoLine);
 
       // Fill sales line buffer
       WITH FromSalesCrMemoLine DO
@@ -2708,6 +2743,8 @@
             FromSalesLine."Return Receipt No." := '';
             FromSalesLine."Return Receipt Line No." := "Line No.";
             FromSalesLine."Copied From Posted Doc." := TRUE;
+
+            OnBeforeCopySalesCrMemoLinesToBuffer(FromSalesLine,FromSalesCrMemoLine,ToSalesHeader);
 
             SplitLine := TRUE;
             GetItemLedgEntries(ItemLedgEntryBuf,TRUE);
@@ -2760,6 +2797,9 @@
               OldBufDocNo := GetSalesDocNo(TempDocSalesLine,"Line No.");
               TransferOldExtLines.ClearLineNumbers;
             END;
+
+            OnCopySalesCrMemoLinesToDocOnBeforeCopySalesLine(ToSalesHeader,FromSalesLine2);
+
             IF CopySalesLine(
                  ToSalesHeader,ToSalesLine,FromSalesHeader,
                  FromSalesLine2,NextLineNo,LinesNotCopied,"Return Receipt No." = '',
@@ -2795,20 +2835,10 @@
                     FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                     FromSalesHeader."Prices Including VAT",ToSalesHeader."Prices Including VAT",FALSE);
                 END;
-                // Fashion PROV ...
-                IF NOT RecalculateLines THEN BEGIN
-                  CLEAR(CommissionMgt_LC);
-                  CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine."Document No.",FromSalesCrMemoLine."Line No.",ToSalesLine);
-                END;
-                // ... Fashion PROV
-                CopySalesLineComment_FN(FromSalesCrMemoLine."Document No.",FromSalesCrMemoLine."Line No.",8,ToSalesLine."Document No.",ToSalesLine."Line No.",ToSalesLine."Document Type");  // Fashion BEDAV SF 18.02.16
-
               END;
+              OnAfterCopySalesLineFromSalesCrMemoLineBuffer(
+                ToSalesLine,FromSalesCrMemoLine,IncludeHeader,RecalculateLines,TempDocSalesLine,ToSalesHeader,FromSalesLineBuf);
             END;
-
-            OnAfterCopySalesLineFromSalesCrMemoLineBuffer(
-              ToSalesLine,FromSalesCrMemoLine,IncludeHeader,RecalculateLines,TempDocSalesLine,ToSalesHeader,FromSalesLineBuf);
-
           UNTIL NEXT = 0;
         END;
       END;
@@ -2839,11 +2869,12 @@
       FillExactCostRevLink@1012 : Boolean;
       CopyLine@1024 : Boolean;
       InsertDocNoLine@1025 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToSalesHeader."Currency Code");
       OpenWindow;
+
+      OnBeforeCopySalesReturnRcptLinesToDoc(TempDocSalesLine,ToSalesHeader,FromReturnRcptLine);
 
       WITH FromReturnRcptLine DO
         IF FINDSET THEN
@@ -2866,6 +2897,8 @@
               OldDocNo := "Document No.";
               InsertDocNoLine := TRUE;
             END;
+
+            OnBeforeCopySalesReturnRcptLinesToBuffer(FromSalesLine,FromReturnRcptLine,ToSalesHeader);
 
             SplitLine := TRUE;
             FilterPstdDocLnItemLedgEntries(ItemLedgEntry);
@@ -2902,7 +2935,7 @@
                      ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLineBuf,NextLineNo,LinesNotCopied,
                      FALSE,DeferralTypeForSalesDoc(SalesDocType::"Posted Return Receipt"),CopyPostedDeferral,
                      FromSalesLineBuf."Line No.")
-                THEN
+                THEN BEGIN
                   IF CopyItemTrkg THEN BEGIN
                     IF SplitLine THEN
                       ItemTrackingDocMgt.CollectItemTrkgPerPostedDocLine(
@@ -2914,15 +2947,10 @@
                       TempTrkgItemLedgEntry,ToSalesLine,
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromSalesHeader."Prices Including VAT",ToSalesHeader."Prices Including VAT",TRUE);
-                    // Fashion PROV ...
-                    IF NOT RecalculateLines THEN BEGIN
-                      CLEAR(CommissionMgt_LC);
-                      CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromReturnRcptLine."Document No.",FromReturnRcptLine."Line No.",ToSalesLine);
-                    END;
-                    // ... Fashion PROV
-                    CopySalesLineComment_FN(FromReturnRcptLine."Document No.",FromReturnRcptLine."Line No.",9,ToSalesLine."Document No.",ToSalesLine."Line No.",ToSalesLine."Document Type");  // Fashion BEDAV SF 18.02.16
-
                   END;
+                  OnAfterCopySalesLineFromReturnRcptLineBuffer(
+                    ToSalesLine,FromReturnRcptLine,IncludeHeader,RecalculateLines,TempDocSalesLine,ToSalesHeader,FromSalesLineBuf);
+                END;
               UNTIL FromSalesLineBuf.NEXT = 0
             END;
           UNTIL NEXT = 0;
@@ -2937,6 +2965,8 @@
       TempSalesLineBuf."Document No." := FromSalesLine2."Document No.";
       TempSalesLineBuf."Shipment Line No." := FromSalesLine2."Shipment Line No.";
       TempSalesLineBuf."Line No." := NextLineNo;
+      OnAfterCopySalesLinesToBufferFields(TempSalesLineBuf,FromSalesLine2);
+
       NextLineNo := NextLineNo + 10000;
       IF NOT IsRecalculateAmount(
            FromSalesHeader."Currency Code",ToSalesHeader."Currency Code",
@@ -3016,7 +3046,8 @@
                 TempSalesLineBuf.Quantity := TempSalesLineBuf."Quantity (Base)"
               ELSE
                 TempSalesLineBuf.Quantity :=
-                  ROUND(TempSalesLineBuf."Quantity (Base)" / TempSalesLineBuf."Qty. per Unit of Measure",0.00001);
+                  ROUND(
+                    TempSalesLineBuf."Quantity (Base)" / TempSalesLineBuf."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
             END;
             FromSalesLine."Quantity (Base)" := FromSalesLine."Quantity (Base)" - TempSalesLineBuf."Quantity (Base)";
             FromSalesLine.Quantity := FromSalesLine.Quantity - TempSalesLineBuf.Quantity;
@@ -3128,7 +3159,8 @@
                 SalesLineBuf[i].Quantity := SalesLineBuf[i]."Quantity (Base)"
               ELSE
                 SalesLineBuf[i].Quantity :=
-                  ROUND(SalesLineBuf[i]."Quantity (Base)" / SalesLineBuf[i]."Qty. per Unit of Measure",0.00001);
+                  ROUND(
+                    SalesLineBuf[i]."Quantity (Base)" / SalesLineBuf[i]."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
               FromSalesLine."Quantity (Base)" := FromSalesLine."Quantity (Base)" - ReversibleQtyBase;
               // Fill buffer with exact cost reversing link
               InsertTempItemTrkgEntry(
@@ -3184,7 +3216,6 @@
       SplitLine@1017 : Boolean;
       CopyLine@1024 : Boolean;
       InsertDocNoLine@1025 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToPurchHeader."Currency Code");
@@ -3209,7 +3240,7 @@
             FromPurchLine."Appl.-to Item Entry" := 0;
             FromPurchLine."Copied From Posted Doc." := TRUE;
 
-            OnCopyPurchRcptLinesToDocOnAfterTransferFields(FromPurchLine,FromPurchHeader,ToPurchHeader);
+            OnCopyPurchRcptLinesToDocOnAfterTransferFields(FromPurchLine,FromPurchHeader,ToPurchHeader,FromPurchRcptHeader);
 
             IF "Document No." <> OldDocNo THEN BEGIN
               OldDocNo := "Document No.";
@@ -3249,9 +3280,12 @@
                   Window.UPDATE(2,ToLineCounter);
                 IF FromPurchLine."Prod. Order No." <> '' THEN
                   FromPurchLine."Quantity (Base)" := 0;
+
+                OnCopyPurchRcptLinesToDocOnBeforeCopyPurchLine(ToPurchHeader,FromPurchLineBuf);
+
                 IF CopyPurchLine(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLineBuf,NextLineNo,LinesNotCopied,
                      FALSE,DeferralTypeForPurchDoc(PurchDocType::"Posted Receipt"),CopyPostedDeferral,FromPurchLineBuf."Line No.")
-                THEN
+                THEN BEGIN
                   IF CopyItemTrkg THEN BEGIN
                     IF SplitLine THEN
                       ItemTrackingDocMgt.CollectItemTrkgPerPostedDocLine(
@@ -3263,16 +3297,12 @@
                       TempTrkgItemLedgEntry,ToPurchLine,
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",TRUE);
-
-                    // Fashion PROV ...
-                    IF NOT RecalculateLines THEN BEGIN
-                      CLEAR(CommissionMgt_LC);
-                      CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine."Document No.",FromPurchRcptLine."Line No.",ToPurchLine);
-                    END;
-                    // ... Fashion PROV
-
                   END;
-              UNTIL FromPurchLineBuf.NEXT = 0
+                  OnAfterCopyPurchLineFromPurchRcptLineBuffer(
+                    ToPurchLine,FromPurchRcptLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf);
+                END;
+              UNTIL FromPurchLineBuf.NEXT = 0;
+              OnAfterCopyPurchRcptLine(FromPurchRcptLine,ToPurchLine);
             END;
           UNTIL NEXT = 0;
 
@@ -3303,7 +3333,6 @@
       CopyItemTrkg@1004 : Boolean;
       SplitLine@1008 : Boolean;
       FillExactCostRevLink@1014 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
       ItemChargeAssgntNextLineNo@1017 : Integer;
     BEGIN
       MissingExCostRevLink := FALSE;
@@ -3393,6 +3422,9 @@
               OldBufDocNo := GetPurchDocNo(TempDocPurchaseLine,"Line No.");
               TransferOldExtLines.ClearLineNumbers;
             END;
+
+            OnCopyPurchInvLinesToDocOnBeforeCopyPurchLine(ToPurchHeader,FromPurchLine2);
+
             IF CopyPurchLine(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLine2,NextLineNo,LinesNotCopied,
                  "Return Shipment No." = '',DeferralTypeForPurchDoc(PurchDocType::"Posted Invoice"),CopyPostedDeferral,
                  GetPurchLineNo(TempDocPurchaseLine,FromPurchLine2."Line No."))
@@ -3429,19 +3461,11 @@
                     FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                     FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",FALSE);
                 END;
-
-                // Fashion PROV ...
-                IF NOT RecalculateLines THEN BEGIN
-                  CLEAR(CommissionMgt_LC);
-                  CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.",FromPurchInvLine."Line No.",ToPurchLine);
-                END;
-                // ... Fashion PROV
-
               END;
-
               OnAfterCopyPurchLineFromPurchLineBuffer(
                 ToPurchLine,FromPurchInvLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf);
             END;
+            OnAfterCopyPurchInvLine(FromPurchInvLine,ToPurchLine);
           UNTIL NEXT = 0;
         END;
       END;
@@ -3474,7 +3498,6 @@
       CopyItemTrkg@1004 : Boolean;
       SplitLine@1012 : Boolean;
       FillExactCostRevLink@1014 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToPurchHeader."Currency Code");
@@ -3483,6 +3506,8 @@
       TempItemTrkgEntry.RESET;
       TempItemTrkgEntry.DELETEALL;
       OpenWindow;
+
+      OnBeforeCopyPurchCrMemoLinesToDoc(TempDocPurchaseLine,ToPurchHeader,FromPurchCrMemoLine);
 
       // Fill purchase line buffer
       WITH FromPurchCrMemoLine DO
@@ -3508,7 +3533,7 @@
             FromPurchLine."Return Shipment Line No." := "Line No.";
             FromPurchLine."Copied From Posted Doc." := TRUE;
 
-            OnCopyPurchCrMemoLinesToDocOnAfterTransferFields(FromPurchLine,FromPurchHeader,ToPurchHeader);
+            OnCopyPurchCrMemoLinesToDocOnAfterTransferFields(FromPurchLine,FromPurchHeader,ToPurchHeader,FromPurchCrMemoHeader);
 
             SplitLine := TRUE;
             GetItemLedgEntries(ItemLedgEntryBuf,TRUE);
@@ -3561,6 +3586,9 @@
               OldBufDocNo := GetPurchDocNo(TempDocPurchaseLine,"Line No.");
               TransferOldExtLines.ClearLineNumbers;
             END;
+
+            OnCopyPurchCrMemoLinesToDocOnBeforeCopyPurchLine(ToPurchHeader,FromPurchLine2);
+
             IF CopyPurchLine(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLine2,NextLineNo,LinesNotCopied,
                  "Return Shipment No." = '',DeferralTypeForPurchDoc(PurchDocType::"Posted Credit Memo"),CopyPostedDeferral,
                  GetPurchLineNo(TempDocPurchaseLine,FromPurchLine2."Line No."))
@@ -3596,16 +3624,11 @@
                     FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                     FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",FALSE);
                 END;
-
-                // Fashion PROV ...
-                IF NOT RecalculateLines THEN BEGIN
-                  CLEAR(CommissionMgt_LC);
-                  CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.",FromPurchCrMemoLine."Line No.",ToPurchLine);
-                END;
-                // ... Fashion PROV
-
               END;
+              OnAfterCopyPurchLineFromPurchCrMemoLineBuffer(
+                ToPurchLine,FromPurchCrMemoLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf);
             END;
+            OnAfterCopyPurchCrMemoLine(FromPurchCrMemoLine,ToPurchLine);
           UNTIL NEXT = 0;
         END;
       END;
@@ -3637,11 +3660,12 @@
       FillExactCostRevLink@1015 : Boolean;
       CopyLine@1025 : Boolean;
       InsertDocNoLine@1024 : Boolean;
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       MissingExCostRevLink := FALSE;
       InitCurrency(ToPurchHeader."Currency Code");
       OpenWindow;
+
+      OnBeforeCopyPurchReturnShptLinesToDoc(TempDocPurchaseLine,ToPurchHeader,FromReturnShptLine);
 
       WITH FromReturnShptLine DO
         IF FINDSET THEN
@@ -3664,7 +3688,8 @@
             FromPurchLine."Appl.-to Item Entry" := 0;
             FromPurchLine."Copied From Posted Doc." := TRUE;
 
-            OnCopyPurchReturnShptLinesToDocOnAfterTransferFields(FromPurchLine,FromPurchHeader,ToPurchHeader);
+            OnCopyPurchReturnShptLinesToDocOnAfterTransferFields(
+              FromPurchLine,FromPurchHeader,ToPurchHeader,FromReturnShptHeader);
 
             IF "Document No." <> OldDocNo THEN BEGIN
               OldDocNo := "Document No.";
@@ -3702,10 +3727,13 @@
                 ToLineCounter := ToLineCounter + 1;
                 IF IsTimeForUpdate THEN
                   Window.UPDATE(2,ToLineCounter);
+
+                OnCopyPurchReturnShptLinesToDocOnBeforeCopyPurchLine(ToPurchHeader,FromPurchLineBuf);
+
                 IF CopyPurchLine(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLineBuf,NextLineNo,LinesNotCopied,
                      FALSE,DeferralTypeForPurchDoc(PurchDocType::"Posted Return Shipment"),CopyPostedDeferral,
                      FromPurchLineBuf."Line No.")
-                THEN
+                THEN BEGIN
                   IF CopyItemTrkg THEN BEGIN
                     IF SplitLine THEN
                       ItemTrackingDocMgt.CollectItemTrkgPerPostedDocLine(
@@ -3717,17 +3745,13 @@
                       TempTrkgItemLedgEntry,ToPurchLine,
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",TRUE);
-
-                    // Fashion PROV ...
-                    IF NOT RecalculateLines THEN BEGIN
-                      CLEAR(CommissionMgt_LC);
-                      CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.",FromReturnShptLine."Line No.",ToPurchLine);
-                    END;
-                    // ... Fashion PROV
-
                   END;
-              UNTIL FromPurchLineBuf.NEXT = 0
+                  OnAfterCopyPurchLineFromReturnShptLineBuffer(
+                    ToPurchLine,FromReturnShptLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf);
+                END;
+              UNTIL FromPurchLineBuf.NEXT = 0;
             END;
+            OnAfterCopyReturnShptLine(FromReturnShptLine,ToPurchLine);
           UNTIL NEXT = 0;
 
       Window.CLOSE;
@@ -3740,6 +3764,8 @@
       TempPurchLineBuf."Document No." := FromPurchLine2."Document No.";
       TempPurchLineBuf."Receipt Line No." := FromPurchLine2."Receipt Line No.";
       TempPurchLineBuf."Line No." := NextLineNo;
+      OnAfterCopyPurchLinesToBufferFields(TempPurchLineBuf,FromPurchLine2);
+
       NextLineNo := NextLineNo + 10000;
       IF NOT IsRecalculateAmount(
            FromPurchHeader."Currency Code",ToPurchHeader."Currency Code",
@@ -3970,7 +3996,8 @@
                 PurchLineBuf[i].Quantity := PurchLineBuf[i]."Quantity (Base)"
               ELSE
                 PurchLineBuf[i].Quantity :=
-                  ROUND(PurchLineBuf[i]."Quantity (Base)" / PurchLineBuf[i]."Qty. per Unit of Measure",0.00001);
+                  ROUND(
+                    PurchLineBuf[i]."Quantity (Base)" / PurchLineBuf[i]."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
               FromPurchLine."Quantity (Base)" := FromPurchLine."Quantity (Base)" - RemainingQtyBase;
               // Fill buffer with exact cost reversing link for remaining quantity
               IF "Document Type" IN ["Document Type"::"Purchase Return Shipment","Document Type"::"Purchase Credit Memo"] THEN
@@ -4567,8 +4594,7 @@
       IF QtyPerUOM = 0 THEN
         Quantity := QuantityBase
       ELSE
-        Quantity :=
-          ROUND(QuantityBase / QtyPerUOM,0.00001);
+        Quantity := ROUND(QuantityBase / QtyPerUOM,UOMMgt.QtyRndPrecision);
     END;
 
     LOCAL PROCEDURE Sign@77(Quantity@1000 : Decimal) : Decimal;
@@ -4769,6 +4795,7 @@
     BEGIN
       InitAsmCopyHandling(FALSE);
       TempAsmHeader.TRANSFERFIELDS(PostedAsmHeader);
+      OnAfterTransferTempAsmHeader(TempAsmHeader,PostedAsmHeader);
       CASE DocType OF
         DocType::Quote:
           TempAsmHeader."Document Type" := TempAsmHeader."Document Type"::Quote;
@@ -4947,8 +4974,20 @@
           ToAssemblyLine.Position := FromAsmLine.Position;
           ToAssemblyLine."Position 2" := FromAsmLine."Position 2";
           ToAssemblyLine."Position 3" := FromAsmLine."Position 3";
+          IF ToAssemblyLine.Type = ToAssemblyLine.Type::Item THEN
+            IF AvailabilityCheck THEN BEGIN
+              ToAssemblyLine."Location Code" := FromAsmLine."Location Code";
+              ToAssemblyLine."Variant Code" := FromAsmLine."Variant Code";
+            END ELSE BEGIN
+              ToAssemblyLine.VALIDATE("Location Code",FromAsmLine."Location Code");
+              ToAssemblyLine.VALIDATE("Variant Code",FromAsmLine."Variant Code");
+            END;
           IF ToAssemblyLine.Type <> ToAssemblyLine.Type::" " THEN BEGIN
-            ToAssemblyLine.VALIDATE("Unit Cost",FromAsmLine."Unit Cost");
+            IF RecalculateLines THEN
+              ToAssemblyLine."Unit Cost" := ToAssemblyLine.GetUnitCost
+            ELSE
+              ToAssemblyLine."Unit Cost" := FromAsmLine."Unit Cost";
+            ToAssemblyLine."Cost Amount" := ToAssemblyLine.CalcCostAmount(ToAssemblyLine.Quantity,ToAssemblyLine."Unit Cost");
             IF AvailabilityCheck THEN BEGIN
               WITH ToAssemblyLine DO BEGIN
                 "Quantity (Base)" := UOMMgt.CalcBaseQty(Quantity,"Qty. per Unit of Measure");
@@ -4959,14 +4998,6 @@
             END ELSE
               ToAssemblyLine.VALIDATE("Quantity to Consume",ToAsmHeader."Quantity to Assemble" * FromAsmLine."Quantity per");
           END;
-          IF ToAssemblyLine.Type = ToAssemblyLine.Type::Item THEN
-            IF AvailabilityCheck THEN BEGIN
-              ToAssemblyLine."Location Code" := FromAsmLine."Location Code";
-              ToAssemblyLine."Variant Code" := FromAsmLine."Variant Code";
-            END ELSE BEGIN
-              ToAssemblyLine.VALIDATE("Location Code",FromAsmLine."Location Code");
-              ToAssemblyLine.VALIDATE("Variant Code",FromAsmLine."Variant Code");
-            END;
           CopyFromAsmOrderDimToLine(ToAssemblyLine,FromAsmLine,BasicAsmOrderCopy);
           ToAssemblyLine.MODIFY(NOT AvailabilityCheck);
         UNTIL FromAsmLine.NEXT = 0;
@@ -5229,7 +5260,7 @@
       IF CopyThisLine THEN BEGIN
         OnCopyArchSalesLineOnBeforeToSalesLineInsert(ToSalesLine,FromSalesLineArchive,RecalculateLines);
         ToSalesLine.INSERT;
-        OnCopyArchSalesLineOnAfterToSalesLineInsert(ToSalesLine,FromSalesLineArchive);
+        OnCopyArchSalesLineOnAfterToSalesLineInsert(ToSalesLine,FromSalesLineArchive,RecalculateLines);
       END ELSE
         LinesNotCopied := LinesNotCopied + 1;
 
@@ -5348,7 +5379,7 @@
       IF CopyThisLine THEN BEGIN
         OnCopyArchPurchLineOnBeforeToPurchLineInsert(ToPurchLine,FromPurchLineArchive,RecalculateLines);
         ToPurchLine.INSERT;
-        OnCopyArchPurchLineOnAfterToPurchLineInsert(ToPurchLine,FromPurchLineArchive);
+        OnCopyArchPurchLineOnAfterToPurchLineInsert(ToPurchLine,FromPurchLineArchive,RecalculateLines);
       END ELSE
         LinesNotCopied := LinesNotCopied + 1;
 
@@ -5400,7 +5431,6 @@
         ToSalesLine."Blanket Order No." := '';
         ToSalesLine."Blanket Order Line No." := 0;
       END;
-      ClearSalesLineFashionFields_FN(ToSalesLine);  // Fashion
       ToSalesLine.InitOutstanding;
       IF ToSalesLine."Document Type" IN
          [ToSalesLine."Document Type"::"Return Order",ToSalesLine."Document Type"::"Credit Memo"]
@@ -5421,7 +5451,7 @@
       ToSalesLine."Special Order Purchase No." := '';
       ToSalesLine."Special Order Purch. Line No." := 0;
 
-      OnAfterSetDefaultValuesToSalesLine(ToSalesLine);
+      OnAfterSetDefaultValuesToSalesLine(ToSalesLine,ToSalesHeader);
     END;
 
     LOCAL PROCEDURE SetDefaultValuesToPurchLine@108(VAR ToPurchLine@1000 : Record 39;ToPurchHeader@1002 : Record 38;VATDifference@1001 : Decimal);
@@ -5436,7 +5466,6 @@
         ToPurchLine."Blanket Order No." := '';
         ToPurchLine."Blanket Order Line No." := 0;
       END;
-      ClearPurchLineFashionFields_FN(ToPurchLine);  // Fashion BEDAV SF 19.02.16
 
       ToPurchLine.InitOutstanding;
       IF ToPurchLine."Document Type" IN
@@ -5564,6 +5593,8 @@
         SalesHeaderFrom.TESTFIELD("Currency Code","Currency Code");
         SalesHeaderFrom.TESTFIELD("Prices Including VAT","Prices Including VAT");
       END;
+
+      OnAfterCheckFromSalesHeader(SalesHeaderFrom,SalesHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromSalesShptHeader@106(SalesShipmentHeaderFrom@1000 : Record 110;SalesHeaderTo@1001 : Record 36);
@@ -5576,6 +5607,8 @@
         SalesShipmentHeaderFrom.TESTFIELD("Currency Code","Currency Code");
         SalesShipmentHeaderFrom.TESTFIELD("Prices Including VAT","Prices Including VAT");
       END;
+
+      OnAfterCheckFromSalesShptHeader(SalesShipmentHeaderFrom,SalesHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromSalesInvHeader@109(SalesInvoiceHeaderFrom@1000 : Record 112;SalesHeaderTo@1001 : Record 36);
@@ -5588,6 +5621,8 @@
         SalesInvoiceHeaderFrom.TESTFIELD("Currency Code","Currency Code");
         SalesInvoiceHeaderFrom.TESTFIELD("Prices Including VAT","Prices Including VAT");
       END;
+
+      OnAfterCheckFromSalesInvHeader(SalesInvoiceHeaderFrom,SalesHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromSalesReturnRcptHeader@107(ReturnReceiptHeaderFrom@1000 : Record 6660;SalesHeaderTo@1001 : Record 36);
@@ -5600,6 +5635,8 @@
         ReturnReceiptHeaderFrom.TESTFIELD("Currency Code","Currency Code");
         ReturnReceiptHeaderFrom.TESTFIELD("Prices Including VAT","Prices Including VAT");
       END;
+
+      OnAfterCheckFromSalesReturnRcptHeader(ReturnReceiptHeaderFrom,SalesHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromSalesCrMemoHeader@110(SalesCrMemoHeaderFrom@1000 : Record 114;SalesHeaderTo@1001 : Record 36);
@@ -5612,6 +5649,8 @@
         SalesCrMemoHeaderFrom.TESTFIELD("Currency Code","Currency Code");
         SalesCrMemoHeaderFrom.TESTFIELD("Prices Including VAT","Prices Including VAT");
       END;
+
+      OnAfterCheckFromSalesCrMemoHeader(SalesCrMemoHeaderFrom,SalesHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromPurchaseHeader@118(PurchaseHeaderFrom@1000 : Record 38;PurchaseHeaderTo@1001 : Record 38);
@@ -5623,6 +5662,8 @@
         PurchaseHeaderFrom.TESTFIELD("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
         PurchaseHeaderFrom.TESTFIELD("Currency Code","Currency Code");
       END;
+
+      OnAfterCheckFromPurchaseHeader(PurchaseHeaderFrom,PurchaseHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromPurchaseRcptHeader@117(PurchRcptHeaderFrom@1000 : Record 120;PurchaseHeaderTo@1001 : Record 38);
@@ -5634,6 +5675,8 @@
         PurchRcptHeaderFrom.TESTFIELD("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
         PurchRcptHeaderFrom.TESTFIELD("Currency Code","Currency Code");
       END;
+
+      OnAfterCheckFromPurchaseRcptHeader(PurchRcptHeaderFrom,PurchaseHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromPurchaseInvHeader@116(PurchInvHeaderFrom@1000 : Record 122;PurchaseHeaderTo@1001 : Record 38);
@@ -5645,6 +5688,8 @@
         PurchInvHeaderFrom.TESTFIELD("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
         PurchInvHeaderFrom.TESTFIELD("Currency Code","Currency Code");
       END;
+
+      OnAfterCheckFromPurchaseInvHeader(PurchInvHeaderFrom,PurchaseHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromPurchaseReturnShptHeader@114(ReturnShipmentHeaderFrom@1000 : Record 6650;PurchaseHeaderTo@1001 : Record 38);
@@ -5656,6 +5701,8 @@
         ReturnShipmentHeaderFrom.TESTFIELD("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
         ReturnShipmentHeaderFrom.TESTFIELD("Currency Code","Currency Code");
       END;
+
+      OnAfterCheckFromPurchaseReturnShptHeader(ReturnShipmentHeaderFrom,PurchaseHeaderTo);
     END;
 
     LOCAL PROCEDURE CheckFromPurchaseCrMemoHeader@115(PurchCrMemoHdrFrom@1000 : Record 124;PurchaseHeaderTo@1001 : Record 38);
@@ -5667,6 +5714,8 @@
         PurchCrMemoHdrFrom.TESTFIELD("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
         PurchCrMemoHdrFrom.TESTFIELD("Currency Code","Currency Code");
       END;
+
+      OnAfterCheckFromPurchaseCrMemoHeader(PurchCrMemoHdrFrom,PurchaseHeaderTo);
     END;
 
     LOCAL PROCEDURE CopyDeferrals@74(DeferralDocType@1010 : Integer;FromDocType@1001 : Integer;FromDocNo@1002 : Code[20];FromLineNo@1003 : Integer;ToDocType@1000 : Integer;ToDocNo@1008 : Code[20];ToLineNo@1009 : Integer) StartDate : Date;
@@ -5923,8 +5972,6 @@
       SalesLine."Purch. Order Line No." := 0;
       SalesLine."Special Order Purchase No." := '';
       SalesLine."Special Order Purch. Line No." := 0;
-      SalesLine."Drop Shipment" := FALSE;
-      SalesLine."Special Order" := FALSE;
     END;
 
     LOCAL PROCEDURE CleanSpecialOrderDropShipmentInPurchLine@1132(VAR PurchaseLine@1000 : Record 39);
@@ -6091,6 +6138,8 @@
     VAR
       CustLedgEntry@1001 : Record 21;
     BEGIN
+      OnBeforeUpdateCustLedgEntry(ToSalesHeader,CustLedgEntry);
+
       CustLedgEntry.SETCURRENTKEY("Document No.");
       IF FromDocType = SalesDocType::"Posted Invoice" THEN
         CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice)
@@ -6121,6 +6170,8 @@
     VAR
       VendLedgEntry@1000 : Record 25;
     BEGIN
+      OnBeforeUpdateVendLedgEntry(ToPurchHeader,VendLedgEntry);
+
       VendLedgEntry.SETCURRENTKEY("Document No.");
       IF FromDocType = PurchDocType::"Posted Invoice" THEN
         VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::Invoice)
@@ -6142,6 +6193,46 @@
         VendLedgEntry."Accepted Payment Tolerance" := 0;
         VendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
         CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdatePurchCreditMemoHeader@245(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        "Expected Receipt Date" := 0D;
+        GLSetup.GET;
+        Correction := GLSetup."Mark Cr. Memos as Corrections";
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN
+          PaymentTerms.GET("Payment Terms Code")
+        ELSE
+          CLEAR(PaymentTerms);
+        IF NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+          "Payment Terms Code" := '';
+          "Payment Discount %" := 0;
+          "Pmt. Discount Date" := 0D;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateSalesCreditMemoHeader@244(VAR SalesHeader@1000 : Record 36);
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        "Shipment Date" := 0D;
+        GLSetup.GET;
+        Correction := GLSetup."Mark Cr. Memos as Corrections";
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN
+          PaymentTerms.GET("Payment Terms Code")
+        ELSE
+          CLEAR(PaymentTerms);
+        IF NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+          "Payment Terms Code" := '';
+          "Payment Discount %" := 0;
+          "Pmt. Discount Date" := 0D;
+        END;
       END;
     END;
 
@@ -6377,6 +6468,12 @@
             END;
         END;
 
+      OnAfterInitAndCheckSalesDocuments(
+        FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo,
+        FromSalesHeader,ToSalesHeader,ToSalesLine,
+        FromSalesShipmentHeader,FromSalesInvoiceHeader,FromReturnReceiptHeader,FromSalesCrMemoHeader,FromSalesHeaderArchive,
+        IncludeHeader,RecalculateLines);
+
       EXIT(TRUE);
     END;
 
@@ -6467,11 +6564,19 @@
             END;
         END;
 
+      OnAfterInitAndCheckPurchaseDocuments(
+        FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo,
+        FromPurchaseHeader,ToPurchaseHeader,
+        FromPurchRcptHeader,FromPurchInvHeader,FromReturnShipmentHeader,FromPurchCrMemoHdr,FromPurchaseHeaderArchive,
+        IncludeHeader,RecalculateLines);
+
       EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE InitSalesLineFields@181(VAR ToSalesLine@1000 : Record 37);
     BEGIN
+      OnBeforeInitSalesLineFields(ToSalesLine);
+
       IF ToSalesLine."Document Type" <> ToSalesLine."Document Type"::Order THEN BEGIN
         ToSalesLine."Prepayment %" := 0;
         ToSalesLine."Prepayment VAT %" := 0;
@@ -6483,7 +6588,6 @@
         ToSalesLine."Prepmt. Amt. Incl. VAT" := 0;
       END;
       ToSalesLine."Prepmt. Amt. Inv." := 0;
-      ToSalesLine."Prepmt. Amt. Incl. VAT" := 0;  // Fashion
       ToSalesLine."Prepmt. Amount Inv. (LCY)" := 0;
       ToSalesLine."Prepayment Amount" := 0;
       ToSalesLine."Prepmt. VAT Base Amt." := 0;
@@ -6520,10 +6624,14 @@
       ToSalesLine."Job No." := '';
       ToSalesLine."Job Task No." := '';
       ToSalesLine."Job Contract Entry No." := 0;
+
+      OnAfterInitSalesLineFields(ToSalesLine);
     END;
 
     LOCAL PROCEDURE InitPurchLineFields@170(VAR ToPurchLine@1000 : Record 39);
     BEGIN
+      OnBeforeInitPurchLineFields(ToPurchLine);
+
       IF ToPurchLine."Document Type" <> ToPurchLine."Document Type"::Order THEN BEGIN
         ToPurchLine."Prepayment %" := 0;
         ToPurchLine."Prepayment VAT %" := 0;
@@ -6568,6 +6676,50 @@
       ToPurchLine."Amt. Rcd. Not Invoiced (LCY)" := 0;
       ToPurchLine."Return Shpd. Not Invd." := 0;
       ToPurchLine."Return Shpd. Not Invd. (LCY)" := 0;
+
+      OnAfterInitPurchLineFields(ToPurchLine);
+    END;
+
+    LOCAL PROCEDURE CopySalesJobFields@267(VAR ToSalesLine@1000 : Record 37;ToSalesHeader@1001 : Record 36;FromSalesLine@1002 : Record 37);
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopySalesJobFields(ToSalesLine,FromSalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ToSalesLine."Job No." := FromSalesLine."Job No.";
+      ToSalesLine."Job Task No." := FromSalesLine."Job Task No.";
+      IF ToSalesHeader."Document Type" = ToSalesHeader."Document Type"::Invoice THEN
+        ToSalesLine."Job Contract Entry No." :=
+          CreateJobPlanningLine(ToSalesHeader,ToSalesLine,FromSalesLine."Job Contract Entry No.")
+      ELSE
+        ToSalesLine."Job Contract Entry No." := FromSalesLine."Job Contract Entry No.";
+    END;
+
+    LOCAL PROCEDURE CopySalesLineExtText@285(ToSalesHeader@1000 : Record 36;VAR ToSalesLine@1001 : Record 37;FromSalesHeader@1003 : Record 36;FromSalesLine@1006 : Record 37;DocLineNo@1005 : Integer;VAR NextLineNo@1004 : Integer);
+    VAR
+      ToSalesLine2@1002 : Record 37;
+      IsHandled@1007 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopySalesLineExtText(ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLine,DocLineNo,NextLineNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF (ToSalesHeader."Language Code" <> FromSalesHeader."Language Code") OR RecalculateLines OR CopyExtText THEN
+        IF TransferExtendedText.SalesCheckIfAnyExtText(ToSalesLine,FALSE) THEN BEGIN
+          TransferExtendedText.InsertSalesExtText(ToSalesLine);
+          ToSalesLine2.SETRANGE("Document Type",ToSalesLine."Document Type");
+          ToSalesLine2.SETRANGE("Document No.",ToSalesLine."Document No.");
+          ToSalesLine2.FINDLAST;
+          NextLineNo := ToSalesLine2."Line No.";
+          EXIT;
+        END;
+
+      ToSalesLine."Attached to Line No." :=
+        TransferOldExtLines.TransferExtendedText(DocLineNo,NextLineNo,FromSalesLine."Attached to Line No.");
     END;
 
     [External]
@@ -6591,6 +6743,44 @@
       OnAfterCopySalesLinesToDoc(
         FromDocType,ToSalesHeader,FromSalesShipmentLine,FromSalesInvoiceLine,FromReturnReceiptLine,FromSalesCrMemoLine,
         LinesNotCopied,MissingExCostRevLink);
+    END;
+
+    LOCAL PROCEDURE CopyPurchaseJobFields@271(VAR ToPurchLine@1000 : Record 39;FromPurchLine@1001 : Record 39);
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopyPurchaseJobFields(ToPurchLine,FromPurchLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ToPurchLine.VALIDATE("Job No.",FromPurchLine."Job No.");
+      ToPurchLine.VALIDATE("Job Task No.",FromPurchLine."Job Task No.");
+      ToPurchLine.VALIDATE("Job Line Type",FromPurchLine."Job Line Type");
+    END;
+
+    LOCAL PROCEDURE CopyPurchLineExtText@291(ToPurchHeader@1000 : Record 38;VAR ToPurchLine@1001 : Record 39;FromPurchHeader@1003 : Record 38;FromPurchLine@1006 : Record 39;DocLineNo@1005 : Integer;VAR NextLineNo@1004 : Integer);
+    VAR
+      ToPurchLine2@1002 : Record 39;
+      IsHandled@1007 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopyPurchLineExtText(ToPurchHeader,ToPurchLine,FromPurchHeader,FromPurchLine,DocLineNo,NextLineNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF (ToPurchHeader."Language Code" <> FromPurchHeader."Language Code") OR RecalculateLines OR CopyExtText THEN
+        IF TransferExtendedText.PurchCheckIfAnyExtText(ToPurchLine,FALSE) THEN BEGIN
+          TransferExtendedText.InsertPurchExtText(ToPurchLine);
+          ToPurchLine2.SETRANGE("Document Type",ToPurchLine."Document Type");
+          ToPurchLine2.SETRANGE("Document No.",ToPurchLine."Document No.");
+          ToPurchLine2.FINDLAST;
+          NextLineNo := ToPurchLine2."Line No.";
+          EXIT;
+        END;
+
+      ToPurchLine."Attached to Line No." :=
+        TransferOldExtLines.TransferExtendedText(DocLineNo,NextLineNo,FromPurchLine."Attached to Line No.");
     END;
 
     [External]
@@ -6633,6 +6823,8 @@
         ToSalesHeader.CopySellToAddressToShipToAddress;
         ToSalesHeader.VALIDATE("Ship-to Code",FromSalesCrMemoHeader."Ship-to Code");
       END;
+
+      OnAfterTransferFieldsFromCrMemoToInv(ToSalesHeader,FromSalesCrMemoHeader);
     END;
 
     LOCAL PROCEDURE CopyShippingInfoPurchOrder@161(VAR ToPurchaseHeader@1000 : Record 38;FromPurchaseHeader@1001 : Record 38);
@@ -6667,7 +6859,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCopySalesLine@199(VAR ToSalesHeader@1003 : Record 36;FromSalesHeader@1002 : Record 36;FromSalesLine@1001 : Record 37;RecalculateAmount@1000 : Boolean;VAR CopyThisLine@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforeCopySalesLine@199(VAR ToSalesHeader@1003 : Record 36;FromSalesHeader@1002 : Record 36;FromSalesLine@1001 : Record 37;RecalculateAmount@1000 : Boolean;VAR CopyThisLine@1004 : Boolean;MoveNegLines@1005 : Boolean);
     BEGIN
     END;
 
@@ -6682,7 +6874,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCopyPurchLine@206(VAR ToPurchHeader@1003 : Record 38;FromPurchHeader@1002 : Record 38;FromPurchLine@1001 : Record 39;RecalculateAmount@1000 : Boolean;VAR CopyThisLine@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforeCopyPurchLine@206(VAR ToPurchHeader@1003 : Record 38;FromPurchHeader@1002 : Record 38;FromPurchLine@1001 : Record 39;RecalculateAmount@1000 : Boolean;VAR CopyThisLine@1004 : Boolean;ToPurchLine@1005 : Record 39;MoveNegLines@1006 : Boolean;VAR RoundingLineInserted@1007 : Boolean);
     BEGIN
     END;
 
@@ -6827,7 +7019,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchCrMemoLinesToDoc@329(VAR TempDocPurchaseLine@1002 : TEMPORARY Record 39;VAR ToPurchHeader@1001 : Record 38;VAR FromPurchCrMemoLine@1000 : Record 125);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCopyPurchaseLinesToDoc@228(FromDocType@1007 : Option;VAR ToPurchaseHeader@1006 : Record 38;VAR FromPurchRcptLine@1005 : Record 121;VAR FromPurchInvLine@1004 : Record 123;VAR FromReturnShipmentLine@1003 : Record 6651;VAR FromPurchCrMemoLine@1002 : Record 125;VAR LinesNotCopied@1001 : Integer;VAR MissingExCostRevLink@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchReturnShptLinesToDoc@333(VAR TempDocPurchaseLine@1002 : TEMPORARY Record 39;VAR ToPurchHeader@1001 : Record 38;VAR FromReturnShipmentLine@1000 : Record 6651);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchaseJobFields@281(VAR ToPurchaseLine@1000 : Record 39;FromPurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchLineExtText@289(ToPurchHeader@1005 : Record 38;VAR ToPurchLine@1004 : Record 39;FromPurchHeader@1003 : Record 38;FromPurchLine@1002 : Record 39;DocLineNo@1001 : Integer;VAR NextLineNo@1000 : Integer;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesShptLinesToDoc@354(VAR TempDocSalesLine@1002 : TEMPORARY Record 37;VAR ToSalesHeader@1001 : Record 36;VAR FromSalesShptLine@1000 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesShptLinesToBuffer@355(VAR FromSalesLine@1002 : Record 37;VAR FromSalesShptLine@1001 : Record 111;VAR ToSalesHeader@1000 : Record 36);
     BEGIN
     END;
 
@@ -6837,7 +7059,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCopySalesInvLinesToBuffer@230(VAR FromSalesLine@1000 : Record 37;VAR FromSalesInvLine@1001 : Record 113);
+    LOCAL PROCEDURE OnBeforeCopySalesInvLinesToBuffer@230(VAR FromSalesLine@1000 : Record 37;VAR FromSalesInvLine@1001 : Record 113;VAR ToSalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesCrMemoLinesToDoc@337(VAR TempDocSalesLine@1002 : TEMPORARY Record 37;VAR ToSalesHeader@1001 : Record 36;VAR FromSalesCrMemoLine@1000 : Record 115);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesCrMemoLinesToBuffer@339(VAR FromSalesLine@1002 : Record 37;VAR FromSalesCrMemoLine@1001 : Record 115;VAR ToSalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesReturnRcptLinesToDoc@346(VAR TempDocSalesLine@1002 : TEMPORARY Record 37;VAR ToSalesHeader@1001 : Record 36;VAR FromReturnReceiptLine@1000 : Record 6661);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesReturnRcptLinesToBuffer@345(VAR FromSalesLine@1000 : Record 37;VAR FromReturnReceiptLine@1001 : Record 6661;VAR ToSalesHeader@1002 : Record 36);
     BEGIN
     END;
 
@@ -6848,6 +7090,46 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCopySalesLinesToDoc@221(FromDocType@1007 : Option;VAR ToSalesHeader@1006 : Record 36;VAR FromSalesShipmentLine@1005 : Record 111;VAR FromSalesInvoiceLine@1004 : Record 113;VAR FromReturnReceiptLine@1003 : Record 6661;VAR FromSalesCrMemoLine@1002 : Record 115;VAR LinesNotCopied@1001 : Integer;VAR MissingExCostRevLink@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesJobFields@283(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesLineExtText@287(ToSalesHeader@1005 : Record 36;VAR ToSalesLine@1004 : Record 37;FromSalesHeader@1003 : Record 36;FromSalesLine@1002 : Record 37;DocLineNo@1001 : Integer;VAR NextLineNo@1000 : Integer;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesDocForInvoiceCancelling@325(VAR ToSalesHeader@1000 : Record 36;FromDocNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopySalesDocForCrMemoCancelling@328(VAR ToSalesHeader@1001 : Record 36;FromDocNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchaseDocForInvoiceCancelling@331(VAR ToPurchaseHeader@1000 : Record 38;FromDocNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyPurchaseDocForCrMemoCancelling@332(VAR ToPurchaseHeader@1001 : Record 38;FromDocNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteNegSalesLines@252(FromDocType@1000 : Option;FromDocNo@1001 : Code[20];VAR ToSalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransfldsFromSalesToPurchLine@254(VAR FromSalesLine@1000 : Record 37;VAR ToPurchaseLine@1001 : Record 39);
     BEGIN
     END;
 
@@ -6872,7 +7154,112 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopySalesDocument@141(FromDocumentType@1002 : Option;FromDocumentNo@1001 : Code[20];VAR ToSalesHeader@1000 : Record 36;FromDocOccurenceNo@1004 : Integer;FromDocVersionNo@1003 : Integer;IncludeHeader@1005 : Boolean);
+    LOCAL PROCEDURE OnAfterCheckFromSalesHeader@297(SalesHeaderFrom@1000 : Record 36;SalesHeaderTo@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromSalesShptHeader@298(SalesShipmentHeaderFrom@1000 : Record 110;SalesHeaderTo@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromSalesInvHeader@299(SalesInvoiceHeaderFrom@1000 : Record 112;SalesHeaderTo@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromSalesCrMemoHeader@300(SalesCrMemoHeaderFrom@1000 : Record 114;SalesHeaderTo@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromSalesReturnRcptHeader@301(ReturnReceiptHeaderFrom@1000 : Record 6660;SalesHeaderTo@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromPurchaseHeader@302(PurchaseHeaderFrom@1000 : Record 38;PurchaseHeaderTo@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromPurchaseRcptHeader@303(PurchRcptHeaderFrom@1000 : Record 120;PurchaseHeaderTo@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromPurchaseInvHeader@304(PurchInvHeaderFrom@1000 : Record 122;PurchaseHeaderTo@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromPurchaseCrMemoHeader@305(PurchCrMemoHdrFrom@1000 : Record 124;PurchaseHeaderTo@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckFromPurchaseReturnShptHeader@306(ReturnShipmentHeaderFrom@1000 : Record 6650;PurchaseHeaderTo@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromPurchDocAssgntToLine@265(VAR ToPurchaseLine@1000 : Record 39;RecalculateLines@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromSalesDocAssgntToLine@264(VAR ToSalesLine@1000 : Record 37;RecalculateLines@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyArchSalesLine@361(ToSalesHeader@1004 : Record 36;VAR ToSalesLine@1000 : Record 37;FromSalesLineArchive@1001 : Record 5108;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyArchPurchLine@320(ToPurchHeader@1004 : Record 38;VAR ToPurchaseLine@1003 : Record 39;FromPurchaseLineArchive@1002 : Record 5110;IncludeHeader@1001 : Boolean;RecalculateLines@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostedReceipt@353(VAR ToPurchaseHeader@1000 : Record 38;OldPurchaseHeader@1001 : Record 38;FromPurchRcptHeader@1002 : Record 120);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostedShipment@341(VAR ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36;FromSalesShipmentHeader@1002 : Record 110);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostedPurchInvoice@362(VAR ToPurchaseHeader@1000 : Record 38;OldPurchaseHeader@1001 : Record 38;FromPurchInvHeader@1002 : Record 122);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostedReturnReceipt@344(VAR ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36;ReturnReceiptHeader@1002 : Record 6660);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPostedReturnShipment@356(VAR ToPurchaseHeader@1000 : Record 38;OldPurchaseHeader@1001 : Record 38;FromReturnShipmentHeader@1002 : Record 6650);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesDocument@141(FromDocumentType@1002 : Option;FromDocumentNo@1001 : Code[20];VAR ToSalesHeader@1000 : Record 36;FromDocOccurenceNo@1004 : Integer;FromDocVersionNo@1003 : Integer;IncludeHeader@1005 : Boolean;RecalculateLines@1006 : Boolean;MoveNegLines@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesHeaderArchive@347(VAR ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36;FromSalesHeaderArchive@1002 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesHeaderDone@350(VAR ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36;FromSalesHeader@1002 : Record 36;FromSalesShipmentHeader@1003 : Record 110;FromSalesInvoiceHeader@1004 : Record 112;FromReturnReceiptHeader@1005 : Record 6660;FromSalesCrMemoHeader@1006 : Record 114;FromSalesHeaderArchive@1007 : Record 5107);
     BEGIN
     END;
 
@@ -6882,476 +7269,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesLinesToBufferFields@272(VAR TempSalesLine@1000 : TEMPORARY Record 37;FromSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopySalesLinesToDoc@225(FromDocType@1007 : Option;VAR ToSalesHeader@1006 : Record 36;VAR FromSalesShipmentLine@1005 : Record 111;VAR FromSalesInvoiceLine@1004 : Record 113;VAR FromReturnReceiptLine@1003 : Record 6661;VAR FromSalesCrMemoLine@1002 : Record 115;VAR LinesNotCopied@1001 : Integer;VAR MissingExCostRevLink@1000 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyPurchaseDocument@142(FromDocumentType@1002 : Option;FromDocumentNo@1001 : Code[20];VAR ToPurchaseHeader@1000 : Record 38;FromDocOccurenceNo@1004 : Integer;FromDocVersionNo@1003 : Integer;IncludeHeader@1005 : Boolean);
+    LOCAL PROCEDURE OnAfterCopyPurchaseDocument@142(FromDocumentType@1002 : Option;FromDocumentNo@1001 : Code[20];VAR ToPurchaseHeader@1000 : Record 38;FromDocOccurenceNo@1004 : Integer;FromDocVersionNo@1003 : Integer;IncludeHeader@1005 : Boolean;RecalculateLines@1006 : Boolean;MoveNegLines@1007 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE "#####Fashion#####"@5079207();
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchHeaderArchive@364(VAR ToPurchaseHeader@1000 : Record 38;OldPurchaseHeader@1001 : Record 38;FromPurchaseHeaderArchive@1002 : Record 5109);
     BEGIN
     END;
 
-    PROCEDURE SetCopyOnlyHeader_FN@5079206(CopyOnlyHeader_P@5079200 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchHeaderDone@340(VAR ToPurchaseHeader@1000 : Record 38;OldPurchaseHeader@1001 : Record 38;FromPurchaseHeader@1002 : Record 38;FromPurchRcptHeader@1003 : Record 120;FromPurchInvHeader@1004 : Record 122;ReturnShipmentHeader@1005 : Record 6650;FromPurchCrMemoHdr@1006 : Record 124;FromPurchaseHeaderArchive@1007 : Record 5109);
     BEGIN
-      CopyOnlyHeader_G := CopyOnlyHeader_P;  // Fashion
-    END;
-
-    PROCEDURE ClearPurchLineFashionFields_FN@5079203(VAR PurchLine_PT@5079200 : Record 39);
-    BEGIN
-      // Fashion...
-      PurchLine_PT."Qty. to overship" := 0;
-      PurchLine_PT."Qty. overshipped" := 0;
-      PurchLine_PT."Attached to Order No." := '';
-      PurchLine_PT."Order Season" := '';
-      PurchLine_PT."Cancel Posting" := FALSE;
-      PurchLine_PT.Canceled := FALSE;
-      PurchLine_PT."Cancel Date" := 0D;
-      PurchLine_PT."Canceled Quantity" := 0;
-      PurchLine_PT."Cancel User" := '';
-      //PurchLine_PT."Agent No." := '';     // Fashion PROV
-      PurchLine_PT."Commission Code" := '';     // Fashion PROV
-      PurchLine_PT."Vendor Order No." := '';
-      PurchLine_PT."Order Type (variable)" := '';
-      PurchLine_PT."Campaign No." := '';
-      PurchLine_PT."Assigned Order Line No." := 0;
-      PurchLine_PT."Attached to Item Line" := 0;
-      PurchLine_PT."Order Type (fix)" := 0;
-      PurchLine_PT."Order Proposal No." := '';
-      PurchLine_PT."No. of Order" := 0;
-      PurchLine_PT."Net Outstanding Amount" := 0;
-      PurchLine_PT."Net Outstanding Amount (LCY)" := 0;
-      PurchLine_PT."Gross Sales Profit %" := 0;
-      PurchLine_PT."Outstanding Gross Sales Amount" := 0;
-      PurchLine_PT."Outst. Gross Sales Amt. (LCY)" := 0;
-      PurchLine_PT."Purchaser Code" := '';
-      PurchLine_PT."Purchase Matrix" := FALSE;
-      PurchLine_PT."Due Date" := 0D;
-      PurchLine_PT."Cancel Reason Code" := '';
-      PurchLine_PT."Canceled Amount (LCY)" := 0;
-      PurchLine_PT."Shipment Date Ex Work" := 0D;
-      PurchLine_PT."Created From Advice Line No." := 0;
-      PurchLine_PT."Created From Advice No." := '';
-      PurchLine_PT."Sales Order No. Order Prop." := '';
-      PurchLine_PT."Sales Order Line No. Ord. Prop" := 0;
-      // ...Fashion
-
-      // beterna MTH 25.07.18...
-      PurchLine_PT."Comp. Prov. Document No." := '';
-      PurchLine_PT."Comp. Prov. Line No." := 0;
-      PurchLine_PT."Component Price (LCY)" := 0;
-      // ...beterna MTH 25.07.18
-
-      // Fashion IC...
-      PurchLine_PT."IC Destination Company" := '';
-      PurchLine_PT."IC Destination Subtype" := PurchLine_PT."IC Destination Subtype"::"0";
-      PurchLine_PT."IC Destination No." := '';
-      PurchLine_PT."IC Destination Line No." := 0;
-      PurchLine_PT."Posted Sales Doc. No." := '';
-      PurchLine_PT."Posted Sales Doc. Line No." := 0;
-      // ...Fashion IC
-    END;
-
-    PROCEDURE ClearPurchHeadFashionFields_FN@5079202(VAR PurchHeader_PT@5079200 : Record 38);
-    BEGIN
-      // Fashion...
-      WITH PurchHeader_PT DO BEGIN
-        "Whse. Receipt No." := '';
-        "Attached to Order" := '';
-        "Replenishment No." := '';
-        "No. of Order" := 0;
-        "Deleted manually" := FALSE;
-      END;
-      // ...Fashion
-
-      // Fashion IC...
-      PurchHeader_PT."IC Destination Company" :='';
-      PurchHeader_PT."IC Destination Subtype" := PurchHeader_PT."IC Destination Subtype"::"0";
-      PurchHeader_PT."IC Destination No." := '';
-      PurchHeader_PT."Created from IC Inbox Trans." := FALSE;
-      PurchHeader_PT."IC Transaction No." := 0;
-      // ...Fashion IC
-
-      PurchHeader_PT."Comp. Prov. Document No." := '';    // beterna MTH 25.07.18
-
-      PurchHeader_PT."Created from Commission" := FALSE;    // Fashion PROV
-    END;
-
-    PROCEDURE ClearSalesHeadFashionFields_FN@5079201(VAR SalesHeader_PT@5079200 : Record 36);
-    BEGIN
-      // Fashion...
-      WITH SalesHeader_PT DO BEGIN
-        "Allocation Document No." := '';
-        "Block Order" := FALSE;
-        "Attached to Block Order No." := '';
-        "From Return Order No." := '';
-        "Last Modification User ID" := '';
-        "Last Modification Date" := 0D;
-        "Last Modification Time" := 0T;
-        "Deleted manually" := FALSE;
-      END;
-      // ...Fashion
-
-      // Fashion IC...
-      SalesHeader_PT."IC Source Company" := '';
-      SalesHeader_PT."IC Source Subtype" := SalesHeader_PT."IC Source Subtype"::"0";
-      SalesHeader_PT."IC Source No." := '';
-      SalesHeader_PT."IC Transaction No." := 0;
-      // ...Fashion IC
-
-      SalesHeader_PT."Comp. Prov. Document No." := '';    // beterna MTH 25.07.18
-
-      SalesHeader_PT."Created from Commission" := FALSE;    // Fashion PROV
-    END;
-
-    PROCEDURE ClearSalesLineFashionFields_FN@5079200(VAR SalesLine_PT@5079200 : Record 37);
-    BEGIN
-      // Fashion...
-      WITH SalesLine_PT DO BEGIN
-        "Amount (LCY)" := 0;
-        //"Order Season" := ''; // beterna BL 16.05.2017
-        //"Order Type (variable)" := ''; // beterna BL 16.05.2017
-        "Attached to Item Line" := 0;
-        //"Agent No." := '';     // Fashion PROV
-        "Option Order" := FALSE;
-        "Option Order End Date" := 0D;
-        //"Customer Type" := 0; // beterna BL 16.05.2017
-        //"Commission Code" := '';     // Fashion PROV // beterna BL 16.05.2017
-        //"Order Date" := 0D; // beterna BL 16.05.2017
-        Canceled := FALSE;
-        "Cancel Date" := 0D;
-        "Canceled Quantity" := 0;
-        //"Due Date" := 0D; // beterna BL 16.05.2017
-        "Qty. to Pack" := 0;
-        "Qty. to Pack (Base)" := 0;
-        "Block Order Quantity" := 0;
-        "Attached to Block Order No." := '';
-        "Attached to Block Order Line" := 0;
-        "Cancel Reason Code" := '';
-        "Canceled Amount (LCY)" := 0;
-        "Substitute Order No." := '';
-        "Substitute Order Line No." := 0;
-        "From Return Order No." := '';
-        "From Return Order Line No." := 0;
-        "Last Modification User ID" := '';
-        "Last Modification Date" := 0D;
-        "Last Modification Time" := 0T;
-        "Price from Sls. Inv. No." := '';
-        "Price from Sls. Inv. Line No." := 0;
-        "Net Outstanding Amount" := 0;
-        "Net Outstanding Amount (LCY)" := 0;
-        "Latest Shipment Date" := 0D;
-        //"Block Order" := FALSE; // beterna BL 16.05.2017
-        "Inv. Discount Amount (LCY)" := 0;
-      END;
-      // ...Fashion
-
-      // beterna MTH 25.07.18...
-      SalesLine_PT."Comp. Prov. Document No." := '';
-      SalesLine_PT."Comp. Prov. Line No." := 0;
-      // ...beterna MTH 25.07.18
-
-      // Fashion IC...
-      SalesLine_PT."IC Source Company" := '';
-      SalesLine_PT."IC Source Subtype" := SalesLine_PT."IC Source Subtype"::"0";
-      SalesLine_PT."IC Source No." := '';
-      SalesLine_PT."IC Source Line No." := 0;
-      // ...Fashion IC
-    END;
-
-    PROCEDURE CopyTransferDocument_FN@5079213(FromDocNo@1004 : Code[20];DocType_P@1117300002 : 'Transfer Order,Transfer Shpt,Transfer Rcpt.';VAR ToTransferHeader_PT@1017 : Record 5740;LinesWithoutQuantity_P@66000 : Boolean);
-    VAR
-      ToTransferLine_LT@1015 : Record 5741;
-      FromTransferHeader_LT@1013 : Record 5740;
-      FromTransferLine_LT@1012 : Record 5741;
-      FromTransferRcptHeader_LT@1011 : Record 5746;
-      FromTransferRcptLine_LT@1010 : Record 5747;
-      FromTransferShptHeader_LT@1117300005 : Record 5744;
-      FromTransferShptLine_LT@1117300006 : Record 5745;
-      ReleaseDocument@1021 : Boolean;
-      NextLineNo@1117300001 : Integer;
-      DialogMgt_LC@1117300003 : Codeunit 5232540;
-    BEGIN
-      // Fashion...
-      WITH ToTransferHeader_PT DO BEGIN
-        IF NOT CreateToHeader THEN BEGIN
-          TESTFIELD(Status,Status::Open);
-          IF FromDocNo = '' THEN
-            ERROR(Text000);
-          FIND;
-        END;
-        TransferOldExtLines.ClearLineNumbers;
-       // FromTransferHeader_LT.GET(FromDocNo);
-
-        ToTransferLine_LT.LOCKTABLE;
-          ToTransferLine_LT.SETRANGE("Document No.","No.");
-          IF IncludeHeader THEN BEGIN
-            IF ToTransferLine_LT.FIND('-') THEN BEGIN
-              COMMIT;
-              IF NOT
-                 CONFIRM(Text032,TRUE,"No.")
-              THEN
-                EXIT;
-              ToTransferLine_LT.DELETEALL(TRUE);
-            END;
-          END;
-
-        IF ToTransferLine_LT.FIND('+') THEN
-          NextLineNo := ToTransferLine_LT."Line No."
-        ELSE
-          NextLineNo := 0;
-
-        IF NOT RECORDLEVELLOCKING THEN
-          LOCKTABLE(TRUE,TRUE);
-
-        IF IncludeHeader THEN BEGIN
-
-          CASE DocType_P OF
-
-            DocType_P::"Transfer Order":
-              BEGIN
-                FromTransferHeader_LT.GET(FromDocNo);
-                ToTransferHeader_PT.VALIDATE("Transfer-from Code",FromTransferHeader_LT."Transfer-from Code");
-                ToTransferHeader_PT.VALIDATE("Transfer-to Code",FromTransferHeader_LT."Transfer-to Code");
-                ToTransferHeader_PT.VALIDATE("In-Transit Code", FromTransferHeader_LT."In-Transit Code");
-              END;
-            DocType_P::"Transfer Shpt":
-              BEGIN
-                FromTransferShptHeader_LT.GET(FromDocNo);
-                ToTransferHeader_PT.VALIDATE("Transfer-from Code",FromTransferShptHeader_LT."Transfer-from Code");
-                ToTransferHeader_PT.VALIDATE("Transfer-to Code",FromTransferShptHeader_LT."Transfer-to Code");
-                ToTransferHeader_PT.VALIDATE("In-Transit Code", FromTransferShptHeader_LT."In-Transit Code");
-              END;
-            DocType_P::"Transfer Rcpt.":
-              BEGIN
-                FromTransferRcptHeader_LT.GET(FromDocNo);
-                ToTransferHeader_PT.VALIDATE("Transfer-from Code",FromTransferRcptHeader_LT."Transfer-from Code");
-                ToTransferHeader_PT.VALIDATE("Transfer-to Code",FromTransferRcptHeader_LT."Transfer-to Code");
-                ToTransferHeader_PT.VALIDATE("In-Transit Code", FromTransferRcptHeader_LT."In-Transit Code");
-              END;
-          END;
-
-          "Shipment Date" := WORKDATE;
-          "Receipt Date" := WORKDATE;
-          "Assigned User ID" := '';
-          "Creation Date" := 0D;
-          "Creation Time" := 0T;
-
-          ToTransferHeader_PT.MODIFY;
-
-          IF Status = Status::Released THEN BEGIN
-            Status := Status::Open;
-            ReleaseDocument := TRUE;
-          END;
-        END;
-
-        InsertTransferLines_FN(FromDocNo,DocType_P,ToTransferHeader_PT,LinesWithoutQuantity_P);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE CopySalesHeaderComment_FN@5079210(FromSalesDocNo_P@63000 : Code[20];FromDocType_P@63005 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order';ToSalesDocNo_P@63001 : Code[20];ToDocType_P@63006 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order');
-    VAR
-      FromSalesCommentLine_LT@63002 : Record 44;
-      ToSalesCommentLine_LT@63003 : Record 44;
-      NextLineNo_L@63004 : Integer;
-    BEGIN
-      // Fashion BEDAV SF 18.02.16...
-      FromSalesCommentLine_LT.RESET;
-      FromSalesCommentLine_LT.SETRANGE("Document Type",FromDocType_P);
-      {
-      CASE FromDocType_P OF
-        FromDocType_P::Order:FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Order);
-        FromDocType_P::Invoice:FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Invoice);
-        FromDocType_P::"Credit Memo":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Credit Memo");
-        FromDocType_P::"Blanket Order":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Blanket Order");
-        FromDocType_P::"Return Order":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Return Order");
-        FromDocType_P::"Posted Shipment":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Shipment);
-        FromDocType_P::"Posted Invoice":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Invoice");
-        FromDocType_P::"Posted Credit Memo":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Credit Memo");
-        FromDocType_P::"Posted Return Receipt":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Return Receipt");
-      END;
-      }
-      FromSalesCommentLine_LT.SETRANGE("No.",FromSalesDocNo_P);
-      FromSalesCommentLine_LT.SETRANGE("Document Line No.",0);
-      IF FromSalesCommentLine_LT.ISEMPTY THEN
-        EXIT;
-
-      ToSalesCommentLine_LT.RESET;
-      ToSalesCommentLine_LT.SETRANGE("Document Type",ToDocType_P);
-      ToSalesCommentLine_LT.SETRANGE("No.",ToSalesDocNo_P);
-      ToSalesCommentLine_LT.SETRANGE("Document Line No.",0);
-      IF ToSalesCommentLine_LT.FINDLAST THEN
-        NextLineNo_L := ToSalesCommentLine_LT."Line No." + 10000
-      ELSE
-        NextLineNo_L := 10000  ;
-
-      FromSalesCommentLine_LT.FINDSET;
-      REPEAT
-        ToSalesCommentLine_LT.RESET;
-        ToSalesCommentLine_LT.INIT;
-        ToSalesCommentLine_LT.TRANSFERFIELDS(FromSalesCommentLine_LT);
-        ToSalesCommentLine_LT."Document Type" := ToDocType_P;
-        ToSalesCommentLine_LT."No." := ToSalesDocNo_P;
-        ToSalesCommentLine_LT."Document Line No." := 0;
-        ToSalesCommentLine_LT."Line No." := NextLineNo_L;
-        ToSalesCommentLine_LT.INSERT;
-
-        NextLineNo_L+=10000;
-      UNTIL FromSalesCommentLine_LT.NEXT =0;
-      // ...Fashion
-    END;
-
-    PROCEDURE CopySalesLineComment_FN@5079209(FromSalesDocNo_P@63006 : Code[20];FromSalesDocLineNo_P@63007 : Integer;FromDocType_P@63005 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order';ToSalesDocNo_P@63001 : Code[20];ToSalesDocLineNo_P@63008 : Integer;ToDocType_P@63000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo,Arch. Quote,Arch. Order,Arch. Blanket Order,Arch. Return Order');
-    VAR
-      FromSalesCommentLine_LT@63002 : Record 44;
-      ToSalesCommentLine_LT@63003 : Record 44;
-      NextLineNo_L@63004 : Integer;
-    BEGIN
-      // Fashion BEDAV SF 18.02.16...
-      FromSalesCommentLine_LT.RESET;
-
-      // Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt -->Comment Line
-      FromSalesCommentLine_LT.SETRANGE("Document Type",FromDocType_P); //FromDocType_P --> wird in Document Typ umgewandelt mit der neuen fkt DeferralTypeForSalesDoc vom Standard (deswegen direkt FIltern)
-      FromSalesCommentLine_LT.SETRANGE("No.",FromSalesDocNo_P);
-      FromSalesCommentLine_LT.SETRANGE("Document Line No.",FromSalesDocLineNo_P);
-      IF FromSalesCommentLine_LT.ISEMPTY THEN
-        EXIT;
-
-      ToSalesCommentLine_LT.RESET;
-      ToSalesCommentLine_LT.SETRANGE("Document Type",ToDocType_P);
-      ToSalesCommentLine_LT.SETRANGE("No.",ToSalesDocNo_P);
-      ToSalesCommentLine_LT.SETRANGE("Document Line No.",ToSalesDocLineNo_P);
-      IF ToSalesCommentLine_LT.FINDLAST THEN
-        NextLineNo_L := ToSalesCommentLine_LT."Line No." + 10000
-      ELSE
-        NextLineNo_L := 10000  ;
-
-      FromSalesCommentLine_LT.FINDSET;
-      REPEAT
-        ToSalesCommentLine_LT.RESET;
-        ToSalesCommentLine_LT.INIT;
-        ToSalesCommentLine_LT.TRANSFERFIELDS(FromSalesCommentLine_LT);
-        ToSalesCommentLine_LT."Document Type" := ToDocType_P;
-        ToSalesCommentLine_LT."No." := ToSalesDocNo_P;
-        ToSalesCommentLine_LT."Document Line No." := ToSalesDocLineNo_P;
-        ToSalesCommentLine_LT."Line No." := NextLineNo_L;
-        ToSalesCommentLine_LT.INSERT;
-
-        NextLineNo_L+=10000;
-      UNTIL FromSalesCommentLine_LT.NEXT =0;
-      // ...Fashion
-    END;
-
-    PROCEDURE InsertTransferLines_FN@5079215(FromDocNo_P@1117300000 : Code[20];DocType_P@1117300001 : 'Transfer Order,Transfer Shpt,Transfer Rcpt';VAR ToTransferHeader_PT@1117300002 : Record 5740;LinesWithoutQuantity_P@66000 : Boolean);
-    VAR
-      FromTransferLine_LT@1117300003 : Record 5741;
-      FromTransferShptLine_LT@1117300004 : Record 5745;
-      FromTransferRcptLine_LT@1117300005 : Record 5747;
-      DialogMgt_LC@1117300006 : Codeunit 5232540;
-      Text001_L@1117300007 : TextConst 'DES=Kopiere Umlagerungsauftrag';
-      ToTransferLine_LT@1117300008 : Record 5741;
-      FromTransferHeader_LT@1117300009 : Record 5740;
-    BEGIN
-      // Fashion...
-      CASE DocType_P OF
-        DocType_P::"Transfer Order":
-          BEGIN
-            FromTransferLine_LT.RESET;
-            FromTransferLine_LT.SETRANGE("Document No.",FromDocNo_P);
-            FromTransferLine_LT.SETFILTER("Transfer-from Code",'<>%1','');
-            IF FromTransferLine_LT.FINDSET THEN BEGIN
-              CLEAR(DialogMgt_LC);
-              DialogMgt_LC.OpenDialog(FromTransferLine_LT.COUNT,Text001_L);
-              REPEAT
-                 DialogMgt_LC.UpdateDialog(1);
-
-                 ToTransferLine_LT.INIT;
-                 ToTransferLine_LT."Document No.":= ToTransferHeader_PT."No.";
-                 ToTransferLine_LT."Line No." := FromTransferLine_LT."Line No.";
-                 ToTransferLine_LT.VALIDATE("Item No.",FromTransferLine_LT."Item No.");
-                 ToTransferLine_LT.VALIDATE("Variant Code",FromTransferLine_LT."Variant Code");
-
-                 IF NOT LinesWithoutQuantity_P  THEN
-                   ToTransferLine_LT.VALIDATE(ToTransferLine_LT.Quantity,0)
-                 ELSE
-                   ToTransferLine_LT.VALIDATE(Quantity,FromTransferLine_LT.Quantity);
-
-                 ToTransferLine_LT.INSERT(TRUE);
-              UNTIL FromTransferLine_LT.NEXT = 0;
-              DialogMgt_LC.CloseDialog;
-            END;
-          END;
-
-        DocType_P::"Transfer Shpt":
-          BEGIN
-            FromTransferShptLine_LT.RESET;
-            FromTransferShptLine_LT.SETRANGE("Document No.",FromDocNo_P);
-            FromTransferLine_LT.SETFILTER("Transfer-from Code",'<>%1','');
-            IF FromTransferShptLine_LT.FINDSET THEN BEGIN
-              CLEAR(DialogMgt_LC);
-              DialogMgt_LC.OpenDialog(FromTransferShptLine_LT.COUNT,Text001_L);
-              REPEAT
-                 DialogMgt_LC.UpdateDialog(1);
-
-                 ToTransferLine_LT.INIT;
-                 ToTransferLine_LT."Document No.":= ToTransferHeader_PT."No.";
-                 ToTransferLine_LT."Line No." := FromTransferShptLine_LT."Line No.";
-                 ToTransferLine_LT.VALIDATE("Item No.",FromTransferShptLine_LT."Item No.");
-                 ToTransferLine_LT.VALIDATE("Variant Code",FromTransferShptLine_LT."Variant Code");
-
-                 IF NOT LinesWithoutQuantity_P  THEN
-                   ToTransferLine_LT.VALIDATE(ToTransferLine_LT.Quantity,0)
-                 ELSE
-                   ToTransferLine_LT.VALIDATE(Quantity,FromTransferShptLine_LT.Quantity);
-
-                 ToTransferLine_LT.INSERT(TRUE);
-              UNTIL FromTransferShptLine_LT.NEXT = 0;
-              DialogMgt_LC.CloseDialog;
-            END;
-          END;
-
-        DocType_P::"Transfer Rcpt":
-          BEGIN
-            FromTransferRcptLine_LT.RESET;
-            FromTransferRcptLine_LT.SETRANGE("Document No.",FromDocNo_P);
-            FromTransferLine_LT.SETFILTER("Transfer-from Code",'<>%1','');
-            IF FromTransferRcptLine_LT.FINDSET THEN BEGIN
-              CLEAR(DialogMgt_LC);
-              DialogMgt_LC.OpenDialog(FromTransferRcptLine_LT.COUNT,Text001_L);
-              REPEAT
-                 DialogMgt_LC.UpdateDialog(1);
-
-                 ToTransferLine_LT.INIT;
-                 ToTransferLine_LT."Document No.":= ToTransferHeader_PT."No.";
-                 ToTransferLine_LT."Line No." := FromTransferRcptLine_LT."Line No.";
-                 ToTransferLine_LT.VALIDATE("Item No.",FromTransferRcptLine_LT."Item No.");
-                 ToTransferLine_LT.VALIDATE("Variant Code",FromTransferRcptLine_LT."Variant Code");
-
-                 IF NOT LinesWithoutQuantity_P  THEN
-                   ToTransferLine_LT.VALIDATE(ToTransferLine_LT.Quantity,0)
-                 ELSE
-                   ToTransferLine_LT.VALIDATE(Quantity,FromTransferRcptLine_LT.Quantity);
-
-                 ToTransferLine_LT.INSERT(TRUE);
-              UNTIL FromTransferRcptLine_LT.NEXT = 0;
-              DialogMgt_LC.CloseDialog;
-            END;
-          END;
-      END;
-
-      ToTransferLine_LT.RESET;
-      ToTransferLine_LT.SETRANGE("Document No.",ToTransferHeader_PT."No.");
-      ToTransferLine_LT.SETRANGE("Item No.",'');
-      ToTransferLine_LT.DELETEALL(TRUE);
-      // ...Fashion
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterCopyPurchInvLines@220(VAR TempDocPurchaseLine@1000 : TEMPORARY Record 39;VAR ToPurchHeader@1001 : Record 38;VAR FromPurchLineBuf@1002 : Record 39;VAR FromPurchInvLine@1003 : Record 123);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchInvLine@255(FromPurchInvLine@1000 : Record 123;ToPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchLinesToBufferFields@274(VAR TempPurchaseLine@1000 : TEMPORARY Record 39;FromPurchaseLine@1001 : Record 39);
     BEGIN
     END;
 
@@ -7361,17 +7314,47 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchCrMemoLine@251(FromPurchCrMemoLine@1000 : Record 125;ToPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchRcptLine@253(FromPurchRcptLine@1000 : Record 121;ToPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyReturnShptLine@262(FromReturnShipmentLine@1000 : Record 6651;ToPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProcessServContractLine@363(VAR ToServContractLine@1001 : Record 5964;FromServContractLine@1000 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRecalculateSalesLine@219(VAR ToSalesHeader@1004 : Record 36;VAR ToSalesLine@1003 : Record 37;VAR FromSalesHeader@1002 : Record 36;VAR FromSalesLine@1001 : Record 37;VAR CopyThisLine@1000 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetDefaultValuesToSalesLine@231(VAR ToSalesLine@1000 : Record 37);
+    LOCAL PROCEDURE OnAfterSetDefaultValuesToSalesLine@231(VAR ToSalesLine@1000 : Record 37;ToSalesHeader@1001 : Record 36);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetDefaultValuesToPurchLine@232(VAR ToPurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFieldsFromCrMemoToInv@327(VAR ToSalesHeader@1000 : Record 36;FromSalesCrMemoHeader@1001 : Record 114);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferTempAsmHeader@322(VAR TempAssemblyHeader@1000 : TEMPORARY Record 900;PostedAssemblyHeader@1001 : Record 910);
     BEGIN
     END;
 
@@ -7411,12 +7394,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitAndCheckSalesDocuments@316(FromDocType@1009 : Option;FromDocNo@1008 : Code[20];FromDocOccurrenceNo@1010 : Integer;FromDocVersionNo@1011 : Integer;VAR FromSalesHeader@1007 : Record 36;VAR ToSalesHeader@1006 : Record 36;VAR ToSalesLine@1005 : Record 37;VAR FromSalesShipmentHeader@1004 : Record 110;VAR FromSalesInvoiceHeader@1003 : Record 112;VAR FromReturnReceiptHeader@1002 : Record 6660;VAR FromSalesCrMemoHeader@1001 : Record 114;VAR FromSalesHeaderArchive@1000 : Record 5107;IncludeHeader@1012 : Boolean;RecalculateLines@1013 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitAndCheckPurchaseDocuments@318(FromDocType@1008 : Option;FromDocNo@1007 : Code[20];FromDocOccurrenceNo@1010 : Integer;FromDocVersionNo@1009 : Integer;VAR FromPurchaseHeader@1006 : Record 38;VAR ToPurchaseHeader@1005 : Record 38;VAR FromPurchRcptHeader@1004 : Record 120;VAR FromPurchInvHeader@1003 : Record 122;VAR FromReturnShipmentHeader@1002 : Record 6650;VAR FromPurchCrMemoHdr@1001 : Record 124;VAR FromPurchaseHeaderArchive@1000 : Record 5109;IncludeHeader@1012 : Boolean;RecalculateLines@1011 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitSalesLineFields@279(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitPurchLineFields@280(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInitToSalesLine@1009(VAR ToSalesLine@1000 : Record 37);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertToSalesLine@1010(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37;FromDocType@1002 : Option;RecalcLines@1003 : Boolean;VAR ToSalesHeader@1004 : Record 36);
+    LOCAL PROCEDURE OnBeforeInitSalesLineFields@270(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitPurchLineFields@282(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertToSalesLine@1010(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37;FromDocType@1002 : Option;RecalcLines@1003 : Boolean;VAR ToSalesHeader@1004 : Record 36;DocLineNo@1005 : Integer;VAR NextLineNo@1006 : Integer);
     BEGIN
     END;
 
@@ -7451,7 +7464,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInsertToSalesLine@1014(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37);
+    LOCAL PROCEDURE OnBeforeUpdateCustLedgEntry@348(VAR ToSalesHeader@1000 : Record 36;VAR CustLedgerEntry@1001 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateVendLedgEntry@352(VAR ToPurchaseHeader@1000 : Record 38;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterInsertToSalesLine@1014(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37;RecalculateLines@1002 : Boolean);
     BEGIN
     END;
 
@@ -7460,18 +7483,23 @@
     BEGIN
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnAfterInsertToPurchLine@1016(VAR ToPurchLine@1000 : Record 39;VAR FromPurchLine@1001 : Record 39);
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterInsertToPurchLine@1016(VAR ToPurchLine@1000 : Record 39;VAR FromPurchLine@1001 : Record 39;RecalculateLines@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopySalesHeader@179(ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36);
+    LOCAL PROCEDURE OnAfterCopySalesHeader@179(VAR ToSalesHeader@1000 : Record 36;OldSalesHeader@1001 : Record 36;FromSalesHeader@1002 : Record 36);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyPurchaseHeader@189(ToPurchaseHeader@1001 : Record 38;OldPurchaseHeader@1000 : Record 38);
+    LOCAL PROCEDURE OnAfterCopyPurchaseHeader@189(VAR ToPurchaseHeader@1001 : Record 38;OldPurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesLineFromSalesDocSalesLine@351(ToSalesHeader@1000 : Record 36;VAR ToSalesLine@1001 : Record 37;VAR FromSalesLine@1002 : Record 37;IncludeHeader@1003 : Boolean;RecalculateLines@1004 : Boolean);
     BEGIN
     END;
 
@@ -7486,7 +7514,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesLineFromSalesShptLineBuffer@273(VAR ToSalesLine@1000 : Record 37;FromSalesShipmentLine@1001 : Record 111;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocSalesLine@1004 : TEMPORARY Record 37;ToSalesHeader@1005 : Record 36;FromSalesLineBuf@1006 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopySalesLineFromReturnRcptLineBuffer@259(VAR ToSalesLine@1000 : Record 37;FromReturnReceiptLine@1001 : Record 6661;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocSalesLine@1004 : TEMPORARY Record 37;ToSalesHeader@1005 : Record 36;FromSalesLineBuf@1006 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopyPurchLineFromPurchLineBuffer@172(VAR ToPurchLine@1000 : Record 39;FromPurchInvLine@1001 : Record 123;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchaseLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchLineFromPurchCrMemoLineBuffer@263(VAR ToPurchaseLine@1000 : Record 39;FromPurchCrMemoLine@1001 : Record 125;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchLineFromPurchRcptLineBuffer@278(VAR ToPurchaseLine@1000 : Record 39;FromPurchRcptLine@1001 : Record 121;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPurchLineFromReturnShptLineBuffer@266(VAR ToPurchaseLine@1000 : Record 39;FromReturnShipmentLine@1001 : Record 6651;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39);
     BEGIN
     END;
 
@@ -7501,7 +7554,37 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCopyArchSalesLineOnAfterToSalesLineInsert@211(VAR ToSalesLine@1001 : Record 37;FromSalesLineArchive@1000 : Record 5108);
+    LOCAL PROCEDURE OnAfterCopyFromSalesToPurchDoc@359(FromSalesHeader@1000 : Record 36;VAR ToPurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCopyFromSalesHeaderAvailOnAfterCheckItemAvailability@292(ToSalesHeader@1003 : Record 36;ToSalesLine@1002 : Record 37;FromSalesHeader@1001 : Record 36;IncludeHeader@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCopyFromSalesRetRcptAvailOnAfterCheckItemAvailability@284(ToSalesHeader@1000 : Record 36;ToSalesLine@1001 : Record 37;FromReturnReceiptHeader@1002 : Record 6660;IncludeHeader@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCopyFromSalesCrMemoAvailOnAfterCheckItemAvailability@294(ToSalesHeader@1003 : Record 36;ToSalesLine@1002 : Record 37;FromSalesCrMemoHeader@1001 : Record 114;IncludeHeader@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCopyFromSalesInvoiceAvailOnAfterCheckItemAvailability@296(ToSalesHeader@1003 : Record 36;ToSalesLine@1002 : Record 37;FromSalesInvoiceHeader@1001 : Record 112;IncludeHeader@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckCopyFromSalesShptAvailOnAfterCheckItemAvailability@288(ToSalesHeader@1003 : Record 36;ToSalesLine@1002 : Record 37;FromSalesShipmentHeader@1001 : Record 110;IncludeHeader@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyArchSalesLineOnAfterToSalesLineInsert@211(VAR ToSalesLine@1001 : Record 37;FromSalesLineArchive@1000 : Record 5108;RecalculateLines@1002 : Boolean);
     BEGIN
     END;
 
@@ -7511,7 +7594,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCopyArchPurchLineOnAfterToPurchLineInsert@214(VAR ToPurchLine@1001 : Record 39;FromPurchLineArchive@1000 : Record 5110);
+    LOCAL PROCEDURE OnCopyArchPurchLineOnAfterToPurchLineInsert@214(VAR ToPurchLine@1001 : Record 39;FromPurchLineArchive@1000 : Record 5110;RecalculateLines@1002 : Boolean);
     BEGIN
     END;
 
@@ -7521,7 +7604,42 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCopyPurchCrMemoLinesToDocOnAfterTransferFields@238(VAR FromPurchaseLine@1002 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1000 : Record 38);
+    LOCAL PROCEDURE OnCopyFromPurchDocAssgntToLineOnAfterSetFilters@261(VAR ItemChargeAssignmentPurch@1000 : Record 5805;RecalculateLines@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromPurchDocAssgntToLineOnBeforeInsert@269(VAR ItemChargeAssignmentPurch@1000 : Record 5805;RecalculateLines@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromSalesDocAssgntToLineOnAfterSetFilters@260(VAR ItemChargeAssignmentSales@1000 : Record 5809;RecalculateLines@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromSalesDocAssgntToLineOnBeforeInsert@268(VAR ItemChargeAssignmentSales@1000 : Record 5809;RecalculateLines@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromSalesToPurchDocOnAfterSetFilters@290(VAR FromSalesLine@1000 : Record 37;FromSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromSalesToPurchDocOnBeforePurchaseHeaderInsert@330(VAR ToPurchaseHeader@1000 : Record 38;FromSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchLineOnBeforeCheckVATBusGroup@258(PurchaseLine@1000 : Record 39;VAR CheckVATBusGroup@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchCrMemoLinesToDocOnAfterTransferFields@238(VAR FromPurchaseLine@1002 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1000 : Record 38;VAR FromPurchCrMemoHdr@1003 : Record 124);
     BEGIN
     END;
 
@@ -7531,12 +7649,122 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCopyPurchRcptLinesToDocOnAfterTransferFields@236(VAR FromPurchaseLine@1000 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1002 : Record 38);
+    LOCAL PROCEDURE OnCopyPurchRcptLinesToDocOnAfterTransferFields@236(VAR FromPurchaseLine@1000 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1002 : Record 38;VAR PurchRcptHeader@1003 : Record 120);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCopyPurchReturnShptLinesToDocOnAfterTransferFields@239(VAR FromPurchaseLine@1002 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1000 : Record 38);
+    LOCAL PROCEDURE OnCopyPurchReturnShptLinesToDocOnAfterTransferFields@239(VAR FromPurchaseLine@1002 : Record 39;VAR FromPurchaseHeader@1001 : Record 38;VAR ToPurchaseHeader@1000 : Record 38;VAR FromReturnShipmentHeader@1003 : Record 6650);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnAfterCopyPurchDocLines@323(FromDocType@1002 : Option;FromDocNo@1001 : Code[20];FromPurchaseHeader@1003 : Record 38;IncludeHeader@1004 : Boolean;VAR ToPurchHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnBeforeCopyPurchDocRcptLine@307(VAR FromPurchRcptHeader@1001 : Record 120;VAR ToPurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnBeforeCopyPurchDocInvLine@308(VAR FromPurchInvHeader@1001 : Record 122;VAR ToPurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnBeforeCopyPurchDocReturnShptLine@309(VAR FromReturnShipmentHeader@1001 : Record 6650;VAR ToPurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnBeforeCopyPurchDocCrMemoLine@310(VAR FromPurchCrMemoHdr@1001 : Record 124;VAR ToPurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocOnBeforeUpdatePurchInvoiceDiscountValue@250(VAR ToPurchaseHeader@1000 : Record 38;FromDocType@1002 : Option;FromDocNo@1001 : Code[20];FromDocOccurrenceNo@1003 : Integer;FromDocVersionNo@1004 : Integer;RecalculateLines@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocWithoutHeader@360(VAR ToPurchaseHeader@1000 : Record 38;FromDocType@1004 : Option;FromDocNo@1003 : Code[20];FromOccurenceNo@1002 : Integer;FromVersionNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnAfterCopySalesDocLines@326(FromDocType@1002 : Option;FromDocNo@1001 : Code[20];FromDocOccurrenceNo@1005 : Integer;FromDocVersionNo@1006 : Integer;FromSalesHeader@1003 : Record 36;IncludeHeader@1004 : Boolean;VAR ToSalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeCopySalesDocShptLine@311(VAR FromSalesShipmentHeader@1001 : Record 110;VAR ToSalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeCopySalesDocInvLine@313(VAR FromSalesInvoiceHeader@1000 : Record 112;VAR ToSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeCopySalesDocCrMemoLine@315(VAR FromSalesCrMemoHeader@1000 : Record 114;VAR ToSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeCopySalesDocReturnRcptLine@314(VAR FromReturnReceiptHeader@1000 : Record 6660;VAR ToSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeTransferPostedShipmentFields@275(VAR ToSalesHeader@1000 : Record 36;SalesShipmentHeader@1001 : Record 110);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnAfterTransferPostedInvoiceFields@286(VAR ToSalesHeader@1001 : Record 36;SalesInvoiceHeader@1000 : Record 112;OldSalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnAfterTransferArchSalesHeaderFields@334(VAR ToSalesHeader@1000 : Record 36;FromSalesHeaderArchive@1001 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeTransferPostedInvoiceFields@276(VAR ToSalesHeader@1000 : Record 36;SalesInvoiceHeader@1001 : Record 112);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeTransferPostedReturnReceiptFields@277(VAR ToSalesHeader@1001 : Record 36;ReturnReceiptHeader@1000 : Record 6660);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocOnBeforeUpdateSalesInvoiceDiscountValue@243(VAR ToSalesHeader@1000 : Record 36;FromDocType@1002 : Option;FromDocNo@1001 : Code[20];FromDocOccurrenceNo@1003 : Integer;FromDocVersionNo@1004 : Integer;RecalculateLines@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocInvLineOnAfterSetFilters@368(VAR ToSalesHeader@1000 : Record 36;VAR FromSalesInvoiceHeader@1001 : Record 112;VAR FromSalesInvoiceLine@1002 : Record 113);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocCrMemoLineOnAfterSetFilters@366(VAR ToSalesHeader@1000 : Record 36;VAR FromSalesCrMemoHeader@1001 : Record 114;VAR FromSalesCrMemoLine@1002 : Record 115);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocShptLineOnAfterSetFilters@365(VAR ToSalesHeader@1000 : Record 36;VAR FromSalesShipmentHeader@1001 : Record 110;VAR FromSalesShipmentLine@1002 : Record 111);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocReturnRcptLineOnAfterSetFilters@367(VAR ToSalesHeader@1000 : Record 36;VAR FromReturnReceiptHeader@1001 : Record 6660;VAR FromReturnReceiptLine@1002 : Record 6661);
     BEGIN
     END;
 
@@ -7551,7 +7779,67 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCopySalesDocWithoutHeader@349(VAR ToSalesHeader@1000 : Record 36;FromDocType@1002 : Option;FromDocNo@1001 : Code[20];FromOccurenceNo@1003 : Integer;FromVersionNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesLineOnAfterTransferFieldsToSalesLine@343(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchRcptLinesToDocOnBeforeCopyPurchLine@317(ToPurchaseHeader@1000 : Record 38;VAR FromPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchInvLinesToDocOnBeforeCopyPurchLine@312(ToPurchaseHeader@1000 : Record 38;VAR FromPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchCrMemoLinesToDocOnBeforeCopyPurchLine@319(ToPurchaseHeader@1000 : Record 38;VAR FromPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchReturnShptLinesToDocOnBeforeCopyPurchLine@336(ToPurchaseHeader@1001 : Record 38;VAR FromPurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesShptLinesToDocOnBeforeCopySalesLine@357(ToSalesHeader@1001 : Record 36;VAR FromSalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesInvLinesToDocOnBeforeCopySalesLine@335(ToSalesHeader@1000 : Record 36;VAR FromSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesCrMemoLinesToDocOnBeforeCopySalesLine@342(ToSalesHeader@1001 : Record 36;VAR FromSalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesLineOnBeforeCheckVATBusGroup@242(SalesLine@1000 : Record 37;VAR CheckVATBusGroup@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCopySalesLinesToBufferTransferFields@240(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;VAR TempSalesLineBuf@1002 : TEMPORARY Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesLineOnAfterSetDimensions@293(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyPurchLineOnAfterSetDimensions@295(VAR ToPurchaseLine@1000 : Record 39;FromPurchaseLine@1001 : Record 39);
     BEGIN
     END;
 
@@ -7595,38 +7883,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.10.12   OPplus Payment
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-      Fashion BC,IC,PROV
-
-      BEDAV SF 20.03.15 CopyTransferDocument_FN, InsertTransferLines_FN
-      BEDAV SF 17.04.15 BC
-      BEDAV SF 18.02.16 new fkt. CopySalesHeaderComment,CopySalesLineComment
-      BEDAV SF 19.02.16 fkt. ClearPurchLineFashionFields_FN eingebunden
-      BEDAV CZ 24.05.15 Fkt. ClearSalesEDIFields_FN,ClearPurchEDIFields_FN gel÷scht
-      beterna BL 16.05.2017 : Fkt. ClearSalesLineFashionFields_FN ang. (#915)
-      beterna MTH 25.07.18 KBS
-      beterna CLI 29.11.18 Code im Zuge Upgrade auf BC 130 CU1 ausgelagert
-                        - aus Fkt. "CopySalesDoc" in Fkt.:
-                                - CopySalesDocSalesLine
-                                - CopySalesDocShptLine
-                                - CopySalesDocInvLine
-                                - CopySalesDocReturnRcptLine
-                                - CopySalesDocCrMemoLine
-                        - aus Fkt. "UpdateSalesLine" in Fkt.:
-                                - RecalculateSalesLine
-                        - aus Fkt. "UpdatePurchLine" in Fkt.:
-                                - RecalculatePurchLine
-                        - aus Fkt. "SetDefaultValuesToSalesLine" in Fkt.:
-                                - InitSalesLineFields
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -248,7 +248,7 @@
                                                               ENU=Service Item No.] }
     { 14  ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
                                                               ENU=Posted] }
-    { 15  ;   ;Service Item Description;Text50    ;FieldClass=FlowField;
+    { 15  ;   ;Service Item Description;Text100   ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Service Item Line".Description WHERE (Document Type=FIELD(Document Type),
                                                                                                              Document No.=FIELD(Document No.),
                                                                                                              Line No.=FIELD(Service Item Line No.)));
@@ -458,7 +458,14 @@
     END;
 
     LOCAL PROCEDURE CheckAllocationEntry@4();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := TRUE;
+      OnBeforeCheckAllocationEntry(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT HideDialog THEN BEGIN
         ServOrderAlloc.RESET;
         ServOrderAlloc.SETCURRENTKEY("Document Type","Document No.","Service Item Line No.");
@@ -493,6 +500,11 @@
       SETRANGE("Document No.",ServiceItemLine."Document No.");
       SETRANGE("Service Item Line No.",ServiceItemLine."Line No.");
       SETRANGE(Status,ServOrderAlloc.Status::Active);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckAllocationEntry@6(VAR ServiceOrderAllocation@1000 : Record 5950;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

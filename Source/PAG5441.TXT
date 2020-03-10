@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,8 +24,16 @@
     APIGroup=automation;
     EntitySetName=extensions;
     EntityName=extension;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
                  BINDSUBSCRIPTION(AutomationAPIManagement);
+                 FILTERGROUP(2);
+                 IF PermissionManager.SoftwareAsAService THEN
+                   SETFILTER("PerTenant Or Installed",'%1',TRUE)
+                 ELSE
+                   SETFILTER("Tenant Visible",'%1',TRUE);
+                 FILTERGROUP(0);
                END;
 
     OnAfterGetCurrRecord=VAR

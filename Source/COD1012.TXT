@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
       JobTask@1015 : Record 1001;
       JobJnlLine@1005 : Record 210;
       JobJnlLine2@1006 : Record 210;
-      ResJnlLine@1007 : Record 207;
       ItemJnlLine@1008 : Record 83;
       JobReg@1009 : Record 241;
       GLSetup@1011 : Record 98;
@@ -39,6 +38,7 @@
       ItemJnlPostLine@1018 : Codeunit 22;
       JobPostLine@1024 : Codeunit 1001;
       WhseJnlRegisterLine@1003 : Codeunit 7301;
+      UOMMgt@1000 : Codeunit 5402;
       GLSetupRead@1023 : Boolean;
       NextEntryNo@1020 : Integer;
       GLEntryNo@1034 : Integer;
@@ -56,22 +56,8 @@
 
     LOCAL PROCEDURE Code@1(CheckLine@1002 : Boolean) : Integer;
     VAR
-      ItemLedgEntry@1004 : Record 32;
-      ResLedgEntry@1006 : Record 203;
-      ValueEntry@1003 : Record 5802;
       JobLedgEntry@1011 : Record 169;
-      JobLedgEntry2@1007 : Record 169;
-      JobPlanningLine@1001 : Record 1003;
-      TempTrackingSpecification@1012 : TEMPORARY Record 336;
-      ItemJnlLine2@1013 : Record 83;
-      JobJnlLineReserve@1014 : Codeunit 99000844;
       JobLedgEntryNo@1005 : Integer;
-      SkipJobLedgerEntry@1009 : Boolean;
-      ApplyToJobContractEntryNo@1008 : Boolean;
-      TempRemainingQty@1000 : Decimal;
-      RemainingAmount@1010 : Decimal;
-      RemainingAmountLCY@1016 : Decimal;
-      RemainingQtyToTrack@1015 : Decimal;
     BEGIN
       OnBeforeCode(JobJnlLine);
 
@@ -109,13 +95,10 @@
             JobReg.INSERT;
           END;
         END;
+
         Job.GET("Job No.");
-        Job.TestBlocked;
-        Job.TESTFIELD("Bill-to Customer No.");
-        Cust.GET(Job."Bill-to Customer No.");
-        TESTFIELD("Currency Code",Job."Currency Code");
-        JobTask.GET("Job No.","Job Task No.");
-        JobTask.TESTFIELD("Job Task Type",JobTask."Job Task Type"::Posting);
+        CheckJob(JobJnlLine,Job);
+
         JobJnlLine2 := JobJnlLine;
 
         OnAfterCopyJobJnlLine(JobJnlLine,JobJnlLine2);
@@ -133,80 +116,9 @@
         IF JobJnlLine2."Entry Type" = JobJnlLine2."Entry Type"::Usage THEN BEGIN
           CASE Type OF
             Type::Resource:
-              BEGIN
-                ResJnlLine.INIT;
-                ResJnlLine.CopyFromJobJnlLine(JobJnlLine2);
-                ResLedgEntry.LOCKTABLE;
-                ResJnlPostLine.RunWithCheck(ResJnlLine);
-                JobJnlLine2."Resource Group No." := ResJnlLine."Resource Group No.";
-                JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
-              END;
+              JobLedgEntryNo := PostResource(JobJnlLine2);
             Type::Item:
-              BEGIN
-                IF NOT "Job Posting Only" THEN BEGIN
-                  InitItemJnlLine;
-                  JobJnlLineReserve.TransJobJnlLineToItemJnlLine(JobJnlLine2,ItemJnlLine,ItemJnlLine."Quantity (Base)");
-
-                  ApplyToJobContractEntryNo := FALSE;
-                  IF JobPlanningLine.GET("Job No.","Job Task No.","Job Planning Line No.") THEN
-                    ApplyToJobContractEntryNo := TRUE
-                  ELSE
-                    IF JobPlanningReservationExists(JobJnlLine2."No.",JobJnlLine2."Job No.") THEN
-                      IF ApplyToMatchingJobPlanningLine(JobJnlLine2,JobPlanningLine) THEN
-                        ApplyToJobContractEntryNo := TRUE;
-
-                  IF ApplyToJobContractEntryNo THEN
-                    ItemJnlLine."Job Contract Entry No." := JobPlanningLine."Job Contract Entry No.";
-
-                  ItemLedgEntry.LOCKTABLE;
-                  ItemJnlLine2 := ItemJnlLine;
-                  ItemJnlPostLine.RunWithCheck(ItemJnlLine);
-                  ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification);
-                  PostWhseJnlLine(ItemJnlLine2,ItemJnlLine2.Quantity,ItemJnlLine2."Quantity (Base)",TempTrackingSpecification);
-                END;
-
-                IF GetJobConsumptionValueEntry(ValueEntry,JobJnlLine) THEN BEGIN
-                  RemainingAmount := JobJnlLine2."Line Amount";
-                  RemainingAmountLCY := JobJnlLine2."Line Amount (LCY)";
-                  RemainingQtyToTrack := JobJnlLine2.Quantity;
-
-                  REPEAT
-                    SkipJobLedgerEntry := FALSE;
-                    IF ItemLedgEntry.GET(ValueEntry."Item Ledger Entry No.") THEN BEGIN
-                      JobLedgEntry2.SETRANGE("Ledger Entry Type",JobLedgEntry2."Ledger Entry Type"::Item);
-                      JobLedgEntry2.SETRANGE("Ledger Entry No.",ItemLedgEntry."Entry No.");
-                      // The following code is only to secure that JLEs created at receipt in version 6.0 or earlier,
-                      // are not created again at point of invoice (6.0 SP1 and newer).
-                      IF JobLedgEntry2.FINDFIRST AND (JobLedgEntry2.Quantity = -ItemLedgEntry.Quantity) THEN
-                        SkipJobLedgerEntry := TRUE
-                      ELSE BEGIN
-                        JobJnlLine2."Serial No." := ItemLedgEntry."Serial No.";
-                        JobJnlLine2."Lot No." := ItemLedgEntry."Lot No.";
-                      END;
-                    END;
-                    IF NOT SkipJobLedgerEntry THEN BEGIN
-                      TempRemainingQty := JobJnlLine2."Remaining Qty.";
-                      JobJnlLine2.Quantity := -ValueEntry."Invoiced Quantity" / "Qty. per Unit of Measure";
-                      JobJnlLine2."Quantity (Base)" := ROUND(JobJnlLine2.Quantity * "Qty. per Unit of Measure",0.00001);
-                      IF "Currency Code" <> '' THEN
-                        Currency.GET("Currency Code")
-                      ELSE
-                        Currency.InitRoundingPrecision;
-
-                      UpdateJobJnlLineTotalAmounts(JobJnlLine2,Currency."Amount Rounding Precision");
-                      UpdateJobJnlLineAmount(
-                        JobJnlLine2,RemainingAmount,RemainingAmountLCY,RemainingQtyToTrack,Currency."Amount Rounding Precision");
-
-                      JobJnlLine2.VALIDATE("Remaining Qty.",TempRemainingQty);
-                      JobJnlLine2."Ledger Entry Type" := "Ledger Entry Type"::Item;
-                      JobJnlLine2."Ledger Entry No." := ValueEntry."Item Ledger Entry No.";
-                      JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
-                      ValueEntry."Job Ledger Entry No." := JobLedgEntryNo;
-                      ValueEntry.MODIFY(TRUE);
-                    END;
-                  UNTIL ValueEntry.NEXT = 0;
-                END;
-              END;
+              JobLedgEntryNo := PostItem(JobJnlLine);
             Type::"G/L Account":
               JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
           END;
@@ -217,6 +129,29 @@
       OnAfterRunCode(JobJnlLine2,JobLedgEntryNo);
 
       EXIT(JobLedgEntryNo);
+    END;
+
+    LOCAL PROCEDURE CheckJob@32(VAR JobJnlLine@1002 : Record 210;Job@1000 : Record 167);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckJob(JobJnlLine,Job,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobJnlLine DO BEGIN
+        Job.TestBlocked;
+        Job.TESTFIELD("Bill-to Customer No.");
+        Cust.GET(Job."Bill-to Customer No.");
+        TESTFIELD("Currency Code",Job."Currency Code");
+        IsHandled := FALSE;
+        OnCheckJobOnBeforeTestJobTaskType(JobJnlLine,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          JobTask.GET("Job No.","Job Task No.");
+          JobTask.TESTFIELD("Job Task Type",JobTask."Job Task Type"::Posting);
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE GetGLSetup@14();
@@ -239,9 +174,9 @@
       IsHandled@1007 : Boolean;
     BEGIN
       IsHandled := FALSE;
-      OnBeforeCreateJobLedgEntry(JobJnlLine2,IsHandled);
+      OnBeforeCreateJobLedgEntry(JobJnlLine2,IsHandled,JobLedgEntryNo);
       IF IsHandled THEN
-        EXIT;
+        EXIT(JobLedgEntryNo);
 
       SetCurrency(JobJnlLine2);
 
@@ -288,14 +223,11 @@
       WITH JobJnlLine2 DO
         CASE Type OF
           Type::Resource:
-            BEGIN
-              IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
-                IF ResLedgEntry.FINDLAST THEN BEGIN
-                  JobLedgEntry."Ledger Entry Type" := JobLedgEntry."Ledger Entry Type"::Resource;
-                  JobLedgEntry."Ledger Entry No." := ResLedgEntry."Entry No.";
-                END;
+            IF "Entry Type" = "Entry Type"::Usage THEN
+              IF ResLedgEntry.FINDLAST THEN BEGIN
+                JobLedgEntry."Ledger Entry Type" := JobLedgEntry."Ledger Entry Type"::Resource;
+                JobLedgEntry."Ledger Entry No." := ResLedgEntry."Entry No.";
               END;
-            END;
           Type::Item:
             BEGIN
               JobLedgEntry."Ledger Entry Type" := "Ledger Entry Type"::Item;
@@ -320,25 +252,27 @@
 
       OnBeforeJobLedgEntryInsert(JobLedgEntry,JobJnlLine2);
       JobLedgEntry.INSERT(TRUE);
+      OnAfterJobLedgEntryInsert(JobLedgEntry,JobJnlLine2);
 
       JobReg."To Entry No." := NextEntryNo;
       JobReg.MODIFY;
 
       JobLedgEntryNo := JobLedgEntry."Entry No.";
-      OnBeforeApplyUsageLink(JobLedgEntry);
-
-      IF JobLedgEntry."Entry Type" = JobLedgEntry."Entry Type"::Usage THEN BEGIN
-        // Usage Link should be applied if it is enabled for the job,
-        // if a Job Planning Line number is defined or if it is enabled for a Job Planning Line.
-        Job.GET(JobLedgEntry."Job No.");
-        IF Job."Apply Usage Link" OR
-           (JobJnlLine2."Job Planning Line No." <> 0) OR
-           JobLinkUsage.FindMatchingJobPlanningLine(JobPlanningLine,JobLedgEntry)
-        THEN
-          JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2)
-        ELSE
-          JobPostLine.InsertPlLineFromLedgEntry(JobLedgEntry)
-      END;
+      IsHandled := FALSE;
+      OnBeforeApplyUsageLink(JobLedgEntry,JobJnlLine2,IsHandled);
+      IF NOT IsHandled THEN
+        IF JobLedgEntry."Entry Type" = JobLedgEntry."Entry Type"::Usage THEN BEGIN
+          // Usage Link should be applied if it is enabled for the job,
+          // if a Job Planning Line number is defined or if it is enabled for a Job Planning Line.
+          Job.GET(JobLedgEntry."Job No.");
+          IF Job."Apply Usage Link" OR
+             (JobJnlLine2."Job Planning Line No." <> 0) OR
+             JobLinkUsage.FindMatchingJobPlanningLine(JobPlanningLine,JobLedgEntry)
+          THEN
+            JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2)
+          ELSE
+            JobPostLine.InsertPlLineFromLedgEntry(JobLedgEntry)
+        END;
 
       NextEntryNo := NextEntryNo + 1;
       OnAfterApplyUsageLink(JobLedgEntry);
@@ -355,6 +289,110 @@
         Currency.GET(JobJnlLine."Currency Code");
         Currency.TESTFIELD("Amount Rounding Precision");
         Currency.TESTFIELD("Unit-Amount Rounding Precision");
+      END;
+    END;
+
+    LOCAL PROCEDURE PostItem@26(VAR JobJnlLine@1000 : Record 210) JobLedgEntryNo : Integer;
+    VAR
+      ItemLedgEntry@1016 : Record 32;
+      ValueEntry@1014 : Record 5802;
+      JobLedgEntry2@1012 : Record 169;
+      JobPlanningLine@1011 : Record 1003;
+      TempTrackingSpecification@1010 : TEMPORARY Record 336;
+      ItemJnlLine2@1009 : Record 83;
+      JobJnlLineReserve@1017 : Codeunit 99000844;
+      SkipJobLedgerEntry@1007 : Boolean;
+      ApplyToJobContractEntryNo@1006 : Boolean;
+      TempRemainingQty@1005 : Decimal;
+      RemainingAmount@1004 : Decimal;
+      RemainingAmountLCY@1003 : Decimal;
+      RemainingQtyToTrack@1002 : Decimal;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        IF NOT "Job Posting Only" THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforeItemPosting(JobJnlLine2,NextEntryNo,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            InitItemJnlLine;
+            JobJnlLineReserve.TransJobJnlLineToItemJnlLine(JobJnlLine2,ItemJnlLine,ItemJnlLine."Quantity (Base)");
+
+            ApplyToJobContractEntryNo := FALSE;
+            IF JobPlanningLine.GET("Job No.","Job Task No.","Job Planning Line No.") THEN
+              ApplyToJobContractEntryNo := TRUE
+            ELSE
+              IF JobPlanningReservationExists(JobJnlLine2."No.",JobJnlLine2."Job No.") THEN
+                IF ApplyToMatchingJobPlanningLine(JobJnlLine2,JobPlanningLine) THEN
+                  ApplyToJobContractEntryNo := TRUE;
+
+            IF ApplyToJobContractEntryNo THEN
+              ItemJnlLine."Job Contract Entry No." := JobPlanningLine."Job Contract Entry No.";
+
+            ItemLedgEntry.LOCKTABLE;
+            ItemJnlLine2 := ItemJnlLine;
+            ItemJnlPostLine.RunWithCheck(ItemJnlLine);
+            ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification);
+            PostWhseJnlLine(ItemJnlLine2,ItemJnlLine2.Quantity,ItemJnlLine2."Quantity (Base)",TempTrackingSpecification);
+          END;
+        END;
+
+        OnPostItemOnBeforeGetJobConsumptionValueEntry(JobJnlLine);
+        IF GetJobConsumptionValueEntry(ValueEntry,JobJnlLine) THEN BEGIN
+          RemainingAmount := JobJnlLine2."Line Amount";
+          RemainingAmountLCY := JobJnlLine2."Line Amount (LCY)";
+          RemainingQtyToTrack := JobJnlLine2.Quantity;
+          REPEAT
+            SkipJobLedgerEntry := FALSE;
+            IF ItemLedgEntry.GET(ValueEntry."Item Ledger Entry No.") THEN BEGIN
+              JobLedgEntry2.SETRANGE("Ledger Entry Type",JobLedgEntry2."Ledger Entry Type"::Item);
+              JobLedgEntry2.SETRANGE("Ledger Entry No.",ItemLedgEntry."Entry No.");
+              // The following code is only to secure that JLEs created at receipt in version 6.0 or earlier,
+              // are not created again at point of invoice (6.0 SP1 and newer).
+              IF JobLedgEntry2.FINDFIRST AND (JobLedgEntry2.Quantity = -ItemLedgEntry.Quantity) THEN
+                SkipJobLedgerEntry := TRUE
+              ELSE BEGIN
+                JobJnlLine2."Serial No." := ItemLedgEntry."Serial No.";
+                JobJnlLine2."Lot No." := ItemLedgEntry."Lot No.";
+                OnPostItemOnAfterApplyItemTracking(JobJnlLine2,ItemLedgEntry,JobLedgEntry2,SkipJobLedgerEntry);
+              END;
+            END;
+            IF NOT SkipJobLedgerEntry THEN BEGIN
+              TempRemainingQty := JobJnlLine2."Remaining Qty.";
+              JobJnlLine2.Quantity := -ValueEntry."Invoiced Quantity" / "Qty. per Unit of Measure";
+              JobJnlLine2."Quantity (Base)" :=
+                ROUND(JobJnlLine2.Quantity * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
+              Currency.Initialize("Currency Code");
+
+              OnPostItemOnBeforeUpdateTotalAmounts(JobJnlLine2,ItemLedgEntry,ValueEntry);
+
+              UpdateJobJnlLineTotalAmounts(JobJnlLine2,Currency."Amount Rounding Precision");
+              UpdateJobJnlLineAmount(
+                JobJnlLine2,RemainingAmount,RemainingAmountLCY,RemainingQtyToTrack,Currency."Amount Rounding Precision");
+
+              JobJnlLine2.VALIDATE("Remaining Qty.",TempRemainingQty);
+              JobJnlLine2."Ledger Entry Type" := "Ledger Entry Type"::Item;
+              JobJnlLine2."Ledger Entry No." := ValueEntry."Item Ledger Entry No.";
+              JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
+              ValueEntry."Job Ledger Entry No." := JobLedgEntryNo;
+              ValueEntry.MODIFY(TRUE);
+            END;
+          UNTIL ValueEntry.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostResource@22(VAR JobJnlLine2@1002 : Record 210) : Integer;
+    VAR
+      ResJnlLine@1000 : Record 207;
+      ResLedgEntry@1001 : Record 203;
+    BEGIN
+      WITH ResJnlLine DO BEGIN
+        INIT;
+        CopyFromJobJnlLine(JobJnlLine2);
+        ResLedgEntry.LOCKTABLE;
+        ResJnlPostLine.RunWithCheck(ResJnlLine);
+        JobJnlLine2."Resource Group No." := "Resource Group No.";
+        EXIT(CreateJobLedgEntry(JobJnlLine2));
       END;
     END;
 
@@ -532,7 +570,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterJobLedgEntryInsert@29(VAR JobLedgerEntry@1000 : Record 169;JobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRunCode@3(VAR JobJournalLine@1000 : Record 210;JobLedgEntryNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckJob@34(VAR JobJournalLine@1000 : Record 210;Job@1001 : Record 167;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
@@ -542,12 +590,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeApplyUsageLink@16(VAR JobLedgerEntry@1000 : Record 169);
+    LOCAL PROCEDURE OnBeforeApplyUsageLink@16(VAR JobLedgerEntry@1000 : Record 169;VAR JobJournalLine@1001 : Record 210;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreateJobLedgEntry@9(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreateJobLedgEntry@9(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean;VAR JobLedgEntryNo@1002 : Integer);
     BEGIN
     END;
 
@@ -557,7 +605,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeItemPosting@21(VAR JobJournalLine@1000 : Record 210;VAR NextEntryNo@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckJobOnBeforeTestJobTaskType@30(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetJobConsumptionValueEntryFilter@5(VAR ValueEntry@1001 : Record 5802;JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemOnAfterApplyItemTracking@28(VAR JobJournalLine@1000 : Record 210;ItemLedgerEntry@1002 : Record 32;VAR JobLedgerEntry@1001 : Record 169;VAR SkipJobLedgerEntry@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemOnBeforeGetJobConsumptionValueEntry@33(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemOnBeforeUpdateTotalAmounts@27(VAR JobJournalLine@1000 : Record 210;ItemLedgerEntry@1001 : Record 32;ValueEntry@1002 : Record 5802);
     BEGIN
     END;
 

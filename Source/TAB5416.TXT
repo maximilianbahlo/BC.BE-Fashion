@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -105,6 +105,15 @@
       EXIT(
         STRSUBSTNO('%1 %2 %3 %4 %5',
           Status,"Prod. Order No.",ProdOrder.Description,ProdOrderComp."Item No.",ProdOrderComp.Description));
+    END;
+
+    PROCEDURE CopyFromProdBOMComponent@3(ProductionBOMCommentLine@1001 : Record 99000776;ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+      TRANSFERFIELDS(ProductionBOMCommentLine);
+      Status := ProdOrderComponent.Status;
+      "Prod. Order No." := ProdOrderComponent."Prod. Order No.";
+      "Prod. Order Line No." := ProdOrderComponent."Prod. Order Line No.";
+      "Prod. Order BOM Line No." := ProdOrderComponent."Line No.";
     END;
 
     BEGIN

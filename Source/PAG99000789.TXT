@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN12.00,KBS;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -128,9 +128,6 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Will Be Provided" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
                            ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
@@ -227,11 +224,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      beterna MTH 25.07.18 Feld 5407830 "Will Be Provided"
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -87,6 +87,10 @@
                                           ROUND(
                                             ServContractLine."Line Value" + (ServContractLine."Line Value" * PriceUpdPct / 100),
                                             Currency."Amount Rounding Precision"));
+
+                                        OnBeforeServiceContractLineModify(
+                                          ServContractLine,"Service Contract Header",UpdateToDate,PriceUpdPct);
+
                                         IF ServMgtSetup."Register Contract Changes" THEN
                                           ServContractLine.LogContractLineChanges(ServContractLine2);
                                         ServContractLine.MODIFY(TRUE);
@@ -198,6 +202,11 @@
       UpdateToDate := UpdateToDateFrom;
       PriceUpdPct := PricePercentage;
       PerformUpd := PerformUpdate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceContractLineModify@1(VAR ServiceContractLine@1000 : Record 5964;ServiceContractHeader@1001 : Record 5965;UpdateToDate@1002 : Date;PriceUpdPct@1003 : Decimal);
+    BEGIN
     END;
 
     BEGIN

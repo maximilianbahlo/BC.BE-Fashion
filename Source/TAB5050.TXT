@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -246,6 +246,8 @@
                                                                  ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Country/Region Code));
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+
+                                                                OnAfterValidateCity(Rec,xRec);
                                                               END;
 
                                                    OnLookup=BEGIN
@@ -318,6 +320,8 @@
                                                                  ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Country/Region Code));
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+
+                                                                OnAfterValidatePostCode(Rec,xRec);
                                                               END;
 
                                                    OnLookup=BEGIN
@@ -774,61 +778,6 @@
     { 8050;   ;Xrm Id              ;GUID          ;CaptionML=[DEU=Xrm Id;
                                                               ENU=Xrm Id];
                                                    Editable=No }
-    { 5079200;;Turnover            ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Contact),
-                                                                                                                       Source No.=FIELD(No.),
-                                                                                                                       Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz;
-                                                              ENU=Turnover];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079203;;Salesperson         ;Boolean       ;CaptionML=[DEU=Angestellter;
-                                                              ENU=Salesperson];
-                                                   Description=FN CRM }
-    { 5079204;;Customer No.        ;Code20        ;TableRelation=Customer;
-                                                   CaptionML=[DEU=Debitorennr.;
-                                                              ENU=Customer No.];
-                                                   Description=FN CRM }
-    { 5079205;;Turnover as Customer;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Customer),
-                                                                                                                      Source No.=FIELD(Customer No.),
-                                                                                                                      Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz als Debitor;
-                                                              ENU=Turnover as Customer];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079207;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN CRM }
-    { 5079208;;Buys                ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(No),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Käufe;
-                                                              ENU=Buys];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079209;;Returns             ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(Yes),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Retouren;
-                                                              ENU=Returns];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079210;;Retail Actions      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Segment Line" WHERE (Contact No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Aktionen;
-                                                              ENU=Retail Actions];
-                                                   Description=FN CRM;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -844,10 +793,6 @@
     {    ;City                                     }
     {    ;Post Code                                }
     {    ;Phone No.                                }
-    {    ;Name,First Name,City,Post Code,Address  ;MaintainSIFTIndex=No }
-    {    ;Country/Region Code                     ;MaintainSIFTIndex=No }
-    {    ;First Name                              ;MaintainSIFTIndex=No }
-    {    ;Customer No.                            ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -868,7 +813,6 @@
       Text010@1010 : TextConst 'DEU=%1 %2 ist nicht mit einer anderen Tabelle verknüpft.;ENU=The %2 record of the %1 is not linked with any other table.';
       RMSetup@1012 : Record 5079;
       Salesperson@1927 : Record 13;
-      Salesperson_GT@5079201 : Record 13;
       PostCode@1028 : Record 225;
       DuplMgt@1015 : Codeunit 5060;
       NoSeriesMgt@1016 : Codeunit 396;
@@ -882,7 +826,6 @@
       Text021@1023 : TextConst 'DEU=Sie müssen formelle und informelle Anredeformeln in der Sprache %1 für den Kontakt %2 einrichten.;ENU=You have to set up formal and informal salutation formulas in %1  language for the %2 contact.';
       Text022@1034 : TextConst 'DEU=Die Erstellung des Debitors wurde abgebrochen.;ENU=The creation of the customer has been aborted.';
       Text033@1008 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
-      FashionNoMessage_G@5079200 : Boolean;
       SelectContactErr@1004 : TextConst 'DEU=Sie müssen einen vorhandenen Kontakt auswählen.;ENU=You must select an existing contact.';
       AlreadyExistErr@1024 : TextConst '@@@="%1=Contact table caption;%2=Contact number;%3=Contact Business Relation table caption;%4=Contact Business Relation Link to Table value;%5=Contact Business Relation number";DEU=%1 %2 hat bereits eine %3 mit %4 %5.;ENU=%1 %2 already has a %3 with %4 %5.';
       HideValidationDialog@1025 : Boolean;
@@ -1102,6 +1045,7 @@
             END;
           END;
       END;
+      OnAfterSetTypeForContact(Rec);
       VALIDATE("Lookup Contact No.");
 
       IF Cont.GET("No.") THEN BEGIN
@@ -1138,7 +1082,6 @@
       CustTemplate@1003 : Record 5105;
       DefaultDim@1005 : Record 352;
       DefaultDim2@1004 : Record 352;
-      Contact2_LT@5079200 : Record 5050;
       ContBusRel@1008 : Record 5054;
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
@@ -1153,7 +1096,7 @@
       CLEAR(Cust);
       Cust.SetInsertFromContact(TRUE);
       Cust."Contact Type" := Type;
-      OnBeforeCustomerInsert(Cust,CustomerTemplate);
+      OnBeforeCustomerInsert(Cust,CustomerTemplate,Rec);
       Cust.INSERT(TRUE);
       Cust.SetInsertFromContact(FALSE);
 
@@ -1166,7 +1109,7 @@
       UpdateCustVendBank.UpdateCustomer(Rec,ContBusRel);
 
       Cust.GET(ContBusRel."No.");
-      IF (Type=Type::Company) AND (Cust.Name = '') THEN
+      IF Type = Type::Company THEN
         Cust.VALIDATE(Name,"Company Name");
 
       OnCreateCustomerOnBeforeCustomerModify(Cust,Rec);
@@ -1216,21 +1159,15 @@
           UNTIL DefaultDim.NEXT = 0;
       END;
 
+      OnCreateCustomerOnBeforeUpdateQuotes(Cust,Rec);
+
       UpdateQuotes(Cust);
       CampaignMgt.ConverttoCustomer(Rec,Cust);
       IF OfficeMgt.IsAvailable THEN
         PAGE.RUN(PAGE::"Customer Card",Cust)
       ELSE
-      // Fashion...
-      BEGIN
-        Contact2_LT.GET("No.");
-        Contact2_LT."Customer No." := Cust."No.";
-        Contact2_LT.MODIFY;
-        // ...Fashion
-        IF NOT FashionNoMessage_G  THEN  // Fashion
         IF NOT HideValidationDialog THEN
           MESSAGE(RelatedRecordIsCreatedMsg,Cust.TABLECAPTION);
-      END; //Fashion
     END;
 
     [External]
@@ -1243,7 +1180,7 @@
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Vendor);
       CheckIfPrivacyBlockedGeneric;
-      TESTFIELD("Company No.");
+      CheckCompanyNo;
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Vendors");
 
@@ -1556,12 +1493,29 @@
         END;
     END;
 
+    LOCAL PROCEDURE CheckCompanyNo@66();
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckCompanyNo(Rec,IsHandled);
+      IF NOT IsHandled THEN
+        TESTFIELD("Company No.");
+    END;
+
     [External]
     PROCEDURE FindCustomerTemplate@23() : Code[10];
     VAR
       CustTemplate@1003 : Record 5105;
       ContCompany@1002 : Record 5050;
+      CustTemplateCode@1001 : Code[10];
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindCustomerTemplate(Rec,CustTemplateCode,IsHandled);
+      IF IsHandled THEN
+        EXIT(CustTemplateCode);
+
       CustTemplate.RESET;
       CustTemplate.SETRANGE("Territory Code","Territory Code");
       CustTemplate.SETRANGE("Country/Region Code","Country/Region Code");
@@ -1580,7 +1534,14 @@
     VAR
       CustTemplate@1000 : Record 5105;
       ContBusRel@1002 : Record 5054;
+      CustTemplateCode@1003 : Code[10];
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeChooseCustomerTemplate(Rec,CustTemplateCode,IsHandled);
+      IF IsHandled THEN
+        EXIT(CustTemplateCode);
+
       CheckForExistingRelationships(ContBusRel."Link to Table"::Customer);
       ContBusRel.RESET;
       ContBusRel.SETRANGE("Contact No.","No.");
@@ -1895,15 +1856,6 @@
       END;
     END;
 
-    PROCEDURE "###FASHION###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE SetNoMessage_FN@5079200(NoMessage_P@1117300000 : Boolean);
-    BEGIN
-      FashionNoMessage_G := NoMessage_P; // Fashion
-    END;
-
     LOCAL PROCEDURE GetCompNo@19(ContactText@1000 : Text) : Text;
     VAR
       Contact@1001 : Record 5050;
@@ -2030,22 +1982,44 @@
     [External]
     PROCEDURE SetLastDateTimeModified@28();
     VAR
-      DateFilterCalc@1000 : Codeunit 358;
+      DotNet_DateTimeOffset@1000 : Codeunit 3006;
       UtcNow@1001 : DateTime;
     BEGIN
-      UtcNow := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+      UtcNow := DotNet_DateTimeOffset.ConvertToUtcDateTime(CURRENTDATETIME);
       "Last Date Modified" := DT2DATE(UtcNow);
       "Last Time Modified" := DT2TIME(UtcNow);
     END;
 
     [External]
+    PROCEDURE GetLastDateTimeModified@154() : DateTime;
+    VAR
+      DotNet_DateTime@1001 : Codeunit 3003;
+      TypeHelper@1005 : Codeunit 10;
+      Hour@1002 : Integer;
+      Minute@1003 : Integer;
+      Second@1004 : Integer;
+    BEGIN
+      IF "Last Date Modified" = 0D THEN
+        EXIT(0DT);
+
+      TypeHelper.GetHMSFromTime(Hour,Minute,Second,"Last Time Modified");
+
+      DotNet_DateTime.CreateUTC(
+        DATE2DMY("Last Date Modified",3),
+        DATE2DMY("Last Date Modified",2),
+        DATE2DMY("Last Date Modified",1),
+        Hour,Minute,Second);
+      EXIT(DotNet_DateTime.ToDateTime);
+    END;
+
+    [External]
     PROCEDURE SetLastDateTimeFilter@30(DateFilter@1001 : DateTime);
     VAR
-      DateFilterCalc@1004 : Codeunit 358;
+      DotNet_DateTimeOffset@1004 : Codeunit 3006;
       SyncDateTimeUtc@1002 : DateTime;
       CurrentFilterGroup@1003 : Integer;
     BEGIN
-      SyncDateTimeUtc := DateFilterCalc.ConvertToUtcDateTime(DateFilter);
+      SyncDateTimeUtc := DotNet_DateTimeOffset.ConvertToUtcDateTime(DateFilter);
       CurrentFilterGroup := FILTERGROUP;
       SETFILTER("Last Date Modified",'>=%1',DT2DATE(SyncDateTimeUtc));
       FILTERGROUP(-1);
@@ -2130,18 +2104,10 @@
 
     LOCAL PROCEDURE ValidateSalesPerson@433();
     BEGIN
-      // Fashion beterna USC 12.07.18 Upgrade NAV 2018 CU05..
-      // Salesperson.GET gibt Fehler, da FN-Feld "Salesperson" exisitiert
       IF "Salesperson Code" <> '' THEN
-        IF Salesperson_GT.GET("Salesperson Code") THEN
-          IF Salesperson_GT.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson_GT) THEN
-            ERROR(Salesperson_GT.GetPrivacyBlockedGenericText(Salesperson_GT,TRUE))
-      // statt...
-      // IF "Salesperson Code" <> '' THEN
-      //  IF Salesperson.GET("Salesperson Code") THEN
-      //    IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
-      //      ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE))
-      // ..Fashion
+        IF Salesperson.GET("Salesperson Code") THEN
+          IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
+            ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE))
     END;
 
     [Integration]
@@ -2169,8 +2135,18 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeChooseCustomerTemplate@65(VAR Contact@1002 : Record 5050;VAR CustTemplateCode@1001 : Code[10];VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
     [Integration(TRUE)]
-    LOCAL PROCEDURE OnBeforeCustomerInsert@42(VAR Cust@1000 : Record 18;CustomerTemplate@1001 : Code[10]);
+    LOCAL PROCEDURE OnBeforeCustomerInsert@42(VAR Cust@1000 : Record 18;CustomerTemplate@1001 : Code[10];VAR Contact@1002 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindCustomerTemplate@64(VAR Contact@1000 : Record 5050;VAR CustTemplateCode@1001 : Code[10];VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
@@ -2205,7 +2181,13 @@
       VATRegistrationLogMgt@1002 : Codeunit 249;
       ResultRecordRef@1001 : RecordRef;
       ApplicableCountryCode@1000 : Code[10];
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeVATRegistrationValidation(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT VATRegistrationNoFormat.Test("VAT Registration No.","Country/Region Code","No.",DATABASE::Contact) THEN
         EXIT;
 
@@ -2347,6 +2329,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSetTypeForContact@68(VAR Contact@1000 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateCity@69(VAR Contact@1000 : Record 5050;xContact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidatePostCode@70(VAR Contact@1000 : Record 5050;xContact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeApplyCompanyChangeToPerson@61(VAR PersonContact@1000 : Record 5050;Contact@1001 : Record 5050;xContact@1002 : Record 5050;VAR ContChanged@1003 : Boolean);
     BEGIN
     END;
@@ -2356,15 +2353,22 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckCompanyNo@67(VAR Contact@1000 : Record 5050;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection
-                     Country/Region Code  => Contact Selection
-                     First Name  => Contact Selection
-                     Customer No.  => Contact Selection
+    END;
 
-      beterna USC 12.07.18 Upgrade NAV 2018 CU05 - Anpassung notwendig
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVATRegistrationValidation@169(VAR Contact@1000 : Record 5050;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateCustomerOnBeforeUpdateQuotes@71(VAR Customer@1000 : Record 18;Contact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

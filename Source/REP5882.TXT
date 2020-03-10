@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00FN,10.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -247,13 +247,7 @@
       PhysInvtOrderLine.VALIDATE("Location Code",LocationCode);
       PhysInvtOrderLine.VALIDATE("Bin Code",BinCode);
       PhysInvtOrderLine.INSERT(TRUE);
-      // Fashion...
-      //PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
-      PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.",
-                          DATABASE::Location,PhysInvtOrderLine."Location Code",
-                          0,'');
-
-      // ...Fashion
+      PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
       IF CalcQtyExpected THEN
         PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
       PhysInvtOrderLine.MODIFY;
@@ -261,9 +255,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (REP50053) ⁿbernommen
-    }
     END.
   }
   RDLDATA

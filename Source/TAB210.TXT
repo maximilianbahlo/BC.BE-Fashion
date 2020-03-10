@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -45,7 +45,9 @@
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
     { 3   ;   ;Job No.             ;Code20        ;TableRelation=Job;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
                                                                 IF "Job No." = '' THEN BEGIN
                                                                   VALIDATE("Currency Code",'');
                                                                   VALIDATE("Job Task No.",'');
@@ -58,9 +60,13 @@
 
                                                                 GetJob;
                                                                 Job.TestBlocked;
-                                                                Job.TESTFIELD("Bill-to Customer No.");
-                                                                Cust.GET(Job."Bill-to Customer No.");
-                                                                VALIDATE("Job Task No.",'');
+                                                                IsHandled := FALSE;
+                                                                OnValidateJobNoOnBeforeCheckJob(Rec,xRec,Cust,IsHandled);
+                                                                IF NOT IsHandled THEN BEGIN
+                                                                  Job.TESTFIELD("Bill-to Customer No.");
+                                                                  Cust.GET(Job."Bill-to Customer No.");
+                                                                  VALIDATE("Job Task No.",'');
+                                                                END;
                                                                 "Customer Price Group" := Job."Customer Price Group";
                                                                 VALIDATE("Currency Code",Job."Currency Code");
                                                                 CreateDim(
@@ -138,7 +144,7 @@
     { 9   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
-                                                                "Quantity (Base)" := CalcBaseQty(Quantity);
+                                                                "Quantity (Base)" := UOMMgt.CalcBaseQty(Quantity,"Qty. per Unit of Measure");
                                                                 UpdateAllAmounts;
 
                                                                 IF "Job Planning Line No." <> 0 THEN
@@ -244,7 +250,10 @@
                                                                       OnAfterAssignResourceUoM(Rec,Res);
                                                                     END;
                                                                   Type::"G/L Account":
-                                                                    "Qty. per Unit of Measure" := 1;
+                                                                    BEGIN
+                                                                      "Qty. per Unit of Measure" := 1;
+                                                                      OnAfterAssignGLAccountUoM(Rec);
+                                                                    END;
                                                                 END;
                                                                 VALIDATE(Quantity);
                                                               END;
@@ -698,7 +707,7 @@
                                                                       "Remaining Qty." := 0;
                                                                   END;
                                                                 END;
-                                                                "Remaining Qty. (Base)" := CalcBaseQty("Remaining Qty.");
+                                                                "Remaining Qty. (Base)" := UOMMgt.CalcBaseQty("Remaining Qty.","Qty. per Unit of Measure");
 
                                                                 CheckItemAvailable;
                                                               END;
@@ -845,16 +854,10 @@
       Text006@1034 : TextConst 'DEU=%1 kann nicht geändert werden, wenn %2 festgelegt ist.;ENU=%1 cannot be changed when %2 is set.';
       Text007@1006 : TextConst '@@@=Job Journal Line job DEFAULT 30000 is already linked to Job Planning Line  DEERFIELD, 8 WP 1120 10000. Hence Remaining Qty. cannot be calculated correctly. Posting the line may update the linked %3 unexpectedly. Do you want to continue?;DEU=%1 %2 ist bereits mit %3 %4 verknüpft. %5 kann deshalb nicht korrekt berechnet werden. Durch Buchen der Zeile wird das verknüpfte Element vom Typ ''%3'' unter Umständen unerwartet aktualisiert. Soll der Vorgang fortgesetzt werden?;ENU=%1 %2 is already linked to %3 %4. Hence %5 cannot be calculated correctly. Posting the line may update the linked %3 unexpectedly. Do you want to continue?';
 
-    LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
-    BEGIN
-      TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
-    END;
-
     LOCAL PROCEDURE CalcQtyFromBaseQty@20(BaseQty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CopyFromResource@27();
@@ -911,6 +914,8 @@
     VAR
       JobPlanningLine@1000 : Record 1003;
     BEGIN
+      OnBeforeCheckItemAvailable(Rec,ItemJnlLine);
+
       IF (CurrFieldNo <> 0) AND (Type = Type::Item) AND (Quantity > 0) AND NOT CheckedAvailability THEN BEGIN
         ItemJnlLine."Item No." := "No.";
         ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Negative Adjmt.";
@@ -936,13 +941,24 @@
 
     [External]
     PROCEDURE EmptyLine@8() : Boolean;
+    VAR
+      LineIsEmpty@1000 : Boolean;
     BEGIN
-      EXIT(("Job No." = '') AND ("No." = '') AND (Quantity = 0));
+      LineIsEmpty := ("Job No." = '') AND ("No." = '') AND (Quantity = 0);
+      OnBeforeEmptyLine(Rec,LineIsEmpty);
+      EXIT(LineIsEmpty);
     END;
 
     [External]
     PROCEDURE SetUpNewLine@9(LastJobJnlLine@1000 : Record 210);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetUpNewLine(Rec,xRec,LastJobJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       JobJnlTemplate.GET("Journal Template Name");
       JobJnlBatch.GET("Journal Template Name","Journal Batch Name");
       JobJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
@@ -1315,6 +1331,8 @@
                 "Posting Date","Currency Code",
                 "Unit Cost","Currency Factor"),
               UnitAmountRoundingPrecision);
+
+      OnAfterUpdateUnitCost(Rec,UnitAmountRoundingPrecision,CurrFieldNo);
     END;
 
     LOCAL PROCEDURE RetrieveCostPrice@35() : Boolean;
@@ -1502,7 +1520,9 @@
         "Dimension Set ID" :=
           DimMgt.GetCombinedDimensionSetID(
             DimensionSetIDArr,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
-      END
+      END;
+
+      OnAfterUpdateDimensions(Rec,DimensionSetIDArr);
     END;
 
     [External]
@@ -1582,6 +1602,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAssignGLAccountUoM@54(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterDeleteAmounts@41(VAR JobJournalLine@1000 : Record 210);
     BEGIN
     END;
@@ -1593,6 +1618,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetUpNewLine@49(VAR JobJournalLine@1000 : Record 210;LastJobJournalLine@1001 : Record 210;JobJournalTemplate@1002 : Record 209;JobJournalBatch@1003 : Record 237);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateDimensions@51(VAR JobJournalLine@1000 : Record 210;VAR DimensionSetIDArr@1001 : ARRAY [10] OF Integer);
     BEGIN
     END;
 
@@ -1617,7 +1647,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateUnitCost@14(VAR JobJournalLine@1000 : Record 210;UnitAmountRoundingPrecision@1001 : Decimal;CallingFieldNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemAvailable@59(VAR JobJournalLine@1000 : Record 210;VAR ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEmptyLine@52(VAR JobJournalLine@1000 : Record 210;VAR LineIsEmpty@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeRetrieveCostPrice@53(JobJournalLine@1000 : Record 210;xJobJournalLine@1001 : Record 210;VAR ShouldRetrieveCostPrice@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetUpNewLine@55(VAR JobJournalLine@1000 : Record 210;VAR xJobJournalLine@1001 : Record 210;LastJobJnlLine@1002 : Record 210;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
@@ -1633,6 +1683,11 @@
 
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnAfterUpdateAllAmounts@1002(VAR JobJournalLine@1000 : Record 210;xJobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateJobNoOnBeforeCheckJob@57(VAR JobJournalLine@1000 : Record 210;xJobJournalLine@1001 : Record 210;VAR Customer@1002 : Record 18;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

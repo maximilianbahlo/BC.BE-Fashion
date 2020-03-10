@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -64,6 +64,10 @@
                       Image=OpportunityList }
       { 3       ;2   ;Action    ;
                       Name=Create opportunity;
+                      CaptionML=[DEU=Verkaufschance erstellen;
+                                 ENU=Create Opportunity];
+                      ToolTipML=[DEU=Erstellt eine neue Verkaufschancenkarte.;
+                                 ENU=Create a new opportunity card.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5124;
                       RunPageLink=Segment No.=FIELD(No.);

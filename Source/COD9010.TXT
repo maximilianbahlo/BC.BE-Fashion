@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -37,13 +37,12 @@
       ChangesInPlansDetectedMsg@1011 : TextConst 'DEU=Es wurden Benutzerplanänderungen erkannt. Wählen Sie im Fenster "Benutzer" die Aktion "Alle Benutzergruppen aktualisieren".;ENU=Changes in users plans were detected. Choose the Refresh all User Groups action in the Users window.';
       ProgressDlgMsg@1007 : TextConst '@@@=%1 Integer number, %2 a user name;DEU=Anzahl der abgerufenen Benutzer: ''#1#################################\Name des aktuellen Benutzers: ''#2#################################\;ENU=Number of users retrieved: ''#1#################################\Current user name: ''#2#################################\';
       NoOfUsersRetrievedMsg@1008 : TextConst '@@@="%1=integer number";DEU=Anzahl der abgerufenen Benutzer: %1.;ENU=Number of users retrieved: %1.';
-      MoreThan100UsersMsg@1018 : TextConst '@@@=%1 and %2 are numbers, e.g. 100;DEU=Anzahl der abgerufenen Benutzer: %1.\Beachten Sie, dass möglicherweise mehr als %2 Benutzer in Office 365 definiert sind.;ENU=Number of users retrieved: %1.\Note that there might be more than %2 users defined in Office 365.';
       UserCategoryTxt@1013 : TextConst '@@@={Locked};DEU=AL User;ENU=AL User';
       CouldNotGetUserErr@1014 : TextConst '@@@={Locked};DEU=Could not get a user.;ENU=Could not get a user.';
       UserTenantAdminMsg@1015 : TextConst '@@@={Locked};DEU=User is a tenant admin.;ENU=User is a tenant admin.';
       UserNotTenantAdminMsg@1016 : TextConst '@@@={Locked};DEU=User is not a tenant admin.;ENU=User is not a tenant admin.';
       CompanyAdminRoleTemplateIdTok@1009 : TextConst '@@@={Locked};DEU=62e90394-69f5-4237-9190-012177145e10;ENU=62e90394-69f5-4237-9190-012177145e10';
-      NoMixPlans@1017 : ARRAY [5] OF GUID;
+      NoMixPlans@1017 : ARRAY [3] OF GUID;
 
     [Internal]
     PROCEDURE Run@3(ForUserSecurityId@1000 : GUID);
@@ -103,34 +102,35 @@
     VAR
       User@1013 : Record 2000000120;
       GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
+      GraphUserPage@1004 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.UserInfoPage";
       Window@1000 : Dialog;
       i@1002 : Integer;
-      MaxNoToRetrieve@1003 : Integer;
+      UsersPerPage@1003 : Integer;
     BEGIN
       IF NOT Initialize THEN
         EXIT;
       IF GUIALLOWED THEN
         Window.OPEN(ProgressDlgMsg);
 
-      MaxNoToRetrieve := 100; // due to a limitation in AAD
-      FOREACH GraphUser IN Graph.GetUsers(MaxNoToRetrieve) DO BEGIN
-        i += 1;
-        IF GUIALLOWED THEN BEGIN
-          Window.UPDATE(1,i);
-          Window.UPDATE(2,GraphUser.DisplayName);
+      UsersPerPage := 100;
+      GraphUserPage := Graph.GetUsersPage(UsersPerPage);
+      REPEAT
+        FOREACH GraphUser IN GraphUserPage.CurrentPage() DO BEGIN
+          i += 1;
+          IF GUIALLOWED THEN BEGIN
+            Window.UPDATE(1,i);
+            Window.UPDATE(2,GraphUser.DisplayName);
+          END;
+          IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
+            UpdateUserFromAzureGraph(User,GraphUser);
+            UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
+          END ELSE
+            CreateNewUserFromGraphUser(GraphUser);
         END;
-        IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
-          UpdateUserFromAzureGraph(User,GraphUser);
-          UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
-        END ELSE
-          CreateNewUserFromGraphUser(GraphUser);
-      END;
+      UNTIL (NOT GraphUserPage.GetNextPage());
       IF GUIALLOWED THEN BEGIN
         Window.CLOSE;
-        IF i < MaxNoToRetrieve THEN
-          MESSAGE(NoOfUsersRetrievedMsg,i)
-        ELSE
-          MESSAGE(MoreThan100UsersMsg,MaxNoToRetrieve,MaxNoToRetrieve);
+        MESSAGE(NoOfUsersRetrievedMsg,i)
       END;
     END;
 
@@ -157,11 +157,13 @@
       // Have any plans been removed from this user in O365, since last time he logged-in to NAV?
       // Get all plans assigned to the user, in NAV
       NavUserPlan.SETRANGE("User Security ID",ForUserSecurityId);
-      IF NavUserPlan.FINDSET THEN
-        REPEAT
-          TempNavUserPlan.COPY(NavUserPlan,FALSE);
-          TempNavUserPlan.INSERT;
-        UNTIL NavUserPlan.NEXT = 0;
+      IF NOT NavUserPlan.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        TempNavUserPlan.COPY(NavUserPlan,FALSE);
+        TempNavUserPlan.INSERT;
+      UNTIL NavUserPlan.NEXT = 0;
 
       // Get all plans assigned to the user in Office
       IF TempO365Plan.FINDSET THEN
@@ -195,10 +197,11 @@
       EXIT(UserAccountHelper.GetCurrentUserTokenClaim(ClaimName));
     END;
 
-    LOCAL PROCEDURE AddNewlyAssignedUserPlans@46(VAR TempO365Plan@1006 : TEMPORARY Record 9004;ForUserSecurityId@1003 : GUID);
+    LOCAL PROCEDURE AddNewlyAssignedUserPlans@46(VAR TempO365Plan@1006 : TEMPORARY Record 9004;ForUserSecurityId@1003 : GUID;UserHadBeenSetupBefore@1001 : Boolean);
     VAR
       NavUserPlan@1002 : Record 9005;
       PermissionManager@1005 : Codeunit 9002;
+      UserGroupsAdded@1000 : Boolean;
     BEGIN
       // Have any plans been added to this user in O365, since last time he logged-in to NAV?
       // For each plan assigned to the user in Office
@@ -216,11 +219,18 @@
             NavUserPlan.INSERT;
             // The SUPER role is replaced with O365 FULL ACCESS for new users.
             // This happens only for users who are created from O365 (i.e. are added to plans)
-            PermissionManager.UpdateUserAccessForSaaS(NavUserPlan."User Security ID");
-            IF NOT IsTest THEN
-              COMMIT; // Finalize the transaction. Else any further error can rollback and create elevation of priviledge
+            IF PermissionManager.UpdateUserAccessForSaaS(NavUserPlan."User Security ID") THEN
+              UserGroupsAdded := TRUE;
           END;
         UNTIL TempO365Plan.NEXT = 0;
+
+      // Only remove SUPER if other permissions are granted (to avoid user lockout)
+      IF UserGroupsAdded THEN BEGIN
+        IF NOT UserHadBeenSetupBefore THEN
+          PermissionManager.RemoveSUPERPermissionSetFromUserIfMoreSupersExist(ForUserSecurityId);
+        IF NOT IsTest THEN
+          COMMIT; // Finalize the transaction. Else any further error can rollback and create elevation of priviledge
+      END;
     END;
 
     LOCAL PROCEDURE GetGraphUserPlans@13(VAR TempPlan@1008 : TEMPORARY Record 9004;VAR GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";IncludePlansWithoutEntitlement@1001 : Boolean);
@@ -499,14 +509,20 @@
     LOCAL PROCEDURE UpdateUserPlansFromAzureGraph@23(ForUserSecurityId@1003 : GUID;VAR GraphUser@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
       TempO365Plan@1001 : TEMPORARY Record 9004;
+      UserPlan@1004 : Record 9005;
+      HasUserBeenSetupBefore@1002 : Boolean;
     BEGIN
       GetGraphUserPlans(TempO365Plan,GraphUser,FALSE);
+
+      // Has the user been setup earlier?
+      UserPlan.SETRANGE("User Security ID",ForUserSecurityId);
+      HasUserBeenSetupBefore := NOT (UserPlan.ISEMPTY AND PermissionManager.IsFirstLogin(ForUserSecurityId));
 
       // Have any plans been removed from this user in O365, since last time he logged-in to NAV?
       RemoveUnassignedUserPlans(TempO365Plan,ForUserSecurityId);
 
       // Have any plans been added to this user in O365, since last time he logged-in to NAV?
-      AddNewlyAssignedUserPlans(TempO365Plan,ForUserSecurityId);
+      AddNewlyAssignedUserPlans(TempO365Plan,ForUserSecurityId,HasUserBeenSetupBefore);
     END;
 
     [Internal]
@@ -737,8 +753,6 @@
       IF UserPlan.ISEMPTY THEN
         EXIT;
 
-      FillNoMixPlans;
-
       IF NOT MixedPlansExist THEN
         EXIT;
 
@@ -757,8 +771,6 @@
       NoMixPlans[1] := Plan.GetBasicPlanId;
       NoMixPlans[2] := Plan.GetEssentialPlanId;
       NoMixPlans[3] := Plan.GetPremiumPlanId;
-      NoMixPlans[4] := Plan.GetEssentialISVPlanId;
-      NoMixPlans[5] := Plan.GetPremiumISVPlanId;
     END;
 
     [External]
@@ -766,6 +778,9 @@
     VAR
       i@1001 : Integer;
     BEGIN
+      IF ISNULLGUID(NoMixPlans[1]) THEN
+        FillNoMixPlans;
+
       FOR i := 1 TO ARRAYLEN(NoMixPlans) DO BEGIN
         IF IsMixedPlan(NoMixPlans[i]) THEN
           EXIT(TRUE);
@@ -794,6 +809,9 @@
     VAR
       i@1002 : Integer;
     BEGIN
+      IF ISNULLGUID(NoMixPlans[1]) THEN
+        FillNoMixPlans;
+
       FOR i := 1 TO ARRAYLEN(NoMixPlans) DO BEGIN
         IF (NoMixPlans[i] <> PlanId) AND PlansExist(NoMixPlans[i]) THEN
           EXIT(TRUE);

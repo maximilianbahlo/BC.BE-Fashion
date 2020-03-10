@@ -4,30 +4,15 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.05,INV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    Editable=No;
     CaptionML=[DEU=Geb. Inventurerfassung;
                ENU=Posted Phys. Invt. Recording];
     InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5881;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -182,10 +167,6 @@
   {
 
     BEGIN
-    {
-      Fashion INV
-      beterna CLI 24.05.19 Upgrade BC140RTM
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDE14.00;
+    Version List=NAVW114.01,NAVDE14.01;
   }
   PROPERTIES
   {
@@ -77,9 +77,9 @@
           ("Due Date" < WORKDATE):
             EXIT(STRSUBSTNO(OverdueTxt,"Due Date",WORKDATE - "Due Date"));
           // Open
-          (VATReportSetup."Period Reminder Time" <> 0) AND
+          VATReportSetup.IsPeriodReminderCalculation AND
           ("Due Date" >= WORKDATE) AND
-          ("Due Date" <= WORKDATE + VATReportSetup."Period Reminder Time"):
+          ("Due Date" <= CALCDATE(VATReportSetup."Period Reminder Calculation",WORKDATE)):
             EXIT(STRSUBSTNO(OpenTxt,"Due Date","Due Date" - WORKDATE));
         END;
     END;

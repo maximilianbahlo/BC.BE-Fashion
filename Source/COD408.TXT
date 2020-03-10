@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -709,9 +709,15 @@
 
     [External]
     PROCEDURE GetRecDefaultDimID@150(RecVariant@1011 : Variant;CurrFieldNo@1012 : Integer;TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];SourceCode@1002 : Code[20];VAR GlobalDim1Code@1003 : Code[20];VAR GlobalDim2Code@1004 : Code[20];InheritFromDimSetID@1014 : Integer;InheritFromTableNo@1015 : Integer) : Integer;
+    VAR
+      DefaultDimID@1005 : Integer;
     BEGIN
       OnGetRecDefaultDimID(RecVariant,CurrFieldNo,TableID,No,SourceCode,InheritFromDimSetID,InheritFromTableNo);
-      EXIT(GetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo));
+      DefaultDimID := GetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo);
+      OnAfterGetRecDefaultDimID(
+        RecVariant,CurrFieldNo,TableID,No,SourceCode,InheritFromDimSetID,InheritFromTableNo,
+        GlobalDim1Code,GlobalDim2Code,DefaultDimID);
+      EXIT(DefaultDimID);
     END;
 
     [External]
@@ -865,6 +871,8 @@
       DimVal@1002 : Record 349;
       GLSetup@1003 : Record 98;
     BEGIN
+      OnBeforeLookupDimValueCode(FieldNumber,ShortcutDimCode);
+
       GetGLSetup;
       IF GLSetupShortcutDimCode[FieldNumber] = '' THEN
         ERROR(Text002,GLSetup.TABLECAPTION);
@@ -884,6 +892,8 @@
       DimVal@1002 : Record 349;
       GLSetup@1003 : Record 98;
     BEGIN
+      OnBeforeValidateDimValueCode(FieldNumber,ShortcutDimCode);
+
       GetGLSetup;
       IF (GLSetupShortcutDimCode[FieldNumber] = '') AND (ShortcutDimCode <> '') THEN
         ERROR(Text002,GLSetup.TABLECAPTION);
@@ -928,6 +938,8 @@
         IF TempDimSetEntry.INSERT THEN;
       END;
       DimSetID := GetDimensionSetID(TempDimSetEntry);
+
+      OnAfterValidateShortcutDimValues(FieldNumber,ShortcutDimCode,DimSetID);
     END;
 
     [External]
@@ -994,7 +1006,15 @@
       i@1004 : Integer;
       j@1005 : Integer;
       NoFilter@1006 : ARRAY [2] OF Text[250];
+      IsChecked@1003 : Boolean;
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsChecked := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCheckValuePosting(TableID,No,TempDimBuf,IsChecked,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsChecked);
+
       DefaultDim.SETFILTER("Value Posting",'<>%1',DefaultDim."Value Posting"::" ");
       NoFilter[2] := '';
       FOR i := 1 TO ARRAYLEN(TableID) DO
@@ -1306,6 +1326,8 @@
       DimVal@1001 : Record 349;
       GLSetup@1002 : Record 98;
     BEGIN
+      OnBeforeLookupDimValueCodeNoUpdate(FieldNumber);
+
       GetGLSetup;
       IF GLSetupShortcutDimCode[FieldNumber] = '' THEN
         ERROR(Text002,GLSetup.TABLECAPTION);
@@ -1476,20 +1498,24 @@
         ICJnlDim.DELETEALL;
     END;
 
-    LOCAL PROCEDURE ConvertICDimtoDim@99(FromICDim@1000 : Code[20]) DimCode : Code[20];
+    LOCAL PROCEDURE ConvertICDimtoDim@99(FromICDimCode@1000 : Code[20]) DimCode : Code[20];
     VAR
       ICDim@1002 : Record 411;
     BEGIN
-      IF ICDim.GET(FromICDim) THEN
+      IF ICDim.GET(FromICDimCode) THEN
         DimCode := ICDim."Map-to Dimension Code";
+
+      OnAfterConvertICDimtoDim(FromICDimCode,DimCode);
     END;
 
-    LOCAL PROCEDURE ConvertICDimValuetoDimValue@100(FromICDim@1000 : Code[20];FromICDimValue@1001 : Code[20]) DimValueCode : Code[20];
+    LOCAL PROCEDURE ConvertICDimValuetoDimValue@100(FromICDimCode@1000 : Code[20];FromICDimValue@1001 : Code[20]) DimValueCode : Code[20];
     VAR
       ICDimValue@1002 : Record 412;
     BEGIN
-      IF ICDimValue.GET(FromICDim,FromICDimValue) THEN
+      IF ICDimValue.GET(FromICDimCode,FromICDimValue) THEN
         DimValueCode := ICDimValue."Map-to Dimension Value Code";
+
+      OnAfterConvertICDimValuetoDimValue(FromICDimCode,FromICDimValue,DimValueCode);
     END;
 
     [External]
@@ -1499,6 +1525,8 @@
     BEGIN
       IF Dim.GET(FromDim) THEN
         ICDimCode := Dim."Map-to IC Dimension Code";
+
+      OnAfterConvertDimtoICDim(FromDim,ICDimCode);
     END;
 
     [External]
@@ -1508,13 +1536,23 @@
     BEGIN
       IF DimValue.GET(FromDim,FromDimValue) THEN
         ICDimValueCode := DimValue."Map-to IC Dimension Value Code";
+
+      OnAfterConvertDimValuetoICDimVal(FromDim,FromDimValue,ICDimValueCode);
     END;
 
     [External]
     PROCEDURE CheckICDimValue@113(ICDimCode@1001 : Code[20];ICDimValCode@1000 : Code[20]) : Boolean;
     VAR
       ICDimVal@1002 : Record 412;
+      IsHandled@1004 : Boolean;
+      Result@1003 : Boolean;
     BEGIN
+      Result := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCheckICDimValue(ICDimCode,ICDimValCode,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF (ICDimCode <> '') AND (ICDimValCode <> '') THEN
         IF ICDimVal.GET(ICDimCode,ICDimValCode) THEN BEGIN
           IF ICDimVal.Blocked THEN BEGIN
@@ -1557,7 +1595,15 @@
     PROCEDURE CheckICDim@114(ICDimCode@1000 : Code[20]) : Boolean;
     VAR
       ICDim@1001 : Record 411;
+      IsHandled@1002 : Boolean;
+      Result@1003 : Boolean;
     BEGIN
+      Result := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCheckICDim(ICDimCode,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF ICDim.GET(ICDimCode) THEN BEGIN
         IF ICDim.Blocked THEN BEGIN
           LogError(
@@ -2166,6 +2212,8 @@
       FilterChars@1007 : Text;
       DimParam@1009 : Text;
       CharTxt@1011 : Text;
+      NextCharTxt@1004 : Text;
+      SingleQuoteCharTxt@1001 : Text;
       DimFilterLen@1003 : Integer;
       i@1005 : Integer;
     BEGIN
@@ -2175,6 +2223,7 @@
         EXIT(DimValueFilter);
 
       FilterChars := '()|"&@<>=.';
+      SingleQuoteCharTxt := '''';
       DimValueFilter := UPPERCASE(DimValueFilter);
       DimFilterLen := STRLEN(DimValueFilter);
       i := 1;
@@ -2188,11 +2237,22 @@
           CharTxt := FORMAT(DimValueFilter[i]);
         END;
 
-        WHILE (STRPOS(FilterChars,CharTxt) = 0) AND (i <= DimFilterLen) DO BEGIN
+        IF CharTxt = SingleQuoteCharTxt THEN BEGIN
+          REPEAT
+            DimParam += CharTxt;
+            i += 1;
+            CharTxt := FORMAT(DimValueFilter[i]);
+            NextCharTxt := FORMAT(DimValueFilter[i + 1]);
+          UNTIL ((CharTxt = SingleQuoteCharTxt) AND (NextCharTxt <> SingleQuoteCharTxt)) OR (i > DimFilterLen);
           DimParam += CharTxt;
           i += 1;
-          CharTxt := FORMAT(DimValueFilter[i]);
-        END;
+        END ELSE
+          WHILE (STRPOS(FilterChars,CharTxt) = 0) AND (i <= DimFilterLen) DO BEGIN
+            DimParam += CharTxt;
+            i += 1;
+            CharTxt := FORMAT(DimValueFilter[i]);
+          END;
+
         IF DimParam <> '' THEN
           ResultTxt += ParseDimParam(DimParam,DimensionCode);
       UNTIL i > DimFilterLen;
@@ -2261,7 +2321,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterConvertDimtoICDim@115(FromDim@1000 : Code[20];VAR ICDimCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConvertDimValuetoICDimVal@117(FromDimCode@1000 : Code[20];FromDimValue@1001 : Code[20];VAR ICDimValueCode@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConvertICDimtoDim@104(FromICDimCode@1000 : Code[20];VAR DimCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConvertICDimValuetoDimValue@111(FromICDimCode@1000 : Code[20];FromICDimValue@1001 : Code[20];VAR DimValueCode@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRecDefaultDimID@122(RecVariant@1006 : Variant;CurrFieldNo@1005 : Integer;VAR TableID@1004 : ARRAY [10] OF Integer;VAR No@1003 : ARRAY [10] OF Code[20];VAR SourceCode@1002 : Code[20];VAR InheritFromDimSetID@1001 : Integer;VAR InheritFromTableNo@1000 : Integer;VAR GlobalDim1Code@1008 : Code[20];VAR GlobalDim2Code@1007 : Code[20];VAR DefaultDimSetID@1009 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSetupObjectNoList@2(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimValues@101(FieldNumber@1002 : Integer;VAR ShortcutDimCode@1001 : Code[20];VAR DimSetID@1000 : Integer);
     BEGIN
     END;
 
@@ -2271,7 +2361,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckICDim@120(ICDimCode@1000 : Code[20];VAR Result@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckICDimValue@118(ICDimCode@1000 : Code[20];ICDimValCode@1001 : Code[20];VAR Result@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckValuePosting@121(TableID@1002 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];VAR TempDimBuf@1000 : TEMPORARY Record 360;VAR IsChecked@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetDefaultDimID@63(VAR TableID@1006 : ARRAY [10] OF Integer;VAR No@1005 : ARRAY [10] OF Code[20];SourceCode@1004 : Code[20];VAR GlobalDim1Code@1003 : Code[20];VAR GlobalDim2Code@1002 : Code[20];InheritFromDimSetID@1001 : Integer;InheritFromTableNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupDimValueCode@96(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupDimValueCodeNoUpdate@106(FieldNumber@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateDimValueCode@105(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
     BEGIN
     END;
 
@@ -2296,7 +2416,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];GlobalDim1Code@1004 : Code[20];GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean);
+    LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];VAR GlobalDim1Code@1004 : Code[20];VAR GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean);
     BEGIN
     END;
 

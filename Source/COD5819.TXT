@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -146,7 +146,13 @@
       ServLine@1000 : Record 5902;
       TempItemLedgEntry@1002 : TEMPORARY Record 32;
       ServiceLedgerEntry@1003 : Record 5907;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckServShptLine(ServShptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ServShptLine DO BEGIN
         TESTFIELD("Quantity Invoiced",0);
         TESTFIELD("Quantity Consumed");
@@ -532,6 +538,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateOrderLine@19(VAR ServiceLine@1000 : Record 5902;VAR ServiceShipmentLine@1001 : Record 5991);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckServShptLine@21(VAR ServiceShipmentLine@1000 : Record 5991;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

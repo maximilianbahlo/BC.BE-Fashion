@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -195,6 +195,7 @@
       "Unit of Measure" := ItemAttribute."Unit of Measure";
       "Inherited-From Table ID" := DefinedOnTableID;
       "Inherited-From Key Value" := DefinedOnKeyValue;
+      OnInsertRecordOnBeforeItemAttrValueSelectionInsert(Rec,TempItemAttributeValue);
       INSERT;
     END;
 
@@ -356,6 +357,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFindItemAttributeCaseInsensitive@11(VAR ItemAttribute@1000 : Record 7500;VAR ItemAttributeValueSelection@1001 : Record 7504);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertRecordOnBeforeItemAttrValueSelectionInsert@15(VAR ItemAttributeValueSelection@1000 : Record 7504;TempItemAttributeValue@1001 : TEMPORARY Record 7501);
     BEGIN
     END;
 

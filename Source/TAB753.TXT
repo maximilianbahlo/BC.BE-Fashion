@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -522,11 +522,10 @@
                                                               ENU=Purchasing Code] }
     { 5707;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5800;   ;Value Entry Type    ;Option        ;CaptionML=[DEU=Wertpostenart;
                                                               ENU=Value Entry Type];
                                                    OptionCaptionML=[DEU=Direkte Kosten,Neubewertung,Rundung,Indirekte Kosten,Abweichung;
@@ -741,7 +740,7 @@
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [Integration]
@@ -750,9 +749,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

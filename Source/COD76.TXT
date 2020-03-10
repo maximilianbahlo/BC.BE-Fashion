@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
     VAR
       PurchLine2@1000 : Record 39;
       ItemUnitofMeasure@1001 : Record 5404;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH PurchHeader DO BEGIN
         TESTFIELD("Document Type","Document Type"::Order);
@@ -44,13 +45,18 @@
         IF "Sell-to Customer No." = '' THEN
           ERROR(SelltoCustomerBlankErr);
 
-        SalesHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.");
-        SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
-        SalesHeader.SETRANGE("Sell-to Customer No.","Sell-to Customer No.");
-        IF (PAGE.RUNMODAL(PAGE::"Sales List",SalesHeader) <> ACTION::LookupOK) OR
-           (SalesHeader."No." = '')
-        THEN
-          EXIT;
+        IsHandled := FALSE;
+        OnCodeOnBeforeSelectSalesHeader(PurchHeader,SalesHeader,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          SalesHeader.SETCURRENTKEY("Document Type","Sell-to Customer No.");
+          SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+          SalesHeader.SETRANGE("Sell-to Customer No.","Sell-to Customer No.");
+          IF (PAGE.RUNMODAL(PAGE::"Sales List",SalesHeader) <> ACTION::LookupOK) OR
+             (SalesHeader."No." = '')
+          THEN
+            EXIT;
+        END;
+
         LOCKTABLE;
         SalesHeader.TESTFIELD("Document Type",SalesHeader."Document Type"::Order);
         TESTFIELD("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
@@ -129,6 +135,8 @@
           ERROR(
             Text000,
             SalesHeader."No.");
+
+        OnCodeOnBeforeModify(PurchHeader,SalesHeader);
 
         MODIFY; // Only version check
         SalesHeader.MODIFY; // Only version check
@@ -236,6 +244,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCodeOnBeforeModify@10(VAR PurchaseHeader@1000 : Record 38;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetDescriptionFromItemTranslation@12(VAR PurchaseLine@1000 : Record 39;ItemTranslation@1001 : Record 30);
     BEGIN
     END;
@@ -252,6 +265,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnGetDescriptionFromSalesLine@15(VAR PurchaseLine@1000 : Record 39;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnBeforeSelectSalesHeader@17(VAR PurchaseHeader@1000 : Record 38;VAR SalesHeader@1001 : Record 36;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -175,6 +175,12 @@
                            ENU=Specifies the base unit of measure, such as hour or day.];
                 ApplicationArea=#Suite;
                 SourceExpr="Base Unit of Measure" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Ressourcenkarte automatisch erstellt wird, wenn ein neuer Mitarbeiter hinzugefügt wird.;
+                           ENU=Specifies if a resource card is automatically created when a new employee is added.];
+                ApplicationArea=#Suite;
+                SourceExpr="Automatically Create Resource" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -789,7 +789,14 @@
 
     LOCAL PROCEDURE TableIsInAllowedRange@7(TableID@1000 : Integer) : Boolean;
     BEGIN
-      EXIT(TableID IN [1..99000999,2000000004,2000000005]); // This condition duplicates table relation of ConfigLine."Table ID" field to prevent runtime errors
+      // This condition duplicates table relation of ConfigLine."Table ID" field to prevent runtime errors
+      EXIT(
+        (TableID IN [1..99000999,
+                     DATABASE::"Permission Set",
+                     DATABASE::Permission,
+                     DATABASE::"Tenant Permission Set",
+                     DATABASE::"Tenant Permission"]) AND
+        (TableID <> DATABASE::"Service Password"));
     END;
 
     LOCAL PROCEDURE IsNormalTable@1(TableID@1000 : Integer) : Boolean;
@@ -803,7 +810,11 @@
     [External]
     PROCEDURE IsSystemTable@15(TableID@1000 : Integer) : Boolean;
     BEGIN
-      IF (TableID > 2000000000) AND NOT (TableID IN [DATABASE::"Permission Set",DATABASE::Permission]) THEN
+      IF (TableID > 2000000000) AND NOT (TableID IN [DATABASE::"Permission Set",
+                                                     DATABASE::Permission,
+                                                     DATABASE::"Tenant Permission Set",
+                                                     DATABASE::"Tenant Permission"])
+      THEN
         EXIT(TRUE);
 
       EXIT(FALSE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.19;
-    Time=12:19:06;
-    Version List=NAVW114.00,FN11.00,WHS;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
       LineCount@1035 : Integer;
       HideDialog@1036 : Boolean;
       Text003@1003 : TextConst 'DEU=Es gibt nichts zu registrieren.;ENU=There is nothing to register.';
-      Text004@1024 : TextConst 'DEU=Die der Artikelverfolgung zugeordnete Herkunftszeile enthält eine größere als die eingegebene Menge.\Die vorhandene Artikelverfolgung muss angepasst und danach die Menge erneut eingegeben werden.;ENU=Item tracking defined for the source line accounts for more than the quantity you have entered.\You must adjust the existing item tracking and then reenter the new quantity.';
+      InsufficientQtyItemTrkgErr@1024 : TextConst '@@@="%1=Source Line No.,%2=Source Document,%3=Source No.";DEU=Die der Artikelverfolgung zugeordnete Herkunftszeile %1 von %2 %3 enthält eine größere als die eingegebene Menge.\\Die vorhandene Artikelverfolgungsspezifikation muss angepasst und danach die Menge erneut eingegeben werden.;ENU=Item tracking defined for source line %1 of %2 %3 amounts to more than the quantity you have entered.\\You must adjust the existing item tracking specification and then reenter a new quantity.';
       Text005@1028 : TextConst 'DEU=%1 %2 ist im Lagerbestand nicht verfügbar oder wurde bereits für einen anderen Beleg reserviert.;ENU=%1 %2 is not available on inventory or it has already been reserved for another document.';
       OrderToOrderBindingOnSalesLineQst@1038 : TextConst 'DEU=Die Registrierung der Kommissionierung ersetzt die vorhandene Eins-zu-Eins-Reservierung für den Verkaufsauftrag.\Möchten Sie fortfahren?;ENU=Registering the pick will remove the existing order-to-order reservation for the sales order.\Do you want to continue?';
       RegisterInterruptedErr@1039 : TextConst 'DEU=Die Aktion wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The action has been interrupted to respect the warning.';
@@ -137,8 +137,8 @@
                 WhseActivLine."Qty. to Handle (Base)" := QtyBaseDiff;
               IF HideDialog THEN
                 WhseActivLine.VALIDATE("Qty. to Handle",0);
-              WhseActivLine.VALIDATE(
-                "Qty. Handled",WhseActivLine.Quantity - WhseActivLine."Qty. Outstanding");
+              WhseActivLine.VALIDATE("Qty. Handled",WhseActivLine.Quantity - WhseActivLine."Qty. Outstanding");
+              OnBeforeWhseActivLineModify(WhseActivLine);
               WhseActivLine.MODIFY;
             END;
 
@@ -204,9 +204,7 @@
         IF NOT HideDialog THEN
           Window.CLOSE;
         OnBeforeCommit(WhseActivHeader);
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
@@ -348,7 +346,7 @@
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
 
-      OnAfterCreateRegActivHeader_FN(WhseActivHeader);  // beterna CLI 26.04.19
+      OnAfterCreateRegActivHeader(WhseActivHeader);
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -383,6 +381,8 @@
       WITH WhseActivLine DO BEGIN
         IF "Original Breakbulk" THEN
           EXIT;
+
+        OnBeforeUpdateWhseSourceDocLine(WhseActivLine);
         IF ("Whse. Document Type" = "Whse. Document Type"::Shipment) AND "Assemble to Order" THEN
           WhseDocType2 := "Whse. Document Type"::Assembly
         ELSE
@@ -397,37 +397,27 @@
             END;
           "Whse. Document Type"::"Internal Pick":
             IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
-              UpdateWhseIntPickLine(
-                "Whse. Document No.","Whse. Document Line No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateWhseIntPickLine(WhseActivLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           "Whse. Document Type"::Production:
             IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
-              UpdateProdCompLine(
-                "Source Subtype","Source No.","Source Line No.","Source Subline No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateProdCompLine(WhseActivLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           "Whse. Document Type"::Assembly:
             IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
-              UpdateAssemblyLine(
-                "Source Subtype","Source No.","Source Line No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateAssemblyLine(WhseActivLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           "Whse. Document Type"::Receipt:
             IF "Action Type" <> "Action Type"::Place THEN BEGIN
-              UpdatePostedWhseRcptLine(
-                "Whse. Document No.","Whse. Document Line No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdatePostedWhseRcptLine(WhseActivLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           "Whse. Document Type"::"Internal Put-away":
             IF "Action Type" <> "Action Type"::Take THEN BEGIN
-              UpdateWhseIntPutAwayLine(
-                "Whse. Document No.","Whse. Document Line No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateWhseIntPutAwayLine(WhseActivLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
         END;
@@ -561,105 +551,126 @@
       WhseShptLine.VALIDATE("Qty. to Ship",WhseShptLine."Qty. Picked" - WhseShptLine."Qty. Shipped");
       WhseShptLine."Qty. to Ship (Base)" := WhseShptLine."Qty. Picked (Base)" - WhseShptLine."Qty. Shipped (Base)";
       WhseShptLine.Status := WhseShptLine.CalcStatusShptLine;
+      OnUpdateWhseShptLineOnBeforeWhseShptLineModify(WhseShptLine,WhseActivLine);
       WhseShptLine.MODIFY;
       OnAfterWhseShptLineModify(WhseShptLine);
     END;
 
-    LOCAL PROCEDURE UpdatePostedWhseRcptLine@14(WhseDocNo@1004 : Code[20];WhseDocLineNo@1003 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
+    LOCAL PROCEDURE UpdatePostedWhseRcptLine@14(WhseActivityLine@1005 : Record 5767);
     BEGIN
-      PostedWhseRcptHeader.LOCKTABLE;
-      PostedWhseRcptHeader.GET(WhseDocNo);
-      PostedWhseRcptLine.LOCKTABLE;
-      PostedWhseRcptLine.GET(WhseDocNo,WhseDocLineNo);
-      PostedWhseRcptLine."Qty. Put Away (Base)" :=
-        PostedWhseRcptLine."Qty. Put Away (Base)" + QtyToHandleBase;
-      IF QtyPerUOM = PostedWhseRcptLine."Qty. per Unit of Measure" THEN
-        PostedWhseRcptLine."Qty. Put Away" :=
-          PostedWhseRcptLine."Qty. Put Away" + QtyToHandle
-      ELSE
-        PostedWhseRcptLine."Qty. Put Away" :=
-          ROUND(
-            PostedWhseRcptLine."Qty. Put Away" +
-            QtyToHandleBase / PostedWhseRcptLine."Qty. per Unit of Measure");
-      PostedWhseRcptLine.Status := PostedWhseRcptLine.GetLineStatus;
-      PostedWhseRcptLine.MODIFY;
-    END;
-
-    LOCAL PROCEDURE UpdateWhseIntPickLine@17(WhseDocNo@1004 : Code[20];WhseDocLineNo@1003 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
-    BEGIN
-      WhseInternalPickLine.GET(WhseDocNo,WhseDocLineNo);
-      IF WhseInternalPickLine."Qty. (Base)" =
-         WhseInternalPickLine."Qty. Picked (Base)" + QtyToHandleBase
-      THEN
-        WhseInternalPickLine.DELETE
-      ELSE BEGIN
-        WhseInternalPickLine."Qty. Picked (Base)" :=
-          WhseInternalPickLine."Qty. Picked (Base)" + QtyToHandleBase;
-        IF QtyPerUOM = WhseInternalPickLine."Qty. per Unit of Measure" THEN
-          WhseInternalPickLine."Qty. Picked" :=
-            WhseInternalPickLine."Qty. Picked" + QtyToHandle
+      WITH WhseActivityLine DO BEGIN
+        PostedWhseRcptHeader.LOCKTABLE;
+        PostedWhseRcptHeader.GET("Whse. Document No.");
+        PostedWhseRcptLine.LOCKTABLE;
+        PostedWhseRcptLine.GET("Whse. Document No.","Whse. Document Line No.");
+        PostedWhseRcptLine."Qty. Put Away (Base)" :=
+          PostedWhseRcptLine."Qty. Put Away (Base)" + "Qty. to Handle (Base)";
+        IF "Qty. per Unit of Measure" = PostedWhseRcptLine."Qty. per Unit of Measure" THEN
+          PostedWhseRcptLine."Qty. Put Away" :=
+            PostedWhseRcptLine."Qty. Put Away" + "Qty. to Handle"
         ELSE
-          WhseInternalPickLine."Qty. Picked" :=
+          PostedWhseRcptLine."Qty. Put Away" :=
             ROUND(
-              WhseInternalPickLine."Qty. Picked" + QtyToHandleBase / QtyPerUOM);
-        WhseInternalPickLine.VALIDATE(
-          "Qty. Outstanding",WhseInternalPickLine."Qty. Outstanding" - QtyToHandle);
-        WhseInternalPickLine.Status := WhseInternalPickLine.CalcStatusPickLine;
-        WhseInternalPickLine.MODIFY;
+              PostedWhseRcptLine."Qty. Put Away" +
+              "Qty. to Handle (Base)" / PostedWhseRcptLine."Qty. per Unit of Measure");
+        PostedWhseRcptLine.Status := PostedWhseRcptLine.GetLineStatus;
+        OnBeforePostedWhseRcptLineModify(PostedWhseRcptLine,WhseActivityLine);
+        PostedWhseRcptLine.MODIFY;
+        OnAfterPostedWhseRcptLineModify(PostedWhseRcptLine);
       END;
     END;
 
-    LOCAL PROCEDURE UpdateWhseIntPutAwayLine@12(WhseDocNo@1004 : Code[20];WhseDocLineNo@1003 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
+    LOCAL PROCEDURE UpdateWhseIntPickLine@17(WhseActivityLine@1005 : Record 5767);
     BEGIN
-      WhseInternalPutAwayLine.GET(WhseDocNo,WhseDocLineNo);
-      IF WhseInternalPutAwayLine."Qty. (Base)" =
-         WhseInternalPutAwayLine."Qty. Put Away (Base)" + QtyToHandleBase
-      THEN
-        WhseInternalPutAwayLine.DELETE
-      ELSE BEGIN
-        WhseInternalPutAwayLine."Qty. Put Away (Base)" :=
-          WhseInternalPutAwayLine."Qty. Put Away (Base)" + QtyToHandleBase;
-        IF QtyPerUOM = WhseInternalPutAwayLine."Qty. per Unit of Measure" THEN
-          WhseInternalPutAwayLine."Qty. Put Away" :=
-            WhseInternalPutAwayLine."Qty. Put Away" + QtyToHandle
-        ELSE
-          WhseInternalPutAwayLine."Qty. Put Away" :=
-            ROUND(
-              WhseInternalPutAwayLine."Qty. Put Away" +
-              QtyToHandleBase / WhseInternalPutAwayLine."Qty. per Unit of Measure");
-        WhseInternalPutAwayLine.VALIDATE(
-          "Qty. Outstanding",WhseInternalPutAwayLine."Qty. Outstanding" - QtyToHandle);
-        WhseInternalPutAwayLine.Status := WhseInternalPutAwayLine.CalcStatusPutAwayLine;
-        WhseInternalPutAwayLine.MODIFY;
+      WITH WhseActivityLine DO BEGIN
+        WhseInternalPickLine.GET("Whse. Document No.","Whse. Document Line No.");
+        IF WhseInternalPickLine."Qty. (Base)" =
+           WhseInternalPickLine."Qty. Picked (Base)" + "Qty. to Handle (Base)"
+        THEN
+          WhseInternalPickLine.DELETE
+        ELSE BEGIN
+          WhseInternalPickLine."Qty. Picked (Base)" :=
+            WhseInternalPickLine."Qty. Picked (Base)" + "Qty. to Handle (Base)";
+          IF "Qty. per Unit of Measure" = WhseInternalPickLine."Qty. per Unit of Measure" THEN
+            WhseInternalPickLine."Qty. Picked" :=
+              WhseInternalPickLine."Qty. Picked" + "Qty. to Handle"
+          ELSE
+            WhseInternalPickLine."Qty. Picked" :=
+              ROUND(
+                WhseInternalPickLine."Qty. Picked" + "Qty. to Handle (Base)" / "Qty. per Unit of Measure");
+          WhseInternalPickLine.VALIDATE(
+            "Qty. Outstanding",WhseInternalPickLine."Qty. Outstanding" - "Qty. to Handle");
+          WhseInternalPickLine.Status := WhseInternalPickLine.CalcStatusPickLine;
+          OnBeforeWhseInternalPickLineModify(WhseInternalPickLine,WhseActivityLine);
+          WhseInternalPickLine.MODIFY;
+          OnAfterWhseInternalPickLineModify(WhseInternalPickLine);
+        END;
       END;
     END;
 
-    LOCAL PROCEDURE UpdateProdCompLine@13(SourceSubType@1006 : Option;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1005 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
+    LOCAL PROCEDURE UpdateWhseIntPutAwayLine@12(WhseActivityLine@1005 : Record 5767);
     BEGIN
-      ProdCompLine.GET(SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo);
-      ProdCompLine."Qty. Picked (Base)" :=
-        ProdCompLine."Qty. Picked (Base)" + QtyToHandleBase;
-      IF QtyPerUOM = ProdCompLine."Qty. per Unit of Measure" THEN
-        ProdCompLine."Qty. Picked" := ProdCompLine."Qty. Picked" + QtyToHandle
-      ELSE
-        ProdCompLine."Qty. Picked" :=
-          ROUND(ProdCompLine."Qty. Picked" + QtyToHandleBase / QtyPerUOM);
-      ProdCompLine."Completely Picked" :=
-        ProdCompLine."Qty. Picked" = ProdCompLine."Expected Quantity";
-      ProdCompLine.MODIFY;
+      WITH WhseActivityLine DO BEGIN
+        WhseInternalPutAwayLine.GET("Whse. Document No.","Whse. Document Line No.");
+        IF WhseInternalPutAwayLine."Qty. (Base)" =
+           WhseInternalPutAwayLine."Qty. Put Away (Base)" + "Qty. to Handle (Base)"
+        THEN
+          WhseInternalPutAwayLine.DELETE
+        ELSE BEGIN
+          WhseInternalPutAwayLine."Qty. Put Away (Base)" :=
+            WhseInternalPutAwayLine."Qty. Put Away (Base)" + "Qty. to Handle (Base)";
+          IF "Qty. per Unit of Measure" = WhseInternalPutAwayLine."Qty. per Unit of Measure" THEN
+            WhseInternalPutAwayLine."Qty. Put Away" :=
+              WhseInternalPutAwayLine."Qty. Put Away" + "Qty. to Handle"
+          ELSE
+            WhseInternalPutAwayLine."Qty. Put Away" :=
+              ROUND(
+                WhseInternalPutAwayLine."Qty. Put Away" +
+                "Qty. to Handle (Base)" / WhseInternalPutAwayLine."Qty. per Unit of Measure");
+          WhseInternalPutAwayLine.VALIDATE(
+            "Qty. Outstanding",WhseInternalPutAwayLine."Qty. Outstanding" - "Qty. to Handle");
+          WhseInternalPutAwayLine.Status := WhseInternalPutAwayLine.CalcStatusPutAwayLine;
+          OnBeforeWhseInternalPutAwayLineModify(WhseInternalPutAwayLine,WhseActivityLine);
+          WhseInternalPutAwayLine.MODIFY;
+          OnAfterWhseInternalPutAwayLineModify(WhseInternalPutAwayLine);
+        END;
+      END;
     END;
 
-    LOCAL PROCEDURE UpdateAssemblyLine@32(SourceSubType@1006 : Option;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
+    LOCAL PROCEDURE UpdateProdCompLine@13(WhseActivityLine@1007 : Record 5767);
     BEGIN
-      AssemblyLine.GET(SourceSubType,SourceNo,SourceLineNo);
-      AssemblyLine."Qty. Picked (Base)" :=
-        AssemblyLine."Qty. Picked (Base)" + QtyToHandleBase;
-      IF QtyPerUOM = AssemblyLine."Qty. per Unit of Measure" THEN
-        AssemblyLine."Qty. Picked" := AssemblyLine."Qty. Picked" + QtyToHandle
-      ELSE
-        AssemblyLine."Qty. Picked" :=
-          ROUND(AssemblyLine."Qty. Picked" + QtyToHandleBase / QtyPerUOM);
-      AssemblyLine.MODIFY;
+      WITH WhseActivityLine DO BEGIN
+        ProdCompLine.GET("Source Subtype","Source No.","Source Line No.","Source Subline No.");
+        ProdCompLine."Qty. Picked (Base)" :=
+          ProdCompLine."Qty. Picked (Base)" + "Qty. to Handle (Base)";
+        IF "Qty. per Unit of Measure" = ProdCompLine."Qty. per Unit of Measure" THEN
+          ProdCompLine."Qty. Picked" := ProdCompLine."Qty. Picked" + "Qty. to Handle"
+        ELSE
+          ProdCompLine."Qty. Picked" :=
+            ROUND(ProdCompLine."Qty. Picked" + "Qty. to Handle (Base)" / "Qty. per Unit of Measure");
+        ProdCompLine."Completely Picked" :=
+          ProdCompLine."Qty. Picked" = ProdCompLine."Expected Quantity";
+        OnBeforeProdCompLineModify(ProdCompLine,WhseActivityLine);
+        ProdCompLine.MODIFY;
+        OnAfterProdCompLineModify(ProdCompLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateAssemblyLine@32(WhseActivityLine@1005 : Record 5767);
+    BEGIN
+      WITH WhseActivityLine DO BEGIN
+        AssemblyLine.GET("Source Subtype","Source No.","Source Line No.");
+        AssemblyLine."Qty. Picked (Base)" :=
+          AssemblyLine."Qty. Picked (Base)" + "Qty. to Handle (Base)";
+        IF "Qty. per Unit of Measure" = AssemblyLine."Qty. per Unit of Measure" THEN
+          AssemblyLine."Qty. Picked" := AssemblyLine."Qty. Picked" + "Qty. to Handle"
+        ELSE
+          AssemblyLine."Qty. Picked" :=
+            ROUND(AssemblyLine."Qty. Picked" + "Qty. to Handle (Base)" / "Qty. per Unit of Measure");
+        OnBeforeAssemblyLineModify(AssemblyLine,WhseActivityLine);
+        AssemblyLine.MODIFY;
+        OnAfterAssemblyLineModify(AssemblyLine);
+      END;
     END;
 
     [External]
@@ -704,6 +715,7 @@
           TempBinContentBuffer."Unit of Measure Code" := UOMCode;
           TempBinContentBuffer."Lot No." := "Lot No.";
           TempBinContentBuffer."Serial No." := "Serial No.";
+          OnUpdateTempBinContentBufferOnBeforeInsert(TempBinContentBuffer,WhseActivLine);
           TempBinContentBuffer.INSERT;
         END;
         Sign := 1;
@@ -772,7 +784,8 @@
               BreakBulkQtyBaseToPlace := CalcBreakBulkQtyToPlace(TempBinContentBuffer);
               GetItem("Item No.");
               AbsQtyToHandleBase := ABS("Qty. to Handle (Base)");
-              AbsQtyToHandle := ROUND(AbsQtyToHandleBase / UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"),0.00001);
+              AbsQtyToHandle :=
+                ROUND(AbsQtyToHandleBase / UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"),UOMMgt.QtyRndPrecision);
               IF BreakBulkQtyBaseToPlace > 0 THEN
                 BinContent.CheckDecreaseBinContent(AbsQtyToHandle,AbsQtyToHandleBase,BreakBulkQtyBaseToPlace - "Qty. to Handle (Base)")
               ELSE
@@ -824,6 +837,8 @@
       WhseSNRequired@1005 : Boolean;
       WhseLNRequired@1007 : Boolean;
     BEGIN
+      OnBeforeCheckWhseItemTrkgLine(WhseActivLine);
+
       IF NOT
          ((WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::Pick) OR
           (WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Invt. Movement"))
@@ -884,7 +899,9 @@
               QtyAvailToInsertBase -= QtyToRegisterBase - QtyAvailToRegisterBase;
             OnBeforeCheckQtyAvailToInsertBase(TempWhseActivLine,QtyAvailToInsertBase);
             IF QtyAvailToInsertBase < 0 THEN
-              ERROR(Text004);
+              ERROR(
+                InsufficientQtyItemTrkgErr,TempWhseActivLine."Source Line No.",TempWhseActivLine."Source Document",
+                TempWhseActivLine."Source No.");
 
             IF (TempWhseActivLine."Serial No." <> '') OR (TempWhseActivLine."Lot No." <> '') THEN
               IF NOT IsQtyAvailToPickNonSpecificReservation(TempWhseActivLine,WhseSNRequired,WhseLNRequired,QtyToRegisterBase) THEN
@@ -1200,6 +1217,8 @@
         "Qty. per Unit of Measure" := WhseActivLine."Qty. per Unit of Measure";
         "Qty. Registered (Base)" := QtyToRegisterBase;
         "Created by Whse. Activity Line" := TRUE;
+        OnInsertRegWhseItemTrkgLineOnAfterCopyFields(WhseItemTrkgLine2,WhseActivLine);
+
         ItemTrackingMgt.SetRegistering(TRUE);
         ItemTrackingMgt.CalcWhseItemTrkgLine(WhseItemTrkgLine2);
         INSERT;
@@ -1325,8 +1344,9 @@
             CreatePick.CalcQtyOnOutboundBins(
               "Location Code","Item No.","Variant Code","Lot No.","Serial No.",TRUE);
 
-          QtyOnDedicatedBinsBase :=
-            WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code","Item No.","Variant Code","Lot No.","Serial No.");
+          IF "Activity Type" <> "Activity Type"::"Invt. Movement" THEN // Invt. Movement from Dedicated Bin is allowed
+            QtyOnDedicatedBinsBase :=
+              WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code","Item No.","Variant Code","Lot No.","Serial No.");
 
           SubTotalBase :=
             QtyInWhseBase -
@@ -1610,16 +1630,12 @@
         CASE "Source Document" OF
           "Source Document"::"Prod. Consumption":
             BEGIN
-              UpdateProdCompLine(
-                "Source Subtype","Source No.","Source Line No.","Source Subline No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateProdCompLine(WhseActivityLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           "Source Document"::"Assembly Consumption":
             BEGIN
-              UpdateAssemblyLine(
-                "Source Subtype","Source No.","Source Line No.",
-                "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
+              UpdateAssemblyLine(WhseActivityLine);
               RegisterWhseItemTrkgLine(WhseActivLine);
             END;
           ELSE
@@ -1640,15 +1656,19 @@
       SalesLine@1002 : Record 37;
       ReservMgt@1001 : Codeunit 99000845;
       FullAutoReservation@1000 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeAutoReserveForSalesLine(TempWhseActivLineToReserve,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF TempWhseActivLineToReserve.FINDSET THEN
         REPEAT
           SalesLine.GET(
             SalesLine."Document Type"::Order,TempWhseActivLineToReserve."Source No.",TempWhseActivLineToReserve."Source Line No.");
 
-          IF NOT IsSalesLineCompletelyReserved(
-               SalesLine,TempWhseActivLineToReserve."Serial No.",TempWhseActivLineToReserve."Lot No.")
-          THEN BEGIN
+          IF NOT IsSalesLineCompletelyReserved(SalesLine) THEN BEGIN
             ReservMgt.SetSalesLine(SalesLine);
             ReservMgt.SetSerialLotNo(TempWhseActivLineToReserve."Serial No.",TempWhseActivLineToReserve."Lot No.");
             ReservMgt.AutoReserve(
@@ -1691,7 +1711,14 @@
     END;
 
     LOCAL PROCEDURE CopyWhseActivityLineToReservBuf@39(VAR TempWhseActivLineToReserve@1001 : TEMPORARY Record 5767;WhseActivLine@1000 : Record 5767);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopyWhseActivityLineToReservBuf(TempWhseActivLineToReserve,WhseActivLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT IsPickPlaceForSalesOrderTrackedItem(WhseActivLine) THEN
         EXIT;
 
@@ -1739,21 +1766,10 @@
         ((WhseActivityLine."Serial No." <> '') OR (WhseActivityLine."Lot No." <> '')));
     END;
 
-    LOCAL PROCEDURE IsSalesLineCompletelyReserved@41(SalesLine@1000 : Record 37;SerialNo@1001 : Code[50];LotNo@1002 : Code[50]) : Boolean;
-    VAR
-      ReservationEntry@1003 : Record 337;
+    LOCAL PROCEDURE IsSalesLineCompletelyReserved@41(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
-      ReservationEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
-      ReservationEntry.SETRANGE("Source Subtype",SalesLine."Document Type");
-      ReservationEntry.SETRANGE("Source ID",SalesLine."Document No.");
-      ReservationEntry.SETRANGE("Source Ref. No.",SalesLine."Line No.");
-      ReservationEntry.SETRANGE("Serial No.",SerialNo);
-      ReservationEntry.SETRANGE("Lot No.",LotNo);
-      IF ReservationEntry.ISEMPTY THEN
-        EXIT(FALSE);
-
-      ReservationEntry.SETFILTER("Reservation Status",'<>%1',ReservationEntry."Reservation Status"::Reservation);
-      EXIT(ReservationEntry.ISEMPTY);
+      SalesLine.CALCFIELDS("Reserved Quantity");
+      EXIT(SalesLine.Quantity = SalesLine."Reserved Quantity");
     END;
 
     [Integration]
@@ -1767,12 +1783,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAssemblyLineModify@94(VAR AssemblyLine@1000 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFindWhseActivLine@15(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterWhseShptLineModify@1002(VAR WarehouseShipmentLine@1000 : Record 7321);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateRegActivHeader@74(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
 
@@ -1807,6 +1833,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostedWhseRcptLineModify@85(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterProdCompLineModify@92(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRegisterWhseActivity@47(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
@@ -1832,6 +1868,36 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterWhseInternalPickLineModify@87(VAR WhseInternalPickLine@1000 : Record 7334);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWhseInternalPutAwayLineModify@89(VAR WhseInternalPutAwayLine@1000 : Record 7332);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAssemblyLineModify@93(VAR AssemblyLine@1000 : Record 901;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserveForSalesLine@76(VAR TempWhseActivLineToReserve@1000 : TEMPORARY Record 5767;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostedWhseRcptLineModify@84(VAR PostedWhseReceiptLine@1000 : Record 7319;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeProdCompLineModify@91(VAR ProdOrderComponent@1000 : Record 5407;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeRegWhseItemTrkgLine@62(VAR WhseActivLine2@1001 : Record 5767;VAR TempTrackingSpecification@1000 : TEMPORARY Record 336);
     BEGIN
     END;
@@ -1853,6 +1919,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRegisteredWhseActivLineInsert@61(VAR RegisteredWhseActivityLine@1000 : Record 5773;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyWhseActivityLineToReservBuf@75(VAR TempWhseActivLineToReserve@1001 : TEMPORARY Record 5767;WhseActivLine@1000 : Record 5767;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
@@ -1887,6 +1958,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWhseItemTrkgLine@70(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCommit@90(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
@@ -1897,12 +1973,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeWhseJnlRegisterLine@55(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseActivityLine@1001 : Record 5767);
+    LOCAL PROCEDURE OnBeforeWhseActivLineModify@77(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateRegActivHeader_FN@5079200(VAR WhseActivityHeader@5079200 : Record 5766);
+    LOCAL PROCEDURE OnBeforeWhseJnlRegisterLine@55(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseActivityLine@1001 : Record 5767);
     BEGIN
     END;
 
@@ -1911,13 +1987,37 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateWhseSourceDocLine@71(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
-    {
-      Fashion WHS
+    END;
 
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-      beterna CLI 26.04.19 Code-Isolierung: FN-Code ausgelagert, OnAfterCreateRegActivHeader_FN eingefügt
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseInternalPickLineModify@86(VAR WhseInternalPickLine@1000 : Record 7334;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseInternalPutAwayLineModify@88(VAR WhseInternalPutAwayLine@1000 : Record 7332;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertRegWhseItemTrkgLineOnAfterCopyFields@67(VAR WhseItemTrackingLine@1000 : Record 6550;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateTempBinContentBufferOnBeforeInsert@66(VAR TempBinContentBuffer@1000 : TEMPORARY Record 7330;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateWhseShptLineOnBeforeWhseShptLineModify@78(VAR WarehouseShipmentLine@1000 : Record 7321;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

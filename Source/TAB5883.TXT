@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                  TESTFIELD("Recording No.",0);
              END;
 
-    CaptionML=[DEU=Inventurbemerkungszeile;
+    CaptionML=[DEU=Bemerkungszeile zu physischem Bestand;
                ENU=Phys. Invt. Comment Line];
     LookupPageID=Page5892;
     DrillDownPageID=Page5892;
@@ -65,6 +65,13 @@
       PhysInvtCommentLine.SETRANGE("Recording No.","Recording No.");
       IF NOT PhysInvtCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,PhysInvtCommentLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR PhysInvtCommentLineRec@1000 : Record 5883;VAR PhysInvtCommentLineFilter@1001 : Record 5883);
+    BEGIN
     END;
 
     BEGIN

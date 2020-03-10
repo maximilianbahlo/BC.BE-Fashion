@@ -2,16 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     TableNo=81;
     OnRun=VAR
-            CustLedgEntry@1001 : Record 21;
-            VendLedgEntry@1002 : Record 25;
             IsHandled@1000 : Boolean;
           BEGIN
             GenJnlLine.COPY(Rec);
@@ -34,107 +32,9 @@
               END;
               CASE AccType OF
                 AccType::Customer:
-                  BEGIN
-                    OK := SelectCustLedgEntry(GenJnlLine);
-                    IF NOT OK THEN
-                      EXIT;
-
-                    CustLedgEntry.RESET;
-                    CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive);
-                    CustLedgEntry.SETRANGE("Customer No.",AccNo);
-                    CustLedgEntry.SETRANGE(Open,TRUE);
-                    CustLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
-                    IF CustLedgEntry.FIND('-') THEN BEGIN
-                      CurrencyCode2 := CustLedgEntry."Currency Code";
-                      IF Amount = 0 THEN BEGIN
-                        REPEAT
-                          PaymentToleranceMgt.DelPmtTolApllnDocNo(GenJnlLine,CustLedgEntry."Document No.");
-                          CheckAgainstApplnCurrency(CurrencyCode2,CustLedgEntry."Currency Code",AccType::Customer,TRUE);
-                          UpdateCustLedgEntry(CustLedgEntry);
-                          IsHandled := FALSE;
-                          OnBeforeFindCustApply(GenJnlLine,CustLedgEntry,Amount,IsHandled);
-                          IF NOT IsHandled THEN
-                            IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(Rec,CustLedgEntry,0,FALSE) AND
-                               (ABS(CustLedgEntry."Amount to Apply") >=
-                                ABS(CustLedgEntry."Remaining Amount" - CustLedgEntry."Remaining Pmt. Disc. Possible"))
-                            THEN
-                              Amount := Amount - (CustLedgEntry."Amount to Apply" - CustLedgEntry."Remaining Pmt. Disc. Possible")
-                            ELSE
-                              Amount := Amount - CustLedgEntry."Amount to Apply";
-                        UNTIL CustLedgEntry.NEXT = 0;
-                        IF ("Bal. Account Type" = "Bal. Account Type"::Customer) OR ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN
-                          Amount := -Amount;
-                        VALIDATE(Amount);
-                      END ELSE
-                        REPEAT
-                          CheckAgainstApplnCurrency(CurrencyCode2,CustLedgEntry."Currency Code",AccType::Customer,TRUE);
-                        UNTIL CustLedgEntry.NEXT = 0;
-                      IF "Currency Code" <> CurrencyCode2 THEN
-                        IF Amount = 0 THEN BEGIN
-                          ConfirmCurrencyUpdate(GenJnlLine,CustLedgEntry."Currency Code");
-                          "Currency Code" := CustLedgEntry."Currency Code"
-                        END ELSE
-                          CheckAgainstApplnCurrency("Currency Code",CustLedgEntry."Currency Code",AccType::Customer,TRUE);
-                      "Applies-to Doc. Type" := 0;
-                      "Applies-to Doc. No." := '';
-                    END ELSE
-                      "Applies-to ID" := '';
-                    MODIFY;
-                    IF Rec.Amount <> 0 THEN
-                      IF NOT PaymentToleranceMgt.PmtTolGenJnl(GenJnlLine) THEN
-                        EXIT;
-                  END;
+                  ApplyCustomerLedgerEntry(GenJnlLine);
                 AccType::Vendor:
-                  BEGIN
-                    OK := SelectVendLedgEntry(GenJnlLine);
-                    IF NOT OK THEN
-                      EXIT;
-
-                    VendLedgEntry.RESET;
-                    VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
-                    VendLedgEntry.SETRANGE("Vendor No.",AccNo);
-                    VendLedgEntry.SETRANGE(Open,TRUE);
-                    VendLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
-                    IF VendLedgEntry.FIND('-') THEN BEGIN
-                      CurrencyCode2 := VendLedgEntry."Currency Code";
-                      IF Amount = 0 THEN BEGIN
-                        REPEAT
-                          PaymentToleranceMgt.DelPmtTolApllnDocNo(GenJnlLine,VendLedgEntry."Document No.");
-                          CheckAgainstApplnCurrency(CurrencyCode2,VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
-                          UpdateVendLedgEntry(VendLedgEntry);
-                          IsHandled := FALSE;
-                          OnBeforeFindVendApply(GenJnlLine,VendLedgEntry,Amount,IsHandled);
-                          IF NOT IsHandled THEN
-                            IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(Rec,VendLedgEntry,0,FALSE) AND
-                               (ABS(VendLedgEntry."Amount to Apply") >=
-                                ABS(VendLedgEntry."Remaining Amount" - VendLedgEntry."Remaining Pmt. Disc. Possible"))
-                            THEN
-                              Amount := Amount - (VendLedgEntry."Amount to Apply" - VendLedgEntry."Remaining Pmt. Disc. Possible")
-                            ELSE
-                              Amount := Amount - VendLedgEntry."Amount to Apply";
-                        UNTIL VendLedgEntry.NEXT = 0;
-                        IF ("Bal. Account Type" = "Bal. Account Type"::Customer) OR ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN
-                          Amount := -Amount;
-                        VALIDATE(Amount);
-                      END ELSE
-                        REPEAT
-                          CheckAgainstApplnCurrency(CurrencyCode2,VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
-                        UNTIL VendLedgEntry.NEXT = 0;
-                      IF "Currency Code" <> CurrencyCode2 THEN
-                        IF Amount = 0 THEN BEGIN
-                          ConfirmCurrencyUpdate(GenJnlLine,VendLedgEntry."Currency Code");
-                          "Currency Code" := VendLedgEntry."Currency Code"
-                        END ELSE
-                          CheckAgainstApplnCurrency("Currency Code",VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
-                      "Applies-to Doc. Type" := 0;
-                      "Applies-to Doc. No." := '';
-                    END ELSE
-                      "Applies-to ID" := '';
-                    MODIFY;
-                    IF Rec.Amount <> 0 THEN
-                      IF NOT PaymentToleranceMgt.PmtTolGenJnl(GenJnlLine) THEN
-                        EXIT;
-                  END;
+                  ApplyVendorLedgerEntry(GenJnlLine);
                 AccType::Employee:
                   ApplyEmployeeLedgerEntry(GenJnlLine);
                 ELSE
@@ -165,7 +65,7 @@
       PaymentToleranceMgt@1007 : Codeunit 426;
       AccNo@1016 : Code[20];
       CurrencyCode2@1017 : Code[10];
-      OK@1018 : Boolean;
+      EntrySelected@1018 : Boolean;
       AccType@1019 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
 
     LOCAL PROCEDURE SelectCustLedgEntry@8(VAR GenJnlLine@1000 : Record 81) Selected : Boolean;
@@ -174,6 +74,7 @@
       ApplyCustEntries@1001 : Page 232;
       IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
       OnBeforeSelectCustLedgEntry(GenJnlLine,AccNo,Selected,IsHandled);
       IF IsHandled THEN
         EXIT(Selected);
@@ -182,6 +83,7 @@
         CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive);
         CustLedgEntry.SETRANGE("Customer No.",AccNo);
         CustLedgEntry.SETRANGE(Open,TRUE);
+        OnSelectCustLedgEntryOnAfterSetFilters(CustLedgEntry,GenJnlLine);
         IF "Applies-to ID" = '' THEN
           "Applies-to ID" := "Document No.";
         IF "Applies-to ID" = '' THEN
@@ -195,6 +97,8 @@
         Selected := ApplyCustEntries.RUNMODAL = ACTION::LookupOK;
         CLEAR(ApplyCustEntries);
       END;
+
+      OnAfterSelectCustLedgEntry(GenJnlLine,AccNo,Selected);
     END;
 
     LOCAL PROCEDURE SelectVendLedgEntry@9(VAR GenJnlLine@1000 : Record 81) Selected : Boolean;
@@ -203,6 +107,7 @@
       ApplyVendEntries@1001 : Page 233;
       IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
       OnBeforeSelectVendLedgEntry(GenJnlLine,AccNo,Selected,IsHandled);
       IF IsHandled THEN
         EXIT(Selected);
@@ -211,6 +116,7 @@
         VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
         VendLedgEntry.SETRANGE("Vendor No.",AccNo);
         VendLedgEntry.SETRANGE(Open,TRUE);
+        OnSelectVendLedgEntryOnAfterSetFilters(VendLedgEntry,GenJnlLine);
         IF "Applies-to ID" = '' THEN
           "Applies-to ID" := "Document No.";
         IF "Applies-to ID" = '' THEN
@@ -224,17 +130,26 @@
         Selected := ApplyVendEntries.RUNMODAL = ACTION::LookupOK;
         CLEAR(ApplyVendEntries);
       END;
+
+      OnAfterSelectVendLedgEntry(GenJnlLine,AccNo,Selected);
     END;
 
-    LOCAL PROCEDURE SelectEmplLedgEntry@10(VAR GenJnlLine@1000 : Record 81) OK : Boolean;
+    LOCAL PROCEDURE SelectEmplLedgEntry@10(VAR GenJnlLine@1000 : Record 81) Selected : Boolean;
     VAR
       EmplLedgEntry@1002 : Record 5222;
       ApplyEmplEntries@1001 : Page 234;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSelectEmplLedgEntry(GenJnlLine,AccNo,Selected,IsHandled);
+      IF IsHandled THEN
+        EXIT(Selected);
+
       WITH GenJnlLine DO BEGIN
         EmplLedgEntry.SETCURRENTKEY("Employee No.",Open,Positive);
         EmplLedgEntry.SETRANGE("Employee No.",AccNo);
         EmplLedgEntry.SETRANGE(Open,TRUE);
+        OnSelectEmplLedgEntryOnAfterSetFilters(EmplLedgEntry,GenJnlLine);
         IF "Applies-to ID" = '' THEN
           "Applies-to ID" := "Document No.";
         IF "Applies-to ID" = '' THEN
@@ -245,9 +160,11 @@
         ApplyEmplEntries.SETRECORD(EmplLedgEntry);
         ApplyEmplEntries.SETTABLEVIEW(EmplLedgEntry);
         ApplyEmplEntries.LOOKUPMODE(TRUE);
-        OK := ApplyEmplEntries.RUNMODAL = ACTION::LookupOK;
+        Selected := ApplyEmplEntries.RUNMODAL = ACTION::LookupOK;
         CLEAR(ApplyEmplEntries);
       END;
+
+      OnAfterSelectEmplLedgEntry(GenJnlLine,AccNo,Selected);
     END;
 
     LOCAL PROCEDURE UpdateCustLedgEntry@6(VAR CustLedgEntry@1000 : Record 21);
@@ -379,13 +296,131 @@
         END;
     END;
 
+    LOCAL PROCEDURE ApplyCustomerLedgerEntry@21(VAR GenJnlLine@1000 : Record 81);
+    VAR
+      CustLedgEntry@1001 : Record 21;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        EntrySelected := SelectCustLedgEntry(GenJnlLine);
+        IF NOT EntrySelected THEN
+          EXIT;
+
+        CustLedgEntry.RESET;
+        CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive);
+        CustLedgEntry.SETRANGE("Customer No.",AccNo);
+        CustLedgEntry.SETRANGE(Open,TRUE);
+        CustLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+        OnAfterCustLedgEntrySetFilters(CustLedgEntry,GenJnlLine,AccNo);
+        IF CustLedgEntry.FIND('-') THEN BEGIN
+          CurrencyCode2 := CustLedgEntry."Currency Code";
+          IF Amount = 0 THEN BEGIN
+            REPEAT
+              PaymentToleranceMgt.DelPmtTolApllnDocNo(GenJnlLine,CustLedgEntry."Document No.");
+              OnApplyCustomerLedgerEntryOnBeforeCheckAgainstApplnCurrency(GenJnlLine,CustLedgEntry);
+              CheckAgainstApplnCurrency(CurrencyCode2,CustLedgEntry."Currency Code",AccType::Customer,TRUE);
+              UpdateCustLedgEntry(CustLedgEntry);
+              IsHandled := FALSE;
+              OnBeforeFindCustApply(GenJnlLine,CustLedgEntry,Amount,IsHandled);
+              IF NOT IsHandled THEN
+                IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(GenJnlLine,CustLedgEntry,0,FALSE) AND
+                   (ABS(CustLedgEntry."Amount to Apply") >=
+                    ABS(CustLedgEntry."Remaining Amount" - CustLedgEntry."Remaining Pmt. Disc. Possible"))
+                THEN
+                  Amount := Amount - (CustLedgEntry."Amount to Apply" - CustLedgEntry."Remaining Pmt. Disc. Possible")
+                ELSE
+                  Amount := Amount - CustLedgEntry."Amount to Apply";
+            UNTIL CustLedgEntry.NEXT = 0;
+            IF ("Bal. Account Type" = "Bal. Account Type"::Customer) OR ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN
+              Amount := -Amount;
+            VALIDATE(Amount);
+          END ELSE
+            REPEAT
+              CheckAgainstApplnCurrency(CurrencyCode2,CustLedgEntry."Currency Code",AccType::Customer,TRUE);
+            UNTIL CustLedgEntry.NEXT = 0;
+          IF "Currency Code" <> CurrencyCode2 THEN
+            IF Amount = 0 THEN BEGIN
+              ConfirmCurrencyUpdate(GenJnlLine,CustLedgEntry."Currency Code");
+              "Currency Code" := CustLedgEntry."Currency Code"
+            END ELSE
+              CheckAgainstApplnCurrency("Currency Code",CustLedgEntry."Currency Code",AccType::Customer,TRUE);
+          "Applies-to Doc. Type" := 0;
+          "Applies-to Doc. No." := '';
+        END ELSE
+          "Applies-to ID" := '';
+        IF MODIFY THEN;
+        IF Amount <> 0 THEN
+          IF NOT PaymentToleranceMgt.PmtTolGenJnl(GenJnlLine) THEN
+            EXIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE ApplyVendorLedgerEntry@24(VAR GenJnlLine@1000 : Record 81);
+    VAR
+      VendLedgEntry@1001 : Record 25;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        EntrySelected := SelectVendLedgEntry(GenJnlLine);
+        IF NOT EntrySelected THEN
+          EXIT;
+
+        VendLedgEntry.RESET;
+        VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
+        VendLedgEntry.SETRANGE("Vendor No.",AccNo);
+        VendLedgEntry.SETRANGE(Open,TRUE);
+        VendLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+        OnAfterVendLedgEntrySetFilters(VendLedgEntry,GenJnlLine,AccNo);
+        IF VendLedgEntry.FIND('-') THEN BEGIN
+          CurrencyCode2 := VendLedgEntry."Currency Code";
+          IF Amount = 0 THEN BEGIN
+            REPEAT
+              PaymentToleranceMgt.DelPmtTolApllnDocNo(GenJnlLine,VendLedgEntry."Document No.");
+              OnApplyVendorLedgerEntryOnBeforeCheckAgainstApplnCurrency(GenJnlLine,VendLedgEntry);
+              CheckAgainstApplnCurrency(CurrencyCode2,VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
+              UpdateVendLedgEntry(VendLedgEntry);
+              IsHandled := FALSE;
+              OnBeforeFindVendApply(GenJnlLine,VendLedgEntry,Amount,IsHandled);
+              IF NOT IsHandled THEN
+                IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(GenJnlLine,VendLedgEntry,0,FALSE) AND
+                   (ABS(VendLedgEntry."Amount to Apply") >=
+                    ABS(VendLedgEntry."Remaining Amount" - VendLedgEntry."Remaining Pmt. Disc. Possible"))
+                THEN
+                  Amount := Amount - (VendLedgEntry."Amount to Apply" - VendLedgEntry."Remaining Pmt. Disc. Possible")
+                ELSE
+                  Amount := Amount - VendLedgEntry."Amount to Apply";
+            UNTIL VendLedgEntry.NEXT = 0;
+            IF ("Bal. Account Type" = "Bal. Account Type"::Customer) OR ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN
+              Amount := -Amount;
+            VALIDATE(Amount);
+          END ELSE
+            REPEAT
+              CheckAgainstApplnCurrency(CurrencyCode2,VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
+            UNTIL VendLedgEntry.NEXT = 0;
+          IF "Currency Code" <> CurrencyCode2 THEN
+            IF Amount = 0 THEN BEGIN
+              ConfirmCurrencyUpdate(GenJnlLine,VendLedgEntry."Currency Code");
+              "Currency Code" := VendLedgEntry."Currency Code"
+            END ELSE
+              CheckAgainstApplnCurrency("Currency Code",VendLedgEntry."Currency Code",AccType::Vendor,TRUE);
+          "Applies-to Doc. Type" := 0;
+          "Applies-to Doc. No." := '';
+        END ELSE
+          "Applies-to ID" := '';
+        IF MODIFY THEN;
+        IF Amount <> 0 THEN
+          IF NOT PaymentToleranceMgt.PmtTolGenJnl(GenJnlLine) THEN
+            EXIT;
+      END;
+    END;
+
     LOCAL PROCEDURE ApplyEmployeeLedgerEntry@3(VAR GenJnlLine@1000 : Record 81);
     VAR
       EmplLedgEntry@1002 : Record 5222;
     BEGIN
       WITH GenJnlLine DO BEGIN
-        OK := SelectEmplLedgEntry(GenJnlLine);
-        IF NOT OK THEN
+        EntrySelected := SelectEmplLedgEntry(GenJnlLine);
+        IF NOT EntrySelected THEN
           EXIT;
 
         EmplLedgEntry.RESET;
@@ -396,6 +431,7 @@
         IF EmplLedgEntry.FIND('-') THEN BEGIN
           IF Amount = 0 THEN BEGIN
             REPEAT
+              OnApplyEmployeeLedgerEntryOnBeforeUpdateAmount(GenJnlLine,EmplLedgEntry);
               Amount := Amount - EmplLedgEntry."Amount to Apply";
             UNTIL EmplLedgEntry.NEXT = 0;
             IF ("Bal. Account Type" = "Bal. Account Type"::Customer) OR
@@ -411,6 +447,8 @@
           "Applies-to ID" := '';
         IF MODIFY THEN;
       END;
+
+      OnAfterApplyEmployeeLedgerEntry(GenJnlLine,EmplLedgEntry);
     END;
 
     LOCAL PROCEDURE ConfirmCurrencyUpdate@12(GenJournalLine@1000 : Record 81;CurrencyCode@1001 : Code[10]);
@@ -425,8 +463,58 @@
         ERROR(UpdateInterruptedErr);
     END;
 
+    PROCEDURE GetEntrySelected@35() : Boolean;
+    BEGIN
+      EXIT(EntrySelected);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterRun@5(VAR GenJnlLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCustLedgEntrySetFilters@26(VAR CustLedgerEntry@1000 : Record 21;GenJournalLine@1001 : Record 81;AccNo@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterVendLedgEntrySetFilters@28(VAR VendorLedgerEntry@1000 : Record 25;GenJournalLine@1001 : Record 81;AccNo@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApplyEmployeeLedgerEntry@17(VAR GenJournalLine@1000 : Record 81;EmployeeLedgerEntry@1001 : Record 5222);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSelectCustLedgEntry@27(VAR GenJournalLine@1000 : Record 81;VAR AccNo@1001 : Code[20];VAR Selected@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSelectEmplLedgEntry@29(VAR GenJournalLine@1000 : Record 81;VAR AccNo@1001 : Code[20];VAR Selected@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSelectVendLedgEntry@30(VAR GenJournalLine@1000 : Record 81;VAR AccNo@1001 : Code[20];VAR Selected@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyCustomerLedgerEntryOnBeforeCheckAgainstApplnCurrency@23(VAR GenJournalLine@1000 : Record 81;CustLedgerEntry@1001 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyVendorLedgerEntryOnBeforeCheckAgainstApplnCurrency@25(VAR GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyEmployeeLedgerEntryOnBeforeUpdateAmount@15(VAR GenJournalLine@1000 : Record 81;EmployeeLedgerEntry@1001 : Record 5222);
     BEGIN
     END;
 
@@ -451,7 +539,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSelectEmplLedgEntry@14(VAR GenJournalLine@1000 : Record 81;VAR AccNo@1001 : Code[20];VAR Selected@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeSelectVendLedgEntry@13(VAR GenJournalLine@1000 : Record 81;VAR AccNo@1001 : Code[20];VAR Selected@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSelectCustLedgEntryOnAfterSetFilters@16(VAR CustLedgerEntry@1000 : Record 21;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSelectEmplLedgEntryOnAfterSetFilters@22(VAR EmployeeLedgerEntry@1000 : Record 5222;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSelectVendLedgEntryOnAfterSetFilters@20(VAR VendorLedgerEntry@1000 : Record 25;GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                          QtyCrossDockedAllUOMBase);
                        QtyCrossDockedUOM := 0;
                        IF  "Qty. per Unit of Measure" <> 0 THEN
-                         QtyCrossDockedUOM := ROUND(QtyCrossDockedUOMBase / "Qty. per Unit of Measure",0.00001);
+                         QtyCrossDockedUOM := ROUND(QtyCrossDockedUOMBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                      END;
 
     OnDeleteRecord=BEGIN
@@ -536,6 +536,7 @@
     VAR
       WMSMgt@1001 : Codeunit 7302;
       CrossDockMgt@1009 : Codeunit 5780;
+      UOMMgt@1011 : Codeunit 5402;
       CurrentWkshTemplateName@1002 : Code[10];
       CurrentWkshName@1005 : Code[10];
       CurrentLocationCode@1003 : Code[10];

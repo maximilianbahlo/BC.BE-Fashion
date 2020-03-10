@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -123,9 +123,9 @@
       IF NOT JnlSelected THEN
         ERROR('');
 
-      IntrastatJnlBatch.FILTERGROUP(2);
-      IntrastatJnlBatch.SETRANGE("Journal Template Name",IntraJnlTemplate.Name);
       IntrastatJnlBatch.FILTERGROUP(0);
+      IntrastatJnlBatch.SETRANGE("Journal Template Name",IntraJnlTemplate.Name);
+      IntrastatJnlBatch.FILTERGROUP(2);
     END;
 
     LOCAL PROCEDURE CheckTemplateName@3(CurrentJnlTemplateName@1000 : Code[10];VAR CurrentJnlBatchName@1001 : Code[10]);

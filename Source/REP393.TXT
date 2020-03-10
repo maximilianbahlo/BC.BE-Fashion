@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -32,9 +32,10 @@
                      IF ConfirmManagement.ConfirmProcessUI(Text024,TRUE) THEN
                        PAGE.RUNMODAL(0,VendorLedgEntryTemp);
 
-                   IF NOT TempErrorMessage.ISEMPTY THEN
-                     IF ConfirmManagement.ConfirmProcessUI(ReviewNotSuggestedLinesQst,TRUE) THEN
-                       TempErrorMessage.ShowErrorMessages(FALSE);
+                   IF CheckOtherJournalBatches THEN
+                     IF NOT TempErrorMessage.ISEMPTY THEN
+                       IF ConfirmManagement.ConfirmProcessUI(ReviewNotSuggestedLinesQst,TRUE) THEN
+                         TempErrorMessage.ShowErrorMessages(FALSE);
                  END;
 
   }
@@ -596,6 +597,8 @@
     END;
 
     LOCAL PROCEDURE GetVendLedgEntries@13(Positive@1000 : Boolean;Future@1001 : Boolean);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       VendLedgEntry.RESET;
       VendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive,"Due Date");
@@ -618,13 +621,15 @@
 
       IF VendLedgEntry.FINDSET THEN
         REPEAT
-          SaveAmount;
-          IF VendLedgEntry."Accepted Pmt. Disc. Tolerance" OR
-             (VendLedgEntry."Accepted Payment Tolerance" <> 0)
-          THEN BEGIN
-            VendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
-            VendLedgEntry."Accepted Payment Tolerance" := 0;
-            CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+          IsHandled := FALSE;
+          OnGetVendLedgEntriesOnBeforeLoop(VendLedgEntry,PostingDate,LastDueDateToPayReq,Future,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            SaveAmount;
+            IF VendLedgEntry."Accepted Pmt. Disc. Tolerance" OR (VendLedgEntry."Accepted Payment Tolerance" <> 0) THEN BEGIN
+              VendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
+              VendLedgEntry."Accepted Payment Tolerance" := 0;
+              CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+            END;
           END;
         UNTIL VendLedgEntry.NEXT = 0;
     END;
@@ -712,8 +717,8 @@
     VAR
       GenJnlLine1@1010 : Record 81;
       DimBuf@1002 : Record 360;
-      Vendor@1001 : Record 23;
       RemainingAmtAvailable@1008 : Decimal;
+      HandledEntry@1000 : Boolean;
     BEGIN
       TempPaymentBuffer.RESET;
       TempPaymentBuffer.DELETEALL;
@@ -734,7 +739,9 @@
           REPEAT
             VendLedgEntry.GET(PayableVendLedgEntry."Vendor Ledg. Entry No.");
             SetPostingDate(GenJnlLine1,VendLedgEntry."Due Date",PostingDate);
-            IF VendLedgEntry."Posting Date" <= GenJnlLine1."Posting Date" THEN BEGIN
+            HandledEntry := VendLedgEntry."Posting Date" <= GenJnlLine1."Posting Date";
+            OnBeforeHandledVendLedgEntry(VendLedgEntry,GenJnlLine1,HandledEntry);
+            IF HandledEntry THEN BEGIN
               TempPaymentBuffer."Vendor No." := VendLedgEntry."Vendor No.";
               TempPaymentBuffer."Currency Code" := VendLedgEntry."Currency Code";
               TempPaymentBuffer."Payment Method Code" := VendLedgEntry."Payment Method Code";
@@ -748,21 +755,21 @@
 
               VendLedgEntry.CALCFIELDS("Remaining Amount");
 
-              IF SummarizePerVend THEN BEGIN
-                TempPaymentBuffer."Vendor Ledg. Entry No." := 0;
-                IF TempPaymentBuffer.FIND THEN BEGIN
-                  TempPaymentBuffer.Amount := TempPaymentBuffer.Amount + PayableVendLedgEntry.Amount;
-                  TempPaymentBuffer.MODIFY;
+              IF IsNotAppliedEntry(GenJnlLine,VendLedgEntry) THEN
+                IF SummarizePerVend THEN BEGIN
+                  TempPaymentBuffer."Vendor Ledg. Entry No." := 0;
+                  IF TempPaymentBuffer.FIND THEN BEGIN
+                    TempPaymentBuffer.Amount := TempPaymentBuffer.Amount + PayableVendLedgEntry.Amount;
+                    TempPaymentBuffer.MODIFY;
+                  END ELSE BEGIN
+                    TempPaymentBuffer."Document No." := NextDocNo;
+                    NextDocNo := INCSTR(NextDocNo);
+                    TempPaymentBuffer.Amount := PayableVendLedgEntry.Amount;
+                    Window2.UPDATE(1,VendLedgEntry."Vendor No.");
+                    TempPaymentBuffer.INSERT;
+                  END;
+                  VendLedgEntry."Applies-to ID" := TempPaymentBuffer."Document No.";
                 END ELSE BEGIN
-                  TempPaymentBuffer."Document No." := NextDocNo;
-                  NextDocNo := INCSTR(NextDocNo);
-                  TempPaymentBuffer.Amount := PayableVendLedgEntry.Amount;
-                  Window2.UPDATE(1,VendLedgEntry."Vendor No.");
-                  TempPaymentBuffer.INSERT;
-                END;
-                VendLedgEntry."Applies-to ID" := TempPaymentBuffer."Document No.";
-              END ELSE
-                IF NOT IsEntryAlreadyApplied(GenJnlLine,VendLedgEntry) THEN BEGIN
                   TempPaymentBuffer."Vendor Ledg. Entry Doc. Type" := VendLedgEntry."Document Type";
                   TempPaymentBuffer."Vendor Ledg. Entry Doc. No." := VendLedgEntry."Document No.";
                   TempPaymentBuffer."Global Dimension 1 Code" := VendLedgEntry."Global Dimension 1 Code";
@@ -798,74 +805,79 @@
         "Vendor Ledg. Entry Doc. Type",'<>%1&<>%2',TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Refund,
         TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Payment);
 
-      CollectExistingPaymentLines;
-
       IF TempPaymentBuffer.FIND('-') THEN
         REPEAT
-          WITH GenJnlLine DO BEGIN
-            INIT;
-            Window2.UPDATE(1,TempPaymentBuffer."Vendor No.");
-            LastLineNo := LastLineNo + 10000;
-            "Line No." := LastLineNo;
-            "Document Type" := "Document Type"::Payment;
-            "Posting No. Series" := GenJnlBatch."Posting No. Series";
-            IF SummarizePerVend THEN
-              "Document No." := TempPaymentBuffer."Document No."
-            ELSE
-              IF DocNoPerLine THEN BEGIN
-                IF TempPaymentBuffer.Amount < 0 THEN
-                  "Document Type" := "Document Type"::Refund;
-
-                "Document No." := NextDocNo;
-                NextDocNo := INCSTR(NextDocNo);
-              END ELSE
-                IF (TempPaymentBuffer."Vendor No." = OldTempPaymentBuffer."Vendor No.") AND
-                   (TempPaymentBuffer."Currency Code" = OldTempPaymentBuffer."Currency Code")
-                THEN
-                  "Document No." := OldTempPaymentBuffer."Document No."
-                ELSE BEGIN
-                  "Document No." := NextDocNo;
-                  NextDocNo := INCSTR(NextDocNo);
-                  OldTempPaymentBuffer := TempPaymentBuffer;
-                  OldTempPaymentBuffer."Document No." := "Document No.";
-                END;
-            "Account Type" := "Account Type"::Vendor;
-            SetHideValidation(TRUE);
-            ShowPostingDateWarning := ShowPostingDateWarning OR
-              SetPostingDate(GenJnlLine,GetApplDueDate(TempPaymentBuffer."Vendor Ledg. Entry No."),PostingDate);
-            VALIDATE("Account No.",TempPaymentBuffer."Vendor No.");
-            Vendor.GET(TempPaymentBuffer."Vendor No.");
-            IF (Vendor."Pay-to Vendor No." <> '') AND (Vendor."Pay-to Vendor No." <> "Account No.") THEN
-              MESSAGE(Text025,Vendor.TABLECAPTION,Vendor."No.",Vendor.FIELDCAPTION("Pay-to Vendor No."),
-                Vendor."Pay-to Vendor No.");
-            "Bal. Account Type" := BalAccType;
-            VALIDATE("Bal. Account No.",BalAccNo);
-            VALIDATE("Currency Code",TempPaymentBuffer."Currency Code");
-            "Message to Recipient" := GetMessageToRecipient(SummarizePerVend);
-            "Bank Payment Type" := BankPmtType;
-            IF SummarizePerVend THEN
-              "Applies-to ID" := "Document No.";
-            Description := Vendor.Name;
-            "Source Line No." := TempPaymentBuffer."Vendor Ledg. Entry No.";
-            "Shortcut Dimension 1 Code" := TempPaymentBuffer."Global Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := TempPaymentBuffer."Global Dimension 2 Code";
-            "Dimension Set ID" := TempPaymentBuffer."Dimension Set ID";
-            "Source Code" := GenJnlTemplate."Source Code";
-            "Reason Code" := GenJnlBatch."Reason Code";
-            VALIDATE(Amount,TempPaymentBuffer.Amount);
-            "Applies-to Doc. Type" := TempPaymentBuffer."Vendor Ledg. Entry Doc. Type";
-            "Applies-to Doc. No." := TempPaymentBuffer."Vendor Ledg. Entry Doc. No.";
-            "Payment Method Code" := TempPaymentBuffer."Payment Method Code";
-            "Creditor No." := TempPaymentBuffer."Creditor No.";
-            "Payment Reference" := TempPaymentBuffer."Payment Reference";
-            "Exported to Payment File" := TempPaymentBuffer."Exported to Payment File";
-            "Applies-to Ext. Doc. No." := TempPaymentBuffer."Applies-to Ext. Doc. No.";
-            OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer(GenJnlLine,TempPaymentBuffer);
-            UpdateDimensions(GenJnlLine);
-            INSERT;
-            GenJnlLineInserted := TRUE;
-          END;
+          InsertGenJournalLine;
         UNTIL TempPaymentBuffer.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE InsertGenJournalLine@27();
+    VAR
+      Vendor@1000 : Record 23;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        INIT;
+        Window2.UPDATE(1,TempPaymentBuffer."Vendor No.");
+        LastLineNo := LastLineNo + 10000;
+        "Line No." := LastLineNo;
+        "Document Type" := "Document Type"::Payment;
+        "Posting No. Series" := GenJnlBatch."Posting No. Series";
+        IF SummarizePerVend THEN
+          "Document No." := TempPaymentBuffer."Document No."
+        ELSE
+          IF DocNoPerLine THEN BEGIN
+            IF TempPaymentBuffer.Amount < 0 THEN
+              "Document Type" := "Document Type"::Refund;
+
+            "Document No." := NextDocNo;
+            NextDocNo := INCSTR(NextDocNo);
+          END ELSE
+            IF (TempPaymentBuffer."Vendor No." = OldTempPaymentBuffer."Vendor No.") AND
+               (TempPaymentBuffer."Currency Code" = OldTempPaymentBuffer."Currency Code")
+            THEN
+              "Document No." := OldTempPaymentBuffer."Document No."
+            ELSE BEGIN
+              "Document No." := NextDocNo;
+              NextDocNo := INCSTR(NextDocNo);
+              OldTempPaymentBuffer := TempPaymentBuffer;
+              OldTempPaymentBuffer."Document No." := "Document No.";
+            END;
+        "Account Type" := "Account Type"::Vendor;
+        SetHideValidation(TRUE);
+        ShowPostingDateWarning := ShowPostingDateWarning OR
+          SetPostingDate(GenJnlLine,GetApplDueDate(TempPaymentBuffer."Vendor Ledg. Entry No."),PostingDate);
+        VALIDATE("Account No.",TempPaymentBuffer."Vendor No.");
+        Vendor.GET(TempPaymentBuffer."Vendor No.");
+        IF (Vendor."Pay-to Vendor No." <> '') AND (Vendor."Pay-to Vendor No." <> "Account No.") THEN
+          MESSAGE(Text025,Vendor.TABLECAPTION,Vendor."No.",Vendor.FIELDCAPTION("Pay-to Vendor No."),
+            Vendor."Pay-to Vendor No.");
+        "Bal. Account Type" := BalAccType;
+        VALIDATE("Bal. Account No.",BalAccNo);
+        VALIDATE("Currency Code",TempPaymentBuffer."Currency Code");
+        "Message to Recipient" := GetMessageToRecipient(SummarizePerVend);
+        "Bank Payment Type" := BankPmtType;
+        IF SummarizePerVend THEN
+          "Applies-to ID" := "Document No.";
+        Description := Vendor.Name;
+        "Source Line No." := TempPaymentBuffer."Vendor Ledg. Entry No.";
+        "Shortcut Dimension 1 Code" := TempPaymentBuffer."Global Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := TempPaymentBuffer."Global Dimension 2 Code";
+        "Dimension Set ID" := TempPaymentBuffer."Dimension Set ID";
+        "Source Code" := GenJnlTemplate."Source Code";
+        "Reason Code" := GenJnlBatch."Reason Code";
+        VALIDATE(Amount,TempPaymentBuffer.Amount);
+        "Applies-to Doc. Type" := TempPaymentBuffer."Vendor Ledg. Entry Doc. Type";
+        "Applies-to Doc. No." := TempPaymentBuffer."Vendor Ledg. Entry Doc. No.";
+        "Payment Method Code" := TempPaymentBuffer."Payment Method Code";
+        "Creditor No." := TempPaymentBuffer."Creditor No.";
+        "Payment Reference" := TempPaymentBuffer."Payment Reference";
+        "Exported to Payment File" := TempPaymentBuffer."Exported to Payment File";
+        "Applies-to Ext. Doc. No." := TempPaymentBuffer."Applies-to Ext. Doc. No.";
+        OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer(GenJnlLine,TempPaymentBuffer);
+        UpdateDimensions(GenJnlLine);
+        INSERT;
+        GenJnlLineInserted := TRUE;
+      END;
     END;
 
     LOCAL PROCEDURE UpdateDimensions@17(VAR GenJnlLine@1005 : Record 81);
@@ -1118,17 +1130,69 @@
       END;
     END;
 
-    LOCAL PROCEDURE IsEntryAlreadyApplied@19(GenJnlLine3@1000 : Record 81;VendLedgEntry2@1001 : Record 25) : Boolean;
-    VAR
-      GenJnlLine4@1002 : Record 81;
+    LOCAL PROCEDURE IsNotAppliedEntry@19(GenJournalLine@1001 : Record 81;VendorLedgerEntry@1000 : Record 25) : Boolean;
     BEGIN
-      GenJnlLine4.SETRANGE("Journal Template Name",GenJnlLine3."Journal Template Name");
-      GenJnlLine4.SETRANGE("Journal Batch Name",GenJnlLine3."Journal Batch Name");
-      GenJnlLine4.SETRANGE("Account Type",GenJnlLine4."Account Type"::Vendor);
-      GenJnlLine4.SETRANGE("Account No.",VendLedgEntry2."Vendor No.");
-      GenJnlLine4.SETRANGE("Applies-to Doc. Type",VendLedgEntry2."Document Type");
-      GenJnlLine4.SETRANGE("Applies-to Doc. No.",VendLedgEntry2."Document No.");
-      EXIT(NOT GenJnlLine4.ISEMPTY);
+      EXIT(
+        IsNotAppliedToCurrentBatchLine(GenJournalLine,VendorLedgerEntry) AND
+        IsNotAppliedToOtherBatchLine(GenJournalLine,VendorLedgerEntry));
+    END;
+
+    LOCAL PROCEDURE IsNotAppliedToCurrentBatchLine@30(GenJournalLine@1001 : Record 81;VendorLedgerEntry@1000 : Record 25) : Boolean;
+    VAR
+      PaymentGenJournalLine@1002 : Record 81;
+    BEGIN
+      WITH PaymentGenJournalLine DO BEGIN
+        SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+        SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+        SETRANGE("Account Type",GenJournalLine."Account Type"::Vendor);
+        SETRANGE("Account No.",VendorLedgerEntry."Vendor No.");
+        SETRANGE("Applies-to Doc. Type",VendorLedgerEntry."Document Type");
+        SETRANGE("Applies-to Doc. No.",VendorLedgerEntry."Document No.");
+        EXIT(ISEMPTY);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsNotAppliedToOtherBatchLine@25(GenJournalLine@1002 : Record 81;VendorLedgerEntry@1001 : Record 25) : Boolean;
+    VAR
+      PaymentGenJournalLine@1000 : Record 81;
+    BEGIN
+      IF NOT CheckOtherJournalBatches THEN
+        EXIT(TRUE);
+
+      WITH PaymentGenJournalLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::Payment);
+        SETRANGE("Account Type","Account Type"::Vendor);
+        SETRANGE("Account No.",VendorLedgerEntry."Vendor No.");
+        SETRANGE("Applies-to Doc. Type",VendorLedgerEntry."Document Type");
+        SETRANGE("Applies-to Doc. No.",VendorLedgerEntry."Document No.");
+        IF ISEMPTY THEN
+          EXIT(TRUE);
+
+        IF FINDSET THEN BEGIN
+          REPEAT
+            IF ("Journal Batch Name" <> GenJournalLine."Journal Batch Name") OR
+               ("Journal Template Name" <> GenJournalLine."Journal Template Name")
+            THEN
+              LogNotSuggestedPaymentMessage(PaymentGenJournalLine);
+          UNTIL NEXT = 0;
+          EXIT(TempErrorMessage.ISEMPTY);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE LogNotSuggestedPaymentMessage@26(GenJournalLine@1000 : Record 81);
+    BEGIN
+      TempErrorMessage.LogMessage(
+        GenJournalLine,GenJournalLine.FIELDNO("Applies-to ID"),
+        TempErrorMessage."Message Type"::Warning,
+        STRSUBSTNO(
+          NotSuggestedPaymentInfoTxt,
+          GenJournalLine.FIELDCAPTION("Journal Template Name"),
+          GenJournalLine."Journal Template Name",
+          GenJournalLine.FIELDCAPTION("Journal Batch Name"),
+          GenJournalLine."Journal Batch Name",
+          GenJournalLine.FIELDCAPTION("Applies-to Doc. No."),
+          GenJournalLine."Applies-to Doc. No."));
     END;
 
     LOCAL PROCEDURE SetDefaults@14();
@@ -1140,53 +1204,23 @@
       END;
     END;
 
-    LOCAL PROCEDURE CollectExistingPaymentLines@20();
-    VAR
-      GenJournalLine@1000 : Record 81;
-      LineFound@1001 : Boolean;
-    BEGIN
-      IF NOT CheckOtherJournalBatches THEN
-        EXIT;
-
-      IF TempPaymentBuffer.FINDSET THEN
-        REPEAT
-          LineFound := FALSE;
-          GenJournalLine.SETRANGE("Document Type",GenJournalLine."Document Type"::Payment);
-          GenJournalLine.SETRANGE("Account Type",GenJournalLine."Account Type"::Vendor);
-          GenJournalLine.SETRANGE("Account No.",TempPaymentBuffer."Vendor No.");
-          GenJournalLine.SETRANGE("Applies-to Doc. Type",TempPaymentBuffer."Vendor Ledg. Entry Doc. Type");
-          GenJournalLine.SETRANGE("Applies-to Doc. No.",TempPaymentBuffer."Vendor Ledg. Entry Doc. No.");
-          IF GenJournalLine.FINDSET THEN
-            REPEAT
-              IF (GenJournalLine."Journal Batch Name" <> GenJnlLine."Journal Batch Name") OR
-                 (GenJournalLine."Journal Template Name" <> GenJnlLine."Journal Template Name")
-              THEN BEGIN
-                TempErrorMessage.LogMessage(
-                  GenJournalLine,GenJournalLine.FIELDNO("Applies-to ID"),
-                  TempErrorMessage."Message Type"::Warning,
-                  STRSUBSTNO(
-                    NotSuggestedPaymentInfoTxt,
-                    GenJournalLine.FIELDCAPTION("Journal Template Name"),
-                    GenJournalLine."Journal Template Name",
-                    GenJournalLine.FIELDCAPTION("Journal Batch Name"),
-                    GenJournalLine."Journal Batch Name",
-                    GenJournalLine.FIELDCAPTION("Applies-to Doc. No."),
-                    GenJournalLine."Applies-to Doc. No."));
-                LineFound := TRUE;
-              END;
-            UNTIL GenJournalLine.NEXT = 0;
-          IF LineFound THEN
-            TempPaymentBuffer.DELETE;
-        UNTIL TempPaymentBuffer.NEXT = 0;
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnUpdateTempBufferFromVendorLedgerEntry@1085(VAR TempPaymentBuffer@1086 : TEMPORARY Record 372;VendorLedgerEntry@1088 : Record 25);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeHandledVendLedgEntry@22(VendorLedgerEntry@1000 : Record 25;GenJournalLine@1001 : Record 81;VAR HandledEntry@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer@1090(VAR GenJournalLine@1091 : Record 81;TempPaymentBuffer@1092 : TEMPORARY Record 372);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetVendLedgEntriesOnBeforeLoop@21(VAR VendorLedgerEntry@1000 : Record 25;PostingDate@1001 : Date;LastDueDateToPayReq@1002 : Date;Future@1003 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -37,8 +37,10 @@
                  IsSaaS := PermissionManager.SoftwareAsAService;
                  IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
                    EXIT;
-                 SetControlVisibility;
                  BalAccName := '';
+                 SetControlVisibility;
+                 SetDimensionsVisibility;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
@@ -50,8 +52,6 @@
                    ERROR('');
                  GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
                  SetControlAppearanceFromBatch;
-
-                 SetDimensionsVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -77,8 +77,6 @@
                            UpdateBalance;
                            EnableApplyEntriesAction;
                            SetControlAppearance;
-
-                           UpdateInfoBox;
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
 
                            IF GenJournalBatch.GET("Journal Template Name","Journal Batch Name") THEN
@@ -201,19 +199,6 @@
                       RunObject=Codeunit 225;
                       Promoted=Yes;
                       Enabled=ApplyEntriesActionEnabled;
-                      Image=ApplyEntries;
-                      PromotedCategory=Process }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP ApplyEntries;
-                      ShortCutKey=Shift+F12;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Erw. Ausgleich;
-                                 ENU=Ext. Application];
-                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
-                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
-                      ApplicationArea=#All;
-                      RunObject=Codeunit 5157803;
-                      Promoted=Yes;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 84      ;2   ;Action    ;
@@ -879,6 +864,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -893,6 +880,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -907,6 +896,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -921,6 +912,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -935,6 +928,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -949,6 +944,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -1096,19 +1093,6 @@
       ApplyEntriesActionEnabled@1021 : Boolean;
       BalanceVisible@19073040 : Boolean INDATASET;
       TotalBalanceVisible@19063333 : Boolean INDATASET;
-      TotalPaymentVisible@19074440 : Boolean INDATASET;
-      RemainAfterPaymentVisible@19042899 : Boolean INDATASET;
-      CustLedgEntry@1150019 : Record 21;
-      Cust@1150020 : Record 18;
-      AgeDays@1150021 : Integer;
-      PaymDiscDays@1150022 : Integer;
-      DueDays@1150023 : Integer;
-      OeRemainAmountFC@1150024 : Decimal;
-      PaymDiscDeductAmount@1150026 : Decimal;
-      RemainAfterPayment@1150027 : Decimal;
-      TotalPayAmount@1150028 : Decimal;
-      PMTDiscount@1150002 : Decimal;
-      AcceptedPaymentTol@1150003 : Decimal;
       OpenApprovalEntriesExistForCurrUser@1012 : Boolean;
       OpenApprovalEntriesExistForCurrUserBatch@1099 : Boolean;
       OpenApprovalEntriesOnJnlBatchExist@1017 : Boolean;
@@ -1138,149 +1122,11 @@
       DimVisible8@1031 : Boolean;
 
     LOCAL PROCEDURE UpdateBalance@1();
-    VAR
-      TempGenJourLine@1150001 : Record 81;
-      TmpLineNo@1150000 : Integer;
     BEGIN
       GenJnlManagement.CalcBalance(
         Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
       BalanceVisible := ShowBalance;
       TotalBalanceVisible := ShowTotalBalance;
-
-      TotalPayAmount := 0;
-      TempGenJourLine.COPY(Rec);
-
-      IF "Line No." = 0 THEN
-        TmpLineNo := xRec."Line No."
-      ELSE
-        TmpLineNo := "Line No.";
-
-      TempGenJourLine.MARKEDONLY(TRUE);
-      IF TempGenJourLine.FIND('-') THEN
-        REPEAT
-          TotalBalance := TotalBalance - TempGenJourLine."Balance (LCY)";
-          IF TempGenJourLine."Line No." <= TmpLineNo THEN
-            Balance := Balance - TempGenJourLine."Balance (LCY)";
-          IF (TempGenJourLine."Document Type" = TempGenJourLine."Document Type"::Payment) AND
-             (TempGenJourLine."Account Type" = TempGenJourLine."Account Type"::Customer)
-          THEN
-            TotalPayAmount := TotalPayAmount - -TempGenJourLine."Amount (LCY)";
-        UNTIL TempGenJourLine.NEXT = 0;
-      TempGenJourLine.MARKEDONLY(FALSE);
-
-      // Reset Display
-      IF NOT TempGenJourLine.FIND('-') THEN BEGIN
-        Balance := 0;
-        TotalBalance := 0;
-      END;
-
-      TempGenJourLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Account Type","Document Type");
-      TempGenJourLine.SETRANGE("Document Type",TempGenJourLine."Document Type"::Payment);
-      TempGenJourLine.SETRANGE("Account Type",TempGenJourLine."Account Type"::Customer);
-      IF TempGenJourLine.CALCSUMS("Amount (LCY)") THEN BEGIN
-        TotalPayAmount := TotalPayAmount + -TempGenJourLine."Amount (LCY)";
-        TotalPaymentVisible := TRUE;
-      END ELSE
-        TotalPaymentVisible := FALSE;
-    END;
-
-    PROCEDURE UpdateInfoBox@1150000();
-    VAR
-      ExchRate@1150000 : Record 330;
-      Currency@1150001 : Record 4;
-    BEGIN
-      AgeDays := 0;
-      PaymDiscDays := 0;
-      DueDays := 0;
-      OeRemainAmountFC := 0;
-      PaymDiscDeductAmount := 0;
-      RemainAfterPayment := 0;
-      PMTDiscount := 0;
-      AcceptedPaymentTol := 0;
-
-      CustLedgEntry.INIT;
-      Cust.INIT;
-
-      IF "Applies-to Doc. No." = '' THEN
-        EXIT;
-      CustLedgEntry.SETCURRENTKEY("Document No.");
-      CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-      CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-      IF NOT CustLedgEntry.FIND('-') THEN
-        EXIT;
-
-      IF Currency.READPERMISSION THEN
-        IF Currency.GET("Currency Code") THEN
-          Currency.InitRoundingPrecision;
-      // Std. Zahlungsbedinungen holen
-      IF NOT Cust.GET(CustLedgEntry."Customer No.") THEN;
-
-      // Calculate Days for Age, Payment Discount
-      IF "Posting Date" > 0D THEN BEGIN
-        IF CustLedgEntry."Posting Date" > 0D THEN
-          AgeDays := "Posting Date" - CustLedgEntry."Posting Date";
-        IF CustLedgEntry."Pmt. Discount Date" > 0D THEN
-          PaymDiscDays := CustLedgEntry."Pmt. Discount Date" - "Posting Date";
-        IF CustLedgEntry."Due Date" > 0D THEN
-          DueDays := CustLedgEntry."Due Date" - "Posting Date";
-      END;
-
-      CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
-      OeRemainAmountFC := CustLedgEntry."Remaining Amount";
-      PMTDiscount :=
-        ExchRate.ExchangeAmtFCYToFCY("Posting Date",CustLedgEntry."Currency Code",
-          "Currency Code",CustLedgEntry."Remaining Pmt. Disc. Possible");
-      PMTDiscount := ROUND(PMTDiscount,Currency."Amount Rounding Precision");
-
-      // calculate FC-amount of open entries and remaining amount
-      IF CustLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
-        OeRemainAmountFC :=
-          ExchRate.ExchangeAmtLCYToFCY("Posting Date","Currency Code",CustLedgEntry."Remaining Amt. (LCY)","Currency Factor");
-        OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
-      END;
-
-      IF (CustLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
-         ((CustLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
-          CustLedgEntry."Accepted Pmt. Disc. Tolerance")
-      THEN BEGIN
-        PaymDiscDeductAmount := CustLedgEntry."Remaining Pmt. Disc. Possible";
-        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
-          PaymDiscDeductAmount :=
-            ExchRate.ExchangeAmtFCYToFCY(
-              "Posting Date",CustLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
-      END;
-      PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
-
-      // Accepted Payment Tolerance
-      AcceptedPaymentTol := CustLedgEntry."Accepted Payment Tolerance";
-      IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
-        AcceptedPaymentTol :=
-          ExchRate.ExchangeAmtFCYToFCY(
-            "Posting Date",CustLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
-      AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
-
-      CASE TRUE OF
-        "Account Type" = "Account Type"::Customer:
-          RemainAfterPayment :=
-            OeRemainAmountFC + Amount - PaymDiscDeductAmount - AcceptedPaymentTol;
-        "Bal. Account Type" = "Bal. Account Type"::Customer:
-          RemainAfterPayment :=
-            OeRemainAmountFC - Amount - PaymDiscDeductAmount - AcceptedPaymentTol;
-      END;
-
-      RemainAfterPaymentVisible := TRUE;
-      IF ("Currency Code" <> CustLedgEntry."Currency Code") AND
-         (("Currency Code" <> '') AND (CustLedgEntry."Currency Code" <> ''))
-      THEN BEGIN
-        RemainAfterPaymentVisible := FALSE;
-        EXIT;
-      END;
-
-      // Pmt. Disc is not applied if entry is not closed
-      IF RemainAfterPayment > 0 THEN BEGIN
-        RemainAfterPayment := RemainAfterPayment + PaymDiscDeductAmount;
-        PaymDiscDeductAmount := 0;
-      END;
     END;
 
     LOCAL PROCEDURE EnableApplyEntriesAction@4();
@@ -1385,17 +1231,12 @@
       CLEAR(DimMgt);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@10(VAR GenJournalLine@1000 : Record 81;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.19   OPplus
-                      - New MenuItem Ext. Application
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

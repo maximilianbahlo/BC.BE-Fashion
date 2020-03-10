@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -92,10 +92,12 @@
       ProdOrderRtngComment.SETRANGE(Date,WORKDATE);
       IF NOT ProdOrderRtngComment.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,ProdOrderRtngComment);
     END;
 
     [External]
-    PROCEDURE Caption@12() : Text[100];
+    PROCEDURE Caption@12() : Text;
     VAR
       ProdOrder@1000 : Record 5405;
     BEGIN
@@ -108,6 +110,11 @@
       EXIT(
         STRSUBSTNO('%1 %2 %3 %4',
           "Prod. Order No.",ProdOrder.Description,"Routing No.","Operation No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR ProdOrderRtngCommentLineRec@1000 : Record 5415;VAR ProdOrderRtngCommentLineFilter@1001 : Record 5415);
+    BEGIN
     END;
 
     BEGIN

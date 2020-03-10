@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       Customer@1009 : Record 18;
       Vendor@1008 : Record 23;
       Employee@1013 : Record 5200;
+      TempInteger@1014 : TEMPORARY Record 2000000026;
       VendorBankAccount@1007 : Record 288;
       CustomerBankAccount@1006 : Record 287;
       CreditTransferRegister@1005 : Record 1205;
@@ -102,6 +103,8 @@
                 Employee.GET(TempGenJnlLine."Account No.");
                 SetEmployeeAsRecipient(Employee);
               END;
+            ELSE
+              OnFillExportBufferOnSetAsRecipient(GenJnlLine,PaymentExportData,TempGenJnlLine);
           END;
 
           VALIDATE("SEPA Instruction Priority","SEPA Instruction Priority"::NORMAL);
@@ -119,13 +122,134 @@
 
           ValidatePaymentExportData(PaymentExportData,TempGenJnlLine);
           INSERT(TRUE);
-          CreditTransferEntry.CreateNew(
-            CreditTransferRegister."No.","Entry No.",
-            TempGenJnlLine."Account Type",TempGenJnlLine."Account No.",
-            TempGenJnlLine.GetAppliesToDocEntryNo,
-            "Transfer Date","Currency Code",Amount,COPYSTR("End-to-End ID",1,MAXSTRLEN("End-to-End ID")),
-            TempGenJnlLine."Recipient Bank Account",TempGenJnlLine."Message to Recipient");
+          GetAppliesToDocEntryNumbers(TempGenJnlLine,TempInteger);
+          IF TempInteger.FINDSET THEN
+            REPEAT
+              CreditTransferEntry.CreateNew(
+                CreditTransferRegister."No.",0,
+                TempGenJnlLine."Account Type",TempGenJnlLine."Account No.",
+                TempInteger.Number,
+                "Transfer Date","Currency Code",Amount,COPYSTR("End-to-End ID",1,MAXSTRLEN("End-to-End ID")),
+                TempGenJnlLine."Recipient Bank Account",TempGenJnlLine."Message to Recipient");
+            UNTIL TempInteger.NEXT = 0;
         UNTIL TempGenJnlLine.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAppliesToDocEntryNumbers@342(GenJournalLine@1000 : Record 81;VAR TempInteger@1004 : TEMPORARY Record 2000000026);
+    VAR
+      AccNo@1001 : Code[20];
+      AccType@1002 : Integer;
+    BEGIN
+      WITH GenJournalLine DO
+        IF "Bal. Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee] THEN BEGIN
+          AccType := "Bal. Account Type";
+          AccNo := "Bal. Account No.";
+        END ELSE BEGIN
+          AccType := "Account Type";
+          AccNo := "Account No.";
+        END;
+      CASE AccType OF
+        GenJournalLine."Account Type"::Customer:
+          GetAppliesToDocCustLedgEntries(GenJournalLine,TempInteger,AccNo);
+        GenJournalLine."Account Type"::Vendor:
+          GetAppliesToDocVendLedgEntries(GenJournalLine,TempInteger,AccNo);
+        GenJournalLine."Account Type"::Employee:
+          GetAppliesToDocEmplLedgEntries(GenJournalLine,TempInteger,AccNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAppliesToDocCustLedgEntries@343(GenJournalLine@1003 : Record 81;VAR TempInteger@1000 : TEMPORARY Record 2000000026;AccNo@1001 : Code[20]);
+    VAR
+      CustLedgEntry@1002 : Record 21;
+    BEGIN
+      WITH CustLedgEntry DO BEGIN
+        SETCURRENTKEY("Customer No.","Document No.");
+        SETRANGE("Customer No.",AccNo);
+        SETRANGE(Open,TRUE);
+        CASE TRUE OF
+          GenJournalLine."Applies-to Doc. No." <> '':
+            BEGIN
+              SETRANGE("Document Type",GenJournalLine."Applies-to Doc. Type");
+              SETRANGE("Document No.",GenJournalLine."Applies-to Doc. No.");
+            END;
+          GenJournalLine."Applies-to ID" <> '':
+            BEGIN
+              SETCURRENTKEY("Customer No.","Applies-to ID");
+              SETRANGE("Applies-to ID",GenJournalLine."Applies-to ID");
+            END;
+          ELSE
+            EXIT;
+        END;
+      END;
+      GetEntriesFromSet(TempInteger,CustLedgEntry);
+    END;
+
+    LOCAL PROCEDURE GetAppliesToDocVendLedgEntries@344(GenJournalLine@1003 : Record 81;VAR TempInteger@1001 : TEMPORARY Record 2000000026;AccNo@1000 : Code[20]);
+    VAR
+      VendLedgEntry@1002 : Record 25;
+    BEGIN
+      WITH VendLedgEntry DO BEGIN
+        SETCURRENTKEY("Vendor No.","Document No.");
+        SETRANGE("Vendor No.",AccNo);
+        SETRANGE(Open,TRUE);
+        CASE TRUE OF
+          GenJournalLine."Applies-to Doc. No." <> '':
+            BEGIN
+              SETRANGE("Document Type",GenJournalLine."Applies-to Doc. Type");
+              SETRANGE("Document No.",GenJournalLine."Applies-to Doc. No.");
+            END;
+          GenJournalLine."Applies-to ID" <> '':
+            BEGIN
+              SETCURRENTKEY("Vendor No.","Applies-to ID");
+              SETRANGE("Applies-to ID",GenJournalLine."Applies-to ID");
+            END;
+          ELSE
+            EXIT;
+        END;
+      END;
+      GetEntriesFromSet(TempInteger,VendLedgEntry);
+    END;
+
+    LOCAL PROCEDURE GetAppliesToDocEmplLedgEntries@345(GenJournalLine@1003 : Record 81;VAR TempInteger@1000 : TEMPORARY Record 2000000026;AccNo@1001 : Code[20]);
+    VAR
+      EmplLedgEntry@1002 : Record 5222;
+    BEGIN
+      WITH EmplLedgEntry DO BEGIN
+        SETCURRENTKEY("Employee No.","Document No.");
+        SETRANGE("Employee No.",AccNo);
+        SETRANGE(Open,TRUE);
+        CASE TRUE OF
+          GenJournalLine."Applies-to Doc. No." <> '':
+            BEGIN
+              SETRANGE("Document Type",GenJournalLine."Applies-to Doc. Type");
+              SETRANGE("Document No.",GenJournalLine."Applies-to Doc. No.");
+            END;
+          GenJournalLine."Applies-to ID" <> '':
+            BEGIN
+              SETCURRENTKEY("Employee No.","Applies-to ID");
+              SETRANGE("Applies-to ID",GenJournalLine."Applies-to ID");
+            END;
+          ELSE
+            EXIT;
+        END;
+      END;
+      GetEntriesFromSet(TempInteger,EmplLedgEntry);
+    END;
+
+    LOCAL PROCEDURE GetEntriesFromSet@6(VAR TempInteger@1001 : TEMPORARY Record 2000000026;RecVariant@1000 : Variant);
+    VAR
+      FieldRef@1002 : FieldRef;
+      RecordRef@1003 : RecordRef;
+    BEGIN
+      RecordRef.GETTABLE(RecVariant);
+      FieldRef := RecordRef.FIELDINDEX(1);
+      WITH RecordRef DO BEGIN
+        IF FINDSET THEN
+          REPEAT
+            TempInteger.Number := FieldRef.VALUE;
+            TempInteger.INSERT;
+          UNTIL NEXT = 0;
       END;
     END;
 
@@ -162,6 +286,11 @@
         EXIT;
 
       PaymentExportData.AddGenJnlLineErrorText(GenJnlLine,STRSUBSTNO(FieldIsBlankErr,Field."Field Caption"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillExportBufferOnSetAsRecipient@1(VAR GenJnlLine@1001 : Record 81;VAR PaymentExportData@1000 : Record 1226;VAR TempGenJnlLine@1002 : TEMPORARY Record 81);
+    BEGIN
     END;
 
     BEGIN

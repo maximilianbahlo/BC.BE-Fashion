@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ItemJnlLine@1000 : Record 83;
       ItemJnlTemplate@1013 : Record 82;
       ItemJnlBatch@1012 : Record 233;
+      UOMMgt@1004 : Codeunit 5402;
       PostingDate@1002 : Date;
       CalcBasedOn@1003 : 'Actual Output,Expected Output';
       PresetOutputQuantity@1015 : 'Expected Quantity,Zero on All Operations,Zero on Last Operation';
@@ -71,6 +72,7 @@
       ProdOrderLine@1002 : Record 5406;
       ProdOrderRtngLine@1001 : Record 5409;
       ProdOrderComp@1000 : Record 5407;
+      IsHandled@1004 : Boolean;
     BEGIN
       ItemJnlLine.LOCKTABLE;
       ItemJnlLine.RESET;
@@ -88,6 +90,8 @@
         ProdOrderLine.SETRANGE("Line No.",ProdOrderLineNo);
       IF ProdOrderLine.FIND('-') THEN
         REPEAT
+          OnCreateJnlLinesOnBeforeCheckProdOrderLine(ProdOrderLine);
+
           ProdOrderRtngLine.RESET;
           ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
           ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
@@ -95,24 +99,24 @@
           ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
           IF ProdOrderRtngLine.FIND('-') THEN BEGIN
             InsertComponents(ProdOrderLine,TRUE,0); // With no Routing Link or illegal Routing Link
-
             REPEAT
-              InsertOutputJnlLine(ProdOrderRtngLine,ProdOrderLine);
-
-              // Components connected by Routing Link
-              IF ProdOrderRtngLine."Routing Link Code" <> '' THEN BEGIN
-                ProdOrderComp.RESET;
-                ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Routing Link Code");
-                ProdOrderComp.SETRANGE(Status,ProdOrder.Status);
-                ProdOrderComp.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-                ProdOrderComp.SETRANGE("Routing Link Code",ProdOrderRtngLine."Routing Link Code");
-                ProdOrderComp.SETRANGE("Prod. Order Line No.",ProdOrderLine."Line No.");
-                ProdOrderComp.SETFILTER("Item No.",'<>%1','');
-                IF ProdOrderComp.FIND('-') THEN
-                  REPEAT
-                    // Create Consumption Item Journal-line
-                    InsertConsumptionJnlLine(ProdOrderComp,ProdOrderLine,1);
-                  UNTIL ProdOrderComp.NEXT = 0;
+              IsHandled := FALSE;
+              OnCreateJnlLinesOnAfterFindProdOrderRtngLine(ProdOrderRtngLine,IsHandled);
+              IF NOT IsHandled THEN BEGIN
+                InsertOutputJnlLine(ProdOrderRtngLine,ProdOrderLine);
+                IF ProdOrderRtngLine."Routing Link Code" <> '' THEN BEGIN
+                  ProdOrderComp.RESET;
+                  ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Routing Link Code");
+                  ProdOrderComp.SETRANGE(Status,ProdOrder.Status);
+                  ProdOrderComp.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+                  ProdOrderComp.SETRANGE("Routing Link Code",ProdOrderRtngLine."Routing Link Code");
+                  ProdOrderComp.SETRANGE("Prod. Order Line No.",ProdOrderLine."Line No.");
+                  ProdOrderComp.SETFILTER("Item No.",'<>%1','');
+                  IF ProdOrderComp.FINDSET THEN
+                    REPEAT
+                      InsertConsumptionJnlLine(ProdOrderComp,ProdOrderLine,1);
+                    UNTIL ProdOrderComp.NEXT = 0;
+                END;
               END;
             UNTIL ProdOrderRtngLine.NEXT = 0;
           END ELSE BEGIN
@@ -173,6 +177,7 @@
       Location@1001 : Record 14;
       ItemTrackingMgt@1003 : Codeunit 6500;
       NeededQty@1002 : Decimal;
+      IsHandled@1006 : Boolean;
     BEGIN
       WITH ProdOrderComp DO BEGIN
         Item.GET("Item No.");
@@ -180,6 +185,11 @@
           MESSAGE(Text002,"Item No.");
           EXIT;
         END;
+
+        IsHandled := FALSE;
+        OnInsertConsumptionJnlLineOnBeforeCheck(ProdOrderComp,ProdOrderLine,Item,IsHandled);
+        IF IsHandled THEN
+          EXIT;
 
         IF "Flushing Method" <> "Flushing Method"::Manual THEN
           NeededQty := 0
@@ -208,14 +218,13 @@
           IF Item."Rounding Precision" > 0 THEN
             ItemJnlLine.VALIDATE(Quantity,ROUND(NeededQty,Item."Rounding Precision",'>'))
           ELSE
-            ItemJnlLine.VALIDATE(Quantity,ROUND(NeededQty,0.00001));
+            ItemJnlLine.VALIDATE(Quantity,ROUND(NeededQty,UOMMgt.QtyRndPrecision));
 
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
-        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -227,7 +236,7 @@
 
         OnBeforeInsertConsumptionJnlLine(ItemJnlLine,ProdOrderComp,ProdOrderLine,Level);
         ItemJnlLine.INSERT;
-        OnAfterInsertConsumptionJnlLine(ItemJnlLine);
+        OnAfterConsumptionJnlLineInsert(ItemJnlLine);
 
         IF Item."Item Tracking Code" <> '' THEN
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
@@ -346,6 +355,7 @@
     [External]
     PROCEDURE InitSetupValues@17();
     BEGIN
+      MfgSetup.GET;
       PostingDate := WORKDATE;
       CalcBasedOn := CalcBasedOn::"Expected Output";
       PresetOutputQuantity := MfgSetup."Preset Output Quantity";
@@ -428,6 +438,7 @@
     VAR
       ItemJnlLine2@1004 : Record 83;
       ReservEntry@1005 : Record 337;
+      HasChanged@1006 : Boolean;
     BEGIN
       ItemJnlLine2.RESET;
       ItemJnlLine2.SETRANGE("Journal Template Name",TemplateName);
@@ -440,12 +451,13 @@
         REPEAT
           IF ItemJnlLine2."Changed by User" THEN
             EXIT(TRUE);
-
           IF ReservEntryExist(ItemJnlLine2,ReservEntry) THEN
             EXIT(TRUE);
         UNTIL ItemJnlLine2.NEXT = 0;
 
-      EXIT(FALSE);
+      HasChanged := FALSE;
+      OnAfterDataHasChanged(ItemJnlLine2,ProdOrderLineNo,HasChanged);
+      EXIT(HasChanged);
     END;
 
     [External]
@@ -466,6 +478,16 @@
 
         EXIT(FALSE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDataHasChanged@20(VAR ItemJournalLine@1000 : Record 83;ProdOrderLineNo@1002 : Integer;VAR HasChanged@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterConsumptionJnlLineInsert@23(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     [Integration]
@@ -503,10 +525,22 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCreateJnlLinesOnAfterFindProdOrderRtngLine@19(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      Fashion
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateJnlLinesOnBeforeCheckProdOrderLine@21(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertConsumptionJnlLineOnBeforeCheck@22(ProdOrderComponent@1000 : Record 5407;ProdOrderLine@1001 : Record 5406;Item@1002 : Record 27;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

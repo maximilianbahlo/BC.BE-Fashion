@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Projektaufgabe - Zuordnung für markierte Datensätze;
+    CaptionML=[DEU=Projektaufgabe - Dimensionszuordnung für ausgewählte Datensätze;
                ENU=Job Task Dimensions Multiple];
     SourceTable=Table1002;
     PageType=List;

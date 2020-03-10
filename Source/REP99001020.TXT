@@ -2,15 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Ereignismeld. durchf. - Plan.;
                ENU=Carry Out Action Msg. - Plan.];
     ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  OnBeforePreReport;
+                END;
+
   }
   DATASET
   {
@@ -643,6 +647,11 @@
           SETRANGE("Ref. Order Type","Ref. Order Type"::Purchase);
       END;
       EXIT(PurchaseExists);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@13();
+    BEGIN
     END;
 
     BEGIN

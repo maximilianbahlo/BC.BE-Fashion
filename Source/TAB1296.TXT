@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -90,8 +90,6 @@
   KEYS
   {
     {    ;Bank Account No.,Statement No.,Statement Line No.;
-                                                   SumIndexFields=Statement Amount,Difference;
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
   }
   FIELDGROUPS

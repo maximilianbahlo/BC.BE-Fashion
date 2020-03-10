@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Carry Out Action Msg. - Req.];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
+                  OnBeforePreReport(PrintOrders);
+
                   UseOneJnl(ReqLine);
                 END;
 
@@ -79,6 +81,8 @@
     BEGIN
       ReqLine.COPY(NewReqLine);
       ReqWkshTmpl.GET(NewReqLine."Worksheet Template Name");
+
+      OnAfterSetReqWkshLine(NewReqLine);
     END;
 
     [External]
@@ -138,6 +142,16 @@
     PROCEDURE SetHideDialog@7(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReqWkshLine@4(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnBeforePreReport@8(VAR PrintOrders@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

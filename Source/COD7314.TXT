@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -64,6 +64,15 @@
     [External]
     PROCEDURE CalcReservQtyOnPicksShips@53(LocationCode@1004 : Code[10];ItemNo@1003 : Code[20];VariantCode@1002 : Code[10];VAR WarehouseActivityLine@1005 : Record 5767) : Decimal;
     VAR
+      TempTrackingSpecification@1000 : TEMPORARY Record 336;
+    BEGIN
+      EXIT(CalcReservQtyOnPicksShipsWithItemTracking(
+          WarehouseActivityLine,TempTrackingSpecification,LocationCode,ItemNo,VariantCode));
+    END;
+
+    [External]
+    PROCEDURE CalcReservQtyOnPicksShipsWithItemTracking@13(VAR WarehouseActivityLine@1002 : Record 5767;VAR TrackingSpecification@1009 : Record 336;LocationCode@1005 : Code[10];ItemNo@1004 : Code[20];VariantCode@1003 : Code[10]) : Decimal;
+    VAR
       ReservEntry@1000 : Record 337;
       TempReservEntryBuffer@1001 : TEMPORARY Record 7360;
       ResPickShipQty@1007 : Decimal;
@@ -79,6 +88,10 @@
       ReservEntry.SETRANGE("Location Code",LocationCode);
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       ReservEntry.SETRANGE(Positive,FALSE);
+      IF TrackingSpecification."Lot No." <> '' THEN
+        ReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+      IF TrackingSpecification."Serial No." <> '' THEN
+        ReservEntry.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
       IF NOT ReservEntry.FINDSET THEN
         EXIT(0);
 
@@ -164,7 +177,7 @@
         QtyOnDedicatedBins := CalcQtyOnDedicatedBins(Location.Code,"No.",VariantCode,'','');
 
         ReservedQtyOnInventory := "Reserved Qty. on Inventory";
-        OnAfterCalcReservedQtyOnInventory(Item,ReservedQtyOnInventory);
+        OnAfterCalcReservedQtyOnInventory(Item,ReservedQtyOnInventory,Location);
 
         // The reserved qty might exceed the qty available in warehouse and thereby
         // having reserved from the qty not yet put-away
@@ -184,6 +197,7 @@
     LOCAL PROCEDURE CalcQtyRcvdNotAvailable@3(LocationCode@1002 : Code[10];ItemNo@1001 : Code[20];VariantCode@1003 : Code[10]) : Decimal;
     VAR
       PostedWhseRcptLine@1000 : Record 7319;
+      QtyRcvdNotAvailable@1004 : Decimal;
     BEGIN
       // Returns the quantity received but not yet put-away for a given item
       // for pick/ship/receipt/put-away locations without directed put-away and pick
@@ -193,7 +207,9 @@
         SETRANGE("Location Code",LocationCode);
         SETRANGE("Variant Code",VariantCode);
         CALCSUMS("Qty. (Base)","Qty. Put Away (Base)");
-        EXIT("Qty. (Base)" - "Qty. Put Away (Base)");
+        QtyRcvdNotAvailable := "Qty. (Base)" - "Qty. Put Away (Base)";
+        OnAfterCalcQtyRcvdNotAvailable(PostedWhseRcptLine,LocationCode,ItemNo,VariantCode,QtyRcvdNotAvailable);
+        EXIT(QtyRcvdNotAvailable);
       END;
     END;
 
@@ -390,7 +406,7 @@
       WhseActivityLine@1006 : Record 5767;
     BEGIN
       IF SourceType = DATABASE::"Prod. Order Component" THEN
-        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
+        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,SourceRefNo,TRUE)
       ELSE
         WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
       WhseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
@@ -404,7 +420,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCalcReservedQtyOnInventory@5(VAR Item@1000 : Record 27;VAR ReservedQtyOnInventory@1001 : Decimal);
+    LOCAL PROCEDURE OnAfterCalcReservedQtyOnInventory@5(VAR Item@1000 : Record 27;VAR ReservedQtyOnInventory@1001 : Decimal;Location@1002 : Record 14);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcQtyRcvdNotAvailable@4(VAR PostedWhseReceiptLine@1000 : Record 7319;LocationCode@1003 : Code[10];ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];VAR QtyRcvdNotAvailable@1004 : Decimal);
     BEGIN
     END;
 

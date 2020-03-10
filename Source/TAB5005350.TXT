@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.03;
   }
   PROPERTIES
   {
     DataCaptionFields=No.,Description;
     ObsoleteState=Pending;
     ObsoleteReason=Merged to W1;
-    CaptionML=[DEU=Inventurauftragskopf;
+    CaptionML=[DEU=Kopfzeile des physischen Bestandsauftrags;
                ENU=Phys. Inventory Order Header];
   }
   FIELDS

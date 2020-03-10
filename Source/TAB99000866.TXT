@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                                                    OptionCaptionML=[DEU=Arbeitsplatzgruppe,Arbeitsplatz;
                                                                     ENU=Work Center,Machine Center];
                                                    OptionString=Work Center,Machine Center }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 10  ;   ;Critical Load %     ;Decimal       ;OnValidate=BEGIN
                                                                 IF "Critical Load %" < 0 THEN

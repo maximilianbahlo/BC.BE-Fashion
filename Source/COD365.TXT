@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.01,NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -310,7 +310,13 @@
 
     [External]
     PROCEDURE SalesHeaderSellTo@6(VAR AddrArray@1000 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36);
+    VAR
+      Handled@1002 : Boolean;
     BEGIN
+      OnBeforeSalesHeaderSellTo(AddrArray,SalesHeader,Handled);
+      IF Handled THEN
+        EXIT;
+
       WITH SalesHeader DO
         FormatAddr(
           AddrArray,"Sell-to Customer Name","Sell-to Customer Name 2","Sell-to Contact","Sell-to Address","Sell-to Address 2",
@@ -337,7 +343,12 @@
     VAR
       CountryRegion@1003 : Record 9;
       SellToCountry@1004 : Code[50];
+      Handled@1005 : Boolean;
     BEGIN
+      OnBeforeSalesHeaderShipTo(AddrArray,CustAddr,SalesHeader,Handled);
+      IF Handled THEN
+        EXIT;
+
       WITH SalesHeader DO BEGIN
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
@@ -1166,6 +1177,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSalesHeaderBillTo@75(VAR AddrArray@1002 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderSellTo@82(VAR AddrArray@1002 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderShipTo@83(VAR AddrArray@1002 : ARRAY [8] OF Text[100];CustAddr@1003 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean);
     BEGIN
     END;
 

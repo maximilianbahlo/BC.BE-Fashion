@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -252,7 +252,14 @@
       ApprovalEntry@1001 : Record 454;
       DataTypeManagement@1002 : Codeunit 701;
       RecRef@1003 : RecordRef;
+      CustomText@1004 : Text;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetActionTextFor(NotificationEntry,CustomText,IsHandled);
+      IF IsHandled THEN
+        EXIT(CustomText);
+
       CASE NotificationEntry.Type OF
         NotificationEntry.Type::"New Record":
           EXIT(ActionNewRecordTxt);
@@ -276,6 +283,11 @@
         NotificationEntry.Type::Overdue:
           EXIT(ActionOverdueTxt);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetActionTextFor@5(VAR NotificationEntry@1000 : Record 1511;VAR CustomText@1001 : Text;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     [Integration]

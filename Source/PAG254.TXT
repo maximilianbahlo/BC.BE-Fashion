@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -113,19 +113,6 @@
                                  CurrPage.SAVERECORD;
                                END;
                                 }
-      { 5157807 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP SinglePmtBankAccount;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
-                               BEGIN
-                                 OPPSinglePmtTools.GetSinglePmtFromJnlLine(Rec);
-                               END;
-                                }
       { 41      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Konto;
                                  ENU=A&ccount];
@@ -180,19 +167,6 @@
                       RunObject=Codeunit 225;
                       Promoted=Yes;
                       Enabled=ApplyEntriesActionEnabled;
-                      Image=ApplyEntries;
-                      PromotedCategory=Process }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP ApplyEntries;
-                      ShortCutKey=Shift+F12;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Erw. Ausgleich;
-                                 ENU=Ext. Application];
-                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
-                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
-                      ApplicationArea=#All;
-                      RunObject=Codeunit 5157803;
-                      Promoted=Yes;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 98      ;2   ;Action    ;
@@ -420,19 +394,6 @@
                                  PAGE.RUN(PAGE::"Purchase Journal");
                                END;
                                 }
-      { 5483221 ;1   ;ActionGroup;
-                      Name=OPP FixedAssets;
-                      CaptionML=[DEU=&Anlagen;
-                                 ENU=&Fixed Assets];
-                      Image=FixedAssets }
-      { 5483220 ;2   ;Action    ;
-                      Name=OPP CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -553,12 +514,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AccName;
                 Editable=FALSE }
-
-    { 5157808;2;Field     ;
-                CaptionML=[DEU=Belegeingangsdatum;
-                           ENU=Document Entrance Date];
-                SourceExpr="OPP Invoice Entrance Date";
-                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
@@ -810,25 +765,11 @@
                 SourceExpr="Inv. Discount (LCY)";
                 Visible=FALSE }
 
-    { 5157801;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Method Code" }
-
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -924,6 +865,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -938,6 +881,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -952,6 +897,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -966,6 +913,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -980,6 +929,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -994,6 +945,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -1181,6 +1134,11 @@
       CLEAR(DimMgt);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@10(VAR GenJournalLine@1000 : Record 81;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
+    BEGIN
+    END;
+
     BEGIN
     {
       // This page has two view modes based on global variable 'IsSimplePage' as :-
@@ -1190,18 +1148,6 @@
       // Hide amount, account type coloums and set default account type to Vendor.
       // Show a new column named document amount where user will enter amount for the line
       // By DEFAULT this page opens up in simple page layout.
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-                      - New MenuItem Ext. Application
-      FA   01.01.17   Fixed Asset
-                      - PageAction added
-      -----------------------------------------------------
     }
     END.
   }

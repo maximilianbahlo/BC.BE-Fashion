@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=17.05.19;
-    Time=09:34:46;
-    Version List=NAVW114.00,FN11.00,NOT;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -358,51 +358,6 @@
                                                               ENU=On Hold Due to Inactivity] }
     { 52  ;   ;Inactivity Timeout Period;Integer  ;CaptionML=[DEU=Leerlaufzeitspanne;
                                                               ENU=Inactivity Timeout Period] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Next Start Calculation;DateFormula ;OnValidate=VAR
-                                                                EmptyDF_L@5079200 : DateFormula;
-                                                              BEGIN
-                                                                // Fashion NOT...
-                                                                IF "Next Start Calculation" <> EmptyDF_L THEN BEGIN
-                                                                  "Run on Mondays"    := FALSE;
-                                                                  "Run on Tuesdays"   := FALSE;
-                                                                  "Run on Wednesdays" := FALSE;
-                                                                  "Run on Thursdays"  := FALSE;
-                                                                  "Run on Fridays"    := FALSE;
-                                                                  "Run on Saturdays"  := FALSE;
-                                                                  "Run on Sundays"    := FALSE;
-                                                                  VALIDATE("No. of Minutes between Runs",0);
-                                                                  "Recurring Job"     := TRUE;
-                                                                END;
-                                                                // ...Fashion NOT
-                                                              END;
-
-                                                   CaptionML=[DEU=Startdatumsformel (ausgehend vom 1. des lfd. Monats);
-                                                              ENU=Next Start Calculation];
-                                                   Description=FN }
-    { 5079303;;No. of Seconds between Runs;Integer;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "No. of Seconds between Runs" <> 0 THEN
-                                                                  TESTFIELD("No. of Minutes between Runs",0);
-
-                                                                SetRecurringField;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Anzahl der Sekunden zwischen Ausführungen;
-                                                              ENU=No. of Seconds between Runs];
-                                                   Description=FN }
-    { 5079304;;Delete Date Formular Job Q. L.;DateFormula;
-                                                   CaptionML=[DEU=Datumsformel Löschen alter Aufgabenwarteschlangen-Protokolleintrag;
-                                                              ENU=Delete Date Formular Job Queue Log Entry];
-                                                   Description=FN BEDAV SF 16.03.16 }
   }
   KEYS
   {
@@ -550,10 +505,6 @@
       JobQueueLogEntry.Status := JobQueueLogEntry.Status::"In Process";
       JobQueueLogEntry."Processed by User ID" := USERID;
       JobQueueLogEntry."Job Queue Category Code" := "Job Queue Category Code";
-      // Fashion beterna USC 10.11.17 #1025...
-      JobQueueLogEntry."Success Notification" := "Success Notification";
-      JobQueueLogEntry."Error Notification" := "Error Notification";
-      // ...Fashion beterna USC 10.11.17 #1025
       OnBeforeInsertLogEntry(JobQueueLogEntry,Rec);
       JobQueueLogEntry.INSERT(TRUE);
       LastJobQueueLogEntryNo := JobQueueLogEntry."Entry No.";
@@ -1190,15 +1141,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-
-      BEDAV FL 24.04.15 RunJobQueueManually
-      BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
-      BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
-      beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
-      beterna CLI 17.05.19 Code-Isolierung: Fkt. "RunJobQueueManually_FN" gelöscht da diese nicht verwendet wird
-    }
     END.
   }
 }

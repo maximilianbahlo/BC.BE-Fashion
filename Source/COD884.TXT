@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -37,6 +37,9 @@
       PackageNo@1009 : Integer;
       PackageCount@1008 : Integer;
       MaxPortionSizeValue@1007 : Integer;
+      OCRServiceMasterDataSyncSucceededTxt@1024 : TextConst '@@@={Locked};DEU=Successfully synchronized %1 entities with OCR service.;ENU=Successfully synchronized %1 entities with OCR service.';
+      OCRServiceMasterDataSyncFailedTxt@1018 : TextConst '@@@={Locked};DEU=Failed to synchronize %1 entities with OCR service.;ENU=Failed to synchronize %1 entities with OCR service.';
+      TelemetryCategoryTok@1000 : TextConst '@@@={Locked};DEU=AL OCR Service;ENU=AL OCR Service';
 
     [External]
     PROCEDURE SyncMasterData@3(Resync@1000 : Boolean;Silent@1001 : Boolean) : Boolean;
@@ -222,15 +225,19 @@
         Data := GetMasterDataEntitiesXml(TempBlob,RootNodeName,PortionSize,LastPortion);
         OnBeforeSendRequest(Data);
         IF NOT OCRServiceMgt.RsoRequest(RequestUri,RequestAction,Data,ResponseStream) THEN BEGIN
+          LogTelemetryFailedMasterDataSync(RootNodeName);
           OCRServiceMgt.LogActivityFailed(OCRServiceSetup.RECORDID,ActivityDescription,SyncFailedSimpleMsg);
           EXIT(FALSE);
         END;
-        IF NOT CheckSyncResponse(ResponseStream,ActivityDescription) THEN
+        IF NOT CheckSyncResponse(ResponseStream,ActivityDescription) THEN BEGIN
+          LogTelemetryFailedMasterDataSync(RootNodeName);
           EXIT(FALSE);
+        END;
         IF LastPortion THEN
           BREAK;
         RequestAction := NextPortionAction;
       END;
+      LogTelemetrySuccessfulMasterDataSync(RootNodeName);
       EXIT(TRUE);
     END;
 
@@ -439,6 +446,18 @@
     [Integration]
     LOCAL PROCEDURE OnBeforeSendRequest@4(Body@1000 : Text);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE LogTelemetrySuccessfulMasterDataSync@5(RootNodeName@1000 : Text);
+    BEGIN
+      SENDTRACETAG('00008A3',TelemetryCategoryTok,VERBOSITY::Normal,
+        STRSUBSTNO(OCRServiceMasterDataSyncSucceededTxt,RootNodeName),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryFailedMasterDataSync@6(RootNodeName@1000 : Text);
+    BEGIN
+      SENDTRACETAG('00008AJ',TelemetryCategoryTok,VERBOSITY::Normal,
+        STRSUBSTNO(OCRServiceMasterDataSyncFailedTxt,RootNodeName),DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

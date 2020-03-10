@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -405,8 +405,10 @@
                 MoveHandledICDocDim(
                   DATABASE::"Handled IC Inbox Sales Line",DATABASE::"IC Inbox Sales Line",
                   "IC Transaction No.","IC Partner Code");
+                OnBeforeHandledICInboxSalesLineDelete(HandledICInboxSalesLine);
                 HandledICInboxSalesLine.DELETE;
               UNTIL HandledICInboxSalesLine.NEXT = 0;
+            OnBeforeHandledICInboxSalesHdrDelete(HandledICInboxSalesHdr);
             DELETE;
           UNTIL NEXT = 0;
       END;
@@ -433,8 +435,10 @@
                 MoveHandledICDocDim(
                   DATABASE::"Handled IC Inbox Purch. Line",DATABASE::"IC Inbox Purchase Line",
                   "IC Transaction No.","IC Partner Code");
+                OnBeforeHandledICInboxPurchLineDelete(HandledICInboxPurchLine);
                 HandledICInboxPurchLine.DELETE;
               UNTIL HandledICInboxPurchLine.NEXT = 0;
+            OnBeforeHandledICInboxPurchHdrDelete(HandledICInboxPurchHdr);
             DELETE;
           UNTIL NEXT = 0;
       END;
@@ -455,6 +459,26 @@
           ICDocDim.INSERT;
           HandledICDocDim.DELETE;
         UNTIL HandledICDocDim.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandledICInboxPurchHdrDelete@8(VAR HandledICInboxPurchHeader@1000 : Record 440);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandledICInboxPurchLineDelete@7(VAR HandledICInboxPurchLine@1000 : Record 441);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandledICInboxSalesHdrDelete@3(VAR HandledICInboxSalesHdr@1000 : Record 438);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandledICInboxSalesLineDelete@5(VAR HandledICInboxSalesLine@1000 : Record 439);
+    BEGIN
     END;
 
     [Integration(TRUE)]

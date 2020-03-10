@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -29,6 +29,8 @@
             FAGLPostBuf."Global Dimension 2 Code" := "Global Dimension 2 Code";
             FAGLPostBuf."Dimension Set ID" := "Dimension Set ID";
             FAGLPostBuf."FA Entry No." := "Entry No.";
+            OnAfterCopyFAGLPostBufFromFALederEntry(FAGLPostBuf,Rec);
+
             IF "Entry No." > 0 THEN
               FAGLPostBuf."FA Entry Type" := FAGLPostBuf."FA Entry Type"::"Fixed Asset";
             FAGLPostBuf."Automatic Entry" := "Automatic Entry";
@@ -70,8 +72,6 @@
       BookValueEntry@1026 : Boolean;
       NetDisp@1028 : Boolean;
       TemporaryRecordExpectedErr@1008 : TextConst 'DEU=Verwenden Sie einen temporären Datensatz als Parameter für GetBalAccBuffer.;ENU=Use a temporary record as a parameter for GetBalAccBuffer.';
-      GlobalFALedgerEntry@5483221 : Record 5601;
-      OPPFATools@5157802 : Codeunit 5483220;
 
     [External]
     PROCEDURE InsertMaintenanceAccNo@5(VAR MaintenanceLedgEntry@1000 : Record 5625);
@@ -112,12 +112,6 @@
 
       DimensionSetIDArr[1] := DimSetID;
 
-      // gbedv FA -------------------------------------------------- BEGIN
-      IF NOT OPPFATools.FillAllocationBufferFromFA(GlobalFALedgerEntry,
-        TempFAGLPostBuf,FAPostingType,AllocAmount,TotalAllocAmount,DeprBookCode,PostingGrCode,
-        GlobalDim1Code,GlobalDim2Code,GLAccNo,DimSetID,NextEntryNo,GLEntryNo,NumberOfEntries,
-        AutomaticEntry,Correction,OrgGenJnlLine,NetDisp) THEN
-      // gbedv FA -------------------------------------------------- END
       WITH FAAlloc DO BEGIN
         RESET;
         SETRANGE(Code,PostingGrCode);
@@ -175,9 +169,6 @@
     PROCEDURE InsertBalAcc@9(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       // Called from codeunit 5632
-      // gbedv FA -------------------------------------------------- BEGIN
-      GlobalFALedgerEntry := FALedgEntry;
-      // gbedv FA -------------------------------------------------- END
       WITH FALedgEntry DO
         InsertBufferBalAcc(
           GetPostingType(FALedgEntry),-Amount,"Depreciation Book Code",
@@ -213,13 +204,6 @@
       NonBlankFAPostingType@1003 : Option;
       SkipInsert@1001 : Boolean;
     BEGIN
-      // gbedv FA -------------------------------------------------- BEGIN
-      GlobalFALedgerEntry."FA No." := GenJnlLine."Account No.";
-      IF GenJnlLine."Posting Date" <> 0D THEN
-        GlobalFALedgerEntry."Posting Date" := GenJnlLine."Posting Date"
-      ELSE
-        GlobalFALedgerEntry."Posting Date" := GenJnlLine."FA Posting Date";
-      // gbedv FA -------------------------------------------------- END
       TempFAGLPostBuf.DELETEALL;
       TempGenJnlLine.INIT;
       WITH GenJnlLine DO BEGIN
@@ -508,9 +492,6 @@
         GLAmount := GainLossAmount
       ELSE
         GLAmount := FADeprBook."Gain/Loss";
-      // gbedv FA -------------------------------------------------- BEGIN
-      OPPFATools.GetSalesAccNo(TempFAGLPostBuf,FAPostingGr2);
-      // gbedv FA -------------------------------------------------- END
       IF GLAmount <= 0 THEN
         TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain
       ELSE
@@ -632,6 +613,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyFAGLPostBufFromFALederEntry@26(VAR FAGLPostingBuffer@1000 : Record 5637;FALedgerEntry@1001 : Record 5601);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetBalAccAfterSaveGenJnlLineFields@23(VAR ToGenJnlLine@1000 : Record 81;FromGenJnlLine@1001 : Record 81;VAR SkipInsert@1002 : Boolean);
     BEGIN
     END;
@@ -642,15 +628,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

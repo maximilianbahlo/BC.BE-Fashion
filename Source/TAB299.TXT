@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -54,6 +54,8 @@
       ReminderCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT ReminderCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,ReminderCommentLine);
     END;
 
     [External]
@@ -93,6 +95,11 @@
       CLEAR(ReminderCommentSheet);
       ReminderCommentSheet.SETTABLEVIEW(Rec);
       ReminderCommentSheet.RUNMODAL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR ReminderCommentLineRec@1000 : Record 299;VAR ReminderCommentLineFilter@1001 : Record 299);
+    BEGIN
     END;
 
     BEGIN

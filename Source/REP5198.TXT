@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -413,6 +413,9 @@
               ContactOK := FALSE;
           END;
 
+          OnBeforeInsertSegmentLine(
+            TempCont,AllowExistingContact,ExpandCompanies,AllowCoRepdByContPerson,IgnoreExclusion,ContactOK);
+
           IF ContactOK THEN BEGIN
             SegLine.INIT;
             SegLine."Line No." := NextLineNo;
@@ -494,6 +497,11 @@
                     EXIT(TRUE);
             END;
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSegmentLine@3(VAR TempContact@1000 : TEMPORARY Record 5050;AllowExistingContact@1001 : Boolean;ExpandCompanies@1002 : Boolean;AllowCoRepdByContPerson@1003 : Boolean;IgnoreExclusion@1004 : Boolean;VAR ContactOK@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

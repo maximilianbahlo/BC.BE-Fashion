@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.05.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -408,19 +408,15 @@
     VAR
       BinCreateWkshName@1002 : Record 7337;
       WhseEmployee@1004 : Record 7301;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1005 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19... aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeCheckName(CurrentWkshName,CurrentLocationCode,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 15.05.19
 
       BinCreateWkshName.GET(
-        BinCreateWkshLine.GETRANGEMAX(
-          "Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
+        BinCreateWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
       IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
         ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
     END;
@@ -578,14 +574,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeCheckName_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    }
     END.
   }
 }

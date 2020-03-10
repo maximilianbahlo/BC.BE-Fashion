@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -170,8 +170,7 @@
     LOCAL PROCEDURE GetSalesLineNeededQty@1(SalesLine@1000 : Record 37) : Decimal;
     BEGIN
       WITH SalesLine DO BEGIN
-        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR "Drop Shipment" OR "Special Order" OR
-           IsNonInventoriableItem
+        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR "Drop Shipment" OR "Special Order"
         THEN
           EXIT(0);
 

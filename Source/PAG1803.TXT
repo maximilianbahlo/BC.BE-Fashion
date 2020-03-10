@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -90,6 +90,9 @@
                                  AssistedCompanySetup.WaitForPackageImportToComplete;
                                  BankAccount.TRANSFERFIELDS(TempBankAccount,TRUE);
                                  AssistedCompanySetup.ApplyUserInput(Rec,BankAccount,AccountingPeriodStartDate,TypeEvaluation);
+
+                                 UpdateCompanyDisplayNameIfNameChanged;
+
                                  AssistedSetup.SetStatus(PAGE::"Assisted Company Setup Wizard",AssistedSetup.Status::Completed);
                                  IF (BankAccount."No." <> '') AND (NOT TempOnlineBankAccLink.ISEMPTY) THEN
                                    IF NOT TryLinkBankAccount THEN
@@ -928,6 +931,18 @@
     LOCAL PROCEDURE TryLinkBankAccount@20();
     BEGIN
       BankAccount.OnMarkAccountLinkedEvent(TempOnlineBankAccLink,BankAccount);
+    END;
+
+    LOCAL PROCEDURE UpdateCompanyDisplayNameIfNameChanged@28();
+    VAR
+      Company@1000 : Record 2000000006;
+    BEGIN
+      IF COMPANYPROPERTY.DISPLAYNAME = Name THEN
+        EXIT;
+
+      Company.GET(COMPANYNAME);
+      Company."Display Name" := Name;
+      Company.MODIFY;
     END;
 
     BEGIN

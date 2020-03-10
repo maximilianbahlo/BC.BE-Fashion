@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -24,7 +24,8 @@
       EXIT(
         (STRPOS(Url,'projectmadeira-test') <> 0) OR (STRPOS(Url,'projectmadeira-ppe') <> 0) OR
         (STRPOS(Url,'financials.dynamics-tie.com') <> 0) OR (STRPOS(Url,'financials.dynamics-ppe.com') <> 0) OR
-        (STRPOS(Url,'invoicing.officeppe.com') <> 0) OR (STRPOS(Url,'businesscentral.dynamics-tie.com') <> 0));
+        (STRPOS(Url,'invoicing.officeppe.com') <> 0) OR (STRPOS(Url,'businesscentral.dynamics-tie.com') <> 0) OR
+        (STRPOS(Url,'businesscentral.dynamics-ppe.com') <> 0));
     END;
 
     [External]

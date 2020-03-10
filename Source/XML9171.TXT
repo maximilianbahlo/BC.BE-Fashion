@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -26,6 +26,18 @@
     { [{E04CDDD2-7443-4414-B36D-D70E998FD383}];2 ;Name                ;Element ;Field   ;
                                                   DataType=Text;
                                                   SourceField=Permission Set::Name }
+
+    { [{D7729D90-4070-47A9-9211-D0A7BA165DF0}];1 ;UserRoleTenant      ;Element ;Table   ;
+                                                  SourceTable=Table2000000165;
+                                                  MinOccurs=Zero }
+
+    { [{AD3C6B29-656D-49C6-9EE5-82A35D1924F7}];2 ;TenantRoleID        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Tenant Permission Set::Role ID }
+
+    { [{4BCE3305-858C-4F00-8B8A-4D19EA82BFB2}];2 ;TenantName          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Tenant Permission Set::Name }
 
   }
   EVENTS

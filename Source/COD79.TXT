@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
     BEGIN
       HideDialog := FALSE;
 
-      OnBeforePostAndSend(SalesHeader,HideDialog);
+      OnBeforePostAndSend(SalesHeader,HideDialog,TempDocumentSendingProfile);
       IF NOT HideDialog THEN
         WITH SalesHeader DO
           CASE "Document Type" OF
@@ -63,6 +63,8 @@
       COMMIT;
 
       SalesPost.SendPostedDocumentRecord(SalesHeader,TempDocumentSendingProfile);
+
+      OnAfterPostAndSend(SalesHeader);
     END;
 
     LOCAL PROCEDURE ConfirmPostAndSend@5(SalesHeader@1000 : Record 36;VAR TempDocumentSendingProfile@1001 : TEMPORARY Record 60) : Boolean;
@@ -82,6 +84,8 @@
         TempDocumentSendingProfile.COPY(DocumentSendingProfile);
         TempDocumentSendingProfile.SetDocumentUsage(SalesHeader);
         TempDocumentSendingProfile.INSERT;
+
+        OnBeforeConfirmAndSend(SalesHeader,TempDocumentSendingProfile);
         IF PAGE.RUNMODAL(PAGE::"Post and Send Confirmation",TempDocumentSendingProfile) <> ACTION::Yes THEN
           EXIT(FALSE);
       END;
@@ -119,7 +123,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostAndSend@1(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterPostAndSend@7(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmAndSend@6(SalesHeader@1000 : Record 36;VAR TempDocumentSendingProfile@1001 : TEMPORARY Record 60);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostAndSend@1(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR TempDocumentSendingProfile@1002 : TEMPORARY Record 60);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -216,6 +216,8 @@
                 LookupPageID=BC O365 Country/Region List;
                 OnValidate=BEGIN
                              CountryRegionCode := O365SalesInvoiceMgmt.FindCountryCodeFromInput(CountryRegionCode);
+
+                             // Do not VALIDATE("Country/Region Code",CountryRegionCode), as it wipes city, post code and county
                              "Country/Region Code" := CountryRegionCode;
                            END;
                             }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -131,7 +131,7 @@
 
     LOCAL PROCEDURE TransferExchangeContactToNavContactNoValidate@17(ExchangeSync@1003 : Record 6700;VAR ExchangeContact@1000 : Record 6701;VAR NavContact@1001 : Record 5050);
     VAR
-      DateFilterCalc@1004 : Codeunit 358;
+      DotNet_DateTimeOffset@1004 : Codeunit 3006;
       ExchContDateTimeUtc@1002 : DateTime;
     BEGIN
       IF NOT SetFirstName(ExchangeContact,NavContact) THEN
@@ -179,7 +179,7 @@
       IF NOT SetNavContactAddresses(NavContact,ExchangeContact) THEN
         LogFailure(ExchangeSync,NavContact.FIELDCAPTION(Address),ExchangeContact.EMailAddress1);
 
-      ExchContDateTimeUtc := DateFilterCalc.ConvertToUtcDateTime(ExchangeContact.LastModifiedTime);
+      ExchContDateTimeUtc := DotNet_DateTimeOffset.ConvertToUtcDateTime(ExchangeContact.LastModifiedTime);
       NavContact."Last Date Modified" := DT2DATE(ExchContDateTimeUtc);
       NavContact."Last Time Modified" := DT2TIME(ExchContDateTimeUtc);
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -164,7 +164,6 @@
   KEYS
   {
     {    ;Journal Template Name,Journal Batch Name,Line No.;
-                                                   SumIndexFields=Balance;
                                                    Clustered=Yes }
     {    ;Cost Type No.,Cost Center Code,Cost Object Code }
     {    ;G/L Entry No.                            }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -112,9 +112,8 @@
       ReportLayoutSelection@1004 : Record 9651;
       OneRecordWillBeSentQst@1005 : TextConst 'DEU=Nur das Erste der ausgewählten Dokumente kann in der Aufgabenwarteschlange geplant werden.\\Möchten Sie fortfahren?;ENU=Only the first of the selected documents can be scheduled in the job queue.\\Do you want to continue?';
       AccountNoTok@1006 : TextConst '@@@={Locked};DEU=''%1'';ENU=''%1''';
-      OPPTriggerMgt@5157804 : Codeunit 5158001;
-      OPPVLSetupInfo@5157805 : Codeunit 5157864;
-      OPPPmtExpSetupInfo@5157806 : Codeunit 5157913;
+      MailingJobCategoryTok@1007 : TextConst 'DEU=Rechnungen per E-Mail senden;ENU=Sending invoices via email';
+      MailingJobCategoryCodeTok@1008 : TextConst '@@@=Must be max. 10 chars and no spacing. (Send Invoice);DEU=SENDINV;ENU=SENDINV';
 
     [External]
     PROCEDURE NewRecord@1();
@@ -291,67 +290,12 @@
     PROCEDURE PrintWithGUIYesNo@8(ReportUsage@1000 : Integer;RecordVariant@1001 : Variant;IsGUI@1002 : Boolean;CustomerNoFieldNo@1005 : Integer);
     VAR
       Handled@1003 : Boolean;
-      PaymentProposalHead@5157810 : Record 5157896;
-      PaymentAdvice@5157803 : Report 5157893;
-      GenJnlTemplate@5157807 : Code[20];
-      GenJnlBatch@5157808 : Code[20];
-      GenJnlLine@5157809 : Integer;
-      ShippingType@5157806 : Integer;
-      CustBalanceAcknowledgement@5157804 : Report 5157870;
-      VendBalanceAcknowledgement@5157805 : Report 5157871;
-      CustCode@5157812 : Code[20];
-      VendCode@5157813 : Code[20];
-      Customer@5157814 : Record 18;
-      Vendor@5157815 : Record 23;
-      DownloadQst@5157811 : TextConst 'DEU=Avis steht zum Download bereit.;ENU=Payment Advice is ready for download.';
     BEGIN
       OnBeforePrintWithGUIYesNo(ReportUsage,RecordVariant,IsGUI,CustomerNoFieldNo,Handled);
       IF Handled THEN
         EXIT;
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (ReportUsage = OPPPmtExpSetupInfo.WhatIsAdviceReport) AND (ReportUsage <> 0) THEN BEGIN
-        OnBeforeSetReportLayout(RecordVariant);
-        OPPTriggerMgt.GetPmtPropInfosFromVariant(RecordVariant,GenJnlTemplate,GenJnlBatch,GenJnlLine,ShippingType);
-
-        // 0 = Print / 1 = Fax / 2 = E-Mail
-        IF ShippingType <> 1 THEN
-          REPORT.RUNMODAL(OPPPmtExpSetupInfo.WhatIsAdviceReport,IsGUI,FALSE,RecordVariant)
-        ELSE BEGIN
-          PaymentProposalHead.COPYFILTERS(RecordVariant);
-          PaymentProposalHead.SETRANGE("Gen. Journal Template",GenJnlTemplate);
-          PaymentProposalHead.SETRANGE("Gen. Journal Batch",GenJnlBatch);
-          PaymentProposalHead.SETRANGE("Advice Shipping Type",PaymentProposalHead."Advice Shipping Type"::Fax);
-          CLEAR(PaymentAdvice);
-          PaymentAdvice.SetFaxOutput(TRUE);
-          PaymentAdvice.SETTABLEVIEW(PaymentProposalHead);
-          PaymentAdvice.USEREQUESTPAGE(FALSE);
-          PaymentAdvice.RUN;
-        END;
-      END ELSE IF (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(0)) AND (ReportUsage <> 0) THEN BEGIN
-        OPPTriggerMgt.GetCustVendFromVariant(RecordVariant,CustCode,VendCode,TRUE);
-        Customer.SETRANGE("No.",CustCode);
-        CLEAR(CustBalanceAcknowledgement);
-        CustBalanceAcknowledgement.PreSetValues;
-        CustBalanceAcknowledgement.SETTABLEVIEW(Customer);
-        CustBalanceAcknowledgement.USEREQUESTPAGE(IsGUI);
-        CustBalanceAcknowledgement.RUN;
-      END ELSE IF (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(1)) AND (ReportUsage <> 0)  THEN BEGIN
-        OPPTriggerMgt.GetCustVendFromVariant(RecordVariant,CustCode,VendCode,FALSE);
-        Vendor.SETRANGE("No.",VendCode);
-        CLEAR(VendBalanceAcknowledgement);
-        VendBalanceAcknowledgement.PreSetValues;
-        VendBalanceAcknowledgement.SETTABLEVIEW(Vendor);
-        VendBalanceAcknowledgement.USEREQUESTPAGE(IsGUI);
-        VendBalanceAcknowledgement.RUN;
-      END ELSE IF (ReportUsage = OPPPmtExpSetupInfo.WhatIsMandateReport) AND (ReportUsage <> 0) THEN BEGIN
-        REPORT.RUNMODAL(OPPPmtExpSetupInfo.WhatIsMandateReport,IsGUI,FALSE,RecordVariant)
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
       PrintDocumentsWithCheckGUIYesNoCommon(ReportUsage,RecordVariant,IsGUI,CustomerNoFieldNo,FALSE,DATABASE::Customer);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     [External]
@@ -374,6 +318,7 @@
       RecRefToPrint@1003 : RecordRef;
       RecVarToPrint@1011 : Variant;
       AccountNoFilter@1013 : Text;
+      IsHandled@1010 : Boolean;
     BEGIN
       OnBeforeSetReportLayout(RecordVariant);
 
@@ -394,7 +339,12 @@
           GetFilteredRecordRef(RecRefToPrint,RecRef,AccountNoFieldNo,AccountNoFilter);
           RecVarToPrint := RecRefToPrint;
 
-          REPORT.RUNMODAL(TempReportSelections."Report ID",IsGUI,FALSE,RecVarToPrint);
+          IsHandled := FALSE;
+          OnBeforePrintDocument(TempReportSelections,IsGUI,RecVarToPrint,IsHandled);
+          IF NOT IsHandled THEN
+            REPORT.RUNMODAL(TempReportSelections."Report ID",IsGUI,FALSE,RecVarToPrint);
+
+          OnAfterPrintDocument(TempReportSelections,IsGUI,RecVarToPrint);
 
           ReportLayoutSelection.SetTempLayoutSelected('');
         UNTIL TempReportSelections.NEXT = 0;
@@ -554,6 +504,7 @@
     VAR
       TempBodyReportSelections@1006 : TEMPORARY Record 77;
       O365HTMLTemplMgt@1007 : Codeunit 2114;
+      IsHandled@1008 : Boolean;
     BEGIN
       ServerEmailBodyFilePath := '';
 
@@ -562,11 +513,14 @@
       IF CustEmailAddress = '' THEN
         CustEmailAddress := GetEmailAddressIgnoringLayout(ReportUsage,RecordVariant,CustNo);
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      OPPTriggerMgt.GetCustEmailAddress(CustNo,ReportUsage,CustEmailAddress);
-      // gbedv OPP ------------------------------------------------- END
-      IF NOT FindEmailBodyUsage(ReportUsage,CustNo,TempBodyReportSelections) THEN
+      IF NOT FindEmailBodyUsage(ReportUsage,CustNo,TempBodyReportSelections) THEN BEGIN
+        IsHandled := FALSE;
+        OnGetEmailBodyCustomerTextOnAfterNotFindEmailBodyUsage(
+          ReportUsage,RecordVariant,CustNo,TempBodyReportSelections,IsHandled);
+        IF IsHandled THEN
+          EXIT(TRUE);
         EXIT(FALSE);
+      END;
 
       CASE "Email Body Layout Type" OF
         "Email Body Layout Type"::"Custom Report Layout":
@@ -637,6 +591,7 @@
     VAR
       TempBodyReportSelections@1005 : TEMPORARY Record 77;
       FoundVendorEmailAddress@1007 : Text[250];
+      IsHandled@1006 : Boolean;
     BEGIN
       ServerEmailBodyFilePath := '';
 
@@ -644,11 +599,14 @@
 
       VendorEmailAddress := GetVendorEmailAddress(VendorNo,RecordVariant,ReportUsage);
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      OPPTriggerMgt.GetVendorEmailAddress(VendorNo,ReportUsage,VendorEmailAddress);
-      // gbedv OPP ------------------------------------------------- END
-      IF NOT FindEmailBodyUsageVendor(ReportUsage,VendorNo,TempBodyReportSelections) THEN
+      IF NOT FindEmailBodyUsageVendor(ReportUsage,VendorNo,TempBodyReportSelections) THEN BEGIN
+        IsHandled := FALSE;
+        OnGetEmailBodyVendorTextOnAfterNotFindEmailBodyUsage(
+          ReportUsage,RecordVariant,VendorNo,TempBodyReportSelections,IsHandled);
+        IF IsHandled THEN
+          EXIT(TRUE);
         EXIT(FALSE);
+      END;
 
       ServerEmailBodyFilePath :=
         SaveReportAsHTML(TempBodyReportSelections."Report ID",RecordVariant,TempBodyReportSelections."Email Body Layout Code");
@@ -709,18 +667,52 @@
       EXIT(Result);
     END;
 
+    LOCAL PROCEDURE EnqueueMailingJob@99(RecordIdToProcess@1000 : RecordID;ParameterString@1001 : Text;Description@1002 : Text);
+    VAR
+      JobQueueEntry@1003 : Record 472;
+    BEGIN
+      JobQueueEntry.INIT;
+      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
+      JobQueueEntry."Object ID to Run" := CODEUNIT::"Document-Mailing";
+      JobQueueEntry."Job Queue Category Code" := GetMailingJobCategory;
+      JobQueueEntry."Maximum No. of Attempts to Run" := 3;
+      JobQueueEntry."Record ID to Process" := RecordIdToProcess;
+      JobQueueEntry."Parameter String" := COPYSTR(ParameterString,1,MAXSTRLEN(JobQueueEntry."Parameter String"));
+      JobQueueEntry.Description := COPYSTR(Description,1,MAXSTRLEN(JobQueueEntry.Description));
+      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+    END;
+
+    LOCAL PROCEDURE GetMailingJobCategory@100() : Code[10];
+    VAR
+      JobQueueCategory@1000 : Record 471;
+      MailingJobCategoryCode@1001 : Code[10];
+    BEGIN
+      MailingJobCategoryCode := GetMailingJobCategoryCode;
+      IF NOT JobQueueCategory.GET(MailingJobCategoryCode) THEN BEGIN
+        JobQueueCategory.INIT;
+        JobQueueCategory.Code := MailingJobCategoryCode;
+        JobQueueCategory.Description := COPYSTR(MailingJobCategoryTok,1,MAXSTRLEN(JobQueueCategory.Description));
+        JobQueueCategory.INSERT;
+      END;
+
+      EXIT(JobQueueCategory.Code);
+    END;
+
+    LOCAL PROCEDURE GetMailingJobCategoryCode@90() : Code[10];
+    BEGIN
+      EXIT(COPYSTR(MailingJobCategoryCodeTok,1,10));
+    END;
+
     [External]
     PROCEDURE SendEmailToCust@9(ReportUsage@1000 : Integer;RecordVariant@1001 : Variant;DocNo@1006 : Code[20];DocName@1004 : Text[150];ShowDialog@1007 : Boolean;CustNo@1010 : Code[20]);
     VAR
       O365DocumentSentHistory@1011 : Record 2158;
-      JobQueueEntry@1003 : Record 472;
       GraphMail@1009 : Codeunit 405;
       SMTPMail@1002 : Codeunit 400;
       OfficeMgt@1008 : Codeunit 1630;
       RecRef@1005 : RecordRef;
       UpdateDocumentSentHistory@1040 : Boolean;
       Handled@1012 : Boolean;
-      CustEmailAddress@5157802 : Text;
     BEGIN
       OnBeforeSendEmailToCust(ReportUsage,RecordVariant,DocNo,DocName,ShowDialog,CustNo,Handled);
       IF Handled THEN
@@ -740,42 +732,24 @@
         EXIT;
       END;
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      // Original NAV Standard Code
-      //IF ShowDialog OR
-      //   (NOT SMTPMail.IsEnabled) OR
-      //   (GetEmailAddressIgnoringLayout(ReportUsage,RecordVariant,CustNo) = '') OR
-      //   OfficeMgt.IsAvailable
-      //THEN BEGIN
-      OPPTriggerMgt.GetCustEmailAddress(CustNo,ReportUsage,CustEmailAddress);
       IF ShowDialog OR
-         NOT SMTPMail.IsEnabled OR
-         ((GetEmailAddressIgnoringLayout(ReportUsage,RecordVariant,CustNo) = '') AND (CustEmailAddress = '')) OR
+         (NOT SMTPMail.IsEnabled) OR
+         (GetEmailAddressIgnoringLayout(ReportUsage,RecordVariant,CustNo) = '') OR
          OfficeMgt.IsAvailable
       THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
         SendEmailToCustDirectly(ReportUsage,RecordVariant,DocNo,DocName,TRUE,CustNo);
         EXIT;
       END;
 
       RecRef.GETTABLE(RecordVariant);
-      IF RecordsCanBeSent(RecRef) THEN BEGIN
-        JobQueueEntry.INIT;
-        JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-        JobQueueEntry."Object ID to Run" := CODEUNIT::"Document-Mailing";
-        JobQueueEntry."Maximum No. of Attempts to Run" := 3;
-        JobQueueEntry."Record ID to Process" := RecRef.RECORDID;
-        JobQueueEntry."Parameter String" := STRSUBSTNO('%1|%2|%3|%4|',ReportUsage,DocNo,DocName,CustNo);
-        JobQueueEntry.Description := COPYSTR(DocName,1,MAXSTRLEN(JobQueueEntry.Description));
-        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
-      END;
+      IF RecordsCanBeSent(RecRef) THEN
+        EnqueueMailingJob(RecRef.RECORDID,STRSUBSTNO('%1|%2|%3|%4|',ReportUsage,DocNo,DocName,CustNo),DocName);
     END;
 
     [External]
     PROCEDURE SendEmailToVendor@34(ReportUsage@1005 : Integer;RecordVariant@1004 : Variant;DocNo@1003 : Code[20];DocName@1002 : Text[150];ShowDialog@1001 : Boolean;VendorNo@1000 : Code[20]);
     VAR
       O365DocumentSentHistory@1019 : Record 2158;
-      JobQueueEntry@1008 : Record 472;
       GraphMail@1010 : Codeunit 405;
       SMTPMail@1007 : Codeunit 400;
       OfficeMgt@1009 : Codeunit 1630;
@@ -783,7 +757,6 @@
       VendorEmail@1011 : Text[250];
       UpdateDocumentSentHistory@1040 : Boolean;
       Handled@1012 : Boolean;
-      VendEmailAddress@5157802 : Text;
     BEGIN
       OnBeforeSendEmailToVendor(ReportUsage,RecordVariant,DocNo,DocName,ShowDialog,VendorNo,Handled);
       IF Handled THEN
@@ -804,27 +777,12 @@
       END;
 
       VendorEmail := GetVendorEmailAddress(VendorNo,RecordVariant,ReportUsage);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      OPPTriggerMgt.GetVendorEmailAddress(VendorNo,ReportUsage,VendEmailAddress);
-      // Original NAV Standard Code
-      // IF ShowDialog OR NOT SMTPMail.IsEnabled OR (VendorEmail = '') OR OfficeMgt.IsAvailable THEN BEGIN
-      IF ShowDialog OR NOT SMTPMail.IsEnabled OR
-        ((VendorEmail = '') AND (VendEmailAddress = '')) OR
-        OfficeMgt.IsAvailable
-      THEN BEGIN
+      IF ShowDialog OR NOT SMTPMail.IsEnabled OR (VendorEmail = '') OR OfficeMgt.IsAvailable THEN BEGIN
         SendEmailToVendorDirectly(ReportUsage,RecordVariant,DocNo,DocName,TRUE,VendorNo);
-      // gbedv OPP ------------------------------------------------- END
         EXIT;
       END;
 
-      JobQueueEntry.INIT;
-      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-      JobQueueEntry."Object ID to Run" := CODEUNIT::"Document-Mailing";
-      JobQueueEntry."Maximum No. of Attempts to Run" := 3;
-      JobQueueEntry."Record ID to Process" := RecRef.RECORDID;
-      JobQueueEntry."Parameter String" := STRSUBSTNO('%1|%2|%3|%4|%5',ReportUsage,DocNo,DocName,VendorNo,'Vendor');
-      JobQueueEntry.Description := COPYSTR(DocName,1,MAXSTRLEN(JobQueueEntry.Description));
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+      EnqueueMailingJob(RecRef.RECORDID,STRSUBSTNO('%1|%2|%3|%4|%5',ReportUsage,DocNo,DocName,VendorNo,'Vendor'),DocName);
     END;
 
     LOCAL PROCEDURE SendEmailToCustDirectly@28(ReportUsage@1000 : Integer;RecordVariant@1001 : Variant;DocNo@1006 : Code[20];DocName@1004 : Text[150];ShowDialog@1007 : Boolean;CustNo@1010 : Code[20]) : Boolean;
@@ -886,16 +844,6 @@
       EmailAddress@1001 : Text[250];
     BEGIN
       AllEmailsWereSuccessful := TRUE;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF ((ReportUsage = OPPPmtExpSetupInfo.WhatIsAdviceReport) OR
-         (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(0)) OR
-         (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(1)) OR
-         (ReportUsage = OPPPmtExpSetupInfo.WhatIsMandateReport)) AND (ReportUsage <> 0)
-      THEN BEGIN
-        FoundBody := TRUE;
-        FoundAttachment := TRUE;
-      END;
-      // gbedv OPP ------------------------------------------------- BEGIN
 
       ShowNoBodyNoAttachmentError(ReportUsage,FoundBody,FoundAttachment);
 
@@ -918,12 +866,6 @@
             EmailAddress := COPYSTR(
                 GetNextEmailAddressFromCustomReportSelection(CustomReportSelection,DefaultEmailAddress,Usage,Sequence),
                 1,MAXSTRLEN(EmailAddress));
-            // gbedv OPP ------------------------------------------------- BEGIN
-            IF (ReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport,OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1),OPPPmtExpSetupInfo.WhatIsMandateReport]) AND (ReportUsage <> 0) THEN BEGIN
-              ServerAttachmentFilePath := SaveReportAsPDF(ReportUsage,RecordVariant,"Custom Report Layout Code");
-              DocumentMailing.SetGlobalRec(RecordVariant);
-            END ELSE
-            // gbedv OPP ------------------------------------------------- END
             ServerAttachmentFilePath := SaveReportAsPDF("Report ID",RecordVariant,"Custom Report Layout Code");
             AllEmailsWereSuccessful := AllEmailsWereSuccessful AND DocumentMailing.EmailFile(
                 ServerAttachmentFilePath,
@@ -952,18 +894,6 @@
       ClientAttachmentFileName@1009 : Text;
     BEGIN
       OnBeforeSetReportLayout(RecordVariant);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (ReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport,OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1),OPPPmtExpSetupInfo.WhatIsMandateReport]) AND (ReportUsage <> 0) THEN BEGIN
-        ServerAttachmentFilePath := SaveReportAsPDF(ReportUsage,RecordVariant,"Custom Report Layout Code");
-        ClientAttachmentFileName := DocName + '.pdf';
-        FileManagement.DownloadHandler(
-          ServerAttachmentFilePath,
-          '',
-          '',
-          FileManagement.GetToFilterText('',ClientAttachmentFileName),
-          ClientAttachmentFileName);
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
       FindPrintUsage(ReportUsage,CustNo,TempReportSelections);
       WITH TempReportSelections DO
         REPEAT
@@ -977,9 +907,6 @@
             FileManagement.GetToFilterText('',ClientAttachmentFileName),
             ClientAttachmentFileName);
         UNTIL NEXT = 0;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- BEGIN
     END;
 
     [Internal]
@@ -992,18 +919,6 @@
       ClientAttachmentFileName@1005 : Text;
     BEGIN
       OnBeforeSetReportLayout(RecordVariant);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (ReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport,OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1),OPPPmtExpSetupInfo.WhatIsMandateReport]) AND (ReportUsage <> 0) THEN BEGIN
-        ServerAttachmentFilePath := SaveReportAsPDF(OPPPmtExpSetupInfo.WhatIsAdviceReport,RecordVariant,"Custom Report Layout Code");
-        ClientAttachmentFileName := DocName + '.pdf';
-        FileManagement.DownloadHandler(
-          ServerAttachmentFilePath,
-          '',
-          '',
-          FileManagement.GetToFilterText('',ClientAttachmentFileName),
-          ClientAttachmentFileName);
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
       FindPrintUsageVendor(ReportUsage,VendorNo,TempReportSelections);
       WITH TempReportSelections DO
         REPEAT
@@ -1017,9 +932,6 @@
             FileManagement.GetToFilterText('',ClientAttachmentFileName),
             ClientAttachmentFileName);
         UNTIL NEXT = 0;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- BEGIN
     END;
 
     [Internal]
@@ -1470,6 +1382,26 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrintDocument@86(TempReportSelections@1000 : TEMPORARY Record 77;IsGUI@1001 : Boolean;RecVarToPrint@1002 : Variant);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintDocument@80(TempReportSelections@1000 : TEMPORARY Record 77;IsGUI@1001 : Boolean;RecVarToPrint@1002 : Variant;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetEmailBodyCustomerTextOnAfterNotFindEmailBodyUsage@81(ReportUsage@1004 : Integer;RecordVariant@1003 : Variant;CustNo@1002 : Code[20];VAR TempBodyReportSelections@1000 : TEMPORARY Record 77;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetEmailBodyVendorTextOnAfterNotFindEmailBodyUsage@91(ReportUsage@1004 : Integer;RecordVariant@1003 : Variant;CustNo@1002 : Code[20];VAR TempBodyReportSelections@1000 : TEMPORARY Record 77;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
     LOCAL PROCEDURE GetLastSequenceNo@82(VAR TempReportSelectionsSource@1000 : TEMPORARY Record 77;ReportUsage@1002 : Option) : Code[10];
     VAR
       TempReportSelections@1001 : TEMPORARY Record 77;
@@ -1503,16 +1435,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
     END.
   }
 }

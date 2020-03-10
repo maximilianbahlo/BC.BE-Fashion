@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -708,7 +708,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckDimPostingRules@9(SelectedDimension@1002 : Record 369;VAR ErrorText@1000 : Text[1024];VAR Handled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCheckDimPostingRules@9(VAR SelectedDimension@1002 : Record 369;VAR ErrorText@1000 : Text[1024];VAR Handled@1001 : Boolean);
     BEGIN
     END;
 

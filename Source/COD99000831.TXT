@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -1238,6 +1238,8 @@
         TrackingSpecification2."Serial No." := TempReservEntry2."Serial No.";
         TrackingSpecification2."Lot No." := TempReservEntry2."Lot No.";
       END;
+
+      OnAfterSetItemTracking2(TrackingSpecification2,TempReservEntry2);
     END;
 
     [External]
@@ -1332,6 +1334,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterModifyShipmentDate@31(VAR ReservationEntry2@1000 : Record 337;VAR ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetItemTracking2@40(VAR TrackingSpecification@1000 : Record 336;ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 

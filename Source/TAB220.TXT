@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -77,9 +77,16 @@
                                                    CaptionML=[DEU=Mandantenname;
                                                               ENU=Company Name] }
     { 14  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   OnValidate=BEGIN
-                                                                "Income Currency Factor" := CurrExchRate.ExchangeRate(WORKDATE,"Currency Code");
-                                                                "Balance Currency Factor" := CurrExchRate.ExchangeRate(WORKDATE,"Currency Code");
+                                                   OnValidate=VAR
+                                                                CurrencyFactor@1002 : Decimal;
+                                                              BEGIN
+                                                                IF "Currency Exchange Rate Table" = "Currency Exchange Rate Table"::"Business Unit" THEN
+                                                                  CurrencyFactor := GetCurrencyFactorFromBusUnit
+                                                                ELSE
+                                                                  CurrencyFactor := CurrExchRate.ExchangeRate(WORKDATE,"Currency Code");
+
+                                                                "Income Currency Factor" := CurrencyFactor;
+                                                                "Balance Currency Factor" := CurrencyFactor;
                                                               END;
 
                                                    CaptionML=[DEU=Währungscode;
@@ -129,7 +136,11 @@
 
                                                    CaptionML=[DEU=Minoritätskursverlustkonto;
                                                               ENU=Minority Exch. Rate Losses Acc] }
-    { 21  ;   ;Currency Exchange Rate Table;Option;AccessByPermission=TableData 4=R;
+    { 21  ;   ;Currency Exchange Rate Table;Option;OnValidate=BEGIN
+                                                                VALIDATE("Currency Code");
+                                                              END;
+
+                                                   AccessByPermission=TableData 4=R;
                                                    CaptionML=[DEU=Wechselkurstabelle;
                                                               ENU=Currency Exchange Rate Table];
                                                    OptionCaptionML=[DEU=Lokal,Konzernmandant;
@@ -169,6 +180,25 @@
         GLAcc.GET(AccNo);
         GLAcc.CheckGLAcc;
       END;
+    END;
+
+    LOCAL PROCEDURE GetCurrencyFactorFromBusUnit@23() : Decimal;
+    VAR
+      GLSetup@1001 : Record 98;
+      CurrencyFactor@1000 : Decimal;
+      Date@1002 : Date;
+    BEGIN
+      CurrencyFactor := 1;
+      IF "Currency Code" = '' THEN
+        EXIT(CurrencyFactor);
+
+      GLSetup.GET;
+      GLSetup.TESTFIELD("LCY Code");
+
+      CurrExchRate.CHANGECOMPANY("Company Name");
+      CurrExchRate.SETRANGE("Starting Date",0D,WORKDATE);
+      CurrExchRate.GetLastestExchangeRate(GLSetup."LCY Code",Date,CurrencyFactor);
+      EXIT(CurrencyFactor);
     END;
 
     BEGIN

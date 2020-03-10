@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN8.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     UsageCategory=Administration;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
@@ -34,7 +34,7 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Angebot,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Archiviertes Angebot,Archivierter Auftrag,Archivierte Reklamation,Archivierter Rahmenauftrag,Kreditorenremisse,Kreditor;
+                OptionCaptionML=[DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Archivierte Anfrage,Archivierte Bestellung,Archivierte Reklamation,Archivierte Rahmenbestellung,Kreditorenüberweisung,Kreditorenüberweisung - Gebuchte Einträge;
                                  ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,Archived Quote,Archived Order,Archived Return Order,Archived Blanket Order,Vendor Remittance,Vendor Remittance - Posted Entries];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
@@ -163,9 +163,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

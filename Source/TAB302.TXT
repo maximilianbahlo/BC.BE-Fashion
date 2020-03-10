@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -12,11 +12,8 @@
     OnInsert=BEGIN
                SalesSetup.GET;
                IF "No." = '' THEN BEGIN
-                 SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
-                 SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
-                 NoSeriesMgt.InitSeries(
-                   SalesSetup."Fin. Chrg. Memo Nos.",xRec."No. Series","Posting Date",
-                   "No.","No. Series");
+                 TestNoSeries;
+                 NoSeriesMgt.InitSeries(GetNoSeriesCode,xRec."No. Series","Posting Date","No.","No. Series");
                END;
                "Posting Description" := STRSUBSTNO(Text000,"No.");
                IF ("No. Series" <> '') AND
@@ -25,10 +22,12 @@
                  "Issuing No. Series" := "No. Series"
                ELSE
                  NoSeriesMgt.SetDefaultSeries("Issuing No. Series",SalesSetup."Issued Fin. Chrg. M. Nos.");
+
                IF "Posting Date" = 0D THEN
                  "Posting Date" := WORKDATE;
                "Document Date" := WORKDATE;
                "Due Date" := WORKDATE;
+
                IF GETFILTER("Customer No.") <> '' THEN
                  IF GETRANGEMIN("Customer No.") = GETRANGEMAX("Customer No.") THEN
                    VALIDATE("Customer No.",GETRANGEMIN("Customer No."));
@@ -66,8 +65,7 @@
   {
     { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
                                                                 IF "No." <> xRec."No." THEN BEGIN
-                                                                  SalesSetup.GET;
-                                                                  NoSeriesMgt.TestManual(SalesSetup."Fin. Chrg. Memo Nos.");
+                                                                  NoSeriesMgt.TestManual(GetNoSeriesCode);
                                                                   "No. Series" := '';
                                                                 END;
                                                                 "Posting Description" := STRSUBSTNO(Text000,"No.");
@@ -296,10 +294,8 @@
     { 38  ;   ;Issuing No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "Issuing No. Series" <> '' THEN BEGIN
-                                                                  SalesSetup.GET;
-                                                                  SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
-                                                                  SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
-                                                                  NoSeriesMgt.TestSeries(SalesSetup."Issued Fin. Chrg. M. Nos.","Issuing No. Series");
+                                                                  TestNoSeries;
+                                                                  NoSeriesMgt.TestSeries(GetIssuingNoSeriesCode,"Issuing No. Series");
                                                                 END;
                                                                 TESTFIELD("Issuing No.",'');
                                                               END;
@@ -307,10 +303,8 @@
                                                    OnLookup=BEGIN
                                                               WITH FinChrgMemoHeader DO BEGIN
                                                                 FinChrgMemoHeader := Rec;
-                                                                SalesSetup.GET;
-                                                                SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
-                                                                SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
-                                                                IF NoSeriesMgt.LookupSeries(SalesSetup."Issued Fin. Chrg. M. Nos.","Issuing No. Series") THEN
+                                                                TestNoSeries;
+                                                                IF NoSeriesMgt.LookupSeries(GetIssuingNoSeriesCode,"Issuing No. Series") THEN
                                                                   VALIDATE("Issuing No. Series");
                                                                 Rec := FinChrgMemoHeader;
                                                               END;
@@ -387,24 +381,70 @@
       LineSpacing@1025 : Integer;
       FinChrgMemoTotal@1026 : Decimal;
       OK@1027 : Boolean;
+      SelectNoSeriesAllowed@1030 : Boolean;
 
     [External]
     PROCEDURE AssistEdit@5(OldFinChrgMemoHeader@1000 : Record 302) : Boolean;
     BEGIN
       WITH FinChrgMemoHeader DO BEGIN
         FinChrgMemoHeader := Rec;
-        SalesSetup.GET;
-        SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
-        SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
+        TestNoSeries;
         IF NoSeriesMgt.SelectSeries(SalesSetup."Fin. Chrg. Memo Nos.",OldFinChrgMemoHeader."No. Series","No. Series") THEN BEGIN
-          SalesSetup.GET;
-          SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
-          SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
+          TestNoSeries;
           NoSeriesMgt.SetSeries("No.");
           Rec := FinChrgMemoHeader;
           EXIT(TRUE);
         END;
       END;
+    END;
+
+    [External]
+    PROCEDURE TestNoSeries@26();
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeTestNoSeries(Rec,IsHandled);
+      IF NOT IsHandled THEN BEGIN
+        SalesSetup.TESTFIELD("Fin. Chrg. Memo Nos.");
+        SalesSetup.TESTFIELD("Issued Fin. Chrg. M. Nos.");
+      END;
+
+      OnAfterTestNoSeries(Rec);
+    END;
+
+    [External]
+    PROCEDURE GetNoSeriesCode@25() : Code[20];
+    VAR
+      NoSeriesCode@1000 : Code[20];
+      IsHandled@1001 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeGetNoSeriesCode(Rec,SalesSetup,NoSeriesCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      NoSeriesCode := SalesSetup."Fin. Chrg. Memo Nos.";
+
+      OnAfterGetNoSeriesCode(Rec,SalesSetup,NoSeriesCode);
+      EXIT(NoSeriesMgt.GetNoSeriesWithCheck(NoSeriesCode,SelectNoSeriesAllowed,"No. Series"));
+    END;
+
+    LOCAL PROCEDURE GetIssuingNoSeriesCode@24() IssuingNos : Code[20];
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      SalesSetup.GET;
+      IsHandled := FALSE;
+      OnBeforeGetIssuingNoSeriesCode(Rec,SalesSetup,IssuingNos,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IssuingNos := SalesSetup."Issued Fin. Chrg. M. Nos.";
+
+      OnAfterGetIssuingNoSeriesCode(Rec,IssuingNos);
     END;
 
     LOCAL PROCEDURE Undo@6() : Boolean;
@@ -749,6 +789,12 @@
     END;
 
     [External]
+    PROCEDURE SetAllowSelectNoSeries@100();
+    BEGIN
+      SelectNoSeriesAllowed := TRUE;
+    END;
+
+    [External]
     PROCEDURE ShowDocDim@13();
     BEGIN
       "Dimension Set ID" :=
@@ -779,7 +825,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetNoSeriesCode@30(VAR FinanceChargeMemoHeader@1002 : Record 302;SalesSetup@1001 : Record 311;NoSeriesCode@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetIssuingNoSeriesCode@32(VAR FinanceChargeMemoHeader@1000 : Record 302;IssuingNos@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestNoSeries@28(VAR FinanceChargeMemoHeader@1000 : Record 302);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetNoSeriesCode@15(VAR FinanceChargeMemoHeader@1000 : Record 302;SalesSetup@1003 : Record 311;NoSeriesCode@1002 : Code[20];IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetIssuingNoSeriesCode@14(VAR FinanceChargeMemoHeader@1000 : Record 302;SalesSetup@1001 : Record 311;VAR IssuingNos@1002 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertFinChrgMemoLine@165(VAR FinChrgMemoLine@1000 : Record 303);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestNoSeries@27(VAR FinanceChargeMemoHeader@1000 : Record 302;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

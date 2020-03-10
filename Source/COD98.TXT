@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     TableNo=472;
     OnRun=VAR
             PurchHeader@1000 : Record 38;
+            BatchProcessingMgt@1003 : Codeunit 1380;
             PurchPostPrint@1002 : Codeunit 92;
             RecRef@1001 : RecordRef;
           BEGIN
@@ -18,13 +19,19 @@
             RecRef.GET("Record ID to Process");
             RecRef.SETTABLE(PurchHeader);
             PurchHeader.FIND;
+
+            BatchProcessingMgt.GetBatchFromSession("Record ID to Process","User Session ID");
+
             SetJobQueueStatus(PurchHeader,PurchHeader."Job Queue Status"::Posting);
             IF NOT CODEUNIT.RUN(CODEUNIT::"Purch.-Post",PurchHeader) THEN BEGIN
               SetJobQueueStatus(PurchHeader,PurchHeader."Job Queue Status"::Error);
+              BatchProcessingMgt.ResetBatchID;
               ERROR(GETLASTERRORTEXT);
             END;
+            BatchProcessingMgt.ResetBatchID;
             IF PurchHeader."Print Posted Documents" THEN
               PurchPostPrint.GetReport(PurchHeader);
+
             SetJobQueueStatus(PurchHeader,PurchHeader."Job Queue Status"::" ");
           END;
 
@@ -98,6 +105,7 @@
         "Record ID to Process" := PurchHeader.RECORDID;
         FillJobEntryFromPurchSetup(JobQueueEntry,PurchHeader."Print Posted Documents");
         FillJobEntryPurchDescription(JobQueueEntry,PurchHeader);
+        "User Session ID" := SESSIONID;
         CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
         EXIT(ID);
       END;

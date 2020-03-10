@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       NotAllRoutingLineSequencedForwardErr@1005 : TextConst '@@@="%1: Field(Line No.); %2 Text ErrList:";DEU=Es sind nicht alle Arbeitsgänge in der Zeile %1 vorwärts berechnet. Prüfen Sie %2.;ENU=Not all routing lines are sequenced forward on line %1. Check the %2.';
       Text006@1006 : TextConst 'DEU=Vorhergehende Arbeitsgänge für %1 können nicht gefunden werden.;ENU=Previous operations for %1 cannot be found.';
       Text007@1007 : TextConst 'DEU=Nachfolgende Arbeitsgänge für %1 können nicht gefunden werden.;ENU=Next operations for %1 cannot be found.';
+      UOMMgt@1009 : Codeunit 5402;
       ErrList@1008 : Text[50];
 
     [External]
@@ -294,10 +295,10 @@
             IF PlanningRtngLine."Scrap Factor %" <> 0 THEN
               CalcScrapFactor :=
                 ROUND((1 + CalcScrapFactor) *
-                  (1 + PlanningRtngLine."Scrap Factor %" / 100),0.00001) - 1;
+                  (1 + PlanningRtngLine."Scrap Factor %" / 100),UOMMgt.QtyRndPrecision) - 1;
           END ELSE
             CalcScrapFactor :=
-              ROUND(1 + PlanningRtngLine."Scrap Factor %" / 100,0.00001) - 1;
+              ROUND(1 + PlanningRtngLine."Scrap Factor %" / 100,UOMMgt.QtyRndPrecision) - 1;
           CalcScrapQty := CalcScrapQty + PlanningRtngLine."Fixed Scrap Quantity";
           PlanningRtngLine."Fixed Scrap Qty. (Accum.)" := CalcScrapQty;
           PlanningRtngLine."Scrap Factor % (Accumulated)" := CalcScrapFactor;

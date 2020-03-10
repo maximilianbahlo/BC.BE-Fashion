@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -115,10 +115,8 @@
 
       CampaignTargetGr.SETCURRENTKEY("Campaign No.");
       CampaignTargetGr.SETRANGE("Campaign No.",Campaign."No.");
-      IF CampaignTargetGr.FIND('-') THEN
-        REPEAT
-          CampaignTargetGr.DELETE;
-        UNTIL CampaignTargetGr.NEXT = 0;
+      IF NOT CampaignTargetGr.ISEMPTY THEN
+        CampaignTargetGr.DELETEALL;
       IF ShowMessage THEN
         MESSAGE(Text001,Campaign.TABLECAPTION,Campaign."No.");
     END;
@@ -136,7 +134,6 @@
           ELSE
             InsertTargetGroup(
               CampaignTargetGr.Type::Contact,"Contact Company No.","Campaign No.");
-          IF CampaignTargetGr.INSERT(TRUE) THEN;
         END;
     END;
 
@@ -189,7 +186,6 @@
           ELSE
             InsertTargetGroup(
               CampaignTargetGr.Type::Contact,"Contact Company No.","Campaign No.");
-          IF CampaignTargetGr.INSERT(TRUE) THEN;
         END;
     END;
 
@@ -268,7 +264,7 @@
       CampaignTargetGr.Type := Type;
       CampaignTargetGr."No." := No;
       CampaignTargetGr."Campaign No." := CampaignNo;
-      IF CampaignTargetGr.INSERT THEN;
+      CampaignTargetGr.INSERT(TRUE);
     END;
 
     [Integration]

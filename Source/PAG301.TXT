@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02,KS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -124,17 +124,6 @@
                 ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Distribution Center" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Source Ship-to-Addr. Cust. No.";
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Source Ship-to Code";
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -155,11 +144,6 @@
   {
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 14.03.16 Struktur
-    }
     END.
   }
 }

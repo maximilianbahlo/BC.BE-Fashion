@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
     Version List=;
   }
@@ -34,9 +34,9 @@
                                                               ENU=Change Password] }
     { 10  ;   ;License Type        ;Option        ;CaptionML=[DEU=Lizenztyp;
                                                               ENU=License Type];
-                                                   OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer;
-                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User];
-                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
+                                                   OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer,Externer Administrator,Externer Buchhalter;
+                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User,External Administrator,External Accountant];
+                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User,External Administrator,External Accountant }
     { 11  ;   ;Authentication Email;Text250       ;CaptionML=[DEU=Authentifizierungs-E-Mail;
                                                               ENU=Authentication Email] }
     { 14  ;   ;Contact Email       ;Text250       ;CaptionML=[DEU=Kontakt-E-Mail;

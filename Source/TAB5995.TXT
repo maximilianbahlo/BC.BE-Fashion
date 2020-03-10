@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -349,8 +349,7 @@
   }
   KEYS
   {
-    {    ;Document No.,Line No.                   ;SumIndexFields=Amount;
-                                                   Clustered=Yes }
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
     {    ;Type,No.                                 }
     {    ;Service Item No.,Type,Posting Date       }
     {    ;Document No.,Service Item No.            }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -64,6 +64,13 @@
       AssemblyCommentLine.SETRANGE(Date,WORKDATE);
       IF NOT AssemblyCommentLine.FINDFIRST THEN
         Date := WORKDATE;
+
+      OnAfterSetUpNewLine(Rec,AssemblyCommentLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR AssemblyCommentLineRec@1000 : Record 906;VAR AssemblyCommentLineFilter@1001 : Record 906);
+    BEGIN
     END;
 
     BEGIN

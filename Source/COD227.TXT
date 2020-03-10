@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -130,7 +130,7 @@
 
         OnBeforePostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
         GenJnlPostLine.VendPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
-        OnAfterPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry);
+        OnAfterPostApplyVendLedgEntry(GenJnlLine,VendLedgEntry,GenJnlPostLine);
 
         EntryNoAfterApplication := FindLastApplDtldVendLedgEntry;
         IF EntryNoAfterApplication = EntryNoBeforeApplication THEN
@@ -247,6 +247,8 @@
       SourceCodeSetup@1006 : Record 242;
       GenJnlLine@1005 : Record 81;
       DateComprReg@1014 : Record 87;
+      TempVendorLedgerEntry@1015 : TEMPORARY Record 25;
+      AdjustExchangeRates@1016 : Report 595;
       GenJnlPostLine@1003 : Codeunit 12;
       GenJnlPostPreview@1011 : Codeunit 19;
       Window@1002 : Dialog;
@@ -315,7 +317,9 @@
         GenJnlLine."System-Created Entry" := TRUE;
         Window.OPEN(UnapplyingMsg);
         OnBeforePostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
+        CollectAffectedLedgerEntries(TempVendorLedgerEntry,DtldVendLedgEntry2);
         GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine,DtldVendLedgEntry2);
+        AdjustExchangeRates.AdjustExchRateVend(GenJnlLine,TempVendorLedgerEntry);
         OnAfterPostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
 
         IF PreviewMode THEN
@@ -401,6 +405,30 @@
       END;
     END;
 
+    LOCAL PROCEDURE CollectAffectedLedgerEntries@31(VAR TempVendorLedgerEntry@1000 : TEMPORARY Record 25;DetailedVendorLedgEntry2@1001 : Record 380);
+    VAR
+      DetailedVendorLedgEntry@1002 : Record 380;
+    BEGIN
+      TempVendorLedgerEntry.DELETEALL;
+      WITH DetailedVendorLedgEntry DO BEGIN
+        IF DetailedVendorLedgEntry2."Transaction No." = 0 THEN BEGIN
+          SETCURRENTKEY("Application No.","Vendor No.","Entry Type");
+          SETRANGE("Application No.",DetailedVendorLedgEntry2."Application No.");
+        END ELSE BEGIN
+          SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+          SETRANGE("Transaction No.",DetailedVendorLedgEntry2."Transaction No.");
+        END;
+        SETRANGE("Vendor No.",DetailedVendorLedgEntry2."Vendor No.");
+        SETRANGE(Unapplied,FALSE);
+        SETFILTER("Entry Type",'<>%1',"Entry Type"::"Initial Entry");
+        IF FINDSET THEN
+          REPEAT
+            TempVendorLedgerEntry."Entry No." := "Vendor Ledger Entry No.";
+            IF TempVendorLedgerEntry.INSERT THEN;
+          UNTIL NEXT = 0;
+      END;
+    END;
+
     LOCAL PROCEDURE FindLastApplTransactionEntry@11(VendLedgEntryNo@1000 : Integer) : Integer;
     VAR
       DtldVendLedgEntry@1001 : Record 380;
@@ -473,7 +501,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostApplyVendLedgEntry@25(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25);
+    LOCAL PROCEDURE OnAfterPostApplyVendLedgEntry@25(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25;VAR GenJnlPostLine@1002 : Codeunit 12);
     BEGIN
     END;
 

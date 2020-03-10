@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -66,6 +66,8 @@
            (ReportLayoutSelection.Type = ReportLayoutSelection.Type::"Custom Layout")
         THEN
           CustomLayoutCode := ReportLayoutSelection."Custom Report Layout Code";
+
+      OnAfterGetCustomLayoutCode(ReportID,CustomLayoutCode);
 
       IF CustomLayoutCode <> '' THEN
         IF NOT CustomReportLayout.GET(CustomLayoutCode) THEN
@@ -443,6 +445,11 @@
       ReportUpgradeCollection := ReportUpgradeCollection.ReportUpgradeCollection;
       CalculateUpgradeChangeSet(ReportUpgradeCollection);
       ApplyUpgradeToReports(ReportUpgradeCollection,testMode);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetCustomLayoutCode@24(ReportID@1000 : Integer;VAR CustomLayoutCode@1001 : Code[20]);
+    BEGIN
     END;
 
     [Integration]

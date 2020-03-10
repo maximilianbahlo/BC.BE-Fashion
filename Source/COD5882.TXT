@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.05,INV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,16 +13,6 @@
             PhysInvtOrderHeader.COPY(Rec);
             Code;
             Rec := PhysInvtOrderHeader;
-            // Fashion...
-            IF "Created by Phys. Inv. Mgt." THEN BEGIN
-              PhysInventoryManagement_GT.RESET;
-              PhysInventoryManagement_GT.SETRANGE("Document No.","No.");
-              IF PhysInventoryManagement_GT.FINDFIRST THEN BEGIN
-                 PhysInventoryManagement_GT."Phys. Inventory Checked" := FALSE;
-                PhysInventoryManagement_GT.MODIFY;
-              END;
-            END;
-            // ...Fashion
           END;
 
   }
@@ -35,7 +25,6 @@
       ReservEntry@1004 : Record 337;
       Window@1006 : Dialog;
       LineCount@1007 : Integer;
-      PhysInventoryManagement_GT@5079200 : Record 5407531;
 
     [External]
     PROCEDURE Code@1000();
@@ -80,9 +69,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (COD5005357) ⁿbernommen
-    }
     END.
   }
 }

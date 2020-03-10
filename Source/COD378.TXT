@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -240,6 +240,14 @@
     [External]
     PROCEDURE InsertSalesExtText@2(VAR SalesLine@1000 : Record 37);
     VAR
+      DummySalesLine@1001 : Record 37;
+    BEGIN
+      InsertSalesExtTextRetLast(SalesLine,DummySalesLine);
+    END;
+
+    [External]
+    PROCEDURE InsertSalesExtTextRetLast@34(VAR SalesLine@1000 : Record 37;VAR LastInsertedSalesLine@1002 : Record 37);
+    VAR
       ToSalesLine@1001 : Record 37;
     BEGIN
       ToSalesLine.RESET;
@@ -273,6 +281,7 @@
         MakeUpdateRequired := TRUE;
       END;
       TempExtTextLine.DELETEALL;
+      LastInsertedSalesLine := ToSalesLine;
     END;
 
     [External]
@@ -350,6 +359,14 @@
     [External]
     PROCEDURE InsertPurchExtText@3(VAR PurchLine@1000 : Record 39);
     VAR
+      DummyPurchLine@1001 : Record 39;
+    BEGIN
+      InsertPurchExtTextRetLast(PurchLine,DummyPurchLine);
+    END;
+
+    [External]
+    PROCEDURE InsertPurchExtTextRetLast@35(VAR PurchLine@1000 : Record 39;VAR LastInsertedPurchLine@1002 : Record 39);
+    VAR
       ToPurchLine@1001 : Record 39;
     BEGIN
       ToPurchLine.RESET;
@@ -383,6 +400,7 @@
         MakeUpdateRequired := TRUE;
       END;
       TempExtTextLine.DELETEALL;
+      LastInsertedPurchLine := ToPurchLine;
     END;
 
     LOCAL PROCEDURE DeleteSalesLines@4(VAR SalesLine@1000 : Record 37) : Boolean;
@@ -392,6 +410,7 @@
       SalesLine2.SETRANGE("Document Type",SalesLine."Document Type");
       SalesLine2.SETRANGE("Document No.",SalesLine."Document No.");
       SalesLine2.SETRANGE("Attached to Line No.",SalesLine."Line No.");
+      OnDeleteSalesLinesOnAfterSetFilters(SalesLine2,SalesLine);
       SalesLine2 := SalesLine;
       IF SalesLine2.FIND('>') THEN BEGIN
         REPEAT
@@ -438,6 +457,7 @@
       PurchLine2.SETRANGE("Document Type",PurchLine."Document Type");
       PurchLine2.SETRANGE("Document No.",PurchLine."Document No.");
       PurchLine2.SETRANGE("Attached to Line No.",PurchLine."Line No.");
+      OnDeletePurchLinesOnAfterSetFilters(PurchLine2,PurchLine);
       PurchLine2 := PurchLine;
       IF PurchLine2.FIND('>') THEN BEGIN
         REPEAT
@@ -665,6 +685,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeToReminderLineInsert@21(VAR ToReminderLine@1000 : Record 296;ReminderLine@1001 : Record 296;TempExtTextLine@1002 : TEMPORARY Record 280);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeletePurchLinesOnAfterSetFilters@32(VAR ToPurchaseLine@1000 : Record 39;FromPurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteSalesLinesOnAfterSetFilters@33(VAR ToSalesLine@1000 : Record 37;FromSalesLine@1001 : Record 37);
     BEGIN
     END;
 

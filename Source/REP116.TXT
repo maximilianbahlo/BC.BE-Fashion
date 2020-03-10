@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -6384,7 +6384,7 @@ Cstr(Fields!CustBalanceCaption.Value)
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>40</ZIndex>
               <Visibility>
                 <Hidden>=IIF(IsNothing(Fields!CompanyInfo1Picture.Value)=TRUE,TRUE,FALSE)</Hidden>
@@ -6400,9 +6400,9 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo2Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>6cm</Left>
+              <Left>7cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>41</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo2Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>
@@ -6418,9 +6418,9 @@ Cstr(Fields!CustBalanceCaption.Value)
               <Value>=Convert.ToBase64String(Fields!CompanyInfo3Picture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>12cm</Left>
+              <Left>14cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>42</ZIndex>
               <Visibility>
                 <Hidden>=IIF(ISNOTHING(Fields!CompanyInfo3Picture.Value) =  TRUE, TRUE, FALSE)</Hidden>

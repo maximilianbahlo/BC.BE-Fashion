@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -251,7 +251,10 @@
                                ErrorLabel := 1;
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  TableID@1000 : ARRAY [10] OF Integer;
+                                  No@1001 : ARRAY [10] OF Code[20];
+                                BEGIN
                                   AppliedAmount := 0;
                                   ErrorLabel := 1;
 
@@ -328,6 +331,15 @@
                                   END;
                                   IF "Applied Amount" <> AppliedAmount THEN
                                     AddError(STRSUBSTNO(AmountWrongErr,FIELDCAPTION("Applied Amount"),AppliedAmount));
+
+                                  IF NOT DimensionManagement.CheckDimIDComb("Dimension Set ID") THEN
+                                    AddError(DimensionManagement.GetDimCombErr);
+
+                                  TableID[1] := DimensionManagement.TypeToTableID1("Account Type");
+                                  No[1] := "Account No.";
+                                  IF NOT DimensionManagement.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN
+                                    AddError(DimensionManagement.GetDimValuePostingErr);
+
                                   TotalAmount := TotalAmount + "Statement Amount";
                                   TotalAppliedAmount := TotalAppliedAmount + AppliedAmount;
                                 END;
@@ -556,6 +568,7 @@
       BankAccLedgEntry@1008 : Record 271;
       CheckLedgEntry@1009 : Record 272;
       BankAccReconLine@1010 : Record 274;
+      DimensionManagement@1022 : Codeunit 408;
       AppliedAmount@1011 : Decimal;
       TotalAmount@1012 : Decimal;
       TotalAppliedAmount@1013 : Decimal;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -748,9 +748,16 @@
     LOCAL PROCEDURE ShowItemAvailByEvent@20(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldDate@1001 : Date;VAR NewDate@1000 : Date;IncludeForecast@1005 : Boolean) : Boolean;
     VAR
       ItemAvailByEvent@1004 : Page 5530;
+      IsHandled@1006 : Boolean;
+      Result@1007 : Boolean;
     BEGIN
       // Do not make global
       // Request to make function global has been rejected as it is a skeleton function of the codeunit
+      IsHandled := FALSE;
+      OnBeforeShowItemAvailByEvent(Item,FieldCaption,OldDate,NewDate,IncludeForecast,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF FieldCaption <> '' THEN
         ItemAvailByEvent.LOOKUPMODE(TRUE);
       ItemAvailByEvent.SetItem(Item);
@@ -770,9 +777,16 @@
     LOCAL PROCEDURE ShowItemAvailByLoc@21(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldLocationCode@1001 : Code[20];VAR NewLocationCode@1000 : Code[20]) : Boolean;
     VAR
       ItemAvailByLoc@1004 : Page 492;
+      IsHandled@1006 : Boolean;
+      Result@1005 : Boolean;
     BEGIN
       // Do not make global
       // Request to make function global has been rejected as it is a skeleton function of the codeunit
+      IsHandled := FALSE;
+      OnBeforeShowItemAvailByLoc(Item,FieldCaption,OldLocationCode,NewLocationCode,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       Item.SETRANGE("Location Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByLoc.LOOKUPMODE(TRUE);
@@ -789,9 +803,16 @@
     LOCAL PROCEDURE ShowItemAvailByDate@23(VAR Item@1000 : Record 27;FieldCaption@1003 : Text[80];OldDate@1001 : Date;VAR NewDate@1002 : Date) : Boolean;
     VAR
       ItemAvailByPeriods@1004 : Page 157;
+      IsHandled@1006 : Boolean;
+      Result@1005 : Boolean;
     BEGIN
       // Do not make global
       // Request to make function global has been rejected as it is a skeleton function of the codeunit
+      IsHandled := FALSE;
+      OnBeforeShowItemAvailByDate(Item,FieldCaption,OldDate,NewDate,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       Item.SETRANGE("Date Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByPeriods.LOOKUPMODE(TRUE);
@@ -808,9 +829,16 @@
     LOCAL PROCEDURE ShowItemAvailVariant@24(VAR Item@1000 : Record 27;FieldCaption@1003 : Text[80];OldVariant@1002 : Code[20];VAR NewVariant@1001 : Code[20]) : Boolean;
     VAR
       ItemAvailByVariant@1004 : Page 5414;
+      IsHandled@1006 : Boolean;
+      Result@1005 : Boolean;
     BEGIN
       // Do not make global
       // Request to make function global has been rejected as it is a skeleton function of the codeunit
+      IsHandled := FALSE;
+      OnBeforeShowItemAvailVariant(Item,FieldCaption,OldVariant,NewVariant,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       Item.SETRANGE("Variant Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByVariant.LOOKUPMODE(TRUE);
@@ -825,9 +853,17 @@
     END;
 
     LOCAL PROCEDURE ShowItemAvailByBOMLevel@25(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldDate@1001 : Date;VAR NewDate@1000 : Date) : Boolean;
+    VAR
+      IsHandled@1005 : Boolean;
+      Result@1004 : Boolean;
     BEGIN
       // Do not make global
       // Request to make function global has been rejected as it is a skeleton function of the codeunit
+      IsHandled := FALSE;
+      OnBeforeShowItemAvailByBOMLevel(Item,FieldCaption,OldDate,NewDate,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       CLEAR(ItemAvailByBOMLevel);
       Item.SETRANGE("Date Filter");
       ItemAvailByBOMLevel.InitItem(Item);
@@ -919,6 +955,26 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailByBOMLevel@67(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldDate@1001 : Date;VAR NewDate@1000 : Date;VAR Result@1005 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailByDate@64(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldDate@1001 : Date;VAR NewDate@1000 : Date;VAR Result@1005 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailByEvent@62(VAR Item@1004 : Record 27;FieldCaption@1003 : Text[80];OldDate@1002 : Date;VAR NewDate@1001 : Date;IncludeForecast@1000 : Boolean;VAR Result@1005 : Boolean;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailByLoc@63(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldLocationCode@1001 : Code[20];VAR NewLocationCode@1000 : Code[20];VAR Result@1005 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeShowItemAvailFromItem@32(VAR Item@1000 : Record 27);
     BEGIN
     END;
@@ -985,6 +1041,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeShowItemAvailFromPlanningComp@60(VAR Item@1000 : Record 27;VAR PlanningComp@1001 : Record 99000829);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowItemAvailVariant@65(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldVariant@1001 : Code[20];VAR NewVariant@1000 : Code[20];VAR Result@1005 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
                          BEGIN
                            RecID := "Related RecordID";
                            IsPageEditable := RecID.TABLENO <> DATABASE::"Sales Invoice Header";
+                           CountryRegionCode := "Country/Region Code";
+
                            IF IsPageEditable THEN
                              CurrPage.CAPTION := EnterAddressPageCaptionLbl
                            ELSE
@@ -77,16 +79,28 @@
                 Editable=IsPageEditable }
 
     { 3   ;1   ;Field     ;
+                Name=Country/Region Code;
+                CaptionML=[DEU=Länder-/Regionscode;
+                           ENU=Country/Region Code];
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr="Country/Region Code";
-                TableRelation=Country/Region.Code;
+                SourceExpr=CountryRegionCode;
                 Editable=IsPageEditable;
+                OnValidate=BEGIN
+                             CountryRegionCode := O365SalesInvoiceMgmt.FindCountryCodeFromInput(CountryRegionCode);
+
+                             // Do not VALIDATE("Country/Region Code",CountryRegionCode), as it wipes city, post code and county
+                             "Country/Region Code" := CountryRegionCode;
+                           END;
+
                 OnLookup=VAR
                            O365SalesManagement@1002 : Codeunit 2107;
                          BEGIN
-                           "Country/Region Code" := O365SalesManagement.LookupCountryCodePhone;
+                           CountryRegionCode := O365SalesManagement.LookupCountryCodePhone;
+
+                           // Do not VALIDATE("Country/Region Code",CountryRegionCode), as it wipes city, post code and county
+                           "Country/Region Code" := CountryRegionCode;
                          END;
 
                 QuickEntry=FALSE }
@@ -96,9 +110,11 @@
   {
     VAR
       PostCode@1000 : Record 225;
+      O365SalesInvoiceMgmt@1035 : Codeunit 2310;
       IsPageEditable@1001 : Boolean;
       EnterAddressPageCaptionLbl@1003 : TextConst 'DEU=Adresse eingeben;ENU=Enter address';
       AddressPageCaptionLbl@1004 : TextConst 'DEU=Adresse;ENU=Address';
+      CountryRegionCode@1025 : Code[10];
 
     BEGIN
     END.

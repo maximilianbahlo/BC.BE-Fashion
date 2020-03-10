@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS,FN10.04;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -14,16 +14,13 @@
     SourceTable=Table122;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Korrigieren,In Rechnung stellen,Drucken/Senden,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Korrigieren,Rechnung,Drucken/Senden,Navigieren;
                                 ENU=New,Process,Report,Correct,Invoice,Print/Send,Navigate];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
-                 // gbedv INS -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv INS -------------------------------------------------- END
                  IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
 
                  ActivateFields;
@@ -104,18 +101,6 @@
                                  ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
                                END;
                                 }
-      { 5157804 ;2   ;Separator  }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP InstallmentPlan;
-                      CaptionML=[DEU=Ratenzahlungsplan;
-                                 ENU=Installment Plan];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483211;
-                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
-                                  WHERE(Source Table=CONST(25));
-                      RunPageLink=Document No.=FIELD(No.);
-                      Enabled=OPPInsEnabled;
-                      Image=Allocate }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 27      ;1   ;Action    ;
@@ -570,16 +555,6 @@
                             END;
                              }
 
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Template Type";
-                Enabled=OPPInsEnabled }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Template";
-                Enabled=OPPInsEnabled }
-
     { 52  ;1   ;Part      ;
                 Name=PurchInvLines;
                 ApplicationArea=#Basic,#Suite;
@@ -931,7 +906,6 @@
       IsBuyFromCountyVisible@1007 : Boolean;
       IsPayToCountyVisible@1006 : Boolean;
       IsShipToCountyVisible@1005 : Boolean;
-      OPPInsEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@6();
     BEGIN
@@ -940,22 +914,7 @@
       IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR PurchInvHeader@5157803 : Record 122);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

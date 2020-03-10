@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       Text006@1007 : TextConst 'DEU=Der Status des verknüpften Montageauftrags wird in ''%1'' geändert. Soll der Vorgang fortgesetzt werden?;ENU=The status of the linked assembly order will be changed to %1. Do you want to continue?';
       Text007@1008 : TextConst 'DEU=Für ''%2'' ist ein Element vom Typ ''%1'' vorhanden. \\Wenn Sie einen anderen Wert vom Typ ''%3'' erfassen und buchen möchten, verwenden Sie hierzu das Feld ''%4'' des zugehörigen Elements vom Typ ''%1''.;ENU=A %1 exists for the %2. \\If you want to record and post a different %3, then you must do this in the %4 field on the related %1.';
       Text008@1009 : TextConst '@@@="Key Value, say: %1=Line No. %2=10000";DEU=%1 %2;ENU=%1 %2';
+      UOMMgt@1010 : Codeunit 5402;
 
     [External]
     PROCEDURE UpdateAsmFromSalesLine@1(VAR NewSalesLine@1000 : Record 37);
@@ -123,7 +124,9 @@
         "Document Line No." := NewSalesLine."Line No.";
       END;
 
+      OnUpdateAsmOnBeforeSynchronizeAsmFromSalesLine(Rec,AsmHeader,NewSalesLine);
       SynchronizeAsmFromSalesLine(NewSalesLine);
+
       INSERT;
       AsmHeader."Shortcut Dimension 1 Code" := NewSalesLine."Shortcut Dimension 1 Code";
       AsmHeader."Shortcut Dimension 2 Code" := NewSalesLine."Shortcut Dimension 2 Code";
@@ -272,10 +275,18 @@
 
     [External]
     PROCEDURE InsertAsmHeader@9(VAR AsmHeader@1006 : Record 900;NewDocType@1000 : Option;NewDocNo@1001 : Code[20]);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertAsmHeader(AsmHeader,NewDocType,NewDocNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       AsmHeader.INIT;
       AsmHeader.VALIDATE("Document Type",NewDocType);
       AsmHeader.VALIDATE("No.",NewDocNo);
+      OnBeforeAsmHeaderInsert(AsmHeader);
       AsmHeader.INSERT(TRUE);
     END;
 
@@ -319,6 +330,7 @@
       IF NewSalesLine."Document Type" <> NewSalesLine."Document Type"::Quote THEN
         ChangeQtyToAsm(MaxQtyToAsm(NewSalesLine,AsmHeader));
 
+      OnBeforeAsmHeaderModify(AsmHeader,NewSalesLine);
       AsmHeader.MODIFY(TRUE);
 
       ReserveAsmToSale(NewSalesLine,
@@ -547,9 +559,9 @@
 
       ReservEntry.SetPointerFilter;
       ReservEntry.SetTrackingFilterFromReservEntry(ReservEntry);
-
       TrackingSpecification.TRANSFERFIELDS(ReservEntry);
       TrackingSpecification.SetTracking('','',0D,0D);
+      OnRemoveTrackingFromReservationOnAfterSetTracking(TrackingSpecification);
 
       ItemTrackingCodeRec.GET(ItemTrackingCode);
       ReservEngineMgt.AddItemTrackingToTempRecSet(
@@ -713,7 +725,9 @@
             CompSalesLine."Unit Price" := 0;
             CompSalesLine."Allow Line Disc." := FALSE;
 
+            OnRollUpPriceOnBeforeFindSalesLinePrice(SalesHeader,CompSalesLine);
             SalesPriceCalcMgt.FindSalesLinePrice(SalesHeader,CompSalesLine,SalesLine.FIELDNO("No."));
+            OnRollUpPriceOnAfterFindSalesLinePrice(SalesHeader,CompSalesLine);
 
             UnitPrice += CompSalesLine."Unit Price" * AsmLine.Quantity;
           END;
@@ -805,7 +819,13 @@
     VAR
       AsmLine@1003 : Record 901;
       SalesSetup@1005 : Record 311;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSalesLineCheckAvailShowWarning(SalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT(FALSE);
+
       IF SalesLine."Qty. to Assemble to Order" = 0 THEN
         EXIT(FALSE);
 
@@ -989,7 +1009,7 @@
     BEGIN
       AsmLine.Quantity := AsmLine."Quantity per" * QtyFactor;
       AsmHeader.RoundQty(AsmLine.Quantity);
-      AsmLine."Quantity (Base)" := ROUND(AsmLine.Quantity * AsmLine."Qty. per Unit of Measure",0.00001);
+      AsmLine."Quantity (Base)" := ROUND(AsmLine.Quantity * AsmLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       AsmLine.InitRemainingQty;
     END;
 
@@ -1256,7 +1276,47 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeAsmHeaderInsert@77(VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAsmHeaderModify@75(VAR AssemblyHeader@1000 : Record 900;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertAsmHeader@76(VAR AssemblyHeader@1000 : Record 900;NewDocType@1002 : Option;NewDocNo@1001 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeRemoveTrackingFromReservation@20(VAR ReservEntry@1000 : Record 337;ItemTrackingCode@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesLineCheckAvailShowWarning@80(SalesLine@1000 : Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRemoveTrackingFromReservationOnAfterSetTracking@74(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRollUpPriceOnAfterFindSalesLinePrice@81(VAR SalesHeader@1000 : Record 36;VAR CompSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRollUpPriceOnBeforeFindSalesLinePrice@82(VAR SalesHeader@1000 : Record 36;VAR CompSalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateAsmOnBeforeSynchronizeAsmFromSalesLine@78(VAR AssembleToOrderLink@1000 : Record 904;AssemblyHeader@1001 : Record 900;SalesLine@1002 : Record 37);
     BEGIN
     END;
 

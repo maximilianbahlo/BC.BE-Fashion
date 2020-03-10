@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                       Name=ImportNew;
                       CaptionML=[DEU=Datei anhängen;
                                  ENU=Attach File];
-                      ToolTipML=[DEU=Ordnen Sie eine Datei einem Eingangsbeleg zu.;
+                      ToolTipML=[DEU=Ordnen Sie eine Datei einem eingehenden Beleg zu.;
                                  ENU=Attach a file to the incoming document record.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Attach;
@@ -144,6 +144,9 @@
 
       IF GetIncomingDocumentRecord(MainRecordVariant,IncomingDocument) THEN
         InsertFromIncomingDocument(IncomingDocument,Rec);
+
+      OnAfterLoadDataFromRecord(MainRecordRef);
+
       CurrPage.UPDATE(FALSE);
     END;
 
@@ -177,6 +180,11 @@
           EXIT(FALSE);
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLoadDataFromRecord@1(VAR MainRecordRef@1000 : RecordRef);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -182,7 +182,7 @@
                                 END;
 
                DataItemLink=Bill-to Customer No.=FIELD(No.),
-                            Shortcut Dimension 1 Code=FIELD(Global Dimension 1 Code),
+                            Shortcut Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                             Shortcut Dimension 2 Code=FIELD(Global Dimension 2 Filter),
                             Currency Code=FIELD(Currency Filter) }
 

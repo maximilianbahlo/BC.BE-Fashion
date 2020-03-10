@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -376,7 +376,7 @@
       WarrantyLedgEntry.SETRANGE("No.",Item."No.");
       WarrantyLedgEntry.MODIFYALL("No.",'');
 
-      OnAfterMoveItemEntries(Item,ItemLedgEntry,ValueEntry,ServLedgEntry,WarrantyLedgEntry);
+      OnAfterMoveItemEntries(Item,ItemLedgEntry,ValueEntry,ServLedgEntry,WarrantyLedgEntry,InvtAdjmtEntryOrder);
     END;
 
     [External]
@@ -781,7 +781,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterMoveItemEntries@18(Item@1000 : Record 27;VAR ItemLedgerEntry@1001 : Record 32;VAR ValueEntry@1002 : Record 5802;VAR ServiceLedgerEntry@1003 : Record 5907;VAR WarrantyLedgerEntry@1004 : Record 5908);
+    LOCAL PROCEDURE OnAfterMoveItemEntries@18(Item@1000 : Record 27;VAR ItemLedgerEntry@1001 : Record 32;VAR ValueEntry@1002 : Record 5802;VAR ServiceLedgerEntry@1003 : Record 5907;VAR WarrantyLedgerEntry@1004 : Record 5908;VAR InventoryAdjmtEntryOrder@1005 : Record 5896);
     BEGIN
     END;
 

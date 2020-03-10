@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -61,14 +61,19 @@
     { 10  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
                                                               ENU=Starting Date] }
     { 20  ;   ;Status              ;Option        ;OnValidate=VAR
-                                                                RtngHeader@1000 : Record 99000763;
+                                                                RoutingHeader@1000 : Record 99000763;
+                                                                SkipCommit@1001 : Boolean;
                                                               BEGIN
                                                                 IF (Status <> xRec.Status) AND (Status = Status::Certified) THEN BEGIN
-                                                                  RtngHeader.GET("Routing No.");
-                                                                  CheckRouting.Calculate(RtngHeader,"Version Code");
+                                                                  RoutingHeader.GET("Routing No.");
+                                                                  CheckRouting.Calculate(RoutingHeader,"Version Code");
                                                                 END;
                                                                 MODIFY(TRUE);
-                                                                COMMIT;
+
+                                                                SkipCommit := FALSE;
+                                                                OnValidateStatusBeforeCommit(Rec,SkipCommit);
+                                                                IF NOT SkipCommit THEN
+                                                                  COMMIT;
                                                               END;
 
                                                    CaptionML=[DEU=Status;
@@ -140,7 +145,7 @@
     END;
 
     [External]
-    PROCEDURE Caption@1() : Text[100];
+    PROCEDURE Caption@1() : Text;
     VAR
       RtngHeader@1000 : Record 99000763;
     BEGIN
@@ -154,6 +159,11 @@
       EXIT(
         STRSUBSTNO(
           '%1 %2 %3',RtngHeader."No.",RtngHeader.Description,"Version Code"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateStatusBeforeCommit@3(VAR RoutingVersion@1000 : Record 99000786;VAR SkipCommit@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

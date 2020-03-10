@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -448,6 +448,9 @@
       OfficeMgt@1002 : Codeunit 1630;
       HeaderRecRef@1005 : RecordRef;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       IF NOT OfficeMgt.IsAvailable THEN
         EXIT;
 

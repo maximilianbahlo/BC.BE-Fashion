@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     VAR
       Text000@1000 : TextConst 'DEU=kann kein Ultimodatum sein.;ENU=cannot be a closing date.';
       Text001@1001 : TextConst 'DEU=liegt nicht im Bereich der für Sie zugelassenen Buchungsdaten.;ENU=is not within your range of allowed posting dates.';
-      Text002@1002 : TextConst 'DEU=Die Kombination der im %1 %2, %3, %4 verwendeten Dimensionen ist gesperrt. %5;ENU=The combination of dimensions used in %1 %2, %3, %4 is blocked. %5';
-      Text003@1003 : TextConst 'DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler hervorgerufen. %5;ENU=A dimension used in %1 %2, %3, %4 has caused an error. %5';
+      CombinationBlockedErr@1002 : TextConst '@@@="%1 = table name, %2 = template name, %3 = batch name, %4 = line no., %5 - error text";DEU=Die Kombination der in %1 %2, %3, %4 verwendeten Dimensionen ist gesperrt. %5.;ENU=The combination of dimensions used in %1 %2, %3, %4 is blocked. %5.';
+      DimensionCausedErr@1003 : TextConst '@@@="%1 = table name, %2 = template name, %3 = batch name, %4 = line no., %5 - error text";DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler hervorgerufen. %5.;ENU=A dimension used in %1 %2, %3, %4 has caused an error. %5.';
       Location@1006 : Record 14;
       DimMgt@1007 : Codeunit 408;
       TimeSheetMgt@1011 : Codeunit 950;
@@ -31,19 +31,14 @@
     VAR
       Job@1004 : Record 167;
       UserSetupManagement@1001 : Codeunit 5700;
-      TableID@1002 : ARRAY [10] OF Integer;
-      No@1003 : ARRAY [10] OF Code[20];
     BEGIN
       OnBeforeRunCheck(JobJnlLine);
 
       WITH JobJnlLine DO BEGIN
         IF EmptyLine THEN
           EXIT;
-        TESTFIELD("Job No.");
-        TESTFIELD("Job Task No.");
-        TESTFIELD("No.");
-        TESTFIELD("Posting Date");
-        TESTFIELD(Quantity);
+
+        TestJobJnlLine(JobJnlLine);
 
         Job.GET("Job No.");
         Job.TESTFIELD(Status,Job.Status::Open);
@@ -60,26 +55,7 @@
         IF "Time Sheet No." <> '' THEN
           TimeSheetMgt.CheckJobJnlLine(JobJnlLine);
 
-        IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
-          ERROR(
-            Text002,
-            TABLECAPTION,"Journal Template Name","Journal Batch Name","Line No.",
-            DimMgt.GetDimCombErr);
-
-        TableID[1] := DATABASE::Job;
-        No[1] := "Job No.";
-        TableID[2] := DimMgt.TypeToTableID2(Type);
-        No[2] := "No.";
-        TableID[3] := DATABASE::"Resource Group";
-        No[3] := "Resource Group No.";
-        IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
-          IF "Line No." <> 0 THEN
-            ERROR(
-              Text003,
-              TABLECAPTION,"Journal Template Name","Journal Batch Name","Line No.",
-              DimMgt.GetDimValuePostingErr);
-          ERROR(DimMgt.GetDimValuePostingErr);
-        END;
+        CheckDim(JobJnlLine);
 
         IF Type = Type::Item THEN BEGIN
           IF ("Quantity (Base)" < 0) AND ("Entry Type" = "Entry Type"::Usage) THEN
@@ -107,11 +83,52 @@
           Location.GET(LocationCode);
     END;
 
+    LOCAL PROCEDURE CheckDim@4(JobJnlLine@1000 : Record 210);
+    VAR
+      TableID@1003 : ARRAY [10] OF Integer;
+      No@1002 : ARRAY [10] OF Code[20];
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckDim(JobJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobJnlLine DO BEGIN
+        IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
+          ERROR(
+            CombinationBlockedErr,
+            TABLECAPTION,"Journal Template Name","Journal Batch Name","Line No.",
+            DimMgt.GetDimCombErr);
+
+        TableID[1] := DATABASE::Job;
+        No[1] := "Job No.";
+        TableID[2] := DimMgt.TypeToTableID2(Type);
+        No[2] := "No.";
+        TableID[3] := DATABASE::"Resource Group";
+        No[3] := "Resource Group No.";
+        IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
+          IF "Line No." <> 0 THEN
+            ERROR(
+              DimensionCausedErr,
+              TABLECAPTION,"Journal Template Name","Journal Batch Name","Line No.",
+              DimMgt.GetDimValuePostingErr);
+          ERROR(DimMgt.GetDimValuePostingErr);
+        END;
+      END;
+    END;
+
     LOCAL PROCEDURE CheckItemQuantityJobJnl@15(VAR JobJnlline@1001 : Record 210);
     VAR
       Item@1003 : Record 27;
       Job@1007 : Record 167;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckItemQuantityJobJnl(JobJnlline,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF JobJnlline.IsNonInventoriableItem THEN
         EXIT;
 
@@ -125,6 +142,24 @@
           JobJnlline.FIELDCAPTION("Line No."),JobJnlline."Line No.");
     END;
 
+    LOCAL PROCEDURE TestJobJnlLine@6(JobJournalLine@1000 : Record 210);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestJobJnlLine(JobJournalLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobJournalLine DO BEGIN
+        TESTFIELD("Job No.");
+        TESTFIELD("Job Task No.");
+        TESTFIELD("No.");
+        TESTFIELD("Posting Date");
+        TESTFIELD(Quantity);
+      END;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterRunCheck@3(VAR JobJnlLine@1000 : Record 210);
     BEGIN
@@ -132,6 +167,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRunCheck@16(VAR JobJnlLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDim@2(VAR JobJnlLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemQuantityJobJnl@5(VAR JobJnlLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestJobJnlLine@7(JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.03,NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -387,7 +387,7 @@
                       RunObject=Page 448;
                       Image=FinChargeMemo }
       { 119     ;1   ;Action    ;
-                      CaptionML=[DEU=Eingehende Dokumente;
+                      CaptionML=[DEU=Eingehende Belege;
                                  ENU=Incoming Documents];
                       ToolTipML=[DEU=Eingehende Belege verarbeiten, z. B. Kreditorenrechnungen in PDF- oder Bilddateien umwandeln, die Sie manuell oder automatisch in Datensätze umwandeln können, z. B. Einkaufsrechnungen. Die externen Dateien, die eingehende Belege darstellen, können in jeder Prozessphase angehängt werden, z. B. an gebuchte Belege und an die resultierenden Kreditoren-, Debitoren- und Sachposten.;
                                  ENU=Handle incoming documents, such as vendor invoices in PDF or as image files, that you can manually or automatically convert to document records, such as purchase invoices. The external files that represent incoming documents can be attached at any process stage, including to posted documents and to the resulting vendor, customer, and general ledger entries.];

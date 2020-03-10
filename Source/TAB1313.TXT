@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -83,7 +83,7 @@
                                                               ENU=Due Next Week Filter] }
     { 20  ;   ;My Incoming Documents;Integer      ;FieldClass=FlowField;
                                                    CalcFormula=Count("Incoming Document" WHERE (Processed=CONST(No)));
-                                                   CaptionML=[DEU=Meine eingehenden Dokumente;
+                                                   CaptionML=[DEU=Meine eingehenden Belege;
                                                               ENU=My Incoming Documents] }
     { 21  ;   ;Non-Applied Payments;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Bank Acc. Reconciliation" WHERE (Statement Type=CONST(Payment Application)));

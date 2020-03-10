@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -591,9 +591,6 @@
                            END;
                             }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Montageartikels an.;
                            ENU=Specifies the description of the assembly item.];
@@ -636,41 +633,6 @@
                              CurrPage.SAVERECORD;
                            END;
                             }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Colour;
-                Enabled=IsAsmToOrderEditable;
-                OnValidate=BEGIN
-                             CurrPage.UPDATE;
-                           END;
-                            }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Description";
-                Editable=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run";
-                Enabled=IsAsmToOrderEditable }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Enabled=IsAsmToOrderEditable }
-
-    { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Planning;
-                SourceExpr="Variant Code";
-                Importance=Promoted;
-                Editable=IsAsmToOrderEditable;
-                OnValidate=BEGIN
-                             CurrPage.SAVERECORD;
-                           END;
-                            }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gebucht wird.;
@@ -753,6 +715,18 @@
                 CaptionML=[DEU=Buchung;
                            ENU=Posting];
                 GroupType=Group }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code";
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+                            }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, auf den die Ausgabe des Montageartikels gebucht werden soll.;
@@ -855,9 +829,6 @@
       IsAsmToOrderEditable@1001 : Boolean INDATASET;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

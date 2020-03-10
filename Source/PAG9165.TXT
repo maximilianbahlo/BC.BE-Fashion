@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
     Permissions=TableData 9165=rimd;
-    CaptionML=[DEU=Supportkontakt-Informationskarte;
-               ENU=Support Contact Info Card];
+    CaptionML=[DEU=Supportkontaktinformationen;
+               ENU=Support Contact Information];
+    ApplicationArea=#Basic,#Suite;
     DataCaptionExpr='';
     PageType=StandardDialog;
+    UsageCategory=Administration;
     OnInit=BEGIN
              PopulateFields;
            END;

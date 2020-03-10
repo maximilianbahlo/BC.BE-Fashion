@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -126,9 +126,7 @@
               IF GenJnlLine.FIND('-') THEN
                 REPEAT
                   GenJnlLine2 := GenJnlLine;
-                  GenJnlLine2."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-                  GenJnlLine2."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-                  GenJnlLine2."Dimension Set ID" := "Dimension Set ID";
+                  SetDimensions(GenJnlLine2,FinChrgMemoHeader);
                   GenJnlPostLine.RunWithCheck(GenJnlLine2);
                 UNTIL GenJnlLine.NEXT = 0;
 
@@ -331,7 +329,9 @@
     BEGIN
       IssuedFinChrgMemoHeader.INIT;
       IssuedFinChrgMemoHeader.TRANSFERFIELDS(FinChrgMemoHeader);
+      IssuedFinChrgMemoHeader."No. Series" := FinChrgMemoHeader."Issuing No. Series";
       IssuedFinChrgMemoHeader."No." := DocNo;
+      IssuedFinChrgMemoHeader."Pre-Assigned No. Series" := FinChrgMemoHeader."No. Series";
       IssuedFinChrgMemoHeader."Pre-Assigned No." := FinChrgMemoHeader."No.";
       IssuedFinChrgMemoHeader."Source Code" := SrcCode;
       IssuedFinChrgMemoHeader."User ID" := USERID;
@@ -369,6 +369,26 @@
         "Interest Posted" := (FinChrgMemoInterestAmount <> 0) AND FinChrgMemoHeader."Post Interest";
         "User ID" := USERID;
         INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetDimensions@17(VAR GenJnlLine@1000 : Record 81;FinanceChargeMemoHeader@1002 : Record 302);
+    VAR
+      DefaultDimension@1001 : Record 352;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        "Shortcut Dimension 1 Code" := FinanceChargeMemoHeader."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := FinanceChargeMemoHeader."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := FinanceChargeMemoHeader."Dimension Set ID";
+        IF "Account Type" = "Account Type"::"G/L Account" THEN BEGIN
+          TableID[1] := DATABASE::"G/L Account";
+          No[1] := "Account No.";
+          DefaultDimension.SETRANGE("Table ID",TableID[1]);
+          DefaultDimension.SETRANGE("No.",No[1]);
+          IF NOT DefaultDimension.ISEMPTY THEN
+            "Dimension Set ID" := DimMgt.GetDefaultDimID(
+                TableID,No,SrcCode,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Dimension Set ID",0);
+        END;
       END;
     END;
 

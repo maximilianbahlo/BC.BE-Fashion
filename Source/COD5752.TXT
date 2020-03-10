@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.03,WHS;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -73,17 +73,6 @@
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
 
-      // Fashion...
-      IF (WhseShptHeader."Destination Type" = WhseShptHeader."Destination Type"::Customer) AND
-        (WhseShptHeader."Destination No." <> '')
-      THEN BEGIN
-        WhseRqst.FILTERGROUP(2);
-        WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-        WhseRqst.SETRANGE("Destination No.",WhseShptHeader."Destination No.");
-        WhseRqst.FILTERGROUP(0);
-      END;
-      // ...Fashion
-
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
       IF SourceDocSelection.RUNMODAL <> ACTION::LookupOK THEN
@@ -96,8 +85,6 @@
       WhseRqst.SETRANGE("Location Code",WhseShptHeader."Location Code");
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
-
-      WhseShptHeader.GET(WhseShptHeader."No.");   // Fashion
 
       WhseShptHeader."Document Status" :=
         WhseShptHeader.GetDocumentStatus(0);
@@ -191,6 +178,7 @@
       WhsePickRqst.SETRANGE(Status,WhsePickRqst.Status::Released);
       WhsePickRqst.SETRANGE("Completely Picked",FALSE);
       WhsePickRqst.SETRANGE("Location Code",LocationCode);
+      OnGetSingleWhsePickDocOnWhsePickRqstSetFilters(WhsePickRqst,CurrentWhseWkshTemplate,CurrentWhseWkshName,LocationCode);
       WhsePickRqst.FILTERGROUP(0);
 
       WhsePickDocSelection.LOOKUPMODE(TRUE);
@@ -227,6 +215,7 @@
         SalesLine.SETRANGE("Document Type","Document Type");
         SalesLine.SETRANGE("Document No.","No.");
         SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+        OnCheckSalesHeaderOnAfterSetLineFilters(SalesLine,SalesHeader);
         IF SalesLine.FINDSET THEN
           REPEAT
             IF SalesLine.IsInventoriableItem THEN
@@ -321,7 +310,15 @@
       ReservEntry@1008 : Record 337;
       ReservEntry2@1009 : Record 337;
       QtyReservedForOrder@1010 : Decimal;
+      IsHandled@1000 : Boolean;
+      Result@1012 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckAvailability(
+        CurrItemVariant,QtyBaseNeeded,LocationCode,FormCaption,SourceType,SourceSubType,SourceID,ShowError,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       WITH Item DO BEGIN
         GET(CurrItemVariant."Item No.");
         SETRANGE("Location Filter",LocationCode);
@@ -386,43 +383,6 @@
       EXIT((CurrItemVariant."Item No." = ItemNo) AND (CurrItemVariant.Code = VariantCode));
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateFromSalesOrderForLogist_FN@5079201(SalesHeader@5079201 : Record 36;VAR WarehouseShipmentHeader_RPT@5079200 : Record 7320);
-    VAR
-      WhseRqst@5079204 : Record 5765;
-      WhseShptHeader@5079203 : Record 7320;
-      GetSourceDocuments@5079202 : Report 5753;
-      Text001_L@5079205 : TextConst 'DEU=Auftrag nicht freigegeben (%1).';
-    BEGIN
-      // Fashion WHS...
-      WITH SalesHeader DO BEGIN
-        //!!TESTFIELD(Status,Status::Released);     //FN WHS Auskommentiert
-
-        IF WhseShpmntConflict("Document Type","No.","Shipping Advice") THEN
-          ERROR(Text003,FORMAT("Shipping Advice"));
-        CheckSalesHeader(SalesHeader,TRUE);
-        WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
-        WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
-        GetRequireShipRqst(WhseRqst);
-      END;
-
-      IF WhseRqst.FINDFIRST THEN BEGIN
-        GetSourceDocuments.USEREQUESTPAGE(FALSE);
-        GetSourceDocuments.SETTABLEVIEW(WhseRqst);
-        GetSourceDocuments.RUNMODAL;
-        GetSourceDocuments.GetLastShptHeader(WhseShptHeader);
-
-        WarehouseShipmentHeader_RPT := WhseShptHeader;
-      END;
-      // ...Fashion WHS
-    END;
-
     LOCAL PROCEDURE FindWarehouseRequestForSalesOrder@17(VAR WhseRqst@1000 : Record 5765;SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
@@ -435,6 +395,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForSalesOrder(WhseRqst,SalesHeader);
     END;
 
     LOCAL PROCEDURE FindWarehouseRequestForPurchReturnOrder@19(VAR WhseRqst@1001 : Record 5765;PurchHeader@1000 : Record 38);
@@ -446,6 +408,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForPurchReturnOrder(WhseRqst,PurchHeader);
     END;
 
     LOCAL PROCEDURE FindWarehouseRequestForOutbndTransferOrder@22(VAR WhseRqst@1000 : Record 5765;TransHeader@1001 : Record 5740);
@@ -458,6 +422,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForOutbndTransferOrder(WhseRqst,TransHeader);
     END;
 
     LOCAL PROCEDURE FindWarehouseRequestForServiceOrder@27(VAR WhseRqst@1000 : Record 5765;ServiceHeader@1001 : Record 5900);
@@ -469,6 +435,8 @@
         WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
         GetRequireShipRqst(WhseRqst);
       END;
+
+      OnAfterFindWarehouseRequestForServiceOrder(WhseRqst,ServiceHeader);
     END;
 
     LOCAL PROCEDURE ShowResult@30(WhseShipmentCreated@1000 : Boolean);
@@ -488,12 +456,37 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForSalesOrder@33(VAR WarehouseRequest@1000 : Record 5765;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForPurchReturnOrder@34(VAR WarehouseRequest@1000 : Record 5765;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForOutbndTransferOrder@35(VAR WarehouseRequest@1000 : Record 5765;TransferHeader@1001 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWarehouseRequestForServiceOrder@36(VAR WarehouseRequest@1000 : Record 5765;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterGetOutboundDocs@18(VAR WarehouseShipmentHeader@1000 : Record 7320);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterGetSingleOutboundDoc@28(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckAvailability@32(CurrItemVariant@1007 : Record 5401;QtyBaseNeeded@1006 : Decimal;LocationCode@1005 : Code[10];FormCaption@1004 : Text[1024];SourceType@1003 : Integer;SourceSubType@1002 : Integer;SourceID@1001 : Code[20];ShowError@1000 : Boolean;VAR Result@1009 : Boolean;VAR IsHandled@1008 : Boolean);
     BEGIN
     END;
 
@@ -517,10 +510,17 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCheckSalesHeaderOnAfterSetLineFilters@37(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSingleWhsePickDocOnWhsePickRqstSetFilters@38(VAR WhsePickRequest@1000 : Record 7325;CurrentWhseWkshTemplate@1003 : Code[10];CurrentWhseWkshName@1002 : Code[10];LocationCode@1001 : Code[10]);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

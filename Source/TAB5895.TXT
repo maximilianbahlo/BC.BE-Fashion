@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -98,6 +98,7 @@
   {
     VAR
       GLSetup@1001 : Record 98;
+      UOMMgt@1002 : Codeunit 5402;
       GLSetupRead@1000 : Boolean;
 
     LOCAL PROCEDURE GetCurrencyCode@1() : Code[10];
@@ -183,7 +184,7 @@
           "Cost Amount (Expected)","Cost Amount (Expected) (ACY)");
 
         "Item Ledger Entry Quantity" :=
-          ROUND("Item Ledger Entry Quantity" * QtyFactor,0.00001) + PrevInvtAdjmtBufSum."Item Ledger Entry Quantity";
+          ROUND("Item Ledger Entry Quantity" * QtyFactor,UOMMgt.QtyRndPrecision) + PrevInvtAdjmtBufSum."Item Ledger Entry Quantity";
         "Cost Amount (Actual)" :=
           "Cost Amount (Actual)" * QtyFactor + PrevInvtAdjmtBufSum."Cost Amount (Actual)";
         "Cost Amount (Expected)" :=

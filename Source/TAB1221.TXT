@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
-    Permissions=TableData 1221=ri;
+    Permissions=TableData 1221=rimd;
     CaptionML=[DEU=Datenaustauschfeld;
                ENU=Data Exch. Field];
   }
@@ -109,7 +109,8 @@
     BEGIN
       SETRANGE("Data Exch. No.",DataExchNo);
       SETRANGE("Line No.",LineNo);
-      DELETEALL(TRUE);
+      IF NOT ISEMPTY THEN
+        DELETEALL(TRUE);
     END;
 
     [External]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -506,6 +506,7 @@
       Attachment@1006 : Record 5062;
       WordManagement@1007 : Codeunit 5054;
       ClientTypeManagement@1009 : Codeunit 4030;
+      WordApplicationHandler@1010 : Codeunit 5068;
       Window@1000 : Dialog;
       NoOfAttachments@1005 : Integer;
       I@1008 : Integer;
@@ -524,6 +525,8 @@
           DeliverySorter.TESTFIELD("Correspondence Type");
           IF NOT Attachment.GET(DeliverySorter."Attachment No.") THEN
             ERROR(Text008);
+          IF WordManagement.IsWordDocumentExtension(Attachment."File Extension") THEN
+            WordManagement.Activate(WordApplicationHandler,5052);
           CASE TRUE OF
             Attachment."File Extension" = 'HTML':
               BEGIN
@@ -531,8 +534,7 @@
                 TempDeliverySorterHtml.INSERT;
               END;
             WordManagement.IsWordDocumentExtension(Attachment."File Extension") AND NOT
-            (ClientTypeManagement.GetCurrentClientType
-                                  IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]):
+            (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]):
               IF WordManagement.CanRunWordApp THEN BEGIN
                 TempDeliverySorterWord := DeliverySorter;
                 TempDeliverySorterWord.INSERT;

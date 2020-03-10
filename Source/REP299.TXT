@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 36=RD;
     CaptionML=[DEU=Erledigte Aufträge löschen;
                ENU=Delete Invoiced Sales Orders];
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
+    UsageCategory=Tasks;
   }
   DATASET
   {
@@ -71,7 +74,7 @@
                                                 OnAfterDeleteSalesLine(SalesOrderLine);
                                               END ELSE
                                                 AllLinesDeleted := FALSE;
-                                              UpdateAssPurchOrder;
+                                              UpdateAssociatedPurchOrder;
                                             UNTIL SalesOrderLine.NEXT = 0;
 
                                           IF AllLinesDeleted THEN BEGIN
@@ -139,7 +142,7 @@
       Window@1004 : Dialog;
       AllLinesDeleted@1006 : Boolean;
 
-    LOCAL PROCEDURE UpdateAssPurchOrder@1001();
+    LOCAL PROCEDURE UpdateAssociatedPurchOrder@1001();
     VAR
       PurchLine@1001 : Record 39;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
       Text032@1024 : TextConst 'DEU=*.htm|*.htm;ENU=*.htm|*.htm';
       ImportAttachmentQst@1009 : TextConst '@@@=%1: Text Caption;DEU=Möchten Sie den Anhang %1 importieren?;ENU=Do you want to import attachment %1?';
       FieldCountMismatchErr@1026 : TextConst '@@@=%1 and %2 is a number;DEU=Die Anzahl der Felder im Word-Dokumentkopf (%1) entspricht nicht der Anzahl der Datenfelder (%2).;ENU=Number of fields in the word document header (%1) does not match number of fields with data (%2).';
+      InteractionTemplateErr@1027 : TextConst 'DEU=Das Öffnen der Interaktionsvorlage dauert zu lang. Versuchen Sie es erneut, oder überprüfen Sie die Interaktionsvorlagedatei.;ENU=Opening the interaction template is taking too long. Try again or check the interaction template file.';
 
     [External]
     PROCEDURE Activate@31(VAR WordApplicationHandler@1000 : Codeunit 5068;HandlerID@1001 : Integer);
@@ -595,6 +596,7 @@
       Attachment.ExportAttachmentToClientFile(FileName);
       WordDocument := WordHelper.CallOpen(WordApplication,FileName,FALSE,FALSE);
 
+      WaitWordFileOpening(WordDocument,500);
       MergeFields := (WordDocument.MailMerge.Fields.Count > 0);
       ParamBln := FALSE;
       WordHelper.CallClose(WordDocument,ParamBln);
@@ -1019,6 +1021,7 @@
         END;
 
         WordDocument := WordHelper.CallOpen(WordApplication,MainFileName,FALSE,FALSE);
+        WaitWordFileOpening(WordDocument,500);
         WordDocument.MailMerge.MainDocumentType := 0;
         ParamInt := 7; // 7 = HTML
         WordHelper.CallMailMergeOpenDataSource(WordDocument,MergeClientFileName,ParamInt);
@@ -1089,6 +1092,26 @@
       IF CanRunWordModified THEN
         EXIT(CanRunWord);
       CanRunWord := IsActive;
+    END;
+
+    LOCAL PROCEDURE WaitWordFileOpening@28(VAR WordDocument@1000 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT;MinWaitingPeriod@1002 : Integer);
+    VAR
+      I@1001 : Integer;
+    BEGIN
+      IF NOT TryGetActiveWindowCaption(WordDocument) THEN BEGIN
+        REPEAT
+          SLEEP(MinWaitingPeriod);
+          I += 1;
+        UNTIL TryGetActiveWindowCaption(WordDocument) OR (I = 25);
+        IF NOT TryGetActiveWindowCaption(WordDocument) THEN
+          ERROR(InteractionTemplateErr);
+      END;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGetActiveWindowCaption@44(VAR WordDocument@1001 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT);
+    BEGIN
+      WordDocument.ActiveWindow.Caption;
     END;
 
     [Integration]

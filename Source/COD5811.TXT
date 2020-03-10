@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -121,6 +121,7 @@
               PostValueEntryToGL."Value Entry No." := "Entry No.";
               PostValueEntryToGL."Item No." := "Item No.";
               PostValueEntryToGL."Posting Date" := "Posting Date";
+              OnBeforePostValueEntryToGLInsert(PostValueEntryToGL,ValueEntry);
               PostValueEntryToGL.INSERT;
             END;
           UNTIL NEXT = 0;
@@ -157,6 +158,11 @@
             Text007,FIELDCAPTION("Expected Cost Posting to G/L"),"Expected Cost Posting to G/L",
             ObjTransl.TranslateObject(ObjTransl."Object Type"::Report,REPORT::"Post Inventory Cost to G/L"));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostValueEntryToGLInsert@5(VAR PostValueEntryToGL@1000 : Record 5811;ValueEntry@1001 : Record 5802);
+    BEGIN
     END;
 
     BEGIN

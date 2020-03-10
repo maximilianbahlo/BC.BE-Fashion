@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
       SKU@1014 : Record 5700;
       PutAwayItemUOM@1015 : Record 5404;
       WMSMgt@1037 : Codeunit 7302;
+      UOMMgt@1006 : Codeunit 5402;
       BinTypeFilter@1004 : Text[250];
       MessageText@1035 : Text[80];
       WarehouseClassCode@1016 : Code[10];
@@ -207,9 +208,11 @@
               BreakPackage := TRUE;
           END;
           CreateNewWhseActivity(
-            PostedWhseRcptLine,WhseActivLine,1,TakeLineNo,
-            0,QtyToPickBase,FALSE,BreakPackage,FALSE,Breakbulk);
-          OldLineNo := LineNo
+            PostedWhseRcptLine,WhseActivLine,1,TakeLineNo,0,QtyToPickBase,FALSE,BreakPackage,FALSE,Breakbulk);
+
+          OnCodeOnAfterCreateNewWhseActivity(WhseActivLine);
+
+          OldLineNo := LineNo;
         END ELSE
           IF MessageText = '' THEN
             IF Location."Directed Put-away and Pick" THEN
@@ -332,7 +335,8 @@
           WhseActivLine."Unit of Measure Code" := PutAwayItemUOM.Code;
           WhseActivLine."Qty. per Unit of Measure" := PutAwayItemUOM."Qty. per Unit of Measure";
         END;
-        WhseActivLine.VALIDATE(Quantity,ROUND(QtyToHandleBase / WhseActivLine."Qty. per Unit of Measure",0.00001));
+        WhseActivLine.VALIDATE(
+          Quantity,ROUND(QtyToHandleBase / WhseActivLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
         IF QtyToHandleBase <> 0 THEN BEGIN
           WhseActivLine."Qty. (Base)" := QtyToHandleBase;
           WhseActivLine."Qty. to Handle (Base)" := QtyToHandleBase;
@@ -506,7 +510,13 @@
     VAR
       AvailPerCubageBase@1001 : Decimal;
       AvailPerWeightBase@1000 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcAvailCubageAndWeight(Bin,PostedWhseRcptLine,PutAwayItemUOM,QtyToPutAwayBase,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH Bin DO BEGIN
         IF ("Maximum Cubage" <> 0) OR ("Maximum Weight" <> 0) THEN BEGIN
           IF (PutAwayItemUOM.Cubage <> 0) OR (PutAwayItemUOM.Weight <> 0) THEN
@@ -948,6 +958,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcAvailCubageAndWeight@40(VAR Bin@1000 : Record 7354;PostedWhseReceiptLine@1001 : Record 7319;PutAwayItemUOM@1002 : Record 5404;VAR QtyToPutAwayBase@1003 : Decimal;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateNewWhseActivity@53(PostedWhseRcptLine@1002 : Record 7319;VAR WhseActivLine@1001 : Record 5767;VAR WhseActivHeader@1003 : Record 5766;VAR Location@1004 : Record 14;InsertHeader@1000 : Boolean;Bin@1005 : Record 7354;ActionType@1006 : ',Take,Place';LineNo@1009 : Integer;BreakbulkNo@1008 : Integer;BreakbulkFilter@1007 : Boolean;QtyToHandleBase@1010 : Decimal;BreakPackage@1013 : Boolean;EmptyZoneBin@1012 : Boolean;Breakbulk@1011 : Boolean;CrossDockInfo@1014 : Option;PutAwayItemUOM@1015 : Record 5404;DoNotFillQtytoHandle@1016 : Boolean;VAR IsHandled@1017 : Boolean);
     BEGIN
     END;
@@ -974,6 +989,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeWhseActivLineInsert@28(VAR WarehouseActivityLine@1000 : Record 5767;PostedWhseRcptLine@1001 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnAfterCreateNewWhseActivity@44(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -105,6 +105,7 @@
                                    SetupEmailLogging.SetupEmailLoggingFolderMarketingSetup(RootQueueStorageFolder,QueueFolderName,StorageFolderName);
                                  END;
                                  AssistedSetup.SetStatus(PAGE::"Setup Email Logging",AssistedSetup.Status::Completed);
+                                 OnAfterAssistedSetupEmailLoggingCompleted;
                                  Window.CLOSE;
                                  CurrPage.CLOSE;
                                END;
@@ -551,6 +552,11 @@
     PROCEDURE SkipDeploymentToExchange@6(Skip@1000 : Boolean);
     BEGIN
       SkipDeployment := Skip;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssistedSetupEmailLoggingCompleted@7();
+    BEGIN
     END;
 
     BEGIN

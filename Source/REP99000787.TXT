@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -162,7 +162,7 @@
                                       "Setup Time" * CalendarMgt.TimeFactor("Setup Time Unit of Meas. Code") / RunTimeFactor +
                                       "Wait Time" * CalendarMgt.TimeFactor("Wait Time Unit of Meas. Code") / RunTimeFactor +
                                       "Move Time" * CalendarMgt.TimeFactor("Move Time Unit of Meas. Code") / RunTimeFactor +
-                                      ProductionQuantity * "Run Time",0.00001);
+                                      ProductionQuantity * "Run Time",UOMMgt.TimeRndPrecision);
                                 END;
 
                DataItemLink=Routing No.=FIELD(No.) }
@@ -364,6 +364,7 @@
       Text000@1000 : TextConst 'DEU=Kopie Nr.:;ENU=Copy number:';
       VersionMgt@1011 : Codeunit 99000756;
       CalendarMgt@1015 : Codeunit 99000755;
+      UOMMgt@1016 : Codeunit 5402;
       NumberOfCopies@1001 : Integer;
       CopyNo@1002 : Integer;
       CopyText@1003 : Text[30];

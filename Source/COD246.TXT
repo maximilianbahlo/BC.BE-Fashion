@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -90,6 +90,7 @@
                 Quantity,
                 ROUND("Quantity (Base)" * FromBOMComp."Quantity per",0.00001));
               ToItemJnlLine.Description := FromBOMComp.Description;
+              OnBeforeToItemJnlLineInsert(ToItemJnlLine,Rec);
               ToItemJnlLine.INSERT;
 
               IF Selection = 1 THEN BEGIN
@@ -116,6 +117,11 @@
       LineSpacing@1008 : Integer;
       NextLineNo@1009 : Integer;
       NoOfBOMComp@1010 : Integer;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToItemJnlLineInsert@1(VAR ToItemJournalLine@1000 : Record 83;FromItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
 
     BEGIN
     END.

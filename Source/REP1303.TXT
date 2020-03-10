@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN10.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -109,9 +109,7 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT IsReportInPreviewMode AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,
-                                                                         FALSE,
-                                                                         FALSE);  //Fashion
+                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -688,7 +686,7 @@
                                   TotalVATBaseLCY += VATBaseLCY;
                                   TotalVATAmountLCY += VATAmountLCY;
 
-                                  IF "VAT Clause Code" <> '' THEN BEGIN
+                                  IF ShowVATClause("VAT Clause Code") THEN BEGIN
                                     VATClauseLine := VATAmountLine;
                                     IF VATClauseLine.INSERT THEN;
                                   END;
@@ -1110,6 +1108,23 @@
     [Integration]
     LOCAL PROCEDURE OnAfterSalesPostGetSalesLines@1(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE ShowVATClause@4(VATClauseCode@1001 : Code[20]) : Boolean;
+    VAR
+      IdentityManagement@1000 : Codeunit 9801;
+    BEGIN
+      IF VATClauseCode = '' THEN
+        EXIT(FALSE);
+
+      IF IdentityManagement.IsInvAppId THEN BEGIN
+        IF NOT VATClause.GET(VATClauseCode) THEN
+          EXIT(FALSE);
+        IF VATClause.Description = '' THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
     END;
 
     BEGIN

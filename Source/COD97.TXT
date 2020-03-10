@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -26,6 +26,8 @@
             Vend.CheckBlockedVendOnDocs(Vend,FALSE);
 
             ValidatePurchaserOnPurchHeader(Rec,TRUE,FALSE);
+
+            CheckForBlockedLines;
 
             IF QtyToReceiveIsZero THEN
               ERROR(Text002);
@@ -162,6 +164,8 @@
 
     LOCAL PROCEDURE CreatePurchHeader@3(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
     BEGIN
+      OnBeforeCreatePurchHeader(PurchHeader);
+
       WITH PurchHeader DO BEGIN
         PurchOrderHeader := PurchHeader;
         PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
@@ -191,16 +195,18 @@
       END;
     END;
 
-    LOCAL PROCEDURE ResetQuantityFields@1(VAR TempPurchLine@1000 : Record 39);
+    LOCAL PROCEDURE ResetQuantityFields@1(VAR PurchLine@1000 : Record 39);
     BEGIN
-      TempPurchLine.Quantity := 0;
-      TempPurchLine."Quantity (Base)" := 0;
-      TempPurchLine."Qty. Rcd. Not Invoiced" := 0;
-      TempPurchLine."Quantity Received" := 0;
-      TempPurchLine."Quantity Invoiced" := 0;
-      TempPurchLine."Qty. Rcd. Not Invoiced (Base)" := 0;
-      TempPurchLine."Qty. Received (Base)" := 0;
-      TempPurchLine."Qty. Invoiced (Base)" := 0;
+      PurchLine.Quantity := 0;
+      PurchLine."Quantity (Base)" := 0;
+      PurchLine."Qty. Rcd. Not Invoiced" := 0;
+      PurchLine."Quantity Received" := 0;
+      PurchLine."Quantity Invoiced" := 0;
+      PurchLine."Qty. Rcd. Not Invoiced (Base)" := 0;
+      PurchLine."Qty. Received (Base)" := 0;
+      PurchLine."Qty. Invoiced (Base)" := 0;
+
+      OnAfterResetQuantityFields(PurchLine);
     END;
 
     [External]
@@ -226,12 +232,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterResetQuantityFields@13(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeRun@9(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPurchOrderLineInsert@8(VAR PurchaseLine@1000 : Record 39;BlanketOrderPurchLine@1001 : Record 39);
+    LOCAL PROCEDURE OnAfterPurchOrderLineInsert@8(VAR PurchaseLine@1000 : Record 39;VAR BlanketOrderPurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePurchHeader@12(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
@@ -241,7 +257,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@7(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;BlanketOrderPurchLine@1002 : Record 39;BlanketOrderPurchHeader@1003 : Record 38);
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@7(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;VAR BlanketOrderPurchLine@1002 : Record 39;BlanketOrderPurchHeader@1003 : Record 38);
     BEGIN
     END;
 

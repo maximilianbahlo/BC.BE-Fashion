@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -73,10 +73,14 @@
                                                    OptionString=Open,Submitted,Rejected,Approved }
     { 23  ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
                                                               ENU=Posted] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
     { 8001;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified DateTime] }
+    { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangskennung;
+                                                              ENU=Job Id] }
   }
   KEYS
   {
@@ -98,6 +102,7 @@
       "Time Sheet Line No." := TimeSheetLine."Line No.";
       Type := TimeSheetLine.Type;
       "Job No." := TimeSheetLine."Job No.";
+      "Job Id" := TimeSheetLine."Job Id";
       "Job Task No." := TimeSheetLine."Job Task No.";
       "Cause of Absence Code" := TimeSheetLine."Cause of Absence Code";
       "Service Order No." := TimeSheetLine."Service Order No.";

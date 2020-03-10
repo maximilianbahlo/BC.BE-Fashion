@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -81,7 +81,8 @@
                                   IF "Vendor No." <> Vend."No." THEN
                                     Vend.GET("Vendor No.");
 
-                                  IF ItemVend.GET("Vendor No.","Item No.","Variant Code") THEN;
+                                  IF NOT ItemVend.GET("Vendor No.","Item No.","Variant Code") THEN
+                                    ItemVend.INIT;
                                 END;
 
                DataItemLink=Item No.=FIELD(No.) }

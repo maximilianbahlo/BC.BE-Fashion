@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -177,6 +177,7 @@
                                         ROUND(
                                           TempServContractLine."Line Value" + (TempServContractLine."Line Value" * PriceUpdPct / 100),
                                           Currency."Amount Rounding Precision"));
+                                      OnBeforeTempServiceContractLineModify(TempServContractLine,"Service Contract Header",UpdateToDate,PriceUpdPct);
                                       TempServContractLine.MODIFY(TRUE);
                                       NewAnnualAmount := NewAnnualAmount + TempServContractLine."Line Amount";
                                     UNTIL TempServContractLine.NEXT = 0;
@@ -296,6 +297,11 @@
     BEGIN
       PriceUpdPct := LocalPriceUpdPct;
       UpdateToDate := LocalUpdateToDate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempServiceContractLineModify@1(VAR TempServiceContractLine@1000 : TEMPORARY Record 5964;ServiceContractHeader@1001 : Record 5965;UpdateToDate@1002 : Date;PriceUpdPct@1003 : Decimal);
+    BEGIN
     END;
 
     BEGIN

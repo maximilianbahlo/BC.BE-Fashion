@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     TableNo=38;
     EventSubscriberInstance=Manual;
     Permissions=TableData 52=rimd,
-                TableData 53=rimd;
+                TableData 54=rimd;
     OnRun=VAR
             PurchaseHeader@1000 : Record 38;
             PurchaseBatchPostMgt@1001 : Codeunit 1372;
@@ -37,8 +37,10 @@
     [External]
     PROCEDURE RunBatch@10(VAR PurchaseHeader@1009 : Record 38;ReplacePostingDate@1000 : Boolean;PostingDate@1001 : Date;ReplaceDocumentDate@1002 : Boolean;CalcInvoiceDiscount@1003 : Boolean;Receive@1004 : Boolean;Invoice@1005 : Boolean);
     VAR
+      TempErrorMessage@1007 : TEMPORARY Record 700;
       BatchPostParameterTypes@1006 : Codeunit 1370;
       PurchaseBatchPostMgt@1008 : Codeunit 1372;
+      ErrorMessages@1010 : Page 700;
     BEGIN
       IF ReplacePostingDate AND (PostingDate = 0D) THEN
         ERROR(PostingDateIsNotSetErr);
@@ -54,6 +56,14 @@
       COMMIT;
       IF PurchaseBatchPostMgt.RUN(PurchaseHeader) THEN;
       BatchProcessingMgt.ResetBatchID;
+      IF GUIALLOWED THEN BEGIN
+        BatchProcessingMgt.GetErrorMessages(TempErrorMessage);
+
+        IF TempErrorMessage.FINDFIRST THEN BEGIN
+          ErrorMessages.SetRecords(TempErrorMessage);
+          ErrorMessages.RUN;
+        END;
+      END;
     END;
 
     [External]
@@ -106,7 +116,7 @@
       RecRef.SETTABLE(PurchaseHeader);
     END;
 
-    LOCAL PROCEDURE PrepareSalesHeader@6(VAR PurchaseHeader@1000 : Record 38;VAR BatchConfirm@1001 : Option);
+    LOCAL PROCEDURE PreparePurchaseHeader@6(VAR PurchaseHeader@1000 : Record 38;VAR BatchConfirm@1001 : Option);
     VAR
       BatchPostParameterTypes@1002 : Codeunit 1370;
       CalcInvoiceDiscont@1004 : Boolean;
@@ -127,6 +137,8 @@
       BatchProcessingMgt.GetParameterBoolean(PurchaseHeader.RECORDID,BatchPostParameterTypes.Ship,PurchaseHeader.Ship);
 
       PurchaseHeader."Print Posted Documents" := FALSE;
+
+      OnAfterPreparePurchaseHeader(PurchaseHeader);
     END;
 
     [External]
@@ -166,12 +178,12 @@
     END;
 
     [EventSubscriber(Codeunit,1380,OnBeforeBatchProcessing)]
-    LOCAL PROCEDURE PrepareSalesHeaderOnBeforeBatchProcessing@3(VAR RecRef@1000 : RecordRef;VAR BatchConfirm@1001 : Option);
+    LOCAL PROCEDURE PreparePurchaseHeaderOnBeforeBatchProcessing@3(VAR RecRef@1000 : RecordRef;VAR BatchConfirm@1001 : Option);
     VAR
       PurchaseHeader@1002 : Record 38;
     BEGIN
       RecRef.SETTABLE(PurchaseHeader);
-      PrepareSalesHeader(PurchaseHeader,BatchConfirm);
+      PreparePurchaseHeader(PurchaseHeader,BatchConfirm);
       RecRef.GETTABLE(PurchaseHeader);
     END;
 
@@ -186,7 +198,7 @@
     END;
 
     [EventSubscriber(Codeunit,1380,OnCustomProcessing)]
-    LOCAL PROCEDURE HandleOnCustomProcessing@2(VAR RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean);
+    LOCAL PROCEDURE HandleOnCustomProcessing@2(VAR RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean;VAR KeepParameters@1002 : Boolean);
     VAR
       PurchaseHeader@1003 : Record 38;
       PurchasesPayablesSetup@1004 : Record 312;
@@ -197,11 +209,18 @@
       PurchasesPayablesSetup.GET;
       IF PurchasesPayablesSetup."Post with Job Queue" THEN BEGIN
         PurchasePostViaJobQueue.EnqueuePurchDocWithUI(PurchaseHeader,FALSE);
-        IF NOT ISNULLGUID(PurchaseHeader."Job Queue Entry ID") THEN
+        IF NOT ISNULLGUID(PurchaseHeader."Job Queue Entry ID") THEN BEGIN
           COMMIT;
+          KeepParameters := TRUE;
+        END;
         RecRef.GETTABLE(PurchaseHeader);
         Handled := TRUE;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPreparePurchaseHeader@11(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
     END;
 
     BEGIN

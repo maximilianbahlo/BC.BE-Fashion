@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -12,12 +12,6 @@
                ENU=Picking List];
     OnPreReport=BEGIN
                   PickFilter := "Warehouse Activity Header".GETFILTERS;
-                  TypeFilter := "Warehouse Activity Header".GETRANGEMIN(Type);
-                  IF TypeFilter <> "Warehouse Activity Header".GETRANGEMAX(Type) THEN
-                    ERROR(IncorrectTypeFilterErr,"Warehouse Activity Header".TABLECAPTION);
-
-                  IF TypeFilter = "Warehouse Activity Header".Type::"Invt. Pick" THEN
-                    HideOptions := TRUE;
                 END;
 
   }
@@ -402,7 +396,6 @@
       Location@1005 : Record 14;
       TempWhseActivLine@1009 : TEMPORARY Record 5767;
       PickFilter@1002 : Text;
-      TypeFilter@1001 : Integer;
       BreakbulkFilter@1008 : Boolean;
       SumUpLines@1010 : Boolean;
       HideOptions@1000 : Boolean;
@@ -416,7 +409,6 @@
       WhseActLineDueDateCaptionLbl@7143 : TextConst 'DEU=Fälligkeitsdatum;ENU=Due Date';
       QtyHandledCaptionLbl@9503 : TextConst 'DEU=Geb. Bewegungsmenge;ENU=Qty. Handled';
       EmptyStringCaptionLbl@5389 : TextConst 'DEU=____________;ENU=____________';
-      IncorrectTypeFilterErr@1006 : TextConst '@@@="%1 = Table Name";DEU=Falscher Filter für den Feldtyp in Tabelle %1.;ENU=Incorrect filter for field Type in table %1.';
 
     LOCAL PROCEDURE GetLocation@2(LocationCode@1000 : Code[10]);
     BEGIN

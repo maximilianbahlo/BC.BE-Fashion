@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
         GLEntry2,CustLedgEntry,VendLedgEntry,BankAccLedgEntry,VATEntry,FALedgEntry,MaintenanceLedgEntry,EmployeeLedgerEntry);
 
       IF ReversalEntry2."Reversal Type" = ReversalEntry2."Reversal Type"::Transaction THEN BEGIN
+        GLReg2."No." := GetRegisterNoForTransactionReversal(ReversalEntry2);
         IF ReversalEntry2.FINDSET(FALSE,FALSE) THEN
           REPEAT
             TempRevertTransactionNo.Number := ReversalEntry2."Transaction No.";
@@ -86,6 +87,8 @@
 
       GenJnlLine.INIT;
       GenJnlLine."Source Code" := SourceCodeSetup.Reversal;
+
+      OnReverseOnBeforeStartPosting(GenJnlLine,ReversalEntry2);
 
       IF GenJnlPostLine.GetNextEntryNo = 0 THEN
         GenJnlPostLine.StartPosting(GenJnlLine)
@@ -132,6 +135,8 @@
       IF NOT TempBankAccLedgEntry.ISEMPTY THEN
         ERROR(ReversalMismatchErr,BankAccLedgEntry.TABLECAPTION);
 
+      OnReverseOnBeforeFinishPosting(ReversalEntry,ReversalEntry2,GenJnlPostLine);
+
       GenJnlPostLine.FinishPosting(GenJnlLine);
 
       IF GLReg2."No." <> 0 THEN
@@ -153,6 +158,7 @@
       WITH GLEntry2 DO
         IF FIND('+') THEN
           REPEAT
+            OnReverseGLEntryOnBeforeLoop(GLEntry2,GenJnlLine);
             IF "Reversed by Entry No." <> 0 THEN
               ERROR(CannotReverseErr);
             CheckDimComb("Entry No.","Dimension Set ID",DATABASE::"G/L Account","G/L Account No.",0,'');
@@ -236,6 +242,8 @@
 
             ReverseVAT(GLEntry,GenJnlLine."Source Code");
           UNTIL NEXT(-1) = 0;
+
+      OnAfterReverseGLEntry(GLEntry);
     END;
 
     LOCAL PROCEDURE ReverseCustLedgEntry@71(CustLedgEntry@1000 : Record 21;NewEntryNo@1001 : Integer;Correction@1006 : Boolean;SourceCode@1009 : Code[10];VAR NextDtldCustLedgEntryEntryNo@1003 : Integer);
@@ -706,6 +714,16 @@
       EXIT(ReversalEntry."Transaction No." - 1);
     END;
 
+    LOCAL PROCEDURE GetRegisterNoForTransactionReversal@151(VAR ReversalEntry@1001 : Record 179) : Integer;
+    VAR
+      GLRegister@1000 : Record 45;
+    BEGIN
+      GLRegister.SETCURRENTKEY("To Entry No.");
+      GLRegister.SETRANGE("To Entry No.",ReversalEntry."Entry No.");
+      IF GLRegister.FINDFIRST THEN;
+      EXIT(GLRegister."No.");
+    END;
+
     LOCAL PROCEDURE FilterReversalEntry@5(VAR ReversalEntry@1000 : Record 179;RecVar@1001 : Variant);
     VAR
       GLEntry@1002 : Record 17;
@@ -797,12 +815,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterReverseGLEntry@25(VAR GLEntry@1000 : Record 17);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeReverse@7(VAR ReversalEntry@1000 : Record 179;VAR ReversalEntry2@1001 : Record 179;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnReverseGLEntryOnBeforeInsertGLEntry@8(VAR GLEntry@1001 : Record 17;GenJnlLine@1000 : Record 81;GLEntry2@1002 : Record 17);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseGLEntryOnBeforeLoop@28(VAR GLEntry@1000 : Record 17;VAR GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 
@@ -843,6 +871,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnReverseVATEntryOnBeforeInsert@17(VAR NewVATEntry@1000 : Record 254;VATEntry@1001 : Record 254);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseOnBeforeFinishPosting@18(VAR ReversalEntry@1000 : Record 179;VAR ReversalEntry2@1001 : Record 179;VAR GenJnlPostLine@1002 : Codeunit 12);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseOnBeforeStartPosting@27(VAR GenJournalLine@1000 : Record 81;VAR ReversalEntry@1001 : Record 179);
     BEGIN
     END;
 

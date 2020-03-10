@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
                                                   SourceTable=Table1501;
                                                   MaxOccurs=Unbounded;
                                                   Import::OnBeforeInsertRecord=BEGIN
+                                                                                 IF (ToWorkflowCode = '') AND (Workflow.Code = '') THEN
+                                                                                   ERROR(EmptyCodeErr);
+
                                                                                  IF ToWorkflowCode <> '' THEN
                                                                                    Workflow.Code := ToWorkflowCode;
                                                                                END;
@@ -390,6 +393,23 @@
                                                                             END;
                                                                              }
 
+    { [{DDFE9DCB-143F-4580-90D8-4EA06DC97C36}];4 ;ApproverUserID      ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Workflow Step Argument::Approver User ID;
+                                                  Occurrence=Optional;
+                                                  Import::OnAfterAssignField=VAR
+                                                                               UserSetup@1000 : Record 91;
+                                                                             BEGIN
+                                                                               IF NOT UserSetup.GET("Workflow Step Argument"."Approver User ID") THEN
+                                                                                 "Workflow Step Argument"."Approver User ID" := '';
+                                                                             END;
+
+                                                  Export::OnBeforePassField=BEGIN
+                                                                              IF "Workflow Step Argument"."Approver User ID" = '' THEN
+                                                                                currXMLport.SKIP;
+                                                                            END;
+                                                                             }
+
     { [{111D7E08-747D-45BF-A66B-609CAE3BF5D6}];3 ;WorkflowRule        ;Element ;Table   ;
                                                   SourceTable=Table1524;
                                                   LinkFields=Field8=FIELD(Field2),
@@ -459,6 +479,7 @@
   {
     VAR
       ToWorkflowCode@1000 : Code[20];
+      EmptyCodeErr@1001 : TextConst 'DEU=Die Datei konnte nicht importiert werden, da in der Datei ein leeres Workflowcode-Tag gefunden wurde. Die Importdatei muss einen gültigen Workflowcode für jeden Workflow enthalten.;ENU=The file could not be imported because a blank Workflow Code tag was found in the file. The import file must provide a valid workflow code for every workflow.';
 
     [External]
     PROCEDURE InitWorkflow@5(NewWorkflowCode@1000 : Code[20]);

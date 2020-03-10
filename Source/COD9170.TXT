@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -813,8 +813,9 @@
           UPPERCASE(TeamMemberTxt):
             ProfileIDTxt := TeamMemberTxt;
         END;
-        TranslatedProfileID := SetTranslationParameters(
-            WindowsLanguage,ProfileIDTxt,TempLanguage,TranslateToLanguageID);
+        OnTranslateProfileID(ProfileID,ProfileIDTxt);
+        TranslatedProfileID :=
+          SetTranslationParameters(WindowsLanguage,ProfileIDTxt,TempLanguage,TranslateToLanguageID);
       UNTIL (WindowsLanguage.NEXT = 0) OR (TranslatedProfileID <> '');
 
       IF GLOBALLANGUAGE <> CurrentLanguage THEN
@@ -1415,6 +1416,11 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnTranslateProfileID@83(ProfileID@1000 : Code[30];VAR ProfileIDTxt@1001 : Text);
+    BEGIN
+    END;
+
     PROCEDURE GetSalesAndRelationshipMgrProfile@78() : Code[30];
     BEGIN
       EXIT(SalesRelationManagerIDTxt);
@@ -1478,6 +1484,43 @@
             TenantProfile.MODIFY;
           END;
         UNTIL TenantProfile.NEXT = 0;
+    END;
+
+    PROCEDURE ChangePersonalizationForUserGroupMembers@81(UserGroupCode@1002 : Code[20];OldProfileID@1003 : Code[30];NewProfileID@1004 : Code[30]);
+    VAR
+      UserGroupMember@1001 : Record 9001;
+      UserPersonalization@1000 : Record 2000000073;
+    BEGIN
+      UserGroupMember.SETRANGE("User Group Code",UserGroupCode);
+      IF UserGroupMember.FINDSET THEN BEGIN
+        REPEAT
+          UserPersonalization.GET(UserGroupMember."User Security ID");
+          IF (UserPersonalization."Profile ID" = OldProfileID) AND
+             (NOT UserHasOtherUserGroupsSupportingProfile(UserGroupMember."User Security ID",OldProfileID,UserGroupCode))
+          THEN BEGIN
+            UserPersonalization.VALIDATE("Profile ID",NewProfileID);
+            UserPersonalization.MODIFY(TRUE);
+          END;
+        UNTIL UserGroupMember.NEXT = 0
+      END;
+    END;
+
+    LOCAL PROCEDURE UserHasOtherUserGroupsSupportingProfile@82(UserSecurityID@1001 : GUID;ProfileID@1002 : Code[30];UserGroupCode@1004 : Code[20]) : Boolean;
+    VAR
+      UserGroupMember@1000 : Record 9001;
+      UserGroup@1003 : Record 9000;
+    BEGIN
+      UserGroupMember.SETRANGE("User Security ID",UserSecurityID);
+      UserGroupMember.SETFILTER("User Group Code",'<>%1',UserGroupCode);
+      IF UserGroupMember.FINDSET THEN BEGIN
+        REPEAT
+          IF UserGroup.GET(UserGroupMember."User Group Code") AND
+             (UserGroup."Default Profile ID" = ProfileID)
+          THEN
+            EXIT(TRUE);
+        UNTIL UserGroupMember.NEXT = 0;
+      END;
+      EXIT(FALSE);
     END;
 
     BEGIN

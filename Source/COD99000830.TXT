@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       TempTrkgSpec1@1005 : TEMPORARY Record 336;
       TempTrkgSpec2@1004 : TEMPORARY Record 336;
       Text001@1006 : TextConst 'DEU=Artikelverfolgung kann nicht angewendet werden.;ENU=Cannot match item tracking.';
+      UOMMgt@1011 : Codeunit 5402;
       OverruleItemTracking@1008 : Boolean;
       Inbound@1009 : Boolean;
       UseQtyToInvoice@1010 : Boolean;
@@ -66,7 +67,7 @@
       IF (ReservEntry."Quantity (Base)" <> 0) AND
          ((ReservEntry.Quantity = 0) OR (ReservEntry."Qty. per Unit of Measure" <> InsertReservEntry2."Qty. per Unit of Measure"))
       THEN
-        ReservEntry.Quantity := ROUND(ReservEntry."Quantity (Base)" / ReservEntry."Qty. per Unit of Measure",0.00001);
+        ReservEntry.Quantity := ROUND(ReservEntry."Quantity (Base)" / ReservEntry."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       IF NOT QtyToHandleAndInvoiceIsSet THEN BEGIN
         ReservEntry."Qty. to Handle (Base)" := ReservEntry."Quantity (Base)";
         ReservEntry."Qty. to Invoice (Base)" := ReservEntry."Quantity (Base)";
@@ -80,7 +81,8 @@
 
         ReservEntry2 := ReservEntry;
         ReservEntry2."Quantity (Base)" := -ReservEntry."Quantity (Base)";
-        ReservEntry2.Quantity := ROUND(ReservEntry2."Quantity (Base)" / InsertReservEntry2."Qty. per Unit of Measure",0.00001);
+        ReservEntry2.Quantity :=
+          ROUND(ReservEntry2."Quantity (Base)" / InsertReservEntry2."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         ReservEntry2."Qty. to Handle (Base)" := -ReservEntry."Qty. to Handle (Base)";
         ReservEntry2."Qty. to Invoice (Base)" := -ReservEntry."Qty. to Invoice (Base)";
         ReservEntry2.Positive := (ReservEntry2."Quantity (Base)" > 0);
@@ -139,6 +141,7 @@
           ReservEntry2.UpdateItemTracking;
           OnBeforeReservEntryInsertNonSurplus(ReservEntry2);
           ReservEntry2.INSERT;
+          OnAfterReservEntryInsertNonSurplus(ReservEntry2,ReservEntry);
         END;
       END;
 
@@ -424,6 +427,7 @@
           NewReservEntry.VALIDATE("Quantity (Base)");
         NewReservEntry."Serial No." := CarriedSerialNo;
         NewReservEntry."Lot No." := CarriedLotNo;
+        OnTransferReservEntryOnBeforeUpdateItemTracking(NewReservEntry);
         NewReservEntry.UpdateItemTracking;
         IF NewReservEntry.MODIFY THEN ;
       END;
@@ -750,7 +754,7 @@
       ReservEntry.CopyTrackingFromSpec(TempTrkgSpec1);
       OldReservEntryQty := ReservEntry.Quantity;
       ReservEntry.VALIDATE("Quantity (Base)",TempTrkgSpec1."Quantity (Base)");
-      IF ABS(ReservEntry.Quantity - OldReservEntryQty) <= 0.00001 THEN
+      IF ABS(ReservEntry.Quantity - OldReservEntryQty) <= UOMMgt.QtyRndPrecision THEN
         ReservEntry.Quantity := OldReservEntryQty;
       TempTrkgSpec1.DELETE;
 
@@ -761,7 +765,7 @@
         ReservEntry2.CopyTrackingFromSpec(TempTrkgSpec2);
         OldReservEntryQty := ReservEntry2.Quantity;
         ReservEntry2.VALIDATE("Quantity (Base)",TempTrkgSpec2."Quantity (Base)");
-        IF ABS(ReservEntry2.Quantity - OldReservEntryQty) <= 0.00001 THEN
+        IF ABS(ReservEntry2.Quantity - OldReservEntryQty) <= UOMMgt.QtyRndPrecision THEN
           ReservEntry2.Quantity := OldReservEntryQty;
         IF ReservEntry2.Positive AND SalesSetup."Exact Cost Reversing Mandatory" THEN
           ReservEntry2."Appl.-from Item Entry" := TempTrkgSpec2."Appl.-from Item Entry";
@@ -906,6 +910,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterReservEntryInsertNonSurplus@39(VAR ReservationEntry@1000 : Record 337;VAR ReservationEntry2@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSignFactor@27(ReservationEntry@1000 : Record 337;VAR Sign@1001 : Integer);
     BEGIN
     END;
@@ -947,6 +956,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreateEntryOnBeforeSurplusCondition@10(VAR ReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferReservEntryOnBeforeUpdateItemTracking@35(VAR ReservationEntry@1000 : Record 337);
     BEGIN
     END;
 

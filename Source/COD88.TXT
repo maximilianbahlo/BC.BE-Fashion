@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     TableNo=472;
     OnRun=VAR
             SalesHeader@1000 : Record 36;
+            BatchProcessingMgt@1003 : Codeunit 1380;
             SalesPostPrint@1002 : Codeunit 82;
             RecRef@1001 : RecordRef;
           BEGIN
@@ -19,11 +20,15 @@
             RecRef.SETTABLE(SalesHeader);
             SalesHeader.FIND;
 
+            BatchProcessingMgt.GetBatchFromSession("Record ID to Process","User Session ID");
+
             SetJobQueueStatus(SalesHeader,SalesHeader."Job Queue Status"::Posting);
             IF NOT CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader) THEN BEGIN
               SetJobQueueStatus(SalesHeader,SalesHeader."Job Queue Status"::Error);
+              BatchProcessingMgt.ResetBatchID;
               ERROR(GETLASTERRORTEXT);
             END;
+            BatchProcessingMgt.ResetBatchID;
             IF SalesHeader."Print Posted Documents" THEN
               SalesPostPrint.GetReport(SalesHeader);
 
@@ -100,6 +105,7 @@
         "Record ID to Process" := SalesHeader.RECORDID;
         FillJobEntryFromSalesSetup(JobQueueEntry,SalesHeader."Print Posted Documents");
         FillJobEntrySalesDescription(JobQueueEntry,SalesHeader);
+        "User Session ID" := SESSIONID;
         CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
         EXIT(ID)
       END;

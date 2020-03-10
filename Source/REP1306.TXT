@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -76,9 +76,6 @@
                                   IF NOT IdentityManagement.IsInvAppId THEN
                                     CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
 
-                                  FillLeftHeader;
-                                  FillRightHeader;
-
                                   IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Sales Inv.-Printed",Header);
 
@@ -92,6 +89,9 @@
 
                                   FormatAddressFields(Header);
                                   FormatDocumentFields(Header);
+
+                                  FillLeftHeader;
+                                  FillRightHeader;
 
                                   IF NOT Cust.GET("Bill-to Customer No.") THEN
                                     CLEAR(Cust);
@@ -846,7 +846,7 @@
                                   TotalVATBaseLCY += VATBaseLCY;
                                   TotalVATAmountLCY += VATAmountLCY;
 
-                                  IF "VAT Clause Code" <> '' THEN BEGIN
+                                  IF ShowVATClause("VAT Clause Code") THEN BEGIN
                                     VATClauseLine := VATAmountLine;
                                     IF VATClauseLine.INSERT THEN;
                                   END;
@@ -1401,7 +1401,7 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
-    LOCAL PROCEDURE GetUOMText@12(UOMCode@1000 : Code[10]) : Text[10];
+    LOCAL PROCEDURE GetUOMText@12(UOMCode@1000 : Code[10]) : Text[50];
     VAR
       UnitOfMeasure@1001 : Record 204;
     BEGIN
@@ -1559,6 +1559,23 @@
     [Integration(TRUE,FALSE)]
     LOCAL PROCEDURE OnAfterGetSalesHeader@16(SalesInvoiceHeader@1000 : Record 112);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE ShowVATClause@18(VATClauseCode@1001 : Code[20]) : Boolean;
+    VAR
+      IdentityManagement@1000 : Codeunit 9801;
+    BEGIN
+      IF VATClauseCode = '' THEN
+        EXIT(FALSE);
+
+      IF IdentityManagement.IsInvAppId THEN BEGIN
+        IF NOT VATClause.GET(VATClauseCode) THEN
+          EXIT(FALSE);
+        IF VATClause.Description = '' THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
     END;
 
     BEGIN

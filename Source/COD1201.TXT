@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -100,6 +100,7 @@
       TempBlob@1005 : Record 99008535;
       FieldRef@1008 : FieldRef;
       TransformedValue@1003 : Text;
+      IsHandled@1006 : Boolean;
     BEGIN
       DataExchColumnDef.GET(
         DataExchFieldMapping."Data Exch. Def Code",
@@ -112,29 +113,33 @@
       IF TransformationRule.GET(DataExchFieldMapping."Transformation Rule") THEN
         TransformedValue := TransformationRule.TransformText(DataExchField.Value);
 
-      CASE FORMAT(FieldRef.TYPE) OF
-        'Text',
-        'Code':
-          SetAndMergeTextCodeField(TransformedValue,FieldRef,DataExchFieldMapping."Overwrite Value");
-        'Date':
-          SetDateDecimalField(TransformedValue,DataExchField,FieldRef,DataExchColumnDef);
-        'Decimal':
-          IF DataExchColumnDef."Negative-Sign Identifier" = '' THEN BEGIN
+      IsHandled := FALSE;
+      OnBeforeFormatFieldValue(TransformedValue,DataExchField,DataExchFieldMapping,FieldRef,DataExchColumnDef,IsHandled);
+      IF NOT IsHandled THEN
+        CASE FORMAT(FieldRef.TYPE) OF
+          'Text',
+          'Code':
+            SetAndMergeTextCodeField(TransformedValue,FieldRef,DataExchFieldMapping."Overwrite Value");
+          'Date':
             SetDateDecimalField(TransformedValue,DataExchField,FieldRef,DataExchColumnDef);
-            AdjustDecimalWithMultiplier(FieldRef,DataExchFieldMapping.Multiplier,FieldRef.VALUE);
-          END ELSE
-            IF DataExchColumnDef."Negative-Sign Identifier" = DataExchField.Value THEN
-              SaveNegativeSignForField(DataExchFieldMapping."Field ID",TempFieldIdsToNegate);
-        'Option':
-          SetOptionField(TransformedValue,FieldRef);
-        'BLOB':
-          BEGIN
-            TempBlob.WriteAsText(TransformedValue,TEXTENCODING::Windows);
-            FieldRef.VALUE := TempBlob.Blob;
-          END;
-        ELSE
-          ERROR(DataTypeNotSupportedErr,DataExchColumnDef.Description,DataExchFieldMapping."Data Exch. Def Code",FieldRef.TYPE);
-      END;
+          'Decimal':
+            IF DataExchColumnDef."Negative-Sign Identifier" = '' THEN BEGIN
+              SetDateDecimalField(TransformedValue,DataExchField,FieldRef,DataExchColumnDef);
+              AdjustDecimalWithMultiplier(FieldRef,DataExchFieldMapping.Multiplier,FieldRef.VALUE);
+            END ELSE
+              IF DataExchColumnDef."Negative-Sign Identifier" = DataExchField.Value THEN
+                SaveNegativeSignForField(DataExchFieldMapping."Field ID",TempFieldIdsToNegate);
+          'Option':
+            SetOptionField(TransformedValue,FieldRef);
+          'BLOB':
+            BEGIN
+              TempBlob.WriteAsText(TransformedValue,TEXTENCODING::Windows);
+              FieldRef.VALUE := TempBlob.Blob;
+            END;
+          ELSE
+            ERROR(DataTypeNotSupportedErr,DataExchColumnDef.Description,DataExchFieldMapping."Data Exch. Def Code",FieldRef.TYPE);
+        END;
+
       FieldRef.VALIDATE;
     END;
 
@@ -278,6 +283,11 @@
         UNTIL TempFieldIdsToNegate.NEXT = 0;
         TempFieldIdsToNegate.DELETEALL;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFormatFieldValue@14(VAR TransformedValue@1000 : Text;DataExchField@1001 : Record 1221;VAR DataExchFieldMapping@1002 : Record 1225;FieldRef@1003 : FieldRef;DataExchColumnDef@1004 : Record 1223;VAR IsHandled@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

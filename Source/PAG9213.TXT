@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -482,6 +482,7 @@
     VAR
       MatrixColumnDateFilters@1003 : ARRAY [32] OF Record 2000000007;
       MatrixRec@1001 : Record 1003;
+      UOMMgt@1005 : Codeunit 5402;
       MatrixColumnCaptions@1000 : ARRAY [32] OF Text[100];
       MatrixCellData@1002 : ARRAY [32] OF Text[100];
       MatrixCellQuantity@1004 : Decimal;
@@ -545,7 +546,7 @@
         OnMatrixOnAfterGetRecordOnBeforeMatrixRecLoop(MatrixRec,MatrixCellQuantity);
         IF MatrixRec.FIND('-') THEN
           REPEAT
-            MatrixCellQuantity += ROUND(MatrixRec.Quantity * MatrixRec."Qty. per Unit of Measure",0.00001)
+            MatrixCellQuantity += ROUND(MatrixRec.Quantity * MatrixRec."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision)
           UNTIL MatrixRec.NEXT = 0;
 
         IF MatrixCellQuantity <> 0 THEN

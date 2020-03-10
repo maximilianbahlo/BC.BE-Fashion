@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -280,7 +280,7 @@
                 ShowCaption=No }
 
     { 24  ;3   ;Group     ;
-                Visible=NOT IsDeploymentUnavailable AND IsDeployingReports AND NOT HasReports;
+                Visible=NOT IsDeploymentUnavailable AND IsDeployingReports AND NOT HasReports AND NOT CheckingLicenseInBackground;
                 GroupType=Group }
 
     { 18  ;4   ;Field     ;
@@ -294,7 +294,7 @@
                 ShowCaption=No }
 
     { 31  ;3   ;Group     ;
-                Visible=IsLicenseTimerActive OR CheckingLicenseInBackground;
+                Visible=IsLicenseTimerActive OR CheckingLicenseInBackground AND NOT IsDeployingReports AND NOT IsErrorMessageVisible;
                 GroupType=Group }
 
     { 29  ;4   ;Field     ;
@@ -336,6 +336,8 @@
                                  DEU="Height=1; Width=1;";
                                  ENU="Height=1; Width=1;"];
                 ApplicationArea=#All;
+                Visible=FALSE;
+                Enabled=FALSE;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
 
   }
@@ -374,7 +376,6 @@
       IsSaaSUser@1001 : Boolean;
       IsAdmin@1000 : Boolean;
       HasUploads@1027 : Boolean;
-      IsLicenseTimerReady@1033 : Boolean;
       IsLicenseTimerActive@1028 : Boolean;
       CheckingLicenseInBackground@1034 : Boolean;
 
@@ -661,10 +662,10 @@
 
     LOCAL PROCEDURE StartLicenseTimer@24();
     BEGIN
-      IF CheckingLicenseInBackground AND IsLicenseTimerReady AND NOT IsLicenseTimerActive AND NOT IsTimerActive THEN BEGIN
+      IF CheckingLicenseInBackground AND IsTimerReady AND NOT IsLicenseTimerActive AND NOT IsTimerActive THEN BEGIN
         CurrentTimerCount := 0;
         IsLicenseTimerActive := TRUE;
-        CurrPage.LicenseTimer.Ping(TimerDelay);
+        CurrPage.DeployTimer.Ping(TimerDelay);
       END;
     END;
 
@@ -704,52 +705,54 @@
       // Timer for refreshing the page during OOB report deployment - usually deployment will
       // start on page load before the add-in is ready.
       IsTimerReady := TRUE;
+      StartLicenseTimer;
       IF NOT CheckingLicenseInBackground AND IsDeployingReports AND NOT IsErrorMessageVisible THEN
         StartDeploymentTimer;
     END;
 
     EVENT DeployTimer@-22::Pong@6();
+    VAR
+      HasPowerBILicense@1000 : Boolean;
     BEGIN
       // Select default reports and refresh the page, or possibly wait and check again later
       // if it looks like uploading hasn't finished yet.
-      PowerBiServiceMgt.SelectDefaultReports;
-      DeployDefaultReports;
+      HasPowerBILicense := PowerBiServiceMgt.CheckForPowerBILicense;
+      CurrentTimerCount := 0;
+      IsLicenseTimerActive := NOT HasPowerBILicense;
+      CheckingLicenseInBackground := NOT HasPowerBILicense;
 
-      IsDeployingReports := PowerBiServiceMgt.GetIsDeployingReports;
-
-      CurrentTimerCount := CurrentTimerCount + 1;
-      IsTimerActive := IsDeployingReports AND (CurrentTimerCount < MaxTimerCount) AND NOT IsErrorMessageVisible;
-
-      IF IsTimerActive THEN
-        CurrPage.DeployTimer.Ping(TimerDelay);
-
-      IF NOT HasReports THEN
+      IF HasPowerBILicense THEN BEGIN
         RefreshPart;
+        IF IsTimerActive AND NOT IsLicenseTimerActive AND NOT CheckingLicenseInBackground
+        THEN BEGIN
+          PowerBiServiceMgt.SelectDefaultReports;
+          DeployDefaultReports;
 
-      IF NOT IsDeployingReports THEN
+          IsDeployingReports := PowerBiServiceMgt.GetIsDeployingReports;
+
+          CurrentTimerCount := CurrentTimerCount + 1;
+          IsTimerActive := IsDeployingReports AND (CurrentTimerCount < MaxTimerCount) AND NOT IsErrorMessageVisible;
+
+          IF IsTimerActive THEN
+            CurrPage.DeployTimer.Ping(TimerDelay);
+        END;
+      END ELSE BEGIN
+        ShowErrorMessage(PowerBiServiceMgt.GetUnauthorizedErrorText);
+        CurrPage.DeployTimer.Stop;
+      END;
+
+      IF NOT IsDeployingReports AND HasReports THEN
         CurrPage.DeployTimer.Stop;
     END;
 
     EVENT LicenseTimer@-28::AddInReady@5();
     BEGIN
-      IsLicenseTimerReady := TRUE;
-      StartLicenseTimer;
+      CurrPage.LicenseTimer.Stop;
     END;
 
     EVENT LicenseTimer@-28::Pong@6();
-    VAR
-      HasPowerBILicense@1000 : Boolean;
     BEGIN
-      HasPowerBILicense := PowerBiServiceMgt.CheckForPowerBILicense;
-      CurrentTimerCount := 0;
       CurrPage.LicenseTimer.Stop;
-      IsLicenseTimerActive := FALSE;
-      CheckingLicenseInBackground := FALSE;
-
-      IF HasPowerBILicense THEN
-        RefreshPart
-      ELSE
-        ShowErrorMessage(PowerBiServiceMgt.GetUnauthorizedErrorText);
     END;
 
     BEGIN

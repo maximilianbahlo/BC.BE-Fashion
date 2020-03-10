@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       Vendor@1002 : Record 23;
       Employee@1001 : Record 5200;
       ImageInStream@1005 : InStream;
+      IsHandled@1006 : Boolean;
     BEGIN
       FindIntegrationRecordFromFilter(IntegrationRecord,STRSUBSTNO('=%1',Id));
       Content.CREATEINSTREAM(ImageInStream);
@@ -101,8 +102,11 @@
               ImageInStream,GetDefaultMediaDescription(Employee));
             Employee.MODIFY(TRUE);
           END;
-        ELSE
-          ThrowEntityNotSupportedError(IntegrationRecord);
+        ELSE BEGIN
+          OnSavePictureElseCase(IntegrationRecord,IsHandled);
+          IF NOT IsHandled THEN
+            ThrowEntityNotSupportedError(IntegrationRecord);
+        END;
       END;
 
       LoadData(STRSUBSTNO('=%1',Id));
@@ -116,6 +120,7 @@
       Item@1003 : Record 27;
       Vendor@1002 : Record 23;
       Employee@1001 : Record 5200;
+      IsHandled@1000 : Boolean;
     BEGIN
       FindIntegrationRecordFromFilter(IntegrationRecord,STRSUBSTNO('=%1',Id));
 
@@ -144,8 +149,12 @@
             CLEAR(Employee.Image);
             Employee.MODIFY(TRUE);
           END;
-        ELSE
-          ThrowEntityNotSupportedError(IntegrationRecord);
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnDeletePictureElseCase(IntegrationRecord,IsHandled);
+          IF NOT IsHandled THEN
+            ThrowEntityNotSupportedError(IntegrationRecord);
+        END;
       END;
 
       CLEAR(Rec);
@@ -159,6 +168,7 @@
       Vendor@1004 : Record 23;
       Employee@1003 : Record 5200;
       MediaID@1000 : GUID;
+      IsHandled@1001 : Boolean;
     BEGIN
       CASE IntegrationRecord."Table ID" OF
         DATABASE::Item:
@@ -182,8 +192,12 @@
             Employee.GET(IntegrationRecord."Record ID");
             MediaID := Employee.Image.MEDIAID;
           END;
-        ELSE
-          ThrowEntityNotSupportedError(IntegrationRecord);
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetMediaIDElseCase(IntegrationRecord,MediaID,IsHandled);
+          IF NOT IsHandled THEN
+            ThrowEntityNotSupportedError(IntegrationRecord);
+        END;
       END;
 
       EXIT(MediaID);
@@ -237,6 +251,8 @@
       Employee@1004 : Record 5200;
       Vendor@1005 : Record 23;
       ParentRecordRef@1001 : RecordRef;
+      MediaDescription@1006 : Text;
+      IsHandled@1007 : Boolean;
     BEGIN
       ParentRecordRef.GETTABLE(ParentRecord);
 
@@ -244,23 +260,30 @@
         DATABASE::Item:
           BEGIN
             ParentRecordRef.SETTABLE(Item);
-            EXIT(STRSUBSTNO('%1 %2.%3',Item."No.",Item.Description,GetDefaultExtension));
+            MediaDescription := STRSUBSTNO('%1 %2.%3',Item."No.",Item.Description,GetDefaultExtension);
           END;
         DATABASE::Customer:
           BEGIN
             ParentRecordRef.SETTABLE(Customer);
-            EXIT(STRSUBSTNO('%1 %2.%3',Customer."No.",Customer.Name,GetDefaultExtension));
+            MediaDescription := STRSUBSTNO('%1 %2.%3',Customer."No.",Customer.Name,GetDefaultExtension);
           END;
         DATABASE::Vendor:
           BEGIN
             ParentRecordRef.SETTABLE(Vendor);
-            EXIT(STRSUBSTNO('%1 %2.%3',Vendor."No.",Vendor.Name,GetDefaultExtension));
+            MediaDescription := STRSUBSTNO('%1 %2.%3',Vendor."No.",Vendor.Name,GetDefaultExtension);
           END;
         DATABASE::Employee:
           BEGIN
             ParentRecordRef.SETTABLE(Employee);
-            EXIT(STRSUBSTNO('%1 %2 %3.%4',Employee."No.",Employee."First Name",Employee."Last Name",GetDefaultExtension));
+            MediaDescription :=
+              STRSUBSTNO('%1 %2 %3.%4',Employee."No.",Employee."First Name",Employee."Last Name",GetDefaultExtension);
           END;
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetDefaultMediaDescriptionElseCase(ParentRecordRef,MediaDescription,IsHandled);
+          IF IsHandled THEN
+            EXIT(MediaDescription);
+        END;
       END;
 
       EXIT('');
@@ -270,6 +293,26 @@
     PROCEDURE GetDefaultExtension@2() : Text;
     BEGIN
       EXIT('jpg');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeletePictureElseCase@6(IntegrationRecord@1001 : Record 5151;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDefaultMediaDescriptionElseCase@10(ParentRecordRef@1002 : RecordRef;VAR MediaDescription@1001 : Text;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetMediaIDElseCase@8(IntegrationRecord@1001 : Record 5151;VAR MediaID@1002 : GUID;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSavePictureElseCase@4(IntegrationRecord@1001 : Record 5151;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

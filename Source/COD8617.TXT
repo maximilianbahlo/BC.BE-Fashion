@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -265,7 +265,7 @@
       TypeHelper.TestFieldIsNotObsolete(Field);
 
       IF STRLEN(Value) > Field.Len THEN
-        EXIT(STRSUBSTNO(Text001,FieldRef.RECORD.CAPTION,FieldRef.CAPTION,Field.Len,Value));
+        EXIT(COPYSTR(STRSUBSTNO(Text001,FieldRef.RECORD.CAPTION,FieldRef.CAPTION,Field.Len,Value),1,250));
 
       IF Validate THEN
         FieldRef.VALIDATE(Value)

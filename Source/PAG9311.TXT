@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     UsageCategory=Lists;
     CardPageID=Purchase Return Order;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Reklamieren,Genehmigung anfordern,Freigeben;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Reklamation,Genehmigung anfordern,Freigeben;
                                 ENU=New,Process,Report,Return Order,Request Approval,Release];
     OnOpenPage=VAR
                  PurchasesPayablesSetup@1000 : Record 312;
@@ -258,6 +258,15 @@
                                    ICInOutMgt.SendPurchDoc(Rec,FALSE);
                                END;
                                 }
+      { 37      ;2   ;Action    ;
+                      Name=Delete Invoiced Orders;
+                      CaptionML=[DEU=Fakturierte Aufträge löschen;
+                                 ENU=Delete Invoiced Orders];
+                      ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
+                                 ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
+                      ApplicationArea=#PurchReturnOrder;
+                      RunObject=Report 6661;
+                      Image=Delete }
       { 1102601014;2 ;Separator  }
       { 8       ;1   ;ActionGroup;
                       CaptionML=[DEU=Lager;

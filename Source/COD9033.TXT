@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -29,13 +29,11 @@
       GlobalAdministratorRoleTemplateIdTxt@1012 : TextConst '@@@={Locked};DEU=62e90394-69f5-4237-9190-012177145e10;ENU=62e90394-69f5-4237-9190-012177145e10';
       UserAdministratorRoleTemplateIdTxt@1013 : TextConst '@@@={Locked};DEU=fe930be7-5e62-47db-91af-98c3a49a38b1;ENU=fe930be7-5e62-47db-91af-98c3a49a38b1';
       ExternalAccountantLicenseSkuIdTxt@1014 : TextConst '@@@={Locked};DEU=9a1e33ed-9697-43f3-b84c-1b0959dbb1d4;ENU=9a1e33ed-9697-43f3-b84c-1b0959dbb1d4';
-      TenantTxt@1016 : TextConst '@@@={Locked};DEU="TENANT ID:  %1.  ";ENU="TENANT ID:  %1.  "';
-      UserTxt@1017 : TextConst '@@@={Locked};DEU="USER ID:  %1.  ";ENU="USER ID:  %1.  "';
-      CountryTxt@1018 : TextConst '@@@={Locked};DEU="Country:  %1.  ";ENU="Country:  %1.  "';
+      TrialViralLicenseSkuIdTxt@1034 : TextConst '@@@={Locked};DEU=6a4a1628-9b9a-424d-bed5-4118f0ede3fd;ENU=6a4a1628-9b9a-424d-bed5-4118f0ede3fd';
       InviteExternalAccountantTelemetryCategoryTxt@1019 : TextConst '@@@={Locked};DEU=AL Dynamics 365 Invite External Accountant;ENU=AL Dynamics 365 Invite External Accountant';
       InviteExternalAccountantTelemetryStartTxt@1020 : TextConst '@@@={Locked};DEU=Invite External Accountant process started.;ENU=Invite External Accountant process started.';
-      InviteExternalAccountantTelemetryEndTxt@1021 : TextConst '@@@={Locked};DEU=Invite External Accountant process ended with the following result:  %1:  %2;ENU=Invite External Accountant process ended with the following result:  %1:  %2';
-      InviteExternalAccountantTelemetryLicenseFailTxt@1022 : TextConst '@@@={Locked};DEU=Invite External Accountant wizard failed to start due to there being no external accountant license avaialble.;ENU=Invite External Accountant wizard failed to start due to there being no external accountant license avaialble.';
+      InviteExternalAccountantTelemetryEndTxt@1021 : TextConst '@@@={Locked};DEU=Invite External Accountant process ended with the following result:  %1:  License is %2.;ENU=Invite External Accountant process ended with the following result:  %1:  License is %2.';
+      InviteExternalAccountantTelemetryLicenseFailTxt@1022 : TextConst '@@@={Locked};DEU=Invite External Accountant wizard failed to start due to there being no external accountant license available.;ENU=Invite External Accountant wizard failed to start due to there being no external accountant license available.';
       InviteExternalAccountantTelemetryAADPermissionFailTxt@1023 : TextConst '@@@={Locked};DEU=Invite External Accountant wizard failed to start due to the user not having the necessary AAD permissions.;ENU=Invite External Accountant wizard failed to start due to the user not having the necessary AAD permissions.';
       InviteExternalAccountantTelemetryUserTablePermissionFailTxt@1028 : TextConst '@@@={Locked};DEU=Invite External Accountant wizard failed to start due to the session not being admin or the user being Super in all companies.;ENU=Invite External Accountant wizard failed to start due to the session not being admin or the user being Super in all companies.';
       InviteExternalAccountantTelemetryCreateNewUserSuccessTxt@1029 : TextConst '@@@={Locked};DEU=Invite External Accountant wizard successfully created a new user.;ENU=Invite External Accountant wizard successfully created a new user.';
@@ -44,8 +42,6 @@
       EmailAddressIsConsumerAccountTxt@1025 : TextConst 'DEU=Die E-Mail-Adresse sieht wie eine persönliche E-Mail-Adresse aus. Geben Sie die geschäftliche E-Mail-Adresse des Buchhalters ein, um den Vorgang fortzusetzen.;ENU=The email address looks like a personal email address.  Enter your accountant''s work email address to continue.';
       EmailAddressIsInvalidTxt@1026 : TextConst 'DEU=Die E-Mail-Adresse ist ungültig. Geben Sie die geschäftliche E-Mail-Adresse des Buchhalters ein, um den Vorgang fortzusetzen.;ENU=The email address is invalid.  Enter your accountant''s work email address to continue.';
       InsufficientDataReturnedFromInvitationsApiTxt@1027 : TextConst 'DEU=Bei der Einladung des Benutzers wurden nicht genügend Informationen zurückgegeben. Wenden Sie sich an den Administrator.;ENU=Insufficient information was returned when inviting the user. Please contact your administrator.';
-      AccountantPortalTelemetryCategoryTxt@1031 : TextConst '@@@={Locked};DEU=AL Dynamics 365 Accountant Hub;ENU=AL Dynamics 365 Accountant Hub';
-      AccountantPortalTelemetryGoToCompanyTxt@1015 : TextConst '@@@={Locked};DEU=EVENT:  Accountant Portal user logged into their clients company from the embedded company detail page.;ENU=EVENT:  Accountant Portal user logged into their clients company from the embedded company detail page.';
       WidsClaimNameTok@1032 : TextConst '@@@={Locked};DEU=WIDS;ENU=WIDS';
       ExternalAccountantLicenseAvailabilityErr@1033 : TextConst 'DEU=Fehler beim Ermitteln, ob eine Lizenz für externe Buchhalter verfügbar ist. Bitte versuchen Sie es später erneut.;ENU=Failed to determine if an External Accountant license is available. Please try again later.';
 
@@ -110,7 +106,7 @@
     END;
 
     [Internal]
-    PROCEDURE InvokeUserAssignLicenseRequest@22(VAR GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";VAR ErrorMessage@1007 : Text) : Boolean;
+    PROCEDURE InvokeUserAssignLicenseRequest@22(VAR GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";TargetLicense@1008 : Text;VAR ErrorMessage@1007 : Text) : Boolean;
     VAR
       Body@1004 : Text;
       ResponseContent@1005 : Text;
@@ -122,7 +118,7 @@
       Body := Body + '"addLicenses": [';
       Body := Body + '{';
       Body := Body + '"disabledPlans": [],';
-      Body := Body + '"skuId": "9a1e33ed-9697-43f3-b84c-1b0959dbb1d4"';
+      Body := Body + '"skuId": "' + TargetLicense + '"';
       Body := Body + '}],';
       Body := Body + '"removeLicenses": []';
       Body := Body + '}';
@@ -135,7 +131,7 @@
     END;
 
     [Internal]
-    PROCEDURE InvokeIsExternalAccountantLicenseAvailable@23(VAR ErrorMessage@1001 : Text) : Boolean;
+    PROCEDURE InvokeIsExternalAccountantLicenseAvailable@23(VAR ErrorMessage@1001 : Text;VAR TargetLicense@1012 : Text) : Boolean;
     VAR
       JSONManagement@1002 : Codeunit 5459;
       JsonObject@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -165,7 +161,8 @@
             IF NOT JSONManagement.GetDecimalPropertyValueFromJObjectByName(JsonObject,ConsumedUnitsTxt,ConsumedUnitsValue) THEN
               ERROR(ExternalAccountantLicenseAvailabilityErr);
             // Check to see if there is an external accountant license available.
-            IF SkuIdValue = ExternalAccountantLicenseSkuIdTxt THEN BEGIN
+            IF (SkuIdValue = ExternalAccountantLicenseSkuIdTxt) OR (SkuIdValue = TrialViralLicenseSkuIdTxt) THEN BEGIN
+              TargetLicense := SkuIdValue;
               IF NOT JSONManagement.GetStringPropertyValueFromJObjectByName(JsonObject,PrepaidUnitsTxt,PrepaidUnitsValue) THEN
                 ERROR(ExternalAccountantLicenseAvailabilityErr);
               IF NOT JSONManagement.TryParseJObjectFromString(PrepaidUnitsJsonObject,PrepaidUnitsValue) THEN
@@ -208,7 +205,7 @@
       ResponseCodeValue@1019 : Text;
     BEGIN
       Url := GetSignupPrefix + 'api/signupservice/usersignup?api-version=1';
-      Body := '{"emailaddress": "' + EmailAddress + '","skuid": "basic","skipVerificationEmail": true}';
+      Body := '{"emailaddress": "' + EmailAddress + '","skuid": "StoreForBusinessIW","skipVerificationEmail": true}';
 
       InvokeRequestWithSignupAccessToken(Url,'POST',Body,ResponseContent);
       JSONManagement.InitializeObject(ResponseContent);
@@ -378,7 +375,7 @@
     LOCAL PROCEDURE GetGraphInvitationsUrl@4() : Text;
     BEGIN
       IF IsPPE THEN
-        EXIT('https://graph.microsoft-ppe.com/beta/invitations');
+        EXIT('https://graph.microsoft-ppe.com/v1.0/invitations');
 
       EXIT('https://graph.microsoft.com/v1.0/invitations');
     END;
@@ -429,69 +426,51 @@
     [EventSubscriber(Page,9033,OnInvitationStart)]
     LOCAL PROCEDURE SendTelemetryForInvitationStart@31();
     BEGIN
-      SENDTRACETAG('0000178',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,GetTelemetryCommonInformation +
-        InviteExternalAccountantTelemetryStartTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
+      SENDTRACETAG('0000178',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,
+        InviteExternalAccountantTelemetryStartTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Page,9033,OnInvitationNoExternalAccountantLicenseFail)]
     LOCAL PROCEDURE SendTelemetryForInvitationNoExternalAccountantLicenseFail@32();
     BEGIN
-      SENDTRACETAG('0000179',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,GetTelemetryCommonInformation +
-        InviteExternalAccountantTelemetryLicenseFailTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
+      SENDTRACETAG('0000179',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,
+        InviteExternalAccountantTelemetryLicenseFailTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Page,9033,OnInvitationNoAADPermissionsFail)]
     LOCAL PROCEDURE SendTelemetryForInvitationNoAADPermissionsFail@33();
     BEGIN
-      SENDTRACETAG('000017A',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,GetTelemetryCommonInformation +
-        InviteExternalAccountantTelemetryAADPermissionFailTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
+      SENDTRACETAG('000017A',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,
+        InviteExternalAccountantTelemetryAADPermissionFailTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Page,9033,OnInvitationNoUserTablePermissionsFail)]
     LOCAL PROCEDURE SendTelemetryForInvitationNoUserTableWritePermissionsFail@43();
     BEGIN
-      SENDTRACETAG('00001DK',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,GetTelemetryCommonInformation +
-        InviteExternalAccountantTelemetryUserTablePermissionFailTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
+      SENDTRACETAG('00001DK',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,
+        InviteExternalAccountantTelemetryUserTablePermissionFailTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Page,9033,OnInvitationEnd)]
     LOCAL PROCEDURE SendTelemetryForInvitationEnd@34(WasInvitationSuccessful@1001 : Boolean;Result@1002 : Text;Progress@1003 : Text);
     BEGIN
       IF WasInvitationSuccessful THEN
-        SENDTRACETAG('000017B',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,GetTelemetryCommonInformation +
-          STRSUBSTNO(InviteExternalAccountantTelemetryEndTxt,Result,Progress),DATACLASSIFICATION::EndUserIdentifiableInformation)
+        SENDTRACETAG('000017B',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,
+          STRSUBSTNO(InviteExternalAccountantTelemetryEndTxt,Result,Progress),DATACLASSIFICATION::SystemMetadata)
       ELSE
-        SENDTRACETAG('000017C',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,GetTelemetryCommonInformation +
-          STRSUBSTNO(InviteExternalAccountantTelemetryEndTxt,Result,Progress),DATACLASSIFICATION::EndUserIdentifiableInformation);
+        SENDTRACETAG('000017C',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,
+          STRSUBSTNO(InviteExternalAccountantTelemetryEndTxt,Result,Progress),DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,9033,OnInvitationCreateNewUser)]
     LOCAL PROCEDURE SendTelemetryForInvitationCreateNewUser@45(UserCreated@1000 : Boolean);
     BEGIN
       IF UserCreated THEN
-        SENDTRACETAG('00001DL',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,GetTelemetryCommonInformation +
-          InviteExternalAccountantTelemetryCreateNewUserSuccessTxt,DATACLASSIFICATION::EndUserIdentifiableInformation)
+        SENDTRACETAG('00001DL',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Normal,
+          InviteExternalAccountantTelemetryCreateNewUserSuccessTxt,DATACLASSIFICATION::SystemMetadata)
       ELSE
-        SENDTRACETAG('00001DM',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,GetTelemetryCommonInformation +
-          InviteExternalAccountantTelemetryCreateNewUserFailedTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
-    END;
-
-    [EventSubscriber(Page,1156,OnGoToCompany)]
-    LOCAL PROCEDURE SendTelemetryForAccountantHubGoToClient@1();
-    BEGIN
-      SENDTRACETAG('00001HR',AccountantPortalTelemetryCategoryTxt,VERBOSITY::Normal,GetTelemetryCommonInformation +
-        AccountantPortalTelemetryGoToCompanyTxt,DATACLASSIFICATION::EndUserIdentifiableInformation);
-    END;
-
-    LOCAL PROCEDURE GetTelemetryCommonInformation@35() : Text;
-    VAR
-      Graph@1001 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
-      TenantDetail@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.TenantInfo";
-    BEGIN
-      Graph := Graph.GraphQuery;
-      TenantDetail := Graph.GetTenantDetail;
-      EXIT(STRSUBSTNO(TenantTxt,TenantDetail.ObjectId) +
-        STRSUBSTNO(CountryTxt,TenantDetail.CountryLetterCode) + STRSUBSTNO(UserTxt,USERID));
+        SENDTRACETAG('00001DM',InviteExternalAccountantTelemetryCategoryTxt,VERBOSITY::Error,
+          InviteExternalAccountantTelemetryCreateNewUserFailedTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [Integration]

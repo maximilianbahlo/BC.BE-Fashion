@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -50,7 +50,8 @@
                                                               ENU=Points];
                                                    DecimalPlaces=0:0;
                                                    BlankZero=Yes }
-    { 6   ;   ;Profile Question Description;Text50;FieldClass=FlowField;
+    { 6   ;   ;Profile Question Description;Text100;
+                                                   FieldClass=FlowField;
                                                    CalcFormula=Lookup("Profile Questionnaire Line".Description WHERE (Profile Questionnaire Code=FIELD(Profile Questionnaire Code),
                                                                                                                       Line No.=FIELD(Profile Questionnaire Line No.)));
                                                    CaptionML=[DEU=Profilbefragungsbeschreibung;

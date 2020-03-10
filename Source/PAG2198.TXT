@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -18,14 +18,14 @@
                        IF NOT (CloseAction IN [ACTION::OK,ACTION::LookupOK]) THEN
                          EXIT(TRUE);
 
-                       IF DescriptionInCurrentLanguage = GetDescriptionInCurrentLanguage THEN
+                       IF DescriptionInCurrentLanguage = COPYSTR(GetDescriptionInCurrentLanguage,1,MAXSTRLEN(DescriptionInCurrentLanguage)) THEN
                          EXIT(TRUE);
 
                        // Do not insert a new empty record
                        IF (Code = '') AND (DescriptionInCurrentLanguage = '') THEN
                          EXIT(TRUE);
 
-                       IF UnitOfMeasure.GET(UPPERCASE(DescriptionInCurrentLanguage)) THEN
+                       IF UnitOfMeasure.GET(UPPERCASE(COPYSTR(DescriptionInCurrentLanguage,1,MAXSTRLEN(Code)))) THEN
                          ERROR(UnitOfMeasureAlredyExistsErr,DescriptionInCurrentLanguage);
 
                        IF Code = '' THEN
@@ -35,7 +35,7 @@
                      END;
 
     OnAfterGetCurrRecord=BEGIN
-                           DescriptionInCurrentLanguage := GetDescriptionInCurrentLanguage;
+                           DescriptionInCurrentLanguage := COPYSTR(GetDescriptionInCurrentLanguage,1,MAXSTRLEN(DescriptionInCurrentLanguage));
                          END;
 
     ActionList=ACTIONS
@@ -65,7 +65,7 @@
                 SourceExpr=DescriptionInCurrentLanguage;
                 OnValidate=BEGIN
                              IF DescriptionInCurrentLanguage = '' THEN
-                               DescriptionInCurrentLanguage := GetDescriptionInCurrentLanguage;
+                               DescriptionInCurrentLanguage := COPYSTR(GetDescriptionInCurrentLanguage,1,MAXSTRLEN(DescriptionInCurrentLanguage));
                            END;
                             }
 
@@ -87,12 +87,12 @@
 
       VALIDATE(Description,DescriptionInCurrentLanguage);
       MODIFY(TRUE);
-      RENAME(DescriptionInCurrentLanguage);
+      RENAME(COPYSTR(DescriptionInCurrentLanguage,1,MAXSTRLEN(Code)));
     END;
 
     LOCAL PROCEDURE InsertNewUnitOfMeasure@2();
     BEGIN
-      VALIDATE(Code,DescriptionInCurrentLanguage);
+      VALIDATE(Code,COPYSTR(DescriptionInCurrentLanguage,1,MAXSTRLEN(Code)));
       VALIDATE(Description,DescriptionInCurrentLanguage);
 
       INSERT(TRUE);

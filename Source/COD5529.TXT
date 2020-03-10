@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -310,6 +310,20 @@
       TransferFieldsWithValidate(TempFieldBuffer,PurchInvEntityAggregate,TargetRecordRef);
 
       TargetRecordRef.INSERT(TRUE);
+
+      // Save ship-to address because OnInsert trigger inserted company address instead
+      TempFieldBuffer.SETRANGE("Table ID",DATABASE::"Purch. Inv. Entity Aggregate");
+      TempFieldBuffer.SETFILTER("Field ID",'%1|%2|%3|%4|%5|%6',
+        PurchInvEntityAggregate.FIELDNO("Ship-to Address"),
+        PurchInvEntityAggregate.FIELDNO("Ship-to Address 2"),
+        PurchInvEntityAggregate.FIELDNO("Ship-to City"),
+        PurchInvEntityAggregate.FIELDNO("Ship-to Country/Region Code"),
+        PurchInvEntityAggregate.FIELDNO("Ship-to County"),
+        PurchInvEntityAggregate.FIELDNO("Ship-to Post Code"));
+      IF TempFieldBuffer.FINDSET THEN BEGIN
+        TransferFieldsWithValidate(TempFieldBuffer,PurchInvEntityAggregate,TargetRecordRef);
+        TargetRecordRef.MODIFY(TRUE);
+      END;
 
       PurchInvEntityAggregate."No." := NoFieldRef.VALUE;
       PurchInvEntityAggregate.FIND;

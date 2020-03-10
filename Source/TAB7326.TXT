@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.05.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -252,7 +252,7 @@
                                                                 IF "Qty. to Handle (Base)" = "Qty. Outstanding (Base)" THEN
                                                                   "Qty. to Handle" := "Qty. Outstanding"
                                                                 ELSE
-                                                                  "Qty. to Handle" := ROUND("Qty. to Handle (Base)" / "Qty. per Unit of Measure",0.00001);
+                                                                  "Qty. to Handle" := ROUND("Qty. to Handle (Base)" / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                               END;
 
                                                    CaptionML=[DEU=Bewegungsmenge;
@@ -466,6 +466,7 @@
       Text010@1013 : TextConst 'DEU=darf nicht weniger als %1 Einheiten sein;ENU=must not be less than %1 units';
       CreatePick@1021 : Codeunit 7312;
       WhseAvailMgt@1023 : Codeunit 7314;
+      UOMMgt@1024 : Codeunit 5402;
       LastLineNo@1019 : Integer;
       HideValidationDialog@1015 : Boolean;
       Text011@1016 : TextConst 'DEU=Menge verfügbar für Kommissionierung ist nicht ausreichend, um alle Zeilen auszufüllen.;ENU=Quantity available to pick is not enough to fill in all the lines.';
@@ -476,14 +477,14 @@
     PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [External]
     PROCEDURE CalcQty@5(QtyBase@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(QtyBase / "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(QtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [External]
@@ -943,9 +944,8 @@
       WhseEmployee@1004 : Record 7301;
       WmsMgt@1003 : Codeunit 7302;
       FoundLocation@1007 : Boolean;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1008 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19 aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeCheckTemplateName(CurrentWkshTemplateName,CurrentWkshName,CurrentLocationCode,IsHandled);
       IF IsHandled THEN
@@ -993,14 +993,12 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1005 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19... aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeCheckWhseWkshName(CurrentWkshName,CurrentLocationCode,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 15.05.19
 
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
@@ -1011,14 +1009,12 @@
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      IsHandled@5079200 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19... aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeCheckWhseEmployee("Location Code",IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 15.05.19
 
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETRANGE("User ID",USERID);
@@ -1116,7 +1112,7 @@
     PROCEDURE AvailableQtyToPick@38() : Decimal;
     BEGIN
       IF "Qty. per Unit of Measure" <> 0 THEN
-        EXIT(ROUND(CalcAvailableQtyBase / "Qty. per Unit of Measure",0.00001));
+        EXIT(ROUND(CalcAvailableQtyBase / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
       EXIT(0);
     END;
 
@@ -1124,9 +1120,11 @@
     PROCEDURE AvailableQtyToPickExcludingQCBins@46() : Decimal;
     VAR
       UnitOfMeasureManagement@1000 : Codeunit 5402;
+      TypeHelper@1001 : Codeunit 10;
     BEGIN
       IF "Qty. per Unit of Measure" <> 0 THEN
-        EXIT(UnitOfMeasureManagement.CalcQtyFromBase(CalcAvailableQtyBase - QtyOnQCBins,"Qty. per Unit of Measure"));
+        EXIT(UnitOfMeasureManagement.CalcQtyFromBase(
+            TypeHelper.Maximum(0,CalcAvailableQtyBase - QtyOnQCBins),"Qty. per Unit of Measure"));
       EXIT(0);
     END;
 
@@ -1340,6 +1338,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAutofillQtyToHandle@2(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBin@43(WhseWorksheetLine@1000 : Record 7326;LocationCode@1003 : Code[10];BinCode@1002 : Code[20];Inbound@1001 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCheckTemplateName@55(VAR WkshTemplateName@1000 : Code[10];VAR WkshName@1001 : Code[10];VAR LocationCode@1002 : Code[10];VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
@@ -1355,29 +1363,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAutofillQtyToHandle@2(VAR WhseWorksheetLine@1000 : Record 7326);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeCheckBin@43(WhseWorksheetLine@1000 : Record 7326;LocationCode@1003 : Code[10];BinCode@1002 : Code[20];Inbound@1001 : Boolean;VAR IsHandled@1004 : Boolean);
-    BEGIN
-    END;
-
-    [Integration]
     LOCAL PROCEDURE OnCalcAvailQtyToMoveOnAfterSetFilters@6(VAR NewWhseWorksheetLine@1000 : Record 7326;VAR WhseWorksheetLine@1001 : Record 7326);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeCheckTemplateName_FN, OnBeforeCheckWhseWkshName_FN, OnBeforeCheckWhseEmployee_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-                                            - Fkt. "CheckTemplateName" aus zukünftigem Release eingefügt
-    }
     END.
   }
 }

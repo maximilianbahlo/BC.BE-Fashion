@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -111,6 +111,8 @@
           CalcLevelsForBOM(ProdBOMHeader2);
           NoofItems := NoofItems + 1;
         UNTIL ProdBOMHeader.NEXT = 0;
+
+      OnAfterFindTopLevel;
     END;
 
     LOCAL PROCEDURE CalcLevelsForBOM@10(VAR ProdBOM@1000 : Record 99000771);
@@ -129,6 +131,11 @@
     PROCEDURE SetHideDialogs@4(NewHideDialogs@1000 : Boolean);
     BEGIN
       HideDialogs := NewHideDialogs;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindTopLevel@2();
+    BEGIN
     END;
 
     BEGIN

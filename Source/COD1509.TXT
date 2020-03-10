@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -103,18 +103,23 @@
       NotificationSetup@1004 : Record 1512;
       DocumentMailing@1002 : Codeunit 260;
       BodyText@1007 : Text;
+      MailSubject@1000 : Text;
     BEGIN
-      IF GetHTMLBodyText(NotificationEntry,BodyText) THEN
-        IF DocumentMailing.EmailFileWithSubjectAndSender(
-             '','',HtmlBodyFilePath,NotificationMailSubjectTxt,Email,TRUE,NotificationEntry."Sender User ID")
-        THEN
-          NotificationManagement.MoveNotificationEntryToSentNotificationEntries(
-            NotificationEntry,BodyText,TRUE,NotificationSetup."Notification Method"::Email)
-        ELSE BEGIN
-          NotificationEntry.SetErrorMessage(GETLASTERRORTEXT);
-          CLEARLASTERROR;
-          NotificationEntry.MODIFY(TRUE);
-        END;
+      IF NOT GetHTMLBodyText(NotificationEntry,BodyText) THEN
+        EXIT;
+
+      MailSubject := NotificationMailSubjectTxt;
+      OnBeforeCreateMailAndDispatch(NotificationEntry,MailSubject,Email);
+      IF DocumentMailing.EmailFileWithSubjectAndSender(
+           '','',HtmlBodyFilePath,MailSubject,Email,TRUE,NotificationEntry."Sender User ID")
+      THEN
+        NotificationManagement.MoveNotificationEntryToSentNotificationEntries(
+          NotificationEntry,BodyText,TRUE,NotificationSetup."Notification Method"::Email)
+      ELSE BEGIN
+        NotificationEntry.SetErrorMessage(GETLASTERRORTEXT);
+        CLEARLASTERROR;
+        NotificationEntry.MODIFY(TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE CreateNoteAndDispatch@8(VAR NotificationEntry@1003 : Record 1511);
@@ -291,6 +296,11 @@
             TempNotificationEntryFromTo.INSERT;
           END;
         UNTIL NotificationEntry.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateMailAndDispatch@7(VAR NotificationEntry@1000 : Record 1511;VAR MailSubject@1001 : Text;VAR Email@1002 : Text);
+    BEGIN
     END;
 
     BEGIN

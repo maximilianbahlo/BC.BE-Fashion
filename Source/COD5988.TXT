@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -99,6 +99,8 @@
       SrcCodeSetup@1002 : Record 242;
     BEGIN
       CloseCondition := TRUE;
+      OnBeforeInitialize(PassedServiceHeader,PassedServiceLine,CloseCondition);
+
       CLEAR(ServPostingJnlsMgt);
       CLEAR(ServAmountsMgt);
       PassedServiceHeader.ValidateSalesPersonOnServiceHeader(PassedServiceHeader,TRUE,TRUE);
@@ -115,7 +117,7 @@
       ServAmountsMgt.Initialize(ServHeader."Currency Code"); // roundingLineInserted is set to FALSE;
       TrackingSpecificationExists := FALSE;
 
-      OnAfterInitialize(PassedServiceHeader,PassedServiceLine);
+      OnAfterInitialize(PassedServiceHeader,PassedServiceLine,CloseCondition);
     END;
 
     [External]
@@ -174,6 +176,8 @@
           Window.UPDATE(2,LineCount);
 
           WITH ServLine DO BEGIN
+            OnPostDocumentLinesOnBeforeCheckServLine(ServHeader,ServLine,Ship,Invoice);
+
             IF Ship AND ("Qty. to Ship" <> 0) OR Invoice AND ("Qty. to Invoice" <> 0) THEN
               ServOrderMgt.CheckServItemRepairStatus(ServHeader,ServItemLine,ServLine);
 
@@ -420,6 +424,8 @@
 
         // Post sales and VAT to G/L entries from posting buffer
         IF Invoice THEN BEGIN
+          OnPostDocumentLinesOnBeforePostInvoicePostBuffer(
+            ServHeader,InvPostingBuffer[1],TotalServiceLine,TotalServiceLineLCY);
           LineCount := 0;
           IF InvPostingBuffer[1].FIND('+') THEN
             REPEAT
@@ -678,7 +684,7 @@
           ServShptLine."Service Item Line Description" := "Service Item Line Description";
           OnBeforeServShptLineInsert(ServShptLine,ServLine,ServShptHeader);
           ServShptLine.INSERT;
-          OnAfterServShptLineInsert(ServShptLine,ServLine,ServShptHeader);
+          OnAfterServShptLineInsert(ServShptLine,ServLine,ServShptHeader,ServInvHeader);
           CheckCertificateOfSupplyStatus(ServShptHeader,ServShptLine);
         END;
         // end inserting Service Shipment Line
@@ -1497,6 +1503,8 @@
 
     LOCAL PROCEDURE SetGenJnlLineDocNos@15(DocType@1000 : Integer;DocNo@1001 : Code[20];ExtDocNo@1002 : Code[20]);
     BEGIN
+      OnBeforeSetGenJnlLineDocNos(ServHeader,DocType,DocNo,ExtDocNo);
+
       GenJnlLineDocType := DocType;
       GenJnlLineDocNo := DocNo;
       GenJnlLineExtDocNo := ExtDocNo;
@@ -2033,7 +2041,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR CloseCondition@1002 : Boolean);
     BEGIN
     END;
 
@@ -2063,7 +2071,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990);
+    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990;ServiceInvoiceHeader@1003 : Record 5992);
     BEGIN
     END;
 
@@ -2113,6 +2121,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeInitialize@92(VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR CloseCondition@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeServInvHeaderInsert@59(VAR ServiceInvoiceHeader@1000 : Record 5992;ServiceHeader@1001 : Record 5900);
     BEGIN
     END;
@@ -2144,6 +2157,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeServShptItemLineInsert@73(VAR ServiceShptItemLine@1000 : Record 5989;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetGenJnlLineDocNos@95(VAR ServiceHeader@1000 : Record 5900;VAR DocType@1003 : Integer;VAR DocNo@1002 : Code[20];VAR ExtDocNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostDocumentLinesOnBeforeCheckServLine@94(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;Ship@1002 : Boolean;Invoice@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostDocumentLinesOnBeforePostInvoicePostBuffer@97(ServiceHeader@1000 : Record 5900;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR TotalServiceLine@1002 : Record 5902;VAR TotalServiceLineLCY@1003 : Record 5902);
     BEGIN
     END;
 

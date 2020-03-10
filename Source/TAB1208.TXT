@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
                                                    OnValidate=VAR
                                                                 CustLedgerEntry@1000 : Record 21;
                                                                 DirectDebitCollection@1001 : Record 1207;
+                                                                AllowedDocumentType@1002 : Boolean;
                                                               BEGIN
                                                                 IF xRec."Applies-to Entry No." <> "Applies-to Entry No." THEN BEGIN
                                                                   TESTFIELD("Customer No.");
@@ -63,11 +64,13 @@
                                                                   CustLedgerEntry.TESTFIELD("Customer No.","Customer No.");
                                                                   CustLedgerEntry.TESTFIELD(Open);
 
-                                                                  IF NOT (CustLedgerEntry."Document Type" IN
-                                                                          [CustLedgerEntry."Document Type"::Invoice,
-                                                                           CustLedgerEntry."Document Type"::"Finance Charge Memo",
-                                                                           CustLedgerEntry."Document Type"::Reminder])
-                                                                  THEN
+                                                                  AllowedDocumentType :=
+                                                                    (CustLedgerEntry."Document Type" IN
+                                                                     [CustLedgerEntry."Document Type"::Invoice,
+                                                                      CustLedgerEntry."Document Type"::"Finance Charge Memo",
+                                                                      CustLedgerEntry."Document Type"::Reminder]);
+                                                                  OnBeforeDocTypeErr(CustLedgerEntry,AllowedDocumentType);
+                                                                  IF NOT AllowedDocumentType THEN
                                                                     ERROR(DocTypeErr);
 
                                                                   CustLedgerEntry.CALCFIELDS("Remaining Amount");
@@ -94,7 +97,13 @@
                                                    Editable=No }
     { 7   ;   ;Transfer Amount     ;Decimal       ;OnValidate=VAR
                                                                 CustLedgEntry@1000 : Record 21;
+                                                                IsHandled@1001 : Boolean;
                                                               BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateTransferAmount(Rec,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF "Transfer Amount" <= 0 THEN
                                                                   ERROR(AmountMustBePositiveErr);
                                                                 TESTFIELD("Applies-to Entry No.");
@@ -141,7 +150,7 @@
                                                                     ENU=One Off,Recurrent];
                                                    OptionString=One Off,Recurrent;
                                                    Editable=No }
-    { 13  ;   ;Customer Name       ;Text50        ;FieldClass=FlowField;
+    { 13  ;   ;Customer Name       ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Name des Debitors;
                                                               ENU=Customer Name];
@@ -152,7 +161,8 @@
                                                    CaptionML=[DEU=Ausgleich mit Belegnummer des Postens;
                                                               ENU=Applies-to Entry Document No.];
                                                    Editable=No }
-    { 15  ;   ;Applies-to Entry Description;Text50;FieldClass=FlowField;
+    { 15  ;   ;Applies-to Entry Description;Text100;
+                                                   FieldClass=FlowField;
                                                    CalcFormula=Lookup("Cust. Ledger Entry".Description WHERE (Entry No.=FIELD(Applies-to Entry No.)));
                                                    CaptionML=[DEU=Ausgleich mit Postenbeschreibung;
                                                               ENU=Applies-to Entry Description];
@@ -217,6 +227,8 @@
 
     [External]
     PROCEDURE CreateNew@3(DirectDebitCollectionNo@1000 : Integer;CustLedgerEntry@1001 : Record 21);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       "Direct Debit Collection No." := DirectDebitCollectionNo;
       SETRANGE("Direct Debit Collection No.",DirectDebitCollectionNo);
@@ -227,7 +239,11 @@
       VALIDATE("Customer No.",CustLedgerEntry."Customer No.");
       VALIDATE("Applies-to Entry No.",CustLedgerEntry."Entry No.");
       INSERT;
-      CODEUNIT.RUN(CODEUNIT::"SEPA DD-Check Line",Rec);
+
+      IsHandled := FALSE;
+      OnBeforeCheckSEPA(Rec,IsHandled);
+      IF NOT IsHandled THEN
+        CODEUNIT.RUN(CODEUNIT::"SEPA DD-Check Line",Rec);
     END;
 
     [External]
@@ -250,8 +266,13 @@
 
     [External]
     PROCEDURE ExportSEPA@2();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
-      CODEUNIT.RUN(CODEUNIT::"SEPA DD-Export File",Rec);
+      IsHandled := FALSE;
+      OnBeforeExportSEPA(Rec,IsHandled);
+      IF NOT IsHandled THEN
+        CODEUNIT.RUN(CODEUNIT::"SEPA DD-Export File",Rec);
     END;
 
     [External]
@@ -303,6 +324,26 @@
             AmountAlreadyInCollection += DirectDebitCollectionEntry."Transfer Amount";
         UNTIL DirectDebitCollectionEntry.NEXT = 0;
       EXIT(AmountAlreadyInCollection);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSEPA@1009(VAR DirectDebitCollectionEntry@1000 : Record 1208;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDocTypeErr@1000(CustLedgerEntry@1001 : Record 21;VAR AlllowedDocumentType@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExportSEPA@1011(VAR DirectDebitCollectionEntry@1000 : Record 1208;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateTransferAmount@1005(VAR DirectDebitCollectionEntry@1000 : Record 1208;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

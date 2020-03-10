@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,12 +19,6 @@
     UsageCategory=History;
     AdditionalSearchTermsML=[DEU=Anlagenposten;
                              ENU=fixed asset ledger entries];
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -217,12 +211,6 @@
                 SourceExpr="Credit Amount";
                 Visible=FALSE }
 
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Quantity;
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
-
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten erzeugt wurde, um die Anlage neu einzustufen, zum Beispiel bei der Änderung der mit der Anlage verbundenen Kostenstelle.;
                            ENU=Specifies whether the entry was made to reclassify a fixed asset, for example, to change the dimension the fixed asset is linked to.];
@@ -348,23 +336,8 @@
       Navigate@1001 : Page 344;
       CannotUndoErr@1003 : TextConst 'DEU=Die Anlagenpostennr. %1 kann nicht mithilfe der Funktion "Transaktion stornieren" storniert werden, da das AfA-Buch "%2" nicht über die erforderliche Fibu-Integration verfügt.;ENU=You cannot undo the FA Ledger Entry No. %1 by using the Reverse Transaction function because Depreciation Book %2 does not have the appropriate G/L integration setup.';
       Text001@1004 : TextConst 'DEU=Sie können die Transaktion nicht stornieren, weil die Anlage verkauft wurde.;ENU=You cannot reverse the transaction because the fixed asset has been sold.';
-      OPPFAEnabled@5483220 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FALedgerEntry@5157802 : Record 5601);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
 
       HideDialog := FALSE;
       IsHandled := FALSE;
-      OnBeforeConfirmServPost(PassedServiceHeader,HideDialog,Ship,Consume,Invoice,IsHandled,PreviewMode);
+      OnBeforeConfirmServPost(PassedServiceHeader,HideDialog,Ship,Consume,Invoice,IsHandled,PreviewMode,PassedServLine);
       IF IsHandled THEN
         EXIT;
 
@@ -148,7 +148,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmServPost@8(VAR ServiceHeader@1000 : Record 5900;VAR HideDialog@1001 : Boolean;VAR Ship@1004 : Boolean;VAR Consume@1003 : Boolean;VAR Invoice@1002 : Boolean;VAR IsHandled@1005 : Boolean;PreviewMode@1006 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmServPost@8(VAR ServiceHeader@1000 : Record 5900;VAR HideDialog@1001 : Boolean;VAR Ship@1004 : Boolean;VAR Consume@1003 : Boolean;VAR Invoice@1002 : Boolean;VAR IsHandled@1005 : Boolean;PreviewMode@1006 : Boolean;VAR ServiceLine@1007 : Record 5902);
     BEGIN
     END;
 

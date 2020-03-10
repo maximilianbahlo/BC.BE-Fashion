@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -314,11 +314,6 @@
 
                                                    CaptionML=[DEU=Lagerverbrauchskonto (Interim);
                                                               ENU=COGS Account (Interim)] }
-    { 5483207;;OPP Installment Account;Code20     ;TableRelation="G/L Account";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungskonto;
-                                                              ENU=Installment Account];
-                                                   Description=INS }
     { 99000752;;Direct Cost Applied Account;Code20;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Direct Cost Applied Account");
@@ -483,7 +478,15 @@
 
     [External]
     PROCEDURE GetSalesPrepmtAccount@15() : Code[20];
+    VAR
+      AccountNo@1001 : Code[20];
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetSalesPrepmtAccount(Rec,AccountNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(AccountNo);
+
       IF "Sales Prepayments Account" = '' THEN
         PostingSetupMgt.SendGenPostingSetupNotification(Rec,FIELDCAPTION("Sales Prepayments Account"));
       TESTFIELD("Sales Prepayments Account");
@@ -558,7 +561,15 @@
 
     [External]
     PROCEDURE GetPurchPrepmtAccount@16() : Code[20];
+    VAR
+      AccountNo@1002 : Code[20];
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetPurchPrepmtAccount(Rec,AccountNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(AccountNo);
+
       IF "Purch. Prepayments Account" = '' THEN
         PostingSetupMgt.SendGenPostingSetupNotification(Rec,FIELDCAPTION("Purch. Prepayments Account"));
       TESTFIELD("Purch. Prepayments Account");
@@ -737,17 +748,17 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetPurchPrepmtAccount@28(GeneralPostingSetup@1000 : Record 252;VAR AccountNo@1001 : Code[20];VAR IsHandled@1002 : Boolean);
     BEGIN
-    {
+    END;
 
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  01.11.08   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSalesPrepmtAccount@27(GeneralPostingSetup@1000 : Record 252;VAR AccountNo@1001 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.05.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -209,19 +209,19 @@
     VAR
       WhseEmployee@1003 : Record 7301;
       CurrentLocationCode@1006 : Code[10];
-      IsHandled@5079200 : Boolean;
+      IsHandled@1000 : Boolean;
     BEGIN
-      // beterna CLI 15.05.19... aus zukünftigem Release
       IsHandled := FALSE;
       OnBeforeOpenInternalMovementHeader(InternalMovementHeader,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 15.05.19
+
       WhseEmployee.SETRANGE("Location Code",InternalMovementHeader."Location Code");
       IF NOT WhseEmployee.ISEMPTY THEN
         CurrentLocationCode := InternalMovementHeader."Location Code"
       ELSE
         CurrentLocationCode := GetDefaultOrFirstAllowedLocation;
+
       InternalMovementHeader.FILTERGROUP := 2;
       InternalMovementHeader.SETRANGE("Location Code",CurrentLocationCode);
       InternalMovementHeader.FILTERGROUP := 0;
@@ -301,14 +301,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeOpenInternalMovementHeader_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    }
     END.
   }
 }

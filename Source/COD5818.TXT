@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -216,8 +216,12 @@
     LOCAL PROCEDURE CheckServShptLine@3(VAR ServShptLine@1001 : Record 5991);
     VAR
       TempItemLedgEntry@1015 : TEMPORARY Record 32;
+      IsHandled@1000 : Boolean;
     BEGIN
-      OnBeforeCheckServShptLine(ServShptLine);
+      IsHandled := FALSE;
+      OnBeforeCheckServShptLine(ServShptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH ServShptLine DO BEGIN
         TESTFIELD(Quantity);
@@ -313,6 +317,7 @@
         NewServShptLine."Qty. Invoiced (Base)" := NewServShptLine."Quantity (Base)";
         NewServShptLine.Correction := TRUE;
         NewServShptLine."Dimension Set ID" := "Dimension Set ID";
+        OnBeforeNewServiceShptLineInsert(NewServShptLine,OldServShptLine);
         NewServShptLine.INSERT;
 
         InsertItemEntryRelation(TempGlobalItemEntryRelation,NewServShptLine);
@@ -422,7 +427,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckServShptLine@7(VAR ServiceShptLine@1000 : Record 5991);
+    LOCAL PROCEDURE OnBeforeCheckServShptLine@7(VAR ServiceShptLine@1000 : Record 5991;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewServiceShptLineInsert@15(VAR NewServiceShipmentLine@1000 : Record 5991;OldServiceShipmentLine@1001 : Record 5991);
     BEGIN
     END;
 

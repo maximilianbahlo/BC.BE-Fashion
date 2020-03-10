@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.03;
   }
   PROPERTIES
   {
@@ -161,8 +161,7 @@
                                                                 TESTFIELD("Export File Name");
                                                                 IF NOT FileMgt.IsValidFileName("Export File Name") THEN
                                                                   ERROR(NotValidFileNameErr,"Export File Name");
-                                                                "Export File Name" :=
-                                                                  COPYSTR(FindUniqueName("Export File Name",FIELDNO("Export File Name"),'.txt'),1,MAXSTRLEN("Export File Name"));
+                                                                "Export File Name" := COPYSTR(FindUniqueFileName,1,MAXSTRLEN("Export File Name"));
                                                               END;
 
                                                    CaptionML=[DEU=Exportdateiname;
@@ -222,13 +221,8 @@
                                                    OptionString=[ ,Period,End Date Only,Start Date Only] }
     { 41  ;   ;Active Key Seq. No. ;Integer       ;CaptionML=[DEU=Aktiver Schlüssel - Reihenfolge;
                                                               ENU=Active Key Seq. No.] }
-    { 50  ;   ;Export Table Name   ;Text80        ;OnValidate=VAR
-                                                                DataExportManagement@1140000 : Codeunit 11000;
-                                                              BEGIN
-                                                                "Export Table Name" :=
-                                                                  COPYSTR(
-                                                                    FindUniqueName(DataExportManagement.FormatForIndexXML("Export Table Name"),FIELDNO("Export Table Name"),''),
-                                                                    1,MAXSTRLEN("Export Table Name"));
+    { 50  ;   ;Export Table Name   ;Text80        ;OnValidate=BEGIN
+                                                                "Export Table Name" := COPYSTR(FindUniqueTableName,1,MAXSTRLEN("Export Table Name"));
                                                                 TESTFIELD("Export Table Name");
                                                                 VALIDATE("Export File Name","Export Table Name" + '.txt');
                                                               END;
@@ -252,46 +246,65 @@
       NotValidFileNameErr@1140006 : TextConst 'DEU=%1 ist kein gültiger Dateiname.;ENU=%1 is not a valid file name.';
       CannotUsePeriodFieldErr@1140007 : TextConst 'DEU=Sie können das Periodenfeld %1 nicht im Tabellenfilter verwenden.;ENU=You cannot use the period field %1 in the table filter.';
 
-    LOCAL PROCEDURE GetAllNamesExceptCurrent@1140007(FieldId@1140001 : Integer) AllNames : Text;
-    VAR
-      DataExportRecordSource@1140000 : Record 11004;
+    LOCAL PROCEDURE ApplyDataExportRecordSourceFilter@1140007(VAR DataExportRecordSource@1140000 : Record 11004;FieldId@1140001 : Integer);
     BEGIN
       DataExportRecordSource.RESET;
       DataExportRecordSource.SETRANGE("Data Export Code","Data Export Code");
       DataExportRecordSource.SETRANGE("Data Exp. Rec. Type Code","Data Exp. Rec. Type Code");
       DataExportRecordSource.SETFILTER("Line No.",'<>%1',"Line No.");
-      IF DataExportRecordSource.FINDSET THEN
-        REPEAT
-          CASE FieldId OF
-            DataExportRecordSource.FIELDNO("Export File Name"):
-              AllNames += DataExportRecordSource."Export File Name" + ';';
-            DataExportRecordSource.FIELDNO("Export Table Name"):
-              AllNames += DataExportRecordSource."Export Table Name" + ';';
-          END;
-        UNTIL DataExportRecordSource.NEXT = 0;
+      CASE FieldId OF
+        DataExportRecordSource.FIELDNO("Export File Name"):
+          DataExportRecordSource.SETRANGE("Export File Name","Export File Name");
+        DataExportRecordSource.FIELDNO("Export Table Name"):
+          DataExportRecordSource.SETRANGE("Export Table Name","Export Table Name")
+      END;
     END;
 
-    LOCAL PROCEDURE FindUniqueName@1140000(Name@1140000 : Text;FieldId@1140005 : Integer;Suffix@1140006 : Text) : Text;
+    LOCAL PROCEDURE FindUniqueTableName@1140000() : Text;
     VAR
-      AllNames@1140001 : Text;
-      IsUnique@1140002 : Boolean;
-      ShortName@1140004 : Text;
+      DataExportRecordSource@1140001 : Record 11004;
+      DataExportManagement@1140000 : Codeunit 11000;
+      Postfix@1140004 : Text;
+      PostfixInt@1140007 : Integer;
+      LargestPostfix@1140003 : Integer;
     BEGIN
-      AllNames := GetAllNamesExceptCurrent(FieldId);
-      IF STRPOS(LOWERCASE(AllNames),LOWERCASE(Name)) = 0 THEN
-        EXIT(Name);
-
-      IsUnique := FALSE;
-      IF Suffix = '' THEN
-        ShortName := Name + '1'
-      ELSE
-        ShortName := COPYSTR(Name,1,STRPOS(LOWERCASE(Name),'.')) + '1';
+      "Export Table Name" := DataExportManagement.FormatForIndexXML("Export Table Name");
+      ApplyDataExportRecordSourceFilter(DataExportRecordSource,FIELDNO("Export Table Name"));
+      IF NOT DataExportRecordSource.FINDSET THEN
+        EXIT("Export Table Name");
+      DataExportRecordSource.SETFILTER("Export Table Name","Export Table Name" + '*');
+      DataExportRecordSource.FINDSET;
+      LargestPostfix := 0;
       REPEAT
-        Name := ShortName + Suffix;
-        IsUnique := STRPOS(LOWERCASE(AllNames),LOWERCASE(Name)) = 0;
-        ShortName := INCSTR(ShortName);
-      UNTIL IsUnique;
-      EXIT(Name);
+        Postfix := DELSTR(DataExportRecordSource."Export Table Name",1,STRLEN("Export Table Name"));
+        IF EVALUATE(PostfixInt,Postfix) AND (PostfixInt > LargestPostfix) THEN
+          LargestPostfix := PostfixInt;
+      UNTIL DataExportRecordSource.NEXT = 0;
+      EXIT(STRSUBSTNO('%1%2',"Export Table Name",LargestPostfix + 1));
+    END;
+
+    LOCAL PROCEDURE FindUniqueFileName@1140010() : Text;
+    VAR
+      DataExportRecordSource@1140001 : Record 11004;
+      Postfix@1140004 : Text;
+      PostfixInt@1140007 : Integer;
+      LargestPostfix@1140003 : Integer;
+    BEGIN
+      ApplyDataExportRecordSourceFilter(DataExportRecordSource,FIELDNO("Export File Name"));
+      IF NOT DataExportRecordSource.FINDSET THEN
+        EXIT("Export File Name");
+      "Export File Name" := DELSTR("Export File Name",STRPOS("Export File Name",'.'));
+      DataExportRecordSource.SETFILTER("Export File Name","Export File Name" + '*');
+      DataExportRecordSource.FINDSET;
+      LargestPostfix := 0;
+      REPEAT
+        Postfix := DELSTR(DataExportRecordSource."Export File Name",1,STRLEN("Export File Name"));
+        IF STRPOS(Postfix,'.') <> 0 THEN
+          Postfix := DELSTR(Postfix,STRPOS(Postfix,'.'));
+        IF EVALUATE(PostfixInt,Postfix) AND (PostfixInt > LargestPostfix) THEN
+          LargestPostfix := PostfixInt;
+      UNTIL DataExportRecordSource.NEXT = 0;
+      EXIT(STRSUBSTNO('%1%2.txt',"Export File Name",LargestPostfix + 1));
     END;
 
     PROCEDURE FindSeqNumberAmongActiveKeys@1140003();

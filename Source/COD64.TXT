@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       SalesLine@1002 : Record 37;
       SalesShptHeader@1003 : Record 110;
       SalesShptLine@1004 : Record 111;
+      UOMMgt@1008 : Codeunit 5402;
       GetShipments@1005 : Page 5708;
       Text002@1007 : TextConst 'DEU=Verkaufsrechnungszeilen werden erstellt\;ENU=Creating Sales Invoice Lines\';
       Text003@1006 : TextConst 'DEU=Eingefügte Zeilen             #1######;ENU=Inserted lines             #1######';
@@ -156,7 +157,8 @@
           REPEAT
             IF ItemChargeAssgntSales."Qty. to Assign" <> 0 THEN BEGIN
               ItemChargeAssgntSales2 := ItemChargeAssgntSales;
-              ItemChargeAssgntSales2."Qty. to Assign" := ROUND(QtyFactor * ItemChargeAssgntSales2."Qty. to Assign",0.00001);
+              ItemChargeAssgntSales2."Qty. to Assign" :=
+                ROUND(QtyFactor * ItemChargeAssgntSales2."Qty. to Assign",UOMMgt.QtyRndPrecision);
               SalesLine2.SETRANGE("Shipment No.",SalesShptLine."Document No.");
               SalesLine2.SETRANGE("Shipment Line No.",SalesShptLine."Line No.");
               IF SalesLine2.FINDSET THEN
@@ -301,7 +303,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@7(SalesShipmentHeader@1000 : Record 110;SalesShipmentLine@1001 : Record 111;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@7(VAR SalesShipmentHeader@1000 : Record 110;VAR SalesShipmentLine@1001 : Record 111;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
     BEGIN
     END;
 

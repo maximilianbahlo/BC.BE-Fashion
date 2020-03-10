@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -51,7 +51,6 @@
       NoFreePostCMSeriesCorrectErr@1028 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da keine nicht verwendeten, gebuchten Gutschriften verfügbar sind. \\Sie müssen den Bereich der Nummernserien für gebuchte Gutschriften erweitern.;ENU=You cannot correct this posted sales invoice because no unused posted credit memo numbers are available. \\You must extend the range of the number series for posted credit memos.';
       NoFreePostCMSeriesCancelErr@1029 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da keine nicht verwendeten, gebuchten Gutschriften verfügbar sind. \\Sie müssen den Bereich der Nummernserien für gebuchte Gutschriften erweitern.;ENU=You cannot cancel this posted sales invoice because no unused posted credit memo numbers are available. \\You must extend the range of the number series for posted credit memos.';
       SalesLineFromOrderCorrectErr@1006 : TextConst '@@@="%1 = Item no. %2 = Item description";DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da der Artikel %1 %2 in einem Verkaufsauftrag verwendet wird.;ENU=You cannot correct this posted sales invoice because item %1 %2 is used on a sales order.';
-      SalesLineFromOrderCancelErr@1030 : TextConst '@@@="%1 = Item no. %2 = Item description";DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da der Artikel %1 %2 in einem Verkaufsauftrag verwendet wird.;ENU=You cannot cancel this posted sales invoice because item %1 %2 is used on a sales order.';
       ShippedQtyReturnedCorrectErr@1007 : TextConst '@@@="%1 = Item no. %2 = Item description.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, weil der Artikel %1 %2 bereits vollständig oder teilweise zurückgegeben wurde.;ENU=You cannot correct this posted sales invoice because item %1 %2 has already been fully or partially returned.';
       ShippedQtyReturnedCancelErr@1031 : TextConst '@@@="%1 = Item no. %2 = Item description.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, weil der Artikel %1 %2 bereits vollständig oder teilweise zurückgegeben wurde.;ENU=You cannot cancel this posted sales invoice because item %1 %2 has already been fully or partially returned.';
       UsedInJobCorrectErr@1008 : TextConst '@@@="%1 = Item no. %2 = Item description.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da der Artikel %1 %2 in einem Auftrag verwendet wird.;ENU=You cannot correct this posted sales invoice because item %1 %2 is used in a job.';
@@ -60,6 +59,7 @@
       PostingNotAllowedCancelErr@1033 : TextConst 'DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da sie in einer bereits geschlossenen Buchungsperiode gebucht wurde.;ENU=You cannot cancel this posted sales invoice because it was posted in a posting period that is closed.';
       LineTypeNotAllowedCorrectErr@1012 : TextConst '@@@="%1 = Item no. %2 = Item description %3 = Item type.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da die Verkaufsrechnungszeile für %1 %2 den Typ %3 aufweist, der auf einer vereinfachten Verkaufsrechnung nicht zulässig ist.;ENU=You cannot correct this posted sales invoice because the sales invoice line for %1 %2 is of type %3, which is not allowed on a simplified sales invoice.';
       LineTypeNotAllowedCancelErr@1036 : TextConst '@@@="%1 = Item no. %2 = Item description %3 = Item type.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da die Verkaufsrechnungszeile für %1 %2 den Typ %3 aufweist, der auf einer vereinfachten Verkaufsrechnung nicht zulässig ist.;ENU=You cannot cancel this posted sales invoice because the sales invoice line for %1 %2 is of type %3, which is not allowed on a simplified sales invoice.';
+      SalesReceivablesSetup@1052 : Record 311;
       CancellingOnly@1014 : Boolean;
       InvalidDimCodeCorrectErr@1037 : TextConst '@@@="%1 = Table caption %2 = Account number %3 = Item no. %4 = Item description.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht korrigieren, da die Dimensionsregeleinrichtung für das Konto "%1" %2 verhindert, dass %3 %4 storniert wird.;ENU=You cannot correct this posted sales invoice because the dimension rule setup for account ''%1'' %2 prevents %3 %4 from being canceled.';
       InvalidDimCodeCancelErr@1038 : TextConst '@@@="%1 = Table caption %2 = Account number %3 = Item no. %4 = Item description.";DEU=Sie können diese gebuchte Verkaufsrechnung nicht stornieren, da die Dimensionsregeleinrichtung für das Konto "%1" %2 verhindert, dass %3 %4 storniert wird.;ENU=You cannot cancel this posted sales invoice because the dimension rule setup for account ''%1'' %2 prevents %3 %4 from being canceled.';
@@ -123,6 +123,8 @@
       SalesHeader."No." := '';
       SalesHeader."Document Type" := DocumentType;
       SalesHeader.SetAllowSelectNoSeries;
+      OnBeforeSelesHeaderInsert(SalesHeader,SalesInvoiceHeader,CancellingOnly);
+      OnBeforeSalesHeaderInsert(SalesHeader,SalesInvoiceHeader,CancellingOnly);
       SalesHeader.INSERT(TRUE);
 
       CASE DocumentType OF
@@ -247,6 +249,8 @@
       TestExternalDocument(SalesInvoiceHeader);
       TestInventoryPostingClosed(SalesInvoiceHeader);
       TestNotSalesPrepaymentlInvoice(SalesInvoiceHeader);
+
+      OnAfterTestCorrectInvoiceIsAllowed(SalesInvoiceHeader,Cancelling);
     END;
 
     LOCAL PROCEDURE ShowInvoiceAppliedNotification@42(SalesInvoiceHeader@1000 : Record 112);
@@ -322,7 +326,6 @@
 
     LOCAL PROCEDURE TestSalesLines@6(SalesInvoiceHeader@1000 : Record 112);
     VAR
-      SalesShipmentLine@1004 : Record 111;
       SalesInvoiceLine@1001 : Record 113;
       Item@1002 : Record 27;
       DimensionManagement@1007 : Codeunit 408;
@@ -336,11 +339,6 @@
       IF SalesInvoiceLine.FIND('-') THEN
         REPEAT
           IF NOT IsCommentLine(SalesInvoiceLine) THEN BEGIN
-            IF SalesShipmentLine.GET(SalesInvoiceLine."Shipment No.",SalesInvoiceLine."Shipment Line No.") THEN BEGIN
-              IF SalesShipmentLine."Order No." <> '' THEN
-                ErrorHelperLine(ErrorType::LineFromOrder,SalesInvoiceLine);
-            END;
-
             TestSalesLineType(SalesInvoiceLine);
 
             IF SalesInvoiceLine.Type = SalesInvoiceLine.Type::Item THEN BEGIN
@@ -501,14 +499,18 @@
     VAR
       GenPostingSetup@1001 : Record 252;
     BEGIN
+      SalesReceivablesSetup.GetRecordOnce;
+
       WITH GenPostingSetup DO BEGIN
         GET(SalesInvoiceLine."Gen. Bus. Posting Group",SalesInvoiceLine."Gen. Prod. Posting Group");
         TESTFIELD("Sales Account");
         TestGLAccount("Sales Account",SalesInvoiceLine);
         TESTFIELD("Sales Credit Memo Account");
         TestGLAccount("Sales Credit Memo Account",SalesInvoiceLine);
-        TESTFIELD("Sales Line Disc. Account");
-        TestGLAccount("Sales Line Disc. Account",SalesInvoiceLine);
+        IF SalesReceivablesSetup."Discount Posting" <> SalesReceivablesSetup."Discount Posting"::"No Discounts" THEN BEGIN
+          TESTFIELD("Sales Line Disc. Account");
+          TestGLAccount("Sales Line Disc. Account",SalesInvoiceLine);
+        END;
         IF SalesInvoiceLine.Type = SalesInvoiceLine.Type::Item THEN BEGIN
           TESTFIELD("COGS Account");
           TestGLAccount("COGS Account",SalesInvoiceLine);
@@ -719,8 +721,6 @@
               Item.GET(SalesInvoiceLine."No.");
               ERROR(ShippedQtyReturnedCancelErr,Item."No.",Item.Description);
             END;
-          ErrorType::LineFromOrder:
-            ERROR(SalesLineFromOrderCancelErr,SalesInvoiceLine."No.",SalesInvoiceLine.Description);
           ErrorType::WrongItemType:
             ERROR(LineTypeNotAllowedCancelErr,SalesInvoiceLine."No.",SalesInvoiceLine.Description,SalesInvoiceLine.Type);
           ErrorType::LineFromJob:
@@ -770,6 +770,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTestCorrectInvoiceIsAllowed@45(VAR SalesInvoiceHeader@1000 : Record 112;Cancelling@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTestSalesLineType@38(SalesInvoiceLine@1000 : Record 113;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
@@ -782,6 +787,17 @@
     [Integration]
     LOCAL PROCEDURE OnAfterCreateCorrectiveSalesCrMemo@41(SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36;VAR CancellingOnly@1002 : Boolean);
     BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderInsert@46(VAR SalesHeader@1000 : Record 36;VAR SalesInvoiceHeader@1001 : Record 112;CancellingOnly@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSelesHeaderInsert@44(VAR SalesHeader@1000 : Record 36;VAR SalesInvoiceHeader@1001 : Record 112;CancellingOnly@1002 : Boolean);
+    BEGIN
+      // obsolete
     END;
 
     BEGIN

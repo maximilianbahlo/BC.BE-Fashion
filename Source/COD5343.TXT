@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -139,7 +139,8 @@
           COPYSTR(
             LineDescription,
             MAXSTRLEN(SalesLine.Description) + 1));
-      END;
+      END ELSE
+        SalesLine.Description := COPYSTR(LineDescription,1,MAXSTRLEN(SalesLine.Description));
     END;
 
     LOCAL PROCEDURE CoupledSalesHeaderExists@16(CRMSalesorder@1001 : Record 5353) : Boolean;
@@ -197,7 +198,7 @@
     END;
 
     [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
-    PROCEDURE SetCRMSalesOrderToCanceledOnSalesHeaderDelete@23(VAR Rec@1001 : Record 36;RunTrigger@1000 : Boolean);
+    PROCEDURE RemoveCouplingToCRMSalesOrderOnSalesHeaderDelete@23(VAR Rec@1001 : Record 36;RunTrigger@1000 : Boolean);
     VAR
       CRMSalesorder@1004 : Record 5353;
       CRMIntegrationRecord@1003 : Record 5331;
@@ -220,10 +221,7 @@
       IF NOT CRMSalesorder.FIND THEN
         EXIT;
 
-      CRMSalesorder.StateCode := CRMSalesorder.StateCode::Canceled;
-      CRMSalesorder.StatusCode := CRMSalesorder.StatusCode::" ";
-      CRMSalesorder.LastBackofficeSubmit := 0D;
-      CRMSalesorder.MODIFY;
+      IF CRMIntegrationRecord.RemoveCouplingToRecord(Rec.RECORDID) THEN;
     END;
 
     LOCAL PROCEDURE CreateSalesOrderHeader@10(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
@@ -451,7 +449,6 @@
             ERROR(UnexpectedProductTypeErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.ProductNumber);
         END;
       END;
-
       CRMSalesOrderLineDescription := TypeHelper.GetBlobString(CRMSalesorderdetail,CRMSalesorderdetail.FIELDNO(Description));
       IF CRMSalesOrderLineDescription = '' THEN
         CRMSalesOrderLineDescription := CRMSalesorderdetail.ProductDescription;

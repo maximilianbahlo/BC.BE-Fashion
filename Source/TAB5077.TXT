@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -406,8 +406,7 @@
   }
   KEYS
   {
-    {    ;Segment No.,Line No.                    ;SumIndexFields=Cost (LCY),Duration (Min.);
-                                                   Clustered=Yes }
+    {    ;Segment No.,Line No.                    ;Clustered=Yes }
     {    ;Segment No.,Campaign No.,Date            }
     {    ;Contact No.,Segment No.                  }
     {    ;Campaign No.                             }
@@ -776,6 +775,9 @@
       "Salesperson Code" := FindSalespersonByUserEmail;
       IF "Salesperson Code" = '' THEN
         "Salesperson Code" := Contact."Salesperson Code";
+
+      OnCreateInteractionFromContactOnBeforeStartWizard(Rec,Contact);
+
       StartWizard;
     END;
 
@@ -786,6 +788,9 @@
       INIT;
       VALIDATE("Salesperson Code",Salesperson.Code);
       SETRANGE("Salesperson Code",Salesperson.Code);
+
+      OnCreateInteractionFromSalespersonOnBeforeStartWizard(Rec,Salesperson);
+
       StartWizard;
     END;
 
@@ -823,6 +828,9 @@
           SETRANGE("Opportunity No.","Opportunity No.");
         END;
       END;
+
+      OnCreateInteractionFromInteractLogEntryOnBeforeStartWizard(Rec,InteractionLogEntry);
+
       StartWizard;
     END;
 
@@ -832,6 +840,9 @@
       INIT;
       CreateFromTask(Task);
       SETRANGE("To-do No.","To-do No.");
+
+      OnCreateInteractionFromTaskOnBeforeStartWizard(Rec,Task);
+
       StartWizard;
     END;
 
@@ -863,6 +874,9 @@
       END;
       VALIDATE("Opportunity No.",Opportunity."No.");
       SETRANGE("Opportunity No.","Opportunity No.");
+
+      OnCreateInteractionFromOppOnBeforeStartWizard(Rec,Opportunity);
+
       StartWizard;
     END;
 
@@ -926,7 +940,13 @@
       InteractTmpl@1000 : Record 5064;
       Attachment@1001 : Record 5062;
       SalutationFormula@1002 : Record 5069;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckStatus(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF "Contact No." = '' THEN
         ERROR(Text009);
       IF "Interaction Template Code" = '' THEN
@@ -953,6 +973,8 @@
          NOT TempAttachment."Attachment File".HASVALUE
       THEN
         ERROR(Text008);
+
+      OnAfterCheckStatus(Rec);
     END;
 
     [Internal]
@@ -1346,6 +1368,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCheckStatus@58(VAR SegmentLine@1000 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopyFromInteractionLogEntry@11(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065);
     BEGIN
     END;
@@ -1366,12 +1393,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckStatus@57(VAR SegmentLine@1000 : Record 5077;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeStartWizard@49(VAR SegmentLine@1000 : Record 5077);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeStartWizard2@50(VAR SegmentLine@1000 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInteractionFromContactOnBeforeStartWizard@48(VAR SegmentLine@1000 : Record 5077;VAR Contact@1001 : Record 5050);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInteractionFromSalespersonOnBeforeStartWizard@51(VAR SegmentLine@1000 : Record 5077;SalespersonPurchaser@1001 : Record 13);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInteractionFromInteractLogEntryOnBeforeStartWizard@54(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInteractionFromTaskOnBeforeStartWizard@55(VAR SegmentLine@1000 : Record 5077;Task@1001 : Record 5080);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInteractionFromOppOnBeforeStartWizard@56(VAR SegmentLine@1000 : Record 5077;Opportunity@1001 : Record 5092);
     BEGIN
     END;
 

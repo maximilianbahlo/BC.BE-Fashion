@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,10 +23,6 @@
     { 4   ;   ;Balance after Posting;Decimal      ;CaptionML=[DEU=Saldo nach Buchung;
                                                               ENU=Balance after Posting];
                                                    AutoFormatType=1 }
-    { 5157802;;OPP Balance before Posting;Decimal ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldo vor Buchung;
-                                                              ENU=Balance before Posting];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -39,15 +35,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.07.15   - new Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

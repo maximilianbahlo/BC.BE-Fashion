@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -360,6 +360,7 @@
       Text004@1004 : TextConst 'DEU=Das Ablaufdatum wurde durch vorhandene Posten festgelegt und kann nicht geändert werden.;ENU=Expiration date has been established by existing entries and cannot be changed.';
       WMSManagement@1005 : Codeunit 7302;
       Text005@1006 : TextConst 'DEU=%1 in %2 für %3 %4, %5: %6, %7: %8 ist aktuell %9. Der Wert muss %10 sein.;ENU=%1 in %2 for %3 %4, %5: %6, %7: %8 is currently %9. It must be %10.';
+      UOMMgt@1008 : Codeunit 5402;
       SkipSerialNoQtyValidation@1202 : Boolean;
       RemainingQtyErr@1007 : TextConst 'DEU=%1 in Artikelposten %2 ist zu gering, um %3 abzudecken.;ENU=The %1 in item ledger entry %2 is too low to cover %3.';
 
@@ -524,7 +525,8 @@
         PlanningComponent."Variant Code",'',PlanningComponent."Qty. per Unit of Measure");
       SetSource(DATABASE::"Planning Component",0,PlanningComponent."Worksheet Template Name",PlanningComponent."Line No.",
         PlanningComponent."Worksheet Batch Name",PlanningComponent."Worksheet Line No.");
-      NetQuantity := ROUND(PlanningComponent."Net Quantity (Base)" / PlanningComponent."Qty. per Unit of Measure",0.00001);
+      NetQuantity :=
+        ROUND(PlanningComponent."Net Quantity (Base)" / PlanningComponent."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
       SetQuantities(
         PlanningComponent."Net Quantity (Base)",NetQuantity,PlanningComponent."Net Quantity (Base)",NetQuantity,
         PlanningComponent."Net Quantity (Base)",0,0);
@@ -656,7 +658,7 @@
     BEGIN
       IF "Qty. per Unit of Measure" = 0 THEN
         "Qty. per Unit of Measure" := 1;
-      EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(BaseQty / "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     [External]
@@ -747,7 +749,14 @@
 
     [External]
     PROCEDURE TestFieldError@5(FieldCaptionText@1000 : Text[80];CurrFieldValue@1001 : Decimal;CompareValue@1002 : Decimal);
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestFieldError(FieldCaptionText,CurrFieldValue,CompareValue,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF CurrFieldValue = CompareValue THEN
         EXIT;
 
@@ -1150,6 +1159,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInitQtyToShip@62(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestFieldError@70(FieldCaptionText@1002 : Text[80];CurrFieldValue@1001 : Decimal;CompareValue@1000 : Decimal;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -152,7 +152,13 @@
     PROCEDURE GetAccountingSupplierPartyTaxScheme@4(VAR CompanyID@1015 : Text;VAR CompanyIDSchemeID@1016 : Text;VAR TaxSchemeID@1017 : Text);
     VAR
       CompanyInfo@1000 : Record 79;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetAccountingSupplierPartyTaxScheme(CompanyID,CompanyIDSchemeID,TaxSchemeID,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CompanyInfo.GET;
       IF CompanyInfo."VAT Registration No." <> '' THEN BEGIN
         CompanyID := CompanyInfo."VAT Registration No.";
@@ -164,10 +170,10 @@
     [External]
     PROCEDURE GetAccountingSupplierPartyTaxSchemeBIS@54(VAR VATAmtLine@1001 : Record 290;VAR CompanyID@1015 : Text;VAR CompanyIDSchemeID@1016 : Text;VAR TaxSchemeID@1017 : Text);
     BEGIN
-      VATAmtLine.SETFILTER("VAT Identifier",'<>%1',GetTaxCategoryO);
+      VATAmtLine.SETFILTER("Tax Category",'<>%1',GetTaxCategoryO);
       IF NOT VATAmtLine.ISEMPTY THEN
         GetAccountingSupplierPartyTaxScheme(CompanyID,CompanyIDSchemeID,TaxSchemeID);
-      VATAmtLine.SETRANGE("VAT Identifier");
+      VATAmtLine.SETRANGE("Tax Category");
       CompanyID := DELCHR(CompanyID);
       CompanyIDSchemeID := '';
     END;
@@ -286,7 +292,15 @@
     END;
 
     LOCAL PROCEDURE GetAccountingCustomerPartyTaxSchemeByFormat@108(SalesHeader@1003 : Record 36;VAR CustPartyTaxSchemeCompanyID@1017 : Text;VAR CustPartyTaxSchemeCompIDSchID@1018 : Text;VAR CustTaxSchemeID@1019 : Text;IsBISBilling@1000 : Boolean);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetAccountingCustomerPartyTaxSchemeByFormat(
+        SalesHeader,CustPartyTaxSchemeCompanyID,CustPartyTaxSchemeCompIDSchID,CustTaxSchemeID,IsBISBilling,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF SalesHeader."VAT Registration No." <> '' THEN BEGIN
         CustPartyTaxSchemeCompanyID := FormatVATRegitrationNo(SalesHeader."VAT Registration No.",IsBISBilling);
         CustPartyTaxSchemeCompIDSchID := GetVATSchemeByFormat(SalesHeader."Bill-to Country/Region Code",IsBISBilling);
@@ -484,7 +498,7 @@
       AllowanceChargeReason := InvoiceDisAmtTxt;
       Amount := FORMAT(VATAmtLine."Invoice Discount Amount",0,9);
       AllowanceChargeCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
-      TaxCategoryID := VATAmtLine."VAT Identifier";
+      TaxCategoryID := VATAmtLine."Tax Category";
       TaxCategorySchemeID := GetUNCL5305ListID;
       Percent := FORMAT(VATAmtLine."VAT %",0,9);
       AllowanceChargeTaxSchemeID := VATTxt;
@@ -545,7 +559,7 @@
               SalesHeader."Currency Factor"),0,9);
         TransCurrTaxAmtCurrencyID := GLSetup."LCY Code";
       END;
-      TaxTotalTaxCategoryID := VATAmtLine."VAT Identifier";
+      TaxTotalTaxCategoryID := VATAmtLine."Tax Category";
       schemeID := GetUNCL5305ListID;
       TaxCategoryPercent := FORMAT(VATAmtLine."VAT %",0,9);
       TaxTotalTaxSchemeID := VATTxt;
@@ -760,8 +774,13 @@
     PROCEDURE GetLinePriceInfo@31(SalesLine@1003 : Record 37;SalesHeader@1004 : Record 36;VAR InvoiceLinePriceAmount@1000 : Text;VAR InvLinePriceAmountCurrencyID@1001 : Text;VAR BaseQuantity@1002 : Text;VAR UnitCode@1005 : Text);
     VAR
       unitCodeListID@1006 : Text;
+      VATBaseIdx@1007 : Decimal;
     BEGIN
-      InvoiceLinePriceAmount := FORMAT(SalesLine."Unit Price",0,9);
+      IF SalesHeader."Prices Including VAT" THEN BEGIN
+        VATBaseIdx := 1 + SalesLine."VAT %" / 100;
+        InvoiceLinePriceAmount := FORMAT(ROUND(SalesLine."Unit Price" / VATBaseIdx),0,9)
+      END ELSE
+        InvoiceLinePriceAmount := FORMAT(SalesLine."Unit Price",0,9);
       InvLinePriceAmountCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
       BaseQuantity := '1';
       GetLineUnitCodeInfo(SalesLine,UnitCode,unitCodeListID);
@@ -819,9 +838,10 @@
         VATPostingSetup.INIT;
       WITH VATAmtLine DO BEGIN
         INIT;
-        "VAT Identifier" := VATPostingSetup."Tax Category";
+        "VAT Identifier" := VATPostingSetup."VAT Identifier";
         "VAT Calculation Type" := SalesLine."VAT Calculation Type";
         "Tax Group Code" := SalesLine."Tax Group Code";
+        "Tax Category" := VATPostingSetup."Tax Category";
         "VAT %" := SalesLine."VAT %";
         "VAT Base" := SalesLine.Amount;
         "Amount Including VAT" := SalesLine."Amount Including VAT";
@@ -1183,6 +1203,16 @@
       END;
 
       EXIT(Found);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetAccountingSupplierPartyTaxScheme@72(VAR CompanyID@1002 : Text;VAR CompanyIDSchemeID@1001 : Text;VAR TaxSchemeID@1000 : Text;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetAccountingCustomerPartyTaxSchemeByFormat@73(SalesHeader@1004 : Record 36;VAR CustPartyTaxSchemeCompanyID@1003 : Text;VAR CustPartyTaxSchemeCompIDSchID@1002 : Text;VAR CustTaxSchemeID@1001 : Text;IsBISBilling@1000 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
     END;
 
     BEGIN

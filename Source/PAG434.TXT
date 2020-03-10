@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,6 @@
                BEGIN
                  SetDocNoVisible;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnNewRecord=BEGIN
@@ -285,18 +282,6 @@
                       Promoted=No;
                       Image=Report;
                       PromotedCategory=Report }
-      { 5157802 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP DunningList;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Mahnungsvorschlagsliste;
-                                 ENU=Dunning List];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      Visible=OPplusVALEnabled;
-                      Enabled=OPplusVALEnabled;
-                      Image=CheckList;
-                      PromotedCategory=Report }
     }
   }
   CONTROLS
@@ -402,12 +387,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Assigned User ID" }
 
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Salesperson Code";
-                Visible=OPplusVALEnabled;
-                Enabled=OPplusVALEnabled }
-
     { 29  ;1   ;Part      ;
                 Name=ReminderLines;
                 ApplicationArea=#Basic,#Suite;
@@ -493,15 +472,6 @@
                 PartType=System;
                 SystemPartID=Notes }
 
-    { 5157804;1;Part      ;
-                ApplicationArea=#All;
-                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
-                            WHERE(Table Name=CONST(Customer));
-                SubPageLink=Entry No.=FIELD(Entry No.);
-                PagePartID=Page5157881;
-                ProviderID=29;
-                PartType=Page }
-
   }
   CODE
   {
@@ -511,7 +481,6 @@
       ChangeExchangeRate@1002 : Page 511;
       DocNoVisible@1003 : Boolean;
       IsOfficeAddin@1004 : Boolean;
-      OPplusVALEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE SetDocNoVisible@2();
     VAR
@@ -521,27 +490,7 @@
       DocNoVisible := DocumentNoVisibility.SalesDocumentNoIsVisible(DocType::Reminder,"No.");
     END;
 
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicInfo@5157803 : Codeunit 5158000;
     BEGIN
-      // gbedv VAL -------------------------------------------------- BEGIN
-      OPplusVALEnabled := OPPLicInfo.IsVaL;
-      // gbedv VAL -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  04.07.16   Views and Lists
-                      - New FactBox added
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

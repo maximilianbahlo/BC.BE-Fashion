@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -70,6 +70,8 @@
                                COPYFILTER("Location Filter",PurchReqLine."Location Code");
                                PurchReqLine.SETFILTER("Worksheet Template Name",ReqWkshTemplateFilter);
                                PurchReqLine.SETFILTER("Journal Batch Name",ReqWkshFilter);
+
+                               OnAfterItemOnPreDataItem(Item);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -117,6 +119,10 @@
 
                                   COMMIT;
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterItemOnPostDataItem(Item);
+                              END;
 
                ReqFilterFields=No.,Search Description,Location Filter }
 
@@ -276,6 +282,16 @@
 
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterOnOpenPage@4();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterItemOnPreDataItem@7(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterItemOnPostDataItem@8(VAR Item@1000 : Record 27);
     BEGIN
     END;
 

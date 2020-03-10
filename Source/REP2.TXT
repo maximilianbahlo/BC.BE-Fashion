@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -114,9 +114,6 @@
                DataItemTable=Table81;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.);
                OnPreDataItem=BEGIN
-                               // If simple view is used then order gen. journal lines by doc no. and line no.
-                               IF GenJnlManagement.GetJournalSimplePageModePreference(PAGE::"General Journal") THEN
-                                 SETCURRENTKEY("Document No.","Line No.");
                                COPYFILTER("Journal Batch Name","Gen. Journal Batch".Name);
                                GenJnlLineFilter := GETFILTERS;
 
@@ -135,6 +132,11 @@
                                        FIELDCAPTION("Expiration Date")));
                                  SETFILTER("Expiration Date",'%1 | %2..',0D,WORKDATE);
                                END;
+
+                               // If simple view is used then order gen. journal lines by doc no. and line no.
+                               IF NOT GenJnlTemplate.Recurring THEN
+                                 IF GenJnlManagement.GetJournalSimplePageModePreference(PAGE::"General Journal") THEN
+                                   SETCURRENTKEY("Document No.","Line No.");
 
                                LastEnteredDocNo := '';
                                IF "Gen. Journal Batch"."No. Series" <> '' THEN BEGIN
@@ -155,11 +157,10 @@
 
                OnAfterGetRecord=VAR
                                   PaymentTerms@1004 : Record 3;
-                                  DimMgt@1001 : Codeunit 408;
                                   UserSetupManagement@1000 : Codeunit 5700;
-                                  TableID@1002 : ARRAY [10] OF Integer;
-                                  No@1003 : ARRAY [10] OF Code[20];
                                 BEGIN
+                                  OnBeforeGenJournalLineOnAfterGetRecord("Gen. Journal Line","Gen. Journal Batch",GenJnlTemplate);
+
                                   IF "Currency Code" = '' THEN
                                     "Amount (LCY)" := Amount;
 
@@ -381,12 +382,6 @@
                                           TestFixedAsset("Gen. Journal Line");
                                       END;
 
-                                    // gbedv OPP ------------------------------------------------- BEGIN
-                                    IF OPPLicInfo.IsBasics THEN
-                                      OPPExtAppTools.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    IF OPPLicInfo.IsAnalysis THEN
-                                      OPPAnalysisTools.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    // gbedv OPP ------------------------------------------------- END
                                     IF ("Account No." <> '') AND
                                        NOT "System-Created Entry" AND
                                        (Amount = 0) AND
@@ -500,21 +495,9 @@
                                       CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line","Gen. Journal Line");
                                     END;
 
-                                    IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
-                                      AddError(DimMgt.GetDimCombErr);
+                                    CheckDimensions("Gen. Journal Line");
 
-                                    TableID[1] := DimMgt.TypeToTableID1("Account Type");
-                                    No[1] := "Account No.";
-                                    TableID[2] := DimMgt.TypeToTableID1("Bal. Account Type");
-                                    No[2] := "Bal. Account No.";
-                                    TableID[3] := DATABASE::Job;
-                                    No[3] := "Job No.";
-                                    TableID[4] := DATABASE::"Salesperson/Purchaser";
-                                    No[4] := "Salespers./Purch. Code";
-                                    TableID[5] := DATABASE::Campaign;
-                                    No[5] := "Campaign No.";
-                                    IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN
-                                      AddError(DimMgt.GetDimValuePostingErr);
+                                    OnAfterCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
                                   END;
 
                                   CheckBalance;
@@ -953,9 +936,6 @@
       NetChangeinJnlCap@9374 : TextConst 'DEU=Bewegung im Buch.-Blatt;ENU=Net Change in Jnl.';
       BalafterPostingCap@5926 : TextConst 'DEU=Saldo nach Buchung;ENU=Balance after Posting';
       DimensionAllocationsCap@4488 : TextConst 'DEU=Zuordnung von Dimensionen;ENU=Allocation Dimensions';
-      OPPExtAppTools@5157803 : Codeunit 5157824;
-      OPPAnalysisTools@5157804 : Codeunit 5157882;
-      OPPLicInfo@5157822 : Codeunit 5158000;
 
     LOCAL PROCEDURE CheckRecurringLine@5(GenJnlLine2@1000 : Record 81);
     BEGIN
@@ -1074,10 +1054,6 @@
       NextGenJnlLine.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
       IF NextGenJnlLine.NEXT = 0 THEN;
       MakeRecurringTexts(NextGenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF "Gen. Journal Batch"."OPP Do not force Doc. Balance" THEN
-        GenJnlTemplate."Force Doc. Balance" := FALSE;
-      // gbedv EA -------------------------------------------------- END
       WITH GenJnlLine DO
         IF NOT EmptyLine THEN BEGIN
           DocBalance := CalculateDocBalance(GenJnlLine);
@@ -1184,6 +1160,31 @@
       END;
     END;
 
+    LOCAL PROCEDURE CheckDimensions@35(GenJournalLine@1003 : Record 81);
+    VAR
+      DimMgt@1002 : Codeunit 408;
+      TableID@1001 : ARRAY [10] OF Integer;
+      No@1000 : ARRAY [10] OF Code[20];
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
+          AddError(DimMgt.GetDimCombErr);
+
+        TableID[1] := DimMgt.TypeToTableID1("Account Type");
+        No[1] := "Account No.";
+        TableID[2] := DimMgt.TypeToTableID1("Bal. Account Type");
+        No[2] := "Bal. Account No.";
+        TableID[3] := DATABASE::Job;
+        No[3] := "Job No.";
+        TableID[4] := DATABASE::"Salesperson/Purchaser";
+        No[4] := "Salespers./Purch. Code";
+        TableID[5] := DATABASE::Campaign;
+        No[5] := "Campaign No.";
+        IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN
+          AddError(DimMgt.GetDimValuePostingErr);
+      END;
+    END;
+
     LOCAL PROCEDURE CalculateDocBalance@27(GenJournalLine@1000 : Record 81) : Decimal;
     VAR
       GenJournalLine2@1001 : Record 81;
@@ -1217,7 +1218,8 @@
       EXIT(GenJournalLine2."Balance (LCY)");
     END;
 
-    LOCAL PROCEDURE AddError@2(Text@1000 : Text[250]);
+    [External]
+    PROCEDURE AddError@2(Text@1000 : Text[250]);
     BEGIN
       ErrorCounter := ErrorCounter + 1;
       ErrorText[ErrorCounter] := Text;
@@ -1240,8 +1242,6 @@
     END;
 
     LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
-    VAR
-      OPPExtFeatures@5157802 : Codeunit 5157830;
     BEGIN
       WITH GenJnlLine DO
         IF NOT GLAcc.GET("Account No.") THEN
@@ -1293,12 +1293,11 @@
                     Text037,
                     FIELDCAPTION("VAT Calculation Type"),VATPostingSetup."VAT Calculation Type"))
           END;
-          // gbedv OPP ------------------------------------------------- BEGIN
-          IF OPPLicInfo.IsBasics THEN
-            OPPExtFeatures.ErrorCheckGLAcc("Gen. Journal Line",GLAcc,ErrorCounter,ErrorText);
-          // gbedv OPP ------------------------------------------------- END
+
           IF GLAcc."Reconciliation Account" THEN
             ReconcileGLAccNo("Account No.",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
+
+          OnAfterCheckGLAcc(GenJnlLine,GLAcc,ErrorCounter,ErrorText);
         END;
     END;
 
@@ -1854,12 +1853,13 @@
 
     LOCAL PROCEDURE WarningIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
     VAR
-      RaiseWarning@5157802 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      OnBeforeWarningIfNegativeAmt(GenJnlLine,RaiseWarning);
-      IF RaiseWarning THEN
-      // gbedv EA -------------------------------------------------- END
+      IsHandled := FALSE;
+      OnBeforeWarningIfNegativeAmt(GenJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF (GenJnlLine.Amount < 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text007,GenJnlLine.FIELDCAPTION(Amount)));
@@ -1868,12 +1868,13 @@
 
     LOCAL PROCEDURE WarningIfPositiveAmt@16(GenJnlLine@1000 : Record 81);
     VAR
-      RaiseWarning@5157802 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      OnBeforeWarningIfPositiveAmt(GenJnlLine,RaiseWarning);
-      IF RaiseWarning THEN
-      // gbedv EA -------------------------------------------------- END
+      IsHandled := FALSE;
+      OnBeforeWarningIfPositiveAmt(GenJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF (GenJnlLine.Amount > 0) AND NOT AmountError THEN BEGIN
         AmountError := TRUE;
         AddError(STRSUBSTNO(Text006,GenJnlLine.FIELDCAPTION(Amount)));
@@ -2165,27 +2166,32 @@
       EXIT(GenJournalLine.ISEMPTY);
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnBeforeWarningIfNegativeAmt@5157803(GenJnlLine@5157805 : Record 81;VAR RaiseWarning@5157804 : Boolean);
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCheckGLAcc@33(GenJournalLine@1000 : Record 81;GLAccount@1001 : Record 15;VAR ErrorCounter@1002 : Integer;VAR ErrorText@1003 : ARRAY [50] OF Text[250]);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@37(GenJournalLine@1000 : Record 81;VAR ErrorCounter@1001 : Integer;VAR ErrorText@1002 : ARRAY [50] OF Text[250]);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeWarningIfPositiveAmt@5157808(GenJnlLine@5157803 : Record 81;VAR RaiseWarning@5157802 : Boolean);
+    LOCAL PROCEDURE OnBeforeWarningIfNegativeAmt@30(GenJournalLine@1000 : Record 81;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWarningIfPositiveAmt@31(GenJournalLine@1000 : Record 81;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGenJournalLineOnAfterGetRecord@32(VAR GenJournalLine@1000 : Record 81;VAR GenJournalBatch@1001 : Record 232;VAR GenJournalTemplate@1002 : Record 80);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      TAX  01.11.08   Tax and Balance
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

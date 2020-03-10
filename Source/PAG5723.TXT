@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -58,6 +58,13 @@
                            ENU=Specifies a description of the item that is linked to this cross reference.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung des Artikels an, der mit dieser Referenz verknüpft ist.;
+                           ENU=Specifies an additional description of the item that is linked to this cross reference.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Description 2";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

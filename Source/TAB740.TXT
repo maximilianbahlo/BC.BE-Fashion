@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.03,NAVDE14.03;
   }
   PROPERTIES
   {
@@ -337,6 +337,10 @@
 
                                                    CaptionML=[DEU=Erstellt von Mitarbeiter Nr.;
                                                               ENU=Created by Employee No.] }
+    { 100 ;   ;Amounts in Add. Rep. Currency;Boolean;
+                                                   CaptionML=[DEU=Beträge in Berichtswährung;
+                                                              ENU=Amounts in Add. Rep. Currency];
+                                                   Editable=No }
   }
   KEYS
   {

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rimesseavis - Posten;
+    CaptionML=[DEU=Überweisungsbescheid - Posten;
                ENU=Remittance Advice - Entries];
     OnPreReport=BEGIN
                   CompanyInfo.GET;
@@ -334,7 +334,7 @@
       LineDiscount@1217 : Decimal;
       LineDiscountCurr@1218 : Decimal;
       LAmountWDiscCur@1009 : Decimal;
-      RemittanceAdvCaptionLbl@1008 : TextConst 'DEU=Rimesseavis;ENU=Remittance Advice';
+      RemittanceAdvCaptionLbl@1008 : TextConst 'DEU=Überweisungsbescheid;ENU=Remittance Advice';
       PhoneNoCaptionLbl@1007 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
       FaxNoCaptionLbl@1010 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
       VATRegNoCaptionLbl@1013 : TextConst 'DEU=USt-IdNr.;ENU=VAT Reg. No.';

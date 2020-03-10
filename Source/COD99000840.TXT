@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -403,6 +403,8 @@
       TrackingSpecification.InitFromProdPlanningComp(PlanningComponent);
       ItemTrackingLines.SetSourceSpec(TrackingSpecification,PlanningComponent."Due Date");
       ItemTrackingLines.RUNMODAL;
+
+      OnAfterCallItemTracking(PlanningComponent);
     END;
 
     [External]
@@ -418,6 +420,11 @@
         ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(PlanningComp,ReqLine.Description,ReqLine."Ending Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCallItemTracking@13(VAR PlanningComponent@1000 : Record 99000829);
+    BEGIN
     END;
 
     [Integration]

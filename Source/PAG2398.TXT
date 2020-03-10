@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                            IF NOT IsEnabled THEN
                              IF NOT O365SetupEmail.SMTPEmailIsSetUp THEN
                                IF GraphMail.HasConfiguration THEN
-                                 Initialize;
+                                 Initialize(FALSE);
                          END;
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       Text000@1000 : TextConst 'DEU=Berechnung mit Datum  #1######;ENU=Calculation with date #1######';
       OrderPromisingSetup@1001 : Record 99000875;
       CompanyInfo@1012 : Record 79;
+      UOMMgt@1013 : Codeunit 5402;
       OrderPromisingID@1002 : Code[20];
       LastEarlyDate@1003 : Date;
       LastLateDate@1004 : Date;
@@ -165,6 +166,7 @@
       ReqLine.VALIDATE("Unit of Measure Code",Unit);
       IF ReqLine."Starting Date" = 0D THEN
         ReqLine."Starting Date" := WORKDATE;
+      OnBeforeReqLineInsert(ReqLine);
       ReqLine.INSERT(TRUE);
       PlngLnMgt.Calculate(ReqLine,Direction,TRUE,TRUE,0);
       IF SalesLine.GET(SalesLine."Document Type"::Order,ReqLine."Order Promising ID",ReqLine."Order Promising Line ID") THEN
@@ -314,7 +316,7 @@
         EXIT(CumulativeATP);
 
       ItemUnitOfMeasure.GET(ItemNo,UnitOfMeasureCode);
-      EXIT(ROUND(CumulativeATP / ItemUnitOfMeasure."Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(CumulativeATP / ItemUnitOfMeasure."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE GetNextOrderPromisingLineNo@15() : Integer;
@@ -363,6 +365,11 @@
           SETFILTER("Ref. Order No.",'<>%1&<=%2','',LastRefOrderNo);
         UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReqLineInsert@11(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
     END;
 
     BEGIN

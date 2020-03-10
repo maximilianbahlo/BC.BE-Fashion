@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       WhseActivHeader@1000 : Record 5766;
       Text000@1001 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=There is nothing to handle.';
       TempHandlingSpecification@1006 : TEMPORARY Record 336;
+      TempInternalMovementLine@1003 : TEMPORARY Record 7347;
       Location@1019 : Record 14;
       Item@1018 : Record 27;
       TempReservEntry@1028 : TEMPORARY Record 337;
@@ -51,7 +52,8 @@
       Text002@1025 : TextConst 'DEU=Die zur Verfügung stehende Kommissioniermenge reicht nicht aus, um die Versandanweisung ''%1'' für die Umlagerungszeile mit der Belegnr. %2 und der Zeilennr. %3 zu erfüllen.;ENU=Quantity available to pick is not sufficient to fulfill shipping advise %1 for transfer line with Document No. %2, Line No. %3.';
       IsInvtMovement@1026 : Boolean;
       IsBlankInvtMovement@1027 : Boolean;
-      Text003@1029 : TextConst 'DEU=%1 mit der Aktivitätsnr. %2 wurde erstellt.;ENU=%1 activity no. %2 has been created.';
+      ActivityCreatedMsg@1029 : TextConst '@@@="%1=Warehouse Activity Type,%2=Warehouse Activity number";DEU=%1 mit der Aktivitätsnummer %2 wurde erstellt.;ENU=%1 activity number %2 has been created.';
+      TrackingNotFullyAppliedMsg@1039 : TextConst '@@@="%1=Warehouse Activity Type,%2=Warehouse Activity No.";DEU=%1 Aktivitätsnummer %2 wurde erstellt.\\Artikelverfolgungszeilen können nicht vollständig ausgeglichen werden.;ENU=%1 activity number %2 has been created.\\Item tracking lines cannot be fully applied.';
       Text004@1030 : TextConst 'DEU=Möchten Sie eine Lagerbestandsumlagerung erstellen?;ENU=Do you want to create Inventory Movement?';
       FromBinCode@1031 : Code[20];
       HasExpiredItems@1033 : Boolean;
@@ -94,7 +96,7 @@
         IF NOT AutoCreation THEN
           MESSAGE(Text000 + ExpiredItemMessageText);
 
-      OnAfterCreateInventoryPickMovement(WhseRequest,LineCreated);
+      OnAfterCreateInventoryPickMovement(WhseRequest,LineCreated,WhseActivHeader);
     END;
 
     LOCAL PROCEDURE GetWhseRequest@1(VAR WhseRequest@1000 : Record 5765) : Boolean;
@@ -186,6 +188,8 @@
         WhseActivHeader."External Document No.2" := VendorDocNo;
         GetLocation("Location Code");
       END;
+
+      OnAfterUpdateWhseActivHeader(WhseActivHeader,WhseRequest);
     END;
 
     LOCAL PROCEDURE CreatePickOrMoveFromPurchase@7(PurchHeader@1000 : Record 38);
@@ -193,6 +197,7 @@
       PurchLine@1001 : Record 39;
       NewWhseActivLine@1005 : Record 5767;
       RemQtyToPickBase@1007 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH PurchLine DO BEGIN
         IF NOT SetFilterPurchLine(PurchLine,PurchHeader) THEN BEGIN
@@ -204,37 +209,40 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
-            NewWhseActivLine.INIT;
-            NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-            NewWhseActivLine."No." := WhseActivHeader."No.";
-            IF Location."Bin Mandatory" THEN
-              NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
-            NewWhseActivLine."Location Code" := "Location Code";
-            NewWhseActivLine."Bin Code" := "Bin Code";
-            NewWhseActivLine."Item No." := "No.";
-            NewWhseActivLine."Variant Code" := "Variant Code";
-            NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-            NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            NewWhseActivLine.Description := Description;
-            NewWhseActivLine."Description 2" := "Description 2";
-            NewWhseActivLine."Due Date" := "Expected Receipt Date";
-            NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Vendor;
-            NewWhseActivLine."Destination No." := PurchHeader."Buy-from Vendor No.";
-            IF "Document Type" = "Document Type"::Order THEN BEGIN
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Order";
-              RemQtyToPickBase := -"Qty. to Receive (Base)";
-            END ELSE BEGIN
-              NewWhseActivLine."Source Document" :=
-                NewWhseActivLine."Source Document"::"Purchase Return Order";
-              RemQtyToPickBase := "Return Qty. to Ship (Base)";
+          IsHandled := FALSE;
+          OnBeforeCreatePickOrMoveLineFromPurchaseLoop(WhseActivHeader,PurchHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
+              NewWhseActivLine.INIT;
+              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+              NewWhseActivLine."No." := WhseActivHeader."No.";
+              IF Location."Bin Mandatory" THEN
+                NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
+              NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
+              NewWhseActivLine."Location Code" := "Location Code";
+              NewWhseActivLine."Bin Code" := "Bin Code";
+              NewWhseActivLine."Item No." := "No.";
+              NewWhseActivLine."Variant Code" := "Variant Code";
+              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+              NewWhseActivLine.Description := Description;
+              NewWhseActivLine."Description 2" := "Description 2";
+              NewWhseActivLine."Due Date" := "Expected Receipt Date";
+              NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Vendor;
+              NewWhseActivLine."Destination No." := PurchHeader."Buy-from Vendor No.";
+              IF "Document Type" = "Document Type"::Order THEN BEGIN
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Purchase Order";
+                RemQtyToPickBase := -"Qty. to Receive (Base)";
+              END ELSE BEGIN
+                NewWhseActivLine."Source Document" :=
+                  NewWhseActivLine."Source Document"::"Purchase Return Order";
+                RemQtyToPickBase := "Return Qty. to Ship (Base)";
+              END;
+              OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
+              CALCFIELDS("Reserved Quantity");
+              CreatePickOrMoveLine(
+                NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
             END;
-            OnBeforeNewWhseActivLineInsertFromPurchase(NewWhseActivLine,PurchLine);
-            CALCFIELDS("Reserved Quantity");
-            CreatePickOrMoveLine(
-              NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
-          END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -263,6 +271,7 @@
       SalesLine@1006 : Record 37;
       NewWhseActivLine@1003 : Record 5767;
       RemQtyToPickBase@1001 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH SalesLine DO BEGIN
         IF NOT SetFilterSalesLine(SalesLine,SalesHeader) THEN BEGIN
@@ -275,59 +284,62 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
-            NewWhseActivLine.INIT;
-            NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-            NewWhseActivLine."No." := WhseActivHeader."No.";
-            IF Location."Bin Mandatory" THEN
-              NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
-            NewWhseActivLine."Location Code" := "Location Code";
-            NewWhseActivLine."Bin Code" := "Bin Code";
-            NewWhseActivLine."Item No." := "No.";
-            NewWhseActivLine."Variant Code" := "Variant Code";
-            NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-            NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            NewWhseActivLine.Description := Description;
-            NewWhseActivLine."Description 2" := "Description 2";
-            NewWhseActivLine."Due Date" := "Planned Shipment Date";
-            NewWhseActivLine."Shipping Advice" := SalesHeader."Shipping Advice";
-            NewWhseActivLine."Shipping Agent Code" := "Shipping Agent Code";
-            NewWhseActivLine."Shipping Agent Service Code" := "Shipping Agent Service Code";
-            NewWhseActivLine."Shipment Method Code" := SalesHeader."Shipment Method Code";
-            NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Customer;
-            NewWhseActivLine."Destination No." := SalesHeader."Sell-to Customer No.";
+          IsHandled := FALSE;
+          OnBeforeCreatePickOrMoveLineFromSalesLoop(WhseActivHeader,SalesHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
+              NewWhseActivLine.INIT;
+              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+              NewWhseActivLine."No." := WhseActivHeader."No.";
+              IF Location."Bin Mandatory" THEN
+                NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
+              NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
+              NewWhseActivLine."Location Code" := "Location Code";
+              NewWhseActivLine."Bin Code" := "Bin Code";
+              NewWhseActivLine."Item No." := "No.";
+              NewWhseActivLine."Variant Code" := "Variant Code";
+              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+              NewWhseActivLine.Description := Description;
+              NewWhseActivLine."Description 2" := "Description 2";
+              NewWhseActivLine."Due Date" := "Planned Shipment Date";
+              NewWhseActivLine."Shipping Advice" := SalesHeader."Shipping Advice";
+              NewWhseActivLine."Shipping Agent Code" := "Shipping Agent Code";
+              NewWhseActivLine."Shipping Agent Service Code" := "Shipping Agent Service Code";
+              NewWhseActivLine."Shipment Method Code" := SalesHeader."Shipment Method Code";
+              NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Customer;
+              NewWhseActivLine."Destination No." := SalesHeader."Sell-to Customer No.";
 
-            IF "Document Type" = "Document Type"::Order THEN BEGIN
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Order";
-              RemQtyToPickBase := "Qty. to Ship (Base)";
-            END ELSE BEGIN
-              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
-              RemQtyToPickBase := -"Return Qty. to Receive (Base)";
-            END;
-            OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
-            CALCFIELDS("Reserved Quantity");
-            CreatePickOrMoveLine(
-              NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
+              IF "Document Type" = "Document Type"::Order THEN BEGIN
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Order";
+                RemQtyToPickBase := "Qty. to Ship (Base)";
+              END ELSE BEGIN
+                NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Sales Return Order";
+                RemQtyToPickBase := -"Return Qty. to Receive (Base)";
+              END;
+              OnBeforeNewWhseActivLineInsertFromSales(NewWhseActivLine,SalesLine);
+              CALCFIELDS("Reserved Quantity");
+              CreatePickOrMoveLine(
+                NewWhseActivLine,RemQtyToPickBase,"Outstanding Qty. (Base)","Reserved Quantity" <> 0);
 
-            IF SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Complete THEN BEGIN
-              IF RemQtyToPickBase < 0 THEN BEGIN
-                IF AutoCreation THEN BEGIN
-                  IF WhseActivHeader.DELETE(TRUE) THEN
-                    LineCreated := FALSE;
+              IF SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Complete THEN BEGIN
+                IF RemQtyToPickBase < 0 THEN BEGIN
+                  IF AutoCreation THEN BEGIN
+                    IF WhseActivHeader.DELETE(TRUE) THEN
+                      LineCreated := FALSE;
+                    EXIT;
+                  END;
+                  ERROR(Text001,SalesHeader."Shipping Advice","Document Type","Document No.","Line No.");
+                END;
+                IF (RemQtyToPickBase = 0) AND NOT CompleteShipment THEN BEGIN
+                  IF ShowError THEN
+                    ERROR(Text001,SalesHeader."Shipping Advice","Document Type","Document No.","Line No.");
+                  IF WhseActivHeader.DELETE(TRUE) THEN ;
+                  LineCreated := FALSE;
                   EXIT;
                 END;
-                ERROR(Text001,SalesHeader."Shipping Advice","Document Type","Document No.","Line No.");
-              END;
-              IF (RemQtyToPickBase = 0) AND NOT CompleteShipment THEN BEGIN
-                IF ShowError THEN
-                  ERROR(Text001,SalesHeader."Shipping Advice","Document Type","Document No.","Line No.");
-                IF WhseActivHeader.DELETE(TRUE) THEN ;
-                LineCreated := FALSE;
-                EXIT;
               END;
             END;
-          END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -356,6 +368,7 @@
       TransferLine@1006 : Record 5741;
       NewWhseActivLine@1003 : Record 5767;
       RemQtyToPickBase@1001 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH TransferLine DO BEGIN
         IF NOT SetFilterTransferLine(TransferLine,TransferHeader) THEN BEGIN
@@ -368,54 +381,57 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",0,"Document No.","Line No.",0,0) THEN BEGIN
-            NewWhseActivLine.INIT;
-            NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-            NewWhseActivLine."No." := WhseActivHeader."No.";
-            IF Location."Bin Mandatory" THEN
-              NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine.SetSource(DATABASE::"Transfer Line",0,"Document No.","Line No.",0);
-            NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Outbound Transfer";
-            NewWhseActivLine."Location Code" := "Transfer-from Code";
-            NewWhseActivLine."Bin Code" := "Transfer-from Bin Code";
-            NewWhseActivLine."Item No." := "Item No.";
-            NewWhseActivLine."Variant Code" := "Variant Code";
-            NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-            NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            NewWhseActivLine.Description := Description;
-            NewWhseActivLine."Description 2" := "Description 2";
-            NewWhseActivLine."Due Date" := "Shipment Date";
-            NewWhseActivLine."Shipping Advice" := TransferHeader."Shipping Advice";
-            NewWhseActivLine."Shipping Agent Code" := "Shipping Agent Code";
-            NewWhseActivLine."Shipping Agent Service Code" := "Shipping Agent Service Code";
-            NewWhseActivLine."Shipment Method Code" := TransferHeader."Shipment Method Code";
-            NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Location;
-            NewWhseActivLine."Destination No." := TransferHeader."Transfer-to Code";
-            RemQtyToPickBase := "Qty. to Ship (Base)";
-            OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
-            CALCFIELDS("Reserved Quantity Outbnd.");
-            CreatePickOrMoveLine(
-              NewWhseActivLine,RemQtyToPickBase,
-              "Outstanding Qty. (Base)","Reserved Quantity Outbnd." <> 0);
+          IsHandled := FALSE;
+          OnBeforeCreatePickOrMoveLineFromTransferLoop(WhseActivHeader,TransferHeader,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",0,"Document No.","Line No.",0,0) THEN BEGIN
+              NewWhseActivLine.INIT;
+              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+              NewWhseActivLine."No." := WhseActivHeader."No.";
+              IF Location."Bin Mandatory" THEN
+                NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
+              NewWhseActivLine.SetSource(DATABASE::"Transfer Line",0,"Document No.","Line No.",0);
+              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Outbound Transfer";
+              NewWhseActivLine."Location Code" := "Transfer-from Code";
+              NewWhseActivLine."Bin Code" := "Transfer-from Bin Code";
+              NewWhseActivLine."Item No." := "Item No.";
+              NewWhseActivLine."Variant Code" := "Variant Code";
+              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+              NewWhseActivLine.Description := Description;
+              NewWhseActivLine."Description 2" := "Description 2";
+              NewWhseActivLine."Due Date" := "Shipment Date";
+              NewWhseActivLine."Shipping Advice" := TransferHeader."Shipping Advice";
+              NewWhseActivLine."Shipping Agent Code" := "Shipping Agent Code";
+              NewWhseActivLine."Shipping Agent Service Code" := "Shipping Agent Service Code";
+              NewWhseActivLine."Shipment Method Code" := TransferHeader."Shipment Method Code";
+              NewWhseActivLine."Destination Type" := NewWhseActivLine."Destination Type"::Location;
+              NewWhseActivLine."Destination No." := TransferHeader."Transfer-to Code";
+              RemQtyToPickBase := "Qty. to Ship (Base)";
+              OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine,TransferLine);
+              CALCFIELDS("Reserved Quantity Outbnd.");
+              CreatePickOrMoveLine(
+                NewWhseActivLine,RemQtyToPickBase,
+                "Outstanding Qty. (Base)","Reserved Quantity Outbnd." <> 0);
 
-            IF TransferHeader."Shipping Advice" = TransferHeader."Shipping Advice"::Complete THEN BEGIN
-              IF RemQtyToPickBase > 0 THEN BEGIN
-                IF AutoCreation THEN BEGIN
-                  WhseActivHeader.DELETE(TRUE);
+              IF TransferHeader."Shipping Advice" = TransferHeader."Shipping Advice"::Complete THEN BEGIN
+                IF RemQtyToPickBase > 0 THEN BEGIN
+                  IF AutoCreation THEN BEGIN
+                    WhseActivHeader.DELETE(TRUE);
+                    LineCreated := FALSE;
+                    EXIT;
+                  END;
+                  ERROR(Text002,TransferHeader."Shipping Advice","Document No.","Line No.");
+                END;
+                IF (RemQtyToPickBase = 0) AND NOT CompleteShipment THEN BEGIN
+                  IF ShowError THEN
+                    ERROR(Text002,TransferHeader."Shipping Advice","Document No.","Line No.");
+                  IF WhseActivHeader.DELETE(TRUE) THEN ;
                   LineCreated := FALSE;
                   EXIT;
                 END;
-                ERROR(Text002,TransferHeader."Shipping Advice","Document No.","Line No.");
-              END;
-              IF (RemQtyToPickBase = 0) AND NOT CompleteShipment THEN BEGIN
-                IF ShowError THEN
-                  ERROR(Text002,TransferHeader."Shipping Advice","Document No.","Line No.");
-                IF WhseActivHeader.DELETE(TRUE) THEN ;
-                LineCreated := FALSE;
-                EXIT;
               END;
             END;
-          END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -438,6 +454,7 @@
       ProdOrderComp@1001 : Record 5407;
       NewWhseActivLine@1003 : Record 5767;
       RemQtyToPickBase@1005 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH ProdOrderComp DO BEGIN
         IF NOT SetFilterProductionLine(ProdOrderComp,ProdOrder) THEN BEGIN
@@ -449,34 +466,37 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT
-             NewWhseActivLine.ActivityExists(
-               DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
-          THEN BEGIN
-            NewWhseActivLine.INIT;
-            NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
-            NewWhseActivLine."No." := WhseActivHeader."No.";
-            IF Location."Bin Mandatory" THEN
-              NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
-            NewWhseActivLine."Location Code" := "Location Code";
-            NewWhseActivLine."Bin Code" := "Bin Code";
-            NewWhseActivLine."Item No." := "Item No.";
-            NewWhseActivLine."Variant Code" := "Variant Code";
-            NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
-            NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            NewWhseActivLine.Description := Description;
-            NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Consumption";
-            NewWhseActivLine."Due Date" := "Due Date";
-            IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Pick" THEN
-              RemQtyToPickBase := "Remaining Qty. (Base)"
-            ELSE
-              RemQtyToPickBase := "Expected Qty. (Base)" - "Qty. Picked (Base)";
-            OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
-            CALCFIELDS("Reserved Quantity");
-            CreatePickOrMoveLine(
-              NewWhseActivLine,RemQtyToPickBase,RemQtyToPickBase,"Reserved Quantity" <> 0);
-          END;
+          IsHandled := FALSE;
+          OnBeforeCreatePickOrMoveLineFromProductionLoop(WhseActivHeader,ProdOrder,IsHandled);
+          IF NOT IsHandled THEN
+            IF NOT
+               NewWhseActivLine.ActivityExists(
+                 DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
+            THEN BEGIN
+              NewWhseActivLine.INIT;
+              NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
+              NewWhseActivLine."No." := WhseActivHeader."No.";
+              IF Location."Bin Mandatory" THEN
+                NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
+              NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
+              NewWhseActivLine."Location Code" := "Location Code";
+              NewWhseActivLine."Bin Code" := "Bin Code";
+              NewWhseActivLine."Item No." := "Item No.";
+              NewWhseActivLine."Variant Code" := "Variant Code";
+              NewWhseActivLine."Unit of Measure Code" := "Unit of Measure Code";
+              NewWhseActivLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+              NewWhseActivLine.Description := Description;
+              NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Prod. Consumption";
+              NewWhseActivLine."Due Date" := "Due Date";
+              IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Pick" THEN
+                RemQtyToPickBase := "Remaining Qty. (Base)"
+              ELSE
+                RemQtyToPickBase := "Expected Qty. (Base)" - "Qty. Picked (Base)";
+              OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine,ProdOrderComp);
+              CALCFIELDS("Reserved Quantity");
+              CreatePickOrMoveLine(
+                NewWhseActivLine,RemQtyToPickBase,RemQtyToPickBase,"Reserved Quantity" <> 0);
+            END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -739,7 +759,13 @@
       FromBinContent@1002 : Record 7302;
       QtyToPickBase@1001 : Decimal;
       QtyAvailToPickBase@1006 : Decimal;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertPickOrMoveBinWhseActLine(NewWhseActivLine,BinCode,DefaultBin,RemQtyToPickBase,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CreateATOPickLine(NewWhseActivLine,BinCode,RemQtyToPickBase);
       IF RemQtyToPickBase = 0 THEN
         EXIT;
@@ -772,7 +798,10 @@
         OnBeforeFindFromBinContent(FromBinContent,NewWhseActivLine);
         IF FIND('-') THEN
           REPEAT
-            QtyAvailToPickBase := CalcQtyAvailToPick(0);
+            IF NewWhseActivLine."Activity Type" = NewWhseActivLine."Activity Type"::"Invt. Movement" THEN
+              QtyAvailToPickBase := CalcQtyAvailToPickIncludingDedicated(0)
+            ELSE
+              QtyAvailToPickBase := CalcQtyAvailToPick(0);
             IF RemQtyToPickBase < QtyAvailToPickBase THEN
               QtyAvailToPickBase := RemQtyToPickBase;
             IF QtyAvailToPickBase > 0 THEN BEGIN
@@ -839,7 +868,8 @@
           Item2.CALCFIELDS("Reserved Qty. on Inventory");
 
         QtyAssgndtoPick := WhseAvailMgt.CalcQtyAssgndtoPick(Location,"Item No.","Variant Code",'');
-        QtyOnDedicatedBins := WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code","Item No.","Variant Code",LotNo,SerialNo);
+        IF "Activity Type" <> "Activity Type"::"Invt. Movement" THEN // Invt. Movement from Dedicated Bin is allowed
+          QtyOnDedicatedBins := WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code","Item No.","Variant Code",LotNo,SerialNo);
         QtyBlocked :=
           WhseAvailMgt.CalcQtyOnBlockedITOrOnBlockedOutbndBins("Location Code","Item No.","Variant Code",LotNo,SerialNo,FALSE,FALSE);
         LineReservedQty :=
@@ -946,7 +976,7 @@
         WhseActivHeaderNew := WhseActivHeader;
       END;
 
-      OnAfterAutoCreatePickOrMove(WhseRequest,LineCreated);
+      OnAfterAutoCreatePickOrMove(WhseRequest,LineCreated,WhseActivHeaderNew);
     END;
 
     [External]
@@ -1028,7 +1058,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateTempHandlingSpec@51(WhseActivLine@1004 : Record 5767;TotalQtytoPickBase@1002 : Decimal);
+    LOCAL PROCEDURE CreateTempHandlingSpec@51(WhseActivLine@1004 : Record 5767;TotalQtyToPickBase@1002 : Decimal);
     VAR
       EntrySummary@1007 : Record 338;
       WhseItemTrackingFEFO@1001 : Codeunit 7326;
@@ -1036,7 +1066,13 @@
       RemQtyToPickBase@1009 : Decimal;
       QtyToPickBase@1008 : Decimal;
       QtyTracked@1000 : Decimal;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateTempHandlingSpec(WhseActivLine,TotalQtyToPickBase,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Location."Bin Mandatory" THEN
         IF NOT IsItemOnBins(WhseActivLine) THEN
           EXIT;
@@ -1047,7 +1083,7 @@
       WhseItemTrackingFEFO.CreateEntrySummaryFEFO(Location,WhseActivLine."Item No.",WhseActivLine."Variant Code",TRUE);
       IF WhseItemTrackingFEFO.FindFirstEntrySummaryFEFO(EntrySummary) THEN BEGIN
         InitTempHandlingSpec;
-        RemQtyToPickBase := TotalQtytoPickBase;
+        RemQtyToPickBase := TotalQtyToPickBase;
 
         REPEAT
           IF EntrySummary."Expiration Date" <> 0D THEN BEGIN
@@ -1109,6 +1145,7 @@
         "Lot No." := EntrySummary."Lot No.";
         "Serial No." := EntrySummary."Serial No.";
         "Expiration Date" := EntrySummary."Expiration Date";
+        OnInsertTempHandlingSpecOnBeforeValidateQtyBase(TempHandlingSpecification,EntrySummary);
         VALIDATE("Quantity (Base)",-QuantityBase);
         INSERT;
         LastTempHandlingSpecNo := "Entry No.";
@@ -1155,6 +1192,7 @@
         WhseActivHeader.VALIDATE("Assigned User ID",InternalMovementHeader."Assigned User ID");
         WhseActivHeader.VALIDATE("Assignment Date",InternalMovementHeader."Assignment Date");
         WhseActivHeader.VALIDATE("Assignment Time",InternalMovementHeader."Assignment Time");
+        OnInvtMvntWithoutSourceOnBeforeWhseActivHeaderModify(WhseActivHeader,InternalMovementHeader);
         WhseActivHeader.MODIFY;
 
         FindNextLineNo;
@@ -1179,7 +1217,7 @@
           NewWhseActivLine.Description := Description;
           NewWhseActivLine."Due Date" := "Due Date";
           RemQtyToPickBase := "Qty. (Base)";
-
+          OnCreateInvtMvntWithoutSourceOnAfterTransferFields(NewWhseActivLine,InternalMovementLine);
           PrepareItemTrackingFromWhseIT(InternalMovementLine);
           CreatePickOrMoveLine(NewWhseActivLine,RemQtyToPickBase,RemQtyToPickBase,FALSE);
         UNTIL NEXT = 0;
@@ -1189,9 +1227,51 @@
         ERROR(Text000);
 
       MoveWhseComments(InternalMovementHeader,WhseActivHeader."No.");
-      InternalMovementHeader.DELETE(TRUE);
 
-      MESSAGE(Text003,WhseActivHeader.Type,WhseActivHeader."No.");
+      IF DeleteHandledInternalMovementLines(InternalMovementHeader."No.") THEN BEGIN
+        InternalMovementHeader.DELETE(TRUE);
+        MESSAGE(ActivityCreatedMsg,WhseActivHeader.Type,WhseActivHeader."No.");
+      END ELSE
+        MESSAGE(TrackingNotFullyAppliedMsg,WhseActivHeader.Type,WhseActivHeader."No.");
+    END;
+
+    LOCAL PROCEDURE DeleteHandledInternalMovementLines@80(InternalMovementHeaderNo@1005 : Code[20]) : Boolean;
+    VAR
+      InternalMovementLine@1003 : Record 7347;
+    BEGIN
+      IF TempInternalMovementLine.ISEMPTY THEN
+        EXIT(FALSE);
+
+      WITH InternalMovementLine DO BEGIN
+        SETRANGE("No.",InternalMovementHeaderNo);
+        FINDSET;
+        REPEAT
+          TempInternalMovementLine.SETRANGE("Item No.","Item No.");
+          TempInternalMovementLine.SETRANGE("Variant Code","Variant Code");
+          TempInternalMovementLine.SETRANGE("Location Code","Location Code");
+          TempInternalMovementLine.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+          TempInternalMovementLine.SETRANGE("From Bin Code","From Bin Code");
+          TempInternalMovementLine.SETRANGE("To Bin Code","To Bin Code");
+          IF TempInternalMovementLine.FINDFIRST THEN
+            IF Quantity <= TempInternalMovementLine.Quantity THEN BEGIN
+              TempInternalMovementLine.Quantity -= Quantity;
+              TempInternalMovementLine."Qty. (Base)" -= "Qty. (Base)";
+              IF TempInternalMovementLine.Quantity = 0 THEN
+                TempInternalMovementLine.DELETE
+              ELSE
+                TempInternalMovementLine.MODIFY;
+              DELETE(TRUE);
+            END ELSE BEGIN
+              Quantity -= TempInternalMovementLine.Quantity;
+              "Qty. (Base)" -= TempInternalMovementLine."Qty. (Base)";
+              ItemTrackingMgt.DeleteWhseItemTrkgLines(
+                DATABASE::"Internal Movement Line",0,"No.",'',0,"Line No.","Location Code",TRUE);
+              MODIFY(TRUE);
+              TempInternalMovementLine.DELETE;
+            END;
+        UNTIL NEXT = 0;
+        EXIT(ISEMPTY);
+      END;
     END;
 
     LOCAL PROCEDURE PrepareItemTrackingFromWhseIT@27(InternalMovementLine@1000 : Record 7347);
@@ -1218,6 +1298,7 @@
           TempReservEntry."Reservation Status" := TempReservEntry."Reservation Status"::Surplus;
           TempReservEntry.VALIDATE("Quantity (Base)",-TempReservEntry."Quantity (Base)");
           TempReservEntry.UpdateItemTracking;
+          OnBeforeTempReservEntryInsert(TempReservEntry,WhseItemTrackingLine);
           TempReservEntry.INSERT;
         UNTIL WhseItemTrackingLine.NEXT = 0;
     END;
@@ -1236,6 +1317,7 @@
       WhseItemTrackingLine.VALIDATE("Quantity (Base)",ABS(WhseItemTrackingLine."Quantity (Base)"));
       WhseItemTrackingLine.VALIDATE("Qty. to Invoice (Base)",ABS(WhseItemTrackingLine."Qty. to Invoice (Base)"));
       WhseItemTrackingLine."Entry No." := EntryNo;
+      OnBeforeWhseItemTrackingLineInsert(WhseItemTrackingLine,TrackingSpecification);
       WhseItemTrackingLine.INSERT;
     END;
 
@@ -1321,10 +1403,40 @@
         NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Place;
         NewWhseActivLine."Bin Code" := PlaceBinCode;
         NewWhseActivLine.INSERT;
+        UpdateHandledWhseActivityLineBuffer(NewWhseActivLine,TakeBinCode);
       END;
 
       LineCreated := TRUE;
       NextLineNo := NextLineNo + 10000;
+    END;
+
+    LOCAL PROCEDURE UpdateHandledWhseActivityLineBuffer@73(WarehouseActivityLine@1000 : Record 5767;TakeBinCode@1001 : Code[20]);
+    BEGIN
+      WITH TempInternalMovementLine DO BEGIN
+        SETRANGE("Item No.",WarehouseActivityLine."Item No.");
+        SETRANGE("Variant Code",WarehouseActivityLine."Variant Code");
+        SETRANGE("Location Code",WarehouseActivityLine."Location Code");
+        SETRANGE("To Bin Code",WarehouseActivityLine."Bin Code");
+        SETRANGE("From Bin Code",TakeBinCode);
+        SETRANGE("Unit of Measure Code",WarehouseActivityLine."Unit of Measure Code");
+        IF FINDFIRST THEN BEGIN
+          Quantity += WarehouseActivityLine.Quantity;
+          "Qty. (Base)" += WarehouseActivityLine."Qty. (Base)";
+          MODIFY;
+        END ELSE BEGIN
+          "No." := WarehouseActivityLine."No.";
+          "Line No." := WarehouseActivityLine."Line No.";
+          "Item No." := WarehouseActivityLine."Item No.";
+          "Variant Code" := WarehouseActivityLine."Variant Code";
+          "Location Code" := WarehouseActivityLine."Location Code";
+          "To Bin Code" := WarehouseActivityLine."Bin Code";
+          "From Bin Code" := TakeBinCode;
+          Quantity := WarehouseActivityLine.Quantity;
+          "Qty. (Base)" := WarehouseActivityLine."Qty. (Base)";
+          "Unit of Measure Code" := WarehouseActivityLine."Unit of Measure Code";
+          INSERT;
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE CreateATOPickLine@39(NewWhseActivLine@1002 : Record 5767;BinCode@1001 : Code[20];VAR RemQtyToPickBase@1000 : Decimal);
@@ -1425,12 +1537,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAutoCreatePickOrMove@65(VAR WarehouseRequest@1001 : Record 5765;LineCreated@1000 : Boolean);
+    LOCAL PROCEDURE OnAfterAutoCreatePickOrMove@65(VAR WarehouseRequest@1001 : Record 5765;LineCreated@1000 : Boolean;VAR WarehouseActivityHeader@1002 : Record 5766);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateInventoryPickMovement@64(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterCreateInventoryPickMovement@64(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean;VAR WarehouseActivityHeader@1002 : Record 5766);
     BEGIN
     END;
 
@@ -1441,6 +1553,41 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcTotalAvailQtyToPickBase@60(ItemNo@1000 : Code[20];VariantNo@1001 : Code[10];SerialNo@1002 : Code[50];LotNo@1003 : Code[50];LocationCode@1004 : Code[10];BinCode@1005 : Code[20];SourceType@1006 : Integer;SourceSubtype@1007 : Integer;SourceNo@1008 : Code[20];SourceLineNo@1009 : Integer;SourceSublineNo@1010 : Integer;RemQtyToPickBase@1011 : Decimal;VAR TotalAvailQtyToPickBase@1012 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWhseActivHeader@68(VAR WarehouseActivityHeader@1000 : Record 5766;VAR WarehouseRequest@1001 : Record 5765);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePickOrMoveLineFromSalesLoop@1000(VAR WarehouseActivityHeader@1000 : Record 5766;SalesHeader@1001 : Record 36;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePickOrMoveLineFromProductionLoop@1003(VAR WarehouseActivityHeader@1000 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePickOrMoveLineFromPurchaseLoop@1005(VAR WarehouseActivityHeader@1002 : Record 5766;PurchaseHeader@1001 : Record 38;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePickOrMoveLineFromTransferLoop@1001(VAR WarehouseActivityHeader@1002 : Record 5766;TransferHeader@1001 : Record 5740;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateTempHandlingSpec@75(WarehouseActivityLine@1000 : Record 5767;VAR TotalQtyToPickBase@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPickOrMoveBinWhseActLine@74(NewWhseActivLine@1003 : Record 5767;BinCode@1002 : Code[20];DefaultBin@1001 : Boolean;VAR RemQtyToPickBase@1000 : Decimal;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
@@ -1510,7 +1657,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeTempReservEntryInsert@72(VAR ReservationEntry@1000 : Record 337;WhseItemTrackingLine@1001 : Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseItemTrackingLineInsert@71(VAR WhseItemTrackingLine@1000 : Record 6550;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateInvtMvntWithoutSourceOnAfterTransferFields@1008(VAR WarehouseActivityLine@1000 : Record 5767;InternalMovementLine@1001 : Record 7347);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCreatePickOrMoveLineFromHandlingSpec@67(VAR WarehouseActivityLine@1000 : Record 5767;TrackingSpecification@1001 : Record 336;EntriesExist@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertTempHandlingSpecOnBeforeValidateQtyBase@69(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;EntrySummary@1001 : Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInvtMvntWithoutSourceOnBeforeWhseActivHeaderModify@70(VAR WarehouseActivityHeader@1000 : Record 5766;InternalMovementHeader@1001 : Record 7346);
     BEGIN
     END;
 

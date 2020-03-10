@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -54,8 +54,9 @@
                                  ENU=Delete Invoiced Orders];
                       ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
                                  ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
-                      ApplicationArea=#All;
+                      ApplicationArea=#PurchReturnOrder;
                       RunObject=Report 6661;
+                      Visible=FALSE;
                       Image=Delete }
     }
   }

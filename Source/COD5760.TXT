@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -57,6 +57,8 @@
       Text004@1102601000 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=is not within your range of allowed posting dates';
 
     LOCAL PROCEDURE Code@6();
+    VAR
+      WhseManagement@1000 : Codeunit 5775;
     BEGIN
       WITH WhseRcptLine DO BEGIN
         SETCURRENTKEY("No.");
@@ -96,7 +98,7 @@
         SETCURRENTKEY("No.","Source Type","Source Subtype","Source No.","Source Line No.");
         FINDSET(TRUE,TRUE);
         REPEAT
-          SetSourceFilter("Source Type","Source Subtype","Source No.",-1,FALSE);
+          WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine,"Source Type","Source Subtype","Source No.",-1,FALSE);
           GetSourceDocument;
           MakePreliminaryChecks;
           InitSourceDocumentLines(WhseRcptLine);
@@ -122,6 +124,8 @@
         CLEAR(WMSMgt);
         CLEAR(WhseJnlRegisterLine);
       END;
+
+      OnAfterCode(WhseRcptHeader);
     END;
 
     LOCAL PROCEDURE GetSourceDocument@19();
@@ -557,6 +561,7 @@
         "Posting Date" := PostingDate;
         "Whse. Receipt No." := WhseRcptLine."No.";
         "Whse Receipt Line No." := WhseRcptLine."Line No.";
+        OnBeforePostedWhseRcptLineInsert(PostedWhseRcptLine,WhseRcptLine);
         INSERT;
       END;
 
@@ -772,6 +777,7 @@
               TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;
               TempPostedWhseRcptLine2."Line No." := PostedWhseRcptLine."Line No.";
               WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2,DATABASE::"Posted Whse. Receipt Line",RemQtyToHandleBase);
+              OnCreatePutAwayDocOnBeforeCreatePutAwayRun(TempPostedWhseRcptLine2,CreatePutAway);
               CreatePutAway.RUN(TempPostedWhseRcptLine2);
             UNTIL TempPostedWhseRcptLine.NEXT = 0;
         END;
@@ -780,8 +786,11 @@
       IF GetFirstPutAwayDocument(WhseActivHeader) THEN
         REPEAT
           CreatePutAway.DeleteBlankBinContent(WhseActivHeader);
+          OnAfterCreatePutAwayDeleteBlankBinContent(WhseActivHeader);
           CounterPutAways := CounterPutAways + 1;
         UNTIL NOT GetNextPutAwayDocument(WhseActivHeader);
+
+      OnAfterCreatePutAwayDoc(WhseRcptHeader);
     END;
 
     LOCAL PROCEDURE GetLocation@13(LocationCode@1000 : Code[10]);
@@ -832,7 +841,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCode@71(VAR WarehouseReceiptHeader@1000 : Record 7316);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCheckWhseRcptLine@22(VAR WarehouseReceiptLine@1000 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePutAwayDoc@51(VAR WarehouseReceiptHeader@1000 : Record 7316);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePutAwayDeleteBlankBinContent@53(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
 
@@ -937,7 +961,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostedWhseRcptLineInsert@52(VAR PostedWhseReceiptLine@1000 : Record 7319;WarehouseReceiptLine@1001 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCodeOnBeforeWhseRcptHeaderModify@35(VAR WarehouseReceiptHeader@1000 : Record 7316;WarehouseReceiptLine@1001 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePutAwayDocOnBeforeCreatePutAwayRun@54(VAR PostedWhseReceiptLine@1000 : Record 7319;VAR CreatePutAway@1001 : Codeunit 7313);
     BEGIN
     END;
 

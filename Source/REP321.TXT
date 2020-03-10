@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -310,7 +310,7 @@
                              ENU=Show Amounts in LCY];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
                              ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintAmountInLCY }
 
       { 2   ;2   ;Field     ;
@@ -318,7 +318,7 @@
                              ENU=New Page per Vendor];
                   ToolTipML=[DEU=Gibt an, dass der Saldo jedes Kreditors auf einer getrennten Seite gedruckt werden soll, wenn zwei oder mehr Kreditoren für diesen Bericht ausgewählt sind.;
                              ENU=Specifies that you want to print each vendor balance on a separate page, if you have chosen two or more vendors to be included in the report.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintOnePrPage }
 
       { 4   ;2   ;Field     ;
@@ -326,7 +326,7 @@
                              ENU=Include Unapplied Entries];
                   ToolTipML=[DEU=Gibt an, ob nicht ausgeglichene Posten im Bericht enthalten sind.;
                              ENU=Specifies if unapplied entries are included in the report.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintUnappliedEntries }
 
       { 3   ;2   ;Field     ;
@@ -335,7 +335,7 @@
                              ENU=Show Entries with Zero Balance];
                   ToolTipML=[DEU=Gibt an, ob der Bericht Posten mit dem Saldo 0 berücksichtigen soll. Standardmäßig enthält der Bericht nur Posten mit positivem oder negativem Saldo.;
                              ENU=Specifies if the report must include entries with a balance of 0. By default, the report only includes entries with a positive or negative balance.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowEntriesWithZeroBalance }
 
     }

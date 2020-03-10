@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -982,11 +982,13 @@
       UnitAmountRoundingPrecisionFCY@1036 : Decimal;
       AmountRoundingPrecisionFCY@1037 : Decimal;
       NotPossibleJobPlanningLineErr@1000 : TextConst 'DEU=Es ist nicht möglich, Projektplanungszeilen zu löschen, die in eine Rechnung übertragen wurden.;ENU=It is not possible to deleted job planning line transferred to an invoice.';
+      UsageCurrencyFactor@1008 : Decimal;
+      UsagePostingDate@1042 : Date;
 
     LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
-      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision));
     END;
 
     LOCAL PROCEDURE CheckItemAvailable@5(CalledByFieldNo@1000 : Integer);
@@ -1142,6 +1144,7 @@
       "Last Date Modified" := 0D;
       Status := Job.Status;
       ControlUsageLink;
+      "Country/Region Code" := Job."Bill-to Country/Region Code";
 
       OnAfterInitJobPlanningLine(Rec);
     END;
@@ -1188,6 +1191,8 @@
 
       "Qty. to Transfer to Invoice" := 0;
       "Qty. to Invoice" := 0;
+
+      OnAfterDeleteAmounts(Rec);
     END;
 
     LOCAL PROCEDURE UpdateFromCurrency@1();
@@ -1213,8 +1218,13 @@
     END;
 
     LOCAL PROCEDURE UpdateAllAmounts@11();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
-      OnBeforeUpdateAllAmounts(Rec);
+      IsHandled := FALSE;
+      OnBeforeUpdateAllAmounts(Rec,xRec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       InitRoundingPrecisions;
 
@@ -1225,9 +1235,11 @@
       UpdateUnitPrice;
       UpdateTotalPrice;
       UpdateAmountsAndDiscounts;
-      UpdateRemainingCostsAndAmounts;
+      UpdateRemainingCostsAndAmounts("Currency Date","Currency Factor");
       IF Type = Type::Text THEN
         FIELDERROR(Type);
+
+      OnAfterUpdateAllAmounts(Rec);
     END;
 
     LOCAL PROCEDURE UpdateUnitCost@20();
@@ -1434,8 +1446,21 @@
     END;
 
     [External]
+    PROCEDURE SetUsagePostingDateAndCurrencyFactor@50(NewUsagePostingDate@1001 : Date;NewUsageCurrencyFactor@1000 : Decimal);
+    BEGIN
+      UsagePostingDate := NewUsagePostingDate;
+      UsageCurrencyFactor := NewUsageCurrencyFactor;
+    END;
+
+    [External]
     PROCEDURE Use@30(PostedQty@1001 : Decimal;PostedTotalCost@1000 : Decimal;PostedLineAmount@1002 : Decimal);
     BEGIN
+      IF UsagePostingDate = 0D THEN
+        UsagePostingDate := "Currency Date";
+
+      IF UsageCurrencyFactor = 0 THEN
+        UsageCurrencyFactor := "Currency Factor";
+
       IF "Usage Link" THEN BEGIN
         InitRoundingPrecisions;
         // Update Quantity Posted
@@ -1445,15 +1470,15 @@
         "Posted Total Cost" += ROUND(PostedTotalCost,AmountRoundingPrecisionFCY);
         "Posted Total Cost (LCY)" := ROUND(
             CurrExchRate.ExchangeAmtFCYToLCY(
-              "Currency Date","Currency Code",
-              "Posted Total Cost","Currency Factor"),
+              UsagePostingDate,"Currency Code",
+              "Posted Total Cost",UsageCurrencyFactor),
             AmountRoundingPrecision);
 
         "Posted Line Amount" += ROUND(PostedLineAmount,AmountRoundingPrecisionFCY);
         "Posted Line Amount (LCY)" := ROUND(
             CurrExchRate.ExchangeAmtFCYToLCY(
-              "Currency Date","Currency Code",
-              "Posted Line Amount","Currency Factor"),
+              UsagePostingDate,"Currency Code",
+              "Posted Line Amount",UsageCurrencyFactor),
             AmountRoundingPrecision);
 
         // Update Remaining Quantity
@@ -1468,7 +1493,7 @@
           VALIDATE("Remaining Qty.","Remaining Qty." - PostedQty);
 
         // Update Remaining Costs and Amounts
-        UpdateRemainingCostsAndAmounts;
+        UpdateRemainingCostsAndAmounts(UsagePostingDate,UsageCurrencyFactor);
 
         // Update Quantity to Post
         VALIDATE("Qty. to Transfer to Journal","Remaining Qty.");
@@ -1476,23 +1501,26 @@
         ClearValues;
 
       MODIFY(TRUE);
+
+      CLEAR(UsagePostingDate);
+      CLEAR(UsageCurrencyFactor);
     END;
 
-    LOCAL PROCEDURE UpdateRemainingCostsAndAmounts@3();
+    LOCAL PROCEDURE UpdateRemainingCostsAndAmounts@3(PostingDate@1000 : Date;CurrencyFactor@1001 : Decimal);
     BEGIN
       IF "Usage Link" THEN BEGIN
         InitRoundingPrecisions;
         "Remaining Total Cost" := ROUND("Unit Cost" * "Remaining Qty.",AmountRoundingPrecisionFCY);
         "Remaining Total Cost (LCY)" := ROUND(
             CurrExchRate.ExchangeAmtFCYToLCY(
-              "Currency Date","Currency Code",
-              "Remaining Total Cost","Currency Factor"),
+              PostingDate,"Currency Code",
+              "Remaining Total Cost",CurrencyFactor),
             AmountRoundingPrecision);
         "Remaining Line Amount" := CalcLineAmount("Remaining Qty.");
         "Remaining Line Amount (LCY)" := ROUND(
             CurrExchRate.ExchangeAmtFCYToLCY(
-              "Currency Date","Currency Code",
-              "Remaining Line Amount","Currency Factor"),
+              PostingDate,"Currency Code",
+              "Remaining Line Amount",CurrencyFactor),
             AmountRoundingPrecision);
       END ELSE
         ClearValues;
@@ -1573,7 +1601,7 @@
 
       VALIDATE("Remaining Qty.",Quantity - "Qty. Posted");
       VALIDATE("Qty. to Transfer to Journal",Quantity - "Qty. Posted");
-      UpdateRemainingCostsAndAmounts;
+      UpdateRemainingCostsAndAmounts("Currency Date","Currency Factor");
 
       UpdateQtyToTransfer;
       UpdateQtyToInvoice;
@@ -1859,6 +1887,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterDeleteAmounts@59(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInitJobPlanningLine@47(VAR JobPlanningLine@1000 : Record 1003);
     BEGIN
     END;
@@ -1874,6 +1907,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateAllAmounts@55(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterValidateModification@40(VAR JobPlanningLine@1000 : Record 1003;FieldChanged@1001 : Boolean);
     BEGIN
     END;
@@ -1884,7 +1922,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeUpdateAllAmounts@48(VAR JobPlanningLine@1000 : Record 1003);
+    LOCAL PROCEDURE OnBeforeUpdateAllAmounts@48(VAR JobPlanningLine@1000 : Record 1003;VAR xJobPlanningLine@1001 : Record 1003;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

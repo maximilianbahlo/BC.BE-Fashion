@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -146,7 +146,7 @@
                 Name=DateFilter;
                 CaptionML=[DEU=Datumsfilter;
                            ENU=Date Filter];
-                ToolTipML=[DEU=Gibt einen Filter für das Buchungsdatum der gebuchten Einkaufs- und Verkaufsbelege ohne zugehörige Eingangsbelege an, die angezeigt werden. Standardmäßig reicht der Filter vom ersten Tag der aktuellen Buchhaltungsperiode bis zum Arbeitsdatum.;
+                ToolTipML=[DEU=Gibt einen Filter für das Buchungsdatum der gebuchten Einkaufs- und Verkaufsbelege ohne zugehörige eingehende Belege an, die angezeigt werden. Standardmäßig reicht der Filter vom ersten Tag der aktuellen Buchhaltungsperiode bis zum Arbeitsdatum.;
                            ENU=Specifies a filter for the posting date of the posted purchase and sales documents without incoming document records that are shown. By default, the filter is the first day of the current accounting period until the work date.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=DateFilter;
@@ -160,7 +160,7 @@
                 Name=DocNoFilter;
                 CaptionML=[DEU=Belegnummernfilter;
                            ENU=Document No. Filter];
-                ToolTipML=[DEU=Gibt einen Filter an für die Belegnummer auf den gebuchten An- und Verkaufsbelegen ohne zugehörige Eingangsbelege, die angezeigt werden.;
+                ToolTipML=[DEU=Gibt einen Filter an für die Belegnummer auf den gebuchten An- und Verkaufsbelegen ohne zugehörige eingehende Belege, die angezeigt werden.;
                            ENU=Specifies a filter for the document number on the posted purchase and sales documents without incoming document records that are shown.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=DocNoFilter;
@@ -188,7 +188,7 @@
                 Name=ExternalDocNoFilter;
                 CaptionML=[DEU=Filter externe Belegnr.;
                            ENU=External Doc. No. Filter];
-                ToolTipML=[DEU=Gibt einen Filter an für die externe Belegnummer auf den gebuchten An- und Verkaufsbelegen ohne zugehörige Eingangsbelege, die angezeigt werden.;
+                ToolTipML=[DEU=Gibt einen Filter an für die externe Belegnummer auf den gebuchten An- und Verkaufsbelegen ohne zugehörige eingehende Belege, die angezeigt werden.;
                            ENU=Specifies a filter for the external document number on the posted purchase and sales documents without incoming document records that are shown.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ExternalDocNoFilter;
@@ -206,14 +206,14 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende Eingangsbelege verfügen.;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende eingehende Belege verfügen.;
                            ENU=Specifies the number of the posted purchase and sales document that does not have an incoming document record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende Eingangsbelege verfügen.;
+                ToolTipML=[DEU=Gibt das Buchungsdatum der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende eingehende Belege verfügen.;
                            ENU=Specifies the posting date of the posted purchase and sales document that does not have an incoming document record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date";
@@ -227,7 +227,7 @@
                 Editable=FALSE }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Beschreibung der ersten Buchungstransaktion der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende Eingangsbelege verfügen.;
+                ToolTipML=[DEU=Gibt die Beschreibung der ersten Buchungstransaktion der gebuchten Einkaufs- und Verkaufsbelege an, die nicht über entsprechende eingehende Belege verfügen.;
                            ENU=Specifies the description of the first posting transaction on the posted purchase and sales document that does not have an incoming document record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="First Posting Description";

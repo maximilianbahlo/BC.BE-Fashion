@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,8 +16,8 @@
     SourceTable=Table1060;
     PageType=List;
     UsageCategory=Administration;
-    AdditionalSearchTermsML=[DEU=PayPal,Microsoft Pay,Worldpay,Onlinezahlung;
-                             ENU=paypal,microsoft pay,worldpay,online payment];
+    AdditionalSearchTermsML=[DEU=PayPal,Microsoft Pay Payments,Worldpay,Onlinezahlung;
+                             ENU=paypal,microsoft pay payments,worldpay,online payment];
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  TempPaymentServiceSetupProviders@1000 : TEMPORARY Record 1060;

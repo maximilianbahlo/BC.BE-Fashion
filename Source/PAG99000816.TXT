@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -408,10 +408,15 @@
     LOCAL PROCEDURE CalcVariance@3();
     VAR
       i@1000 : Integer;
+      IsHandled@1001 : Boolean;
     BEGIN
       FOR i := 1 TO ARRAYLEN(VarAmt) DO BEGIN
-        VarAmt[i] := ActCost[i] - StdCost[i];
-        VarPct[i] := CalcIndicatorPct(StdCost[i],ActCost[i]);
+        IsHandled := FALSE;
+        OnBeforeCalcVariance(VarAmt,VarPct,StdCost,ActCost,i,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          VarAmt[i] := ActCost[i] - StdCost[i];
+          VarPct[i] := CalcIndicatorPct(StdCost[i],ActCost[i]);
+        END;
       END;
     END;
 
@@ -421,6 +426,11 @@
         EXIT(0);
 
       EXIT(ROUND((Sum - Value) / Value * 100,1));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcVariance@4(VAR VarAmt@1001 : ARRAY [6] OF Decimal;VAR VarPct@1000 : ARRAY [6] OF Decimal;VAR StdCost@1004 : ARRAY [6] OF Decimal;VAR ActCost@1002 : ARRAY [6] OF Decimal;i@1005 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN7.00;
+    Version List=NAVW114.01,NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -88,7 +88,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
                                   END;
                                 END;
 
@@ -1624,7 +1624,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetUnitOfMeasureDescr@2(UOMCode@1000 : Code[10]) : Text[10];
+    LOCAL PROCEDURE GetUnitOfMeasureDescr@2(UOMCode@1000 : Code[10]) : Text[50];
     VAR
       UnitOfMeasure@1001 : Record 204;
     BEGIN
@@ -13452,10 +13452,10 @@
         <Height>37.53488cm</Height>
         <Style />
       </Body>
-      <Width>18.09523cm</Width>
+      <Width>19cm</Width>
       <Page>
         <PageHeader>
-          <Height>9.17302cm</Height>
+          <Height>11.07802cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -13464,9 +13464,9 @@
               <Value>=Convert.FromBase64String(Code.GetPicture(3))</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>12cm</Left>
+              <Left>15cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(3) = "",true,false)</Hidden>
               </Visibility>
@@ -13478,9 +13478,9 @@
               <Value>=Convert.FromBase64String(Code.GetPicture(2))</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Left>6cm</Left>
+              <Left>7.5cm</Left>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>1</ZIndex>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(2) = "",true,false)</Hidden>
@@ -13494,7 +13494,7 @@
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
               <Height>14mm</Height>
-              <Width>60mm</Width>
+              <Width>40mm</Width>
               <ZIndex>2</ZIndex>
               <Visibility>
                 <Hidden>=iif(Code.GetPicture(1) = "",true,false)</Hidden>
@@ -13517,7 +13517,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.98413cm</Top>
+              <Top>8.25413cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -13541,7 +13541,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.51497cm</Top>
+              <Top>5.78497cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13565,7 +13565,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.09197cm</Top>
+              <Top>5.36197cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13589,7 +13589,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.74413cm</Top>
+              <Top>10.01413cm</Top>
               <Left>3.67746cm</Left>
               <Height>0.42889cm</Height>
               <Width>6.3cm</Width>
@@ -13613,7 +13613,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.74413cm</Top>
+              <Top>10.01413cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.42889cm</Height>
               <Width>3.15cm</Width>
@@ -13637,7 +13637,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.32113cm</Top>
+              <Top>9.59113cm</Top>
               <Left>3.67746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13661,7 +13661,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.32113cm</Top>
+              <Top>9.59113cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -13685,7 +13685,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.89813cm</Top>
+              <Top>9.16813cm</Top>
               <Left>3.67746cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -13709,7 +13709,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.89813cm</Top>
+              <Top>9.16813cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -13735,7 +13735,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.98413cm</Top>
+              <Top>8.25413cm</Top>
               <Left>3.67746cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -13759,7 +13759,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.66897cm</Top>
+              <Top>4.93897cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13783,7 +13783,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.24597cm</Top>
+              <Top>4.51597cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13807,7 +13807,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.82297cm</Top>
+              <Top>4.09297cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13831,7 +13831,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.39997cm</Top>
+              <Top>3.66997cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13855,7 +13855,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.97697cm</Top>
+              <Top>3.24697cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13879,7 +13879,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.55397cm</Top>
+              <Top>2.82397cm</Top>
               <Left>0.31746cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -13903,7 +13903,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.74413cm</Top>
+              <Top>10.01413cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.42889cm</Height>
               <Width>3.15cm</Width>
@@ -13927,7 +13927,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>8.32113cm</Top>
+              <Top>9.59113cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -13951,7 +13951,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>7.89813cm</Top>
+              <Top>9.16813cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -13975,7 +13975,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.20613cm</Top>
+              <Top>7.47613cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -13999,7 +13999,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.78313cm</Top>
+              <Top>7.05313cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14023,7 +14023,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.36013cm</Top>
+              <Top>6.63013cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14047,7 +14047,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.93713cm</Top>
+              <Top>6.20713cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14071,7 +14071,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.51413cm</Top>
+              <Top>5.78413cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14095,7 +14095,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.09113cm</Top>
+              <Top>5.36113cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14121,7 +14121,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>8.74413cm</Top>
+              <Top>10.01413cm</Top>
               <Left>14.78857cm</Left>
               <Height>0.42889cm</Height>
               <Width>2.1cm</Width>
@@ -14145,7 +14145,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.66813cm</Top>
+              <Top>4.93813cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14169,7 +14169,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>3.24513cm</Top>
+              <Top>4.51513cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14195,7 +14195,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>8.32113cm</Top>
+              <Top>9.59113cm</Top>
               <Left>14.78857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14221,7 +14221,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>7.89813cm</Top>
+              <Top>9.16813cm</Top>
               <Left>14.78857cm</Left>
               <Height>0.423cm</Height>
               <Width>2.1cm</Width>
@@ -14245,7 +14245,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>6.20613cm</Top>
+              <Top>7.47613cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14269,7 +14269,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.78313cm</Top>
+              <Top>7.05313cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14293,7 +14293,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>5.36013cm</Top>
+              <Top>6.63013cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14317,7 +14317,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.93713cm</Top>
+              <Top>6.20713cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14341,7 +14341,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.51413cm</Top>
+              <Top>5.78413cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14365,7 +14365,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>4.09113cm</Top>
+              <Top>5.36113cm</Top>
               <Left>13.73857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.2cm</Width>
@@ -14389,7 +14389,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.82213cm</Top>
+              <Top>4.09213cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14413,7 +14413,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>2.39913cm</Top>
+              <Top>3.66913cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14437,7 +14437,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.97613cm</Top>
+              <Top>3.24613cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14462,7 +14462,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>1.55313cm</Top>
+              <Top>2.82313cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14486,7 +14486,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0.28413cm</Top>
+              <Top>1.55413cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>6.3cm</Width>
@@ -14512,7 +14512,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.70713cm</Top>
+              <Top>1.97713cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>3.15cm</Width>
@@ -14539,7 +14539,7 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>6.98413cm</Top>
+              <Top>8.25413cm</Top>
               <Left>11.42857cm</Left>
               <Height>0.423cm</Height>
               <Width>4.41cm</Width>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -17,12 +17,6 @@
     AdditionalSearchTermsML=[DEU=Anlagenbuchungsgruppen;
                              ENU=fixed asset posting groups];
     CardPageID=FA Posting Group Card;
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -61,7 +55,7 @@
                       Name=Appreciation;
                       CaptionML=[DEU=&Zuschreibung;
                                  ENU=Appr&eciation];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Abschreibungen zutreffen.;
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Zuschreibungen zutreffen.;
                                  ENU=View or edit the FA allocations that apply to appreciations.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5623;
@@ -123,17 +117,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST(Loss);
                       Image=Allocate }
-      { 5483222 ;1   ;Action    ;
-                      Name=OPP FAPostingSetup;
-                      CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
-                                 ENU=FA Posting Setup];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483228;
-                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
-                      RunPageLink=FA Posting Group=FIELD(Code);
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -170,7 +153,7 @@
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Abschreibungstransaktionen für Anlagen in dieser Buchungsgruppe an.;
+                ToolTipML=[DEU=Gibt die Sachkontonummer zum Buchen von Zuschreibungstransaktionen für Anlagen in dieser Buchungsgruppe an.;
                            ENU=Specifies the general ledger account number to post appreciation transactions for fixed assets to in this posting group.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Appreciation Account";
@@ -242,12 +225,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
 
-    { 5483221;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Losses Acc. on Scrapping";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
-
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sachkontonummer an, unter die Anwendung den Buchwert von Anlagen beim Verkauf von Anlagen als Gewinn auf den Buchwert buchen soll.;
                            ENU=Specifies the G/L account number you want the program to post assets' book value to when you dispose of fixed assets at a gain on book value.];
@@ -261,12 +238,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)";
                 Visible=FALSE }
-
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Bk. Val. Acc. Scrap (Loss)";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sachkontonummer an, unter der Erlöse beim Verkauf von Anlagen als Gewinn auf den Buchwert gebucht werden sollen.;
@@ -426,16 +397,6 @@
                 SourceExpr="Allocated Maintenance %";
                 Visible=FALSE }
 
-    { 5483223;2;Field     ;
-                Lookup=No;
-                DrillDown=No;
-                AssistEdit=No;
-                ApplicationArea=#All;
-                SourceExpr="OPP FA Post. Grp. Setup Exists";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled;
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -454,24 +415,8 @@
   }
   CODE
   {
-    VAR
-      OPPFAEnabled@5483220 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FAPostingGroup@5157802 : Record 5606);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

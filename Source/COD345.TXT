@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -45,6 +45,18 @@
 
     [EventSubscriber(Table,36,OnAfterChangePricesIncludingVAT,"",Skip,Skip)]
     LOCAL PROCEDURE SalesHeaderChangedPricesIncludingVAT@10(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      GlobalSalesHeader := SalesHeader;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterSetFieldsBilltoCustomer,"",Skip,Skip)]
+    LOCAL PROCEDURE UpdateSalesLineFieldsCaptionOnAfterSetFieldsBilltoCustomer@1(VAR SalesHeader@1000 : Record 36;Customer@1001 : Record 18);
+    BEGIN
+      GlobalSalesHeader := SalesHeader;
+    END;
+
+    [EventSubscriber(Table,36,OnValidateBilltoCustomerTemplateCodeBeforeRecreateSalesLines,"",Skip,Skip)]
+    LOCAL PROCEDURE UpdateSalesLineFieldsCaptionOnValidateBilltoCustTemplCodeBeforeRecreateSalesLines@2(VAR SalesHeader@1000 : Record 36;CallingFieldNo@1001 : Integer);
     BEGIN
       GlobalSalesHeader := SalesHeader;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -57,8 +57,8 @@
       RtngHeader.GET("Routing No.");
 
       EXIT(
-        STRSUBSTNO('%1 %2 %3',
-          "Routing No.",RtngHeader.Description,"Operation No."));
+        COPYSTR(STRSUBSTNO('%1 %2 %3',
+            "Routing No.",RtngHeader.Description,"Operation No."),1,100));
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -28,6 +28,8 @@
                  IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
                    EXIT;
 
+                 SetDimensionsVisibility;
+
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
                    FAJnlManagement.OpenJournal(CurrentJnlBatchName,Rec);
@@ -37,11 +39,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  FAJnlManagement.OpenJournal(CurrentJnlBatchName,Rec);
-
-                 SetDimensionsVisibility;
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -191,17 +188,6 @@
                                  ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
-      { 5483223 ;2   ;Action    ;
-                      Name=OPP CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -280,23 +266,11 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Scrapping";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
-
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt eine Beschreibung der Anlage an. ";
                            ENU="Specifies a description of the fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Description }
-
-    { 5483222;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Quantity;
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, aus dem die Buch.-Blattzeile besteht.;
@@ -423,6 +397,8 @@
                 Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,3);
                            END;
                             }
 
@@ -439,6 +415,8 @@
                 Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,4);
                            END;
                             }
 
@@ -455,6 +433,8 @@
                 Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,5);
                            END;
                             }
 
@@ -471,6 +451,8 @@
                 Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,6);
                            END;
                             }
 
@@ -487,6 +469,8 @@
                 Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,7);
                            END;
                             }
 
@@ -503,6 +487,8 @@
                 Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+
+                             OnAfterValidateShortcutDimCode(Rec,ShortcutDimCode,8);
                            END;
                             }
 
@@ -557,7 +543,6 @@
       DimVisible6@1008 : Boolean;
       DimVisible7@1007 : Boolean;
       DimVisible8@1006 : Boolean;
-      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -585,21 +570,12 @@
       CLEAR(DimMgt);
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FAJournalLine@5157802 : Record 5621);
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@10(VAR FAJournalLine@1000 : Record 5621;VAR ShortcutDimCode@1001 : ARRAY [8] OF Code[20];DimIndex@1002 : Integer);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

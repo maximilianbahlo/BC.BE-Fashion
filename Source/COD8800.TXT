@@ -2,14 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     EventSubscriberInstance=Manual;
-    OnRun=BEGIN
+    OnRun=VAR
+            Customer@1701 : Record 18;
+            RecRef@1702 : RecordRef;
+          BEGIN
+            JobQueReqParamsTxt := ParseJobQueEntryXML;
+            IF JobQueReqParamsTxt = '' THEN
+              EXIT;
+
+            RecRef.OPEN(DATABASE::Customer);
+            ProcessReportForData(ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),
+              DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
           END;
 
   }
@@ -25,6 +35,7 @@
       TempEraseFileNameValueBuffer@1020 : TEMPORARY Record 823;
       RequestPageParametersHelper@1119 : Codeunit 1530;
       FileManagement@1110 : Codeunit 419;
+      ClientTypeManagement@1031 : Codeunit 4030;
       ReportDataRecordRef@1111 : RecordRef;
       IteratorRecordRef@1015 : RecordRef;
       ReportDataIteratorFieldRef@1112 : FieldRef;
@@ -53,7 +64,14 @@
       AnyOutputExists@1026 : Boolean;
       LastUsedTxt@1027 : TextConst '@@@=Translation must match RequestPageLatestSavedSettingsName from Lang.resx;DEU=Zuletzt verwendete Optionen und Filter;ENU=Last used options and filters';
       WordOutputXmlHasData@1028 : Boolean;
-      WorkOutputXmlHasDataVerified@1029 : Boolean;
+      WordOutputXmlHasDataVerified@1029 : Boolean;
+      IgnoreRequestParameters@1030 : Boolean;
+      JobQueReqParamsTxt@1170000001 : Text;
+      RunCustomerStatementsTxt@1170000000 : TextConst 'DEU=Führen Sie Debitorenaufstellungen aus der Aufgabenwarteschlange aus.;ENU=Run Customer Statements from Job Queue.';
+      DuplicateJobQRecordErr@1170000002 : TextConst 'DEU=Debitorenaufstellungen sind bereits für die Ausführung in der Warteschlange geplant.;ENU=Customer statements are already scheduled to run in the job queue.';
+      StatementReportNotFoundErr@1170000003 : TextConst 'DEU=Kein Debitorenaufstellungsbericht ist eingerichtet worden.;ENU=No customer statement report has been setup.';
+      ConfirmRunRepInBackgroundQst@1711 : TextConst 'DEU=Möchten Sie, dass die Aufgabenwarteschlange so festgelegt ist, dass sie sofort ausgeführt wird?;ENU=Do you want the job queue to be set to run immediately?';
+      ReportInboxReportNameTxt@1033 : TextConst 'DEU=Debitorenaufstellungen;ENU=Customer Statements';
 
     [External]
     PROCEDURE GetLayoutIteratorKeyFilter@22(VAR FilterRecordRef@1080 : RecordRef;VAR FilterRecordKeyFieldRef@1081 : FieldRef;CustomReportLayoutCode@1003 : Code[20]);
@@ -141,10 +159,12 @@
         // If there's a single file, download it directly instead of the zip file
         IF TempNameValueBuffer.COUNT = 1 THEN
           IF IsTestMode THEN
-            FileManagement.CopyServerFile(
-              TempNameValueBuffer.Value,FileManagement.CombinePath(Path,TempNameValueBuffer.Name),TRUE)
+            FileManagement.CopyServerFile(TempNameValueBuffer.Value,FileManagement.CombinePath(Path,TempNameValueBuffer.Name),TRUE)
           ELSE
-            FileManagement.DownloadHandler(TempNameValueBuffer.Value,'','','',TempNameValueBuffer.Name)
+            IF IsBackgound AND FileManagement.ServerFileExists(TempNameValueBuffer.Value) THEN
+              SendToReportInbox(FALSE,ReportSelections."Report ID")
+            ELSE
+              FileManagement.DownloadHandler(TempNameValueBuffer.Value,'','','',TempNameValueBuffer.Name)
         ELSE BEGIN
           REPEAT
             FileManagement.AddFileToZipArchive(TempNameValueBuffer.Value,TempNameValueBuffer.Name);
@@ -155,7 +175,10 @@
           IF IsTestMode THEN
             FileManagement.CopyServerFile(ZipFileName,FileManagement.CombinePath(Path,ZipDownloadTxt),TRUE)
           ELSE
-            FileManagement.DownloadHandler(ZipFileName,'','','',ZipDownloadTxt);
+            IF IsBackgound AND FileManagement.ServerFileExists(ZipFileName) THEN
+              SendToReportInbox(TRUE,ReportSelections."Report ID")
+            ELSE
+              FileManagement.DownloadHandler(ZipFileName,'','','',ZipDownloadTxt)
         END;
 
       CleanupTempFiles;
@@ -298,17 +321,15 @@
     LOCAL PROCEDURE RunReportWithCustomReportSelection@24(VAR DataRecRef@1000 : RecordRef;ReportID@1001 : Integer;VAR CustomReportSelection@1002 : Record 9657;EmailPrintRemaining@1003 : Boolean);
     VAR
       CustomReportLayoutCode@1005 : Code[20];
-      EmailAddresses@1096 : Text;
     BEGIN
       // Set the custom report layout
       CustomReportLayoutCode := ResolveCustomReportLayoutCode(CustomReportSelection);
       ReportLayoutSelection.SetTempLayoutSelected(CustomReportLayoutCode);
 
       // Get the email address of the current object-specific report selection
-      EmailAddresses := CustomReportSelection."Send To Email";
       CASE OutputType OF
         OutputType::Email:
-          IF EmailAddresses <> '' THEN
+          IF CustomReportSelection."Send To Email" <> '' THEN
             EmailReport(DataRecRef,ReportID,CustomReportSelection)
           ELSE
             IF EmailPrintRemaining THEN
@@ -404,15 +425,15 @@
     LOCAL PROCEDURE PrintReport@12(VAR DataRecRef@1003 : RecordRef;ReportID@1002 : Integer;CustomReportLayoutCode@1000 : Code[20]);
     BEGIN
       // If the print action is selected and we're on the web, shunt over to PDF output and ZIP file download
-      IF IsWebClient AND NOT IsWordLayout(ReportID,CustomReportLayoutCode) THEN
+      IF (IsWebClient OR IsBackgound) AND NOT IsWordLayout(ReportID,CustomReportLayoutCode) THEN
         SaveAsReport(DataRecRef,ReportID,REPORTFORMAT::Pdf);
 
       // If we're on the web client, and Word layout, then run the default
-      IF IsWebClient AND IsWordLayout(ReportID,CustomReportLayoutCode) THEN
+      IF (IsWebClient OR IsBackgound) AND IsWordLayout(ReportID,CustomReportLayoutCode) THEN
         SaveAsReport(DataRecRef,ReportID,REPORTFORMAT::Word);
 
       // Local client - print
-      IF NOT IsWebClient AND NOT SupressOutput THEN BEGIN
+      IF NOT IsWebClient AND NOT SupressOutput AND NOT IsBackgound THEN BEGIN
         REPORT.PRINT(ReportID,GetRequestParametersText(ReportID),'',DataRecRef);
         AnyOutputExists := TRUE;
       END;
@@ -420,6 +441,7 @@
 
     LOCAL PROCEDURE EmailReport@11(VAR DataRecRef@1004 : RecordRef;ReportID@1003 : Integer;CustomReportSelection@1002 : Record 9657);
     VAR
+      MailManagement@1007 : Codeunit 9520;
       FieldRef1@1014 : FieldRef;
       FieldRef2@1013 : FieldRef;
       ReportRecordVariant@1012 : Variant;
@@ -451,8 +473,9 @@
         TempReportLayoutCode := ReportLayoutSelection.GetTempLayoutSelected;
         ReportLayoutSelection.SetTempLayoutSelected(EmailBodyLayoutCode);
         ReportRecordVariant := DataRecRef;
-
+        BINDSUBSCRIPTION(MailManagement);
         TempEmailBodyFilePath := CreateReportWithExtension(ReportRecordVariant,ReportID,REPORTFORMAT::Html,FileName);
+        UNBINDSUBSCRIPTION(MailManagement);
         IF TempEmailBodyFilePath = '' THEN
           EXIT;
         ReportLayoutSelection.SetTempLayoutSelected(TempReportLayoutCode);
@@ -535,7 +558,7 @@
       File.CLOSE;
 
       IF ReportSaved AND NOT RemoveEmptyFile(TempFilePath) AND FileManagement.ServerFileExists(TempFilePath) AND NOT SupressOutput THEN
-        IF IsWebClient THEN
+        IF IsWebClient OR IsBackgound THEN
           AddFileToClientZip(TempFilePath,FileName)
         ELSE BEGIN
           FileManagement.DownloadToFile(TempFilePath,FileName);
@@ -662,23 +685,27 @@
       DataVariant@1002 : Variant;
       TempReqParams@1000 : Text;
       FilterGroup@1003 : Integer;
+      LocalRepId@1004 : Integer;
     BEGIN
       ReportSelections.SETFILTER("Report ID",'<>0');
       ReportSelections.FINDFIRST;
 
       IF ReportSelections.FINDSET THEN
         REPEAT
+          LocalRepId := ReportSelections."Report ID";
           // If we're at this point, and we're set in test mode with XML output - run the report directly from here
           // This is done to retain compatibility with report testing (which uses RequestPage.SaveAsXML and needs the traditional output options buttons)
           // XML output can't use the layouts anyways.
           IF IsTestMode AND OverrideOutput AND (OutputType = OutputType::XML) THEN BEGIN
             DataVariant := ReportDataRecordRef;
-            REPORT.RUNMODAL(ReportSelections."Report ID",TRUE,FALSE,DataVariant);
+            REPORT.RUNMODAL(LocalRepId,TRUE,FALSE,DataVariant);
             ERROR(''); // Exit early in an uninitialized state, prevents the full initialization flag from being set
           END;
           COMMIT;
-          TempReqParams :=
-            REPORT.RUNREQUESTPAGE(ReportSelections."Report ID",GetReportRequestPageParameters(ReportSelections."Report ID"));
+          IF JobQueReqParamsTxt <> '' THEN
+            TempReqParams := JobQueReqParamsTxt
+          ELSE
+            TempReqParams := REPORT.RUNREQUESTPAGE(LocalRepId,GetReportRequestPageParameters(LocalRepId));
           // If the user cancelled out of the request page - exclude this report ID from processing:
           IF TempReqParams = '' THEN BEGIN
             // Advance to the next open filtergroup outside of the system range
@@ -687,15 +714,15 @@
               REPEAT
                 ReportSelections.FILTERGROUP(ReportSelections.FILTERGROUP + 1)
               UNTIL NOT ReportSelections.HASFILTER AND (ReportSelections.FILTERGROUP >= 10);
-            ReportSelections.SETFILTER("Report ID",STRSUBSTNO('<>%1',ReportSelections."Report ID"));
+            ReportSelections.SETFILTER("Report ID",STRSUBSTNO('<>%1',LocalRepId));
             ReportSelections.FILTERGROUP(FilterGroup);
             BREAK;
           END;
 
           StoreRequestParameters(TempReqParams);
-          SaveReportRequestPageParameters(ReportSelections."Report ID",TempReqParams);
+          SaveReportRequestPageParameters(LocalRepId,TempReqParams);
           // Validate output type and get a file save path, if necessary, only prompt for windows clients that are not in test mode
-          SetOutputType(ReportSelections."Report ID");
+          SetOutputType(LocalRepId);
           IF FileManagement.IsWindowsClient AND (Path = '') AND (NOT IsTestMode) AND
              (OutputType IN [OutputType::PDF,OutputType::Excel,OutputType::Word,OutputType::XML])
           THEN
@@ -709,7 +736,6 @@
           IF (OutputType = OutputType::Email) AND NOT SMTPMailSetup.GetSetup AND NOT SupressOutput THEN
             ERROR(SMTPNotSetupErr);
         UNTIL ReportSelections.NEXT = 0;
-
       Initialized := TRUE;
     END;
 
@@ -806,7 +832,7 @@
       IF NOT ReportSaved THEN
         EXIT(FALSE);
 
-      IF NOT WorkOutputXmlHasDataVerified THEN
+      IF NOT WordOutputXmlHasDataVerified THEN
         EXIT(TRUE);
 
       EXIT(WordOutputXmlHasData);
@@ -1123,7 +1149,7 @@
             TryCreateFileStream(File,ReportID,TempFilePath,FileName,FileStream,'pdf');
             TempEmailNameValueBuffer.SETRANGE(Name,FileName);
             IF NOT TempEmailNameValueBuffer.FINDFIRST THEN
-              IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Pdf,FileStream,DataRecRef) THEN BEGIN
+              IF BoundCallReportSaveAs(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Pdf,FileStream,DataRecRef) THEN BEGIN
                 TempEmailNameValueBuffer.AddNewEntry(COPYSTR(FileName,1,250),COPYSTR(TempFilePath,1,250));
                 File.CLOSE;
                 EXIT(TempFilePath);
@@ -1136,7 +1162,7 @@
             TryCreateFileStream(File,ReportID,TempFilePath,FileName,FileStream,'html');
             TempEmailNameValueBuffer.SETRANGE(Name,FileName);
             IF NOT TempEmailNameValueBuffer.FINDFIRST THEN
-              IF REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Html,FileStream,DataRecRef) THEN BEGIN
+              IF BoundCallReportSaveAs(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Html,FileStream,DataRecRef) THEN BEGIN
                 TempEmailNameValueBuffer.AddNewEntry(COPYSTR(FileName,1,250),COPYSTR(TempFilePath,1,250));
                 File.CLOSE;
                 EXIT(TempFilePath);
@@ -1202,6 +1228,9 @@
       ObjectOptions@1000 : Record 2000000196;
       InStr@1001 : InStream;
     BEGIN
+      IF IgnoreRequestParameters THEN
+        EXIT('');
+
       IF NOT ObjectOptions.GET(LastUsedTxt,ReportID,ObjectOptions."Object Type"::Report,USERID,COMPANYNAME) THEN
         EXIT('');
       ObjectOptions.CALCFIELDS("Option Data");
@@ -1216,6 +1245,9 @@
       OutStr@1003 : OutStream;
     BEGIN
       IF NOT IsObjectOptionsInsertDeleteAllowed THEN
+        EXIT;
+
+      IF IgnoreRequestParameters THEN
         EXIT;
 
       IF XMLText = '' THEN
@@ -1249,7 +1281,7 @@
 
       WordOutputXmlHasData := DocumentReportMgt.IsStreamHasDataset(InStrXmlData);
 
-      WorkOutputXmlHasDataVerified := TRUE;
+      WordOutputXmlHasDataVerified := TRUE;
     END;
 
     [Integration]
@@ -1269,6 +1301,131 @@
         EXIT(TRUE);
 
       EXIT(User."License Type" <> User."License Type"::"Limited User");
+    END;
+
+    PROCEDURE SetIgnoreRequestParameters@59(IgnoreParams@1000 : Boolean);
+    BEGIN
+      IgnoreRequestParameters := IgnoreParams;
+    END;
+
+    LOCAL PROCEDURE ParseJobQueEntryXML@1170000000() : Text;
+    VAR
+      JobQueueEntry@1170000000 : Record 472;
+      Instr@1170000001 : InStream;
+      ReqPageParams@1170000002 : Text;
+    BEGIN
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Custom Layout Reporting");
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      IF JobQueueEntry.FINDFIRST THEN BEGIN
+        JobQueueEntry.CALCFIELDS(XML);
+        JobQueueEntry.XML.CREATEINSTREAM(Instr);
+        Instr.READTEXT(ReqPageParams);
+        EXIT(ReqPageParams);
+      END;
+    END;
+
+    PROCEDURE RunReportInBackground@1105();
+    VAR
+      JobQueueEntry@1110 : Record 472;
+      LocalReportSelections@1120 : Record 77;
+      TempReqParams@1130 : Text;
+      RunImmediately@1140 : Boolean;
+      LocalRepId@1000 : Integer;
+    BEGIN
+      LocalReportSelections.SETRANGE(Usage,LocalReportSelections.Usage::"C.Statement");
+      IF NOT LocalReportSelections.FINDFIRST THEN
+        ERROR(StatementReportNotFoundErr);
+
+      LocalRepId := LocalReportSelections."Report ID";
+      TempReqParams := REPORT.RUNREQUESTPAGE(LocalRepId,GetReportRequestPageParameters(LocalRepId));
+      IF TempReqParams = '' THEN
+        EXIT;
+      RunImmediately := CONFIRM(ConfirmRunRepInBackgroundQst);
+      CheckForCustomLayoutReportingJob;
+      WITH JobQueueEntry DO BEGIN
+        INIT;
+        ID := CREATEGUID;
+        Scheduled := FALSE;
+        Status := Status::"On Hold";
+        Description := RunCustomerStatementsTxt;
+        "Object ID to Run" := LocalRepId;
+        "Object Type to Run" := "Object Type to Run"::Report;
+        INSERT(TRUE);
+        SetReportParameters(TempReqParams);
+        "Object ID to Run" := CODEUNIT::"Custom Layout Reporting";
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        MODIFY(TRUE);
+        IF RunImmediately THEN
+          SetStatus(Status::Ready);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CheckForCustomLayoutReportingJob@1170000001();
+    VAR
+      JobQueueEntry@1100 : Record 472;
+    BEGIN
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Custom Layout Reporting");
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      IF JobQueueEntry.FINDFIRST AND JobQueueEntry.DoesExistLocked THEN
+        ERROR(DuplicateJobQRecordErr);
+    END;
+
+    [External]
+    PROCEDURE IsBackgound@1170000002() : Boolean;
+    BEGIN
+      EXIT(ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Background]);
+    END;
+
+    LOCAL PROCEDURE ConvertToRepInboxOutputType@73(VAR ReportInbox@1001 : Record 477;ReportID@1002 : Integer);
+    VAR
+      LocalCusRepLayoutCode@1000 : Code[20];
+    BEGIN
+      CASE OutputType OF
+        OutputType::Email:
+          IF PrintRemaining THEN BEGIN
+            LocalCusRepLayoutCode := ResolveCustomReportLayoutCode(CustomReportSelection);
+            IF IsWordLayout(ReportID,LocalCusRepLayoutCode) THEN
+              ReportInbox."Output Type" := ReportInbox."Output Type"::Word
+            ELSE
+              ReportInbox."Output Type" := ReportInbox."Output Type"::PDF;
+          END;
+        OutputType::PDF:
+          ReportInbox."Output Type" := ReportInbox."Output Type"::PDF;
+        OutputType::Word:
+          ReportInbox."Output Type" := ReportInbox."Output Type"::Word;
+        OutputType::Excel:
+          ReportInbox."Output Type" := ReportInbox."Output Type"::Excel;
+        OutputType::XML,
+        OutputType::Preview:
+          ERROR(OutputNotSupportedErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE SendToReportInbox@63(IsZipFile@1000 : Boolean;ReportID@1005 : Integer);
+    VAR
+      ReportInbox@1004 : Record 477;
+      InputFile@1003 : File;
+      InStr@1002 : InStream;
+      OutStr@1001 : OutStream;
+    BEGIN
+      ReportInbox."User ID" := USERID;
+      IF IsZipFile THEN BEGIN
+        ReportInbox.VALIDATE("Output Type",ReportInbox."Output Type"::Zip);
+        InputFile.OPEN(ZipFileName);
+      END ELSE BEGIN
+        ConvertToRepInboxOutputType(ReportInbox,ReportID);
+        InputFile.OPEN(TempNameValueBuffer.Value);
+      END;
+
+      InputFile.CREATEINSTREAM(InStr);
+      ReportInbox."Report Output".CREATEOUTSTREAM(OutStr);
+      COPYSTREAM(OutStr,InStr);
+      ReportInbox.Description := ReportInboxReportNameTxt;
+      ReportInbox."Report Name" := ReportInboxReportNameTxt;
+      ReportInbox."Created Date-Time" := ROUNDDATETIME(CURRENTDATETIME,60000);
+      IF NOT ReportInbox.INSERT(TRUE) THEN
+        ReportInbox.MODIFY(TRUE);
     END;
 
     BEGIN

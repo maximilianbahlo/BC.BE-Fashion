@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -730,7 +730,8 @@
         SETRANGE("Campaign No.","Campaign No.");
       END;
 
-      OnCreateTaskFromSalesHeaderoOnBeforeStartWizard(Rec,SalesHeader);
+      OnCreateTaskFromSalesHeaderOnBeforeStartWizard(Rec,SalesHeader);
+      OnCreateTaskFromSalesHeaderoOnBeforeStartWizard(Rec,SalesHeader); // Obsolete
       StartWizard;
     END;
 
@@ -865,11 +866,16 @@
       AttendeeCounter@1017 : Integer;
       TotalAttendees@1018 : Integer;
       CommentLineInserted@1019 : Boolean;
+      SkipTaskType@1009 : Boolean;
     BEGIN
-      IF Task2."Team Code" = '' THEN
-        Task2."System To-do Type" := "System To-do Type"::Organizer
-      ELSE
-        Task2."System To-do Type" := "System To-do Type"::Team;
+      SkipTaskType := FALSE;
+      OnBeforeInsertTaskAndRelatedData(Task2,SkipTaskType);
+      IF NOT SkipTaskType THEN
+        IF Task2."Team Code" = '' THEN
+          Task2."System To-do Type" := "System To-do Type"::Organizer
+        ELSE
+          Task2."System To-do Type" := "System To-do Type"::Team;
+
       IF Task2.Type = Type::Meeting THEN BEGIN
         CLEAR(Task2."No.");
         IF Task2."System To-do Type" = Task2."System To-do Type"::Team THEN
@@ -991,7 +997,14 @@
     PROCEDURE CreateSubTask@15(VAR Attendee@1001 : Record 5199;Task@1000 : Record 5080) : Code[20];
     VAR
       Task2@1002 : Record 5080;
+      TaskNo@1004 : Code[20];
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateSubTask(Attendee,Task,TaskNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(TaskNo);
+
       Task2.INIT;
       Task2.TRANSFERFIELDS(Task,FALSE);
 
@@ -1781,7 +1794,13 @@
       Attendee@1001 : Record 5199;
       AttendeeLineNo@1002 : Integer;
       SalespersonCode@1005 : Code[20];
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeReassignTeamTaskToSalesperson(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       MODIFY;
       IF Type = Type::Meeting THEN BEGIN
         Task.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
@@ -1863,7 +1882,13 @@
       SendInvitation@1005 : Boolean;
       SalespersonCode@1006 : Code[20];
       TaskNo@1007 : Code[20];
+      IsHandled@1008 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeReassignSalespersonTaskToTeam(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       MODIFY;
       SalespersonCode := "Salesperson Code";
       "Salesperson Code" := '';
@@ -2122,7 +2147,7 @@
       DELETE;
     END;
 
-    LOCAL PROCEDURE GetContactName@65() : Text[50];
+    LOCAL PROCEDURE GetContactName@65() : Text[100];
     BEGIN
       IF Cont.GET("Contact No.") THEN
         EXIT(Cont.Name);
@@ -2724,13 +2749,39 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCreateSubTask@71(Attendee@1000 : Record 5199;Task@1001 : Record 5080;VAR TaskNo@1002 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTaskAndRelatedData@56(VAR Task@1000 : Record 5080;VAR SkipTypeUpdate@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReassignSalespersonTaskToTeam@75(VAR Task@1000 : Record 5080;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReassignTeamTaskToSalesperson@78(VAR Task@1000 : Record 5080;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCreateTaskFromTaskOnBeforeStartWizard@57(VAR Task@1000 : Record 5080;FromTask@1001 : Record 5080);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateTaskFromSalesHeaderOnBeforeStartWizard@87(VAR Task@1000 : Record 5080;SalesHeader@1001 : Record 36);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnCreateTaskFromSalesHeaderoOnBeforeStartWizard@55(VAR Task@1000 : Record 5080;SalesHeader@1001 : Record 36);
     BEGIN
+      // Obsolete
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -271,6 +271,7 @@
           ProdOrderCapNeed.DELETEALL;
           ProdOrderLine.BlockDynamicTracking(TRUE);
           ProdOrderLine.VALIDATE(Quantity,Quantity);
+          OnProdOrderChgAndResheduleOnAfterValidateQuantity(ProdOrderLine,ReqLine);
           ProdOrderLine."Ending Time" := "Ending Time";
           ProdOrderLine."Due Date" := "Due Date";
           ProdOrderLine.VALIDATE("Planning Flexibility","Planning Flexibility");
@@ -308,8 +309,8 @@
               ProdOrder."Ending Time" := "Ending Time";
               ProdOrder."Ending Date" := "Ending Date";
               ProdOrder."Due Date" := "Due Date";
+              OnProdOrderChgAndResheduleOnBeforeProdOrderModify(ProdOrder,ProdOrderLine,ReqLine);
               ProdOrder.MODIFY;
-
               FinalizeOrderHeader(ProdOrder);
             END;
           OnAfterProdOrderChgAndReshedule(ReqLine,ProdOrderLine);
@@ -444,6 +445,8 @@
       TransLine@1005 : Record 5741;
       AsmHeader@1007 : Record 900;
     BEGIN
+      OnBeforeDeleteOrderLines(ReqLine);
+
       CASE ReqLine."Ref. Order Type" OF
         ReqLine."Ref. Order Type"::"Prod. Order":
           BEGIN
@@ -494,6 +497,8 @@
             AsmHeader.DELETE(TRUE);
           END;
       END;
+
+      OnAfterDeleteOrderLines(ReqLine);
     END;
 
     [External]
@@ -535,7 +540,6 @@
         ProdOrder."Last Date Modified" := TODAY;
         ProdOrder."Inventory Posting Group" := Item."Inventory Posting Group";
         ProdOrder."Gen. Prod. Posting Group" := ReqLine."Gen. Prod. Posting Group";
-        ProdOrder."Gen. Bus. Posting Group" := ReqLine."Gen. Business Posting Group";
         ProdOrder."Due Date" := ReqLine."Due Date";
         ProdOrder."Starting Time" := ReqLine."Starting Time";
         ProdOrder."Starting Date" := ReqLine."Starting Date";
@@ -567,6 +571,7 @@
       ProdOrderLine@1004 : Record 5406;
       CalculateProdOrder@1003 : Codeunit 99000773;
       NextLineNo@1005 : Integer;
+      RefreshProdOrderLine@1006 : Boolean;
     BEGIN
       ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrder."No.");
       ProdOrderLine.SETRANGE(Status,ProdOrder.Status);
@@ -626,6 +631,10 @@
 
       ProdOrderLine.MODIFY;
       IF TransferRouting(ReqLine,ProdOrder,ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.") THEN BEGIN
+        RefreshProdOrderLine := FALSE;
+        OnInsertProdOrderLineOnAfterTransferRouting(ProdOrderLine,RefreshProdOrderLine);
+        IF RefreshProdOrderLine THEN
+          ProdOrderLine.GET(ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.");
         CalcProdOrder.SetProdOrderLineBinCodeFromPlanningRtngLines(ProdOrderLine,ReqLine);
         ProdOrderLine.MODIFY;
       END;
@@ -778,6 +787,7 @@
         TransHeader."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
         TransHeader."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         TransHeader."Dimension Set ID" := "Dimension Set ID";
+        OnBeforeTransHeaderInsert(TransHeader,ReqLine);
         TransHeader.MODIFY;
         TempDocumentEntry.INIT;
         TempDocumentEntry."Table ID" := DATABASE::"Transfer Header";
@@ -829,6 +839,7 @@
       TransLine.VALIDATE("Planning Flexibility",ReqLine."Planning Flexibility");
       OnInsertTransLineWithReqLine(TransLine,ReqLine);
       TransLine.INSERT;
+      OnAfterTransLineInsert(TransLine,ReqLine);
 
       ReqLineReserve.TransferReqLineToTransLine(ReqLine,TransLine,ReqLine."Quantity (Base)",FALSE);
       IF ReqLine.Reserve THEN
@@ -869,6 +880,7 @@
       PurchHeader2@1002 : Record 38;
       PurchSetup@1003 : Record 312;
       PurchLine@1004 : Record 39;
+      IsHandled@1005 : Boolean;
     BEGIN
       IF PrintOrder AND (PurchHeader."Buy-from Vendor No." <> '') THEN BEGIN
         PurchHeader2 := PurchHeader;
@@ -880,6 +892,12 @@
           PurchLine.FINDFIRST;
           CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
         END;
+
+        IsHandled := FALSE;
+        OnBeforePrintPurchaseOrder(PurchHeader2,IsHandled);
+        IF IsHandled THEN
+          EXIT;
+
         PurchHeader2.SETRECFILTER;
         ReportSelection.PrintWithGUIYesNoWithCheckVendor(
           ReportSelection.Usage::"P.Order",PurchHeader2,FALSE,PurchHeader2.FIELDNO("Buy-from Vendor No."));
@@ -987,6 +1005,7 @@
           ProdOrderComp2.UpdateDatetime;
           OnAfterTransferPlanningComp(PlanningComponent,ProdOrderComp2);
           ProdOrderComp2.INSERT;
+          CopyProdBOMComments(ProdOrderComp2);
           ReservePlanningComponent.TransferPlanningCompToPOComp(PlanningComponent,ProdOrderComp2,0,TRUE);
           IF ProdOrderComp2.Status IN [ProdOrderComp2.Status::"Firm Planned",ProdOrderComp2.Status::Released] THEN
             ProdOrderComp2.AutoReserve;
@@ -1276,8 +1295,40 @@
       END;
     END;
 
+    LOCAL PROCEDURE CopyProdBOMComments@62(ProdOrderComponent@1000 : Record 5407);
+    VAR
+      ProductionBOMCommentLine@1001 : Record 99000776;
+      ProductionBOMHeader@1007 : Record 99000771;
+      ProdOrderLine@1006 : Record 5406;
+      ProdOrderCompCmtLine@1002 : Record 5416;
+      VersionManagement@1004 : Codeunit 99000756;
+      ActiveVersionCode@1008 : Code[20];
+    BEGIN
+      ProdOrderLine.GET(ProdOrderComponent.Status,ProdOrderComponent."Prod. Order No.",ProdOrderComponent."Prod. Order Line No.");
+
+      IF NOT ProductionBOMHeader.GET(ProdOrderLine."Production BOM No.") THEN
+        EXIT;
+
+      ActiveVersionCode := VersionManagement.GetBOMVersion(ProductionBOMHeader."No.",WORKDATE,TRUE);
+
+      ProductionBOMCommentLine.SETRANGE("Production BOM No.",ProductionBOMHeader."No.");
+      ProductionBOMCommentLine.SETRANGE("BOM Line No.",ProdOrderComponent."Line No.");
+      ProductionBOMCommentLine.SETRANGE("Version Code",ActiveVersionCode);
+      IF ProductionBOMCommentLine.FINDSET THEN
+        REPEAT
+          ProdOrderCompCmtLine.CopyFromProdBOMComponent(ProductionBOMCommentLine,ProdOrderComponent);
+          IF NOT ProdOrderCompCmtLine.INSERT THEN
+            ProdOrderCompCmtLine.MODIFY;
+        UNTIL ProductionBOMCommentLine.NEXT = 0;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCarryOutToReqWksh@53(VAR RequisitionLine@1000 : Record 246;RequisitionLine2@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteOrderLines@56(RequisitionLine@1000 : Record 246);
     BEGIN
     END;
 
@@ -1302,6 +1353,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransLineInsert@59(VAR TransferLine@1000 : Record 5741;RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransferPlanningRtngLine@48(VAR PlanningRtngLine@1000 : Record 99000830;VAR ProdOrderRtngLine@1001 : Record 5409);
     BEGIN
     END;
@@ -1318,6 +1374,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterProdOrderChgAndReshedule@39(VAR RequisitionLine@1000 : Record 246;VAR ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteOrderLines@55(RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintPurchaseOrder@60(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransHeaderInsert@58(VAR TransferHeader@1000 : Record 5740;RequisitionLine@1001 : Record 246);
     BEGIN
     END;
 
@@ -1347,6 +1418,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnInsertProdOrderLineOnAfterTransferRouting@54(VAR ProdOrderLine@1000 : Record 5406;VAR RefreshProdOrderLine@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPurchOrderChgAndResheduleOnBeforePurchLineModify@40(VAR ReqLine@1000 : Record 246;VAR PurchLine@1001 : Record 39);
     BEGIN
     END;
@@ -1358,6 +1434,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAsmOrderChgAndResheduleOnBeforeAsmHeaderModify@42(VAR ReqLine@1001 : Record 246;VAR AssemblyHeader@1000 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProdOrderChgAndResheduleOnAfterValidateQuantity@61(VAR ProdOrderLine@1000 : Record 5406;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProdOrderChgAndResheduleOnBeforeProdOrderModify@57(VAR ProductionOrder@1000 : Record 5405;ProdOrderLine@1001 : Record 5406;RequisitionLine@1002 : Record 246);
     BEGIN
     END;
 

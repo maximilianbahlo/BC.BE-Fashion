@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -23,7 +23,6 @@
       CostJnlLine@1000 : Record 1101;
       CostReg@1001 : Record 1105;
       CostRegNo@1002 : Integer;
-      Text000@1003 : TextConst 'DEU=darf maximal %1 Zeichen umfassen;ENU=cannot exceed %1 characters';
       Text001@1004 : TextConst 'DEU=Buch.-Blattname             #1##########\\Zeilen prüfen...    #2######\Zeilen werden gebucht...    #3###### @4@@@@@@@@@@@@@;ENU=Journal Batch Name    #1##########\\Checking lines        #2######\Posting lines         #3###### @4@@@@@@@@@@@@@';
       Text002@1005 : TextConst 'DEU=In den Zeilen des Kosten-Buch.-Blatts stimmt der Saldo um %1 nicht. Vergewissern Sie sich, dass %2 und %3 für jede Zeile korrekt sind.;ENU=The lines in Cost Journal are out of balance by %1. Verify that %2 and %3 are correct for each line.';
 
@@ -45,12 +44,6 @@
 
         CostJnlTemplate.GET("Journal Template Name");
         CostJnlBatch.GET("Journal Template Name","Journal Batch Name");
-        IF STRLEN(INCSTR(CostJnlBatch.Name)) > MAXSTRLEN(CostJnlBatch.Name) THEN
-          CostJnlBatch.FIELDERROR(
-            Name,
-            STRSUBSTNO(
-              Text000,
-              MAXSTRLEN(CostJnlBatch.Name)));
 
         IF NOT FIND('=><') THEN BEGIN
           "Line No." := 0;
@@ -102,6 +95,8 @@
 
         COMMIT;
       END;
+
+      OnAfterCode(CostJnlLine);
     END;
 
     LOCAL PROCEDURE CheckBalance@2();
@@ -113,6 +108,11 @@
       CostJnlLine2.CALCSUMS(Balance);
       IF CostJnlLine2.Balance <> 0 THEN
         ERROR(Text002,CostJnlLine2.Balance,CostJnlLine2.FIELDCAPTION("Posting Date"),CostJnlLine2.FIELDCAPTION(Amount));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@3(VAR CostJournalLine@1000 : Record 1101);
+    BEGIN
     END;
 
     BEGIN

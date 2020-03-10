@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -49,6 +49,8 @@
                                                                                            Completely Shipped=CONST(Yes),
                                                                                            Shipped Not Invoiced=CONST(Yes)));
                                                    AccessByPermission=TableData 110=R;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Poor performance;
                                                    CaptionML=[DEU=Verkaufsaufträge - Nicht fakt. Lieferungen;
                                                               ENU=SOs Shipped Not Invoiced] }
     { 8   ;   ;Customers - Blocked ;Integer       ;FieldClass=FlowField;
@@ -123,7 +125,7 @@
       CountSalesOrders@1000 : Query 9060;
     BEGIN
       CountSalesOrders.SETRANGE(Completely_Shipped,TRUE);
-      CountSalesOrders.SETRANGE(Invoice,FALSE);
+      CountSalesOrders.SETRANGE(Shipped_Not_Invoiced,TRUE);
       CountSalesOrders.OPEN;
       CountSalesOrders.READ;
       EXIT(CountSalesOrders.Count_Orders);
@@ -136,7 +138,7 @@
     BEGIN
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
       SalesHeader.SETRANGE("Completely Shipped",TRUE);
-      SalesHeader.SETRANGE(Invoice,FALSE);
+      SalesHeader.SETRANGE("Shipped Not Invoiced",TRUE);
       PAGE.RUN(PAGE::"Sales Order List",SalesHeader);
     END;
 

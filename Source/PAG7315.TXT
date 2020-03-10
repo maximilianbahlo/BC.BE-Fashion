@@ -4,13 +4,14 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02,MDE,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerplatzumlagerung;
                ENU=Warehouse Movement];
     SaveValues=Yes;
+    InsertAllowed=No;
     SourceTable=Table5766;
     SourceTableView=WHERE(Type=FILTER(Movement));
     PageType=Document;
@@ -29,21 +30,7 @@
 
     OnAfterGetRecord=BEGIN
                        CurrentLocationCode := "Location Code";
-
-                       // Fashion MDE FL 17.03.16...
-                       ShowWhseMovRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::"Whse. Replenishment");
-                       EditWhseMovRequests_G := ShowWhseMovRequests_G AND ("Whse. Replenishment No." = '');
-                       ShowWhsePickRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::Pick);
-                       CurrPage.UPDATE(FALSE);
-                       // ...Fashion MDE FL 17.03.16
                      END;
-
-    OnNewRecord=BEGIN
-                  // Fashion FL 30.03.16...
-                  Type := Type::Movement;
-                  "Process Type" := "Process Type"::"Whse. Replenishment"
-                  // ...Fashion FL 30.03.16
-                END;
 
     OnDeleteRecord=BEGIN
                      CurrPage.UPDATE;
@@ -177,10 +164,6 @@
                              END;
                               }
 
-    { 5079207;2;Field     ;
-                SourceExpr="Location Code";
-                Editable=EditWhseMovRequests_G }
-
     { 28  ;2   ;Field     ;
                 Lookup=No;
                 CaptionML=[DEU=Lagerortcode;
@@ -196,7 +179,6 @@
                            ENU=Specifies that the intermediate Take and Place lines will not show as put-away, pick, or movement lines, when the quantity in the larger unit of measure is being put-away, picked or moved completely.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Breakbulk Filter";
-                Visible=false;
                 OnValidate=BEGIN
                              BreakbulkFilterOnAfterValidate;
                            END;
@@ -233,61 +215,6 @@
                              SortingMethodOnAfterValidate;
                            END;
                             }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Process Type";
-                Editable=false }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Whse. Replenishment No.";
-                Editable=false }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Whse. Status" }
-
-    { 5232654;2;Group     ;
-                Name=User;
-                CaptionML=[DEU=Benutzer;
-                           ENU=User];
-                GroupType=Group }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Created Date";
-                Importance=Additional }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Created Time";
-                Importance=Additional }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Created by user";
-                Importance=Additional }
-
-    { 5079211;1;Part      ;
-                Name=WhseMovRequests;
-                SubPageView=SORTING(Activity Type,No.,Line No.);
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407712;
-                Visible=ShowWhseMovRequests_G;
-                Editable=EditWhseMovRequests_G;
-                PartType=Page }
-
-    { 5079210;1;Part      ;
-                Name=WhseMovRequests2;
-                SubPageView=SORTING(Activity Type,No.,Line No.);
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407724;
-                Visible=ShowWhsePickRequests_G;
-                Editable=false;
-                PartType=Page }
 
     { 97  ;1   ;Part      ;
                 Name=WhseMovLines;
@@ -338,10 +265,6 @@
     VAR
       WhseActPrint@1000 : Codeunit 5776;
       CurrentLocationCode@1001 : Code[10];
-      "---MDE----"@5079200 : Integer;
-      ShowWhseMovRequests_G@5079201 : Boolean;
-      EditWhseMovRequests_G@5079202 : Boolean;
-      ShowWhsePickRequests_G@5079203 : Boolean;
 
     LOCAL PROCEDURE AutofillQtyToHandle@1();
     BEGIN
@@ -369,11 +292,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
-      Fashion MDE FL 17.03.16 Request Page aus/einblenden
-    }
     END.
   }
 }

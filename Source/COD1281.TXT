@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
       NotificationActionDisableTxt@1007 : TextConst 'DEU=Nicht mehr anzeigen;ENU=Don''t show me again';
       NotificationActionOpenPageTxt@1006 : TextConst 'DEU=Jetzt ausführen;ENU=Do it now';
       NotificationMessageMsg@1005 : TextConst '@@@=Currency Code;DEU=Die Wechselkurse für %1 müssen konfiguriert werden.;ENU=Exchange rates for %1 need to be configured.';
+      ExchRatesUpdatedTxt@1009 : TextConst '@@@={Locked};DEU=The user updated currency exchange rates via a currency exchange rate service.;ENU=The user updated currency exchange rates via a currency exchange rate service.';
+      TelemetryCategoryTok@1008 : TextConst '@@@={Locked};DEU=AL Exchange Rate Service;ENU=AL Exchange Rate Service';
 
     LOCAL PROCEDURE SyncCurrencyExchangeRates@2();
     VAR
@@ -36,8 +38,10 @@
 
       IF CurrExchRateUpdateSetup.FINDSET THEN
         REPEAT
+          OnBeforeSyncCurrencyExchangeRatesLoop(CurrExchRateUpdateSetup);
           GetCurrencyExchangeData(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
           UpdateCurrencyExchangeRates(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
+          LogTelemetryWhenExchangeRateUpdated(CurrExchRateUpdateSetup);
         UNTIL CurrExchRateUpdateSetup.NEXT = 0
       ELSE
         ERROR(NoSyncCurrencyExchangeRatesSetupErr);
@@ -229,6 +233,20 @@
     PROCEDURE GetMissingExchangeRatesNotificationID@24() : GUID;
     BEGIN
       EXIT('911e69ab-73a1-4e08-931b-cf21f0d118f2');
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenExchangeRateUpdated@12(CurrExchRateUpdateSetup@1001 : Record 1650);
+    VAR
+      ServiceURL@1000 : Text;
+    BEGIN
+      CurrExchRateUpdateSetup.GetWebServiceURL(ServiceURL);
+      SENDTRACETAG('000089F',TelemetryCategoryTok,VERBOSITY::Normal,ExchRatesUpdatedTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000089G',TelemetryCategoryTok,VERBOSITY::Normal,ServiceURL,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSyncCurrencyExchangeRatesLoop@13(VAR CurrExchRateUpdateSetup@1000 : Record 1650);
+    BEGIN
     END;
 
     BEGIN

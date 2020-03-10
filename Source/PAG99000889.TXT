@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -16,6 +16,10 @@
     LinksAllowed=No;
     SourceTable=Table99000758;
     PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 OnBeforeOpenPage(PeriodType,AmountType);
+               END;
+
     OnAfterGetRecord=BEGIN
                        UpdateSubForm;
                      END;
@@ -168,6 +172,11 @@
     LOCAL PROCEDURE BalanceatDateAmountTypeOnValid@19007073();
     BEGIN
       BalanceatDateAmountTypeOnPush;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOpenPage@2(VAR PeriodType@1001 : 'Day,Week,Month,Quarter,Year,Period';VAR AmountType@1000 : 'Net Change,Balance at Date');
+    BEGIN
     END;
 
     BEGIN

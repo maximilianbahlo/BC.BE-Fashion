@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -407,8 +407,6 @@
   KEYS
   {
     {    ;Worksheet Template Name,Worksheet Batch Name,Worksheet Line No.,Operation No.;
-                                                   SumIndexFields=Expected Operation Cost Amt.;
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Worksheet Template Name,Worksheet Batch Name,Worksheet Line No.,Sequence No.(Forward);
                                                    MaintainSQLIndex=No }
@@ -437,6 +435,7 @@
       GLSetup@1002 : Record 98;
       PlngLnMgt@1009 : Codeunit 99000809;
       PlanningRoutingMgt@1010 : Codeunit 99000808;
+      UOMMgt@1003 : Codeunit 5402;
       HasGLSetup@1020 : Boolean;
 
     [External]
@@ -523,7 +522,7 @@
       IF "Lot Size" = 0 THEN
         "Lot Size" := 1;
 
-      EXIT(ROUND("Run Time" / "Lot Size",0.00001));
+      EXIT(ROUND("Run Time" / "Lot Size",UOMMgt.TimeRndPrecision));
     END;
 
     LOCAL PROCEDURE CalcStartingEndingDates@17();
@@ -738,6 +737,59 @@
       OnAfterTransferFromProdOrderRouting(Rec,ProdOrderRoutingLine);
     END;
 
+    PROCEDURE TransferFromReqLine@16(ReqLine@1000 : Record 246);
+    BEGIN
+      "Worksheet Template Name" := ReqLine."Worksheet Template Name";
+      "Worksheet Batch Name" := ReqLine."Journal Batch Name";
+      "Worksheet Line No." := ReqLine."Line No.";
+      "Output Quantity" := ReqLine.Quantity;
+      "Starting Date" := ReqLine."Starting Date";
+      "Starting Time" := ReqLine."Starting Time";
+      "Ending Date" := ReqLine."Ending Date";
+      "Ending Time" := ReqLine."Ending Time";
+      "Input Quantity" := ReqLine.Quantity;
+
+      OnAfterTransferFromReqLine(Rec,ReqLine);
+    END;
+
+    PROCEDURE TransferFromRoutingLine@15(RoutingLine@1000 : Record 99000764);
+    BEGIN
+      "Operation No." := RoutingLine."Operation No.";
+      "Next Operation No." := RoutingLine."Next Operation No.";
+      "Previous Operation No." := RoutingLine."Previous Operation No.";
+      Type := RoutingLine.Type;
+      "No." := RoutingLine."No.";
+      "Work Center No." := RoutingLine."Work Center No.";
+      "Work Center Group Code" := RoutingLine."Work Center Group Code";
+      Description := RoutingLine.Description;
+      "Setup Time" := RoutingLine."Setup Time";
+      "Run Time" := RoutingLine."Run Time";
+      "Wait Time" := RoutingLine."Wait Time";
+      "Move Time" := RoutingLine."Move Time";
+      "Fixed Scrap Quantity" := RoutingLine."Fixed Scrap Quantity";
+      "Lot Size" := RoutingLine."Lot Size";
+      "Scrap Factor %" := RoutingLine."Scrap Factor %";
+      "Setup Time Unit of Meas. Code" := RoutingLine."Setup Time Unit of Meas. Code";
+      "Run Time Unit of Meas. Code" := RoutingLine."Run Time Unit of Meas. Code";
+      "Wait Time Unit of Meas. Code" := RoutingLine."Wait Time Unit of Meas. Code";
+      "Move Time Unit of Meas. Code" := RoutingLine."Move Time Unit of Meas. Code";
+      "Minimum Process Time" := RoutingLine."Minimum Process Time";
+      "Maximum Process Time" := RoutingLine."Maximum Process Time";
+      "Concurrent Capacities" := RoutingLine."Concurrent Capacities";
+      IF "Concurrent Capacities" = 0 THEN
+        "Concurrent Capacities" := 1;
+      "Send-Ahead Quantity" := RoutingLine."Send-Ahead Quantity";
+      "Routing Link Code" := RoutingLine."Routing Link Code";
+      "Standard Task Code" := RoutingLine."Standard Task Code";
+      "Unit Cost per" := RoutingLine."Unit Cost per";
+      "Sequence No.(Forward)" := RoutingLine."Sequence No. (Forward)";
+      "Sequence No.(Backward)" := RoutingLine."Sequence No. (Backward)";
+      "Fixed Scrap Qty. (Accum.)" := RoutingLine."Fixed Scrap Qty. (Accum.)";
+      "Scrap Factor % (Accumulated)" := RoutingLine."Scrap Factor % (Accumulated)";
+
+      OnAfterTransferFromRoutingLine(Rec,RoutingLine);
+    END;
+
     [External]
     PROCEDURE UpdateDatetime@11();
     BEGIN
@@ -807,6 +859,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFromProdOrderRouting@1025(VAR PlanningRoutingLine@1000 : Record 99000830;VAR ProdOrderRtngLine@1001 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromRoutingLine@20(VAR PlanningRoutingLine@1000 : Record 99000830;RoutingLine@1001 : Record 99000764);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromReqLine@19(VAR PlanningRoutingLine@1000 : Record 99000830;RequisitionLine@1001 : Record 246);
     BEGIN
     END;
 

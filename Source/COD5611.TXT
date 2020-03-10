@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -248,6 +248,10 @@
         DepreciationCalc.AdjustDepr(
           DeprBookCode,Amount,ABS(BookValue2),-ABS(SalvageValue2),
           EndingBookValue,FinalRoundingAmount);
+
+      OnAfterCalculateDeprAmount(
+        FA,SkipOnZero,DeprBookCode,Amount,ABS(BookValue2),-ABS(SalvageValue2),EndingBookValue,FinalRoundingAmount);
+
       EXIT(ROUND(Amount));
     END;
 
@@ -298,6 +302,8 @@
     LOCAL PROCEDURE CalcSLAmount@6() : Decimal;
     VAR
       RemainingLife@1000 : Decimal;
+      IsHandled@1001 : Boolean;
+      Result@1002 : Decimal;
     BEGIN
       IF CalcTempDeprAmount(TempDeprAmount) THEN
         EXIT(TempDeprAmount);
@@ -315,6 +321,11 @@
             DeprStartingDate,DepreciationCalc.Yesterday(FirstDeprDate,Year365Days),Year365Days);
         IF RemainingLife < 1 THEN
           EXIT(-BookValue);
+
+        IsHandled := FALSE;
+        OnAfterCalcSL(FA,FADeprBook,UntilDate,BookValue,DeprBasis,DeprYears,NumberOfDays,DaysInFiscalYear,Result,IsHandled);
+        IF IsHandled THEN
+          EXIT(Result);
 
         EXIT(-(BookValue + SalvageValue - MinusBookValue) * NumberOfDays / RemainingLife);
       END;
@@ -481,6 +492,8 @@
               "Depreciation Starting Date","Depreciation Ending Date",TRUE) / DaysInFiscalYear;
         END;
       END;
+
+      OnAfterTransferValues(FA,FADeprBook,Year365Days,DeprYears);
     END;
 
     LOCAL PROCEDURE FAName@5() : Text[200];
@@ -592,6 +605,21 @@
       FirstDeprDate := OriginalFirstDeprDate;
       DeprInTwoFiscalYears := FALSE;
       EXIT(DeprAmount);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateDeprAmount@10(FixedAsset@1000 : Record 5600;SkipOnZero@1001 : Boolean;DeprBookCode@1002 : Code[20];VAR Amount@1003 : Decimal;BookValue@1004 : Decimal;SalvageValue@1005 : Decimal;EndingBookValue@1006 : Decimal;FinalRoundingAmount@1007 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcSL@15(FixedAsset@1000 : Record 5600;FADepreciationBook@1001 : Record 5612;UntilDate@1002 : Date;BookValue@1003 : Decimal;DeprBasis@1004 : Decimal;DeprYears@1005 : Decimal;NumberOfDays@1006 : Integer;DaysInFiscalYear@1007 : Integer;VAR ExitValue@1008 : Decimal;VAR IsHandled@1009 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferValues@13(FixedAsset@1000 : Record 5600;FADepreciationBook@1001 : Record 5612;Year365Days@1002 : Boolean;VAR DeprYears@1003 : Decimal);
+    BEGIN
     END;
 
     BEGIN

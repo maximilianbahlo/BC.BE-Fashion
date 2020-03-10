@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -22,8 +22,14 @@
                "Due Date" := ReqLine."Starting Date";
              END;
 
-    OnModify=BEGIN
+    OnModify=VAR
+               Item@1000 : Record 27;
+             BEGIN
                ReservePlanningComponent.VerifyChange(Rec,xRec);
+
+               IF "Location Code" <> '' THEN
+                 IF Item.GET("Item No.") AND (Item.Type = Item.Type::"Non-Inventory") THEN
+                   ERROR(LocationCodeMustBeBlankErr);
              END;
 
     OnDelete=BEGIN
@@ -57,7 +63,7 @@
     { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.];
                                                    BlankZero=Yes }
-    { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item WHERE (Type=CONST(Inventory));
+    { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item WHERE (Type=FILTER(Inventory|Non-Inventory));
                                                    OnValidate=BEGIN
                                                                 ReservePlanningComponent.VerifyChange(Rec,xRec);
                                                                 CALCFIELDS("Reserved Qty. (Base)");
@@ -99,7 +105,7 @@
                                                                 END ELSE
                                                                   "Qty. per Unit of Measure" := 1;
 
-                                                                "Indirect Cost %" := ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",0.00001);
+                                                                "Indirect Cost %" := ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
                                                                 "Overhead Rate" := Item."Overhead Rate";
 
@@ -151,6 +157,8 @@
                                                                     (CALCDATE("Lead-Time Offset",WORKDATE) - WORKDATE);
                                                                   "Due Time" := 0T;
                                                                 END;
+
+                                                                OnValidateRoutingLinkCodeOnBeforeValidateDueDate(Rec,ReqLine);
                                                                 VALIDATE("Due Date");
                                                               END;
 
@@ -179,7 +187,7 @@
                                                                 IF Item.GET("Item No.") AND ("Ref. Order Type" <> "Ref. Order Type"::Assembly) THEN
                                                                   IF Item."Rounding Precision" > 0 THEN
                                                                     "Expected Quantity" := ROUND("Expected Quantity",Item."Rounding Precision",'>');
-                                                                "Expected Quantity (Base)" := ROUND("Expected Quantity" * "Qty. per Unit of Measure",0.00001);
+                                                                "Expected Quantity (Base)" := ROUND("Expected Quantity" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                                 "Net Quantity (Base)" := "Expected Quantity (Base)" - "Original Expected Qty. (Base)";
 
                                                                 ReservePlanningComponent.VerifyQuantity(Rec,xRec);
@@ -285,13 +293,13 @@
                                                                   "Calculation Formula"::" ":
                                                                     Quantity := "Quantity per";
                                                                   "Calculation Formula"::Length:
-                                                                    Quantity := ROUND(Length * "Quantity per",0.00001);
+                                                                    Quantity := ROUND(Length * "Quantity per",UOMMgt.QtyRndPrecision);
                                                                   "Calculation Formula"::"Length * Width":
-                                                                    Quantity := ROUND(Length * Width * "Quantity per",0.00001);
+                                                                    Quantity := ROUND(Length * Width * "Quantity per",UOMMgt.QtyRndPrecision);
                                                                   "Calculation Formula"::"Length * Width * Depth":
-                                                                    Quantity := ROUND(Length * Width * Depth * "Quantity per",0.00001);
+                                                                    Quantity := ROUND(Length * Width * Depth * "Quantity per",UOMMgt.QtyRndPrecision);
                                                                   "Calculation Formula"::Weight:
-                                                                    Quantity := ROUND(Weight * "Quantity per",0.00001);
+                                                                    Quantity := ROUND(Weight * "Quantity per",UOMMgt.QtyRndPrecision);
                                                                 END;
                                                                 "Quantity (Base)" := Quantity * "Qty. per Unit of Measure";
                                                                 VALIDATE("Expected Quantity",Quantity * PlanningNeeds);
@@ -330,7 +338,7 @@
                                                                   "Unit Cost" :=
                                                                     ROUND(Item."Unit Cost" * "Qty. per Unit of Measure");
                                                                   "Indirect Cost %" :=
-                                                                    ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",0.00001);
+                                                                    ROUND(Item."Indirect Cost %" * "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                                                   "Overhead Rate" := Item."Overhead Rate";
                                                                   "Direct Unit Cost" :=
                                                                     ROUND(("Unit Cost" - "Overhead Rate" * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
@@ -462,8 +470,6 @@
   KEYS
   {
     {    ;Worksheet Template Name,Worksheet Batch Name,Worksheet Line No.,Line No.;
-                                                   SumIndexFields=Cost Amount;
-                                                   MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Item No.,Variant Code,Location Code,Due Date,Planning Line Origin;
                                                    SumIndexFields=Expected Quantity (Base),Cost Amount;
@@ -494,6 +500,7 @@
       DimMgt@1019 : Codeunit 408;
       Reservation@1002 : Page 498;
       GLSetupRead@1005 : Boolean;
+      LocationCodeMustBeBlankErr@1010 : TextConst 'DEU=Das Feld "Lagerortcode" muss für Artikel vom Typ "Kein Bestand" leer sein.;ENU=The Location Code field must be blank for items of type Non-Inventory.';
 
     [External]
     PROCEDURE Caption@5() : Text;
@@ -518,7 +525,14 @@
     LOCAL PROCEDURE PlanningNeeds@1() : Decimal;
     VAR
       PlanningRtngLine@1001 : Record 99000830;
+      NeededQty@1000 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePlanningNeeds(Rec,NeededQty,IsHandled);
+      IF IsHandled THEN
+        EXIT(NeededQty);
+
       GetReqLine;
 
       "Due Date" := ReqLine."Starting Date";
@@ -530,14 +544,16 @@
       IF "Routing Link Code" <> '' THEN
         PlanningRtngLine.SETRANGE("Routing Link Code","Routing Link Code");
       IF PlanningRtngLine.FINDFIRST THEN
-        EXIT(
-          ReqLine.Quantity *
-          (1 + ReqLine."Scrap %" / 100) *
-          (1 + PlanningRtngLine."Scrap Factor % (Accumulated)") *
-          (1 + "Scrap %" / 100) +
-          PlanningRtngLine."Fixed Scrap Qty. (Accum.)");
+        NeededQty :=
+          ReqLine.Quantity * (1 + ReqLine."Scrap %" / 100) *
+          (1 + PlanningRtngLine."Scrap Factor % (Accumulated)") * (1 + "Scrap %" / 100) +
+          PlanningRtngLine."Fixed Scrap Qty. (Accum.)"
+      ELSE
+        NeededQty :=
+          ReqLine.Quantity * (1 + ReqLine."Scrap %" / 100) * (1 + "Scrap %" / 100);
 
-      EXIT(ReqLine.Quantity * (1 + ReqLine."Scrap %" / 100) * (1 + "Scrap %" / 100));
+      OnAfterPlanningNeeds(Rec,ReqLine,PlanningRtngLine,NeededQty);
+      EXIT(NeededQty);
     END;
 
     [External]
@@ -869,14 +885,23 @@
     VAR
       WMSManagement@1002 : Codeunit 7302;
       BinCode@1000 : Code[20];
+      IsHandled@1001 : Boolean;
     BEGIN
-      IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
-        WMSManagement.GetDefaultBin("Item No.","Variant Code","Location Code",BinCode);
+      IsHandled := FALSE;
+      OnBeforeGetWMSDefaultBin(Rec,BinCode,IsHandled);
+      IF NOT IsHandled THEN
+        IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
+          WMSManagement.GetDefaultBin("Item No.","Variant Code","Location Code",BinCode);
       EXIT(BinCode);
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPlanningNeeds@158(PlanningComponent@1000 : Record 99000829;RequisitionLine@1001 : Record 246;PlanningRoutingLine@1002 : Record 99000830;VAR NeededQty@1003 : Decimal);
     BEGIN
     END;
 
@@ -887,6 +912,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFromAsmLine@140(VAR PlanningComponent@1000 : Record 99000829;AssemblyLine@1001 : Record 901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePlanningNeeds@22(VAR PlanningComponent@1000 : Record 99000829;VAR NeededQty@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateRoutingLinkCodeOnBeforeValidateDueDate@18(VAR PlanningComponent@1000 : Record 99000829;RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetWMSDefaultBin@13(VAR PlanningComponent@1000 : Record 99000829;VAR BinCode@1001 : Code[20];VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

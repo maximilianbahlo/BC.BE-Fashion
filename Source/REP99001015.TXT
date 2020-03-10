@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
                                           "Scrap Factor % (Accumulated)","Fixed Scrap Qty. (Accum.)") -
                                         (CostCalcMgt.CalcOutputQtyBaseOnPurchOrder(ProdOrderLine,"Prod. Order Routing Line") +
                                          CostCalcMgt.CalcActOutputQtyBase(ProdOrderLine,"Prod. Order Routing Line"));
-                                      QtyToPurch := ROUND(BaseQtyToPurch / ProdOrderLine."Qty. per Unit of Measure",0.00001);
+                                      QtyToPurch := ROUND(BaseQtyToPurch / ProdOrderLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                       IF QtyToPurch > 0 THEN
                                         InsertReqWkshLine;
                                     UNTIL ProdOrderLine.NEXT = 0;
@@ -108,6 +108,7 @@
       GLSetup@1013 : Record 98;
       PurchLine@1014 : Record 39;
       CostCalcMgt@1007 : Codeunit 5836;
+      UOMMgt@1009 : Codeunit 5402;
       Window@1008 : Dialog;
       BaseQtyToPurch@1010 : Decimal;
       QtyToPurch@1011 : Decimal;
@@ -209,6 +210,7 @@
         IF "Ref. Order No." <> '' THEN
           GetDimFromRefOrderLine(TRUE);
 
+        OnBeforeReqWkshLineInsert(ReqLine,ProdOrderLine);
         INSERT;
       END;
     END;
@@ -241,6 +243,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeValidateUnitCost@4(VAR RequisitionLine@1000 : Record 246;VAR WorkCenter@1001 : Record 99000754;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReqWkshLineInsert@6(VAR RequisitionLine@1000 : Record 246;ProdOrderLine@1001 : Record 5406);
     BEGIN
     END;
 

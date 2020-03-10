@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -21,6 +21,10 @@
       Item@1003 : Record 27;
       FoundNo@1002 : Code[20];
     BEGIN
+      OnBeforeFindNoFromTypedValue(Type,Value,FoundNo);
+      IF FoundNo <> '' THEN
+        EXIT(FoundNo);
+
       IF Type = Type::Item THEN
         EXIT(Item.GetItemNo(Value));
 
@@ -60,6 +64,8 @@
       RecWithoutQuote@1008 : Text;
       RecFilterFromStart@1007 : Text;
       RecFilterContains@1006 : Text;
+      MatchCount@1002 : Integer;
+      IsHandled@1003 : Boolean;
     BEGIN
       // Try to find a record by SearchText looking into "No." OR "Description" fields
       // SearchFieldNo[1] - "No."
@@ -79,6 +85,12 @@
       SearchFieldRef[2] := RecRef.FIELD(SearchFieldNo[2]);
       IF SearchFieldNo[3] <> 0 THEN
         SearchFieldRef[3] := RecRef.FIELD(SearchFieldNo[3]);
+
+      IsHandled := FALSE;
+      MatchCount := 0;
+      OnBeforeFindRecordByDescriptionAndView(Result,Type,RecRef,SearchFieldRef,SearchText,RecordView,MatchCount,IsHandled);
+      IF IsHandled THEN
+        EXIT(MatchCount);
 
       // Try GET(SearchText)
       KeyNoMaxStrLen := SearchFieldRef[1].LENGTH;
@@ -117,6 +129,7 @@
       RecFilterFromStart := '''@' + RecWithoutQuote + '*''';
       SearchFieldRef[1].SETFILTER(RecFilterFromStart);
       SearchFieldRef[2].SETFILTER(RecFilterFromStart);
+      OnBeforeFindRecordStartingWithSearchString(Type,RecRef,RecFilterFromStart);
       IF RecRef.FINDFIRST THEN BEGIN
         Result := SearchFieldRef[1].VALUE;
         EXIT(1);
@@ -128,7 +141,7 @@
       SearchFieldRef[2].SETFILTER(RecFilterContains);
       IF SearchFieldNo[3] <> 0 THEN
         SearchFieldRef[3].SETFILTER(RecFilterContains);
-
+      OnBeforeFindRecordContainingSearchString(Type,RecRef,RecFilterContains);
       IF RecRef.FINDFIRST THEN BEGIN
         Result := SearchFieldRef[1].VALUE;
         EXIT(RecRef.COUNT);
@@ -139,6 +152,12 @@
         Result := SearchFieldRef[1].VALUE;
         EXIT(1);
       END;
+
+      // Try find for extension
+      MatchCount := 0;
+      OnAfterFindRecordByDescriptionAndView(Result,Type,RecRef,SearchFieldRef,SearchFieldNo,SearchText,MatchCount);
+      IF MatchCount <> 0 THEN
+        EXIT(MatchCount);
 
       // Not found
       EXIT(0);
@@ -247,6 +266,31 @@
     LOCAL PROCEDURE TrySetFilterOnFieldRef@38(VAR FieldRef@1000 : FieldRef;Filter@1001 : Text);
     BEGIN
       FieldRef.SETFILTER(Filter);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindRecordByDescriptionAndView@2(VAR Result@1003 : Text;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1006 : ARRAY [3] OF FieldRef;SearchFieldNo@1005 : ARRAY [3] OF Integer;SearchText@1001 : Text;VAR MatchCount@1007 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindNoFromTypedValue@6(Type@1001 : Option;Value@1000 : Code[20];VAR FoundNo@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindRecordByDescriptionAndView@5(VAR Result@1006 : Text;Type@1005 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1003 : ARRAY [3] OF FieldRef;SearchText@1001 : Text;RecordView@1002 : Text;VAR MatchCount@1000 : Integer;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindRecordContainingSearchString@4(Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1001 : RecordRef;RecFilterFromStart@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindRecordStartingWithSearchString@3(Type@1000 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1001 : RecordRef;RecFilterFromStart@1002 : Text);
+    BEGIN
     END;
 
     BEGIN

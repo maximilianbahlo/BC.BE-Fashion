@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                    WhseActivHeader@1000 : Record 5766;
                    TempWhseItemTrkgLine@1001 : TEMPORARY Record 6550;
                    ItemTrackingMgt@1002 : Codeunit 6500;
+                   HideNothingToHandleErr@1003 : Boolean;
                  BEGIN
                    IF (CreateErrorText <> '') AND (FirstActivityNo = '') AND (LastActivityNo = '') THEN
                      ERROR(CreateErrorText);
@@ -34,6 +35,9 @@
                      COMMIT;
                    END ELSE
                      CreatePutAway.GetWhseActivHeaderNo(FirstActivityNo,LastActivityNo);
+
+                   HideNothingToHandleErr := FALSE;
+                   OnBeforeSortWhseDocsForPrints(WhseDoc,FirstActivityNo,LastActivityNo,SortActivity,PrintDoc,HideNothingToHandleErr);
 
                    WhseActivHeader.SETRANGE("No.",FirstActivityNo,LastActivityNo);
 
@@ -49,6 +53,7 @@
                    IF WhseActivHeader.FIND('-') THEN BEGIN
                      REPEAT
                        CreatePutAway.DeleteBlankBinContent(WhseActivHeader);
+                       OnAfterCreatePutAwayDeleteBlankBinContent(WhseActivHeader);
                        IF SortActivity > 0 THEN
                          WhseActivHeader.SortWhseDoc;
                        COMMIT;
@@ -112,7 +117,7 @@
                                       PostedWhseReceiptLine2.Quantity :=
                                         ROUND(
                                           PostedWhseReceiptLine2."Qty. (Base)" /
-                                          PostedWhseReceiptLine2."Qty. per Unit of Measure",0.00001);
+                                          PostedWhseReceiptLine2."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
                                       ItemTrackingManagement.CheckWhseItemTrkgSetup("Item No.",WhseSNRequired,WhseLNRequired,FALSE);
                                       IF WhseSNRequired OR WhseLNRequired THEN
@@ -138,7 +143,11 @@
                                     END;
                                   END;
                                 END;
-                                 }
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostedWhseReceiptLineOnPostDataItem("Posted Whse. Receipt Line");
+                              END;
+                               }
 
     { 7002;    ;DataItem;Whse. Mov.-Worksheet Line;
                DataItemTable=Table7326;
@@ -156,14 +165,13 @@
                                SETFILTER("Qty. to Handle (Base)",'>0');
                                LOCKTABLE;
 
+                               TempWhseWorksheetLineMovement.RESET;
+                               TempWhseWorksheetLineMovement.DELETEALL;
+
                                OnBeforeProcessWhseMovWkshLines("Whse. Mov.-Worksheet Line");
                              END;
 
-               OnAfterGetRecord=VAR
-                                  ItemTrackingMgt@1000 : Codeunit 6500;
-                                  PickQty@1001 : Decimal;
-                                  PickQtyBase@1000000000 : Decimal;
-                                BEGIN
+               OnAfterGetRecord=BEGIN
                                   IF FEFOLocation("Location Code") AND ItemTracking("Item No.") THEN
                                     CreatePick.SetCalledFromWksh(TRUE)
                                   ELSE
@@ -179,31 +187,27 @@
 
                                   CheckBin("Location Code","From Bin Code",FALSE);
                                   CheckBin("Location Code","To Bin Code",TRUE);
-                                  CreatePick.SetCalledFromWksh(TRUE);
-                                  CreatePick.SetWhseWkshLine("Whse. Mov.-Worksheet Line",1);
-                                  CreatePick.SetTempWhseItemTrkgLine(
-                                    Name,DATABASE::"Whse. Worksheet Line","Worksheet Template Name",0,
-                                    "Line No.","Location Code");
-                                  PickQty := "Qty. to Handle";
-                                  PickQtyBase := "Qty. to Handle (Base)";
-                                  CreatePick.CreateTempLine(
-                                    "Location Code","Item No.","Variant Code","Unit of Measure Code",
-                                    "From Bin Code","To Bin Code","Qty. per Unit of Measure",PickQty,PickQtyBase);
-
-                                  WhseWkshLine := "Whse. Mov.-Worksheet Line";
-                                  IF WhseWkshLine."Qty. to Handle" = WhseWkshLine."Qty. Outstanding" THEN BEGIN
-                                    WhseWkshLine.DELETE;
-                                    ItemTrackingMgt.DeleteWhseItemTrkgLines(
-                                      DATABASE::"Whse. Worksheet Line",0,Name,"Worksheet Template Name",0,"Line No.","Location Code",TRUE);
-                                  END ELSE BEGIN
-                                    PickQtyBase := "Qty. Handled (Base)" + "Qty. to Handle (Base)" - PickQtyBase;
-                                    WhseWkshLine.VALIDATE("Qty. Handled","Qty. Handled" + "Qty. to Handle" - PickQty);
-                                    WhseWkshLine."Qty. Handled (Base)" := PickQtyBase;
-                                    WhseWkshLine."Qty. Outstanding (Base)" := "Qty. (Base)" - WhseWkshLine."Qty. Handled (Base)";
-                                    WhseWkshLine.MODIFY;
-                                  END;
+                                  UpdateWkshMovementLineBuffer("Whse. Mov.-Worksheet Line");
                                 END;
-                                 }
+
+               OnPostDataItem=VAR
+                                PickQty@1001 : Decimal;
+                                PickQtyBase@1000 : Decimal;
+                                QtyHandled@1002 : Decimal;
+                                QtyHandledBase@1003 : Decimal;
+                              BEGIN
+                                IF TempWhseWorksheetLineMovement.ISEMPTY THEN
+                                  CurrReport.SKIP;
+
+                                TempWhseWorksheetLineMovement.FINDSET;
+                                REPEAT
+                                  CreateMovementLines(TempWhseWorksheetLineMovement,PickQty,PickQtyBase);
+                                  QtyHandled := TempWhseWorksheetLineMovement."Qty. to Handle" - PickQty;
+                                  QtyHandledBase := TempWhseWorksheetLineMovement."Qty. to Handle (Base)" - PickQtyBase;
+                                  UpdateMovementWorksheet(TempWhseWorksheetLineMovement,QtyHandled,QtyHandledBase);
+                                UNTIL TempWhseWorksheetLineMovement.NEXT = 0;
+                              END;
+                               }
 
     { 3605;    ;DataItem;Whse. Put-away Worksheet Line;
                DataItemTable=Table7326;
@@ -313,7 +317,7 @@
                                     QtyToPick :=
                                       ROUND(
                                         ("Qty. (Base)" - ("Qty. Picked (Base)" + "Pick Qty. (Base)")) /
-                                        "Qty. per Unit of Measure",0.00001);
+                                        "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                     IF QtyToPick > 0 THEN BEGIN
                                       CreatePick.SetWhseInternalPickLine("Whse. Internal Pick Line",1);
                                       CreatePick.SetTempWhseItemTrkgLine(
@@ -343,6 +347,8 @@
                                WhseWkshLine.SETRANGE(
                                  "Whse. Document Type",WhseWkshLine."Whse. Document Type"::"Internal Put-away");
                                WhseWkshLine.SETRANGE("Whse. Document No.",WhseInternalPutAwayHeader."No.");
+
+                               OnBeforeProcessWhseMovWkshLines("Whse. Put-away Worksheet Line");
                              END;
 
                OnAfterGetRecord=VAR
@@ -359,7 +365,7 @@
                                     QtyToPutAway :=
                                       ROUND(
                                         ("Qty. (Base)" - ("Qty. Put Away (Base)" + "Put-away Qty. (Base)")) /
-                                        "Qty. per Unit of Measure",0.00001);
+                                        "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
                                     IF QtyToPutAway > 0 THEN
                                       WITH PostedWhseReceiptLine DO BEGIN
@@ -426,11 +432,17 @@
                                   WMSMgt@1000 : Codeunit 7302;
                                   QtyToPick@1003 : Decimal;
                                   QtyToPickBase@1002 : Decimal;
+                                  SkipProdOrderComp@1001 : Boolean;
                                 BEGIN
                                   IF ("Flushing Method" = "Flushing Method"::"Pick + Forward") AND ("Routing Link Code" = '') THEN
                                     CurrReport.SKIP;
 
                                   WMSMgt.CheckInboundBlockedBin("Location Code","Bin Code","Item No.","Variant Code","Unit of Measure Code");
+
+                                  SkipProdOrderComp := FALSE;
+                                  OnAfterGetRecordProdOrderComponent("Prod. Order Component",SkipProdOrderComp);
+                                  IF SkipProdOrderComp THEN
+                                    CurrReport.SKIP;
 
                                   WhseWkshLine.SETRANGE("Source Line No.","Prod. Order Line No.");
                                   WhseWkshLine.SETRANGE("Source Subline No.","Line No.");
@@ -441,7 +453,7 @@
                                     QtyToPick :=
                                       ROUND(
                                         ("Expected Qty. (Base)" - ("Qty. Picked (Base)" + "Pick Qty. (Base)")) /
-                                        "Qty. per Unit of Measure",0.00001);
+                                        "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
                                     IF QtyToPick > 0 THEN BEGIN
                                       CreatePick.SetProdOrderCompLine("Prod. Order Component",1);
                                       CreatePick.SetTempWhseItemTrkgLine(
@@ -600,8 +612,10 @@
       ProdOrderHeader@1026 : Record 5405;
       AssemblyHeader@1012 : Record 900;
       PostedWhseReceiptLine@1028 : Record 7319;
+      TempWhseWorksheetLineMovement@1007 : TEMPORARY Record 7326;
       CreatePick@1003 : Codeunit 7312;
       CreatePutAway@1016 : Codeunit 7313;
+      UOMMgt@1000 : Codeunit 5402;
       FirstActivityNo@1002 : Code[20];
       LastActivityNo@1001 : Code[20];
       AssignedID@1008 : Code[50];
@@ -628,6 +642,8 @@
       WhseDoc := WhseDoc::"Posted Receipt";
       SourceTableCaption := PostedWhseReceiptLine.TABLECAPTION;
       AssignedID := AssignedID2;
+
+      OnAfterSetPostedWhseReceiptLine(PostedWhseReceiptLine,SortActivity);
     END;
 
     [External]
@@ -641,6 +657,8 @@
         WhseWkshLine."Whse. Document Type"::" ":
           WhseDoc := WhseDoc::"Whse. Mov.-Worksheet";
       END;
+
+      OnAfterSetWhseWkshLine(WhseWkshLine,SortActivity);
     END;
 
     [External]
@@ -650,6 +668,8 @@
       WhseDoc := WhseDoc::"Internal Pick";
       SourceTableCaption := WhseInternalPickLine.TABLECAPTION;
       AssignedID := AssignedID2;
+
+      OnAfterSetWhseInternalPickLine(WhseInternalPickLine,SortActivity);
     END;
 
     [External]
@@ -659,6 +679,8 @@
       WhseDoc := WhseDoc::"Internal Put-away";
       SourceTableCaption := WhseInternalPutAwayHeader.TABLECAPTION;
       AssignedID := WhseInternalPutAwayHeader2."Assigned User ID";
+
+      OnAfterSetWhseInternalPutAway(WhseInternalPutAwayHeader,SortActivity);
     END;
 
     [External]
@@ -667,6 +689,8 @@
       ProdOrderHeader.COPY(ProdOrderHeader2);
       WhseDoc := WhseDoc::Production;
       SourceTableCaption := ProdOrderHeader.TABLECAPTION;
+
+      OnAfterSetProdOrder(ProdOrderHeader,SortActivity);
     END;
 
     [External]
@@ -756,7 +780,7 @@
             PostedWhseRcptLine."Qty. (Base)" := "Qty. to Handle (Base)";
           QtyToHandleBase -= PostedWhseRcptLine."Qty. (Base)";
           PostedWhseRcptLine.Quantity :=
-            ROUND(PostedWhseRcptLine."Qty. (Base)" / PostedWhseRcptLine."Qty. per Unit of Measure",0.00001);
+            ROUND(PostedWhseRcptLine."Qty. (Base)" / PostedWhseRcptLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         END;
       END
     END;
@@ -790,6 +814,99 @@
             MODIFY;
           UNTIL NEXT = 0;
       END
+    END;
+
+    LOCAL PROCEDURE UpdateWkshMovementLineBuffer@19(WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+      WITH TempWhseWorksheetLineMovement DO BEGIN
+        FilterWkshLine(TempWhseWorksheetLineMovement,WhseWorksheetLine);
+        IF FINDFIRST THEN BEGIN
+          "Qty. (Base)" += WhseWorksheetLine."Qty. (Base)";
+          Quantity += WhseWorksheetLine.Quantity;
+          "Qty. Outstanding (Base)" += WhseWorksheetLine."Qty. Outstanding (Base)";
+          "Qty. Outstanding" += WhseWorksheetLine."Qty. Outstanding";
+          "Qty. to Handle (Base)" += WhseWorksheetLine."Qty. to Handle (Base)";
+          "Qty. to Handle" += WhseWorksheetLine."Qty. to Handle";
+          "Qty. Handled (Base)" += WhseWorksheetLine."Qty. Handled (Base)";
+          "Qty. Handled" += WhseWorksheetLine."Qty. Handled (Base)";
+          MODIFY;
+        END ELSE BEGIN
+          TempWhseWorksheetLineMovement := WhseWorksheetLine;
+          INSERT;
+        END;
+        RESET;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMovementLines@30(WhseWorksheetLine@1000 : Record 7326;VAR PickQty@1001 : Decimal;VAR PickQtyBase@1002 : Decimal);
+    BEGIN
+      CreatePick.SetCalledFromWksh(TRUE);
+      CreatePick.SetWhseWkshLine(WhseWorksheetLine,1);
+
+      WITH WhseWorksheetLine DO BEGIN
+        CreatePick.SetTempWhseItemTrkgLine(
+          Name,DATABASE::"Whse. Worksheet Line","Worksheet Template Name",0,"Line No.","Location Code");
+        PickQty := "Qty. to Handle";
+        PickQtyBase := "Qty. to Handle (Base)";
+        CreatePick.CreateTempLine(
+          "Location Code","Item No.","Variant Code","Unit of Measure Code","From Bin Code","To Bin Code",
+          "Qty. per Unit of Measure",PickQty,PickQtyBase);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateMovementWorksheet@31(WhseWorksheetLineBuffer@1002 : Record 7326;QtyHandled@1001 : Decimal;QtyHandledBase@1000 : Decimal);
+    VAR
+      WhseWorksheetLine@1004 : Record 7326;
+      ItemTrackingMgt@1003 : Codeunit 6500;
+      OldQtyToHandleBase@1005 : Decimal;
+      OldQtyHandledBase@1006 : Decimal;
+    BEGIN
+      FilterWkshLine(WhseWorksheetLine,WhseWorksheetLineBuffer);
+      WITH WhseWorksheetLine DO BEGIN
+        FINDSET(TRUE);
+        REPEAT
+          IF "Qty. to Handle" = "Qty. Outstanding" THEN BEGIN
+            DELETE;
+            ItemTrackingMgt.DeleteWhseItemTrkgLines(
+              DATABASE::"Whse. Worksheet Line",0,Name,"Worksheet Template Name",0,"Line No.","Location Code",TRUE);
+            QtyHandled -= "Qty. to Handle";
+            QtyHandledBase -= "Qty. to Handle (Base)";
+          END ELSE BEGIN
+            OldQtyHandledBase := "Qty. Handled (Base)";
+            OldQtyToHandleBase := "Qty. to Handle (Base)";
+            IF QtyHandledBase >= "Qty. to Handle (Base)" THEN BEGIN
+              QtyHandledBase -= "Qty. to Handle (Base)";
+              QtyHandled -= "Qty. to Handle";
+              VALIDATE("Qty. Handled","Qty. Handled" + "Qty. to Handle");
+              "Qty. Handled (Base)" := OldQtyHandledBase + OldQtyToHandleBase;
+            END ELSE BEGIN
+              VALIDATE("Qty. Handled","Qty. Handled" + "Qty. to Handle" - QtyHandled);
+              "Qty. Handled (Base)" := OldQtyHandledBase + OldQtyToHandleBase - QtyHandledBase;
+              QtyHandledBase := 0;
+              QtyHandled := 0;
+            END;
+            "Qty. Outstanding (Base)" := "Qty. (Base)" - "Qty. Handled (Base)";
+            MODIFY;
+          END;
+        UNTIL (NEXT = 0) OR (QtyHandledBase = 0);
+      END;
+    END;
+
+    LOCAL PROCEDURE FilterWkshLine@24(VAR WhseWorksheetLineToFilter@1000 : Record 7326;WhseWorksheetLine@1001 : Record 7326);
+    BEGIN
+      WITH WhseWorksheetLineToFilter DO BEGIN
+        SETRANGE("Worksheet Template Name",WhseWorksheetLine."Worksheet Template Name");
+        SETRANGE(Name,WhseWorksheetLine.Name);
+        SETRANGE("Location Code",WhseWorksheetLine."Location Code");
+        SETRANGE("Item No.",WhseWorksheetLine."Item No.");
+        SETRANGE("Variant Code",WhseWorksheetLine."Variant Code");
+        SETRANGE("From Bin Code",WhseWorksheetLine."From Bin Code");
+        SETRANGE("To Bin Code",WhseWorksheetLine."To Bin Code");
+        SETRANGE("From Zone Code",WhseWorksheetLine."From Zone Code");
+        SETRANGE("To Zone Code",WhseWorksheetLine."To Zone Code");
+        SETRANGE("Unit of Measure Code",WhseWorksheetLine."Unit of Measure Code");
+        SETRANGE("From Unit of Measure Code",WhseWorksheetLine."From Unit of Measure Code");
+      END;
     END;
 
     [External]
@@ -868,6 +985,16 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePutAwayDeleteBlankBinContent@28(VAR WarehouseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRecordProdOrderComponent@18(VAR ProdOrderComponent@1000 : Record 5407;VAR SkipProdOrderComp@1001 : Boolean);
+    BEGIN
+    END;
+
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnAfterOpenPage@16(VAR Location@1000 : Record 14);
     BEGIN
@@ -879,7 +1006,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostedWhseReceiptLineOnPostDataItem@20(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetPostedWhseReceiptLine@22(PostedWhseReceiptLine@1000 : Record 7319;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetProdOrder@27(ProductionOrder@1000 : Record 5405;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetWhseInternalPickLine@25(WhseInternalPickLine@1000 : Record 7334;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetWhseInternalPutAway@26(WhseInternalPutAwayHeader@1000 : Record 7331;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetWhseWkshLine@23(WhseWorksheetLine@1000 : Record 7326;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeProcessWhseMovWkshLines@1(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSortWhseDocsForPrints@21(WhseDoc@1000 : 'Whse. Mov.-Worksheet,Posted Receipt,Internal Pick,Internal Put-away,Production,Put-away Worksheet,Assembly,Service Order';FirstActivityNo@1001 : Code[20];LastActivityNo@1002 : Code[20];SortActivity@1003 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';PrintDoc@1004 : Boolean;VAR HideNothingToHandleErr@1005 : Boolean);
     BEGIN
     END;
 

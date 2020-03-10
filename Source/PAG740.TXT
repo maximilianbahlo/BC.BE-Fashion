@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDE14.00;
+    Version List=NAVW114.03,NAVDE14.03;
   }
   PROPERTIES
   {
@@ -184,6 +184,13 @@
                            ENU=Specifies the status of the VAT report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
+
+    { 100 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge in der zusätzlichen Berichtswährung vorliegen.;
+                           ENU=Specifies whether the amounts are in the additional reporting currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amounts in Add. Rep. Currency";
+                Importance=Additional }
 
     { 1140002;2;Field     ;
                 ApplicationArea=#Basic,#Suite;

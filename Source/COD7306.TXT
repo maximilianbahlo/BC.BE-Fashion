@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
 
     LOCAL PROCEDURE Code@1();
     BEGIN
+      OnBeforeCode(WhseActivLine);
+
       WITH WhseActivLine DO BEGIN
         IF ("Activity Type" = "Activity Type"::"Invt. Movement") AND
            NOT ("Source Document" IN ["Source Document"::" ",
@@ -43,6 +45,11 @@
         WhseActivityRegister.RUN(WhseActivLine);
         CLEAR(WhseActivityRegister);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@2(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
     END;
 
     BEGIN

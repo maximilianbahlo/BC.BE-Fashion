@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -128,7 +128,7 @@
 
           CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
-          OnBeforePostSourceDocument(WhseShptLine,PurchHeader,SalesHeader,TransHeader);
+          OnBeforePostSourceDocument(WhseShptLine,PurchHeader,SalesHeader,TransHeader,ServiceHeader);
           PostSourceDocument(WhseShptLine);
 
           IF FINDLAST THEN;
@@ -187,7 +187,7 @@
               IF (SalesHeader."Posting Date" = 0D) OR
                  (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date")
               THEN BEGIN
-                OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader);
+                OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader,Invoice);
                 SalesRelease.Reopen(SalesHeader);
                 SalesRelease.SetSkipCheckReleaseRestrictions;
                 SalesHeader.SetHideValidationDialog(TRUE);
@@ -228,7 +228,7 @@
                 SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
                 ModifyHeader := TRUE;
               END;
-              OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader,WhseShptHeader,ModifyHeader);
+              OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader,WhseShptHeader,ModifyHeader,Invoice);
               IF ModifyHeader THEN
                 SalesHeader.MODIFY;
             END;
@@ -411,9 +411,13 @@
                     SalesShptHeader.PrintRecords(FALSE);
                   END;
                   IF Invoice THEN BEGIN
-                    SalesInvHeader."No." := SalesHeader."Last Posting No.";
-                    SalesInvHeader.SETRECFILTER;
-                    SalesInvHeader.PrintRecords(FALSE);
+                    IsHandled := FALSE;
+                    OnPostSourceDocumentOnBeforePrintSalesInvoice(SalesHeader,IsHandled);
+                    IF NOT IsHandled THEN BEGIN
+                      SalesInvHeader."No." := SalesHeader."Last Posting No.";
+                      SalesInvHeader.SETRECFILTER;
+                      SalesInvHeader.PrintRecords(FALSE);
+                    END;
                   END;
                 END;
               CLEAR(SalesPost);
@@ -545,6 +549,7 @@
               WhseShptLine2."Qty. Shipped (Base)" := "Qty. Shipped (Base)" + "Qty. to Ship (Base)";
               WhseShptLine2."Qty. Outstanding (Base)" := "Qty. Outstanding (Base)" - "Qty. to Ship (Base)";
               WhseShptLine2.Status := WhseShptLine2.CalcStatusShptLine;
+              OnBeforePostUpdateWhseShptLineModify(WhseShptLine2);
               WhseShptLine2.MODIFY;
               OnAfterPostUpdateWhseShptLine(WhseShptLine2);
             END;
@@ -672,6 +677,7 @@
         INSERT;
       END;
 
+      OnCreatePostedShptLineOnBeforePostWhseJnlLine(PostedWhseShptLine,TempHandlingSpecification,WhseShptLine);
       PostWhseJnlLine(PostedWhseShptLine,TempHandlingSpecification);
       OnAfterPostWhseJnlLine(WhseShptLine);
     END;
@@ -693,7 +699,13 @@
     VAR
       TempWhseJnlLine@1004 : TEMPORARY Record 7311;
       TempWhseJnlLine2@1003 : TEMPORARY Record 7311;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostWhseJnlLine(PostedWhseShptLine,TempHandlingSpecification,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       GetLocation(PostedWhseShptLine."Location Code");
       IF Location."Bin Mandatory" THEN BEGIN
         CreateWhseJnlLine(TempWhseJnlLine,PostedWhseShptLine);
@@ -913,7 +925,7 @@
                 SalesLine.VALIDATE("Qty. to Invoice",0);
               END;
             END;
-            OnBeforeSalesLineModify(SalesLine,WhseShptLine,ModifyLine);
+            OnBeforeSalesLineModify(SalesLine,WhseShptLine,ModifyLine,Invoice);
             IF ModifyLine THEN
               SalesLine.MODIFY;
           UNTIL SalesLine.NEXT = 0;
@@ -1142,6 +1154,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostUpdateWhseShptLineModify@59(VAR WarehouseShipmentLine@1000 : Record 7321);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostUpdateWhseShptLine@29(VAR WarehouseShipmentLine@1000 : Record 7321);
     BEGIN
     END;
@@ -1157,7 +1174,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesLineModify@23(VAR SalesLine@1001 : Record 37;WarehouseShipmentLine@1003 : Record 7321;VAR ModifyLine@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeSalesLineModify@23(VAR SalesLine@1001 : Record 37;WarehouseShipmentLine@1003 : Record 7321;VAR ModifyLine@1002 : Boolean;Invoice@1000 : Boolean);
     BEGIN
     END;
 
@@ -1172,22 +1189,22 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforePurchHeaderModify@51(VAR PurchaseHeader@1000 : Record 38;VAR WarehouseShipmentHeader@1001 : Record 7320;ModifyHeader@1002 : Boolean);
+    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforePurchHeaderModify@51(VAR PurchaseHeader@1000 : Record 38;VAR WarehouseShipmentHeader@1001 : Record 7320;VAR ModifyHeader@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify@49(VAR SalesHeader@1000 : Record 36;VAR WarehouseShipmentHeader@1001 : Record 7320;ModifyHeader@1002 : Boolean);
+    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify@49(VAR SalesHeader@1000 : Record 36;VAR WarehouseShipmentHeader@1001 : Record 7320;VAR ModifyHeader@1002 : Boolean;Invoice@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify@52(VAR ServiceHeader@1000 : Record 5900;VAR WarehouseShipmentHeader@1001 : Record 7320;ModifyHeader@1002 : Boolean);
+    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify@52(VAR ServiceHeader@1000 : Record 5900;VAR WarehouseShipmentHeader@1001 : Record 7320;VAR ModifyHeader@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeTransHeaderModify@53(VAR TransferHeader@1000 : Record 5740;VAR WarehouseShipmentHeader@1001 : Record 7320;ModifyHeader@1002 : Boolean);
+    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeTransHeaderModify@53(VAR TransferHeader@1000 : Record 5740;VAR WarehouseShipmentHeader@1001 : Record 7320;VAR ModifyHeader@1002 : Boolean);
     BEGIN
     END;
 
@@ -1217,7 +1234,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostSourceDocument@42(VAR WhseShptLine@1000 : Record 7321;VAR PurchaseHeader@1001 : Record 38;VAR SalesHeader@1002 : Record 36;VAR TransferHeader@1003 : Record 5740);
+    LOCAL PROCEDURE OnBeforePostSourceDocument@42(VAR WhseShptLine@1000 : Record 7321;VAR PurchaseHeader@1001 : Record 38;VAR SalesHeader@1002 : Record 36;VAR TransferHeader@1003 : Record 5740;VAR ServiceHeader@1004 : Record 5900);
     BEGIN
     END;
 
@@ -1227,17 +1244,32 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader@145(VAR SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE OnBeforePostWhseJnlLine@55(VAR PostedWhseShipmentLine@1000 : Record 7323;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostSourceDocumentOnBeforePrintSalesShipment@47(SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnCreatePostedShptLineOnBeforePostWhseJnlLine@56(VAR PostedWhseShipmentLine@1000 : Record 7323;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;WarehouseShipmentLine@1002 : Record 7321);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostSourceDocumentOnBeforePrintPurchReturnShipment@50(PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader@145(VAR SalesHeader@1000 : Record 36;Invoice@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSourceDocumentOnBeforePrintSalesInvoice@54(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSourceDocumentOnBeforePrintSalesShipment@47(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSourceDocumentOnBeforePrintPurchReturnShipment@50(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

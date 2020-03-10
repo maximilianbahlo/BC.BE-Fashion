@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -443,10 +443,7 @@
       TimeSeriesManagement@1004 : Codeunit 2000;
       LimitType@1000 : Option;
     BEGIN
-      IF NOT TimeSeriesManagement.GetMLForecastCredentials(APIURL,APIKey,LimitType,LimitValue) THEN
-        EXIT(FALSE);
-      APIURL := APIURL + '/execute?api-version=2.0&details=true';
-      EXIT(TRUE);
+      EXIT(TimeSeriesManagement.GetMLForecastCredentials(APIURL,APIKey,LimitType,LimitValue));
     END;
 
     LOCAL PROCEDURE EnableEncryption@56();

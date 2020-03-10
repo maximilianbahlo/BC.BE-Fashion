@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN6.02;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -86,6 +86,8 @@
                  xRec := ServItemLine;
                  UseServItemLineAsxRec := FALSE;
                END;
+
+               OnBeforeOnModify(Rec,xRec);
 
                IF ("Service Item No." <> xRec."Service Item No.") OR ("Serial No." <> xRec."Serial No.") THEN BEGIN
                  ServLine.RESET;
@@ -386,7 +388,14 @@
 
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 6   ;   ;Serial No.          ;Code50        ;OnValidate=BEGIN
+    { 6   ;   ;Serial No.          ;Code50        ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateSerialNo(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF "Serial No." <> xRec."Serial No." THEN
                                                                   IF "Service Item No." <> '' THEN
                                                                     ERROR(
@@ -762,7 +771,13 @@
                                                               ENU=Warranty Ending Date (Parts)] }
     { 21  ;   ;Warranty            ;Boolean       ;OnValidate=VAR
                                                                 ConfirmManagement@1000 : Codeunit 27;
+                                                                IsHandled@1001 : Boolean;
                                                               BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateWarranty(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF "Service Item No." = '' THEN BEGIN
                                                                   GetServHeader;
                                                                   IF Warranty THEN BEGIN
@@ -789,7 +804,14 @@
 
                                                    CaptionML=[DEU=Garantie;
                                                               ENU=Warranty] }
-    { 22  ;   ;Warranty % (Parts)  ;Decimal       ;OnValidate=BEGIN
+    { 22  ;   ;Warranty % (Parts)  ;Decimal       ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateWarrantyParts(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF "Service Item No." <> '' THEN
                                                                   ERROR(Text023,ServItem.TABLECAPTION);
 
@@ -813,7 +835,14 @@
                                                    DecimalPlaces=0:5;
                                                    MinValue=0;
                                                    MaxValue=100 }
-    { 23  ;   ;Warranty % (Labor)  ;Decimal       ;OnValidate=BEGIN
+    { 23  ;   ;Warranty % (Labor)  ;Decimal       ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
+                                                                IsHandled := FALSE;
+                                                                OnBeforeValidateWarrantyLabor(Rec,xRec,CurrFieldNo,IsHandled);
+                                                                IF IsHandled THEN
+                                                                  EXIT;
+
                                                                 IF "Service Item No." <> '' THEN
                                                                   ERROR(Text023,ServItem.TABLECAPTION);
 
@@ -993,13 +1022,8 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;
@@ -1959,6 +1983,7 @@
             END;
             ServLine2.Description := TempServLine.Description;
             ServLine2."Description 2" := TempServLine."Description 2";
+            OnRecreateServLine(ServLine2,TempServLine);
           END;
           ServLine2.MODIFY(TRUE);
         UNTIL TempServLine.NEXT = 0;
@@ -2028,6 +2053,8 @@
     [External]
     PROCEDURE UpdateResponseTimeHours@15();
     BEGIN
+      OnBeforeUpdateResponseTimeHours(Rec);
+
       IF NOT SkipResponseTimeHrsUpdate THEN BEGIN
         IF "Response Time (Hours)" <> xRec."Response Time (Hours)" THEN
           VALIDATE("Response Time (Hours)",CalculateResponseTimeHours)
@@ -2210,6 +2237,41 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetServItemInfo@24(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;ServiceItem@1002 : Record 5940);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnModify@33(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateResponseTimeHours@34(VAR ServiceItemLine@1000 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateSerialNo@27(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;CallingFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateWarranty@28(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;CallingFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateWarrantyParts@31(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;CallingFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateWarrantyLabor@32(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;CallingFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRecreateServLine@30(VAR ServiceLine@1000 : Record 5902;TempServiceLine@1001 : TEMPORARY Record 5902);
     BEGIN
     END;
 

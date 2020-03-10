@@ -2,13 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               LogTelemetryWhenServiceCreated;
+             END;
+
     OnDelete=VAR
                DataExchDef@1000 : Record 1222;
              BEGIN
@@ -43,7 +47,9 @@
                                                                   VerifyServiceURL;
                                                                   VerifyDataExchangeLineDefinition;
                                                                   AutoUpdateExchangeRates;
-                                                                END
+                                                                  LogTelemetryWhenServiceEnabled;
+                                                                END ELSE
+                                                                  LogTelemetryWhenServiceDisabled;
                                                               END;
 
                                                    CaptionML=[DEU=Aktiviert;
@@ -76,9 +82,13 @@
       MissingDataLineTagErr@1003 : TextConst '@@@="%1 - source XML node; %2 - parent node for caption code";DEU=''%1 für %2 darf nicht leer sein.;ENU=%1 for %2 must not be blank.';
       MissingServiceURLErr@1004 : TextConst '@@@=%1 - Service URL;DEU=Das Feld %1 darf nicht leer sein.;ENU=The %1 field must not be blank.';
       DailyUpdateQst@1006 : TextConst 'DEU=Eine Aufgabenwarteschlange für die tägliche Aktualisierung der Wechselkurse wurde erstellt.\\Möchten Sie das Fenster "Aufgabewarteschlangenposten" öffnen?;ENU=A job queue entry for daily update of exchange rates has been created.\\Do you want to open the Job Queue Entries window?';
+      ExchRateServiceCreatedTxt@1010 : TextConst '@@@={Locked};DEU=The user started setting up a currency exchange rate service.;ENU=The user started setting up a currency exchange rate service.';
+      ExchRateServiceEnabledTxt@1007 : TextConst '@@@={Locked};DEU=The user enabled a currency exchange rate service.;ENU=The user enabled a currency exchange rate service.';
+      ExchRateServiceDisabledTxt@1009 : TextConst '@@@={Locked};DEU=The user disabled a currency exchange rate service.;ENU=The user disabled a currency exchange rate service.';
+      TelemetryCategoryTok@1008 : TextConst '@@@={Locked};DEU=AL Exchange Rate Service;ENU=AL Exchange Rate Service';
 
     [External]
-    PROCEDURE GetWebServiceURL@10(VAR ServiceURL@1002 : Text) : Text;
+    PROCEDURE GetWebServiceURL@10(VAR ServiceURL@1002 : Text) WebServiceURL : Text;
     VAR
       InStream@1000 : InStream;
     BEGIN
@@ -88,6 +98,7 @@
         InStream.READ(ServiceURL);
       END;
 
+      WebServiceURL := ServiceURL;
       OnAfterGetWebServiceURL(ServiceURL);
     END;
 
@@ -223,6 +234,29 @@
     [External]
     PROCEDURE OnBeforeSetupCurrencyExchRateService@8(VAR CurrExchRateUpdateSetup@1000 : Record 1650);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceEnabled@12();
+    VAR
+      ServiceURL@1000 : Text;
+    BEGIN
+      GetWebServiceURL(ServiceURL);
+      SENDTRACETAG('00008AE',TelemetryCategoryTok,VERBOSITY::Normal,ExchRateServiceEnabledTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('00008AF',TelemetryCategoryTok,VERBOSITY::Normal,ServiceURL,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceDisabled@13();
+    VAR
+      ServiceURL@1000 : Text;
+    BEGIN
+      GetWebServiceURL(ServiceURL);
+      SENDTRACETAG('00008AG',TelemetryCategoryTok,VERBOSITY::Normal,ExchRateServiceDisabledTxt,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('00008AH',TelemetryCategoryTok,VERBOSITY::Normal,ServiceURL,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE LogTelemetryWhenServiceCreated@14();
+    BEGIN
+      SENDTRACETAG('00008AI',TelemetryCategoryTok,VERBOSITY::Normal,ExchRateServiceCreatedTxt,DATACLASSIFICATION::SystemMetadata);
     END;
 
     BEGIN

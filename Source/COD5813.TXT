@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN12.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -14,20 +14,19 @@
                 TableData 6507=ri,
                 TableData 6509=rimd;
     OnRun=VAR
+            SkipTypeCheck@1001 : Boolean;
             IsHandled@1000 : Boolean;
           BEGIN
             IsHandled := FALSE;
-            OnBeforeOnRun(Rec,IsHandled);
+            OnBeforeOnRun(Rec,IsHandled,SkipTypeCheck);
             IF IsHandled THEN
               EXIT;
 
-            SETRANGE(Type,Type::Item);
-            IF NOT FIND('-') THEN
-            // Fashion...
-              EXIT;
-            // statt:
-              // ERROR(Text005);
-            // ...Fashion
+            IF NOT SkipTypeCheck THEN BEGIN
+              SETRANGE(Type,Type::Item);
+              IF NOT FIND('-') THEN
+                ERROR(Text005);
+            END;
 
             IF NOT HideDialog THEN
               IF NOT CONFIRM(Text000) THEN
@@ -53,14 +52,13 @@
       Text002@1003 : TextConst 'DEU=Es ist nicht genug Platz vorhanden, um Korrekturzeilen einzufügen.;ENU=There is not enough space to insert correction lines.';
       WhseUndoQty@1016 : Codeunit 7320;
       InvtAdjmt@1006 : Codeunit 5895;
+      UOMMgt@1013 : Codeunit 5402;
       HideDialog@1007 : Boolean;
       JobItem@1018 : Boolean;
       Text003@1009 : TextConst 'DEU=Zeilen werden geprüft ...;ENU=Checking lines...';
       NextLineNo@1015 : Integer;
       Text004@1010 : TextConst 'DEU=Dieser Wareneingang wurde bereits fakturiert. ''Wareneingang stornieren'' kann nur auf gebuchte, aber nicht auf fakturierte Wareneingänge angewendet werden.;ENU=This receipt has already been invoiced. Undo Receipt can be applied only to posted, but not invoiced receipts.';
       Text005@1011 : TextConst 'DEU=''Wareneingang stornieren'' kann nur auf Zeilen vom Typ ''Artikel'' angewendet werden. Wählen Sie eine Zeile vom Typ ''Artikel'' aus, und wiederholen Sie den Vorgang.;ENU=Undo Receipt can be performed only for lines of type Item. Please select a line of the Item type and repeat the procedure.';
-      PurchPost_GC@5079200 : Codeunit 90;
-      StornoFromAdvice_G@5079201 : Boolean;
       AllLinesCorrectedErr@1000 : TextConst 'DEU=Es wurden bereits alle Zeilen korrigiert.;ENU=All lines have been already corrected.';
       AlreadyReversedErr@1008 : TextConst 'DEU=Dieser Wareneingang wurde bereits storniert.;ENU=This receipt has already been reversed.';
 
@@ -78,12 +76,6 @@
       ItemRcptEntryNo@1002 : Integer;
       DocLineNo@1000 : Integer;
       PostedWhseRcptLineFound@1004 : Boolean;
-      Text001_L@5079200 : TextConst 'DEU=ist unzulässig.;ENU=is not valid.';
-      AdviceMgt_LC@5079201 : Codeunit 5079203;
-      Text002_L@5079202 : TextConst 'DEU=Zur Lieferung %1 gehört eine Avis. Bitte verwenden Sie die Stornofunktion am Avis.;ENU=For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.';
-      TempPurchRcptHeader_LTT@5079203 : TEMPORARY Record 120;
-      PurchRcptHeader_LT@5079204 : Record 120;
-      PurchPost_LC@5079205 : Codeunit 90;
     BEGIN
       WITH PurchRcptLine DO BEGIN
         SETRANGE(Correction,FALSE);
@@ -118,24 +110,7 @@
               "Order No.",
               "Order Line No.");
 
-          // Fashion...
-          // BEDAV SF 22.03.16...
-          IF PostedWhseRcptLineFound AND
-             (NOT StornoFromAdvice_G) THEN  // BEDAV TK 07.04.2016 sonst rekursiv
-            IF AdviceMgt_LC.CheckExistsAdvice(PostedWhseRcptLine) THEN
-              ERROR(Text002_L,PurchRcptLine."Document No.");
-          // ...BEDAV SF 22.03.16
-
-          CASE TRUE OF
-            Type = Type::Item :
-              ItemRcptEntryNo := PostItemJnlLine(PurchRcptLine,DocLineNo);
-            Type = Type::"G/L Account" :
-              ItemRcptEntryNo := 0;
-            ELSE
-              FIELDERROR(Type,Text001_L);
-          END;
-          // statt: ItemRcptEntryNo := PostItemJnlLine(PurchRcptLine,DocLineNo);
-          // ...Fashion
+          ItemRcptEntryNo := PostItemJnlLine(PurchRcptLine,DocLineNo);
 
           InsertNewReceiptLine(PurchRcptLine,ItemRcptEntryNo,DocLineNo);
           OnAfterInsertNewReceiptLine(PurchRcptLine,PostedWhseRcptLine,PostedWhseRcptLineFound,DocLineNo);
@@ -155,20 +130,12 @@
           "Qty. Rcd. Not Invoiced" := 0;
           Correction := TRUE;
 
+          OnBeforePurchRcptLineModify(PurchRcptLine,TempWhseJnlLine);
           MODIFY;
-          OnAfterPurchRcptLineModify(PurchRcptLine);
+          OnAfterPurchRcptLineModify(PurchRcptLine,TempWhseJnlLine);
 
           IF NOT JobItem THEN
             JobItem := (Type = Type::Item) AND ("Job No." <> '');
-
-          //BEDAV SF 26.07.16...
-          IF NOT TempPurchRcptHeader_LTT.GET("Document No.") THEN BEGIN
-            PurchRcptHeader_LT.GET("Document No.");
-            TempPurchRcptHeader_LTT.INIT;
-            TempPurchRcptHeader_LTT := PurchRcptHeader_LT;
-            TempPurchRcptHeader_LTT.INSERT;
-          END;
-          //...BEDAV SF 26.07.16
         UNTIL NEXT = 0;
 
         InvtSetup.GET;
@@ -181,10 +148,6 @@
         END;
 
         WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
-
-        //BEDAV SF 26.07.16...
-        PurchPost_LC.ModifyPurchRcptHeaders_FN(TempPurchRcptHeader_LTT);
-        //...BEDAV SF 26.07.16
       END;
 
       OnAfterCode(PurchRcptLine);
@@ -193,12 +156,15 @@
     LOCAL PROCEDURE CheckPurchRcptLine@2(PurchRcptLine@1000 : Record 121);
     VAR
       TempItemLedgEntry@1003 : TEMPORARY Record 32;
-      PurchRcptHeader_LT@5079200 : Record 120;
+      IsHandled@1001 : Boolean;
     BEGIN
-      OnBeforeCheckPurchRcptLine(PurchRcptLine);
+      IsHandled := FALSE;
+      OnBeforeCheckPurchRcptLine(PurchRcptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH PurchRcptLine DO BEGIN
-        // TESTFIELD(Type,Type::Item);   <= Fashion
+        TESTFIELD(Type,Type::Item);
         IF Correction THEN
           ERROR(AlreadyReversedErr);
         IF "Qty. Rcd. Not Invoiced" <> Quantity THEN
@@ -207,17 +173,10 @@
         TESTFIELD("Sales Order No.",'');
         TESTFIELD("Sales Order Line No.",0);
 
-        TESTFIELD("Quantity in Invoice",0);   // Fashion
-
-        //BEDAV bf SF 26.07.16 PurchPost_GC.ModifyPurchRcptHeaders_FN(PurchRcptHeader_LT);  // Fashion BEDAV CLI 04.08.2015
-
         UndoPostingMgt.TestPurchRcptLine(PurchRcptLine);
-
-        IF Type = Type::Item THEN BEGIN   // Fashion
-          UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Purch. Rcpt. Line",
-            "Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
-          UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
-        END;   // Fashion
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Purch. Rcpt. Line",
+          "Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
       END;
     END;
 
@@ -229,13 +188,18 @@
       PurchRcptLine2@1007 : Record 121;
       SourceCodeSetup@1001 : Record 242;
       TempApplyToEntryList@1008 : TEMPORARY Record 32;
-      Item_LT@5079200 : Record 27;
       ItemApplicationEntry@1010 : Record 339;
       Item@1009 : Record 27;
       ItemJnlPostLine@1011 : Codeunit 22;
       LineSpacing@1006 : Integer;
+      ItemLedgEntryNo@1013 : Integer;
       IsHandled@1012 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLine(PurchRcptLine,DocLineNo,ItemLedgEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(ItemLedgEntryNo);
+
       WITH PurchRcptLine DO BEGIN
         PurchRcptLine2.SETRANGE("Document No.","Document No.");
         PurchRcptLine2."Document No." := "Document No.";
@@ -271,6 +235,7 @@
         ItemJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
         ItemJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         ItemJnlLine."Dimension Set ID" := "Dimension Set ID";
+
         IF "Job No." = '' THEN BEGIN
           ItemJnlLine.Correction := TRUE;
           ItemJnlLine."Applies-to Entry" := "Item Rcpt. Entry No.";
@@ -282,46 +247,6 @@
         END;
         ItemJnlLine.Quantity := -Quantity;
         ItemJnlLine."Quantity (Base)" := -"Quantity (Base)";
-
-        // Fashion...
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        //ItemJnlLine."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Campaign No." := "Campaign No.";
-        ItemJnlLine."Label Type" := "Label Type";
-        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
-        ItemJnlLine."Vendor No." := "Buy-from Vendor No.";
-        ItemJnlLine."Source Document No." := "Document No.";
-        ItemJnlLine."Source Purchaser Code" := "Purchaser Code";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine."Purchase Type" := "Purchase Type";
-        ItemJnlLine."Sales Zone" := "Sales Zone";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-        Item_LT.GET("No.");
-        ItemJnlLine."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
-        // ...Fashion
 
         OnAfterCopyItemJnlLineFromPurchRcpt(ItemJnlLine,PurchRcptHeader,PurchRcptLine);
 
@@ -351,6 +276,7 @@
                 ItemJnlPostLine.UndoValuePostingWithJob(
                   ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
               END;
+              CLEAR(UndoPostingMgt);
               UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
             END;
           END;
@@ -391,11 +317,6 @@
         NewPurchRcptLine."Qty. Rcd. Not Invoiced" := 0;
         NewPurchRcptLine.Correction := TRUE;
         NewPurchRcptLine."Dimension Set ID" := "Dimension Set ID";
-
-        // Fashion BEDAV SF 22.02.16...
-        NewPurchRcptLine.Amount := - Amount;
-        NewPurchRcptLine."Amount (LCY)" := - "Amount (LCY)";
-        // ...Fashion BEDAV SF 22.02.16
         OnBeforeNewPurchRcptLineInsert(NewPurchRcptLine,OldPurchRcptLine);
         NewPurchRcptLine.INSERT;
         OnAfterNewPurchRcptLineInsert(NewPurchRcptLine,OldPurchRcptLine);
@@ -434,9 +355,11 @@
           ELSE
             BlanketOrderPurchaseLine."Quantity Received" :=
               BlanketOrderPurchaseLine."Quantity Received" -
-              ROUND("Qty. per Unit of Measure" / BlanketOrderPurchaseLine."Qty. per Unit of Measure" * Quantity,0.00001);
+              ROUND(
+                "Qty. per Unit of Measure" / BlanketOrderPurchaseLine."Qty. per Unit of Measure" * Quantity,UOMMgt.QtyRndPrecision);
 
           BlanketOrderPurchaseLine."Qty. Received (Base)" := BlanketOrderPurchaseLine."Qty. Received (Base)" - "Quantity (Base)";
+          OnBeforeBlanketOrderInitOutstanding(BlanketOrderPurchaseLine,PurchRcptLine);
           BlanketOrderPurchaseLine.InitOutstanding;
           BlanketOrderPurchaseLine.MODIFY;
         END;
@@ -452,11 +375,6 @@
           ItemEntryRelation.TransferFieldsPurchRcptLine(NewPurchRcptLine);
           ItemEntryRelation.INSERT;
         UNTIL TempItemEntryRelation.NEXT = 0;
-    END;
-
-    PROCEDURE SetStornoFromAdvice@5079200(StornoFromAdvice_P@5079200 : Boolean);
-    BEGIN
-      StornoFromAdvice_G := StornoFromAdvice_P;
     END;
 
     [Integration]
@@ -480,7 +398,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPurchRcptLineModify@7(VAR PurchRcptLine@1000 : Record 121);
+    LOCAL PROCEDURE OnAfterPurchRcptLineModify@7(VAR PurchRcptLine@1000 : Record 121;VAR TempWhseJnlLine@1001 : TEMPORARY Record 7311);
     BEGIN
     END;
 
@@ -490,7 +408,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckPurchRcptLine@8(VAR PurchRcptLine@1000 : Record 121);
+    LOCAL PROCEDURE OnBeforeBlanketOrderInitOutstanding@18(VAR BlanketOrderPurchaseLine@1000 : Record 39;PurchRcptLine@1001 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckPurchRcptLine@8(VAR PurchRcptLine@1000 : Record 121;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -500,7 +423,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeOnRun@15(VAR PurchRcptLine@1000 : Record 121;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeOnRun@15(VAR PurchRcptLine@1000 : Record 121;VAR IsHandled@1001 : Boolean;VAR SkipTypeCheck@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@20(VAR PurchRcptLine@1001 : Record 121;DocLineNo@1002 : Integer;VAR ItemLedgEntryNo@1003 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchRcptLineModify@19(VAR PurchRcptLine@1000 : Record 121;VAR TempWarehouseJournalLine@1001 : TEMPORARY Record 7311);
     BEGIN
     END;
 
@@ -510,16 +443,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 04.08.2015 Fkt. CheckPurchRcptLine erweitert
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV SF 22.02.16 Betrag neg.
-      BEDAV SF 22.03.16 Storno Avis
-      BEDAV TK 07.04.2016 sonst rekursiv
-      BEDAV SF 26.07.16 #729 Kennzeich fakt. zurücksetzen bei storno
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    }
     END.
   }
 }

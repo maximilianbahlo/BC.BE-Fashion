@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -50,12 +50,16 @@
 
     OnAfterGetCurrRecord=VAR
                            User@1000 : Record 2000000120;
+                           GraphMail@1001 : Codeunit 405;
                          BEGIN
                            TokenAcquired := "Refresh Code".HASVALUE AND ("Expires On" > CURRENTDATETIME);
 
                            IF IsEnabled THEN
                              IF User.GET(USERSECURITYID) THEN
-                               OtherAccountConfigured := User."Authentication Email" <> "Sender Email";
+                               CanSwitchToUserAccount := User."Authentication Email" <> "Sender Email";
+
+                           IF CanSwitchToUserAccount THEN
+                             CanSwitchToUserAccount := GraphMail.UserHasLicense;
 
                            IF NOT TokenAcquired THEN
                              InitAuthFlow;
@@ -113,7 +117,7 @@
                 ShowCaption=No }
 
     { 13  ;2   ;Group     ;
-                Visible=OtherAccountConfigured;
+                Visible=CanSwitchToUserAccount;
                 GroupType=Group }
 
     { 14  ;3   ;Field     ;
@@ -185,11 +189,13 @@
       TestSuccessMsg@1009 : TextConst '@@@="%1 = an email address";DEU=An %1 wurde eine Test-E-Mail gesendet.;ENU=A test email was sent to %1.';
       ClearSetupLbl@1008 : TextConst 'DEU=Nicht von diesem Konto aus senden;ENU=Do not send from this account';
       LookupMode@1010 : Boolean;
-      OtherAccountConfigured@1014 : Boolean;
+      CanSwitchToUserAccount@1014 : Boolean;
 
     LOCAL PROCEDURE InitAuthFlow@3();
     BEGIN
-      Initialize;
+      IF NOT Initialize(TRUE) THEN
+        CurrPage.CLOSE;
+
       TokenAcquired := TRUE;
       MODIFY;
     END;

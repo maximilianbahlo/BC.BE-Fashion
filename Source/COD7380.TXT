@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
               SETFILTER("Phys Invt Counting Period Code",'<>''''');
               SETFILTER("Next Counting Start Date",'<>%1',0D);
               SETFILTER("Next Counting End Date",'<>%1',0D);
+              OnRunOnAfterSetItemFilters(Item,SourceJnl);
               IF FIND('-') THEN
                 REPEAT
                   IF ("Last Counting Period Update" < "Next Counting Start Date") AND
@@ -24,7 +25,6 @@
                     InsertTempPhysCountBuffer(
                       "No.",'','',"Shelf No.","Phys Invt Counting Period Code",
                       Description,"Next Counting Start Date","Next Counting End Date","Last Counting Period Update",1);
-
                 UNTIL NEXT = 0;
             END;
 
@@ -34,6 +34,7 @@
               SETFILTER("Next Counting End Date",'<>%1',0D);
               IF SourceJnl = SourceJnl::WhseJnl THEN
                 SETRANGE("Location Code",WhseJnlLine."Location Code");
+              OnRunOnAfterSetSKUFilters(SKU,SourceJnl);
               IF FIND('-') THEN
                 REPEAT
                   IF ("Last Counting Period Update" < "Next Counting Start Date") AND
@@ -59,8 +60,10 @@
                   CreatePhysInvtOrderLines;
                 SourceJnl::ItemJnl:
                   CreatePhysInvtItemJnl;
-                ELSE
+                SourceJnl::WhseJnl:
                   CreatePhysInvtWhseJnl;
+                SourceJnl::Custom:
+                  OnCreateCustomPhysInvtJournal(TempPhysInvtItemSelection,SortingMethod,HideValidationDialog);
               END;
           END;
 
@@ -75,7 +78,7 @@
       TempItem@1013 : TEMPORARY Record 27;
       TempSKU@1014 : TEMPORARY Record 5700;
       PhysInvtOrderHeader@1015 : Record 5875;
-      SourceJnl@1001 : 'ItemJnl,WhseJnl,PhysInvtOrder';
+      SourceJnl@1001 : 'ItemJnl,WhseJnl,PhysInvtOrder,Custom';
       Text000@1008 : TextConst 'DEU=Artikel werden durchgelesen  #1##########;ENU=Processing items    #1##########';
       SortingMethod@1010 : ' ,Item,Bin';
       Text001@1009 : TextConst 'DEU=Möchten Sie das nächste Inventurdatum von %1 aktualisieren?;ENU=Do you want to update the Next Counting Period of the %1?';
@@ -395,6 +398,12 @@
     END;
 
     [External]
+    PROCEDURE InitFromCustomJnl@19();
+    BEGIN
+      SourceJnl := SourceJnl::Custom;
+    END;
+
+    [External]
     PROCEDURE GetSortingMethod@8(VAR SortingMethod2@1000 : ' ,Item,Bin');
     BEGIN
       SortingMethod2 := SortingMethod;
@@ -605,6 +614,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreatePhysInvtItemJnl@14(VAR ItemJournalLine@1000 : Record 83;VAR TempPhysInvtItemSelection@1001 : TEMPORARY Record 7380;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateCustomPhysInvtJournal@22(VAR TempPhysInvtItemSelection@1000 : TEMPORARY Record 7380;SortingMethod@1001 : ' ,Item,Bin';HideValidationDialog@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunOnAfterSetItemFilters@16(VAR Item@1000 : Record 27;SourceJnl@1001 : 'ItemJnl,WhseJnl,PhysInvtOrder,Custom');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunOnAfterSetSKUFilters@17(VAR StockkeepingUnit@1000 : Record 5700;SourceJnl@1001 : 'ItemJnl,WhseJnl,PhysInvtOrder,Custom');
     BEGIN
     END;
 

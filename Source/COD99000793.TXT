@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
             Item2."Low-Level Code" := CalcLevels(1,Item2."No.",0,0);
             IF ProdBOM.GET(Item."Production BOM No.") THEN
               SetRecursiveLevelsOnBOM(ProdBOM,Item2."Low-Level Code" + 1,FALSE);
+            OnBeforeItemModify(Item2);
             Item2.MODIFY;
             COPY(Item2);
           END;
@@ -60,6 +61,7 @@
                 IF ActLevel > TotalLevels THEN
                   TotalLevels := ActLevel;
               UNTIL Item2.NEXT = 0;
+            OnCalcLevelsForProdBOM(Item2,No,Level,LevelDepth,TotalLevels);
           END;
         Type::Assembly:
           BEGIN
@@ -105,6 +107,7 @@
           END;
         UNTIL ProdBOMLine.NEXT = 0;
 
+      OnAfterCalcLevels(Type,No,TotalLevels);
       EXIT(TotalLevels);
     END;
 
@@ -225,6 +228,21 @@
     PROCEDURE SetActualProdBOM@5(ActualProdBOM2@1000 : Record 99000771);
     BEGIN
       ActualProdBOM := ActualProdBOM2;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcLevels@9(Type@1001 : ' ,Item,Production BOM,Assembly';No@1000 : Code[20];VAR TotalLevels@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemModify@6(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcLevelsForProdBOM@10(VAR Item@1003 : Record 27;No@1002 : Code[20];Level@1001 : Integer;LevelDepth@1000 : Integer;VAR TotalLevels@1004 : Integer);
+    BEGIN
     END;
 
     BEGIN

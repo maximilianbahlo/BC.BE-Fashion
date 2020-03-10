@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -32,7 +32,8 @@
       PrintPurchaseDocument(RecRef);
     END;
 
-    LOCAL PROCEDURE PrintSalesDocument@5(RecRef@1000 : RecordRef);
+    [External]
+    PROCEDURE PrintSalesDocument@5(RecRef@1000 : RecordRef);
     VAR
       SalesHeader@1001 : Record 36;
       ReportSelections@1002 : Record 77;
@@ -79,9 +80,12 @@
               PrintDocument(ReportSelections.Usage::"S.Cr.Memo",SalesCrMemoHeader);
             END;
         END;
+
+      OnAfterPrintSalesDocument(RecRef);
     END;
 
-    LOCAL PROCEDURE PrintPurchaseDocument@6(RecRef@1000 : RecordRef);
+    [External]
+    PROCEDURE PrintPurchaseDocument@6(RecRef@1000 : RecordRef);
     VAR
       PurchaseHeader@1001 : Record 38;
       ReportSelections@1002 : Record 77;
@@ -128,6 +132,8 @@
               PrintDocument(ReportSelections.Usage::"P.Cr.Memo",PurchCrMemoHdr);
             END;
         END;
+
+      OnAfterPrintPurchaseDocument(RecRef);
     END;
 
     LOCAL PROCEDURE PrintDocument@7(ReportUsage@1000 : Option;RecVar@1001 : Variant);
@@ -147,6 +153,16 @@
         ReportSelections.TESTFIELD("Report ID");
         REPORT.RUN(ReportSelections."Report ID",FALSE,FALSE,RecVar);
       UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrintSalesDocument@2(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPrintPurchaseDocument@4(RecRef@1000 : RecordRef);
+    BEGIN
     END;
 
     [Integration]

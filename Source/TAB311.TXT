@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,FN7.05;
+    Version List=NAVW114.01,NAVDACH14.01;
   }
   PROPERTIES
   {
@@ -67,7 +67,7 @@
                                                    CaptionML=[DEU=Mahnungsnummern;
                                                               ENU=Reminder Nos.] }
     { 18  ;   ;Issued Reminder Nos.;Code20        ;TableRelation="No. Series";
-                                                   CaptionML=[DEU=Registrierte Mahnungsnummern;
+                                                   CaptionML=[DEU=Registrierte Mahnungsnummern.;
                                                               ENU=Issued Reminder Nos.] }
     { 19  ;   ;Fin. Chrg. Memo Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Zinsrechnungsnummern;
@@ -312,8 +312,7 @@
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Arch. Aufträge und Reklamationen;
-                                                              ENU=Arch. Orders and Ret. Orders];
-                                                   Description=FN BEDAV USC Caption Orders = Aufträge }
+                                                              ENU=Arch. Orders and Ret. Orders] }
     { 5005132;;Archiving Sales Quote;Option       ;ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Angebot archivieren;

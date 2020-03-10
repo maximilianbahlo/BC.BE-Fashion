@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.00,IC;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                       Image=ICPartner }
       { 27      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
-                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                      CaptionML=[DEU=Dimensionszuordnung für ausgewählten Datensatz;
                                  ENU=Dimensions-Single];
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Intercompanytransaktionen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to intercompany transactions to distribute costs and analyze transaction history.];
@@ -111,6 +111,18 @@
                 ApplicationArea=#Intercompany;
                 SourceExpr="Auto. Accept Transactions" }
 
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Debitorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the customer number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Customer No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kreditorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the vendor number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Vendor No." }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Forderungen von Debitoren in dieser Buchungsgruppe verwendet werden soll.;
                            ENU=Specifies the general ledger account to use when you post receivables from customers in this posting group.];
@@ -128,18 +140,6 @@
                            ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Intercompany;
                 SourceExpr=Blocked }
-
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Debitorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
-                           ENU=Specifies the customer number that this intercompany partner is linked to.];
-                ApplicationArea=#Intercompany;
-                SourceExpr="Customer No." }
-
-    { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kreditorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
-                           ENU=Specifies the vendor number that this intercompany partner is linked to.];
-                ApplicationArea=#Intercompany;
-                SourceExpr="Vendor No." }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -173,9 +173,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC: Felder Debitor/Kreditor eingeblendet
-    }
     END.
   }
 }

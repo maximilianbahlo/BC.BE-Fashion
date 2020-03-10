@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,6 @@
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
                  ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
                  UpdateAccountVisibilityBasedOnFinChargeTerms(InterestAccountVisible,AddFeeAccountVisible);
-                 // gbedv INS ------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv INS ------------------------------------------------- END
                END;
 
   }
@@ -190,12 +187,6 @@
                 Importance=Additional;
                 Visible=PmtToleranceVisible }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Account";
-                Visible=OPPInsEnabled;
-                Enabled=OPPInsEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -223,7 +214,6 @@
       AddFeeAccountVisible@1000 : Boolean;
       AddFeePerLineAccountVisible@1006 : Boolean;
       ShowAllAccounts@1007 : Boolean;
-      OPPInsEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE UpdateAccountVisibilityBasedOnFinChargeTerms@1(VAR InterestAccountVisible@1000 : Boolean;VAR AddFeeAccountVisible@1001 : Boolean);
     VAR
@@ -237,22 +227,7 @@
       AddFeeAccountVisible := AddFeeAccountVisible OR NOT FinanceChargeTerms.ISEMPTY;
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR CustomerPostingGroup@5157802 : Record 92);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

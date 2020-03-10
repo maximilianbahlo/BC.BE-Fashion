@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -55,8 +55,9 @@
   KEYS
   {
     {    ;Analysis View Code,Budget Name,G/L Account No.,Dimension 1 Value Code,Dimension 2 Value Code,Dimension 3 Value Code,Dimension 4 Value Code,Business Unit Code,Posting Date,Entry No.;
-                                                   SumIndexFields=Amount;
                                                    Clustered=Yes }
+    {    ;Analysis View Code,Business Unit Code,Budget Name,G/L Account No.,Posting Date,Dimension 1 Value Code,Dimension 2 Value Code,Dimension 3 Value Code,Dimension 4 Value Code;
+                                                   SumIndexFields=Amount }
   }
   FIELDGROUPS
   {

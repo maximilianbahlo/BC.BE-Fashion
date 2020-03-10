@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -152,34 +152,26 @@
         REPEAT
           CASE ProdBOMComponent.Type OF
             ProdBOMComponent.Type::Item:
-              IF Item.GET(ProdBOMComponent."No.") THEN
+              IF Item.GET(ProdBOMComponent."No.") THEN BEGIN
+                OnBuildMatrixForItemOnAfterGetItem(ProdBOMComponent);
                 IF MultiLevel AND (Item."Production BOM No." <> '') THEN BEGIN
                   VersionCode :=
-                    VersionMgt.GetBOMVersion(
-                      Item."Production BOM No.",
-                      GlobalCalcDate,FALSE);
+                    VersionMgt.GetBOMVersion(Item."Production BOM No.",GlobalCalcDate,FALSE);
+                  OnBuildMatrixForItemOnBeforeRecursion(ProdBOMComponent);
                   BuildMatrix(
-                    Item."Production BOM No.",
-                    VersionCode,
-                    Level + 1,
+                    Item."Production BOM No.",VersionCode,Level + 1,
                     Quantity *
+                    UOMMgt.GetQtyPerUnitOfMeasure(Item,ProdBOMComponent."Unit of Measure Code") /
+                    UOMMgt.GetQtyPerUnitOfMeasure(Item,Item."Base Unit of Measure") /
                     UOMMgt.GetQtyPerUnitOfMeasure(
-                      Item,
-                      ProdBOMComponent."Unit of Measure Code") /
-                    UOMMgt.GetQtyPerUnitOfMeasure(
-                      Item,
-                      Item."Base Unit of Measure") /
-                    UOMMgt.GetQtyPerUnitOfMeasure(
-                      Item,
-                      VersionMgt.GetBOMUnitOfMeasure(
-                        Item."Production BOM No.",
-                        VersionCode)) *
+                      Item,VersionMgt.GetBOMUnitOfMeasure(Item."Production BOM No.",VersionCode)) *
                     ProdBOMComponent.Quantity);
                 END ELSE BEGIN
                   ComponentList."Item No." := ProdBOMComponent."No.";
                   ComponentList."Variant Code" := ProdBOMComponent."Variant Code";
                   ComponentList.Description := ProdBOMComponent.Description;
                   ComponentList."Unit of Measure Code" := Item."Base Unit of Measure";
+                  OnBuildMatrixForItemOnBeforeComponentListFind(ProdBOMComponent,ComponentList);
                   IF NOT ComponentList.FIND THEN
                     ComponentList.INSERT;
                   ComponentEntry2.INIT;
@@ -207,6 +199,7 @@
                   END ELSE
                     ComponentEntry.INSERT;
                 END;
+              END;
             ProdBOMComponent.Type::"Production BOM":
               BEGIN
                 IF ProdBOMHeader.GET(ProdBOMComponent."No.") THEN
@@ -228,6 +221,21 @@
         EXIT(ProdBOMVersion2."Version Code");
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBuildMatrixForItemOnAfterGetItem@5(VAR ProductionBOMLine@1000 : Record 99000772);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBuildMatrixForItemOnBeforeRecursion@8(VAR ProductionBOMLine@1000 : Record 99000772);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBuildMatrixForItemOnBeforeComponentListFind@10(VAR ProductionBOMLine@1000 : Record 99000772;VAR ProductionMatrixBOMLine@1001 : Record 99000788);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -159,6 +159,7 @@
         IF FINDSET THEN
           REPEAT
             SETRANGE("Field ID","Field ID");
+            SETRANGE("Table ID","Table ID");
             IF COUNT > 1 THEN
               ERROR(Text000,"Data Template Code");
             DELETEALL;

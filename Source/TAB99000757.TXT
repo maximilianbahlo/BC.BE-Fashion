@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -181,7 +181,6 @@
   KEYS
   {
     {    ;Capacity Type,No.,Date,Starting Time,Ending Time,Work Shift Code;
-                                                   SumIndexFields=Capacity (Total),Capacity (Effective);
                                                    Clustered=Yes }
     {    ;Work Center No.,Date,Work Shift Code    ;SumIndexFields=Capacity (Total),Capacity (Effective) }
     {    ;Work Center Group Code,Date,Work Shift Code;
